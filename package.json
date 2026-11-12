@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Birjis: test-time dependency only (the tests serve three.js from here instead of the CDN)",
+  "devDependencies": { "three": "0.128.0" }
+}

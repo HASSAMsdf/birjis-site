@@ -1,0 +1,4 @@
+{
+ "site_url": "https://birjis.netlify.app/",
+ "_note": "The one place the production address is set. tools/mksite.py reads it for canonical, Open Graph, JSON-LD, sitemap.xml and robots.txt."
+}
