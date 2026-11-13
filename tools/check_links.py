@@ -11,7 +11,7 @@ import os, re, sys, json, html, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = ROOT + "/dist/site"
 URL = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))["site_url"].rstrip("/") + "/"
 s = open(SITE + "/index.html", encoding="utf-8").read(); bad = []
-k = s.index("<script>", s.index("three.min.js")); markup = s[:k] + s[s.rindex("</script>"):]; script = s[k:]
+k = s.index("<script>", s.index("three-r128.min.js" if "three-r128.min.js" in s else "three.min.js")); markup = s[:k] + s[s.rindex("</script>"):]; script = s[k:]
 refs = [html.unescape(m.group(2)) for m in re.finditer(r'\s(href|src|content)="([^"]*)"', markup) if m.group(1) != "content" or m.group(2).startswith(("http", "/"))]
 AI = json.load(open(ROOT + "/site.config.json", encoding="utf-8")).get("ai_endpoint", "")
 if AI:   # Meyslon's server tier: the meta tag carries ai_endpoint and the function answers on the same path (it is not a file)
@@ -19,6 +19,9 @@ if AI:   # Meyslon's server tier: the meta tag carries ai_endpoint and the funct
     if f'<meta name="birjis-ai" content="{AI}">' not in markup: bad.append(f"meta birjis-ai is not {AI}")
     fn = ROOT + "/netlify/functions/ask.mjs"
     if not os.path.isfile(fn) or f'path: "{AI}"' not in open(fn, encoding="utf-8").read(): bad.append(f"netlify/functions/ask.mjs does not answer on {AI}")
+refs += [m for m in re.findall(r"url\((/[^)'\"]+)\)", markup)]   # fonts named by the inline @font-face rules
+for m in re.finditer(r'<(script|link)\b[^>]*\s(src|href)="(https?:)?//([^/"]+)', markup):
+    if not ('rel="canonical"' in m.group(0) or m.group(4) == URL.split("/")[2]): bad.append(f"third-party host in the site page: {m.group(0)[:120]}")
 ids = set(re.findall(r'\sid="([^"]+)"', s))
 for r in sorted(set(refs)):
     if r.startswith("#"):

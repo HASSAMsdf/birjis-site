@@ -7,7 +7,7 @@
 
 The production address comes from ONE place: "site_url" in site.config.json (or the first argument, for a one-off build).
 usage: python3 tools/mksite.py [site_url]"""
-import sys, os, json, datetime, shutil
+import sys, os, json, datetime, shutil, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))
 URL = (sys.argv[1] if len(sys.argv) > 1 else CFG["site_url"]).rstrip("/") + "/"
@@ -54,6 +54,30 @@ body = src[len(APP_TITLE_LINE):-1]
 CUT = '</style>\n\n<div class="uiSky"'
 assert body.count(CUT) == 1, "src/app.html: the end of the <style> block must be followed by the first page element"
 body = body.replace(CUT, '</style>\n</head>\n<body>\n<div class="uiSky"')
+
+# ---- self-hosted three.js and fonts (step 3): the site needs no other host. The Claude artifact copy keeps cdnjs + Google Fonts.
+VEND = out + "/vendor"; shutil.rmtree(VEND, ignore_errors=True); os.makedirs(VEND + "/fonts")
+THREE_CDN = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'
+THREE_NPM = ROOT + "/node_modules/three/build/three.min.js"
+assert json.load(open(ROOT + "/node_modules/three/package.json"))["version"] == "0.128.0", "three.js must stay r128 (npm 0.128.0) until the upgrade step"
+shutil.copy(THREE_NPM, VEND + "/three-r128.min.js")
+assert body.count(THREE_CDN) == 1; body = body.replace(THREE_CDN, '<script src="/vendor/three-r128.min.js"></script>')
+GF = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">\n')
+assert body.count(GF) == 1, "src/app.html: the Google Fonts lines changed; update tools/mksite.py"
+faces = []   # the same families, weights and subsets the Google Fonts link asked for (Arabic + Latin), woff2 only
+for pkg, subsets, weights in (("ibm-plex-sans-arabic", ("arabic", "latin-ext", "latin"), (400, 500, 600, 700)), ("ibm-plex-mono", ("latin-ext", "latin"), (400, 500))):
+    d = ROOT + "/node_modules/@fontsource/" + pkg
+    shutil.copy(d + "/LICENSE", VEND + "/fonts/" + pkg + "-LICENSE.txt")
+    for w in weights:
+        for sb in subsets:
+            fn = f"{pkg}-{sb}-{w}-normal.woff2"   # the block of this subset in {w}.css (the per-subset files carry no unicode-range)
+            css = open(f"{d}/{w}.css", encoding="utf-8").read().split(f"/* {fn[:-6]} */")[1].split("}")[0]
+            fam = re.search(r"font-family: '([^']+)'", css).group(1); ur = re.search(r"unicode-range: ([^;]+);", css).group(1)
+            shutil.copy(f"{d}/files/{fn}", VEND + "/fonts/" + fn)
+            faces.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-display:swap;font-weight:{w};src:url(/vendor/fonts/{fn}) format('woff2');unicode-range:{ur}}}")
+body = body.replace(GF, '<link rel="preload" href="/vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                    '<style>/* IBM Plex, SIL Open Font License 1.1 (vendor/fonts/*-LICENSE.txt), served from this site */\n' + "\n".join(faces) + "\n</style>\n")
 page = head + body + tail
 open(out + "/index.html", "w", encoding="utf-8").write(page)
 today = datetime.date.today().isoformat()

@@ -1,4 +1,4 @@
-# Birjis: static site. Package = index.html, logo.png, og.png, sitemap.xml, robots.txt (made by tools/mksite.py).
+# Birjis: static site. Package = index.html, vendor/ (three.js r128 + IBM Plex fonts), logo.png, og.png, sitemap.xml, robots.txt (made by tools/mksite.py).
 # Netlify compresses text files (gzip/brotli) by itself; nothing to configure for that.
 # Drag-and-drop deploys read _headers; a Git or CLI deploy reads this file. The two files carry the same rules.
 
@@ -38,6 +38,12 @@
   for = "/sitemap.xml"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# three.js and the fonts: the file name carries the version, so a new version means a new name
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # URLs of earlier packages keep working: they now open the current page
 [[redirects]]

@@ -5,7 +5,7 @@
 // usage: node tests/ai_test.js        (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', three = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.woff2': 'font/woff2' };
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
 // a 2x2 PNG for the camera
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR4nGP4z8Dwn4GBgYEBAB7mA/1tE/aCAAAAAElFTkSuQmCC', 'base64');
@@ -21,7 +21,6 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
     const ctx = await b.newContext({ viewport: { width: o.w || 400, height: 820 } }), pg = await ctx.newPage(), errs = [], hits = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
     pg.on('console', m => { if (m.type() === 'error' && !(o.allow404 && /Failed to load resource/.test(m.text()))) errs.push('console: ' + m.text().slice(0, 200)); });
-    await pg.route('**/three.min.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: three }));
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     await pg.route('**/api/ask', async r => { const body = JSON.parse(r.request().postData() || '{}'); hits.push(body);
       if (B === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: body.image ? 'هذه عجلة الأنف.\nPART: gear_nose' : 'جواب الخادم: الجناح يولّد الرفع.' }) });

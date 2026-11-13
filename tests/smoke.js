@@ -5,8 +5,9 @@
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = process.env.SMOKE_SITE || ROOT + '/dist/site',   // SMOKE_SITE: another folder to test (used to prove the test fails on a broken page)
    three = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.woff2': 'font/woff2' };
 const quick = process.argv.includes('--quick');
+const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 3: three.js and the fonts are files of the site
 (async () => {
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
     if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
@@ -17,13 +18,15 @@ const quick = process.argv.includes('--quick');
   for (const lang of ['ar', 'en']) for (const [w, h] of [[360, 740], [1280, 800]]) {
     const tag = `${lang} ${w}px`, ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
-    await pg.route('**/three.min.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: three }));
+    if (!SELFHOSTED) await pg.route('**/three.min.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: three }));   // an older package (SMOKE_SITE) still loads it from cdnjs
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    const ext = []; pg.on('request', q => { const u = q.url(); if (!u.startsWith(URL) && !u.startsWith('data:') && !u.startsWith('blob:')) ext.push(u); });
     const flush = where => { errs.splice(0).forEach(e => fails.push(`${tag} [${where}] ${e}`)); };
     try {
       await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
       if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900); }
       const st = await pg.evaluate('({lang:document.documentElement.lang,three:!!window.THREE,gl:typeof GLOK!=="undefined"&&GLOK})');
+      if (SELFHOSTED && await pg.evaluate('document.fonts.ready.then(()=>[...document.fonts].some(f=>f.family.includes("IBM Plex Sans Arabic")&&f.status==="loaded"))') !== true) fails.push(`${tag}: the self-hosted Arabic font did not load`);
       if (st.lang !== lang) fails.push(`${tag}: <html lang> is "${st.lang}"`); if (!st.three || !st.gl) fails.push(`${tag}: the 3D view did not start (three ${st.three}, WebGL ${st.gl})`);
       flush('load');
       const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
@@ -42,6 +45,7 @@ const quick = process.argv.includes('--quick');
         await pg.evaluate('flySetView("chase")'); await pg.waitForTimeout(700); await pg.evaluate('flyStop()'); await pg.waitForTimeout(500); flush('flight');
       }
     } catch (e) { fails.push(`${tag}: ${String(e).slice(0, 200)}`); }
+    if (SELFHOSTED && ext.length) fails.push(`${tag}: requests to other hosts: ${[...new Set(ext.map(u => u.split('/').slice(0, 3).join('/')))].join(' ')}`);
     console.log(`${tag}: done`); await ctx.close();
   }
   await b.close(); srv.close();

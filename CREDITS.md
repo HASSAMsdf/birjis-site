@@ -8,11 +8,11 @@
 
 | العنصر | الاستعمال | الترخيص | المصدر |
 |---|---|---|---|
-| three.js r128 | رسم المجسّمات (WebGL) | MIT (حقوق «three.js authors» 2010–2021) | `node_modules/three/LICENSE`، يُحمَّل من cdnjs |
-| IBM Plex Sans Arabic | الخط العربي | SIL Open Font License 1.1 | يُحمَّل من Google Fonts |
-| IBM Plex Mono | الخط اللاتيني الأحادي | SIL Open Font License 1.1 | يُحمَّل من Google Fonts |
+| three.js r128 | رسم المجسّمات (WebGL) | MIT (حقوق «three.js authors» 2010–2021) | `node_modules/three/LICENSE`؛ على الموقع يُخدم من الموقع نفسه `vendor/three-r128.min.js` (ترويسة الترخيص داخل الملف)، ونسخة Claude تحمّله من cdnjs |
+| IBM Plex Sans Arabic | الخط العربي | SIL Open Font License 1.1 | على الموقع من `vendor/fonts/` (حزمة `@fontsource/ibm-plex-sans-arabic` 5.3.0، والترخيص معه `ibm-plex-sans-arabic-LICENSE.txt`)، ونسخة Claude من Google Fonts |
+| IBM Plex Mono | الخط اللاتيني الأحادي | SIL Open Font License 1.1 | على الموقع من `vendor/fonts/` (حزمة `@fontsource/ibm-plex-mono` 5.3.0، والترخيص معه)، ونسخة Claude من Google Fonts |
 
-تحقق من الترخيص: three.js من ملف الترخيص نفسه بالمشروع. أما IBM Plex فمن مصادر ثانوية ومن صفحة IBM للخط (تذكر OFL)؛ **صفحة Google Fonts الرسمية لكل خط لم أفتحها** (غير متاحة من بيئة العمل
+تحقق من الترخيص: three.js من ملف الترخيص نفسه بالمشروع. أما IBM Plex فمن ملف الترخيص داخل حزمتي fontsource (نص SIL OFL 1.1، «Copyright 2019 IBM Corp.»)، ومن صفحة IBM للخط؛ **صفحة Google Fonts الرسمية لكل خط لم أفتحها** (غير متاحة من بيئة العمل
 
 ملاحظة خصوصية: تحميل الخطوط وthree.js من خوادم خارجية (Google وCloudflare) يرسل عنوان IP الزائر لهم. استضافة النسختين محلياً مخطط (انظر خطة الأداء).
 
