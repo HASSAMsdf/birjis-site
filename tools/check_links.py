@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Link check of the deploy package dist/site/ (no network by default).
+ - every relative href/src and every local file named by the head tags (og:image, JSON-LD image) exists in dist/site/
+ - every #fragment link points at an id that exists in the page markup or is created by the scripts
+ - canonical, og:url, sitemap.xml and robots.txt all use site_url of site.config.json
+ - with CHECK_ONLINE=1 every external URL of the page is requested and must answer below 400
+usage: python3 tools/check_links.py"""
+import os, re, sys, json, html, urllib.request
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = ROOT + "/dist/site"
+URL = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))["site_url"].rstrip("/") + "/"
+s = open(SITE + "/index.html", encoding="utf-8").read(); bad = []
+k = s.index("<script>", s.index("three.min.js")); markup = s[:k] + s[s.rindex("</script>"):]; script = s[k:]
+refs = [html.unescape(m.group(2)) for m in re.finditer(r'\s(href|src|content)="([^"]*)"', markup) if m.group(1) != "content" or m.group(2).startswith(("http", "/"))]
+ids = set(re.findall(r'\sid="([^"]+)"', s))
+for r in sorted(set(refs)):
+    if r.startswith("#"):
+        if len(r) > 1 and r[1:] not in ids and ('"' + r[1:] + '"') not in script: bad.append("fragment target missing: " + r)
+    elif r.startswith(("data:", "mailto:", "tel:", "javascript:")): pass
+    elif r.startswith(URL):
+        f = r[len(URL):].split("?")[0].split("#")[0]
+        if f and not os.path.isfile(SITE + "/" + f): bad.append(f"points at {r} but dist/site/{f} is not in the package")
+    elif re.match(r"https?://", r): pass
+    elif r.startswith("//"): bad.append("protocol-relative URL: " + r)
+    else:
+        f = r.split("?")[0].split("#")[0].lstrip("/")
+        if f and not os.path.isfile(SITE + "/" + f): bad.append("local file missing: " + r)
+for tag, pat in (("canonical", r'<link rel="canonical" href="([^"]+)"'), ("og:url", r'property="og:url" content="([^"]+)"')):
+    m = re.search(pat, s)
+    if not m or m.group(1) != URL: bad.append(f"{tag} is {m.group(1) if m else None}, site_url is {URL}")
+for f, must in (("sitemap.xml", f"<loc>{URL}</loc>"), ("robots.txt", f"Sitemap: {URL}sitemap.xml")):
+    p = SITE + "/" + f
+    if not os.path.isfile(p) or must not in open(p, encoding="utf-8").read(): bad.append(f"{f}: missing or not using {URL}")
+for f in ("_headers", "netlify.toml", "_redirects", "logo.png", "og.png"):
+    if not os.path.isfile(SITE + "/" + f): bad.append("package file missing: " + f)
+ext = sorted(set(u.rstrip(".,;)'\\") for u in re.findall(r'https?://[^\s"\'<>`\\]+', s) if "w3.org" not in u and "schema.org" not in u and not u.startswith(URL)))
+print(f"links: {len(set(refs))} references in the markup, {len(ids)} ids, {len(ext)} external URLs")
+if os.environ.get("CHECK_ONLINE"):
+    for u in ext:
+        try:
+            rq = urllib.request.Request(u, method="GET", headers={"User-Agent": "birjis-link-check"}); code = urllib.request.urlopen(rq, timeout=20).status
+        except Exception as e: code = getattr(e, "code", None) or str(e)[:60]
+        print("  ", code, u[:100])
+        if not (isinstance(code, int) and code < 400): bad.append(f"external link {u} -> {code}")
+for b in bad: print("FAIL", b)
+print("LINKS OK" if not bad else f"{len(bad)} link problem(s)"); sys.exit(1 if bad else 0)

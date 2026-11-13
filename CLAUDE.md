@@ -26,7 +26,8 @@ x_* extensions (brand, Meyslon, lesson engine, flight world, i18n, notebook, hom
 
 ## State of the checks
 - Recovered: `tests/hub_test.py`, `tests/cockpit_view_test.py` (they expect Python Playwright and `node_modules/three`; not re-run since the recovery).
-- Lost: the other 65 scripts. A single-command check is step 1 of the plan.
+- **`./check.sh`** (step 1, 2026-11-13): build, `html-validate` (recommended rules), `tools/check_links.py`, `tests/smoke.js` (19 sections x ar/en x 360/1280 px = 76 openings, a part card, two flights; fails on any console error). `SMOKE_SITE=<dir>` tests another folder. Known warning: the cockpit section scrolls sideways in English at 360 px.
+- Lost: the other 65 scripts.
 - Baseline (2026-11-11, Lighthouse 13.6, local gzip server, software GL): mobile performance 26 (FCP 11.0 s, LCP 11.0 s, TBT 12.3 s, CLS 0), desktop 34 (CLS 0.86); accessibility, best practices and SEO 100.
 
 
