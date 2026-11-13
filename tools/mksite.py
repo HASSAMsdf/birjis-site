@@ -42,9 +42,14 @@ head = f'''<!doctype html>
 <meta name="twitter:image" content="{URL}og.png">
 <script type="application/ld+json">{ld}</script>
 '''
-tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p></noscript>\n</html>\n"
+tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p></noscript>\n</body>\n</html>\n"
 out = ROOT + "/dist/site"; os.makedirs(out, exist_ok=True)
-page = head + src[len(APP_TITLE_LINE):-1] + tail
+body = src[len(APP_TITLE_LINE):-1]
+# a real document: the app fragment starts with head content (meta, fonts, one <style>) and goes on with the page markup
+CUT = '</style>\n\n<div class="uiSky"'
+assert body.count(CUT) == 1, "src/app.html: the end of the <style> block must be followed by the first page element"
+body = body.replace(CUT, '</style>\n</head>\n<body>\n<div class="uiSky"')
+page = head + body + tail
 open(out + "/index.html", "w", encoding="utf-8").write(page)
 today = datetime.date.today().isoformat()
 open(out + "/sitemap.xml", "w", encoding="utf-8").write(f'''<?xml version="1.0" encoding="UTF-8"?>

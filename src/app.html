@@ -904,7 +904,8 @@ footer{margin-top:var(--s4)}
   </header>
 
   <button type="button" class="uiShowView" id="uiShowView" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>عرض المجسّم ثلاثي الأبعاد</button>
-  <div class="view" id="view" role="region" aria-label="المجسّم ثلاثي الأبعاد" aria-describedby="glAlt">
+  <!-- [html-validate-disable-next prefer-native-element -- a block container addressed as .view by the styles and scripts; the region role and its label are set here] -->
+ <div class="view" id="view" role="region" aria-label="المجسّم ثلاثي الأبعاد" aria-describedby="glAlt">
     <p class="sr" id="glAlt">هذا المجسّم ثلاثي الأبعاد له بديل نصي: كل القطع مرتّبة في قائمة بتبويب «القطع» أسفل أو بجانب المجسّم. اختر أي قطعة منها فتتحدد على المجسّم وتظهر بطاقة شرحها، ويُعلَن اسمها.</p>
     <button type="button" class="uiPeekBack" id="uiPeekBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>رجوع</button>
     <button type="button" class="uiHideView" id="uiHideView" aria-label="إخفاء المجسّم" title="إخفاء المجسّم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
@@ -940,7 +941,7 @@ footer{margin-top:var(--s4)}
     <aside class="card" id="card" hidden aria-live="polite">
       <button type="button" class="uiGrab" id="uiGrab" aria-expanded="false"><span>عرض كل التفاصيل</span></button>
       <div class="chead">
-        <div><h2 id="cTitle"></h2><p class="en" id="cEn"></p></div>
+        <div><!-- [html-validate-disable-next empty-heading -- filled when a part is selected; the card stays hidden until then] --><h2 id="cTitle"></h2><p class="en" id="cEn"></p></div>
         <span class="chbtns"><button type="button" class="star" id="cFav" data-star="" aria-pressed="false" aria-label="أضف للمفضلة" title="المفضلة">★</button><button class="x" type="button" id="cClose" aria-label="إغلاق البطاقة">×</button></span>
       </div>
       <div class="sysline" id="cSys"></div>
