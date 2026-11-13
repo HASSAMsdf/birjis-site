@@ -1,6 +1,6 @@
 {
   "private": true,
-  "description": "Birjis: build-time and test-time tooling only; the site itself ships with no npm dependency",
+  "description": "Birjis: build-time and test-time tooling; @anthropic-ai/sdk is used only by the server function netlify/functions/ask.mjs (Meyslon's tier b). The page itself ships with no npm dependency.",
   "devDependencies": {
     "html-validate": "11.20.0",
     "three": "0.128.0"
@@ -9,5 +9,8 @@
     "build": "./build.sh && python3 tools/mksite.py",
     "check": "./check.sh",
     "brand": "node tools/mkbrand.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0"
   }
 }

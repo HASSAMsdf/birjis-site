@@ -15,7 +15,7 @@
 - `./build.sh` concatenates `src/app.html` + the files of `src/manifest.txt` (in that order) into `dist/aircraft-atlas.html`.
 - `python3 tools/mksite.py` wraps it into `dist/site/` (the deploy package) and `dist/old-site/` (301 redirect package for the old address). The production address is `site_url` in `site.config.json` (birjis3.netlify.app since step 2); deploy steps in `docs/DEPLOY.md` (Arabic).
 - three.js r128 comes from cdnjs, the fonts from Google Fonts (both to be self-hosted). No other runtime dependency, no network calls, no API keys.
-- AI features (Meyslon chat, lesson tutor, camera, flight coach) use `window.claude` and therefore work only inside a Claude artifact, not on Netlify.
+- AI (Meyslon chat, lesson tutor, quiz «why», camera, flight coach) since step 2b goes through three tiers (`src/js/186a-x_ai~tiers.js`): (a) `window.claude` sample inside a Claude artifact, (b) the server function `netlify/functions/ask.mjs` (key only in Netlify env `ANTHROPIC_API_KEY`; path = `ai_endpoint` in `site.config.json`, written as `<meta name="birjis-ai">` by mksite, absent in the artifact copy), (c) offline answers from the site's content (`186b-x_ai~local.js`, with links). `getSample()` never returns null any more. A failing tier is rested (`AI.aDown/bDown`) and the next answers; the mode line `[data-aimode]` says which. Camera without a/b: manual part picker. New UI strings get English via `ilExtra([[ar,en]])` (the dictionary packer is lost).
 
 ## Where things are (src/js, in manifest order)
 `NNN-<old file name>.js` starts an original file; `NNN-<old name>~<banner>.js` is a later section (possibly a later original file) in the same run.
@@ -26,7 +26,7 @@ x_* extensions (brand, Meyslon, lesson engine, flight world, i18n, notebook, hom
 
 ## State of the checks
 - Recovered: `tests/hub_test.py`, `tests/cockpit_view_test.py` (they expect Python Playwright and `node_modules/three`; not re-run since the recovery).
-- **`./check.sh`** (step 1, 2026-11-13): build, `html-validate` (recommended rules), `tools/check_links.py`, `tests/smoke.js` (19 sections x ar/en x 360/1280 px = 76 openings, a part card, two flights; fails on any console error). `SMOKE_SITE=<dir>` tests another folder. Known warning: the cockpit section scrolls sideways in English at 360 px.
+- **`./check.sh`** (step 1, 2026-11-13; `tests/reg.sh` is an alias; step 2b added `tests/ai_function_test.mjs` and `tests/ai_test.js`): build, `html-validate` (recommended rules), `tools/check_links.py`, `tests/smoke.js` (19 sections x ar/en x 360/1280 px = 76 openings, a part card, two flights; fails on any console error). `SMOKE_SITE=<dir>` tests another folder. Known warning: the cockpit section scrolls sideways in English at 360 px.
 - Lost: the other 65 scripts.
 - Baseline (2026-11-11, Lighthouse 13.6, local gzip server, software GL): mobile performance 26 (FCP 11.0 s, LCP 11.0 s, TBT 12.3 s, CLS 0), desktop 34 (CLS 0.86); accessibility, best practices and SEO 100.
 

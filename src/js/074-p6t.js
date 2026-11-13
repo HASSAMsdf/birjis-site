@@ -21,8 +21,9 @@ function tutHTML(){
     <div class="tlv" role="group" aria-label="مستواك"><span>مستواك:</span>${[["easy","مبتدئ"],["mid","متوسط"],["high","متقدم"]].map(([k,t])=>`<button type="button" class="chip" data-lv="${k}" aria-pressed="${TUT.level===k}">${t}</button>`).join("")}</div>
     <div class="chips" role="group" aria-label="اسأل المدرّس">${TUT_CHIPS.map(([k,t])=>`<button type="button" class="chip" data-tut="${k}">${t}</button>`).join("")}</div>
     <div class="msgs tmsgs" id="tMsgs" aria-live="polite"></div>
-    <form class="chform" id="tForm"><label class="sr" for="tIn">اكتب سؤالك للمدرّس</label><textarea id="tIn" rows="2" placeholder="اسأل عن أي شي في هذا الدرس..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
+    <form class="chform" id="tForm"><label class="sr" for="tIn">اكتب سؤالك للمدرّس</label><textarea id="tIn" rows="2" maxlength="600" placeholder="اسأل عن أي شي في هذا الدرس..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
     <p class="status" id="tSt"></p>
+    ${aiModeHTML()}
   </section>`;
 }
 function tutSnap(){
@@ -49,34 +50,35 @@ function tutHtmlText(t){ return esc(t||"...").replace(/\*\*(.+?)\*\*/g,"<b>$1</b
 function tutRender(){
   const box=document.getElementById("tMsgs"); if(!box) return; const h=TUT.h[tutKey()]||[];
   const busyLast=TUT.busy;
-  box.innerHTML=h.length?h.map((m,i)=>`<div class="msg ${m.role==="user"?"user":"ai bob"}"><span>${m.role==="user"?"أنت":"ميسلون"}${m.role!=="user"&&m.text&&!(busyLast&&i===h.length-1)&&typeof bobSpeakBtn==="function"?bobSpeakBtn("اسمعني",`data-bobspk="${i}"`):""}</span><p>${tutHtmlText(m.text)}</p></div>`).join(""):`<p class="status">اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه، وما القيم التي ضبطتها الآن.</p>`;
+  box.innerHTML=h.length?h.map((m,i)=>`<div class="msg ${m.role==="user"?"user":"ai bob"}"><span>${m.role==="user"?"أنت":"ميسلون"}${m.role!=="user"&&m.text&&!(busyLast&&i===h.length-1)&&typeof bobSpeakBtn==="function"?bobSpeakBtn("اسمعني",`data-bobspk="${i}"`):""}</span><p>${tutHtmlText(m.text)}</p>${m.role!=="user"&&!(busyLast&&i===h.length-1)?aiLinksHTML(m.links):""}</div>`).join(""):`<p class="status">اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه، وما القيم التي ضبطتها الآن.</p>`;
   box.scrollTop=box.scrollHeight;
 }
 function tutAbort(){ try{ if(TUT.ctl) TUT.ctl.abort(); }catch(e){} TUT.ctl=null; TUT.busy=false; }
-async function tutSend(shown,task){
+async function tutSend(shown,task,local){
   const st=document.getElementById("tSt"), key=tutKey(); if(TUT.busy) return;
-  const sm=await getSample(); if(!sm){ if(st) st.textContent="المدرّس الذكي يعمل عندما تفتح الصفحة داخل Claude."; return; }
+  const sm=await getSample();
   const prompt=tutPrompt(task), h=(TUT.h[key]=TUT.h[key]||[]); h.push({role:"user",text:shown}); const a={role:"ai",text:""}; h.push(a);
   TUT.busy=true; tutRender(); if(st) st.textContent="ميسلون يفكّر..."; try{ bobMood("think"); }catch(e){}
   const ctl=TUT.ctl=new AbortController();
   try{
-    const r=await sm(prompt,{signal:ctl.signal,cache:false,onText:({text})=>{ a.text=text; if(tutKey()===key) tutRender(); }});
-    a.text=r.text||a.text;
+    const r=await sm(prompt,{signal:ctl.signal,cache:false,kind:"tutor",local,onText:({text})=>{ a.text=text; if(tutKey()===key) tutRender(); }});
+    a.text=r.text||a.text; if(r.links&&r.links.length) a.links=r.links;
   }catch(e){
     const c=e&&e.code;
-    if(c!=="aborted"&&e&&e.name!=="AbortError") a.text=c==="not_granted"?"لم تتم الموافقة على استخدام Claude في هذه الصفحة.":c==="rate_limited"?"طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة.":(a.text||"تعذّر الحصول على إجابة الآن، حاول مرة ثانية.");
+    if(c!=="aborted"&&e&&e.name!=="AbortError"){ a.text=c==="not_granted"?"لم تتم الموافقة على استخدام Claude في هذه الصفحة.":c==="rate_limited"?"طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة.":(a.text||"تعذّر الحصول على إجابة الآن، حاول مرة ثانية."); try{ const L=local&&local(); const t=typeof L==="string"?L:L&&L.text; if(t){ a.text=t; a.links=L.links; } }catch(er){} }
   }finally{
     TUT.busy=false; if(TUT.ctl===ctl) TUT.ctl=null; if(!a.text) h.splice(h.indexOf(a)-1,2); try{ bobMood(a.text&&a.text.length>20?"happy":"idle",2600); }catch(e){}
     const s2=document.getElementById("tSt"); if(s2) s2.textContent=""; if(tutKey()===key) tutRender();
   }
 }
-function tutAsk(kind){ const t=TUT_TASK[kind]; if(!t) return; const c=TUT_CHIPS.find(x=>x[0]===kind); tutSend(c?c[1]:kind,t); }
-function tutFree(q){ q=(q||"").trim(); if(q) tutSend(q,"أجب عن سؤال الطالب: "+q); }
+function tutAsk(kind){ const t=TUT_TASK[kind]; if(!t) return; const c=TUT_CHIPS.find(x=>x[0]===kind); tutSend(c?c[1]:kind,t,()=>aiTutorLocal(kind)); }
+function tutFree(q){ q=(q||"").trim(); if(q) tutSend(q,"أجب عن سؤال الطالب: "+q,()=>aiTutorLocal("free",q)); }
 function tutLevel(k){ TUT.level=k; try{ localStorage.setItem("atlas-tut-level",k); }catch(e){} document.querySelectorAll("#lTut [data-lv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lv===k)); }
 /* after a wrong quiz answer: ask the tutor to explain where the confusion was */
 function tutWhy(qi,oi){
   const l=lrnCur(), q=l.quiz[qi]; if(!q) return; const sec=document.getElementById("lTut"); if(sec&&sec.scrollIntoView) sec.scrollIntoView({behavior:"smooth",block:"center"});
-  tutSend("لماذا إجابتي غير صحيحة في سؤال: "+tutPlain(q.q),`أجاب الطالب عن سؤال الاختبار «${tutPlain(q.q)}» بالخيار «${tutPlain(q.o[oi])}» وهو خطأ. الجواب الصحيح «${tutPlain(q.o[q.a])}» والتفسير المختصر: ${tutPlain(q.why)}. اشرح له بلطف أين وقع الالتباس على الأرجح ولماذا يصحّ الخيار الصحيح، من غير تكرار التفسير حرفياً، ثم اطرح عليه سؤالاً قصيراً يتأكد به أنه فهم.`);
+  tutSend("لماذا إجابتي غير صحيحة في سؤال: "+tutPlain(q.q),`أجاب الطالب عن سؤال الاختبار «${tutPlain(q.q)}» بالخيار «${tutPlain(q.o[oi])}» وهو خطأ. الجواب الصحيح «${tutPlain(q.o[q.a])}» والتفسير المختصر: ${tutPlain(q.why)}. اشرح له بلطف أين وقع الالتباس على الأرجح ولماذا يصحّ الخيار الصحيح، من غير تكرار التفسير حرفياً، ثم اطرح عليه سؤالاً قصيراً يتأكد به أنه فهم.`,
+    ()=>({text:ilTA("الجواب الصحيح: «","The right answer: «")+ilT(tutPlain(q.o[q.a]))+"».\n"+ilT(tutPlain(q.why))}));
 }
 function tutInit(el){
   const sec=el.querySelector("#lTut"); if(!sec) return; tutAbort(); tutRender(); try{ bobAvatarMount(sec); }catch(e){}
@@ -84,7 +86,7 @@ function tutInit(el){
   const f=sec.querySelector("#tForm"), i=sec.querySelector("#tIn");
   f.addEventListener("submit",e=>{ e.preventDefault(); const v=i.value; i.value=""; tutFree(v); });
   i.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); const v=i.value; i.value=""; tutFree(v); } });
-  getSample().then(sm=>{ if(sm&&sec.isConnected) sec.hidden=false; });
+  getSample().then(sm=>{ if(sm&&sec.isConnected) sec.hidden=false; aiModeSync(); });
 }
 
 /* =====================================================================================

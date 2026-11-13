@@ -14,17 +14,20 @@ function camIcon(){ return `<svg class="ico" viewBox="0 0 24 24" width="20" heig
 function camHTML(){
   return `<div class="cam">
     ${typeof bobAvatarHTML==="function"?`<div class="bobhd">${bobAvatarHTML(72,"bust")}<div><b>ميسلون يشرح لك القطعة</b><small>صوّر قطعة وسأتعرّف عليها وأشرحها. اضغط «اسمعني» لأقرأ لك الشرح بصوتي.</small></div></div>`:""}
-    <p class="status" id="camNote">صوّر قطعة من طائرة أو محرك أو معدات أرضية، والمهندس الذكي يتعرّف عليها ويشرحها لك.</p>
+    <p class="status" id="camNote">صوّر قطعة من طائرة أو محرك أو معدات أرضية، والمهندس الذكي يتعرّف عليها ويشرحها لك. وإذا ما توفّر الذكاء الاصطناعي، اختر القطعة يدوياً.</p>
     <div class="camact">
       <label class="btn pri camtake" for="camIn">${camIcon()}<span>صوّر قطعة</span></label><input id="camIn" type="file" accept="image/*" capture="environment" hidden>
       <label class="btn" for="camPick"><span>اختر صورة من جهازك</span></label><input id="camPick" type="file" accept="image/*" hidden>
     </div>
+    <div class="cammanual" id="camMan" hidden><p class="status" id="camManWhy">التعرّف على الصور يحتاج Claude (داخل الصفحة أو عبر خادم الموقع)، وهو غير متاح الآن. اختر القطعة من القائمة وسأشرحها لك من محتوى الموقع.</p>
+      <label for="camSel">اختر القطعة يدوياً</label><select id="camSel">${camOptions()}</select></div>
     <figure class="campv" id="camPv" hidden><img id="camImg" alt="الصورة التي أخذتها"><figcaption class="status">الصورة تُرسل للذكاء الاصطناعي لتحليلها فقط ولا تُحفظ في الصفحة.</figcaption></figure>
     <div class="chips" id="camQ" role="group" aria-label="اسأل عن الصورة" hidden>${CAM_Q.map(([k,t])=>`<button type="button" class="chip" data-cq="${k}">${t}</button>`).join("")}</div>
     <div class="msgs" id="camMsgs" aria-live="polite"></div>
     <div class="camopen" id="camOpen" hidden></div>
-    <form class="chform" id="camForm" hidden><label class="sr" for="camTx">سؤال عن الصورة</label><textarea id="camTx" rows="2" placeholder="اسأل المهندس شيئاً عن هذه الصورة..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
+    <form class="chform" id="camForm" hidden><label class="sr" for="camTx">سؤال عن الصورة</label><textarea id="camTx" rows="2" maxlength="600" placeholder="اسأل المهندس شيئاً عن هذه الصورة..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
     <p class="status" id="camSt"></p>
+    ${aiModeHTML()}
     <p class="status">للتعلّم فقط: لا يمكن الحكم على صلاحية قطعة للطيران من صورة. أي قرار فعلي يرجع إلى دليل الصيانة المعتمد (AMM) وإلى فنّي مرخّص.</p>
   </div>`;
 }
@@ -37,6 +40,13 @@ function camPrep(file){
     im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error("image")); };
     im.src=u;
   });
+}
+function camOptions(){ return `<option value="">— اختر قطعة —</option>`+Object.keys(PARTS).filter(partVisible).sort((a,b)=>PARTS[a].ar.localeCompare(PARTS[b].ar,"ar")).map(id=>`<option value="${id}">${IL.lang==="en"?esc(PARTS[id].en):esc(PARTS[id].ar)+" ("+esc(PARTS[id].en)+")"}</option>`).join(""); }
+document.addEventListener("il-lang",()=>{ const s=document.getElementById("camSel"); if(s){ const v=s.value; s.innerHTML=camOptions(); s.value=v; } });
+/* no tier that can see pictures (x_ai~tiers.js): the student names the part and the page explains it from its own content */
+function camManual(on){ const m=document.getElementById("camMan"); if(m) m.hidden=!on; }
+function camPickPart(id){
+  if(!PARTS[id]) return; CAM.part=id; CAM.msgs.push({role:"user",text:ilTA("اخترت: ","I picked: ")+ilT(PARTS[id].ar)}); CAM.msgs.push({role:"ai",text:aiPartAnswer(id).text}); camRender();
 }
 function camCatalog(){ return Object.keys(PARTS).filter(partVisible).map(id=>`${id} = ${PARTS[id].ar} / ${PARTS[id].en}`).join("\n"); }
 function camPrompt(task){
@@ -60,17 +70,17 @@ function camRender(){
 function camParsePart(text){ const m=/PART:\s*([A-Za-z_0-9]+)\s*$/im.exec(text||""); return m&&PARTS[m[1]]&&partVisible(m[1])?m[1]:null; }
 async function camSend(shown,task){
   const st=document.getElementById("camSt"), note=document.getElementById("camNote"); if(CAM.busy||!CAM.file) return;
-  const sm=await getSample(); if(!sm){ if(st) st.textContent="الكاميرا والمهندس الذكي يعملان عندما تفتح الصفحة داخل Claude."; return; }
-  try{ if(sm.limits){ const lim=await sm.limits(); if(lim&&lim.images===false){ if(st) st.textContent="رفع الصور غير مفعّل في هذه الصفحة، فلا يمكن تحليل الصورة الآن."; return; } } }catch(e){}
+  const sm=await getSample(); if(!aiCanSee()){ camManual(true); aiModeSync(); return; }
   const prompt=camPrompt(task); CAM.msgs.push({role:"user",text:shown}); const a={role:"ai",text:""}; CAM.msgs.push(a);
   CAM.busy=true; camRender(); if(st) st.textContent="ميسلون يفحص الصورة..."; try{ bobMood("think"); }catch(e){}
   const ctl=CAM.ctl=new AbortController();
   try{
-    const r=await sm(prompt,{images:[CAM.file],signal:ctl.signal,cache:false,onText:({text})=>{ a.text=text; camRender(); }});
+    const r=await sm(prompt,{images:[CAM.file],signal:ctl.signal,cache:false,kind:"camera",onText:({text})=>{ a.text=text; camRender(); }});
     a.text=r.text||a.text; CAM.part=camParsePart(a.text)||CAM.part;
   }catch(e){
     const c=e&&e.code;
-    a.text=c==="not_granted"?"لم تتم الموافقة على استخدام Claude في هذه الصفحة.":c==="rate_limited"?"طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة.":c==="too_large"?"الصورة كبيرة جداً، جرّب صورة أصغر.":(a.text||"تعذّر تحليل الصورة الآن. جرّب صورة أوضح أو أعد المحاولة.");
+    a.text=c==="no_vision"?"التعرّف على الصور يحتاج Claude (داخل الصفحة أو عبر خادم الموقع)، وهو غير متاح الآن. اختر القطعة من القائمة وسأشرحها لك من محتوى الموقع.":c==="not_granted"?"لم تتم الموافقة على استخدام Claude في هذه الصفحة.":c==="rate_limited"?"طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة.":c==="too_large"?"الصورة كبيرة جداً، جرّب صورة أصغر.":(a.text||"تعذّر تحليل الصورة الآن. جرّب صورة أوضح أو أعد المحاولة.");
+    if(c==="no_vision") camManual(true);
   }finally{ CAM.busy=false; if(CAM.ctl===ctl) CAM.ctl=null; const s2=document.getElementById("camSt"); if(s2) s2.textContent=""; camRender(); try{ bobMood(a.text&&a.text.length>20?"happy":"idle",2600); }catch(e){} }
 }
 async function camTake(file){
@@ -93,6 +103,7 @@ function camMount(root){
   f.addEventListener("submit",e=>{ e.preventDefault(); go(); });
   t.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); go(); } });
   if(CAM.file&&CAM.url){ el.querySelector("#camImg").src=CAM.url; ["camPv","camQ","camForm"].forEach(id=>{ el.querySelector("#"+id).hidden=false; }); camRender(); }
-  getSample().then(sm=>{ const n=el.querySelector("#camNote"); if(n&&!sm) n.textContent="الكاميرا والمهندس الذكي يعملان عندما تفتح الصفحة داخل Claude. تقدر مع ذلك تتصفّح كل القطع من تبويب «القطع»."; });
+  el.querySelector("#camSel").addEventListener("change",e=>{ const id=e.target.value; if(id) camPickPart(id); });
+  getSample().then(()=>{ if(!aiCanSee()) camManual(true); aiModeSync(); });
 }
 function camStop(){ try{ if(CAM.ctl) CAM.ctl.abort(); }catch(e){} CAM.ctl=null; CAM.busy=false; }

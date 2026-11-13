@@ -24,8 +24,9 @@ function askHTML(){
     <p class="status" id="chCtx"></p>
     <div class="chips" role="group" aria-label="أسئلة مقترحة">${sug.map(q=>`<button class="chip" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
     <div class="msgs" id="chMsgs" aria-live="polite"></div>
-    <form class="chform" id="chForm"><label class="sr" for="chIn">اكتب سؤالك</label><textarea id="chIn" rows="2" placeholder="اكتب سؤالك للمهندس الافتراضي..."></textarea><button class="btn pri" type="submit" id="chSend">أرسل</button></form>
+    <form class="chform" id="chForm"><label class="sr" for="chIn">اكتب سؤالك</label><textarea id="chIn" rows="2" maxlength="600" placeholder="اكتب سؤالك للمهندس الافتراضي..."></textarea><button class="btn pri" type="submit" id="chSend">أرسل</button></form>
     <p class="status" id="chSt"></p>
+    ${aiModeHTML()}
     <p class="status">الإجابات تعليمية. لأي إجراء فعلي على طائرة، ارجع إلى دليل الصيانة المعتمد (AMM) وإلى تعليمات مؤسسة الصيانة المرخّصة.</p>
   </div>`;
 }
@@ -41,24 +42,24 @@ ${hist?"المحادثة السابقة:\n"+hist+"\n":""}السؤال الحال
 }
 function chatRender(){
   const box=document.getElementById("chMsgs"); if(!box) return;
-  box.innerHTML = CHAT.msgs.length ? CHAT.msgs.map((m,i)=>`<div class="msg ${m.role}${m.role==="ai"?" bob":""}"><span>${m.role==="user"?"أنت":"ميسلون"}${m.role==="ai"&&m.text&&!(CHAT.busy&&i===CHAT.msgs.length-1)&&typeof bobSpeakBtn==="function"?bobSpeakBtn("اسمعني",`data-bobspk="${i}"`):""}</span><p>${esc(m.text||"...")}</p></div>`).join("") : `<p class="status">اسأل عن أي جزء أو عن الطيران بشكل عام.</p>`;
+  box.innerHTML = CHAT.msgs.length ? CHAT.msgs.map((m,i)=>`<div class="msg ${m.role}${m.role==="ai"?" bob":""}"><span>${m.role==="user"?"أنت":"ميسلون"}${m.role==="ai"&&m.text&&!(CHAT.busy&&i===CHAT.msgs.length-1)&&typeof bobSpeakBtn==="function"?bobSpeakBtn("اسمعني",`data-bobspk="${i}"`):""}</span><p>${esc(m.text||"...")}</p>${m.role==="ai"&&!(CHAT.busy&&i===CHAT.msgs.length-1)?aiLinksHTML(m.links):""}</div>`).join("") : `<p class="status">اسأل عن أي جزء أو عن الطيران بشكل عام.</p>`;
   box.scrollTop = box.scrollHeight;
   const ctx=document.getElementById("chCtx"); if(ctx) ctx.textContent = S.sel ? `السياق: ${PARTS[S.sel].ar} · ${AC[S.ac].name}` : `السياق: عام · ${AC[S.ac].name}`;
 }
 async function chatSend(text){
   const q=(text||"").trim(), st=document.getElementById("chSt"); if(!q||CHAT.busy) return;
   const sm=await getSample();
-  if(!sm){ st.textContent="الذكاء الاصطناعي غير مفعّل في هذه الصفحة."; return; }
-  const prompt=chatPrompt(q);
+  const prompt=chatPrompt(q), part=S.sel;
   CHAT.msgs.push({role:"user",text:q}); const a={role:"ai",text:""}; CHAT.msgs.push(a);
   CHAT.busy=true; chatRender(); st.textContent="ميسلون يفكّر..."; try{ bobMood("think"); }catch(e){}
   CHAT.ctl=new AbortController();
   try{
-    const r=await sm(prompt,{signal:CHAT.ctl.signal,cache:false,onText:({text})=>{ a.text=text; chatRender(); }});
-    a.text=r.text||a.text;
+    const r=await sm(prompt,{signal:CHAT.ctl.signal,cache:false,kind:"chat",local:()=>aiLocalAnswer(q,{part}),onText:({text})=>{ a.text=text; chatRender(); }});
+    a.text=r.text||a.text; a.links=r.tier==="c"?r.links:aiLocalLinks(q,{part});
   }catch(e){
     const c=e&&e.code;
     a.text = c==="not_granted" ? "لم تتم الموافقة على استخدام Claude في هذه الصفحة." : c==="rate_limited" ? "طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة." : (a.text||"تعذّر الحصول على إجابة الآن.");
+    if(c!=="aborted"&&e&&e.name!=="AbortError"){ try{ const L=aiLocalAnswer(q,{part}); if(L&&L.text){ a.text=L.text; a.links=L.links; } }catch(er){} }
   }finally{ CHAT.busy=false; st.textContent=""; chatRender(); try{ bobMood(a.text&&a.text.length>20?"happy":"idle",2600); }catch(e){} }
 }
 function askMount(root){

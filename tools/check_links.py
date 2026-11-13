@@ -4,6 +4,7 @@
  - every #fragment link points at an id that exists in the page markup or is created by the scripts
  - canonical, og:url, sitemap.xml and robots.txt all use site_url of site.config.json
  - dist/old-site/ (the package for the old addresses in "old_urls") redirects every path to site_url
+ - the AI meta tag carries ai_endpoint, and netlify/functions/ask.mjs answers on that same path
  - with CHECK_ONLINE=1 every external URL of the page is requested and must answer below 400
 usage: python3 tools/check_links.py"""
 import os, re, sys, json, html, urllib.request
@@ -12,6 +13,12 @@ URL = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))["site_url"].
 s = open(SITE + "/index.html", encoding="utf-8").read(); bad = []
 k = s.index("<script>", s.index("three.min.js")); markup = s[:k] + s[s.rindex("</script>"):]; script = s[k:]
 refs = [html.unescape(m.group(2)) for m in re.finditer(r'\s(href|src|content)="([^"]*)"', markup) if m.group(1) != "content" or m.group(2).startswith(("http", "/"))]
+AI = json.load(open(ROOT + "/site.config.json", encoding="utf-8")).get("ai_endpoint", "")
+if AI:   # Meyslon's server tier: the meta tag carries ai_endpoint and the function answers on the same path (it is not a file)
+    refs = [r for r in refs if r != AI]
+    if f'<meta name="birjis-ai" content="{AI}">' not in markup: bad.append(f"meta birjis-ai is not {AI}")
+    fn = ROOT + "/netlify/functions/ask.mjs"
+    if not os.path.isfile(fn) or f'path: "{AI}"' not in open(fn, encoding="utf-8").read(): bad.append(f"netlify/functions/ask.mjs does not answer on {AI}")
 ids = set(re.findall(r'\sid="([^"]+)"', s))
 for r in sorted(set(refs)):
     if r.startswith("#"):

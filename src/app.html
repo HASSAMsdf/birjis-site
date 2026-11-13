@@ -355,6 +355,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .campv{margin:0;display:grid;gap:6px;justify-items:start}
 .campv img{max-width:100%;max-height:320px;border-radius:14px;border:1px solid var(--line);object-fit:contain;background:var(--bg)}
 .camopen{display:flex}
+.cam>*{min-width:0}
+.cammanual{display:grid;gap:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;min-width:0}
+.cammanual select{min-height:44px;width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.ailinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ailinks .chip{min-height:36px}
+.ailinks .chip small{color:var(--muted);font-size:11px}
+.aimode{display:flex;align-items:center;gap:6px;font-size:12px}
+.aimode::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.aimode[data-tier="a"]::before,.aimode[data-tier="b"]::before{background:var(--signal)}
+.aimode[data-tier="c"]::before{background:var(--accent)}
 /* flight simulator */
 .flysetup{display:grid;gap:12px}.fsec h4{margin:0 0 6px;font-size:14px;font-weight:600}
 .fscn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}

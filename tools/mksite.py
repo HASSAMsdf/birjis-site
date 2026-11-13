@@ -16,6 +16,9 @@ DESC = 'بيرجس (Birjis): طائرات تفاعلية ثلاثية الأبع
 DESC_EN = 'Birjis: interactive 3D aircraft for aircraft engineers. Explore the A380, 747 and 737 part by part, 274 lessons, and a flight simulator. Free, Arabic and English, made in Iraq.'
 APP_TITLE_LINE = '<title>بيرجس — الطائرات التفاعلية ثلاثية الأبعاد</title>\n'   # the app's own <title>: replaced by TITLE
 LD = '{"@context": "https://schema.org", "@type": "WebApplication", "name": "بيرجس", "alternateName": ["Birjis", "Birjis interactive aircraft", "الطائرات التفاعلية"], "url": "{URL}", "image": "{URL}logo.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["ar", "en"], "description": "{DESC}", "author": {"@type": "Person", "name": "حسن وليد", "alternateName": "Hassan Waleed"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}'
+AI = CFG.get("ai_endpoint", "")   # Meyslon's server tier (x_ai~tiers.js reads this meta tag; the Claude artifact copy has none)
+assert not AI or (AI.startswith("/") and '"' not in AI), "ai_endpoint must be a path on the site, e.g. /api/ask"
+AI_META = f'<meta name="birjis-ai" content="{AI}">\n' if AI else ""
 esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 src = open(ROOT + "/dist/aircraft-atlas.html", encoding="utf-8").read()
 assert src.startswith(APP_TITLE_LINE), "src/app.html must start with the app <title> line"
@@ -42,7 +45,7 @@ head = f'''<!doctype html>
 <meta name="twitter:title" content="{esc(TITLE)}">
 <meta name="twitter:description" content="{esc(DESC_EN)}">
 <meta name="twitter:image" content="{URL}og.png">
-<script type="application/ld+json">{ld}</script>
+{AI_META}<script type="application/ld+json">{ld}</script>
 '''
 tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p></noscript>\n</body>\n</html>\n"
 out = ROOT + "/dist/site"; os.makedirs(out, exist_ok=True)

@@ -1,8 +1,9 @@
-/* ---------- AI: one shared sample capability for the chat tab ---------- */
+/* ---------- AI: one shared sample capability for every AI box ----------
+   Since 2026-11 it is the three-tier function of x_ai~tiers.js (Claude in the page -> the site's server -> offline answers from the site),
+   so it is never null. The English reply-language line (IL_AI_EN, x_i18n.js) is added there, for tiers a and b alike. */
 let SAMPLE;
 async function getSample(){
   if(SAMPLE!==undefined) return SAMPLE;
-  try{ SAMPLE = (window.claude && window.claude.use) ? ((await window.claude.use("sample"))||null) : null; }catch(e){ SAMPLE=null; }
-  try{ if(SAMPLE&&typeof ilWrapSample==="function") SAMPLE=ilWrapSample(SAMPLE); }catch(e){}   /* English site: every AI prompt gets a reply-language line (x_i18n.js) */
+  await aiRawA(); SAMPLE=aiSample(); try{ aiModeSync(); }catch(e){}
   return SAMPLE;
 }

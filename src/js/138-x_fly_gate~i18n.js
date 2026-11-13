@@ -35,8 +35,11 @@ function ilLoad(){
   try{
     if(dat&&dat.z!=null){ j=JSON.parse(typeof dlrUnz==="function"?dlrUnz(dat.z,dat.n):ilUnzSlow(dat.z,dat.n)); }
   }catch(e){ try{ console.error("i18n: dictionary failed",e); }catch(e2){} }
-  IL.d=(j&&j.d)||{}; ilCompile((j&&j.p)||[]); IL.cache.clear(); return !!j;
+  IL.d=(j&&j.d)||{}; ilCompile((j&&j.p)||[]); ilExtraMerge(); return !!j;
 }
+/* strings added after the dictionary packer was lost (2026-11): exact Arabic -> English pairs, merged into the dictionary when it loads */
+function ilExtra(pairs){ (IL.extra=IL.extra||[]).push(...pairs); if(IL.d) ilExtraMerge(); }
+function ilExtraMerge(){ (IL.extra||[]).forEach(p=>{ IL.d[ilH(ilC(p[0]))]=p[1]; }); IL.cache.clear(); }
 function ilUnzSlow(){ throw new Error("no inflate"); }
 const ilEsc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");
 function ilCompile(list){
