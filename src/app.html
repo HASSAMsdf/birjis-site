@@ -80,6 +80,11 @@ p{margin:0}
 .glPosterBar{display:block;position:relative;width:132px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .glPosterBar::after{content:"";position:absolute;top:0;bottom:0;width:42%;background:var(--accent);border-radius:3px}
 .glPosterBtn{margin-top:4px}
+.glFail{position:absolute;inset-inline:12px;top:12px;z-index:6;display:grid;gap:8px;max-width:520px;margin-inline:auto;padding:14px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:var(--panel);color:var(--ink);font-size:var(--fs-sm,14px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.glFail[hidden]{display:none}
+.glFail p{margin:0;color:var(--muted);line-height:1.6}
+.glFailAct{display:flex;flex-wrap:wrap;gap:8px}
+.glFailAct .btn{min-height:44px}
 @media (prefers-reduced-motion:no-preference){
   .glPosterIc{animation:glPosterF 2.6s ease-in-out infinite}
   .glPosterBar::after{animation:glPosterB 1.25s ease-in-out infinite}
@@ -922,6 +927,7 @@ footer{margin-top:var(--s4)}
     <div class="gl-wrap" id="gl" hidden><div class="tag" id="tag" hidden></div></div>
     <div class="flat" id="flat" data-layer="ext" hidden></div>
     <div class="glPoster" id="glPoster" role="status"><svg class="glPosterIc" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6c3 0 5 4 5 10v24l47 28v8L65 62v26l15 12v6l-20-5-20 5v-6l15-12V62L8 76v-8l47-28V16c0-6 2-10 5-10z"/></svg><span class="glPosterT" id="glPosterT">جارٍ تجهيز المجسّم…</span><i class="glPosterBar" aria-hidden="true"></i><button type="button" class="btn glPosterBtn" id="glPosterBtn" hidden onclick="location.reload()">إعادة تحميل الصفحة</button></div>
+    <div class="glFail" id="glFail" role="alert" hidden><b>العرض ثلاثي الأبعاد غير متاح الآن</b><p id="glFailT"></p><div class="glFailAct"><button type="button" class="btn pri" id="glFailRetry">أعد المحاولة</button><button type="button" class="btn" id="glFailOk">أكمل بالرسم ثنائي الأبعاد</button></div></div>
     <div class="hud" id="hud" aria-hidden="true"></div>
     <div class="hint" id="hint">اسحب للتدوير · اضغط على أي جزء</div>
     <div class="dock" role="toolbar" aria-label="أدوات العرض">
