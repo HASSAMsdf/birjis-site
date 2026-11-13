@@ -13,7 +13,7 @@
 
 ## How it is built
 - `./build.sh` concatenates `src/app.html` + the files of `src/manifest.txt` (in that order) into `dist/aircraft-atlas.html`.
-- `python3 tools/mksite.py` wraps it into `dist/site/` (the deploy package). The production address is `site_url` in `site.config.json`.
+- `python3 tools/mksite.py` wraps it into `dist/site/` (the deploy package) and `dist/old-site/` (301 redirect package for the old address). The production address is `site_url` in `site.config.json` (birjis3.netlify.app since step 2); deploy steps in `docs/DEPLOY.md` (Arabic).
 - three.js r128 comes from cdnjs, the fonts from Google Fonts (both to be self-hosted). No other runtime dependency, no network calls, no API keys.
 - AI features (Meyslon chat, lesson tutor, camera, flight coach) use `window.claude` and therefore work only inside a Claude artifact, not on Netlify.
 

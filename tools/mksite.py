@@ -2,6 +2,8 @@
 """Wrap dist/aircraft-atlas.html (made by ./build.sh) into the deployable site: dist/site/
    index.html (search-engine and sharing tags + the app), sitemap.xml, robots.txt, and every file of tools/site_static/
    (_headers, netlify.toml, _redirects, images). Deploy the WHOLE dist/site/ folder, not index.html alone.
+   It also writes dist/old-site/: a tiny package for each old address in "old_urls" that sends every visitor (and search engine)
+   to the same path on site_url with a permanent redirect. Deploy it to the OLD Netlify site.
 
 The production address comes from ONE place: "site_url" in site.config.json (or the first argument, for a one-off build).
 usage: python3 tools/mksite.py [site_url]"""
@@ -61,3 +63,27 @@ open(out + "/robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /
 st = ROOT + "/tools/site_static"
 for f in sorted(os.listdir(st)): shutil.copy(st + "/" + f, out + "/" + f)
 print("ok", URL, len(page.encode()), "bytes | files:", " ".join(sorted(os.listdir(out))))
+# the old addresses: every path answers with a permanent redirect to the same path on the new address
+old = [u.rstrip("/") + "/" for u in CFG.get("old_urls", []) if u.rstrip("/") + "/" != URL]
+od = ROOT + "/dist/old-site"; shutil.rmtree(od, ignore_errors=True)
+if old:
+    os.makedirs(od)
+    open(od + "/_redirects", "w", encoding="utf-8").write(f"# old address -> {URL} (made by tools/mksite.py from site.config.json)\n/*  {URL}:splat  301!\n")
+    open(od + "/netlify.toml", "w", encoding="utf-8").write(f'# old address -> {URL} (made by tools/mksite.py)\n[build]\n  publish = "."\n\n[[redirects]]\n  from = "/*"\n  to = "{URL}:splat"\n  status = 301\n  force = true\n')
+    open(od + "/index.html", "w", encoding="utf-8").write(f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(TITLE)}</title>
+<link rel="canonical" href="{URL}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={URL}">
+</head>
+<body>
+<p>انتقل الموقع إلى عنوان جديد: <a href="{URL}">{URL}</a></p>
+<p lang="en" dir="ltr">Birjis has moved to <a href="{URL}">{URL}</a></p>
+</body>
+</html>
+''')
+    print("old addresses", " ".join(old), "->", URL, "| package: dist/old-site/")

@@ -19,7 +19,8 @@ npm ci            # مرة واحدة: three.js للاختبارات + html-vali
 صور الشعار والمشاركة: `node tools/mkbrand.js` يرسم `tools/site_static/logo.png` و`og.png` من أشكال الشعار داخل التطبيق.
 
 ## النشر (Netlify، سحب وإفلات)
-ارفع **مجلد `dist/site/` كله**، مو `index.html` لوحده: ملف `_headers` هو اللي يطبّق رؤوس الأمان، و`robots.txt` و`sitemap.xml` وصورة المشاركة ملفات مستقلة.
+ارفع **مجلد `dist/site/` كله** على موقع birjis3، مو `index.html` لوحده: ملف `_headers` هو اللي يطبّق رؤوس الأمان، و`robots.txt` و`sitemap.xml` وصورة المشاركة ملفات مستقلة.
+وارفع `dist/old-site/` على الموقع القديم birjis حتى يحوّل كل الزوار للعنوان الجديد. الخطوات بالتفصيل: `docs/DEPLOY.md`.
 
 ## البنية
 - `src/app.html`: رأس الصفحة والـCSS وهيكل الصفحة.

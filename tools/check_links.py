@@ -3,6 +3,7 @@
  - every relative href/src and every local file named by the head tags (og:image, JSON-LD image) exists in dist/site/
  - every #fragment link points at an id that exists in the page markup or is created by the scripts
  - canonical, og:url, sitemap.xml and robots.txt all use site_url of site.config.json
+ - dist/old-site/ (the package for the old addresses in "old_urls") redirects every path to site_url
  - with CHECK_ONLINE=1 every external URL of the page is requested and must answer below 400
 usage: python3 tools/check_links.py"""
 import os, re, sys, json, html, urllib.request
@@ -32,6 +33,12 @@ for f, must in (("sitemap.xml", f"<loc>{URL}</loc>"), ("robots.txt", f"Sitemap: 
     if not os.path.isfile(p) or must not in open(p, encoding="utf-8").read(): bad.append(f"{f}: missing or not using {URL}")
 for f in ("_headers", "netlify.toml", "_redirects", "logo.png", "og.png"):
     if not os.path.isfile(SITE + "/" + f): bad.append("package file missing: " + f)
+CFG = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))
+if [u for u in CFG.get("old_urls", []) if u.rstrip("/") + "/" != URL]:   # the redirect package of the old addresses
+    OLD = ROOT + "/dist/old-site"
+    for f, must in (("_redirects", f"/*  {URL}:splat  301!"), ("netlify.toml", f'to = "{URL}:splat"'), ("index.html", f'url={URL}"')):
+        p = OLD + "/" + f
+        if not os.path.isfile(p) or must not in open(p, encoding="utf-8").read(): bad.append(f"old-site/{f}: missing or not sending visitors to {URL}")
 ext = sorted(set(u.rstrip(".,;)'\\") for u in re.findall(r'https?://[^\s"\'<>`\\]+', s) if "w3.org" not in u and "schema.org" not in u and not u.startswith(URL)))
 print(f"links: {len(set(refs))} references in the markup, {len(ids)} ids, {len(ext)} external URLs")
 if os.environ.get("CHECK_ONLINE"):
