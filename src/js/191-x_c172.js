@@ -91,7 +91,7 @@ function c7Html(){
 }
 function c7Open(){
   if(C7.el) return; C7.back=document.activeElement;
-  const el=document.createElement("div"); el.className="c7"; el.innerHTML=c7Html(); document.body.appendChild(el); C7.el=el;
+  const el=document.createElement("div"); el.className="c7"; if(typeof acDir==="function") acDir(el); el.innerHTML=c7Html(); document.body.appendChild(el); C7.el=el;
   el.querySelector("#c7X").addEventListener("click",c7Close);
   el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); c7Close(); } });
   el.addEventListener("click",e=>{ if(e.target===el) c7Close(); });
@@ -137,4 +137,4 @@ function c7Close(){
   const b=document.createElement("button"); b.type="button"; b.id="c7Btn"; b.className="c7Btn"; b.setAttribute("aria-haspopup","dialog");
   b.innerHTML=`<span class="uiLg">Cessna </span>172`; b.addEventListener("click",c7Open); seg.appendChild(b);
 })();
-document.addEventListener("il-lang",()=>{ if(C7.el){ const h=C7.el.querySelector("header .status"); if(h) h.textContent=c7t("cap"); const t=C7.el.querySelector("#c7T"); if(t) t.textContent=c7t("title"); const hi=C7.el.querySelector(".c7Hint"); if(hi) hi.textContent=c7t("hint"); const pb=C7.el.querySelector("#c7Prop"); if(pb) pb.textContent=c7t(C7.spin?"stop":"prop"); } });
+document.addEventListener("il-lang",()=>{ if(C7.el){ if(typeof acDir==="function") acDir(C7.el); const h=C7.el.querySelector("header .status"); if(h) h.textContent=c7t("cap"); const t=C7.el.querySelector("#c7T"); if(t) t.textContent=c7t("title"); const hi=C7.el.querySelector(".c7Hint"); if(hi) hi.textContent=c7t("hint"); const pb=C7.el.querySelector("#c7Prop"); if(pb) pb.textContent=c7t(C7.spin?"stop":"prop"); } });

@@ -17,7 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
     const ctx = await b.newContext({ viewport: { width: w, height: o.h || 820 } }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
     pg.on('console', m => { if (m.type() === 'error' && !(o.allowNet && /Failed to load resource/.test(m.text()))) errs.push('console: ' + m.text().slice(0, 200)); });
-    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));
     if (o.setup) await o.setup(pg);
     await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof c7Open==="function"', null, { timeout: 30000 }); await pg.waitForTimeout(900);
     if (o.en) { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(500); }

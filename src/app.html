@@ -117,6 +117,68 @@ p{margin:0}
 .acLock .btn{min-height:44px}
 .acLockBox{padding:12px 0}
 [data-lock] span{opacity:.75}
+/* sign-in screen first (x_acct~plans.js) */
+.acGate{position:fixed;inset:0;z-index:100001;display:grid;overflow:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(80% 55% at 50% -5%,rgb(244 177 62 / .26),transparent 62%),radial-gradient(70% 50% at 50% 108%,rgb(43 108 184 / .2),transparent 70%),linear-gradient(180deg,var(--sky1,var(--bg)),var(--bg) 62%,var(--sky2,var(--bg)))}
+html.acGateOn,html.acGateOn body{overflow:hidden}
+.acGate{grid-template-columns:minmax(0,1fr)}
+.acGateC>*,.acForm>*{min-width:0}
+.acForm input{width:100%;box-sizing:border-box}
+.acGateC{width:100%;max-width:420px;box-sizing:border-box;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--panel) 92%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.acGateBr{display:flex;align-items:center;justify-content:center;gap:12px}
+.acGateLg{width:52px;height:52px;flex:none}.acGateLg svg{display:block;width:100%;height:100%}
+.acGateWd{display:grid;justify-items:start;gap:2px;font-size:26px;font-weight:700;line-height:1}
+.acGateWd svg{height:30px;width:auto;color:var(--ink)}
+.acGateWd small{font:600 11px/1 var(--font-mono,monospace);letter-spacing:.34em;color:var(--signal)}
+.acGateC h1{margin:4px 0 0;font-size:22px;text-align:center}
+.acGateSub{margin:0;text-align:center;color:var(--muted);line-height:1.7;font-size:14.5px}
+.acGateC .acForm .btn{width:100%}
+.acGateC .acSw{margin:0;text-align:center}
+.acGateFree{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--signal) 8%,var(--panel));font-size:13.5px;line-height:1.6;text-align:center}
+.acGateFt{display:grid;justify-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.acGateFt .status{text-align:center;font-size:12px;line-height:1.6;margin:0}
+.acGateFt .btn{min-height:44px}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* the subscription page */
+.acPlans{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0 0 18px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink)}
+.acPlans::backdrop{background:rgba(0,0,0,.6)}
+.acPlans>*{margin-inline:18px}
+.acPlHd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0;padding:18px 18px 6px}
+.acPlKick{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.02em}
+.acPlHd h2{margin:0;font-size:24px}
+.acPlHd .x{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:26px;cursor:pointer}
+.acPlState{display:grid;gap:6px;margin-block:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.acPlState.on{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.acPlState.off{background:color-mix(in srgb,var(--muted) 10%,var(--panel))}
+.acPlState span{color:var(--muted);font-size:14px;line-height:1.6}
+.acPlBar{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.acPlBar i{display:block;height:100%;background:var(--accent)}
+.acPlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-block:12px}
+.acPlCard{position:relative;display:grid;align-content:start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.acPlCard h3{margin:0;font-size:16px}
+.acPlCard.pro{border:1.5px solid var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel));box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 18%,transparent)}
+.acPlTag{position:absolute;top:-11px;inset-inline-start:14px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700}
+.acPlPrice{margin:0;display:flex;align-items:baseline;gap:6px}.acPlPrice b{font-size:34px;line-height:1.1}.acPlPrice span{color:var(--muted)}
+.acPlCta{margin-top:6px}.acPlCta .btn{width:100%;min-height:48px;font-size:16px}
+.acPlSoon{margin:0;font-size:14px;line-height:1.7}
+.acPlTab{width:calc(100% - 36px);border-collapse:collapse;font-size:14px}
+.acPlTab th,.acPlTab td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.acPlTab thead th{color:var(--muted);font-weight:600;font-size:13px}
+.acPlTab td{width:64px;text-align:center}
+.acPlTab tbody th{font-weight:500;line-height:1.5}
+.acOk,.acNo{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.acOk{stroke:var(--accent)}.acNo{stroke:var(--muted);opacity:.6}
+.acPlTrust{display:grid;gap:6px;margin-block:14px;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.acPlTrust li{position:relative;padding-inline-start:20px;line-height:1.6}
+.acPlTrust li::before{content:"";position:absolute;inset-inline-start:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.acPlHist h3,.acPlFaq h3{margin:14px 0 6px;font-size:15px}
+.acPlHist ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
+.acPlHist li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.acPlFaq details{border-bottom:1px solid var(--line)}
+.acPlFaq summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14.5px}
+.acPlFaq p{margin:0 0 10px;color:var(--muted);line-height:1.7;font-size:14px}
+/* renewal reminder */
+.acBan{display:flex;align-items:center;gap:10px;margin:8px auto;max-width:900px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-size:14px}
+.acBan span{flex:1;line-height:1.5}.acBan .btn{min-height:40px}
+.acBan .x{min-width:40px;min-height:40px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 /* Cessna 172 viewer (x_c172.js) */
 .c7{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:12px;background:rgba(0,0,0,.6)}
 .c7Box{display:grid;grid-template-rows:auto 1fr auto;width:min(980px,100%);height:min(720px,calc(100dvh - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}

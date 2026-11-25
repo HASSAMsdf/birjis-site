@@ -22,7 +22,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
     pg.on('console', m => { if (m.type() === 'error' && !(o.allow404 && /Failed to load resource/.test(m.text()))) errs.push('console: ' + m.text().slice(0, 200)); });
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));   // signed out (accounts, step 4a)
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));   // a signed-in student without a subscription (the sign-in screen stays away)
     await pg.route('**/api/ask', async r => { const body = JSON.parse(r.request().postData() || '{}'); hits.push(body);
       if (B === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: body.image ? 'هذه عجلة الأنف.\nPART: gear_nose' : 'جواب الخادم: الجناح يولّد الرفع.' }) });
       if (B === '429') return r.fulfill({ status: 429, contentType: 'application/json', body: '{"error":"rate_limited"}' });

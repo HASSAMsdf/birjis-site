@@ -109,6 +109,8 @@ r = await call(account, "/api/pay/zaincash/return?token=" + zTok({ status: "succ
 ok(r.loc === "/?paid=1" && until2 === until1, "the same redirect twice adds the month once");
 await call(account, "/api/pay/zaincash/start", {}); const s2 = readHs256(zcLast.token, "zc-secret");
 r = await call(account, "/api/pay/zaincash/return?token=" + zTok({ status: "failed", orderId: s2.orderId, msg: "cancelled" })); ok(r.loc === "/?paid=0", "failed payment -> paid=0");
+r = await call(account, "/api/auth/history"); ok(r.st === 200 && r.j.log.some((h) => h.how === "zaincash") && r.j.log.some((h) => h.how === "admin") && !JSON.stringify(r.j).includes("owner@"), "own history: ZainCash and admin months, no admin email " + JSON.stringify(r.j));
+jar = ""; r = await call(account, "/api/auth/history"); ok(r.st === 401, "history needs sign-in");
 
 srv.close();
 console.log(fails ? `ACCOUNTS: ${fails} of ${n} checks failed` : `ACCOUNTS OK: ${n} checks`);

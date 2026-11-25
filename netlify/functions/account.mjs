@@ -98,6 +98,10 @@ export default async function account(req, context) {
     if (u && (await body(req)).everywhere) { u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u); }
     return json(200, { user: null }, { "set-cookie": cookieHeader("", req) });
   }
+  if (path === "/api/auth/history") {
+    const u = await currentUser(req); if (!u) return json(401, { error: "signed_out" });
+    return json(200, { log: (u.log || []).slice(-24).map((h) => ({ t: h.t, m: h.m, how: /^zaincash/.test(h.why || "") ? "zaincash" : "admin" })) });
+  }
   if (path === "/api/auth/password" && req.method === "POST") {
     const u = await currentUser(req); if (!u) return json(401, { error: "signed_out" });
     const b = await body(req), pw = String(b.password || "");

@@ -5,6 +5,7 @@
  ],
  "ai_endpoint": "/api/ask",
  "accounts": true,
+ "login_first": true,
  "google_client_id": "",
- "_note": "The one place the production address is set. tools/mksite.py reads it for canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and the redirect package of the old addresses (dist/old-site/). ai_endpoint: the address of Meyslon's server tier (netlify/functions/ask.mjs, same path in its config); empty = no server tier. accounts: the account button and the subscription (netlify/functions/account.mjs); false = no accounts, everything free. google_client_id: public OAuth client id for «Continue with Google» (also set GOOGLE_CLIENT_ID on Netlify)."
+ "_note": "The one place the production address is set. tools/mksite.py reads it for canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt and the redirect package of the old addresses (dist/old-site/). ai_endpoint: the address of Meyslon's server tier (netlify/functions/ask.mjs, same path in its config); empty = no server tier. accounts: the account button and the subscription (netlify/functions/account.mjs); false = no accounts, everything free. google_client_id: public OAuth client id for «Continue with Google» (also set GOOGLE_CLIENT_ID on Netlify). login_first: the sign-in screen comes before anything else on the website (false = visitors may look around first)."
 }
