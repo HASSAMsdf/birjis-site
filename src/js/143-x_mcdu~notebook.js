@@ -103,7 +103,7 @@ async function nbMount(root){
   try{ nbRecStop(); }catch(e){}
   NB.root=root.querySelector("#nb"); NB.cv=root.querySelector("#nbInk"); NB.dpr=Math.min(2,window.devicePixelRatio||1);
   const pages=await nbLoadPages(); if(!nbSelf()) return; NB.pages=pages;
-  if(!pages.length){ const p=nbNewPage(); NB.pages=[p]; await nbPut(p); }
+  if(!pages.length){ const p=nbNewPage(); NB.pages=[p]; await nbPut(p); if(!nbSelf()) return; }   /* the student may have left the notebook while the first page was being saved */
   nbBind(root); nbOpen(NB.pages[0]);
   if(NB.db===false) nbStatus("الملاحظات تُحفظ لهذه الجلسة فقط: المتصفح لا يسمح بالتخزين الدائم.");
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}

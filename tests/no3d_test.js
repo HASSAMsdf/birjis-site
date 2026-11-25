@@ -13,7 +13,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function run(tag, setup, check) {
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 } }), pg = await ctx.newPage(), errs = [];
-    pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
+    pg.on('pageerror', e => errs.push('page error: ' + String(e.stack || e).slice(0, 600)));
     pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));   // a signed-in student without a subscription (the sign-in screen stays away)
     await setup(pg);
