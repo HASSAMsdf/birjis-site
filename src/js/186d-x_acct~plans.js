@@ -68,7 +68,7 @@ function acGateRender(msg){
     </form>
     <p class="acSw">${nw?`${acL("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acgm="login">${acL("سجّل دخولك","Sign in")}</button>`:`${acL("أول مرة هنا؟","First time here?")} <button type="button" class="lnk" data-acgm="new">${acL("أنشئ حساباً مجانياً","Create a free account")}</button>`}</p>
     <p class="acGateFree">${acL("الحساب مجاني: المجسّمات ثلاثية الأبعاد والأجزاء الرئيسية وأول 25 درساً. والاشتراك يفتح كل شي.","The account is free: the 3D models, the main parts and the first 25 lessons. The subscription opens everything.")}</p>
-    <div class="acGateFt"><button type="button" class="btn" data-acglang="1" lang="${IL.lang==="en"?"ar":"en"}">${IL.lang==="en"?"العربية":"English"}</button>
+    <div class="acGateFt"><div class="acLangSw" role="group" aria-label="${acL("لغة الموقع","Site language")}"><button type="button" data-acglang="ar" lang="ar" aria-pressed="${IL.lang!=="en"}">العربية</button><button type="button" data-acglang="en" lang="en" aria-pressed="${IL.lang==="en"}">English</button></div>
       <p class="status">${acL("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة. نحفظ بريدك لحسابك واشتراكك فقط، وكلمة السر تُحفظ مشفّرة.","For educational use only, not for operation or maintenance. We keep your email only for your account and subscription; the password is stored hashed.")}</p></div>
   </div>`;
   if(g) acGoogle(acGateEl.querySelector("#acGateG"));
@@ -83,7 +83,7 @@ async function acGateSubmit(e){
 function acGateClick(e){
   const t=e.target.closest("button"); if(!t) return;
   if(t.dataset.acgm){ acGateMode=t.dataset.acgm; acGateRender(); const i=acGateEl.querySelector("input"); if(i) i.focus(); return; }
-  if(t.dataset.acglang){ try{ ilSetLang(IL.lang==="en"?"ar":"en"); }catch(er){} acGateRender(); }
+  if(t.dataset.acglang){ const l=t.dataset.acglang==="en"?"en":"ar"; if(l!==IL.lang){ try{ ilSetLang(l); }catch(er){} } acGateRender(); }
 }
 document.addEventListener("il-lang",()=>{ if(acGateEl) acGateRender(); const p=document.getElementById("acPlans"); if(p&&p.open) acPlansRender(); acBannerSync(); });
 
@@ -107,9 +107,9 @@ function acPlansOpen(msg){
 function acPlansRender(msg){
   const d=acDir(document.getElementById("acPlans")); if(!d) return; const u=ACCT.user, paid=!!(u&&u.active), days=acDays(u), iqd=ACCT.cfg.priceIqd||0, zc=ACCT.cfg.pay==="zaincash"||ACCT.preview;
   const tick=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="acOk"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, no=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="acNo"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
-  const state=!u?"":paid?`<div class="acPlState on"><b>${acL("اشتراكك فعّال","Your subscription is active")}</b><span>${acL("حتى ","until ")}${esc(acDate(u.paidUntil))} · ${esc(ilTA("باقي ","left: "))}${esc(acDaysTxt(days))}</span><i class="acPlBar"><i style="width:${Math.min(100,Math.round(days/30*100))}%"></i></i></div>`
+  const state=!u?"":u.owner?`<div class="acPlState on"><b>${acL("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions")}</b><span>${acL("كل الدروس والقطع مفتوحة لك. الزوار يشوفون الأسعار والاشتراك هنا كما تراه.","Every lesson and part is open to you. Visitors see the prices and the subscription as shown here.")}</span></div>`:paid?`<div class="acPlState on"><b>${acL("اشتراكك فعّال","Your subscription is active")}</b><span>${acL("حتى ","until ")}${esc(acDate(u.paidUntil))} · ${esc(ilTA("باقي ","left: "))}${esc(acDaysTxt(days))}</span><i class="acPlBar"><i style="width:${Math.min(100,Math.round(days/30*100))}%"></i></i></div>`
     :u.paidUntil?`<div class="acPlState off"><b>${acL("انتهى اشتراكك","Your subscription has ended")}</b><span>${acL("في ","on ")}${esc(acDate(u.paidUntil))}. ${acL("تقدّمك محفوظ، جدّد حتى تنفتح كل الدروس.","Your progress is kept; renew to open every lesson.")}</span></div>`:"";
-  const cta=!u?`<button type="button" class="btn pri" data-acpin="login">${acL("سجّل دخولك حتى تشترك","Sign in to subscribe")}</button>`
+  const cta=u&&u.owner?`<p class="acPlSoon">${acL("أنت صاحب الموقع، ما تحتاج اشتراك.","You own the site; you need no subscription.")}</p>`:!u?`<button type="button" class="btn pri" data-acpin="login">${acL("سجّل دخولك حتى تشترك","Sign in to subscribe")}</button>`
     :zc?`<button type="button" class="btn pri acPay" data-acpay="zaincash">${paid?acL("جدّد شهراً بزين كاش","Renew a month with ZainCash"):acL("اشترك الآن بزين كاش","Subscribe now with ZainCash")}</button>`
     :`<p class="acPlSoon">${acL("الدفع الإلكتروني يتفعّل قريباً. للاشتراك الآن تواصل مع إدارة الموقع، وتنضاف الأشهر على بريدك: ","Online payment is coming soon. To subscribe now, contact the site and the months are added to your email: ")}<b dir="ltr">${esc(u.email)}</b></p>`;
   const hist=u&&acHist&&acHist.length?`<section class="acPlHist"><h3>${acL("سجل الاشتراك","Subscription history")}</h3><ul>${acHist.slice().reverse().map(h=>`<li><span>${esc(acDate(h.t))}</span><span>${esc(h.m>0?ilTA(`+${h.m} شهر`,`+${h.m} month${h.m>1?"s":""}`):ilTA(`${h.m} شهر`,`${h.m} month`))}</span><span>${esc(h.how==="zaincash"?ilTA("زين كاش","ZainCash"):ilTA("من الإدارة","by the site"))}</span></li>`).join("")}</ul></section>`:"";

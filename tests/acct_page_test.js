@@ -22,6 +22,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await pg.route('**/api/auth/login', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: o.loginAs || U() }) }));
     await pg.route('**/api/auth/register', r => r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ user: U({ active: false, paidUntil: 0, email: 'new@example.com' }) }) }));
     await pg.route('**/api/auth/history', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ log: [{ t: Date.now() - 10 * 864e5, m: 1, how: 'zaincash' }, { t: Date.now() - 40 * 864e5, m: 1, how: 'admin' }] }) }));
+    if (o.owner !== undefined) await pg.addInitScript(own => { window.claude = { use: async n => n === 'user' ? { isOwner: async () => own } : null }; }, o.owner);   // Claude's viewer: who is looking
     if (o.demo) await pg.route(u => u.pathname === '/', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/<meta name="birjis-acct" content="[a-z]+">/, '') }); });
     await pg.goto(URL + (o.q || ''), { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof acGateSync==="function"', null, { timeout: 30000 }); await pg.waitForTimeout(900);
     if (o.en) { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); }
@@ -86,6 +87,17 @@ fs.mkdirSync(OUT, { recursive: true });
   await S.pg.screenshot({ path: `${OUT}/preview-plans-400.png` });
   await S.pg.keyboard.press('Escape'); await S.pg.reload(); await S.pg.waitForFunction('typeof acGateSync==="function"'); await S.pg.waitForTimeout(800);
   ok(!(await gate(S.pg)).on, '6 preview: signed in once on this device, no sign-in screen after a reload'); ok(calls.length === 0, '6 preview: no account API request ' + calls.join(' ')); await done(S, '6');
+  // 6b. the owner opens the Claude copy: Claude says so (user.isOwner), full permissions without any password in the page
+  S = await open(null, { demo: true, owner: true }); await S.pg.waitForFunction('ACCT.owner===true', null, { timeout: 5000 });
+  ok(!(await gate(S.pg)).on, '6b owner: no sign-in screen');
+  L = await lesson(S.pg, 'foa', 6); ok(L.canvas && !L.lock, '6b owner: lesson 26 open'); C = await card(S.pg, SUBV); ok(!C.lock && C.comps > 0, '6b owner: sub-part details open');
+  await S.pg.click('#acBtn'); ok(/صلاحيات كاملة/.test(await S.pg.evaluate('document.querySelector("#acDlg .acBody").textContent')), '6b owner: the account says full permissions');
+  ok(await S.pg.evaluate('!/@|AB_MAIL|email===|pw===/.test(acOwnerCheck.toString())'), '6b the owner is recognised by Claude, not by an email or password written in the page'); await done(S, '6b');
+  S = await open(null, { demo: true, owner: false }); await S.pg.waitForTimeout(400); ok((await gate(S.pg)).on && await S.pg.evaluate('!ACCT.owner'), '6c a visitor who is not the owner gets the preview sign-in'); await done(S, '6c');
+  // 6d. the language switch on the sign-in screen shows which language is on, and Arabic is one tap away
+  S = await open(null); await S.pg.click('#acGate [data-acglang=en]'); await S.pg.waitForTimeout(400);
+  ok(await S.pg.evaluate('IL.lang==="en"&&document.querySelector("#acGate [data-acglang=en]").getAttribute("aria-pressed")==="true"'), '6d English selected and shown as selected');
+  await S.pg.click('#acGate [data-acglang=ar]'); await S.pg.waitForTimeout(400); ok(await S.pg.evaluate('IL.lang==="ar"&&localStorage.getItem("birjis-lang")!=="en"'), '6d back to Arabic in one tap'); await done(S, '6d');
   // 7. back from ZainCash: the subscription page opens with the thanks, the address is cleaned
   S = await open(U(), { q: '?paid=1', pay: 'zaincash' }); await S.pg.waitForSelector('#acPlans[open] .acMsg');
   ok(/تم الدفع/.test(await S.pg.evaluate('document.querySelector("#acPlans .acMsg").textContent')) && !/paid=/.test(await S.pg.evaluate('location.search')), '7 paid=1: thanks on the subscription page'); await done(S, '7');

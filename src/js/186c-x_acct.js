@@ -71,11 +71,21 @@ async function acApi(path,body){
   let r=null, j={}; try{ r=await fetch(path,o); j=await r.json().catch(()=>({})); }catch(e){ return {ok:false,status:0,error:"network"}; }
   return Object.assign({ok:r.ok,status:r.status},j);
 }
+/* The owner of the Claude link gets full permissions: Claude itself says who is viewing (user.isOwner()), so no email or password
+   is written into the page (anyone with the link can read the page's source). Other viewers stay in the preview. */
+async function acOwnerCheck(){
+  if(!ACCT.preview||!window.claude||typeof window.claude.use!=="function") return false;
+  let u=null, own=false; try{ u=await window.claude.use("user"); }catch(e){ u=null; } if(!u) return false;
+  try{ own=await u.isOwner(); }catch(e){ own=false; } if(!own) return false;
+  ACCT.owner=true; ACCT.loaded=true; ACCT.net=false;
+  ACCT.user={email:"",name:"",paidUntil:0,active:true,admin:true,google:false,password:false,preview:true,owner:true};
+  acRefresh(); return true;
+}
 function acLoad(){
   if(!ACCT.on) return Promise.resolve(null);
   return ACCT.ready=acApi("/api/auth/me").then(r=>{ ACCT.loaded=true; ACCT.net=false;
     if(r.ok){ ACCT.user=r.user||null; ACCT.cfg=r.config||{}; acCacheSet(); } else if(r.error==="not_configured"||r.status===404||r.status===405) ACCT.off=true; else ACCT.net=true;
-    acRefresh(); return ACCT.user; });
+    acRefresh(); if(ACCT.preview) acOwnerCheck(); return ACCT.user; });
 }
 const AC_ERR={bad_email:["البريد غير صحيح.","That email is not valid."],weak_password:["كلمة السر لازم تكون 8 أحرف على الأقل.","The password needs at least 8 characters."],email_taken:["هذا البريد مسجّل من قبل. سجّل دخولك بدل حساب جديد.","This email already has an account. Sign in instead."],
   wrong_login:["البريد أو كلمة السر غير صحيحة.","Wrong email or password."],rate_limited:["محاولات كثيرة. انتظر شوية وحاول مرة ثانية.","Too many tries. Wait a little and try again."],network:["ما في اتصال بالخادم. تأكد من الإنترنت.","No connection to the server. Check the internet."],
@@ -124,6 +134,7 @@ function acRender(msg){
   } else {
     const st=acPaid()?(u.admin&&!u.active?L("مدير الموقع","Site admin"):L("مشترك حتى ","Subscribed until ")+esc(acDate(u.paidUntil))):(u.paidUntil?L("انتهى اشتراكك في ","Your subscription ended on ")+esc(acDate(u.paidUntil)):L("غير مشترك","Not subscribed"));
     const pay=`<button type="button" class="btn pri" data-acplans="1">${acPaid()?L("الاشتراك والفواتير","Subscription and payments"):L(`اشترك (${AC_PRICE_USD}$ بالشهر)`,`Subscribe ($${AC_PRICE_USD} a month)`)}</button>`;
+    if(u.owner){ body=`<p class="acState" data-paid="true">${L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions")}</p><p>${L("Claude يتعرّف عليك تلقائياً لأنك صاحب هذا الرابط، فكل الدروس والقطع مفتوحة لك بدون كلمة سر. الزوار الآخرون يشوفون نسخة المعاينة.","Claude recognises you automatically as the owner of this link, so every lesson and part is open to you with no password. Other visitors see the preview copy.")}</p>${pay}`; d.innerHTML=head+note+`<div class="acBody">${body}</div>`; acDir(d); return; }
     body=`<p class="acWho"><b dir="ltr">${esc(u.email)}</b>${u.name?` · ${esc(u.name)}`:""}</p><p class="acState" data-paid="${acPaid()}">${st}</p>${pay}
       <details class="acMore"><summary>${L("كلمة السر والخروج","Password and signing out")}</summary>
         <form class="acForm" data-acf="pw">${u.password?`<label>${L("كلمة السر الحالية","Current password")}<input name="old" type="password" autocomplete="current-password" required dir="ltr"></label>`:""}<label>${L("كلمة سر جديدة","New password")}<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200" dir="ltr"></label><button type="submit" class="btn">${L("غيّر كلمة السر","Change the password")}</button></form>
