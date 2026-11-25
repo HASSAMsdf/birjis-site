@@ -10,6 +10,7 @@
 - Keep the notice «للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة».
 - One improvement per commit; never claim something works without running it.
 - **Push after every step.** A local-only repository is how the source was lost.
+- Where to push (2026-11-25): `github.com/HASSAMsdf/birjis-site`, branch `main` (git remote `hassam` here; the Claude GitHub App is installed on HASSAMsdf). The first repository, `hassanwaledd0-commits/birjis`, is on another account without the app: pushes there are refused (403). Netlify is to be linked to `HASSAMsdf/birjis-site` so the account functions deploy with the page.
 
 ## How it is built
 - `./build.sh` concatenates `src/app.html` + the files of `src/manifest.txt` (in that order) into `dist/aircraft-atlas.html`.
