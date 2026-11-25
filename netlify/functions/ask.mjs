@@ -4,7 +4,9 @@
 // instance), the prompt length, one picture of limited size, and max_tokens. Set a monthly spend limit on the Anthropic
 // Console as the hard ceiling on cost.
 // Optional environment variable BIRJIS_AI_MODEL chooses another model (default claude-opus-5-5).
+// With accounts switched on (SESSION_SECRET set) it answers subscribers (and the admins) only: every answer costs money.
 import Anthropic from "@anthropic-ai/sdk";
+import { currentUser, isActive, isAdmin } from "../lib/acct.mjs";
 
 export const config = {
   path: "/api/ask", // = ai_endpoint in site.config.json (tools/check_links.py checks they match)
@@ -50,6 +52,10 @@ export default async function ask(req, context) {
   if (!key) return json(503, { error: "not_configured" });
   if ((+req.headers.get("content-length") || 0) > LIMITS.body) return json(413, { error: "too_large" });
   if (!allowIp(context?.ip)) return json(429, { error: "rate_limited" });
+  if (env("SESSION_SECRET")) {
+    let u = null; try { u = await currentUser(req); } catch { u = null; }
+    if (!isActive(u) && !isAdmin(u)) return json(402, { error: "subscribers_only" });
+  }
 
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "bad_json" }); }

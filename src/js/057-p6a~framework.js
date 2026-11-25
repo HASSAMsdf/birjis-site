@@ -27,7 +27,7 @@ function lrnHTML(){
     <p class="status">الشرح والرسوم هنا مكتوبة من جديد وتغطّي المواضيع الأساسية للكتاب أو المسار، وليست نقلاً لنصّ أي كتاب. للتعمّق ارجع إلى المرجع المذكور في كل درس.</p>
   </div>`;
 }
-function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ const dn=LDONE.has(LRN.book+":"+i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}><span>${dn?"✓":i+1}</span>${l.ar}</button>`; }).join(""); }
+function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ const dn=LDONE.has(LRN.book+":"+i); const lk=typeof acLocked==="function"&&acLocked("lesson",LRN.book,i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}${lk?' data-lock="1"':''}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); }
 function lrnArt(){
   const L=LESSONS[LRN.book], l=L[LRN.i], st=LRN.st;
   return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
@@ -65,7 +65,13 @@ function lrnOpen(b,i,scroll){
   const el=LRN.el; if(!el) return;
   el.querySelectorAll("[data-book]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.book===b));
   el.querySelector("#lIdx").innerHTML=lrnIdx(); lrnIdxScroll();
-  const art=el.querySelector("#lArt"); art.innerHTML=lrnArt(); art.style.animation="none"; void art.offsetWidth; art.style.animation="";
+  const art=el.querySelector("#lArt");
+  if(typeof acLocked==="function"&&acLocked("lesson",b,i)){   /* a lesson for subscribers (x_acct.js): its title and the way in, nothing else */
+    const l=LESSONS[b][i]; art.innerHTML=`<header class="lhd"><h3>${esc(l.ar)}</h3><p class="en">${esc(l.en||"")}</p></header><div class="acLockBox">${acLockHTML("lesson")}</div>`; LRN.cv=null;
+    try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
+    if(scroll&&art.scrollIntoView) art.scrollIntoView({behavior:"smooth",block:"start"}); return;
+  }
+  art.innerHTML=lrnArt(); art.style.animation="none"; void art.offsetWidth; art.style.animation="";
   LRN.cv=el.querySelector("#lCv"); lrnSync();
   try{ tutInit(el); }catch(e){ console.error(e); }
   try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}

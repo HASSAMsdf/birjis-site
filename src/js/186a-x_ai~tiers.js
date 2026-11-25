@@ -32,7 +32,8 @@ const AI_NOTE={
   aFail:"تعذّر الوصول إلى Claude داخل الصفحة، فانتقلت للوضع التالي.",
   bLimit:"خادم الموقع مشغول بطلبات كثيرة الآن، فأجبتك من محتوى الموقع.",
   bOff:"خادم الذكاء الاصطناعي غير مفعّل في هذا النشر، فأجبتك من محتوى الموقع.",
-  bFail:"تعذّر الوصول إلى خادم الموقع (الشبكة؟)، فأجبتك من محتوى الموقع."
+  bFail:"تعذّر الوصول إلى خادم الموقع (الشبكة؟)، فأجبتك من محتوى الموقع.",
+  bSub:"ميسلون على خادم الموقع للمشتركين، فأجبتك من محتوى الموقع."
 };
 async function aiTryA(p,o){
   const sm=await aiRawA(); if(!sm||AI.aDown>Date.now()) return null;
@@ -65,9 +66,9 @@ async function aiTryB(p,o){
   const t=j&&typeof j.text==="string"?j.text.trim():"";
   if(res&&res.ok&&t){ try{ if(o.onText) o.onText({text:t}); }catch(e){} return {text:t,tier:"b"}; }
   const st=res?res.status:0, c=(j&&j.error)||"";
-  const off=st===404||st===405||c==="not_configured", lim=st===429||c==="rate_limited";
-  AI.bDown=Date.now()+(off?60*60e3:lim?60e3:20e3);
-  AI.note=lim?AI_NOTE.bLimit:off?AI_NOTE.bOff:AI_NOTE.bFail; return null;
+  const off=st===404||st===405||c==="not_configured", lim=st===429||c==="rate_limited", sub=st===402||c==="subscribers_only";
+  AI.bDown=Date.now()+(off||sub?60*60e3:lim?60e3:20e3);
+  AI.note=sub?AI_NOTE.bSub:lim?AI_NOTE.bLimit:off?AI_NOTE.bOff:AI_NOTE.bFail; return null;
 }
 function aiTryC(o){
   if(o.images&&o.images.length) throw aiErr("no_vision");
@@ -123,6 +124,7 @@ ilExtra([
   [AI_NOTE.bLimit,"The site's server has too many requests right now, so I answered from the site's content."],
   [AI_NOTE.bOff,"The AI server is not switched on in this deployment, so I answered from the site's content."],
   [AI_NOTE.bFail,"The site's server could not be reached (network?), so I answered from the site's content."],
+  [AI_NOTE.bSub,"Meyslon on the site's server is for subscribers, so I answered from the site's content."],
   ["افتح في الموقع","Open in the site"],
   ["اختر القطعة يدوياً","Pick the part yourself"],
   ["— اختر قطعة —","— choose a part —"],

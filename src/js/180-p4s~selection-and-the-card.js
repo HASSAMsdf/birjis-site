@@ -62,6 +62,7 @@ function showCard(id){
     return `<div class="fxrow"><span class="fxi">${FXICON[fid]||""}</span><div><b class="ltr">${esc(f.en)}</b><span class="status">${esc(note)}</span></div></div>`; }).join("");
   $("#cIns").innerHTML = p.insp.map(t=>`<li>${esc(t)}</li>`).join("");
   { const k=partKey(id), st=$("#cFav"), nt=$("#cNote"); st.dataset.star=k; st.setAttribute("aria-pressed",STUDY.fav.has(k)); nt.dataset.note=k; nt.value=STUDY.notes[k]||""; $("#cNoteBox").open=!!STUDY.notes[k]; }
+  if(typeof acCardLock==="function") acCardLock(id);
   uiCardOpen();
   $card.hidden = false;
   $card.scrollTop = 0;

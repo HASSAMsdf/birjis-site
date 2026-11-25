@@ -19,6 +19,7 @@ LD = '{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ø¨Ù
 AI = CFG.get("ai_endpoint", "")   # Meyslon's server tier (x_ai~tiers.js reads this meta tag; the Claude artifact copy has none)
 assert not AI or (AI.startswith("/") and '"' not in AI), "ai_endpoint must be a path on the site, e.g. /api/ask"
 AI_META = f'<meta name="birjis-ai" content="{AI}">\n' if AI else ""
+if CFG.get("accounts"): AI_META += '<meta name="birjis-acct" content="on">\n'   # the account button and the subscription (x_acct.js); the Claude artifact copy has none: a demo
 esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 src = open(ROOT + "/dist/aircraft-atlas.html", encoding="utf-8").read()
 assert src.startswith(APP_TITLE_LINE), "src/app.html must start with the app <title> line"

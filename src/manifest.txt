@@ -187,6 +187,7 @@ js/185-p4s~card-actions.js
 js/186-p4s~ai.js
 js/186a-x_ai~tiers.js
 js/186b-x_ai~local.js
+js/186c-x_acct.js
 js/187-p4s~aircraft-and-search.js
 js/188-p4s~tabs.js
 js/189-p4s~section.js

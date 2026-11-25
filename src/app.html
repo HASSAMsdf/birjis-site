@@ -85,6 +85,38 @@ p{margin:0}
 .glFail p{margin:0;color:var(--muted);line-height:1.6}
 .glFailAct{display:flex;flex-wrap:wrap;gap:8px}
 .glFailAct .btn{min-height:44px}
+/* accounts and the subscription (x_acct.js) */
+.acBtn{position:relative;cursor:pointer}
+.acBtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.acDot{position:absolute;inset-inline-end:5px;top:5px;width:9px;height:9px;border-radius:50%;background:transparent}
+.acBtn[data-state="in"] .acDot{background:var(--muted)}
+.acBtn[data-state="paid"] .acDot{background:var(--accent)}
+.acDlg{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
+.acDlg::backdrop{background:rgba(0,0,0,.55)}
+.acDlg header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 6px}
+.acDlg h2{margin:0;font-size:18px}
+.acDlg .x{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer}
+.acBody{display:grid;gap:12px;padding:6px 16px 16px}
+.acBody p{margin:0;line-height:1.6}
+.acForm{display:grid;gap:10px}
+.acForm label{display:grid;gap:4px;font-size:14px}
+.acForm input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.acForm .btn,.acBody .btn{min-height:44px}
+.acRow{display:flex;flex-wrap:wrap;gap:8px}
+.acMsg{margin:0 16px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+.acOr{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.acOr::before,.acOr::after{content:"";flex:1;border-top:1px solid var(--line)}
+.acG{min-height:44px}
+.acState{font-weight:600}
+.acState[data-paid="true"]{color:var(--accent)}
+.acMore summary,.acAdmin summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.acMore[open],.acAdmin[open]{display:grid;gap:10px}
+.acLk{fill:none;stroke:currentColor;stroke-width:2;vertical-align:-2px;margin-inline-start:4px;opacity:.75}
+.acLock{display:grid;gap:8px;justify-items:start;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.acLock .acLk{width:18px;height:18px;margin:0;opacity:1;color:var(--accent)}
+.acLock .btn{min-height:44px}
+.acLockBox{padding:12px 0}
+[data-lock] span{opacity:.75}
 @media (prefers-reduced-motion:no-preference){
   .glPosterIc{animation:glPosterF 2.6s ease-in-out infinite}
   .glPosterBar::after{animation:glPosterB 1.25s ease-in-out infinite}

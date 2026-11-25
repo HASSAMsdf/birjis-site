@@ -20,6 +20,7 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
     if (!SELFHOSTED) await pg.route('**/three.min.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: three }));   // an older package (SMOKE_SITE) still loads it from cdnjs
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));   // signed out (accounts, step 4a)
     const ext = []; pg.on('request', q => { const u = q.url(); if (!u.startsWith(URL) && !u.startsWith('data:') && !u.startsWith('blob:')) ext.push(u); });
     const flush = where => { errs.splice(0).forEach(e => fails.push(`${tag} [${where}] ${e}`)); };
     try {

@@ -15,6 +15,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const ctx = await b.newContext({ viewport: { width: 400, height: 820 } }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
     pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));   // signed out (accounts, step 4a)
     await setup(pg);
     await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
     await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(400);   // the 3D stage (or its 2D drawing) lives in the aircraft section

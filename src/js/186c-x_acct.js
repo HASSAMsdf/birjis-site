@@ -1,0 +1,162 @@
+/* ---------- accounts and the monthly subscription in the page (prefix ac) ----------
+   The site (dist/site) carries <meta name="birjis-acct">, written by tools/mksite.py: the account button talks to netlify/functions/account.mjs.
+   Sign-in is an HttpOnly cookie that lasts a year (the student does not sign in again on the same device).
+   Free for everybody: the 3D models, the main parts (no parent), the first AC_FREE_LESSONS lessons in book order, and every other section.
+   Subscribers: every lesson, the detailed sub-parts, and Meyslon on the site's server (tier b). The Claude artifact copy has no meta tag:
+   it is a demo with the free part only. This lock lives in the page (a technical visitor can lift it); serving the paid lessons from the
+   server is part of splitting the page (plan step 4). Saved progress is untouched: nothing here reads or writes the atlas-/birjis-/bw- keys. */
+const AC_FREE_LESSONS=25;
+const AC_PRICE_USD=50;
+const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};
+try{ ACCT.on=!!document.querySelector('meta[name="birjis-acct"]')&&/^https?:$/.test(location.protocol); }catch(e){}
+/* the last known subscription on this device (offline use for subscribers): {e: email, u: paid until} */
+const acCache=v=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem("birjis-acct")||"null"); if(v===null) localStorage.removeItem("birjis-acct"); else localStorage.setItem("birjis-acct",JSON.stringify(v)); }catch(e){} return null; };
+/* a deployment without the account function (a drag-and-drop of dist/site) unlocks everything rather than locking students out with no way to pay */
+const acPaid=()=>{ if(!ACCT.on) return false; if(ACCT.off) return true; if(ACCT.user) return !!(ACCT.user.active||ACCT.user.admin);
+  if(!ACCT.loaded||ACCT.net){ const c=acCache(); return !!(c&&c.u>Date.now()); } return false; };
+/* lesson number in book order (the books in the order the site lists them) */
+let AC_IDX=null;
+function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }
+function acLocked(kind,a,b){
+  if(acPaid()) return false;
+  if(kind==="lesson") return acLessonNo(a,b)>=AC_FREE_LESSONS;
+  if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
+  return false;
+}
+const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+function acLockHTML(kind){
+  const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
+  const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
+    :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
+  return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" data-acopen="1">${esc(ACCT.on?(ACCT.user?ilTA("اشترك الآن","Subscribe now"):ilTA("سجّل دخولك أو اشترك","Sign in or subscribe")):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
+}
+/* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked */
+function acCardLock(id){
+  const lock=acLocked("part",id), card=document.getElementById("card"); if(card) card.classList.toggle("acLocked",lock); if(!lock) return;
+  const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part");
+  ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k); if(e) e.innerHTML=""; });
+}
+/* after sign-in, a payment or sign-out: redraw what depends on it */
+function acRefresh(){
+  if(ACCT.loaded&&!ACCT.net) acCacheSet();
+  try{ acBtnSync(); }catch(e){}
+  try{ if(S.sel) showCard(S.sel); }catch(e){}
+  try{ if(S.tab==="learn"&&LRN.el) lrnOpen(LRN.book,LRN.i,false); }catch(e){}
+  try{ document.dispatchEvent(new CustomEvent("acct",{detail:ACCT.user})); }catch(e){}
+}
+function acCacheSet(){ const u=ACCT.user; acCache(u&&(u.active||u.admin)?{e:u.email,u:u.admin&&!u.active?Date.now()+30*864e5:u.paidUntil}:null); }
+async function acApi(path,body){
+  const o={method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},credentials:"same-origin",cache:"no-store"}; if(body) o.body=JSON.stringify(body);
+  let r=null, j={}; try{ r=await fetch(path,o); j=await r.json().catch(()=>({})); }catch(e){ return {ok:false,status:0,error:"network"}; }
+  return Object.assign({ok:r.ok,status:r.status},j);
+}
+function acLoad(){
+  if(!ACCT.on) return Promise.resolve(null);
+  return ACCT.ready=acApi("/api/auth/me").then(r=>{ ACCT.loaded=true; ACCT.net=false;
+    if(r.ok){ ACCT.user=r.user||null; ACCT.cfg=r.config||{}; acCacheSet(); } else if(r.error==="not_configured"||r.status===404||r.status===405) ACCT.off=true; else ACCT.net=true;
+    acRefresh(); return ACCT.user; });
+}
+const AC_ERR={bad_email:["البريد غير صحيح.","That email is not valid."],weak_password:["كلمة السر لازم تكون 8 أحرف على الأقل.","The password needs at least 8 characters."],email_taken:["هذا البريد مسجّل من قبل. سجّل دخولك بدل حساب جديد.","This email already has an account. Sign in instead."],
+  wrong_login:["البريد أو كلمة السر غير صحيحة.","Wrong email or password."],rate_limited:["محاولات كثيرة. انتظر شوية وحاول مرة ثانية.","Too many tries. Wait a little and try again."],network:["ما في اتصال بالخادم. تأكد من الإنترنت.","No connection to the server. Check the internet."],
+  not_configured:["الحسابات غير مفعّلة بعد على هذا النشر.","Accounts are not switched on in this deployment yet."],google_invalid:["تعذّر التحقق من حساب Google.","The Google account could not be verified."],google_unreachable:["تعذّر الوصول إلى Google الآن.","Google could not be reached right now."],
+  pay_off:["الدفع الإلكتروني غير مفعّل بعد. تواصل مع إدارة الموقع للاشتراك.","Online payment is not switched on yet. Contact the site to subscribe."],pay_unreachable:["تعذّر الوصول إلى زين كاش الآن.","ZainCash could not be reached right now."],pay_refused:["زين كاش رفض بدء الدفع. حاول لاحقاً.","ZainCash refused to start the payment. Try later."],
+  signed_out:["سجّل دخولك أولاً.","Sign in first."],no_user:["ما في حساب بهذا البريد.","No account with this email."],bad_months:["عدد أشهر غير صحيح.","Wrong number of months."]};
+const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
+const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
+
+/* ---- the header button and the dialog ---- */
+function acBtnSync(){
+  const b=document.getElementById("acBtn"); if(!b) return; const u=ACCT.user;
+  b.dataset.state=!ACCT.on?"demo":u?(acPaid()?"paid":"in"):"out";
+  b.setAttribute("aria-label",!ACCT.on?ilTA("الحساب (نسخة تجريبية)","Account (demo copy)"):u?ilTA("حسابك","Your account"):ilTA("تسجيل الدخول","Sign in"));
+}
+function acBtnMount(){
+  if(document.getElementById("acBtn")) return; const host=document.getElementById("ilLangBtn")||document.getElementById("uiTheme"); if(!host) return;
+  const b=document.createElement("button"); b.type="button"; b.id="acBtn"; b.className="uiTheme acBtn";
+  b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><i class="acDot" aria-hidden="true"></i>`;
+  b.addEventListener("click",()=>acOpen()); host.parentNode.insertBefore(b,host.nextSibling); acBtnSync();
+}
+function acDlg(){
+  let d=document.getElementById("acDlg"); if(d) return d;
+  d=document.createElement("dialog"); d.id="acDlg"; d.className="acDlg"; d.setAttribute("aria-labelledby","acDlgT");
+  d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
+  d.addEventListener("submit",acSubmit); d.addEventListener("click",acClick); document.body.appendChild(d); return d;
+}
+let acMode="login";
+function acOpen(mode){ if(mode) acMode=mode; const d=acDlg(); acRender(); if(!d.open) try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } const f=d.querySelector("input,button.pri"); if(f) f.focus(); }
+function acRender(msg){
+  const d=acDlg(), u=ACCT.user, L=(a,e)=>esc(ilTA(a,e));
+  const head=`<header><h2 id="acDlgT">${!ACCT.on?L("بيرجس: الحساب والاشتراك","Birjis: account and subscription"):u?L("حسابك","Your account"):acMode==="new"?L("حساب جديد","New account"):L("تسجيل الدخول","Sign in")}</h2><button type="button" class="x" data-acx="1" aria-label="${L("إغلاق","Close")}">×</button></header>`;
+  const note=msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:"";
+  let body="";
+  if(!ACCT.on) body=`<p>${L("هذه نسخة تجريبية من بيرجس: بيها الـ3D والأجزاء الرئيسية وأول 25 درس، وكل الأقسام الثانية.","This is a demo copy of Birjis: the 3D models, the main parts, the first 25 lessons and every other section.")}</p><p>${L(`الحساب والاشتراك (${AC_PRICE_USD}$ بالشهر) على موقع بيرجس، ويفتحون كل الدروس وكل القطع:`,`The account and the subscription ($${AC_PRICE_USD} a month) are on the Birjis website and open every lesson and every part:`)} <b dir="ltr">birjis3.netlify.app</b></p>`;
+  else if(ACCT.off) body=`<p>${L("الحسابات غير مفعّلة بعد على هذا النشر.","Accounts are not switched on in this deployment yet.")}</p>`;
+  else if(!u){
+    const g=ACCT.cfg.google?`<div class="acG" id="acG"></div><p class="acOr"><span>${L("أو بالبريد","or with email")}</span></p>`:"";
+    body=`${g}<form class="acForm" data-acf="${acMode}">
+      <label>${L("البريد الإلكتروني","Email")}<input name="email" type="email" autocomplete="email" required maxlength="254" dir="ltr"></label>
+      ${acMode==="new"?`<label>${L("الاسم (اختياري)","Name (optional)")}<input name="name" autocomplete="name" maxlength="80"></label>`:""}
+      <label>${L("كلمة السر","Password")}<input name="password" type="password" autocomplete="${acMode==="new"?"new-password":"current-password"}" required minlength="8" maxlength="200" dir="ltr"></label>
+      <button type="submit" class="btn pri">${acMode==="new"?L("أنشئ الحساب","Create the account"):L("دخول","Sign in")}</button></form>
+      <p class="acSw">${acMode==="new"?`${L("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acm="login">${L("سجّل دخولك","Sign in")}</button>`:`${L("ما عندك حساب؟","No account?")} <button type="button" class="lnk" data-acm="new">${L("أنشئ حساباً","Create one")}</button>`}</p>
+      <p class="status">${L("يبقى دخولك محفوظاً على هذا الجهاز سنة. نحفظ بريدك فقط لحسابك واشتراكك، وكلمة السر تُحفظ مشفّرة. تقدّمك بالدروس يبقى على جهازك.","You stay signed in on this device for a year. We keep your email only for your account and subscription; the password is stored hashed. Your lesson progress stays on your device.")}</p>`;
+  } else {
+    const st=acPaid()?(u.admin&&!u.active?L("مدير الموقع","Site admin"):L("مشترك حتى ","Subscribed until ")+esc(acDate(u.paidUntil))):(u.paidUntil?L("انتهى اشتراكك في ","Your subscription ended on ")+esc(acDate(u.paidUntil)):L("غير مشترك","Not subscribed"));
+    const pay=ACCT.cfg.pay==="zaincash"?`<button type="button" class="btn pri" data-acpay="zaincash">${L(acPaid()?"جدّد شهراً بزين كاش":"اشترك شهراً بزين كاش",acPaid()?"Renew a month with ZainCash":"Subscribe for a month with ZainCash")}</button><p class="status">${L(`${AC_PRICE_USD}$ للشهر${ACCT.cfg.priceIqd?` (${ACCT.cfg.priceIqd.toLocaleString("ar-IQ")} دينار)`:""}. كل دفعة تضيف 30 يوماً، والتجديد يدوي (زين كاش ما يسحب تلقائياً).`,`$${AC_PRICE_USD} a month${ACCT.cfg.priceIqd?` (${ACCT.cfg.priceIqd.toLocaleString("en")} IQD)`:""}. Each payment adds 30 days; renewing is by hand (ZainCash does not charge automatically).`)}</p>`
+      :`<p class="status">${L(`الاشتراك ${AC_PRICE_USD}$ بالشهر. الدفع الإلكتروني غير مفعّل بعد: تواصل مع إدارة الموقع وتنفعّل لك الأشهر على هذا البريد.`,`The subscription is $${AC_PRICE_USD} a month. Online payment is not switched on yet: contact the site and the months are added to this email.`)}</p>`;
+    body=`<p class="acWho"><b dir="ltr">${esc(u.email)}</b>${u.name?` · ${esc(u.name)}`:""}</p><p class="acState" data-paid="${acPaid()}">${st}</p>${pay}
+      <details class="acMore"><summary>${L("كلمة السر والخروج","Password and signing out")}</summary>
+        <form class="acForm" data-acf="pw">${u.password?`<label>${L("كلمة السر الحالية","Current password")}<input name="old" type="password" autocomplete="current-password" required dir="ltr"></label>`:""}<label>${L("كلمة سر جديدة","New password")}<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200" dir="ltr"></label><button type="submit" class="btn">${L("غيّر كلمة السر","Change the password")}</button></form>
+        <div class="acRow"><button type="button" class="btn" data-acout="1">${L("تسجيل الخروج","Sign out")}</button><button type="button" class="btn" data-acout="all">${L("الخروج من كل الأجهزة","Sign out everywhere")}</button></div></details>
+      ${u.admin?acAdminHTML():""}`;
+  }
+  d.innerHTML=head+note+`<div class="acBody">${body}</div>`;
+  if(ACCT.on&&!ACCT.user&&ACCT.cfg.google) acGoogle();
+}
+function acAdminHTML(){
+  const L=(a,e)=>esc(ilTA(a,e));
+  return `<details class="acAdmin" open><summary>${L("صفحة الإدارة","Admin")}</summary><form class="acForm" data-acf="admin"><label>${L("بريد الطالب","Student email")}<input name="email" type="email" required dir="ltr"></label>
+    <div class="acRow"><button type="submit" class="btn" name="do" value="find">${L("ابحث","Find")}</button><button type="submit" class="btn pri" name="do" value="1">${L("+ شهر","+1 month")}</button><button type="submit" class="btn" name="do" value="3">${L("+ 3 أشهر","+3 months")}</button><button type="submit" class="btn" name="do" value="12">${L("+ سنة","+1 year")}</button><button type="submit" class="btn" name="do" value="-1">${L("− شهر","−1 month")}</button><button type="submit" class="btn" name="do" value="reset">${L("كلمة سر مؤقتة","Temporary password")}</button></div></form>
+    <div id="acAdminOut" class="status" aria-live="polite"></div><button type="button" class="btn" data-acusers="1">${L("قائمة المشتركين","List of accounts")}</button></details>`;
+}
+async function acSubmit(e){
+  const f=e.target.closest("form[data-acf]"); if(!f) return; e.preventDefault();
+  const k=f.dataset.acf, v=Object.fromEntries(new FormData(f)), btn=e.submitter||f.querySelector("[type=submit]"); if(btn) btn.disabled=true;
+  try{
+    if(k==="login"||k==="new"){ const r=await acApi(k==="new"?"/api/auth/register":"/api/auth/login",{email:v.email,password:v.password,name:v.name||""});
+      if(r.ok){ ACCT.user=r.user; acRefresh(); acRender(ilTA("أهلاً! دخولك محفوظ على هذا الجهاز.","Welcome! You stay signed in on this device.")); } else acRender(acErr(r.error)); return; }
+    if(k==="pw"){ const r=await acApi("/api/auth/password",{old:v.old||"",password:v.password}); acRender(r.ok?ilTA("تغيّرت كلمة السر، وخرجت الأجهزة الثانية.","Password changed; other devices are signed out."):acErr(r.error)); return; }
+    if(k==="admin"){ const what=btn&&btn.value||"find", out=document.getElementById("acAdminOut");
+      const r=what==="find"?await acApi("/api/admin/find",{email:v.email}):what==="reset"?await acApi("/api/admin/reset",{email:v.email}):await acApi("/api/admin/grant",{email:v.email,months:+what});
+      if(out) out.textContent=!r.ok?acErr(r.error):(r.user.email+" · "+(r.user.active?ilTA("مشترك حتى ","subscribed until ")+acDate(r.user.paidUntil):ilTA("غير مشترك","not subscribed"))+(r.password?" · "+ilTA("كلمة السر المؤقتة: ","temporary password: ")+r.password:"")); return; }
+  } finally{ if(btn&&btn.isConnected) btn.disabled=false; }
+}
+async function acClick(e){
+  const t=e.target.closest("button"); if(!t) return;
+  if(t.dataset.acx){ acDlg().close(); return; }
+  if(t.dataset.acm){ acMode=t.dataset.acm; acRender(); return; }
+  if(t.dataset.acout){ const r=await acApi("/api/auth/logout",{everywhere:t.dataset.acout==="all"}); if(r.ok){ ACCT.user=null; acRefresh(); acMode="login"; acRender(ilTA("خرجت من حسابك.","You are signed out.")); } else acRender(acErr(r.error)); return; }
+  if(t.dataset.acpay){ t.disabled=true; const r=await acApi("/api/pay/zaincash/start",{lang:IL.lang}); if(r.ok&&r.url&&/^https:\/\/[a-z0-9.-]*zaincash\.iq\//.test(r.url)) location.href=r.url; else { t.disabled=false; acRender(acErr(r.error)); } return; }
+  if(t.dataset.acusers){ const r=await acApi("/api/admin/users"), out=document.getElementById("acAdminOut"); if(out) out.textContent=r.ok?r.users.map(u=>u.email+(u.active?" ✓ "+acDate(u.paidUntil):"")).join(" · ")+` (${r.total})`:acErr(r.error); return; }
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-acopen]"); if(b){ e.preventDefault(); acOpen(ACCT.user?undefined:"login"); } });
+/* Google sign-in: Google's script is loaded only when the dialog is open and the site has a Google client id */
+let acGsi=null;
+function acGoogle(){
+  const host=document.getElementById("acG"); if(!host) return;
+  const draw=()=>{ try{ google.accounts.id.initialize({client_id:ACCT.cfg.google,callback:async res=>{ const r=await acApi("/api/auth/google",{credential:res.credential}); if(r.ok){ ACCT.user=r.user; acRefresh(); acRender(ilTA("أهلاً! دخولك محفوظ على هذا الجهاز.","Welcome! You stay signed in on this device.")); } else acRender(acErr(r.error)); }});
+    google.accounts.id.renderButton(host,{theme:"outline",size:"large",text:"continue_with",locale:IL.lang==="en"?"en":"ar",width:Math.min(320,host.clientWidth||320)}); }catch(e){ host.textContent=acErr("google_unreachable"); } };
+  if(window.google&&google.accounts&&google.accounts.id){ draw(); return; }
+  if(!acGsi) acGsi=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+  acGsi.then(draw,()=>{ acGsi=null; host.textContent=acErr("google_unreachable"); });
+}
+/* back from ZainCash: /?paid=1 | 0 | bad */
+function acPaidReturn(){
+  let q=""; try{ q=new URLSearchParams(location.search).get("paid")||""; }catch(e){} if(!q) return;
+  try{ const u=new URL(location.href); u.searchParams.delete("paid"); history.replaceState(null,"",u.pathname+u.search+u.hash); }catch(e){}
+  (ACCT.ready||Promise.resolve()).then(()=>acOpen()).then(()=>acRender(q==="1"?ilTA("تم الدفع، شكراً! اشتراكك فعّال الآن.","Paid, thank you! Your subscription is active now."):q==="0"?ilTA("لم يكتمل الدفع. ما انسحب منك شي، وتكدر تحاول مرة ثانية.","The payment did not go through. Nothing was charged; you can try again."):ilTA("تعذّر التحقق من الدفع. إذا انسحب المبلغ تواصل مع الموقع.","The payment could not be verified. If you were charged, contact the site.")));
+}
+document.addEventListener("il-lang",()=>{ acBtnSync(); const d=document.getElementById("acDlg"); if(d&&d.open) acRender(); });
+ilExtra([["هذا الدرس للمشتركين.","This lesson is for subscribers."],["تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers."]]);
+/* start: the button, who is signed in (async), and a return from ZainCash */
+acBtnMount(); acLoad(); acPaidReturn();

@@ -1,0 +1,159 @@
+// Accounts and the monthly subscription (prefix /api/auth, /api/pay, /api/admin).
+// Needs in Netlify's environment variables: SESSION_SECRET (a long random string); optional ADMIN_EMAILS (comma list),
+// GOOGLE_CLIENT_ID (Google sign-in), and for ZainCash: ZAINCASH_MERCHANT_ID, ZAINCASH_SECRET, ZAINCASH_MSISDN,
+// ZAINCASH_ENV ("test" or "production"), PRICE_IQD (the amount of one month in Iraqi dinars).
+// Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
+import crypto from "node:crypto";
+import { env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, publicUser, isAdmin,
+  grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, DAY } from "../lib/acct.mjs";
+
+export const config = {
+  path: ["/api/auth/*", "/api/pay/*", "/api/admin/*"],
+  rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ["ip", "domain"] },
+};
+
+const signedIn = async (u, req, status = 200) => json(status, { user: publicUser(u) }, { "set-cookie": cookieHeader(makeSession(u), req) });
+async function body(req) { try { const b = await req.json(); return b && typeof b === "object" ? b : {}; } catch { return {}; } }
+async function saveNew(store, u) { await store.set("u/" + u.id, u); await store.set("e/" + u.email, { id: u.id }); if (u.g) await store.set("g/" + u.g, { id: u.id }); }
+
+/* ---- Google: the ID token from Google Identity Services, checked against Google's published keys ---- */
+let jwks = { at: 0, keys: [] };
+async function googleKeys() {
+  if (Date.now() - jwks.at < 3600_000 && jwks.keys.length) return jwks.keys;
+  const r = await fetch("https://www.googleapis.com/oauth2/v3/certs");
+  if (!r.ok) throw new Error("google keys " + r.status);
+  jwks = { at: Date.now(), keys: (await r.json()).keys || [] };
+  return jwks.keys;
+}
+export async function verifyGoogle(idToken, clientId, keys) {
+  const [h, p, s] = String(idToken || "").split(".");
+  if (!h || !p || !s) return null;
+  const head = JSON.parse(Buffer.from(h, "base64url").toString()), pay = JSON.parse(Buffer.from(p, "base64url").toString());
+  if (head.alg !== "RS256") return null;
+  const jwk = (keys || (await googleKeys())).find((k) => k.kid === head.kid);
+  if (!jwk) return null;
+  const ok = crypto.verify("RSA-SHA256", Buffer.from(h + "." + p), crypto.createPublicKey({ key: jwk, format: "jwk" }), Buffer.from(s, "base64url"));
+  if (!ok) return null;
+  if (!["accounts.google.com", "https://accounts.google.com"].includes(pay.iss) || pay.aud !== clientId || !(pay.exp * 1000 > Date.now())) return null;
+  if (!pay.email || pay.email_verified !== true && pay.email_verified !== "true") return null;
+  return { sub: String(pay.sub), email: normEmail(pay.email), name: String(pay.name || "").slice(0, 80) };
+}
+
+/* ---- ZainCash (the published merchant flow: HS256 token signed with the merchant secret -> init -> pay page -> signed redirect) ---- */
+const hs256 = (payload, secret) => { const h = Buffer.from('{"alg":"HS256","typ":"JWT"}').toString("base64url"), p = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  return `${h}.${p}.${crypto.createHmac("sha256", secret).update(h + "." + p).digest("base64url")}`; };
+export function readHs256(token, secret) {
+  const [h, p, s] = String(token || "").split(".");
+  if (!h || !p || !s || !secret) return null;
+  const want = crypto.createHmac("sha256", secret).update(h + "." + p).digest("base64url");
+  if (want.length !== s.length || !crypto.timingSafeEqual(Buffer.from(want), Buffer.from(s))) return null;
+  try { return JSON.parse(Buffer.from(p, "base64url").toString()); } catch { return null; }
+}
+const zcHost = () => env("ZAINCASH_BASE") || (env("ZAINCASH_ENV") === "production" ? "https://api.zaincash.iq" : "https://test.zaincash.iq");
+const zcReady = () => !!(env("ZAINCASH_MERCHANT_ID") && env("ZAINCASH_SECRET") && env("ZAINCASH_MSISDN") && +env("PRICE_IQD") >= 250);
+
+export default async function account(req, context) {
+  const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), ip = context?.ip || "";
+  if (!env("SESSION_SECRET")) return json(503, { error: "not_configured" });
+  if (req.method !== "GET" && !sameOrigin(req)) return json(403, { error: "origin" });
+  const store = await db();
+
+  if (path === "/api/auth/me") {
+    const u = await currentUser(req);
+    const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0 };
+    if (!u) return json(200, { user: null, config: cfg });
+    u.last = Date.now(); await store.set("u/" + u.id, u);
+    return json(200, { user: publicUser(u), config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
+  }
+  if (path === "/api/auth/register" && req.method === "POST") {
+    if (tooMany("reg:" + ip, 5, 3600_000)) return json(429, { error: "rate_limited" });
+    const b = await body(req), email = normEmail(b.email), pw = String(b.password || "");
+    if (!validEmail(email)) return json(400, { error: "bad_email" });
+    if (pw.length < 8 || pw.length > 200) return json(400, { error: "weak_password" });
+    if (await store.get("e/" + email)) return json(409, { error: "email_taken" });
+    const u = { id: newId(), email, name: String(b.name || "").trim().slice(0, 80), pw: hashPassword(pw), sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() };
+    await saveNew(store, u);
+    return signedIn(u, req, 201);
+  }
+  if (path === "/api/auth/login" && req.method === "POST") {
+    const b = await body(req), email = normEmail(b.email);
+    if (tooMany("login:" + ip, 20, 15 * 60_000) || tooMany("login:" + email, 8, 15 * 60_000)) return json(429, { error: "rate_limited" });
+    const ref = await store.get("e/" + email), u = ref && (await store.get("u/" + ref.id));
+    if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) return json(401, { error: "wrong_login" });
+    u.last = Date.now(); await store.set("u/" + u.id, u);
+    return signedIn(u, req);
+  }
+  if (path === "/api/auth/google" && req.method === "POST") {
+    const cid = env("GOOGLE_CLIENT_ID"); if (!cid) return json(503, { error: "google_off" });
+    if (tooMany("g:" + ip, 20, 15 * 60_000)) return json(429, { error: "rate_limited" });
+    let g = null; try { g = await verifyGoogle((await body(req)).credential, cid, globalThis.__BIRJIS_TEST_GOOGLE_KEYS); } catch { return json(502, { error: "google_unreachable" }); }
+    if (!g) return json(401, { error: "google_invalid" });
+    let ref = (await store.get("g/" + g.sub)) || (await store.get("e/" + g.email)), u = ref && (await store.get("u/" + ref.id));
+    if (u) { if (!u.g) { u.g = g.sub; await store.set("g/" + g.sub, { id: u.id }); } if (!u.name && g.name) u.name = g.name; u.last = Date.now(); await store.set("u/" + u.id, u); }
+    else { u = { id: newId(), email: g.email, name: g.name, g: g.sub, sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() }; await saveNew(store, u); }
+    return signedIn(u, req);
+  }
+  if (path === "/api/auth/logout" && req.method === "POST") {
+    const u = await currentUser(req);
+    if (u && (await body(req)).everywhere) { u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u); }
+    return json(200, { user: null }, { "set-cookie": cookieHeader("", req) });
+  }
+  if (path === "/api/auth/password" && req.method === "POST") {
+    const u = await currentUser(req); if (!u) return json(401, { error: "signed_out" });
+    const b = await body(req), pw = String(b.password || "");
+    if (u.pw && !checkPassword(String(b.old || ""), u.pw)) return json(401, { error: "wrong_login" });
+    if (pw.length < 8 || pw.length > 200) return json(400, { error: "weak_password" });
+    u.pw = hashPassword(pw); u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u);
+    return signedIn(u, req);
+  }
+
+  /* ---- paying for a month with ZainCash ---- */
+  if (path === "/api/pay/zaincash/start" && req.method === "POST") {
+    const u = await currentUser(req); if (!u) return json(401, { error: "signed_out" });
+    if (!zcReady()) return json(503, { error: "pay_off" });
+    if (tooMany("pay:" + u.id, 6, 3600_000)) return json(429, { error: "rate_limited" });
+    const orderId = "b" + Date.now().toString(36) + crypto.randomBytes(5).toString("hex"), amount = +env("PRICE_IQD"), now = Math.floor(Date.now() / 1000);
+    const token = hs256({ amount, serviceType: "Birjis monthly subscription", msisdn: env("ZAINCASH_MSISDN"), orderId, redirectUrl: `${url.origin}/api/pay/zaincash/return`, iat: now, exp: now + 4 * 3600 }, env("ZAINCASH_SECRET"));
+    let id = "";
+    try {
+      const r = await fetch(zcHost() + "/transaction/init", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, merchantId: env("ZAINCASH_MERCHANT_ID"), lang: (await body(req)).lang === "en" ? "en" : "ar" }) });
+      id = String((await r.json().catch(() => ({}))).id || "");
+    } catch { return json(502, { error: "pay_unreachable" }); }
+    if (!id) return json(502, { error: "pay_refused" });
+    await store.set("o/" + orderId, { u: u.id, amount, tx: id, created: Date.now(), status: "pending" });
+    return json(200, { url: zcHost() + "/transaction/pay?id=" + encodeURIComponent(id) });
+  }
+  if (path === "/api/pay/zaincash/return" && req.method === "GET") {
+    const back = (q) => new Response(null, { status: 302, headers: { location: "/?paid=" + q, "cache-control": "no-store" } });
+    const p = readHs256(url.searchParams.get("token"), env("ZAINCASH_SECRET"));
+    if (!p) return back("bad");
+    const orderId = String(p.orderId || p.orderid || ""), o = orderId && (await store.get("o/" + orderId));
+    if (!o) return back("bad");
+    if (o.status === "paid") return back("1");   /* the same redirect opened twice: the month is added once */
+    if (p.status !== "success") { o.status = "failed"; o.msg = String(p.msg || "").slice(0, 120); await store.set("o/" + orderId, o); return back("0"); }
+    const u = await store.get("u/" + o.u); if (!u) return back("bad");
+    o.status = "paid"; o.paidAt = Date.now(); o.tx = String(p.id || o.tx); await store.set("o/" + orderId, o);
+    await grantMonths(u, 1, "zaincash " + o.tx);
+    return back("1");
+  }
+
+  /* ---- the owner's page: find a student, add months (cash, transfer, a gift), reset a password ---- */
+  if (path.startsWith("/api/admin/")) {
+    const me = await currentUser(req); if (!isAdmin(me)) return json(403, { error: "not_admin" });
+    const b = req.method === "POST" ? await body(req) : {};
+    const find = async (e) => { const ref = await store.get("e/" + normEmail(e)); return ref && (await store.get("u/" + ref.id)); };
+    if (path === "/api/admin/users") {
+      const keys = (await store.list("u/")).slice(0, 500), users = [];
+      for (const k of keys) { const u = await store.get(k); if (u) users.push(publicUser(u)); }
+      users.sort((a, c) => c.paidUntil - a.paidUntil);
+      return json(200, { users: users.slice(0, 200), total: keys.length });
+    }
+    const u = await find(b.email); if (!u) return json(404, { error: "no_user" });
+    if (path === "/api/admin/grant") { const m = Math.round(+b.months); if (!(m >= -12 && m <= 24) || !m) return json(400, { error: "bad_months" });
+      if (m < 0) { u.paidUntil = Math.max(0, (u.paidUntil || 0) + m * 30 * DAY); await store.set("u/" + u.id, u); return json(200, { user: publicUser(u) }); }
+      return json(200, { user: publicUser(await grantMonths(u, m, "admin " + me.email)) }); }
+    if (path === "/api/admin/reset") { const tmp = crypto.randomBytes(6).toString("base64url"); u.pw = hashPassword(tmp); u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u); return json(200, { user: publicUser(u), password: tmp }); }
+    if (path === "/api/admin/find") return json(200, { user: publicUser(u), log: (u.log || []).slice(-10) });
+  }
+  return json(404, { error: "not_found" });
+}
