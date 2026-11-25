@@ -56,6 +56,7 @@ function acGateRender(msg){
     <div class="acGateBr"><span class="acGateLg">${logo}</span><span class="acGateWd">${word||"بيرجس"}<small dir="ltr">BIRJIS</small></span></div>
     <h1 id="acGateT">${nw?acL("أنشئ حسابك","Create your account"):acL("سجّل دخولك لتبدأ","Sign in to start")}</h1>
     <p class="acGateSub">${acL("طائرات تفاعلية ثلاثية الأبعاد، ودروس، ومحاكي طيران. تسجّل مرة وحدة ويبقى دخولك محفوظاً على هذا الجهاز.","Interactive 3D aircraft, lessons and a flight simulator. Sign in once and you stay signed in on this device.")}</p>
+    ${ACCT.preview?`<p class="acPv">${acL("نسخة معاينة على Claude: الحساب هنا يُحفظ على هذا الجهاز فقط ولا تُحفظ كلمة السر. الدخول والاشتراك الحقيقيان على موقع بيرجس.","Preview copy on Claude: the account here is kept on this device only and no password is stored. Real sign-in and subscription are on the Birjis website.")}</p>`:""}
     ${msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:""}
     ${!ACCT.loaded?`<p class="status" aria-live="polite">${acL("لحظة…","One moment…")}</p>`:""}
     ${g?`<div class="acG" id="acGateG"></div><p class="acOr"><span>${acL("أو بالبريد","or with email")}</span></p>`:""}
@@ -104,7 +105,7 @@ function acPlansOpen(msg){
   if(ACCT.user&&!acHist) acApi("/api/auth/history").then(r=>{ acHist=r.ok?r.log||[]:[]; if(d.open) acPlansRender(msg); });
 }
 function acPlansRender(msg){
-  const d=acDir(document.getElementById("acPlans")); if(!d) return; const u=ACCT.user, paid=!!(u&&u.active), days=acDays(u), iqd=ACCT.cfg.priceIqd||0, zc=ACCT.cfg.pay==="zaincash";
+  const d=acDir(document.getElementById("acPlans")); if(!d) return; const u=ACCT.user, paid=!!(u&&u.active), days=acDays(u), iqd=ACCT.cfg.priceIqd||0, zc=ACCT.cfg.pay==="zaincash"||ACCT.preview;
   const tick=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="acOk"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, no=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="acNo"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
   const state=!u?"":paid?`<div class="acPlState on"><b>${acL("اشتراكك فعّال","Your subscription is active")}</b><span>${acL("حتى ","until ")}${esc(acDate(u.paidUntil))} · ${esc(ilTA("باقي ","left: "))}${esc(acDaysTxt(days))}</span><i class="acPlBar"><i style="width:${Math.min(100,Math.round(days/30*100))}%"></i></i></div>`
     :u.paidUntil?`<div class="acPlState off"><b>${acL("انتهى اشتراكك","Your subscription has ended")}</b><span>${acL("في ","on ")}${esc(acDate(u.paidUntil))}. ${acL("تقدّمك محفوظ، جدّد حتى تنفتح كل الدروس.","Your progress is kept; renew to open every lesson.")}</span></div>`:"";
@@ -113,7 +114,7 @@ function acPlansRender(msg){
     :`<p class="acPlSoon">${acL("الدفع الإلكتروني يتفعّل قريباً. للاشتراك الآن تواصل مع إدارة الموقع، وتنضاف الأشهر على بريدك: ","Online payment is coming soon. To subscribe now, contact the site and the months are added to your email: ")}<b dir="ltr">${esc(u.email)}</b></p>`;
   const hist=u&&acHist&&acHist.length?`<section class="acPlHist"><h3>${acL("سجل الاشتراك","Subscription history")}</h3><ul>${acHist.slice().reverse().map(h=>`<li><span>${esc(acDate(h.t))}</span><span>${esc(h.m>0?ilTA(`+${h.m} شهر`,`+${h.m} month${h.m>1?"s":""}`):ilTA(`${h.m} شهر`,`${h.m} month`))}</span><span>${esc(h.how==="zaincash"?ilTA("زين كاش","ZainCash"):ilTA("من الإدارة","by the site"))}</span></li>`).join("")}</ul></section>`:"";
   d.innerHTML=`<header class="acPlHd"><div><p class="acPlKick">${acL("اشتراك بيرجس","Birjis subscription")}</p><h2 id="acPlT">${acL("تعلّم الطائرات كاملة","Learn the whole aircraft")}</h2></div><button type="button" class="x" data-acpx="1" aria-label="${acL("إغلاق","Close")}">×</button></header>
-    ${msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:""}${state}
+    ${ACCT.preview?`<p class="acPv">${acL("نسخة معاينة: هكذا تظهر صفحة الاشتراك. الدفع الحقيقي على موقع بيرجس.","Preview: this is how the subscription page looks. Real payment is on the Birjis website.")}</p>`:""}${msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:""}${state}
     <div class="acPlGrid">
       <section class="acPlCard"><h3>${acL("مجاني","Free")}</h3><p class="acPlPrice"><b>0$</b></p><p class="status">${acL("مع أي حساب","with any account")}</p></section>
       <section class="acPlCard pro"><span class="acPlTag">${acL("كل المحتوى","Everything")}</span><h3>${acL("المشترك","Subscriber")}</h3><p class="acPlPrice"><b dir="ltr">$${AC_PRICE_USD}</b><span>${acL("/ شهرياً","/ month")}</span></p><p class="status">${iqd?esc(ilTA(`يُدفع ${iqd.toLocaleString("ar-IQ")} دينار عبر زين كاش`,`Paid as ${iqd.toLocaleString("en")} IQD through ZainCash`)):acL("كل دفعة تفتح 30 يوماً، بدون سحب تلقائي","Each payment opens 30 days, never charged automatically")}</p>

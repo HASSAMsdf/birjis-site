@@ -74,10 +74,18 @@ fs.mkdirSync(OUT, { recursive: true });
   await S.pg.keyboard.press('Escape'); await S.pg.click('#acBan [data-acbx]'); ok(await S.pg.evaluate('!document.getElementById("acBan")'), '4 reminder can be hidden'); await done(S, '4');
   // 5. a deployment without the account function: no sign-in screen, nothing locked
   S = await open('404', { allowNet: true }); ok(!(await gate(S.pg)).on, '5 no function: no sign-in screen'); L = await lesson(S.pg, 'foa', 6); ok(L.canvas && !L.lock, '5 no function: nothing locked'); await done(S, '5');
-  // 6. the Claude demo copy (no meta tag): no sign-in screen, locked, never calls the API
-  S = await open(null, { demo: true }); const calls = []; S.pg.on('request', q => { if (/\/api\/auth\//.test(q.url())) calls.push(q.url()); });
-  ok(!(await gate(S.pg)).on, '6 demo: no sign-in screen'); L = await lesson(S.pg, 'foa', 6); ok(L.lock && /نسخة تجريبية/.test(L.text), '6 demo: lesson 26 locked, says demo');
-  await S.pg.click('#acBtn'); ok(/birjis3\.netlify\.app/.test(await S.pg.evaluate('document.querySelector("#acDlg .acBody").textContent')) && calls.length === 0, '6 demo dialog names the website, no API call'); await done(S, '6');
+  // 6. the Claude copy (no meta tag): a preview of the sign-in screen and the subscription page; no request to any account API, nothing unlocked
+  S = await open(null, { demo: true }); const calls = []; S.pg.on('request', q => { if (/\/api\//.test(q.url())) calls.push(q.url()); });
+  G = await gate(S.pg); ok(G.on && /نسخة معاينة/.test(G.text), '6 preview: the sign-in screen shows, marked as a preview');
+  await S.pg.fill('#acGate input[name=email]', 'p@example.com'); await S.pg.fill('#acGate input[name=password]', 'any password'); await S.pg.click('#acGate button[type=submit]');
+  await S.pg.waitForFunction('!document.getElementById("acGate")'); ok(await S.pg.evaluate('ACCT.user&&ACCT.user.email==="p@example.com"&&!localStorage.getItem("birjis-preview-user").includes("any password")'), '6 preview sign-in kept on this device, no password stored');
+  L = await lesson(S.pg, 'foa', 6); ok(L.lock && !L.canvas, '6 preview: lesson 26 stays locked');
+  await S.pg.click('#lArt .acLock [data-acplans]'); await S.pg.waitForSelector('#acPlans[open] [data-acpay]');
+  await S.pg.click('#acPlans [data-acpay]'); await S.pg.waitForSelector('#acPlans .acMsg');
+  ok(/الدفع الحقيقي/.test(await S.pg.evaluate('document.querySelector("#acPlans .acMsg").textContent')) && await S.pg.evaluate('!ACCT.user.active'), '6 preview: paying says it happens on the website, nothing unlocked');
+  await S.pg.screenshot({ path: `${OUT}/preview-plans-400.png` });
+  await S.pg.keyboard.press('Escape'); await S.pg.reload(); await S.pg.waitForFunction('typeof acGateSync==="function"'); await S.pg.waitForTimeout(800);
+  ok(!(await gate(S.pg)).on, '6 preview: signed in once on this device, no sign-in screen after a reload'); ok(calls.length === 0, '6 preview: no account API request ' + calls.join(' ')); await done(S, '6');
   // 7. back from ZainCash: the subscription page opens with the thanks, the address is cleaned
   S = await open(U(), { q: '?paid=1', pay: 'zaincash' }); await S.pg.waitForSelector('#acPlans[open] .acMsg');
   ok(/تم الدفع/.test(await S.pg.evaluate('document.querySelector("#acPlans .acMsg").textContent')) && !/paid=/.test(await S.pg.evaluate('location.search')), '7 paid=1: thanks on the subscription page'); await done(S, '7');

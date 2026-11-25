@@ -8,7 +8,10 @@
 const AC_FREE_LESSONS=25;
 const AC_PRICE_USD=50;
 const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};
-try{ const m=document.querySelector('meta[name="birjis-acct"]'); ACCT.on=!!m&&/^https?:$/.test(location.protocol); ACCT.login=ACCT.on&&m.getAttribute("content")==="login"; }catch(e){}
+/* the Claude copy has no meta tag and no server: it is a PREVIEW of the sign-in screen and the subscription page (the owner, 2026-11-25:
+   "let me see them in the Claude link"). There an account is kept on this device only, no password is stored, nothing is unlocked and
+   paying says it happens on the website (acPreviewApi). */
+try{ const m=document.querySelector('meta[name="birjis-acct"]'), c=m&&m.getAttribute("content"); ACCT.preview=!m; ACCT.on=ACCT.preview||(c!=="off"&&/^https?:$/.test(location.protocol)); ACCT.login=ACCT.preview||c==="login"; }catch(e){}
 /* the last known subscription on this device (offline use for subscribers): {e: email, u: paid until} */
 const acCache=v=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem("birjis-acct")||"null"); if(v===null) localStorage.removeItem("birjis-acct"); else localStorage.setItem("birjis-acct",JSON.stringify(v)); }catch(e){} return null; };
 /* a deployment without the account function (a drag-and-drop of dist/site) unlocks everything rather than locking students out with no way to pay */
@@ -49,7 +52,21 @@ function acRefresh(){
 }
 /* every signed-in user is remembered (no sign-in screen flash on the next visit); u = paid until (0 = not subscribed) */
 function acCacheSet(){ const u=ACCT.user; acCache(u?{e:u.email,u:u.active?u.paidUntil:(u.admin?Date.now()+30*864e5:0)}:null); }
+const AC_PV_KEY="birjis-preview-user";
+function acPvUser(v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(AC_PV_KEY)||"null"); if(v===null) localStorage.removeItem(AC_PV_KEY); else localStorage.setItem(AC_PV_KEY,JSON.stringify(v)); }catch(e){} return null; }
+async function acPreviewApi(path,body){
+  body=body||{}; const ok=o=>Object.assign({ok:true,status:200},o), bad=(e,s)=>({ok:false,status:s||400,error:e});
+  if(path==="/api/auth/me") return ok({user:acPvUser(),config:{google:"",pay:"preview",priceIqd:0}});
+  if(path==="/api/auth/register"||path==="/api/auth/login"){ const email=String(body.email||"").trim().toLowerCase();
+    if(!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(email)) return bad("bad_email"); if(String(body.password||"").length<8) return bad("weak_password");
+    const u={email,name:String(body.name||"").trim().slice(0,80),paidUntil:0,active:false,admin:false,google:false,password:false,preview:true}; acPvUser(u); return ok({user:u}); }
+  if(path==="/api/auth/logout"){ acPvUser(null); return ok({user:null}); }
+  if(path==="/api/auth/history") return ok({log:[]});
+  if(path.startsWith("/api/pay/")) return bad("preview_pay");
+  return bad("preview_only");
+}
 async function acApi(path,body){
+  if(ACCT.preview) return acPreviewApi(path,body);
   const o={method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},credentials:"same-origin",cache:"no-store"}; if(body) o.body=JSON.stringify(body);
   let r=null, j={}; try{ r=await fetch(path,o); j=await r.json().catch(()=>({})); }catch(e){ return {ok:false,status:0,error:"network"}; }
   return Object.assign({ok:r.ok,status:r.status},j);
@@ -64,7 +81,7 @@ const AC_ERR={bad_email:["البريد غير صحيح.","That email is not vali
   wrong_login:["البريد أو كلمة السر غير صحيحة.","Wrong email or password."],rate_limited:["محاولات كثيرة. انتظر شوية وحاول مرة ثانية.","Too many tries. Wait a little and try again."],network:["ما في اتصال بالخادم. تأكد من الإنترنت.","No connection to the server. Check the internet."],
   not_configured:["الحسابات غير مفعّلة بعد على هذا النشر.","Accounts are not switched on in this deployment yet."],google_invalid:["تعذّر التحقق من حساب Google.","The Google account could not be verified."],google_unreachable:["تعذّر الوصول إلى Google الآن.","Google could not be reached right now."],
   pay_off:["الدفع الإلكتروني غير مفعّل بعد. تواصل مع إدارة الموقع للاشتراك.","Online payment is not switched on yet. Contact the site to subscribe."],pay_unreachable:["تعذّر الوصول إلى زين كاش الآن.","ZainCash could not be reached right now."],pay_refused:["زين كاش رفض بدء الدفع. حاول لاحقاً.","ZainCash refused to start the payment. Try later."],
-  signed_out:["سجّل دخولك أولاً.","Sign in first."],no_user:["ما في حساب بهذا البريد.","No account with this email."],bad_months:["عدد أشهر غير صحيح.","Wrong number of months."]};
+  signed_out:["سجّل دخولك أولاً.","Sign in first."],preview_pay:["هذه نسخة معاينة على Claude: الدفع الحقيقي بزين كاش يشتغل على موقع بيرجس بعد نشره.","This is a preview copy on Claude: real payment with ZainCash works on the Birjis website once it is deployed."],preview_only:["هذا يشتغل على موقع بيرجس، مو بنسخة المعاينة.","This works on the Birjis website, not in the preview copy."],no_user:["ما في حساب بهذا البريد.","No account with this email."],bad_months:["عدد أشهر غير صحيح.","Wrong number of months."]};
 const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
 const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
 
