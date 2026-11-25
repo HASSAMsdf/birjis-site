@@ -247,6 +247,7 @@ const GL = !HAS3D ? null : (()=>{
     try{ airport=hangars[B.key]||(hangars[B.key]=buildHangar(B.c)); scene.add(airport.group); airport.group.visible=(envMode==="hangar"); if(airport.setNight) airport.setNight(isDark()); dirty=true; shDirty=true; }
     catch(e){ console.error(e); airport=null; }
   }
+  const GL_FLYIN=false;   /* true = the model flies in from high and far when it is shown */
   function setAircraft(k){
     if(B) scene.remove(B.root);
     if(mk) mk.visible=false;
@@ -264,7 +265,7 @@ const GL = !HAS3D ? null : (()=>{
     if(airport) scene.remove(airport.group);   /* (v31) one hangar per aircraft, kept: rebuilding it (canvas textures included) cost ~170 ms on every switch */
     airport=null; if(envMode==="hangar"&&!lazyHangar) ensureHangar();   /* (v36) the hangar is built on first need (the Home stage never shows it); GL.prepHangar() builds it while the page is idle */
     applyEnvMode(); applyEnv(); reset(true); recolorGrid(); sync();
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ /* fly-in: start high and far, ease down to the hero angle */
+    if(GL_FLYIN&&!matchMedia("(prefers-reduced-motion: reduce)").matches){ /* fly-in: start high and far, ease down to the hero angle (off since 2026-11-25: the owner asked for no intro) */
       vgoal={theta:sph.theta,phi:sph.phi}; sph.theta-=1.2; sph.phi=0.42; sph.r=goal.r*2.3; goal.on=true; camEase=0.035; }
     if(flowOn) setFlow(true);
   }

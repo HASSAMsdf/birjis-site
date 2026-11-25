@@ -223,6 +223,7 @@ function bwReplayHTML(){ return `<div class="bwRp" data-il-skip><button type="bu
    Only a quick reload (closed less than 3 minutes ago) skips it, and coming back to the page after 10 minutes away shows it again
    (an app keeps the page alive between visits). The time is stored only when the welcome is closed (bwClose), so a hidden preview never uses it up.
    Never judged by the session or the #hash; tests (webdriver), ?welcome=0 and window.bwAuto===false skip it. */
+const BW_INTRO=false;   /* (2026-11-25) the owner: no intro; the sign-in screen comes first. true = the welcome opens by itself again. The Home replay tile and ?welcome still open it. */
 const BW_GAP=3*60*1000, BW_GAP_SKIP=12*3600*1000, BW_AWAY=10*60*1000;
 function bwMarkSeen(){ bwLW("bw-last",String(Date.now())); }
 /* "later" on the name question holds for half a day: until then the welcome greets without asking the name */
@@ -233,7 +234,7 @@ function bwWanted(){
   const q=location.search||"";
   if(/[?&]welcome=0\b/.test(q)) return false;
   if(/[?&]welcome\b/.test(q)) return true;
-  if(navigator.webdriver) return false;
+  if(!BW_INTRO||navigator.webdriver) return false;
   const last=+bwLS("bw-last","0")||0, now=Date.now();
   return !(last&&now>=last&&now-last<BW_GAP);
 }
@@ -264,6 +265,6 @@ try{ if(bwWanted()){ const go=()=>setTimeout(()=>{ try{ bwShow(); }catch(e){ con
 { let hid=0; document.addEventListener("visibilitychange",()=>{ try{
     if(document.visibilityState==="hidden"){ hid=Date.now(); return; }
     if(!hid||Date.now()-hid<BW_AWAY) return; hid=0;
-    if(BW.open||window.bwAuto===false||navigator.webdriver||(typeof FLY!=="undefined"&&FLY.on)) return;
+    if(!BW_INTRO||BW.open||window.bwAuto===false||navigator.webdriver||(typeof FLY!=="undefined"&&FLY.on)) return;
     const last=+bwLS("bw-last","0")||0; if(last&&Date.now()-last<BW_AWAY) return;
     bwShow(); }catch(e){} }); }
