@@ -197,6 +197,10 @@ html.acGateOn,html.acGateOn body{overflow:hidden}
 .c7Fail{margin:16px;line-height:1.6}
 .c7Bar{display:flex;gap:8px;padding:8px 14px 12px}
 .c7Bar .btn{min-height:44px}
+/* phones: with the Cessna 172 button and the account button the header has seven items; keep the logo mark whole and drop the
+   clipped word mark (the name is in the welcome card and the page title), tighten the aircraft buttons a little */
+@media (max-width:480px){html body .top .brand{flex:0 0 auto;width:auto;margin-inline-end:auto}html body .top .brand>div{display:none}}
+@media (max-width:400px){html body .top .seg button{padding:0 6px}html body .top{gap:6px}}
 @media (prefers-reduced-motion:no-preference){
   .glPosterIc{animation:glPosterF 2.6s ease-in-out infinite}
   .glPosterBar::after{animation:glPosterB 1.25s ease-in-out infinite}
