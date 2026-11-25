@@ -14,5 +14,6 @@ node tests/no3d_test.js
 node tests/ai_function_test.mjs
 node tests/account_test.mjs
 node tests/acct_page_test.js
+node tests/c172_test.js
 node tests/ai_test.js
 echo "ALL CHECKS PASSED"
