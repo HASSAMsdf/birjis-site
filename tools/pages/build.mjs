@@ -108,7 +108,7 @@ const secCard = (s, i) => { const pr = priceOf(s.id); return `<article class="ca
 
 // ---------- /c172/ hub
 const c172 = SECTIONS[0];
-const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.group, p.schematic])))}">
+const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
 <div class="poster"><div class="art" style="aspect-ratio:16/9;max-width:860px;margin:auto;display:grid;place-items:center">${PLANE.c172}</div><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p>
 <p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
 <details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items">${PCAT.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
