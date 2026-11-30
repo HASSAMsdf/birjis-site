@@ -9,10 +9,12 @@
     "three": "0.128.0"
   },
   "scripts": {
-    "build": "./build.sh && python3 tools/mksite.py",
+    "build": "./build.sh && python3 tools/mksite.py && node tools/pages/paid.mjs",
     "check": "./check.sh",
     "brand": "node tools/mkbrand.js",
-    "validate:content": "node scripts/validate-content.mjs"
+    "validate:content": "node scripts/validate-content.mjs",
+    "test:security": "node tools/pages/paid.mjs && node tests/security_test.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.3.0",

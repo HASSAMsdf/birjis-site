@@ -1,0 +1,37 @@
+// Paid content, served only to a signed-in user with a live entitlement for that section (or an admin):
+//   GET /api/lesson/:section/:id     a lesson body (+ the facts and glossary terms it uses). Free lessons (first of each unit) need no entitlement.
+//   GET /api/part/:section/:id       a detailed part card
+// The data comes from build/paid/content.json, bundled INTO this function at build time (tools/pages/paid.mjs), never published as a file.
+import { bindDeploy as C_bind } from "../lib/commerce.mjs";
+import { json as j0, currentUser, isAdmin, isActive } from "../lib/acct.mjs"; import { hasEntitlement, migrateLegacy } from "../lib/commerce.mjs";
+import BUNDLE from "../../build/paid/content.json" with { type: "json" };
+export const config = { path: ["/api/lesson/*", "/api/part/*"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
+const json = (s, o) => j0(s, o, { "cache-control": "private, no-store" });
+const paid = () => globalThis.__BIRJIS_TEST_PAID || BUNDLE;
+function factsOf(doc, P) { const out = {}; for (const m of JSON.stringify(doc).matchAll(/\{\{fact:([^}]+)\}\}/g)) if (P.facts[m[1]]) out[m[1]] = P.facts[m[1]]; return out; }
+async function allowed(req, sec) {
+  const u = await currentUser(req); if (!u) return { code: 401 };
+  if (isAdmin(u)) return { u };
+  try { await migrateLegacy(u, null); } catch {}
+  if (await hasEntitlement(u.id, sec)) return { u };
+  if ((sec === 2 || sec === 3) && isActive(u)) return { u };   // a monthly subscriber not yet migrated keeps the airliner library
+  return { code: 402 };
+}
+export default async (req, context) => {
+  try {
+    C_bind(context); const m = new URL(req.url).pathname.match(/^\/api\/(lesson|part)\/(\d)\/([A-Za-z0-9_\-]{1,80})$/); if (!m || req.method !== "GET") return json(404, { error: "not_found" });
+    const [, kind, s, id] = m, sec = Number(s), P = paid();
+    if (kind === "lesson") {
+      const L = sec === 1 ? P.lessons[id] : P.legacy?.[id]; if (!L || (sec !== 1 && !(L.sections || []).includes(sec))) return json(404, { error: "not_found" });
+      if (!L.free) { const a = await allowed(req, sec); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402 && !(sec !== 1 && await anyOf(req, L.sections))) return json(402, { error: "subscribers_only", section: sec }); }
+      const terms = Object.fromEntries((L.key_terms || []).filter((t) => P.glossary?.[t]).map((t) => [t, P.glossary[t]]));
+      return json(200, { lesson: L, facts: factsOf(L, P), glossary: terms, draft: L.status === "draft" });
+    }
+    if (sec !== 1) return json(404, { error: "not_found" });
+    const p = P.parts[id]; if (!p) return json(404, { error: "not_found" });
+    const a = await allowed(req, 1); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: 1 });
+    return json(200, { part: p, facts: factsOf(p, P) });
+  } catch (e) { console.error("content", e?.message); return json(500, { error: "server" }); }
+};
+// a legacy lesson listed in sections 2 and 3 opens with either
+async function anyOf(req, secs) { for (const s of secs || []) if ((await allowed(req, s)).u) return true; return false; }

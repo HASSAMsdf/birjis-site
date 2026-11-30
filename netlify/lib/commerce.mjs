@@ -1,0 +1,258 @@
+// Sections, entitlements, payments, webhook events, vouchers, the admin audit log and progress (v2).
+// Storage: Netlify Blobs store "birjis-commerce" (strong consistency). Keys ("tables"):
+//   ent/<uid>/<sec>          entitlement {user_id, section_id, starts_at, expires_at, status, source, last_payment_id, applied[], updated_at}
+//   pay/<ref>                payment {ref, user_id, section_id, provider, amount, currency, status, provider_txn_id, granted, created_at, updated_at}
+//   upay/<uid>/<ref>         index of a user's payments          pend/<ref>   index of pending payments (for reconciliation)
+//   wh/<provider>/<eventId>  a processed webhook event (written onlyIfNew: a repeated event is a no-op)
+//   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
+//   audit/<iso>-<id>         admin action                          prog/<uid>   progress     note/<uid>/<sec>-<days>  renewal reminder
+// There are no transactions in Blobs: every state change that must happen once is a conditional write (onlyIfNew, or onlyIfMatch
+// with the ETag that was read), retried on conflict. A payment is granted at most once (applied[] on the entitlement), so a
+// webhook, the return page and the reconciliation job can all race safely.
+// Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
+import crypto from "node:crypto";
+import { env, DAY } from "./acct.mjs";
+import PRICING from "../../config/pricing.json" with { type: "json" };
+import SECTIONS from "../../content/sections.json" with { type: "json" };
+
+let store = null, DEPLOY = "";
+// Netlify Blobs site stores are shared by every deploy. A deploy preview (where the mock gateway works) must never write
+// entitlements that production reads, so previews and branch deploys use their own store. Every handler calls bindDeploy(context) first.
+export const deployContext = (context) => context?.deploy?.context || globalThis.Netlify?.context?.deploy?.context || process.env.CONTEXT || "";
+export function bindDeploy(context) { const c = deployContext(context); if (c && !DEPLOY) DEPLOY = c; return c; }
+export const storeName = () => (DEPLOY && DEPLOY !== "production" ? "birjis-commerce-preview" : "birjis-commerce");
+export function memStore() {   // same interface as the Blobs wrapper, with ETags; used by the tests
+  const m = new Map(); let n = 0;
+  return {
+    m,
+    async get(k) { const e = m.get(k); return e ? structuredClone(e.v) : null; },
+    async getMeta(k) { const e = m.get(k); return e ? { data: structuredClone(e.v), etag: e.t } : null; },
+    async set(k, v, cond = {}) {
+      const e = m.get(k);
+      if (cond.onlyIfNew && e) return false;
+      if (cond.onlyIfMatch && (!e || e.t !== cond.onlyIfMatch)) return false;
+      m.set(k, { v: structuredClone(v), t: `"e${++n}"` }); return true;
+    },
+    async del(k) { m.delete(k); },
+    async list(prefix) { return [...m.keys()].filter((k) => k.startsWith(prefix)).sort(); },
+  };
+}
+export async function cdb() {
+  if (globalThis.__BIRJIS_TEST_COMMERCE) return globalThis.__BIRJIS_TEST_COMMERCE;
+  if (store) return store;
+  const { getStore } = await import("@netlify/blobs");
+  const s = getStore({ name: storeName(), consistency: "strong" });
+  store = {
+    get: (k) => s.get(k, { type: "json" }),
+    getMeta: async (k) => { const r = await s.getWithMetadata(k, { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
+    set: async (k, v, cond = {}) => { const r = await s.setJSON(k, v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
+    del: (k) => s.delete(k),
+    list: async (prefix) => { const out = []; for await (const page of s.list({ prefix, paginate: true })) out.push(...page.blobs.map((b) => b.key)); return out; },
+  };
+  return store;
+}
+
+// ---- sections and prices (server only: the browser sends a section id, never an amount)
+export const SECTION_IDS = SECTIONS.map((s) => s.id);
+export const sectionById = (id) => SECTIONS.find((s) => s.id === Number(id)) || null;
+export function priceOf(sec) {
+  const p = PRICING.sections[String(sec)] || {};
+  const envIqd = Number(env(`PRICE_IQD_${sec}`)) || 0;   // the owner may set prices in Netlify's settings instead of the file
+  const enabledEnv = env("SALES_ENABLED"); const enabled = enabledEnv ? enabledEnv.split(/[\s,]+/).map(Number).includes(Number(sec)) : !!p.sales_enabled;
+  const iqd = envIqd || (Number.isInteger(p.price_iqd) && p.price_iqd > 0 ? p.price_iqd : 0);
+  return { usd: p.price_usd, iqd, sales_enabled: enabled && iqd > 0, duration_days: PRICING.duration_days || 365 };
+}
+export function publicSections() {
+  return SECTIONS.map((s) => { const p = priceOf(s.id); return { ...s, price_usd: p.usd, price_iqd: p.iqd || null, sales_enabled: p.sales_enabled, duration_days: p.duration_days }; });
+}
+
+// ---- entitlements
+const entKey = (uid, sec) => `ent/${uid}/${sec}`;
+export const isLive = (e, now = Date.now()) => !!e && e.status === "active" && Date.parse(e.expires_at) > now;
+export async function getEntitlement(uid, sec) { return (await cdb()).get(entKey(uid, sec)); }
+export async function hasEntitlement(uid, sec, now = Date.now()) { return isLive(await getEntitlement(uid, sec), now); }
+export async function entitlementsOf(uid) {
+  const db = await cdb(); const out = {};
+  for (const sec of SECTION_IDS) { const e = await db.get(entKey(uid, sec)); if (e) out[sec] = { status: e.status, expires_at: e.expires_at, source: e.source, live: isLive(e) }; }
+  return out;
+}
+// grant or extend: expires_at = max(expires_at, now) + days. `applyId` makes it idempotent (a payment or voucher is applied once).
+export async function grant(uid, sec, days, source, applyId, now = Date.now()) {
+  if (!sectionById(sec)) throw new Error("unknown section");
+  const db = await cdb(), k = entKey(uid, sec);
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(k), e = cur?.data;
+    if (e && applyId && (e.applied || []).includes(applyId)) return { entitlement: e, already: true };
+    const base = e && e.status === "active" ? Math.max(Date.parse(e.expires_at), now) : now;
+    const next = { user_id: uid, section_id: Number(sec), starts_at: e?.status === "active" && e?.starts_at ? e.starts_at : new Date(now).toISOString(),
+      expires_at: new Date(base + days * DAY).toISOString(), status: "active", source, last_payment_id: applyId || e?.last_payment_id || null,
+      applied: [...(e?.applied || []), ...(applyId ? [applyId] : [])].slice(-50), updated_at: new Date(now).toISOString() };
+    if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return { entitlement: next, already: false };
+  }
+  throw new Error("entitlement write conflict");
+}
+// set an exact end date (migration, admin shortening). Never extends past `until` for a shortening.
+export async function setExpiry(uid, sec, untilMs, source, reason, now = Date.now()) {
+  const db = await cdb(), k = entKey(uid, sec);
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(k), e = cur?.data;
+    const next = { user_id: uid, section_id: Number(sec), starts_at: e?.starts_at || new Date(now).toISOString(), expires_at: new Date(untilMs).toISOString(),
+      status: "active", source: e?.source && source === "admin" ? e.source : source, last_payment_id: e?.last_payment_id || null, applied: e?.applied || [],
+      updated_at: new Date(now).toISOString(), note: reason || "" };
+    if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return next;
+  }
+  throw new Error("entitlement write conflict");
+}
+export async function revoke(uid, sec, reason, now = Date.now()) {
+  const db = await cdb(), k = entKey(uid, sec);
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(k); if (!cur) return null;
+    const next = { ...cur.data, status: "revoked", revoked_reason: String(reason || ""), updated_at: new Date(now).toISOString() };
+    if (await db.set(k, next, { onlyIfMatch: cur.etag })) return next;
+  }
+  throw new Error("entitlement write conflict");
+}
+// existing subscribers of the monthly plan (user.paidUntil) keep access: the sections of pricing.migration_sections until their current end
+export async function migrateLegacy(user, saveUser, now = Date.now()) {
+  if (!user || user.migratedV2 || !(user.paidUntil > now)) return false;
+  for (const sec of PRICING.migration_sections || [1]) {
+    const e = await getEntitlement(user.id, sec);
+    if (!e || !isLive(e, now) || Date.parse(e.expires_at) < user.paidUntil) await setExpiry(user.id, sec, user.paidUntil, "migration", "monthly subscriber before v2", now);
+  }
+  user.migratedV2 = new Date(now).toISOString(); if (saveUser) await saveUser(user); return true;
+}
+
+// ---- payments
+export const newRef = () => "BRJ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(5).toString("hex").toUpperCase();
+export async function createPaymentRecord({ user, sec, provider, amount, currency = "IQD", now = Date.now() }) {
+  const db = await cdb(), ref = newRef();
+  const p = { ref, user_id: user.id, section_id: Number(sec), provider, amount, currency, status: "pending", provider_txn_id: null, granted: false,
+    created_at: new Date(now).toISOString(), updated_at: new Date(now).toISOString() };
+  if (!(await db.set(`pay/${ref}`, p, { onlyIfNew: true }))) throw new Error("payment reference collision");
+  await db.set(`upay/${user.id}/${ref}`, { at: p.created_at }); await db.set(`pend/${ref}`, { at: p.created_at, provider });
+  return p;
+}
+export async function setPaymentTxn(ref, txn) {
+  const db = await cdb();
+  for (let i = 0; i < 8; i++) { const cur = await db.getMeta(`pay/${ref}`); if (!cur) return null;
+    if (await db.set(`pay/${ref}`, { ...cur.data, provider_txn_id: String(txn), updated_at: new Date().toISOString() }, { onlyIfMatch: cur.etag })) return true; }
+  return false;
+}
+export const getPayment = async (ref) => (await cdb()).get(`pay/${ref}`);
+// The one place a payment becomes "paid" and the section is granted. `seen` is what the gateway confirmed (already verified by the adapter).
+// Checks amount, currency and (when the gateway reports it) the reference/user; any mismatch fails the payment and grants nothing.
+export async function settlePayment(ref, seen, now = Date.now()) {
+  const db = await cdb();
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(`pay/${ref}`); if (!cur) return { ok: false, reason: "unknown_payment" };
+    const p = cur.data;
+    if (p.status === "paid") { if (!p.granted) await finishGrant(p, now); return { ok: true, duplicate: true, payment: p }; }
+    if (p.status === "refunded") return { ok: false, reason: "refunded" };
+    let status = seen.status, why = "";
+    if (status === "paid") {
+      if (Number(seen.amount) !== Number(p.amount)) { status = "failed"; why = "amount_mismatch"; }
+      else if (String(seen.currency || "IQD").toUpperCase() !== p.currency) { status = "failed"; why = "currency_mismatch"; }
+      else if (seen.ref && seen.ref !== p.ref) { status = "failed"; why = "reference_mismatch"; }
+      else if (seen.user_id && seen.user_id !== p.user_id) { status = "failed"; why = "user_mismatch"; }
+    }
+    if (status !== "paid" && status !== "failed") return { ok: false, reason: "still_pending", payment: p };
+    const next = { ...p, status, provider_txn_id: seen.txn ? String(seen.txn) : p.provider_txn_id, failure: why || seen.failure || undefined, updated_at: new Date(now).toISOString() };
+    if (!(await db.set(`pay/${ref}`, next, { onlyIfMatch: cur.etag }))) continue;   // someone else changed it: read again
+    await db.del(`pend/${ref}`);
+    if (status === "paid") { await finishGrant(next, now); return { ok: true, payment: next }; }
+    return { ok: false, reason: why || "failed", payment: next };
+  }
+  return { ok: false, reason: "conflict" };
+}
+async function finishGrant(p, now) {
+  const days = priceOf(p.section_id).duration_days;
+  await grant(p.user_id, p.section_id, days, p.provider, `pay:${p.ref}`, now);
+  const db = await cdb();
+  for (let i = 0; i < 8; i++) { const cur = await db.getMeta(`pay/${p.ref}`); if (!cur || cur.data.granted) return;
+    if (await db.set(`pay/${p.ref}`, { ...cur.data, granted: true }, { onlyIfMatch: cur.etag })) return; }
+}
+export async function refundPayment(ref, reason, now = Date.now()) {
+  const db = await cdb();
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(`pay/${ref}`); if (!cur) return null; const p = cur.data;
+    if (p.status === "refunded") return p;
+    const next = { ...p, status: "refunded", refund_reason: String(reason || ""), updated_at: new Date(now).toISOString() };
+    if (!(await db.set(`pay/${ref}`, next, { onlyIfMatch: cur.etag }))) continue;
+    if (p.status === "paid") {   // take back the days this payment added
+      const e = await getEntitlement(p.user_id, p.section_id);
+      if (e && (e.applied || []).includes(`pay:${ref}`)) {
+        const left = Date.parse(e.expires_at) - priceOf(p.section_id).duration_days * DAY;
+        if (left <= now) await revoke(p.user_id, p.section_id, `refund ${ref}`, now); else await setExpiry(p.user_id, p.section_id, left, e.source, `refund ${ref}`, now);
+      }
+    }
+    return next;
+  }
+  return null;
+}
+export async function paymentsOf(uid) {
+  const db = await cdb(); const refs = (await db.list(`upay/${uid}/`)).map((k) => k.split("/")[2]);
+  const out = []; for (const r of refs.slice(-50)) { const p = await db.get(`pay/${r}`); if (p) out.push(publicPayment(p)); } return out.reverse();
+}
+export const publicPayment = (p) => ({ ref: p.ref, section_id: p.section_id, provider: p.provider, amount: p.amount, currency: p.currency, status: p.status, created_at: p.created_at });
+// a webhook event is processed once: the first writer wins, a repeat returns false
+export async function firstTimeEvent(provider, eventId, body) {
+  if (!eventId) return true;
+  return (await cdb()).set(`wh/${provider}/${String(eventId).slice(0, 200)}`, { at: new Date().toISOString(), body: String(body || "").slice(0, 4000) }, { onlyIfNew: true });
+}
+
+// ---- vouchers: random readable codes, only their hash is stored (with a pepper from the environment)
+const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I/L
+export function newCode() { const b = crypto.randomBytes(12); let s = ""; for (const x of b) s += ALPHA[x % ALPHA.length]; return `BRJS-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`; }
+export const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BRJS/, "");
+export function codeHash(code) {
+  const pepper = env("VOUCHER_PEPPER"); if (pepper.length < 16) throw new Error("VOUCHER_PEPPER missing");
+  return crypto.createHash("sha256").update(pepper + ":" + normCode(code)).digest("hex");
+}
+export async function makeVouchers({ admin, sec, days, count, expiresAt, now = Date.now() }) {
+  if (!sectionById(sec)) throw new Error("unknown section"); count = Math.max(1, Math.min(500, count | 0)); days = Math.max(1, Math.min(730, days | 0));
+  const db = await cdb(), batch = "B" + now.toString(36).toUpperCase(), codes = [];
+  while (codes.length < count) {
+    const code = newCode();
+    if (await db.set(`vch/${codeHash(code)}`, { section_id: Number(sec), duration_days: days, created_by: admin, created_at: new Date(now).toISOString(),
+      expires_at: expiresAt || null, batch, redeemed_by: null, redeemed_at: null }, { onlyIfNew: true })) codes.push(code);
+  }
+  return { batch, codes };
+}
+export async function redeemVoucher(user, code, now = Date.now()) {
+  const db = await cdb(); let h; try { h = codeHash(code); } catch { return { ok: false, reason: "not_configured" }; }
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(`vch/${h}`); if (!cur) return { ok: false, reason: "invalid" };
+    const v = cur.data;
+    if (v.redeemed_by) return { ok: false, reason: v.redeemed_by === user.id ? "already_yours" : "used" };
+    if (v.expires_at && Date.parse(v.expires_at) < now) return { ok: false, reason: "expired" };
+    if (!(await db.set(`vch/${h}`, { ...v, redeemed_by: user.id, redeemed_at: new Date(now).toISOString() }, { onlyIfMatch: cur.etag }))) continue;
+    const g = await grant(user.id, v.section_id, v.duration_days, "voucher", `vch:${h.slice(0, 16)}`, now);
+    return { ok: true, section_id: v.section_id, expires_at: g.entitlement.expires_at };
+  }
+  return { ok: false, reason: "conflict" };
+}
+
+// ---- audit log and progress
+export async function audit(admin, action, target, detail = {}) {
+  const at = new Date().toISOString();
+  await (await cdb()).set(`audit/${at}-${crypto.randomBytes(4).toString("hex")}`, { admin, action, target, detail, at });
+}
+export async function auditList(limit = 200) { const db = await cdb(); const ks = (await db.list("audit/")).slice(-limit).reverse(); const out = []; for (const k of ks) out.push(await db.get(k)); return out; }
+const PROG_MAX = 60_000;
+export async function getProgress(uid) { return (await (await cdb()).get(`prog/${uid}`)) || { lessons: {}, parts: [], badges: [], days: [] }; }
+// merge (never lose what another device saved): lessons by latest time, sets by union
+export async function mergeProgress(uid, inc) {
+  const db = await cdb();
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(`prog/${uid}`); const p = cur?.data || { lessons: {}, parts: [], badges: [], days: [] };
+    for (const [id, v] of Object.entries(inc.lessons || {})) { if (!/^[EP]\d{3}$|^L[\w-]{1,40}$/.test(id) || typeof v !== "object") continue;
+      const o = p.lessons[id]; if (!o || (v.at || 0) > (o.at || 0)) p.lessons[id] = { done: !!v.done, score: Math.max(0, Math.min(100, Number(v.score) || 0)), at: Number(v.at) || Date.now() }; }
+    const uni = (a, b, re) => [...new Set([...(a || []), ...((b || []).filter((x) => typeof x === "string" && re.test(x)))])];
+    p.parts = uni(p.parts, inc.parts, /^[a-z0-9_]{1,60}$/); p.badges = uni(p.badges, inc.badges, /^[a-z0-9_-]{1,40}$/); p.days = uni(p.days, inc.days, /^\d{4}-\d{2}-\d{2}$/).slice(-400);
+    if (JSON.stringify(p).length > PROG_MAX) return { ok: false, reason: "too_large" };
+    if (await db.set(`prog/${uid}`, p, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return { ok: true, progress: p };
+  }
+  return { ok: false, reason: "conflict" };
+}
+// renewal reminders (written by the daily job, read by the page)
+export async function noticesOf(uid) { const db = await cdb(); const out = []; for (const k of await db.list(`note/${uid}/`)) out.push(await db.get(k)); return out.filter(Boolean); }

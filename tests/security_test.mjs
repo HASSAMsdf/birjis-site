@@ -1,0 +1,157 @@
+// npm run test:security — sections, entitlements, payments, webhooks, vouchers, admin and paid-content protection (v2).
+// In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
+import crypto from "node:crypto"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const mem = new Map();
+globalThis.__BIRJIS_TEST_STORE = { get: async (k) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), set: async (k, v) => void mem.set(k, JSON.stringify(v)),
+  del: async (k) => void mem.delete(k), list: async (p) => [...mem.keys()].filter((k) => k.startsWith(p)) };
+const C = await import("../netlify/lib/commerce.mjs");
+const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex");
+globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
+  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { "L-b1-3": { id: "L-b1-3", sections: [2, 3], free: false, body: [] }, "L-b9-1": { id: "L-b9-1", sections: [2], free: false, body: [] }, "L-b5-1": { id: "L-b5-1", sections: [3], free: false, body: [] } }, facts: {}, glossary: {} };
+let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
+const SITE = "https://birjis3.netlify.app";
+process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
+process.env.VOUCHER_PEPPER = crypto.randomBytes(16).toString("hex"); process.env.PRICE_IQD_1 = "15000"; process.env.PRICE_IQD_2 = "22000"; process.env.SALES_ENABLED = "1,2";
+const { default: account } = await import("../netlify/functions/account.mjs");
+const fns = { commerce: (await import("../netlify/functions/commerce.mjs")).default, checkout: (await import("../netlify/functions/checkout.mjs")).default,
+  redeem: (await import("../netlify/functions/redeem.mjs")).default, admin2: (await import("../netlify/functions/admin2.mjs")).default, content: (await import("../netlify/functions/content.mjs")).default };
+const { run: daily } = await import("../netlify/functions/reminders.mjs");
+const mock = await import("../netlify/lib/payments/mock.mjs"); const zc = await import("../netlify/lib/payments/zaincash.mjs"); const qi = await import("../netlify/lib/payments/qicard.mjs");
+const call = async (fn, p, body, o = {}) => {
+  const h = { origin: o.origin ?? SITE, ...(o.headers || {}) }; if (o.cookie) h.cookie = o.cookie; let b;
+  if (o.form) { b = new URLSearchParams(o.form); h["content-type"] = "application/x-www-form-urlencoded"; } else if (body !== undefined) { b = typeof body === "string" ? body : JSON.stringify(body); h["content-type"] = "application/json"; }
+  const r = await fn(new Request(SITE + p, { method: o.method || (b === undefined ? "GET" : "POST"), headers: h, body: b, redirect: "manual" }), { ip: "10.0.0.1", deploy: { context: o.ctx || "deploy-preview" } });
+  const ct = r.headers.get("content-type") || ""; return { st: r.status, j: ct.includes("json") ? await r.json() : null, t: ct.includes("json") ? "" : await r.text(), loc: r.headers.get("location"), sc: r.headers.get("set-cookie"), cc: r.headers.get("cache-control") };
+};
+const signup = async (email) => { const r = await call(account, "/api/auth/register", { email, password: "correct-horse-1", name: "" }); return "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1]; };
+const A = await signup("a@example.com"), B = await signup("b@example.com"), ADM = await signup("owner@example.com");
+const uid = async (email) => (await globalThis.__BIRJIS_TEST_STORE.get("e/" + email)).id;
+const ua = await uid("a@example.com");
+
+// ---- paid content needs a session and a live entitlement for THAT section
+let r = await call(fns.content, "/api/lesson/1/E002"); ok(r.st === 401, "lesson without sign-in -> 401");
+r = await call(fns.content, "/api/part/1/wing"); ok(r.st === 401, "part card without sign-in -> 401");
+r = await call(fns.content, "/api/lesson/1/E001"); ok(r.st === 200, "free lesson (first of its unit) opens without a subscription");
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402 && r.j.error === "subscribers_only", "signed in without the section -> 402");
+ok(r.cc === "private, no-store", "paid responses are private, no-store");
+await C.grant(ua, 1, 365, "admin", null);
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 200 && JSON.stringify(r.j).includes(SECRET_TEXT), "section 1 entitlement opens a section-1 lesson");
+r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200, "section 1 entitlement opens a detailed part card");
+r = await call(fns.content, "/api/lesson/2/L-b9-1", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open section 2");
+r = await call(fns.content, "/api/lesson/3/L-b1-3", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open section 3");
+await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired");
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "expired entitlement is refused");
+await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "revoked entitlement is refused");
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: ADM }); ok(r.st === 200, "admin can read paid content");
+
+// ---- the browser cannot write entitlements: no route takes one, and progress ignores foreign fields
+const before = (await cm.list("ent/")).length;
+r = await call(fns.commerce, "/api/progress", { ent: { 1: "2099-01-01" }, section: 3, lessons: { E001: { done: true, at: Date.now() } } }, { cookie: B, method: "PUT" });
+ok(r.st === 200 && (await cm.list("ent/")).length === before && !JSON.stringify(r.j).includes("2099"), "progress cannot carry an entitlement");
+for (const p of ["/api/admin2/grant", "/api/admin2/vouchers"]) { r = await call(fns.admin2, p, { email: "b@example.com", section: 1, days: 999 }, { cookie: B }); ok(r.st === 403, `non-admin ${p} -> 403`); }
+r = await call(fns.admin2, "/api/admin2/grant", { email: "b@example.com", section: 1, days: 1 }); ok(r.st === 401, "admin route without sign-in -> 401");
+r = await call(fns.commerce, "/api/progress", { lessons: {} }, { cookie: B, method: "PUT", origin: "https://evil.example" }); ok(r.st === 405, "cross-site progress write refused");
+
+// ---- checkout: the price comes from the server; sales switch
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock", amount: 1, price: 1 }, { cookie: B });
+ok(r.st === 200 && r.j.redirectUrl.startsWith("/api/payments/mock/page"), "checkout returns the gateway link");
+const ref1 = r.j.ref; let pay = await C.getPayment(ref1); ok(pay.amount === 15000 && pay.currency === "IQD" && pay.status === "pending", "amount taken from the server, not the request");
+r = await call(fns.checkout, "/api/checkout", { section: 3, provider: "mock" }, { cookie: B }); ok(r.st === 409 && r.j.error === "sales_disabled", "a section not on sale cannot be bought");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }); ok(r.st === 401, "checkout without sign-in -> 401");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, ctx: "production" }); ok(r.st === 400, "the mock gateway is off in production");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, origin: "https://evil.example" }); ok(r.st === 403, "cross-site checkout refused");
+
+// ---- mock payment: pay -> signed return -> status query -> one grant
+const pageUrl = new URL(SITE + (await C.getPayment(ref1) && (await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: A })).j.redirectUrl));
+const refA = pageUrl.searchParams.get("ref"), sigA = pageUrl.searchParams.get("sig");
+r = await call(fns.commerce, pageUrl.pathname + pageUrl.search); ok(r.st === 200 && r.t.includes("بوابة دفع تجريبية"), "mock gateway page");
+r = await call(fns.commerce, "/api/payments/mock/complete", undefined, { form: { ref: refA, sig: "forged", result: "paid" } }); ok(r.st === 403, "mock gateway refuses a forged page signature");
+r = await call(fns.commerce, "/api/payments/mock/complete", undefined, { form: { ref: refA, sig: sigA, result: "paid" } }); ok(r.st === 303, "mock pay");
+const ret = new URL(r.loc, SITE);
+r = await call(fns.commerce, ret.pathname + "?ref=" + refA + "&token=forged"); ok(r.loc.includes("pay=invalid"), "forged return token refused");
+r = await call(fns.commerce, ret.pathname + ret.search); ok(r.loc.includes("pay=paid"), "signed return -> paid");
+let eA = await C.getEntitlement(ua, 1); const exp1 = Date.parse(eA.expires_at);
+ok(Math.abs(exp1 - (Date.now() + 365 * 86400_000)) < 120_000 && eA.source === "mock", "payment grants 365 days");
+r = await call(fns.commerce, ret.pathname + ret.search); eA = await C.getEntitlement(ua, 1); ok(Date.parse(eA.expires_at) === exp1, "repeated return does not grant twice");
+r = await call(fns.commerce, "/api/payments/status?ref=" + refA, undefined, { cookie: A }); ok(r.j.status === "paid" && r.j.ent["1"].live, "status endpoint");
+r = await call(fns.commerce, "/api/payments/status?ref=" + refA, undefined, { cookie: B }); ok(r.st === 404, "another user cannot read my payment");
+
+// ---- webhooks: forged signature, duplicate event, amount mismatch
+const wh = (b, sig) => call(fns.commerce, "/api/webhooks/mock", JSON.stringify(b), { headers: { "x-mock-signature": sig ?? mock.sign("wh:" + JSON.stringify(b)) } });
+r = await wh({ eventId: "e1", ref: ref1 }, "forged"); ok(r.st === 401, "forged webhook -> 401");
+await mock.complete(ref1, mock.sign("page:" + ref1), "paid");
+r = await wh({ eventId: "e2", ref: ref1 }); const ub = await uid("b@example.com"); let eB = await C.getEntitlement(ub, 1);
+ok(r.st === 200 && eB?.status === "active", "signed webhook + gateway status -> grant");
+const expB = eB.expires_at; r = await wh({ eventId: "e2", ref: ref1 }); ok(r.j.duplicate === true, "repeated webhook event ignored");
+r = await wh({ eventId: "e3", ref: ref1 }); eB = await C.getEntitlement(ub, 1); ok(eB.expires_at === expB, "new event for a paid payment changes nothing");
+const t = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: B }); const refT = t.j.ref;
+await mock.complete(refT, mock.sign("page:" + refT), "tamper"); r = await wh({ eventId: "e4", ref: refT });
+ok((await C.getPayment(refT)).status === "failed" && (await C.getPayment(refT)).failure === "amount_mismatch" && !(await C.getEntitlement(ub, 2)), "different amount -> failed, nothing granted");
+const f = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: B }); await mock.complete(f.j.ref, mock.sign("page:" + f.j.ref), "fail");
+await wh({ eventId: "e5", ref: f.j.ref }); ok((await C.getPayment(f.j.ref)).status === "failed" && !(await C.getEntitlement(ub, 2)), "failed payment grants nothing");
+ok((await C.settlePayment(ref1, { status: "paid", amount: 15000, currency: "IQD", ref: "BRJ-OTHER" })).duplicate, "settling a paid payment again is a no-op");
+
+// ---- renewal keeps the days left: max(expires_at, now) + 365
+const early = await C.grant(ub, 1, 365, "admin", "renew-test"); ok(Math.abs(Date.parse(early.entitlement.expires_at) - (Date.parse(expB) + 365 * 86400_000)) < 2000, "early renewal adds to the current end");
+ok((await C.grant(ub, 1, 365, "admin", "renew-test")).already === true, "the same payment id is applied once");
+
+// ---- refunds take the days back
+const exB = Date.parse((await C.getEntitlement(ub, 1)).expires_at); await C.refundPayment(ref1, "test");
+ok(Math.abs(Date.parse((await C.getEntitlement(ub, 1)).expires_at) - (exB - 365 * 86400_000)) < 2000, "refund removes the 365 days of that payment");
+
+// ---- vouchers: once, hash only, guessing limited
+r = await call(fns.admin2, "/api/admin2/vouchers", { section: 2, days: 365, count: 3 }, { cookie: ADM });
+const codes = r.t.trim().split("\n").slice(1).map((l) => l.split(",")[0]); ok(r.st === 200 && codes.length === 3 && /^BRJS-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(codes[0]), "admin makes a CSV of codes");
+const dump = JSON.stringify([...cm.m.entries()]); ok(!codes.some((c) => dump.includes(c) || dump.includes(C.normCode(c))), "codes are stored as hashes only");
+r = await call(fns.redeem, "/api/redeem", { code: codes[0].toLowerCase() }, { cookie: A }); ok(r.st === 200 && r.j.section_id === 2, "code redeemed (case-insensitive)");
+r = await call(fns.redeem, "/api/redeem", { code: codes[0] }, { cookie: B }); ok(r.st === 400 && r.j.error === "used", "a used code cannot be used again");
+r = await call(fns.content, "/api/lesson/2/L-b9-1", undefined, { cookie: A }); ok(r.st === 200, "section 2 from a code opens section 2");
+r = await call(fns.content, "/api/lesson/3/L-b5-1", undefined, { cookie: A }); ok(r.st === 402, "section 2 does not open a section-3-only lesson");
+r = await call(fns.content, "/api/lesson/2/L-b1-3", undefined, { cookie: A }); ok(r.st === 200, "a library lesson shared by sections 2 and 3 opens with section 2");
+let lastSt = 0; for (let i = 0; i < 6; i++) lastSt = (await call(fns.redeem, "/api/redeem", { code: "BRJS-AAAA-AAAA-AAA" + i }, { cookie: B })).st; ok(lastSt === 429, "guessing codes is rate limited");
+r = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: ADM }); ok(r.j.audit.some((a) => a.action === "vouchers"), "admin actions are audited");
+
+// ---- monthly subscribers before v2 keep their access (migration)
+const mu = await globalThis.__BIRJIS_TEST_STORE.get("u/" + ub); mu.paidUntil = Date.now() + 10 * 86400_000; delete mu.migratedV2; await globalThis.__BIRJIS_TEST_STORE.set("u/" + ub, mu);
+r = await call(account, "/api/auth/me", undefined, { cookie: B }); ok(r.j.user.ent?.["3"]?.live && r.j.user.ent["3"].source === "migration", "monthly subscriber gets the migration sections");
+
+// ---- gateway signatures
+process.env.ZAINCASH_API_KEY = "zc-test-key-" + crypto.randomBytes(8).toString("hex");
+const jwt = (o, k) => { const h = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url"), p = Buffer.from(JSON.stringify(o)).toString("base64url"); return `${h}.${p}.${crypto.createHmac("sha256", k).update(h + "." + p).digest("base64url")}`; };
+ok(zc.verifyJwt(jwt({ externalReferenceId: "R1" }, process.env.ZAINCASH_API_KEY)).externalReferenceId === "R1", "ZainCash: a JWT signed with the API key is accepted");
+let threw = false; try { zc.verifyJwt(jwt({ externalReferenceId: "R1" }, "wrong")); } catch { threw = true; } ok(threw, "ZainCash: a JWT with another key is refused");
+threw = false; try { zc.verifyJwt(jwt({ x: 1, exp: 1 }, process.env.ZAINCASH_API_KEY)); } catch { threw = true; } ok(threw, "ZainCash: an expired JWT is refused");
+const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }); process.env.QICARD_PUBLIC_KEY = publicKey.export({ type: "spki", format: "pem" });
+const qb = { paymentId: "P1", amount: 15000, currency: "IQD", creationDate: "2026-11-30T10:00:00Z", status: "SUCCESS", requestId: "R9" };
+const qsig = crypto.sign("sha256", Buffer.from(qi.signedString(qb)), privateKey).toString("base64");
+const qreq = (s) => new Request(SITE + "/api/webhooks/qicard", { method: "POST", headers: { "x-signature": s } });
+ok((await qi.verifyWebhook(qreq(qsig), JSON.stringify(qb))).txn === "P1", "Qi: RSA-signed webhook accepted");
+threw = false; try { await qi.verifyWebhook(qreq(qsig), JSON.stringify({ ...qb, amount: 1 })); } catch { threw = true; } ok(threw, "Qi: changed webhook body refused");
+
+// ---- daily job: reminders once, reconciliation of old pending payments
+const uc = await signup("c@example.com"); const ucid = await uid("c@example.com");
+await C.setExpiry(ucid, 1, Date.now() + 7 * 86400_000 - 3600_000, "admin", "reminder test");
+let d = await daily(); const d2 = await daily(); ok(d.reminders >= 1 && d2.reminders === 0 && (await C.noticesOf(ucid)).length === 1, "7-day reminder written once");
+const pend = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: uc }); await mock.complete(pend.j.ref, mock.sign("page:" + pend.j.ref), "paid");
+const pi = await cm.get("pend/" + pend.j.ref); await cm.set("pend/" + pend.j.ref, { ...pi, at: new Date(Date.now() - 3600_000).toISOString() });
+d = await daily(Date.now(), { deployContext: "deploy-preview" }); ok(d.reconciled >= 1 && (await C.getPayment(pend.j.ref)).status === "paid", "reconciliation settles an old pending payment");
+
+ok(C.storeName() === "birjis-commerce-preview", "deploy previews use their own commerce store (a mock payment cannot unlock production)");
+
+// ---- paid content is not in the publish folder
+const site = path.join(ROOT, "dist/site");
+if (fs.existsSync(site)) {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+  const files = walk(site).filter((f) => /\.(html|js|json|txt|xml|css|webmanifest)$/.test(f));
+  const lessonFiles = ["engineer", "pilot"].flatMap((t) => { const dd = path.join(ROOT, "content/c172/lessons", t); return fs.existsSync(dd) ? fs.readdirSync(dd).map((x) => path.join(dd, x)) : []; });
+  const free = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, `content/catalog/${t}.json`)))) if (!seen.has(c.module)) { seen.add(c.module); free.add(c.id); } }
+  let leaks = 0, probes = 0;
+  for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
+    const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (!probe) continue; probes++;
+    for (const f of files) if (fs.readFileSync(f, "utf8").includes(probe)) { leaks++; console.log("LEAK", L.id, "in", path.relative(ROOT, f)); } }
+  ok(leaks === 0, `no paid lesson text in dist/site (${probes} lessons probed, ${files.length} files)`);
+}
+console.log(fails ? `SECURITY FAILED: ${fails} of ${n}` : `SECURITY OK: ${n} checks`); process.exit(fails ? 1 : 0);

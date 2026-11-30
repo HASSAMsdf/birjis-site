@@ -4,6 +4,7 @@
 // ZAINCASH_ENV ("test" or "production"), PRICE_IQD (the amount of one month in Iraqi dinars).
 // Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
 import crypto from "node:crypto";
+import { migrateLegacy, entitlementsOf, bindDeploy } from "../lib/commerce.mjs";
 import { env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, publicUser, isAdmin,
   grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, DAY } from "../lib/acct.mjs";
 
@@ -54,6 +55,7 @@ const zcReady = () => !!(env("ZAINCASH_MERCHANT_ID") && env("ZAINCASH_SECRET") &
 
 export default async function account(req, context) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), ip = context?.ip || "";
+  bindDeploy(context);
   if (!env("SESSION_SECRET")) return json(503, { error: "not_configured" });
   if (req.method !== "GET" && !sameOrigin(req)) return json(403, { error: "origin" });
   const store = await db();
@@ -62,8 +64,11 @@ export default async function account(req, context) {
     const u = await currentUser(req);
     const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0 };
     if (!u) return json(200, { user: null, config: cfg });
-    u.last = Date.now(); await store.set("u/" + u.id, u);
-    return json(200, { user: publicUser(u), config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
+    u.last = Date.now();
+    let ent;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
+    try { await migrateLegacy(u, null); ent = await entitlementsOf(u.id); } catch { ent = undefined; }
+    await store.set("u/" + u.id, u);
+    return json(200, { user: { ...publicUser(u), ...(ent ? { ent } : {}) }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
   }
   if (path === "/api/auth/register" && req.method === "POST") {
     if (tooMany("reg:" + ip, 5, 3600_000)) return json(429, { error: "rate_limited" });
