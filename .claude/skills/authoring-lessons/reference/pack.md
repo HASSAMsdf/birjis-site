@@ -1,0 +1,409 @@
+# حزمة الكاتب (مولَّدة: python3 tools/content/author_pack.py) — لا تقرأ docs/BRIEF.md كاملاً، كل ما تحتاجه هنا
+
+## الحقائق: `{{fact:key}}` يُعرض «القيمة الوحدة». الحالة: v=verified، p=prior_research (اذكرها بحذر)، n=needs_review (أضف needs_review بالدرس)
+
+- `engine.model` = IO-360-L2A  [IM Section 1/7] v
+- `engine.cylinders` = 4  [IM Section 1/7] v — أربع أسطوانات متقابلة أفقياً
+- `engine.displacement` = 360 cu in [IM Section 1] v
+- `engine.power` = 180 BHP [IM Section 1] v
+- `engine.power_rpm` = 2700 RPM [IM Section 1] v
+- `engine.static_rpm` = 2300–2400 RPM [IM Section 2/7] v — بكامل الخانق
+- `engine.tcds` = 1E10  [TAR] p — شهادة نوع المحرك
+- `airframe.tcds` = 3A12  [TAR] p — طرازات 172 حتى 172S
+- `engine.tbo` = 2600 hr [SI1009] n — ذكره بحث سابق كخيار للمحركات الجديدة؛ لم يُتحقق منه
+- `prop.model` = 1A170E/JHA7660  [IM Section 1] v
+- `prop.blades` = 2  [IM Section 1] v
+- `prop.diameter` = 76 in [IM Section 1] v
+- `fuel.total` = 56.0 gal [IM Section 1/2] v
+- `fuel.usable` = 53.0 gal [IM Section 1/2] v
+- `fuel.per_tank` = 28.0 gal [IM Section 1/2] v
+- `fuel.usable_per_tank` = 26.5 gal [IM Section 1/2] v
+- `fuel.unusable` = 3.0 gal [IM Section 1/2] v
+- `fuel.reduced_usable_per_tank` = 17.5 gal [IM Section 1/2] v — التعبئة المخفضة
+- `fuel.totalizer_preset_full` = 53 gal [CAP172S] v
+- `fuel.totalizer_preset_reduced` = 35 gal [CAP172S] v
+- `oil.sump` = 8 qt [IM Section 1] v
+- `oil.total` = 9 qt [IM Section 1] v
+- `oil.min_operate` = 5 qt [IM Section 1/2] v — لا تشغيل تحت هذه الكمية
+- `oil.temp_max_f` = 245 °F [IM Section 2] v
+- `oil.temp_max_c` = 118 °C [IM Section 2] v
+- `oil.press_min` = 20 psi [IM Section 2] v
+- `oil.press_max` = 115 psi [IM Section 2] v
+- `oil.press_normal` = 50–90 psi [IM Section 2] v
+- `tire.nose_size` = 5.00-5  [IM Section 8] v — 6-ply
+- `tire.nose_pressure` = 45.0 psi [IM Section 8] v
+- `tire.main_size` = 6.00-6  [IM Section 8] v — 6-ply
+- `tire.main_pressure` = 38.0 psi [IM Section 8] v
+- `strut.nose_pressure` = 45.0 psi [IM Section 8] v — دون حمل
+- `fluid.hydraulic` = MIL-H-5606  [IM Section 8] v — الفرامل ودعامة الأنف
+- `filter.induction_max` = 500 hr [IM Section 8] v — يُستبدل حسب الحالة دون تجاوز هذه المدة
+- `elec.system` = 28 V DC [IM Section 7] v
+- `elec.alternator` = 60 A [IM Section 7] v
+- `elec.battery` = 24 V [IM Section 7] v
+- `elec.low_volts` = 24.5 V [IM Section 7] v — تنبيه الجهد المنخفض
+- `cb.pitot_heat` = 5 A [IM Section 7] v
+- `cb.flaps` = 10 A [IM Section 7] v
+- `elec.stby_batt_min` = 30 min [CAP172S] v — البطارية الاحتياطية تغذي الناقل الأساسي فقط، على الأقل
+- `elec.gi275_batt_min` = 60 min [CAP172S] v — بطارية GI 275، على الأقل
+- `vac.low_annunciation` = 3.0 inHg [IM Section 7] v — النسخ التناظرية فقط
+- `vac.normal` = 4.5–5.5 inHg [PHAK8 Chapter 8] v
+- `bag.area1_stations` = 82–108  [IM Section 6] v
+- `bag.area1_max` = 120 lb [IM Section 6] v
+- `bag.area2_stations` = 108–142  [IM Section 6] v
+- `bag.area2_max` = 50 lb [IM Section 6] v
+- `bag.total_max` = 120 lb [IM Section 6] v
+- `steer.bungee_deg` = 10 ° [IM Section 7] v — نحو، لكل جهة
+- `steer.diff_brake_deg` = 30 ° [IM Section 7] v — حتى، بالفرملة التفاضلية
+- `flaps.settings` = 10° / 20° / 30°  [IM Section 7] v
+- `flaps.max` = 30 ° [IM Section 7] v
+- `flaps.setting_10` = 10 ° [IM Section 7] v — موقع من مواقع القلابات
+- `flaps.setting_20` = 20 ° [IM Section 7] v — موقع من مواقع القلابات
+- `flaps.setting_30` = 30 ° [IM Section 7] v — موقع من مواقع القلابات
+- `speed.vne` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vno` = 129 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_2550` = 105 KIAS [IM Section 2/4] v — عند 2550 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_2200` = 98 KIAS [IM Section 2/4] v — عند 2200 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_1900` = 90 KIAS [IM Section 2/4] v — عند 1900 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vfe_10` = 110 KIAS [IM Section 2/4] v — قلابات 10°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vfe_10_30` = 85 KIAS [IM Section 2/4] v — قلابات 10°–30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.windows_open_max` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_white` = 40–85 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_green` = 48–129 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_yellow` = 129–163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.redline` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vx_sl` = 62 KIAS [IM Section 2/4] v — مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vx_10000` = 67 KIAS [IM Section 2/4] v — 10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vy_sl` = 74 KIAS [IM Section 2/4] v — مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vy_10000` = 72 KIAS [IM Section 2/4] v — 10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.climb_normal` = 75–85 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.short_takeoff_50ft` = 56 KIAS [IM Section 2/4] v — قلابات 10°، عند 50 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.approach_noflap` = 65–75 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.approach_flaps30` = 60–70 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.short_approach` = 61 KIAS [IM Section 2/4] v — قلابات 30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.balked_landing` = 60 KIAS [IM Section 2/4] v — أقصى قدرة، قلابات 20°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.engine_fail_after_to_noflap` = 70 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.engine_fail_after_to_flaps` = 65 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.best_glide` = 68 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.precautionary` = 65 KIAS [IM Section 2/4] v — هبوط احترازي بقدرة؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `wind.max_demo_xwind` = 15 kt [IM Section 4] v — أقصى رياح مستعرضة مُثبتة
+- `weight.ramp` = 2558 lb [IM Section 2] v
+- `weight.max_takeoff_landing` = 2550 lb [IM Section 2] v — الفئة العادية
+- `weight.utility_takeoff` = 2200 lb [IM Section 2] v — فئة utility بأمتعة فارغة ومقعد خلفي خالٍ
+- `weight.utility_ramp` = 2208 lb [IM Section 2] v
+- `load.normal_pos_flaps_up` = 3.8 g [IM Section 2] v
+- `load.normal_neg_flaps_up` = -1.52 g [IM Section 2] v
+- `load.normal_pos_flaps_down` = 3.0 g [IM Section 2] v
+- `load.utility_pos_flaps_up` = 4.4 g [IM Section 2] v
+- `load.utility_neg_flaps_up` = -1.76 g [IM Section 2] v
+- `load.utility_pos_flaps_down` = 3.0 g [IM Section 2] v
+- `loading.wing` = 14.7 lb/sq ft [IM Section 1] v
+- `loading.power` = 14.2 lb/hp [IM Section 1] v
+- `ignition.positions` = OFF / R / L / BOTH / START  [IM Section 7] v
+- `ignition.magnetos` = 2  [IM Section 7] v
+- `ignition.plugs_per_cylinder` = 2  [IM Section 7] v
+- `induction.alt_air_power_loss` = 10 % [IM Section 7] v — نحو، باب الهواء البديل
+- `cockpit.display_size` = 10.4 in [CAP172S] v
+- `cockpit.display_resolution` = 1024×768  [CAP172S] v
+- `cockpit.pfd_unit` = GDU 1050  [CRG] n — التوزيع الدقيق PFD/MFD قيد التحقق
+- `cockpit.mfd_unit` = GDU 1054 / 1054B  [CRG] n — التوزيع الدقيق PFD/MFD قيد التحقق
+- `cockpit.audio_panel` = GMA 1347  [NXI-PG] v — حسب NXi Pilot's Guide Rev A وSMM 2022؛ GMA 1360 في الطائرات الأحدث needs_review
+- `cockpit.aoa_since` = 2016  [CAP172S] v — مؤشر AoA قياسي منذ هذه السنة، استشاري
+- `cockpit.gi275_after` = 2022  [CAP172S] v — في الطائرات المسلَّمة بعد هذه السنة، بلا نظام فاكيوم
+- `engine.tach_redline` = 2700 RPM [CAP172S] v
+- `engine.tach_flash_above` = 2780 RPM [CAP172S] v — يومض بالأحمر فوقها
+- `cockpit.light_switch_since` = 2011  [CAP172S] v — مفتاح LAND/RECOG-TAXI/OFF
+- `esp.low_speed_protection` = 55 KIAS [CAP172S] v — حماية السرعة المنخفضة تعمل تحتها
+- `esp.introduced` = 2019 أو 2020  [CAP172S] n
+- `nxi.since` = 2017  [CAP172S] v
+- `audio.newer_style_approx` = 2018  [CAP172S] v — نحو
+- `eis.standard_year` = 2026  [AVWEB-EIS] p — إشعال إلكتروني مزدوج قياسي في طائرات Cessna المكبسية الجديدة
+- `txt.current_power` = 180 hp [TXT] v — Skyhawk الحالية
+- `reg.annual_months` = 12 calendar months [91.409 (a)] v
+- `reg.hundred_hour` = 100 hr [91.409 (b)] v
+- `reg.hundred_hour_overfly` = 10 hr [91.409 (b)] v — حد أقصى للوصول إلى مكان الفحص، تُحسب من الـ100 التالية
+- `reg.progressive_cycle_months` = 12 calendar months [91.409 (d)] v
+- `phak.standard_rate` = 3 °/s [PHAK8 Chapter 8] v
+- `phak.vsi_lag` = 6–9 s [PHAK8 Chapter 8] v
+- `phak.hi_realign` = 15 min [PHAK8 Chapter 8] v — نحو، مقابل البوصلة
+- `elt.freqs_im` = 121.5 / 243.0 MHz [IM Section 7] v — حسب IM 2004؛ 406 MHz في الطائرات الحالية needs_review
+- `elt.freq_406` = 406 MHz [IM] n — نوع ELT في 172S الحالية غير مؤكد
+- `dim.c172_span` = 11 m [W172] n — نحو؛ أبعاد الطائرات لضبط المقياس
+- `dim.b737_800_span` = 35.8 m [PRIOR] n — نحو
+- `dim.a380_span` = 79.8 m [PRIOR] n — نحو
+- `dim.b747_400_span` = 64.4 m [PRIOR] n — نحو
+- `ck.b737max_displays` = 4  [PRIOR] p — أربع شاشات LCD في 737 MAX
+- `ck.b737max_display_size` = 15.1 in [PRIOR] p — قياس كل شاشة في 737 MAX
+- `ck.a380_displays` = 8  [PRIOR] p — ثماني شاشات تفاعلية
+- `ck.a380_display_size` = 150×200 mm [PRIOR] p
+- `ck.b747_400_crts` = 6  [PRIOR] p — ست شاشات CRT
+- `ck.b747_400_crt_size` = 8×8 in [PRIOR] p
+- `ck.b747_300_items` = 971  [PRIOR] p — الأضواء والعدادات والمفاتيح في 747-300
+- `ck.b747_400_items` = 365  [PRIOR] p — في 747-400
+
+## المصادر (id | ترخيص | عنوان). us-gov = يجوز الترجمة والتكييف؛ facts = حقائق فقط بكلماتك
+
+- `PHAK` | us-gov | FAA-H-8083-25C
+- `PHAK8` | us-gov | PHAK الفصل 8
+- `AFH` | us-gov | FAA-H-8083-3C
+- `ACS` | us-gov | FAA-S-ACS-6C
+- `GEN` | us-gov | FAA-H-8083-30B
+- `AF` | us-gov | FAA-H-8083-31B
+- `PP` | us-gov | FAA-H-8083-32B
+- `AC43.13` | us-gov | AC 43.13-1B Chg 1
+- `P43D` | us-gov | 14 CFR Part 43 Appendix D
+- `91.409` | us-gov | 14 CFR 91.409
+- `IFH` | us-gov | FAA-H-8083-15B
+- `AWH` | us-gov | FAA-H-8083-28
+- `RMH` | us-gov | FAA-H-8083-2A
+- `AIM` | us-gov | AIM
+- `CUG` | us-gov | Chart User's Guide
+- `AC43-12A` | us-gov | AC43-12A
+- `AC43-9D` | us-gov | AC43-9D
+- `AC39-7D` | us-gov | AC39-7D
+- `AC43.9-1G` | us-gov | AC43.9-1G
+- `AC20-62E` | us-gov | AC20-62E
+- `AC43-4B` | us-gov | AC43-4B
+- `AC20-105C` | us-gov | AC20-105C
+- `AC91-67A` | us-gov | AC91-67A
+- `TCDS-3A12` | us-gov | FAA DRS
+- `IM` | facts | Cessna 172S Information Manual Rev 5 (2004)
+- `NAV3-IM` | facts | 172S NAV III IM (2005/2006)، Figure 7-2
+- `IPC` | facts | Lycoming PC-IO-360-L2A (2025)
+- `CRG` | facts | Garmin 190-02178-03 Rev A
+- `NXI-PG` | facts | Garmin 190-02177-00
+- `GMM` | facts | Garmin 190-02765-04 Rev 3
+- `CAP172S` | facts | CAWGP 70-1-8 (2024)
+- `CAPCL` | facts | CAP TX-435 C172S checklist
+- `TXT` | facts | Textron Cessna Skyhawk
+- `AVWEB-EIS` | facts | AVWEB-EIS
+- `TXT26` | facts | TXT26
+- `TXTEIS` | facts | TXTEIS
+- `SI1009` | facts | SI1009
+- `SI1569` | facts | SI1569
+- `SL114` | facts | SL114
+- `TAR` | facts | NZ TAR 96/15
+- `CASA-57` | facts | CASA-57
+- `CASA-53` | facts | CASA-53
+- `CASA-51` | facts | CASA-51
+- `CASA-NLG` | facts | CASA-NLG
+- `CASA-YOKE` | facts | CASA-YOKE
+- `CASA-SEAT` | facts | CASA-SEAT
+- `CASA-SID` | facts | CASA-SID
+- `TC-STEER` | facts | TC-STEER
+- `SSL28` | facts | SSL28
+- `SSL14` | facts | SSL14
+- `DPE-NXi` | facts | DPE-NXi
+- `ATA` | facts | ATA
+- `W172` | facts | W172
+- `ALECSO` | facts | المعجم الموحد لمصطلحات الطيران المدني
+- `PRIOR` | facts | بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور
+
+## المصطلحات (id | عربي | English)
+
+- `aileron` | جُنيح | Aileron
+- `elevator` | دفة الارتفاع (الرافع) | Elevator
+- `rudder` | دفة الاتجاه | Rudder
+- `flaps` | القلّابات | Flaps
+- `trim_tab` | لسان الموازنة (التريم) | Trim tab
+- `horizontal_stabilizer` | المثبت الأفقي | Horizontal stabilizer
+- `vertical_stabilizer` | المثبت العمودي | Vertical stabilizer
+- `spar` | العارضة الرئيسية | Spar
+- `rib` | الضلع | Rib
+- `stringer` | المقوّي الطولي | Stringer
+- `bulkhead` | الحاجز | Bulkhead
+- `firewall` | الجدار الناري | Firewall
+- `fuselage` | جسم الطائرة | Fuselage
+- `landing_gear` | جهاز الهبوط | Landing gear
+- `propeller` | المروحة | Propeller
+- `spinner` | مخروط المروحة | Spinner
+- `crankshaft` | عمود المرفق (الكرنك) | Crankshaft
+- `camshaft` | عمود الكامات | Camshaft
+- `piston` | المكبس (البستن) | Piston
+- `cylinder` | الأسطوانة | Cylinder
+- `magneto` | المغناطيس (الماغنيتو) | Magneto
+- `spark_plug` | شمعة الإشعال (البوجي) | Spark plug
+- `alternator` | المولد المتناوب (الدينمو) | Alternator
+- `starter` | بادئ التشغيل (السلف) | Starter
+- `circuit_breaker` | قاطع الدائرة | Circuit breaker
+- `pitot_tube` | أنبوب بيتو | Pitot tube
+- `static_port` | فتحة الضغط الساكن | Static port
+- `stall` | الانهيار الهوائي | Stall
+- `angle_of_attack` | زاوية الهجوم | Angle of attack
+- `center_of_gravity` | مركز الثقل | Center of gravity
+- `weight_and_balance` | الوزن والاتزان | Weight and balance
+- `airworthiness` | صلاحية الطيران | Airworthiness
+- `airworthiness_directive` | توجيه صلاحية الطيران | Airworthiness Directive
+- `type_certificate` | شهادة النوع | Type Certificate
+- `annual_inspection` | الفحص السنوي | Annual inspection
+- `overhaul_tbo` | العَمرة / المدة بين العَمرات | Overhaul / TBO
+- `go_around` | إعادة المحاولة | Go-around
+- `traffic_pattern` | دائرة المطار | Traffic pattern
+- `density_altitude` | الارتفاع الكثافي | Density altitude
+- `tcds` | صحيفة بيانات شهادة النوع | Type Certificate Data Sheet (TCDS)
+- `type_design` | تصميم النوع | Type design
+- `airworthiness_certificate` | شهادة صلاحية الطيران | Airworthiness certificate
+- `stc` | شهادة النوع الإضافية | Supplemental Type Certificate (STC)
+- `datum` | نقطة الإسناد | Datum (reference datum)
+- `pfd` | شاشة الطيران الرئيسية | Primary Flight Display (PFD)
+- `mfd` | الشاشة متعددة الوظائف | Multi-Function Display (MFD)
+- `adc` | حاسوب بيانات الهواء | Air Data Computer (ADC)
+- `ahrs` | نظام مرجع الموقف والاتجاه | Attitude and Heading Reference System (AHRS)
+- `attitude_indicator` | مؤشر الموقف | Attitude indicator
+- `airspeed_indicator` | مؤشر السرعة الجوية | Airspeed indicator
+- `altimeter` | مقياس الارتفاع | Altimeter
+- `vsi` | مؤشر السرعة العمودية | Vertical Speed Indicator (VSI)
+- `hsi` | مؤشر الوضع الأفقي | Horizontal Situation Indicator (HSI)
+- `cdi` | مؤشر انحراف المسار | Course Deviation Indicator (CDI)
+- `trend_vector` | سهم الاتجاه | Trend vector
+- `heading_bug` | علامة الاتجاه | Heading bug
+- `slip_skid_indicator` | مؤشر الانزلاق | Slip/skid indicator
+- `reversionary_mode` | الوضع الاحتياطي | Reversionary mode
+- `softkey` | المفتاح الوظيفي | Softkey
+- `final_approach` | الاقتراب النهائي | Final approach
+- `stabilized_approach` | الاقتراب المستقر | Stabilized approach
+- `aiming_point` | نقطة التصويب | Aiming point
+- `flare` | التسوية | Round out (flare)
+- `touchdown` | الملامسة | Touchdown
+- `ground_effect` | التأثير الأرضي | Ground effect
+- `landing_roll` | الدرج بعد الهبوط | Landing roll (rollout)
+
+## القطع (id | عربي) — من content/catalog/parts.json
+
+- `wing` الجناح العلوي المدعوم
+- `front_spar` العارضة الأمامية
+- `rear_spar` العارضة الخلفية
+- `wing_rib` ضلع الجناح
+- `wing_skin` قشرة الجناح
+- `wing_strut` دعامة الجناح
+- `wingtip` طرف الجناح
+- `fuselage` جسم الطائرة شبه الأحادي القشرة
+- `tailcone_bulkhead` الحاجز (حاجز مخروط الذيل)
+- `stringer` المقوّي الطولي
+- `firewall` الجدار الناري
+- `engine_mount` قاعدة المحرك
+- `windshield` الزجاج الأمامي
+- `cabin_door` باب المقصورة
+- `baggage_compartment` حجرة الأمتعة (المنطقتان 1 و2)
+- `seats_rails` المقاعد وسككها
+- `safety_belts` أحزمة الأمان وأحزمة الكتف
+- `control_lock` قفل أدوات التحكم
+- `cabin_heat_air_controls` أزرار تدفئة وتهوية المقصورة
+- `defroster_outlets` فتحات إزالة الضباب
+- `horizontal_stabilizer` المثبت الأفقي
+- `elevator` دفة الارتفاع (الرافع)
+- `elevator_trim_tab` لسان موازنة دفة الارتفاع
+- `vertical_stabilizer` المثبت العمودي (الزعنفة)
+- `rudder` دفة الاتجاه
+- `control_wheel` عجلة التحكم (المقود)
+- `rudder_pedals` دواسات دفة الاتجاه
+- `aileron` الجُنيح
+- `wing_flaps` القلّابات أحادية الشق
+- `flap_switch_indicator` ذراع مفتاح القلابات ومؤشر وضعها
+- `trim_wheel_indicator` عجلة الموازنة ومؤشرها
+- `control_cable` كابل التحكم
+- `pulley` البكرة
+- `bellcrank` الذراع الزاوي
+- `turnbuckle` وصلة الشد
+- `main_gear_strut` دعامة العجلة الرئيسية الفولاذية النابضية
+- `nose_gear_strut` دعامة العجلة الأمامية الممتصة للصدمات (هواء/زيت)
+- `steering_bungee` نابض التوجيه
+- `shimmy_damper` مخمد الاهتزاز
+- `nose_gear_fork` شوكة العجلة الأمامية
+- `main_wheel_tire` العجلة والإطار الرئيسي
+- `nose_wheel_tire` العجلة والإطار الأمامي
+- `wheel_fairing` غطاء العجلة الانسيابي
+- `disc_brake` مجموعة المكبح القرصي
+- `brake_master_cylinder` الأسطوانة الرئيسية للمكابح
+- `engine_io360` محرك لايكومنغ IO-360-L2A
+- `crankcase` علبة المرفق
+- `crankshaft` عمود المرفق
+- `camshaft` عمود الكامات
+- `connecting_rod` ذراع التوصيل
+- `piston_rings` المكبس والحلقات
+- `cylinder_assembly` مجموعة الأسطوانة
+- `valves` صمامات السحب والعادم
+- `rocker_box_cover` غطاء صندوق الأذرع المتأرجحة
+- `intercylinder_baffle` حاجز التبريد بين الأسطوانات
+- `intake_pipe` أنبوب السحب
+- `accessory_housing` علبة الملحقات
+- `tach_drive` محرك عداد الدورات
+- `oil_pump` مضخة الزيت
+- `oil_sump_screen` حوض الزيت ومصفاة الشفط
+- `oil_filler_dipstick` غطاء تعبئة الزيت ومقياس المستوى
+- `oil_filter` مرشح الزيت كامل التدفق
+- `oil_cooler` مبرّد الزيت
+- `oil_cooler_bypass_valve` صمام تجاوز مبرد الزيت
+- `fuel_tank` خزان الوقود المدمج في الجناح
+- `fuel_filler_cap` غطاء تعبئة الوقود المهوّى
+- `fuel_vent_line` خط تهوية الوقود مع صمام عدم الرجوع
+- `fuel_sampler_drain` كأس أخذ عينة الوقود وصمام التصريف
+- `fuel_selector_valve` صمام انتقاء خزان الوقود
+- `fuel_shutoff_valve` صمام قطع الوقود
+- `fuel_reservoir_tank` خزان الوقود الاحتياطي الصغير
+- `fuel_strainer` مصفاة الوقود
+- `aux_fuel_pump` مضخة الوقود الإضافية
+- `engine_fuel_pump` مضخة الوقود الميكانيكية
+- `fuel_air_control_unit` وحدة التحكم بالوقود والهواء (الحاقن)
+- `fuel_distribution_valve` صمام توزيع الوقود (المشعب)
+- `fuel_injection_nozzle` فوهة حقن الوقود
+- `induction_air_filter` مرشح هواء السحب
+- `air_box` صندوق الهواء
+- `alternate_air_door` باب الهواء البديل
+- `exhaust_riser` أنبوب العادم الصاعد
+- `muffler_heat_shroud` كاتم الصوت مع غلاف التسخين
+- `tailpipe` أنبوب العادم الخلفي
+- `cowling_baffling` غطاء المحرك والحواجز
+- `magnetos` المغناطيس (الماغنيتو) الأيسر والأيمن
+- `ignition_harness` حزمة أسلاك الإشعال
+- `spark_plug` شمعة الإشعال (البوجي)
+- `ignition_switch` مفتاح الإشعال
+- `starter_motor` محرك بادئ التشغيل (السلف)
+- `propeller` مروحة ماكولي ثابتة الخطوة
+- `spinner` مخروط المروحة
+- `battery` البطارية 24 فولت
+- `alternator_belt` المولد المتناوب (الدينمو) والسير
+- `alternator_control_unit` وحدة تحكم المولد
+- `power_distribution_jbox` وحدة توزيع الطاقة
+- `master_avionics_switches` المفتاح الرئيسي ومفتاح الإلكترونيات
+- `external_power_receptacle` مقبس الطاقة الخارجية
+- `pitot_static` أنبوب بيتو المسخّن وفتحة الضغط الساكن
+- `g1000_displays_gi275` شاشات G1000 NXi والجهاز الاحتياطي GI 275
+- `elt` جهاز إرسال تحديد الموقع في الطوارئ
+
+## نقاط القمرة (الملحق D، استخدم المعرفات الإنجليزية الصغيرة فقط)
+
+NXi (الشاشات والإطار): pfd (GDU 1050)، mfd (GDU 1054/1054B)، audio_panel (GMA 1347 مع display_backup الأحمر)، standby_2017_2022 (سرعة وموقف وارتفاع ميكانيكية)، standby_gi275 (2023+)، afcs_keys على إطار MFD (AP، FD، NAV، ALT، VS، FLC، HDG، APR، VNV، NOSE UP، NOSE DN؛ مواقعها needs_review)، ga_button، aoa_indicator، magnetic_compass.
+أزرار الإطار (مرقمة في دليل NXi): nav_vol_id، nav_ff_transfer، nav_knob، hdg_knob (MFD)، joystick (مدى الخريطة والتحريك)، crs_baro، com_knob، com_ff_transfer (EMERG)، com_vol_sq، direct_to، fpl، clr (DFLT MAP)، menu، proc، ent، fms_knob، alt_knob (MFD). أزرار PFD السفلية (softkeys): PFD Opt، Map/HSI، TMR/REF، CDI، OBS، XPDR، Nearest، ADF/DME.
+عناصر PFD: attitude (سلم الميل، مؤشر الانعطاف الثابت، مثلث الانزلاق)، airspeed_tape (شريط ألوان، علامات V-speeds، سهم الاتجاه)، altitude_tape (علامة الارتفاع المختار، BARO)، hsi (علامة الاتجاه، المسار المختار، CDI). شريط EIS لطائرة 172S: RPM، FFLOW GPH، OIL PSI، OIL °F، FUEL QTY GAL، EGT/CHT، BUS VOLTS M/E، BATT AMPS M/S.
+اللوحة السفلى والمنصة (المرجع Figure 7-2 في NAV3-IM مع تعديلات NXi: إزالة KAP 140 ونقل مفاتيح AFCS إلى إطار MFD، واستبدال الأجهزة الاحتياطية بـGI 275 في 2023+): master_switch (ALT/BAT)، stby_batt_switch مع مصباح الاختبار، avionics_switch (BUS 1/2)، dimming_panel، ap_trim_disconnect، mic_switch، electrical_switches (الأضواء وتسخين البيتو؛ الترتيب needs_review)، elt_remote، hour_meter، cabin_heat، cabin_air، flap_lever_indicator، mixture (زر قفل)، throttle (قفل احتكاك)، fuel_shutoff_valve، fuel_selector (BOTH/LEFT/RIGHT)، power_outlet_12v_10a، aux_audio_jack، trim_wheel_indicator، alt_static_valve، cb_ess_bus، chart_light_dimmer، cb_avn_bus1، cb_avn_bus2، parking_brake، cb_bus1، cb_bus2، cb_xfeed، ignition_switch (MAGNETOS، مع ملاحظة dual EIS في 2026+)، hand_mic، control_wheel (PTT، CWS، فصل الطيار الآلي والتريم).
+الكلاسيكية (من IM التناظري 2004): asi (نافذة TAS)، ai (فاكيوم)، altimeter (ثلاث إبر ونافذة Kollsman، والزر أسفل يسار)، turn_coordinator (كهربائي مع الكرة)، heading_indicator (فاكيوم، زر البطاقة أسفل يسار، وزر العلامة أسفل يمين)، vsi، ammeter_vacuum (أسفل يسار اللوحة)، clock_oat_voltmeter (أعلى يسار)، annunciators (VOLTS أحمر تحت 24.5 V، وL VAC/VAC R كهرماني)، tach، oil_temp_press، fuel_qty_l_r، egt، light_switches_breakers (أسفل يسار، للأعلى تشغيل)، pitot_heat، alt_static (تحت الخانق)، dimmers (GLARESHIELD وPEDESTAL وPANEL وRADIO)، cabin_heat_air، elt_remote (أعلى وسط لوحة المساعد)، radio_stack (KX-155A Nav/Com، وKT-76C transponder، وKMA-26 audio). مواضع عدادات المحرك وفروق 172N/P needs_review.
+التسلسل المرجعي لقائمة «قبل التشغيل/التشغيل» (NXi مع GI 275؛ للمرجع فقط، أعد صياغته بكلماتك) [CAPCL]: الفحص الخارجي مكتمل، وإحاطة الركاب، والمقاعد والأحزمة، واختبار الفرامل وتثبيتها، والقواطع كلها داخلة، والمعدات الكهربائية مطفأة، وAVIONICS مطفأ، ومنتقي الوقود على BOTH، وصمام القطع مدفوع للداخل. ثم: الخانق مفتوح ربع إنش، والخليط على القطع، واختبار STBY BATT لمدة 10 ثوانٍ (المصباح الأخضر يبقى مضيئاً) ثم ARM والتأكد من تشغيل PFD، ولا علامات X حمراء على مؤشرات المحرك، وE BUS 24 V أو أكثر، وM BUS 1.5 V أو أقل، وBATT S تُظهر تفريغاً، ومنطقة المروحة خالية، وMASTER تشغيل، والمنارة تشغيل. للمحرك البارد فقط: مضخة الوقود تشغيل، والخليط غني حتى يستقر تدفق الوقود ثم قطع، والمضخة إطفاء. ثم MAGNETOS على START، وتقديم الخليط عند الدوران، وفحص ضغط الزيت، والأمبير موجب، وLOW VOLTS منطفئ، وأضواء الملاحة، وAVIONICS تشغيل، وفحص قاعدة بيانات MFD ثم ENT، وESP حسب الرغبة، وتصفير مجمّع الوقود، وضبط مقياسي الارتفاع (PFD والاحتياطي) والترانسبوندر، والقلابات للأعلى، وتحرير فرامل الوقوف.
+
+## المخططات (diagram)
+
+four_forces, airfoil_aoa, control_surfaces, cable_pulley_bellcrank, fuel_system_172s, electrical_bus_172s, pitot_static, vacuum_system, four_stroke_cycle, engine_layout_io360, oil_system, ignition_system, landing_gear_172, traffic_pattern, airspace_classes, wind_triangle, weight_balance_cg, vsi_lag, turn_coordinator, inspection_groups, corrosion_types, safety_wire, rivet_types, semi_monocoque, load_factor, density_altitude, stall_progression, crosswind_components, maintenance_docs, airworthiness_chain
+
+## needs_review_seed (لا تُعرض كحقائق مؤكدة)
+
+ابدأ هذه بحالة needs_review، ولا تعرضها كحقائق مؤكدة:
+- قيم TCDS 3A12: مدى حركة الأسطح (الجنيحات والارتفاع والاتجاه والتريم)، ومدى مركز الثقل، ونقطة الإسناد، ووسيلة التسوية، وآخر مراجعة (من FAA DRS).
+- رقم TBO لمحرك IO-360-L2A (من SI 1009BF؛ ذكر بحث سابق خياراً بـ2,600 ساعة للمحركات الجديدة ولم يُعَد التحقق منه).
+- عناوين فصول AC 43.13-1B من 8 إلى 13.
+- نوع ELT وتردد 406 MHz في طائرات 172S الحالية (IM 2004 يذكر 121.5 و243.0 MHz).
+- GMA 1360 مقابل GMA 1347 في طائرات NXi الجديدة، ومواقع مفاتيح AFCS على الإطار، وترتيب وتسميات مفاتيح الأضواء وتسخين البيتو في NXi، ووظائف وحجم GI 275 في تركيب 172، وشكل مفتاح التشغيل مع dual EIS. لا دليل على استخدام GDU 1060 في 172.
+- مطابقة سرعات وحدود IM 2004 لـPOH طائرات NXi الحالية.
+- كل أرقام 172N/P: السرعات، والوقود، والقلابات، ولوحة العدادات، ومواقع عدادات المحرك، والكاربوريتر وتسخينه، والـprimer، ومنتقي الوقود بموقع OFF في طرازات ما قبل 1996.
+- اعتماد 172S للدوران اللولبي المقصود في فئة utility: لا تذكره أصلاً.
+- أرقام فقرات Part 61 وPart 91 (61.23، 61.56، 61.57، 91.103، 91.151، 91.155، 91.205، 91.213): تحقق منها في eCFR قبل الاستشهاد. وتاريخ نفاذ ACS 6C (المنشور مؤرخ November 2023).
+- أبعاد الطائرات لضبط المقياس (باع جناح 172 نحو 11 m، و737-800 نحو 35.8 m، وA380 نحو 79.8 m، و747-400 نحو 64.4 m)، ونوع مقطع جناح 172.
+- حدود تسوية المروحة، ونقاط الرفع (jack points)، وعزوم الشد، وتوترات الكابلات، وأرقام القطع: كلها في وثائق مدفوعة، فلا تنشرها.
+- القطع المعلّمة verify في الملحق C.
+- تفاصيل 737 NG و747-8، وأسماء شاشات A380 (PFD وND وEWD وSD وMFD وOIT)، وتسمية KCCU.
+- كل مصطلح عربي في glossary اقتراح إلى أن يُطابَق مع «المعجم الموحد لمصطلحات الطيران المدني» (ALECSO مع المنظمة العربية للطيران المدني ACAO، 1,950 مصطلحاً) أو وثائق ICAO العربية.
+
+## قواعد ثابتة من البرومبت
+- إخلاء كل درس يعرضه الموقع (disclaimer:true).
+- لا شعارات، لا أرقام قطع P/N، لا نسخ حرفي من Cessna/Garmin/Lycoming، لا قوائم فحص منسوخة.
+- لوائح FAA نموذج مرجعي؛ السلطة المحلية (مثل سلطة الطيران المدني العراقية) قد تختلف.
+- لا تذكر اعتماد 172S للدوران اللولبي المقصود.
+- G1000: اكتب «G1000 NXi-style» عند وصف الواجهة؛ Garmin وG1000 علامتان تجاريتان.

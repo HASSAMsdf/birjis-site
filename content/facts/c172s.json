@@ -486,6 +486,33 @@
   "note": ""
  },
  {
+  "key": "flaps.setting_10",
+  "value": 10,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
+  "key": "flaps.setting_20",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
+  "key": "flaps.setting_30",
+  "value": 30,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
   "key": "speed.vne",
   "value": 163,
   "unit": "KIAS",

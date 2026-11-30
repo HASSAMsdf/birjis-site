@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+// Builds the v2 pages into dist/site (after build.sh + mksite.py made the app at /):
+//   /c172/ (section hub + 3D viewer), /c172/lessons/ (+ one page per visible lesson), /c172/parts/ (+ one page per part),
+//   /c172/cockpit/, /b737/, /a380-b747/, /account/, /admin/, /credits/, /about/, /contact/, /privacy/, /terms/, /refund/, /404.html,
+//   sitemap.xml (merged), manifest.webmanifest + icons, and the assets in /v2/<hash>/ (cached for a year: a change makes a new folder).
+// Public pages carry only catalog data (titles, summaries, part names). Free lessons (first of each unit) are prerendered in full;
+// paid bodies are fetched from /api/lesson/... after the server checks the entitlement (tools/pages/paid.mjs keeps them out of here).
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
+import * as esbuild from "esbuild";
+import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
+import { publishDrafts, loadFacts, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/site");
+const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+const CFG = rd("site.config.json"), URL0 = CFG.site_url.replace(/\/?$/, "/"), DRAFTS = publishDrafts();
+const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
+const NOT_AFFILIATED = "بيرجس موقع تعليمي مستقل، غير تابع لـBoeing أو Airbus أو Textron Aviation أو Garmin أو Lycoming ولا معتمد منها؛ الأسماء تُستخدم للتعريف بالطائرات فقط. Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.";
+if (!fs.existsSync(path.join(OUT, "index.html"))) { console.error("dist/site/index.html missing: run ./build.sh && python3 tools/mksite.py first"); process.exit(1); }
+
+// ---------- data
+const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
+const SECTIONS = rd("content/sections.json"), PRICING = rd("config/pricing.json"), SOURCES = rd("content/sources.json");
+const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
+const FREE = freeLessonIds(), LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));
+const lessonVisible = (id) => LESSONS[id] && visible(LESSONS[id], DRAFTS);
+const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
+const DIAGRAMS = fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)) : [];
+
+// ---------- assets: /v2/<hash>/ (bundled with esbuild: three.js 0.187 + the viewer + the cockpit, minified)
+const SRC = path.join(ROOT, "site/v2"); const tmp = path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
+await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, target: ["es2020", "chrome80", "safari14"],
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
+fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
+if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
+for (const extra of ["viewer/poster.svg"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
+const SITE_DATA = { sources: Object.fromEntries(SOURCES.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])), parts: partName, diagrams: DIAGRAMS,
+  modules: Object.fromEntries(["engineer", "pilot"].flatMap((t) => [...new Set(CAT[t].map((c) => c.module))].map((m) => [m, CAT[t].filter((c) => c.module === m).map((c) => c.id)]))) };
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const H = crypto.createHash("sha256"); for (const f of walk(tmp).sort()) H.update(path.relative(tmp, f) + fs.readFileSync(f)); H.update(JSON.stringify(SITE_DATA));
+const HASH = H.digest("hex").slice(0, 10), ASSET = `/v2/${HASH}/`;
+fs.writeFileSync(path.join(tmp, "site-data.js"), `window.BIRJIS_SOURCES=${JSON.stringify(SITE_DATA.sources)};window.BIRJIS_PARTS=${JSON.stringify(SITE_DATA.parts)};window.BIRJIS_DIAGRAMS=${JSON.stringify(SITE_DATA.diagrams)};window.BIRJIS_MODULES=${JSON.stringify(SITE_DATA.modules)};window.BIRJIS_ASSET=${JSON.stringify(ASSET)};`);
+fs.rmSync(path.join(OUT, "v2"), { recursive: true, force: true }); fs.cpSync(tmp, path.join(OUT, "v2", HASH), { recursive: true });
+
+// ---------- page shell
+const NAV = [["/", "التطبيق"], ["/c172/", "سيسنا 172"], ["/b737/", "بوينغ 737"], ["/a380-b747/", "A380 و747"]];
+const FONT_PRELOAD = ["ibm-plex-sans-arabic-arabic-400-normal.woff2", "ibm-plex-sans-arabic-arabic-700-normal.woff2"];
+const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [500, "500"], [600, "600"], [700, "700"]]) for (const [sub, ur] of [["arabic", "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"], ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"]])
+  f.push(`@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:${w};src:url(/vendor/fonts/ibm-plex-sans-arabic-${sub}-${ws}-normal.woff2) format('woff2');unicode-range:${ur}}`);
+  f.push("@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}"); return f.join(""); };
+function page({ title, desc, p, body, jsonld, noindex, scripts = [], ogType = "website", crumbs }) {
+  const canon = URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
+  const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(t)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${esc(canon)}">`}
+<meta name="theme-color" content="#09090B">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo.png" type="image/png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="بيرجس"><meta property="og:locale" content="ar_IQ">
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canon)}"><meta property="og:image" content="${URL0}og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${URL0}og.png">
+${FONT_PRELOAD.map((f) => `<link rel="preload" href="/vendor/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join("\n")}
+<style>${fontFaces()}</style>
+<link rel="stylesheet" href="${ASSET}base.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+<script src="${ASSET}site-data.js" defer></script>
+<script type="module" src="${ASSET}common.js"></script>
+${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="بيرجس، الصفحة الرئيسية للتطبيق"><img src="/logo.png" alt="" width="30" height="30"><span>بيرجس</span></a>
+<nav class="nav" aria-label="الأقسام">${nav}</nav><a class="acct" id="acctChip" href="/account/">تسجيل الدخول</a></div></header>
+<main id="main"><div class="wrap">
+${crumbs ? `<nav class="crumbs" aria-label="مسار الصفحة">${crumbs.map(([h, l], i) => (i < crumbs.length - 1 ? `<a href="${h}">${esc(l)}</a><span class="sep" aria-hidden="true">‹</span>` : `<span aria-current="page">${esc(l)}</span>`)).join("")}</nav>` : ""}
+${body}
+</div></main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div><strong style="color:var(--ink)">بيرجس</strong><p>تعلّم هندسة صيانة الطائرات والطيران بالعربية، بمجسّمات ثلاثية الأبعاد وقمرة تفاعلية.</p></div>
+<div><strong>الموقع</strong><ul><li><a href="/about/">من نحن</a></li><li><a href="/contact/">تواصل معنا</a></li><li><a href="/credits/">المصادر والاعتمادات</a></li></ul></div>
+<div><strong>السياسات</strong><ul><li><a href="/privacy/">الخصوصية</a></li><li><a href="/terms/">الشروط</a></li><li><a href="/refund/">سياسة الاسترجاع</a></li></ul></div>
+<div><strong>تابعنا</strong><ul><li><a href="/contact/#social">إنستغرام · تيليغرام · تيك توك</a></li></ul></div>
+</div><p class="legal">${esc(NOT_AFFILIATED)}<br>${esc(NOTICE)}.</p></div></footer>
+</body>
+</html>
+`;
+}
+const write = (p, html) => { const f = path.join(OUT, p.replace(/^\//, ""), p.endsWith(".html") ? "" : "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+const PUBLIC = [];   // sitemap
+const add = (p, html, prio = "0.6") => { write(p, html); PUBLIC.push([p, prio]); };
+const priceOf = (id) => PRICING.sections[String(id)];
+const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
+const lessonUrl = (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`;
+const PLANE = {   // original simple silhouettes (top view), not traced from any document
+  c172: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 22c7 0 10 10 10 22v36h120c6 0 8 4 8 8v4c0 4-2 6-8 6H170v34l34 6c4 1 5 3 5 6v4H111v-4c0-3 1-5 5-6l34-6v-34H30c-6 0-8-2-8-6v-4c0-4 2-8 8-8h120V44c0-12 3-22 10-22z"/><path d="M150 14h20" stroke="#3CC4C6"/></g></svg>',
+  b737: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 10c6 0 9 8 9 20v52l105 34v10l-105-18v38l26 14v8l-35-8-35 8v-8l26-14v-38L46 126v-10l105-34V30c0-12 3-20 9-20z"/><ellipse cx="108" cy="104" rx="6" ry="12" stroke="#3CC4C6"/><ellipse cx="212" cy="104" rx="6" ry="12" stroke="#3CC4C6"/></g></svg>',
+  wide: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 6c8 0 12 10 12 24v46l130 46v12l-130-26v42l30 16v8l-42-10-42 10v-8l30-16v-42L18 134v-12l130-46V30c0-14 4-24 12-24z"/><g stroke="#3CC4C6"><ellipse cx="96" cy="112" rx="6" ry="11"/><ellipse cx="62" cy="122" rx="6" ry="11"/><ellipse cx="224" cy="112" rx="6" ry="11"/><ellipse cx="258" cy="122" rx="6" ry="11"/></g></g></svg>',
+};
+const secCard = (s, i) => { const pr = priceOf(s.id); return `<article class="card sec rv" style="--i:${i}" data-sec="${s.id}" data-href="${s.path}/"><div class="art">${PLANE[s.id === 1 ? "c172" : s.id === 2 ? "b737" : "wide"]}</div>
+<h3><a href="${s.path}/" style="color:inherit;text-decoration:none">${esc(s.name_ar)}</a></h3><p class="muted">${esc(s.summary_ar)}</p>
+<div class="price"><b>$${pr.price_usd}</b><span>سنوياً · اشتراك مستقل لهذا القسم</span></div><div class="state"></div>
+<div class="toolbar"><a class="btn buy" href="/account/?buy=${s.id}">اشترك</a><a class="btn ghost" href="${s.path}/">استكشف القسم</a></div></article>`; };
+
+// ---------- /c172/ hub
+const c172 = SECTIONS[0];
+const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.group, p.schematic])))}">
+<div class="poster"><div class="art" style="aspect-ratio:16/9;max-width:860px;margin:auto;display:grid;place-items:center">${PLANE.c172}</div><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p>
+<p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
+<details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items">${PCAT.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
+<p class="muted" style="font-size:13px">المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم.</p></section>`;
+add("/c172/", page({ title: "سيسنا 172: 200 درس و100 قطعة تفاعلية", desc: "قسم سيسنا 172 في بيرجس: 100 درس لمهندسي الصيانة و100 درس للطيارين، و100 قطعة على مجسّم ثلاثي الأبعاد، وقمرة G1000 NXi-style وكلاسيكية تفاعلية.", p: "/c172/",
+  scripts: entries.includes("viewer/main.js") ? ["viewer/main.js"] : [],
+  jsonld: { "@context": "https://schema.org", "@type": "Course", name: "سيسنا 172 — بيرجس", description: c172.summary_ar, inLanguage: "ar", provider: { "@type": "Organization", name: "بيرجس", url: URL0 },
+    offers: { "@type": "Offer", price: priceOf(1).price_usd, priceCurrency: "USD", category: "Subscription" }, hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "P1Y" } },
+  body: `<section class="hero"><span class="eyebrow rv">القسم 1</span><h1 class="rv" style="--i:1">سيسنا 172 من الداخل والخارج</h1>
+<p class="lead rv" style="--i:2">مجسّم ثلاثي الأبعاد بـ100 قطعة مسمّاة، و200 درس عربي للمهندس والطيار، وقمرة تتعلم فيها كل زر. اشتراك سنوي واحد <bdi>$${priceOf(1).price_usd}</bdi>.</p>
+<div class="toolbar rv" style="--i:3"><a class="btn" href="#viewer">استكشف المجسّم</a><a class="btn ghost" href="/c172/lessons/">الدروس</a><a class="btn ghost" href="/c172/cockpit/">القمرة</a><a class="btn ghost" href="/c172/parts/">القطع</a></div></section>
+${viewerBlock}
+<h2>مساراتك</h2><div class="grid">
+<a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">100 درس في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">11 وحدة</span></a>
+<a class="card rv" style="--i:2;text-decoration:none;color:inherit" href="/c172/lessons/#pilot"><h3>مسار الطيار</h3><p class="muted">100 درس من الديناميكا الهوائية إلى الطوارئ، مرتبة على مهام ACS للطيار الخاص.</p><span class="chip">12 وحدة</span></a>
+<a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/c172/cockpit/"><h3>القمرة التفاعلية</h3><p class="muted">لوحة G1000 NXi-style بنسختيها، ولوحة كلاسيكية، واستكشاف واختبار وقائمة فحص ومحاكاة وأعطال.</p></a>
+</div>
+<h2>اشتراك القسم</h2><div class="grid">${secCard(c172, 0)}</div>` }), "0.9");
+
+// ---------- lessons catalog + pages
+const catBody = ["engineer", "pilot"].map((t) => { const mods = [...new Set(CAT[t].map((c) => c.module))];
+  return `<div data-track="${t}" id="${t}"${t === "pilot" ? " hidden" : ""}><div class="mods">${mods.map((m, mi) => { const items = CAT[t].filter((c) => c.module === m);
+    return `<details class="mod"${mi === 0 ? " open" : ""}><summary><span class="chip"><bdi>${m}</bdi></span>${esc(items[0].module_title_ar)}</summary><ul class="items">${items.map((c) => {
+      const L = LESSONS[c.id], vis = lessonVisible(c.id), tag = FREE.has(c.id) ? '<span class="chip ok">مجاني</span>' : '<span class="chip lock">للمشتركين</span>';
+      const st = !L ? '<span class="chip lock">قيد الإعداد</span>' : !vis ? '<span class="chip draft">قيد المراجعة</span>' : L.status === "draft" ? '<span class="chip draft">مسودة</span>' : "";
+      return vis ? `<li data-done="${c.id}"><a href="${lessonUrl(c.id)}"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)}</span>${st}${tag}</a></li>`
+        : `<li><span class="na"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)}</span>${st}</span></li>`; }).join("")}</ul></details>`; }).join("")}</div></div>`; }).join("");
+add("/c172/lessons/", page({ title: "دروس سيسنا 172: مسار المهندس ومسار الطيار", desc: "200 درس عربي عن سيسنا 172: 100 لمهندسي الصيانة و100 للطيارين، مع اختبارات وربط بالمجسّم والقمرة.", p: "/c172/lessons/",
+  crumbs: [["/c172/", "سيسنا 172"], ["/c172/lessons/", "الدروس"]],
+  body: `<h1>دروس سيسنا 172</h1><p class="lead">أول درس من كل وحدة مجاني. الدروس تُنشر بعد مراجعة مهندس أو طيار مؤهل.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">مسار المهندس (100)</button><button role="tab" aria-selected="false" data-for="pilot">مسار الطيار (100)</button></div>
+<p><input id="q" class="search" type="search" placeholder="ابحث في عناوين الدروس…" aria-label="ابحث في الدروس" dir="auto"></p>${catBody}
+<script>if(location.hash==="#pilot")addEventListener("DOMContentLoaded",()=>document.querySelector('[data-for="pilot"]').click())</script>` }), "0.8");
+for (const t of ["engineer", "pilot"]) CAT[t].forEach((c, i) => {
+  if (!lessonVisible(c.id)) return; const L = LESSONS[c.id], free = FREE.has(c.id), url = lessonUrl(c.id);
+  const prev = CAT[t][i - 1], next = CAT[t][i + 1];
+  const ctx = { facts: FACTS, glossary: GLOSS, sources: SITE_DATA.sources, diagrams: new Set(DIAGRAMS), asset: ASSET, partName: (p) => partName[p] };
+  const meta = [TRACK[t], `<bdi>${c.module}</bdi> · ${esc(c.module_title_ar)}`, LEVEL[L.level], `${L.duration_min} دقيقة`, ...(L.ata || []).map((a) => `<bdi>ATA ${esc(a)}</bdi>`), ...(L.acs || []).map((a) => `<bdi>ACS ${esc(a)}</bdi>`)];
+  add(url, page({ title: `${c.title_ar} (${c.id})`, desc: L.summary_ar, p: url, ogType: "article",
+    crumbs: [["/c172/", "سيسنا 172"], ["/c172/lessons/", "الدروس"], [`/c172/lessons/#${t}`, TRACK[t]], [url, c.id]],
+    jsonld: { "@context": "https://schema.org", "@type": "LearningResource", name: c.title_ar, alternateName: c.title_en, description: L.summary_ar, inLanguage: "ar", learningResourceType: "Lesson",
+      educationalLevel: L.level, timeRequired: `PT${L.duration_min}M`, isAccessibleForFree: free, teaches: L.objectives_ar,
+      isPartOf: { "@type": "Course", name: "سيسنا 172 — بيرجس", url: URL0 + "c172/" }, provider: { "@type": "Organization", name: "بيرجس", url: URL0 } },
+    body: `<article class="lesson" data-lesson="${c.id}" data-section="1" data-free="${free ? 1 : 0}">
+<h1>${esc(c.title_ar)}</h1><p class="en"><bdi>${esc(c.title_en)}</bdi> · <bdi>${c.id}</bdi></p>
+<p id="draftBadge" ${L.status === "draft" ? "" : "hidden"}><span class="badge-draft">مسودة قيد المراجعة</span></p>
+<div class="meta">${meta.map((m) => `<span class="chip">${m}</span>`).join("")}${free ? '<span class="chip ok">مجاني</span>' : '<span class="chip lock">للمشتركين</span>'}</div>
+<p class="lead">${esc(L.summary_ar)}</p>
+<div id="lessonBody">${free ? lessonBody(L, ctx) : `<noscript><p class="err">فعّل JavaScript لعرض الدرس.</p></noscript>`}</div>
+<section id="askBox" class="card" data-ctx="${esc(`درس ${c.id}: ${c.title_ar}`)}" style="margin-top:24px"><h2 style="margin-top:0">اسأل ميسلون عن هذا الدرس</h2>
+<form><textarea name="q" rows="3" maxlength="600" dir="auto" class="search" style="max-width:100%;width:100%" aria-label="سؤالك" placeholder="مثلاً: لماذا…؟"></textarea><div class="toolbar"><button class="btn">اسأل</button></div></form><p class="ans" aria-live="polite"></p></section>
+<nav class="toolbar" aria-label="التنقل بين الدروس">${prev ? `<a class="btn ghost" href="${lessonVisible(prev.id) ? lessonUrl(prev.id) : "/c172/lessons/"}"><span class="dir-icon" aria-hidden="true">→</span> السابق: <bdi>${prev.id}</bdi></a>` : ""}${next ? `<a class="btn ghost" href="${lessonVisible(next.id) ? lessonUrl(next.id) : "/c172/lessons/"}">التالي: <bdi>${next.id}</bdi> <span class="dir-icon" aria-hidden="true">←</span></a>` : ""}</nav>
+</article>` }), "0.7");
+});
+
+// ---------- parts catalog + pages (names are free; the detailed card is paid)
+const groups = [...new Set(PCAT.map((p) => p.group))];
+add("/c172/parts/", page({ title: "قطع سيسنا 172: 100 قطعة تفاعلية", desc: "100 قطعة من هيكل سيسنا 172 ومحركها وأنظمتها، بأسمائها العربية والإنجليزية وفصول ATA، مع عرضها على المجسّم.", p: "/c172/parts/",
+  crumbs: [["/c172/", "سيسنا 172"], ["/c172/parts/", "القطع"]],
+  body: `<h1>القطع المئة</h1><p class="lead">أسماء القطع ومكانها على المجسّم مجانية للجميع. البطاقة التفصيلية للمشتركين.</p><p><input id="q" class="search" type="search" placeholder="ابحث عن قطعة…" aria-label="ابحث عن قطعة" dir="auto"></p>
+<div class="mods">${groups.map((g, gi) => { const items = PCAT.filter((p) => p.group === g); return `<details class="mod"${gi < 2 ? " open" : ""}><summary><span class="chip"><bdi>${g}</bdi></span>${esc(items[0].group_title_ar)}</summary><ul class="items">${items.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span><span class="chip"><bdi>ATA ${esc(p.ata)}</bdi></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>`; }).join("")}</div>` }), "0.7");
+for (const c of PCAT) { const P = PARTS[c.id]; const url = `/c172/parts/${c.id}/`;
+  const fn = P?.function_ar ? inline(P.function_ar, FACTS) : "";
+  add(url, page({ title: `${c.name_ar} (${c.name_en})`, desc: P?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || `${c.name_ar} في سيسنا 172: مكانها على المجسّم وفصل ATA ${c.ata}.`, p: url,
+    crumbs: [["/c172/", "سيسنا 172"], ["/c172/parts/", "القطع"], [url, c.name_ar]],
+    jsonld: { "@context": "https://schema.org", "@type": "LearningResource", name: `${c.name_ar} — ${c.name_en}`, inLanguage: "ar", learningResourceType: "Interactive part", isPartOf: { "@type": "Course", name: "سيسنا 172 — بيرجس" } },
+    body: `<article class="lesson" data-part="${c.id}"><h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من 100</p>
+<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
+${fn ? `<p class="lead">${fn}</p>` : ""}
+<a class="cta show3d" href="/c172/?parts=${c.id}#viewer"><span class="ic" aria-hidden="true">◎</span><span>اعرضها على الطائرة<small>${esc(c.name_ar)}</small></span></a>
+<div id="partDetail"></div>
+<section id="askBox" class="card" data-ctx="${esc(`قطعة سيسنا 172: ${c.name_ar} (${c.name_en})`)}" style="margin-top:24px"><h2 style="margin-top:0">اسأل ميسلون عن هذه القطعة</h2><form><textarea name="q" rows="3" maxlength="600" dir="auto" class="search" style="max-width:100%;width:100%" aria-label="سؤالك"></textarea><div class="toolbar"><button class="btn">اسأل</button></div></form><p class="ans" aria-live="polite"></p></section>
+<p class="disclaimer">${esc(DISCLAIMER)}</p></article>` }), "0.5"); }
+
+// ---------- cockpit page
+add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/",
+  scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
+  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب G1000 NXi-style (وليست صورة لجهاز Garmin). Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.</p><div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
+
+// ---------- sections 2 and 3
+for (const s of SECTIONS.slice(1)) add(s.path + "/", page({ title: `${s.name_ar}: القسم ${s.id}`, desc: s.summary_ar, p: s.path + "/",
+  body: `<section class="hero"><span class="eyebrow">القسم ${s.id}</span><h1>${esc(s.name_ar)}</h1><p class="lead">${esc(s.summary_ar)}</p>
+<div class="toolbar"><a class="btn" href="/?ac=${s.aircraft[0]}">افتح المجسّم في التطبيق</a>${s.aircraft[1] ? `<a class="btn ghost" href="/?ac=${s.aircraft[1]}">${s.aircraft[1] === "b747" ? "بوينغ 747" : s.aircraft[1]}</a>` : ""}<a class="btn ghost" href="${s.path}/cockpit/">القمرة (المناطق)</a></div></section>
+<div class="grid">${secCard(s, 0)}</div><div id="legacyLib" data-sec="${s.id}"></div>` }), "0.7");
+
+// ---------- account, admin, info pages
+add("/account/", page({ title: "حسابي", desc: "اشتراكاتك في أقسام بيرجس، والتجديد، وأكواد التفعيل، ورحلتك التعليمية.", p: "/account/", noindex: true, body: `<h1>حسابي</h1><div id="account"><div class="skel"></div></div>` }));
+PUBLIC.pop();
+add("/admin/", page({ title: "الإدارة", desc: "إدارة الاشتراكات والأكواد والدفعات.", p: "/admin/", noindex: true, body: `<h1>الإدارة</h1><div id="admin"><div class="skel"></div></div>` })); PUBLIC.pop();
+const srcList = (lic) => SOURCES.filter((s) => s.license === lic && s.url).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank"><bdi>${esc(s.id)}</bdi> — <bdi>${esc(s.title)}</bdi></a>${s.notes ? ` <small class="muted">${esc(s.notes.split(";")[0])}</small>` : ""}</li>`).join("");
+const info = (p, title, desc, html) => add(p, page({ title, desc, p, body: `<div class="prose"><h1>${esc(title)}</h1>${html}</div>` }), "0.3");
+info("/credits/", "المصادر والاعتمادات", "مصادر محتوى بيرجس وتراخيص الخطوط والمكتبات والمجسّمات.", `<p>${esc(NOT_AFFILIATED)}</p>
+<h2>مصادر حكومية عامة (تُترجم وتُكيَّف مع ذكر المصدر)</h2><p class="muted">أعمال حكومية أمريكية بلا حقوق نشر (17 U.S.C. §105).</p><ul>${srcList("us-gov-public-domain")}</ul>
+<h2>مراجع للحقائق فقط</h2><p class="muted">وثائق محمية: أخذنا منها حقائق وأرقاماً وأسماء فقط وأعدنا صياغتها بكلماتنا، بلا نسخ لنصوص أو جداول أو أشكال أو قوائم فحص.</p><ul>${srcList("copyrighted-facts-only")}</ul>
+<h2>المجسّمات ثلاثية الأبعاد</h2><p>مجسّمات بيرجس الحالية (سيسنا 172، 737-800، 747-400، A380) أصلية مرسومة بالكود، بلا شعارات أو علامات تسجيل. عند إضافة أي مجسّم بترخيص CC BY سيُذكر هنا مؤلفه ورابطه والتعديلات.</p>
+<h2>البرمجيات والخطوط</h2><ul><li><bdi>three.js</bdi> — رخصة MIT.</li><li>خط <bdi>IBM Plex Sans Arabic</bdi> و<bdi>IBM Plex Mono</bdi> — رخصة SIL Open Font License 1.1 (<a href="/vendor/fonts/ibm-plex-sans-arabic-LICENSE.txt">النص</a>).</li></ul>`);
+info("/about/", "من نحن", "بيرجس: موقع عربي لتعليم هندسة صيانة الطائرات والطيران.", `<p>بيرجس موقع عربي لتعليم هندسة صيانة الطائرات والطيران، صُنع في بغداد لطلاب ومهندسي الصيانة والطيارين العرب.</p><p>نشرح الطائرة قطعةً قطعة على مجسّمات ثلاثية الأبعاد، وبدروس مكتوبة بالعربية الواضحة ومربوطة بمصادر رسمية عامة، مع قمرة تفاعلية.</p><p class="disclaimer">${esc(NOTICE)}. ${esc(DISCLAIMER)}</p>`);
+info("/contact/", "تواصل معنا", "طرق التواصل مع فريق بيرجس.", `<p>لأسئلة الاشتراك أو الدفع أو تصحيح معلومة في درس، راسلنا من حسابات بيرجس الرسمية:</p><ul id="social"><li>إنستغرام: <span class="muted">(يضيف المالك الرابط)</span></li><li>تيليغرام: <span class="muted">(يضيف المالك الرابط)</span></li><li>تيك توك: <span class="muted">(يضيف المالك الرابط)</span></li></ul><p>وجدت خطأً تقنياً في درس؟ اذكر رقم الدرس (مثل <bdi>E014</bdi>) والجملة، وسنراجعه مع مهندس مؤهل.</p>`);
+const draftNote = '<p class="callout warn"><strong class="ct">مسودة</strong>هذه الصفحة مسودة يراجعها مالك الموقع (ويُفضّل مستشار قانوني) قبل البيع.</p>';
+info("/privacy/", "سياسة الخصوصية", "ما الذي يحفظه بيرجس عنك وكيف.", `${draftNote}<h2>ما نحفظه</h2><ul><li>بريدك الإلكتروني واسمك (إن أدخلته) وكلمة سر مشفّرة بطريقة لا يمكن عكسها (scrypt)، أو معرّف حساب Google إن دخلت به.</li><li>اشتراكاتك وتواريخها وسجل دفعاتك (المرجع والمبلغ والحالة). لا نرى رقم بطاقتك: الدفع يتم في صفحة بوابة الدفع.</li><li>تقدّمك في الدروس إن كنت مسجّلاً.</li></ul><h2>على جهازك</h2><p>ملاحظاتك ورسوماتك في «الدفتر» وتسجيلاتك تبقى على جهازك ولا تُرفع. الكاميرا والمايكروفون لا يعملان إلا بضغطك.</p><h2>ميسلون</h2><p>إن سألت ميسلون على الخادم يُرسل سؤالك (وصورة الكاميرا إن أرفقتها) لمزوّد الذكاء الاصطناعي للإجابة فقط.</p><h2>الحذف</h2><p>راسلنا لحذف حسابك وبياناتك.</p>`);
+info("/terms/", "الشروط", "شروط استخدام بيرجس والاشتراكات السنوية.", `${draftNote}<ul><li>بيرجس محتوى تعليمي فقط، وليس دليلاً معتمداً للصيانة أو الطيران. ${esc(DISCLAIMER)}</li><li>كل قسم اشتراك سنوي مستقل (365 يوماً) يبدأ من تاريخ الدفع، والتجديد المبكر يضاف إلى نهاية اشتراكك الحالي.</li><li>الحساب شخصي، ولا تشارك بيانات دخولك.</li><li>لا يجوز نسخ الدروس أو إعادة نشرها.</li><li>قد نحدّث المحتوى ونصحّحه باستمرار.</li></ul>`);
+info("/refund/", "سياسة الاسترجاع", "متى وكيف يُسترجع مبلغ الاشتراك.", `${draftNote}<ul><li>يمكنك طلب الاسترجاع خلال 7 أيام من الدفع إن لم تستخدم محتوى القسم المدفوع بشكل كبير.</li><li>عند الاسترجاع تُسحب أيام تلك الدفعة من اشتراكك.</li><li>الأكواد المباعة نقداً تُعامل حسب اتفاقك مع البائع.</li><li>للطلب: صفحة <a href="/contact/">تواصل معنا</a> مع مرجع الدفعة من صفحة «حسابي».</li></ul>`);
+
+// ---------- 404
+write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذه الصفحة غير موجودة في بيرجس.", p: "/404.html", noindex: true,
+  body: `<section class="hero" style="text-align:center"><h1>الصفحة غير موجودة</h1><p class="lead" style="margin-inline:auto">ربما تغيّر الرابط أو ما زال الدرس قيد المراجعة.</p><div class="toolbar" style="justify-content:center"><a class="btn" href="/">التطبيق</a><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/lessons/">الدروس</a></div></section>` }));
+
+// ---------- PWA: manifest + icons (made from logo.png)
+fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
+const { execFileSync } = await import("node:child_process");
+execFileSync("python3", ["-c", `from PIL import Image
+im=Image.open(${JSON.stringify(path.join(ROOT, "logo.png"))}).convert("RGBA")
+for s in (192,512):
+  im.resize((s,s),Image.LANCZOS).save(${JSON.stringify(path.join(OUT, "icons"))}+f"/icon-{s}.png",optimize=True)
+  bg=Image.new("RGBA",(s,s),(9,9,11,255)); m=int(s*0.12); bg.paste(im.resize((s-2*m,s-2*m),Image.LANCZOS),(m,m)); bg.save(${JSON.stringify(path.join(OUT, "icons"))}+f"/maskable-{s}.png",optimize=True)`]);
+fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: "بيرجس — تعليم الطيران وصيانة الطائرات", short_name: "بيرجس", lang: "ar", dir: "rtl", start_url: "/", scope: "/", display: "standalone",
+  background_color: "#09090B", theme_color: "#09090B", description: "مجسّمات ثلاثية الأبعاد ودروس عربية لمهندسي الصيانة والطيارين.",
+  icons: [192, 512].flatMap((s) => [{ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `/icons/maskable-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }, null, 1));
+
+// ---------- sitemap (the app + every public v2 page)
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${URL0}</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n${PUBLIC.map(([p, pr]) => `<url><loc>${URL0}${p.replace(/^\//, "")}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
+// headers: the hashed asset folder never changes
+const hf = path.join(OUT, "_headers"); let hd = fs.readFileSync(hf, "utf8"); if (!hd.includes("/v2/*")) hd += "\n# v2 assets: the folder name is a content hash\n/v2/*\n  Cache-Control: public, max-age=31536000, immutable\n/icons/*\n  Cache-Control: public, max-age=604800\n/manifest.webmanifest\n  Cache-Control: public, max-age=3600\n"; fs.writeFileSync(hf, hd);
+console.log(`pages: ${PUBLIC.length} public + account/admin/404 · lessons shown ${Object.keys(LESSONS).filter(lessonVisible).length} (drafts ${DRAFTS ? "shown" : "hidden"}) · assets ${ASSET}`);

@@ -6,7 +6,8 @@
 // Optional environment variable BIRJIS_AI_MODEL chooses another model (default claude-opus-5-5).
 // With accounts switched on (SESSION_SECRET set) it answers subscribers (and the admins) only: every answer costs money.
 import Anthropic from "@anthropic-ai/sdk";
-import { currentUser, isActive, isAdmin } from "../lib/acct.mjs";
+import { currentUser, isActive, isAdmin, tooMany } from "../lib/acct.mjs";
+import { entitlementsOf, bindDeploy } from "../lib/commerce.mjs";
 
 export const config = {
   path: "/api/ask", // = ai_endpoint in site.config.json (tools/check_links.py checks they match)
@@ -54,7 +55,10 @@ export default async function ask(req, context) {
   if (!allowIp(context?.ip)) return json(429, { error: "rate_limited" });
   if (env("SESSION_SECRET")) {
     let u = null; try { u = await currentUser(req); } catch { u = null; }
-    if (!isActive(u) && !isAdmin(u)) return json(402, { error: "subscribers_only" });
+    let paid = isActive(u) || isAdmin(u);
+    if (!paid && u) { try { bindDeploy(context); paid = Object.values(await entitlementsOf(u.id)).some((e) => e.live); } catch {} }   /* v2: any live section */
+    if (!paid) return json(402, { error: "subscribers_only" });
+    if (u && tooMany("askuser:" + u.id, 20, 10 * 60_000)) return json(429, { error: "rate_limited", per: "user" });   /* per user, on top of the per-IP rules */
   }
 
   let body;
@@ -91,6 +95,8 @@ export default async function ask(req, context) {
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json(429, { error: "rate_limited" });
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return json(503, { error: "not_configured" });
+    /* the account's API credit ran out (the owner's "Meyslon stops sometimes"): say so kindly; the page falls back to offline answers */
+    if (e instanceof Anthropic.BadRequestError && /credit|billing|balance/i.test(String(e.message))) return json(503, { error: "credit_exhausted", message: lang === "en" ? "Meyslon's server is resting (usage credit ran out). Offline answers from the site still work." : "ميسلون يرتاح هسه (رصيد الاستخدام خلص). الأجوبة من محتوى الموقع تبقى تشتغل." });
     if (e instanceof Anthropic.BadRequestError) return json(400, { error: "bad_request" });
     if (e instanceof Anthropic.APIConnectionError) return json(504, { error: "upstream_unreachable" });
     if (e instanceof Anthropic.APIError) return json(502, { error: "upstream", status: e.status ?? null });
