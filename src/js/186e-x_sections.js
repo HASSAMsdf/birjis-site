@@ -1,0 +1,25 @@
+/* ---------- v2: the three sections (Cessna 172 · Boeing 737 · A380 + 747), each a separate yearly subscription ----------
+   A strip of three cards at the top of Home: price, "active until …" from the server's entitlements (/api/auth/me → user.ent),
+   and a link to the section's own pages on the website. Deep links: ?ac=b737|b747|a380 picks the aircraft, ?tab=<id> opens a section.
+   In the Claude copy (no server) the cards only describe the sections. */
+const SEC_V2=[
+  {id:1,ac:"c172",ar:"سيسنا 172",en:"Cessna 172",usd:10,path:"/c172/",sumAr:"200 درس للمهندس والطيار، و100 قطعة على المجسّم، وقمرة G1000 NXi-style وكلاسيكية.",sumEn:"200 engineer and pilot lessons, 100 parts on the model, a G1000 NXi-style and a classic cockpit."},
+  {id:2,ac:"b737",ar:"بوينغ 737",en:"Boeing 737",usd:15,path:"/b737/",sumAr:"مجسّم 737-800 بقطعه، ودروس المكتبة الهندسية، وقمرة على مستوى المناطق.",sumEn:"The 737-800 model and its parts, the engineering library, a zone-level cockpit."},
+  {id:3,ac:"a380",ar:"إيرباص A380 وبوينغ 747",en:"Airbus A380 + Boeing 747",usd:20,path:"/a380-b747/",sumAr:"مجسّما A380 و747-400 بقطعهما، ودروس المكتبة الهندسية، وقمرتان على مستوى المناطق.",sumEn:"The A380 and 747-400 models and their parts, the engineering library, two zone-level cockpits."}];
+ilExtra([["الأقسام","Sections"],["اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section"],["سنوياً","per year"],["مفعّل حتى ","Active until "],["افتح القسم","Open the section"],["اشترك","Subscribe"],["على الموقع","on the website"]]);
+function secV2Live(id){ try{ const u=ACCT&&ACCT.user; if(!u) return null; if(u.admin||u.owner) return "∞"; const e=u.ent&&u.ent[id]; return e&&e.live?e.expires_at:null; }catch(e){ return null; } }
+function secV2HTML(){
+  const site=!!document.querySelector('meta[name="birjis-acct"]'), L=(a,b)=>ilTA(a,b);
+  return `<section class="secv2" aria-label="${L("الأقسام","Sections")}"><div class="secv2h"><h2>${L("الأقسام","Sections")}</h2><small>${L("اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section")}</small></div><div class="secv2g">${SEC_V2.map(s=>{ const live=secV2Live(s.id);
+    return `<article class="secv2c"><h3>${L(s.ar,s.en)}</h3><p>${L(s.sumAr,s.sumEn)}</p><p class="secv2p"><b>$${s.usd}</b> ${L("سنوياً","per year")}</p>
+    ${live?`<p class="secv2ok">✓ ${L("مفعّل حتى ","Active until ")}${live==="∞"?"∞":new Date(live).toLocaleDateString("en-GB")}</p>`:""}
+    <div class="secv2b">${site?`<a class="btn" href="${s.path}">${L("افتح القسم","Open the section")}</a>${live?"":`<a class="btn ghost" href="/account/?buy=${s.id}">${L("اشترك","Subscribe")}</a>`}`:`<button class="btn ghost" data-secac="${s.ac}">${L(s.ar,s.en)}</button>`}</div></article>`; }).join("")}</div></section>`;
+}
+(function(){
+  const orig=uiHomeMount;
+  uiHomeMount=function(root){ orig(root); try{ if(!root.querySelector(".secv2")){ root.insertAdjacentHTML("afterbegin",secV2HTML()); root.querySelectorAll("[data-secac]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.secac==="c172"){ const c=document.getElementById("c7Btn"); if(c) c.click(); } else { setAc(b.dataset.secac); setTab("parts"); } })); } }catch(e){ console.error(e); } };
+  /* deep links from the section pages */
+  addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab");
+    if(ac&&["a380","b737","b747"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab("parts"); }
+    else if(tab&&document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)) setTab(tab); }catch(e){ console.error(e); } },400));
+})();

@@ -241,7 +241,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="/
 
     // test / check:3d hook
     window.__v3d = { level, three: THREE.REVISION, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
-      nodes: () => Object.keys(P), select, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P };
+      nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
+        const b = new THREE.Box3().setFromObject(g, true); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };

@@ -14,7 +14,8 @@ for (const [w, h, name] of [[390, 844, "phone"], [1440, 900, "desktop"]]) {
   const pg = await b.newPage({ viewport: { width: w, height: h }, ...(name === "phone" ? { hasTouch: true, isMobile: true } : {}) }); const errs = [];
   pg.on("pageerror", (e) => errs.push(String(e))); await pg.route("**/api/**", (r) => r.fulfill({ status: 404, body: "{}" }));
   await pg.goto(`http://127.0.0.1:${srv.address().port}/c172/#viewer`); await pg.waitForFunction("window.__v3d", null, { timeout: 60000 }); await pg.waitForTimeout(1500);
-  const r = await pg.evaluate(() => { const o = { level: __v3d.level, three: __v3d.three, normal: __v3d.stats() }; __v3d.setMode("xray", true); o.xray = __v3d.stats(); __v3d.setMode("xray", false); __v3d.explode(true); o.nodes = __v3d.nodes(); return o; });
+  const r = await pg.evaluate(() => { const o = { level: __v3d.level, three: __v3d.three, normal: __v3d.stats() }; __v3d.setMode("xray", true); o.xray = __v3d.stats(); o.geo = Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, __v3d.box(g)]));
+    __v3d.setMode("xray", false); __v3d.explode(true); o.nodes = __v3d.nodes(); return o; });
   await pg.waitForTimeout(900); r.exploded = await pg.evaluate(() => __v3d.stats()); await pg.evaluate(() => __v3d.lab(true)); await pg.waitForTimeout(900); r.lab = await pg.evaluate(() => __v3d.stats());
   const max = Math.max(...["normal", "xray", "exploded", "lab"].map((k) => r[k].calls)), tri = Math.max(...["normal", "xray", "exploded", "lab"].map((k) => r[k].triangles));
   console.log(`${name}: three r${r.three}, quality ${r.level}; draw calls normal ${r.normal.calls} / xray ${r.xray.calls} / exploded ${r.exploded.calls} / lab ${r.lab.calls}; triangles max ${tri}; geometries ${r.xray.geometries}`);
@@ -23,7 +24,7 @@ for (const [w, h, name] of [[390, 844, "phone"], [1440, 900, "desktop"]]) {
   if (name === "phone") {
     const cat = JSON.parse(fs.readFileSync(path.join(ROOT, "content/catalog/parts.json"))).parts.map((p) => p.id), have = new Set(r.nodes);
     const missing = cat.filter((id) => !have.has(id)); console.log(`named part nodes: ${r.nodes.length}; catalog parts missing from the model: ${missing.length ? missing.join(", ") : "none"}`); if (missing.length) bad++;
-    fs.writeFileSync(path.join(ROOT, "content/c172/model-nodes.json"), JSON.stringify({ generated_by: "npm run check:3d", model: "procedural (site/v2/viewer/model.js)", nodes: r.nodes.sort() }, null, 1) + "\n");
+    fs.writeFileSync(path.join(ROOT, "content/c172/model-nodes.json"), JSON.stringify({ generated_by: "npm run check:3d", model: "procedural (site/v2/viewer/model.js)", nodes: r.nodes.sort(), geometry: r.geo }, null, 1) + "\n");
   }
   await pg.close();
 }
