@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 tests/*_out/
 tests/*.png
+.env
+.env.*
+!.env.example
+build/
+.netlify/

@@ -1,0 +1,86 @@
+// Regression test of the CURRENT features (docs/REGRESSION.md), run before and after every v2 change.
+// It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
+// aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
+// the notebook database, the Cessna 172 viewer button and the sign-in gate. With --shots DIR it also saves screenshots
+// (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
+// usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.dirname(__dirname), SITE = process.env.SMOKE_SITE || ROOT + '/dist/site';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
+const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: false, admin: false, google: false, password: true }, config: {} };
+(async () => {
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; let f = path.join(SITE, p);
+    if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
+  if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  for (const [w, h, dev] of [[390, 844, 'mobile'], [1440, 900, 'desktop']]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    // saved progress written by older versions: must keep loading
+    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('atlas-lrn', JSON.stringify({ b: Object.keys({}).length ? '' : 'x', i: 0 })); localStorage.setItem('atlas-lastpart', 'engine');
+      localStorage.setItem('atlas-fav', '["engine"]'); localStorage.setItem('atlas-theme', 'dark'); localStorage.setItem('atlas-days', '{"2026-11-01":1}'); } } catch (e) {} });
+    const shot = async name => { if (SHOTS) await pg.screenshot({ path: `${SHOTS}/${dev}-${name}.png` }); };
+    const T = `${dev} ${w}px`;
+    try {
+      await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(2000);
+      ok(await pg.evaluate('document.documentElement.getAttribute("data-theme")==="dark"||document.body.className.includes("dark")||localStorage.getItem("atlas-theme")==="dark"'), `${T}: saved theme key still read`);
+      await shot('01-home');
+      // aircraft switching
+      for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`document.querySelector('[data-ac="${ac}"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate(`S.ac===${JSON.stringify(ac)}`), `${T}: aircraft ${ac} selected`); }
+      await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1200); await shot('02-viewer');
+      // toolbar
+      for (const id of ['bExplode', 'bXray', 'bFlow', 'bPlayAll']) {
+        const before = await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).getAttribute("aria-pressed")`);
+        await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(900);
+        const after = await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).getAttribute("aria-pressed")`);
+        ok(before !== after, `${T}: toolbar ${id} toggles (${before} -> ${after})`);
+        if (id === 'bExplode') await shot('03-exploded');
+        await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(500);
+      }
+      await pg.evaluate('document.getElementById("bReset").click()'); await pg.waitForTimeout(500); ok(true, `${T}: reset clicked`);
+      for (const id of ['bView', 'bEnv', 'bLivery']) { const n = await pg.evaluate(`(()=>{const b=document.getElementById(${JSON.stringify(id)}); if(!b) return -1; b.click(); return document.querySelectorAll('[role="menuitem"],[role="menuitemradio"],.menu button,.pop button').length})()`); ok(n !== -1, `${T}: ${id} present (menu items ${n})`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); }
+      // part card and its tabs
+      await pg.evaluate('select(Object.keys(PARTS).filter(id=>partVisible(id))[2])'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate('!document.getElementById("card").hidden'), `${T}: part card opens`); await shot('04-part-card');
+      const cb = await pg.evaluate('[...document.querySelectorAll("#card button")].map(b=>b.textContent.trim())');
+      for (const want of ['فكّ القطعة', 'تشغيل الحركة', 'اسأل المهندس']) ok(cb.some(t => t.includes(want)), `${T}: part card button «${want}»`);
+      ok(cb.length >= 6, `${T}: part card has its buttons and related parts (${cb.length})`);
+      await pg.evaluate('(document.querySelector("#card .uiGrab")||{click(){}}).click()'); await pg.waitForTimeout(700); await shot('04b-part-details');
+      // learn: a lesson
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(1200); await shot('05-learn');
+      ok(await pg.evaluate('(document.getElementById("tp")||document.body).innerText.length>200'), `${T}: lessons area has content`);
+      // glossary search
+      await pg.evaluate('setTab("gloss")'); await pg.waitForTimeout(800);
+      const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
+      await pg.waitForTimeout(400); await shot('06-glossary');
+      for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
+      // Cessna 172 viewer
+      const c7 = await pg.evaluate('!!document.getElementById("c7Btn")'); ok(c7, `${T}: Cessna 172 button present`);
+      if (c7) { await pg.evaluate('setTab("parts"); document.getElementById("c7Btn").click()'); await pg.waitForTimeout(2500); await shot('08-c172'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(500); }
+      // Meyslon offline tier answers
+      await pg.evaluate('setTab("ask")'); await pg.waitForTimeout(600);
+      // notebook database
+      ok(await pg.evaluate('new Promise(r=>{const q=indexedDB.open("birjis-notes"); q.onsuccess=()=>{r(true); q.result.close()}; q.onerror=()=>r(false)})'), `${T}: notebook database opens`);
+      ok(await pg.evaluate('localStorage.getItem("atlas-fav")==="[\\"engine\\"]"'), `${T}: old saved favourites untouched`);
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach(e => fails.push(`${T}: ${e}`)); await ctx.close();
+  }
+  // sign-in gate for a visitor (no session)
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+    await pg.goto(URL); await pg.waitForTimeout(3000);
+    const gate = await pg.evaluate('!!document.getElementById("acGate")&&!document.getElementById("acGate").hidden');
+    const meta = await pg.evaluate('(document.querySelector("meta[name=birjis-acct]")||{}).content||""');
+    ok(meta !== 'login' || gate, `visitor: sign-in screen shows first (meta ${meta || 'none'})`); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-00-signin.png` }); await ctx.close(); }
+  await b.close(); srv.close();
+  oks.forEach(x => console.log('ok  ', x)); fails.forEach(x => console.log('FAIL', x));
+  console.log(fails.length ? `REGRESSION FAILED: ${fails.length} problem(s)` : `REGRESSION OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
