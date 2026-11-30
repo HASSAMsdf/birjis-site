@@ -1,0 +1,41 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "title",
+   "publisher",
+   "url",
+   "license",
+   "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1
+   },
+   "publisher": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   },
+   "license": {
+    "enum": [
+     "us-gov-public-domain",
+     "copyrighted-facts-only"
+    ]
+   },
+   "notes": {
+    "type": "string"
+   }
+  }
+ }
+}

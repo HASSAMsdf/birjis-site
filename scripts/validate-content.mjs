@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+// npm run validate:content — checks everything under content/ against the schemas and the rules of docs/BRIEF.md:
+// exactly 100 engineer + 100 pilot lessons + 100 parts matching the catalogs (which must match BRIEF.md verbatim), unique ids,
+// every source / fact / glossary term / part / cockpit hotspot / lesson reference resolves, no free number with a unit
+// (numbers come from content/facts/c172s.json as {{fact:key}}), at least one U.S.-government source per lesson,
+// 500–1000 words of body, the disclaimer, no Cessna part numbers.
+// Last line: "engineer=N pilot=N parts=N errors=E".
+// flags: --partial (missing lessons/parts are not errors: for work in progress), --only=E001,P030 (only these files), --warn (print warnings)
+import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+import Ajv from "ajv";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}`));
+const PARTIAL = !!arg("partial"), ONLY = (arg("only")?.split("=")[1] || "").split(",").filter(Boolean), WARN = !!arg("warn");
+const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+const errors = [], warnings = []; const err = (w, m) => errors.push(`${w}: ${m}`), warn = (w, m) => warnings.push(`${w}: ${m}`);
+const ajv = new Ajv({ allErrors: true, strict: false });
+const schema = (n) => ajv.compile(rd(`content/schemas/${n}.schema.json`));
+const check = (validate, data, where) => { if (!validate(data)) for (const e of validate.errors.slice(0, 8)) err(where, `schema ${e.instancePath || "/"} ${e.message}${e.params?.allowedValue !== undefined ? " " + JSON.stringify(e.params.allowedValue) : ""}`); };
+
+// ---- base files
+try { execFileSync("python3", [path.join(ROOT, "tools/content/catalog_from_brief.py"), "--check"], { stdio: "pipe" }); }
+catch (e) { err("content/catalog", "the catalogs differ from the appendices of docs/BRIEF.md (" + String(e.stdout || e.message).trim() + ")"); }
+const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
+let FACTS = rd("content/facts/c172s.json"); const SOURCES = rd("content/sources.json"), SECTIONS = rd("content/sections.json");
+let GLOSS = rd("content/glossary.json");
+const gd = path.join(ROOT, "content/glossary.d");
+if (fs.existsSync(gd)) for (const f of fs.readdirSync(gd).filter((f) => f.endsWith(".json")).sort()) {
+  const add = rd(`content/glossary.d/${f}`); check(schema("glossary"), add, `glossary.d/${f}`);
+  for (const t of add) { const old = GLOSS.find((g) => g.id === t.id); if (old && old.ar !== t.ar) err(`glossary.d/${f}`, `term ${t.id} redefined (${old.ar} ≠ ${t.ar})`); if (!old) GLOSS = [...GLOSS, t]; }
+}
+// facts proposed by lesson/part authors: content/facts.d/<ID>.json, needs_review only, never redefining a key
+const fd = path.join(ROOT, "content/facts.d");
+if (fs.existsSync(fd)) for (const f of fs.readdirSync(fd).filter((f) => f.endsWith(".json")).sort()) {
+  const add = rd(`content/facts.d/${f}`); check(schema("facts"), add, `facts.d/${f}`);
+  for (const x of add) { const old = FACTS.find((y) => y.key === x.key); if (old) { if (JSON.stringify(old.value) !== JSON.stringify(x.value) || old.unit !== x.unit) err(`facts.d/${f}`, `fact ${x.key} redefined`); continue; }
+    if (x.status !== "needs_review") err(`facts.d/${f}`, `${x.key}: a proposed fact must be needs_review`); FACTS = [...FACTS, x]; }
+}
+check(schema("facts"), FACTS, "facts/c172s.json"); check(schema("sources"), SOURCES, "sources.json"); check(schema("glossary"), rd("content/glossary.json"), "glossary.json"); check(schema("sections"), SECTIONS, "sections.json");
+const uniq = (arr, what) => { const s = new Set(); for (const x of arr) { if (s.has(x)) err(what, `duplicate id ${x}`); s.add(x); } return s; };
+const FK = new Map(FACTS.map((f) => [f.key, f])), SID = new Map(SOURCES.map((s) => [s.id, s])), GID = uniq(GLOSS.map((g) => g.id), "glossary"), PID = new Set(PCAT.map((p) => p.id));
+ uniq(SOURCES.map((s) => s.id), "sources");
+for (const f of FACTS) if (!SID.has(f.source_id)) err("facts", `${f.key}: unknown source ${f.source_id}`);
+const pricing = rd("config/pricing.json");
+for (const s of SECTIONS) { const p = pricing.sections?.[String(s.id)]; if (!p || ![10, 15, 20].includes(p.price_usd)) err("config/pricing.json", `section ${s.id}: price missing`); }
+if (pricing.sections?.["1"]?.price_usd !== 10 || pricing.sections?.["2"]?.price_usd !== 15 || pricing.sections?.["3"]?.price_usd !== 20) err("config/pricing.json", "USD prices must be 10 / 15 / 20");
+const DIAG = new Set(rd("content/diagrams.json").map((d) => d.id));
+// cockpit hotspot ids: content/c172/cockpit.json when it exists, else the ids named in appendix D of the brief
+let CK = new Set(); const ckFile = path.join(ROOT, "content/c172/cockpit.json");
+if (fs.existsSync(ckFile)) { const ck = rd("content/c172/cockpit.json"); check(schema("cockpit"), ck, "c172/cockpit.json"); CK = uniq(ck.hotspots.map((h) => h.id), "cockpit"); for (const h of ck.hotspots) h.sources.forEach((s) => SID.has(s.id) || err("cockpit", `${h.id}: unknown source ${s.id}`)); }
+else { const d = fs.readFileSync(path.join(ROOT, "docs/BRIEF.md"), "utf8").match(/<appendix_D_cockpit>([\s\S]*?)<\/appendix_D_cockpit>/)[1]; CK = new Set(d.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)*\b/g)); warn("cockpit", "content/c172/cockpit.json missing: hotspot ids checked against appendix D"); }
+let NODES = null; const nodesFile = path.join(ROOT, "content/c172/model-nodes.json");
+if (fs.existsSync(nodesFile)) NODES = new Set(rd("content/c172/model-nodes.json").nodes); else warn("parts", "content/c172/model-nodes.json missing (made by npm run check:3d): mesh_nodes not checked against the model");
+
+// ---- text rules
+const TITLES = [...CAT.engineer, ...CAT.pilot].flatMap((l) => [l.title_ar, l.title_en]).sort((a, b) => b.length - a.length);
+const UNIT = String.raw`(?:KIAS|KCAS|KTAS|kts?|knots?|mph|psi|PSI|gal(?:lons?)?|qts?|quarts?|lbs?|pounds?|RPM|rpm|°\s?[FC]|°|V\b|volts?|A\b|amps?|amperes?|BHP|hp|HP|inHg|in\b|inch(?:es)?|ft|feet|MHz|kHz|GHz|g\b|%|NM|nm\b|km|cm|mm|m\b|cu ?in|sq ?ft|hr|hours?|min\b|minutes?|sec\b|seconds?|عقدة|عقد\b|رطلاً|رطل|أرطال|باوند|غالوناً|غالون|غالونات|جالون|كوارت|قدماً|قدم|أقدام|فولت|أمبير|درجة|درجات|ميلاً|ميل|أميال|متراً|متر|أمتار|سم\b|ملم|كيلومتر|ثانية|ثوانٍ|ثوان|دقيقة|دقائق|ساعة|ساعات|حصاناً|حصان|دورة|إنش|بوصة|بوصات|بالمئة|في المئة|٪|ميغاهرتز|كيلوهرتز|ضعف الجاذبية)`;
+const NUMUNIT = new RegExp(String.raw`(?<![\w.\-/])[-+±]?\d[\d,٬]*(?:[.,٫]\d+)?(?:\s?[–\-]\s?\d[\d,]*(?:[.,]\d+)?)?\s?(?:${UNIT})`, "u");
+const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\bATA\s?\d{2}(?:[\-–]\d{2})?/g, /\b(?:Part|Form|FAR|CFR|AC|SI|SL|Chapter|Section|ch|الفصل|الفقرة|القسم)\s?[\d.\-A-Z]+/g, /\b[EP]\d{3}\b/g, /§\s?[\d.]+/g, /\b\d+(?:\.\d+)+\b/g];
+const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
+const PN = /\bP\/N\b|\b\d{7}-\d{1,3}\b|\b0\d{6}\b/;
+function texts(o, out = [], key = "") {
+  if (typeof o === "string") { if (!/^(id|track|module|status|updated|type|tone|diagram|panel|mode|level|reviewed_by|loc)$/.test(key)) out.push([key, o]); }
+  else if (Array.isArray(o)) o.forEach((x) => texts(x, out, key)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!/^(title_ar|title_en|sources|facts_used|key_terms|parts|cockpit|hotspots|related|lessons|mesh_nodes|ata|acs|camera|explode|id)$/.test(k)) texts(v, out, k);
+  return out;
+}
+const words = (s) => s.replace(/\{\{fact:[^}]+\}\}/g, "X").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+function common(doc, where) {
+  const used = new Set();
+  for (const [k, t] of texts(doc)) {
+    for (const m of t.matchAll(/\{\{fact:([^}]+)\}\}/g)) { used.add(m[1]); if (!FK.has(m[1])) err(where, `unknown fact {{fact:${m[1]}}}`); }
+    for (const m of t.matchAll(/\{\{(?!fact:)[^}]*\}\}/g)) err(where, `unknown token ${m[0]}`);
+    const p = plain(t), m = p.match(NUMUNIT); if (m) err(where, `free number with a unit in ${k}: «${m[0].trim()}» (use {{fact:key}})`);
+    if (PN.test(t)) err(where, `looks like a part number in ${k}`);
+    if (/<\s*\/?\s*[a-z][^>]*>/i.test(t)) err(where, `HTML markup in ${k} (content is plain text)`);
+  }
+  for (const k of doc.facts_used || []) if (!FK.has(k)) err(where, `facts_used: unknown fact ${k}`);
+  for (const k of used) if (!(doc.facts_used || []).includes(k)) err(where, `fact ${k} used but not listed in facts_used`);
+  for (const s of doc.sources || []) if (!SID.has(s.id)) err(where, `unknown source ${s.id}`);
+  return used;
+}
+
+// ---- lessons
+const vl = schema("lesson"); const counts = { engineer: 0, pilot: 0, parts: 0 };
+for (const track of ["engineer", "pilot"]) {
+  const dir = path.join(ROOT, "content/c172/lessons", track); const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
+  const ids = new Set();
+  for (const c of CAT[track]) {
+    if (ONLY.length && !ONLY.includes(c.id)) continue;
+    const f = `${c.id}.json`;
+    if (!files.includes(f)) { if (!PARTIAL) err(`${track}/${f}`, "missing"); continue; }
+    const where = `${track}/${f}`; let L; try { L = rd(`content/c172/lessons/${track}/${f}`); } catch (e) { err(where, "invalid JSON: " + e.message); continue; }
+    counts[track]++; ids.add(L.id); check(vl, L, where);
+    if (L.id !== c.id || L.track !== track || L.module !== c.module || L.order !== c.order || L.title_ar !== c.title_ar || L.title_en !== c.title_en) err(where, "id/track/module/order/titles must equal the catalog");
+    if (track === "engineer" && !(L.ata || []).length) err(where, "engineer lessons need ata[]"); if (track === "pilot" && !("acs" in L)) err(where, "pilot lessons need acs[]");
+    common(L, where);
+    if (!(L.sources || []).some((s) => SID.get(s.id)?.license === "us-gov-public-domain")) err(where, "needs at least one U.S.-government public source");
+    const bodyWords = words(texts(L.body).map((x) => x[1]).join(" ")); if (bodyWords < 500 || bodyWords > 1000) err(where, `body has ${bodyWords} words (500–1000)`);
+    for (const t of L.key_terms || []) if (!GID.has(t)) err(where, `key_terms: unknown glossary term ${t}`);
+    for (const p of [...(L.parts || []), ...L.body.filter((b) => b.type === "show3d").flatMap((b) => b.parts)]) if (!PID.has(p)) err(where, `unknown part ${p}`);
+    for (const h of [...(L.cockpit || []), ...L.body.filter((b) => b.type === "cockpit").flatMap((b) => b.hotspots)]) if (!CK.has(h)) err(where, `unknown cockpit hotspot ${h}`);
+    for (const b of L.body) if (b.type === "diagram" && !DIAG.has(b.diagram)) err(where, `unknown diagram ${b.diagram}`);
+    if (L.summary_ar.length > 300) err(where, "summary_ar longer than 300 characters");
+    for (const q of L.quiz) if (new Set(q.choices_ar).size !== 4) err(where, `quiz «${q.q_ar.slice(0, 30)}»: choices must differ`);
+    const nrFacts = [...texts(L).join(" ").matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => FK.get(m[1])).filter((f) => f && f.status === "needs_review");
+    if (nrFacts.length && !L.needs_review.length) warn(where, `uses needs_review facts (${nrFacts.map((f) => f.key).join(", ")}) without a needs_review entry`);
+    const bare = plain(texts(L.body).map((x) => x[1]).join(" ")).match(/(?<![\w.\-/])\d{2,}(?![\w.\-/])/g); if (bare) warn(where, `bare numbers without unit (check they are not technical values): ${[...new Set(bare)].slice(0, 8).join(" ")}`);
+  }
+  for (const f of files) if (!CAT[track].some((c) => `${c.id}.json` === f)) err(`${track}/${f}`, "not in the catalog");
+}
+
+// ---- parts
+const vp = schema("part"); const pdir = path.join(ROOT, "content/c172/parts"); const pfiles = fs.existsSync(pdir) ? fs.readdirSync(pdir).filter((f) => f.endsWith(".json")) : [];
+const LIDS = new Set([...CAT.engineer, ...CAT.pilot].map((l) => l.id));
+for (const c of PCAT) {
+  if (ONLY.length && !ONLY.includes(c.id)) continue;
+  const f = `${c.id}.json`, where = `parts/${f}`;
+  if (!pfiles.includes(f)) { if (!PARTIAL) err(where, "missing"); continue; }
+  let P; try { P = rd(`content/c172/parts/${f}`); } catch (e) { err(where, "invalid JSON: " + e.message); continue; }
+  counts.parts++; check(vp, P, where);
+  if (P.id !== c.id || P.no !== c.no || P.group !== c.group || P.name_ar !== c.name_ar || P.name_en !== c.name_en || P.ata !== c.ata) err(where, "id/no/group/names/ata must equal the catalog");
+  if (c.schematic && P.schematic !== true) err(where, "the catalog marks this part as schematic (internal): schematic must be true");
+  if (!P.schematic && !(P.mesh_nodes || []).length) err(where, "needs mesh_nodes[] or schematic:true");
+  if (NODES) for (const n of P.mesh_nodes || []) if (!NODES.has(n)) err(where, `mesh node ${n} is not in the model`);
+  if (c.verify && P.status !== "needs_review" && P.status !== "reviewed") err(where, "parts marked verify in appendix C start as needs_review");
+  const w = words(P.description_ar); if (w < 80 || w > 200) err(where, `description_ar has ${w} words (80–200)`);
+  common(P, where);
+  for (const r of P.related) if (!PID.has(r)) err(where, `related: unknown part ${r}`);
+  for (const l of P.lessons) if (!LIDS.has(l)) err(where, `lessons: unknown lesson ${l}`);
+}
+for (const f of pfiles) if (!PCAT.some((c) => `${c.id}.json` === f)) err(`parts/${f}`, "not in the catalog");
+
+if (WARN) warnings.forEach((w) => console.log("WARN", w));
+errors.forEach((e) => console.log("ERROR", e));
+console.log(`warnings=${warnings.length}${PARTIAL ? " (partial)" : ""}`);
+console.log(`engineer=${counts.engineer} pilot=${counts.pilot} parts=${counts.parts} errors=${errors.length}`);
+process.exit(errors.length ? 1 : 0);

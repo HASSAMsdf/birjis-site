@@ -4,13 +4,15 @@
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "ajv": "8.20.0",
     "html-validate": "11.20.0",
     "three": "0.128.0"
   },
   "scripts": {
     "build": "./build.sh && python3 tools/mksite.py",
     "check": "./check.sh",
-    "brand": "node tools/mkbrand.js"
+    "brand": "node tools/mkbrand.js",
+    "validate:content": "node scripts/validate-content.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.3.0",
