@@ -14,3 +14,24 @@
 
 ### التالي
 أساس المحتوى: الكتالوجات من الملاحق، facts، sources، glossary، schemas، `npm run validate:content`.
+
+### الجزء 2: أساس المحتوى (commit 7c… ثم 8fdb456)
+- `content/catalog/*` من الملاحق حرفياً (`tools/content/catalog_from_brief.py --check` ← «catalogs match BRIEF.md»)، 137 حقيقة، 55 مصدراً، 39 مصطلحاً، `content/sections.json`، `config/pricing.json`، المخططات، `npm run validate:content`.
+- skills: `authoring-lessons` (+ style-guide، pack.md المولَّدة، example-lesson.json = E001 بعد التدقيق)، `fact-checking-content` (context: fork).
+- الدفعة التجريبية E001/P030/P077: كتابة ← validator ← مدقق مستقل (9 أخطاء: `docs/factcheck/batch-00-pilot.md`) ← تصحيح ← `engineer=1 pilot=2 parts=0 errors=0`.
+
+### الجزء 3: الأقسام والدفع (0a168de)
+- `netlify/lib/commerce.mjs` (Blobs `birjis-commerce`، كتابة شرطية بالـETag)، محوّلات mock/ZainCash v2/Qi/FIB(مطفأ)/PayTabs(مطفأ)، الدوال commerce/checkout/redeem/admin2/content/reminders.
+- المعاينات تستخدم مخزن `birjis-commerce-preview` (دفع تجريبي لا يفتح الإنتاج).
+- `npm run test:security` ← **SECURITY OK: 61 checks**؛ `check:secrets OK`؛ account_test 42 وai_function 27 ما زالت تنجح.
+
+### الجزء 4: الصفحات (4871864)
+- `tools/pages/build.mjs` + `site/v2/{render.mjs,common.js,base.css}`: 112 صفحة عامة بالإنتاج (115 مع المسودات)، حسابي، المشرف، 404، manifest وأيقونات، sitemap مدمج.
+
+### الجزء 5: عارض سيسنا (8fdb456)
+- `site/v2/viewer/{model,main,tours}.js` على three r187: 100 عقدة مسماة، X-ray، مقطع، تفكيك، أنظمة، 5 جولات، مختبر المحرك.
+- `npm run check:3d` ← phone: calls 45/120 (xray)، triangles max 28266؛ «catalog parts missing: none»؛ check:3d OK.
+
+### الجلسة 2 (بعد إعادة تشغيل العامل)
+- أُطلقت دفعات الدروس 1، 2، 11، 12 (E002–E021، P001–P020) بالخلفية. خطة الدفعات العشرين في هذا السجل: E002–E100 بتسع دفعات + دفعة E092–E100، وP001–P100 بعشر دفعات (بدون P030/P077).
+- التالي: القمرة (`site/v2/cockpit/`)، ثم القطع المئة، ثم القسمان 2 و3.
