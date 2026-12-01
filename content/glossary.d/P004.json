@@ -1,0 +1,7 @@
+[
+ {"id": "inoperative_equipment", "en": "Inoperative equipment", "ar": "المعدات المعطلة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P004"},
+ {"id": "koel", "en": "Kinds of Operations Equipment List (KOEL)", "ar": "قائمة المعدات حسب نوع التشغيل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "mel", "en": "Minimum Equipment List (MEL)", "ar": "قائمة الحد الأدنى من المعدات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "anticollision_lights", "en": "Anticollision lights", "ar": "أضواء منع التصادم", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المنارة والوميض"},
+ {"id": "position_lights", "en": "Position (navigation) lights", "ar": "أضواء الموقع", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أحمر يسار وأخضر يمين وأبيض في الذيل"}
+]

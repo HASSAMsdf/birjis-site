@@ -1,0 +1,9 @@
+[
+ {"id": "seat_rail", "en": "Seat rail (seat track)", "ar": "سكة المقعد", "ata": "25", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "safety_belt", "en": "Safety belt (seat belt)", "ar": "حزام الأمان", "ata": "25", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "shoulder_harness", "en": "Shoulder harness", "ar": "حزام الكتف", "ata": "25", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "windshield", "en": "Windshield", "ar": "الزجاج الأمامي", "ata": "56", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"},
+ {"id": "crazing", "en": "Crazing", "ar": "التشقق الشعري", "ata": "56", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شبكة شقوق دقيقة على سطح البلاستيك الشفاف"},
+ {"id": "placard", "en": "Placard", "ar": "اللوحة الإرشادية", "ata": "11", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "control_lock", "en": "Control lock", "ar": "قفل أدوات التحكم", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"}
+]

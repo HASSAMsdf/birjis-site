@@ -1,0 +1,5 @@
+[
+ {"id": "empennage", "en": "Empennage (tail assembly)", "ar": "مجموعة الذيل", "ata": "55", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المثبتان والدفتان ولسان الموازنة"},
+ {"id": "center_section", "en": "Center section", "ar": "القسم الأوسط", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E015 في الكتالوج"},
+ {"id": "carry_through_spar", "en": "Carry-through spar", "ar": "العارضة العابرة", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ العارضة التي تربط الجناحين عبر جسم الطائرة"}
+]

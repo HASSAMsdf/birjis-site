@@ -1,0 +1,4 @@
+[
+ {"id": "maintenance_record", "en": "Maintenance record (logbook)", "ar": "سجل الصيانة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "discrepancy_list", "en": "List of discrepancies", "ar": "قائمة العيوب", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تُسلَّم للمالك حين لا تُعاد الطائرة للخدمة بعد الفحص"}
+]

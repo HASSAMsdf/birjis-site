@@ -1,0 +1,6 @@
+[
+ {"id": "nacelle", "en": "Nacelle", "ar": "الكنّة", "ata": "54", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E013 في الكتالوج"},
+ {"id": "cowling", "en": "Cowling", "ar": "غطاء المحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "engine_mount", "en": "Engine mount", "ar": "قاعدة المحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"},
+ {"id": "differential_compression_test", "en": "Differential compression test", "ar": "اختبار الانضغاط التفاضلي", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

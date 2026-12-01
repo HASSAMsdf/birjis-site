@@ -1,0 +1,5 @@
+[
+ {"id": "adverse_yaw", "en": "Adverse yaw", "ar": "الانعراج المعاكس", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انعراج الأنف عكس جهة الانعطاف بسبب مقاومة الجناح المرتفع رفعه"},
+ {"id": "coordinated_flight", "en": "Coordinated flight", "ar": "الطيران المتناسق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بلا انزلاق جانبي ومؤشر الانزلاق في الوسط"},
+ {"id": "induced_drag", "en": "Induced drag", "ar": "المقاومة المستحثة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المقاومة الناتجة عن صنع الرفع، وهي التسمية المستعملة في الدرس P077"}
+]

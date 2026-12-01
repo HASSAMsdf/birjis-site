@@ -1,0 +1,5 @@
+[
+ {"id": "life_limited_part", "en": "Life-limited part", "ar": "القطعة محددة العمر", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E017 في الكتالوج"},
+ {"id": "oil_analysis", "en": "Oil analysis (spectrometric)", "ar": "تحليل الزيت", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "time_in_service", "en": "Time in service", "ar": "الوقت في الخدمة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ للصيانة: من إقلاع الطائرة إلى هبوطها (14 CFR 1.1، تحقق في eCFR)"}
+]

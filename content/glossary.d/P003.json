@@ -1,0 +1,8 @@
+[
+ {"id": "registration_certificate", "en": "Aircraft registration certificate", "ar": "شهادة التسجيل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hundred_hour_inspection", "en": "100-hour inspection", "ar": "فحص 100 ساعة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الصيغة من دليل أسلوب بيرجس"},
+ {"id": "maintenance_records", "en": "Maintenance records", "ar": "سجلات الصيانة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "special_flight_permit", "en": "Special flight permit (ferry permit)", "ar": "تصريح الطيران الخاص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "elt", "en": "Emergency Locator Transmitter (ELT)", "ar": "جهاز إرسال تحديد الموقع في الطوارئ", "ata": "25", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من content/catalog/parts.json"},
+ {"id": "transponder", "en": "Transponder", "ar": "جهاز المرسل المجيب (الترانسبوندر)", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
