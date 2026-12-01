@@ -438,5 +438,21 @@
   "url": "",
   "license": "copyrighted-facts-only",
   "notes": "prior_research: كل حقيقة بهذا المصدر تحتاج مرجعاً منشوراً قبل اعتمادها"
+ },
+ {
+  "id": "CFR61",
+  "title": "14 CFR Part 61 — Certification: Pilots, Flight Instructors, and Ground Instructors",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61",
+  "license": "us-gov-public-domain",
+  "notes": "cite the paragraph (e.g. 61.23(d)); verify in eCFR"
+ },
+ {
+  "id": "CFR91",
+  "title": "14 CFR Part 91 — General Operating and Flight Rules",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91",
+  "license": "us-gov-public-domain",
+  "notes": "cite the paragraph (e.g. 91.155(c)); verify in eCFR"
  }
 ]

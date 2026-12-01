@@ -139,6 +139,44 @@
 - `ck.b747_400_crt_size` = 8×8 in [PRIOR] p
 - `ck.b747_300_items` = 971  [PRIOR] p — الأضواء والعدادات والمفاتيح في 747-300
 - `ck.b747_400_items` = 365  [PRIOR] p — في 747-400
+- `reg.medical_age_threshold` = 40  [ACS Area I, Task A; 14 CFR 61.23(d)] n — سن الطيار يوم الفحص الطبي التي تتغير عندها مدة سريان الشهادة الطبية لامتيازات الطيار الخاص؛ من الذاكرة: تحقق في eCFR (لا مصدر eCFR لـPart 61 في sources.json)
+- `reg.medical_under40_months` = 60 calendar months [ACS Area I, Task A; 14 CFR 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن هو دون السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
+- `reg.medical_40plus_months` = 24 calendar months [ACS Area I, Task A; 14 CFR 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن بلغ السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
+- `reg.flight_review_months` = 24 calendar months [ACS Area I, Task A; 14 CFR 61.56(c)] n — المدة التي يجب أن تقع فيها آخر مراجعة دورية للطيران؛ من الذاكرة: تحقق في eCFR
+- `reg.pax_currency_days` = 90 days [ACS Area I, Task A; 14 CFR 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
+- `reg.pax_currency_landings` = 3  [ACS Area I, Task A; 14 CFR 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
+- `reg.night_currency_offset` = 1 hr [ACS Area I, Task A; 14 CFR 61.57(b)] n — الفترة الليلية لحداثة الركاب تبدأ بعد غروب الشمس بهذه المدة وتنتهي قبل شروقها بالمدة نفسها؛ من الذاكرة: تحقق في eCFR
+- `reg.alcohol_hours` = 8 hr [AIM 8-1-1; 14 CFR 91.17(a)] n — أقل مدة بين آخر مشروب كحولي وأداء مهام الطاقم؛ من الذاكرة: تحقق في AIM وeCFR
+- `reg.alcohol_bac` = 0.04 % [AIM 8-1-1; 14 CFR 91.17(a)] n — تركيز الكحول في الدم الذي يُمنع عنده أداء مهام الطاقم (يبلغه أو يزيد)؛ من الذاكرة: تحقق في AIM وeCFR
+- `reg.elt_inspection_months` = 12 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.207(d)] n — المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
+- `reg.transponder_months` = 24 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.413] n — المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
+- `airspace.class_a_floor` = 18000 ft MSL [AIM 3-2-2] n — الحد الأدنى للفئة A في نموذج FAA؛ من الذاكرة: تحقق في AIM و14 CFR 71
+- `airspace.class_a_ceiling` = FL600  [AIM 3-2-2] n — الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)؛ من الذاكرة: تحقق في AIM
+- `airspace.class_b_ceiling_typical` = 10000 ft MSL [AIM 3-2-3] n — الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_c_ceiling_typical` = 4000 ft AGL [AIM 3-2-4] n — الحد الأعلى المعتاد للفئة C فوق ارتفاع المطار، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_d_ceiling_typical` = 2500 ft AGL [AIM 3-2-5] n — الحد الأعلى المعتاد للفئة D فوق ارتفاع المطار، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_e_floor_common` = 700 / 1,200 ft AGL [AIM 3-2-6] n — الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح؛ من الذاكرة: تحقق في AIM
+- `airspace.mode_c_veil` = 30 NM [AIM 3-2-3; 14 CFR 91.215] n — نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.vis_basic` = 3 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_below` = 500 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_above` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى فوق السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_horizontal` = 2000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_altitude` = 10000 ft MSL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.vis_high` = 5 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_cloud_vertical` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب وفوقها في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_cloud_horizontal` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.class_g_low` = 1200 ft AGL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.class_g_day_vis` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.ceiling_surface_area` = 1000 ft [AIM 3-1-4; 14 CFR 91.155(c)] n — السقف الأدنى للإقلاع والهبوط ودخول دائرة المطار بالرؤية في المنطقة السطحية للمجال المراقب؛ من الذاكرة: تحقق في eCFR
+- `vfr.special_vfr_vis` = 1 SM [AIM 4-4-6; 14 CFR 91.157] n — الرؤية الدنيا للطيران بالرؤية الخاص؛ من الذاكرة: تحقق في AIM وeCFR
+- `msa.congested_height` = 1000 ft [PHAK Chapter 14 (verify); 14 CFR 91.119(b)] n — الارتفاع الأدنى فوق أعلى عائق فوق المناطق المأهولة المكتظة؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK
+- `msa.congested_radius` = 2000 ft [PHAK Chapter 14 (verify); 14 CFR 91.119(b)] n — نصف قطر الدائرة الأفقية حول الطائرة التي يُقاس فيها أعلى عائق فوق المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
+- `msa.other_height` = 500 ft [PHAK Chapter 14 (verify); 14 CFR 91.119(c)] n — الارتفاع الأدنى فوق السطح خارج المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
+- `msa.sparse_distance` = 500 ft [PHAK Chapter 14 (verify); 14 CFR 91.119(c)] n — أقل مسافة عن أي شخص أو سفينة أو مركبة أو منشأة فوق المياه المفتوحة والمناطق قليلة السكان؛ من الذاكرة: تحقق في eCFR
+- `phak.bank_60` = 60 ° [PHAK Chapter 5] n — ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل
+- `phak.lf_bank_60` = 2 g [PHAK Chapter 5] n — معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)
+- `weight.va_table_mid` = 2200 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة
+- `weight.va_table_low` = 1900 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة
 
 ## المصادر (id | ترخيص | عنوان). us-gov = يجوز الترجمة والتكييف؛ facts = حقائق فقط بكلماتك
 
@@ -197,6 +235,8 @@
 - `W172` | facts | W172
 - `ALECSO` | facts | المعجم الموحد لمصطلحات الطيران المدني
 - `PRIOR` | facts | بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور
+- `CFR61` | us-gov | 14 CFR Part 61 — Certification: Pilots, Flight Instructors, and Ground Instructors
+- `CFR91` | us-gov | 14 CFR Part 91 — General Operating and Flight Rules
 
 ## المصطلحات (id | عربي | English)
 
@@ -244,6 +284,176 @@
 - `airworthiness_certificate` | شهادة صلاحية الطيران | Airworthiness certificate
 - `stc` | شهادة النوع الإضافية | Supplemental Type Certificate (STC)
 - `datum` | نقطة الإسناد | Datum (reference datum)
+- `maintenance_manual` | دليل الصيانة | Maintenance Manual (MM)
+- `ipc` | كتالوج القطع المصوّر | Illustrated Parts Catalog (IPC)
+- `service_bulletin` | نشرة الخدمة | Service Bulletin (SB)
+- `ica` | تعليمات استمرار صلاحية الطيران | Instructions for Continued Airworthiness (ICA)
+- `airworthiness_limitations` | قسم حدود صلاحية الطيران | Airworthiness Limitations section (ALS)
+- `approved_data` | البيانات المعتمدة | Approved data
+- `acceptable_data` | البيانات المقبولة | Acceptable data
+- `advisory_circular` | النشرة الاستشارية | Advisory Circular (AC)
+- `maintenance` | الصيانة | Maintenance
+- `preventive_maintenance` | الصيانة الوقائية | Preventive maintenance
+- `return_to_service` | الإعادة إلى الخدمة | Approval for return to service
+- `mechanic` | فني الصيانة | Mechanic (A&P)
+- `inspection_authorization` | تفويض الفحص | Inspection Authorization (IA)
+- `repair_station` | محطة الإصلاح المعتمدة | Repair station
+- `major_repair` | الإصلاح الكبير | Major repair
+- `major_alteration` | التعديل الكبير | Major alteration
+- `safety_wire` | سلك الأمان | Safety wire (lockwire)
+- `cotter_pin` | المسمار الفاصل | Cotter pin (cotter key)
+- `maintenance_record` | سجل الصيانة | Maintenance record (logbook)
+- `discrepancy_list` | قائمة العيوب | List of discrepancies
+- `amoc` | طريقة الامتثال البديلة | Alternative Method of Compliance (AMOC)
+- `saib` | نشرة معلومات الصلاحية الخاصة | Special Airworthiness Information Bulletin (SAIB)
+- `form_337` | نموذج 337 | FAA Form 337 (Major Repair and Alteration)
+- `field_approval` | الموافقة الميدانية | Field approval
+- `pma` | موافقة تصنيع القطع | Parts Manufacturer Approval (PMA)
+- `suspected_unapproved_part` | القطعة المشتبه بعدم اعتمادها | Suspected Unapproved Part (SUP)
+- `airframe_rating` | تأهيل الهيكل | Airframe rating
+- `powerplant_rating` | تأهيل المحرك | Powerplant rating
+- `calendar_month` | الشهر التقويمي | Calendar month
+- `progressive_inspection` | الفحص التدريجي | Progressive inspection
+- `routine_inspection` | الفحص الروتيني | Routine inspection
+- `detailed_inspection` | الفحص التفصيلي | Detailed inspection
+- `inspection_program` | برنامج الفحص | Inspection program
+- `access_panel` | لوح الوصول | Inspection plate / access panel
+- `working_rivet` | البرشامة المتحركة | Working rivet (smoking rivet)
+- `seat_rail` | سكة المقعد | Seat rail (seat track)
+- `safety_belt` | حزام الأمان | Safety belt (seat belt)
+- `shoulder_harness` | حزام الكتف | Shoulder harness
+- `windshield` | الزجاج الأمامي | Windshield
+- `crazing` | التشقق الشعري | Crazing
+- `placard` | اللوحة الإرشادية | Placard
+- `control_lock` | قفل أدوات التحكم | Control lock
+- `nacelle` | الكنّة | Nacelle
+- `cowling` | غطاء المحرك | Cowling
+- `engine_mount` | قاعدة المحرك | Engine mount
+- `differential_compression_test` | اختبار الانضغاط التفاضلي | Differential compression test
+- `shock_strut` | الدعامة الممتصة للصدمات | Shock strut (oleo strut)
+- `steering_bungee` | نابض التوجيه | Steering bungee
+- `shimmy_damper` | مخمد الاهتزاز | Shimmy damper
+- `disc_brake` | المكبح القرصي | Disc brake
+- `wheel_bearing` | محمل العجلة | Wheel bearing
+- `empennage` | مجموعة الذيل | Empennage (tail assembly)
+- `center_section` | القسم الأوسط | Center section
+- `carry_through_spar` | العارضة العابرة | Carry-through spar
+- `fixed_pitch_propeller` | المروحة ثابتة الخطوة | Fixed-pitch propeller
+- `blending` | التنعيم | Blending (dressing) of propeller nicks
+- `blade_track` | تتبّع الشفرات | Blade track
+- `bonding` | الربط الكهربائي | Electrical bonding
+- `shielding` | التدريع | Shielding
+- `antenna` | الهوائي | Antenna
+- `elt` | جهاز إرسال تحديد الموقع في الطوارئ | Emergency Locator Transmitter (ELT)
+- `life_limited_part` | القطعة محددة العمر | Life-limited part
+- `oil_analysis` | تحليل الزيت | Oil analysis (spectrometric)
+- `time_in_service` | الوقت في الخدمة | Time in service
+- `sid` | وثيقة الفحص الإضافي | Supplemental Inspection Document (SID)
+- `cpcp` | برنامج منع التآكل والسيطرة عليه | Corrosion Prevention and Control Program (CPCP)
+- `corrosion` | التآكل | Corrosion
+- `metal_fatigue` | التعب المعدني | Metal fatigue
+- `galvanic_corrosion` | التآكل الغلفاني | Galvanic (dissimilar metal) corrosion
+- `ata_chapter` | فصل ATA | ATA chapter (ATA iSpec 2200 numbering)
+- `station` | المحطة | Station (fuselage station, STA)
+- `butt_line` | الخط الجانبي | Butt line (BL)
+- `water_line` | خط المنسوب | Water line (WL)
+- `jack_point` | نقطة الرفع | Jack point
+- `jack_pad` | وسادة الرفع | Jack pad (jacking adapter)
+- `tripod_jack` | الرافعة الثلاثية | Tripod jack
+- `axle_jack` | رافعة المحور | Axle jack (single-base jack)
+- `shoring` | الإسناد | Shoring
+- `tail_stand` | حامل الذيل | Tail stand
+- `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
+- `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
+- `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
+- `endorsement` | التظهير | Endorsement (logbook)
+- `complex_airplane` | الطائرة المعقدة | Complex airplane
+- `high_performance_airplane` | الطائرة عالية الأداء | High-performance airplane
+- `compensation_or_hire` | التعويض أو الأجر | Compensation or hire
+- `medical_certificate` | الشهادة الطبية | Medical certificate
+- `aviation_medical_examiner` | الطبيب الفاحص الجوي | Aviation Medical Examiner (AME)
+- `basicmed` | البديل الطبي الأساسي (BasicMed) | BasicMed
+- `recent_flight_experience` | الحداثة | Recent flight experience (currency)
+- `flight_review` | المراجعة الدورية للطيران | Flight review
+- `imsafe_checklist` | قائمة IMSAFE | IMSAFE checklist
+- `registration_certificate` | شهادة التسجيل | Aircraft registration certificate
+- `hundred_hour_inspection` | فحص 100 ساعة | 100-hour inspection
+- `maintenance_records` | سجلات الصيانة | Maintenance records
+- `special_flight_permit` | تصريح الطيران الخاص | Special flight permit (ferry permit)
+- `transponder` | جهاز المرسل المجيب (الترانسبوندر) | Transponder
+- `inoperative_equipment` | المعدات المعطلة | Inoperative equipment
+- `koel` | قائمة المعدات حسب نوع التشغيل | Kinds of Operations Equipment List (KOEL)
+- `mel` | قائمة الحد الأدنى من المعدات | Minimum Equipment List (MEL)
+- `anticollision_lights` | أضواء منع التصادم | Anticollision lights
+- `position_lights` | أضواء الموقع | Position (navigation) lights
+- `poh` | دليل تشغيل الطيار | Pilot's Operating Handbook (POH)
+- `afm` | دليل طيران الطائرة | Airplane Flight Manual (AFM)
+- `information_manual` | دليل المعلومات | Information Manual
+- `poh_supplement` | ملحق الدليل | POH/AFM supplement
+- `operating_limitations` | حدود التشغيل | Operating limitations
+- `checklist` | قائمة التحقق | Checklist
+- `airspace_class` | فئة المجال الجوي | Airspace class
+- `controlled_airspace` | المجال الجوي الخاضع للمراقبة | Controlled airspace
+- `uncontrolled_airspace` | المجال الجوي غير الخاضع للمراقبة | Uncontrolled airspace
+- `atc_clearance` | تصريح المراقبة الجوية | ATC clearance
+- `ads_b` | البث التلقائي المعتمد للمراقبة | Automatic Dependent Surveillance–Broadcast (ADS-B)
+- `msl` | فوق متوسط مستوى سطح البحر | Mean sea level (MSL)
+- `agl` | فوق مستوى سطح الأرض | Above ground level (AGL)
+- `special_use_airspace` | المجال الجوي للاستخدام الخاص | Special use airspace (SUA)
+- `prohibited_area` | المنطقة المحظورة | Prohibited area
+- `restricted_area` | المنطقة المقيّدة | Restricted area
+- `warning_area` | منطقة التحذير | Warning area
+- `moa` | منطقة العمليات العسكرية | Military Operations Area (MOA)
+- `alert_area` | منطقة التنبيه | Alert area
+- `tfr` | قيد الطيران المؤقت | Temporary Flight Restriction (TFR)
+- `notam` | النوتام | NOTAM (Notice to Air Missions)
+- `vfr` | قواعد الطيران بالرؤية | Visual Flight Rules (VFR)
+- `vmc` | الظروف الجوية للطيران بالرؤية | Visual meteorological conditions (VMC)
+- `flight_visibility` | الرؤية أثناء الطيران | Flight visibility
+- `cloud_clearance` | البعد عن السحب | Cloud clearance (distance from clouds)
+- `ceiling` | السقف | Ceiling
+- `special_vfr` | الطيران بالرؤية الخاص | Special VFR
+- `right_of_way` | أولوية المرور | Right-of-way
+- `see_and_avoid` | الرؤية والتجنب | See and avoid
+- `scanning` | المسح البصري | Visual scanning
+- `minimum_safe_altitude` | الارتفاع الأدنى الآمن | Minimum safe altitude
+- `congested_area` | المنطقة المأهولة المكتظة | Congested area
+- `weight` | الوزن | Weight
+- `thrust` | قوة الدفع | Thrust
+- `drag` | المقاومة | Drag
+- `parasite_drag` | المقاومة الطفيلية | Parasite drag
+- `airfoil` | المقطع الانسيابي | Airfoil
+- `lift_drag_ratio` | نسبة الرفع إلى المقاومة | Lift-to-drag ratio (L/D)
+- `lift` | قوة الرفع | Lift
+- `chord_line` | خط الوتر | Chord line
+- `relative_wind` | الريح النسبية | Relative wind
+- `critical_angle_of_attack` | زاوية الهجوم الحرجة | Critical angle of attack
+- `accelerated_stall` | الانهيار الهوائي المتسارع | Accelerated stall
+- `static_stability` | الاستقرار الساكن | Static stability
+- `dynamic_stability` | الاستقرار الديناميكي | Dynamic stability
+- `longitudinal_stability` | الاستقرار الطولي | Longitudinal stability (pitch)
+- `directional_stability` | الاستقرار الاتجاهي | Directional stability (yaw)
+- `lateral_stability` | الاستقرار الجانبي | Lateral stability (roll)
+- `dihedral` | الزاوية الزوجية للجناح | Dihedral
+- `arm` | الذراع | Arm (moment arm)
+- `moment` | العزم | Moment
+- `adverse_yaw` | الانعراج المعاكس | Adverse yaw
+- `coordinated_flight` | الطيران المتناسق | Coordinated flight
+- `induced_drag` | المقاومة المستحثة | Induced drag
+- `torque_reaction` | رد فعل العزم | Torque reaction
+- `spiraling_slipstream` | التيار الحلزوني | Spiraling slipstream
+- `p_factor` | الحمل غير المتماثل للمروحة | P-factor (asymmetric propeller loading)
+- `gyroscopic_precession` | المبادرة الجيروسكوبية | Gyroscopic precession
+- `load_factor` | معامل الحمل | Load factor
+- `limit_load_factor` | معامل الحمل الحدّي | Limit load factor
+- `maneuvering_speed` | سرعة المناورة | Maneuvering speed (VA)
+- `downwash` | التيار الهابط | Downwash
+- `wingtip_vortices` | دوامات أطراف الجناح | Wingtip vortices
+- `spin` | الدوران اللولبي | Spin
+- `autorotation` | الدوران الذاتي | Autorotation
+- `spiral_dive` | النزول الحلزوني | Spiral dive
+- `cross_controlled_stall` | الانهيار متقاطع الأوامر | Cross-controlled stall
+- `semi_monocoque` | البنية شبه الأحادية القشرة | Semi-monocoque structure
 - `pfd` | شاشة الطيران الرئيسية | Primary Flight Display (PFD)
 - `mfd` | الشاشة متعددة الوظائف | Multi-Function Display (MFD)
 - `adc` | حاسوب بيانات الهواء | Air Data Computer (ADC)
