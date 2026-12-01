@@ -1,0 +1,8 @@
+[
+ {"id": "poh", "en": "Pilot's Operating Handbook (POH)", "ar": "دليل تشغيل الطيار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P005"},
+ {"id": "afm", "en": "Airplane Flight Manual (AFM)", "ar": "دليل طيران الطائرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الوثيقة المعتمدة لطائرة بعينها"},
+ {"id": "information_manual", "en": "Information Manual", "ar": "دليل المعلومات", "status": "needs_review", "note": "اقتراح؛ نسخة عامة من الدليل للدراسة لا تخص طائرة بعينها"},
+ {"id": "poh_supplement", "en": "POH/AFM supplement", "ar": "ملحق الدليل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القسم 9 من الدليل"},
+ {"id": "operating_limitations", "en": "Operating limitations", "ar": "حدود التشغيل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القسم 2 من الدليل مع العلامات واللوحات"},
+ {"id": "checklist", "en": "Checklist", "ar": "قائمة التحقق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

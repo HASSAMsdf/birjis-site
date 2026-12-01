@@ -20,12 +20,12 @@ export function build(e = process.env) {
   const lessons = {}, parts = {};
   for (const L of loadLessons()) if (visible(L, drafts)) lessons[L.id] = { ...L, free: free.has(L.id) };
   for (const P of loadParts()) if (visible(P, drafts) || drafts) parts[P.id] = P;
-  const legacy = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? rd("build/paid/legacy.json") : { lessons: {} };
-  const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, legacy: legacy.lessons,
+  const legacy = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? rd("build/paid/legacy.json") : { sections: [2, 3], hand: {} };
+  const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, legacy: { sections: legacy.sections, hand: legacy.hand },
     facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])) };
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "build/paid/content.json"), JSON.stringify(out));
-  return { lessons: Object.keys(lessons).length, parts: Object.keys(parts).length, legacy: Object.keys(out.legacy).length, drafts };
+  return { lessons: Object.keys(lessons).length, parts: Object.keys(parts).length, legacy: Object.keys(out.legacy.hand || {}).length, drafts };
 }
 if (import.meta.url === `file://${process.argv[1]}`) console.log("paid content:", JSON.stringify(build()));

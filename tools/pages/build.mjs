@@ -217,13 +217,9 @@ write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذ
   body: `<section class="hero" style="text-align:center"><h1>الصفحة غير موجودة</h1><p class="lead" style="margin-inline:auto">ربما تغيّر الرابط أو ما زال الدرس قيد المراجعة.</p><div class="toolbar" style="justify-content:center"><a class="btn" href="/">التطبيق</a><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/lessons/">الدروس</a></div></section>` }));
 
 // ---------- PWA: manifest + icons (made from logo.png)
+// icons are committed in tools/pwa-icons (made once from logo.png with PIL; the Netlify build image has no PIL)
 fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
-const { execFileSync } = await import("node:child_process");
-execFileSync("python3", ["-c", `from PIL import Image
-im=Image.open(${JSON.stringify(path.join(ROOT, "logo.png"))}).convert("RGBA")
-for s in (192,512):
-  im.resize((s,s),Image.LANCZOS).save(${JSON.stringify(path.join(OUT, "icons"))}+f"/icon-{s}.png",optimize=True)
-  bg=Image.new("RGBA",(s,s),(9,9,11,255)); m=int(s*0.12); bg.paste(im.resize((s-2*m,s-2*m),Image.LANCZOS),(m,m)); bg.save(${JSON.stringify(path.join(OUT, "icons"))}+f"/maskable-{s}.png",optimize=True)`]);
+for (const f of fs.readdirSync(path.join(ROOT, "tools/pwa-icons"))) fs.copyFileSync(path.join(ROOT, "tools/pwa-icons", f), path.join(OUT, "icons", f));
 fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: "بيرجس — تعليم الطيران وصيانة الطائرات", short_name: "بيرجس", lang: "ar", dir: "rtl", start_url: "/", scope: "/", display: "standalone",
   background_color: "#09090B", theme_color: "#09090B", description: "مجسّمات ثلاثية الأبعاد ودروس عربية لمهندسي الصيانة والطيارين.",
   icons: [192, 512].flatMap((s) => [{ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `/icons/maskable-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }, null, 1));

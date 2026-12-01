@@ -5,25 +5,14 @@
 //   hand-written lessons: the values of intro / note / quiz / eq / ref become null in the page (found with acorn, matched by title);
 //   data books (dlRegisterBook): the deflated lessons array keeps only lesson 0; the full array goes to the paid file.
 // The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/... when an entitled user opens a lesson).
-import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import http from "node:http"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as acorn from "acorn";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = path.join(ROOT, "dist/site"), PAGE = path.join(SITE, "index.html");
-const { chromium } = createRequire(import.meta.url)("playwright");
 let html = fs.readFileSync(PAGE, "utf8");
-if (html.includes('name="birjis-legacy"')) { console.log("legacy split: already done"); process.exit(0); }
+if (html.includes('<head>\n<meta name="birjis-legacy" content="split">')) { console.log("legacy split: already done"); process.exit(0); }
 
-// 1) read the real values from the running page (they are JSON data; the page builds some of them)
-const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".woff2": "font/woff2", ".png": "image/png" };
-const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p === "/") p = "/index.html"; const f = path.join(SITE, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); });
-await new Promise((o) => srv.listen(0, "127.0.0.1", o));
-const b = await chromium.launch(); const pg = await b.newPage(); await pg.route("**/api/**", (r) => r.fulfill({ status: 404, body: "{}" }));
-await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction("typeof LESSONS==='object'&&typeof dlrArr==='function'", null, { timeout: 60000 });
-const RT = await pg.evaluate(() => { const out = { hand: [], books: {} };
-  for (const bk of Object.keys(LESSONS)) { if (LBOOK[bk] && LBOOK[bk].dl) out.books[bk] = { arr: dlrArr(bk), n: LESSONS[bk].length };
-    else LESSONS[bk].forEach((L, i) => out.hand.push({ b: bk, i, ar: L.ar, en: L.en, f: { intro: L.intro ?? null, note: L.note ?? null, quiz: L.quiz ?? null, eq: L.eq ?? null, ref: L.ref ?? null } })); }
-  return out; });
-await b.close(); srv.close();
-
+// 1) the lessons' text, extracted once from the running page by tools/pages/legacy_extract.mjs (committed; the build has no browser)
+const RT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8")); RT.books = {};
 // 2) find the literals in the page's script and blank the paid values
 const sStart = html.lastIndexOf("<script>") + "<script>".length, sEnd = html.indexOf("</script>", sStart), code = html.slice(sStart, sEnd);
 const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", allowHashBang: true });
@@ -53,6 +42,7 @@ edits.sort((a, c) => c[0] - a[0]); let out = code; for (const [s, e, r] of edits
 acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" });   // still valid JavaScript
 html = html.slice(0, sStart) + out + html.slice(sEnd);
 html = html.replace("<head>", '<head>\n<meta name="birjis-legacy" content="split">');
+fs.mkdirSync(path.join(ROOT, "build/site-unsplit"), { recursive: true }); fs.writeFileSync(path.join(ROOT, "build/site-unsplit/index.html"), fs.readFileSync(PAGE));   // kept for tests of the monthly model (the Claude copy behaves like this)
 fs.writeFileSync(PAGE, html);
 // 3) the paid file (bundled into the content function by tools/pages/paid.mjs)
 const hand = Object.fromEntries(paidHand.map((h) => [h.b + ":" + h.i, h.f]));

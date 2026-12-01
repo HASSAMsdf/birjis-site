@@ -9,7 +9,7 @@ const C = await import("../netlify/lib/commerce.mjs");
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
 const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex");
 globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
-  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { "L-b1-3": { id: "L-b1-3", sections: [2, 3], free: false, body: [] }, "L-b9-1": { id: "L-b9-1", sections: [2], free: false, body: [] }, "L-b5-1": { id: "L-b5-1", sections: [3], free: false, body: [] } }, facts: {}, glossary: {} };
+  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
 const SITE = "https://birjis3.netlify.app";
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
@@ -39,8 +39,8 @@ ok(r.cc === "private, no-store", "paid responses are private, no-store");
 await C.grant(ua, 1, 365, "admin", null);
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 200 && JSON.stringify(r.j).includes(SECRET_TEXT), "section 1 entitlement opens a section-1 lesson");
 r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200, "section 1 entitlement opens a detailed part card");
-r = await call(fns.content, "/api/lesson/2/L-b9-1", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open section 2");
-r = await call(fns.content, "/api/lesson/3/L-b1-3", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open section 3");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open the airliner library (sections 2/3)");
+r = await call(fns.content, "/api/legacy/lesson/itf/3"); ok(r.st === 401, "airliner library without sign-in -> 401");
 await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "expired entitlement is refused");
 await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
@@ -108,9 +108,10 @@ const codes = r.t.trim().split("\n").slice(1).map((l) => l.split(",")[0]); ok(r.
 const dump = JSON.stringify([...cm.m.entries()]); ok(!codes.some((c) => dump.includes(c) || dump.includes(C.normCode(c))), "codes are stored as hashes only");
 r = await call(fns.redeem, "/api/redeem", { code: codes[0].toLowerCase() }, { cookie: A }); ok(r.st === 200 && r.j.section_id === 2, "code redeemed (case-insensitive)");
 r = await call(fns.redeem, "/api/redeem", { code: codes[0] }, { cookie: B }); ok(r.st === 400 && r.j.error === "used", "a used code cannot be used again");
-r = await call(fns.content, "/api/lesson/2/L-b9-1", undefined, { cookie: A }); ok(r.st === 200, "section 2 from a code opens section 2");
-r = await call(fns.content, "/api/lesson/3/L-b5-1", undefined, { cookie: A }); ok(r.st === 402, "section 2 does not open a section-3-only lesson");
-r = await call(fns.content, "/api/lesson/2/L-b1-3", undefined, { cookie: A }); ok(r.st === 200, "a library lesson shared by sections 2 and 3 opens with section 2");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 200 && r.j.lesson.intro[0].includes("مدفوع"), "section 2 from a code opens the airliner library");
+const D = await signup("d@example.com"); await call(fns.redeem, "/api/redeem", { code: codes[1] }, { cookie: D });
+r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: D }); ok(r.st === 402, "section 2 does not open a section-1 lesson");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: D }); ok(r.st === 200, "a section-2 code opens the shared airliner library");
 let lastSt = 0; for (let i = 0; i < 6; i++) lastSt = (await call(fns.redeem, "/api/redeem", { code: "BRJS-AAAA-AAAA-AAA" + i }, { cookie: B })).st; ok(lastSt === 429, "guessing codes is rate limited");
 r = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: ADM }); ok(r.j.audit.some((a) => a.action === "vouchers"), "admin actions are audited");
 
@@ -152,6 +153,9 @@ if (fs.existsSync(site)) {
   for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
     const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (!probe) continue; probes++;
     for (const f of files) if (fs.readFileSync(f, "utf8").includes(probe)) { leaks++; console.log("LEAK", L.id, "in", path.relative(ROOT, f)); } }
+  const lp = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).probes || [] : [];
+  const page = fs.readFileSync(path.join(site, "index.html"), "utf8"); let lleaks = 0; for (const pr of lp) if (page.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
+  ok(lp.length > 10 && lleaks === 0, `no paid airliner-library text in the site page (${lp.length} probes)`);
   ok(leaks === 0, `no paid lesson text in dist/site (${probes} lessons probed, ${files.length} files)`);
 }
 console.log(fails ? `SECURITY FAILED: ${fails} of ${n}` : `SECURITY OK: ${n} checks`); process.exit(fails ? 1 : 0);

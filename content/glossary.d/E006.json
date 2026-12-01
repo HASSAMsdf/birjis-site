@@ -1,0 +1,4 @@
+[
+ {"id": "amoc", "en": "Alternative Method of Compliance (AMOC)", "ar": "طريقة الامتثال البديلة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يوافق عليها مكتب السلطة المذكور في التوجيه"},
+ {"id": "saib", "en": "Special Airworthiness Information Bulletin (SAIB)", "ar": "نشرة معلومات الصلاحية الخاصة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تنبيه إرشادي لا يفرض إجراء"}
+]

@@ -12,14 +12,15 @@
     "three-v2": "npm:three@0.187.0"
   },
   "scripts": {
-    "build": "./build.sh && python3 tools/mksite.py && node tools/pages/paid.mjs && node tools/pages/build.mjs",
+    "build": "./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs && node tools/pages/paid.mjs && node tools/pages/build.mjs",
     "check": "./check.sh",
     "brand": "node tools/mkbrand.js",
     "validate:content": "node scripts/validate-content.mjs",
     "test:security": "node tools/pages/paid.mjs && node tests/security_test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "build:pages": "node tools/pages/paid.mjs && node tools/pages/build.mjs",
-    "check:3d": "node scripts/check-3d.mjs"
+    "check:3d": "node scripts/check-3d.mjs",
+    "legacy:extract": "./build.sh && python3 tools/mksite.py && node tools/pages/legacy_extract.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.3.0",

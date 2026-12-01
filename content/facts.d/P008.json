@@ -1,0 +1,14 @@
+[
+ {"key": "vfr.vis_basic", "value": 3, "unit": "SM", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.cloud_below", "value": 500, "unit": "ft", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "البعد الأدنى تحت السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.cloud_above", "value": 1000, "unit": "ft", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "البعد الأدنى فوق السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.cloud_horizontal", "value": 2000, "unit": "ft", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "البعد الأفقي الأدنى عن السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.high_altitude", "value": 10000, "unit": "ft MSL", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.vis_high", "value": 5, "unit": "SM", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "الرؤية الدنيا في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.high_cloud_vertical", "value": 1000, "unit": "ft", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "البعد الأدنى تحت السحب وفوقها في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.high_cloud_horizontal", "value": 1, "unit": "SM", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "البعد الأفقي الأدنى عن السحب في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.class_g_low", "value": 1200, "unit": "ft AGL", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.class_g_day_vis", "value": 1, "unit": "SM", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155", "status": "needs_review", "note": "الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR"},
+ {"key": "vfr.ceiling_surface_area", "value": 1000, "unit": "ft", "source_id": "AIM", "loc": "3-1-4; 14 CFR 91.155(c)", "status": "needs_review", "note": "السقف الأدنى للإقلاع والهبوط ودخول دائرة المطار بالرؤية في المنطقة السطحية للمجال المراقب؛ من الذاكرة: تحقق في eCFR"},
+ {"key": "vfr.special_vfr_vis", "value": 1, "unit": "SM", "source_id": "AIM", "loc": "4-4-6; 14 CFR 91.157", "status": "needs_review", "note": "الرؤية الدنيا للطيران بالرؤية الخاص؛ من الذاكرة: تحقق في AIM وeCFR"}
+]

@@ -1,0 +1,7 @@
+[
+ {"id": "right_of_way", "en": "Right-of-way", "ar": "أولوية المرور", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P009"},
+ {"id": "see_and_avoid", "en": "See and avoid", "ar": "الرؤية والتجنب", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "scanning", "en": "Visual scanning", "ar": "المسح البصري", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "minimum_safe_altitude", "en": "Minimum safe altitude", "ar": "الارتفاع الأدنى الآمن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P009"},
+ {"id": "congested_area", "en": "Congested area", "ar": "المنطقة المأهولة المكتظة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

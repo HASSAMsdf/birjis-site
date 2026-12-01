@@ -20,8 +20,13 @@ const acPaid=()=>{ if(!ACCT.on) return false; if(ACCT.off) return true; if(ACCT.
 /* lesson number in book order (the books in the order the site lists them) */
 let AC_IDX=null;
 function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }
+/* v2 (site package with <meta name="birjis-legacy" content="split">): three yearly sections. The airliner library is shared by sections 2 and 3,
+   the first lesson of every book is free, and the detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
+ACCT.v2=!!document.querySelector('meta[name="birjis-legacy"]');
+const acSecLive=n=>!!(ACCT.user&&ACCT.user.ent&&ACCT.user.ent[n]&&ACCT.user.ent[n].live);
 function acLocked(kind,a,b){
   if(acPaid()) return false;
+  if(ACCT.v2){ if(kind==="lesson") return b>0&&!acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
   if(kind==="lesson") return acLessonNo(a,b)>=AC_FREE_LESSONS;
   if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
   return false;
@@ -29,6 +34,7 @@ function acLocked(kind,a,b){
 const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 function acLockHTML(kind){
   const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
+  if(ACCT.v2) return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(ilTA("ضمن اشتراك قسم بوينغ 737 (15$ سنوياً) أو قسم A380 و747 (20$ سنوياً).","Included in the Boeing 737 section ($15 a year) or the A380 + 747 section ($20 a year)."))}</span> <a class="btn pri" href="/account/?buy=${typeof S!=="undefined"&&S.ac==="b737"?2:3}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`;
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
   return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;

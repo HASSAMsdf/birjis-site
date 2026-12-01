@@ -4,13 +4,16 @@
 // usage: node tests/acct_page_test.js        (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', OUT = __dirname + '/acct_out';
+// v2 splits the airliner library out of the site page (tools/pages/legacy_split.mjs) and changes the locks to the three sections (tests/regression.js
+// checks those). This test keeps checking the monthly model, which the Claude copy and an unsplit package still use: it serves the page saved before the split.
+const UNSPLIT = ROOT + '/build/site-unsplit/index.html';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.woff2': 'font/woff2' };
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
 const U = (o) => Object.assign({ email: 's@example.com', name: '', paidUntil: Date.now() + 20 * 864e5, active: true, admin: false, google: false, password: true }, o);
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
-    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = p === '/index.html' && fs.existsSync(UNSPLIT) ? UNSPLIT : path.join(SITE, p);
+    if (!(f.startsWith(SITE) || f === UNSPLIT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

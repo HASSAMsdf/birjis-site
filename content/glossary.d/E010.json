@@ -1,0 +1,6 @@
+[
+ {"id": "progressive_inspection", "en": "Progressive inspection", "ar": "الفحص التدريجي", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E010 في الكتالوج"},
+ {"id": "routine_inspection", "en": "Routine inspection", "ar": "الفحص الروتيني", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فحص بالنظر بلا فك قدر الإمكان"},
+ {"id": "detailed_inspection", "en": "Detailed inspection", "ar": "الفحص التفصيلي", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فحص شامل مع الفك اللازم"},
+ {"id": "inspection_program", "en": "Inspection program", "ar": "برنامج الفحص", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

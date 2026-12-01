@@ -7,6 +7,11 @@ cd "$(dirname "$0")"
 { [ -d node_modules/html-validate ] && [ -d node_modules/@anthropic-ai/sdk ]; } || npm ci
 ./build.sh
 python3 tools/mksite.py
+node tools/pages/legacy_split.mjs     # v2: the airliner library's paid text leaves the site page (build/paid/legacy.json)
+node tools/pages/paid.mjs             # v2: paid content bundled into the content function, never into dist/site
+node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
+node scripts/validate-content.mjs ${VALIDATE_FLAGS:---partial}
+node scripts/check-secrets.mjs
 npx html-validate dist/site/index.html dist/old-site/index.html && echo "HTML OK"
 python3 tools/check_links.py
 node tests/smoke.js "$@"
@@ -17,4 +22,6 @@ node tests/acct_page_test.js
 node tests/c172_test.js
 node tests/ai_test.js
 node tests/regression.js
+node tests/security_test.mjs
+node scripts/check-3d.mjs
 echo "ALL CHECKS PASSED"

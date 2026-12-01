@@ -1,0 +1,8 @@
+[
+ {"id": "weight", "en": "Weight", "ar": "الوزن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القوة المتجهة نحو مركز الأرض عبر مركز الثقل"},
+ {"id": "thrust", "en": "Thrust", "ar": "قوة الدفع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "drag", "en": "Drag", "ar": "المقاومة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ متسق مع induced_drag «المقاومة المستحثة»"},
+ {"id": "parasite_drag", "en": "Parasite drag", "ar": "المقاومة الطفيلية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "airfoil", "en": "Airfoil", "ar": "المقطع الانسيابي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "lift_drag_ratio", "en": "Lift-to-drag ratio (L/D)", "ar": "نسبة الرفع إلى المقاومة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
