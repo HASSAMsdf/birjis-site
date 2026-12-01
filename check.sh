@@ -23,5 +23,6 @@ node tests/c172_test.js
 node tests/ai_test.js
 node tests/regression.js
 node tests/security_test.mjs
+node tests/v2_ui_test.js
 node scripts/check-3d.mjs
 echo "ALL CHECKS PASSED"

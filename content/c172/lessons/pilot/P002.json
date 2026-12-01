@@ -176,6 +176,7 @@
  ],
  "sources": [
   {"id": "ACS", "loc": "Area I, Task A"},
+  {"id": "CFR61", "loc": "61.23(d); 61.56(c); 61.57(a)(b)"},
   {"id": "PHAK", "loc": "Chapter 1; Chapter 2 (IMSAFE)"},
   {"id": "AIM", "loc": "Chapter 8, Section 1 (8-1-1)"},
   {"id": "IM", "loc": "Section 2"}
@@ -213,5 +214,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }

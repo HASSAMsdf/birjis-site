@@ -181,3 +181,5 @@ main{flex:1;padding-block-end:40px}
 .sims{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.sims input{width:100%;accent-color:var(--accent)}
 @media (min-width:1000px){.cockpit-app{grid-template-columns:1fr}.ck-side{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.ck-zoom button{width:34px;height:34px;font-size:15px}}
+.vbar .vlink{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:19px}.vbar .vlink:hover{background:var(--panel2)}
+@media (max-width:420px){.vbar .vlink{width:37px;height:40px}}

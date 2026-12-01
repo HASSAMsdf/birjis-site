@@ -45,3 +45,7 @@
 - `tools/3d/` (inspect + gltfpack يحفظ الأسماء)، skills: optimizing-3d-models، checking-rtl-ui (RTL CHECK OK: 26 لقطة في `docs/screenshots/after/`)، deploying-preview.
 - `CLAUDE.md` صار 56 سطراً؛ القديم في `docs/HISTORY-CLAUDE.md`. أيقونات PWA في `tools/pwa-icons/` (البناء بلا PIL ولا متصفح).
 - التالي: باقي الدروس (E022–E100، P021–P100)، القطع المئة، REVIEW-QUEUE، Lighthouse، المراجعة العدائية، PR.
+
+### 2026-12-01 ظهراً — حالة المتطلبات (docs/requirements.json)
+**95 من 116 = 81.9%** (passes:true فقط مع دليل مطبوع). الأدلة: `npm run build` exit=0؛ cmp BRIEF = نفس الملف؛ ملفات محذوفة من main = 0؛ REGRESSION OK 67؛ SMOKE OK 76؛ ACCOUNTS OK 42؛ ACCOUNT PAGE OK 40؛ AI FUNCTION 27؛ AI TIERS 53؛ NO-3D 11؛ C172 24؛ SECURITY OK 63 (منها XSS)؛ V2 UI OK 27 (العارض والقمرة؛ كشف وأصلح خللاً في عرض نظام الوقود)؛ RTL CHECK OK 26 لقطة؛ check:3d OK؛ check:secrets OK؛ LINKS OK؛ validate `engineer=21 pilot=22 errors=0` (partial).
+الباقي (21): R014 (ترجمات المكتبة والقطع الفرعية ما زالت بالصفحة)، R033 (Lighthouse)، R044–R050 وR052–R053 (الدروس 157 الباقية، القطع المئة، REVIEW-QUEUE، تدقيق كل الدفعات)، R081 (اختبار صفحة «حسابي» بالبيانات)، R086–R087 (محوّلا زين كاش v2 وكي كارد غير مُتحقق منهما مقابل وثائقهما — محجوبة من هنا)، R097 (الافتتاحية: المالك طلب سابقاً إلغاء المقدمة)، R108 (skill القطع لم تُجرَّب بنجاح بعد)، R110، R113 (مقارنة قبل/بعد مكتوبة)، R114–R116 (المراجعة العدائية، PR، التقرير).

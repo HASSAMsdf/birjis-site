@@ -1,0 +1,11 @@
+[
+ {"id": "reciprocating_engine", "en": "Reciprocating engine", "ar": "المحرك المكبسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_injection", "en": "Fuel injection", "ar": "حقن الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "throttle", "en": "Throttle", "ar": "الخانق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P019 في الكتالوج"},
+ {"id": "mixture", "en": "Mixture (control)", "ar": "الخليط", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نسبة الوقود إلى الهواء وذراع التحكم بها، والتسمية من عنوان الدرس P019"},
+ {"id": "leaning", "en": "Leaning (the mixture)", "ar": "الإفقار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقليل نسبة الوقود إلى الهواء"},
+ {"id": "exhaust_gas_temperature", "en": "Exhaust gas temperature (EGT)", "ar": "حرارة غازات العادم", "ata": "77", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "detonation", "en": "Detonation", "ar": "الاحتراق الانفجاري", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "preignition", "en": "Preignition", "ar": "الاشتعال المسبق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "alternate_air", "en": "Alternate (induction) air", "ar": "الهواء البديل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مصدر هواء للمحرك حين ينسد المرشح"}
+]

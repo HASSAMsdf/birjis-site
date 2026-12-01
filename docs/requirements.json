@@ -4,91 +4,91 @@
   "category": "process",
   "description": "العمل على الفرع upgrade/birjis-v2 فقط؛ لا عمل على main ولا دمج فيه",
   "verify_steps": "git branch --show-current = upgrade/birjis-v2؛ git log hassam/main لا يحوي commits الفرع",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R002",
   "category": "process",
   "description": "docs/BRIEF.md نسخة حرفية من البرومبت",
   "verify_steps": "cmp docs/BRIEF.md مع الملف الأصلي",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R003",
   "category": "process",
   "description": "PLAN.md و docs/requirements.json و progress.md و docs/OWNER-QUESTIONS.md موجودة ومحدّثة",
   "verify_steps": "ls + قراءة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R004",
   "category": "process",
   "description": "commit بعد كل جزء ودفعة محتوى، ودفع الفرع",
   "verify_steps": "git log --oneline؛ git ls-remote hassam upgrade/birjis-v2",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R005",
   "category": "process",
   "description": "لا حذف هدّام: ما يُستغنى عنه يُنقل إلى legacy/ والروابط القديمة تبقى أو تُحوَّل",
   "verify_steps": "git diff --diff-filter=D --stat main..HEAD فارغ أو كله إلى legacy/",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R006",
   "category": "regression",
   "description": "docs/REGRESSION.md يجرد كل ميزة حالية وطريقة اختبارها",
   "verify_steps": "قراءة الملف",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R007",
   "category": "regression",
   "description": "اختبارات Playwright تغطي REGRESSION.md وتنجح",
   "verify_steps": "npm run test:e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R008",
   "category": "regression",
   "description": "لقطات «قبل» موبايل وديسكتوب في docs/screenshots/before/",
   "verify_steps": "ls docs/screenshots/before",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R009",
   "category": "regression",
   "description": "كل الميزات القديمة تعمل (smoke 76 فتحة، الدفتر، الطيران، القمرة، AMM، ميسلون، الدخول)",
   "verify_steps": "./check.sh ALL CHECKS PASSED",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R010",
   "category": "regression",
   "description": "دخول المستخدمين الحاليين ومشتركيهم محفوظ (نفس الكوكي ونفس المخزن)",
   "verify_steps": "tests/account_test.mjs + اختبار الترحيل",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R011",
   "category": "regression",
   "description": "بيانات المستخدم (localStorage و IndexedDB birjis-notes) تبقى تُحمَّل",
   "verify_steps": "اختبار e2e يزرع المفاتيح القديمة ويتأكد من قراءتها",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R012",
   "category": "security",
   "description": "لا أسرار في الواجهة ولا المستودع؛ .env في .gitignore و.env.example بقيم فارغة",
   "verify_steps": "npm run check:secrets",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R013",
   "category": "security",
   "description": "الصلاحيات يكتبها الخادم فقط؛ لا مسار من المتصفح يكتبها",
   "verify_steps": "npm run test:security (محاولة كتابة من العميل مرفوضة) + مراجعة أمنية",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R014",
@@ -102,126 +102,126 @@
   "category": "security",
   "description": "/api/lesson و/api/part بلا دخول ترد 401",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R016",
   "category": "security",
   "description": "صلاحية القسم 1 لا تفتح القسم 2",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R017",
   "category": "security",
   "description": "الصلاحية المنتهية مرفوضة",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R018",
   "category": "security",
   "description": "webhook مزوّر أو بمبلغ مختلف مرفوض",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R019",
   "category": "security",
   "description": "webhook مكرر لا يغيّر شيئاً (idempotent)",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R020",
   "category": "security",
   "description": "كود التفعيل لا يُستخدم مرتين، ومخزن كـhash فقط",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R021",
   "category": "security",
   "description": "تنظيف أي HTML من المحتوى قبل العرض (منع XSS)",
   "verify_steps": "test:security يحقن <img onerror> بدرس ويتأكد أنه لا يُنفَّذ",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R022",
   "category": "security",
   "description": "rate limit على checkout وredeem",
   "verify_steps": "config.rateLimit في الدوال + اختبار",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R023",
   "category": "security",
   "description": "السعر من الخادم فقط؛ العميل يرسل section فقط",
   "verify_steps": "test:security يرسل amount مزيفاً ويتأكد من تجاهله",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R024",
   "category": "rtl",
   "description": "<html lang=\"ar\" dir=\"rtl\"> في markup كل الصفحات الجديدة",
   "verify_steps": "grep على dist/site/**/*.html",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R025",
   "category": "rtl",
   "description": "CSS الصفحات الجديدة بخصائص منطقية",
   "verify_steps": "grep -E 'margin-left|padding-right|text-align: ?left' على site/css",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R026",
   "category": "rtl",
   "description": "المصطلحات الإنجليزية والأرقام والوحدات داخل bdi، وحقول الإدخال dir=auto",
   "verify_steps": "فحص e2e على صفحة درس",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R027",
   "category": "rtl",
   "description": "الأيقونات الاتجاهية تنعكس، ولوحة القمرة لا تنعكس",
   "verify_steps": "لقطة القمرة + فحص transform",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R028",
   "category": "rtl",
   "description": "خط عربي OFL مستضاف ذاتياً مع نص الترخيص وfont-display: swap",
   "verify_steps": "check:links + وجود OFL.txt",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R029",
   "category": "rtl",
   "description": "اتفاقية أرقام غربية واحدة عبر Intl.NumberFormat بلغة صريحة",
   "verify_steps": "grep toLocaleString/Intl في site/js",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R030",
   "category": "perf",
   "description": "عارض سيسنا: مثلثات ≤ 300k وdraw calls ≤ 200 على الهاتف",
   "verify_steps": "npm run check:3d",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R031",
   "category": "perf",
   "description": "DPR ≤ 1.5–2 على الهاتف، رسم عند الحاجة فقط، ومستويات جودة تلقائية مع زر يدوي",
   "verify_steps": "check:3d + قراءة الكود",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R032",
   "category": "perf",
   "description": "تحميل كسول للعارض مع poster أولاً",
   "verify_steps": "e2e: canvas لا يُنشأ قبل الظهور",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R033",
@@ -235,70 +235,70 @@
   "category": "legal",
   "description": "لا شعارات Boeing/Airbus/Cessna/Textron/Garmin/Lycoming في أي مكان",
   "verify_steps": "فحص الصور والخامات + grep",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R035",
   "category": "legal",
   "description": "إخلاء عدم التبعية بالنص المطلوب في التذييل وصفحة الاعتمادات",
   "verify_steps": "grep النص في dist",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R036",
   "category": "legal",
   "description": "إخلاء «محتوى تعليمي فقط...» في كل درس",
   "verify_steps": "validator: disclaimer:true + ظهوره بالصفحة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R037",
   "category": "legal",
   "description": "لا أرقام قطع Cessna (P/N)",
   "verify_steps": "validator يرفض أنماط P/N",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R038",
   "category": "legal",
   "description": "صفحة المصادر والاعتمادات وسجلات التراخيص في docs/licenses/",
   "verify_steps": "ls docs/licenses + صفحة /credits",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R039",
   "category": "legal",
   "description": "مجسمات CC BY/CC0 فقط، بلا الممنوعات",
   "verify_steps": "docs/licenses + CREDITS",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R040",
   "category": "accuracy",
   "description": "كل رقم تقني بوحدة يأتي من facts عبر {{fact:key}}",
   "verify_steps": "validate:content: لا أرقام حرة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R041",
   "category": "accuracy",
   "description": "كل مفتاح fact له مصدر، والمفاتيح needs_review تظهر بشارة «قيد التحقق»",
   "verify_steps": "validator + e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R042",
   "category": "accuracy",
   "description": "عناصر needs_review_seed لا تُعرض كحقائق مؤكدة",
   "verify_steps": "facts.json status",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R043",
   "category": "content",
   "description": "content/catalog/{engineer,pilot,parts}.json منسوخة حرفياً من الملاحق A وB وC",
   "verify_steps": "validator يقارن مع BRIEF.md",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R044",
@@ -354,7 +354,7 @@
   "category": "content",
   "description": "PUBLISH_DRAFTS=false بالإنتاج؛ المسودات بشارة «مسودة قيد المراجعة» بالـpreview",
   "verify_steps": "test:security/e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R052",
@@ -375,189 +375,189 @@
   "category": "3d",
   "description": "عارض سيسنا جديد على three.js الأحدث، WebGLRenderer",
   "verify_steps": "check:3d يطبع الإصدار",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R055",
   "category": "3d",
   "description": "100 قطعة قابلة للاختيار بالـraycast مع الصعود لأقرب عقدة part",
   "verify_steps": "e2e: نقر على قطعة يفتح بطاقتها",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R056",
   "category": "3d",
   "description": "تسميات عربية CSS2DRenderer",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R057",
   "category": "3d",
   "description": "تفكيك مؤلَّف (الجناحان للخارج، المحرك للأمام، العجلات للأسفل)",
   "verify_steps": "لقطة exploded",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R058",
   "category": "3d",
   "description": "مقطع (clipping) بمنزلق",
   "verify_steps": "لقطة cutaway",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R059",
   "category": "3d",
   "description": "أشعة سينية: قشرة شفافة والأنظمة الداخلية مبرزة",
   "verify_steps": "لقطة xray",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R060",
   "category": "3d",
   "description": "presets للكاميرا (عامة/أمام/جانب/أعلى/داخل) وانتقال سلس وحدود مسافة",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R061",
   "category": "3d",
   "description": "عزل قطعة/نظام وإظهار نظام كامل وزر «اعرضها في الدروس»",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R062",
   "category": "3d",
   "description": "القطع الداخلية الإجرائية بشارة «تخطيطي»",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R063",
   "category": "3d",
   "description": "مختبر محرك IO-360 تخطيطي بحركة دوران متزامنة",
   "verify_steps": "لقطة + e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R064",
   "category": "3d",
   "description": "إضاءة بيئية + ظل تلامسي + tone mapping Neutral/AgX",
   "verify_steps": "قراءة الكود + لقطة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R065",
   "category": "3d",
   "description": "رسالة فشل WebGL بصورة poster وقائمة نصية بالقطع",
   "verify_steps": "e2e مع WebGL معطّل",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R066",
   "category": "3d",
   "description": "قائمة نصية بكل القطع، تحكم بلوحة المفاتيح، aria-labels، prefers-reduced-motion",
   "verify_steps": "e2e a11y",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R067",
   "category": "3d",
   "description": "خط tools/3d/ لـGLB (inspect/optimize بأسماء محفوظة) وcheck:3d",
   "verify_steps": "npm run check:3d",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R068",
   "category": "3d",
   "description": "الحفاظ على ميزات العارض القديم (تدفق الهواء، الحركات، البيئات، الطلاء، ملء الشاشة)",
   "verify_steps": "smoke + REGRESSION",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R069",
   "category": "cockpit",
   "description": "لوحة SVG أصلية G1000 NXi-style بنسختين 2017–2022 و2023+ مع إشعار العلامة التجارية",
   "verify_steps": "لقطة + e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R070",
   "category": "cockpit",
   "description": "لوحة كلاسيكية six-pack (172S التناظرية) مع ملاحظات 172N/P needs_review",
   "verify_steps": "لقطة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R071",
   "category": "cockpit",
   "description": "كل جهاز <g role=button tabindex=0 aria-label>، وcontent/c172/cockpit.json بالحقول المطلوبة، أهداف لمس ≥24px، pinch/سحب، قائمة نصية",
   "verify_steps": "validate:content + e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R072",
   "category": "cockpit",
   "description": "وضع الاستكشاف (بطاقة عربية)",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R073",
   "category": "cockpit",
   "description": "وضع «أين الجهاز؟» بنقاط وتغذية راجعة",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R074",
   "category": "cockpit",
   "description": "وضع قائمة الفحص (قبل التشغيل/التشغيل) بكلماتنا مع تنبيه POH",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R075",
   "category": "cockpit",
   "description": "وضع المحاكاة: منزلقات، VSI بتأخر 6–9 ث، منسق الانعطاف 3°/ث، انحراف مؤشر الاتجاه، أقواس السرعة من facts",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R076",
   "category": "cockpit",
   "description": "عروض الأعطال: الساكن البديل، فشل الفاكيوم، DISPLAY BACKUP",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R077",
   "category": "cockpit",
   "description": "ربط القمرة بالمجسم والدروس (زر «داخل الطائرة»، إبراز نقاط من الدرس)",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R078",
   "category": "cockpit",
   "description": "قمرات القسمين 2 و3 على مستوى المناطق الخمس بالحقائق الموثقة",
   "verify_steps": "لقطة + محتوى",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R079",
   "category": "sections",
   "description": "content/sections.json: 1=c172 10$، 2=b737 15$، 3=a380+b747 20$، duration 365، sales_enabled",
   "verify_steps": "validate:content",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R080",
   "category": "sections",
   "description": "الرئيسية: 3 بطاقات أقسام بالسعر وحالة «مفعّل حتى…» وأقفال واضحة",
   "verify_steps": "لقطة + e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R081",
@@ -571,28 +571,28 @@
   "category": "sections",
   "description": "كل قسم صلاحية مستقلة",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R083",
   "category": "payments",
   "description": "entitlements: expires_at = max(expires_at, now) + 365",
   "verify_steps": "اختبار وحدة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R084",
   "category": "payments",
   "description": "payments/webhook_events/entitlements/vouchers/admin_audit_log/user_progress",
   "verify_steps": "اختبار وحدة للمخزن",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R085",
   "category": "payments",
   "description": "محوّل mock يحاكي النجاح والفشل والتكرار والتلاعب",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R086",
@@ -613,63 +613,63 @@
   "category": "payments",
   "description": "FIB وPayTabs خلف علم وغير مفعّلين",
   "verify_steps": "قراءة الكود",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R089",
   "category": "payments",
   "description": "تدفق الشراء /api/checkout ← redirect ← صفحة عودة تستطلع /api/payments/status",
   "verify_steps": "e2e بالـmock",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R090",
   "category": "payments",
   "description": "أكواد التفعيل: توليد دفعات وتصدير CSV واسترداد مرة واحدة",
   "verify_steps": "test:security + e2e المشرف",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R091",
   "category": "payments",
   "description": "/admin محمي بدور admin على الخادم مع سجل تدقيق لكل فعل",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R092",
   "category": "payments",
   "description": "Scheduled Function يومية: تذكير 30/7/1 يوم وإعادة مطابقة pending",
   "verify_steps": "اختبار وحدة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R093",
   "category": "payments",
   "description": "ترحيل المشتركين الحاليين (source=migration)",
   "verify_steps": "اختبار وحدة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R094",
   "category": "payments",
   "description": "ميسلون: Function وسيطة مع rate limit لكل مستخدم ورسالة لطيفة عند نفاد الرصيد",
   "verify_steps": "ai_function_test",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R095",
   "category": "legacy",
   "description": "القسمان 2 و3: صفحات الأقسام ومحتوى A380/747/737 القديم منقول ومصنف بلا حذف",
   "verify_steps": "e2e + جرد",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R096",
   "category": "legacy",
   "description": "الدروس القديمة المدفوعة تُخدم من الخادم لا من الصفحة",
   "verify_steps": "test:security",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R097",
@@ -683,70 +683,70 @@
   "category": "wow",
   "description": "هنجر/بيئة واقعية ووضع «في الجو»",
   "verify_steps": "لقطة",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R099",
   "category": "wow",
   "description": "جولات موجّهة خمس (P069، E074، E047، E091، E063)",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R100",
   "category": "wow",
   "description": "«رحلتي»: تقدّم وشارات مع مزامنة خادم واحتياط localStorage",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R101",
   "category": "wow",
   "description": "أزرار «اعرض على الطائرة» و«اسأل ميسلون عن هذا» داخل الدروس",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R102",
   "category": "wow",
   "description": "هوية بصرية وحالات تحميل/فراغ/أخطاء عربية وmicro-interactions",
   "verify_steps": "لقطات",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R103",
   "category": "seo",
   "description": "روابط حقيقية لكل قسم ودرس وقطعة، SPA fallback، 404 مخصصة",
   "verify_steps": "check:links",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R104",
   "category": "seo",
   "description": "صفحات مولَّدة مسبقاً مع meta وOG وTwitter وJSON-LD (Course/LearningResource)",
   "verify_steps": "check:links + فحص HTML",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R105",
   "category": "seo",
   "description": "sitemap.xml وrobots.txt وmanifest PWA بأيقونات",
   "verify_steps": "check:links",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R106",
   "category": "seo",
   "description": "canonical واحد و_redirects 301 من birjis.netlify.app مع شرح الخطوة",
   "verify_steps": "dist/old-site + DEPLOY.md",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R107",
   "category": "seo",
   "description": "تذييل: من نحن، تواصل، تواصل اجتماعي، المصادر، الخصوصية، الشروط، الاسترجاع، الإخلاء",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R108",
@@ -760,7 +760,7 @@
   "category": "skills",
   "description": "CLAUDE.md أقل من 200 سطر بالمحتوى المطلوب",
   "verify_steps": "wc -l CLAUDE.md",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R110",
@@ -774,14 +774,14 @@
   "category": "verify",
   "description": "npm run build يخرج 0",
   "verify_steps": "تشغيل",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R112",
   "category": "verify",
   "description": "npm run check:secrets وcheck:links وcheck:3d تنجح",
   "verify_steps": "تشغيل",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R113",

@@ -39,7 +39,7 @@ function boot() {
  <button data-a="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟲</button><button data-a="explode" aria-pressed="false" title="تفكيك">✣</button>
  <button data-a="xray" aria-pressed="false" title="داخل الطائرة (أشعة سينية)">◍</button><button data-a="cut" aria-pressed="false" title="مقطع">◧</button>
  <button data-a="play" aria-pressed="false" title="تشغيل كل الحركات">▶</button><button data-a="flow" aria-pressed="false" title="تدفق الهواء">≋</button>
- <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button><button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
+ <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button><a class="vlink" href="/c172/cockpit/" title="داخل الطائرة: القمرة التفاعلية" aria-label="داخل الطائرة: القمرة التفاعلية">⌖</a><button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
 <div class="vmore" hidden>
  <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
  <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>
@@ -114,7 +114,7 @@ function boot() {
     const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
     const visibleChain = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
     const glow = new Map();
-    function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh) return; if (on) { if (!glow.has(o)) glow.set(o, o.material); o.material = o.material.clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
+    function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (!glow.has(o)) glow.set(o, o.material); o.material = o.material.clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
       for (const h of hits) { const g = partOf(h.object); if (g) return { g, point: h.point }; } return null; }
