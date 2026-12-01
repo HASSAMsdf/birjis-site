@@ -13,12 +13,12 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
 await new Promise((o) => srv.listen(0, "127.0.0.1", o));
 const b = await chromium.launch(); const pg = await b.newPage(); await pg.route("**/api/**", (r) => r.fulfill({ status: 404, body: "{}" }));
 await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction("typeof LESSONS==='object'&&typeof dlrArr==='function'", null, { timeout: 60000 });
-const RT = await pg.evaluate(() => { const out = { hand: [], books: {} };
+const RT = await pg.evaluate(() => { const out = { hand: [], books: {}, titles: Object.fromEntries(Object.keys(LESSONS).map((k) => [k, { ar: (LBOOK[k] || {}).ar || k, en: (LBOOK[k] || {}).en || "" }])) };
   for (const bk of Object.keys(LESSONS)) { if (LBOOK[bk] && LBOOK[bk].dl) out.books[bk] = { arr: dlrArr(bk), n: LESSONS[bk].length };
     else LESSONS[bk].forEach((L, i) => out.hand.push({ b: bk, i, ar: L.ar, en: L.en, f: { intro: L.intro ?? null, note: L.note ?? null, quiz: L.quiz ?? null, eq: L.eq ?? null, ref: L.ref ?? null } })); }
   return out; });
 await b.close(); srv.close();
 
 fs.mkdirSync(path.join(ROOT, "content/legacy"), { recursive: true });
-fs.writeFileSync(path.join(ROOT, "content/legacy/lessons.json"), JSON.stringify({ note: "Text of the airliner library (sections 2 and 3), extracted from the app by tools/pages/legacy_extract.mjs. Served only by the content function; never published.", sections: [2, 3], hand: RT.hand, books: Object.keys(RT.books) }) + "\n");
+fs.writeFileSync(path.join(ROOT, "content/legacy/lessons.json"), JSON.stringify({ note: "Text of the airliner library (sections 2 and 3), extracted from the app by tools/pages/legacy_extract.mjs. Served only by the content function; never published.", sections: [2, 3], titles: RT.titles, hand: RT.hand, books: Object.keys(RT.books) }) + "\n");
 console.log(`legacy extract: ${RT.hand.length} hand-written lessons, ${Object.keys(RT.books).length} data books`);

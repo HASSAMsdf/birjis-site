@@ -188,11 +188,28 @@ add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية 
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
   body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب G1000 NXi-style (وليست صورة لجهاز Garmin). Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.</p><div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
 
+// the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
+function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";
+  const books = [...new Set(L.hand.map((h) => h.b))];
+  return `<h2>المكتبة الهندسية (${L.hand.length} درساً في ${books.length} كتاباً)</h2><p class="muted">مشتركة بين القسمين 2 و3. أول درس من كل كتاب مجاني، والباقي ضمن الاشتراك. الدروس تُفتح داخل التطبيق.</p><div class="mods">${books.map((b, bi) => `<details class="mod"${bi === 0 ? " open" : ""}><summary>${esc(L.titles?.[b]?.ar || b)} <small class="muted"><bdi>${esc(L.titles?.[b]?.en || "")}</bdi></small></summary><ul class="items">${L.hand.filter((h) => h.b === b).map((h) => `<li><a href="/?tab=learn"><span class="id">${h.i + 1}</span><span class="t">${esc(h.ar)} <small class="muted"><bdi>${esc(h.en || "")}</bdi></small></span>${h.i === 0 ? '<span class="chip ok">مجاني</span>' : '<span class="chip lock">للمشتركين</span>'}</a></li>`).join("")}</ul></details>`).join("")}</div>`; }
 // ---------- sections 2 and 3
 for (const s of SECTIONS.slice(1)) add(s.path + "/", page({ title: `${s.name_ar}: القسم ${s.id}`, desc: s.summary_ar, p: s.path + "/",
   body: `<section class="hero"><span class="eyebrow">القسم ${s.id}</span><h1>${esc(s.name_ar)}</h1><p class="lead">${esc(s.summary_ar)}</p>
 <div class="toolbar"><a class="btn" href="/?ac=${s.aircraft[0]}">افتح المجسّم في التطبيق</a>${s.aircraft[1] ? `<a class="btn ghost" href="/?ac=${s.aircraft[1]}">${s.aircraft[1] === "b747" ? "بوينغ 747" : s.aircraft[1]}</a>` : ""}<a class="btn ghost" href="${s.path}/cockpit/">القمرة (المناطق)</a></div></section>
-<div class="grid">${secCard(s, 0)}</div><div id="legacyLib" data-sec="${s.id}"></div>` }), "0.7");
+<div class="grid">${secCard(s, 0)}</div>${libraryList()}` }), "0.7");
+
+// ---------- zone-level cockpits of sections 2 and 3 (content/zones.json): five zones, plain links (no script needed)
+const ZONES = rd("content/zones.json"), ZN = { overhead: "اللوحة العلوية", glareshield: "الطيار الآلي وEFIS", displays: "الشاشات الرئيسية", pedestal: "المنصة الوسطى", controls: "أدوات تحكم الطيار" };
+function zoneSvg(id, A) { const z = (k, x, y, w, h, extra = "") => `<a href="#${id}-${k}" aria-label="${ZN[k]}"><rect class="zn" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>${extra}<text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle">${ZN[k]}</text></a>`;
+  const ctl = A.yoke ? [180, 720].map((x) => `<path d="M${x - 70} 470 q0 -40 30 -46 h80 q30 6 30 46" class="zl"/>`).join("") : [120, 780].map((x) => `<rect x="${x}" y="380" width="22" height="70" rx="10" class="zl"/>`).join("");
+  return `<svg viewBox="0 0 900 480" class="zsvg" dir="ltr" role="group" aria-label="مناطق قمرة ${A.name_ar}">${z("overhead", 200, 10, 500, 70)}${z("glareshield", 140, 100, 620, 50)}${z("displays", 60, 165, 780, 150)}${z("pedestal", 340, 330, 220, 140)}${z("controls", 60, 340, 250, 130, ctl)}</svg>`; }
+const zoneBlock = (id) => { const A = ZONES.aircraft[id]; return `<section id="${id}" class="zone"><h2>${esc(A.name_ar)}</h2><p class="lead">${esc(A.intro_ar)}</p>${zoneSvg(id, A)}
+${Object.entries(A.zones).map(([k, t]) => `<section id="${id}-${k}" class="card" style="margin:12px 0"><h3 style="margin-top:0">${ZN[k]}</h3><p>${inline(t, FACTS)}</p></section>`).join("")}</section>`; };
+const zcss = `<style>.zsvg{width:100%;height:auto;background:#1b1d21;border:1px solid var(--line);border-radius:var(--r2)}.zsvg .zn{fill:#2a2d33;stroke:#4a4e55;stroke-width:2;transition:fill .2s}.zsvg a:hover .zn,.zsvg a:focus .zn{fill:#3a3020;stroke:#ffb23e}.zsvg text{fill:#e8e8ea;font:600 18px var(--font)}.zsvg .zl{fill:none;stroke:#8a8f98;stroke-width:10;stroke-linecap:round}</style>`;
+add("/b737/cockpit/", page({ title: "قمرة بوينغ 737 (المناطق)", desc: "مناطق قمرة الـ737 الخمس: اللوحة العلوية، الطيار الآلي، الشاشات، المنصة الوسطى، والمقود.", p: "/b737/cockpit/", crumbs: [["/b737/", "بوينغ 737"], ["/b737/cockpit/", "القمرة"]],
+  body: `${zcss}<h1>قمرة بوينغ 737</h1><p class="muted">مخطط تعليمي على مستوى المناطق، وليس صورة لقمرة حقيقية. اضغط أي منطقة.</p>${zoneBlock("b737")}<p class="disclaimer">${esc(DISCLAIMER)}</p>` }), "0.5");
+add("/a380-b747/cockpit/", page({ title: "قمرتا A380 و747-400 (المناطق)", desc: "مناطق قمرتي إيرباص A380 وبوينغ 747-400: العصا الجانبية مقابل المقود، والشاشات، واللوحة العلوية.", p: "/a380-b747/cockpit/", crumbs: [["/a380-b747/", "A380 و747"], ["/a380-b747/cockpit/", "القمرة"]],
+  body: `${zcss}<h1>قمرتا A380 و747-400</h1><p class="muted">مخططات تعليمية على مستوى المناطق. لاحظ الفرق بين عصا Airbus الجانبية ومقود Boeing.</p><nav class="toolbar"><a class="btn ghost" href="#a380">A380</a><a class="btn ghost" href="#b747">747-400</a></nav>${zoneBlock("a380")}${zoneBlock("b747")}<p class="disclaimer">${esc(DISCLAIMER)}</p>` }), "0.5");
 
 // ---------- account, admin, info pages
 add("/account/", page({ title: "حسابي", desc: "اشتراكاتك في أقسام بيرجس، والتجديد، وأكواد التفعيل، ورحلتك التعليمية.", p: "/account/", noindex: true, body: `<h1>حسابي</h1><div id="account"><div class="skel"></div></div>` }));
