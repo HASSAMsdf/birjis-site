@@ -21,7 +21,7 @@ function tutHTML(){
     <div class="tlv" role="group" aria-label="مستواك"><span>مستواك:</span>${[["easy","مبتدئ"],["mid","متوسط"],["high","متقدم"]].map(([k,t])=>`<button type="button" class="chip" data-lv="${k}" aria-pressed="${TUT.level===k}">${t}</button>`).join("")}</div>
     <div class="chips" role="group" aria-label="اسأل المدرّس">${TUT_CHIPS.map(([k,t])=>`<button type="button" class="chip" data-tut="${k}">${t}</button>`).join("")}</div>
     <div class="msgs tmsgs" id="tMsgs" aria-live="polite"></div>
-    <form class="chform" id="tForm"><label class="sr" for="tIn">اكتب سؤالك للمدرّس</label><textarea id="tIn" rows="2" maxlength="600" placeholder="اسأل عن أي شي في هذا الدرس..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
+    <form class="chform" id="tForm"><label class="sr" for="tIn">اكتب سؤالك للمدرّس</label><textarea dir="auto" id="tIn" rows="2" maxlength="600" placeholder="اسأل عن أي شي في هذا الدرس..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
     <p class="status" id="tSt"></p>
     ${aiModeHTML()}
   </section>`;

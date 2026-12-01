@@ -8,7 +8,7 @@ const uiSvg={
 };
 function uiPartsHTML(){
   return `<div class="uiP" id="uiP">
-    <div class="uiSb">${uiSvg.search}<input id="uiPq" class="uiPq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="ابحث: الاسم بالعربي أو الإنجليزي، أو رقم ATA" aria-label="ابحث عن قطعة" value="${esc(UIP.q)}"><button type="button" class="uiClr" id="uiPclr" aria-label="مسح البحث"${UIP.q?"":" hidden"}>×</button></div>
+    <div class="uiSb">${uiSvg.search}<input id="uiPq" class="uiPq" type="search" dir="auto" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="ابحث: الاسم بالعربي أو الإنجليزي، أو رقم ATA" aria-label="ابحث عن قطعة" value="${esc(UIP.q)}"><button type="button" class="uiClr" id="uiPclr" aria-label="مسح البحث"${UIP.q?"":" hidden"}>×</button></div>
     <div id="uiPF"></div>
     <div id="uiPB" aria-live="polite"></div>
   </div>`;

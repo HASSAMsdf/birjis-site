@@ -21,7 +21,7 @@ function lrnIdxScroll(){ const nav=LRN.el&&LRN.el.querySelector("#lIdx"), cur=na
 function lrnHTML(){
   return `<div class="lrn">
     ${dlrGroups().map(([g,t])=>`<h4 class="lgh">${t}</h4><div class="lbooks" role="group" aria-label="${t}">${Object.keys(LBOOK).map((b,i)=>(LBOOK[b].grp||"ref")!==g?"":`<button type="button" class="lbk" data-book="${b}" aria-pressed="${LRN.book===b}"><span class="lbn">${i+1}</span><b>${LBOOK[b].ar}</b><small>${LBOOK[b].en}</small><em>${lrnBookEm(b)}</em></button>`).join("")}</div>`).join("")}
-    <div class="lsrch" role="search"><label for="lQ">ابحث في كل الدروس</label><input id="lQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="مثلاً: الرفع، المدار، Mach، القلاب"><div class="lres" id="lRes" hidden></div></div>
+    <div class="lsrch" role="search"><label for="lQ">ابحث في كل الدروس</label><input id="lQ" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="مثلاً: الرفع، المدار، Mach، القلاب"><div class="lres" id="lRes" hidden></div></div>
     <nav class="lidx" id="lIdx" aria-label="قائمة الدروس"></nav>
     <article class="lesson" id="lArt"></article>
     <p class="status">الشرح والرسوم هنا مكتوبة من جديد وتغطّي المواضيع الأساسية للكتاب أو المسار، وليست نقلاً لنصّ أي كتاب. للتعمّق ارجع إلى المرجع المذكور في كل درس.</p>
