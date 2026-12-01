@@ -35,3 +35,13 @@
 ### الجلسة 2 (بعد إعادة تشغيل العامل)
 - أُطلقت دفعات الدروس 1، 2، 11، 12 (E002–E021، P001–P020) بالخلفية. خطة الدفعات العشرين في هذا السجل: E002–E100 بتسع دفعات + دفعة E092–E100، وP001–P100 بعشر دفعات (بدون P030/P077).
 - التالي: القمرة (`site/v2/cockpit/`)، ثم القطع المئة، ثم القسمان 2 و3.
+
+### الجلسة 3 (2026-12-01، بعد تجديد رصيد الاستخدام)
+- حد الـ5 ساعات أوقف 6 مساعدين بالليل؛ شغلهم محفوظ واستُكمل بـSendMessage. **الدرس:** لا أكثر من 3 مساعدين بنفس الوقت.
+- الدروس المكتوبة: E001–E021، P001–P020 (P019/P020 قيد الإكمال)، P030، P077 → `engineer=21 pilot=20 errors=0` (partial).
+- تدقيق: `docs/factcheck/batch-01-E002-E011.md` (10 أخطاء: 2 متوسط، 8 بسيط) و`batch-11-P001-P010.md` (12: 3 متوسط، 9 بسيط)؛ المصححون يعملون.
+- **مكتبة الطائرات (القسمان 2 و3):** `tools/pages/legacy_extract.mjs` (محلي، Playwright) ← `content/legacy/lessons.json`؛ `tools/pages/legacy_split.mjs` (بالبناء، acorn بلا متصفح) يمسح intro/note/quiz/eq/ref لـ260 درساً من صفحة الموقع (3439→3173 KB)؛ `/api/legacy/lesson/:book/:i` في `content.mjs`؛ `186f-x_legacy_paid.js` يجلبها؛ `acLocked` v2. الاختبارات: SECURITY OK 62 (منها probes المكتبة)، REGRESSION OK 67 (مشترك يرى الدرس / مجاني مقفول)، ACCOUNT PAGE OK 40 (على الصفحة قبل الفصل).
+- القمرة: 83 نقطة، لوحتان، 4 أوضاع + أعطال؛ قمرات المناطق `/b737/cockpit/` و`/a380-b747/cockpit/` من `content/zones.json`.
+- `tools/3d/` (inspect + gltfpack يحفظ الأسماء)، skills: optimizing-3d-models، checking-rtl-ui (RTL CHECK OK: 26 لقطة في `docs/screenshots/after/`)، deploying-preview.
+- `CLAUDE.md` صار 56 سطراً؛ القديم في `docs/HISTORY-CLAUDE.md`. أيقونات PWA في `tools/pwa-icons/` (البناء بلا PIL ولا متصفح).
+- التالي: باقي الدروس (E022–E100، P021–P100)، القطع المئة، REVIEW-QUEUE، Lighthouse، المراجعة العدائية، PR.
