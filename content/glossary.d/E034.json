@@ -1,0 +1,9 @@
+[
+ {"id": "ndi", "en": "Nondestructive inspection (NDI / NDT)", "ar": "الفحص غير الإتلافي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "liquid_penetrant", "en": "Liquid penetrant inspection", "ar": "الفحص بالسائل النافذ", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magnetic_particle", "en": "Magnetic particle inspection", "ar": "الفحص بالجسيمات المغناطيسية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "eddy_current", "en": "Eddy current inspection", "ar": "الفحص بالتيارات الدوامية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ultrasonic_inspection", "en": "Ultrasonic inspection", "ar": "الفحص بالموجات فوق الصوتية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "radiographic_inspection", "en": "Radiographic (X-ray) inspection", "ar": "الفحص بالأشعة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "borescope", "en": "Borescope", "ar": "المنظار الداخلي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

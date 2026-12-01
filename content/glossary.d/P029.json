@@ -1,0 +1,11 @@
+[
+ {"id": "rigidity_in_space", "en": "Rigidity in space (gyroscopic)", "ar": "الصلابة في الفراغ", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خاصية الجيروسكوب في الحفاظ على اتجاه محوره"},
+ {"id": "vacuum_system", "en": "Vacuum system", "ar": "نظام الفاكيوم", "ata": "37", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يدير الجيروسكوبات الهوائية في اللوحة التناظرية"},
+ {"id": "heading_indicator", "en": "Heading indicator (directional gyro)", "ar": "مؤشر الاتجاه", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "turn_coordinator", "en": "Turn coordinator", "ar": "منسق الانعطاف", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magnetometer", "en": "Magnetometer", "ar": "المقياس المغناطيسي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يعطي نظام AHRS الاتجاه المغناطيسي"},
+ {"id": "magnetic_compass", "en": "Magnetic compass", "ar": "البوصلة المغناطيسية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "compass_deviation", "en": "Compass deviation", "ar": "انحراف البوصلة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خطأ سببه مغناطيسية الطائرة نفسها، ويُكتب تصحيحه على بطاقة"},
+ {"id": "standby_instruments", "en": "Standby flight instruments", "ar": "الأجهزة الاحتياطية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "spatial_disorientation", "en": "Spatial disorientation", "ar": "التوهان المكاني", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

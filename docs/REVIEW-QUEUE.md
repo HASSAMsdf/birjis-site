@@ -1,7 +1,7 @@
 # REVIEW-QUEUE — ما يحتاج مراجعة بشرية
 
 مولَّد بـ`npm run review:queue`. كل بند هنا ادعاء أو رقم لم يُتحقق منه بمصدر منشور. المراجع (مهندس صيانة أو طيار مؤهل) يصحح الملف ويغيّر `status` إلى `reviewed` ويكتب اسمه في `reviewed_by`.
-**المجموع: 453 بنداً.**
+**المجموع: 508 بنداً.**
 
 
 ## دروس المهندس
@@ -215,6 +215,47 @@
 - [ ] الطريقة المفضلة لثني المسمار الفاصل (طرف فوق نهاية البرغي وطرف على وجه الصامولة) والطريقة البديلة حول جانبي الصامولة. — *From memory of AC 43.13-1B Chapter 7 (cotter pin safetying); confirm the figure and wording.*
 - [ ] محاذاة الصامولة التاجية بالشد ضمن مدى العزم وعدم فكها، والحل من الدليل إن لم يتحاذ الشق. — *Standard practice from memory of AC 43.13-1B Chapter 7 and GEN Chapter 7; confirm the wording.*
 - [ ] مرشح الزيت ووصلات الشد وأجزاء نظام التحكم في 172 من مواضع القفل الميكانيكي. — *Locations named as examples from memory; confirm which fasteners on the 172S and IO-360-L2A are safety-wired or cotter-pinned in the maintenance manuals.*
+### E031 — العزم وأدوات القياس الدقيقة (draft)
+- [ ] قاعدة تصحيح قراءة مفتاح العزم مع وصلة على امتداده (القراءة = العزم المطلوب × طول الذراع ÷ (طول الذراع + طول الوصلة))، وأن الوصلة العمودية لا تحتاج تصحيحاً. — *Standard formula written from memory; confirm where it appears in FAA-H-8083-30B (Chapter 7 torque section or Chapter 11 torque wrenches) and its wording.*
+- [ ] القيم العامة لعزم الشد في AC 43.13 مكتوبة لأسنان نظيفة جافة، والأسنان المزيّتة تعطي شداً أكبر بالعزم نفسه، وقيمة الصانع تتقدم على الجدول العام. — *From memory of the notes to the torque table in AC 43.13-1B Chapter 7; no torque values are given in the lesson. Confirm the wording.*
+- [ ] شد الصامولة لا رأس البرغي كلما أمكن، وإضافة عزم احتكاك الصامولة ذاتية القفل إلى القيمة حين يطلب المرجع ذلك. — *Standard practice from memory of AC 43.13-1B Chapter 7 and GEN Chapter 7; confirm the exact guidance and when the friction drag is added.*
+- [ ] أنواع مفاتيح العزم (الذراع المنحني، والقضيب الملتوي بساعة، والطقطقة)، وحفظ مفتاح الطقطقة مُرخى إلى أدنى قيمة، واختيار مفتاح تقع القيمة في الجزء الأوسط من مداه. — *From memory of GEN Chapter 11 and general workshop practice; storage and usable range follow the tool maker's instructions. Confirm.*
+- [ ] الفقرة 43.13(a) تطلب استعمال الأدوات والمعدات اللازمة وفق الممارسات المقبولة في الصناعة، والأداة الخاصة التي يوصي بها الصانع أو ما يعادلها مما تقبله السلطة. — *تحقق في eCFR: 14 CFR 43.13(a) كُتب من الذاكرة، ولا يوجد مصدر Part 43 (غير الملحق D) في sources.json.*
+- [ ] الشد الخاطئ لشمعة الإشعال قد يجعلها تنفك أو يتلف الأسنان في رأس الأسطوانة. — *General example, not taken from the engine manufacturer's documents; confirm with the engine maintenance data before use.*
+### E032 — الأنابيب والخراطيم والوصلات (draft)
+- [ ] الفقرة (d) من الملحق D في Part 43 تطلب فحص الخطوط والخراطيم والمرابط في مجموعة المحرك والكنّة بحثاً عن التسرب وسوء الحالة والارتخاء. — *Paraphrased from memory of 14 CFR Part 43 Appendix D (d); check the current wording in eCFR.*
+- [ ] حجم الأنبوب يُكتب برقم بعد شرطة يدل على قطره الخارجي بأجزاء من ستة عشر من الإنش، والخرطوم يُعرّف بقطره الداخلي. — *Sizing convention from memory of GEN Chapter 9; confirm wording (no sizes are given in the lesson).*
+- [ ] في 172S تمر خطوط الوقود من الخزانين إلى صمام الانتقاء ثم إلى المقدمة، وتنزل خطوط المكابح على أرجل جهاز الهبوط، وتغذي خطوط رفيعة من الفولاذ المقاوم للصدأ فوهات الحقن من صمام التوزيع. — *General layout from the IM Section 7 system description and memory; line materials and routing are not in content/facts. Confirm in the maintenance manual.*
+- [ ] زاوية البوق في وصلات الطائرات القياسية تختلف عن وصلات السيارات، ولا يوضع مانع على سطح البوق، ويوضع المانع على الأسنان الخارجية المخروطية فقط مع ترك أول سن نظيفاً. — *Standard practice from memory of GEN Chapter 9; flare angles deliberately not stated. Confirm.*
+- [ ] الخرطوم يقصر قليلاً تحت الضغط فيحتاج ارتخاءً، وله نصف قطر انحناء أدنى، ويحمل علامة تاريخ التصنيع، وبعض الأدلة تحدد عمراً لخراطيم حجرة المحرك، وأمام الجدار الناري تُستعمل خراطيم مقاومة للنار أو مغطاة. — *From memory of GEN Chapter 9 and general practice; any hose life limit or fire-resistance requirement for the 172S and IO-360-L2A must come from the manufacturers' manuals.*
+- [ ] شريط تعريف الخطوط يحمل اسم السائل ولوناً ورمزاً وسهماً لاتجاه الجريان، وقد لا يوجد على 172S. — *From memory of GEN Chapter 9; colors and symbols deliberately not listed. Whether 172S lines carry such tapes is unknown.*
+- [ ] سائل مكابح السيارات لا يوضع في نظام مكابح 172S لأن السائل غير المطابق قد يتلف الموانع. — *General principle; the fluid type comes from fact fluid.hydraulic (IM Section 8). Confirm the compatibility statement in the maintenance manual.*
+### E033 — التعرف على التآكل ومعالجته (draft)
+- [ ] وصف أشكال التآكل وأسبابها: النقري، والغلفاني وتآكل الفجوات، والبين حبيبي من معالجة حرارية غير صحيحة، والتقشري في المعدن المدرفل أو المبثوق، والخيطي من تحضير سطح سيئ، والتشقق بالتآكل الإجهادي. — *Summarised from memory of GEN Chapter 8 and AC 43.13-1B Chapter 6; confirm the wording and causes.*
+- [ ] لا يُستعمل صوف الفولاذ أو الفرشاة الفولاذية على الألومنيوم، ويُتجنب الكشط الزائد الذي يزيل طبقة الألومنيوم النقي الواقية. — *Standard practice from memory of AC 43.13-1B Chapter 6 and AC 43-4B; confirm.*
+- [ ] تسلسل المعالجة: التنظيف، والإزالة الكاملة، والتنعيم، والقياس مقابل الحدود، وطلاء التحويل الكيميائي، ثم الطلاء الأساسي والنهائي أو مركب منع التآكل، والتسجيل. — *General sequence from memory of AC 43.13-1B Chapter 6; damage limits deliberately not given. Materials and limits for the 172S come from the maintenance manual.*
+- [ ] مناطق التآكل المذكورة في 172S (البطارية، ومجرى العادم، وتحت الأرضية، وسكك المقاعد، والأبواب، ووصلات الدعامات، والعارضة العابرة، ودفة الارتفاع، وأرجل جهاز الهبوط). — *General experience and prior research, not a verified list for the 172S; confirm against the manufacturer's corrosion program for the model.*
+- [ ] سلطة الطيران الأسترالية نشرت نشرات صلاحية عن تآكل العارضة العابرة ودفة الارتفاع في 172، وعن تآكل وتشقق أرجل جهاز الهبوط الرئيسي في طائرات سيسنا. — *Prior research (CASA-57, CASA-53, CASA-51); links marked verify in sources.json. Confirm titles and the models covered.*
+- [ ] AC 43-4B مرجع FAA للتحكم في التآكل. — *Source AC43-4B is prior_research in sources.json (verify the link is live and the current revision).*
+### E034 — الفحص غير الإتلافي (draft)
+- [ ] قدرات الطرق وحدودها كما وردت: السائل النافذ للعيوب المفتوحة على السطح في المواد غير المسامية، والجسيمات المغناطيسية للمواد المغناطيسية مع المغنطة في اتجاهين وإزالة المغنطة بعدها، والتيارات الدوامية للمعادن الموصلة وكثيراً عبر طلاء رقيق ولقياس الموصلية، والموجات فوق الصوتية لقياس السماكة والعيوب الداخلية، والأشعة للعيوب الداخلية، والنقر للمواد المركبة. — *Summarised from memory of AC 43.13-1B Chapter 5 and GEN Chapter 10; confirm the wording and limits.*
+- [ ] الصنفرة أو التنعيم بالرمل قبل الفحص بالسائل النافذ قد تسحب المعدن فتغلق فم الشق. — *Standard caution from memory of AC 43.13-1B Chapter 5; confirm and check whether an etch step is required by the procedure.*
+- [ ] الطرق المتخصصة تُجرى بيد أشخاص مدربين ومؤهلين حسب معيار معترف به. — *General statement; the qualification standard accepted by the FAA and by the Iraqi CAA is not in the project sources. Confirm.*
+- [ ] المغنطة المتبقية قد تؤثر في البوصلة المغناطيسية إن كانت القطعة قريبة منها. — *General principle, not taken from 172S documents; confirm.*
+- [ ] قاعدة المحرك وأرجل جهاز الهبوط ودعامة الجناح والمروحة أمثلة لقطع قد يطلب الدليل فحصها بطريقة غير إتلافية، وكثير من بنود الفحص الإضافي تطلب التيارات الدوامية. — *Examples from general knowledge; the actual 172S maintenance manual and SID items and their methods were not checked.*
+### E035 — قراءة المخططات ومخططات الأسلاك (draft)
+- [ ] أنواع الرسومات ومحتوى جدول العنوان وجدول المراجعات وقابلية التطبيق والملاحظات وأرقام المناطق، ومعاني الخطوط (المرئية والمخفية والمركز والأبعاد والقطع والتظليل). — *Summarised from memory of GEN Chapter 4; confirm the wording and line conventions.*
+- [ ] لا يُقاس على الورقة لاستنتاج بعد غير مكتوب، والتفاوت العام في جدول العنوان حين لا يُكتب عند البعد. — *Standard drafting practice from memory of GEN Chapter 4; confirm.*
+- [ ] مسار دائرة تسخين أنبوب بيتو في 172S: الناقل، ثم القاطع، ثم المفتاح، ثم عنصر التسخين، ثم الأرضي. — *Simplified generic path; only the breaker rating (cb.pitot_heat) and system voltage come from IM Section 7. The bus assignment, connectors and wire codes for the NXi 172S were not checked in the wiring diagrams.*
+- [ ] بعض الدوائر قد تبقى موصولة بالبطارية مباشرة حين يكون المفتاح الرئيسي مطفأ، وللبطارية الاحتياطية دائرتها الخاصة. — *General caution; which 172S circuits are battery-direct was not checked. Confirm in the 172S wiring diagrams.*
+- [ ] رمز كل سلك مطبوع على عازله عادة، ويُظهر مخطط الأسلاك كل سلك وموصل ودبوس ووصلة وأرضي. — *General aerospace wiring practice; the manufacturer's wire coding for the 172S was not checked.*
+### E036 — مواد الطائرات ومواصفات القطع (draft)
+- [ ] نظام تسمية سبائك الألومنيوم المشكّلة (الرقم الأول للعنصر الرئيسي) ورموز الحالة O وH وT، ومعنى 2024-T3 و6061-T6، وخصائص 2024 و6061 و7075 كما وردت. — *From memory of GEN Chapter 7; confirm the wording and the temper definitions.*
+- [ ] هيكل 172S أساساً من سبائك الألومنيوم، وقاعدة المحرك من أنابيب فولاذية ملحومة، وأرجل جهاز الهبوط الرئيسي من فولاذ نابضي، وأغطية العجلات من مادة مركبة، والزجاج الأمامي من بلاستيك شفاف. — *General knowledge; only the spring-steel main gear comes from the parts catalog. The exact alloys and materials of the 172S were not checked in the maintenance manual or parts catalog.*
+- [ ] تسمية الفولاذ بأرقام يدل أولها على النوع، وسلسلة 41xx من فولاذ الكروم والموليبدنوم شائعة في الأنابيب الملحومة وقواعد المحركات. — *From memory of GEN Chapter 7 and AC 43.13-1B Chapter 4; confirm.*
+- [ ] حالة المعالجة لا تُرى بالعين، وتُتحقق باختبار الصلادة أو بقياس الموصلية، والتسخين أو اللحام يغيّر خصائص القطعة المعالجة. — *From memory of GEN Chapter 7 and AC 43.13-1B Chapter 4; confirm.*
+- [ ] في نموذج FAA تُرفق بالقطع عادة وثيقة إفراج مثل Form 8130-3، والمادة بلا وثيقة مصدر تُعزل. — *General FAA practice from memory; the documents accepted by the Iraqi CAA are not in the project sources. Confirm.*
+- [ ] برادة المغنيسيوم قابلة للاشتعال ولها مطفأة خاصة. — *General shop-safety knowledge; confirm with the GEN handbook and the shop's safety data.*
 
 ## دروس الطيار
 
@@ -304,7 +345,7 @@
 ### P012 — الاستقرار ومركز الثقل (draft)
 - [ ] أوزان 172S وحدود منطقتي الأمتعة: {{fact:weight.max_takeoff_landing}} و{{fact:weight.ramp}} و{{fact:bag.area1_max}} و{{fact:bag.area2_max}} و{{fact:bag.total_max}}. — *من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية ومن سجل الوزن الفعلي للطائرة.*
 - [ ] لجناحي 172 زاوية زوجية صغيرة، والجناح العالي وتوزيع الوزن تحته يساعدان الاستقرار الجانبي. — *الزاوية الزوجية ظاهرة في تصميم 172 لكن قيمتها غير مذكورة هنا (TCDS/دليل الصيانة)؛ وأثر الجناح العالي منسوب إلى PHAK الفصل 5: تحقق من الصياغة.*
-- [ ] حد منطقة الأمتعة الخلفية أصغر لأن ذراعها أطول، مع احتمال دور للبنية. — *تعليل تعليمي؛ لا يذكر IM سبب الحد صراحة. تحقق قبل النشر.*
+- [ ] سبب الحد الأصغر لمنطقة الأمتعة الخلفية (لم يُذكر في المتن ولا في الاختبار). — *لا يذكر IM سبب الحد صراحة. حسب تدقيق الدفعة 12 هو على الأرجح حد إنشائي (قوة الأرضية ونقاط الربط)، لأن مخطط مركز الثقل يحسب أثر الذراع وحده؛ تحقق من المصنّع قبل أي ذكر للسبب.*
 ### P013 — أسطح التحكم والموازنة (draft)
 - [ ] حدود سرعة القلّابات {{fact:speed.vfe_10}} و{{fact:speed.vfe_10_30}} ومواضعها {{fact:flaps.settings}}. — *من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية بنظام G1000 NXi.*
 - [ ] في الطائرات التي تحمل طياراً آلياً متكاملاً مفتاح موازنة كهربائية على مقود الطيار وزر لفصل الطيار الآلي والموازنة، وعند حركة موازنة غير مطلوبة تثبّت المقود وتضغط زر الفصل. — *مكتوب من الملحق D (ap_trim_disconnect وcontrol_wheel) ومن قائمة CAP؛ تحقق من موضع المفتاح والزر وإجراء الموازنة الهاربة في POH وملحق الطيار الآلي للطائرة.*
@@ -329,7 +370,8 @@
 ### P018 — الهيكل والأبواب والمقاعد والأحزمة (draft)
 - [ ] النوافذ يمكن فتحها في الطيران حتى {{fact:speed.windows_open_max}}، وحدود منطقتي الأمتعة {{fact:bag.area1_max}} و{{fact:bag.area2_max}} ومجموعهما {{fact:bag.total_max}}. — *من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية.*
 - [ ] عند انفتاح باب في الطيران يوصي AFH بأن يطير الطيار الطائرة أولاً ولا يفك حزامه، والأسلم غالباً الهبوط وإغلاقه على الأرض. — *ملخّص بكلماتنا لما في AFH (FAA-H-8083-3C) الفصل 18؛ تحقق من النص وموضعه، ومن إجراء POH لطائرة 172S.*
-- [ ] في المقاعد حزام أمان حول الحوض، ومع المقاعد الأمامية حزام كتف؛ والمطلوب إحاطة الركاب بربط الأحزمة وفكها. — *ترتيب الأحزمة يختلف بين الطائرات (وبعضها بأحزمة قابلة للنفخ)؛ تحقق من POH. ومتطلب الإحاطة في لوائح FAA (14 CFR 91.107) مكتوب من الذاكرة: تحقق في eCFR، وأنظمة السلطة المحلية قد تختلف.*
+- [ ] لكل مقعد في 172S حزام أمان حول الحوض وحزام كتف، وفي بعض الطائرات أحزمة قابلة للنفخ؛ ولوائح FAA تطلب أحزمة الكتف في كل المقاعد للطائرات الصغيرة المصنوعة بعد تاريخ تحدده اللائحة، ومنها كل 172S. — *تحقق في eCFR: 14 CFR 91.205(b)(16) مكتوبة من الذاكرة، بما فيها التاريخ وشروط الفئة وعدد المقاعد (لم تُكتب في الدرس لأنها ليست في content/facts). وتحقق من ترتيب الأحزمة ونوعها في IM القسم 7 وPOH طائرتك؛ وأنظمة السلطة المحلية قد تختلف.*
+- [ ] المطلوب إحاطة الركاب بربط الأحزمة وفكها قبل التشغيل. — *متطلب الإحاطة في لوائح FAA (14 CFR 91.107) مكتوب من الذاكرة: تحقق في eCFR، وأنظمة السلطة المحلية قد تختلف.*
 - [ ] نشرة سلطة الطيران الأسترالية تتناول فحص قفل سكة المقعد قبل الطيران وصيانة السكك وحالة التعديلات. — *مصدر CASA-SEAT حالته prior_research (تحقق أن الرابط حي)؛ طابق الوصف مع نص النشرة، ولم تُذكر أي تفاصيل تعديل محددة.*
 - [ ] الأثر الداكن حول المسمار البرشامي قد يدل على حركة في الوصلة. — *معلومة عامة من كتب الصيانة؛ لم تُربط بفصل محدد في AFH. تحقق قبل النشر أو أحِلها إلى الدرس الهندسي المناسب.*
 ### P019 — المحرك وأدوات التحكم: الخانق والخليط (draft)
@@ -337,7 +379,7 @@
 - [ ] منطق الإفقار بمؤشر حرارة العادم: الإفقار حتى القمة ثم الإغناء بالقدر الذي يحدده POH، وقد يطلب POH الإفقار قبل الإقلاع حين يرتفع الارتفاع الكثافي. — *ملخّص عام من PHAK الفصل 7 وIM القسم 4 بلا أرقام؛ طابقه مع إجراء الإفقار في POH الحالي.*
 - [ ] باب الهواء البديل في صندوق الهواء ينفتح بفعل الشفط حين ينسد المرشح، فيدخل هواء من داخل غطاء المحرك. — *من وصف IM القسم 7 بكلماتنا؛ تحقق من آلية فتح الباب في طائرات 172S الحالية.*
 - [ ] 172N/P الأقدم محركها بكاربوريتر ولها إجراءات تسخين الكاربوريتر في POH الخاص بها. — *كل ادعاء عن 172N/P needs_review حسب دليل الأسلوب؛ تحقق من POH الطرازين.*
-- [ ] الخانق ذراع أسود بحلقة احتكاك، والخليط ذراع أحمر بزر قفل، وسحب الخليط كاملاً هو الطريقة العادية لإيقاف المحرك. — *من الملحق D (throttle وmixture) ووصف IM؛ تحقق من الألوان والأشكال في الطائرة الفعلية.*
+- [ ] الخانق ذراع أسود بحلقة احتكاك، والخليط ذراع أحمر من نوع التحكم الدقيق (Vernier): زر القفل للحركة الكبيرة السريعة، والتعديل الدقيق في الإفقار بتدوير المقبض؛ وسحب الخليط كاملاً هو الطريقة العادية لإيقاف المحرك. — *من الملحق D (throttle وmixture) ووصف IM القسم 7 بكلماتنا؛ تحقق من الألوان والأشكال وطريقة عمل زر القفل والتدوير في الطائرة الفعلية وPOH.*
 ### P020 — نظام الوقود (draft)
 - [ ] كميات الوقود: {{fact:fuel.per_tank}} لكل خزان منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال، والمجموع {{fact:fuel.total}}، والقابل للاستعمال {{fact:fuel.usable}}، وغير القابل {{fact:fuel.unusable}}، والتعبئة المخفضة {{fact:fuel.reduced_usable_per_tank}} لكل خزان. — *من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية ولطائرتك بعينها.*
 - [ ] ترتيب مسار الوقود: المنتقي، ثم الخزان الاحتياطي، ثم المضخة الإضافية، ثم صمام القطع، ثم المصفاة، ثم مضخة المحرك ووحدة الوقود والهواء وصمام التوزيع والفوهات؛ وخط التهوية تحت الجناح الأيسر بصمام عدم رجوع. — *من وصف IM القسم 7 والمخطط fuel_system_172s بكلماتنا؛ تحقق من الترتيب ومن تفاصيل التهوية في الطائرة الحالية.*
@@ -346,6 +388,7 @@
 - [ ] ضبط مجمّع الوقود على {{fact:fuel.totalizer_preset_full}} بعد التعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} بعد التعبئة حتى العلامة. — *القيمتان من CAP172S؛ تحقق من طريقة الضبط في دليل الطيار لنظام G1000 NXi-style.*
 - [ ] تفرض لوائح FAA حداً أدنى لاحتياطي الوقود للطيران بالرؤية. — *تحقق في eCFR من 14 CFR 91.151(a)؛ القيم لم تُكتب في الدرس، وأنظمة سلطة الطيران المدني العراقية قد تختلف.*
 - [ ] يذكر AFH أن سوء إدارة الوقود من الأسباب المتكررة لتوقف المحركات. — *منسوبة إلى AFH الفصل 18؛ تحقق من الصياغة وموضعها.*
+- [ ] نفاد الوقود وانقطاعه وتلوّثه (الماء والرواسب) ثلاث فئات منفصلة. — *تصنيف FAA/NTSB كما ذكره تدقيق الدفعة 12؛ تحقق من التعريفات وموضعها في AFH الفصل 18 أو PHAK الفصل 7.*
 ### P021 — حدود نظام الزيت (draft)
 - [ ] كميات الزيت وحدوده: سعة الحوض {{fact:oil.sump}} والكلية {{fact:oil.total}} وأدنى كمية للتشغيل {{fact:oil.min_operate}}، والضغط {{fact:oil.press_min}} و{{fact:oil.press_normal}} و{{fact:oil.press_max}}، والحرارة {{fact:oil.temp_max_f}}. — *من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية (needs_review_seed: مطابقة حدود IM 2004 لطائرات NXi).*
 - [ ] مسار الزيت: مصفاة الشفط ثم المضخة، ومرور الزيت بالمرشح كامل التدفق وبالمبرّد مع صمام تجاوز حراري، وصمام لتنظيم الضغط. — *وصف عام من PHAK الفصل 7 وكتالوج القطع بكلماتنا؛ لم يُتحقق من ترتيب المرشح والمبرّد في IO-360-L2A ولا من آلية صمام التجاوز.*
@@ -387,12 +430,34 @@
 - [ ] حدود الانعطاف عند السحب بقضيب السحب معلّمة على دعامة الأنف، وتجاوزها يتلف أجزاء التوجيه. — *من IM القسم 8 بكلماتنا والقيمة محذوفة؛ تحقق من النص الحالي.*
 - [ ] مزايا جهاز الهبوط الثلاثي كما يذكرها PHAK، والتدرج بسرعة إنسان يمشي مسرعاً كما يقترح AFH. — *إعادة صياغة من PHAK الفصل 7 وAFH الفصل 2؛ تحقق من الصياغة وموضعها.*
 - [ ] وجود مخمد الاهتزاز ومكانه في العجلة الأمامية. — *القطعة shimmy_damper معلّمة verify في كتالوج القطع (الملحق C).*
+### P027 — تدفئة المقصورة وأول أكسيد الكربون (draft)
+- [ ] مسار هواء التدفئة: مدخل في مقدمة غطاء المحرك، وأنبوب مرن إلى صمام عند الجدار الناري، ومخارج قرب الأرضية وعند أسفل الزجاج الأمامي، وفتحات هواء خارجي قابلة للتوجيه في السقف. — *Written from general knowledge of the 172S cabin heating, ventilating and defrosting system; compare with IM Section 7 and the POH of the aircraft (outlet locations can differ).*
+- [ ] PHAK الفصل 7 يؤكد أهمية فحص أنظمة التدفئة المعتمدة على العادم بانتظام وفائدة كاشف أول أكسيد الكربون. — *Attribution from memory of the PHAK heating-system section; verify the wording and chapter in FAA-H-8083-25C.*
+- [ ] قائمة حريق المحرك في الجو تطلب إغلاق مقبضي التدفئة والهواء. — *From memory of the 172S emergency checklist (IM Section 3), which may keep the overhead vents open; check the current POH of the aircraft before publishing.*
+- [ ] بعض الطائرات تحمل كاشف أول أكسيد الكربون مركّباً يظهر تنبيهه في القمرة. — *Equipment varies; whether 172S NXi aircraft carry a factory CO detector or annunciation has not been verified.*
+- [ ] التفاصيل الطبية: ارتباط أول أكسيد الكربون بالهيموغلوبين أقوى من الأكسجين، واشتداد أثره مع الارتفاع، وبطء تخلص الجسم منه، ووجوده في دم المدخنين. — *Summarized from memory of PHAK Chapter 17 and AIM Chapter 8; check the text and the AIM paragraph number in the current editions.*
+- [ ] يمكن فتح النافذة حتى سرعة {{fact:speed.windows_open_max}}. — *Value from IM 2004 (training only); its match with the POH of current NXi aircraft is unverified (needs_review_seed).*
+### P028 — أجهزة الضغط: السرعة والارتفاع والصعود (draft)
+- [ ] ألوان مؤشر السرعة وقيم سرعة المناورة وحد القلابات في الموضع الأول كما في دليل المعلومات IM 2004. — *Matching of IM 2004 speeds and limits to the POH of current NXi aircraft is unverified (needs_review_seed).*
+- [ ] لوائح FAA تنظم ضبط مقياس الارتفاع في 14 CFR 91.121. — *تحقق في eCFR: رقم الفقرة من الذاكرة. وارتفاع الانتقال وإجراءات الضبط في العراق تحددها السلطة المحلية.*
+- [ ] الأجهزة الاحتياطية (الميكانيكية وGI 275) تأخذ ضغطها من أنبوب بيتو وفتحة الضغط الساكن أيضاً. — *General pitot-static design; whether the standby instruments share the same pitot and static lines as the air data computer in the 172S NXi installation is not verified (check the POH system description).*
+### P029 — الموقف والاتجاه: AHRS والجهاز الاحتياطي (draft)
+- [ ] نظام AHRS يستعين ببيانات أخرى مثل السرعة الجوية من حاسوب بيانات الهواء ليصحح أخطاءه. — *General description of G1000-style AHRS aiding; the exact aiding sources (air data, GPS) in the 172S NXi installation are not verified in CRG.*
+- [ ] عند التشغيل تظهر علامات X حمراء حتى يكتمل بدء النظام، ولا يبدأ التدرج قبل اختفائها إلا إذا سمح POH. — *Initialization time and whether in-motion alignment is allowed differ by AHRS unit and software; check CRG and the POH G1000 NXi supplement.*
+- [ ] طائرات NXi قبل GI 275 تحمل ثلاثة أجهزة احتياطية تقليدية: سرعة وموقف وارتفاع. — *From appendix D and CAP172S; the power source of the standby attitude indicator (vacuum or electric) and the instrument positions are not verified.*
+- [ ] وظائف GI 275 المعروضة وحجمه في تركيب 172 تختلف حسب التركيب. — *Author pack: GI 275 functions and size in the 172 installation are needs_review; only the replacement of the mechanical standbys, removal of the vacuum system and the battery endurance are confirmed.*
+- [ ] أرقام فصول IFH (الفصل 5) وPHAK (الفصل 17) للمواضيع المذكورة. — *Chapter locations from memory; verify in FAA-H-8083-15B and FAA-H-8083-25C.*
 ### P030 — جولة في شاشة الطيران الرئيسية (draft)
 - [ ] وحدة شاشة الطيران الرئيسية من طراز GDU 1050. — *الحقيقة cockpit.pfd_unit بحالة needs_review: التوزيع الدقيق لوحدات PFD/MFD قيد التحقق في CRG.*
 - [ ] ألوان شريط السرعة وعلامة أفضل انزلاق تطابق أقواس وسرعات دليل المعلومات IM 2004. — *مطابقة سرعات وحدود IM 2004 لـPOH طائرات NXi الحالية غير متحقق منها (needs_review_seed).*
 - [ ] تفاصيل التخطيط الثانوية: ترددات NAV/COM أعلى الشاشة، وحرارة الهواء والمرسل المجيب والوقت في الزوايا السفلية، وTAS تحت شريط السرعة، والعلامات المرجعية عبر TMR/REF، ومؤشر معدل الانعطاف فوق البوصلة، والمقبض الكبير لـBARO والصغير لـCRS، وأسماء المفاتيح الوظيفية. — *وُصفت من المعرفة العامة بنمط G1000 NXi دون إعادة فتح CRG في هذه الجلسة؛ قد تختلف حسب إصدار البرنامج والتجهيزات.*
 - [ ] عند تعطل إحدى الشاشتين تنتقل الأخرى تلقائياً عادةً إلى الوضع الاحتياطي. — *سلوك عام لنظام G1000؛ تحقق من CRG وملحق POH للطائرة.*
 - [ ] أرقام فصول IFH المذكورة في المصادر (الفصل 5، والفصل 6 القسم الثاني). — *من الذاكرة؛ تحقق من طبعة FAA-H-8083-15B ومن الرابط قبل النشر.*
+### P031 — الشاشة متعددة الوظائف وعرض المحرك (draft)
+- [ ] وحدة الشاشة متعددة الوظائف من طراز {{fact:cockpit.mfd_unit}}. — *Fact cockpit.mfd_unit is needs_review: the PFD/MFD unit split in the 172 is not verified.*
+- [ ] أسماء مجموعات الصفحات وموضع مؤشرها، ومفتاح المحرك وصفحتا الإفقار والنظام، والضغط المطوّل على CLR. — *Written from general G1000-style knowledge without reopening CRG/NXI-PG; names and positions can differ with the software version of the 172 NXi.*
+- [ ] حدود الدورات وضغط الزيت وحرارته كما في دليل المعلومات IM 2004. — *Matching of IM 2004 limits to the POH of current NXi aircraft is unverified (needs_review_seed).*
+- [ ] موقع الشاشة متعددة الوظائف في IFH الفصل 5. — *Chapter location from memory; verify in FAA-H-8083-15B.*
 ### P077 — الاقتراب والهبوط العادي (draft)
 - [ ] إضافة نصف فرق العصف إلى سرعة الاقتراب العادية في الريح العاصفة — *منسوبة إلى AFH؛ تحقق من النص وموضعه في FAA-H-8083-3C الفصل 9*
 - [ ] سرعات الاقتراب وحدود سرعة إنزال القلّابات وسرعة إعادة المحاولة مأخوذة من IM إصدار 2004 — *تحقق من مطابقتها لـPOH طائرات 172S الحالية بنظام G1000 NXi*
