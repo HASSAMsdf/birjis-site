@@ -37,7 +37,7 @@
   {
    "type": "text",
    "heading": "الفئة العادية وفئة المنفعة",
-   "text": "اعتُمدت 172S في فئتين من فئات Part 23 السابقة. في الفئة العادية (Normal category) معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته."
+   "text": "اعتُمدت 172S في فئتين. في الفئة العادية (Normal category) معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته."
   },
   {
    "type": "diagram",
@@ -250,8 +250,8 @@
    "reason": "PHAK الفصل 10 يفرّق بين طرق التسجيل القديمة والحديثة في شمول الزيت؛ تحقق من سجل الوزن والاتزان للطائرة ومن IM Section 6."
   },
   {
-   "claim_ar": "اعتُمدت 172S في الفئتين العادية والمنفعة من فئات Part 23 السابقة، وشروط فئة المنفعة كما ذُكرت.",
-   "reason": "من IM Section 2 والحقيقة weight.utility_takeoff؛ تحقق من مدى مركز الثقل لفئة المنفعة في POH وفي TCDS 3A12 (لم يُذكر رقمه عمداً)."
+   "claim_ar": "اعتُمدت 172S في الفئتين العادية والمنفعة، وشروط فئة المنفعة كما ذُكرت.",
+   "reason": "من IM Section 2 والحقيقة weight.utility_takeoff؛ أساس الاعتماد (CAR 3 أو Part 23) لم يُذكر عمداً؛ تحقق من مدى مركز الثقل لفئة المنفعة في POH وفي TCDS 3A12 (لم يُذكر رقمه عمداً)."
   }
  ],
  "reviewed_by": null,

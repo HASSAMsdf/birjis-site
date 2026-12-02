@@ -1,0 +1,10 @@
+[
+ {"id": "ground_roll", "en": "Ground roll (takeoff)", "ar": "مسافة الدرج على الأرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "takeoff_distance", "en": "Total takeoff distance (to clear an obstacle)", "ar": "مسافة الإقلاع الكلية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من بدء الدرج حتى تجاوز العائق المرجعي في الجدول"},
+ {"id": "performance_chart", "en": "Performance chart (table)", "ar": "جدول الأداء", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "interpolation", "en": "Interpolation", "ar": "الاستيفاء", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقدير قيمة بين قيمتين في الجدول"},
+ {"id": "headwind_component", "en": "Headwind component", "ar": "مكوّن الرياح الأمامية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crosswind_component", "en": "Crosswind component", "ar": "مكوّن الرياح المستعرضة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "max_demonstrated_crosswind", "en": "Maximum demonstrated crosswind velocity", "ar": "أقصى رياح مستعرضة مُثبتة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قيمة اختُبرت في الاعتماد وليست حداً تشغيلياً"},
+ {"id": "short_field_takeoff", "en": "Short-field takeoff", "ar": "الإقلاع من مدرج قصير", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
