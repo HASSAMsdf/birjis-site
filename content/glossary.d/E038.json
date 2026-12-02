@@ -1,0 +1,9 @@
+[
+ {"id": "truss_structure", "en": "Truss structure", "ar": "البنية الجملونية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "monocoque", "en": "Monocoque structure", "ar": "البنية الأحادية القشرة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "former", "en": "Former (frame)", "ar": "الإطار المشكِّل", "ata": "53", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "longeron", "en": "Longeron", "ar": "الرافدة الطولية", "ata": "53", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تختلف عن العارضة spar"},
+ {"id": "stressed_skin", "en": "Stressed skin", "ar": "القشرة الحاملة للإجهاد", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "primary_structure", "en": "Primary structure", "ar": "الهيكل الأساسي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "secondary_structure", "en": "Secondary structure", "ar": "الهيكل الثانوي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
