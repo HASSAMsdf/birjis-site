@@ -1,0 +1,9 @@
+[
+ {"id": "flight_plan", "en": "Flight plan", "ar": "خطة الرحلة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تشمل الخطة المدخلة في نظام الملاحة والخطة المقدَّمة للمراقبة الجوية"},
+ {"id": "waypoint", "en": "Waypoint", "ar": "نقطة الطريق", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "direct_to", "en": "Direct-To", "ar": "التوجه المباشر", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من نقطة القمرة direct_to"},
+ {"id": "gps", "en": "Global Positioning System (GPS)", "ar": "النظام العالمي لتحديد المواقع", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "navigation_database", "en": "Navigation database", "ar": "قاعدة بيانات الملاحة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "desired_track", "en": "Desired track (DTK)", "ar": "المسار المطلوب", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "active_leg", "en": "Active leg", "ar": "الجزء النشط من المسار", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

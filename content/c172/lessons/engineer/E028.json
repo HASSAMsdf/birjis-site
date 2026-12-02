@@ -25,7 +25,7 @@
   {
    "type": "text",
    "heading": "العُدد القياسية ومصدرها",
-   "text": "معظم البراغي والصواميل والحلقات في الطائرات عُدد قياسية للطائرات (Standard hardware): تُصنع حسب مواصفات معروفة تبدأ رموزها بحروف مثل AN وMS وNAS، ويتبع الرمز أرقام وحروف تدل على القطر والطول والمادة، وعلى وجود ثقب للمسمار الفاصل.\n\nالقطعة الصحيحة لموضع معين في 172 يحددها كتالوج القطع المصوّر (IPC) ودليل الصيانة. ولا تُستبدل بغيرها إلا بما تسمح به البيانات المعتمدة. واشترِ العُدد من مصدر يعطيك وثيقة تتبّع، فالقطعة بلا مصدر معروف قد تكون قطعة مشتبهاً بعدم اعتمادها (Suspected unapproved part) كما رأيت في E007."
+   "text": "معظم البراغي والصواميل والحلقات في الطائرات عُدد قياسية للطائرات (Standard hardware): تُصنع حسب مواصفات معروفة تبدأ رموزها بحروف مثل AN وMS وNAS، ويتبع الرمز أرقام وحروف تدل على القطر والطول والمادة، وعلى وجود ثقب للمسمار الفاصل.\n\nالقطعة الصحيحة لموضع معين في 172 يحددها كتالوج القطع المصوّر (IPC) الخاص بذلك الجزء، مع دليل الصيانة: كتالوج قطع الهيكل من صانع الطائرة لعُدد الهيكل وأسطح التحكم ودعامة الجناح، وكتالوج قطع المحرك من صانعه لعُدد المحرك نفسه، مثل كتالوج IO-360-L2A. ولا تُستبدل بغيرها إلا بما تسمح به البيانات المعتمدة. واشترِ العُدد من مصدر يعطيك وثيقة تتبّع، فالقطعة بلا مصدر معروف قد تكون قطعة مشتبهاً بعدم اعتمادها (Suspected unapproved part) كما رأيت في E007."
   },
   {
    "type": "text",
@@ -161,7 +161,7 @@
  "sources": [
   {"id": "AC43.13", "loc": "Chapter 7"},
   {"id": "GEN", "loc": "Chapter 7"},
-  {"id": "IPC", "loc": ""}
+  {"id": "IPC", "loc": "Engine hardware only (IO-360-L2A engine parts catalog)"}
  ],
  "disclaimer": true,
  "status": "draft",
@@ -183,10 +183,14 @@
    "reason": "From memory of AC 43.13-1B Chapter 7 (lock washers); confirm the list there."
   },
   {
+   "claim_ar": "عُدد هيكل 172 (مفصل دفة الارتفاع، ودعامة الجناح، والذراع الزاوي، وقاعدة المحرك) يحددها كتالوج قطع الهيكل من صانع الطائرة ودليل الصيانة.",
+   "reason": "The 172 airframe illustrated parts catalog is not among our sources (content/sources.json); the cited IPC is the Lycoming IO-360-L2A engine parts catalog and covers engine hardware only. Add an airframe parts catalog source or confirm in the 172 maintenance manual."
+  },
+  {
    "claim_ar": "رموز المواصفات AN وMS وNAS يتبعها أرقام وحروف تدل على القطر والطول والمادة ووجود ثقب للمسمار الفاصل.",
    "reason": "General description from GEN Chapter 7; no specific codes or part numbers are given. Confirm the code structure there."
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }

@@ -190,7 +190,7 @@
  "sources": [
   {"id": "GEN", "loc": "Chapter 1"},
   {"id": "IM", "loc": "Section 8"},
-  {"id": "SL114", "loc": ""},
+  {"id": "SL114", "loc": "Publications list only; refers to SL L180 for engine preservation"},
   {"id": "91.409", "loc": "(a)"}
  ],
  "disclaimer": true,
@@ -210,7 +210,7 @@
   },
   {
    "claim_ar": "صانع المحرك يرى أن التشغيل الأرضي لا يغني عن الطيران وقد يزيد التكثف، وإجراءات حفظ المحرك (زيت حافظ، وسدادات التجفيف، وإغلاق الفتحات) من منشوراته.",
-   "reason": "From memory of Lycoming preservation guidance (believed to be Service Letter L180, listed among Lycoming maintenance publications in SL114); the specific publication and its intervals were not checked."
+   "reason": "SL114 (cited) is only a list of Lycoming publications and points to Service Letter L180 for engine preservation; L180 itself is not in content/sources.json and was not checked. Confirm the ground-run and preservation guidance and its intervals in L180, then cite it."
   },
   {
    "claim_ar": "مستويات التخزين (جاهز للطيران، ومؤقت أو طويل) ومددها، وملء الخزانات أو تفريغها، وتدوير المروحة يدوياً أثناء التخزين، تختلف بين دليل الطائرة ودليل المحرك.",
@@ -218,5 +218,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }
