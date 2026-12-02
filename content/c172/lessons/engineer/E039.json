@@ -181,8 +181,8 @@
    "reason": "Tank construction from memory and the parts catalog name; confirm in IM Section 7 and the maintenance manual for the serial range."
   },
   {
-   "claim_ar": "طرف الجناح غطاء غير حامل يُثبت بمسامير وفيه أضواء الطائرة الخارجية.",
-   "reason": "wingtip is marked verify in appendix C; confirm material, attachment and the lights it carries for the 172S."
+   "claim_ar": "طرف الجناح غطاء غير حامل يُثبت بمسامير وفيه ضوءا الموقع والوميض، وضوءا الهبوط والدرج في الحافة الأمامية للجناح الأيسر، والمنارة على الزعنفة.",
+   "reason": "wingtip is marked verify in appendix C; confirm material, attachment and the light locations for the 172S, which may differ by serial number."
   },
   {
    "claim_ar": "أي عمل إنشائي في منطقة الخزان المدمج يحتاج تفريغ الوقود والتهوية وإعادة الختم حسب الدليل.",
