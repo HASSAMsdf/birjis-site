@@ -1,0 +1,8 @@
+[
+ {"id": "gfa", "en": "Graphical Forecasts for Aviation (GFA)", "ar": "خرائط التنبؤات الرسومية للطيران", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ منتج أمريكي"},
+ {"id": "airmet", "en": "AIRMET (Airmen's Meteorological Information)", "ar": "تنبيه AIRMET", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تنبيه بطقس خطر خاصة على الطائرات الخفيفة"},
+ {"id": "sigmet", "en": "SIGMET (Significant Meteorological Information)", "ar": "تحذير SIGMET", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تحذير من ظواهر شديدة تهدد كل الطائرات"},
+ {"id": "convective_sigmet", "en": "Convective SIGMET", "ar": "تحذير SIGMET الحملي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ منتج أمريكي للعواصف الرعدية"},
+ {"id": "pirep", "en": "Pilot weather report (PIREP)", "ar": "تقرير الطيار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "freezing_level", "en": "Freezing level", "ar": "مستوى التجمد", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
