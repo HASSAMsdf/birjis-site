@@ -119,7 +119,8 @@ add("/c172/", page({ title: "سيسنا 172: 200 درس و100 قطعة تفاع�
     offers: { "@type": "Offer", price: priceOf(1).price_usd, priceCurrency: "USD", category: "Subscription" }, hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "P1Y" } },
   body: `<section class="hero"><span class="eyebrow rv">القسم 1</span><h1 class="rv" style="--i:1">سيسنا 172 من الداخل والخارج</h1>
 <p class="lead rv" style="--i:2">مجسّم ثلاثي الأبعاد بـ100 قطعة مسمّاة، و200 درس عربي للمهندس والطيار، وقمرة تتعلم فيها كل زر. اشتراك سنوي واحد <bdi>$${priceOf(1).price_usd}</bdi>.</p>
-<div class="toolbar rv" style="--i:3"><a class="btn" href="#viewer">استكشف المجسّم</a><a class="btn ghost" href="/c172/lessons/">الدروس</a><a class="btn ghost" href="/c172/cockpit/">القمرة</a><a class="btn ghost" href="/c172/parts/">القطع</a></div></section>
+<div class="toolbar rv" style="--i:3"><a class="btn" href="#viewer">شغّل المجسّم ثلاثي الأبعاد</a><a class="btn ghost" href="/c172/lessons/#engineer">دروس المهندس (${CAT.engineer.length})</a><a class="btn ghost" href="/c172/lessons/#pilot">دروس الطيار (${CAT.pilot.length})</a><a class="btn ghost" href="/c172/cockpit/">القمرة</a><a class="btn ghost" href="/c172/parts/">القطع</a></div>
+${Object.keys(LESSONS).some(lessonVisible) ? "" : '<p class="muted rv" style="--i:4;font-size:14px">الدروس قيد المراجعة: عناوينها ظاهرة الآن، وتُفتح بعد أن يراجعها مهندس أو طيار مؤهل.</p>'}</section>
 ${viewerBlock}
 <h2>مساراتك</h2><div class="grid">
 <a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">100 درس في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">11 وحدة</span></a>

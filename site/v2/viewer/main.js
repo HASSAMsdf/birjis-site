@@ -20,6 +20,7 @@ function boot() {
   if (q.get("parts") || location.hash === "#viewer") start();
   else if (PHONE) { /* phones: the poster stays until a tap (saves data and keeps the page fast on mid-range Android) */ }
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "120px" }); io.observe(host); }
+  addEventListener("hashchange", () => { if (location.hash === "#viewer") start(); });   // the hub's «شغّل المجسّم» link: one tap, also on phones
 
   function fail(why, e) {
     console.warn("viewer", why, e);
