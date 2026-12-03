@@ -1,0 +1,9 @@
+[
+ {"id": "field_winding", "en": "Field winding (alternator rotor)", "ar": "ملف المجال", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rectifier", "en": "Rectifier (alternator diodes)", "ar": "المقوّم", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "alternator_control_unit", "en": "Alternator control unit (ACU, voltage regulator)", "ar": "وحدة تحكم المولد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "overvoltage_protection", "en": "Overvoltage protection", "ar": "الحماية من الجهد الزائد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "lead_acid_battery", "en": "Lead-acid battery", "ar": "بطارية الرصاص الحمضية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "single_wire_system", "en": "Single-wire (airframe ground return) system", "ar": "النظام أحادي السلك", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ammeter", "en": "Ammeter", "ar": "مقياس التيار", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
