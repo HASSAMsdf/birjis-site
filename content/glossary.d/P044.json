@@ -1,0 +1,6 @@
+[
+ {"id": "crab_method", "en": "Crab method (wind correction angle)", "ar": "طريقة زاوية التصحيح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ توجيه المقدمة نحو الريح لإلغاء الانجراف"},
+ {"id": "sideslip", "en": "Sideslip (wing-low method)", "ar": "الانزلاق الجانبي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جناح منخفض نحو الريح ودواسة معاكسة"},
+ {"id": "gust_factor", "en": "Gust factor", "ar": "فرق الهبّات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الفرق بين سرعة الهبّة وسرعة الريح الثابتة"},
+ {"id": "weathervaning", "en": "Weathervaning", "ar": "الاتجاه نحو الريح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل الطائرة إلى إدارة مقدمتها نحو الريح على الأرض"}
+]
