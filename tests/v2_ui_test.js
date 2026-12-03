@@ -31,22 +31,24 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(await pg.evaluate('document.querySelector(".vmore [data-s=pick]").options.length===101'), 'viewer: keyboard part picker lists 100 parts');
   ok(await pg.evaluate('document.querySelectorAll("#viewer details .items li").length===100'), 'viewer: text list of the 100 parts');
   pg._errs.forEach((e) => fails.push('viewer: ' + e)); await pg.close();
-  // phone widths: every toolbar button (⋯ and fullscreen too) inside the bar, the stage and the screen, at 44 px or more; the ⋯ panel and
-  // the part card and a tour step above the bar, the ⋯ panel not cut off at the stage's top and with no sideways overflow
-  for (const w of [360, 390, 430]) {
-    pg = await page({ w }); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
+  // phones, tablets, desktops and landscape phones: every toolbar button (⋯ and fullscreen too) inside the bar, the stage and the screen, at
+  // 44 px or more, and no sideways page scroll; the ⋯ panel between the stage's top and the bar, scrolling inside (its first list can be
+  // reached) and with no sideways overflow; the part card and a tour step above the bar
+  for (const ws of ['360', '390', '412', '430', '480', '768', '1024', '1280', '844x390', '915x412']) { const [w, h] = ws.split('x').map(Number), W = h ? `${w}x${h}` : `${w}px`;
+    pg = await page({ w, h }); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
     const m = await pg.evaluate(() => { const bar = document.querySelector('.vbar'), br = bar.getBoundingClientRect(), st = document.querySelector('.v3d').getBoundingClientRect(), e = 0.5;
-      const bad = [...bar.children].filter((k) => { const r = k.getBoundingClientRect(); return !(r.left >= br.left - e && r.right <= br.right + e && r.top >= br.top - e && r.bottom <= br.bottom + e && r.left >= Math.max(0, st.left) - e && r.right <= Math.min(innerWidth, st.right) + e && r.width >= 44 && r.height >= 44); })
-        .map((k) => `${k.title || k.dataset.a} ${Math.round(k.getBoundingClientRect().left)}+${Math.round(k.getBoundingClientRect().width)}x${Math.round(k.getBoundingClientRect().height)}`);
-      return { n: bar.children.length, bad, scroll: bar.scrollWidth - bar.clientWidth, bar: [Math.round(br.left), Math.round(br.right)] }; });
-    ok(m.n === 10 && !m.bad.length && m.scroll <= 1, `viewer ${w}px: all ${m.n} toolbar buttons fit inside the bar ${JSON.stringify(m.bar)} and the screen at 44 px or more ${m.bad.join(', ')}`);
+      const bad = [...bar.children].filter((k) => { const r = k.getBoundingClientRect(); return !(r.left >= br.left - e && r.right <= br.right + e && r.top >= br.top - e && r.bottom <= br.bottom + e && r.left >= Math.max(0, st.left) - e && r.right <= Math.min(innerWidth, st.right) + e && r.top >= -e && r.bottom <= innerHeight + e && r.width >= 44 && r.height >= 44); })
+        .map((k) => `${k.title || k.dataset.a} ${Math.round(k.getBoundingClientRect().left)},${Math.round(k.getBoundingClientRect().top)}+${Math.round(k.getBoundingClientRect().width)}x${Math.round(k.getBoundingClientRect().height)}`);
+      return { n: bar.children.length, bad, scroll: bar.scrollWidth - bar.clientWidth, bar: [Math.round(br.left), Math.round(br.right)], page: document.documentElement.scrollWidth - innerWidth }; });
+    ok(m.n === 10 && !m.bad.length && m.scroll <= 1 && m.page <= 0, `viewer ${W}: all ${m.n} toolbar buttons fit inside the bar ${JSON.stringify(m.bar)} and the screen at 44 px or more, no sideways page scroll (${m.page}) ${m.bad.join(', ')}`);
     await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); await pg.waitForTimeout(200);
     const above = (sel) => pg.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(), b = document.querySelector('.vbar').getBoundingClientRect(), s = document.querySelector('.vwrap').getBoundingClientRect(); const e = document.querySelector(sel); return { gap: Math.round(b.top - r.bottom), top: Math.round(r.top - s.top), side: e.scrollWidth - e.clientWidth }; }, sel);
-    const mo = await above('.vmore'); ok(mo.gap >= 0 && mo.top >= 0 && mo.side <= 1, `viewer ${w}px: the ⋯ panel sits above the bar and inside the stage, its lists inside it ${JSON.stringify(mo)}`);
+    const mo = await above('.vmore'), first = await pg.evaluate(() => { const p = document.querySelector('.vmore'), s = p.querySelector('select'); p.scrollTop = 0; const q = s.getBoundingClientRect(), hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!hit && (hit === s || s.contains(hit)); });
+    ok(mo.gap >= 0 && mo.top >= 0 && mo.side <= 1 && first, `viewer ${W}: the ⋯ panel sits above the bar and inside the stage, its first list reachable (${first}), its lists inside it ${JSON.stringify(mo)}`);
     await pg.evaluate('document.querySelector(".vbar [data-a=more]").click(); __v3d.select("nose_gear_strut")'); await pg.waitForTimeout(300);
-    const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${w}px: the part card sits above the bar ${JSON.stringify(cd)}`);
-    await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${w}px: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")');
-    pg._errs.forEach((e) => fails.push(`viewer ${w}px: ` + e)); await pg.close(); }
+    const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${W}: the part card sits above the bar ${JSON.stringify(cd)}`);
+    if (!h) { await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${W}: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")'); }
+    pg._errs.forEach((e) => fails.push(`viewer ${W}: ` + e)); await pg.close(); }
   // anchors under the sticky header (360, 390, 412, 480 px phones and a 1280 px desktop): the hub's lesson buttons land with the first module
   // below the header, «شغّل المجسّم» puts the stage below it, a #parts= deep link puts the stage 8 px below it even when the Arabic font
   // arrives late (held here until the viewer has scrolled) and swaps in during the smooth scroll (at 360 px the text above the stage gets
