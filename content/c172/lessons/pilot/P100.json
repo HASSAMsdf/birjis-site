@@ -117,8 +117,7 @@
  ],
  "parts": [
   "cabin_heat_air_controls",
-  "muffler_heat_shroud",
-  "seats_rails"
+  "muffler_heat_shroud"
  ],
  "cockpit": [
   "altitude_tape",
