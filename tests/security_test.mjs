@@ -14,18 +14,19 @@ let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.
 const SITE = "https://birjis3.netlify.app";
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
 process.env.VOUCHER_PEPPER = crypto.randomBytes(16).toString("hex"); process.env.PRICE_IQD_1 = "15000"; process.env.PRICE_IQD_2 = "22000"; process.env.SALES_ENABLED = "1,2";
+process.env.MOCK_TESTERS = "a@example.com, B@example.com;c@example.com"; process.env.ANTHROPIC_API_KEY = "test-key-not-real";   // no network: the AI checks below stop before the model call
 const { default: account } = await import("../netlify/functions/account.mjs");
 const fns = { commerce: (await import("../netlify/functions/commerce.mjs")).default, checkout: (await import("../netlify/functions/checkout.mjs")).default,
   redeem: (await import("../netlify/functions/redeem.mjs")).default, admin2: (await import("../netlify/functions/admin2.mjs")).default, content: (await import("../netlify/functions/content.mjs")).default };
-const { run: daily } = await import("../netlify/functions/reminders.mjs");
+const { run: daily } = await import("../netlify/functions/reminders.mjs"); const { default: ask } = await import("../netlify/functions/ask.mjs");
 const mock = await import("../netlify/lib/payments/mock.mjs"); const zc = await import("../netlify/lib/payments/zaincash.mjs"); const qi = await import("../netlify/lib/payments/qicard.mjs");
 const call = async (fn, p, body, o = {}) => {
   const h = { origin: o.origin ?? SITE, ...(o.headers || {}) }; if (o.cookie) h.cookie = o.cookie; let b;
   if (o.form) { b = new URLSearchParams(o.form); h["content-type"] = "application/x-www-form-urlencoded"; } else if (body !== undefined) { b = typeof body === "string" ? body : JSON.stringify(body); h["content-type"] = "application/json"; }
-  const r = await fn(new Request(SITE + p, { method: o.method || (b === undefined ? "GET" : "POST"), headers: h, body: b, redirect: "manual" }), { ip: "10.0.0.1", deploy: { context: o.ctx || "deploy-preview" } });
+  const r = await fn(new Request(SITE + p, { method: o.method || (b === undefined ? "GET" : "POST"), headers: h, body: b, redirect: "manual" }), { ip: o.ip || "10.0.0.1", deploy: { context: o.ctx || "deploy-preview" } });
   const ct = r.headers.get("content-type") || ""; return { st: r.status, j: ct.includes("json") ? await r.json() : null, t: ct.includes("json") ? "" : await r.text(), loc: r.headers.get("location"), sc: r.headers.get("set-cookie"), cc: r.headers.get("cache-control") };
 };
-const signup = async (email) => { const r = await call(account, "/api/auth/register", { email, password: "correct-horse-1", name: "" }); return "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1]; };
+let regN = 0; const signup = async (email) => { const r = await call(account, "/api/auth/register", { email, password: "correct-horse-1", name: "" }, { ip: "10.0.1." + (++regN) }); return "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1]; };
 const A = await signup("a@example.com"), B = await signup("b@example.com"), ADM = await signup("owner@example.com");
 const uid = async (email) => (await globalThis.__BIRJIS_TEST_STORE.get("e/" + email)).id;
 const ua = await uid("a@example.com");
@@ -63,6 +64,11 @@ r = await call(fns.checkout, "/api/checkout", { section: 3, provider: "mock" }, 
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }); ok(r.st === 401, "checkout without sign-in -> 401");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, ctx: "production" }); ok(r.st === 400, "the mock gateway is off in production");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, origin: "https://evil.example" }); ok(r.st === 403, "cross-site checkout refused");
+// H1: on a preview the mock gateway is for the admin and the MOCK_TESTERS only (a free mock "payment" would open every paid lesson and Meyslon)
+const E = await signup("e@example.com");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: E }); ok(r.st === 403 && r.j.error === "mock_testers_only", "preview: a visitor who is not a tester cannot pay with the mock gateway");
+r = await call(fns.commerce, "/api/account", undefined, { cookie: E }); ok(r.st === 200 && !r.j.providers.includes("mock"), "preview: the mock gateway is not offered to a visitor who is not a tester");
+r = await call(fns.commerce, "/api/account", undefined, { cookie: A }); ok(r.st === 200 && r.j.providers.includes("mock"), "preview: the mock gateway is offered to a tester");
 
 // ---- mock payment: pay -> signed return -> status query -> one grant
 const pageUrl = new URL(SITE + (await C.getPayment(ref1) && (await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: A })).j.redirectUrl));
@@ -112,6 +118,11 @@ r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }
 const D = await signup("d@example.com"); await call(fns.redeem, "/api/redeem", { code: codes[1] }, { cookie: D });
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: D }); ok(r.st === 402, "section 2 does not open a section-1 lesson");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: D }); ok(r.st === 200, "a section-2 code opens the shared airliner library");
+// H1: outside production Meyslon answers the admin and the MOCK_TESTERS only (D owns section 2 but is not a tester); production is unchanged
+r = await call(ask, "/api/ask", { prompt: "" }, { cookie: D }); ok(r.st === 403 && r.j.error === "testers_only", "preview: Meyslon refuses a buyer who is not a tester");
+r = await call(ask, "/api/ask", { prompt: "" }, { cookie: A }); ok(r.st === 400 && r.j.error === "empty", "preview: Meyslon lets a tester through");
+r = await call(ask, "/api/ask", { prompt: "" }, { cookie: D, ctx: "production" }); ok(r.st === 400 && r.j.error === "empty", "production: Meyslon answers a section owner as before");
+r = await call(ask, "/api/ask", { prompt: "" }, { ctx: "branch-deploy" }); ok(r.st === 403, "branch deploy: Meyslon refuses a signed-out visitor");
 let lastSt = 0; for (let i = 0; i < 6; i++) lastSt = (await call(fns.redeem, "/api/redeem", { code: "BRJS-AAAA-AAAA-AAA" + i }, { cookie: B })).st; ok(lastSt === 429, "guessing codes is rate limited");
 r = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: ADM }); ok(r.j.audit.some((a) => a.action === "vouchers"), "admin actions are audited");
 

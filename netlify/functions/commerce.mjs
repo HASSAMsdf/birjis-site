@@ -7,10 +7,12 @@
 //   GET|PUT /api/progress                 "my journey" synced for signed-in users (merged, never overwritten)
 //   GET  /api/payments/mock/page, POST /api/payments/mock/complete   the mock gateway (PAYMENTS_MOCK=1, never in production)
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, db, tooMany } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, db, tooMany, isTester } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter, enabledProviders } from "../lib/payments/index.mjs";
 export const config = { path: ["/api/sections", "/api/account", "/api/payments/*", "/api/webhooks/*", "/api/progress"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 const ctxOf = (context) => ({ deployContext: context?.deploy?.context || process.env.CONTEXT || "" });
+// the gateways offered to this visitor (the mock one, on previews only, to the admin and the MOCK_TESTERS only; checkout.mjs enforces it)
+const providersFor = (u, ctx) => enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs" && (p !== "mock" || isTester(u)));
 const saveUser = async (u) => (await db()).set("u/" + u.id, u);
 export async function userOf(req) { const u = await currentUser(req); if (u) { try { await C.migrateLegacy(u, saveUser); } catch {} } return u; }
 const html = (status, body) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -30,12 +32,12 @@ export default async (req, context) => {
   try {
     if (path === "/api/sections") {
       const u = await userOf(req);
-      return json(200, { sections: C.publicSections(), providers: enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs"), ent: u ? await C.entitlementsOf(u.id) : null });
+      return json(200, { sections: C.publicSections(), providers: providersFor(u, ctx), ent: u ? await C.entitlementsOf(u.id) : null });
     }
     if (path === "/api/account") {
       const u = await userOf(req); if (!u) return json(401, { error: "signin" });
       return json(200, { email: u.email, name: u.name || "", sections: C.publicSections(), ent: await C.entitlementsOf(u.id), payments: await C.paymentsOf(u.id),
-        notices: await C.noticesOf(u.id), progress: await C.getProgress(u.id), providers: enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs") });
+        notices: await C.noticesOf(u.id), progress: await C.getProgress(u.id), providers: providersFor(u, ctx) });
     }
     if (path === "/api/progress") {
       const u = await userOf(req); if (!u) return json(401, { error: "signin" });

@@ -5,9 +5,11 @@
 // Console as the hard ceiling on cost.
 // Optional environment variable BIRJIS_AI_MODEL chooses another model (default claude-opus-5-5).
 // With accounts switched on (SESSION_SECRET set) it answers subscribers (and the admins) only: every answer costs money.
+// Outside production (deploy previews, branch deploys, netlify dev) it answers the admin and the MOCK_TESTERS only: a preview's mock
+// gateway "pays" for free, so a section bought there must not buy answers on the owner's API key (security review H1).
 import Anthropic from "@anthropic-ai/sdk";
-import { currentUser, isActive, isAdmin, tooMany } from "../lib/acct.mjs";
-import { entitlementsOf, bindDeploy } from "../lib/commerce.mjs";
+import { currentUser, isActive, isAdmin, isTester, tooMany } from "../lib/acct.mjs";
+import { entitlementsOf, bindDeploy, deployContext } from "../lib/commerce.mjs";
 
 export const config = {
   path: "/api/ask", // = ai_endpoint in site.config.json (tools/check_links.py checks they match)
@@ -53,8 +55,10 @@ export default async function ask(req, context) {
   if (!key) return json(503, { error: "not_configured" });
   if ((+req.headers.get("content-length") || 0) > LIMITS.body) return json(413, { error: "too_large" });
   if (!allowIp(context?.ip)) return json(429, { error: "rate_limited" });
-  if (env("SESSION_SECRET")) {
-    let u = null; try { u = await currentUser(req); } catch { u = null; }
+  const dc = deployContext(context), preview = !!dc && dc !== "production";   /* an unknown context counts as production, as in commerce.mjs */
+  if (env("SESSION_SECRET") || preview) {
+    let u = null; if (env("SESSION_SECRET")) { try { u = await currentUser(req); } catch { u = null; } }
+    if (preview && !isTester(u)) return json(403, { error: "testers_only" });
     let paid = isActive(u) || isAdmin(u);
     if (!paid && u) { try { bindDeploy(context); paid = Object.values(await entitlementsOf(u.id)).some((e) => e.live); } catch {} }   /* v2: any live section */
     if (!paid) return json(402, { error: "subscribers_only" });

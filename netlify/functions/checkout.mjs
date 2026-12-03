@@ -1,6 +1,6 @@
 // POST /api/checkout {section, provider}: the browser sends a section id only; the price comes from config/pricing.json on the server.
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, tooMany } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, tooMany, isTester } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs";
 export const config = { path: "/api/checkout", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 export default async (req, context) => {
@@ -13,6 +13,8 @@ export default async (req, context) => {
     const price = C.priceOf(sec.id); if (!price.sales_enabled) return json(409, { error: "sales_disabled" });
     const ctx = { deployContext: context?.deploy?.context || process.env.CONTEXT || "" };
     const prov = String(b.provider || ""), a = adapter(prov); if (!a || !a.enabled(ctx)) return json(400, { error: "provider" });
+    // the mock gateway (previews only) "pays" for free: only the admin and the MOCK_TESTERS may use it, or a preview would give away every paid lesson
+    if (prov === "mock" && !isTester(u)) return json(403, { error: "mock_testers_only" });
     const p = await C.createPaymentRecord({ user: u, sec: sec.id, provider: prov, amount: price.iqd, currency: "IQD" });
     const origin = new URL(req.url).origin;
     const urls = { success: `${origin}/api/payments/return/${prov}?ref=${encodeURIComponent(p.ref)}`, failure: `${origin}/api/payments/return/${prov}?ref=${encodeURIComponent(p.ref)}`,

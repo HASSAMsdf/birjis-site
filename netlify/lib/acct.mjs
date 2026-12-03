@@ -78,7 +78,10 @@ export async function currentUser(req) {
   return u;
 }
 export const isActive = (u, now = Date.now()) => !!u && (u.paidUntil || 0) > now;
-export const isAdmin = (u) => !!u && env("ADMIN_EMAILS").toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(u.email);
+const listEnv = (k) => env(k).toLowerCase().split(/[\s,;]+/).filter(Boolean);
+export const isAdmin = (u) => !!u && listEnv("ADMIN_EMAILS").includes(u.email);
+/* who may use the mock gateway and Meyslon on a deploy preview / branch deploy: the admin and the e-mails in MOCK_TESTERS */
+export const isTester = (u) => !!u && (isAdmin(u) || listEnv("MOCK_TESTERS").includes(u.email));
 export function publicUser(u) {
   if (!u) return null;
   return { email: u.email, name: u.name || "", paidUntil: u.paidUntil || 0, active: isActive(u), admin: isAdmin(u), google: !!u.g, password: !!u.pw };
