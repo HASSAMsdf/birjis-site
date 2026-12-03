@@ -5,6 +5,7 @@ import http from "node:http";
 import crypto from "node:crypto";
 const { memStore } = await import("../netlify/lib/commerce.mjs");
 const US = memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // in memory, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
+const CS = memStore(); globalThis.__BIRJIS_TEST_COMMERCE = CS;   // the commerce store (entitlements, Meyslon's daily counter)
 let fails = 0, n = 0;
 const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } };
 const SITE = "https://birjis3.netlify.app";
@@ -81,6 +82,13 @@ r = await call(account, "/api/admin/reset", { email: "s@example.com" }); const t
 jar = ""; r = keep(await call(account, "/api/auth/login", { email: "s@example.com", password: tmp }, { ip: "10.2.2.2" })); ok(r.st === 200 && r.j.user.active, "login with the temporary password, still subscribed");
 r = await call(account, "/api/admin/grant", { email: "s@example.com", months: 1 }); ok(r.st === 403, "a student is not admin");
 r = await call(ask, "/api/ask", { prompt: "سؤال" }); ok(r.st === 200 && r.j.text === "جواب", "server AI answers a subscriber " + JSON.stringify(r.j));
+// M4: a daily cap per user, counted in the commerce store (ai/<uid>/<yyyy-mm-dd>), so it holds across function instances
+process.env.AI_DAILY_LIMIT = "3"; const sts = [];
+for (let i = 0; i < 3; i++) sts.push(await call(ask, "/api/ask", { prompt: "سؤال " + i }, { ip: "10.4.4." + i }));
+const sid = (await US.get("e/s@example.com")).id, dayKey = `ai/${sid}/${new Date().toISOString().slice(0, 10)}`;
+ok(sts[0].st === 200 && sts[1].st === 200 && sts[2].st === 429 && sts[2].j.error === "daily_limit", "M4: the 4th question of the day (limit 3) -> 429 daily_limit " + sts.map((x) => x.st));
+ok((await CS.get(dayKey))?.n === 3, "M4: the day's counter is stored per user (" + dayKey.replace(sid, "<uid>") + ")");
+delete process.env.AI_DAILY_LIMIT;
 r = keep(await call(account, "/api/auth/password", { old: tmp, password: "new strong pw" })); ok(r.st === 200 && !!jar, "change password keeps this device signed in");
 
 // Google sign-in with an ID token signed by our own key (stands in for Google's)

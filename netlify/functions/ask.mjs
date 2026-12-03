@@ -1,15 +1,16 @@
 // Meyslon's server tier (b): the page (src/js/186a-x_ai~tiers.js) sends {prompt, kind, lang, image?} and gets {text} back.
 // The API key lives ONLY in Netlify's environment variables (ANTHROPIC_API_KEY); it is never sent to the page.
 // Limits: Netlify's rate limit rule below (per visitor IP), a second per-IP window kept in memory (best effort, per warm
-// instance), the prompt length, one picture of limited size, and max_tokens. Set a monthly spend limit on the Anthropic
-// Console as the hard ceiling on cost.
+// instance), a per-user daily cap kept in the commerce store (ai/<uid>/<yyyy-mm-dd>, AI_DAILY_LIMIT, default 50: it holds
+// across instances), the prompt length (what the real clients send: 12 000 characters, 18 000 with a picture), one picture of
+// limited size, and max_tokens. Set a monthly spend limit on the Anthropic Console as the hard ceiling on cost.
 // Optional environment variable BIRJIS_AI_MODEL chooses another model (default claude-opus-5-5).
 // With accounts switched on (SESSION_SECRET set) it answers subscribers (and the admins) only: every answer costs money.
 // Outside production (deploy previews, branch deploys, netlify dev) it answers the admin and the MOCK_TESTERS only: a preview's mock
 // gateway "pays" for free, so a section bought there must not buy answers on the owner's API key (security review H1).
 import Anthropic from "@anthropic-ai/sdk";
 import { currentUser, isActive, isAdmin, isTester, tooMany } from "../lib/acct.mjs";
-import { entitlementsOf, bindDeploy, deployContext } from "../lib/commerce.mjs";
+import { entitlementsOf, bindDeploy, deployContext, cdb } from "../lib/commerce.mjs";
 
 export const config = {
   path: "/api/ask", // = ai_endpoint in site.config.json (tools/check_links.py checks they match)
@@ -17,7 +18,10 @@ export const config = {
   rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };
 
-export const LIMITS = { prompt: 20000, imageB64: 2_000_000, body: 2_600_000, perIp: 30, perIpMs: 10 * 60_000 };
+// prompt: the largest real prompts measured on the built pages (2026-12-03): v2 askBox ~1 000 characters, legacy tutor/chat ~9 700
+// with six turns of history and the English line; with a picture the legacy camera sends the part catalogue (~15 500).
+// The legacy client (src/js/186a-x_ai~tiers.js AI_MAXP, AI_MAXP_IMG) uses the same numbers and drops the oldest turns to fit.
+export const LIMITS = { prompt: 12000, promptImage: 18000, imageB64: 2_000_000, body: 2_600_000, perIp: 30, perIpMs: 10 * 60_000, perDay: 50 };
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? "").trim();
 
@@ -44,6 +48,18 @@ function allowIp(ip, now = Date.now()) {
   return true;
 }
 
+const dailyLimit = () => { const n = parseInt(env("AI_DAILY_LIMIT"), 10); return n > 0 ? n : LIMITS.perDay; };
+/* one more question today for this user, or false when the day's cap is reached (conditional writes: no lost counts across instances) */
+export async function countToday(uid, limit = dailyLimit(), now = Date.now()) {
+  const db = await cdb(), k = `ai/${uid}/${new Date(now).toISOString().slice(0, 10)}`;
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(k), n = cur?.data?.n || 0;
+    if (n >= limit) return false;
+    if (await db.set(k, { n: n + 1, at: new Date(now).toISOString() }, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return true;
+  }
+  return false;
+}
+
 const json = (status, obj) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -56,8 +72,9 @@ export default async function ask(req, context) {
   if ((+req.headers.get("content-length") || 0) > LIMITS.body) return json(413, { error: "too_large" });
   if (!allowIp(context?.ip)) return json(429, { error: "rate_limited" });
   const dc = deployContext(context), preview = !!dc && dc !== "production";   /* an unknown context counts as production, as in commerce.mjs */
+  let u = null;
   if (env("SESSION_SECRET") || preview) {
-    let u = null; if (env("SESSION_SECRET")) { try { u = await currentUser(req); } catch { u = null; } }
+    if (env("SESSION_SECRET")) { try { u = await currentUser(req); } catch { u = null; } }
     if (preview && !isTester(u)) return json(403, { error: "testers_only" });
     let paid = isActive(u) || isAdmin(u);
     if (!paid && u) { try { bindDeploy(context); paid = Object.values(await entitlementsOf(u.id)).some((e) => e.live); } catch {} }   /* v2: any live section */
@@ -70,7 +87,7 @@ export default async function ask(req, context) {
   const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
   const lang = body?.lang === "en" ? "en" : "ar";
   if (!prompt) return json(400, { error: "empty" });
-  if (prompt.length > LIMITS.prompt) return json(413, { error: "too_long" });
+  if (prompt.length > (body.image != null ? LIMITS.promptImage : LIMITS.prompt)) return json(413, { error: "too_long" });
 
   const content = [];
   if (body.image != null) {
@@ -80,6 +97,10 @@ export default async function ask(req, context) {
     content.push({ type: "image", source: { type: "base64", media_type, data } });
   }
   content.push({ type: "text", text: prompt });
+  if (u) {   /* the daily cap, counted only for a well-formed question that is about to cost money */
+    let more = false; try { bindDeploy(context); more = await countToday(u.id); } catch { return json(503, { error: "counter_unavailable" }); }
+    if (!more) return json(429, { error: "daily_limit", message: lang === "en" ? "You have asked Meyslon on the server many times today. Offline answers from the site still work; try again tomorrow." : "وصلت لحد أسئلة ميسلون على الخادم لليوم. الأجوبة من محتوى الموقع تبقى تشتغل، وجرّب باچر." });
+  }
 
   const client = new Anthropic({ apiKey: key, maxRetries: 0, timeout: 25_000 });
   try {

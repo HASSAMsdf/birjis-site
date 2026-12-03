@@ -9,7 +9,14 @@
    opts.local: () => {text,links} | string | null, the offline answer for this request. Without it the error code "offline" reaches the caller
    (the flight coach then keeps its rule-based advice). Pictures (opts.images) need tier a or b; with neither the error code is "no_vision". */
 const AI={raw:undefined, aDown:0, bDown:0, last:"", note:"", busy:0};
-const AI_MAXP=20000;   /* = MAX_PROMPT of the server function */
+const AI_MAXP=12000, AI_MAXP_IMG=18000;   /* = LIMITS.prompt / LIMITS.promptImage of netlify/functions/ask.mjs (text only / with a picture) */
+/* a prompt over the server's limit keeps everything before the earlier turns ("المحادثة السابقة…") and the latest turns with the
+   question; the oldest turns go. Without earlier turns it keeps the start and the end. */
+function aiFit(p,max){
+  if(p.length<=max) return p;
+  const i=p.indexOf("المحادثة السابقة"), keep=i>0&&i<max-400?p.slice(0,i):p.slice(0,Math.floor(max/2));
+  return keep+"…\n"+p.slice(-(max-keep.length-2));
+}
 function aiErr(code){ const e=new Error(code); e.code=code; if(code==="aborted") e.name="AbortError"; return e; }
 function aiEndpoint(){
   try{ if(!/^https?:$/.test(location.protocol)) return "";
@@ -33,7 +40,8 @@ const AI_NOTE={
   bLimit:"خادم الموقع مشغول بطلبات كثيرة الآن، فأجبتك من محتوى الموقع.",
   bOff:"خادم الذكاء الاصطناعي غير مفعّل في هذا النشر، فأجبتك من محتوى الموقع.",
   bFail:"تعذّر الوصول إلى خادم الموقع (الشبكة؟)، فأجبتك من محتوى الموقع.",
-  bSub:"ميسلون على خادم الموقع للمشتركين، فأجبتك من محتوى الموقع."
+  bSub:"ميسلون على خادم الموقع للمشتركين، فأجبتك من محتوى الموقع.",
+  bDay:"وصلت لحد أسئلة ميسلون على الخادم لليوم، فأجبتك من محتوى الموقع."
 };
 async function aiTryA(p,o){
   const sm=await aiRawA(); if(!sm||AI.aDown>Date.now()) return null;
@@ -52,7 +60,7 @@ async function aiTryA(p,o){
 function aiB64(file){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>{ const s=String(r.result||""), i=s.indexOf(","); ok({media_type:file.type||"image/jpeg",data:s.slice(i+1)}); }; r.onerror=()=>no(r.error); r.readAsDataURL(file); }); }
 async function aiTryB(p,o){
   const ep=aiEndpoint(); if(!ep||AI.bDown>Date.now()) return null;
-  const body={prompt:p.slice(0,AI_MAXP),kind:o.kind||"chat",lang:(typeof IL!=="undefined"&&IL.lang)||"ar"};
+  const body={prompt:aiFit(p,o.images&&o.images.length?AI_MAXP_IMG:AI_MAXP),kind:o.kind||"chat",lang:(typeof IL!=="undefined"&&IL.lang)||"ar"};
   if(o.images&&o.images.length){ try{ body.image=await aiB64(o.images[0]); }catch(e){ return null; } }
   const ctl=new AbortController(), stop=()=>ctl.abort(), to=setTimeout(stop,40000);
   if(o.signal) o.signal.addEventListener("abort",stop,{once:true});
@@ -66,9 +74,9 @@ async function aiTryB(p,o){
   const t=j&&typeof j.text==="string"?j.text.trim():"";
   if(res&&res.ok&&t){ try{ if(o.onText) o.onText({text:t}); }catch(e){} return {text:t,tier:"b"}; }
   const st=res?res.status:0, c=(j&&j.error)||"";
-  const off=st===404||st===405||c==="not_configured", lim=st===429||c==="rate_limited", sub=st===402||c==="subscribers_only";
-  AI.bDown=Date.now()+(off||sub?60*60e3:lim?60e3:20e3);
-  AI.note=sub?AI_NOTE.bSub:lim?AI_NOTE.bLimit:off?AI_NOTE.bOff:AI_NOTE.bFail; return null;
+  const off=st===404||st===405||c==="not_configured", day=c==="daily_limit", lim=!day&&(st===429||c==="rate_limited"), sub=st===402||c==="subscribers_only";
+  AI.bDown=Date.now()+(off||sub||day?60*60e3:lim?60e3:20e3);
+  AI.note=sub?AI_NOTE.bSub:day?AI_NOTE.bDay:lim?AI_NOTE.bLimit:off?AI_NOTE.bOff:AI_NOTE.bFail; return null;
 }
 function aiTryC(o){
   if(o.images&&o.images.length) throw aiErr("no_vision");
@@ -125,6 +133,7 @@ ilExtra([
   [AI_NOTE.bOff,"The AI server is not switched on in this deployment, so I answered from the site's content."],
   [AI_NOTE.bFail,"The site's server could not be reached (network?), so I answered from the site's content."],
   [AI_NOTE.bSub,"Meyslon on the site's server is for subscribers, so I answered from the site's content."],
+  [AI_NOTE.bDay,"You reached today's limit of questions to Meyslon on the site's server, so I answered from the site's content."],
   ["افتح في الموقع","Open in the site"],
   ["اختر القطعة يدوياً","Pick the part yourself"],
   ["— اختر قطعة —","— choose a part —"],
