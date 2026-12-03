@@ -319,7 +319,8 @@
   "category": "content",
   "description": "100 قطعة بالمعرفات والترتيب من الملحق C",
   "verify_steps": "validate:content parts=100",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: validate --partial → parts=100 errors=0 (100 cards, catalog ids/order checked by the validator)"
  },
  {
   "id": "R047",
@@ -361,14 +362,16 @@
   "category": "content",
   "description": "مخطط القطعة كامل (id, no, group, ata, name_ar/en, function_ar, description_ar 80–200 كلمة, camera, explode, ...)",
   "verify_steps": "validate:content",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: all 100 cards pass the part schema (function_ar, description_ar 80–200 words, camera/explode filled from the model by fill_part_geometry)"
  },
  {
   "id": "R053",
   "category": "content",
   "description": "كل mesh_node موجود في المجسم أو schematic:true بمنشئ إجرائي؛ related وlessons تشير لموجود",
   "verify_steps": "validate:content + check:3d",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: check:3d → named part nodes 100, catalog parts missing from the model: none; validator resolves related[] and lessons[] for all 100 cards"
  },
  {
   "id": "R054",
@@ -753,7 +756,8 @@
   "category": "skills",
   "description": "skills المشروع (authoring-lessons، authoring-parts، fact-checking-content، optimizing-3d-models، checking-rtl-ui، deploying-preview) بالقواعد المطلوبة",
   "verify_steps": "فحص frontmatter + تجربة",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: 6 skills with frontmatter; authoring-parts used successfully for all 100 cards (5 agent runs), authoring-lessons for 158 lessons, fact-checking-content for 12 batches (docs/factcheck)"
  },
  {
   "id": "R109",
