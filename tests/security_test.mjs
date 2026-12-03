@@ -206,6 +206,12 @@ const R = await import("../site/v2/render.mjs");
 const evil = R.lessonBody({ objectives_ar: ["<img src=x onerror=alert(1)>"], body: [{ type: "text", text: "<script>alert(1)</script> نص" }, { type: "callout", tone: "warn", text: '"><svg onload=alert(1)>' }], quiz: [{ q_ar: "<b>q</b>", choices_ar: ["a", "b", "c", "<i>d</i>"], answer: 0, explain_ar: "x" }], key_terms: [], sources: [], needs_review: [] }, { facts: {} });
 ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/g) || []).length >= 6, "renderer escapes injected HTML (no script/img/svg/event handlers survive)");
 
+// ---- L1: after sign-in the account page goes only to a path on this site (?next= comes from the link)
+{ const next = (q) => new URLSearchParams(q).get("next"), go = (q) => (typeof R.safeNext === "function" ? R.safeNext(next(q), SITE) : "(none)");
+  const bad = ["next=/%5Cevil.example/", "next=/%09/evil.example/", "next=//evil.example", "next=https://evil.example/", "next=javascript:alert(1)", "next=/%0A/evil.example", ""].map(go);
+  ok(bad.every((x) => x === "/account/"), "L1: an off-site ?next= (backslash, tab, //, scheme) goes to /account/ " + JSON.stringify(bad));
+  ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/E002/?a=1#q")) === "/c172/lessons/engineer/E002/?a=1#q", "L1: a path on this site is kept"); }
+
 // ---- paid content is not in the publish folder
 const site = path.join(ROOT, "dist/site");
 if (fs.existsSync(site)) {

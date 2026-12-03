@@ -53,3 +53,8 @@ ${(L.needs_review || []).length ? `<section class="review"><h2>قيد التحق
 <section class="sources"><h2>المصادر</h2><ul>${src}</ul></section>
 <p class="disclaimer" role="note">${esc(DISCLAIMER)}</p>`;
 }
+// where the account page goes after a sign-in: only a path on this site. ?next= comes from the link, and a browser reads
+// "/\evil.example" or "/<tab>/evil.example" as another host, so the address is resolved and its origin compared (security review L1).
+export function safeNext(next, origin) {
+  try { const u = new URL(String(next || ""), origin); return next && u.origin === new URL(origin).origin ? u.pathname + u.search + u.hash : "/account/"; } catch { return "/account/"; }
+}

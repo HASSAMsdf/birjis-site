@@ -49,6 +49,15 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(/مفعّل حتى/.test(acc) && /جدّد سنة/.test(acc) && /\$10/.test(acc) && /15,000 IQD/.test(acc), 'account: entitlement, renewal button, USD and IQD price');
   ok(/تذكير التجديد/.test(acc) && /كود التفعيل|BRJS/.test(await pg.innerHTML('#account')) && /رحلتي/.test(acc) && /مدفوع/.test(acc), 'account: reminder, code box, journey, payment history');
   ok(/البيع غير مفتوح/.test(acc), 'account: a section not on sale says so'); pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
+  // ---- L1: after a sign-in, ?next= goes only to a path on this site (a backslash or a tab makes a browser read another host)
+  for (const [q, want] of [['/%5Cevil.example/', '/account/'], ['/%09/evil.example/', '/account/'], ['/about/', '/about/']]) {
+    pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+    await pg.route('**/api/auth/login', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.route((u) => u.hostname === 'evil.example', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>evil</p>' }));   // never reaches the network
+    await pg.goto(U + '/account/?next=' + q); await pg.waitForSelector('#si');
+    await pg.fill('#si input[name=email]', 't@example.com'); await pg.fill('#si input[name=password]', 'password-123'); await pg.click('#si button[value=login]');
+    await pg.waitForURL((u) => !u.search.includes('next='), { timeout: 8000 }).catch(() => {}); const at = new URL(pg.url());
+    ok(at.host === new URL(U).host && at.pathname === want, `sign-in with ?next=${q} lands on ${at.host === new URL(U).host ? at.pathname : at.href}`); await pg.close(); }
   await b.close(); srv.close(); oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
   console.log(fails.length ? `V2 UI FAILED: ${fails.length}` : `V2 UI OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

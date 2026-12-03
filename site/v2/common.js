@@ -1,7 +1,7 @@
 // Shared browser code of the v2 pages: who is signed in, sections owned, progress ("my journey"), the lesson/part loaders,
 // quizzes, Meyslon in context, account and admin pages. Plain ES module, no framework. Paid text arrives from /api/... only
 // after the server checked the entitlement, and is rendered by render.mjs (everything escaped).
-import { esc, lessonBody, inline } from "./render.mjs";
+import { esc, lessonBody, inline, safeNext } from "./render.mjs";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const NF = new Intl.NumberFormat("en-US"); const DF = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 export const fmtDate = (iso) => { try { return DF.format(new Date(iso)); } catch { return iso; } };
@@ -153,7 +153,7 @@ function signinForm(root) {
   <p class="muted">الدخول يبقى محفوظاً على هذا الجهاز سنة كاملة. يمكنك أيضاً الدخول بـGoogle من <a href="/">التطبيق</a>.</p></div>`;
   $("#si").addEventListener("submit", async (e) => { e.preventDefault(); const go = e.submitter?.value || "login", f = e.target;
     const x = await api("/api/auth/" + go, { method: "POST", body: JSON.stringify({ email: f.email.value, password: f.password.value, name: "" }) });
-    if (x.st === 200) location.href = next.startsWith("/") && !next.startsWith("//") ? next : "/account/";
+    if (x.st === 200) location.href = safeNext(next, location.origin);
     else $("#siOut").textContent = { wrong_login: "البريد أو كلمة السر غير صحيحة.", email_taken: "هذا البريد مسجّل، اضغط «دخول».", weak_password: "كلمة السر قصيرة (8 أحرف على الأقل).", bad_email: "البريد غير صحيح.", rate_limited: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر الدخول."; });
 }
 
