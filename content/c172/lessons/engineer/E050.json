@@ -130,6 +130,7 @@
   {"id": "AF", "loc": "Chapter 2"},
   {"id": "AF", "loc": "Chapter 13"},
   {"id": "IM", "loc": "Section 7"},
+  {"id": "IM", "loc": "Section 8"},
   {"id": "PHAK", "loc": "Chapter 6"}
  ],
  "disclaimer": true,
@@ -153,5 +154,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

@@ -164,7 +164,8 @@
   {"id": "P43D", "loc": "(c)"},
   {"id": "AF", "loc": "Chapter 7"},
   {"id": "AC43.13", "loc": "Chapter 3"},
-  {"id": "IM", "loc": "Section 2"}
+  {"id": "IM", "loc": "Section 2"},
+  {"id": "IM", "loc": "Section 7"}
  ],
  "disclaimer": true,
  "status": "draft",
@@ -199,5 +200,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
