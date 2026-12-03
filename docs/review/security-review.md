@@ -325,3 +325,43 @@ one-year cookie), `account.mjs:101-104` (normal sign-out only clears the cookie 
 - **Secrets:** none in the working tree, git history, `dist/site` or the client bundle; `.env*` ignored; the Anthropic key
   and gateway credentials are read only in functions; the page knows only the `/api/ask` path.
 - **Error messages:** generic codes (`server`, `gateway`, `bad_signature`); no stack traces or internal ids are returned.
+
+---
+
+## Status after fixes (2026-12-03, branch `upgrade/birjis-v2`)
+
+**للمالك:** كل المشاكل العالية والمتوسطة انصلحت، وكل وحدة بيها اختبار يفشل قبل التصليح وينجح بعده. بس ثلاث شغلات تحتاج منك إعداد
+بـNetlify (المفاتيح للإنتاج بس، قفل المعاينات، و`ADMIN_IDS` أو دخول مرة بـGoogle): التفاصيل بـ`docs/OWNER-QUESTIONS.md` القسم 16.
+
+One finding per commit; each commit adds a test that fails on the code before it and passes after it.
+
+| Finding | Status | Commit | Notes |
+|---|---|---|---|
+| H1 | Fixed | `6603008` | Mock checkout off-production only for an admin or a `MOCK_TESTERS` e-mail (else 403 `mock_testers_only`); the mock is offered to testers only; Meyslon on a preview/branch deploy answers admins and testers only (403). `docs/DEPLOY.md` §7: scope `ANTHROPIC_API_KEY` and gateway credentials to Production, turn on visitor access for non-production deploys (owner action). |
+| H2 | Fixed | `4a26437` | Admin = e-mail in `ADMIN_EMAILS` **and** (Google-linked account **or** user id in the new `ADMIN_IDS`). `/api/auth/me` returns `id` so the owner can copy it. Both options documented. |
+| M1 | Fixed | `05fed37` | The first Google link into an account with a password and no Google link drops the password and bumps `sv` (other sessions end); the user can then set a new password without the old one. |
+| M2 | Fixed | `2ac8221` | Every read-modify-write of `u/<id>` uses `getWithMetadata` + `onlyIfMatch` with retries (`updateUser`); `/me` writes only when something changed, conditionally, and skips on conflict. Race test: the old password and the old cookie stop working. |
+| M3 | Fixed | `a022a15` | Qi Card needs `QICARD_PUBLIC_KEY` in production; adapters report `signed`, and a txn id from an unsigned source is never bound; real gateways need an equal `ref` (missing = mismatch) and `used/<provider>/<txn>` is written `onlyIfNew` (else `txn_reused`); checkout fails with `qicard_no_payment_id`. Includes I4. |
+| M4 | Fixed | `7abfc5b` | Daily cap per user at `ai/<uid>/<yyyy-mm-dd>` with conditional writes, `AI_DAILY_LIMIT` (default 50), 429 `daily_limit`. Prompt limit lowered from the measured clients: 12,000 characters (v2 ask box ≤ 1,017; legacy tutor/chat ≤ about 9,700 with six turns of history) and 18,000 with an image (legacy camera prompt about 15,000). The legacy client trims its history to fit and shows a daily-limit note. |
+| L1 | Fixed | `f8e2799` | `next` is resolved with `new URL(next, location.origin)` and kept only on the same origin; `/\evil.example` and `/%09/evil.example` tested in Node and in a real browser. |
+| L2 | Fixed | `baa42f9` | The migration marker is `mig/<uid>` (`onlyIfNew`) in the deploy's commerce store; the user record is no longer written, and an old `migratedV2` flag is ignored (only v2 previews ever wrote it). |
+| L3 | Fixed | `ae4b062` | The event marker is written only once the status query returns a final status, right before the grant: verify → load payment → compare → event `onlyIfNew` → grant → 200 (the CLAUDE.md order, coordinator item D). |
+| L4 | Fixed, with one deliberate exception | `60bf104` | With v2 sales on, `/api/pay/zaincash/start` and `/api/admin/grant` return 410 `v2_sections`, `/me` reports `v2sales` and no ZainCash pay, and the legacy app hides the monthly buy button and the admin month buttons. **Not closed:** `/api/pay/zaincash/return`, so an order started before the switch (the student already paid) still completes; it now uses a conditional order write (two returns = one month). It still trusts ZainCash's signed redirect token without an inquiry, but no new legacy order can start once v2 sales are on. |
+| L5 | Fixed (server-side expiry) | `ebb3d9a` | `readSession` rejects tokens older than 400 days. Not changed: signing out on one device does not revoke that token elsewhere (it was not requested; "sign out everywhere" bumps `sv`). |
+| L6 | Partly fixed | `3c1232a` | Wrong passwords are counted per address + e-mail (8 / 15 min) with a cap of 100 per e-mail; successful sign-ins are not counted. **Not changed:** `register` still answers `email_taken`, because the sign-in UI relies on that message and there is no e-mail verification to make a "same answer" flow usable. |
+| I1 | Fixed | `42be3a6` | `lpEn` keeps only `/^[A-Za-z0-9_-]{8}$/` keys with string values that cannot open a tag (`/<[A-Za-z\/!?]/`). A bare `<` is kept on purpose: four real library translations are maths ("0 < K < 20"), and dropping them would delete translations; the test checks that all 2,618 real entries pass. |
+| I2 | Not fixed (skipped by instruction) | — | A CSP is a site-wide header change: it touches `tools/site_static/_headers` and the v2 page generator (`tools/pages/build.mjs`, which this pass was told not to edit), and needs `'unsafe-inline'` for the legacy app, Google sign-in and the 3D viewer to be checked page by page. It belongs in its own change with a browser pass over every page. |
+| I3 | Not fixed (skipped by instruction) | — | Narrowing `scripts/check-secrets.mjs` to exact allowed lines changes the gate every agent runs before each commit; it needs an audit of every current test fixture line so it does not block unrelated commits mid-work. Paid-content leaks into `dist/site` are already tested by `test:security`. |
+| I4 | Fixed | `a022a15` | §QiCard and §ZainCash v2 added to `TODO-VERIFY.md` (field names, status values and the signed string to confirm before enabling Qi Card). |
+| I5 | Known, not in scope | — | Legacy sub-part details and paid cockpit modes still in the page (see `docs/OWNER-QUESTIONS.md`). |
+
+Additions from the adversarial requirements review, same rules:
+
+| Item | Status | Commit | Notes |
+|---|---|---|---|
+| A — R080 | Fixed | `ce2c982` | `tools/pages/paid.mjs` also writes `build/paid/ready.json` (counts only). Checkout answers 409 `section_not_ready` for a section with nothing published in this deploy's paid bundle; `/api/sections` and `/api/account` add `ready`; the v2 account page shows «قريباً» instead of the buy buttons. Today's production build: section 1 not ready (0 published lessons/parts), sections 2 and 3 ready (260 library lessons). |
+| B — R082/R091 | Fixed | `60bf104` | Same commit as L4. The legacy admin routes that stay (users list, find, reset) and the legacy month grant write `legacy_*` entries to the admin2 audit log. |
+| C — Meyslon prompt | Fixed | `bd6a756` | The system prompt describes the Cessna 172, 737 and A380 + 747 sections, asks for Arabic answers (English only when the website's message asks, as the legacy English mode does), keeps the education-only and no-invented-numbers wording, and adds "no operational or maintenance authority". |
+| D — webhook order | Fixed | `ae4b062` | See L3. |
+
+Noticed, not fixed (not a security finding): the v2 sign-in form in `site/v2/common.js` treats only HTTP 200 as success, but `/api/auth/register` answers 201, so a successful registration there shows an error until the page is reloaded.
