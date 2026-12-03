@@ -145,6 +145,18 @@ const dump = JSON.stringify([...cm.m.entries()]); ok(!codes.some((c) => dump.inc
 r = await call(fns.redeem, "/api/redeem", { code: codes[0].toLowerCase() }, { cookie: A }); ok(r.st === 200 && r.j.section_id === 2, "code redeemed (case-insensitive)");
 r = await call(fns.redeem, "/api/redeem", { code: codes[0] }, { cookie: B }); ok(r.st === 400 && r.j.error === "used", "a used code cannot be used again");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 200 && r.j.lesson.intro[0].includes("مدفوع") && r.j.en?.AbCd1234 === "Paid library English", "section 2 from a code opens the airliner library, with its English");
+// I1: the legacy app merges only well-formed English entries of a paid lesson into its dictionary (an 8-character hash key, a value
+// that cannot open an HTML tag), so a response cannot plant markup or overwrite __proto__; the maths lines with "<" are kept
+{ const vm = await import("node:vm"), src = fs.readFileSync(path.join(ROOT, "src/js/186f-x_legacy_paid.js"), "utf8").split("\n").filter((l) => /^function lp(Clean|En)\(/.test(l)).join("\n");
+  const ctx = vm.createContext({ IL: { d: { keep0001: "Old" }, cache: new Map([["x", 1]]) } }); vm.runInContext(src, ctx);
+  const wire = '{"AbCd1234":"Good","_BSGU9ig":"stable if 0 < K < 20","keep0001":"<img src=x onerror=alert(1)>","Zz9-Zz9_":"a </b> close","__proto__":{"polluted":1},"toolongkey1":"x","short":"x","Ef_Gh-12":5}';
+  vm.runInContext(`lpEn(JSON.parse(${JSON.stringify(wire)})); lpEn(null); lpEn("x");`, ctx);
+  const d = vm.runInContext("IL.d", ctx), got = Object.keys(d).sort().join(","), lpd = Object.keys(vm.runInContext("IL.lpd", ctx)).sort().join(",");
+  ok(got === "AbCd1234,_BSGU9ig,keep0001" && d.keep0001 === "Old" && d._BSGU9ig.includes("0 < K") && lpd === "AbCd1234,_BSGU9ig" && Object.getPrototypeOf(d) === Object.prototype && !("polluted" in d) && vm.runInContext("({}).polluted === undefined && IL.cache.size === 0", ctx),
+    "I1: lpEn keeps hash keys with plain-text values only (no markup, no __proto__, no bad keys) " + got + " | " + lpd);
+  const real = JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).en || {}; let all = 0, kept = 0;
+  for (const m of Object.values(real)) { all += Object.keys(m).length; kept += Object.keys(vm.runInContext(`lpClean(${JSON.stringify(m)})`, ctx)).length; }
+  ok(all > 2000 && kept === all, `I1: no real library translation is dropped by the filter (${kept}/${all})`); }
 const D = await signup("d@example.com"); await call(fns.redeem, "/api/redeem", { code: codes[1] }, { cookie: D });
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: D }); ok(r.st === 402, "section 2 does not open a section-1 lesson");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: D }); ok(r.st === 200, "a section-2 code opens the shared airliner library");

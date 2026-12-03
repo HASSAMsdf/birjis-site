@@ -6,7 +6,11 @@ const LP={busy:new Set()};
 const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null); };
 /* the English of a paid lesson left the page's dictionary too: it comes with the lesson ({hash: english}) and is merged into IL.d
    now, or when the dictionary loads later (English chosen after the lesson was opened) */
-function lpEn(map){ if(!map||typeof map!=="object") return; IL.lpd=Object.assign(IL.lpd||{},map); if(IL.d){ Object.assign(IL.d,map); IL.cache.clear(); } }
+/* only well-formed entries (security review I1): a key is an 8-character dictionary hash (this also keeps out __proto__), a value
+   is plain text, because dictionary values can reach innerHTML. A "<" that cannot open a tag stays: four library lines are maths
+   ("0 < K < 20"), and the HTML parser keeps "< " as text */
+function lpClean(map){ const o={}; if(!map||typeof map!=="object") return o; for(const k of Object.keys(map)){ const v=map[k]; if(/^[A-Za-z0-9_-]{8}$/.test(k)&&typeof v==="string"&&!/<[A-Za-z\/!?]/.test(v)) o[k]=v; } return o; }
+function lpEn(map){ map=lpClean(map); if(!Object.keys(map).length) return; IL.lpd=Object.assign(IL.lpd||{},map); if(IL.d){ Object.assign(IL.d,map); IL.cache.clear(); } }
 (function(){ const o=ilExtraMerge; ilExtraMerge=function(){ o(); if(IL.lpd&&IL.d){ Object.assign(IL.d,IL.lpd); IL.cache.clear(); } }; })();
 function lpFetch(b,i){
   return fetch(`/api/legacy/lesson/${encodeURIComponent(b)}/${i|0}`,{credentials:"same-origin"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
