@@ -1,0 +1,6 @@
+[
+ {"id": "priming", "en": "Priming (engine)", "ar": "التحضير", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إدخال قليل من الوقود إلى مداخل الأسطوانات قبل تشغيل محرك بارد. في 172S بالمضخة الإضافية والخليط، لا بمضخة يدوية"},
+ {"id": "flooded_engine", "en": "Flooded engine", "ar": "المحرك المغمور بالوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وقود زائد في الأسطوانات يمنع الاشتعال بعد تحضير مفرط"},
+ {"id": "hand_propping", "en": "Hand propping", "ar": "التشغيل بتدوير المروحة باليد", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يشرحه AFH الفصل 2 ولا يُفعل إلا بتدريب"},
+ {"id": "engine_preheat", "en": "Engine preheat", "ar": "التسخين المسبق للمحرك", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تدفئة المحرك من مصدر خارجي قبل التشغيل في البرد الشديد حسب POH"}
+]
