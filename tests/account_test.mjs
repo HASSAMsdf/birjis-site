@@ -97,9 +97,19 @@ ok(r.j.user.admin === true, "an ADMIN_EMAILS address proven by Google (email_ver
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, aud: "someone-else" }) }); ok(r.st === 401, "Google token for another site refused");
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, exp: now - 10 }) }); ok(r.st === 401, "expired Google token refused");
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, email: "s@example.com", sub: "g-888" }) }); ok(r.st === 200 && r.j.user.email === "s@example.com" && r.j.user.active, "Google with an existing email signs into that account");
+// M1: someone pre-registers a Gmail address with a password they know; the real owner later signs in with Google
+jar = ""; r = keep(await call(account, "/api/auth/register", { email: "victim@gmail.com", password: "attacker pw 1" }, { ip: "10.5.5.5" })); const preReg = jar;
+jar = ""; r = keep(await call(account, "/api/auth/google", { credential: gTok({ ...gp, sub: "g-999", email: "victim@gmail.com" }) })); const victim = jar;
+ok(r.st === 200 && r.j.user.google && r.j.user.password === false, "M1: Google sign-in into a pre-registered address drops the unproven password");
+r = await call(account, "/api/auth/me", undefined, { cookie: preReg }); ok(r.j.user === null, "M1: the pre-registered session is signed out");
+r = await call(account, "/api/auth/login", { email: "victim@gmail.com", password: "attacker pw 1" }, { ip: "10.5.5.6" }); ok(r.st === 401, "M1: the pre-registered password no longer works");
+r = keep(await call(account, "/api/auth/password", { password: "victim new pw" }, { cookie: victim })); ok(r.st === 200 && r.j.user.password === true, "M1: the owner sets a new password without an old one");
+r = await call(account, "/api/auth/login", { email: "victim@gmail.com", password: "victim new pw" }, { ip: "10.5.5.7" }); ok(r.st === 200, "M1: ...and signs in with it");
+r = keep(await call(account, "/api/auth/google", { credential: gTok({ ...gp, sub: "g-999", email: "victim@gmail.com" }) })); r = await call(account, "/api/auth/login", { email: "victim@gmail.com", password: "victim new pw" }, { ip: "10.5.5.8" });
+ok(r.st === 200, "M1: a later Google sign-in keeps the password the owner set");
 
 // ZainCash: start -> pay page -> signed redirect
-jar = ""; r = keep(await call(account, "/api/auth/login", { email: "s@example.com", password: "new strong pw" }, { ip: "10.3.3.3" }));
+jar = ""; r = keep(await call(account, "/api/auth/google", { credential: gTok({ ...gp, email: "s@example.com", sub: "g-888" }) }));   /* Google proved s@ (M1 dropped its password) */
 r = await call(account, "/api/pay/zaincash/start", {}); ok(r.st === 503 && r.j.error === "pay_off", "payment off until configured");
 Object.assign(process.env, { ZAINCASH_MERCHANT_ID: "m1", ZAINCASH_SECRET: "zc-secret", ZAINCASH_MSISDN: "9647800000000", PRICE_IQD: "1000", ZAINCASH_BASE: base });
 r = await call(account, "/api/auth/me"); ok(r.j.config.pay === "zaincash" && r.j.config.priceIqd === 1000, "config tells the page that ZainCash is on");

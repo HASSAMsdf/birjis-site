@@ -95,7 +95,10 @@ export default async function account(req, context) {
     let g = null; try { g = await verifyGoogle((await body(req)).credential, cid, globalThis.__BIRJIS_TEST_GOOGLE_KEYS); } catch { return json(502, { error: "google_unreachable" }); }
     if (!g) return json(401, { error: "google_invalid" });
     let ref = (await store.get("g/" + g.sub)) || (await store.get("e/" + g.email)), u = ref && (await store.get("u/" + ref.id));
-    if (u) { if (!u.g) { u.g = g.sub; await store.set("g/" + g.sub, { id: u.id }); } if (!u.name && g.name) u.name = g.name; u.last = Date.now(); await store.set("u/" + u.id, u); }
+    /* first Google link into an account made with a password: Google proved the e-mail, the password did not (anyone could have
+       registered this address first). Drop the password and sign out every session; the account's data stays (security review M1). */
+    if (u) { if (!u.g) { u.g = g.sub; await store.set("g/" + g.sub, { id: u.id }); if (u.pw) { delete u.pw; u.sv = (u.sv || 0) + 1; } }
+      if (!u.name && g.name) u.name = g.name; u.last = Date.now(); await store.set("u/" + u.id, u); }
     else { u = { id: newId(), email: g.email, name: g.name, g: g.sub, sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() }; await saveNew(store, u); }
     return signedIn(u, req);
   }
