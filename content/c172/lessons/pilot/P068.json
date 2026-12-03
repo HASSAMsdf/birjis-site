@@ -50,12 +50,16 @@
   {
    "type": "text",
    "heading": "النقاط العمياء في 172S",
-   "text": "جناح 172S العالي يحجب ما فوقك، ويحجب جهة الانعطاف حين تميل. لذلك ارفع الجناح الذي في جهة الانعطاف لحظة وانظر تحته قبل أن تبدأ الانعطاف. وقبل أي مناورة تدريبية أجرِ منعطفات الاستطلاع (Clearing turn) لتتأكد أن المنطقة حولك وتحتك خالية.\n\nفي الصعود يرتفع الأنف فيحجب ما أمامك، فاخفض الأنف لحظات أو انعطف قليلاً يميناً ويساراً لترى. وتذكّر أن الطائرة ذات الجناح المنخفض تحتك لا ترى ما فوقها، وأنت لا ترى ما فوقك."
+   "text": "جناح 172S العالي يحجب ما فوقك، ويحجب جهة الانعطاف حين تميل. لذلك ارفع الجناح الذي في جهة الانعطاف لحظة وانظر تحته قبل أن تبدأ الانعطاف. وقبل أي مناورة تدريبية أجرِ منعطفات الاستطلاع (Clearing turn) لتتأكد أن المنطقة حولك وتحتك خالية.\n\nفي الصعود يرتفع الأنف فيحجب ما أمامك، فاخفض الأنف لحظات أو انعطف قليلاً يميناً ويساراً لترى. وتذكّر أن الطائرة ذات الجناح المنخفض فوقك لا ترى ما تحتها، وأنت لا ترى ما فوقك، فلا يرى أحدكما الآخر."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزجاج الأمامي الذي يجب أن يكون نظيفاً، والجناح العالي الذي يحجب ما فوقك، وطرفه حيث أضواء الموقع والوميض",
-   "parts": ["windshield", "wing", "wingtip"],
+   "parts": [
+    "windshield",
+    "wing",
+    "wingtip"
+   ],
    "mode": "focus"
   },
   {
@@ -72,7 +76,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف حيث تظهر الحركة إن كانت مجهزة، ومفاتيح الأضواء",
    "panel": "nxi",
-   "hotspots": ["mfd", "electrical_switches"]
+   "hotspots": [
+    "mfd",
+    "electrical_switches"
+   ]
   },
   {
    "type": "callout",
@@ -108,8 +115,15 @@
   "scan.eye_movement_max",
   "scan.dwell_min"
  ],
- "parts": ["windshield", "wing", "wingtip"],
- "cockpit": ["mfd", "electrical_switches"],
+ "parts": [
+  "windshield",
+  "wing",
+  "wingtip"
+ ],
+ "cockpit": [
+  "mfd",
+  "electrical_switches"
+ ],
  "quiz": [
   {
    "q_ar": "ما الطريقة الصحيحة للمسح البصري حسب AIM؟",
@@ -168,10 +182,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: collision avoidance, clearing procedures, scanning techniques)"},
-  {"id": "AFH", "loc": "Chapter 1 (Introduction to flight training: collision avoidance, see and avoid, clearing turns)"},
-  {"id": "AIM", "loc": "Chapter 8, Section 1 (Vision in Flight: scanning techniques, empty-field myopia; Judgment Aspects of Collision Avoidance) (verify paragraphs)"},
-  {"id": "CFR91", "loc": "91.113(b) (see and avoid) (verify)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: collision avoidance, clearing procedures, scanning techniques)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 1 (Introduction to flight training: collision avoidance, see and avoid, clearing turns)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 8, Section 1 (Vision in Flight: scanning techniques, empty-field myopia; Judgment Aspects of Collision Avoidance) (verify paragraphs)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.113(b) (see and avoid) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

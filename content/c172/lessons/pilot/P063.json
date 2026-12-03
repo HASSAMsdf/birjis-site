@@ -6,7 +6,9 @@
  "order": 63,
  "title_ar": "دائرة المطار",
  "title_en": "Traffic patterns",
- "acs": ["III.B"],
+ "acs": [
+  "III.B"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -40,7 +42,7 @@
   {
    "type": "text",
    "heading": "الدخول إلى الدائرة في مطار بلا برج",
-   "text": "قبل الوصول استمع إلى نشرة الطقس الآلية والتردد المشترك لإعلان الحركة (CTAF) لتعرف المدرج المستعمل. ابقَ بعيداً عن الدائرة حتى تحدد مكان الطائرات فيها.\n\nالطريقة الموصى بها: تدخل الضلع الموازي بزاوية {{fact:pattern.entry_angle}} عند منتصفه، وأنت على ارتفاع الدائرة. فإن جئت من الجهة الأخرى للمطار فاعبر فوقه بارتفاع أعلى من الدائرة بوضوح، ثم انزل بعيداً عنها وارجع لتدخل بالزاوية نفسها. لا تهبط من فوق الدائرة مباشرة إلى الضلع الموازي: جناح 172S العالي يحجب ما تحتك، وجناح الطائرة المنخفضة الجناح يحجب ما فوقها.\n\nأعلن على التردد المشترك: اسم المطار، ونداء طائرتك، وموقعك وارتفاعك، ونيتك، ثم اسم المطار مرة أخرى. وكرر الإعلان في كل ضلع."
+   "text": "قبل الوصول استمع إلى نشرة الطقس الآلية والتردد المشترك لإعلان الحركة (CTAF) لتعرف المدرج المستعمل. ابقَ بعيداً عن الدائرة حتى تحدد مكان الطائرات فيها.\n\nالطريقة الموصى بها: تدخل الضلع الموازي بزاوية {{fact:pattern.entry_angle}} عند منتصفه، وأنت على ارتفاع الدائرة. فإن جئت من الجهة الأخرى للمطار فاعبر فوقه بارتفاع أعلى من الدائرة بوضوح، ثم انزل بعيداً عنها وارجع لتدخل بالزاوية نفسها. لا تنزل من فوق الدائرة مباشرة إلى الضلع الموازي: طيار الطائرة العالية الجناح مثل 172S لا يرى ما فوقه، وطيار الطائرة المنخفضة الجناح لا يرى ما تحته، فقد تنزل على طائرة لا تراك ولا تراها.\n\nأعلن على التردد المشترك: اسم المطار، ونداء طائرتك، وموقعك وارتفاعك، ونيتك، ثم اسم المطار مرة أخرى. وكرر الإعلان في كل ضلع."
   },
   {
    "type": "steps",
@@ -58,12 +60,21 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط الارتفاع وشريط السرعة وذراع القلابات ومفتاح الإرسال",
    "panel": "nxi",
-   "hotspots": ["altitude_tape", "airspeed_tape", "flap_lever_indicator", "mic_switch"]
+   "hotspots": [
+    "altitude_tape",
+    "airspeed_tape",
+    "flap_lever_indicator",
+    "mic_switch"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح العالي الذي يحجب جهة الانعطاف، والقلابات التي تنزلها على مراحل في الدائرة",
-   "parts": ["wing", "wing_flaps", "flap_switch_indicator"],
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "flap_switch_indicator"
+   ],
    "mode": "focus"
   },
   {
@@ -125,8 +136,17 @@
   "speed.approach_flaps30",
   "speed.vy_sl"
  ],
- "parts": ["wing", "wing_flaps", "flap_switch_indicator"],
- "cockpit": ["altitude_tape", "airspeed_tape", "flap_lever_indicator", "mic_switch"],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "flap_switch_indicator"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "airspeed_tape",
+  "flap_lever_indicator",
+  "mic_switch"
+ ],
  "quiz": [
   {
    "q_ar": "لم ينشر المطار أي معلومة عن اتجاه الدائرة، ولا توجد مؤشرات على الأرض. ما الاتجاه القياسي في نموذج FAA؟",
@@ -148,7 +168,7 @@
     "تعبر فوق المدرج على ارتفاع الدائرة ثم تنعطف"
    ],
    "answer": 2,
-   "explain_ar": "الدخول المائل إلى منتصف الضلع الموازي على ارتفاع الدائرة يجعلك ترى الطائرات فيها وتراك. النزول من فوق خطير لأن الجناح العالي يحجب ما تحتك."
+   "explain_ar": "الدخول المائل إلى منتصف الضلع الموازي على ارتفاع الدائرة يجعلك ترى الطائرات فيها وتراك. النزول من فوق خطير لأن الطائرة العالية الجناح في الدائرة لا يرى طيارها ما فوقه، والمنخفضة الجناح لا يرى طيارها ما تحته."
   },
   {
    "q_ar": "بعد الإقلاع تريد البقاء في الدائرة. متى تبدأ الانعطاف إلى الضلع المستعرض؟",
@@ -185,11 +205,26 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area III, Task B (Traffic Patterns)"},
-  {"id": "AFH", "loc": "Chapter 8 (Airport traffic patterns: legs, entry and departure)"},
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: traffic patterns, wind direction indicators, segmented circle, non-towered airport radio)"},
-  {"id": "AIM", "loc": "Chapter 4, Section 3 (Airport Operations: traffic patterns at towered and non-towered airports) (verify paragraphs)"},
-  {"id": "IM", "loc": "Sections 2 and 4 (flap and approach speeds; facts only)"}
+  {
+   "id": "ACS",
+   "loc": "Area III, Task B (Traffic Patterns)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 8 (Airport traffic patterns: legs, entry and departure)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: traffic patterns, wind direction indicators, segmented circle, non-towered airport radio)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, Section 3 (Airport Operations: traffic patterns at towered and non-towered airports) (verify paragraphs)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2 and 4 (flap and approach speeds; facts only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
