@@ -33,6 +33,7 @@ head = f'''<!doctype html>
 <meta name="author" content="حسن وليد (Hassan Waleed)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{URL}">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{URL}">
 <meta property="og:title" content="{esc(TITLE)}">
