@@ -5,8 +5,9 @@
 // --sections LIST   section ids from content/sections.json, e.g. 1,2,3        --days N   1-730
 // --owner 0|1       also one owner code: the account that redeems it becomes the site owner (admin, full rights); works once ever
 // --batch NAME      a name for this batch (letters, digits, . _ -); a name already in the module is refused
-// --out FILE        the CSV of PLAIN codes (code,kind,sections,days,batch). Must be OUTSIDE the repository and must not exist yet;
-//                   written readable by you only. Keep it private: whoever has a code can use it.
+// --out FILE        the CSV of PLAIN codes (code,kind,sections,days,batch). Must be OUTSIDE the repository and outside ANY git working
+//                   tree (another clone or a git worktree too), and must not exist yet; written readable by you only.
+//                   Keep it private: whoever has a code can use it.
 // --module FILE     the hash module to append to (default netlify/lib/seed-codes.mjs; the tests use a temporary one)
 // Appends the hashes to the module (existing entries are kept) and prints counts only, never a code. Commit the module, never the CSV.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
@@ -36,7 +37,7 @@ if (count) {
   sections.sort((a, b) => a - b); days = int("days"); if (days < 1 || days > 730) die("--days is 1-730");
 }
 const batch = String(args.batch ?? ""); if (!/^[A-Za-z0-9][A-Za-z0-9._-]{1,47}$/.test(batch)) die("--batch: 2-48 letters, digits, dot, dash or underscore");
-if (!args.out) die("--out FILE is required (outside the repository)");
+if (!args.out) die("--out FILE is required (outside the repository and any other git working tree)");
 
 // the plain codes never go inside the repository: resolve symlinks of the deepest existing folder, then compare with the repo root
 function real(p) {
@@ -46,9 +47,15 @@ function real(p) {
 }
 const repo = fs.realpathSync(ROOT), out = real(args.out), rel = path.relative(repo, out);
 if (rel === "" || !(rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel))) die(`refusing --out inside the repository (${out}): plain codes must never be committed`);
+// nor inside ANY git working tree: another clone of this repository has a .git folder, a git worktree a .git file, and git add -A there
+// would commit the plain codes (the owner code too). Walk up from the folder of --out to the filesystem root.
+for (let d = path.dirname(out); ; d = path.dirname(d)) {
+  if (lexists(path.join(d, ".git"))) die(`refusing --out inside a git working tree (${d} has .git): plain codes must never be committed. Pick a folder that is not inside any git working tree`);
+  if (path.dirname(d) === d) break;
+}
 if (!fs.existsSync(path.dirname(out)) || !fs.statSync(path.dirname(out)).isDirectory()) die(`the folder of --out does not exist: ${path.dirname(out)}`);
-if (fs.existsSync(out) || isLink(out)) die(`--out already exists, refusing to overwrite: ${out}`);
-function isLink(p) { try { fs.lstatSync(p); return true; } catch { return false; } }
+if (fs.existsSync(out) || lexists(out)) die(`--out already exists, refusing to overwrite: ${out}`);
+function lexists(p) { try { fs.lstatSync(p); return true; } catch { return false; } }   // exists, without following a symlink (a dangling one counts)
 
 const modPath = path.resolve(args.module || path.join(ROOT, "netlify/lib/seed-codes.mjs"));
 const DEFAULT_HEAD = "// Prepaid seed codes: sha256 hashes only (netlify/lib/seed.mjs), written by tools/codes/seed_codes.mjs.\n";

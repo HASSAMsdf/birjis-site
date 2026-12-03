@@ -253,10 +253,21 @@ ok(C.storeName() === "birjis-commerce-preview", "deploy previews use their own c
 const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../netlify/lib/seed.mjs"); let seedPlain = [];
 { const { spawnSync } = await import("node:child_process"), os = await import("node:os"), { pathToFileURL } = await import("node:url");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-seed-")), mod = path.join(tmp, "seed-codes.mjs"), csv = path.join(tmp, "codes.csv");
-  const gen = (out, batch = "test-batch", more = ["--count", "4", "--sections", "1,2,3", "--days", "365", "--owner", "1"]) =>
-    spawnSync(process.execPath, [path.join(ROOT, "tools/codes/seed_codes.mjs"), ...more, "--batch", batch, "--module", mod, "--out", out], { encoding: "utf8" });
+  const gen = (out, batch = "test-batch", more = ["--count", "4", "--sections", "1,2,3", "--days", "365", "--owner", "1"], m = mod) =>
+    spawnSync(process.execPath, [path.join(ROOT, "tools/codes/seed_codes.mjs"), ...more, "--batch", batch, "--module", m, "--out", out], { encoding: "utf8" });
   for (const inside of [path.join(ROOT, "dist", "codes-test.csv"), path.join(ROOT, "codes-test.csv"), path.join(ROOT, "..codes-test.csv")]) {
     const g = gen(inside); ok(g.status !== 0 && /refusing --out inside the repository/.test(g.stderr) && !fs.existsSync(inside) && !fs.existsSync(mod), "seed generator: refuses --out inside the repository: " + path.relative(ROOT, inside)); }
+  // nor inside ANY other git working tree (a git worktree has a .git FILE, a second clone a .git folder), at any depth or through a symlink:
+  // git add -A there would commit the plain codes, the owner code included. A plain folder next to them still works.
+  { const g0 = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-seed-git-")), wt = path.join(g0, "worktree"), cl = path.join(g0, "clone"), plain = path.join(g0, "plain");
+    fs.mkdirSync(path.join(wt, "deep", "er"), { recursive: true }); fs.writeFileSync(path.join(wt, ".git"), "gitdir: /nonexistent/.git/worktrees/x\n");
+    fs.mkdirSync(path.join(cl, ".git", "objects"), { recursive: true }); fs.mkdirSync(plain); fs.symlinkSync(wt, path.join(plain, "link"));
+    for (const inside of [path.join(wt, "codes.csv"), path.join(wt, "deep", "er", "codes.csv"), path.join(cl, "codes.csv"), path.join(plain, "link", "codes.csv")]) {
+      const g = gen(inside); ok(g.status !== 0 && /not inside any git working tree/.test(g.stderr) && !fs.existsSync(inside) && !fs.existsSync(mod),
+        "seed generator: refuses --out inside another git checkout (.git file or folder): " + path.relative(g0, inside) + " " + g.stderr.trim()); }
+    const pm = path.join(plain, "seed-codes.mjs"), g = gen(path.join(plain, "codes.csv"), "plain-batch", undefined, pm);
+    ok(g.status === 0 && fs.existsSync(path.join(plain, "codes.csv")) && fs.existsSync(pm) && !fs.existsSync(mod), "seed generator: a plain temp folder next to them still works " + g.stderr.trim());
+    fs.rmSync(g0, { recursive: true, force: true }); }
   let g = gen(csv); const rows = fs.existsSync(csv) ? fs.readFileSync(csv, "utf8").trim().split("\n") : [], sc = rows.slice(1).map((l) => l.split(","));
   ok(g.status === 0 && rows[0] === "code,kind,sections,days,batch" && sc.length === 5 && sc.filter((c) => c[1] === "owner").length === 1 && sc.every((c) => /^BRJ(-[0-9A-HJKMNP-TV-Z]{5}){4}$/.test(c[0])), "seed generator: 4 section codes + 1 owner code (BRJ- + 20 Crockford characters) in the CSV " + g.stderr);
   seedPlain = sc.map((c) => c[0]); const msrc = fs.existsSync(mod) ? fs.readFileSync(mod, "utf8") : "";
