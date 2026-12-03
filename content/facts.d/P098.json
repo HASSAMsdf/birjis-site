@@ -1,0 +1,11 @@
+[
+ {
+  "key": "afh.emergency_descent_bank",
+  "value": "30–45",
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 18 (Emergency Procedures: emergency descents) (verify); see also ACS Area IX, Task A",
+  "status": "needs_review",
+  "note": "نحو؛ مدى الميلان الذي يصفه AFH في النزول السريع ليبقى معامل الحمل موجباً ويزيد معدل النزول؛ من الذاكرة: تحقق في AFH وACS، واتبع POH إن كان فيه إجراء خاص"
+ }
+]
