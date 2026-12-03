@@ -152,10 +152,15 @@ export const normEmail = (e) => String(e || "").trim().toLowerCase();
    student%40example.com and %73tudent@example.com reach the same e/ key as student@example.com, and each spelling had a counter of its own,
    so the cap per e-mail could be spread over many spellings (security review). Percent escapes are decoded again while that changes
    anything, at most 3 times (an escape that does not decode stays as it is), then the result is trimmed and lower-cased. Only the counters use
-   it: the account is still looked up by the address as typed, so an older account with a literal % (100%real@example.com) still signs in. */
+   it: the account is still looked up by the address as typed, so an older account with a literal % (100%real@example.com) still signs in.
+   Only the first CANON_MAX characters are decoded: this runs before any rate limit, and on a field of megabytes of escapes that are not
+   UTF-8 ("%ffa" again and again) each pass cost seconds of CPU per request (security review). No stored e-mail is over 254 characters,
+   and an edge that decodes a key path once turns at most 3 typed characters (%XX) into one, so a spelling that reaches an account is at
+   most 3 x 254 characters long: every such spelling still has the same canonical form as before. */
+const CANON_MAX = 3 * 254;
 const pctRun = (m) => { try { return decodeURIComponent(m); } catch { return m.replace(/%([0-7][0-9a-f])/gi, (_, h) => String.fromCharCode(parseInt(h, 16))); } };
 export function loginCanon(email) {
-  let s = String(email || "");
+  let s = String(email || ""); if (s.length > CANON_MAX) s = s.slice(0, CANON_MAX);
   for (let i = 0; i < 3; i++) { const d = s.replace(/(?:%[0-9a-f]{2})+/gi, pctRun); if (d === s) break; s = d; }
   return s.trim().toLowerCase();
 }

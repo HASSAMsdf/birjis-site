@@ -657,6 +657,17 @@ const EDGE = (() => {
     for (const e of emails) await s.set("e/" + e, { id }); return id; };
   ok(["canon-a%40example.com", "%63anon-a@example.com", "%2563anon-a@example.com", " CANON-A%40Example.COM ", "canon%2Da@example.com"].every((e) => AC.loginCanon(e) === "canon-a@example.com")
     && AC.loginCanon("100%real@example.com") === "100%real@example.com", "sign-in counter: percent spellings of one e-mail share one canonical form, a literal % stays");
+  // the canonical form runs before any rate limit: a field of megabytes of escapes that are not UTF-8 ("%ffa"...) cost seconds of CPU per
+  // request, also once the address was held with 429 (security review). Only the first 3 x 254 characters are decoded now, which is the
+  // longest spelling an edge that decodes once can turn into a stored e-mail: a 254-character e-mail written all in %XX keeps its form
+  { const huge = "%ffa".repeat(1.5e6), t0 = Date.now(), hc = AC.loginCanon(huge), tc = Date.now() - t0;
+    const e254 = "c".repeat(64) + "@" + "d".repeat(185) + ".com", all = [...e254].map((ch) => "%" + ch.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+    ok(hc.length <= 3 * 254 && tc < 500 && all.length === 762 && AC.loginCanon(all) === e254 && AC.loginCanon(all.toUpperCase()) === e254,
+      "sign-in counter: the canonical form of a 6 MB field of bad escapes is cut (" + hc.length + " characters, " + tc + " ms); a 254-character e-mail all in %XX keeps its form");
+    const big = JSON.stringify({ email: huge, password: "wrong-pass" }), ms = [], sts = [];
+    for (let i = 0; i < 22; i++) { const t = Date.now(); sts.push((await noThrow(call(account, "/api/auth/login", big, { ip: "10.7.254.9" }))).st); ms.push(Date.now() - t); }
+    ok(sts.slice(0, 8).every((x) => x === 401) && sts.slice(8).every((x) => x === 429) && Math.max(...ms) < 1000,
+      "sign-in: 22 requests from one address with a 6 MB e-mail field of bad escapes: 8 x 401 then 429, each under 1 s (slowest " + Math.max(...ms) + " ms)"); }
   // 100 wrong passwords spread over 5 spellings (20 each, a new address each time): the real address with the right password is then held
   await make(US, ["canon-a@example.com"]); const sp = ["canon-a%40example.com", "%63anon-a@example.com", "%2563anon-a@example.com", "CANON-A%40EXAMPLE.COM", "canon%2Da@example.com"];
   let st = []; for (let i = 0; i < 100; i++) st.push((await login(sp[i % 5], "wrong-pass-" + i)).st);
