@@ -6,9 +6,11 @@
  "order": 95,
  "title_ar": "الاقتراب والهبوط الاضطراري",
  "title_en": "Emergency approach and landing (best glide)",
- "acs": ["IX.B"],
+ "acs": [
+  "IX.B"
+ ],
  "level": "intermediate",
- "duration_min": 13,
+ "duration_min": 12,
  "objectives_ar": [
   "أن يأخذ سرعة أفضل انزلاق ويوازن الطائرة فور فقد القدرة، ويشرح لماذا لا يمدّ الانزلاق بالسحب.",
   "أن يختار مكان الهبوط حسب الارتفاع والرياح والسطح والعوائق.",
@@ -64,12 +66,29 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة والوقود والإشعال ومفتاح تردد الطوارئ والمرسل المجيب",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "fuel_shutoff_valve", "fuel_selector", "mixture", "ignition_switch", "com_ff_transfer", "pfd_softkeys", "mfd", "flap_lever_indicator"]
+   "hotspots": [
+    "airspeed_tape",
+    "fuel_shutoff_valve",
+    "fuel_selector",
+    "mixture",
+    "ignition_switch",
+    "com_ff_transfer",
+    "pfd_softkeys",
+    "mfd",
+    "flap_lever_indicator"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات والمروحة وصمامات الوقود والمضخة الإضافية",
-   "parts": ["wing", "wing_flaps", "propeller", "fuel_selector_valve", "fuel_shutoff_valve", "aux_fuel_pump"],
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "propeller",
+    "fuel_selector_valve",
+    "fuel_shutoff_valve",
+    "aux_fuel_pump"
+   ],
    "mode": "focus"
   },
   {
@@ -95,10 +114,54 @@
    "text": "التأخر في أخذ سرعة الانزلاق؛ واختيار مكان بعيد؛ والسحب لتمديد الانزلاق؛ وإنزال القلابات مبكراً؛ والانشغال بإعادة التشغيل حتى يضيع الارتفاع؛ وتغيير المكان في آخر لحظة.\n\nالخلاصة: السرعة، ثم المكان، ثم الدائرة، ثم إعادة التشغيل والاتصال إن سمح الوقت، ثم التأمين والهبوط بأقل سرعة. والمرجع قائمة POH لطائرتك ومدربك."
   }
  ],
- "key_terms": ["best_glide_speed", "glide_range", "forced_landing", "key_position", "lift_drag_ratio", "forward_slip", "precautionary_landing", "emergency_frequency", "squawk_code", "nearest_airport", "smart_glide", "memory_items"],
- "facts_used": ["speed.best_glide", "glide.nm_per_1000ft", "com.emergency_vhf", "xpdr.emergency_code", "speed.emergency_landing_noflap", "speed.emergency_landing_flaps"],
- "parts": ["wing", "wing_flaps", "propeller", "fuel_selector_valve", "fuel_shutoff_valve", "aux_fuel_pump", "ignition_switch", "starter_motor", "cabin_door", "safety_belts"],
- "cockpit": ["airspeed_tape", "fuel_shutoff_valve", "fuel_selector", "mixture", "ignition_switch", "com_ff_transfer", "pfd_softkeys", "mfd", "flap_lever_indicator", "stby_batt_switch", "master_switch", "trim_wheel_indicator"],
+ "key_terms": [
+  "best_glide_speed",
+  "glide_range",
+  "forced_landing",
+  "key_position",
+  "lift_drag_ratio",
+  "forward_slip",
+  "precautionary_landing",
+  "emergency_frequency",
+  "squawk_code",
+  "nearest_airport",
+  "smart_glide",
+  "memory_items"
+ ],
+ "facts_used": [
+  "speed.best_glide",
+  "glide.nm_per_1000ft",
+  "com.emergency_vhf",
+  "xpdr.emergency_code",
+  "speed.emergency_landing_noflap",
+  "speed.emergency_landing_flaps"
+ ],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "propeller",
+  "fuel_selector_valve",
+  "fuel_shutoff_valve",
+  "aux_fuel_pump",
+  "ignition_switch",
+  "starter_motor",
+  "cabin_door",
+  "safety_belts"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "fuel_shutoff_valve",
+  "fuel_selector",
+  "mixture",
+  "ignition_switch",
+  "com_ff_transfer",
+  "pfd_softkeys",
+  "mfd",
+  "flap_lever_indicator",
+  "stby_batt_switch",
+  "master_switch",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "توقف المحرك وأنت على ارتفاع مريح. ما أول ما تفعله؟",
@@ -157,23 +220,62 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IX, Task B (Emergency Approach and Landing, Simulated)"},
-  {"id": "AFH", "loc": "Chapter 18 (Emergency Procedures: emergency landings, terrain selection, emergency approach and landing)"},
-  {"id": "PHAK", "loc": "Chapter 5 (lift-to-drag ratio and glide)"},
-  {"id": "AIM", "loc": "Chapter 6, Sections 2 and 3 (emergency transponder code, distress communications) (verify)"},
-  {"id": "IM", "loc": "Section 3 (engine failure during flight, restart logic; emergency landing without engine power; maximum glide figure) (facts only)"},
-  {"id": "IM", "loc": "Sections 2, 4 (best glide speed)"},
-  {"id": "TXT26", "loc": "Flight deck and system upgrades (news release)"}
+  {
+   "id": "ACS",
+   "loc": "Area IX, Task B (Emergency Approach and Landing, Simulated)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (Emergency Procedures: emergency landings, terrain selection, emergency approach and landing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (lift-to-drag ratio and glide)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Sections 2 and 3 (emergency transponder code, distress communications) (verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3 (engine failure during flight, restart logic; emergency landing without engine power; maximum glide figure) (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2, 4 (best glide speed)"
+  },
+  {
+   "id": "TXT26",
+   "loc": "Flight deck and system upgrades (news release)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "مدى الانزلاق في هواء ساكن نحو {{fact:glide.nm_per_1000ft}}.", "reason": "حقيقة مقترحة needs_review في content/facts.d/P095.json، من الذاكرة لمخطط الانزلاق الأقصى في IM القسم 3؛ تحقق منها."},
-  {"claim_ar": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة {{fact:speed.emergency_landing_noflap}} والقلابات مرفوعة و{{fact:speed.emergency_landing_flaps}} والقلابات نازلة.", "reason": "حقيقتان مقترحتان needs_review من الذاكرة لقائمة IM القسم 3؛ تحقق منهما ومن POH طائرات NXi."},
-  {"claim_ar": "منطق إعادة التشغيل في IM: صمام قطع الوقود، ومنتقي الوقود على BOTH، ومضخة الوقود الإضافية، والخليط، ثم الإشعال، وبادئ التشغيل إن توقفت المروحة.", "reason": "ملخص بكلماتنا من الذاكرة لقائمة IM القسم 3، لا نسخة منها؛ طابق الترتيب مع POH طائرتك، خصوصاً الطائرات ذات الإشعال الإلكتروني المزدوج منذ 2026."},
-  {"claim_ar": "تردد الطوارئ {{fact:com.emergency_vhf}} ورمز الطوارئ {{fact:xpdr.emergency_code}}.", "reason": "حقيقتان needs_review من الذاكرة لـAIM الفصل 6؛ وأنظمة السلطة المحلية قد تختلف."},
-  {"claim_ar": "ميزة Smart Glide في إصدار أحدث من إلكترونيات NXi في طائرات Cessna المكبسية الجديدة، تساعد على اختيار مطار في مدى الانزلاق والتوجه إليه.", "reason": "من مصدر TXT26 (prior_research، لم يُقرأ في هذه الجلسة) ومن المعرفة العامة بالميزة؛ وجودها في طائرتك وسلوكها التفصيلي حسب ملحق POH."},
-  {"claim_ar": "نقطة التصويب في الثلث الأول من المكان، والنقطة المفتاحية في الضلع الموازي مقابل مكان الملامسة.", "reason": "ممارسة تدريبية شائعة متسقة مع AFH الفصل 18 حسب الذاكرة؛ تحقق من الصياغة."}
+  {
+   "claim_ar": "مدى الانزلاق في هواء ساكن نحو {{fact:glide.nm_per_1000ft}}.",
+   "reason": "حقيقة مقترحة needs_review في content/facts.d/P095.json، من الذاكرة لمخطط الانزلاق الأقصى في IM القسم 3؛ تحقق منها."
+  },
+  {
+   "claim_ar": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة {{fact:speed.emergency_landing_noflap}} والقلابات مرفوعة و{{fact:speed.emergency_landing_flaps}} والقلابات نازلة.",
+   "reason": "حقيقتان مقترحتان needs_review من الذاكرة لقائمة IM القسم 3؛ تحقق منهما ومن POH طائرات NXi."
+  },
+  {
+   "claim_ar": "منطق إعادة التشغيل في IM: صمام قطع الوقود، ومنتقي الوقود على BOTH، ومضخة الوقود الإضافية، والخليط، ثم الإشعال، وبادئ التشغيل إن توقفت المروحة.",
+   "reason": "ملخص بكلماتنا من الذاكرة لقائمة IM القسم 3، لا نسخة منها؛ طابق الترتيب مع POH طائرتك، خصوصاً الطائرات ذات الإشعال الإلكتروني المزدوج منذ 2026."
+  },
+  {
+   "claim_ar": "تردد الطوارئ {{fact:com.emergency_vhf}} ورمز الطوارئ {{fact:xpdr.emergency_code}}.",
+   "reason": "حقيقتان needs_review من الذاكرة لـAIM الفصل 6؛ وأنظمة السلطة المحلية قد تختلف."
+  },
+  {
+   "claim_ar": "ميزة Smart Glide في إصدار أحدث من إلكترونيات NXi في طائرات Cessna المكبسية الجديدة، تساعد على اختيار مطار في مدى الانزلاق والتوجه إليه.",
+   "reason": "من مصدر TXT26 (prior_research، لم يُقرأ في هذه الجلسة) ومن المعرفة العامة بالميزة؛ وجودها في طائرتك وسلوكها التفصيلي حسب ملحق POH."
+  },
+  {
+   "claim_ar": "نقطة التصويب في الثلث الأول من المكان، والنقطة المفتاحية في الضلع الموازي مقابل مكان الملامسة.",
+   "reason": "ممارسة تدريبية شائعة متسقة مع AFH الفصل 18 حسب الذاكرة؛ تحقق من الصياغة."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

@@ -1,0 +1,11 @@
+[
+ {
+  "key": "speed.engine_fire_glide",
+  "value": 100,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3 (Engine fire in flight) (verify)",
+  "status": "needs_review",
+  "note": "سرعة الانزلاق في قائمة حريق المحرك في الطيران، ويجوز زيادتها ضمن حدود السرعة إن لم ينطفئ الحريق لإيجاد سرعة لا يشتعل عندها الخليط؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi"
+ }
+]
