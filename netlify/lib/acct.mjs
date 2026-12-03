@@ -78,8 +78,10 @@ export async function currentUser(req) {
   return u;
 }
 export const isActive = (u, now = Date.now()) => !!u && (u.paidUntil || 0) > now;
-const listEnv = (k) => env(k).toLowerCase().split(/[\s,;]+/).filter(Boolean);
-export const isAdmin = (u) => !!u && listEnv("ADMIN_EMAILS").includes(u.email);
+const listEnv = (k, lower = true) => (lower ? env(k).toLowerCase() : env(k)).split(/[\s,;]+/).filter(Boolean);
+/* admin = an ADMIN_EMAILS address whose ownership is proven: the account is linked to Google (verifyGoogle checks email_verified),
+   or its user id is listed in ADMIN_IDS. Registering with a password proves nothing about the e-mail (security review H2). */
+export const isAdmin = (u) => !!u && listEnv("ADMIN_EMAILS").includes(u.email) && (!!u.g || listEnv("ADMIN_IDS", false).includes(u.id));
 /* who may use the mock gateway and Meyslon on a deploy preview / branch deploy: the admin and the e-mails in MOCK_TESTERS */
 export const isTester = (u) => !!u && (isAdmin(u) || listEnv("MOCK_TESTERS").includes(u.email));
 export function publicUser(u) {

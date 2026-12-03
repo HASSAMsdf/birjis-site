@@ -1,4 +1,5 @@
-// /api/admin2/*: section grants, vouchers, payments and reconciliation. Admin = an email in ADMIN_EMAILS, checked on the server
+// /api/admin2/*: section grants, vouchers, payments and reconciliation. Admin = an email in ADMIN_EMAILS with a verified identity
+// (linked to Google, or the user id in ADMIN_IDS: netlify/lib/acct.mjs isAdmin), checked on the server
 // for every request; every change is written to the audit log (audit/...).
 //   GET  /api/admin2/user?email=      entitlements + payments of a user
 //   POST /api/admin2/grant  {email, section, days}            add days (expires_at = max(expires_at, now) + days)

@@ -68,7 +68,11 @@ jar = ""; r = await call(ask, "/api/ask", { prompt: "سؤال" }); ok(r.st === 4
 
 // admin grants a month
 r = keep(await call(account, "/api/auth/register", { email: "owner@example.com", password: "owner password" }));
-ok(r.j.user.admin === true, "owner is admin");
+ok(r.j.user.admin === false, "an ADMIN_EMAILS address registered with a password is not admin yet (e-mail not verified)");
+r = await call(account, "/api/admin/users"); ok(r.st === 403, "...and the admin routes refuse it");
+r = await call(account, "/api/auth/me"); ok(typeof r.j.user.id === "string" && r.j.user.id.length > 8, "the account page can show the user's own id (for ADMIN_IDS)");
+process.env.ADMIN_IDS = "someone-else, " + r.j.user.id;
+r = await call(account, "/api/auth/me"); ok(r.j.user.admin === true, "owner is admin once the account id is in ADMIN_IDS");
 const owner = jar;
 r = await call(account, "/api/admin/grant", { email: "s@example.com", months: 1 }); ok(r.st === 200 && r.j.user.active && Math.abs(r.j.user.paidUntil - Date.now() - 30 * 864e5) < 60e3, "admin adds 30 days");
 r = await call(account, "/api/admin/grant", { email: "s@example.com", months: 1 }); ok(Math.abs(r.j.user.paidUntil - Date.now() - 60 * 864e5) < 60e3, "a second month adds on top");
@@ -87,7 +91,9 @@ process.env.GOOGLE_CLIENT_ID = "cid.apps.googleusercontent.com";
 const gTok = (p) => { const h = Buffer.from(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT" })).toString("base64url"), b = Buffer.from(JSON.stringify(p)).toString("base64url");
   return `${h}.${b}.${crypto.sign("RSA-SHA256", Buffer.from(h + "." + b), privateKey).toString("base64url")}`; };
 const now = Math.floor(Date.now() / 1000), gp = { iss: "https://accounts.google.com", aud: process.env.GOOGLE_CLIENT_ID, sub: "g-777", email: "Ali@Gmail.com", email_verified: true, name: "علي", exp: now + 600, iat: now };
+process.env.ADMIN_EMAILS = "owner@example.com, ali@gmail.com";
 jar = ""; r = keep(await call(account, "/api/auth/google", { credential: gTok(gp) })); ok(r.st === 200 && r.j.user.email === "ali@gmail.com" && r.j.user.google, "Google sign-in creates the account");
+ok(r.j.user.admin === true, "an ADMIN_EMAILS address proven by Google (email_verified) is admin without ADMIN_IDS");
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, aud: "someone-else" }) }); ok(r.st === 401, "Google token for another site refused");
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, exp: now - 10 }) }); ok(r.st === 401, "expired Google token refused");
 r = await call(account, "/api/auth/google", { credential: gTok({ ...gp, email: "s@example.com", sub: "g-888" }) }); ok(r.st === 200 && r.j.user.email === "s@example.com" && r.j.user.active, "Google with an existing email signs into that account");

@@ -29,6 +29,13 @@ const call = async (fn, p, body, o = {}) => {
 let regN = 0; const signup = async (email) => { const r = await call(account, "/api/auth/register", { email, password: "correct-horse-1", name: "" }, { ip: "10.0.1." + (++regN) }); return "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1]; };
 const A = await signup("a@example.com"), B = await signup("b@example.com"), ADM = await signup("owner@example.com");
 const uid = async (email) => (await globalThis.__BIRJIS_TEST_STORE.get("e/" + email)).id;
+// H2: an ADMIN_EMAILS address is admin only with a verified identity: linked to Google, or its user id in ADMIN_IDS
+process.env.ADMIN_EMAILS = "owner@example.com, second-admin@example.com";
+const SQ = await signup("second-admin@example.com"); await signup("victim@example.com");
+{ const me = await call(account, "/api/auth/me", undefined, { cookie: SQ }); ok(me.j.user && me.j.user.admin === false, "H2: registering an unclaimed ADMIN_EMAILS address does not make an admin");
+  const g = await call(fns.admin2, "/api/admin2/grant", { email: "second-admin@example.com", section: 1, days: 3650 }, { cookie: SQ }); ok(g.st === 403, "H2: ...and cannot grant itself a section");
+  const rs = await call(account, "/api/admin/reset", { email: "victim@example.com" }, { cookie: SQ }); ok(rs.st === 403 && !rs.j.password, "H2: ...nor reset another user's password"); }
+process.env.ADMIN_IDS = await uid("owner@example.com");   // the owner's account id, as DEPLOY.md tells the owner to set it
 const ua = await uid("a@example.com");
 
 // ---- paid content needs a session and a live entitlement for THAT section

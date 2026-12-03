@@ -1,5 +1,6 @@
 // Accounts and the monthly subscription (prefix /api/auth, /api/pay, /api/admin).
-// Needs in Netlify's environment variables: SESSION_SECRET (a long random string); optional ADMIN_EMAILS (comma list),
+// Needs in Netlify's environment variables: SESSION_SECRET (a long random string); optional ADMIN_EMAILS (comma list; an address is
+// admin only when its account is linked to Google or its user id is in ADMIN_IDS — /api/auth/me shows the signed-in user's id),
 // GOOGLE_CLIENT_ID (Google sign-in), and for ZainCash: ZAINCASH_MERCHANT_ID, ZAINCASH_SECRET, ZAINCASH_MSISDN,
 // ZAINCASH_ENV ("test" or "production"), PRICE_IQD (the amount of one month in Iraqi dinars).
 // Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
@@ -68,7 +69,7 @@ export default async function account(req, context) {
     let ent;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
     try { await migrateLegacy(u, null); ent = await entitlementsOf(u.id); } catch { ent = undefined; }
     await store.set("u/" + u.id, u);
-    return json(200, { user: { ...publicUser(u), ...(ent ? { ent } : {}) }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
+    return json(200, { user: { ...publicUser(u), id: u.id, ...(ent ? { ent } : {}) }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
   }
   if (path === "/api/auth/register" && req.method === "POST") {
     if (tooMany("reg:" + ip, 5, 3600_000)) return json(429, { error: "rate_limited" });
