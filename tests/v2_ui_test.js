@@ -9,7 +9,7 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(SITE, p); if (!f.startsWith(SITE) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
-  const page = async (o = {}) => { const pg = await b.newPage({ viewport: { width: 1280, height: 860 } }); pg._errs = []; pg.on('pageerror', (e) => pg._errs.push(String(e.stack || e).slice(0, 400)));
+  const page = async (o = {}) => { const pg = await b.newPage(o.w ? { viewport: { width: o.w, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 860 } }); pg._errs = []; pg.on('pageerror', (e) => pg._errs.push(String(e.stack || e).slice(0, 400)));
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) })); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
   // ---- viewer
   let pg = await page(); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
@@ -29,6 +29,22 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(await pg.evaluate('document.querySelector(".vmore [data-s=pick]").options.length===101'), 'viewer: keyboard part picker lists 100 parts');
   ok(await pg.evaluate('document.querySelectorAll("#viewer details .items li").length===100'), 'viewer: text list of the 100 parts');
   pg._errs.forEach((e) => fails.push('viewer: ' + e)); await pg.close();
+  // phone widths: every toolbar button (⋯ and fullscreen too) inside the bar, the stage and the screen, at 44 px or more; the ⋯ panel and
+  // the part card and a tour step above the bar, the ⋯ panel not cut off at the stage's top and with no sideways overflow
+  for (const w of [360, 390, 430]) {
+    pg = await page({ w }); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
+    const m = await pg.evaluate(() => { const bar = document.querySelector('.vbar'), br = bar.getBoundingClientRect(), st = document.querySelector('.v3d').getBoundingClientRect(), e = 0.5;
+      const bad = [...bar.children].filter((k) => { const r = k.getBoundingClientRect(); return !(r.left >= br.left - e && r.right <= br.right + e && r.top >= br.top - e && r.bottom <= br.bottom + e && r.left >= Math.max(0, st.left) - e && r.right <= Math.min(innerWidth, st.right) + e && r.width >= 44 && r.height >= 44); })
+        .map((k) => `${k.title || k.dataset.a} ${Math.round(k.getBoundingClientRect().left)}+${Math.round(k.getBoundingClientRect().width)}x${Math.round(k.getBoundingClientRect().height)}`);
+      return { n: bar.children.length, bad, scroll: bar.scrollWidth - bar.clientWidth, bar: [Math.round(br.left), Math.round(br.right)] }; });
+    ok(m.n === 10 && !m.bad.length && m.scroll <= 1, `viewer ${w}px: all ${m.n} toolbar buttons fit inside the bar ${JSON.stringify(m.bar)} and the screen at 44 px or more ${m.bad.join(', ')}`);
+    await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); await pg.waitForTimeout(200);
+    const above = (sel) => pg.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(), b = document.querySelector('.vbar').getBoundingClientRect(), s = document.querySelector('.vwrap').getBoundingClientRect(); const e = document.querySelector(sel); return { gap: Math.round(b.top - r.bottom), top: Math.round(r.top - s.top), side: e.scrollWidth - e.clientWidth }; }, sel);
+    const mo = await above('.vmore'); ok(mo.gap >= 0 && mo.top >= 0 && mo.side <= 1, `viewer ${w}px: the ⋯ panel sits above the bar and inside the stage, its lists inside it ${JSON.stringify(mo)}`);
+    await pg.evaluate('document.querySelector(".vbar [data-a=more]").click(); __v3d.select("nose_gear_strut")'); await pg.waitForTimeout(300);
+    const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${w}px: the part card sits above the bar ${JSON.stringify(cd)}`);
+    await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${w}px: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")');
+    pg._errs.forEach((e) => fails.push(`viewer ${w}px: ` + e)); await pg.close(); }
   // deep links: ?parts= (lessons on the site) and the same in the hash (#parts=, the review copy), also a new hash on the open page
   pg = await page(); await pg.goto(U + '/c172/?parts=propeller,spinner#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
   const nameOf = (id) => pg.evaluate((id) => JSON.parse(document.querySelector('#v3d').dataset.parts).find((p) => p[0] === id)[1], id), h3 = () => pg.evaluate('document.querySelector(".vcard").hidden?"":document.querySelector(".vcard h3").textContent');

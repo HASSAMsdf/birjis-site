@@ -48,6 +48,8 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         const d = g.getImageData(0, 0, 120, 90).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 300) k++; return k / (d.length / 4); });   // the white plane on the dark studio
       ok(drawn > 0.03, `${T}: the plane is drawn (${(drawn * 100).toFixed(1)}% light pixels)`);
       if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: `${SHOTS}/review-c172-${w}x${h}.png` }); }
+      const bar = await pg.evaluate(() => { const b = document.querySelector('.vbar').getBoundingClientRect(); return [...document.querySelectorAll('.vbar > *')].filter((k) => { const r = k.getBoundingClientRect(); return !(r.left >= b.left - 0.5 && r.right <= b.right + 0.5 && r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5 && r.left >= 0 && r.right <= innerWidth && r.width >= 44 && r.height >= 44); }).map((k) => k.title || k.dataset.a); });
+      ok(!bar.length, `${T}: every toolbar button (⋯ and fullscreen too) inside the bar and the screen, 44 px or more ${bar.join(', ')}`);
       if (w === 1280) {
         await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);
         const L = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:!!document.querySelector(".vbar .vlink")})');
