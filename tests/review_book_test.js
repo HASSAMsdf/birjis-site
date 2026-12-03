@@ -84,6 +84,10 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
       const card = await pg.evaluate('[...document.querySelectorAll(".secv2c")][0]?.querySelectorAll("a.btn")?[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn").length&&[...[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn")].map((a)=>a.getAttribute("href")):[]');
       ok(JSON.stringify(card) === '["c172.html","index.html"]' && !(await pg.$('[data-secac="c172"]')), `${T}: section-1 Home card links the 3D model and the lessons ${JSON.stringify(card)}`);
+      // the strip is redrawn on every account change ("acct": the preview sign-in, the owner check); its airliner buttons must still work after that
+      await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=b737]").click()'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate('document.querySelectorAll(".secv2").length<=1&&S.ac==="b737"&&S.tab==="parts"'), `${T}: after an account change the redrawn section-2 card button still opens the 737 in the viewer`);
+      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
       await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('#c7Btn')]);
       ok(!(await pg.evaluate('!!document.querySelector(".c7")')) && pg.url().endsWith('/c172.html'), `${T}: the «Cessna 172» button opens c172.html (not the old dialog)`);
       await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);

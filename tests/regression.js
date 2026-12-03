@@ -123,6 +123,23 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       errs.forEach((e) => fails.push(`v2 sales ${on}: ${e}`)); await ctx.close();
     }
   }
+  // the section cards on Home follow the account: /api/auth/me answers after Home is drawn, so a section-1 subscriber must see
+  // «مفعّل حتى» and no «اشترك» right after load (no tab round-trip), the owner ∞ on every card, and after sign-out «اشترك» again
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+    await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.route('**/api/auth/me', async (r) => { await new Promise((o) => setTimeout(o, 700)); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } } }, config: {} }) }); });
+    const cards = () => pg.evaluate(() => { const c = [...document.querySelectorAll('.secv2c')]; return { strips: document.querySelectorAll('.secv2').length, tab: S.tab,
+      live: c.map((x) => (x.querySelector('.secv2ok') || {}).textContent || ''), buy: c.map((x, i) => !!x.querySelector(`a[href="/account/?buy=${i + 1}"]`)) }; });
+    try {
+      await pg.goto(URL); await pg.waitForFunction('typeof ACCT!=="undefined"&&ACCT.loaded&&!!document.querySelector(".secv2c")', null, { timeout: 30000 }); await pg.waitForTimeout(400);
+      let s = await cards();
+      ok(s.tab === 'home' && s.strips === 1 && /مفعّل حتى 01\/12\/2027/.test(s.live[0]) && !s.buy[0] && !s.live[1] && s.buy[1] && s.buy[2], 'section cards: a section-1 subscriber sees «مفعّل حتى» and no «اشترك» on card 1 right after load ' + JSON.stringify(s));
+      await pg.evaluate('ACCT.user={...ACCT.user,admin:true,owner:true}; acRefresh()'); s = await cards();
+      ok(s.strips === 1 && s.live.every((t) => /مفعّل حتى ∞/.test(t)) && !s.buy.some(Boolean), 'section cards: the owner sees ∞ on every card ' + JSON.stringify(s));
+      await pg.evaluate('ACCT.user=null; acRefresh()'); s = await cards();
+      ok(s.strips === 1 && s.live.every((t) => !t) && s.buy.every(Boolean), 'section cards: after sign-out every card offers «اشترك» again ' + JSON.stringify(s));
+    } catch (e) { fails.push(`section cards: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`section cards: ${e}`)); await ctx.close(); }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));

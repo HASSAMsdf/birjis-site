@@ -24,10 +24,15 @@ ilExtra([["من نحن","About"],["تواصل معنا","Contact"],["المصا�
 function secV2Foot(){ const L=(a,b)=>ilTA(a,b), a=(h,ar,en)=>`<a href="${h}">${L(ar,en)}</a>`;
   return `<footer class="secv2f"><nav aria-label="${L("روابط الموقع","Site links")}">${a("/about/","من نحن","About")}${a("/contact/","تواصل معنا","Contact")}${a("/credits/","المصادر والاعتمادات","Sources and credits")}${a("/privacy/","الخصوصية","Privacy")}${a("/terms/","الشروط","Terms")}${a("/refund/","سياسة الاسترجاع","Refund policy")}${a("/contact/#social","تابعنا","Follow us")}</nav>
 <p>${L("بيرجس موقع تعليمي مستقل، غير تابع لـBoeing أو Airbus أو Textron Aviation أو Garmin أو Lycoming ولا معتمد منها؛ الأسماء تُستخدم للتعريف بالطائرات فقط. Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.","Birjis is an independent educational website, not affiliated with or endorsed by Boeing, Airbus, Textron Aviation, Garmin or Lycoming; the names only identify the aircraft. Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries.")}<br>${L("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.","For educational use only, not for operation or maintenance.")}</p></footer>`; }
+/* the Claude copy's card buttons (no links there): Cessna opens its own view, the airliners pick the aircraft in the viewer */
+function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.secac==="c172"){ const c=document.getElementById("c7Btn"); if(c) c.click(); } else { setAc(b.dataset.secac); setTab("parts"); } })); }
 (function(){
   const orig=uiHomeMount;
   uiHomeMount=function(root){ orig(root); try{ if(document.querySelector('meta[name="birjis-acct"]')&&!root.querySelector(".secv2f")) root.insertAdjacentHTML("beforeend",secV2Foot());
-    if(!root.querySelector(".secv2")){ root.insertAdjacentHTML("afterbegin",secV2HTML()); root.querySelectorAll("[data-secac]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.secac==="c172"){ const c=document.getElementById("c7Btn"); if(c) c.click(); } else { setAc(b.dataset.secac); setTab("parts"); } })); } }catch(e){ console.error(e); } };
+    if(!root.querySelector(".secv2")){ root.insertAdjacentHTML("afterbegin",secV2HTML()); secV2Bind(root.querySelector(".secv2")); } }catch(e){ console.error(e); } };
+  /* Home is drawn before /api/auth/me answers, so the cards are redrawn whenever the account changes (acRefresh sends "acct": the
+     answer itself, sign-in, sign-out, the owner check): «مفعّل حتى» / ∞ / «اشترك» follow the account without re-rendering Home */
+  document.addEventListener("acct",()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } });
   /* deep links from the section pages */
   addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab");
     if(ac&&["a380","b737","b747"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab("parts"); }
