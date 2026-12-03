@@ -1,0 +1,7 @@
+[
+ {"id": "vacuum_pump", "en": "Vacuum pump (engine-driven dry air pump)", "ar": "مضخة الفاكيوم", "ata": "37", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vacuum_regulator", "en": "Vacuum (suction) regulator", "ar": "منظم الفاكيوم", "ata": "37", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "central_air_filter", "en": "Central (gyro) air filter", "ar": "مرشح هواء الجيروسكوبات", "ata": "37", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "suction_gauge", "en": "Suction (vacuum) gauge", "ar": "مقياس الفاكيوم", "ata": "37", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "solid_state_sensor", "en": "Solid-state (MEMS) inertial sensor", "ar": "المستشعر ذو الحالة الصلبة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
