@@ -20,7 +20,7 @@
 | 13 | ميسلون بثلاث طبقات (Claude داخل الصفحة ← خادم ← محلي)، والكاميرا | `tests/ai_test.js` (53)، `tests/ai_function_test.mjs` (27) |
 | 14 | الحسابات على الخادم: تسجيل، دخول، Google، خروج، كلمة السر، السجل، زين كاش، المشرف | `tests/account_test.mjs` (42) |
 | 15 | شاشة الدخول أولاً، صفحة الاشتراك، تذكير التجديد، وضع المعاينة بنسخة Claude، صلاحية المالك | `tests/acct_page_test.js` (40)، `tests/regression.js` |
-| 16 | زر Cessna 172 وبطاقة القسم 1: بالموقع يوديان لقسم `/c172/` (المجسّم الجديد بـ100 قطعة ودروس المهندس والطيار)؛ عارض الـ3D فقط القديم باقٍ بنسخة Claude العادية | `tests/regression.js`، `tests/c172_test.js` (نسخة Claude) |
+| 16 | زر Cessna 172 وبطاقة القسم 1: بالموقع يوديان لقسم `/c172/` (المجسّم الجديد بـ100 قطعة ودروس المهندس والطيار)؛ عارض الـ3D فقط القديم باقٍ بنسخة Claude العادية | `tests/regression.js`، `tests/c172_test.js` (نسخة Claude)، `tests/review_book_test.js` (نسخة المراجعة: `c172.html` بلا خادم، `npm run review:book`) |
 | 17 | HTML صالح، الروابط، حزمة التحويل للموقع القديم | `html-validate`، `tools/check_links.py` |
 | 18 | الإشعار «للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة» | `tools/check_links.py` / grep |
 

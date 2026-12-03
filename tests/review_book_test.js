@@ -1,0 +1,96 @@
+// The owner's review copy (tools/pages/review_book.mjs → dist/review/), opened from disk (file://) as a Claude artifact would show it, with
+// no server: c172.html is the new Cessna 172 viewer (100 named parts) as one page that makes no request to any host and logs no error;
+// its links go to this copy's views (index.html#part-…, index.html#E…/P…), not to the site; the lessons' «show on the plane» links in
+// index.html open c172.html#parts=… with those parts selected; index.html's start view has the button to it; atlas.html's «Cessna 172»
+// button and its section-1 Home card open c172.html (and the card links the lessons), not the old 3D-only dialog.
+// Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const ROOT = path.dirname(__dirname), DIR = ROOT + '/dist/review', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
+const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
+const F = (f, hash = '') => pathToFileURL(path.join(DIR, f)).href + hash;
+const PCAT = JSON.parse(fs.readFileSync(ROOT + '/content/catalog/parts.json', 'utf8')).parts, NAME = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
+const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
+(async () => {
+  for (const f of ['index.html', 'c172.html', 'atlas.html']) if (!fs.existsSync(path.join(DIR, f))) { console.log(`FAIL dist/review/${f} missing: run node tools/pages/review_book.mjs`); process.exit(1); }
+  // ---- the file itself: a page of its own (a second page of an artifact gets no wrapper), small enough
+  const src = fs.readFileSync(DIR + '/c172.html', 'utf8'), size = fs.statSync(DIR + '/c172.html').size;
+  ok(/^<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width[^"]*">/.test(src), 'c172.html starts with <!doctype html>, <html lang="ar" dir="rtl">, charset and viewport');
+  ok(size < 4e6, `c172.html is ${(size / 1e6).toFixed(2)} MB (artifact limit 16 MB)`);
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>')), markup = src.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/, '');
+  ok(!/@import|url\((?!data:)/i.test(css) && !/<(script|img|iframe)[^>]+src=|<link[^>]+href=/i.test(markup), 'c172.html loads no script, stylesheet, font or image by URL (all inline)');
+  ok((src.match(/<\/script>/g) || []).length === 2, 'c172.html has exactly its two inline scripts (data + viewer)');
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  async function open(w, h, url, o = {}) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [], net = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+    pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    pg.on('request', (q) => { if (/^https?:/i.test(q.url())) net.push(q.url()); });
+    if (o.app) { // atlas.html is the app: three.js r128 from cdnjs and the fonts from Google, answered here (no network); its preview sign-in done once
+      await pg.route('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: THREE }));
+      await pg.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+      await pg.addInitScript(() => { try { localStorage.setItem('birjis-preview-user', JSON.stringify({ email: 't@example.com', name: '', paidUntil: 0, active: false, admin: false, google: false, password: false, preview: true })); } catch (e) {} }); }
+    await pg.goto(url, { waitUntil: 'load' }); return { ctx, pg, errs, net };
+  }
+  const ready = (pg) => pg.waitForFunction('window.__v3d&&__v3d.nodes().length', null, { timeout: 90000 });
+  const cardTitle = (pg) => pg.evaluate('document.querySelector(".vcard")&&!document.querySelector(".vcard").hidden?document.querySelector(".vcard h3").textContent:""');
+  const clean = (S, tag, net = true) => { S.errs.forEach((e) => fails.push(`${tag}: ${e}`)); if (net) ok(!S.net.length, `${tag}: no request to any http(s) host ${[...new Set(S.net)].slice(0, 5).join(' ')}`); };
+
+  // ---- c172.html at a phone and a desktop size: the viewer starts by itself, 100 named parts, right to left, no sideways scroll
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    const S = await open(w, h, F('c172.html')), pg = S.pg, T = `c172.html ${w}px`;
+    try {
+      await ready(pg); await pg.waitForTimeout(2500);
+      ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the viewer reports 100 named part nodes`);
+      ok(await pg.evaluate('document.documentElement.dir==="rtl"&&document.documentElement.lang==="ar"&&!!document.querySelector(".vstage canvas")'), `${T}: rtl, Arabic, a canvas`);
+      ok(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), `${T}: no sideways scroll`);
+      ok(await pg.evaluate('document.fonts.ready.then(()=>[...document.fonts].some((f)=>f.family.includes("IBM Plex Sans Arabic")&&f.status==="loaded"))'), `${T}: the inline Arabic font loaded`);
+      const drawn = await pg.evaluate(() => { window.__v3d.stats(); /* renders now: the WebGL drawing buffer is read in the same task */ const c = document.querySelector('.vstage canvas'), t = document.createElement('canvas'); t.width = 120; t.height = 90; const g = t.getContext('2d'); g.drawImage(c, 0, 0, 120, 90);
+        const d = g.getImageData(0, 0, 120, 90).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 300) k++; return k / (d.length / 4); });   // the white plane on the dark studio
+      ok(drawn > 0.03, `${T}: the plane is drawn (${(drawn * 100).toFixed(1)}% light pixels)`);
+      if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: `${SHOTS}/review-c172-${w}x${h}.png` }); }
+      if (w === 1280) {
+        await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);
+        const L = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:!!document.querySelector(".vbar .vlink")})');
+        ok(L.card.length === 1 && L.card[0] === 'index.html#part-propeller' && !L.cockpit, `${T}: the card links this copy's part view, no Meyslon or cockpit link (they need the site) ${JSON.stringify(L)}`);
+        await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(800);
+        ok(/^index\.html#[EP]\d{3}$/.test(await pg.evaluate('(document.querySelector(".vtour a.btn")||{}).getAttribute?.("href")||""')), `${T}: a guided tour links its lesson in index.html`); await pg.evaluate('__v3d.tour("")');
+        await pg.evaluate('location.hash="parts=spinner"'); await pg.waitForTimeout(900); ok((await cardTitle(pg)) === NAME.spinner, `${T}: a new #parts=spinner selects the spinner`);
+        await Promise.all([pg.waitForURL((u) => /index\.html#part-spinner$/.test(u.href), { timeout: 15000 }), pg.click('.vcard a.btn')]); await pg.waitForTimeout(600);
+        ok(await pg.evaluate('!document.querySelector("main [data-v=\\"part-spinner\\"]").hidden'), `${T}: «البطاقة الكاملة» opens the spinner card in index.html`);
+      }
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
+    clean(S, T); await S.ctx.close();
+  }
+
+  // ---- index.html: the button on the start view; a lesson's «show on the plane» link opens c172.html with its parts selected
+  { const S = await open(1280, 800, F('index.html')), pg = S.pg, T = 'index.html';
+    try {
+      const btn = await pg.evaluate('[...document.querySelectorAll("[data-v=index] a.btn")].find((a)=>a.getAttribute("href")==="c172.html")?.textContent||""');
+      ok(btn === 'افتح المجسّم ثلاثي الأبعاد (100 قطعة)', `${T}: the start view has «${btn}» → c172.html`);
+      const L = await pg.evaluate('({site:document.querySelectorAll("a[href^=\\"/c172/?parts\\"]").length, lessons:[...document.querySelectorAll("article[data-v^=E] a.show3d, article[data-v^=P] a.show3d")].map((a)=>a.getAttribute("href")), parts:document.querySelectorAll("article[data-v^=part-] a.show3d[href^=\\"c172.html#parts=\\"]").length})');
+      ok(!L.site && L.lessons.length > 50 && L.lessons.every((h) => /^c172\.html#parts=[a-z0-9_,]+(&mode=[a-z]+)?$/.test(h)), `${T}: ${L.lessons.length} lesson links «اعرض على الطائرة» go to c172.html#parts=… (none to the site)`);
+      ok(L.parts === 100, `${T}: every part card has «اعرضها على الطائرة» → c172.html#parts=<id> (${L.parts})`);
+      const pick = L.lessons.find((h) => h.includes(',')) || L.lessons[0], first = decodeURIComponent(pick.split('#parts=')[1]).split(/[,&]/)[0];
+      await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.goto(new URL(pick, pg.url()).href)]); await ready(pg); await pg.waitForTimeout(1200);
+      ok((await cardTitle(pg)) === NAME[first], `${T}: ${pick} opens c172.html with «${NAME[first]}» selected`);
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
+    clean(S, T); await S.ctx.close(); }
+
+  // ---- atlas.html (the app): the «Cessna 172» button and the section-1 Home card open c172.html, and the card links the lessons
+  { const S = await open(1280, 800, F('atlas.html'), { app: true }), pg = S.pg, T = 'atlas.html';
+    try {
+      await pg.waitForFunction('typeof setTab==="function"&&typeof c7Where==="function"&&!!document.getElementById("c7Btn")', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      ok(await pg.evaluate('!document.querySelector(\'meta[name="birjis-acct"]\')&&c7Where().hub==="c172.html"&&!document.getElementById("c7Btn").hasAttribute("aria-haspopup")'), `${T}: the review copy names c172.html as the Cessna section`);
+      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
+      const card = await pg.evaluate('[...document.querySelectorAll(".secv2c")][0]?.querySelectorAll("a.btn")?[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn").length&&[...[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn")].map((a)=>a.getAttribute("href")):[]');
+      ok(JSON.stringify(card) === '["c172.html","index.html"]' && !(await pg.$('[data-secac="c172"]')), `${T}: section-1 Home card links the 3D model and the lessons ${JSON.stringify(card)}`);
+      await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('#c7Btn')]);
+      ok(!(await pg.evaluate('!!document.querySelector(".c7")')) && pg.url().endsWith('/c172.html'), `${T}: the «Cessna 172» button opens c172.html (not the old dialog)`);
+      await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
+    S.errs.forEach((e) => fails.push(`${T}: ${e}`)); ok(S.net.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: only the hosts an artifact allows (cdnjs, Google Fonts)`); await S.ctx.close(); }
+
+  await b.close();
+  oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
+  console.log(fails.length ? `REVIEW BOOK FAILED: ${fails.length}` : `REVIEW BOOK OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
