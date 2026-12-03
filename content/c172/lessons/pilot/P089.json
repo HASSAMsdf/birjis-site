@@ -6,7 +6,9 @@
  "order": 89,
  "title_ar": "الطيران البطيء",
  "title_en": "Slow flight",
- "acs": ["VII.A"],
+ "acs": [
+  "VII.A"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "ماذا تلاحظ قرب الانهيار؟",
-   "text": "الطائرة في الطيران البطيء على زاوية هجوم (Angle of attack) كبيرة. تلاحظ أن أدوات التحكم رخوة وتحتاج حركة أكبر لنتيجة أقل، وأن صوت الهواء أهدأ، والأنف أعلى من المعتاد. ومنبه الانهيار (Stall warning) في 172S صفّارة هوائية تبدأ قبل الانهيار بهامش صغير من السرعة يذكره IM (الدرس P025). وفي الطائرات منذ {{fact:cockpit.aoa_since}} يريك مؤشر زاوية الهجوم الهامش بالتدريج.\n\nوعلى شريط السرعة بداية القوس الأبيض {{fact:speed.arc_white}} هي سرعة الانهيار بالقلابات الكاملة عند الوزن الأقصى، وبداية القوس الأخضر {{fact:speed.arc_green}} سرعة الانهيار بلا قلابات. لكن سرعتك في الطيران البطيء تعتمد على الوزن والتهيئة والميلان، فاعتمد على علامات زاوية الهجوم لا على رقم تحفظه."
+   "text": "الطائرة في الطيران البطيء على زاوية هجوم (Angle of attack) كبيرة. تلاحظ أن أدوات التحكم رخوة وتحتاج حركة أكبر لنتيجة أقل، وأن صوت الهواء أهدأ، والأنف أعلى من المعتاد. ومنبه الانهيار (Stall warning) في 172S صفّارة هوائية تبدأ قبل الانهيار بهامش صغير من السرعة يذكره IM (الدرس P025). وفي الطائرات منذ {{fact:cockpit.aoa_since}} يريك مؤشر زاوية الهجوم الهامش بالتدريج.\n\nوعلى شريط السرعة يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات الكاملة والوزن الأقصى، ويبدأ القوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. لكن سرعتك في الطيران البطيء تعتمد على الوزن والتهيئة والميلان، فاعتمد على علامات زاوية الهجوم لا على رقم تحفظه."
   },
   {
    "type": "text",
@@ -64,14 +66,28 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات ودفة الارتفاع ودفة الاتجاه والجنيح",
-   "parts": ["wing", "wing_flaps", "elevator", "rudder", "aileron"],
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "elevator",
+    "rudder",
+    "aileron"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة ومؤشر زاوية الهجوم ومؤشر الموقف وشريط الارتفاع والخانق وذراع القلابات",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "aoa_indicator", "attitude", "altitude_tape", "throttle", "flap_lever_indicator", "trim_wheel_indicator"]
+   "hotspots": [
+    "airspeed_tape",
+    "aoa_indicator",
+    "attitude",
+    "altitude_tape",
+    "throttle",
+    "flap_lever_indicator",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -90,10 +106,55 @@
    "text": "إنزال القلابات فوق حد سرعتها. ونسيان الدواسة اليمنى. وتصحيح الارتفاع بالمقود وحده. وميلان زائد في الانعطاف فيصفر المنبه. والتحديق في شريط السرعة. والخروج بسحب القلابات دفعة واحدة. والطيران البطيء أقل من الارتفاع الآمن.\n\nالخلاصة: الطيران البطيء منطقة قريبة من الانهيار تتعرف عليها بالإحساس والصوت والأجهزة. القدرة للارتفاع، والوضع للسرعة، والدواسة اليمنى للتناسق، والميلان خفيف. وتخرج بقدرة كاملة ثم قلابات على مراحل. والمرجع مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["slow_flight", "angle_of_attack", "critical_angle_of_attack", "stall", "stall_warning", "aoa_indicator", "induced_drag", "region_of_reversed_command", "load_factor", "p_factor", "flaps", "esp"],
- "facts_used": ["cockpit.aoa_since", "speed.arc_white", "speed.arc_green", "acs.slow_stall_min_agl", "speed.vfe_10", "speed.vfe_10_30", "acs.altitude_tol", "acs.heading_tol", "acs.slow_flight_speed_tol", "acs.slow_stall_bank_tol", "flaps.setting_20", "flaps.setting_10", "esp.low_speed_protection"],
- "parts": ["wing", "wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "rudder", "rudder_pedals", "aileron", "control_wheel"],
- "cockpit": ["airspeed_tape", "aoa_indicator", "attitude", "altitude_tape", "throttle", "flap_lever_indicator", "trim_wheel_indicator"],
+ "key_terms": [
+  "slow_flight",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "stall",
+  "stall_warning",
+  "aoa_indicator",
+  "induced_drag",
+  "region_of_reversed_command",
+  "load_factor",
+  "p_factor",
+  "flaps",
+  "esp"
+ ],
+ "facts_used": [
+  "cockpit.aoa_since",
+  "speed.arc_white",
+  "speed.arc_green",
+  "acs.slow_stall_min_agl",
+  "speed.vfe_10",
+  "speed.vfe_10_30",
+  "acs.altitude_tol",
+  "acs.heading_tol",
+  "acs.slow_flight_speed_tol",
+  "acs.slow_stall_bank_tol",
+  "flaps.setting_20",
+  "flaps.setting_10",
+  "esp.low_speed_protection"
+ ],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "rudder",
+  "rudder_pedals",
+  "aileron",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "aoa_indicator",
+  "attitude",
+  "altitude_tape",
+  "throttle",
+  "flap_lever_indicator",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "كيف يصف ACS سرعة الطيران البطيء؟",
@@ -152,20 +213,50 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VII, Task A (Maneuvering During Slow Flight)"},
-  {"id": "AFH", "loc": "Chapter 5 (Maintaining Aircraft Control: slow flight)"},
-  {"id": "PHAK", "loc": "Chapter 5 (angle of attack, induced drag, left-turning tendencies)"},
-  {"id": "IM", "loc": "Sections 2, 4, 7 (airspeed markings, flap speed limits, stall warning)"},
-  {"id": "CAP172S", "loc": "AoA indicator; ESP"}
+  {
+   "id": "ACS",
+   "loc": "Area VII, Task A (Maneuvering During Slow Flight)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (Maintaining Aircraft Control: slow flight)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (angle of attack, induced drag, left-turning tendencies)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2, 4, 7 (airspeed markings, flap speed limits, stall warning)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator; ESP"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "معايير ACS للطيران البطيء: الدخول على ارتفاع تكتمل عنده المناورة فوق {{fact:acs.slow_stall_min_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والاتجاه {{fact:acs.heading_tol}}، والسرعة {{fact:acs.slow_flight_speed_tol}}، والميلان المحدد {{fact:acs.slow_stall_bank_tol}}، ودون إنذار انهيار.", "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task A؛ تحقق منها."},
-  {"claim_ar": "في الطيران البطيء تُصحح الارتفاع أساساً بالقدرة، والسرعة أساساً بوضع الأنف.", "reason": "صياغة تدريبية شائعة منسوبة إلى AFH الفصل 5 من الذاكرة؛ تحقق من النص في FAA-H-8083-3C."},
-  {"claim_ar": "الخروج: القدرة الكاملة، ثم الأنف بما يحفظ الارتفاع، ثم سحب القلابات على مراحل ({{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة) مع ازدياد السرعة.", "reason": "تطبيق لمنطق الهبوط المرفوض في IM Section 4، لا قائمة خاصة بالطيران البطيء في IM؛ تحقق من تسلسل المدرسة ومن AFH الفصل 5."},
-  {"claim_ar": "حماية السرعة المنخفضة في ESP تعمل تحت {{fact:esp.low_speed_protection}} وتدفع الأنف بلطف نحو الأسفل.", "reason": "من CAP172S ووصف P034؛ سلوك ESP في الطيران البطيء التدريبي وإمكانية إيقافه لم يُطابَقا مع ملحق POH لطائرة 172."},
-  {"claim_ar": "بداية القوسين الأبيض والأخضر سرعتا الانهيار بالقلابات الكاملة وبلا قلابات عند الوزن الأقصى.", "reason": "متسق مع P024 وP025؛ تعريف علامات المؤشر من IM Section 2 للتدريب فقط، وطابقه مع POH طائرات NXi."}
+  {
+   "claim_ar": "معايير ACS للطيران البطيء: الدخول على ارتفاع تكتمل عنده المناورة فوق {{fact:acs.slow_stall_min_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والاتجاه {{fact:acs.heading_tol}}، والسرعة {{fact:acs.slow_flight_speed_tol}}، والميلان المحدد {{fact:acs.slow_stall_bank_tol}}، ودون إنذار انهيار.",
+   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task A؛ تحقق منها."
+  },
+  {
+   "claim_ar": "في الطيران البطيء تُصحح الارتفاع أساساً بالقدرة، والسرعة أساساً بوضع الأنف.",
+   "reason": "صياغة تدريبية شائعة منسوبة إلى AFH الفصل 5 من الذاكرة؛ تحقق من النص في FAA-H-8083-3C."
+  },
+  {
+   "claim_ar": "الخروج: القدرة الكاملة، ثم الأنف بما يحفظ الارتفاع، ثم سحب القلابات على مراحل ({{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة) مع ازدياد السرعة.",
+   "reason": "تطبيق لمنطق الهبوط المرفوض في IM Section 4، لا قائمة خاصة بالطيران البطيء في IM؛ تحقق من تسلسل المدرسة ومن AFH الفصل 5."
+  },
+  {
+   "claim_ar": "حماية السرعة المنخفضة في ESP تعمل تحت {{fact:esp.low_speed_protection}} وتدفع الأنف بلطف نحو الأسفل.",
+   "reason": "من CAP172S ووصف P034؛ سلوك ESP في الطيران البطيء التدريبي وإمكانية إيقافه لم يُطابَقا مع ملحق POH لطائرة 172."
+  },
+  {
+   "claim_ar": "بداية القوسين الأبيض والأخضر سرعتا الانهيار بالقلابات الكاملة وبلا قلابات عند الوزن الأقصى.",
+   "reason": "متسق مع P024 وP025؛ تعريف علامات المؤشر من IM Section 2 للتدريب فقط، وطابقه مع POH طائرات NXi."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

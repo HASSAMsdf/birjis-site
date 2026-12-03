@@ -6,7 +6,9 @@
  "order": 83,
  "title_ar": "الانزلاق الأمامي للهبوط",
  "title_en": "Forward slip to a landing",
- "acs": ["IV.M"],
+ "acs": [
+  "IV.M"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -60,14 +62,27 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيح ودفة الاتجاه والقلابات وأنبوب بيتو وفتحة الضغط الساكن",
-   "parts": ["aileron", "rudder", "rudder_pedals", "control_wheel", "wing_flaps", "pitot_static"],
+   "parts": [
+    "aileron",
+    "rudder",
+    "rudder_pedals",
+    "control_wheel",
+    "wing_flaps",
+    "pitot_static"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
-   "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الانزلاق تحته وشريط السرعة والخانق وذراع القلابات",
+   "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الانزلاق في أعلاه تحت مؤشر الميلان، وشريط السرعة ومؤشر زاوية الهجوم والخانق وذراع القلابات",
    "panel": "nxi",
-   "hotspots": ["attitude", "airspeed_tape", "aoa_indicator", "throttle", "flap_lever_indicator"]
+   "hotspots": [
+    "attitude",
+    "airspeed_tape",
+    "aoa_indicator",
+    "throttle",
+    "flap_lever_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -91,10 +106,42 @@
    "text": "الانزلاق الأمامي يزيد النزول دون أن يزيد السرعة: جناح منخفض نحو الريح، ودواسة معاكسة، ومسار فوق خط المنتصف، وسرعة اقتراب ثابتة. اخرج منه بنعومة وفي وقت كافٍ قبل التسوية. تذكر توصية الدليل مع القلابات الكبيرة، وأبقِ الانزلاق قصيراً حين يكون الوقود قليلاً. وإن بقي الاقتراب غير مستقر فإعادة المحاولة هي القرار. والمرجع مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["forward_slip", "sideslip", "slip_skid_indicator", "coordinated_flight", "aileron", "rudder", "flaps", "crosswind_component", "aiming_point", "cross_controlled_stall", "stabilized_approach", "go_around"],
- "facts_used": ["flaps.setting_20"],
- "parts": ["aileron", "rudder", "rudder_pedals", "control_wheel", "wing_flaps", "flap_switch_indicator", "pitot_static", "fuel_selector_valve"],
- "cockpit": ["attitude", "airspeed_tape", "aoa_indicator", "throttle", "flap_lever_indicator", "turn_coordinator", "fuel_selector"],
+ "key_terms": [
+  "forward_slip",
+  "sideslip",
+  "slip_skid_indicator",
+  "coordinated_flight",
+  "aileron",
+  "rudder",
+  "flaps",
+  "crosswind_component",
+  "aiming_point",
+  "cross_controlled_stall",
+  "stabilized_approach",
+  "go_around"
+ ],
+ "facts_used": [
+  "flaps.setting_20"
+ ],
+ "parts": [
+  "aileron",
+  "rudder",
+  "rudder_pedals",
+  "control_wheel",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "pitot_static",
+  "fuel_selector_valve"
+ ],
+ "cockpit": [
+  "attitude",
+  "airspeed_tape",
+  "aoa_indicator",
+  "throttle",
+  "flap_lever_indicator",
+  "turn_coordinator",
+  "fuel_selector"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي يميز الانزلاق الأمامي عن الانزلاق الجانبي؟",
@@ -134,7 +181,7 @@
    "choices_ar": [
     "الانزلاق ممنوع منعاً تاماً في كل أوضاع القلابات",
     "لا يذكر شيئاً، فالانزلاق مسموح بلا تحفظ",
-    "يُنصح بتجنب الانزلاق الحاد مع قلابات أكثر من الوضع الثاني لاحتمال اهتزاز طفيف في دفة الارتفاع",
+    "يُنصح بتجنب الانزلاق الحاد مع قلابات أكثر من {{fact:flaps.setting_20}} لاحتمال اهتزاز طفيف في دفة الارتفاع",
     "يجب سحب القلابات كاملة قبل أي انزلاق"
    ],
    "answer": 2,
@@ -153,21 +200,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task M (Forward Slip to a Landing)"},
-  {"id": "AFH", "loc": "Chapter 9 (Approaches and Landings: slips, forward slip and sideslip, crosswind approach)"},
-  {"id": "AFH", "loc": "Chapter 5 (cross-control stall)"},
-  {"id": "PHAK8", "loc": "Chapter 8 (airspeed indicator, slip/skid indicator)"},
-  {"id": "IM", "loc": "Section 4 (Normal landing: amplified procedures)"},
-  {"id": "IM", "loc": "Section 7 (Fuel system note on uncoordinated flight)"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task M (Forward Slip to a Landing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (Approaches and Landings: slips, forward slip and sideslip, crosswind approach)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (cross-control stall)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (airspeed indicator, slip/skid indicator)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (Normal landing: amplified procedures)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (Fuel system note on uncoordinated flight)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يذكر IM في شرح الهبوط العادي توصية بتجنب الانزلاق الحاد مع قلابات أكثر من {{fact:flaps.setting_20}} بسبب ميل طفيف لاهتزاز دفة الارتفاع مع بعض تركيبات السرعة وزاوية الانزلاق وموقع مركز الثقل، وهي ليست حداً في قسم الحدود.", "reason": "من الذاكرة لنص IM Section 4 (Normal Landing)؛ لم يُتحقق من النص ولا من وجود لوحة تحذير أو حد في Section 2 لطائرات 172S الحالية (NXi). تحقق في IM وPOH قبل النشر."},
-  {"claim_ar": "يحذّر IM من إطالة الطيران غير المتناسق (انزلاق أو انحراف) حين يكون الوقود قليلاً في الخزان المستعمل، لأن مخرج الخزان قد ينكشف.", "reason": "من الذاكرة لملاحظة في IM Section 7 (Fuel System) أو Section 2؛ لم تُذكر كمية الوقود ولا المدة لأنهما غير موجودتين في content/facts. تحقق من النص وموضعه."},
-  {"claim_ar": "مؤشر السرعة في بعض الطائرات قد يخطئ كثيراً أثناء الانزلاق بسبب موقع أنبوب بيتو وفتحة الضغط الساكن.", "reason": "منسوبة إلى AFH الفصل 9؛ مقدار الخطأ في 172S غير معروف لنا، فلم يُذكر. تحقق من الصياغة في FAA-H-8083-3C."},
-  {"claim_ar": "عناصر مهمة ACS للانزلاق الأمامي: اختيار نقطة الملامسة، والتهيئة الصحيحة، والدخول والخروج بسلاسة، وربط جهة الانزلاق بالريح المستعرضة والانتقال إلى الانزلاق الجانبي، والملامسة بالسرعة والوضع المناسبين بلا انجراف وعلى خط المنتصف.", "reason": "ملخص من الذاكرة لـACS Area IV, Task M (FAA-S-ACS-6C)؛ مسافة التفاوت عن النقطة المحددة لم تُذكر لأنها غير موجودة في content/facts."},
-  {"claim_ar": "الانزلاق مفيد خاصة في الطائرات التي لا قلابات فيها، والخروج منه بتسوية الجناحين وتحرير الدواسة معاً وبنعومة، والتحرير المفاجئ يدير الأنف بسرعة وقد يزيد السرعة.", "reason": "إعادة صياغة من AFH الفصل 9 بكلماتنا؛ تحقق من النص في الطبعة 3C."}
+  {
+   "claim_ar": "يذكر IM في شرح الهبوط العادي توصية بتجنب الانزلاق الحاد مع قلابات أكثر من {{fact:flaps.setting_20}} بسبب ميل طفيف لاهتزاز دفة الارتفاع مع بعض تركيبات السرعة وزاوية الانزلاق وموقع مركز الثقل، وهي ليست حداً في قسم الحدود.",
+   "reason": "من الذاكرة لنص IM Section 4 (Normal Landing)؛ لم يُتحقق من النص ولا من وجود لوحة تحذير أو حد في Section 2 لطائرات 172S الحالية (NXi). تحقق في IM وPOH قبل النشر."
+  },
+  {
+   "claim_ar": "يحذّر IM من إطالة الطيران غير المتناسق (انزلاق أو انحراف) حين يكون الوقود قليلاً في الخزان المستعمل، لأن مخرج الخزان قد ينكشف.",
+   "reason": "من الذاكرة لملاحظة في IM Section 7 (Fuel System) أو Section 2؛ لم تُذكر كمية الوقود ولا المدة لأنهما غير موجودتين في content/facts. تحقق من النص وموضعه."
+  },
+  {
+   "claim_ar": "مؤشر السرعة في بعض الطائرات قد يخطئ كثيراً أثناء الانزلاق بسبب موقع أنبوب بيتو وفتحة الضغط الساكن.",
+   "reason": "منسوبة إلى AFH الفصل 9؛ مقدار الخطأ في 172S غير معروف لنا، فلم يُذكر. تحقق من الصياغة في FAA-H-8083-3C."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS للانزلاق الأمامي: اختيار نقطة الملامسة، والتهيئة الصحيحة، والدخول والخروج بسلاسة، وربط جهة الانزلاق بالريح المستعرضة والانتقال إلى الانزلاق الجانبي، والملامسة بالسرعة والوضع المناسبين بلا انجراف وعلى خط المنتصف.",
+   "reason": "ملخص من الذاكرة لـACS Area IV, Task M (FAA-S-ACS-6C)؛ مسافة التفاوت عن النقطة المحددة لم تُذكر لأنها غير موجودة في content/facts."
+  },
+  {
+   "claim_ar": "الانزلاق مفيد خاصة في الطائرات التي لا قلابات فيها، والخروج منه بتسوية الجناحين وتحرير الدواسة معاً وبنعومة، والتحرير المفاجئ يدير الأنف بسرعة وقد يزيد السرعة.",
+   "reason": "إعادة صياغة من AFH الفصل 9 بكلماتنا؛ تحقق من النص في الطبعة 3C."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

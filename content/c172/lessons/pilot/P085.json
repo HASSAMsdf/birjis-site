@@ -57,14 +57,27 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها والمروحة",
-   "parts": ["wing_flaps", "elevator", "elevator_trim_tab", "propeller"],
+   "parts": [
+    "wing_flaps",
+    "elevator",
+    "elevator_trim_tab",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة وسهم اتجاهه وشريط الارتفاع ومؤشر الموقف والخانق ومؤشر زاوية الهجوم",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "altitude_tape", "attitude", "throttle", "flap_lever_indicator", "trim_wheel_indicator", "aoa_indicator"]
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "attitude",
+    "throttle",
+    "flap_lever_indicator",
+    "trim_wheel_indicator",
+    "aoa_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -89,10 +102,46 @@
    "text": "الخانق لمجموع الطاقة، ودفة الارتفاع لتوزيعها، والقلابات لسحبها. اعرف حالتك مبكراً وصحح بهدوء، واستقر عند البوابة بالسرعة والتهيئة والمسار. وتحت سرعة معينة لا يمد المقود المسار بل القدرة. وإن لم يستقر الاقتراب فأعد المحاولة. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["energy_management", "kinetic_energy", "potential_energy", "region_of_reversed_command", "induced_drag", "stabilized_approach", "aiming_point", "trend_vector", "aoa_indicator", "flaps", "go_around", "stall"],
- "facts_used": ["speed.approach_noflap", "speed.approach_flaps30", "speed.vfe_10", "speed.vfe_10_30", "speed.best_glide", "cockpit.aoa_since"],
- "parts": ["wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "trim_wheel_indicator", "propeller", "engine_io360"],
- "cockpit": ["airspeed_tape", "altitude_tape", "attitude", "throttle", "flap_lever_indicator", "trim_wheel_indicator", "aoa_indicator"],
+ "key_terms": [
+  "energy_management",
+  "kinetic_energy",
+  "potential_energy",
+  "region_of_reversed_command",
+  "induced_drag",
+  "stabilized_approach",
+  "aiming_point",
+  "trend_vector",
+  "aoa_indicator",
+  "flaps",
+  "go_around",
+  "stall"
+ ],
+ "facts_used": [
+  "speed.approach_noflap",
+  "speed.approach_flaps30",
+  "speed.vfe_10",
+  "speed.vfe_10_30",
+  "speed.best_glide",
+  "cockpit.aoa_since"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "trim_wheel_indicator",
+  "propeller",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "attitude",
+  "throttle",
+  "flap_lever_indicator",
+  "trim_wheel_indicator",
+  "aoa_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "حسب تقسيم AFH للمسؤوليات، ما الذي يتحكم في مجموع طاقة الطائرة؟",
@@ -151,21 +200,58 @@
   }
  ],
  "sources": [
-  {"id": "AFH", "loc": "Chapter 4 (Energy Management: Mastering Altitude and Airspeed Control)"},
-  {"id": "AFH", "loc": "Chapter 9 (Approaches and Landings: stabilized approach concept)"},
-  {"id": "PHAK", "loc": "Chapter 5 (induced drag, region of reversed command)"},
-  {"id": "PHAK8", "loc": "Chapter 8 (airspeed trend vector)"},
-  {"id": "IM", "loc": "Sections 2, 4 (approach speeds, flap speed limits, best glide)"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "AFH",
+   "loc": "Chapter 4 (Energy Management: Mastering Altitude and Airspeed Control)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (Approaches and Landings: stabilized approach concept)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (induced drag)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (Aircraft Performance: region of reversed command)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (airspeed trend vector)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2, 4 (approach speeds, flap speed limits, best glide)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "تقسيم AFH للمسؤوليات: الخانق يتحكم في مجموع الطاقة، ودفة الارتفاع توزعها بين السرعة والارتفاع.", "reason": "من الذاكرة لـAFH الفصل 4 (FAA-H-8083-3C)؛ تحقق من الصياغة والموضع."},
-  {"claim_ar": "حالات الطاقة الأربع في الاقتراب وتصحيح كل منها (عالٍ وسريع، منخفض وبطيء، عالٍ وبطيء، منخفض وسريع).", "reason": "عرض تعليمي بكلماتنا مستوحى من AFH الفصلين 4 و9؛ لم يُطابَق مع جدول أو شكل محدد في الطبعة 3C."},
-  {"claim_ar": "شرح منطقة الأمر المعكوس منسوب إلى AFH الفصل 4 وPHAK الفصل 5.", "reason": "موضع الشرح في طبعتي AFH 3C وPHAK 25C من الذاكرة؛ تحقق من الفصلين."},
-  {"claim_ar": "معايير الاقتراب المستقر كما وردت في الدرس، والبوابة يحددها المدرب دون رقم.", "reason": "ملخص بكلماتنا لـAFH الفصل 9؛ لم يُذكر ارتفاع للبوابة لأنه غير موجود في content/facts ويختلف بين المدارس."},
-  {"claim_ar": "سهم الاتجاه على شريط السرعة يبيّن السرعة المتوقعة بعد ثوانٍ قليلة.", "reason": "وصف عام من PHAK الفصل 8 ووصف نقطة القمرة airspeed_tape؛ المدة الدقيقة في G1000 NXi لم تُذكر وتحتاج مطابقة مع CRG."}
+  {
+   "claim_ar": "تقسيم AFH للمسؤوليات: الخانق يتحكم في مجموع الطاقة، ودفة الارتفاع توزعها بين السرعة والارتفاع.",
+   "reason": "من الذاكرة لـAFH الفصل 4 (FAA-H-8083-3C)؛ تحقق من الصياغة والموضع."
+  },
+  {
+   "claim_ar": "حالات الطاقة الأربع في الاقتراب وتصحيح كل منها (عالٍ وسريع، منخفض وبطيء، عالٍ وبطيء، منخفض وسريع).",
+   "reason": "عرض تعليمي بكلماتنا مستوحى من AFH الفصلين 4 و9؛ لم يُطابَق مع جدول أو شكل محدد في الطبعة 3C."
+  },
+  {
+   "claim_ar": "شرح منطقة الأمر المعكوس منسوب إلى AFH الفصل 4 وPHAK الفصل 11.",
+   "reason": "موضع الشرح في طبعتي AFH 3C وPHAK 25C من الذاكرة؛ تحقق من الفصلين."
+  },
+  {
+   "claim_ar": "معايير الاقتراب المستقر كما وردت في الدرس، والبوابة يحددها المدرب دون رقم.",
+   "reason": "ملخص بكلماتنا لـAFH الفصل 9؛ لم يُذكر ارتفاع للبوابة لأنه غير موجود في content/facts ويختلف بين المدارس."
+  },
+  {
+   "claim_ar": "سهم الاتجاه على شريط السرعة يبيّن السرعة المتوقعة بعد ثوانٍ قليلة.",
+   "reason": "وصف عام من PHAK الفصل 8 ووصف نقطة القمرة airspeed_tape؛ المدة الدقيقة في G1000 NXi لم تُذكر وتحتاج مطابقة مع CRG."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

@@ -6,7 +6,9 @@
  "order": 91,
  "title_ar": "الانهيار مع القدرة",
  "title_en": "Power-on stalls",
- "acs": ["VII.C"],
+ "acs": [
+  "VII.C"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -21,7 +23,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "بعد الإقلاع يرفع طالب الأنف كثيراً ليتجاوز أشجاراً، أو ينعطف وهو يصعد بينما ينشغل بالراديو. القدرة عالية، والسرعة تنقص ببطء دون أن ينتبه، ثم ينخفض جناح فجأة. هذا ما يحاكيه الانهيار مع القدرة (Power-on stall)، ويسمى أيضاً انهيار الإقلاع والمغادرة. نتدرب عليه على ارتفاع آمن لنمنعه قرب الأرض.\n\nمهمة ACS (Area VII, Task C) تطلب تهيئة الإقلاع أو المغادرة أو الطيران المستوي كما يحدد الفاحص، وقدرة لا تقل عن {{fact:acs.power_on_stall_min_power}}، وطيراناً متناسقاً، ثم رفع الأنف بسلاسة إلى وضع يُحدث الانهيار، والتعرف على العلامات، والاستعادة فوراً بعد اكتمال الانهيار. نعتمد AFH الفصل 5، بكلماتنا."
+   "text": "بعد الإقلاع يرفع طالب الأنف كثيراً ليتجاوز أشجاراً، أو ينعطف وهو يصعد بينما ينشغل بالراديو. القدرة عالية، والسرعة تنقص ببطء دون أن ينتبه، ثم ينخفض جناح فجأة. هذا ما يحاكيه الانهيار مع القدرة (Power-on stall)، ويسمى أيضاً انهيار الإقلاع والمغادرة. نتدرب عليه على ارتفاع آمن لنمنعه قرب الأرض.\n\nمهمة ACS (Area VII, Task C) تطلب تهيئة الإقلاع أو المغادرة أو تهيئة الطيران العادي (Cruise) كما يحدد الفاحص، وقدرة لا تقل عن {{fact:acs.power_on_stall_min_power}}، وطيراناً متناسقاً، ثم رفع الأنف بسلاسة إلى وضع يُحدث الانهيار، والتعرف على العلامات، والاستعادة فوراً بعد اكتمال الانهيار. نعتمد AFH الفصل 5، بكلماتنا."
   },
   {
    "type": "text",
@@ -65,14 +67,28 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة والجناح والقلابات ودفة الاتجاه ودوّاساتها ودفة الارتفاع",
-   "parts": ["propeller", "wing", "wing_flaps", "rudder", "rudder_pedals", "elevator"],
+   "parts": [
+    "propeller",
+    "wing",
+    "wing_flaps",
+    "rudder",
+    "rudder_pedals",
+    "elevator"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق ومؤشر زاوية الهجوم وشريط السرعة ومؤشر الموقف وذراع القلابات",
    "panel": "nxi",
-   "hotspots": ["throttle", "aoa_indicator", "airspeed_tape", "attitude", "flap_lever_indicator", "ap_trim_disconnect"]
+   "hotspots": [
+    "throttle",
+    "aoa_indicator",
+    "airspeed_tape",
+    "attitude",
+    "flap_lever_indicator",
+    "ap_trim_disconnect"
+   ]
   },
   {
    "type": "callout",
@@ -91,10 +107,53 @@
    "text": "دواسة يمنى غير كافية. ورفع الأنف بسرعة كبيرة فيحدث انهيار متسارع. وخفض زاوية الهجوم غير كافٍ لأن الأنف كان عالياً جداً. ورفع الجناح المنخفض بالجنيح. والسحب المبكر بعد الاستعادة فيحدث انهيار ثانٍ. والتحديق في الأجهزة.\n\nالخلاصة: الانهيار مع القدرة يحاكي الإقلاع والصعود. الأنف أعلى، والدواسة اليمنى أكثر، والتناسق أهم. وفي الاستعادة خفّض زاوية الهجوم أولاً، ثم سوِّ الجناحين، ثم القدرة، ثم الصعود. والمرجع مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["power_on_stall", "stall", "angle_of_attack", "critical_angle_of_attack", "stall_warning", "aoa_indicator", "p_factor", "spiraling_slipstream", "torque_reaction", "coordinated_flight", "spin", "secondary_stall"],
- "facts_used": ["acs.power_on_stall_min_power", "acs.slow_stall_min_agl", "flaps.setting_10", "speed.rotate_normal", "acs.heading_tol", "acs.stall_max_bank", "acs.slow_stall_bank_tol", "speed.vx_sl", "speed.vy_sl", "cockpit.aoa_since"],
- "parts": ["propeller", "engine_io360", "wing", "wing_flaps", "flap_switch_indicator", "rudder", "rudder_pedals", "elevator", "aileron", "control_wheel"],
- "cockpit": ["throttle", "aoa_indicator", "airspeed_tape", "attitude", "flap_lever_indicator", "ap_trim_disconnect", "trim_wheel_indicator"],
+ "key_terms": [
+  "power_on_stall",
+  "stall",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "stall_warning",
+  "aoa_indicator",
+  "p_factor",
+  "spiraling_slipstream",
+  "torque_reaction",
+  "coordinated_flight",
+  "spin",
+  "secondary_stall"
+ ],
+ "facts_used": [
+  "acs.power_on_stall_min_power",
+  "acs.slow_stall_min_agl",
+  "flaps.setting_10",
+  "speed.rotate_normal",
+  "acs.heading_tol",
+  "acs.stall_max_bank",
+  "acs.slow_stall_bank_tol",
+  "speed.vx_sl",
+  "speed.vy_sl",
+  "cockpit.aoa_since"
+ ],
+ "parts": [
+  "propeller",
+  "engine_io360",
+  "wing",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "rudder",
+  "rudder_pedals",
+  "elevator",
+  "aileron",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "throttle",
+  "aoa_indicator",
+  "airspeed_tape",
+  "attitude",
+  "flap_lever_indicator",
+  "ap_trim_disconnect",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "أي موقف حقيقي يحاكيه الانهيار مع القدرة؟",
@@ -138,7 +197,7 @@
     "لأن المحرك يدفع الأنف إلى الأعلى بعد الاستعادة دائماً"
    ],
    "answer": 1,
-   "explain_ar": "مع القدرة يحدث الانهيار والأنف مرتفع جداً، فيلزم خفض أكبر لزاوية الهجوم حتى يتوقف المنبه. ومع ذلك تبقى الحركة حازمة لا عنيفة. والقلابات عادة مرفوعة أو قليلة في هذا الانهيار."
+   "explain_ar": "مع القدرة يحدث الانهيار والأنف مرتفع جداً، فقد يلزم تحريك الأنف مسافة أكبر حتى تنخفض زاوية الهجوم تحت الحرجة ويتوقف المنبه. أما الزاوية الحرجة نفسها فلا تتغير مع القدرة. ومع ذلك تبقى الحركة حازمة لا عنيفة. والقلابات عادة مرفوعة أو قليلة في هذا الانهيار."
   },
   {
    "q_ar": "بعد خفض زاوية الهجوم وتسوية الجناحين، ما الخطوة التالية في استعادة الانهيار مع القدرة؟",
@@ -153,21 +212,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VII, Task C (Power-On Stalls)"},
-  {"id": "AFH", "loc": "Chapter 5 (Maintaining Aircraft Control: power-on stalls, stall recovery, secondary stall)"},
-  {"id": "PHAK", "loc": "Chapter 5 (stalls, left-turning tendencies)"},
-  {"id": "IM", "loc": "Section 4 (normal takeoff: flap setting and speeds; climb speeds)"},
-  {"id": "IM", "loc": "Section 2 (maneuver limits)"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "ACS",
+   "loc": "Area VII, Task C (Power-On Stalls)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (Maintaining Aircraft Control: power-on stalls, stall recovery, secondary stall)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (stalls, left-turning tendencies)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (normal takeoff: flap setting and speeds; climb speeds)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (maneuver limits)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "معايير ACS للانهيار مع القدرة: تهيئة الإقلاع أو المغادرة أو الطيران المستوي، وقدرة لا تقل عن {{fact:acs.power_on_stall_min_power}}، والاستعادة فوق {{fact:acs.slow_stall_min_agl}}، والاتجاه {{fact:acs.heading_tol}} أو ميلان حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}}، والاستعادة فوراً بعد اكتمال الانهيار.", "reason": "حقائق مقترحة بحالة needs_review في content/facts.d (P087، P089، P090، P091)، من الذاكرة لـFAA-S-ACS-6C Area VII, Task C؛ تحقق منها."},
-  {"claim_ar": "الإبطاء قرب سرعة الإقلاع، مثل سرعة رفع الأنف {{fact:speed.rotate_normal}}، ثم ضبط القدرة ورفع الأنف.", "reason": "الحقيقة speed.rotate_normal بحالة needs_review (من الدرس P076)؛ طريقة الدخول ملخص من الذاكرة لـAFH الفصل 5، تحقق منها ومن POH."},
-  {"claim_ar": "ترتيب الاستعادة: فصل الطيار الآلي، ثم خفض زاوية الهجوم، ثم تسوية الجناحين، ثم القدرة، ثم العودة إلى المسار.", "reason": "من الذاكرة لإجراء استعادة الانهيار في AFH الفصل 5 (FAA-H-8083-3C)؛ متسق مع P025 وP090. تحقق من الصياغة."},
-  {"claim_ar": "التيار الحلزوني من المروحة فوق الجناح قد يجعل الانهيار مع القدرة أشد مفاجأة.", "reason": "شرح عام من الذاكرة (AFH الفصل 5)؛ سلوك 172S تحديداً لم يُتحقق منه."},
-  {"claim_ar": "الدوران اللولبي المقصود غير مسموح في الفئة العادية.", "reason": "من الذاكرة لحدود المناورات في IM Section 2؛ تحقق من النص في POH طائرتك. لم يُذكر أي اعتماد لفئة أخرى عمداً."}
+  {
+   "claim_ar": "معايير ACS للانهيار مع القدرة: تهيئة الإقلاع أو المغادرة أو تهيئة الطيران العادي (Cruise)، وقدرة لا تقل عن {{fact:acs.power_on_stall_min_power}}، والاستعادة فوق {{fact:acs.slow_stall_min_agl}}، والاتجاه {{fact:acs.heading_tol}} أو ميلان حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}}، والاستعادة فوراً بعد اكتمال الانهيار.",
+   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d (P087، P089، P090، P091)، من الذاكرة لـFAA-S-ACS-6C Area VII, Task C؛ تحقق منها."
+  },
+  {
+   "claim_ar": "الإبطاء قرب سرعة الإقلاع، مثل سرعة رفع الأنف {{fact:speed.rotate_normal}}، ثم ضبط القدرة ورفع الأنف.",
+   "reason": "الحقيقة speed.rotate_normal بحالة needs_review (من الدرس P076)؛ طريقة الدخول ملخص من الذاكرة لـAFH الفصل 5، تحقق منها ومن POH."
+  },
+  {
+   "claim_ar": "ترتيب الاستعادة: فصل الطيار الآلي، ثم خفض زاوية الهجوم، ثم تسوية الجناحين، ثم القدرة، ثم العودة إلى المسار.",
+   "reason": "من الذاكرة لإجراء استعادة الانهيار في AFH الفصل 5 (FAA-H-8083-3C)؛ متسق مع P025 وP090. تحقق من الصياغة."
+  },
+  {
+   "claim_ar": "التيار الحلزوني من المروحة فوق الجناح قد يجعل الانهيار مع القدرة أشد مفاجأة.",
+   "reason": "شرح عام من الذاكرة (AFH الفصل 5)؛ سلوك 172S تحديداً لم يُتحقق منه."
+  },
+  {
+   "claim_ar": "الدوران اللولبي المقصود غير مسموح في الفئة العادية.",
+   "reason": "من الذاكرة لحدود المناورات في IM Section 2؛ تحقق من النص في POH طائرتك. لم يُذكر أي اعتماد لفئة أخرى عمداً."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"
