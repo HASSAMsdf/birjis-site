@@ -6,9 +6,12 @@
  "order": 98,
  "title_ar": "الهبوط الاضطراري السريع ومعدات النجاة",
  "title_en": "Emergency descent and survival gear",
- "acs": ["IX.A", "IX.D"],
+ "acs": [
+  "IX.A",
+  "IX.D"
+ ],
  "level": "intermediate",
- "duration_min": 13,
+ "duration_min": 11,
  "objectives_ar": [
   "أن يميّز المواقف التي تتطلب نزولاً سريعاً، مثل الحريق والدخان والحالة الطبية.",
   "أن ينفّذ النزول السريع بمنطق AFH: قدرة الخمول، وميلان معتدل، وسرعة ضمن حدود الهيكل، وتسوية في الوقت المناسب.",
@@ -52,7 +55,14 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وشريط السرعة ومؤشر الموقف وذراع القلابات ومفتاح ELT",
    "panel": "nxi",
-   "hotspots": ["throttle", "airspeed_tape", "attitude", "altitude_tape", "flap_lever_indicator", "elt_remote"]
+   "hotspots": [
+    "throttle",
+    "airspeed_tape",
+    "attitude",
+    "altitude_tape",
+    "flap_lever_indicator",
+    "elt_remote"
+   ]
   },
   {
    "type": "text",
@@ -72,7 +82,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT وحجرة الأمتعة وباب المقصورة وأحزمة الأمان",
-   "parts": ["elt", "baggage_compartment", "cabin_door", "safety_belts"],
+   "parts": [
+    "elt",
+    "baggage_compartment",
+    "cabin_door",
+    "safety_belts"
+   ],
    "mode": "focus"
   },
   {
@@ -92,10 +107,47 @@
    "text": "عدم النظر تحت الطائرة قبل النزول؛ وتجاوز حد السرعة؛ وسرعة عالية في الاضطراب؛ والتسوية المتأخرة أو العنيفة؛ والطيران فوق الصحراء بلا ماء؛ ونسيان إحاطة الركاب.\n\nالخلاصة: قدرة الخمول، وميلان معتدل، وسرعة ضمن الحدود حسب الهواء والهيكل، وتسوية مبكرة. واحمل ما يبقيك حياً حتى يصل الإنقاذ. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["emergency_descent", "load_factor", "maneuvering_speed", "never_exceed_speed", "flap_extended_speed", "elt", "cospas_sarsat", "fire_extinguisher", "survival_kit", "signal_mirror", "flotation_gear", "passenger_briefing"],
- "facts_used": ["afh.emergency_descent_bank", "speed.vne", "speed.va_2550", "speed.vfe_10", "speed.vfe_10_30", "elt.freqs_im", "elt.freq_406", "flightplan.sar_after_eta"],
- "parts": ["elt", "baggage_compartment", "cabin_door", "safety_belts", "wing_flaps", "engine_io360"],
- "cockpit": ["throttle", "airspeed_tape", "attitude", "altitude_tape", "flap_lever_indicator", "elt_remote", "com_ff_transfer"],
+ "key_terms": [
+  "emergency_descent",
+  "load_factor",
+  "maneuvering_speed",
+  "never_exceed_speed",
+  "flap_extended_speed",
+  "elt",
+  "cospas_sarsat",
+  "fire_extinguisher",
+  "survival_kit",
+  "signal_mirror",
+  "flotation_gear",
+  "passenger_briefing"
+ ],
+ "facts_used": [
+  "afh.emergency_descent_bank",
+  "speed.vne",
+  "speed.va_2550",
+  "speed.vfe_10",
+  "speed.vfe_10_30",
+  "elt.freqs_im",
+  "elt.freq_406",
+  "flightplan.sar_after_eta"
+ ],
+ "parts": [
+  "elt",
+  "baggage_compartment",
+  "cabin_door",
+  "safety_belts",
+  "wing_flaps",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "throttle",
+  "airspeed_tape",
+  "attitude",
+  "altitude_tape",
+  "flap_lever_indicator",
+  "elt_remote",
+  "com_ff_transfer"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يُدخل الطيار الطائرة في انعطاف بميلان معتدل أثناء النزول السريع؟",
@@ -154,21 +206,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IX, Task A (Emergency Descent) and Task D (Emergency Equipment and Survival Gear)"},
-  {"id": "AFH", "loc": "Chapter 18 (Emergency Procedures: emergency descents; emergency equipment and survival gear)"},
-  {"id": "AIM", "loc": "Chapter 6, Section 2 (Emergency Services Available to Pilots: ELT, search and rescue) (verify)"},
-  {"id": "IM", "loc": "Section 2 (airspeed limitations); Section 7 (ELT, fire extinguisher)"},
-  {"id": "PHAK", "loc": "Chapter 5 (load factor, maneuvering speed)"}
+  {
+   "id": "ACS",
+   "loc": "Area IX, Task A (Emergency Descent) and Task D (Emergency Equipment and Survival Gear)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (Emergency Procedures: emergency descents; emergency equipment and survival gear)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Section 2 (Emergency Services Available to Pilots: ELT, search and rescue) (verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (airspeed limitations); Section 7 (ELT, fire extinguisher)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (load factor, maneuvering speed)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "منطق النزول السريع في AFH: القدرة إلى الخمول، وميلان نحو {{fact:afh.emergency_descent_bank}}، وأعلى سرعة يسمح بها الموقف دون تجاوز الحدود، وسرعة المناورة في الاضطراب، وسرعة أقل عند الشك في الهيكل، والسرعة العالية قد تطفئ حريق المحرك، وعدم إطالة التدريب لتبريد الأسطوانات.", "reason": "ملخص من الذاكرة لـAFH الفصل 18؛ قيمة الميلان حقيقة مقترحة needs_review في content/facts.d/P098.json. لم يُتحقق من وجود إجراء نزول سريع خاص في POH طائرة 172S."},
-  {"claim_ar": "حدود السرعة {{fact:speed.vne}} و{{fact:speed.va_2550}} و{{fact:speed.vfe_10}} و{{fact:speed.vfe_10_30}}.", "reason": "من IM إصدار 2004؛ مطابقتها لـPOH طائرات NXi الحالية قيد التحقق."},
-  {"claim_ar": "يرسل ELT على {{fact:elt.freqs_im}} حسب IM 2004، والأجهزة الحديثة على {{fact:elt.freq_406}} الذي تلتقطه الأقمار الصناعية.", "reason": "حزمة الكاتب: نوع ELT في 172S الحالية وتردد 406 needs_review؛ والقول إن الأقمار تعالج إشارة 406 وحدها من المعرفة العامة ولم يُتحقق منه في AIM."},
-  {"claim_ar": "تبدأ إجراءات البحث بعد نحو {{fact:flightplan.sar_after_eta}} من وقت الوصول المقدر إن لم تُغلق خطة الطيران.", "reason": "حقيقة needs_review من الدرس P058، من الذاكرة لـAIM؛ والإجراء عند السلطة المحلية قد يختلف."},
-  {"claim_ar": "محتوى عدة النجاة المقترح، ونصيحة البقاء قرب الطائرة بعد الهبوط.", "reason": "إرشادات عامة متسقة مع AFH وAIM حسب الذاكرة، وليست قائمة رسمية؛ تحقق منها وكيّفها مع المنطقة."},
-  {"claim_ar": "موضع المطفأة وجهاز ELT ومفتاحه في 172S.", "reason": "ملف القمرة يذكر موضع المفتاح حسب لوحة NAV III الأقدم؛ تحقق من مواضعها في طائرتك."}
+  {
+   "claim_ar": "منطق النزول السريع في AFH: القدرة إلى الخمول، وميلان نحو {{fact:afh.emergency_descent_bank}}، وأعلى سرعة يسمح بها الموقف دون تجاوز الحدود، وسرعة المناورة في الاضطراب، وسرعة أقل عند الشك في الهيكل، والسرعة العالية قد تطفئ حريق المحرك، وعدم إطالة التدريب لتبريد الأسطوانات.",
+   "reason": "ملخص من الذاكرة لـAFH الفصل 18؛ قيمة الميلان حقيقة مقترحة needs_review في content/facts.d/P098.json. لم يُتحقق من وجود إجراء نزول سريع خاص في POH طائرة 172S."
+  },
+  {
+   "claim_ar": "حدود السرعة {{fact:speed.vne}} و{{fact:speed.va_2550}} و{{fact:speed.vfe_10}} و{{fact:speed.vfe_10_30}}.",
+   "reason": "من IM إصدار 2004؛ مطابقتها لـPOH طائرات NXi الحالية قيد التحقق."
+  },
+  {
+   "claim_ar": "يرسل ELT على {{fact:elt.freqs_im}} حسب IM 2004، والأجهزة الحديثة على {{fact:elt.freq_406}} الذي تلتقطه الأقمار الصناعية.",
+   "reason": "حزمة الكاتب: نوع ELT في 172S الحالية وتردد 406 needs_review؛ والقول إن الأقمار تعالج إشارة 406 وحدها من المعرفة العامة ولم يُتحقق منه في AIM."
+  },
+  {
+   "claim_ar": "تبدأ إجراءات البحث بعد نحو {{fact:flightplan.sar_after_eta}} من وقت الوصول المقدر إن لم تُغلق خطة الطيران.",
+   "reason": "حقيقة needs_review من الدرس P058، من الذاكرة لـAIM؛ والإجراء عند السلطة المحلية قد يختلف."
+  },
+  {
+   "claim_ar": "محتوى عدة النجاة المقترح، ونصيحة البقاء قرب الطائرة بعد الهبوط.",
+   "reason": "إرشادات عامة متسقة مع AFH وAIM حسب الذاكرة، وليست قائمة رسمية؛ تحقق منها وكيّفها مع المنطقة."
+  },
+  {
+   "claim_ar": "موضع المطفأة وجهاز ELT ومفتاحه في 172S.",
+   "reason": "ملف القمرة يذكر موضع المفتاح حسب لوحة NAV III الأقدم؛ تحقق من مواضعها في طائرتك."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"
