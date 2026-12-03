@@ -83,6 +83,10 @@ export async function entitlementsOf(uid) {
   return out;
 }
 // grant or extend: expires_at = max(expires_at, now) + days. `applyId` makes it idempotent (a payment or voucher is applied once).
+// applied[] keeps the last 50 other ids, and EVERY seed-code id (seed:<h16>:<section>): a seed code redeemed on this account is never
+// applied again, however many grants come after it, even when its redemption was cut short before its marker's done (security review:
+// a seed code replayed once 50 later grants pushed its id out). That is one id more per seed code redeemed on the account.
+const isSeedId = (x) => String(x).startsWith("seed:");
 export async function grant(uid, sec, days, source, applyId, now = Date.now()) {
   if (!sectionById(sec)) throw new Error("unknown section");
   const db = await cdb(), k = entKey(uid, sec);
@@ -90,9 +94,10 @@ export async function grant(uid, sec, days, source, applyId, now = Date.now()) {
     const cur = await db.getMeta(k), e = cur?.data;
     if (e && applyId && (e.applied || []).includes(applyId)) return { entitlement: e, already: true };
     const base = e && e.status === "active" ? Math.max(Date.parse(e.expires_at), now) : now;
+    const ids = [...(e?.applied || []), ...(applyId ? [applyId] : [])]; let others = ids.filter((x) => !isSeedId(x)).length;
     const next = { user_id: uid, section_id: Number(sec), starts_at: e?.status === "active" && e?.starts_at ? e.starts_at : new Date(now).toISOString(),
       expires_at: new Date(base + days * DAY).toISOString(), status: "active", source, last_payment_id: applyId || e?.last_payment_id || null,
-      applied: [...(e?.applied || []), ...(applyId ? [applyId] : [])].slice(-50), updated_at: new Date(now).toISOString() };
+      applied: ids.filter((x) => isSeedId(x) || others-- <= 50), updated_at: new Date(now).toISOString() };
     if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return { entitlement: next, already: false };
   }
   throw new Error("entitlement write conflict");

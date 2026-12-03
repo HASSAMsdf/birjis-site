@@ -367,11 +367,12 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 // answered 400 already_yours and was never logged, for sections and for the owner code). TEST codes pushed into SEED_CODES, taken out after.
 { const hOf = (c) => SD.seedHash(SD.seedNorm(c)), D365 = 365 * 86400_000, extra = [];
   const add = (kind, batch) => { const code = SD.newSeedCode(), h = hOf(code); extra.push(kind === "owner" ? { h, kind, batch } : { h, kind, sections: [1, 2, 3], days: 365, batch }); return code; };
-  const cR = add("sections", "test-replay"), cT = add("sections", "test-cut"), cO = add("owner", "test-owner-cut"), cC = add("sections", "test-race"), cS = add("sections", "test-same");
+  const cR = add("sections", "test-replay"), cT = add("sections", "test-cut"), cO = add("owner", "test-owner-cut"), cC = add("sections", "test-race"), cS = add("sections", "test-same"),
+    cA = add("sections", "test-cut-late");
   const nAudit = async (action, email) => (await C.auditList(1000)).filter((a) => a.action === action && a.target === email).length;
   const ends = async (id) => { const o = []; for (const s of [1, 2, 3]) { const e = await C.getEntitlement(id, s); o.push(e && e.status === "active" ? Date.parse(e.expires_at) : 0); } return o; };
   // a store whose first write of one key throws (a Blobs error or a timeout half-way), otherwise the store itself
-  const failOnce = (s, key) => { let armed = true; return { ...s, set: async (k, v, c) => { if (armed && k === key) { armed = false; throw new Error("test: write failed half-way"); } return s.set(k, v, c); } }; };
+  const failOnce = (s, key) => { let armed = true; return { ...s, set: async (k, v, c) => { if (armed && (typeof key === "function" ? key(k) : k === key)) { armed = false; throw new Error("test: write failed half-way"); } return s.set(k, v, c); } }; };
   SC.SEED_CODES.push(...extra);
   try {
     // replay: redeemed, then 50 later grants on every section (vouchers, payments...), then the same code again: nothing more
@@ -397,6 +398,17 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     ok(o1.st === 500 && oHalf !== true && r.st === 200 && r.j.kind === "owner" && r.j.owner === true && meO.owner === true && meO.admin === true && (await US.get("seed-owner/" + hOf(cO)))?.done === true
       && (await nAudit("owner_claim", "owner-cut@example.com")) === 1, "owner code: a claim cut short after its marker (500) -> the same account again: 200, owner and admin, done, exactly one owner_claim entry " + o1.st + "/" + r.st);
     r = await call(fns.redeem, "/api/redeem", { code: cO }, { cookie: CO }); ok(r.st === 400 && r.j.error === "already_yours" && (await nAudit("owner_claim", "owner-cut@example.com")) === 1, "owner code: ...and once more -> already_yours");
+    // cut short after every grant (the audit write fails, so no done), then 50 later grants on each section before the resend: applied[]
+    // keeps every seed id, so the resend only finishes the redemption (200, logged once) and adds no day
+    const CA = await signup("cut-late@example.com"), ca = await uid("cut-late@example.com"), hA = hOf(cA).slice(0, 16);
+    globalThis.__BIRJIS_TEST_COMMERCE = failOnce(cm, (k) => k.startsWith("audit/") && k.endsWith("-" + hA)); const a1 = await call(fns.redeem, "/api/redeem", { code: cA }, { cookie: CA }); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+    const aGranted = await ends(ca), aMark = await cm.get("seed/" + hOf(cA));
+    for (let i = 0; i < 60; i++) for (const s of [1, 2, 3]) await C.grant(ca, s, 1, "voucher", `vch:late-test-${i}`);
+    const a60 = await ends(ca), ap = (await C.getEntitlement(ca, 2)).applied; r = await call(fns.redeem, "/api/redeem", { code: cA }, { cookie: CA }); const a61 = await ends(ca);
+    ok(a1.st === 500 && aGranted.every((x) => x > 0) && aMark && !aMark.done && ap.includes(`seed:${hA}:2`) && ap.length === 51 && ap.filter((x) => !x.startsWith("seed:")).join() === Array.from({ length: 50 }, (_, i) => `vch:late-test-${i + 10}`).join(),
+      "grant(): applied[] keeps the seed id and the last 50 other ids, after 60 later grants " + ap.length);
+    ok(r.st === 200 && r.j.kind === "sections" && a61.every((x, i) => x === a60[i]) && (await cm.get("seed/" + hOf(cA)))?.done === true && (await nAudit("seed_redeem", "cut-late@example.com")) === 1,
+      "seed code: cut short before done, 60 later grants, then the resend -> 200, 0 extra days, done, one audit entry " + r.st + " " + JSON.stringify(a61.map((x, i) => (x - a60[i]) / 86400_000)));
     // at the same moment (the in-memory stores yield between every read and write, like network round trips)
     const slow = (s) => { const y = () => new Promise((res) => setTimeout(res, Math.random() * 3)), w = {}; for (const f of ["get", "getMeta", "set", "del", "list"]) w[f] = async (...a) => { await y(); const v = await s[f](...a); await y(); return v; }; return w; };
     const racers = Array.from({ length: 20 }, (_, i) => ({ id: `race-${i}-${crypto.randomBytes(3).toString("hex")}`, email: `race${i}@example.com` }));
