@@ -1,10 +1,16 @@
 #!/usr/bin/env node
 // The owner's review copy for Claude (NOT the website): dist/review/index.html is one page with every Cessna 172 lesson (drafts
-// included) and the 100 part cards in full, in the site's own look; dist/review/atlas.html is the airliner app (the Claude copy,
-// dist/aircraft-atlas.html, which ./build.sh makes). It holds paid content, so it is published only as a private Claude artifact
-// for review and never goes to dist/site (Netlify). The 3D viewer, the cockpit, Meyslon and payments need the server: they are
-// reviewed on the Netlify deploy preview instead.   Run: node tools/pages/review_book.mjs   (after npm run build)
+// included) and the 100 part cards in full, in the site's own look; dist/review/c172.html is the new Cessna 172 3D viewer (site/v2/viewer,
+// three r187, the 100 named parts) working with no server: one inline script, the fonts, the styles and the data inline, not one request
+// to any host; dist/review/atlas.html is the airliner app (the Claude copy, dist/aircraft-atlas.html, which ./build.sh makes), told by
+// window.BIRJIS_C172 to open c172.html and index.html from its «Cessna 172» button and its section-1 Home card. It holds paid content,
+// so it is published only as a private Claude artifact for review and never goes to dist/site (Netlify). The cockpit, Meyslon and
+// payments need the server: they are reviewed on the Netlify deploy preview instead.
+// Links between the pages: index.html#E001 (a lesson), index.html#part-<id with - for _> (a part card), c172.html#parts=a,b&mode=xray
+// (parts lit on the plane; the hash, not ?parts=, because only the hash never reaches the server that hosts the copy).
+// Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { loadFacts, loadGlossary, loadLessons, loadParts } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
@@ -19,8 +25,8 @@ const ctx = { facts: FACTS, glossary: GLOSS, sources: SOURCES, diagrams: new Set
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
 const STATUS = { draft: "مسودة", needs_review: "قيد المراجعة", reviewed: "تمت مراجعته", published: "منشور" };
 const pid = (id) => "part-" + id.replace(/_/g, "-");   // a view name is letters, digits and hyphens only
-const fix = (html) => html   // the links of the site become places in this page; what needs the server says so
-  .replace(/href="\/c172\/\?parts=([^"&#]+)[^"]*"/g, (_, p) => `href="#${pid(decodeURIComponent(p.split(",")[0]))}"`)
+const fix = (html) => html   // the links of the site become places in this copy; what needs the server says so
+  .replace(/href="\/c172\/\?parts=([^"&#]+)(?:&(?:amp;)?mode=([a-z]+))?[^"]*"/g, (_, p, m) => `href="c172.html#parts=${esc(p)}${m ? "&amp;mode=" + m : ""}"`)
   .replace(/href="\/c172\/cockpit\/\?[^"]*"/g, 'role="link" aria-disabled="true" title="القمرة التفاعلية تعمل في الموقع نفسه (معاينة Netlify)"');
 const counts = { lessons: 0, drafts: 0, parts: 0, nr: 0 };
 
@@ -58,6 +64,7 @@ PCAT.forEach((c, i) => {
 <p class="crumbs"><a href="#">الفهرس</a> / القطع / ${c.no} من 100</p>
 <h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من 100</p>
 <div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
+<a class="cta show3d" href="c172.html#parts=${esc(c.id)}"><span class="ic" aria-hidden="true">◎</span><span>اعرضها على الطائرة<small>${esc(c.name_ar)}</small></span></a>
 ${!P ? '<p class="muted">البطاقة التفصيلية لم تُكتب بعد.</p>' : `${P.status !== "published" && P.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
 ${P.function_ar ? `<p class="lead">${inline(P.function_ar, F)}</p>` : ""}
 <h2>الوصف</h2>${String(P.description_ar).split(/\n\s*\n/).map((x) => `<p>${inline(x, F)}</p>`).join("")}
@@ -102,14 +109,7 @@ const faces = [400, 700].flatMap((w) => [["arabic", AR], ["latin", LA]].map(([s,
   .concat(`@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(${font("ibm-plex-mono-latin-400-normal.woff2")}) format('woff2')}`).join("\n");
 const css = fs.readFileSync(path.join(ROOT, "site/v2/base.css"), "utf8");
 const n = (x) => new Intl.NumberFormat("en-US").format(x);
-const html = `<title>بيرجس: نسخة المراجعة</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="robots" content="noindex">
-<style>
-${faces}
-${css}
-/* review copy: one page, a view per hash (#E001, #P001, #part-…); the index is the start view */
-body{min-height:0}
+const RV_CSS = `body{min-height:0}
 .rv-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-block-end:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
 .rv-in{max-width:var(--max);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -133,7 +133,15 @@ main.rv-in{padding-block:20px 48px;display:block}
 a[aria-disabled="true"]{opacity:.7;cursor:default}
 [data-v="report"] a,[data-v="report"] code{overflow-wrap:anywhere;word-break:break-word}
 .rv-app{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-block:8px 18px}
-.rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}
+.rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}`;
+const html = `<title>بيرجس: نسخة المراجعة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<style>
+${faces}
+${css}
+/* review copy: one page, a view per hash (#E001, #P001, #part-…); the index is the start view */
+${RV_CSS}
 </style>
 <div dir="rtl" lang="ar">
 <header class="rv-top"><div class="rv-in"><a class="rv-brand" href="#">بيرجس <small>نسخة المراجعة</small></a><p class="rv-note">${NOTICE}. هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).</p></div></header>
@@ -147,6 +155,7 @@ a[aria-disabled="true"]{opacity:.7;cursor:default}
 <div><b>${n(counts.drafts)}</b><span>درساً بحالة مسودة (تنتظر مراجعة بشرية)</span></div>
 <div><b>${n(counts.nr)}</b><span>نقطة «قيد التحقق» داخل المحتوى</span></div>
 </div>
+<div class="rv-app"><p>المجسّم الجديد لسيسنا 172 يشتغل هنا بلا خادم: 100 قطعة مسمّاة، والتفكيك، والأشعة السينية، والمقطع، والأنظمة، ومختبر المحرك، والجولات الموجّهة. اضغط أي قطعة لتفتح بطاقتها هنا.</p><a class="btn" href="c172.html">افتح المجسّم ثلاثي الأبعاد (100 قطعة)</a></div>
 ${REPORT ? `<div class="rv-app"><p>التقرير النهائي: شنو خلص بالأرقام، شلون تجرّبه، شنو نحتاج منك، والمخاطر الباقية.</p><a class="btn" href="#report">اقرأ التقرير النهائي</a></div>` : ""}
 <div class="rv-app"><p>التطبيق القديم (A380 و747 و737، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
@@ -183,7 +192,56 @@ ${arts.join("\n")}
 `;
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.html"), html);
+
+// ---------- c172.html: the site's Cessna viewer (site/v2/viewer + three r187) as one inline script, with no server and no request
+// The viewer needs nothing from common.js (no account, no /api call): it reads #v3d's data-parts and keeps its quality and the parts
+// seen in localStorage (guarded). Its links point at this copy's views (window.BIRJIS_VIEWER_LINKS); the cockpit and Meyslon need the site.
+const built = await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/viewer/main.js")], bundle: true, write: false, format: "iife", minify: true, target: ["es2020", "chrome80", "safari14"],
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, legalComments: "eof", logLevel: "warning" });
+const js = built.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");   // never ends the inline <script> early (inside JS text "<\/" is "</")
+if (/<!--/.test(js) || /\bimport\s*\(/.test(js)) throw new Error("review book: the viewer bundle has <!-- or a dynamic import left; it must be one self-contained script");
+const v2dir = path.join(ROOT, "dist/site/v2"), dataDir = fs.existsSync(v2dir) ? fs.readdirSync(v2dir).filter((d) => fs.existsSync(path.join(v2dir, d, "site-data.js"))) : [];
+if (dataDir.length !== 1) throw new Error("review book: expected one dist/site/v2/<hash>/site-data.js (run npm run build)");
+const siteData = fs.readFileSync(path.join(v2dir, dataDir[0], "site-data.js"), "utf8").replace(/</g, "\\u003c") + 'window.BIRJIS_ASSET="";';   // the site's own data (build.mjs); "<" only occurs inside its strings
+const VIEW_LINKS = 'window.BIRJIS_VIEWER_LINKS={part:function(id){return "index.html#part-"+String(id).replace(/_/g,"-")},lesson:function(id){return "index.html#"+id},ask:null,cockpit:null};';
+const c172 = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيرجس: مجسّم سيسنا 172</title>
+<meta name="robots" content="noindex">
+<style>
+${faces}
+${css}
+${RV_CSS}
+.rv-c7{width:100%;box-sizing:border-box}   /* a flex item of body with auto margins would shrink to its content */
+.rv-c7 h1{margin-block:4px 6px}.rv-c7 .lead{margin-block:0 4px}
+.rv-c7 .viewer{margin-block:8px 16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="rv-top"><div class="rv-in"><a class="rv-brand" href="index.html">بيرجس <small>نسخة المراجعة</small></a><p class="rv-note">${NOTICE}. مجسّم سيسنا 172 يشتغل هنا بلا خادم.</p></div></header>
+<main class="rv-in rv-c7" id="main">
+<h1>مجسّم سيسنا 172 ثلاثي الأبعاد</h1>
+<p class="lead">100 قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته وتفتح بطاقته. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
+<div class="toolbar"><a class="btn ghost" href="index.html">دروس المهندس والطيار والقطع</a><a class="btn ghost" href="atlas.html">التطبيق القديم</a></div>
+<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-autostart data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
+<div class="poster"><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p><p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
+<details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items rv-list">${PCAT.map((p) => `<li><a href="index.html#${pid(p.id)}"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
+<p class="muted" style="font-size:13px">المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم. القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).</p></section>
+<p class="disclaimer">${esc(DISCLAIMER)}</p>
+</main>
+<script>${siteData}${VIEW_LINKS}</script>
+<script>${js}</script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(OUT, "c172.html"), c172);
+
 const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
-if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n' + fs.readFileSync(atlas, "utf8"));   // a second page of an artifact gets no wrapper of its own
+// a second page of an artifact gets no wrapper of its own; BIRJIS_C172 sends its «Cessna 172» button and section-1 card here (191-x_c172.js c7Where)
+if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
 else console.warn("review book: dist/aircraft-atlas.html missing (run ./build.sh); atlas.html not written");
-console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB)`);
+console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB), c172.html (${Math.round(Buffer.byteLength(c172) / 1024)} KB, viewer script ${Math.round(js.length / 1024)} KB)`);
