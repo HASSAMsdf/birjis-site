@@ -59,6 +59,13 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
     await pg.fill('#si input[name=email]', 't@example.com'); await pg.fill('#si input[name=password]', 'password-123'); await pg.click('#si button[value=login]');
     await pg.waitForURL((u) => !u.search.includes('next='), { timeout: 8000 }).catch(() => {}); const at = new URL(pg.url());
     ok(at.host === new URL(U).host && at.pathname === want, `sign-in with ?next=${q} lands on ${at.host === new URL(U).host ? at.pathname : at.href}`); await pg.close(); }
+  { // a new account: the server answers 201 Created, which is a success too
+    pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+    await pg.route('**/api/auth/register', (r) => r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.goto(U + '/account/?next=/about/'); await pg.waitForSelector('#si');
+    await pg.fill('#si input[name=email]', 't@example.com'); await pg.fill('#si input[name=password]', 'password-123'); await pg.click('#si button[value=register]');
+    await pg.waitForURL((u) => u.pathname === '/about/', { timeout: 8000 }).catch(() => {}); const at = new URL(pg.url()), msg = await pg.locator('#siOut').textContent().catch(() => '');
+    ok(at.pathname === '/about/', `sign-up (201) lands on /about/, at ${at.pathname} ${msg || ''}`); await pg.close(); }
   await b.close(); srv.close(); oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
   console.log(fails.length ? `V2 UI FAILED: ${fails.length}` : `V2 UI OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

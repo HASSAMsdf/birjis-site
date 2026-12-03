@@ -153,7 +153,7 @@ function signinForm(root) {
   <p class="muted">الدخول يبقى محفوظاً على هذا الجهاز سنة كاملة. يمكنك أيضاً الدخول بـGoogle من <a href="/">التطبيق</a>.</p></div>`;
   $("#si").addEventListener("submit", async (e) => { e.preventDefault(); const go = e.submitter?.value || "login", f = e.target;
     const x = await api("/api/auth/" + go, { method: "POST", body: JSON.stringify({ email: f.email.value, password: f.password.value, name: "" }) });
-    if (x.st === 200) location.href = safeNext(next, location.origin);
+    if (x.st === 200 || x.st === 201) location.href = safeNext(next, location.origin);   // a new account answers 201 Created
     else $("#siOut").textContent = { wrong_login: "البريد أو كلمة السر غير صحيحة.", email_taken: "هذا البريد مسجّل، اضغط «دخول».", weak_password: "كلمة السر قصيرة (8 أحرف على الأقل).", bad_email: "البريد غير صحيح.", rate_limited: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر الدخول."; });
 }
 
