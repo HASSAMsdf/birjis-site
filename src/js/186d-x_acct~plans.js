@@ -1,7 +1,9 @@
 /* ---------- sign-in screen first, the subscription page, the renewal reminder (prefix ac) ----------
    Sign-in screen: on the website with "login" accounts (meta birjis-acct content="login", from site.config.json), a visitor who is
    not signed in sees it before anything else. Signed in once = never again on that device (cookie for a year + the birjis-acct note,
-   so it does not even flash). Not shown in the Claude demo copy, nor when the account function is missing (fail-open).
+   so it does not even flash). The Claude preview copy (no birjis-acct meta, so ACCT.login comes from ACCT.preview) shows it too, marked
+   «نسخة معاينة», with a preview account kept on that device only (birjis-preview-user, acPreviewApi in 186c), except for the owner of
+   the Claude link, whom acOwnerCheck (186c) lets straight in. Not shown when the account function is missing (fail-open).
    Subscription page (#acPlans): what is free and what the subscription opens, the price, how to pay, the current state with the
    days left, the payment history, and short answers. Nothing here invents a price: $50 is the owner's, dinars only if PRICE_IQD is set. */
 const AC_FEAT=[
