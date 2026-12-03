@@ -10,7 +10,7 @@ python3 tools/mksite.py
 node tools/pages/legacy_split.mjs     # v2: the airliner library's paid text leaves the site page (build/paid/legacy.json)
 node tools/pages/paid.mjs             # v2: paid content bundled into the content function, never into dist/site
 node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
-node scripts/validate-content.mjs ${VALIDATE_FLAGS:---partial}
+node scripts/validate-content.mjs ${VALIDATE_FLAGS:-}
 node scripts/check-secrets.mjs
 npx html-validate dist/site/index.html dist/old-site/index.html && echo "HTML OK"
 python3 tools/check_links.py

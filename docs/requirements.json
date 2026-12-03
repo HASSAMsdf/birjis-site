@@ -313,7 +313,8 @@
   "category": "content",
   "description": "100 درس طيار P001–P100 بالمخطط",
   "verify_steps": "validate:content pilot=100",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: validate (strict) → pilot=100 errors=0 (P001–P100, all draft)"
  },
  {
   "id": "R046",
@@ -328,14 +329,16 @@
   "category": "content",
   "description": "كل درس: 500–1000 كلمة، 3–5 أهداف، ≥4 أسئلة، ≥1 مصدر حكومي عام، disclaimer، status",
   "verify_steps": "validate:content errors=0",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: npm run validate:content (strict, no --partial) → engineer=100 pilot=100 parts=100 errors=0 (word count, objectives, quiz, gov source, status checked per lesson)"
  },
  {
   "id": "R048",
   "category": "content",
   "description": "المصطلحات من glossary بثبات، مع الإنجليزي وATA أول مرة",
   "verify_steps": "validator يتحقق key_terms تُحل",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: the validator resolves key_terms against glossary.json + glossary.d for all 200 lessons (errors=0); English term and ATA at first mention follow the style guide"
  },
  {
   "id": "R049",
@@ -349,7 +352,8 @@
   "category": "content",
   "description": "docs/REVIEW-QUEUE.md يجمع كل needs_review حسب الدرس/القطعة",
   "verify_steps": "وجود الملف وعدّه",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: npm run review:queue → docs/REVIEW-QUEUE.md, 1694 items grouped by lesson and part"
  },
  {
   "id": "R051",
@@ -772,7 +776,8 @@
   "category": "verify",
   "description": "npm run validate:content يطبع engineer=100 pilot=100 parts=100 errors=0",
   "verify_steps": "تشغيل",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: node scripts/validate-content.mjs → engineer=100 pilot=100 parts=100 errors=0 (61 warnings: model names and years); check.sh now runs it strict by default"
  },
  {
   "id": "R111",
