@@ -11,16 +11,21 @@ import { buildC172, SYS, CYL } from "./model.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
+// where the viewer's links go: the site's pages by default. A copy without the site (the owner's review copy, tools/pages/review_book.mjs)
+// sets window.BIRJIS_VIEWER_LINKS to its own views; a link set to null is not shown (the cockpit and Meyslon need the site).
+const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`, cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
+// deep links: ?parts=a,b&mode=xray (the site) or the same in the hash, #parts=a,b&mode=xray (a copy where only the hash is safe to use);
+// a hash with parts= wins, so a new hash on an open page shows its parts
+const param = (k) => new URLSearchParams(/[#&]parts=/.test(location.hash) ? location.hash.slice(1) : location.search).get(k);
 function boot() {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PHONE = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
   let started = false; const start = () => { if (!started) { started = true; init().catch((e) => fail("init", e)); } };
   document.getElementById("v3dStart")?.addEventListener("click", start);
-  const q = new URLSearchParams(location.search);
-  if (q.get("parts") || location.hash === "#viewer") start();
+  if (param("parts") || location.hash === "#viewer" || host.hasAttribute("data-autostart")) start();
   else if (PHONE) { /* phones: the poster stays until a tap (saves data and keeps the page fast on mid-range Android) */ }
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "120px" }); io.observe(host); }
-  addEventListener("hashchange", () => { if (location.hash === "#viewer") start(); });   // the hub's «شغّل المجسّم» link: one tap, also on phones
+  addEventListener("hashchange", () => { if (location.hash === "#viewer" || param("parts")) start(); });   // the hub's «شغّل المجسّم» link: one tap, also on phones
 
   function fail(why, e) {
     console.warn("viewer", why, e);
@@ -29,7 +34,7 @@ function boot() {
 
   async function init() {
     const PARTS = Object.fromEntries(JSON.parse(host.dataset.parts).map(([id, ar, en, ata, group, schematic, fn]) => [id, { id, ar, en, ata, group, schematic, fn }]));
-    let QUAL = localStorage.getItem("birjis-v3d-q") || "auto"; const level = QUAL === "auto" ? (PHONE ? "low" : "high") : QUAL;
+    let QUAL = "auto"; try { QUAL = localStorage.getItem("birjis-v3d-q") || "auto"; } catch {}   /* storage can be blocked (a sandboxed frame, a private window) */ const level = QUAL === "auto" ? (PHONE ? "low" : "high") : QUAL;
     const canvas = document.createElement("canvas");
     let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: level !== "low", alpha: false, powerPreference: "high-performance" }); } catch (e) { return fail("webgl", e); }
     if (!renderer.getContext()) return fail("webgl");
@@ -41,7 +46,7 @@ function boot() {
  <button data-a="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟲</button><button data-a="explode" aria-pressed="false" title="تفكيك">✣</button>
  <button data-a="xray" aria-pressed="false" title="داخل الطائرة (أشعة سينية)">◍</button><button data-a="cut" aria-pressed="false" title="مقطع">◧</button>
  <button data-a="play" aria-pressed="false" title="تشغيل كل الحركات">▶</button><button data-a="flow" aria-pressed="false" title="تدفق الهواء">≋</button>
- <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button><a class="vlink" href="/c172/cockpit/" title="داخل الطائرة: القمرة التفاعلية" aria-label="داخل الطائرة: القمرة التفاعلية">⌖</a><button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
+ <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button>${LINK.cockpit ? `<a class="vlink" href="${escH(LINK.cockpit)}" title="داخل الطائرة: القمرة التفاعلية" aria-label="داخل الطائرة: القمرة التفاعلية">⌖</a>` : ""}<button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
 <div class="vmore" hidden>
  <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
  <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>
@@ -130,7 +135,7 @@ function boot() {
     }
     function showCard(id) { const p = PARTS[id];
       card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
-${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="/c172/parts/${id}/">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button><a class="btn ghost" href="/c172/parts/${id}/#askBox">اسأل ميسلون</a></div>`;
+${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="${escH(LINK.part(id))}">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button>${LINK.ask ? `<a class="btn ghost" href="${escH(LINK.ask(id))}">اسأل ميسلون</a>` : ""}</div>`;
       card.hidden = false; card.querySelector(".x").onclick = () => select(null); card.querySelector('[data-c="iso"]').onclick = () => isolate(mode.iso ? null : id); card.querySelector('[data-c="lift"]').onclick = () => lift(id); }
     let down = null; canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
     canvas.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const h = pick(e.clientX, e.clientY); if (mode.tour) return; select(h ? h.g.userData.part_id : null, { focus: false }); if (h) label(h.g, h.point); });
@@ -213,7 +218,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="/
       if (selected) tint(selected, false); for (const g of Object.values(P)) if (!s.parts.includes(g.name) && !(s.mode.startsWith("system:") && g.userData.system === s.mode.slice(7))) tint(g, false);
       s.parts.forEach((p) => { if (!P[p]) return; if (!visibleChain(P[p]) && P[p].userData.internal && s.mode === "normal") setMode("xray", true); tint(P[p], true); }); fit(s.parts.map((p) => P[p]).filter(Boolean), 1.3);
       label(P[s.parts[0]]); anim.fuel = !!t.flow;
-      tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon">→</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon">←</span>' : "إنهاء"}</button><a class="btn ghost" href="/c172/lessons/${t.lesson[0] === "E" ? "engineer" : "pilot"}/${t.lesson}/">الدرس <bdi>${t.lesson}</bdi></a><button class="btn ghost" data-t="x">خروج</button></div>`;
+      tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon">→</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon">←</span>' : "إنهاء"}</button><a class="btn ghost" href="${escH(LINK.lesson(t.lesson))}">الدرس <bdi>${t.lesson}</bdi></a><button class="btn ghost" data-t="x">خروج</button></div>`;
       tourBox.querySelector('[data-t="prev"]').onclick = () => step(i - 1); tourBox.querySelector('[data-t="next"]').onclick = () => (i < t.steps.length - 1 ? step(i + 1) : tour("")); tourBox.querySelector('[data-t="x"]').onclick = () => { host.querySelector('[data-s="tour"]').value = ""; tour(""); }; req(); }
 
     // ---- toolbar and menus
@@ -228,17 +233,19 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="/
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
     more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
       if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") setEnv(v); else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); req(); }
-      else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { localStorage.setItem("birjis-v3d-q", v); location.hash = "viewer"; location.reload(); } });
+      else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);
       else if (k === "+" || k === "=") sph.radius = Math.max(controls.minDistance, sph.radius * 0.9); else if (k === "-") sph.radius = Math.min(controls.maxDistance, sph.radius * 1.1); else if (k === "Escape") { select(null); return; } else return;
       e.preventDefault(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph)); controls.update(); req(); });
     document.addEventListener("fullscreenchange", () => setTimeout(size, 100));
 
-    // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system
-    const want = (q.get("parts") || "").split(",").filter((p) => P[p]), md = q.get("mode");
-    if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
-    if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); host.scrollIntoView({ block: "start" }); }
+    // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
+    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode");
+      if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
+      if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); host.scrollIntoView({ block: "start" }); } return want; }
+    const want = deep();
+    addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
 
     // test / check:3d hook

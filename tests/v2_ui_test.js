@@ -18,6 +18,8 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   await pg.evaluate('__v3d.view("side")'); await pg.waitForTimeout(1300); await pg.mouse.click(c.x, c.y); await pg.waitForTimeout(500);
   const card = await pg.evaluate('({open:!document.querySelector(".vcard").hidden, h:(document.querySelector(".vcard h3")||{}).textContent||"", label:document.querySelector(".vlabel")&&getComputedStyle(document.querySelector(".vlabel").parentElement).display!=="none"})');
   ok(card.open && card.h.length > 1, `viewer: a real click on the model picks a part and opens its card («${card.h}»)`); ok(card.label, 'viewer: Arabic label (CSS2D) shown');
+  const links = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:(document.querySelector(".vbar .vlink")||{}).getAttribute?.("href")})');
+  ok(/^\/c172\/parts\/[a-z0-9_]+\/$/.test(links.card[0]) && /#askBox$/.test(links.card[1] || '') && links.cockpit === '/c172/cockpit/', 'viewer: on the site the card links the part page and Meyslon, the bar the cockpit ' + JSON.stringify(links));
   for (const a of ['explode', 'xray', 'cut', 'play', 'flow', 'lab']) { const clk = () => pg.evaluate((a) => document.querySelector(`.vbar [data-a="${a}"]`).click(), a); await clk(); await pg.waitForTimeout(500); ok((await pg.getAttribute(`.vbar [data-a="${a}"]`, 'aria-pressed')) === 'true', `viewer: ${a} on`); await clk(); await pg.waitForTimeout(400); }
   ok(await pg.evaluate('!document.querySelector(".vcut").hidden') === false, 'viewer: cutaway slider hidden again');
   await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); for (const [s, v] of [['view', 'inside'], ['system', 'fuel'], ['env', 'hangar'], ['env', 'sky'], ['paint', '2'], ['tour', 'fuel']]) { await pg.evaluate(([s, v]) => { const e = document.querySelector(`.vmore [data-s="${s}"]`); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [s, v]); await pg.waitForTimeout(700); }
@@ -27,6 +29,15 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(await pg.evaluate('document.querySelector(".vmore [data-s=pick]").options.length===101'), 'viewer: keyboard part picker lists 100 parts');
   ok(await pg.evaluate('document.querySelectorAll("#viewer details .items li").length===100'), 'viewer: text list of the 100 parts');
   pg._errs.forEach((e) => fails.push('viewer: ' + e)); await pg.close();
+  // deep links: ?parts= (lessons on the site) and the same in the hash (#parts=, the review copy), also a new hash on the open page
+  pg = await page(); await pg.goto(U + '/c172/?parts=propeller,spinner#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
+  const nameOf = (id) => pg.evaluate((id) => JSON.parse(document.querySelector('#v3d').dataset.parts).find((p) => p[0] === id)[1], id), h3 = () => pg.evaluate('document.querySelector(".vcard").hidden?"":document.querySelector(".vcard h3").textContent');
+  ok((await h3()) === (await nameOf('propeller')), 'viewer: ?parts=propeller,spinner opens the propeller card');
+  await pg.evaluate('location.hash="parts=spinner"'); await pg.waitForTimeout(800); ok((await h3()) === (await nameOf('spinner')), 'viewer: a new #parts=spinner on the open page selects the spinner');
+  pg._errs.forEach((e) => fails.push('deep link: ' + e)); await pg.close();
+  pg = await page(); await pg.goto(U + '/c172/#parts=spinner&mode=xray'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
+  ok((await h3()) === (await nameOf('spinner')) && (await pg.getAttribute('.vbar [data-a="xray"]', 'aria-pressed')) === 'true', 'viewer: #parts=spinner&mode=xray in the hash starts the viewer, selects the part and turns X-ray on');
+  pg._errs.forEach((e) => fails.push('hash deep link: ' + e)); await pg.close();
   pg = await page({ nogl: true }); await pg.goto(U + '/c172/#viewer'); await pg.waitForTimeout(2500);
   ok(/تعذّر تشغيل العرض/.test(await pg.textContent('#v3d')) && (await pg.evaluate('document.querySelectorAll("#viewer details .items li").length')) === 100, 'viewer: without WebGL a message, retry and the text list'); await pg.close();
   // ---- cockpit
