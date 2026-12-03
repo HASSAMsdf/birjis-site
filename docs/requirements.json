@@ -74,7 +74,7 @@
   "category": "regression",
   "description": "بيانات المستخدم (localStorage و IndexedDB birjis-notes) تبقى تُحمَّل",
   "verify_steps": "اختبار e2e يزرع المفاتيح القديمة ويتأكد من قراءتها",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R012",
@@ -214,7 +214,7 @@
   "category": "perf",
   "description": "DPR ≤ 1.5–2 على الهاتف، رسم عند الحاجة فقط، ومستويات جودة تلقائية مع زر يدوي",
   "verify_steps": "check:3d + قراءة الكود",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R032",
@@ -228,7 +228,7 @@
   "category": "perf",
   "description": "Lighthouse موبايل: Performance ≥ 85 لصفحة الدرس و≥ 70 للعارض؛ A11y/SEO/BP ≥ 90",
   "verify_steps": "تقرير Lighthouse مطبوع",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R034",
@@ -337,7 +337,7 @@
   "category": "content",
   "description": "المصطلحات من glossary بثبات، مع الإنجليزي وATA أول مرة",
   "verify_steps": "validator يتحقق key_terms تُحل",
-  "passes": true,
+  "passes": false,
   "evidence": "2026-12-03: the validator resolves key_terms against glossary.json + glossary.d for all 200 lessons (errors=0); English term and ATA at first mention follow the style guide"
  },
  {
@@ -405,7 +405,7 @@
   "category": "3d",
   "description": "تفكيك مؤلَّف (الجناحان للخارج، المحرك للأمام، العجلات للأسفل)",
   "verify_steps": "لقطة exploded",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R058",
@@ -559,14 +559,14 @@
   "category": "sections",
   "description": "content/sections.json: 1=c172 10$، 2=b737 15$، 3=a380+b747 20$، duration 365، sales_enabled",
   "verify_steps": "validate:content",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R080",
   "category": "sections",
   "description": "الرئيسية: 3 بطاقات أقسام بالسعر وحالة «مفعّل حتى…» وأقفال واضحة",
   "verify_steps": "لقطة + e2e",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R081",
@@ -762,7 +762,7 @@
   "category": "skills",
   "description": "skills المشروع (authoring-lessons، authoring-parts، fact-checking-content، optimizing-3d-models، checking-rtl-ui، deploying-preview) بالقواعد المطلوبة",
   "verify_steps": "فحص frontmatter + تجربة",
-  "passes": true,
+  "passes": false,
   "evidence": "2026-12-03: 6 skills with frontmatter; authoring-parts used successfully for all 100 cards (5 agent runs), authoring-lessons for 158 lessons, fact-checking-content for 12 batches (docs/factcheck)"
  },
  {
@@ -799,14 +799,14 @@
   "category": "verify",
   "description": "لقطات «بعد» 390×844 و1440×900 في docs/screenshots/after/ ومقارنتها",
   "verify_steps": "ls + progress.md",
-  "passes": true
+  "passes": false
  },
  {
   "id": "R114",
   "category": "verify",
   "description": "مراجعة عدائية (متطلبات) ومراجعة أمنية بـsubagents وإصلاح ما يمس الصحة",
   "verify_steps": "progress.md",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R115",
