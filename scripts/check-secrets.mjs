@@ -9,11 +9,13 @@ const P = [
   [/gh[pousr]_[A-Za-z0-9]{30,}/, "GitHub token"], [/xox[abpr]-[A-Za-z0-9-]{10,}/, "Slack token"], [/AIza[0-9A-Za-z_\-]{35}/, "Google API key"],
   [/\b(?:SESSION_SECRET|ZAINCASH_SECRET|ZAINCASH_CLIENT_SECRET|ZAINCASH_API_KEY|QICARD_PASSWORD|VOUCHER_PEPPER|ANTHROPIC_API_KEY)\s*[=:]\s*["']?[A-Za-z0-9+/_\-]{16,}/, "secret assigned a value"],
   [/\bpassword\s*[=:]\s*["'][A-Za-z0-9!@#$%^&*_\-]{8,}["']/i, "hard-coded password"],
-  // a plain prepaid code (tools/codes/seed_codes.mjs); the documented placeholder BRJ-XXXXX-XXXXX-XXXXX-XXXXX is allowed
-  [/\bBRJ(?!(?:-X{5}){4}\b)(-[0-9A-HJKMNP-TV-Z]{5}){4}\b/, "plain prepaid code (BRJ-)"],
+  // a plain prepaid code (tools/codes/seed_codes.mjs); the documented placeholder BRJ-XXXXX-XXXXX-XXXXX-XXXXX is allowed. "path": only the
+  // file's path can exempt it (a test file), never a word on the line: "my test code BRJ-..." in a note is still a real code
+  [/\bBRJ(?!(?:-X{5}){4}\b)(-[0-9A-HJKMNP-TV-Z]{5}){4}\b/, "plain prepaid code (BRJ-)", "path"],
 ];
+const SKIP = /check-secrets|example|test|fake|forged|dummy|correct-horse/i;   // test files and obvious placeholders
 const bad = [];
 for (const f of files) { if (/^\.env(\.|$)/.test(f) && f !== ".env.example") { bad.push(`${f}: .env file is tracked`); continue; }
-  const t = fs.readFileSync(f, "utf8"); t.split("\n").forEach((line, i) => { for (const [re, what] of P) if (re.test(line) && !/check-secrets|example|test|fake|forged|dummy|correct-horse/i.test(f + line)) bad.push(`${f}:${i + 1}: ${what}`); }); }
+  const t = fs.readFileSync(f, "utf8"); t.split("\n").forEach((line, i) => { for (const [re, what, only] of P) if (re.test(line) && !SKIP.test(only === "path" ? f : f + line)) bad.push(`${f}:${i + 1}: ${what}`); }); }
 bad.forEach((b) => console.log("SECRET?", b));
 console.log(bad.length ? `check:secrets FAILED: ${bad.length}` : `check:secrets OK: ${files.length} files scanned`); process.exit(bad.length ? 1 : 0);

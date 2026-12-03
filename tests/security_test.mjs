@@ -289,9 +289,14 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     const g1 = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-secrets-")), scan = () => spawnSync(process.execPath, [path.join(ROOT, "scripts/check-secrets.mjs")], { cwd: g1, encoding: "utf8" });
     let code; do code = SD.newSeedCode(); while (/check-secrets|example|test|fake|forged|dummy|correct-horse/i.test(code));
     spawnSync("git", ["init", "-q"], { cwd: g1 }); fs.writeFileSync(path.join(g1, "notes.md"), "my code: " + code + "\n"); const s1 = scan();
-    fs.writeFileSync(path.join(g1, "notes.md"), "a code looks like BRJ-XXXXX-XXXXX-XXXXX-XXXXX\n"); const s2 = scan(); fs.rmSync(g1, { recursive: true, force: true });
+    fs.writeFileSync(path.join(g1, "notes.md"), "a code looks like BRJ-XXXXX-XXXXX-XXXXX-XXXXX\n"); const s2 = scan();
+    // a word on the line (test, example, dummy...) does not exempt a code, only a test file's path does (security review nit)
+    fs.writeFileSync(path.join(g1, "notes.md"), "my test code " + code + " (example, dummy)\n"); const s3 = scan();
+    fs.rmSync(path.join(g1, "notes.md")); fs.mkdirSync(path.join(g1, "tests")); fs.writeFileSync(path.join(g1, "tests", "fixture.md"), code + "\n"); const s4 = scan(); fs.rmSync(g1, { recursive: true, force: true });
     ok(s1.status === 1 && /notes\.md:1: plain prepaid code/.test(s1.stdout) && !s1.stdout.includes(code) && s2.status === 0,
-      "check:secrets flags a plain prepaid code (without printing it), not the BRJ-XXXXX placeholder: " + s1.stdout.trim().split("\n").pop() + " | " + s2.stdout.trim()); }
+      "check:secrets flags a plain prepaid code (without printing it), not the BRJ-XXXXX placeholder: " + s1.stdout.trim().split("\n").pop() + " | " + s2.stdout.trim());
+    ok(s3.status === 1 && /notes\.md:1: plain prepaid code/.test(s3.stdout) && !s3.stdout.includes(code) && s4.status === 0,
+      "check:secrets flags a code on a line that says test or example; a file under tests/ is still skipped: " + s3.stdout.trim().split("\n").pop() + " | " + s4.stdout.trim()); }
   let g = gen(csv); const rows = fs.existsSync(csv) ? fs.readFileSync(csv, "utf8").trim().split("\n") : [], sc = rows.slice(1).map((l) => l.split(","));
   ok(g.status === 0 && rows[0] === "code,kind,sections,days,batch" && sc.length === 5 && sc.filter((c) => c[1] === "owner").length === 1 && sc.every((c) => /^BRJ(-[0-9A-HJKMNP-TV-Z]{5}){4}$/.test(c[0])), "seed generator: 4 section codes + 1 owner code (BRJ- + 20 Crockford characters) in the CSV " + g.stderr);
   seedPlain = sc.map((c) => c[0]); const msrc = fs.existsSync(mod) ? fs.readFileSync(mod, "utf8") : "";
