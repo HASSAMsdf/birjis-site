@@ -672,7 +672,7 @@
   "source_id": "IM",
   "loc": "Section 2/4",
   "status": "verified",
-  "note": "قلابات 10°، عند 50 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+  "note": "قلابات 10°، عند 50 ft، عند الوزن الأقصى (جداول الأوزان الأخف بسرعات أدنى)؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
  },
  {
   "key": "speed.approach_noflap",
