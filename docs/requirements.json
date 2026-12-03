@@ -788,7 +788,7 @@
   "category": "verify",
   "description": "لقطات «بعد» 390×844 و1440×900 في docs/screenshots/after/ ومقارنتها",
   "verify_steps": "ls + progress.md",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R114",
