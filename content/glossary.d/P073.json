@@ -1,0 +1,5 @@
+[
+ {"id": "taxiing", "en": "Taxiing", "ar": "الدرج على الأرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تحريك الطائرة على الأرض بقدرة محركها"},
+ {"id": "quartering_headwind", "en": "Quartering headwind", "ar": "الريح الأمامية الجانبية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ريح تأتي من الأمام بزاوية من أحد الجانبين"},
+ {"id": "quartering_tailwind", "en": "Quartering tailwind", "ar": "الريح الخلفية الجانبية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ريح تأتي من الخلف بزاوية من أحد الجانبين"}
+]
