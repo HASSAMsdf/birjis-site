@@ -1,4 +1,6 @@
 /* ---------- Cessna 172: a 3D model to look at, nothing else (prefix c7) ----------
+   Since v2 the Cessna is section 1 with its own pages (/c172/: lessons, 100 parts, cockpit), and the button below goes there on the
+   website; this 3D-only viewer is kept for the plain Claude copy, which has no such pages (see c7Where).
    The owner asked for the 172 "on 3D only": no cockpit, no lessons, no parts list. So it does not become a fourth S.ac (that would
    touch every section built for the three airliners). It opens in its own viewer over the page: its own canvas and renderer,
    drag to turn, wheel or two fingers to zoom, the propeller can turn. Closing it frees the GPU memory. The shapes are procedural
@@ -131,10 +133,15 @@ function c7Close(){
   if(C7.r){ C7.r.sc.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) [].concat(o.material).forEach(m=>m.dispose()); }); try{ C7.r.r.dispose(); C7.r.r.forceContextLoss(); }catch(e){} C7.r=null; }
   C7.el.remove(); C7.el=null; C7.prop=null; C7.spin=false; try{ if(C7.back&&C7.back.focus) C7.back.focus(); }catch(e){}
 }
-/* the button next to the three airliners (it opens the viewer; the selected airliner stays as it is) */
+/* Where the Cessna 172 section lives. The website (mksite.py gives it the birjis-acct meta) has the v2 section at /c172/: the new viewer
+   with the 100 named parts, the 200 lessons, the parts and the cockpit. The owner's review copy names its own pages in window.BIRJIS_C172
+   (tools/pages/review_book.mjs: c172.html and index.html). The plain Claude copy has neither, so only there the button opens the
+   3D-only viewer above. */
+function c7Where(){ const o=window.BIRJIS_C172; if(o&&o.hub) return o; return document.querySelector('meta[name="birjis-acct"]')?{hub:"/c172/",lessons:"/c172/lessons/"}:null; }
+/* the button next to the three airliners (it goes to the Cessna section, or opens the viewer; the selected airliner stays as it is) */
 (function(){
   const seg=document.querySelector(".top .seg"); if(!seg||document.getElementById("c7Btn")) return;
-  const b=document.createElement("button"); b.type="button"; b.id="c7Btn"; b.className="c7Btn"; b.setAttribute("aria-haspopup","dialog");
-  b.innerHTML=`<span class="uiLg">Cessna </span>172`; b.addEventListener("click",c7Open); seg.appendChild(b);
+  const b=document.createElement("button"); b.type="button"; b.id="c7Btn"; b.className="c7Btn"; if(!c7Where()) b.setAttribute("aria-haspopup","dialog");
+  b.innerHTML=`<span class="uiLg">Cessna </span>172`; b.addEventListener("click",()=>{ const w=c7Where(); if(w) location.href=w.hub; else c7Open(); }); seg.appendChild(b);
 })();
 document.addEventListener("il-lang",()=>{ if(C7.el){ if(typeof acDir==="function") acDir(C7.el); const h=C7.el.querySelector("header .status"); if(h) h.textContent=c7t("cap"); const t=C7.el.querySelector("#c7T"); if(t) t.textContent=c7t("title"); const hi=C7.el.querySelector(".c7Hint"); if(hi) hi.textContent=c7t("hint"); const pb=C7.el.querySelector("#c7Prop"); if(pb) pb.textContent=c7t(C7.spin?"stop":"prop"); } });

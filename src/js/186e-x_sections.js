@@ -1,19 +1,20 @@
 /* ---------- v2: the three sections (Cessna 172 · Boeing 737 · A380 + 747), each a separate yearly subscription ----------
    A strip of three cards at the top of Home: price, "active until …" from the server's entitlements (/api/auth/me → user.ent),
    and a link to the section's own pages on the website. Deep links: ?ac=b737|b747|a380 picks the aircraft, ?tab=<id> opens a section.
-   In the Claude copy (no server) the cards only describe the sections. */
+   In the Claude copy (no server) the cards only describe the sections; the owner's review copy (window.BIRJIS_C172, see c7Where in
+   191-x_c172.js) links section 1 to its own 3D viewer and lessons pages. */
 const SEC_V2=[
   {id:1,ac:"c172",ar:"سيسنا 172",en:"Cessna 172",usd:10,path:"/c172/",sumAr:"200 درس للمهندس والطيار، و100 قطعة على المجسّم، وقمرة G1000 NXi-style وكلاسيكية.",sumEn:"200 engineer and pilot lessons, 100 parts on the model, a G1000 NXi-style and a classic cockpit."},
   {id:2,ac:"b737",ar:"بوينغ 737",en:"Boeing 737",usd:15,path:"/b737/",sumAr:"مجسّم 737-800 بقطعه، ودروس المكتبة الهندسية، وقمرة على مستوى المناطق.",sumEn:"The 737-800 model and its parts, the engineering library, a zone-level cockpit."},
   {id:3,ac:"a380",ar:"إيرباص A380 وبوينغ 747",en:"Airbus A380 + Boeing 747",usd:20,path:"/a380-b747/",sumAr:"مجسّما A380 و747-400 بقطعهما، ودروس المكتبة الهندسية، وقمرتان على مستوى المناطق.",sumEn:"The A380 and 747-400 models and their parts, the engineering library, two zone-level cockpits."}];
-ilExtra([["الأقسام","Sections"],["اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section"],["سنوياً","per year"],["مفعّل حتى ","Active until "],["افتح القسم","Open the section"],["اشترك","Subscribe"],["على الموقع","on the website"]]);
+ilExtra([["الأقسام","Sections"],["اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section"],["سنوياً","per year"],["مفعّل حتى ","Active until "],["افتح القسم","Open the section"],["اشترك","Subscribe"],["على الموقع","on the website"],["المجسّم ثلاثي الأبعاد","The 3D model"],["الدروس","Lessons"]]);
 function secV2Live(id){ try{ const u=ACCT&&ACCT.user; if(!u) return null; if(u.admin||u.owner) return "∞"; const e=u.ent&&u.ent[id]; return e&&e.live?e.expires_at:null; }catch(e){ return null; } }
 function secV2HTML(){
   const site=!!document.querySelector('meta[name="birjis-acct"]'), L=(a,b)=>ilTA(a,b);
-  return `<section class="secv2" aria-label="${L("الأقسام","Sections")}"><div class="secv2h"><h2>${L("الأقسام","Sections")}</h2><small>${L("اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section")}</small></div><div class="secv2g">${SEC_V2.map(s=>{ const live=secV2Live(s.id);
+  return `<section class="secv2" aria-label="${L("الأقسام","Sections")}"><div class="secv2h"><h2>${L("الأقسام","Sections")}</h2><small>${L("اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section")}</small></div><div class="secv2g">${SEC_V2.map(s=>{ const live=secV2Live(s.id), c7=!site&&s.ac==="c172"&&typeof c7Where==="function"?c7Where():null;
     return `<article class="secv2c"><h3>${L(s.ar,s.en)}</h3><p>${L(s.sumAr,s.sumEn)}</p><p class="secv2p"><b>$${s.usd}</b> ${L("سنوياً","per year")}</p>
     ${live?`<p class="secv2ok">✓ ${L("مفعّل حتى ","Active until ")}${live==="∞"?"∞":new Date(live).toLocaleDateString("en-GB")}</p>`:""}
-    <div class="secv2b">${site?`<a class="btn" href="${s.path}">${L("افتح القسم","Open the section")}</a>${live?"":`<a class="btn ghost" href="/account/?buy=${s.id}">${L("اشترك","Subscribe")}</a>`}`:`<button class="btn ghost" data-secac="${s.ac}">${L(s.ar,s.en)}</button>`}</div></article>`; }).join("")}</div></section>`;
+    <div class="secv2b">${site?`<a class="btn" href="${s.path}">${L("افتح القسم","Open the section")}</a>${live?"":`<a class="btn ghost" href="/account/?buy=${s.id}">${L("اشترك","Subscribe")}</a>`}`:c7?`<a class="btn" href="${esc(c7.hub)}">${L("المجسّم ثلاثي الأبعاد","The 3D model")}</a><a class="btn ghost" href="${esc(c7.lessons||c7.hub)}">${L("الدروس","Lessons")}</a>`:`<button class="btn ghost" data-secac="${s.ac}">${L(s.ar,s.en)}</button>`}</div></article>`; }).join("")}</div></section>`;
 }
 /* the website's footer at the end of Home (the v2 pages carry the same one): about, contact, sources, policies, the non-affiliation
    notice and the educational-use notice. Website only: in the Claude copy these pages do not exist. */

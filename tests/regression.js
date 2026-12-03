@@ -1,7 +1,7 @@
 // Regression test of the CURRENT features (docs/REGRESSION.md), run before and after every v2 change.
 // It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
 // aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
-// the notebook database, the Cessna 172 viewer button and the sign-in gate. With --shots DIR it also saves screenshots
+// the notebook database, the Cessna 172 button (it opens the v2 section /c172/) and the sign-in gate. With --shots DIR it also saves screenshots
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -23,6 +23,7 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
     await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.route('**/api/progress', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));   // /c172/ (common.js) syncs a signed-in student's journey
     // saved progress written by older versions: must keep loading
     await pg.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');
       localStorage.setItem('atlas-lrn', JSON.stringify({ b: Object.keys({}).length ? '' : 'x', i: 0 })); localStorage.setItem('atlas-lastpart', 'engine');
@@ -62,9 +63,22 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
       await pg.waitForTimeout(400); await shot('06-glossary');
       for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
-      // Cessna 172 viewer
+      // Cessna 172: on the website the top button and the section-1 Home card take the student to the v2 section /c172/
+      // (the new viewer with the 100 named parts, the engineer and pilot lessons), not to the old 3D-only dialog
       const c7 = await pg.evaluate('!!document.getElementById("c7Btn")'); ok(c7, `${T}: Cessna 172 button present`);
-      if (c7) { await pg.evaluate('setTab("parts"); document.getElementById("c7Btn").click()'); await pg.waitForTimeout(2500); await shot('08-c172'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(500); }
+      if (c7) {
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
+        ok(await pg.evaluate('!!document.querySelector(".secv2c a.btn[href=\'/c172/\']")&&!document.querySelector("[data-secac=c172]")'), `${T}: section-1 Home card links to /c172/`);
+        ok(await pg.evaluate('!document.getElementById("c7Btn").hasAttribute("aria-haspopup")'), `${T}: the Cessna button is not a dialog button on the website`);
+        await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/', { timeout: 15000 }), pg.click('#c7Btn')]);
+        await pg.waitForSelector('#v3d'); await pg.waitForTimeout(1500);
+        const hub = await pg.evaluate(() => ({ path: location.pathname, v3d: !!document.querySelector('#viewer #v3d[data-parts]'), parts: JSON.parse(document.querySelector('#v3d').dataset.parts).length,
+          eng: !!document.querySelector('.hero a[href="/c172/lessons/#engineer"]'), pil: !!document.querySelector('.hero a[href="/c172/lessons/#pilot"]'), viewer: !!document.querySelector('.hero a[href="#viewer"]'), list: document.querySelectorAll('#viewer details .items li').length }));
+        ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the Cessna button lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
+        ok(hub.eng && hub.pil && hub.viewer, `${T}: /c172/ offers the engineer and pilot lessons and the 3D viewer at the top`);
+        await shot('08-c172');
+        await pg.goBack({ waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      }
       // Meyslon offline tier answers
       await pg.evaluate('setTab("ask")'); await pg.waitForTimeout(600);
       // notebook database
