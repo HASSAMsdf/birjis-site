@@ -1,0 +1,5 @@
+[
+ {"key": "vision.dark_adaptation_min", "value": 30, "unit": "min", "source_id": "PHAK", "loc": "Chapter 17 (Vision in Flight: night vision, dark adaptation) (verify); see also AFH Chapter 11", "status": "needs_review", "note": "نحو؛ المدة التي تحتاجها العين لتتكيف كاملاً مع الظلام بعد الضوء الساطع، ويضيع التكيف في ثوانٍ عند التعرض لضوء ساطع؛ من الذاكرة: تحقق في PHAK الفصل 17 وAFH الفصل 11"},
+ {"key": "vision.off_center_deg", "value": "5–10", "unit": "°", "source_id": "AFH", "loc": "Chapter 11 (Night Operations: night vision, off-center viewing) (verify); see also PHAK Chapter 17", "status": "needs_review", "note": "نحو؛ مقدار النظر جانباً عن مركز الجسم ليلاً حتى تقع صورته على العصيّ خارج النقطة العمياء الليلية في مركز الشبكية؛ من الذاكرة: تحقق في AFH وPHAK"},
+ {"key": "aeromed.night_vision_hypoxia_alt", "value": 5000, "unit": "ft", "source_id": "AIM", "loc": "Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)", "status": "needs_review", "note": "ارتفاع ضغط المقصورة الذي قد يبدأ عنده نقص الأكسجين في إضعاف الرؤية الليلية؛ ويشجع AIM على الأكسجين الإضافي فوقه ليلاً؛ من الذاكرة: تحقق في AIM"}
+]

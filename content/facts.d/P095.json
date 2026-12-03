@@ -1,0 +1,29 @@
+[
+ {
+  "key": "speed.emergency_landing_noflap",
+  "value": 70,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3 (Emergency landing without engine power) (verify)",
+  "status": "needs_review",
+  "note": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات مرفوعة؛ من الذاكرة لقائمة IM (القيمة نفسها لسرعة عطل المحرك بعد الإقلاع لكنها حالة أخرى): تحقق في IM Section 3 وفي POH طائرات NXi"
+ },
+ {
+  "key": "speed.emergency_landing_flaps",
+  "value": 65,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3 (Emergency landing without engine power) (verify)",
+  "status": "needs_review",
+  "note": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات نازلة من الموضع الأول حتى الكامل؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi"
+ },
+ {
+  "key": "glide.nm_per_1000ft",
+  "value": 1.5,
+  "unit": "NM per 1,000 ft AGL",
+  "source_id": "IM",
+  "loc": "Section 3 (Maximum glide figure) (verify)",
+  "status": "needs_review",
+  "note": "نحو؛ مسافة الانزلاق في هواء ساكن لكل ألف قدم فوق الأرض بسرعة speed.best_glide والمروحة تدور حرة والقلابات مرفوعة؛ من الذاكرة لمخطط الانزلاق الأقصى في IM: تحقق منه، والرياح تغيّره كثيراً"
+ }
+]

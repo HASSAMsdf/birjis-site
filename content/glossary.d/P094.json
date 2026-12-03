@@ -1,0 +1,30 @@
+[
+ {
+  "id": "engine_failure_after_takeoff",
+  "en": "Engine failure after takeoff",
+  "ar": "عطل المحرك بعد الإقلاع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فقد القدرة كلياً أو جزئياً في الصعود الأول على ارتفاع منخفض، حين يكون الوقت والارتفاع قليلين"
+ },
+ {
+  "id": "impossible_turn",
+  "en": "Turnback after engine failure (the impossible turn)",
+  "ar": "الانعطاف للعودة إلى المدرج",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ محاولة الرجوع إلى مدرج الإقلاع بعد عطل المحرك على ارتفاع منخفض؛ يحذر منها AFH عموماً لخطر الانهيار والدوران اللولبي قرب الأرض"
+ },
+ {
+  "id": "forced_landing",
+  "en": "Forced landing (emergency landing)",
+  "ar": "الهبوط الاضطراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ هبوط لا خيار فيه بسبب فقد قدرة المحرك أو عطل آخر يمنع استمرار الطيران، بخلاف الهبوط الاحترازي الذي يُختار والمحرك يعمل"
+ },
+ {
+  "id": "partial_power_loss",
+  "en": "Partial power loss",
+  "ar": "الفقد الجزئي للقدرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ محرك يعمل بقدرة أقل من المطلوب أو بخشونة؛ قد يكون أخدع من التوقف الكامل لأنه يغري بالاستمرار أو الانعطاف"
+ }
+]
