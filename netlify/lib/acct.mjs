@@ -1,8 +1,10 @@
 // Shared server code for accounts and subscriptions (used by netlify/functions/account.mjs and ask.mjs).
 // Secrets live only in Netlify's environment variables: SESSION_SECRET (signs the login cookie), ZAINCASH_SECRET, ...
 // Storage: Netlify Blobs store "birjis-accounts" (strong consistency). Keys:
-//   u/<id>      the user {id,email,name,pw,g,sv,paidUntil,created,last}
+//   u/<id>      the user {id,email,name,pw,g,sv,paidUntil,created,last,owner}   owner: true is written ONLY by redeemSeed (commerce.mjs)
+//               for the one-time owner code; no route copies a request body into the record, each sets named fields
 //   e/<email>   -> {id}          g/<googleSub> -> {id}          o/<orderId> -> a payment order
+//   seed-owner/<sha256>  the owner code was redeemed {by: user id, at, batch} (onlyIfNew; this store is shared, so it is once ever)
 // Every read-modify-write of u/<id> goes through updateUser(): read with its ETag, write onlyIfMatch, retry on conflict, so a
 // concurrent change (a new password, "sign out everywhere", a month paid) is never overwritten by an older copy (security review M2).
 // Tests replace the store with globalThis.__BIRJIS_TEST_STORE (commerce.mjs memStore(): the same methods, with ETags).
@@ -99,14 +101,15 @@ export async function updateUser(id, fn) {
 }
 export const isActive = (u, now = Date.now()) => !!u && (u.paidUntil || 0) > now;
 const listEnv = (k, lower = true) => (lower ? env(k).toLowerCase() : env(k)).split(/[\s,;]+/).filter(Boolean);
-/* admin = an ADMIN_EMAILS address whose ownership is proven: the account is linked to Google (verifyGoogle checks email_verified),
-   or its user id is listed in ADMIN_IDS. Registering with a password proves nothing about the e-mail (security review H2). */
-export const isAdmin = (u) => !!u && listEnv("ADMIN_EMAILS").includes(u.email) && (!!u.g || listEnv("ADMIN_IDS", false).includes(u.id));
+/* admin = the site owner (the account that redeemed the one-time owner code: u.owner, written only by the server), or an ADMIN_EMAILS
+   address whose ownership is proven: the account is linked to Google (verifyGoogle checks email_verified), or its user id is listed
+   in ADMIN_IDS. Registering with a password proves nothing about the e-mail (security review H2). */
+export const isAdmin = (u) => !!u && (u.owner === true || (listEnv("ADMIN_EMAILS").includes(u.email) && (!!u.g || listEnv("ADMIN_IDS", false).includes(u.id))));
 /* who may use the mock gateway and Meyslon on a deploy preview / branch deploy: the admin and the e-mails in MOCK_TESTERS */
 export const isTester = (u) => !!u && (isAdmin(u) || listEnv("MOCK_TESTERS").includes(u.email));
 export function publicUser(u) {
   if (!u) return null;
-  return { email: u.email, name: u.name || "", paidUntil: u.paidUntil || 0, active: isActive(u), admin: isAdmin(u), google: !!u.g, password: !!u.pw };
+  return { email: u.email, name: u.name || "", paidUntil: u.paidUntil || 0, active: isActive(u), admin: isAdmin(u), owner: u.owner === true, google: !!u.g, password: !!u.pw };
 }
 /* add whole months (30 days each) after the later of now and the current end (user = an id or a user object; returns the saved user) */
 export async function grantMonths(user, months, why) {

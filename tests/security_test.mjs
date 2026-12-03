@@ -247,6 +247,112 @@ d = await daily(Date.now(), { deployContext: "deploy-preview" }); ok(d.reconcile
 
 ok(C.storeName() === "birjis-commerce-preview", "deploy previews use their own commerce store (a mock payment cannot unlock production)");
 
+// ---- prepaid seed codes and the one-time owner code (tools/codes/seed_codes.mjs -> netlify/lib/seed-codes.mjs -> POST /api/redeem).
+// TEST codes only: the real generator writes them into a temporary module and CSV outside the repository, and this process pushes those
+// entries into the imported SEED_CODES array. Production has no way to add codes (no variable, no global): only the committed module.
+const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../netlify/lib/seed.mjs"); let seedPlain = [];
+{ const { spawnSync } = await import("node:child_process"), os = await import("node:os"), { pathToFileURL } = await import("node:url");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-seed-")), mod = path.join(tmp, "seed-codes.mjs"), csv = path.join(tmp, "codes.csv");
+  const gen = (out, batch = "test-batch", more = ["--count", "4", "--sections", "1,2,3", "--days", "365", "--owner", "1"]) =>
+    spawnSync(process.execPath, [path.join(ROOT, "tools/codes/seed_codes.mjs"), ...more, "--batch", batch, "--module", mod, "--out", out], { encoding: "utf8" });
+  for (const inside of [path.join(ROOT, "dist", "codes-test.csv"), path.join(ROOT, "codes-test.csv"), path.join(ROOT, "..codes-test.csv")]) {
+    const g = gen(inside); ok(g.status !== 0 && /refusing --out inside the repository/.test(g.stderr) && !fs.existsSync(inside) && !fs.existsSync(mod), "seed generator: refuses --out inside the repository: " + path.relative(ROOT, inside)); }
+  let g = gen(csv); const rows = fs.existsSync(csv) ? fs.readFileSync(csv, "utf8").trim().split("\n") : [], sc = rows.slice(1).map((l) => l.split(","));
+  ok(g.status === 0 && rows[0] === "code,kind,sections,days,batch" && sc.length === 5 && sc.filter((c) => c[1] === "owner").length === 1 && sc.every((c) => /^BRJ(-[0-9A-HJKMNP-TV-Z]{5}){4}$/.test(c[0])), "seed generator: 4 section codes + 1 owner code (BRJ- + 20 Crockford characters) in the CSV " + g.stderr);
+  seedPlain = sc.map((c) => c[0]); const msrc = fs.existsSync(mod) ? fs.readFileSync(mod, "utf8") : "";
+  ok(!seedPlain.some((c) => g.stdout.includes(c) || g.stdout.includes(SD.seedNorm(c))) && (fs.statSync(csv).mode & 0o077) === 0, "seed generator: prints counts only, never a code; the CSV is readable by its owner only");
+  ok(!seedPlain.some((c) => msrc.includes(c) || msrc.includes(SD.seedNorm(c))) && (msrc.match(/"h":"[0-9a-f]{64}"/g) || []).length === 5, "seed generator: the module holds 5 sha256 hashes and no code");
+  g = gen(path.join(tmp, "again.csv"), "test-batch", ["--count", "1", "--sections", "1", "--days", "30"]);
+  ok(g.status !== 0 && /already/.test(g.stderr) && !fs.existsSync(path.join(tmp, "again.csv")), "seed generator: a batch name already in the module is refused");
+  SC.SEED_CODES.push(...(await import(pathToFileURL(mod).href)).SEED_CODES); fs.rmSync(tmp, { recursive: true, force: true });
+  const [sec1, sec2, sec3] = sc.filter((c) => c[1] === "sections").map((c) => c[0]), own = sc.find((c) => c[1] === "owner")?.[0] || "", hOf = (c) => SD.seedHash(SD.seedNorm(c)), D365 = 365 * 86400_000;
+
+  // kind "sections": all three sections for 365 days, one account, max(expires_at, now) + 365
+  const S1 = await signup("seed1@example.com"), s1 = await uid("seed1@example.com"), S2 = await signup("seed2@example.com"), s2 = await uid("seed2@example.com");
+  const pre = Date.parse((await C.grant(s1, 1, 30, "admin", null)).entitlement.expires_at), t0 = Date.now();   // S1 already owns section 1 for 30 more days
+  r = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S1 }); const e1 = await C.getEntitlement(s1, 1), e2 = await C.getEntitlement(s1, 2), e3 = await C.getEntitlement(s1, 3);
+  ok(r.st === 200 && r.j.kind === "sections" && JSON.stringify(r.j.sections) === "[1,2,3]" && r.j.days === 365, "seed code: opens sections 1, 2 and 3 " + JSON.stringify(r.j));
+  ok(e1 && Date.parse(e1.expires_at) === pre + D365 && [e2, e3].every((e) => e?.status === "active" && e.source === "seed" && Math.abs(Date.parse(e.expires_at) - (t0 + D365)) < 120_000)
+    && r.j.expires_at?.["1"] === e1.expires_at && r.j.expires_at?.["3"] === e3?.expires_at, "seed code: 365 days per section, after the days already left (section 1: 30 + 365)");
+  r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: S1 }); const lib = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: S1 });
+  ok(r.st === 200 && lib.st === 200, "seed code: the paid Cessna lesson and the airliner library open");
+  r = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S2 }); ok(r.st === 400 && r.j.error === "used" && !(await C.getEntitlement(s2, 1)) && !(await C.getEntitlement(s2, 2)), "seed code: another account -> used, nothing granted");
+  r = await call(fns.redeem, "/api/redeem", { code: sec1.toLowerCase() }, { cookie: S1 });
+  ok(r.st === 400 && r.j.error === "already_yours" && (await C.getEntitlement(s1, 1))?.expires_at === e1?.expires_at && (await C.getEntitlement(s1, 3))?.expires_at === e3?.expires_at, "seed code: the same account again -> already_yours, no extra days");
+  ok(!!(await cm.get("seed/" + hOf(sec1))) && !(await US.list("seed/")).length, "seed code: its marker is in this deploy's commerce store, not in the shared accounts store");
+  const sa = (await C.auditList(300)).find((a) => a.action === "seed_redeem" && a.target === "seed1@example.com");
+  ok(sa?.detail?.code === hOf(sec1).slice(0, 16) && !JSON.stringify(await C.auditList(300)).includes(SD.seedNorm(sec1)), "seed code: the redemption is audited with 16 hex characters of the hash, never the code");
+  r = await call(fns.redeem, "/api/redeem", { code: " " + sec2.replace(/-/g, " ").replace(/0/g, "O").replace(/1/g, "l").toLowerCase() + " " }, { cookie: S2 });
+  ok(r.st === 200 && r.j.kind === "sections" && (await C.getEntitlement(s2, 2))?.status === "active", "seed code: any case, spaces for dashes, O for 0 and l for 1");
+  // a wrong code is "invalid" and counts like any attempt: the 6th try in 15 minutes is refused, even with a right code
+  const S3 = await signup("seed3@example.com"), miss = [];
+  for (let i = 0; i < 5; i++) miss.push((await call(fns.redeem, "/api/redeem", { code: SD.newSeedCode() }, { cookie: S3 })).j?.error);
+  r = await call(fns.redeem, "/api/redeem", { code: sec3 }, { cookie: S3 });
+  ok(miss.every((x) => x === "invalid") && r.st === 429 && !(await cm.get("seed/" + hOf(sec3))), "seed code: a wrong code -> invalid and counted as an attempt (then 429) " + miss.join(","));
+  // no Netlify setting needed: without VOUCHER_PEPPER a seed code works and a wrong code is still just "invalid"; vouchers are unchanged
+  const pep = process.env.VOUCHER_PEPPER; delete process.env.VOUCHER_PEPPER; const S4 = await signup("seed4@example.com");
+  const m4 = await call(fns.redeem, "/api/redeem", { code: SD.newSeedCode() }, { cookie: S4 }), v4 = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
+  r = await call(fns.redeem, "/api/redeem", { code: sec3 }, { cookie: S4 }); process.env.VOUCHER_PEPPER = pep;
+  ok(m4.st === 400 && m4.j.error === "invalid" && v4.st === 400 && v4.j.error === "invalid" && r.st === 200, "seed code: works with no VOUCHER_PEPPER; without it a wrong code or a voucher is just invalid (not 503)");
+  r = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
+  ok(r.st === 200 && Object.keys(r.j).join(",") === "ok,section_id,expires_at" && r.j.section_id === 2, "vouchers: same answer as before (ok, section_id, expires_at) " + JSON.stringify(r.j));
+  // a preview has its own commerce store: a code used there still works once in production
+  const prod = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = prod; const S5 = await signup("seed5@example.com"), s5 = await uid("seed5@example.com"), S6 = await signup("seed6@example.com");
+  r = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S5, ctx: "production" }); const p6 = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S6, ctx: "production" });
+  globalThis.__BIRJIS_TEST_COMMERCE = cm;
+  ok(r.st === 200 && (await prod.get(`ent/${s5}/3`))?.status === "active" && p6.st === 400 && p6.j.error === "used", "seed code: used on a preview, it works once in production's own store (and only once)");
+
+  // kind "owner": the account that redeems it becomes the site owner (admin, full rights), once ever
+  const O1 = await signup("boss@example.com"), o1 = await uid("boss@example.com"), O2 = await signup("boss2@example.com");
+  const b0 = (await call(account, "/api/auth/me", undefined, { cookie: O1 })).j.user, a0 = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: O1 });
+  ok(b0.admin === false && b0.owner === false && a0.st === 403, "owner code: before it, an ordinary account (admin false, owner false, /api/admin2 403)");
+  const envA = [process.env.ADMIN_EMAILS, process.env.ADMIN_IDS]; delete process.env.ADMIN_EMAILS; delete process.env.ADMIN_IDS;   // as in production today
+  r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O1 }); ok(r.st === 200 && r.j.kind === "owner" && r.j.owner === true, "owner code: redeemed " + JSON.stringify(r.j));
+  const me1 = (await call(account, "/api/auth/me", undefined, { cookie: O1 })).j.user, au1 = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: O1 });
+  [process.env.ADMIN_EMAILS, process.env.ADMIN_IDS] = envA;
+  ok(me1.admin === true && me1.owner === true, "owner code: /api/auth/me says admin true and owner true (no ADMIN_EMAILS, ADMIN_IDS or Google needed)");
+  ok(au1.st === 200 && au1.j.audit.some((x) => x.action === "owner_claim" && x.target === "boss@example.com" && x.detail.code === hOf(own).slice(0, 16)), "owner code: /api/admin2/audit answers 200 and lists owner_claim");
+  r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: O1 }); const og = await call(fns.admin2, "/api/admin2/grant", { email: "seed4@example.com", section: 1, days: 10 }, { cookie: O1 });
+  ok(r.st === 200 && og.st === 200, "owner code: the owner reads every paid lesson and grants sections");
+  r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O2 }); const me2 = (await call(account, "/api/auth/me", undefined, { cookie: O2 })).j.user;
+  ok(r.st === 400 && r.j.error === "used" && me2.admin === false && me2.owner === false, "owner code: a second account -> used, and it stays ordinary");
+  globalThis.__BIRJIS_TEST_COMMERCE = C.memStore(); r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O2, ctx: "production" }); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+  ok(r.st === 400 && r.j.error === "used" && !!(await US.get("seed-owner/" + hOf(own))), "owner code: once ever: its marker is in the shared accounts store, so another deploy refuses it too");
+  { const x = await US.get("u/" + o1); x.last = 0; await US.set("u/" + o1, x); }   // make /me write the record
+  await call(account, "/api/auth/me", undefined, { cookie: O1 }); r = await call(account, "/api/auth/login", { email: "boss@example.com", password: "correct-horse-1" }, { ip: "10.0.3.1" });
+  ok(r.j.user?.owner === true && (await US.get("u/" + o1)).owner === true && (await US.get("u/" + o1)).last > 0, "owner code: the flag survives the record writes of /me and sign-in");
+  { const x = await US.get("u/" + o1); delete x.owner; await US.set("u/" + o1, x); }   // a claim cut short after its marker
+  r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O1 });
+  ok(r.st === 400 && r.j.error === "already_yours" && (await US.get("u/" + o1)).owner === true, "owner code: the same account again -> already_yours, and the flag is set");
+
+  // no route copies a request into the user record: owner (or admin, paidUntil, sv, id, g) sent by the browser is ignored everywhere
+  const evil = { owner: true, admin: true, paidUntil: 4e12, sv: 7, g: "x", id: "evil" };
+  r = await call(account, "/api/auth/register", { email: "mallory@example.com", password: "correct-horse-1", name: "m", ...evil }, { ip: "10.0.4.1" });
+  let M = "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1];
+  await call(account, "/api/auth/login", { email: "mallory@example.com", password: "correct-horse-1", ...evil }, { ip: "10.0.4.2" });
+  r = await call(account, "/api/auth/password", { old: "correct-horse-1", password: "correct-horse-2", ...evil }, { cookie: M }); M = "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1];
+  await call(account, "/api/auth/logout", { ...evil }, { cookie: M });   // not "everywhere": this session stays valid
+  await call(fns.commerce, "/api/progress", { lessons: {}, ...evil }, { cookie: M, method: "PUT" }); await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock", ...evil }, { cookie: M });
+  await call(fns.redeem, "/api/redeem", { code: SD.newSeedCode(), ...evil }, { cookie: M }); await call(fns.admin2, "/api/admin2/grant", { email: "mallory@example.com", section: 1, days: 9, ...evil }, { cookie: M });
+  await call(account, "/api/admin/grant", { email: "mallory@example.com", months: 1, ...evil }, { cookie: M });
+  const mm = (await call(account, "/api/auth/me", undefined, { cookie: M })).j.user;
+  ok(mm && mm.owner === false && mm.admin === false && mm.active === false, "privilege: owner:true in register, login, password, logout, progress, checkout, redeem and the admin routes changes nothing");
+  { const { publicKey: gpub, privateKey: gpriv } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }), now = Math.floor(Date.now() / 1000);
+    globalThis.__BIRJIS_TEST_GOOGLE_KEYS = [{ ...gpub.export({ format: "jwk" }), kid: "gk", alg: "RS256", use: "sig" }]; process.env.GOOGLE_CLIENT_ID = "cid.test";
+    const tok = (p) => { const h = Buffer.from(JSON.stringify({ alg: "RS256", kid: "gk" })).toString("base64url"), b = Buffer.from(JSON.stringify(p)).toString("base64url"); return `${h}.${b}.${crypto.sign("RSA-SHA256", Buffer.from(h + "." + b), gpriv).toString("base64url")}`; };
+    for (const [sub, email] of [["g-m1", "mallory@example.com"], ["g-m2", "mallory2@example.com"]]) {   // links the existing account, then creates a new one
+      r = await call(account, "/api/auth/google", { credential: tok({ ...evil, iss: "https://accounts.google.com", aud: "cid.test", sub, email, email_verified: true, name: "m", exp: now + 600 }), ...evil }, { ip: "10.0.4.3" });
+      ok(r.st === 200 && r.j.user.owner === false && r.j.user.admin === false, `privilege: Google sign-in (${email}) with owner/admin in the token and the body stays ordinary`); }
+    delete process.env.GOOGLE_CLIENT_ID; delete globalThis.__BIRJIS_TEST_GOOGLE_KEYS; }
+  const recs = []; for (const e of ["mallory@example.com", "mallory2@example.com"]) recs.push(await US.get("u/" + (await uid(e))));
+  ok(recs.every((x) => x && !("owner" in x) && !("admin" in x) && !x.paidUntil && x.id !== "evil" && x.g !== "x"), "privilege: the stored user records carry no owner, admin or paidUntil from a request");
+
+  // the committed module: sha256 hashes only (the generator's format), never a code
+  const committed = fs.readFileSync(path.join(ROOT, "netlify/lib/seed-codes.mjs"), "utf8"), hs = committed.match(/\b[0-9a-f]{64}\b/g) || [], rest = committed.replace(/\b[0-9a-f]{64}\b/g, "");
+  const cE = SC.SEED_CODES.slice(0, SC.SEED_CODES.length - 5);
+  ok(!/BRJ[-\s]?[0-9A-Z]{5}/.test(rest) && !/[0-9A-HJKMNP-TV-Z]{20}/.test(rest) && cE.length === hs.length && cE.every((e) => /^[0-9a-f]{64}$/.test(e.h) && (e.kind === "owner" || (e.kind === "sections" && e.days > 0 && e.sections.length > 0))),
+    `committed seed module (netlify/lib/seed-codes.mjs): ${cE.length} entries, sha256 hashes only, no plain code`); }
+
 // ---- XSS: content is plain text; the shared renderer escapes everything (and the validator refuses HTML in content)
 const R = await import("../site/v2/render.mjs");
 const evil = R.lessonBody({ objectives_ar: ["<img src=x onerror=alert(1)>"], body: [{ type: "text", text: "<script>alert(1)</script> نص" }, { type: "callout", tone: "warn", text: '"><svg onload=alert(1)>' }], quiz: [{ q_ar: "<b>q</b>", choices_ar: ["a", "b", "c", "<i>d</i>"], answer: 0, explain_ar: "x" }], key_terms: [], sources: [], needs_review: [] }, { facts: {} });
@@ -287,5 +393,9 @@ if (fs.existsSync(site)) {
     let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
     ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`); }
   ok(leaks === 0, `no paid lesson text in dist/site (${probes} lessons probed, ${files.length} files)`);
+  // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
+  const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
+  for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
+  ok(seedHs.length >= 5 && seedPlain.length === 5 && sleaks === 0 && !walk(site).some((f) => /seed/i.test(path.basename(f))), `no seed code, seed hash or seed module in dist/site (${seedHs.length} hashes, ${files.length} files)`);
 }
 console.log(fails ? `SECURITY FAILED: ${fails} of ${n}` : `SECURITY OK: ${n} checks`); process.exit(fails ? 1 : 0);
