@@ -1,0 +1,4 @@
+[
+ {"id": "airworthiness_bulletin", "en": "Airworthiness Bulletin (AWB, foreign authority)", "ar": "نشرة الصلاحية", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "service_difficulty_report", "en": "Service Difficulty Report (SDR)", "ar": "تقرير صعوبات الخدمة", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
