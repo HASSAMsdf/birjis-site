@@ -9,6 +9,8 @@ const P = [
   [/gh[pousr]_[A-Za-z0-9]{30,}/, "GitHub token"], [/xox[abpr]-[A-Za-z0-9-]{10,}/, "Slack token"], [/AIza[0-9A-Za-z_\-]{35}/, "Google API key"],
   [/\b(?:SESSION_SECRET|ZAINCASH_SECRET|ZAINCASH_CLIENT_SECRET|ZAINCASH_API_KEY|QICARD_PASSWORD|VOUCHER_PEPPER|ANTHROPIC_API_KEY)\s*[=:]\s*["']?[A-Za-z0-9+/_\-]{16,}/, "secret assigned a value"],
   [/\bpassword\s*[=:]\s*["'][A-Za-z0-9!@#$%^&*_\-]{8,}["']/i, "hard-coded password"],
+  // a plain prepaid code (tools/codes/seed_codes.mjs); the documented placeholder BRJ-XXXXX-XXXXX-XXXXX-XXXXX is allowed
+  [/\bBRJ(?!(?:-X{5}){4}\b)(-[0-9A-HJKMNP-TV-Z]{5}){4}\b/, "plain prepaid code (BRJ-)"],
 ];
 const bad = [];
 for (const f of files) { if (/^\.env(\.|$)/.test(f) && f !== ".env.example") { bad.push(`${f}: .env file is tracked`); continue; }

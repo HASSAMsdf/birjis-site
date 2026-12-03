@@ -9,3 +9,5 @@ tests/*.png
 !.env.example
 build/
 .netlify/
+# no CSV is ever committed: the plain prepaid codes of tools/codes/seed_codes.mjs are a CSV (any letter case)
+*.[cC][sS][vV]
