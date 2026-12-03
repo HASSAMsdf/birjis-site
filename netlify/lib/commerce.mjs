@@ -16,7 +16,7 @@
 // webhook, the return page and the reconciliation job can all race safely.
 // Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
 import crypto from "node:crypto";
-import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey, listedKeys } from "./acct.mjs";
+import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey, listedKeys, getListed } from "./acct.mjs";
 import { seedNorm, seedHash, asciiDigits } from "./seed.mjs";
 import { SEED_CODES } from "./seed-codes.mjs";
 import PRICING from "../../config/pricing.json" with { type: "json" };
@@ -222,7 +222,7 @@ export async function refundPayment(ref, reason, now = Date.now()) {
 // so that account's page and the admin's view of it answered 500 for good. Such a ref is skipped, never read (security review).
 export async function paymentsOf(uid) {
   const db = await cdb(); const refs = (await db.list(`upay/${uid}/`)).map((k) => k.split("/")[2]).filter((r) => keyOk(`pay/${r}`));
-  const out = []; for (const r of refs.slice(-50)) { const p = await db.get(`pay/${r}`); if (p) out.push(publicPayment(p)); } return out.reverse();
+  const out = []; for (const r of refs.slice(-50)) { const p = await getListed(db, `pay/${r}`); if (p) out.push(publicPayment(p)); } return out.reverse();
 }
 export const publicPayment = (p) => ({ ref: p.ref, section_id: p.section_id, provider: p.provider, amount: p.amount, currency: p.currency, status: p.status, created_at: p.created_at });
 // a webhook event is processed once: the first writer wins, a repeat returns false. It is written only once the payment's status is
@@ -338,8 +338,8 @@ export async function audit(admin, action, target, detail = {}, once = "") {
 // the admin log, newest first: this deploy's audit/ entries and the owner claims of every deploy (audit-owner/ in the shared accounts store)
 export async function auditList(limit = 200) {
   const db = await cdb(), adb = await accountsDb(), out = [];
-  for (const k of (await db.list("audit/")).slice(-limit).reverse()) out.push(await db.get(k));
-  for (const k of (await adb.list("audit-owner/")).slice(-limit).reverse()) out.push(await adb.get(k));
+  for (const k of (await db.list("audit/")).slice(-limit).reverse()) out.push(await getListed(db, k));   // an entry that cannot be read is skipped (acct.mjs getListed)
+  for (const k of (await adb.list("audit-owner/")).slice(-limit).reverse()) out.push(await getListed(adb, k));
   return out.filter(Boolean).sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, limit);
 }
 const PROG_MAX = 60_000;
@@ -359,4 +359,4 @@ export async function mergeProgress(uid, inc) {
   return { ok: false, reason: "conflict" };
 }
 // renewal reminders (written by the daily job, read by the page)
-export async function noticesOf(uid) { const db = await cdb(); const out = []; for (const k of await db.list(`note/${uid}/`)) out.push(await db.get(k)); return out.filter(Boolean); }
+export async function noticesOf(uid) { const db = await cdb(); const out = []; for (const k of await db.list(`note/${uid}/`)) out.push(await getListed(db, k)); return out.filter(Boolean); }

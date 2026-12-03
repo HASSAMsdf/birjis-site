@@ -9,7 +9,7 @@
 //   GET  /api/admin2/payments[?status=pending]   POST /api/admin2/reconcile {ref}   POST /api/admin2/refund {ref, reason}
 //   GET  /api/admin2/audit   this deploy's audit/ entries and every owner claim (audit-owner/ in the shared accounts store), newest first
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, isAdmin, sameOrigin, db, normEmail, keyOk } from "../lib/acct.mjs";
+import { json, currentUser, isAdmin, sameOrigin, db, normEmail, keyOk, getListed } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs"; import { checkPayment } from "./commerce.mjs";
 export const config = { path: "/api/admin2/*", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 // an e-mail that cannot be a storage key (../, %2e, \, ?, #: acct.mjs keyOk) is no user: 404, never a Blobs request for another key
@@ -23,7 +23,7 @@ export default async (req, context) => {
         return json(200, { email: u.email, ent: await C.entitlementsOf(u.id), payments: await C.paymentsOf(u.id) }); }
       if (path === "/api/admin2/payments") { const st = url.searchParams.get("status"); const s = await C.cdb();
         const keys = st === "pending" ? (await s.list("pend/")).map((k) => "pay/" + k.slice(5)) : (await s.list("pay/")).slice(-300);
-        const out = []; for (const k of keys) { const p = await s.get(k); if (p && (!st || p.status === st)) out.push(p); } return json(200, { payments: out.reverse() }); }
+        const out = []; for (const k of keys) { const p = await getListed(s, k); if (p && (!st || p.status === st)) out.push(p); } return json(200, { payments: out.reverse() }); }
       if (path === "/api/admin2/audit") return json(200, { audit: await C.auditList(300) });
       return json(404, { error: "not_found" });
     }

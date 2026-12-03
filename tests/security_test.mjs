@@ -527,14 +527,16 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message) } }));   // account.mjs has no try/catch: a throw is Netlify's 500
 // One edge for every such block: the store wrappers cache the Blobs store they made first, and with it this stub. It lists by prefix
 // (GET without a key, ?prefix=). EDGE.on() switches the real wrappers in (no test store), EDGE.off() puts the in-memory stores back.
-// EDGE.decode(true) models an edge that percent-decodes each path segment of the key (unknown for the real one: both are tested).
+// EDGE.decode(true) models an edge that percent-decodes each path segment of the key (unknown for the real one: both are tested), keeping a
+// malformed escape as it is; EDGE.decode("strict") answers 400 to one instead, as Go's net/http does for a bare "%" (security review).
 const EDGE = (() => {
   const edge = new Map(), log = []; let en = 0, saved = null, dec = false;
-  const keyOf = (raw) => (dec ? raw.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }).join("/") : raw);
+  const keyOf = (raw) => (dec ? raw.split("/").map((x) => { try { return decodeURIComponent(x); } catch (e) { if (dec === "strict") throw e; return x; } }).join("/") : raw);
   const fetch = async (input, init = {}) => {
     const u = new URL(String(input)), m = String(init.method || "GET").toUpperCase(), h = new Headers(init.headers || {});
-    const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname), id = p ? `${p[1]}|${keyOf(p[2] || "")}` : "?";
+    const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname); let id;
     log.push({ m, store: p?.[1], key: p?.[2] || "" });
+    try { id = p ? `${p[1]}|${keyOf(p[2] || "")}` : "?"; } catch { return new Response("bad request", { status: 400 }); }
     const e = edge.get(id);
     if (m === "GET" && p?.[2]) return e ? new Response(e.v, { status: 200, headers: { etag: e.t, "content-type": "application/json" } }) : new Response("", { status: 404 });
     if (m === "PUT") {
@@ -545,7 +547,7 @@ const EDGE = (() => {
     return new Response(JSON.stringify({ blobs: [...edge.keys()].filter((k) => k.startsWith(pre)).sort().map((k) => ({ key: k.slice(k.indexOf("|") + 1), etag: edge.get(k).t })), directories: [] }),
       { status: 200, headers: { "content-type": "application/json" } });
   };
-  return { edge, log, fetch, decode: (on) => { dec = !!on; },
+  return { edge, log, fetch, decode: (on) => { dec = on === "strict" ? "strict" : !!on; },
     plant: (store, key, v) => edge.set(`${store}|${key}`, { v: JSON.stringify(v), t: `"e${++en}"` }),   // straight into the edge, as an older deploy left it
     on() { saved = [globalThis.fetch, globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT]; globalThis.fetch = fetch;
       process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
@@ -673,6 +675,41 @@ const EDGE = (() => {
     r = await noThrow(call(fns.admin2, "/api/admin2/user?email=" + email, undefined, { cookie: O }));
     ok(r.st === 200 && r.j.payments.length === 1 && r.j.payments[0].ref === ref, "planted upay ref: /api/admin2/user -> 200 with the real payment only " + r.st);
   } finally { EDGE.decode(false); EDGE.off(); }
+}
+// ...and a listed key that passes keyOk can still fail to READ (security review): an edge that decodes the path and refuses a malformed escape
+// (Go's net/http answers 400 to a bare "%") made the Blobs client throw on audit-owner/a%, u/a% or pay/a%, which the old register plants with
+// .../audit-owner/a%25#.ab. /api/admin2/audit (audit-owner/ is in the shared accounts store: every deploy), /api/admin/users and
+// /api/admin2/payments then answered 500 for good, and a planted upay/<id>/a% or note/<id>/a% did the same to that account's page. Each entry
+// that cannot be read is skipped now (acct.mjs getListed), warned with its prefix only.
+{ const AC = await import("../netlify/lib/acct.mjs"), warns = [], warn0 = console.warn, bad = ["a%", "a%zz", "b%e"];
+  EDGE.on(); EDGE.decode("strict"); console.warn = (...a) => warns.push(a.join(" "));
+  try {
+    const s = await AC.db(), cs = await C.cdb(), ACC = "site:birjis-accounts", COM = "site:" + C.storeName(), now = Date.now(), at = new Date(now).toISOString();
+    const oid = AC.newId(), email = "strict-owner@example.com"; await s.set("u/" + oid, { id: oid, email, name: "", owner: true, sv: 0, paidUntil: 0, created: now, last: now });
+    await s.set("e/" + email, { id: oid }); const O = "birjis_s=" + AC.makeSession({ id: oid, sv: 0 });
+    await s.set(`audit-owner/${at}-fedcba9876543210`, { admin: email, action: "owner_claim", target: email, detail: {}, at }); await C.audit(email, "strict_list_test", "x");
+    const ref = (await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: O })).j?.ref;
+    await mock.complete(ref, mock.sign("page:" + ref), "paid"); const pi = await cs.get("pend/" + ref); await cs.set("pend/" + ref, { ...pi, at: new Date(now - 2 * 3600_000).toISOString() });
+    await C.setExpiry(oid, 3, now + 7 * 86400_000 - 3600_000, "admin", "strict list test");
+    for (const b of bad) { for (const k of ["audit-owner/", "u/"]) EDGE.plant(ACC, k + b, { id: "planted" });
+      for (const k of ["audit/", "ent/", "pend/", "pay/", `upay/${oid}/`, `note/${oid}/`]) EDGE.plant(COM, k + b, { id: "planted" }); }
+    ok(bad.every((b) => AC.keyOk("audit-owner/" + b)) && (await s.list("audit-owner/")).some((k) => k.endsWith("/a%")) && (await noThrow(s.get("u/a%"))).st === 500,
+      "strict edge: the planted keys pass keyOk, are listed, and a read of one throws (the edge answers 400)");
+    r = await noThrow(call(fns.admin2, "/api/admin2/audit", undefined, { cookie: O })); const acts = (r.j?.audit || []).map((a) => a.action);
+    ok(r.st === 200 && acts.includes("owner_claim") && acts.includes("strict_list_test"), "strict edge: /api/admin2/audit -> 200 with the owner claim and this deploy's entry " + r.st);
+    r = await noThrow(call(account, "/api/admin/users", undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.users.some((u) => u.email === email), "strict edge: /api/admin/users -> 200 with the real users " + r.st);
+    for (const q of ["", "?status=pending"]) { r = await noThrow(call(fns.admin2, "/api/admin2/payments" + q, undefined, { cookie: O }));
+      ok(r.st === 200 && r.j.payments.some((p) => p.ref === ref), "strict edge: /api/admin2/payments" + q + " -> 200 with the real payment " + r.st); }
+    r = await noThrow(call(fns.admin2, "/api/admin2/user?email=" + email, undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.payments.length === 1 && r.j.payments[0].ref === ref, "strict edge: /api/admin2/user -> 200 with its one real payment " + r.st);
+    let d = null; try { d = await daily(now, { deployContext: "deploy-preview" }); } catch (e) { d = { threw: e.message }; }
+    ok(d && !d.threw && d.reconciled === 1 && d.reminders === 1 && d.failed >= 2 && (await C.getPayment(ref)).status === "paid",
+      "strict edge: the daily job counts the planted entries as failed and still sends the reminder and settles the payment " + JSON.stringify(d));
+    r = await noThrow(call(fns.commerce, "/api/account", undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.payments.length === 1 && r.j.notices.length === 1, "strict edge: /api/account -> 200 with its payment and its reminder " + r.st);
+    ok(warns.some((w) => /could not be read/.test(w)) && !warns.some((w) => bad.some((b) => w.includes(b))), "strict edge: the skipped entries are warned without their keys " + JSON.stringify(warns.slice(0, 2)));
+  } finally { console.warn = warn0; EDGE.decode(false); EDGE.off(); }
 }
 
 // ---- failed sign-ins are counted per account, whatever the spelling (security review: if the Blobs edge percent-decodes key paths,

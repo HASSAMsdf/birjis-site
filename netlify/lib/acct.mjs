@@ -42,6 +42,11 @@ export function listedKeys(keys, prefix = "") {
   if (out.length < keys.length) console.warn(`storage list ${String(prefix).split("/")[0]}/: skipped ${keys.length - out.length} unsafe key(s)`);
   return out;
 }
+/* A listed key can pass keyOk and still fail to read: an edge that percent-decodes the key path and refuses a malformed escape (Go's net/http
+   answers 400 to "a%") makes the Blobs client throw on audit-owner/a%, which that same old register could plant. Every list reads its entries
+   with getListed(): one that cannot be read counts as missing and is warned with its prefix only (never the key), as the daily job does. */
+export const getListed = (s, k) => Promise.resolve().then(() => s.get(k))
+  .catch(() => { console.warn(`storage list ${String(k).split("/")[0]}/: skipped 1 entry that could not be read`); return null; });
 
 let store = null;
 export async function db() {

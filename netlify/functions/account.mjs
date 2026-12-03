@@ -7,7 +7,7 @@
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy, SECTION_IDS, priceOf, audit } from "../lib/commerce.mjs";
 import { overLimit, noteFailure, env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
-  grantMonths, normEmail, loginCanon, validEmail, newId, tooMany, sameOrigin, keyOk, DAY } from "../lib/acct.mjs";
+  grantMonths, normEmail, loginCanon, validEmail, newId, tooMany, sameOrigin, keyOk, getListed, DAY } from "../lib/acct.mjs";
 
 export const config = {
   path: ["/api/auth/*", "/api/pay/*", "/api/admin/*"],
@@ -184,7 +184,7 @@ export default async function account(req, context) {
     const find = async (e) => { const k = "e/" + normEmail(e), ref = keyOk(k) && (await store.get(k)); return ref && (await store.get("u/" + ref.id)); };
     if (path === "/api/admin/users") {
       const keys = (await store.list("u/")).slice(0, 500), users = [];
-      for (const k of keys) { const u = await store.get(k); if (u) users.push(publicUser(u)); }
+      for (const k of keys) { const u = await getListed(store, k); if (u) users.push(publicUser(u)); }   /* one entry that cannot be read is skipped */
       users.sort((a, c) => c.paidUntil - a.paidUntil);
       await audit(me.email, "legacy_users", "all", { total: keys.length });   /* the legacy tools write to the admin2 audit log too (R091) */
       return json(200, { users: users.slice(0, 200), total: keys.length });
