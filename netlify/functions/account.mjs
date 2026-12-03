@@ -110,7 +110,8 @@ export default async function account(req, context) {
         if (!x.name && g.name) x.name = g.name; x.last = Date.now(); });
       if (!u) return json(401, { error: "google_invalid" });
       if (linked) await store.set("g/" + g.sub, { id: u.id }); }
-    else { u = { id: newId(), email: g.email, name: g.name, g: g.sub, sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() }; await saveNew(store, u); }
+    else { if (!validEmail(g.email)) return json(400, { error: "bad_email" });   /* a new account's e-mail becomes the key e/<email>, as in register */
+      u = { id: newId(), email: g.email, name: g.name, g: g.sub, sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() }; await saveNew(store, u); }
     return signedIn(u, req);
   }
   if (path === "/api/auth/logout" && req.method === "POST") {

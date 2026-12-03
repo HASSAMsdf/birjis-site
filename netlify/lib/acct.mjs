@@ -121,7 +121,12 @@ export async function grantMonths(user, months, why) {
   });
 }
 export const normEmail = (e) => String(e || "").trim().toLowerCase();
-export const validEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(e) && e.length <= 254;
+/* a NEW address only (register, Google sign-up). It becomes a storage key (e/<email>), and @netlify/blobs puts a key into the URL path
+   unencoded: "/", "\", "?", "#", "%" and control characters are refused, so an address can never leave e/ or its store ("../", "%2e%2e",
+   "\..\", "?…", "#…": security review, path-traversal e-mail). Sign-in never re-checks this, so an older account keeps working. */
+const EMAIL_PART = String.raw`[^\s@\/\\?#%\x00-\x1f\x7f]`;
+const EMAIL_RE = new RegExp(`^${EMAIL_PART}{1,64}@${EMAIL_PART}{1,190}\\.${EMAIL_PART}{2,24}$`);
+export const validEmail = (e) => typeof e === "string" && EMAIL_RE.test(e) && e.length <= 254;
 export const newId = () => crypto.randomBytes(12).toString("base64url");
 
 /* in-memory attempt counter per key (best effort, per warm instance) on top of Netlify's rate limit rule */

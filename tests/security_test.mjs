@@ -353,6 +353,57 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   ok(!/BRJ[-\s]?[0-9A-Z]{5}/.test(rest) && !/[0-9A-HJKMNP-TV-Z]{20}/.test(rest) && cE.length === hs.length && cE.every((e) => /^[0-9a-f]{64}$/.test(e.h) && (e.kind === "owner" || (e.kind === "sections" && e.days > 0 && e.sections.length > 0))),
     `committed seed module (netlify/lib/seed-codes.mjs): ${cE.length} entries, sha256 hashes only, no plain code`); }
 
+// ---- path traversal through a Netlify Blobs key (security review: "path-traversal e-mail at /api/auth/register"). @netlify/blobs 11.x puts
+// the key into the URL path unencoded, and new URL() resolves "..", "%2e%2e" and "\" and cuts "?…" and "#…": the e-mail
+// x@y.zz/../../seed-owner/<hash>#.ab wrote the owner code's marker. memStore normalises nothing, so this drives the REAL Blobs client through
+// the real store wrappers against a fake Blobs edge: a fetch stub that answers by the path the edge would receive (fetch never sends a
+// #fragment) and records every request. The Blobs client keeps the fetch it found when the store was made, so the stub stays with it.
+{ const AC = await import("../netlify/lib/acct.mjs"), fetch0 = globalThis.fetch, saved = [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT];
+  const edge = new Map(), log = []; let en = 0;
+  globalThis.fetch = async (input, init = {}) => {
+    const u = new URL(String(input)), m = String(init.method || "GET").toUpperCase(), h = new Headers(init.headers || {});
+    const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname), id = p ? `${p[1]}|${p[2] || ""}` : "?";
+    log.push({ m, store: p?.[1], key: p?.[2] || "" });
+    const e = edge.get(id);
+    if (m === "GET" && p?.[2]) return e ? new Response(e.v, { status: 200, headers: { etag: e.t, "content-type": "application/json" } }) : new Response("", { status: 404 });
+    if (m === "PUT") {
+      if ((h.get("if-none-match") === "*" && e) || (h.has("if-match") && e?.t !== h.get("if-match"))) return new Response("", { status: 412 });
+      const t = `"e${++en}"`; edge.set(id, { v: String(init.body), t }); return new Response("", { status: 200, headers: { etag: t } }); }
+    if (m === "DELETE") { edge.delete(id); return new Response("", { status: 204 }); }
+    return new Response(JSON.stringify({ blobs: [], directories: [] }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
+  delete globalThis.__BIRJIS_TEST_STORE; delete globalThis.__BIRJIS_TEST_COMMERCE;
+  try {
+    const hex = () => crypto.randomBytes(32).toString("hex"), ip = ((i) => () => "10.0.9." + ++i)(0);
+    const reg = (email) => call(account, "/api/auth/register", { email, password: "correct-horse-1" }, { ip: ip() });
+    const login = (email) => call(account, "/api/auth/login", { email, password: "correct-horse-1" }, { ip: ip() });
+    const attacks = [`x@y.zz/../../seed-owner/${hex()}#.ab`, `x@y.zz/%2e%2e/%2e%2e/seed-owner/${hex()}#.ab`, `x@y.zz\\..\\..\\seed-owner\\${hex()}#.ab`,
+      `x@y.zz/../../../site:birjis-commerce/seed/${hex()}#.ab`, `x@y.zz/../../g/${hex()}?.ab`];
+    for (const email of attacks) { const n0 = log.length; r = await reg(email);
+      ok(r.st === 400 && r.j.error === "bad_email" && log.length === n0, "traversal: register with a path e-mail -> 400 bad_email, before any Blobs request: " + email.slice(0, 24) + " " + r.st); }
+    // a new account by Google sign-in goes through the same check (its e-mail becomes e/<email> too)
+    const { publicKey: gpub, privateKey: gpriv } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }), gnow = Math.floor(Date.now() / 1000);
+    globalThis.__BIRJIS_TEST_GOOGLE_KEYS = [{ ...gpub.export({ format: "jwk" }), kid: "gt", alg: "RS256", use: "sig" }]; process.env.GOOGLE_CLIENT_ID = "cid.test";
+    const gtok = (p) => { const h = Buffer.from(JSON.stringify({ alg: "RS256", kid: "gt" })).toString("base64url"), b = Buffer.from(JSON.stringify(p)).toString("base64url"); return `${h}.${b}.${crypto.sign("RSA-SHA256", Buffer.from(h + "." + b), gpriv).toString("base64url")}`; };
+    const gEvil = `x@y.zz/../../seed-owner/${hex()}#.ab`;
+    r = await call(account, "/api/auth/google", { credential: gtok({ iss: "https://accounts.google.com", aud: "cid.test", sub: "g-trav-1", email: gEvil, email_verified: true, exp: gnow + 600 }) }, { ip: ip() });
+    delete process.env.GOOGLE_CLIENT_ID; delete globalThis.__BIRJIS_TEST_GOOGLE_KEYS;
+    ok(r.st === 400 && r.j.error === "bad_email", "traversal: Google sign-up with a path e-mail -> 400 bad_email " + r.st);
+    // what still works: a normal registration (it writes u/<id> and e/<email> only), its sign-in, and the sign-in of an older account whose
+    // e-mail the new rule would refuse (made before it, written here as the old code did)
+    const n1 = log.length; r = await reg("traversal-ok@example.com"); const nid = (await (await AC.db()).get("e/traversal-ok@example.com"))?.id;
+    const puts = log.slice(n1).filter((x) => x.m === "PUT").map((x) => x.key).sort();
+    ok(r.st === 201 && !!nid && JSON.stringify(puts) === JSON.stringify(["e/traversal-ok@example.com", "u/" + nid].sort()), "traversal: a normal registration still works (PUT u/<id> and e/<email> only) " + JSON.stringify(puts));
+    r = await login("traversal-ok@example.com"); ok(r.st === 200 && r.j.user?.email === "traversal-ok@example.com", "traversal: ...and its sign-in works");
+    for (const old of ["old/student@example.com", "100%real@example.com"]) { const s = await AC.db(), id = AC.newId();
+      await s.set("u/" + id, { id, email: old, name: "", pw: AC.hashPassword("correct-horse-1"), sv: 0, paidUntil: 0, created: Date.now(), last: 0 }); await s.set("e/" + old, { id });
+      r = await login(old); ok(r.st === 200 && r.j.user?.email === old, "traversal: an older account whose e-mail is now refused for new accounts still signs in: " + old + " " + r.st); }
+    const outside = log.filter((x) => x.m === "PUT" && !(x.store === "site:birjis-accounts" && /^(u|e)\//.test(x.key)));
+    ok(!outside.length && ![...edge.keys()].some((k) => /seed|\|g\//.test(k)), "traversal: no PUT reached a key outside u/ and e/ of the accounts store " + JSON.stringify(outside));
+  } finally { globalThis.fetch = fetch0; [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE] = saved; if (saved[2] === undefined) delete process.env.NETLIFY_BLOBS_CONTEXT; else process.env.NETLIFY_BLOBS_CONTEXT = saved[2]; }
+}
+
 // ---- XSS: content is plain text; the shared renderer escapes everything (and the validator refuses HTML in content)
 const R = await import("../site/v2/render.mjs");
 const evil = R.lessonBody({ objectives_ar: ["<img src=x onerror=alert(1)>"], body: [{ type: "text", text: "<script>alert(1)</script> نص" }, { type: "callout", tone: "warn", text: '"><svg onload=alert(1)>' }], quiz: [{ q_ar: "<b>q</b>", choices_ar: ["a", "b", "c", "<i>d</i>"], answer: 0, explain_ar: "x" }], key_terms: [], sources: [], needs_review: [] }, { facts: {} });
