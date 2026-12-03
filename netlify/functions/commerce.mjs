@@ -18,12 +18,12 @@ export async function userOf(req) { const u = await currentUser(req); if (u) { t
 const html = (status, body) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-export async function checkPayment(p, ctx) {   // ask the gateway, then settle (idempotent)
+export async function checkPayment(p, ctx, opts = {}) {   // ask the gateway, then settle (idempotent); opts.beforeGrant: see settlePayment
   if (p.status !== "pending") return { ok: p.status === "paid", payment: p };
   const a = adapter(p.provider); if (!a || !a.enabled(ctx)) return { ok: false, reason: "provider_off", payment: p };
   let seen; try { seen = await a.getStatus(p); } catch (e) { return { ok: false, reason: "gateway_error", payment: p }; }
   if (seen.status === "pending") return { ok: false, reason: "still_pending", payment: p };
-  return C.settlePayment(p.ref, seen);
+  return C.settlePayment(p.ref, seen, Date.now(), opts);
 }
 
 export default async (req, context) => {
@@ -67,13 +67,19 @@ export default async (req, context) => {
       if (req.method !== "POST") return json(405, { error: "method" });
       const a = adapter(m[1]); if (!a || !a.enabled(ctx)) return json(404, { error: "provider_off" });
       const raw = (await req.text()).slice(0, 64_000); let ev;
+      /* the order of CLAUDE.md: verify -> load the payment -> gateway status + compare amount/currency/user -> event onlyIfNew -> grant (ETag) -> 200.
+         The event is recorded only once the payment's status is final, so a retry of an event that came too early still gets through (L3). */
       try { ev = await a.verifyWebhook(req, raw); } catch { return json(401, { error: "bad_signature" }); }
-      if (!(await C.firstTimeEvent(m[1], ev.eventId, raw))) return json(200, { ok: true, duplicate: true });
+      if (await C.eventSeen(m[1], ev.eventId)) return json(200, { ok: true, duplicate: true });
       let ref = ev.ref; if (!ref && ev.txn) ref = (await (await C.cdb()).get(`txn/${m[1]}/${ev.txn}`))?.ref;
       const p = ref ? await C.getPayment(ref) : null; if (!p || p.provider !== m[1]) return json(200, { ok: true, ignored: "unknown_payment" });
       if (ev.txn && ev.signed === true && !p.provider_txn_id) await C.setPaymentTxn(p.ref, ev.txn);   /* never from an unsigned webhook (M3) */
-      if (ev.kind === "REFUND_COMPLETED") { await C.refundPayment(p.ref, "gateway refund"); return json(200, { ok: true }); }
-      const r = await checkPayment(await C.getPayment(p.ref), ctx); return json(200, { ok: true, status: r.payment?.status || p.status });
+      let marked = null; const mark = async () => (marked ??= await C.firstTimeEvent(m[1], ev.eventId, raw));
+      if (ev.kind === "REFUND_COMPLETED") { if (!(await mark())) return json(200, { ok: true, duplicate: true }); await C.refundPayment(p.ref, "gateway refund"); return json(200, { ok: true }); }
+      const r = await checkPayment(await C.getPayment(p.ref), ctx, { beforeGrant: mark });
+      if (r.reason === "duplicate_event") return json(200, { ok: true, duplicate: true });
+      const after = await C.getPayment(p.ref); if (["paid", "failed", "refunded"].includes(after.status)) await mark();   /* final already before this event */
+      return json(200, { ok: true, status: after.status });
     }
     if (path === "/api/payments/mock/page" || path === "/api/payments/mock/complete") {
       const a = adapter("mock"); if (!a.enabled(ctx)) return json(404, { error: "provider_off" });

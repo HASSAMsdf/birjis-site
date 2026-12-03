@@ -143,8 +143,10 @@ export const getPayment = async (ref) => (await cdb()).get(`pay/${ref}`);
 // The one place a payment becomes "paid" and the section is granted. `seen` is what the gateway confirmed (already verified by the adapter).
 // Checks amount, currency, the reference (a real gateway must name this payment's ref: a missing ref is a mismatch) and the user,
 // and records the gateway transaction once (used/<provider>/<txn>): any mismatch or a reused transaction fails the payment and grants nothing.
-export async function settlePayment(ref, seen, now = Date.now()) {
-  const db = await cdb();
+// opts.beforeGrant (a webhook's event marker, onlyIfNew) runs once the decision is final and before the payment is written and granted;
+// when it returns false (the same event is being handled elsewhere) nothing is written here.
+export async function settlePayment(ref, seen, now = Date.now(), opts = {}) {
+  const db = await cdb(); let marked = false;
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(`pay/${ref}`); if (!cur) return { ok: false, reason: "unknown_payment" };
     const p = cur.data;
@@ -164,6 +166,7 @@ export async function settlePayment(ref, seen, now = Date.now()) {
       }
     }
     if (status !== "paid" && status !== "failed") return { ok: false, reason: "still_pending", payment: p };
+    if (opts.beforeGrant && !marked) { if (!(await opts.beforeGrant())) return { ok: false, reason: "duplicate_event", payment: p }; marked = true; }
     const next = { ...p, status, provider_txn_id: seen.txn ? String(seen.txn) : p.provider_txn_id, failure: why || seen.failure || undefined, updated_at: new Date(now).toISOString() };
     if (!(await db.set(`pay/${ref}`, next, { onlyIfMatch: cur.etag }))) continue;   // someone else changed it: read again
     await db.del(`pend/${ref}`);
@@ -202,10 +205,13 @@ export async function paymentsOf(uid) {
   const out = []; for (const r of refs.slice(-50)) { const p = await db.get(`pay/${r}`); if (p) out.push(publicPayment(p)); } return out.reverse();
 }
 export const publicPayment = (p) => ({ ref: p.ref, section_id: p.section_id, provider: p.provider, amount: p.amount, currency: p.currency, status: p.status, created_at: p.created_at });
-// a webhook event is processed once: the first writer wins, a repeat returns false
+// a webhook event is processed once: the first writer wins, a repeat returns false. It is written only once the payment's status is
+// final (security review L3: a retry of an event that arrived while the payment was pending must still get through).
+export const eventKey = (provider, eventId) => `wh/${provider}/${String(eventId).slice(0, 200)}`;
+export async function eventSeen(provider, eventId) { return !!eventId && !!(await (await cdb()).get(eventKey(provider, eventId))); }
 export async function firstTimeEvent(provider, eventId, body) {
   if (!eventId) return true;
-  return (await cdb()).set(`wh/${provider}/${String(eventId).slice(0, 200)}`, { at: new Date().toISOString(), body: String(body || "").slice(0, 4000) }, { onlyIfNew: true });
+  return (await cdb()).set(eventKey(provider, eventId), { at: new Date().toISOString(), body: String(body || "").slice(0, 4000) }, { onlyIfNew: true });
 }
 
 // ---- vouchers: random readable codes, only their hash is stored (with a pepper from the environment)

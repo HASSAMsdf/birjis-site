@@ -104,6 +104,17 @@ ok((await C.getPayment(refT)).status === "failed" && (await C.getPayment(refT)).
 const f = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: B }); await mock.complete(f.j.ref, mock.sign("page:" + f.j.ref), "fail");
 await wh({ eventId: "e5", ref: f.j.ref }); ok((await C.getPayment(f.j.ref)).status === "failed" && !(await C.getEntitlement(ub, 2)), "failed payment grants nothing");
 ok((await C.settlePayment(ref1, { status: "paid", amount: 15000, currency: "IQD", ref: "BRJ-OTHER" })).duplicate, "settling a paid payment again is a no-op");
+// L3 + the order in CLAUDE.md: verify -> load the payment -> gateway status and comparison -> event (onlyIfNew) -> grant (ETag) -> 200.
+// An event that arrives while the payment is still pending is not consumed, so the gateway's retry still settles it.
+const LP = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: A });
+r = await wh({ eventId: "e-pend", ref: LP.j.ref }); ok(r.st === 200 && r.j.status === "pending" && !(await cm.get("wh/mock/e-pend")), "L3: an event for a still-pending payment is not marked processed");
+await mock.complete(LP.j.ref, mock.sign("page:" + LP.j.ref), "paid");
+{ const log = [], g0 = cm.get, s0 = cm.set; cm.get = async (k) => { log.push("get " + k.split("/")[0]); return g0(k); }; cm.set = async (k, v, c) => { log.push("set " + k.split("/")[0]); return s0(k, v, c); };
+  r = await wh({ eventId: "e-pend", ref: LP.j.ref }); cm.get = g0; cm.set = s0;
+  ok(r.st === 200 && !r.j.duplicate && (await C.getPayment(LP.j.ref)).status === "paid" && (await C.getEntitlement(ua, 2))?.applied?.includes("pay:" + LP.j.ref), "L3: the gateway's retry of that event settles the payment once it is paid");
+  const iSt = log.indexOf("get mock"), iEv = log.indexOf("set wh"), iPay = log.indexOf("set pay"), iEnt = log.indexOf("set ent");
+  ok(iSt >= 0 && iSt < iEv && iEv < iPay && iPay < iEnt, "webhook order: gateway status and comparison, then the event (onlyIfNew), then the grant: " + log.join(",")); }
+r = await wh({ eventId: "e-pend", ref: LP.j.ref }); ok(r.j.duplicate === true, "L3: ...and after that the same event is a duplicate");
 
 // ---- renewal keeps the days left: max(expires_at, now) + 365
 const early = await C.grant(ub, 1, 365, "admin", "renew-test"); ok(Math.abs(Date.parse(early.entitlement.expires_at) - (Date.parse(expB) + 365 * 86400_000)) < 2000, "early renewal adds to the current end");
