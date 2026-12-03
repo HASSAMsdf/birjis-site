@@ -6,7 +6,12 @@
  "order": 85,
  "title_ar": "نظام الإشعال الإلكتروني المزدوج",
  "title_en": "Lycoming dual EIS (new aircraft)",
- "ata": ["74", "74-10", "74-20", "74-30"],
+ "ata": [
+  "74",
+  "74-10",
+  "74-20",
+  "74-30"
+ ],
  "level": "advanced",
  "duration_min": 14,
  "objectives_ar": [
@@ -21,7 +26,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر نفسه قد تقف طائرتان من 172S: واحدة صُنعت قبل سنوات وفي محركها مغانيط، وأخرى جديدة خرجت من المصنع بلا مغانيط أصلاً. إن عاملت الثانية كما تعامل الأولى، في الصيانة أو في فحص التشغيل، فقد تخطئ في أمر يمس السلامة. لذلك يبدأ هذا الدرس بسؤال بسيط: أي نظام إشعال في الطائرة التي أمامك؟\n\nمعظم الأسطول الذي ستصونه، ومنه طائرات 172S الأقدم التي يصفها دليل المعلومات IM، يعمل محركها {{fact:engine.model}} بالمغانيط (Magneto, ATA 74): عددها {{fact:ignition.magnetos}}، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، كما في الدرسين E083 وE084.\n\nأما الطائرات الجديدة فحسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني مزدوج من صانع المحرك لايكومنغ قياسياً في طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}} بدل المغانيط، وجاء معه الإصدار السابع لبرمجيات G1000 NXi (System Release 7). فالحكم يأتي من الطائرة نفسها: لوحة بياناتها ورقمها التسلسلي ودليلها وسجلاتها، لا من الانطباع.\n\nوتنبيه في التسمية: الاختصار EIS هنا يعني نظام الإشعال الإلكتروني (Electronic Ignition System)، ولا تخلطه بشريط مؤشرات المحرك على الشاشة الذي يحمل الاختصار نفسه (Engine Indication System)."
+   "text": "في الهنجر نفسه قد تقف طائرتان من 172S: واحدة صُنعت قبل سنوات وفي محركها مغانيط، وأخرى جديدة خرجت من المصنع بلا مغانيط أصلاً. إن عاملت الثانية كما تعامل الأولى، في الصيانة أو في فحص التشغيل، فقد تخطئ في أمر يمس السلامة. لذلك يبدأ هذا الدرس بسؤال بسيط: أي نظام إشعال في الطائرة التي أمامك؟\n\nمعظم الأسطول الذي ستصونه، ومنه طائرات 172S الأقدم التي يصفها دليل المعلومات IM، يعمل محركها {{fact:engine.model}} بالمغانيط (Magneto, ATA 74): عددها {{fact:ignition.magnetos}}، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، كما في الدرسين E083 وE084.\n\nأما الطائرات الجديدة فحسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني مزدوج من صانع المحرك لايكومنغ قياسياً بدل المغانيط في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}}، وجاء مع هذه المرحلة الإصدار السابع لبرمجيات G1000 NXi (System Release 7). فالحكم يأتي من الطائرة نفسها: لوحة بياناتها ورقمها التسلسلي ودليلها وسجلاتها، لا من الانطباع.\n\nوتنبيه في التسمية: الاختصار EIS هنا يعني نظام الإشعال الإلكتروني (Electronic Ignition System)، ولا تخلطه بشريط مؤشرات المحرك على الشاشة الذي يحمل الاختصار نفسه (Engine Indication System)."
   },
   {
    "type": "diagram",
@@ -36,7 +41,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغانيط على علبة الملحقات كما في المحرك الذي يمثله المجسم، وحزمة الأسلاك والشمعات والبطارية",
-   "parts": ["magnetos", "ignition_harness", "spark_plug", "accessory_housing", "battery"],
+   "parts": [
+    "magnetos",
+    "ignition_harness",
+    "spark_plug",
+    "accessory_housing",
+    "battery"
+   ],
    "mode": "system"
   },
   {
@@ -48,7 +59,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال (MAGNETOS في الطائرات الأقدم) والمفتاح الرئيسي وجهد الناقل في شريط مؤشرات المحرك",
    "panel": "nxi",
-   "hotspots": ["ignition_switch", "master_switch", "eis_strip"]
+   "hotspots": [
+    "ignition_switch",
+    "master_switch",
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
@@ -86,13 +101,46 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "معظم طائرات 172 التي ستراها، ومنها 172S الأقدم، تعمل بمغانيط مستقلة عن الكهرباء. والطائرات الجديدة منذ {{fact:eis.standard_year}}، حسب بحث سابق قيد التحقق، تأتي بإشعال إلكتروني مزدوج قياسي. الإلكتروني يستبدل النقاط بحساس ودائرة وملفات، ويتيح توقيتاً متغيراً وتشغيلاً بلا وصلة دفع، لكنه يحتاج طاقة واحتياطاً. وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد. وفي كل حالة، وثائق الطائرة نفسها هي مرجعك."
+   "text": "معظم طائرات 172 التي ستراها، ومنها 172S الأقدم، تعمل بمغانيط مستقلة عن الكهرباء. وطائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، حسب بحث سابق قيد التحقق، تأتي بإشعال إلكتروني مزدوج قياسي. الإلكتروني يستبدل النقاط بحساس ودائرة وملفات، ويتيح توقيتاً متغيراً وتشغيلاً بلا وصلة دفع، لكنه يحتاج طاقة واحتياطاً. وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد. وفي كل حالة، وثائق الطائرة نفسها هي مرجعك."
   }
  ],
- "key_terms": ["electronic_ignition", "dual_ignition", "magneto", "magneto_check", "crank_position_sensor", "ignition_coil", "variable_ignition_timing", "impulse_coupling", "approved_data", "stc", "afm_supplement", "ica", "engine_indication_system"],
- "facts_used": ["engine.model", "ignition.magnetos", "ignition.plugs_per_cylinder", "elec.system", "eis.standard_year"],
- "parts": ["magnetos", "ignition_harness", "spark_plug", "accessory_housing", "ignition_switch", "battery", "alternator_belt"],
- "cockpit": ["ignition_switch", "master_switch", "eis_strip"],
+ "key_terms": [
+  "electronic_ignition",
+  "dual_ignition",
+  "magneto",
+  "magneto_check",
+  "crank_position_sensor",
+  "ignition_coil",
+  "variable_ignition_timing",
+  "impulse_coupling",
+  "approved_data",
+  "stc",
+  "afm_supplement",
+  "ica",
+  "engine_indication_system"
+ ],
+ "facts_used": [
+  "engine.model",
+  "ignition.magnetos",
+  "ignition.plugs_per_cylinder",
+  "elec.system",
+  "eis.standard_year",
+  "eis.skyhawk_standard_year"
+ ],
+ "parts": [
+  "magnetos",
+  "ignition_harness",
+  "spark_plug",
+  "accessory_housing",
+  "ignition_switch",
+  "battery",
+  "alternator_belt"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "master_switch",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "طائرة 172S من الطائرات الأقدم التي يصفها دليل المعلومات IM، ولم يُجرَ على إشعالها أي تعديل. ما نظام إشعالها؟",
@@ -151,20 +199,44 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 4 (ignition systems; electronic ignition) (verify)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "AC43.9-1G", "loc": "Form 337 (major alterations)"},
-  {"id": "AVWEB-EIS", "loc": "News item: dual electronic ignition on new Cessna piston aircraft"},
-  {"id": "TXT26", "loc": "Piston fleet upgrades announcement (G1000 NXi System Release 7)"},
-  {"id": "TXTEIS", "loc": "Skyhawk dual electronic ignition announcement"},
-  {"id": "SI1569", "loc": "Lycoming EIS installation, operation and maintenance (title only)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 4 (ignition systems; electronic ignition) (verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC43.9-1G",
+   "loc": "Form 337 (major alterations)"
+  },
+  {
+   "id": "AVWEB-EIS",
+   "loc": "News item: dual electronic ignition on new Cessna piston aircraft"
+  },
+  {
+   "id": "TXT26",
+   "loc": "Piston fleet upgrades announcement (G1000 NXi System Release 7)"
+  },
+  {
+   "id": "TXTEIS",
+   "loc": "Skyhawk dual electronic ignition announcement"
+  },
+  {
+   "id": "SI1569",
+   "loc": "Lycoming EIS installation, operation and maintenance (title only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "صار نظام إشعال إلكتروني مزدوج من لايكومنغ قياسياً في طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}} بدل المغانيط، ومعه الإصدار السابع لبرمجيات G1000 NXi (System Release 7).",
+   "claim_ar": "صار نظام إشعال إلكتروني مزدوج من لايكومنغ قياسياً بدل المغانيط في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}}، ومع هذه المرحلة الإصدار السابع لبرمجيات G1000 NXi (System Release 7).",
    "reason": "Fact eis.standard_year is prior_research (AVWEB-EIS); TXT26 and TXTEIS are prior_research links. Confirm with the manufacturer release and the POH/TCDS of a delivered aircraft, including effectivity (serial numbers) and whether the engine designation changes."
   },
   {

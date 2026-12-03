@@ -6,7 +6,11 @@
  "order": 87,
  "title_ar": "تحليل الزيت والمرشح",
  "title_en": "Oil and filter analysis",
- "ata": ["79", "79-20", "72"],
+ "ata": [
+  "79",
+  "79-20",
+  "72"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -61,7 +65,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المرشح والحوض ومصفاته ومقياس الزيت",
-   "parts": ["oil_filter", "oil_sump_screen", "oil_filler_dipstick", "oil_cooler"],
+   "parts": [
+    "oil_filter",
+    "oil_sump_screen",
+    "oil_filler_dipstick",
+    "oil_cooler"
+   ],
    "mode": "system"
   },
   {
@@ -74,7 +83,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت وحرارته وحرارة الأسطوانات التي تكمل صورة التحليل",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "check",
@@ -92,10 +103,39 @@
    "text": "التحليل الطيفي يرى الجسيمات الدقيقة العالقة في الزيت، والمرشح والمصفاة يحجزان الأكبر، فاستعمل الاثنين معاً. خذ العينة بالطريقة نفسها كل مرة وسجّل بياناتها، واقرأ الاتجاه لا الرقم، وصنّف البرادة بالمغناطيس والشكل والكمية. وعند الشك أوقف الطائرة وارجع إلى إرشادات صانع المحرك."
   }
  ],
- "key_terms": ["oil_analysis", "wear_metals", "parts_per_million", "oil_sample", "ferrous_metal", "filter_debris_analysis", "full_flow_oil_filter", "oil_suction_screen", "oil_filter_cutter", "trend_monitoring", "abrasive_wear"],
- "facts_used": ["engine.model", "oil.total"],
- "parts": ["oil_filter", "oil_sump_screen", "oil_filler_dipstick", "oil_pump", "oil_cooler", "engine_io360", "induction_air_filter", "cylinder_assembly", "piston_rings", "crankcase"],
- "cockpit": ["eis_strip", "oil_temp_press"],
+ "key_terms": [
+  "oil_analysis",
+  "wear_metals",
+  "parts_per_million",
+  "oil_sample",
+  "ferrous_metal",
+  "filter_debris_analysis",
+  "full_flow_oil_filter",
+  "oil_suction_screen",
+  "oil_filter_cutter",
+  "trend_monitoring",
+  "abrasive_wear"
+ ],
+ "facts_used": [
+  "engine.model",
+  "oil.total"
+ ],
+ "parts": [
+  "oil_filter",
+  "oil_sump_screen",
+  "oil_filler_dipstick",
+  "oil_pump",
+  "oil_cooler",
+  "engine_io360",
+  "induction_air_filter",
+  "cylinder_assembly",
+  "piston_rings",
+  "crankcase"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "oil_temp_press"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا يغني تحليل الزيت الطيفي عن فتح المرشح وفحصه؟",
@@ -154,22 +194,37 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 6 (Lubrication and Cooling Systems)"},
-  {"id": "PP", "loc": "Chapter 10 (Engine Maintenance and Operation: spectrometric oil analysis) (verify)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "PP",
+   "loc": "Chapter 6 (Lubrication and Cooling Systems: Spectrometric Oil Analysis Program; Typical Wear Metals and Additives)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10 (Engine Maintenance and Operation: inspection and troubleshooting)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
    "claim_ar": "أمثلة مصادر العناصر: الحديد من الأسطوانات وعمود الكامات والرافعات والتروس، والألمنيوم من المكابس وعلبة المرفق، والنحاس والقصدير من المحامل والجلب، والكروم من الحلقات أو الأسطوانات المطلية، والسيليكون من الغبار، والرصاص أساساً من الوقود.",
-   "reason": "General oil-analysis knowledge from memory; the exact materials of the IO-360-L2A and their interpretation come from the laboratory and the engine manufacturer. Confirm against PP Chapter 10 and the lab's guide."
+   "reason": "General oil-analysis knowledge from memory; the exact materials of the IO-360-L2A and their interpretation come from the laboratory and the engine manufacturer. Confirm against PP Chapter 6 and the lab's guide."
   },
   {
-   "claim_ar": "كتاب فنيي صيانة المحركات (PP) يتناول برنامج التحليل الطيفي للزيت في الفصل العاشر.",
-   "reason": "Chapter number from the catalog hint (PP 6, 10); verify the section location in FAA-H-8083-32B."
+   "claim_ar": "كتاب فنيي صيانة المحركات (PP) يتناول برنامج التحليل الطيفي للزيت ومعادن البلى في الفصل السادس.",
+   "reason": "Located in ch. 6 of 8083-32/32A per the FAA table of contents found by search (batch-09 fact-check); confirm the section in FAA-H-8083-32B."
   },
   {
    "claim_ar": "تؤخذ العينة بعد تدفئة المحرك ومن منتصف التصريف في وعاء المختبر النظيف، ويُرسل معها طراز المحرك وساعاته وساعات الزيت والزيت المضاف.",
