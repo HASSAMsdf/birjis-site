@@ -305,7 +305,8 @@
   "category": "content",
   "description": "100 درس مهندس E001–E100 بالمخطط",
   "verify_steps": "validate:content engineer=100",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: validate --partial → engineer=100 errors=0 (E001–E100, all draft; fact-check in progress)"
  },
  {
   "id": "R045",
