@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+// The owner's review copy for Claude (NOT the website): dist/review/index.html is one page with every Cessna 172 lesson (drafts
+// included) and the 100 part cards in full, in the site's own look; dist/review/atlas.html is the airliner app (the Claude copy,
+// dist/aircraft-atlas.html, which ./build.sh makes). It holds paid content, so it is published only as a private Claude artifact
+// for review and never goes to dist/site (Netlify). The 3D viewer, the cockpit, Meyslon and payments need the server: they are
+// reviewed on the Netlify deploy preview instead.   Run: node tools/pages/review_book.mjs   (after npm run build)
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
+import { loadFacts, loadGlossary, loadLessons, loadParts } from "./paid.mjs";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
+const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
+const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
+const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
+const LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));
+const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]));
+const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
+const ctx = { facts: FACTS, glossary: GLOSS, sources: SOURCES, diagrams: new Set(), asset: "", partName: (p) => partName[p] };
+const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
+const STATUS = { draft: "مسودة", needs_review: "قيد المراجعة", reviewed: "تمت مراجعته", published: "منشور" };
+const pid = (id) => "part-" + id.replace(/_/g, "-");   // a view name is letters, digits and hyphens only
+const fix = (html) => html   // the links of the site become places in this page; what needs the server says so
+  .replace(/href="\/c172\/\?parts=([^"&#]+)[^"]*"/g, (_, p) => `href="#${pid(decodeURIComponent(p.split(",")[0]))}"`)
+  .replace(/href="\/c172\/cockpit\/\?[^"]*"/g, 'role="link" aria-disabled="true" title="القمرة التفاعلية تعمل في الموقع نفسه (معاينة Netlify)"');
+const counts = { lessons: 0, drafts: 0, parts: 0, nr: 0 };
+
+// ---------- lessons
+const arts = [], lists = { engineer: [], pilot: [], parts: [] };
+for (const t of ["engineer", "pilot"]) {
+  let mod = "";
+  CAT[t].forEach((c, i) => {
+    const L = LESSONS[c.id], prev = CAT[t][i - 1], next = CAT[t][i + 1];
+    if (c.module !== mod) { mod = c.module; lists[t].push(`<li class="grp"><bdi>${esc(c.module)}</bdi> · ${esc(c.module_title_ar)}</li>`); }
+    lists[t].push(`<li><a href="#${c.id}"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)} <small class="muted"><bdi>${esc(c.title_en)}</bdi></small></span>${L ? `<span class="chip${L.status === "draft" ? " draft" : ""}">${STATUS[L.status] || esc(L.status)}</span>` : '<span class="chip lock">غير مكتوب</span>'}</a></li>`);
+    if (!L) { arts.push(`<article class="lesson" data-v="${c.id}" hidden><h1>${esc(c.title_ar)}</h1><p class="muted">هذا الدرس لم يُكتب بعد.</p></article>`); return; }
+    counts.lessons++; if (L.status === "draft") counts.drafts++; counts.nr += (L.needs_review || []).length;
+    const meta = [TRACK[t], `<bdi>${esc(c.module)}</bdi> · ${esc(c.module_title_ar)}`, LEVEL[L.level] || esc(L.level), `${L.duration_min} دقيقة`, ...(L.ata || []).map((a) => `<bdi>ATA ${esc(a)}</bdi>`), ...(L.acs || []).map((a) => `<bdi>ACS ${esc(a)}</bdi>`)];
+    arts.push(`<article class="lesson" data-v="${c.id}" hidden>
+<p class="crumbs"><a href="#">الفهرس</a> / ${TRACK[t]} / <bdi>${c.id}</bdi></p>
+<h1>${esc(c.title_ar)}</h1><p class="en"><bdi>${esc(c.title_en)}</bdi> · <bdi>${c.id}</bdi></p>
+${L.status === "draft" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
+<div class="meta">${meta.map((m) => `<span class="chip">${m}</span>`).join("")}</div>
+<p class="lead">${esc(L.summary_ar)}</p>
+${fix(lessonBody(L, ctx))}
+<nav class="toolbar" aria-label="التنقل بين الدروس">${prev ? `<a class="btn ghost" href="#${prev.id}"><span aria-hidden="true">→</span> السابق: <bdi>${prev.id}</bdi></a>` : ""}<a class="btn ghost" href="#">الفهرس</a>${next ? `<a class="btn ghost" href="#${next.id}">التالي: <bdi>${next.id}</bdi> <span aria-hidden="true">←</span></a>` : ""}</nav>
+</article>`);
+  });
+}
+
+// ---------- parts (the same card the site shows to a subscriber, common.js partPage)
+let grp = "";
+PCAT.forEach((c, i) => {
+  const P = PARTS[c.id], F = FACTS, li = (a) => (a || []).map((x) => `<li>${inline(x, F)}</li>`).join(""), prev = PCAT[i - 1], next = PCAT[i + 1];
+  if (c.group !== grp) { grp = c.group; lists.parts.push(`<li class="grp"><bdi>${esc(c.group)}</bdi> · ${esc(c.group_title_ar)}</li>`); }
+  lists.parts.push(`<li><a href="#${pid(c.id)}"><span class="id">${String(c.no).padStart(3, "0")}</span><span class="t">${esc(c.name_ar)} <small class="muted"><bdi>${esc(c.name_en)}</bdi></small></span><span class="chip"><bdi>ATA ${esc(c.ata)}</bdi></span></a></li>`);
+  if (P) { counts.parts++; counts.nr += (P.needs_review || []).length; }
+  arts.push(`<article class="lesson" data-v="${pid(c.id)}" hidden>
+<p class="crumbs"><a href="#">الفهرس</a> / القطع / ${c.no} من 100</p>
+<h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من 100</p>
+<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
+${!P ? '<p class="muted">البطاقة التفصيلية لم تُكتب بعد.</p>' : `${P.status !== "published" && P.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
+${P.function_ar ? `<p class="lead">${inline(P.function_ar, F)}</p>` : ""}
+<h2>الوصف</h2>${String(P.description_ar).split(/\n\s*\n/).map((x) => `<p>${inline(x, F)}</p>`).join("")}
+<h2>مكانها</h2><p>${inline(P.location_ar, F)}</p>
+${P.inspection_ar?.length ? `<h2>نقاط الفحص (للمهندس)</h2><ul>${li(P.inspection_ar)}</ul>` : ""}${P.pilot_notes_ar?.length ? `<h2>ملاحظات الطيار</h2><ul>${li(P.pilot_notes_ar)}</ul>` : ""}
+${P.materials_ar?.length ? `<h2>المواد</h2><ul>${li(P.materials_ar)}</ul>` : ""}${P.fasteners_ar?.length ? `<h2>المثبتات</h2><ul>${li(P.fasteners_ar)}</ul>` : ""}
+${P.related?.length ? `<h2>قطع ذات صلة</h2><p class="chips">${P.related.map((x) => `<a class="chip" href="#${pid(x)}">${esc(partName[x] || x)}</a>`).join("")}</p>` : ""}
+${P.lessons?.length ? `<h2>في الدروس</h2><p class="chips">${P.lessons.map((x) => `<a class="chip" href="#${esc(x)}"><bdi>${esc(x)}</bdi></a>`).join("")}</p>` : ""}
+${P.needs_review?.length ? `<section class="review"><h2>قيد التحقق</h2><ul>${P.needs_review.map((n) => `<li>${inline(n.claim_ar, F)}</li>`).join("")}</ul></section>` : ""}`}
+<p class="disclaimer">${esc(DISCLAIMER)}</p>
+<nav class="toolbar" aria-label="التنقل بين القطع">${prev ? `<a class="btn ghost" href="#${pid(prev.id)}"><span aria-hidden="true">→</span> السابقة</a>` : ""}<a class="btn ghost" href="#">الفهرس</a>${next ? `<a class="btn ghost" href="#${pid(next.id)}">التالية <span aria-hidden="true">←</span></a>` : ""}</nav>
+</article>`);
+});
+
+// ---------- the page
+const font = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(ROOT, "dist/site/vendor/fonts", f)).toString("base64");
+const AR = "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC", LA = "U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2190-2193,U+2212";
+const faces = [400, 700].flatMap((w) => [["arabic", AR], ["latin", LA]].map(([s, u]) => `@font-face{font-family:'IBM Plex Sans Arabic';font-weight:${w};font-display:swap;src:url(${font(`ibm-plex-sans-arabic-${s}-${w}-normal.woff2`)}) format('woff2');unicode-range:${u}}`))
+  .concat(`@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(${font("ibm-plex-mono-latin-400-normal.woff2")}) format('woff2')}`).join("\n");
+const css = fs.readFileSync(path.join(ROOT, "site/v2/base.css"), "utf8");
+const n = (x) => new Intl.NumberFormat("en-US").format(x);
+const html = `<title>بيرجس: نسخة المراجعة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<style>
+${faces}
+${css}
+/* review copy: one page, a view per hash (#E001, #P001, #part-…); the index is the start view */
+body{min-height:0}
+.rv-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-block-end:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+.rv-in{max-width:var(--max);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.rv-top .rv-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.rv-brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}.rv-brand small{color:var(--accent);font-weight:400;font-size:13px;margin-inline-start:6px}
+.rv-note{margin:0;color:var(--muted);font-size:13px;flex:1 1 220px;min-width:0}
+main.rv-in{padding-block:20px 48px;display:block}
+.rv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 18px}
+.rv-stats div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.rv-stats b{display:block;font-family:var(--mono);font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums}.rv-stats span{color:var(--muted);font-size:13px}
+.rv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 12px}
+.rv-tabs button,.rv-tabs a{font:inherit;font-size:15px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.rv-tabs [aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rv-list .grp{margin-block:14px 4px;color:var(--accent);font-weight:700;font-size:14px}
+.rv-list a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rv-list a:hover{border-color:var(--accent)}
+.rv-list .id{font-family:var(--mono);color:var(--muted);font-size:13px;min-width:3.6em}.rv-list .t{flex:1;min-width:0}
+.chip.draft{color:var(--warn);border-color:rgba(224,166,66,.5)}
+.crumbs{color:var(--muted);font-size:13px;margin:0 0 6px}
+a[aria-disabled="true"]{opacity:.7;cursor:default}
+.rv-app{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-block:8px 18px}
+.rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}
+</style>
+<div dir="rtl" lang="ar">
+<header class="rv-top"><div class="rv-in"><a class="rv-brand" href="#">بيرجس <small>نسخة المراجعة</small></a><p class="rv-note">${NOTICE}. هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).</p></div></header>
+<main class="rv-in" id="main">
+<section data-v="index">
+<h1>قسم سيسنا 172</h1>
+<p class="lead">كل الدروس والقطع كما يراها المشترك، مع حالة كل درس. الأرقام بالخلفية الصفراء تأتي من جدول الحقائق، والمتقطعة منها «قيد التحقق».</p>
+<div class="rv-stats">
+<div><b>${n(counts.lessons)}</b><span>درساً مكتوباً من ${n(CAT.engineer.length + CAT.pilot.length)}</span></div>
+<div><b>${n(counts.parts)}</b><span>بطاقة قطعة من ${n(PCAT.length)}</span></div>
+<div><b>${n(counts.drafts)}</b><span>درساً بحالة مسودة (تنتظر مراجعة بشرية)</span></div>
+<div><b>${n(counts.nr)}</b><span>نقطة «قيد التحقق» داخل المحتوى</span></div>
+</div>
+<div class="rv-app"><p>التطبيق القديم (A380 و747 و737، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
+<div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
+<p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
+${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${lists[k].join("")}</ul>`).join("\n")}
+<p class="disclaimer">${esc(DISCLAIMER)}</p>
+</section>
+${arts.join("\n")}
+</main>
+</div>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var tab="engineer";
+  document.documentElement.lang="ar"; document.documentElement.dir="rtl";
+  /* views are found by data-v, not id, so the browser never jumps to an anchor on its own */
+  function show(){ var h=location.hash.slice(1), views=$$("main > [data-v]"), el=null;
+    try{ h=decodeURIComponent(h); }catch(e){}
+    views.forEach(function(v){ if(v.dataset.v===h) el=v; }); if(!el) el=views[0];
+    views.forEach(function(v){ v.hidden=v!==el; }); window.scrollTo({top:0,left:0,behavior:"instant"}); }
+  addEventListener("hashchange",show); show();
+  $$(".rv-tabs [data-for]").forEach(function(b){ b.addEventListener("click",function(){ tab=b.dataset.for;
+    $$(".rv-tabs [data-for]").forEach(function(x){ x.setAttribute("aria-selected",x===b?"true":"false"); }); filter(); }); });
+  function filter(){ var q=$("#q").value.trim().toLowerCase();
+    $$(".rv-list").forEach(function(ul){ ul.hidden=q?false:ul.dataset.list!==tab;
+      $$("li",ul).forEach(function(li){ li.hidden=!!q&&(li.classList.contains("grp")||li.textContent.toLowerCase().indexOf(q)<0); }); }); }
+  $("#q").addEventListener("input",filter);
+  $$(".quizf").forEach(function(f){ f.addEventListener("submit",function(e){ e.preventDefault(); var right=0, qs=$$(".q",f);
+    qs.forEach(function(q){ var a=+q.dataset.a, pick=$("input:checked",q); $$("label",q).forEach(function(l,j){ l.classList.toggle("right",j===a); l.classList.remove("wrong"); });
+      if(pick&&+pick.value!==a) pick.closest("label").classList.add("wrong"); if(pick&&+pick.value===a) right++; $(".why",q).hidden=false; });
+    $(".score",f).textContent="نتيجتك: "+right+" من "+qs.length+" ("+Math.round(right/qs.length*100)+"%)"; }); });
+})();
+</script>
+`;
+fs.mkdirSync(OUT, { recursive: true });
+fs.writeFileSync(path.join(OUT, "index.html"), html);
+const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
+if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n' + fs.readFileSync(atlas, "utf8"));   // a second page of an artifact gets no wrapper of its own
+else console.warn("review book: dist/aircraft-atlas.html missing (run ./build.sh); atlas.html not written");
+console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB)`);
