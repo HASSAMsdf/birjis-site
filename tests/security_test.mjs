@@ -245,6 +245,20 @@ const pend = await call(fns.checkout, "/api/checkout", { section: 1, provider: "
 const pi = await cm.get("pend/" + pend.j.ref); await cm.set("pend/" + pend.j.ref, { ...pi, at: new Date(Date.now() - 3600_000).toISOString() });
 d = await daily(Date.now(), { deployContext: "deploy-preview" }); ok(d.reconciled >= 1 && (await C.getPayment(pend.j.ref)).status === "paid", "reconciliation settles an old pending payment");
 
+// one entry the job cannot use is counted and skipped (security review: the ent/ loop ran first, so one bad entry also stopped the
+// reconciliation): here an entitlement whose stored user id cannot be a key, and a pending entry whose payment read fails
+{ await signup("daily-skip@example.com"); const udd = await uid("daily-skip@example.com"), g0 = cm.get, warns = [], warn0 = console.warn, soon = Date.now() + 7 * 86400_000 - 3600_000;
+  await cm.set("ent/0-trap/1", { user_id: "x/../y", section_id: 1, status: "active", starts_at: new Date().toISOString(), expires_at: new Date(soon).toISOString() });
+  await C.setExpiry(udd, 1, soon, "admin", "reminder test");
+  await cm.set("pend/0-trap", { ref: "0-trap", at: new Date(Date.now() - 3600_000).toISOString() }); cm.get = async (k) => { if (k === "pay/0-trap") throw new Error("one read failed"); return g0(k); };
+  const p2 = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: uc }); await mock.complete(p2.j.ref, mock.sign("page:" + p2.j.ref), "paid");
+  const pi2 = await cm.get("pend/" + p2.j.ref); await cm.set("pend/" + p2.j.ref, { ...pi2, at: new Date(Date.now() - 3600_000).toISOString() });
+  console.warn = (...a) => warns.push(a.join(" ")); let dj;
+  try { dj = await daily(Date.now(), { deployContext: "deploy-preview" }); } catch (e) { dj = { threw: e.message }; } finally { console.warn = warn0; cm.get = g0; }
+  await cm.del("ent/0-trap/1"); await cm.del("pend/0-trap");
+  ok(!dj.threw && dj.failed === 2 && dj.reminders === 1 && (await C.noticesOf(udd)).length === 1 && dj.reconciled === 1 && (await C.getPayment(p2.j.ref)).status === "paid"
+    && warns.length === 2 && !warns.some((w) => /0-trap|x\/\.\./.test(w)), "daily job: one entry that fails is counted and skipped; the other reminders and the reconciliation still run " + JSON.stringify(dj)); }
+
 ok(C.storeName() === "birjis-commerce-preview", "deploy previews use their own commerce store (a mock payment cannot unlock production)");
 
 // ---- prepaid seed codes and the one-time owner code (tools/codes/seed_codes.mjs -> netlify/lib/seed-codes.mjs -> POST /api/redeem).
