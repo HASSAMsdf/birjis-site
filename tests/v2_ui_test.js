@@ -18,8 +18,8 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok((await pg.evaluate('__v3d.nodes().length')) === 100, 'viewer: 100 named part nodes');
   const c = await pg.evaluate(() => { const r = document.querySelector('.vstage canvas').getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.52 }; });
   await pg.evaluate('__v3d.view("side")'); await pg.waitForTimeout(1300); await pg.mouse.click(c.x, c.y); await pg.waitForTimeout(500);
-  const card = await pg.evaluate('({open:!document.querySelector(".vcard").hidden, h:(document.querySelector(".vcard h3")||{}).textContent||"", label:document.querySelector(".vlabel")&&getComputedStyle(document.querySelector(".vlabel").parentElement).display!=="none"})');
-  ok(card.open && card.h.length > 1, `viewer: a real click on the model picks a part and opens its card («${card.h}»)`); ok(card.label, 'viewer: Arabic label (CSS2D) shown');
+  const card = await pg.evaluate('({open:!document.querySelector(".vcard").hidden, h:(document.querySelector(".vcard h3")||{}).textContent||"", label:!!document.querySelector(".vlabel")&&getComputedStyle(document.querySelector(".vlabel")).display!=="none"&&document.querySelector(".vlabel").getBoundingClientRect().width>0})');
+  ok(card.open && card.h.length > 1, `viewer: a real click on the model picks a part and opens its card («${card.h}»)`); ok(card.label, 'viewer: Arabic label (CSS2D) shown (away from the card, the label itself is displayed)');
   const links = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:(document.querySelector(".vbar .vlink")||{}).getAttribute?.("href")})');
   ok(/^\/c172\/parts\/[a-z0-9_]+\/$/.test(links.card[0]) && /#askBox$/.test(links.card[1] || '') && links.cockpit === '/c172/cockpit/', 'viewer: on the site the card links the part page and Meyslon, the bar the cockpit ' + JSON.stringify(links));
   for (const a of ['explode', 'xray', 'cut', 'play', 'flow', 'lab']) { const clk = () => pg.evaluate((a) => document.querySelector(`.vbar [data-a="${a}"]`).click(), a); await clk(); await pg.waitForTimeout(500); ok((await pg.getAttribute(`.vbar [data-a="${a}"]`, 'aria-pressed')) === 'true', `viewer: ${a} on`); await clk(); await pg.waitForTimeout(400); }
@@ -33,7 +33,8 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   pg._errs.forEach((e) => fails.push('viewer: ' + e)); await pg.close();
   // phones, tablets, desktops and landscape phones: every toolbar button (⋯ and fullscreen too) inside the bar, the stage and the screen, at
   // 44 px or more, and no sideways page scroll; the ⋯ panel between the stage's top and the bar, scrolling inside (its first list can be
-  // reached) and with no sideways overflow; the part card and a tour step above the bar
+  // reached) and with no sideways overflow; the part card and a tour step above the bar; no floating part label over the open card (phones,
+  // tablets, desktops, landscape), also after turning a landscape phone with a part open to portrait, and the label back after turning again
   for (const ws of ['360', '390', '412', '430', '480', '768', '1024', '1280', '844x390', '915x412']) { const [w, h] = ws.split('x').map(Number), W = h ? `${w}x${h}` : `${w}px`;
     pg = await page({ w, h }); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
     const m = await pg.evaluate(() => { const bar = document.querySelector('.vbar'), br = bar.getBoundingClientRect(), st = document.querySelector('.v3d').getBoundingClientRect(), e = 0.5;
@@ -47,7 +48,13 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
     ok(mo.gap >= 0 && mo.top >= 0 && mo.side <= 1 && first, `viewer ${W}: the ⋯ panel sits above the bar and inside the stage, its first list reachable (${first}), its lists inside it ${JSON.stringify(mo)}`);
     await pg.evaluate('document.querySelector(".vbar [data-a=more]").click(); __v3d.select("nose_gear_strut")'); await pg.waitForTimeout(300);
     const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${W}: the part card sits above the bar ${JSON.stringify(cd)}`);
+    const lab = () => pg.evaluate(() => { const v = document.querySelector('.vcard'), c = v.getBoundingClientRect(), shown = [...document.querySelectorAll('.vlabel')].filter((l) => getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 0);
+      return { card: !v.hidden, shown: shown.length, over: v.hidden ? 0 : shown.filter((l) => { const r = l.getBoundingClientRect(); return r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length }; });
+    for (const id of ['nose_gear_strut', 'propeller']) { await pg.evaluate((id) => __v3d.select(id), id); await pg.waitForTimeout(1100); const l = await lab(); ok(l.card && !l.over, `viewer ${W}: no part label over the open card (${id}) ${JSON.stringify(l)}`); }
     if (!h) { await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${W}: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")'); }
+    if (ws === '844x390') { const turn = async (w, h) => { await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(1200); return lab(); };
+      await pg.evaluate('__v3d.tour(""); __v3d.select("propeller")'); await pg.waitForTimeout(1100); const l0 = await lab(), l1 = await turn(390, 844), l2 = await turn(844, 390);
+      ok(l0.card && l0.shown && !l0.over && l1.card && !l1.over && l2.card && l2.shown && !l2.over, `viewer 844x390 → 390x844 → 844x390 with the propeller open: the label shows beside the card, hides where it would cover it, shows again ${JSON.stringify([l0, l1, l2])}`); }
     pg._errs.forEach((e) => fails.push(`viewer ${W}: ` + e)); await pg.close(); }
   // anchors under the sticky header (360, 390, 412, 480 px phones and a 1280 px desktop): the hub's lesson buttons land with the first module
   // below the header, «شغّل المجسّم» puts the stage below it, a #parts= deep link puts the stage 8 px below it even when the Arabic font

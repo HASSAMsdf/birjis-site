@@ -131,9 +131,12 @@ function boot() {
       if (!selected) { card.hidden = true; labObj.visible = false; req(); return; }
       if (!visibleChain(selected)) { if (selected.userData.internal) setMode("xray", true); }
       tint(selected, true); label(selected); showCard(id); if (focus) fit([selected]); window.dispatchEvent(new CustomEvent("birjis:part", { detail: id }));
-      if (matchMedia("(max-width:720px)").matches) { labObj.visible = false; req(); }   // narrow screens: the card (at the stage's bottom) names the part; the floating label would show through it
       try { const p = JSON.parse(localStorage.getItem("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.parts.includes(id)) { p.parts.push(id); localStorage.setItem("birjis-v2-progress", JSON.stringify(p)); } } catch {}
     }
+    // the floating label never shows through the open part card, at any size and after a rotation: checked by geometry after every render
+    // (the label renderer sets display on each render, so a label that no longer touches the card shows again; desktop labels away from it stay)
+    function unclutter() { if (card.hidden || tag.style.display === "none") return; const a = tag.getBoundingClientRect(), c = card.getBoundingClientRect();
+      if (a.width && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) tag.style.display = "none"; }
     function showCard(id) { const p = PARTS[id];
       card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
 ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="${escH(LINK.part(id))}">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button>${LINK.ask ? `<a class="btn ghost" href="${escH(LINK.ask(id))}">اسأل ميسلون</a>` : ""}</div>`;
@@ -206,7 +209,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();
-      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); need = false; }
+      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
