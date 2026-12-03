@@ -7,7 +7,7 @@
 //   GET|PUT /api/progress                 "my journey" synced for signed-in users (merged, never overwritten)
 //   GET  /api/payments/mock/page, POST /api/payments/mock/complete   the mock gateway (PAYMENTS_MOCK=1, never in production)
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, tooMany, isTester } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, tooMany, isTester, keyOk } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter, enabledProviders } from "../lib/payments/index.mjs"; import { sectionReady } from "../lib/ready.mjs";
 export const config = { path: ["/api/sections", "/api/account", "/api/payments/*", "/api/webhooks/*", "/api/progress"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 // ready:false = nothing published to sell yet in this deploy (R080): the page shows «قريباً» and checkout refuses it
@@ -71,8 +71,11 @@ export default async (req, context) => {
       /* the order of CLAUDE.md: verify -> load the payment -> gateway status + compare amount/currency/user -> event onlyIfNew -> grant (ETag) -> 200.
          The event is recorded only once the payment's status is final, so a retry of an event that came too early still gets through (L3). */
       try { ev = await a.verifyWebhook(req, raw); } catch { return json(401, { error: "bad_signature" }); }
+      /* the event id and the transaction become keys (wh/..., txn/...), and an unsigned Qi webhook (preview, no key) chooses them: one that
+         could not be a key (../, %2e, \, ?, #: acct.mjs keyOk) is refused before any Blobs request; a bad ref is no payment (getPayment) */
+      if (ev.eventId && !keyOk(C.eventKey(m[1], ev.eventId))) return json(400, { error: "bad_event" });
       if (await C.eventSeen(m[1], ev.eventId)) return json(200, { ok: true, duplicate: true });
-      let ref = ev.ref; if (!ref && ev.txn) ref = (await (await C.cdb()).get(`txn/${m[1]}/${ev.txn}`))?.ref;
+      let ref = ev.ref; if (!ref && ev.txn && keyOk(`txn/${m[1]}/${ev.txn}`)) ref = (await (await C.cdb()).get(`txn/${m[1]}/${ev.txn}`))?.ref;
       const p = ref ? await C.getPayment(ref) : null; if (!p || p.provider !== m[1]) return json(200, { ok: true, ignored: "unknown_payment" });
       if (ev.txn && ev.signed === true && !p.provider_txn_id) await C.setPaymentTxn(p.ref, ev.txn);   /* never from an unsigned webhook (M3) */
       let marked = null; const mark = async () => (marked ??= await C.firstTimeEvent(m[1], ev.eventId, raw));

@@ -9,10 +9,11 @@
 //   GET  /api/admin2/payments[?status=pending]   POST /api/admin2/reconcile {ref}   POST /api/admin2/refund {ref, reason}
 //   GET  /api/admin2/audit
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, isAdmin, sameOrigin, db, normEmail } from "../lib/acct.mjs";
+import { json, currentUser, isAdmin, sameOrigin, db, normEmail, keyOk } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs"; import { checkPayment } from "./commerce.mjs";
 export const config = { path: "/api/admin2/*", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };
-const userByEmail = async (email) => { const s = await db(); const r = await s.get("e/" + normEmail(email)); return r ? s.get("u/" + r.id) : null; };
+// an e-mail that cannot be a storage key (../, %2e, \, ?, #: acct.mjs keyOk) is no user: 404, never a Blobs request for another key
+const userByEmail = async (email) => { const s = await db(), k = "e/" + normEmail(email); const r = keyOk(k) && (await s.get(k)); return r ? s.get("u/" + r.id) : null; };
 export default async (req, context) => {
   try {
     C_bind(context); const me = await currentUser(req); if (!me) return json(401, { error: "signin" }); if (!isAdmin(me)) return json(403, { error: "admin_only" });

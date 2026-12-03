@@ -16,6 +16,19 @@ export const COOKIE = "birjis_s";
 const YEAR_S = 365 * 24 * 3600;
 export const SESSION_MAX_DAYS = 400;
 
+/* Storage keys and path traversal (security review: path-traversal e-mail). @netlify/blobs 11.x builds the request URL as
+   /<site>/<store>/<key> without encoding the key, and new URL() then resolves "." and ".." segments (also written %2e), reads "\" as "/",
+   ends the path at "?" or "#" and drops tab, CR, LF and a trailing space. Such a key reads or writes ANOTHER key, or another store. Every
+   store wrapper (db() here, cdb() and memStore() in commerce.mjs) refuses one before any request: safeKey() throws. A route that builds a
+   key from request data checks keyOk() first and answers 400/401/404 instead. "/" stays allowed: keys are prefix/rest, and an older account's
+   e-mail may contain one (only validEmail, for new accounts, refuses it). A list() prefix goes into the query string, encoded: not checked. */
+const UNSAFE_KEY = /(^|\/)\.{1,2}(\/|$)|[?#\\\x00-\x1f\x7f]|%(2e|2f|5c)| $/i;
+export const keyOk = (k) => typeof k === "string" && k !== "" && !UNSAFE_KEY.test(k);
+export function safeKey(k) {
+  if (!keyOk(k)) throw new Error("unsafe storage key refused (a dot segment, ?, #, \\, %2e/%2f/%5c, a control character or a trailing space)");
+  return k;
+}
+
 let store = null;
 export async function db() {
   if (globalThis.__BIRJIS_TEST_STORE) return globalThis.__BIRJIS_TEST_STORE;
@@ -23,10 +36,10 @@ export async function db() {
   const { getStore } = await import("@netlify/blobs");
   const s = getStore({ name: "birjis-accounts", consistency: "strong" });
   store = {
-    get: (k) => s.get(k, { type: "json" }),
-    getMeta: async (k) => { const r = await s.getWithMetadata(k, { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
-    set: async (k, v, cond = {}) => { const r = await s.setJSON(k, v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
-    del: (k) => s.delete(k),
+    get: async (k) => s.get(safeKey(k), { type: "json" }),
+    getMeta: async (k) => { const r = await s.getWithMetadata(safeKey(k), { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
+    set: async (k, v, cond = {}) => { const r = await s.setJSON(safeKey(k), v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
+    del: async (k) => s.delete(safeKey(k)),
     list: async (prefix) => (await s.list({ prefix })).blobs.map((b) => b.key),
   };
   return store;
@@ -82,7 +95,7 @@ export function cookieValue(req) {
 /* the signed-in user of a request and the ETag of the record that was read, or null (a changed session version = signed out everywhere) */
 export async function sessionUser(req) {
   const s = readSession(cookieValue(req));
-  if (!s || !s.u) return null;
+  if (!s || !s.u || !keyOk("u/" + s.u)) return null;
   const cur = await (await db()).getMeta("u/" + s.u), u = cur?.data;
   if (!u || (u.sv || 0) !== s.v) return null;
   return { u, etag: cur.etag };

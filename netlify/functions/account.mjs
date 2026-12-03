@@ -7,7 +7,7 @@
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy, SECTION_IDS, priceOf, audit } from "../lib/commerce.mjs";
 import { overLimit, noteFailure, env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
-  grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, DAY } from "../lib/acct.mjs";
+  grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, keyOk, DAY } from "../lib/acct.mjs";
 
 export const config = {
   path: ["/api/auth/*", "/api/pay/*", "/api/admin/*"],
@@ -92,7 +92,9 @@ export default async function account(req, context) {
        password sign-in (security review L6); a much higher cap per e-mail still slows guessing spread over many addresses */
     const W = 15 * 60_000, fIpE = "loginf:" + ip + "|" + email, fE = "loginf:" + email;
     if (tooMany("login:" + ip, 20, W) || overLimit(fIpE, 8, W) || overLimit(fE, 100, W)) return json(429, { error: "rate_limited" });
-    const ref = await store.get("e/" + email), cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
+    /* an e-mail that cannot be a storage key (../, %2e, \, ?, #, a control character) matches no account: the normal wrong_login, counted,
+       with no Blobs request (it would resolve to another key: an alias of a real account, or a key outside e/) */
+    const ek = "e/" + email, ref = keyOk(ek) && (await store.get(ek)), cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
     if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) { noteFailure(fIpE, W); noteFailure(fE, W); return json(401, { error: "wrong_login" }); }
     u.last = Date.now(); await store.set("u/" + u.id, u, { onlyIfMatch: cur.etag });   /* skipped if the record changed meanwhile (M2) */
     return signedIn(u, req);
@@ -101,8 +103,8 @@ export default async function account(req, context) {
     const cid = env("GOOGLE_CLIENT_ID"); if (!cid) return json(503, { error: "google_off" });
     if (tooMany("g:" + ip, 20, 15 * 60_000)) return json(429, { error: "rate_limited" });
     let g = null; try { g = await verifyGoogle((await body(req)).credential, cid, globalThis.__BIRJIS_TEST_GOOGLE_KEYS); } catch { return json(502, { error: "google_unreachable" }); }
-    if (!g) return json(401, { error: "google_invalid" });
-    let ref = (await store.get("g/" + g.sub)) || (await store.get("e/" + g.email)), u = ref && (await store.get("u/" + ref.id));
+    if (!g || !keyOk("g/" + g.sub)) return json(401, { error: "google_invalid" });   /* Google's sub is digits; anything else could not be a key */
+    let ref = (await store.get("g/" + g.sub)) || (keyOk("e/" + g.email) ? await store.get("e/" + g.email) : null), u = ref && (await store.get("u/" + ref.id));
     /* first Google link into an account made with a password: Google proved the e-mail, the password did not (anyone could have
        registered this address first). Drop the password and sign out every session; the account's data stays (security review M1). */
     if (u) { let linked = false;
@@ -159,7 +161,7 @@ export default async function account(req, context) {
     const p = readHs256(url.searchParams.get("token"), env("ZAINCASH_SECRET"));
     if (!p) return back("bad");
     /* an order started before v2 sales were switched on is still honoured (the student paid); new ones cannot start (above) */
-    const orderId = String(p.orderId || p.orderid || ""), cur = orderId && (await store.getMeta("o/" + orderId)), o = cur?.data;
+    const orderId = String(p.orderId || p.orderid || ""), cur = orderId && keyOk("o/" + orderId) && (await store.getMeta("o/" + orderId)), o = cur?.data;
     if (!o) return back("bad");
     if (o.status === "paid") return back("1");   /* the same redirect opened twice: the month is added once */
     if (p.status !== "success") { o.status = "failed"; o.msg = String(p.msg || "").slice(0, 120); await store.set("o/" + orderId, o, { onlyIfMatch: cur.etag }); return back("0"); }
@@ -174,7 +176,7 @@ export default async function account(req, context) {
   if (path.startsWith("/api/admin/")) {
     const me = await currentUser(req); if (!isAdmin(me)) return json(403, { error: "not_admin" });
     const b = req.method === "POST" ? await body(req) : {};
-    const find = async (e) => { const ref = await store.get("e/" + normEmail(e)); return ref && (await store.get("u/" + ref.id)); };
+    const find = async (e) => { const k = "e/" + normEmail(e), ref = keyOk(k) && (await store.get(k)); return ref && (await store.get("u/" + ref.id)); };
     if (path === "/api/admin/users") {
       const keys = (await store.list("u/")).slice(0, 500), users = [];
       for (const k of keys) { const u = await store.get(k); if (u) users.push(publicUser(u)); }

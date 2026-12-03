@@ -14,7 +14,7 @@
 // webhook, the return page and the reconciliation job can all race safely.
 // Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
 import crypto from "node:crypto";
-import { env, DAY, db as accountsDb, updateUser } from "./acct.mjs";
+import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey } from "./acct.mjs";
 import { seedNorm, seedHash } from "./seed.mjs";
 import { SEED_CODES } from "./seed-codes.mjs";
 import PRICING from "../../config/pricing.json" with { type: "json" };
@@ -26,19 +26,19 @@ let store = null, DEPLOY = "";
 export const deployContext = (context) => context?.deploy?.context || globalThis.Netlify?.context?.deploy?.context || process.env.CONTEXT || "";
 export function bindDeploy(context) { const c = deployContext(context); if (c && !DEPLOY) DEPLOY = c; return c; }
 export const storeName = () => (DEPLOY && DEPLOY !== "production" ? "birjis-commerce-preview" : "birjis-commerce");
-export function memStore() {   // same interface as the Blobs wrapper, with ETags; used by the tests
+export function memStore() {   // same interface as the Blobs wrapper, with ETags, refusing the same unsafe keys (acct.mjs safeKey); used by the tests
   const m = new Map(); let n = 0;
   return {
     m,
-    async get(k) { const e = m.get(k); return e ? structuredClone(e.v) : null; },
-    async getMeta(k) { const e = m.get(k); return e ? { data: structuredClone(e.v), etag: e.t } : null; },
+    async get(k) { const e = m.get(safeKey(k)); return e ? structuredClone(e.v) : null; },
+    async getMeta(k) { const e = m.get(safeKey(k)); return e ? { data: structuredClone(e.v), etag: e.t } : null; },
     async set(k, v, cond = {}) {
-      const e = m.get(k);
+      const e = m.get(safeKey(k));
       if (cond.onlyIfNew && e) return false;
       if (cond.onlyIfMatch && (!e || e.t !== cond.onlyIfMatch)) return false;
       m.set(k, { v: structuredClone(v), t: `"e${++n}"` }); return true;
     },
-    async del(k) { m.delete(k); },
+    async del(k) { m.delete(safeKey(k)); },
     async list(prefix) { return [...m.keys()].filter((k) => k.startsWith(prefix)).sort(); },
   };
 }
@@ -47,11 +47,11 @@ export async function cdb() {
   if (store) return store;
   const { getStore } = await import("@netlify/blobs");
   const s = getStore({ name: storeName(), consistency: "strong" });
-  store = {
-    get: (k) => s.get(k, { type: "json" }),
-    getMeta: async (k) => { const r = await s.getWithMetadata(k, { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
-    set: async (k, v, cond = {}) => { const r = await s.setJSON(k, v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
-    del: (k) => s.delete(k),
+  store = {   // every key passes safeKey() first: no "..", "%2e", "\", "?", "#" or control character reaches the Blobs URL (acct.mjs)
+    get: async (k) => s.get(safeKey(k), { type: "json" }),
+    getMeta: async (k) => { const r = await s.getWithMetadata(safeKey(k), { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
+    set: async (k, v, cond = {}) => { const r = await s.setJSON(safeKey(k), v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
+    del: async (k) => s.delete(safeKey(k)),
     list: async (prefix) => { const out = []; for await (const page of s.list({ prefix, paginate: true })) out.push(...page.blobs.map((b) => b.key)); return out; },
   };
   return store;
@@ -148,7 +148,8 @@ export async function setPaymentTxn(ref, txn) {
     if (await db.set(`pay/${ref}`, { ...cur.data, provider_txn_id: String(txn), updated_at: new Date().toISOString() }, { onlyIfMatch: cur.etag })) return true; }
   return false;
 }
-export const getPayment = async (ref) => (await cdb()).get(`pay/${ref}`);
+// a ref from a request (?ref=, a return, a webhook, the admin) that could not be a key is simply no payment (no 500, no Blobs request)
+export const getPayment = async (ref) => { const k = `pay/${ref}`; return keyOk(k) ? (await cdb()).get(k) : null; };
 // The one place a payment becomes "paid" and the section is granted. `seen` is what the gateway confirmed (already verified by the adapter).
 // Checks amount, currency, the reference (a real gateway must name this payment's ref: a missing ref is a mismatch) and the user,
 // and records the gateway transaction once (used/<provider>/<txn>): any mismatch or a reused transaction fails the payment and grants nothing.

@@ -358,6 +358,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 // x@y.zz/../../seed-owner/<hash>#.ab wrote the owner code's marker. memStore normalises nothing, so this drives the REAL Blobs client through
 // the real store wrappers against a fake Blobs edge: a fetch stub that answers by the path the edge would receive (fetch never sends a
 // #fragment) and records every request. The Blobs client keeps the fetch it found when the store was made, so the stub stays with it.
+const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message) } }));   // account.mjs has no try/catch: a throw is Netlify's 500
 { const AC = await import("../netlify/lib/acct.mjs"), fetch0 = globalThis.fetch, saved = [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT];
   const edge = new Map(), log = []; let en = 0;
   globalThis.fetch = async (input, init = {}) => {
@@ -369,15 +370,15 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     if (m === "PUT") {
       if ((h.get("if-none-match") === "*" && e) || (h.has("if-match") && e?.t !== h.get("if-match"))) return new Response("", { status: 412 });
       const t = `"e${++en}"`; edge.set(id, { v: String(init.body), t }); return new Response("", { status: 200, headers: { etag: t } }); }
-    if (m === "DELETE") { edge.delete(id); return new Response("", { status: 204 }); }
+    if (m === "DELETE") { edge.delete(id); return new Response(null, { status: 204 }); }
     return new Response(JSON.stringify({ blobs: [], directories: [] }), { status: 200, headers: { "content-type": "application/json" } });
   };
   process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
   delete globalThis.__BIRJIS_TEST_STORE; delete globalThis.__BIRJIS_TEST_COMMERCE;
   try {
     const hex = () => crypto.randomBytes(32).toString("hex"), ip = ((i) => () => "10.0.9." + ++i)(0);
-    const reg = (email) => call(account, "/api/auth/register", { email, password: "correct-horse-1" }, { ip: ip() });
-    const login = (email) => call(account, "/api/auth/login", { email, password: "correct-horse-1" }, { ip: ip() });
+    const reg = (email) => noThrow(call(account, "/api/auth/register", { email, password: "correct-horse-1" }, { ip: ip() }));
+    const login = (email) => noThrow(call(account, "/api/auth/login", { email, password: "correct-horse-1" }, { ip: ip() }));
     const attacks = [`x@y.zz/../../seed-owner/${hex()}#.ab`, `x@y.zz/%2e%2e/%2e%2e/seed-owner/${hex()}#.ab`, `x@y.zz\\..\\..\\seed-owner\\${hex()}#.ab`,
       `x@y.zz/../../../site:birjis-commerce/seed/${hex()}#.ab`, `x@y.zz/../../g/${hex()}?.ab`];
     for (const email of attacks) { const n0 = log.length; r = await reg(email);
@@ -387,15 +388,33 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     globalThis.__BIRJIS_TEST_GOOGLE_KEYS = [{ ...gpub.export({ format: "jwk" }), kid: "gt", alg: "RS256", use: "sig" }]; process.env.GOOGLE_CLIENT_ID = "cid.test";
     const gtok = (p) => { const h = Buffer.from(JSON.stringify({ alg: "RS256", kid: "gt" })).toString("base64url"), b = Buffer.from(JSON.stringify(p)).toString("base64url"); return `${h}.${b}.${crypto.sign("RSA-SHA256", Buffer.from(h + "." + b), gpriv).toString("base64url")}`; };
     const gEvil = `x@y.zz/../../seed-owner/${hex()}#.ab`;
-    r = await call(account, "/api/auth/google", { credential: gtok({ iss: "https://accounts.google.com", aud: "cid.test", sub: "g-trav-1", email: gEvil, email_verified: true, exp: gnow + 600 }) }, { ip: ip() });
+    r = await noThrow(call(account, "/api/auth/google", { credential: gtok({ iss: "https://accounts.google.com", aud: "cid.test", sub: "g-trav-1", email: gEvil, email_verified: true, exp: gnow + 600 }) }, { ip: ip() }));
+    const ng = log.length, gSub = await noThrow(call(account, "/api/auth/google", { credential: gtok({ iss: "https://accounts.google.com", aud: "cid.test", sub: `x/../../seed-owner/${hex()}`, email: "g-trav@example.com", email_verified: true, exp: gnow + 600 }) }, { ip: ip() }));
     delete process.env.GOOGLE_CLIENT_ID; delete globalThis.__BIRJIS_TEST_GOOGLE_KEYS;
     ok(r.st === 400 && r.j.error === "bad_email", "traversal: Google sign-up with a path e-mail -> 400 bad_email " + r.st);
+    ok(gSub.st === 401 && gSub.j.error === "google_invalid" && log.length === ng, "traversal: a Google sub that could not be a key (g/<sub>) -> 401 google_invalid, before any Blobs request " + gSub.st);
+    // defence in depth: both store wrappers refuse such a key before any request, whatever builds it (security review: the wrappers in acct.mjs
+    // db() and commerce.mjs cdb()); a key with "/" or "%" alone, as an older e-mail may have, still goes through
+    const bad = [`e/x@y.zz/../../seed-owner/${hex()}`, "e/x/%2e%2e/y", "e/x/%2E./y", "e/a\\b", "e/a?b", "e/a#b", "e/a%2fb", "e/a%5Cb", "e/a\tb", "e/a\nb", "e/a\u0000b", "e/.", "..", "e/a "];
+    for (const [name, s] of [["accounts db()", await AC.db()], ["commerce cdb()", await C.cdb()]]) {
+      let refused = 0; const n0 = log.length;
+      for (const k of bad) for (const op of [() => s.get(k), () => s.getMeta(k), () => s.set(k, { x: 1 }), () => s.set(k, { x: 1 }, { onlyIfNew: true }), () => s.del(k)]) {
+        try { await op(); } catch (e) { if (/unsafe storage key/.test(e.message)) refused++; } }
+      ok(refused === bad.length * 5 && log.length === n0, `traversal: the ${name} wrapper refuses ../, %2e, \\, ?, #, %2f, %5c, control characters and a trailing space before any Blobs request (${refused}/${bad.length * 5}, requests ${log.length - n0})`);
+      const good = ["e/a@example.com", "e/old/student@example.com", "e/100%real@example.com", "wh/qicard/P1:SUCCESS", "used/mock/MOCK-BRJ-ABC-123", "e/عربي@example.com"], n3 = log.length; let fine = 0;
+      for (const k of good) { try { await s.get(k); fine++; } catch {} }
+      ok(fine === good.length && log.length - n3 === good.length, `traversal: the ${name} wrapper still reads ordinary keys, with / or % in them (${fine}/${good.length})`); }
     // what still works: a normal registration (it writes u/<id> and e/<email> only), its sign-in, and the sign-in of an older account whose
     // e-mail the new rule would refuse (made before it, written here as the old code did)
     const n1 = log.length; r = await reg("traversal-ok@example.com"); const nid = (await (await AC.db()).get("e/traversal-ok@example.com"))?.id;
     const puts = log.slice(n1).filter((x) => x.m === "PUT").map((x) => x.key).sort();
     ok(r.st === 201 && !!nid && JSON.stringify(puts) === JSON.stringify(["e/traversal-ok@example.com", "u/" + nid].sort()), "traversal: a normal registration still works (PUT u/<id> and e/<email> only) " + JSON.stringify(puts));
     r = await login("traversal-ok@example.com"); ok(r.st === 200 && r.j.user?.email === "traversal-ok@example.com", "traversal: ...and its sign-in works");
+    // sign-in has no validEmail: a spelling that resolves to e/traversal-ok@example.com signed in as that account and, being a new e-mail
+    // each time, escaped the per-e-mail cap on wrong passwords (loginf:<email>). Now it is the normal wrong_login, with no Blobs request
+    for (const alias of ["x/../traversal-ok@example.com", "x/%2e%2e/traversal-ok@example.com", "x\\..\\traversal-ok@example.com", "traversal-ok@example.com#x", "traversal-ok@example.com?x", "traversal-ok@exa\tmple.com",
+      `x@y.zz/../../seed-owner/${hex()}#.ab`]) { const n0 = log.length; r = await login(alias);
+      ok(r.st === 401 && r.j.error === "wrong_login" && log.length === n0, "traversal: sign-in with a path e-mail -> 401 wrong_login, before any Blobs request: " + JSON.stringify(alias).slice(0, 40) + " " + r.st); }
     for (const old of ["old/student@example.com", "100%real@example.com"]) { const s = await AC.db(), id = AC.newId();
       await s.set("u/" + id, { id, email: old, name: "", pw: AC.hashPassword("correct-horse-1"), sv: 0, paidUntil: 0, created: Date.now(), last: 0 }); await s.set("e/" + old, { id });
       r = await login(old); ok(r.st === 200 && r.j.user?.email === old, "traversal: an older account whose e-mail is now refused for new accounts still signs in: " + old + " " + r.st); }
@@ -403,6 +422,21 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     ok(!outside.length && ![...edge.keys()].some((k) => /seed|\|g\//.test(k)), "traversal: no PUT reached a key outside u/ and e/ of the accounts store " + JSON.stringify(outside));
   } finally { globalThis.fetch = fetch0; [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE] = saved; if (saved[2] === undefined) delete process.env.NETLIFY_BLOBS_CONTEXT; else process.env.NETLIFY_BLOBS_CONTEXT = saved[2]; }
 }
+// ...and every other route that builds a key from request data answers normally (no 500): memStore refuses the same keys as the wrappers
+{ const T = `x/../../u/${ua}`;
+  let threw = false; try { await C.memStore().get("e/" + T); } catch (e) { threw = /unsafe storage key/.test(e.message); } ok(threw, "traversal: memStore refuses the same keys as the Blobs wrappers");
+  r = await noThrow(call(account, "/api/auth/login", { email: "x/../a@example.com", password: "correct-horse-1" }, { ip: "10.0.9.200" })); ok(r.st === 401 && r.j.error === "wrong_login", "traversal: sign-in with a path e-mail -> 401 wrong_login " + r.st);
+  r = await noThrow(call(account, "/api/admin/find", { email: "x/../b@example.com" }, { cookie: ADM })); ok(r.st === 404 && r.j.error === "no_user", "traversal: /api/admin/find with a path e-mail -> 404 no_user " + r.st);
+  r = await noThrow(call(fns.admin2, "/api/admin2/user?email=" + encodeURIComponent("x/../b@example.com"), undefined, { cookie: ADM })); ok(r.st === 404 && r.j.error === "no_user", "traversal: /api/admin2/user with a path e-mail -> 404 no_user " + r.st);
+  r = await noThrow(call(fns.admin2, "/api/admin2/reconcile", { ref: T }, { cookie: ADM })); ok(r.st === 404, "traversal: /api/admin2/reconcile with a path ref -> 404 " + r.st);
+  r = await noThrow(call(fns.commerce, "/api/payments/status?ref=" + encodeURIComponent(T), undefined, { cookie: A })); ok(r.st === 404, "traversal: /api/payments/status with a path ref -> 404 " + r.st);
+  r = await noThrow(wh({ eventId: "x/../../../site:birjis-accounts/g/1", ref: refA })); ok(r.st === 400 && r.j.error === "bad_event" && !(await cm.list("wh/mock/x")).length, "traversal: a webhook whose event id could not be a key -> 400 bad_event, nothing written " + r.st);
+  r = await noThrow(wh({ eventId: "e-trav", ref: T })); ok(r.st === 200 && r.j.ignored === "unknown_payment", "traversal: a webhook with a path ref -> unknown payment (200, ignored) " + r.st);
+  const { makeSession } = await import("../netlify/lib/acct.mjs"), forged = "birjis_s=" + makeSession({ id: T, sv: 0 });   // signed: only the server can make one
+  r = await noThrow(call(account, "/api/auth/me", undefined, { cookie: forged })); ok(r.st === 200 && r.j.user === null, "traversal: a session whose user id could not be a key is signed out (no 500) " + r.st);
+  process.env.ZAINCASH_SECRET = "zc-legacy-test-" + crypto.randomBytes(8).toString("hex");
+  r = await noThrow(call(account, "/api/pay/zaincash/return?token=" + jwt({ orderId: "x/../../u/" + ua, status: "success" }, process.env.ZAINCASH_SECRET), undefined)); delete process.env.ZAINCASH_SECRET;
+  ok(r.st === 302 && r.loc === "/?paid=bad", "traversal: the legacy ZainCash return with a path order id -> /?paid=bad " + r.st); }
 
 // ---- XSS: content is plain text; the shared renderer escapes everything (and the validator refuses HTML in content)
 const R = await import("../site/v2/render.mjs");
