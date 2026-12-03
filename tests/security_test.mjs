@@ -292,7 +292,18 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     fs.writeFileSync(path.join(g1, "notes.md"), "a code looks like BRJ-XXXXX-XXXXX-XXXXX-XXXXX\n"); const s2 = scan();
     // a word on the line (test, example, dummy...) does not exempt a code, only a test file's path does (security review nit)
     fs.writeFileSync(path.join(g1, "notes.md"), "my test code " + code + " (example, dummy)\n"); const s3 = scan();
-    fs.rmSync(path.join(g1, "notes.md")); fs.mkdirSync(path.join(g1, "tests")); fs.writeFileSync(path.join(g1, "tests", "fixture.md"), code + "\n"); const s4 = scan(); fs.rmSync(g1, { recursive: true, force: true });
+    fs.rmSync(path.join(g1, "notes.md")); fs.mkdirSync(path.join(g1, "tests")); fs.writeFileSync(path.join(g1, "tests", "fixture.md"), code + "\n"); const s4 = scan();
+    // only a test file's path exempts a code: a folder tests/ (or test/, __tests__/), or a name like x_test.mjs, x.test.js, x.spec.mjs. A path
+    // that merely contains the word (latest, contest, attestation, greatest, .example) is scanned, and a code glued to other text (x_<code>,
+    // <code>x) is still a code (security review: the exemption was a substring match on the path, and \b missed those two)
+    const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(g1, f)), { recursive: true }); fs.writeFileSync(path.join(g1, f), t + "\n"); };
+    const flag = { "docs/latest-codes.md": code, "contest/winners.txt": code, "owner/attestation.md": code, "owner/greatest-hits.txt": code,
+      "owner/codes.example.md": code, ".env.example": "CODE=" + code, "docs/underscore.md": "x_" + code, "docs/suffix.md": code + "x", "docs/glued.md": "الرمز" + code + "abc" };
+    const skip = { "tools/codes/x_test.mjs": code, "site/a.test.js": code, "src/b.spec.mjs": code, "test/fixture.txt": code, "docs/ph.md": "x_BRJ-XXXXX-XXXXX-XXXXX-XXXXXx" };
+    for (const [f, t] of Object.entries({ ...flag, ...skip })) put(f, t); const s5 = scan(); fs.rmSync(g1, { recursive: true, force: true });
+    const got = [...s5.stdout.matchAll(/^SECRET\? (.+):1: plain prepaid code/gm)].map((m) => m[1]).sort();
+    ok(s5.status === 1 && JSON.stringify(got) === JSON.stringify(Object.keys(flag).sort()) && !s5.stdout.includes(code),
+      "check:secrets: only a test file's path exempts a code, and a code glued to other text is flagged: " + got.length + " of " + Object.keys(flag).length + " flagged, " + s5.stdout.trim().split("\n").pop());
     ok(s1.status === 1 && /notes\.md:1: plain prepaid code/.test(s1.stdout) && !s1.stdout.includes(code) && s2.status === 0,
       "check:secrets flags a plain prepaid code (without printing it), not the BRJ-XXXXX placeholder: " + s1.stdout.trim().split("\n").pop() + " | " + s2.stdout.trim());
     ok(s3.status === 1 && /notes\.md:1: plain prepaid code/.test(s3.stdout) && !s3.stdout.includes(code) && s4.status === 0,
