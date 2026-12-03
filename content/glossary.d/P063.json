@@ -1,0 +1,9 @@
+[
+ {"id": "departure_leg", "en": "Departure leg (traffic pattern)", "ar": "ضلع المغادرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسار المستقيم بعد الإقلاع على امتداد خط منتصف المدرج"},
+ {"id": "crosswind_leg", "en": "Crosswind leg (traffic pattern)", "ar": "الضلع المستعرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضلع عمودي على المدرج بعد نهايته"},
+ {"id": "downwind_leg", "en": "Downwind leg (traffic pattern)", "ar": "الضلع الموازي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يوازي المدرج بعكس اتجاه الهبوط"},
+ {"id": "base_leg", "en": "Base leg (traffic pattern)", "ar": "الضلع الأساسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضلع عمودي على المدرج بين الضلع الموازي والاقتراب النهائي"},
+ {"id": "upwind_leg", "en": "Upwind leg (traffic pattern)", "ar": "الضلع العكسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسار يوازي المدرج باتجاه الهبوط، إلى جانبه لا فوقه"},
+ {"id": "segmented_circle", "en": "Segmented circle", "ar": "الدائرة المقسّمة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دائرة على الأرض تحيط بمؤشر الريح وتحمل مؤشرات اتجاه الدائرة"},
+ {"id": "wind_sock", "en": "Wind sock (wind cone)", "ar": "كيس الريح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
