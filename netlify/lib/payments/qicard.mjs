@@ -7,7 +7,9 @@
 import crypto from "node:crypto"; import { env } from "../acct.mjs";
 export const name = "qicard";
 const BASE = () => env("QICARD_BASE") || "https://uat-sandbox-3ds-api.qi.iq/api/v1";
-export const enabled = () => !!(env("QICARD_TERMINAL_ID") && env("QICARD_USERNAME") && env("QICARD_PASSWORD"));
+// In production (and when the deploy context is unknown) only with QICARD_PUBLIC_KEY: without it webhooks are unauthenticated (security review M3).
+export const enabled = (ctx = {}) => !!(env("QICARD_TERMINAL_ID") && env("QICARD_USERNAME") && env("QICARD_PASSWORD")) &&
+  (!!env("QICARD_PUBLIC_KEY") || ["deploy-preview", "branch-deploy", "dev"].includes(ctx.deployContext));
 const headers = () => ({ "content-type": "application/json", accept: "application/json", "X-Terminal-Id": env("QICARD_TERMINAL_ID"),
   authorization: "Basic " + Buffer.from(env("QICARD_USERNAME") + ":" + env("QICARD_PASSWORD")).toString("base64") });
 async function call(method, path, body) {
@@ -23,13 +25,14 @@ export async function createPayment({ payment, returnUrls, lang }) {
   const j = await call("POST", "/payment", FIELDS.create(payment, returnUrls, lang));
   if (!j.formUrl || !/^https:\/\//.test(j.formUrl)) throw new Error("qicard_no_form"); return { redirectUrl: j.formUrl, txn: j.paymentId };
 }
-export async function verifyReturn(url) { return { ref: url.searchParams.get("ref") || "", txn: url.searchParams.get("paymentId") || "" }; }   // unsigned: status query decides
+// unsigned: the status query decides, and its paymentId is never bound to a payment (signed: false)
+export async function verifyReturn(url) { return { ref: url.searchParams.get("ref") || "", txn: url.searchParams.get("paymentId") || "", signed: false }; }
 // X-Signature check when the public key is configured (string format from a third-party SDK: paymentId|amount|currency|creationDate|status)
 export function signedString(b) { const v = (x) => (x === null || x === undefined || x === "" ? "-" : String(x)); return [v(b.paymentId), b.amount == null ? "-" : Number(b.amount).toFixed(2), v(b.currency), v(b.creationDate), v(b.status)].join("|"); }
 export async function verifyWebhook(req, raw) {
   const b = JSON.parse(raw), pub = env("QICARD_PUBLIC_KEY").replace(/\\n/g, "\n");
   if (pub) { const sig = req.headers.get("x-signature") || ""; const ok = crypto.verify("sha256", Buffer.from(signedString(b)), pub, Buffer.from(sig, "base64")); if (!ok) throw new Error("bad_signature"); }
-  return { eventId: `${b.paymentId}:${b.status}`, ref: b.requestId, txn: b.paymentId, kind: "STATUS_CHANGED" };
+  return { eventId: `${b.paymentId}:${b.status}`, ref: b.requestId, txn: b.paymentId, kind: "STATUS_CHANGED", signed: !!pub };
 }
 export async function getStatus(payment) {
   if (!payment.provider_txn_id) return { status: "pending" };

@@ -159,6 +159,38 @@ const qreq = (s) => new Request(SITE + "/api/webhooks/qicard", { method: "POST",
 ok((await qi.verifyWebhook(qreq(qsig), JSON.stringify(qb))).txn === "P1", "Qi: RSA-signed webhook accepted");
 threw = false; try { await qi.verifyWebhook(qreq(qsig), JSON.stringify({ ...qb, amount: 1 })); } catch { threw = true; } ok(threw, "Qi: changed webhook body refused");
 
+// ---- M3: Qi Card. One gateway transaction settles one payment; a transaction from an unsigned source is never bound to a payment.
+// The Qi API is a stubbed fetch (no network): QI.create answers Create Payment, QI.status[<paymentId>] answers Get Payment Status.
+const QI = { create: () => ({}), status: {} }; const fetch0 = globalThis.fetch;
+globalThis.fetch = async (u, o = {}) => { const url = String(u); if (!url.startsWith("https://qi.test/")) throw new Error("no network in tests: " + url);
+  const send = (j) => new Response(JSON.stringify(j), { status: 200, headers: { "content-type": "application/json" } });
+  if (url.endsWith("/payment") && o.method === "POST") return send(QI.create(JSON.parse(o.body)));
+  const m = url.match(/\/payment\/([^/]+)\/status$/); return send((m && QI.status[decodeURIComponent(m[1])]) || { status: "PENDING" }); };
+const qiKey = process.env.QICARD_PUBLIC_KEY; delete process.env.QICARD_PUBLIC_KEY;
+Object.assign(process.env, { QICARD_TERMINAL_ID: "term-test", QICARD_USERNAME: "user-test", QICARD_PASSWORD: "pass-test", QICARD_BASE: "https://qi.test/api/v1" });
+const Q = await signup("qi@example.com"), qid = await uid("qi@example.com");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "qicard" }, { cookie: Q, ctx: "production" }); ok(r.st === 400 && r.j.error === "provider", "M3: Qi Card is off in production without QICARD_PUBLIC_KEY (unsigned webhooks)");
+QI.create = () => ({ formUrl: "https://qi.test/pay/1", id: "T-NONAME" });
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "qicard" }, { cookie: Q }); const noIdRef = (await C.paymentsOf(qid))[0]?.ref;
+ok(r.st === 502 && r.j.error === "qicard_no_payment_id" && (await C.getPayment(noIdRef))?.status === "failed", "M3: checkout fails when Qi's reply has no payment id");
+const qp = await C.createPaymentRecord({ user: { id: qid }, sec: 1, provider: "qicard", amount: 15000 });
+r = await call(fns.commerce, `/api/payments/return/qicard?ref=${qp.ref}&paymentId=T-ATTACKER`); ok(!(await C.getPayment(qp.ref)).provider_txn_id, "M3: an unsigned return does not bind a transaction to a payment");
+r = await call(fns.commerce, "/api/webhooks/qicard", JSON.stringify({ paymentId: "T-ATTACKER2", requestId: qp.ref, status: "SUCCESS", amount: 15000, currency: "IQD" }));
+ok(r.st === 200 && !(await C.getPayment(qp.ref)).provider_txn_id, "M3: an unsigned webhook (preview, no key) does not bind a transaction either");
+QI.create = (b) => ({ formUrl: "https://qi.test/pay/2", paymentId: "T-" + b.requestId });
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "qicard" }, { cookie: Q }); const q1 = r.j.ref;
+ok(r.st === 200 && (await C.getPayment(q1)).provider_txn_id === "T-" + q1, "M3: checkout stores Qi's payment id");
+QI.status["T-" + q1] = { status: "SUCCESS", amount: 15000, currency: "IQD" };   // the status reply does not name our reference
+r = await call(fns.commerce, "/api/payments/status?ref=" + q1, undefined, { cookie: Q }); ok(r.j.status === "failed" && (await C.getPayment(q1)).failure === "reference_mismatch", "M3: a paid status without our reference is a mismatch, nothing granted");
+r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "qicard" }, { cookie: Q }); const q2 = r.j.ref;
+QI.status["T-" + q2] = { status: "SUCCESS", amount: 15000, currency: "IQD", requestId: q2 };
+r = await call(fns.commerce, "/api/payments/status?ref=" + q2, undefined, { cookie: Q }); ok(r.j.status === "paid" && r.j.ent["1"]?.live, "M3: a paid status naming our reference settles and grants");
+const q3 = await C.createPaymentRecord({ user: { id: qid }, sec: 1, provider: "qicard", amount: 15000 });
+r = await C.settlePayment(q3.ref, { status: "paid", amount: 15000, currency: "IQD", ref: q3.ref, txn: "T-" + q2 }); ok(!r.ok && r.reason === "txn_reused" && !(await C.getPayment(q3.ref)).granted, "M3: one gateway transaction cannot settle a second payment (txn_reused)");
+ok((await C.settlePayment(q2, { status: "paid", amount: 15000, currency: "IQD", ref: q2, txn: "T-" + q2 })).ok, "M3: the same payment settling again with its own transaction is fine");
+process.env.QICARD_PUBLIC_KEY = qiKey; globalThis.fetch = fetch0;
+r = await call(fns.commerce, "/api/webhooks/qicard", JSON.stringify(qb), { ctx: "production" }); ok(r.st === 401, "M3: in production with the key, an unsigned Qi webhook is refused");
+
 // ---- daily job: reminders once, reconciliation of old pending payments
 const uc = await signup("c@example.com"); const ucid = await uid("c@example.com");
 await C.setExpiry(ucid, 1, Date.now() + 7 * 86400_000 - 3600_000, "admin", "reminder test");

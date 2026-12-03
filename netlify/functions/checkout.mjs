@@ -21,6 +21,8 @@ export default async (req, context) => {
       notify: `${origin}/api/webhooks/${prov}`, email: u.email };
     let r; try { r = await a.createPayment({ payment: p, user: u, section: sec, returnUrls: urls, lang: b.lang }); }
     catch (e) { await C.settlePayment(p.ref, { status: "failed", failure: "gateway_error" }); return json(502, { error: "gateway" }); }
+    // Qi Card's return is unsigned, so its payment id must come from Create Payment itself (security review M3)
+    if (prov === "qicard" && !r.txn) { await C.settlePayment(p.ref, { status: "failed", failure: "qicard_no_payment_id" }); return json(502, { error: "qicard_no_payment_id" }); }
     if (r.txn) { await C.setPaymentTxn(p.ref, r.txn); await (await C.cdb()).set(`txn/${prov}/${r.txn}`, { ref: p.ref }); }
     return json(200, { ref: p.ref, redirectUrl: r.redirectUrl });
   } catch (e) { console.error("checkout", e?.message); return json(500, { error: "server" }); }

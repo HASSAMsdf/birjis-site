@@ -25,11 +25,11 @@ export const returnLink = (ref) => `/api/payments/return/mock?ref=${encodeURICom
 export async function verifyReturn(url) {
   const ref = url.searchParams.get("ref") || "", token = url.searchParams.get("token") || "";
   if (!ref || !eq(token, sign("ret:" + ref))) throw new Error("bad_signature");
-  return { ref, txn: "MOCK-" + ref };
+  return { ref, txn: "MOCK-" + ref, signed: true };
 }
 export async function verifyWebhook(req, raw) {
   const sig = req.headers.get("x-mock-signature") || ""; if (!eq(sig, sign("wh:" + raw))) throw new Error("bad_signature");
-  const b = JSON.parse(raw); return { eventId: b.eventId, ref: b.ref, txn: "MOCK-" + b.ref, kind: b.kind || "STATUS_CHANGED" };
+  const b = JSON.parse(raw); return { eventId: b.eventId, ref: b.ref, txn: "MOCK-" + b.ref, kind: b.kind || "STATUS_CHANGED", signed: true };
 }
 export async function getStatus(payment) {
   const t = await (await cdb()).get(`mock/${payment.ref}`); if (!t) return { status: "pending" };

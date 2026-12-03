@@ -58,7 +58,7 @@ export default async (req, context) => {
       const a = adapter(m[1]); if (!a || !a.enabled(ctx)) return json(404, { error: "provider_off" });
       let got; try { got = await a.verifyReturn(url); } catch { return Response.redirect(new URL("/account?pay=invalid", url), 302); }
       const p = got.ref ? await C.getPayment(got.ref) : null; if (!p || p.provider !== m[1]) return Response.redirect(new URL("/account?pay=unknown", url), 302);
-      if (got.txn && !p.provider_txn_id) await C.setPaymentTxn(p.ref, got.txn);
+      if (got.txn && got.signed === true && !p.provider_txn_id) await C.setPaymentTxn(p.ref, got.txn);   /* never from an unsigned return (M3) */
       const r = await checkPayment(await C.getPayment(p.ref), ctx);
       return Response.redirect(new URL(`/account?ref=${encodeURIComponent(p.ref)}&pay=${r.ok ? "paid" : r.reason === "still_pending" ? "pending" : "failed"}`, url), 302);
     }
@@ -71,7 +71,7 @@ export default async (req, context) => {
       if (!(await C.firstTimeEvent(m[1], ev.eventId, raw))) return json(200, { ok: true, duplicate: true });
       let ref = ev.ref; if (!ref && ev.txn) ref = (await (await C.cdb()).get(`txn/${m[1]}/${ev.txn}`))?.ref;
       const p = ref ? await C.getPayment(ref) : null; if (!p || p.provider !== m[1]) return json(200, { ok: true, ignored: "unknown_payment" });
-      if (ev.txn && !p.provider_txn_id) await C.setPaymentTxn(p.ref, ev.txn);
+      if (ev.txn && ev.signed === true && !p.provider_txn_id) await C.setPaymentTxn(p.ref, ev.txn);   /* never from an unsigned webhook (M3) */
       if (ev.kind === "REFUND_COMPLETED") { await C.refundPayment(p.ref, "gateway refund"); return json(200, { ok: true }); }
       const r = await checkPayment(await C.getPayment(p.ref), ctx); return json(200, { ok: true, status: r.payment?.status || p.status });
     }

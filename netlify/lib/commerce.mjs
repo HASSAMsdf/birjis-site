@@ -4,6 +4,7 @@
 //   pay/<ref>                payment {ref, user_id, section_id, provider, amount, currency, status, provider_txn_id, granted, created_at, updated_at}
 //   upay/<uid>/<ref>         index of a user's payments          pend/<ref>   index of pending payments (for reconciliation)
 //   wh/<provider>/<eventId>  a processed webhook event (written onlyIfNew: a repeated event is a no-op)
+//   used/<provider>/<txn>    a gateway transaction already used to settle a payment {ref} (onlyIfNew: one transaction pays one payment)
 //   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
 //   audit/<iso>-<id>         admin action                          prog/<uid>   progress     note/<uid>/<sec>-<days>  renewal reminder
 // There are no transactions in Blobs: every state change that must happen once is a conditional write (onlyIfNew, or onlyIfMatch
@@ -140,7 +141,8 @@ export async function setPaymentTxn(ref, txn) {
 }
 export const getPayment = async (ref) => (await cdb()).get(`pay/${ref}`);
 // The one place a payment becomes "paid" and the section is granted. `seen` is what the gateway confirmed (already verified by the adapter).
-// Checks amount, currency and (when the gateway reports it) the reference/user; any mismatch fails the payment and grants nothing.
+// Checks amount, currency, the reference (a real gateway must name this payment's ref: a missing ref is a mismatch) and the user,
+// and records the gateway transaction once (used/<provider>/<txn>): any mismatch or a reused transaction fails the payment and grants nothing.
 export async function settlePayment(ref, seen, now = Date.now()) {
   const db = await cdb();
   for (let i = 0; i < 8; i++) {
@@ -152,8 +154,14 @@ export async function settlePayment(ref, seen, now = Date.now()) {
     if (status === "paid") {
       if (Number(seen.amount) !== Number(p.amount)) { status = "failed"; why = "amount_mismatch"; }
       else if (String(seen.currency || "IQD").toUpperCase() !== p.currency) { status = "failed"; why = "currency_mismatch"; }
-      else if (seen.ref && seen.ref !== p.ref) { status = "failed"; why = "reference_mismatch"; }
+      else if ((seen.ref || p.provider !== "mock") && seen.ref !== p.ref) { status = "failed"; why = "reference_mismatch"; }
       else if (seen.user_id && seen.user_id !== p.user_id) { status = "failed"; why = "user_mismatch"; }
+      else {   // one gateway transaction settles one payment (M3): the first payment to record it owns it
+        const txn = String(seen.txn || p.provider_txn_id || "").slice(0, 200);
+        if (!txn) { status = "failed"; why = "txn_missing"; }
+        else { const uk = `used/${p.provider}/${txn}`;
+          if (!(await db.set(uk, { ref: p.ref, at: new Date(now).toISOString() }, { onlyIfNew: true })) && (await db.get(uk))?.ref !== p.ref) { status = "failed"; why = "txn_reused"; } }
+      }
     }
     if (status !== "paid" && status !== "failed") return { ok: false, reason: "still_pending", payment: p };
     const next = { ...p, status, provider_txn_id: seen.txn ? String(seen.txn) : p.provider_txn_id, failure: why || seen.failure || undefined, updated_at: new Date(now).toISOString() };

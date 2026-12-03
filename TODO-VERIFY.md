@@ -95,3 +95,26 @@ Shell cwd was reset to /home/user/birjis
 - **نشرة CASA AWB 53-006 (تآكل دفة الارتفاع):** حسب البحث تخص 172 حتى 172N و188 وموضوعها محوّل أنبوب الالتواء، وصفحة CASA تظهرها «CANCELLED»؛ ونشرة FAA SAIB CE-17-25 (2017) أقرب لـ172S. تُضاف للمصادر بعد فتحهما (casa.gov.au وad.easa.europa.eu محجوبان من هنا).
 - **Lycoming SI 1191A (الانضغاط):** يُضاف إلى content/sources.json بعد فتحه (lycoming.com محجوب من هنا)؛ E067 يذكره في needs_review.
 - **سنة الإشعال الإلكتروني المزدوج (eis.skyhawk_standard_year = 2025، needs_review):** حسب البحث (parts-05) صار قياسياً في Skyhawk الجديدة بإعلان الصانع TXTEIS في تموز 2025، ثم امتد لبقية الطائرات المكبسية في 2026 (AVWEB-EIS، مع NXi System Release 7). يُفتح الإعلانان وPOH طائرة مسلَّمة. ملاحظة الكتالوج للقطعة 85 («في طائرات 2026») عقد ثابت: قرار المالك (OWNER-QUESTIONS).
+
+## QiCard (أُضيف 2026-12-03، مراجعة الأمان M3/I4)
+وثائق `developers-gate.qi.iq` محجوبة من بيئة العمل، فأسماء الحقول بـ`netlify/lib/payments/qicard.mjs` (`FIELDS`) **غير متحقق منها**. لازم تتأكد بالساندبوكس قبل تفعيل كي كارد:
+- [ ] العنوان: الساندبوكس `https://uat-sandbox-3ds-api.qi.iq/api/v1`، وعنوان الإنتاج (`QICARD_BASE`) غير معروف.
+- [ ] الترويسات: `X-Terminal-Id` والمصادقة Basic (`QICARD_USERNAME`/`QICARD_PASSWORD`)، أو توقيع بدلها؟
+- [ ] Create Payment `POST /payment`، حقول الطلب: `requestId`، `amount`، `currency`، `locale` (`ar_IQ`/`en_US`)، `finishPaymentUrl`، `notificationUrl`، `customerInfo.email`، `additionalInfo`.
+- [ ] رد Create Payment: **`paymentId`** و`formUrl`. إذا الرقم باسم ثاني (مثل `id`) كل دفع يفشل بـ`qicard_no_payment_id` (مقصود: رجعة كي كارد غير موقّعة، فرقم الدفعة لازم يجي من هنا).
+- [ ] Get Payment Status `GET /payment/{paymentId}/status`، حقول الرد: `status`، `amount`، `currency`، **`requestId`**. إذا الرد ما بيه `requestId` (أو باسم ثاني) كل دفعة تفشل بـ`reference_mismatch` وما ينمنح شي (مقصود: بدون المرجع ما نعرف الدفعة لمن).
+- [ ] قيم الحالة: مدفوع `SUCCESS`، `AUTHENTICATED_PAID`، `PAID`؛ فاشل `FAILED`، `DECLINED`، `CANCELED`، `CANCELLED`، `EXPIRED`، `AUTHENTICATION_FAILED`.
+- [ ] الويبهوك: ترويسة `X-Signature` (base64 لـRSA-SHA256 بمفتاح البوابة)، والنص الموقّع `paymentId|amount(بمرتبتين)|currency|creationDate|status` (من SDK طرف ثالث). حقول الجسم: `paymentId`، `requestId`، `status`، `amount`، `currency`، `creationDate`.
+- [ ] الاسترجاع `POST /payment/{paymentId}/refund` بجسم `{amount}`.
+- الكود يحمي حتى لو الأسماء غلط: كي كارد مطفي بالإنتاج بدون `QICARD_PUBLIC_KEY`، ورقم معاملة من رجعة أو ويبهوك غير موقّع ما ينربط بدفعة، ومعاملة البوابة تدفع دفعة وحدة بس (`used/qicard/<txn>`).
+
+## ZainCash v2 (أُضيف 2026-12-03، مراجعة الأمان I4)
+`docs.zaincash.iq` محجوب من بيئة العمل. أسماء الحقول بـ`netlify/lib/payments/zaincash.mjs` (`FIELDS`) من البرومبت وتخمين، **غير متحقق منها**:
+- [ ] العناوين: `https://pg-api-uat.zaincash.iq` و`https://pg-api.zaincash.iq`.
+- [ ] التوكن `POST /oauth2/token` (form): `grant_type=client_credentials`، `client_id`، `client_secret`، `scope="payment:read payment:write reverse:write"`؛ الرد `access_token`، `expires_in`.
+- [ ] Init `POST /api/v2/payment-gateway/transaction/init`، حقول الطلب: `amount`، `currency`، `externalReferenceId`، `orderId`، `successUrl`، `failureUrl`، `language`، `serviceType`؛ الرد `redirectUrl` (أو `data.redirectUrl`) ورقم المعاملة `transactionId` أو `id` أو `data.transactionId`.
+- [ ] Inquiry `GET /api/v2/payment-gateway/transaction/inquiry/{transactionId}`، حقول الرد: `status`، `amount`، **`externalReferenceId`** (أو `data.*`). إذا المرجع مو بهذا الاسم كل دفعة تفشل بـ`reference_mismatch` (التسوية هسه تشترط البوابة تذكر مرجعنا).
+- [ ] قيم الحالة: مدفوع `SUCCESS`، `COMPLETED`، `PAID`؛ فاشل `FAILED`، `CANCELLED`، `EXPIRED`، `DECLINED`، `REVERSED`.
+- [ ] توكن الرجعة (JWT HS256 بـ`ZAINCASH_API_KEY`): `externalReferenceId` أو `orderId` أو `data.externalReferenceId`، و`transactionId` أو `id` أو `data.transactionId`، و`exp`.
+- [ ] الويبهوك: JWT بالحقل `token` أو بترويسة `Authorization: Bearer`؛ الحقول `data.eventId`/`eventId`، `data.externalReferenceId`، `data.transactionId`، `eventType` (`STATUS_CHANGED`، `REFUND_COMPLETED`، `REFUND_FAILED`).
+- [ ] الاسترجاع `POST /api/v2/payment-gateway/transaction/reverse` بجسم `{transactionId, reason}`.

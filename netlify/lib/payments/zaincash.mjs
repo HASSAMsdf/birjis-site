@@ -44,13 +44,13 @@ export function verifyJwt(t, secret = env("ZAINCASH_API_KEY")) {
 }
 export async function verifyReturn(url) {
   const c = verifyJwt(url.searchParams.get("token"));
-  return { ref: c.externalReferenceId || c.orderId || c.data?.externalReferenceId, txn: c.transactionId || c.id || c.data?.transactionId };
+  return { ref: c.externalReferenceId || c.orderId || c.data?.externalReferenceId, txn: c.transactionId || c.id || c.data?.transactionId, signed: true };
 }
 // webhook: signed like the return (JWT in the body or the Authorization header); either way it is only a signal and the inquiry decides
 export async function verifyWebhook(req, raw) {
   let b = {}; try { b = JSON.parse(raw); } catch {}
   const t = b.token || (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""); const c = verifyJwt(t);
-  const d = c.data || c; return { eventId: d.eventId || c.eventId || b.eventId, ref: d.externalReferenceId, txn: d.transactionId, kind: d.eventType || c.eventType || "STATUS_CHANGED" };
+  const d = c.data || c; return { eventId: d.eventId || c.eventId || b.eventId, ref: d.externalReferenceId, txn: d.transactionId, kind: d.eventType || c.eventType || "STATUS_CHANGED", signed: true };
 }
 export async function getStatus(payment) {
   if (!payment.provider_txn_id) return { status: "pending" };
