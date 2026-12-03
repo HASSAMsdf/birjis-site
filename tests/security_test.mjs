@@ -158,6 +158,15 @@ if (fs.existsSync(site)) {
   for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
     const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (!probe) continue; probes++;
     for (const f of files) if (fs.readFileSync(f, "utf8").includes(probe)) { leaks++; console.log("LEAK", L.id, "in", path.relative(ROOT, f)); } }
+  // part cards: function_ar is public, description/inspection/pilot notes are paid
+  const partDir = path.join(ROOT, "content/c172/parts"); let pleaks = 0, pprobes = 0;
+  const pages = files.map((f) => fs.readFileSync(f, "utf8"));
+  // a sentence that also appears in a free (public) lesson is public anyway: skip it as a probe
+  const publicText = lessonFiles.filter((lf) => free.has(path.basename(lf, ".json"))).map((lf) => fs.readFileSync(lf, "utf8")).join("\n");
+  for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const P = JSON.parse(fs.readFileSync(path.join(partDir, pf)));
+    const cand = [P.description_ar || "", ...(P.inspection_ar || []), ...(P.pilot_notes_ar || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
+    for (const probe of cand.slice(0, 3)) { pprobes++; pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", P.id, "in", path.relative(ROOT, files[i])); } }); } }
+  ok(pprobes === 0 || pleaks === 0, `no paid part-card text in dist/site (${pprobes} probes)`);
   const lp = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).probes || [] : [];
   const page = fs.readFileSync(path.join(site, "index.html"), "utf8"); let lleaks = 0; for (const pr of lp) if (page.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
   ok(lp.length > 10 && lleaks === 0, `no paid airliner-library text in the site page (${lp.length} probes)`);
