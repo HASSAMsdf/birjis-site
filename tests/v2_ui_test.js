@@ -41,6 +41,14 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click()); ok(/أعلى قليلاً/.test(await pg.textContent('#failOut')), 'cockpit: alternate static demo'); await pg.evaluate(() => document.querySelector('[data-f="backup"]').click()); ok(/الوضع الاحتياطي/.test(await pg.textContent('#failOut')), 'cockpit: DISPLAY BACKUP demo');
   await pg.evaluate(() => document.querySelector('[data-p="classic"]').click()); await pg.waitForTimeout(400); await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="vac"]').click()); ok(/الفاكيوم/.test(await pg.textContent('#failOut')), 'cockpit: classic panel and vacuum failure');
   pg._errs.forEach((e) => fails.push('cockpit: ' + e)); await pg.close();
+  // ---- account page («حسابي»): entitlements, renewal, prices in USD and IQD, reminder, code box, journey, payments
+  pg = await page(); await pg.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: ['mock'],
+    ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z', source: 'mock' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }], progress: {}, payments: [{ ref: 'BRJ-X', section_id: 1, provider: 'mock', amount: 15000, currency: 'IQD', status: 'paid', created_at: '2026-12-01T00:00:00Z' }],
+    sections: [{ id: 1, name_ar: 'سيسنا 172', summary_ar: 'x', price_usd: 10, price_iqd: 15000, sales_enabled: true }, { id: 2, name_ar: 'بوينغ 737', summary_ar: 'x', price_usd: 15, price_iqd: 0, sales_enabled: false }, { id: 3, name_ar: 'إيرباص A380 وبوينغ 747', summary_ar: 'x', price_usd: 20, price_iqd: 0, sales_enabled: false }] }) }));
+  await pg.goto(U + '/account/'); await pg.waitForTimeout(1500); const acc = await pg.textContent('#account');
+  ok(/مفعّل حتى/.test(acc) && /جدّد سنة/.test(acc) && /\$10/.test(acc) && /15,000 IQD/.test(acc), 'account: entitlement, renewal button, USD and IQD price');
+  ok(/تذكير التجديد/.test(acc) && /كود التفعيل|BRJS/.test(await pg.innerHTML('#account')) && /رحلتي/.test(acc) && /مدفوع/.test(acc), 'account: reminder, code box, journey, payment history');
+  ok(/البيع غير مفتوح/.test(acc), 'account: a section not on sale says so'); pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
   await b.close(); srv.close(); oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
   console.log(fails.length ? `V2 UI FAILED: ${fails.length}` : `V2 UI OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
