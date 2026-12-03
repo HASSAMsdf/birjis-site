@@ -136,6 +136,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:8px 10p
 main{flex:1;padding-block-end:40px}
 .crumbs{font-size:14px;color:var(--muted);margin-top:16px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--accent)}
 .crumbs .sep{margin-inline:6px}
+/* write a .dir-icon arrow as in English (← back, → next): the RTL page mirrors it, so «التالي» points left */
 .dir-icon{display:inline-block}[dir="rtl"] .dir-icon{transform:scaleX(-1)}
 /* 3D viewer */
 .viewer{margin-block:8px 24px}

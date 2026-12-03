@@ -26,6 +26,10 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(await pg.evaluate('!document.querySelector(".vcut").hidden') === false, 'viewer: cutaway slider hidden again');
   await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); for (const [s, v] of [['view', 'inside'], ['system', 'fuel'], ['env', 'hangar'], ['env', 'sky'], ['paint', '2'], ['tour', 'fuel']]) { await pg.evaluate(([s, v]) => { const e = document.querySelector(`.vmore [data-s="${s}"]`); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [s, v]); await pg.waitForTimeout(700); }
   ok(await pg.evaluate('!document.querySelector(".vtour").hidden && /رحلة الوقود/.test(document.querySelector(".vtour").textContent)'), 'viewer: guided tour (fuel) runs');
+  // the arrows as drawn on the RTL page: «التالي» points left (onward in Arabic), «السابق» right (.dir-icon mirrors the English arrow)
+  const arrows = await pg.evaluate(() => [...document.querySelectorAll('.vtour [data-t] .dir-icon')].map((e) => { const m = getComputedStyle(e).transform, flip = /^matrix\(-1/.test(m);
+    const pt = { '→': 'right', '←': 'left' }[e.textContent.trim()]; return e.closest('[data-t]').dataset.t + ':' + (flip ? { right: 'left', left: 'right' }[pt] : pt); }).join(' '));
+  ok(arrows === 'prev:right next:left', 'viewer: tour arrows point the Arabic way (next left, back right): ' + arrows);
   await pg.evaluate('document.querySelector(".vtour [data-t=next]").click()'); await pg.waitForTimeout(600); ok(/2\/5/.test(await pg.textContent('.vtour')), 'viewer: tour step 2/5'); await pg.evaluate('document.querySelector(".vtour [data-t=x]").click()');
   await pg.evaluate('__v3d.tour("engine")'); await pg.waitForTimeout(900); ok(/IO-360/.test(await pg.textContent('.vtour')), 'viewer: engine-lab tour'); await pg.evaluate('__v3d.tour("")');
   ok(await pg.evaluate('document.querySelector(".vmore [data-s=pick]").options.length===101'), 'viewer: keyboard part picker lists 100 parts');

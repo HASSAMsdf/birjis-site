@@ -161,7 +161,7 @@ for (const t of ["engineer", "pilot"]) CAT[t].forEach((c, i) => {
 <div id="lessonBody">${free ? lessonBody(L, ctx) : `<noscript><p class="err">فعّل JavaScript لعرض الدرس.</p></noscript>`}</div>
 <section id="askBox" class="card" data-ctx="${esc(`درس ${c.id}: ${c.title_ar}`)}" style="margin-top:24px"><h2 style="margin-top:0">اسأل ميسلون عن هذا الدرس</h2>
 <form><textarea name="q" rows="3" maxlength="600" dir="auto" class="search" style="max-width:100%;width:100%" aria-label="سؤالك" placeholder="مثلاً: لماذا…؟"></textarea><div class="toolbar"><button class="btn">اسأل</button></div></form><p class="ans" aria-live="polite"></p></section>
-<nav class="toolbar" aria-label="التنقل بين الدروس">${prev ? `<a class="btn ghost" href="${lessonVisible(prev.id) ? lessonUrl(prev.id) : "/c172/lessons/"}"><span class="dir-icon" aria-hidden="true">→</span> السابق: <bdi>${prev.id}</bdi></a>` : ""}${next ? `<a class="btn ghost" href="${lessonVisible(next.id) ? lessonUrl(next.id) : "/c172/lessons/"}">التالي: <bdi>${next.id}</bdi> <span class="dir-icon" aria-hidden="true">←</span></a>` : ""}</nav>
+<nav class="toolbar" aria-label="التنقل بين الدروس">${prev ? `<a class="btn ghost" href="${lessonVisible(prev.id) ? lessonUrl(prev.id) : "/c172/lessons/"}"><span class="dir-icon" aria-hidden="true">←</span> السابق: <bdi>${prev.id}</bdi></a>` : ""}${next ? `<a class="btn ghost" href="${lessonVisible(next.id) ? lessonUrl(next.id) : "/c172/lessons/"}">التالي: <bdi>${next.id}</bdi> <span class="dir-icon" aria-hidden="true">→</span></a>` : ""}</nav>
 </article>` }), "0.7");
 });
 
