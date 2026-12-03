@@ -6,7 +6,9 @@
  "order": 1,
  "title_ar": "شهادة النوع 3A12 وتسلسل طرازات 172",
  "title_en": "The 172 Type Certificate (TCDS 3A12) and model lineage",
- "ata": ["00"],
+ "ata": [
+  "00"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -40,12 +42,15 @@
   {
    "type": "text",
    "heading": "صحيفة واحدة لعائلة كاملة",
-   "text": "تحمل عائلة سيسنا 172 صحيفة بيانات واحدة، رقمها حسب بحث سابق قيد التحقق {{fact:airframe.tcds}}، وداخلها طرازات كثيرة يميزها حرف بعد الرقم. الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بكاربوريتر. وبعد توقف الإنتاج سنوات عاد بالطراز 172R ثم 172S، وكلاهما بمحرك حقن وقود.\n\nالطراز 172S يحمل المحرك {{fact:engine.model}}، وقدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}، مع مروحة ثابتة الخطوة طرازها {{fact:prop.model}}. وللمحرك شهادة نوع مستقلة، وصحيفتها حسب البحث نفسه {{fact:engine.tcds}}، وللمروحة شهادتها كذلك. أما صحيفة الطائرة فتحدد أي محرك وأي مروحة مسموحان على كل طراز.\n\nمثال: يذكر بحث سابق أن 172R تستعمل طراز المحرك نفسه بحدود قدرة أدنى. فاسم المحرك وحده لا يكفي؛ الحدود تأتي من قسم الطراز في الصحيفة.\n\nوتطور الطراز داخل الشهادة نفسها: إلكترونيات G1000 NXi منذ {{fact:nxi.since}}، وفي {{fact:eis.standard_year}} صار نظام إشعال إلكتروني مزدوج قياسياً في الطائرات الجديدة بدل المغناطيس (Magneto, ATA 74)، حسب بحث سابق. هذه تغييرات يجريها حامل الشهادة على تصميم النوع نفسه بموافقة السلطة."
+   "text": "تحمل عائلة سيسنا 172 صحيفة بيانات واحدة، رقمها حسب بحث سابق قيد التحقق {{fact:airframe.tcds}}، وداخلها طرازات كثيرة يميزها حرف بعد الرقم. الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بكاربوريتر. وبعد توقف الإنتاج سنوات عاد بالطراز 172R ثم 172S، وكلاهما بمحرك حقن وقود.\n\nالطراز 172S يحمل المحرك {{fact:engine.model}}، وقدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}، مع مروحة ثابتة الخطوة طرازها {{fact:prop.model}}. وللمحرك شهادة نوع مستقلة، وصحيفتها حسب البحث نفسه {{fact:engine.tcds}}، وللمروحة شهادتها كذلك. أما صحيفة الطائرة فتحدد أي محرك وأي مروحة مسموحان على كل طراز.\n\nمثال: يذكر بحث سابق أن 172R تستعمل طراز المحرك نفسه بحدود قدرة أدنى. فاسم المحرك وحده لا يكفي؛ الحدود تأتي من قسم الطراز في الصحيفة.\n\nوتطور الطراز داخل الشهادة نفسها: إلكترونيات G1000 NXi منذ {{fact:nxi.since}}، وفي {{fact:eis.skyhawk_standard_year}} صار نظام إشعال إلكتروني مزدوج قياسياً في طائرات Skyhawk الجديدة بدل المغناطيس (Magneto, ATA 74)، ثم في بقية طائرات Cessna المكبسية الجديدة في {{fact:eis.standard_year}}، حسب بحث سابق. هذه تغييرات يجريها حامل الشهادة على تصميم النوع نفسه بموافقة السلطة."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة اللذان تحددهما صحيفة البيانات لكل طراز",
-   "parts": ["engine_io360", "propeller"],
+   "parts": [
+    "engine_io360",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
@@ -75,7 +80,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: حدود السرعة المعتمدة كما تظهر للطيار ألواناً على شريط السرعة",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape"]
+   "hotspots": [
+    "airspeed_tape"
+   ]
   },
   {
    "type": "text",
@@ -121,10 +128,17 @@
   "engine.power_rpm",
   "prop.model",
   "nxi.since",
-  "eis.standard_year"
+  "eis.standard_year",
+  "eis.skyhawk_standard_year"
  ],
- "parts": ["engine_io360", "propeller", "magnetos"],
- "cockpit": ["airspeed_tape"],
+ "parts": [
+  "engine_io360",
+  "propeller",
+  "magnetos"
+ ],
+ "cockpit": [
+  "airspeed_tape"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي تعتمده شهادة النوع؟",
@@ -183,12 +197,34 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, current revision on FAA DRS"},
-  {"id": "TAR", "loc": "Cessna 172 series"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "CAP172S", "loc": ""},
-  {"id": "AVWEB-EIS", "loc": ""}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, current revision on FAA DRS"
+  },
+  {
+   "id": "TAR",
+   "loc": "Cessna 172 series"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "CAP172S",
+   "loc": ""
+  },
+  {
+   "id": "AVWEB-EIS",
+   "loc": ""
+  },
+  {
+   "id": "TXTEIS",
+   "loc": "Skyhawk dual electronic ignition announcement"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -214,8 +250,8 @@
    "reason": "Lineage not in content/facts; all 172N/P data is needs_review per the brief. Verify model list, engines and order in TCDS 3A12 and the NZ TAR."
   },
   {
-   "claim_ar": "نظام إشعال إلكتروني مزدوج قياسي في الطائرات الجديدة بدل المغناطيس منذ 2026.",
-   "reason": "Fact eis.standard_year is prior_research (AVweb); confirm with the manufacturer release and the TCDS or POH of a delivered aircraft."
+   "claim_ar": "نظام إشعال إلكتروني مزدوج قياسي بدل المغناطيس في طائرات Skyhawk الجديدة منذ 2025، وفي بقية الطائرات المكبسية الجديدة منذ 2026.",
+   "reason": "اقترح تقرير التدقيق parts-05 (بالبحث) أن إعلان الصانع TXTEIS في 2025 جعل الإشعال الإلكتروني المزدوج قياسياً في Skyhawk، وأن خبر AVWEB-EIS في 2026 وسّعه لبقية الطائرات المكبسية؛ الحقيقتان needs_review/prior_research حتى يُفتح الإعلانان وPOH طائرة مسلَّمة."
   },
   {
    "claim_ar": "تصميم النوع (14 CFR 21.31) يضم الرسومات والمواصفات التي تحدد هيئة الطراز، ومعلومات الأبعاد والمواد وطرق التصنيع التي تحدد متانة الهيكل، وقسم حدود الصلاحية من تعليمات استمرار الصلاحية.",
@@ -239,5 +275,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

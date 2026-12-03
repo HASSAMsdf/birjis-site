@@ -94,3 +94,4 @@ Shell cwd was reset to /home/user/birjis
 - **كتالوج قطع هيكل 172:** غير موجود بين مصادرنا (IPC عندنا هو كتالوج محرك Lycoming فقط).
 - **نشرة CASA AWB 53-006 (تآكل دفة الارتفاع):** حسب البحث تخص 172 حتى 172N و188 وموضوعها محوّل أنبوب الالتواء، وصفحة CASA تظهرها «CANCELLED»؛ ونشرة FAA SAIB CE-17-25 (2017) أقرب لـ172S. تُضاف للمصادر بعد فتحهما (casa.gov.au وad.easa.europa.eu محجوبان من هنا).
 - **Lycoming SI 1191A (الانضغاط):** يُضاف إلى content/sources.json بعد فتحه (lycoming.com محجوب من هنا)؛ E067 يذكره في needs_review.
+- **سنة الإشعال الإلكتروني المزدوج (eis.skyhawk_standard_year = 2025، needs_review):** حسب البحث (parts-05) صار قياسياً في Skyhawk الجديدة بإعلان الصانع TXTEIS في تموز 2025، ثم امتد لبقية الطائرات المكبسية في 2026 (AVWEB-EIS، مع NXi System Release 7). يُفتح الإعلانان وPOH طائرة مسلَّمة. ملاحظة الكتالوج للقطعة 85 («في طائرات 2026») عقد ثابت: قرار المالك (OWNER-QUESTIONS).

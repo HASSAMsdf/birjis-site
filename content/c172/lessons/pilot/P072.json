@@ -6,7 +6,9 @@
  "order": 72,
  "title_ar": "تشغيل المحرك بحقن الوقود",
  "title_en": "Engine starting (fuel-injected)",
- "acs": ["II.C"],
+ "acs": [
+  "II.C"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -57,14 +59,31 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضختين ووحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات وبادئ التشغيل",
-   "parts": ["engine_io360", "aux_fuel_pump", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "starter_motor"],
+   "parts": [
+    "engine_io360",
+    "aux_fuel_pump",
+    "engine_fuel_pump",
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle",
+    "starter_motor"
+   ],
    "mode": "system"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: البطارية الاحتياطية والمفتاح الرئيسي وصف المفاتيح ومفتاح الإشعال والخانق والخليط وشريط المحرك",
    "panel": "nxi",
-   "hotspots": ["stby_batt_switch", "master_switch", "electrical_switches", "ignition_switch", "throttle", "mixture", "eis_strip", "avionics_switch"]
+   "hotspots": [
+    "stby_batt_switch",
+    "master_switch",
+    "electrical_switches",
+    "ignition_switch",
+    "throttle",
+    "mixture",
+    "eis_strip",
+    "avionics_switch"
+   ]
   },
   {
    "type": "text",
@@ -81,7 +100,7 @@
    "type": "callout",
    "tone": "info",
    "title": "الطراز يغيّر الإجراء",
-   "text": "ما سبق لطائرة 172S بمحرك IO-360-L2A ومغناطيسين. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في الطائرات الجديدة منذ {{fact:eis.standard_year}}، فقد يختلف فيها مفتاح التشغيل وخطواته. ومكان مفتاح مضخة الوقود الإضافية في صف المفاتيح قد يختلف بين اللوحات. القاعدة واحدة: قائمة POH للطائرة التي أمامك."
+   "text": "ما سبق لطائرة 172S بمحرك IO-360-L2A ومغناطيسين. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد يختلف فيها مفتاح التشغيل وخطواته. ومكان مفتاح مضخة الوقود الإضافية في صف المفاتيح قد يختلف بين اللوحات. القاعدة واحدة: قائمة POH للطائرة التي أمامك."
   },
   {
    "type": "check",
@@ -99,10 +118,56 @@
    "text": "محرك 172S بحقن الوقود: لا تسخين للكاربوريتر ولا مضخة تحضير يدوية، والتحضير للمحرك البارد بالمضخة الإضافية والخليط لحظات قليلة. جهّز المكان والقمرة، وانظر حولك ونادِ قبل التشغيل، وقدّم الخليط حين يشتغل، وراقب ضغط الزيت فوراً. الساخن غالباً بلا تحضير، والمغمور بخليط مقطوع وخانق مفتوح. والمرجع دائماً قائمة POH لطائرتك ومدربك."
   }
  ],
- "key_terms": ["fuel_injection", "auxiliary_fuel_pump", "engine_driven_fuel_pump", "mixture", "idle_cutoff", "starter", "master_switch", "standby_battery", "p_lead", "priming", "flooded_engine", "hand_propping", "engine_preheat"],
- "facts_used": ["ignition.positions", "elec.low_volts", "eis.standard_year"],
- "parts": ["engine_io360", "aux_fuel_pump", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "starter_motor", "magnetos", "ignition_switch", "battery", "propeller", "external_power_receptacle", "master_avionics_switches", "fuel_selector_valve", "fuel_shutoff_valve"],
- "cockpit": ["stby_batt_switch", "master_switch", "electrical_switches", "ignition_switch", "throttle", "mixture", "eis_strip", "avionics_switch", "fuel_selector", "fuel_shutoff_valve", "parking_brake"],
+ "key_terms": [
+  "fuel_injection",
+  "auxiliary_fuel_pump",
+  "engine_driven_fuel_pump",
+  "mixture",
+  "idle_cutoff",
+  "starter",
+  "master_switch",
+  "standby_battery",
+  "p_lead",
+  "priming",
+  "flooded_engine",
+  "hand_propping",
+  "engine_preheat"
+ ],
+ "facts_used": [
+  "ignition.positions",
+  "elec.low_volts",
+  "eis.skyhawk_standard_year"
+ ],
+ "parts": [
+  "engine_io360",
+  "aux_fuel_pump",
+  "engine_fuel_pump",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "starter_motor",
+  "magnetos",
+  "ignition_switch",
+  "battery",
+  "propeller",
+  "external_power_receptacle",
+  "master_avionics_switches",
+  "fuel_selector_valve",
+  "fuel_shutoff_valve"
+ ],
+ "cockpit": [
+  "stby_batt_switch",
+  "master_switch",
+  "electrical_switches",
+  "ignition_switch",
+  "throttle",
+  "mixture",
+  "eis_strip",
+  "avionics_switch",
+  "fuel_selector",
+  "fuel_shutoff_valve",
+  "parking_brake"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا تجد خطوة تسخين الكاربوريتر في قائمة تشغيل 172S الحديثة؟",
@@ -161,25 +226,74 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area II, Task C (Engine Starting)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground Operations: engine starting, hand propping)"},
-  {"id": "PHAK", "loc": "Chapter 7 (fuel-injection systems, auxiliary fuel pump, starting and ignition systems)"},
-  {"id": "IM", "loc": "Section 4 (Starting engine: normal and amplified procedures)"},
-  {"id": "IM", "loc": "Section 7 (fuel system, ignition and starter, electrical system)"},
-  {"id": "CAPCL", "loc": "Before starting engine / Starting engine"}
+  {
+   "id": "ACS",
+   "loc": "Area II, Task C (Engine Starting)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground Operations: engine starting, hand propping)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (fuel-injection systems, auxiliary fuel pump, starting and ignition systems)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (Starting engine: normal and amplified procedures)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (fuel system, ignition and starter, electrical system)"
+  },
+  {
+   "id": "CAPCL",
+   "loc": "Before starting engine / Starting engine"
+  },
+  {
+   "id": "TXTEIS",
+   "loc": "Skyhawk dual electronic ignition announcement"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "التحضير للمحرك البارد في 172S: تشغيل المضخة الإضافية، وتقديم الخليط لحظات حتى يظهر تدفق الوقود، ثم قطع الخليط وإطفاء المضخة؛ والمحرك الساخن لا يحتاج إلى تحضير في الغالب.", "reason": "ملخص بكلماتنا لقائمة IM Section 4 وCAPCL من الذاكرة؛ طابق الخطوات ومدة التقديم وإجراء التشغيل الساخن مع POH الطائرة (ومنها طائرات NXi)."},
-  {"claim_ar": "تشغيل المحرك المغمور: المضخة مطفأة، والخليط على قطع الخمول، والخانق مفتوح كثيراً، ثم الخليط إلى الغني والخانق للخلف فور الاشتغال.", "reason": "منطق شائع ومذكور في ملاحظة IM Section 4 من الذاكرة؛ تحقق من الصياغة ومقدار فتح الخانق في POH."},
-  {"claim_ar": "حدود مدة إدارة بادئ التشغيل وفترة التبريد، والمدة التي يجب أن يرتفع خلالها ضغط الزيت بعد الاشتغال، والحاجة إلى التسخين المسبق في البرد.", "reason": "ذُكرت بلا أرقام لأنها غير موجودة في content/facts؛ تحقق منها في IM Section 4 وPOH الطائرة."},
-  {"claim_ar": "تنبيه LOW VOLTS يظهر حين ينخفض الجهد تحت {{fact:elec.low_volts}}.", "reason": "القيمة من IM 2004 (تنبيه VOLTS في اللوحة التناظرية)؛ طابق اسم التنبيه وعتبته مع POH طائرات NXi."},
-  {"claim_ar": "طرازات 172N/P تعمل بمحرك بكاربوريتر ومضخة تحضير يدوية، وإجراءات التشغيل فيها مختلفة.", "reason": "كل ادعاء عن 172N/P needs_review حسب دليل الأسلوب؛ تحقق من POH الطرازين."},
-  {"claim_ar": "صار الإشعال الإلكتروني المزدوج قياسياً في الطائرات الجديدة منذ {{fact:eis.standard_year}}، وقد يختلف فيها مفتاح التشغيل وخطواته.", "reason": "الحقيقة eis.standard_year بحالة prior_research (AVWEB-EIS)؛ شكل المفتاح مع الإشعال الإلكتروني needs_review في حزمة الكاتب."},
-  {"claim_ar": "مكان مفتاح مضخة الوقود الإضافية في صف المفاتيح في لوحة NXi.", "reason": "نقطة القمرة electrical_switches تذكر أن وجوده في الصف نفسه قيد التحقق (يظهر في لوحات NAV III)."},
-  {"claim_ar": "تيار بادئ التشغيل يسبب تذبذب الجهد، ولذلك تُشغَّل الإلكترونيات بعد استقرار المحرك.", "reason": "منطق القائمة كما في وصف نقطة القمرة avionics_switch؛ تحقق من شرح IM Section 7 أو PHAK Chapter 7."},
-  {"claim_ar": "يشرح AFH التشغيل بتدوير المروحة باليد ويشترط التدريب وشخصاً مؤهلاً على أدوات التحكم.", "reason": "من الذاكرة لـAFH Chapter 2 (FAA-H-8083-3C)؛ تحقق من الفقرة."}
+  {
+   "claim_ar": "التحضير للمحرك البارد في 172S: تشغيل المضخة الإضافية، وتقديم الخليط لحظات حتى يظهر تدفق الوقود، ثم قطع الخليط وإطفاء المضخة؛ والمحرك الساخن لا يحتاج إلى تحضير في الغالب.",
+   "reason": "ملخص بكلماتنا لقائمة IM Section 4 وCAPCL من الذاكرة؛ طابق الخطوات ومدة التقديم وإجراء التشغيل الساخن مع POH الطائرة (ومنها طائرات NXi)."
+  },
+  {
+   "claim_ar": "تشغيل المحرك المغمور: المضخة مطفأة، والخليط على قطع الخمول، والخانق مفتوح كثيراً، ثم الخليط إلى الغني والخانق للخلف فور الاشتغال.",
+   "reason": "منطق شائع ومذكور في ملاحظة IM Section 4 من الذاكرة؛ تحقق من الصياغة ومقدار فتح الخانق في POH."
+  },
+  {
+   "claim_ar": "حدود مدة إدارة بادئ التشغيل وفترة التبريد، والمدة التي يجب أن يرتفع خلالها ضغط الزيت بعد الاشتغال، والحاجة إلى التسخين المسبق في البرد.",
+   "reason": "ذُكرت بلا أرقام لأنها غير موجودة في content/facts؛ تحقق منها في IM Section 4 وPOH الطائرة."
+  },
+  {
+   "claim_ar": "تنبيه LOW VOLTS يظهر حين ينخفض الجهد تحت {{fact:elec.low_volts}}.",
+   "reason": "القيمة من IM 2004 (تنبيه VOLTS في اللوحة التناظرية)؛ طابق اسم التنبيه وعتبته مع POH طائرات NXi."
+  },
+  {
+   "claim_ar": "طرازات 172N/P تعمل بمحرك بكاربوريتر ومضخة تحضير يدوية، وإجراءات التشغيل فيها مختلفة.",
+   "reason": "كل ادعاء عن 172N/P needs_review حسب دليل الأسلوب؛ تحقق من POH الطرازين."
+  },
+  {
+   "claim_ar": "صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، وقد يختلف فيها مفتاح التشغيل وخطواته.",
+   "reason": "سنة Skyhawk (eis.skyhawk_standard_year) مقترحة needs_review من TXTEIS؛ شكل المفتاح مع الإشعال الإلكتروني needs_review في حزمة الكاتب."
+  },
+  {
+   "claim_ar": "مكان مفتاح مضخة الوقود الإضافية في صف المفاتيح في لوحة NXi.",
+   "reason": "نقطة القمرة electrical_switches تذكر أن وجوده في الصف نفسه قيد التحقق (يظهر في لوحات NAV III)."
+  },
+  {
+   "claim_ar": "تيار بادئ التشغيل يسبب تذبذب الجهد، ولذلك تُشغَّل الإلكترونيات بعد استقرار المحرك.",
+   "reason": "منطق القائمة كما في وصف نقطة القمرة avionics_switch؛ تحقق من شرح IM Section 7 أو PHAK Chapter 7."
+  },
+  {
+   "claim_ar": "يشرح AFH التشغيل بتدوير المروحة باليد ويشترط التدريب وشخصاً مؤهلاً على أدوات التحكم.",
+   "reason": "من الذاكرة لـAFH Chapter 2 (FAA-H-8083-3C)؛ تحقق من الفقرة."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

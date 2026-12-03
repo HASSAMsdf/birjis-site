@@ -6,7 +6,10 @@
  "order": 63,
  "title_ar": "نظرة عامة على محرك IO-360-L2A",
  "title_en": "IO-360-L2A overview",
- "ata": ["71", "72"],
+ "ata": [
+  "71",
+  "72"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,7 +33,7 @@
   {
    "type": "text",
    "heading": "التشكيل العام",
-   "text": "هو محرك متقابل الأسطوانات أفقياً (Horizontally opposed engine)، يعمل بالدورة رباعية الأشواط (Four-stroke cycle)، فيه {{fact:engine.cylinders}} أسطوانات، اثنتان على كل جانب، يبرّدها الهواء بزعانف على الأسطوانات وحواجز توجّه الهواء حولها. والمروحة مثبتة مباشرة على طرف عمود المرفق (Crankshaft, ATA 72) دون علبة تخفيض، فهو محرك مباشر الإدارة (Direct-drive engine): دورات المروحة هي دورات المحرك. قدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}.\n\nالتزييت بنظام الحوض الرطب (Wet sump)، وسعة الحوض {{fact:oil.sump}}. والإشعال مزدوج: عدد المغانيط {{fact:ignition.magnetos}}، وعدد شمعات الإشعال في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}، فإن تعطل نظام بقي الآخر. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في الطائرات الجديدة منذ {{fact:eis.standard_year}}، فقد تجد في طائرة حديثة نظاماً مختلفاً عن المغناطيس."
+   "text": "هو محرك متقابل الأسطوانات أفقياً (Horizontally opposed engine)، يعمل بالدورة رباعية الأشواط (Four-stroke cycle)، فيه {{fact:engine.cylinders}} أسطوانات، اثنتان على كل جانب، يبرّدها الهواء بزعانف على الأسطوانات وحواجز توجّه الهواء حولها. والمروحة مثبتة مباشرة على طرف عمود المرفق (Crankshaft, ATA 72) دون علبة تخفيض، فهو محرك مباشر الإدارة (Direct-drive engine): دورات المروحة هي دورات المحرك. قدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}.\n\nالتزييت بنظام الحوض الرطب (Wet sump)، وسعة الحوض {{fact:oil.sump}}. والإشعال مزدوج: عدد المغانيط {{fact:ignition.magnetos}}، وعدد شمعات الإشعال في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}، فإن تعطل نظام بقي الآخر. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد تجد في طائرة حديثة نظاماً مختلفاً عن المغناطيس."
   },
   {
    "type": "diagram",
@@ -40,7 +43,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك وعلبة المرفق والأسطوانات والمروحة والمغانيط",
-   "parts": ["engine_io360", "crankcase", "cylinder_assembly", "propeller", "magnetos"],
+   "parts": [
+    "engine_io360",
+    "crankcase",
+    "cylinder_assembly",
+    "propeller",
+    "magnetos"
+   ],
    "mode": "xray"
   },
   {
@@ -52,7 +61,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط مؤشرات المحرك حيث تظهر الدورات وضغط الزيت وحرارته",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
@@ -81,10 +92,49 @@
    "text": "محرك 172S متقابل الأسطوانات، مبرّد بالهواء، مباشر الإدارة، بحقن وقود وحوض زيت رطب وإشعال مزدوج. قدرته ودوراته من دليل المعلومات، ودورات التشغيل الثابت مقياس بسيط لحالته. اعرف الطراز الكامل والرقم التسلسلي والترقيم، واعمل بوثائق لايكومنغ لكل قسم."
   }
  ],
- "key_terms": ["reciprocating_engine", "horizontally_opposed_engine", "four_stroke_cycle", "direct_drive_engine", "static_rpm", "engine_data_plate", "fuel_injection", "wet_sump", "dual_ignition", "crankshaft", "cylinder", "overhaul_tbo"],
- "facts_used": ["engine.model", "engine.displacement", "engine.tcds", "engine.cylinders", "engine.power", "engine.power_rpm", "oil.sump", "ignition.magnetos", "ignition.plugs_per_cylinder", "eis.standard_year", "engine.static_rpm", "engine.tach_redline", "engine.tbo"],
- "parts": ["engine_io360", "crankcase", "crankshaft", "camshaft", "cylinder_assembly", "propeller", "magnetos", "spark_plug", "oil_sump_screen"],
- "cockpit": ["eis_strip"],
+ "key_terms": [
+  "reciprocating_engine",
+  "horizontally_opposed_engine",
+  "four_stroke_cycle",
+  "direct_drive_engine",
+  "static_rpm",
+  "engine_data_plate",
+  "fuel_injection",
+  "wet_sump",
+  "dual_ignition",
+  "crankshaft",
+  "cylinder",
+  "overhaul_tbo"
+ ],
+ "facts_used": [
+  "engine.model",
+  "engine.displacement",
+  "engine.tcds",
+  "engine.cylinders",
+  "engine.power",
+  "engine.power_rpm",
+  "oil.sump",
+  "ignition.magnetos",
+  "ignition.plugs_per_cylinder",
+  "eis.skyhawk_standard_year",
+  "engine.static_rpm",
+  "engine.tach_redline",
+  "engine.tbo"
+ ],
+ "parts": [
+  "engine_io360",
+  "crankcase",
+  "crankshaft",
+  "camshaft",
+  "cylinder_assembly",
+  "propeller",
+  "magnetos",
+  "spark_plug",
+  "oil_sump_screen"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يعني الحرفان IO في اسم محرك 172S؟",
@@ -143,15 +193,46 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "TAR", "loc": "Engine type certificate reference"},
-  {"id": "SL114", "loc": "Lycoming publications list"},
-  {"id": "SI1009", "loc": "SI 1009BF"},
-  {"id": "AVWEB-EIS", "loc": ""},
-  {"id": "CAP172S", "loc": "Engine indications"}
+  {
+   "id": "PP",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "TAR",
+   "loc": "Engine type certificate reference"
+  },
+  {
+   "id": "SL114",
+   "loc": "Lycoming publications list"
+  },
+  {
+   "id": "SI1009",
+   "loc": "SI 1009BF"
+  },
+  {
+   "id": "AVWEB-EIS",
+   "loc": ""
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Engine indications"
+  },
+  {
+   "id": "TXTEIS",
+   "loc": "Skyhawk dual electronic ignition announcement"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -165,8 +246,8 @@
    "reason": "Fact engine.tbo is needs_review (prior research from SI 1009); check the current revision of SI 1009 and its conditions."
   },
   {
-   "claim_ar": "الإشعال الإلكتروني المزدوج قياسي في الطائرات الجديدة منذ 2026.",
-   "reason": "Fact eis.standard_year is prior_research (AVweb); confirm with the manufacturer release and a delivered aircraft POH."
+   "claim_ar": "الإشعال الإلكتروني المزدوج قياسي في طائرات Skyhawk الجديدة منذ 2025.",
+   "reason": "اقترح تقرير التدقيق parts-05 (بالبحث) أن إعلان الصانع TXTEIS في 2025 جعل الإشعال الإلكتروني المزدوج قياسياً في Skyhawk، وأن خبر AVWEB-EIS في 2026 وسّعه لبقية الطائرات المكبسية؛ الحقيقتان needs_review/prior_research حتى يُفتح الإعلانان وPOH طائرة مسلَّمة."
   },
   {
    "claim_ar": "في تسمية لايكومنغ يدل I على حقن الوقود وO على الأسطوانات المتقابلة، والرقم يقارب السعة، واللاحقة تميّز التشكيل.",

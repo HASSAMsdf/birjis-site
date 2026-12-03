@@ -36,7 +36,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغناطيسان وأسلاك الإشعال والشمعات وبادئ التشغيل",
-   "parts": ["magnetos", "ignition_harness", "spark_plug", "starter_motor", "engine_io360"],
+   "parts": [
+    "magnetos",
+    "ignition_harness",
+    "spark_plug",
+    "starter_motor",
+    "engine_io360"
+   ],
    "mode": "system"
   },
   {
@@ -48,7 +54,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال وعداد الدورات على شريط مؤشرات المحرك",
    "panel": "nxi",
-   "hotspots": ["ignition_switch", "eis_strip"]
+   "hotspots": [
+    "ignition_switch",
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
@@ -81,7 +90,9 @@
    "type": "cockpit",
    "label": "في اللوحة التناظرية: عداد الدورات الذي تقرأ عليه الهبوط",
    "panel": "classic",
-   "hotspots": ["tach"]
+   "hotspots": [
+    "tach"
+   ]
   },
   {
    "type": "text",
@@ -96,7 +107,7 @@
   {
    "type": "text",
    "heading": "الإشعال الإلكتروني في الطائرات الأحدث",
-   "text": "حسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني (Electronic ignition) مزدوج قياسياً في طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}} بدل المغناطيس. ومثل هذه الأنظمة قد تختلف عن المغناطيس في أمور تهم الطيار: مصدر الطاقة، وشكل المفتاح وتسمياته، وطريقة الفحص قبل الإقلاع وقيمه. فإن طرت طائرة منها فاتبع POH الخاص بها، ولا تنقل إليها ما تعلمته عن المغناطيس حرفياً."
+   "text": "حسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني (Electronic ignition) مزدوج قياسياً بدل المغناطيس في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}}. ومثل هذه الأنظمة قد تختلف عن المغناطيس في أمور تهم الطيار: مصدر الطاقة، وشكل المفتاح وتسمياته، وطريقة الفحص قبل الإقلاع وقيمه. فإن طرت طائرة منها فاتبع POH الخاص بها، ولا تنقل إليها ما تعلمته عن المغناطيس حرفياً."
   },
   {
    "type": "text",
@@ -129,7 +140,8 @@
   "ignition.magnetos",
   "ignition.plugs_per_cylinder",
   "ignition.positions",
-  "eis.standard_year"
+  "eis.standard_year",
+  "eis.skyhawk_standard_year"
  ],
  "parts": [
   "magnetos",
@@ -202,19 +214,40 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "AFH", "loc": "Chapter 2"},
-  {"id": "IM", "loc": "Section 3"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "TXTEIS", "loc": "Dual electronic ignition announcement"},
-  {"id": "AVWEB-EIS", "loc": ""}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "TXTEIS",
+   "loc": "Dual electronic ignition announcement"
+  },
+  {
+   "id": "AVWEB-EIS",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "صار نظام إشعال إلكتروني مزدوج قياسياً في طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}} بدل المغناطيس، وقد يختلف فيه مصدر الطاقة وشكل المفتاح وطريقة الفحص.",
+   "claim_ar": "صار نظام إشعال إلكتروني مزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}}، وقد يختلف فيه مصدر الطاقة وشكل المفتاح وطريقة الفحص.",
    "reason": "الحقيقة eis.standard_year بحالة prior_research (AVWEB-EIS)؛ وتفاصيل النظام في 172 (مصدر الطاقة، المفتاح، فحص ما قبل الإقلاع) لم يُتحقق منها في TXTEIS ولا في POH طائرة مسلَّمة."
   },
   {
@@ -235,5 +268,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
