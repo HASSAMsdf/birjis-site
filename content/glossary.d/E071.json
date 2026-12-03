@@ -1,0 +1,8 @@
+[
+ {"id": "engine_run_up", "en": "Engine run-up (ground run)", "ar": "التشغيل الأرضي للمحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "troubleshooting", "en": "Troubleshooting", "ar": "تشخيص الأعطال", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fouled_spark_plug", "en": "Fouled spark plug", "ar": "الشمعة المتسخة", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hot_magneto", "en": "Hot (ungrounded) magneto", "ar": "المغناطيس غير المؤرَّض", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "idle_mixture_check", "en": "Idle mixture check", "ar": "فحص خليط الخمول", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "trend_monitoring", "en": "Engine trend monitoring", "ar": "مراقبة اتجاه حالة المحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

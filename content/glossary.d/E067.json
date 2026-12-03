@@ -1,0 +1,5 @@
+[
+ {"id": "top_dead_center", "en": "Top dead center (TDC)", "ar": "النقطة الميتة العليا", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "master_orifice", "en": "Master orifice (calibration orifice)", "ar": "الفتحة المعيارية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crankcase_breather", "en": "Crankcase breather", "ar": "فتحة تهوية علبة المرفق", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
