@@ -3,11 +3,8 @@
 // usage: node tests/account_test.mjs
 import http from "node:http";
 import crypto from "node:crypto";
-const mem = new Map();
-globalThis.__BIRJIS_TEST_STORE = {
-  get: async (k) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), set: async (k, v) => void mem.set(k, JSON.stringify(v)),
-  del: async (k) => void mem.delete(k), list: async (p) => [...mem.keys()].filter((k) => k.startsWith(p)),
-};
+const { memStore } = await import("../netlify/lib/commerce.mjs");
+const US = memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // in memory, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 let fails = 0, n = 0;
 const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } };
 const SITE = "https://birjis3.netlify.app";
@@ -46,10 +43,12 @@ r = await call(account, "/api/auth/register", { email: "s@example.com", password
 r = keep(await call(account, "/api/auth/register", { email: " S@Example.com ", password: "correct horse", name: "سارة" }));
 ok(r.st === 201 && r.j.user.email === "s@example.com" && r.j.user.active === false, "register " + JSON.stringify(r.j));
 ok(/HttpOnly/.test(r.sc) && /Secure/.test(r.sc) && /SameSite=Lax/.test(r.sc) && /Max-Age=31536000/.test(r.sc), "cookie: HttpOnly, Secure, a year " + r.sc);
-const stored = JSON.parse([...mem.entries()].find(([k]) => k.startsWith("u/"))[1]);
+const stored = [...US.m.entries()].find(([k]) => k.startsWith("u/"))[1].v;
 ok(/^scrypt\$/.test(stored.pw) && !JSON.stringify(stored).includes("correct horse"), "password stored hashed only");
 r = await call(account, "/api/auth/register", { email: "s@example.com", password: "another one" }); ok(r.st === 409, "email taken");
 r = keep(await call(account, "/api/auth/me")); ok(r.j.user && r.j.user.email === "s@example.com" && /Max-Age=31536000/.test(r.sc), "me with the cookie, renewed for a year");
+{ let writes = 0; const set0 = US.set; US.set = async (k, v, c) => { if (k.startsWith("u/")) writes++; return set0(k, v, c); };
+  r = await call(account, "/api/auth/me"); US.set = set0; ok(r.j.user && writes === 0, "M2: /api/auth/me writes the user record only when something changed (" + writes + " writes)"); }
 const tampered = jar.replace(/.$/, (c) => (c === "A" ? "B" : "A"));
 r = await call(account, "/api/auth/me", undefined, { cookie: tampered }); ok(r.j.user === null, "tampered cookie refused");
 

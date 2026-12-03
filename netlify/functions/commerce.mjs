@@ -7,13 +7,13 @@
 //   GET|PUT /api/progress                 "my journey" synced for signed-in users (merged, never overwritten)
 //   GET  /api/payments/mock/page, POST /api/payments/mock/complete   the mock gateway (PAYMENTS_MOCK=1, never in production)
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, db, tooMany, isTester } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, tooMany, isTester, updateUser } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter, enabledProviders } from "../lib/payments/index.mjs";
 export const config = { path: ["/api/sections", "/api/account", "/api/payments/*", "/api/webhooks/*", "/api/progress"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 const ctxOf = (context) => ({ deployContext: context?.deploy?.context || process.env.CONTEXT || "" });
 // the gateways offered to this visitor (the mock one, on previews only, to the admin and the MOCK_TESTERS only; checkout.mjs enforces it)
 const providersFor = (u, ctx) => enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs" && (p !== "mock" || isTester(u)));
-const saveUser = async (u) => (await db()).set("u/" + u.id, u);
+const saveUser = (u) => updateUser(u.id, (x) => { x.migratedV2 = u.migratedV2; });   /* only the migration marker, on the fresh record (M2) */
 export async function userOf(req) { const u = await currentUser(req); if (u) { try { await C.migrateLegacy(u, saveUser); } catch {} } return u; }
 const html = (status, body) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

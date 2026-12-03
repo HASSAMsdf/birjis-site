@@ -2,10 +2,8 @@
 // In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
 import crypto from "node:crypto"; import fs from "node:fs"; import zlib from "node:zlib"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const mem = new Map();
-globalThis.__BIRJIS_TEST_STORE = { get: async (k) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), set: async (k, v) => void mem.set(k, JSON.stringify(v)),
-  del: async (k) => void mem.delete(k), list: async (p) => [...mem.keys()].filter((k) => k.startsWith(p)) };
 const C = await import("../netlify/lib/commerce.mjs");
+const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
 const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex");
 globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
@@ -28,7 +26,7 @@ const call = async (fn, p, body, o = {}) => {
 };
 let regN = 0; const signup = async (email) => { const r = await call(account, "/api/auth/register", { email, password: "correct-horse-1", name: "" }, { ip: "10.0.1." + (++regN) }); return "birjis_s=" + /^birjis_s=([^;]*)/.exec(r.sc)[1]; };
 const A = await signup("a@example.com"), B = await signup("b@example.com"), ADM = await signup("owner@example.com");
-const uid = async (email) => (await globalThis.__BIRJIS_TEST_STORE.get("e/" + email)).id;
+const uid = async (email) => (await US.get("e/" + email)).id;
 // H2: an ADMIN_EMAILS address is admin only with a verified identity: linked to Google, or its user id in ADMIN_IDS
 process.env.ADMIN_EMAILS = "owner@example.com, second-admin@example.com";
 const SQ = await signup("second-admin@example.com"); await signup("victim@example.com");
@@ -134,8 +132,19 @@ let lastSt = 0; for (let i = 0; i < 6; i++) lastSt = (await call(fns.redeem, "/a
 r = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: ADM }); ok(r.j.audit.some((a) => a.action === "vouchers"), "admin actions are audited");
 
 // ---- monthly subscribers before v2 keep their access (migration)
-const mu = await globalThis.__BIRJIS_TEST_STORE.get("u/" + ub); mu.paidUntil = Date.now() + 10 * 86400_000; delete mu.migratedV2; await globalThis.__BIRJIS_TEST_STORE.set("u/" + ub, mu);
+const mu = await US.get("u/" + ub); mu.paidUntil = Date.now() + 10 * 86400_000; delete mu.migratedV2; await US.set("u/" + ub, mu);
 r = await call(account, "/api/auth/me", undefined, { cookie: B }); ok(r.j.user.ent?.["3"]?.live && r.j.user.ent["3"].source === "migration", "monthly subscriber gets the migration sections");
+
+// ---- M2: a password change that lands between /api/auth/me's read and its write is not undone (the stolen cookie and the old password die)
+const RU = await signup("race@example.com"), ruid = await uid("race@example.com");
+{ const u0 = await US.get("u/" + ruid); u0.paidUntil = Date.now() + 5 * 86400_000; u0.last = 0; await US.set("u/" + ruid, u0); }   // a monthly subscriber: /me has a migration to save
+let raced = null; const realGet = cm.get;
+cm.get = async (k) => { if (!raced && k.startsWith("ent/" + ruid + "/")) raced = await call(account, "/api/auth/password", { old: "correct-horse-1", password: "brand-new-pass-2" }, { cookie: RU }); return realGet(k); };
+r = await call(account, "/api/auth/me", undefined, { cookie: RU }); cm.get = realGet;
+ok(r.st === 200 && raced?.st === 200, "M2: the password changed while /me was between its read and its write");
+r = await call(account, "/api/auth/me", undefined, { cookie: RU }); ok(r.j.user === null, "M2: the old (stolen) cookie no longer works");
+r = await call(account, "/api/auth/login", { email: "race@example.com", password: "correct-horse-1" }, { ip: "10.0.2.1" }); ok(r.st === 401, "M2: the old password no longer works");
+r = await call(account, "/api/auth/login", { email: "race@example.com", password: "brand-new-pass-2" }, { ip: "10.0.2.2" }); ok(r.st === 200, "M2: the new password works");
 
 // ---- gateway signatures
 process.env.ZAINCASH_API_KEY = "zc-test-key-" + crypto.randomBytes(8).toString("hex");

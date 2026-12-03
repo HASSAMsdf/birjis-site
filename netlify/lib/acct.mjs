@@ -3,7 +3,9 @@
 // Storage: Netlify Blobs store "birjis-accounts" (strong consistency). Keys:
 //   u/<id>      the user {id,email,name,pw,g,sv,paidUntil,created,last}
 //   e/<email>   -> {id}          g/<googleSub> -> {id}          o/<orderId> -> a payment order
-// Tests replace the store with globalThis.__BIRJIS_TEST_STORE (an in-memory Map with the same four methods).
+// Every read-modify-write of u/<id> goes through updateUser(): read with its ETag, write onlyIfMatch, retry on conflict, so a
+// concurrent change (a new password, "sign out everywhere", a month paid) is never overwritten by an older copy (security review M2).
+// Tests replace the store with globalThis.__BIRJIS_TEST_STORE (commerce.mjs memStore(): the same methods, with ETags).
 import crypto from "node:crypto";
 
 export const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? "").trim();
@@ -19,7 +21,8 @@ export async function db() {
   const s = getStore({ name: "birjis-accounts", consistency: "strong" });
   store = {
     get: (k) => s.get(k, { type: "json" }),
-    set: (k, v) => s.setJSON(k, v),
+    getMeta: async (k) => { const r = await s.getWithMetadata(k, { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
+    set: async (k, v, cond = {}) => { const r = await s.setJSON(k, v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
     del: (k) => s.delete(k),
     list: async (prefix) => (await s.list({ prefix })).blobs.map((b) => b.key),
   };
@@ -69,13 +72,25 @@ export function cookieValue(req) {
   const m = new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`).exec(req.headers.get("cookie") || "");
   return m ? m[1] : "";
 }
-/* the signed-in user of a request, or null (a changed session version = signed out everywhere) */
-export async function currentUser(req) {
+/* the signed-in user of a request and the ETag of the record that was read, or null (a changed session version = signed out everywhere) */
+export async function sessionUser(req) {
   const s = readSession(cookieValue(req));
   if (!s || !s.u) return null;
-  const u = await (await db()).get("u/" + s.u);
+  const cur = await (await db()).getMeta("u/" + s.u), u = cur?.data;
   if (!u || (u.sv || 0) !== s.v) return null;
-  return u;
+  return { u, etag: cur.etag };
+}
+export async function currentUser(req) { return (await sessionUser(req))?.u || null; }
+/* read-modify-write of one user: fn(u) changes the fresh copy in place (it may run more than once) and returns false to leave the
+   record unchanged. The write is onlyIfMatch the ETag that was read, retried on conflict. Returns the saved user, or null. */
+export async function updateUser(id, fn) {
+  const store = await db();
+  for (let i = 0; i < 8; i++) {
+    const cur = await store.getMeta("u/" + id); if (!cur?.data) return null;
+    const u = cur.data; if ((await fn(u)) === false) return null;
+    if (await store.set("u/" + id, u, { onlyIfMatch: cur.etag })) return u;
+  }
+  throw new Error("user write conflict");
 }
 export const isActive = (u, now = Date.now()) => !!u && (u.paidUntil || 0) > now;
 const listEnv = (k, lower = true) => (lower ? env(k).toLowerCase() : env(k)).split(/[\s,;]+/).filter(Boolean);
@@ -88,14 +103,14 @@ export function publicUser(u) {
   if (!u) return null;
   return { email: u.email, name: u.name || "", paidUntil: u.paidUntil || 0, active: isActive(u), admin: isAdmin(u), google: !!u.g, password: !!u.pw };
 }
-/* add whole months (30 days each) after the later of now and the current end */
-export async function grantMonths(u, months, why) {
-  const now = Date.now(), from = Math.max(now, u.paidUntil || 0);
-  u.paidUntil = from + months * 30 * DAY;
-  (u.log = u.log || []).push({ t: now, m: months, why: String(why || "").slice(0, 80) });
-  if (u.log.length > 50) u.log = u.log.slice(-50);
-  await (await db()).set("u/" + u.id, u);
-  return u;
+/* add whole months (30 days each) after the later of now and the current end (user = an id or a user object; returns the saved user) */
+export async function grantMonths(user, months, why) {
+  return updateUser(typeof user === "string" ? user : user.id, (u) => {
+    const now = Date.now(), from = Math.max(now, u.paidUntil || 0);
+    u.paidUntil = from + months * 30 * DAY;
+    (u.log = u.log || []).push({ t: now, m: months, why: String(why || "").slice(0, 80) });
+    if (u.log.length > 50) u.log = u.log.slice(-50);
+  });
 }
 export const normEmail = (e) => String(e || "").trim().toLowerCase();
 export const validEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(e) && e.length <= 254;

@@ -6,7 +6,7 @@
 // Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy } from "../lib/commerce.mjs";
-import { env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, publicUser, isAdmin,
+import { env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
   grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, DAY } from "../lib/acct.mjs";
 
 export const config = {
@@ -62,13 +62,15 @@ export default async function account(req, context) {
   const store = await db();
 
   if (path === "/api/auth/me") {
-    const u = await currentUser(req);
+    const su = await sessionUser(req), u = su?.u;
     const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0 };
     if (!u) return json(200, { user: null, config: cfg });
-    u.last = Date.now();
-    let ent;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
-    try { await migrateLegacy(u, null); ent = await entitlementsOf(u.id); } catch { ent = undefined; }
-    await store.set("u/" + u.id, u);
+    let ent, changed = false;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
+    try { changed = await migrateLegacy(u, null); ent = await entitlementsOf(u.id); } catch { ent = undefined; }
+    if (Date.now() - (u.last || 0) > DAY) { u.last = Date.now(); changed = true; }   /* "last seen" to the day: most page loads write nothing */
+    /* written only if nothing changed the record since it was read (M2: an older copy must never undo a password change or a sign-out
+       everywhere); on a conflict the newer record wins and this small update is simply skipped */
+    if (changed) { try { await store.set("u/" + u.id, u, { onlyIfMatch: su.etag }); } catch {} }
     return json(200, { user: { ...publicUser(u), id: u.id, ...(ent ? { ent } : {}) }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
   }
   if (path === "/api/auth/register" && req.method === "POST") {
@@ -84,9 +86,9 @@ export default async function account(req, context) {
   if (path === "/api/auth/login" && req.method === "POST") {
     const b = await body(req), email = normEmail(b.email);
     if (tooMany("login:" + ip, 20, 15 * 60_000) || tooMany("login:" + email, 8, 15 * 60_000)) return json(429, { error: "rate_limited" });
-    const ref = await store.get("e/" + email), u = ref && (await store.get("u/" + ref.id));
+    const ref = await store.get("e/" + email), cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
     if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) return json(401, { error: "wrong_login" });
-    u.last = Date.now(); await store.set("u/" + u.id, u);
+    u.last = Date.now(); await store.set("u/" + u.id, u, { onlyIfMatch: cur.etag });   /* skipped if the record changed meanwhile (M2) */
     return signedIn(u, req);
   }
   if (path === "/api/auth/google" && req.method === "POST") {
@@ -97,14 +99,17 @@ export default async function account(req, context) {
     let ref = (await store.get("g/" + g.sub)) || (await store.get("e/" + g.email)), u = ref && (await store.get("u/" + ref.id));
     /* first Google link into an account made with a password: Google proved the e-mail, the password did not (anyone could have
        registered this address first). Drop the password and sign out every session; the account's data stays (security review M1). */
-    if (u) { if (!u.g) { u.g = g.sub; await store.set("g/" + g.sub, { id: u.id }); if (u.pw) { delete u.pw; u.sv = (u.sv || 0) + 1; } }
-      if (!u.name && g.name) u.name = g.name; u.last = Date.now(); await store.set("u/" + u.id, u); }
+    if (u) { let linked = false;
+      u = await updateUser(u.id, (x) => { linked = false; if (!x.g) { x.g = g.sub; linked = true; if (x.pw) { delete x.pw; x.sv = (x.sv || 0) + 1; } }
+        if (!x.name && g.name) x.name = g.name; x.last = Date.now(); });
+      if (!u) return json(401, { error: "google_invalid" });
+      if (linked) await store.set("g/" + g.sub, { id: u.id }); }
     else { u = { id: newId(), email: g.email, name: g.name, g: g.sub, sv: 0, paidUntil: 0, created: Date.now(), last: Date.now() }; await saveNew(store, u); }
     return signedIn(u, req);
   }
   if (path === "/api/auth/logout" && req.method === "POST") {
     const u = await currentUser(req);
-    if (u && (await body(req)).everywhere) { u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u); }
+    if (u && (await body(req)).everywhere) await updateUser(u.id, (x) => { x.sv = (x.sv || 0) + 1; });
     return json(200, { user: null }, { "set-cookie": cookieHeader("", req) });
   }
   if (path === "/api/auth/history") {
@@ -116,8 +121,13 @@ export default async function account(req, context) {
     const b = await body(req), pw = String(b.password || "");
     if (u.pw && !checkPassword(String(b.old || ""), u.pw)) return json(401, { error: "wrong_login" });
     if (pw.length < 8 || pw.length > 200) return json(400, { error: "weak_password" });
-    u.pw = hashPassword(pw); u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u);
-    return signedIn(u, req);
+    const hash = hashPassword(pw); let why = "";
+    const saved = await updateUser(u.id, (x) => {   /* checked again on the fresh record: still this session, still the same old password */
+      if ((x.sv || 0) !== (u.sv || 0)) { why = "signed_out"; return false; }
+      if (x.pw && x.pw !== u.pw && !checkPassword(String(b.old || ""), x.pw)) { why = "wrong_login"; return false; }
+      x.pw = hash; x.sv = (x.sv || 0) + 1; });
+    if (!saved) return json(401, { error: why || "signed_out" });
+    return signedIn(saved, req);
   }
 
   /* ---- paying for a month with ZainCash ---- */
@@ -146,7 +156,7 @@ export default async function account(req, context) {
     if (p.status !== "success") { o.status = "failed"; o.msg = String(p.msg || "").slice(0, 120); await store.set("o/" + orderId, o); return back("0"); }
     const u = await store.get("u/" + o.u); if (!u) return back("bad");
     o.status = "paid"; o.paidAt = Date.now(); o.tx = String(p.id || o.tx); await store.set("o/" + orderId, o);
-    await grantMonths(u, 1, "zaincash " + o.tx);
+    await grantMonths(u.id, 1, "zaincash " + o.tx);
     return back("1");
   }
 
@@ -163,9 +173,10 @@ export default async function account(req, context) {
     }
     const u = await find(b.email); if (!u) return json(404, { error: "no_user" });
     if (path === "/api/admin/grant") { const m = Math.round(+b.months); if (!(m >= -12 && m <= 24) || !m) return json(400, { error: "bad_months" });
-      if (m < 0) { u.paidUntil = Math.max(0, (u.paidUntil || 0) + m * 30 * DAY); await store.set("u/" + u.id, u); return json(200, { user: publicUser(u) }); }
-      return json(200, { user: publicUser(await grantMonths(u, m, "admin " + me.email)) }); }
-    if (path === "/api/admin/reset") { const tmp = crypto.randomBytes(6).toString("base64url"); u.pw = hashPassword(tmp); u.sv = (u.sv || 0) + 1; await store.set("u/" + u.id, u); return json(200, { user: publicUser(u), password: tmp }); }
+      if (m < 0) return json(200, { user: publicUser(await updateUser(u.id, (x) => { x.paidUntil = Math.max(0, (x.paidUntil || 0) + m * 30 * DAY); })) });
+      return json(200, { user: publicUser(await grantMonths(u.id, m, "admin " + me.email)) }); }
+    if (path === "/api/admin/reset") { const tmp = crypto.randomBytes(6).toString("base64url"), hash = hashPassword(tmp);
+      return json(200, { user: publicUser(await updateUser(u.id, (x) => { x.pw = hash; x.sv = (x.sv || 0) + 1; })), password: tmp }); }
     if (path === "/api/admin/find") return json(200, { user: publicUser(u), log: (u.log || []).slice(-10) });
   }
   return json(404, { error: "not_found" });
