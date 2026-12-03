@@ -9,7 +9,8 @@
 //   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
 //   seed/<sha256>            a prepaid seed code of kind "sections" already redeemed {by: user id, at, batch, done} (onlyIfNew: one account
 //                            per code; done: true once its grants and its audit entry are written)
-//   audit/<iso>-<id>         admin action                          prog/<uid>   progress     note/<uid>/<sec>-<days>  renewal reminder
+//   audit/<iso>-<id>         admin action (owner claims: audit-owner/ in the accounts store)   prog/<uid>   progress
+//   note/<uid>/<sec>-<days>  renewal reminder
 // There are no transactions in Blobs: every state change that must happen once is a conditional write (onlyIfNew, or onlyIfMatch
 // with the ETag that was read), retried on conflict. A payment is granted at most once (applied[] on the entitlement), so a
 // webhook, the return page and the reconciliation job can all race safely.
@@ -276,6 +277,10 @@ export async function redeemVoucher(user, code, now = Date.now()) {
 //     (idempotent grants, then the audit) and answers ok, like the first time.
 // The audit entry's key comes from the claim (the marker's time and 16 hex characters of the hash) and is written onlyIfNew, so a
 // finished redemption is logged once, even when two resends finish it at the same moment. It is written before done (at least once).
+// The owner claim is logged in the shared ACCOUNTS store (audit-owner/<time>-<h16>), not in this deploy's commerce store: a claim made
+// on a deploy preview makes the account owner in production too, so production's admin log must show it (security review); detail.store
+// names the commerce store of the deploy where it was made. auditList() merges these entries in. Nothing is written into production's
+// commerce store from a preview.
 // The audit log gets the first 16 hex characters of the hash, never the code.
 export async function redeemSeed(user, code, now = Date.now(), list = SEED_CODES) {
   const n = seedNorm(code); if (!n) return null;
@@ -284,7 +289,8 @@ export async function redeemSeed(user, code, now = Date.now(), list = SEED_CODES
   if (e.kind === "owner") {
     const adb = await accountsDb(), k = `seed-owner/${h}`, c = await seedClaim(adb, k, mark, user.id); if (c.reason) return { ok: false, reason: c.reason };
     await updateUser(user.id, (x) => { if (x.owner === true) return false; x.owner = true; });   // also sets a flag lost half-way
-    await audit(user.email, "owner_claim", user.email, { code: h16, batch: mark.batch }, `${c.marker.at || at}-${h16}`);
+    await adb.set(`audit-owner/${c.marker.at || at}-${h16}`, { admin: user.email, action: "owner_claim", target: user.email,
+      detail: { code: h16, batch: mark.batch, store: storeName() }, at: new Date().toISOString() }, { onlyIfNew: true });
     await seedDone(adb, k);
     return { ok: true, kind: "owner", owner: true };
   }
@@ -326,7 +332,13 @@ export async function audit(admin, action, target, detail = {}, once = "") {
   const at = new Date().toISOString();
   await (await cdb()).set(`audit/${once || `${at}-${crypto.randomBytes(4).toString("hex")}`}`, { admin, action, target, detail, at }, once ? { onlyIfNew: true } : {});
 }
-export async function auditList(limit = 200) { const db = await cdb(); const ks = (await db.list("audit/")).slice(-limit).reverse(); const out = []; for (const k of ks) out.push(await db.get(k)); return out; }
+// the admin log, newest first: this deploy's audit/ entries and the owner claims of every deploy (audit-owner/ in the shared accounts store)
+export async function auditList(limit = 200) {
+  const db = await cdb(), adb = await accountsDb(), out = [];
+  for (const k of (await db.list("audit/")).slice(-limit).reverse()) out.push(await db.get(k));
+  for (const k of (await adb.list("audit-owner/")).slice(-limit).reverse()) out.push(await adb.get(k));
+  return out.filter(Boolean).sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, limit);
+}
 const PROG_MAX = 60_000;
 export async function getProgress(uid) { return (await (await cdb()).get(`prog/${uid}`)) || { lessons: {}, parts: [], badges: [], days: [] }; }
 // merge (never lose what another device saved): lessons by latest time, sets by union

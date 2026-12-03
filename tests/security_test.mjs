@@ -368,7 +368,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 { const hOf = (c) => SD.seedHash(SD.seedNorm(c)), D365 = 365 * 86400_000, extra = [];
   const add = (kind, batch) => { const code = SD.newSeedCode(), h = hOf(code); extra.push(kind === "owner" ? { h, kind, batch } : { h, kind, sections: [1, 2, 3], days: 365, batch }); return code; };
   const cR = add("sections", "test-replay"), cT = add("sections", "test-cut"), cO = add("owner", "test-owner-cut"), cC = add("sections", "test-race"), cS = add("sections", "test-same"),
-    cA = add("sections", "test-cut-late");
+    cA = add("sections", "test-cut-late"), cP = add("owner", "test-owner-preview");
   const nAudit = async (action, email) => (await C.auditList(1000)).filter((a) => a.action === action && a.target === email).length;
   const ends = async (id) => { const o = []; for (const s of [1, 2, 3]) { const e = await C.getEntitlement(id, s); o.push(e && e.status === "active" ? Date.parse(e.expires_at) : 0); } return o; };
   // a store whose first write of one key throws (a Blobs error or a timeout half-way), otherwise the store itself
@@ -420,6 +420,21 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     globalThis.__BIRJIS_TEST_COMMERCE = slow(cm); const rs2 = await Promise.all(Array.from({ length: 10 }, () => C.redeemCode(one, cS, t1))); globalThis.__BIRJIS_TEST_COMMERCE = cm;
     ok(rs2.some((x) => x.ok) && rs2.every((x) => x.ok || x.reason === "already_yours") && (await ends(one.id)).every((x) => x === t1 + D365) && (await nAudit("seed_redeem", "same@example.com")) === 1,
       "seed code: one account sends it 10 times at the same moment -> exactly 365 days per section and one audit entry " + JSON.stringify(rs2.map((x) => x.reason || "ok")));
+    // the owner code redeemed on a deploy preview makes the account owner in production too (shared accounts store), so production's
+    // admin log lists the claim, once; nothing is written into either commerce store (security review: the claim was logged on the preview only)
+    const PV = await signup("preview-owner@example.com"), pvStore = C.memStore(), prodStore = C.memStore();
+    globalThis.__BIRJIS_TEST_COMMERCE = pvStore; r = await call(fns.redeem, "/api/redeem", { code: cP }, { cookie: PV, ctx: "deploy-preview" });
+    const inPreview = (await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: PV, ctx: "deploy-preview" })).j?.audit || [];
+    globalThis.__BIRJIS_TEST_COMMERCE = prodStore;
+    const prodAudit = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: PV, ctx: "production" }), inProd = (prodAudit.j?.audit || []).filter((a) => a.target === "preview-owner@example.com");
+    const asProd = (await C.auditList(1000)).filter((a) => a.action === "owner_claim" && a.target === "preview-owner@example.com"), written = [...(await pvStore.list("")), ...(await prodStore.list(""))];
+    globalThis.__BIRJIS_TEST_COMMERCE = cm;
+    ok(r.st === 200 && r.j.owner === true && prodAudit.st === 200 && inProd.length === 1 && inProd[0].action === "owner_claim" && inProd[0].detail?.code === hOf(cP).slice(0, 16)
+      && inProd[0].detail?.store === "birjis-commerce-preview" && asProd.length === 1 && inPreview.filter((a) => a.target === "preview-owner@example.com").length === 1 && !written.length,
+      "owner code redeemed on a deploy preview: production's /api/admin2/audit (and auditList) lists owner_claim exactly once, with detail.store = the preview's store; no commerce store written " + JSON.stringify({ st: r.st, prod: inProd.length, written }));
+    const ao = await US.list("audit-owner/");
+    ok(ao.length === 3 && new Set(ao.map((k) => k.slice(-16))).size === 3 && ao.some((k) => k.endsWith("-" + hOf(cO).slice(0, 16))) && !(await cm.list("audit/")).some((k) => /owner/.test(JSON.stringify(cm.m.get(k)?.v?.action))),
+      "owner code: each of the 3 owner claims of this test is one audit-owner/ entry in the shared accounts store, none in a commerce store " + JSON.stringify(ao.map((k) => k.slice(-16))));
   } finally { SC.SEED_CODES.splice(SC.SEED_CODES.length - extra.length, extra.length); globalThis.__BIRJIS_TEST_COMMERCE = cm; globalThis.__BIRJIS_TEST_STORE = US; }
 }
 

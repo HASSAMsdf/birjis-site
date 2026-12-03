@@ -7,7 +7,7 @@
 //   POST /api/admin2/revoke {email, section, reason}
 //   POST /api/admin2/vouchers {section, days, count, expires_at}  -> CSV of new codes (shown once)
 //   GET  /api/admin2/payments[?status=pending]   POST /api/admin2/reconcile {ref}   POST /api/admin2/refund {ref, reason}
-//   GET  /api/admin2/audit
+//   GET  /api/admin2/audit   this deploy's audit/ entries and every owner claim (audit-owner/ in the shared accounts store), newest first
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
 import { json, currentUser, isAdmin, sameOrigin, db, normEmail, keyOk } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs"; import { checkPayment } from "./commerce.mjs";

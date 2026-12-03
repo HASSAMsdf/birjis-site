@@ -6,6 +6,8 @@
 //   e/<email>   -> {id}          g/<googleSub> -> {id}          o/<orderId> -> a payment order
 //   seed-owner/<sha256>  the owner code was redeemed {by: user id, at, batch, done} (onlyIfNew; this store is shared, so it is once ever;
 //                        done: true once the flag and the audit entry are written: commerce.mjs redeemSeed)
+//   audit-owner/<iso>-<h16>  the owner_claim entry of the admin log, here and not in a deploy's commerce store, so production's log
+//                        shows a claim made on a preview (written once, onlyIfNew; commerce.mjs auditList merges it in)
 // Every read-modify-write of u/<id> goes through updateUser(): read with its ETag, write onlyIfMatch, retry on conflict, so a
 // concurrent change (a new password, "sign out everywhere", a month paid) is never overwritten by an older copy (security review M2).
 // Tests replace the store with globalThis.__BIRJIS_TEST_STORE (commerce.mjs memStore(): the same methods, with ETags).
