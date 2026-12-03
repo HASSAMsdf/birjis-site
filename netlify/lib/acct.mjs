@@ -12,6 +12,7 @@ export const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? 
 export const DAY = 86_400_000;
 export const COOKIE = "birjis_s";
 const YEAR_S = 365 * 24 * 3600;
+export const SESSION_MAX_DAYS = 400;
 
 let store = null;
 export async function db() {
@@ -60,7 +61,11 @@ export function readSession(token, secret = env("SESSION_SECRET")) {
   if (!data || !s) return null;
   const want = sig(data, secret);
   if (want.length !== s.length || !crypto.timingSafeEqual(Buffer.from(want), Buffer.from(s))) return null;
-  try { return JSON.parse(Buffer.from(data, "base64url").toString()); } catch { return null; }
+  let p; try { p = JSON.parse(Buffer.from(data, "base64url").toString()); } catch { return null; }
+  /* a token lives at most SESSION_MAX_DAYS after it was issued (the cookie says a year and /me renews it; a copied cookie that is not
+     renewed dies on the server too: security review L5) */
+  if (!p || typeof p.t !== "number" || !(Date.now() - p.t < SESSION_MAX_DAYS * DAY)) return null;
+  return p;
 }
 export function cookieHeader(value, req) {
   const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";

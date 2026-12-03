@@ -52,6 +52,11 @@ r = keep(await call(account, "/api/auth/me")); ok(r.j.user && r.j.user.email ===
   r = await call(account, "/api/auth/me"); US.set = set0; ok(r.j.user && writes === 0, "M2: /api/auth/me writes the user record only when something changed (" + writes + " writes)"); }
 const tampered = jar.replace(/.$/, (c) => (c === "A" ? "B" : "A"));
 r = await call(account, "/api/auth/me", undefined, { cookie: tampered }); ok(r.j.user === null, "tampered cookie refused");
+// L5: a correctly signed session token older than 400 days is refused on the server (a copied cookie does not live for ever)
+{ const su = await US.get("u/" + (await US.get("e/s@example.com")).id), tok = (t) => { const d = Buffer.from(JSON.stringify({ u: su.id, v: su.sv || 0, t })).toString("base64url");
+    return "birjis_s=" + d + "." + crypto.createHmac("sha256", process.env.SESSION_SECRET).update(d).digest("base64url"); };
+  r = await call(account, "/api/auth/me", undefined, { cookie: tok(Date.now() - 401 * 864e5) }); ok(r.j.user === null, "L5: a session token older than 400 days is refused");
+  r = await call(account, "/api/auth/me", undefined, { cookie: tok(Date.now() - 399 * 864e5) }); ok(r.j.user?.email === "s@example.com", "L5: a 399-day-old token still works (and /me renews it)"); }
 
 r = keep(await call(account, "/api/auth/logout", {})); ok(r.st === 200 && jar === "", "logout clears the cookie");
 r = await call(account, "/api/auth/login", { email: "s@example.com", password: "wrong pass" }); ok(r.st === 401 && r.j.error === "wrong_login", "wrong password");
