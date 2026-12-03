@@ -6,7 +6,9 @@
  "order": 60,
  "title_ar": "إجراءات الضياع",
  "title_en": "Lost procedures",
- "acs": ["VI.D"],
+ "acs": [
+  "VI.D"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -46,13 +48,20 @@
   {
    "type": "text",
    "heading": "تحديد الموقع بالأجهزة",
-   "text": "إن كان معك جهاز VOR (P056) فاضبط محطة أولى، وأدر محدد المسار حتى تتوسط الإبرة مع إشارة FROM، فتعرف الشعاع الذي أنت عليه. افعل الشيء نفسه مع محطة ثانية، ثم ارسم الشعاعين من المحطتين على الخريطة: تقاطعهما هو موقعك (Position fix). محطة واحدة مع قياس المسافة DME تعطي موقعاً أيضاً.\n\nوإن كان نظام الملاحة بالأقمار الصناعية يعمل فالخريطة تعرض موقعك مباشرة، وصفحة المطارات الأقرب تعطيك الاتجاه إلى أقرب مطار (P059). لكن الضياع غالباً يحدث بالضبط حين يتعطل هذا النظام أو تُشوَّش إشاراته (P057)، فلا تجعل خطتك الوحيدة شاشة."
+   "text": "إن كان معك جهاز VOR (P056) فاضبط محطة أولى، وأدر محدد المسار (Omnibearing Selector, OBS) حتى تتوسط الإبرة مع إشارة FROM، فتعرف الشعاع الذي أنت عليه. افعل الشيء نفسه مع محطة ثانية، ثم ارسم الشعاعين من المحطتين على الخريطة: تقاطعهما هو موقعك (Position fix). محطة واحدة مع قياس المسافة DME تعطي موقعاً أيضاً.\n\nوإن كان نظام الملاحة بالأقمار الصناعية يعمل فالخريطة تعرض موقعك مباشرة، وصفحة المطارات الأقرب تعطيك الاتجاه إلى أقرب مطار (P059). لكن الضياع غالباً يحدث بالضبط حين يتعطل هذا النظام أو تُشوَّش إشاراته (P057)، فلا تجعل خطتك الوحيدة شاشة."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: تردد الاتصال ومفتاح التبديل للاستغاثة، ومقبض تردد الملاحة لضبط محطتين، والخريطة، ومقبض الخليط لتوفير الوقود",
    "panel": "nxi",
-   "hotspots": ["com_knob", "com_ff_transfer", "nav_knob", "pfd_softkeys", "mfd", "mixture"]
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "nav_knob",
+    "pfd_softkeys",
+    "mfd",
+    "mixture"
+   ]
   },
   {
    "type": "text",
@@ -62,7 +71,9 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز إرسال تحديد الموقع في الطوارئ، الذي يساعد فرق البحث إن انتهى الأمر بهبوط خارج المطار",
-   "parts": ["elt"],
+   "parts": [
+    "elt"
+   ],
    "mode": "focus"
   },
   {
@@ -113,8 +124,17 @@
   "com.emergency_vhf",
   "xpdr.emergency_code"
  ],
- "parts": ["elt"],
- "cockpit": ["com_knob", "com_ff_transfer", "nav_knob", "pfd_softkeys", "mfd", "mixture"],
+ "parts": [
+  "elt"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "nav_knob",
+  "pfd_softkeys",
+  "mfd",
+  "mixture"
+ ],
  "quiz": [
   {
    "q_ar": "ما الخطأ الأشهر الذي يقع فيه الطيار حين يبدأ بفقد موقعه؟",
@@ -173,11 +193,26 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VI, Task D (Lost Procedures)"},
-  {"id": "PHAK", "loc": "Chapter 16 (Lost procedures; VOR position fixing)"},
-  {"id": "AIM", "loc": "Chapter 6, Sections 2 and 3 (emergency services; distress and urgency procedures) (verify)"},
-  {"id": "AFH", "loc": "Chapter 18 (precautionary landing) (verify chapter)"},
-  {"id": "CRG", "loc": "Nearest airports; COM/NAV tuning (facts only)"}
+  {
+   "id": "ACS",
+   "loc": "Area VI, Task D (Lost Procedures)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Lost procedures; VOR position fixing)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Sections 2 and 3 (emergency services; distress and urgency procedures) (verify)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (precautionary landing) (verify chapter)"
+  },
+  {
+   "id": "CRG",
+   "loc": "Nearest airports; COM/NAV tuning (facts only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

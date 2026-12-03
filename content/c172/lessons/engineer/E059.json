@@ -6,7 +6,10 @@
  "order": 59,
  "title_ar": "الإطارات",
  "title_en": "Tires",
- "ata": ["32", "32-40"],
+ "ata": [
+  "32",
+  "32-40"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -35,7 +38,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الإطاران الرئيسي والأمامي وغطاء العجلة",
-   "parts": ["main_wheel_tire", "nose_wheel_tire", "wheel_fairing"],
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "wheel_fairing"
+   ],
    "mode": "focus"
   },
   {
@@ -52,13 +59,15 @@
   {
    "type": "text",
    "heading": "اقرأ الاهتراء",
-   "text": "نمط الاهتراء يدل على السبب:\n\nاهتراء الكتفين معاً والوسط سليم: ضغط ناقص، فالإطار ينثني ويحمل على حافتيه.\n\nاهتراء الوسط أكثر من الكتفين: ضغط زائد.\n\nاهتراء حافة واحدة أو اهتراء مائل: اختلال محاذاة العجلات (Wheel alignment)، وقد يكون أثراً لهبوط عنيف ثنى الدعامة الرئيسية، كما في الدرس E055.\n\nبقعة مسطحة (Flat spot) في موضع واحد: العجلة انزلقت وهي مفرملة، مثلاً بفرملة شديدة عند الهبوط، أو بدرج وفرامل الوقوف غير محررة تماماً.\n\nويُستبدل الإطار حين يبلغ الاهتراء الحد الذي يحدده صانعه أو الدليل، أو حين تظهر طبقات النسيج من تحت المداس أو من البقعة المسطحة."
+   "text": "نمط الاهتراء يدل على السبب:\n\nاهتراء الكتفين معاً والوسط سليم: ضغط ناقص، فالإطار ينثني ويحمل على حافتيه.\n\nاهتراء الوسط أكثر من الكتفين: ضغط زائد.\n\nاهتراء حافة واحدة أو اهتراء مائل: اختلال محاذاة العجلات (Wheel alignment)، وقد يكون أثراً لهبوط عنيف ثنى الدعامة الرئيسية، كما في الدرس E055.\n\nبقعة مسطحة (Flat spot) في موضع واحد: العجلة انزلقت وهي مفرملة، مثلاً بفرملة شديدة عند الهبوط، أو بدرج وفرامل الوقوف (Parking brake) غير محررة تماماً.\n\nويُستبدل الإطار حين يبلغ الاهتراء الحد الذي يحدده صانعه أو الدليل، أو حين تظهر طبقات النسيج من تحت المداس أو من البقعة المسطحة."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف التي إن بقيت غير محررة تماماً قد تترك بقعة مسطحة على الإطار",
    "panel": "nxi",
-   "hotspots": ["parking_brake"]
+   "hotspots": [
+    "parking_brake"
+   ]
   },
   {
    "type": "text",
@@ -87,10 +96,35 @@
    "text": "مقاس إطارات 172S وضغطها من دليل المعلومات، والضغط يُقاس والإطار بارد بمقياس معايَر. الاهتراء خريطة للأسباب: الكتفان للضغط الناقص، والوسط للزائد، والحافة الواحدة للمحاذاة، والبقعة المسطحة للانزلاق مفرملاً. وكل إطار يُفك أو يُنفخ بقواعد السلامة."
   }
  ],
- "key_terms": ["landing_gear", "ply_rating", "tire_bead", "tread", "inner_tube", "flat_spot", "slippage_mark", "wheel_alignment", "hydroplaning", "split_wheel", "parking_brake"],
- "facts_used": ["tire.main_size", "tire.main_pressure", "tire.nose_size", "tire.nose_pressure"],
- "parts": ["main_wheel_tire", "nose_wheel_tire", "wheel_fairing", "main_gear_strut", "nose_gear_strut"],
- "cockpit": ["parking_brake"],
+ "key_terms": [
+  "landing_gear",
+  "ply_rating",
+  "tire_bead",
+  "tread",
+  "inner_tube",
+  "flat_spot",
+  "slippage_mark",
+  "wheel_alignment",
+  "hydroplaning",
+  "split_wheel",
+  "parking_brake"
+ ],
+ "facts_used": [
+  "tire.main_size",
+  "tire.main_pressure",
+  "tire.nose_size",
+  "tire.nose_pressure"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "nose_wheel_tire",
+  "wheel_fairing",
+  "main_gear_strut",
+  "nose_gear_strut"
+ ],
+ "cockpit": [
+  "parking_brake"
+ ],
  "quiz": [
   {
    "q_ar": "في مقاس الإطار الرئيسي لطائرة 172S، ماذا يعني الرقم الأخير؟",
@@ -149,9 +183,18 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "P43D", "loc": "(e)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

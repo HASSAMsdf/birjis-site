@@ -6,7 +6,11 @@
  "order": 82,
  "title_ar": "مؤشر كمية الوقود",
  "title_en": "Fuel quantity indication (ATA 28/31)",
- "ata": ["28", "28-40", "31"],
+ "ata": [
+  "28",
+  "28-40",
+  "31"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,19 +34,25 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الخزانان المدمجان في الجناحين والشاشات التي تعرض الكمية",
-   "parts": ["fuel_tank", "fuel_filler_cap", "g1000_displays_gi275"],
+   "parts": [
+    "fuel_tank",
+    "fuel_filler_cap",
+    "g1000_displays_gi275"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "معنى الصفر وحدود الدقة",
-   "text": "يقول PHAK إن قواعد اعتماد الطائرات تشترط دقة مؤشر الوقود حين يقرأ «فارغ» فقط، وإن أي قراءة غير الصفر يجب التحقق منها. لذلك لا يعتمد الطيار على المؤشر وحده: يرى الوقود في الخزانين بعينه في الفحص الخارجي ويقارن.\n\nوالصفر لا يعني خزاناً جافاً. في 172S الوقود القابل للاستعمال في كل خزان {{fact:fuel.usable_per_tank}}، ويبقى في الخزانين معاً {{fact:fuel.unusable}} غير قابل للاستعمال. والمؤشر مُعاير ليقرأ الصفر حين لا يبقى إلا هذا الوقود في طيران أفقي. ويذكر دليل المعلومات أن القراءات لا يُعتمد عليها في الانزلاق والانعطاف غير المتناسق والأوضاع غير المعتادة، فالعوامة تتبع سطح الوقود المائل."
+   "text": "يقول PHAK إن قواعد اعتماد الطائرات تشترط دقة مؤشر الوقود حين يقرأ «فارغ» فقط، وإن أي قراءة غير الصفر يجب التحقق منها. لذلك لا يعتمد الطيار على المؤشر وحده: يرى الوقود في الخزانين بعينه في الفحص الخارجي ويقارن.\n\nوالصفر لا يعني خزاناً جافاً. في 172S الوقود القابل للاستعمال (Usable fuel) في كل خزان {{fact:fuel.usable_per_tank}}، ويبقى في الخزانين معاً {{fact:fuel.unusable}} غير قابل للاستعمال. والمؤشر مُعاير ليقرأ الصفر حين لا يبقى إلا هذا الوقود في طيران أفقي. ويذكر دليل المعلومات أن القراءات لا يُعتمد عليها في الانزلاق والانعطاف غير المتناسق والأوضاع غير المعتادة، فالعوامة تتبع سطح الوقود المائل."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: كمية الوقود لكل خزان في شريط مؤشرات المحرك",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
@@ -71,7 +81,9 @@
    "type": "cockpit",
    "label": "في اللوحة التناظرية: العداد المزدوج للخزانين",
    "panel": "classic",
-   "hotspots": ["fuel_qty_l_r"]
+   "hotspots": [
+    "fuel_qty_l_r"
+   ]
   },
   {
    "type": "check",
@@ -81,13 +93,37 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مؤشر الوقود في 172S عوامة تحرك منزلقاً على مقاومة متغيرة، والإلكترونيات تحول المقاومة إلى غالونات. الصفر يعني أن الباقي هو الوقود غير القابل للاستعمال، والدقة مشترطة عند الصفر فقط، والوضع المائل يفسد القراءة. والمجمّع حساب لا قياس. شخّص بالترتيب: الطائرة مستوية، ثم الموصلات والأسلاك والتأريض، ثم المرسل والمعايرة، واعمل في الخزان بحذر الأبخرة."
+   "text": "مؤشر الوقود في 172S عوامة تحرك منزلقاً على مقاومة متغيرة، والإلكترونيات تحول المقاومة إلى غالونات. الصفر يعني أن الباقي هو الوقود غير القابل للاستعمال (Unusable fuel)، والدقة مشترطة عند الصفر فقط، والوضع المائل يفسد القراءة. والمجمّع حساب لا قياس. شخّص بالترتيب: الطائرة مستوية، ثم الموصلات والأسلاك والتأريض (Grounding)، ثم المرسل والمعايرة، واعمل في الخزان بحذر الأبخرة."
   }
  ],
- "key_terms": ["fuel_quantity_indicator", "fuel_quantity_transmitter", "variable_resistor", "capacitance_fuel_gauge", "fuel_quantity_calibration", "low_fuel_annunciation", "fuel_totalizer", "usable_fuel", "unusable_fuel", "integral_fuel_tank", "grounding"],
- "facts_used": ["fuel.usable_per_tank", "fuel.unusable", "fuel.totalizer_preset_full", "fuel.totalizer_preset_reduced"],
- "parts": ["fuel_tank", "fuel_filler_cap", "g1000_displays_gi275"],
- "cockpit": ["eis_strip", "fuel_qty_l_r"],
+ "key_terms": [
+  "fuel_quantity_indicator",
+  "fuel_quantity_transmitter",
+  "variable_resistor",
+  "capacitance_fuel_gauge",
+  "fuel_quantity_calibration",
+  "low_fuel_annunciation",
+  "fuel_totalizer",
+  "usable_fuel",
+  "unusable_fuel",
+  "integral_fuel_tank",
+  "grounding"
+ ],
+ "facts_used": [
+  "fuel.usable_per_tank",
+  "fuel.unusable",
+  "fuel.totalizer_preset_full",
+  "fuel.totalizer_preset_reduced"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "fuel_qty_l_r"
+ ],
  "quiz": [
   {
    "q_ar": "حسب PHAK، متى تشترط قواعد اعتماد الطائرات دقة مؤشر كمية الوقود؟",
@@ -146,13 +182,34 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 14 (fuel quantity indicating systems)"},
-  {"id": "AF", "loc": "Chapter 10"},
-  {"id": "PHAK", "loc": "Chapter 7 (fuel gauges)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "CAP172S", "loc": "Fuel totalizer"},
-  {"id": "CFR91", "loc": "91.205(b) (verify in eCFR)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 14 (fuel quantity indicating systems)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (fuel gauges)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Fuel totalizer"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.205(b) (verify in eCFR)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

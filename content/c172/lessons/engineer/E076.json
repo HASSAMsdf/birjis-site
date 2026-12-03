@@ -6,7 +6,12 @@
  "order": 76,
  "title_ar": "مضخات الوقود",
  "title_en": "Fuel pumps",
- "ata": ["28", "28-20", "73", "73-10"],
+ "ata": [
+  "28",
+  "28-20",
+  "73",
+  "73-10"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +25,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في 172N/P يصل الوقود إلى المكربن بالجاذبية، كما في الدرس E073. أما محرك {{fact:engine.model}} في 172S فيعمل بحقن الوقود، ووحدة الحقن تحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية. لذلك في النظام مضختان. وحين يشكو طيار أن تدفق الوقود يتذبذب في الصعود، أو أن المحرك البارد لا يقبل التحضير، يحتاج المهندس أن يعرف ما تفعله كل مضخة ومتى."
+   "text": "في 172N/P يصل الوقود إلى المكربن بالجاذبية، كما في الدرس E073. أما محرك {{fact:engine.model}} في 172S فيعمل بحقن الوقود (Fuel injection)، ووحدة الحقن تحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية. لذلك في النظام مضختان. وحين يشكو طيار أن تدفق الوقود (Fuel flow) يتذبذب في الصعود، أو أن المحرك البارد لا يقبل التحضير، يحتاج المهندس أن يعرف ما تفعله كل مضخة ومتى."
   },
   {
    "type": "text",
@@ -30,7 +35,14 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضخة الإضافية ومضخة المحرك وما قبلهما وما بعدهما في المسار",
-   "parts": ["fuel_reservoir_tank", "aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer", "engine_fuel_pump", "fuel_air_control_unit"],
+   "parts": [
+    "fuel_reservoir_tank",
+    "aux_fuel_pump",
+    "fuel_shutoff_valve",
+    "fuel_strainer",
+    "engine_fuel_pump",
+    "fuel_air_control_unit"
+   ],
    "mode": "system"
   },
   {
@@ -41,13 +53,16 @@
   {
    "type": "text",
    "heading": "التحضير وخطر الإغراق",
-   "text": "في قائمة التشغيل للمحرك البارد، بصياغتنا: تشغيل المضخة الإضافية، ثم وضع الخليط على الغني لحظات حتى يستقر تدفق الوقود على شريط المؤشرات، ثم إرجاع الخليط إلى القطع وإطفاء المضخة، ثم التشغيل. هكذا يصل وقود محسوب إلى الفوهات. أما ترك المضخة تعمل والخليط غني والمحرك لا يدور فيغرق المحرك، وقد يتجمع وقود في مجرى السحب فيشتعل عند التشغيل. والمحرك الحار له إجراء مختلف في دليل الطائرة. ارجع دائماً إلى قائمة POH لطائرتك."
+   "text": "في قائمة التشغيل للمحرك البارد، بصياغتنا: تشغيل المضخة الإضافية، ثم وضع الخليط (Mixture) على الغني لحظات حتى يستقر تدفق الوقود على شريط المؤشرات، ثم إرجاع الخليط إلى القطع وإطفاء المضخة، ثم التشغيل. هكذا يصل وقود محسوب إلى الفوهات. أما ترك المضخة تعمل والخليط غني والمحرك لا يدور فيغرق المحرك، وقد يتجمع وقود في مجرى السحب فيشتعل عند التشغيل. والمحرك الحار له إجراء مختلف في دليل الطائرة. ارجع دائماً إلى قائمة POH لطائرتك."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخليط وتدفق الوقود الذي يُراقب أثناء التحضير",
    "panel": "nxi",
-   "hotspots": ["mixture", "eis_strip"]
+   "hotspots": [
+    "mixture",
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
@@ -83,10 +98,36 @@
    "text": "محرك الحقن في 172S يحتاج ضغطاً لا تعطيه الجاذبية، فله مضختان: إضافية كهربائية للتحضير والاحتياط، ومضخة يديرها المحرك للتشغيل العادي. كلتاهما مضخة إزاحة موجبة، وصمام التنفيس يحد ضغطها، وصمام التجاوز يمرر الوقود حول مضخة المحرك المتوقفة. افحص التسربات والتثبيت والأسلاك، واقرأ تدفق الوقود، وخذ الأنواع والضغوط من دليل الصيانة."
   }
  ],
- "key_terms": ["auxiliary_fuel_pump", "engine_driven_fuel_pump", "positive_displacement_pump", "pressure_relief_valve", "pump_bypass_valve", "vapor_lock", "fuel_injection", "fuel_flow", "mixture", "circuit_breaker", "fuel_strainer"],
- "facts_used": ["engine.model"],
- "parts": ["aux_fuel_pump", "engine_fuel_pump", "fuel_reservoir_tank", "fuel_shutoff_valve", "fuel_strainer", "fuel_air_control_unit", "accessory_housing", "exhaust_riser"],
- "cockpit": ["mixture", "eis_strip"],
+ "key_terms": [
+  "auxiliary_fuel_pump",
+  "engine_driven_fuel_pump",
+  "positive_displacement_pump",
+  "pressure_relief_valve",
+  "pump_bypass_valve",
+  "vapor_lock",
+  "fuel_injection",
+  "fuel_flow",
+  "mixture",
+  "circuit_breaker",
+  "fuel_strainer"
+ ],
+ "facts_used": [
+  "engine.model"
+ ],
+ "parts": [
+  "aux_fuel_pump",
+  "engine_fuel_pump",
+  "fuel_reservoir_tank",
+  "fuel_shutoff_valve",
+  "fuel_strainer",
+  "fuel_air_control_unit",
+  "accessory_housing",
+  "exhaust_riser"
+ ],
+ "cockpit": [
+  "mixture",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يحتاج محرك 172S إلى مضخة وقود بينما يعمل محرك 172N/P بالجاذبية؟",
@@ -145,12 +186,30 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 2"},
-  {"id": "AF", "loc": "Chapter 14"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAPCL", "loc": "Before starting engine / Starting engine"},
-  {"id": "IPC", "loc": "Fuel pump figure (ATA 72-60 grouping per the Birjis catalog)"},
-  {"id": "P43D", "loc": "(d)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAPCL",
+   "loc": "Before starting engine / Starting engine"
+  },
+  {
+   "id": "IPC",
+   "loc": "Fuel pump figure (ATA 72-60 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -6,7 +6,10 @@
  "order": 69,
  "title_ar": "قاعدة المحرك ومخمدات الاهتزاز",
  "title_en": "Engine mount and vibration isolators",
- "ata": ["71", "71-20"],
+ "ata": [
+  "71",
+  "71-20"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -25,7 +28,7 @@
   {
    "type": "text",
    "heading": "ماذا تحمل القاعدة؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات في فصل فك المحرك وتركيبه أن القاعدة تُصنع عادة من أنابيب فولاذية سبائكية ملحومة، وتُثبَّت من الخلف على الجدار الناري (Firewall) ببراغٍ، وتحمل المحرك من الأمام. وعبرها تمر: وزن المحرك، وقوة الدفع التي تسحب الطائرة، ورد فعل العزم الذي يحاول تدوير الطائرة عكس المروحة، والأحمال الجيروسكوبية حين تغيّر الطائرة اتجاهها والمروحة تدور، والأحمال المفاجئة في الهبوط القاسي.\n\nوالمحرك لا يُربط بالأنابيب مباشرة، بل عبر عوازل الاهتزاز (Vibration isolators)، وهي ما يسميه عنوان الدرس مخمدات الاهتزاز. كل عازل مطاط مربوط بأجزاء معدنية، يسمح للمحرك بحركة صغيرة فيمتص النبضات قبل أن تصل إلى الهيكل والمقصورة. لا تخلطه بمخمد اهتزاز العجلة الأمامية (Shimmy damper)؛ ذاك موضوع الدرس E057."
+   "text": "يشرح كتاب فنيي صيانة المحركات في فصل فك المحرك وتركيبه أن القاعدة تُصنع عادة من أنابيب فولاذية سبائكية ملحومة، وتُثبَّت من الخلف على الجدار الناري (Firewall) ببراغٍ، وتحمل المحرك من الأمام. وعبرها تمر: وزن المحرك، وقوة الدفع التي تسحب الطائرة، ورد فعل العزم (Torque reaction) الذي يحاول تدوير الطائرة عكس المروحة، والأحمال الجيروسكوبية حين تغيّر الطائرة اتجاهها والمروحة تدور، والأحمال المفاجئة في الهبوط القاسي.\n\nوالمحرك لا يُربط بالأنابيب مباشرة، بل عبر عوازل الاهتزاز (Vibration isolators)، وهي ما يسميه عنوان الدرس مخمدات الاهتزاز. كل عازل مطاط مربوط بأجزاء معدنية، يسمح للمحرك بحركة صغيرة فيمتص النبضات قبل أن تصل إلى الهيكل والمقصورة. لا تخلطه بمخمد اهتزاز العجلة الأمامية (Shimmy damper)؛ ذاك موضوع الدرس E057."
   },
   {
    "type": "text",
@@ -35,7 +38,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قاعدة المحرك بين الجدار الناري والمحرك",
-   "parts": ["engine_mount", "firewall", "engine_io360"],
+   "parts": [
+    "engine_mount",
+    "firewall",
+    "engine_io360"
+   ],
    "mode": "xray"
   },
   {
@@ -78,9 +85,30 @@
    "text": "قاعدة المحرك أنابيب فولاذية ملحومة تنقل الوزن والدفع والعزم والأحمال المفاجئة إلى الجدار الناري، والعوازل المطاطية تحمل المحرك عليها وتعزل اهتزازه. افحص اللحامات والأنابيب والبراغي والعوازل وشريط التأريض في كل فحص، واقرأ الفراغ حول مخروط المروحة كعلامة. استبدل العوازل مجموعة، ولا تصلح القاعدة إلا ببيانات معتمدة."
   }
  ],
- "key_terms": ["engine_mount", "vibration_isolator", "dynafocal_mount", "ground_strap", "firewall", "torque_reaction", "gyroscopic_precession", "fretting_corrosion", "cotter_pin", "bonding", "major_repair", "shimmy_damper"],
+ "key_terms": [
+  "engine_mount",
+  "vibration_isolator",
+  "dynafocal_mount",
+  "ground_strap",
+  "firewall",
+  "torque_reaction",
+  "gyroscopic_precession",
+  "fretting_corrosion",
+  "cotter_pin",
+  "bonding",
+  "major_repair",
+  "shimmy_damper"
+ ],
  "facts_used": [],
- "parts": ["engine_mount", "firewall", "engine_io360", "cowling_baffling", "spinner", "exhaust_riser", "starter_motor"],
+ "parts": [
+  "engine_mount",
+  "firewall",
+  "engine_io360",
+  "cowling_baffling",
+  "spinner",
+  "exhaust_riser",
+  "starter_motor"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -140,11 +168,26 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 8"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "AC43.13", "loc": "Chapter 4 (welded steel tube repairs)"},
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "IPC", "loc": "Engine mounting figures"}
+  {
+   "id": "PP",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4 (welded steel tube repairs)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IPC",
+   "loc": "Engine mounting figures"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

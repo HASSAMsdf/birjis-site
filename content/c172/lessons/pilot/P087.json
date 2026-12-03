@@ -6,7 +6,9 @@
  "order": 87,
  "title_ar": "الانعطافات الحادة",
  "title_en": "Steep turns",
- "acs": ["V.A"],
+ "acs": [
+  "V.A"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "ماذا يحدث للطائرة؟",
-   "text": "في الانعطاف المستوي يميل الرفع مع الجناحين، فيجب أن يزيد الرفع الكلي ليبقى جزؤه العمودي مساوياً للوزن. عند ميلان {{fact:acs.steep_turn_bank}} يبلغ معامل الحمل (Load factor) نحو {{fact:phak.lf_bank_45}}، فتشعر أنك أثقل في مقعدك، وتحتاج سحباً واضحاً على المقود.\n\nولأن الجناح يعمل بزاوية هجوم أكبر، ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار المتسارع (Accelerated stall): قد يحدث بسرعة أعلى بكثير من بداية القوس الأخضر إن سحبت المقود بقوة (الدرس P015). وتزيد المقاومة المستحثة مع زاوية الهجوم، فتنقص السرعة ما لم تضف قدرة.\n\nوفي الميلان الحاد يتحرك الجناح الخارجي أسرع من الداخلي فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان (Overbanking tendency). لذلك تحتاج غالباً جنيحاً معاكساً قليلاً لتثبيت الميلان."
+   "text": "في الانعطاف المستوي يميل الرفع مع الجناحين، فيجب أن يزيد الرفع الكلي ليبقى جزؤه العمودي مساوياً للوزن. عند ميلان {{fact:acs.steep_turn_bank}} يبلغ معامل الحمل (Load factor) نحو {{fact:phak.lf_bank_45}}، فتشعر أنك أثقل في مقعدك، وتحتاج سحباً واضحاً على المقود.\n\nولأن الجناح يعمل بزاوية هجوم أكبر، ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار المتسارع (Accelerated stall): قد يحدث بسرعة أعلى بكثير من بداية القوس الأخضر إن سحبت المقود بقوة (الدرس P015). وتزيد المقاومة المستحثة (Induced drag) مع زاوية الهجوم، فتنقص السرعة ما لم تضف قدرة.\n\nوفي الميلان الحاد يتحرك الجناح الخارجي أسرع من الداخلي فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان (Overbanking tendency). لذلك تحتاج غالباً جنيحاً معاكساً قليلاً لتثبيت الميلان."
   },
   {
    "type": "callout",
@@ -65,14 +67,27 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته والجنيح ودفة الارتفاع ودفة الاتجاه",
-   "parts": ["wing", "wing_strut", "aileron", "elevator", "rudder"],
+   "parts": [
+    "wing",
+    "wing_strut",
+    "aileron",
+    "elevator",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقياس الميلان في مؤشر الموقف وشريطي الارتفاع والسرعة ومؤشر الوضع الأفقي والخانق",
    "panel": "nxi",
-   "hotspots": ["attitude", "altitude_tape", "airspeed_tape", "hsi", "throttle", "aoa_indicator"]
+   "hotspots": [
+    "attitude",
+    "altitude_tape",
+    "airspeed_tape",
+    "hsi",
+    "throttle",
+    "aoa_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -91,10 +106,54 @@
    "text": "سحب غير كافٍ فينقص الارتفاع، أو زائد فيصعد. ونسيان القدرة فتنقص السرعة. وترك الميلان يزيد. والطيران غير المتناسق. والتحديق في الأجهزة. والصعود عند الخروج لأن السحب لم يُخفف. والخروج متأخراً عن الاتجاه.\n\nالخلاصة: سرعة دخول لا تتجاوز سرعة المناورة لوزنك، ودخول ناعم، وسحب وقدرة يزيدان مع الميلان، وتثبيت الميلان بجنيح معاكس قليل، وخروج قبل الاتجاه مع تخفيف السحب. وإن نقص الارتفاع فقلل الميلان أولاً. والمرجع مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["steep_turn", "load_factor", "accelerated_stall", "overbanking_tendency", "maneuvering_speed", "limit_load_factor", "coordinated_flight", "induced_drag", "spiral_dive", "clearing_turn", "esp", "stall_warning"],
- "facts_used": ["acs.steep_turn_bank", "acs.steep_turn_bank_tol", "acs.altitude_tol", "acs.airspeed_tol", "acs.heading_tol", "phak.lf_bank_45", "speed.va_2550", "weight.max_takeoff_landing", "speed.va_1900", "weight.va_table_low", "speed.va_2200", "load.normal_pos_flaps_up", "load.normal_pos_flaps_down"],
- "parts": ["wing", "wing_strut", "aileron", "elevator", "rudder", "control_wheel", "rudder_pedals", "elevator_trim_tab"],
- "cockpit": ["attitude", "altitude_tape", "airspeed_tape", "hsi", "throttle", "aoa_indicator", "trim_wheel_indicator"],
+ "key_terms": [
+  "steep_turn",
+  "load_factor",
+  "accelerated_stall",
+  "overbanking_tendency",
+  "maneuvering_speed",
+  "limit_load_factor",
+  "coordinated_flight",
+  "induced_drag",
+  "spiral_dive",
+  "clearing_turn",
+  "esp",
+  "stall_warning"
+ ],
+ "facts_used": [
+  "acs.steep_turn_bank",
+  "acs.steep_turn_bank_tol",
+  "acs.altitude_tol",
+  "acs.airspeed_tol",
+  "acs.heading_tol",
+  "phak.lf_bank_45",
+  "speed.va_2550",
+  "weight.max_takeoff_landing",
+  "speed.va_1900",
+  "weight.va_table_low",
+  "speed.va_2200",
+  "load.normal_pos_flaps_up",
+  "load.normal_pos_flaps_down"
+ ],
+ "parts": [
+  "wing",
+  "wing_strut",
+  "aileron",
+  "elevator",
+  "rudder",
+  "control_wheel",
+  "rudder_pedals",
+  "elevator_trim_tab"
+ ],
+ "cockpit": [
+  "attitude",
+  "altitude_tape",
+  "airspeed_tape",
+  "hsi",
+  "throttle",
+  "aoa_indicator",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا ترتفع سرعة الانهيار في الانعطاف الحاد المستوي؟",
@@ -153,21 +212,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area V, Task A (Steep Turns)"},
-  {"id": "AFH", "loc": "Chapter 10 (Performance Maneuvers: steep turns, steep spiral)"},
-  {"id": "AFH", "loc": "Chapter 3 (overbanking tendency)"},
-  {"id": "PHAK", "loc": "Chapter 5 (load factor in turns, stall speed, maneuvering speed)"},
-  {"id": "IM", "loc": "Section 2 (maneuvering speed table, flight load factor limits)"},
-  {"id": "CAP172S", "loc": "ESP"}
+  {
+   "id": "ACS",
+   "loc": "Area V, Task A (Steep Turns)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 10 (Performance Maneuvers: steep turns, steep spiral)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3 (overbanking tendency)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (load factor in turns, stall speed, maneuvering speed)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (maneuvering speed table, flight load factor limits)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "ESP"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "معايير ACS للانعطاف الحاد: ميلان {{fact:acs.steep_turn_bank}} تقريباً بتفاوت {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}، وسرعة الدخول سرعة المصنّع أو ما لا يتجاوز سرعة المناورة، ودورة في كل جهة.", "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task A؛ تحقق منها ومن أدنى ارتفاع للمناورة (لم يُذكر رقم)."},
-  {"claim_ar": "معامل الحمل نحو {{fact:phak.lf_bank_45}} عند الميلان {{fact:acs.steep_turn_bank}}.", "reason": "قيمة محسوبة (1 ÷ جيب تمام الميلان) مقترحة بحالة needs_review؛ تحقق من الجدول في PHAK الفصل 5."},
-  {"claim_ar": "سرعة المناورة {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}.", "reason": "الحقيقة weight.va_table_low بحالة needs_review (من الدرس P015)؛ تحقق من جدول IM Section 2."},
-  {"claim_ar": "تصحيح فقد الارتفاع في AFH: تقليل الميلان أولاً ثم رفع الأنف ثم إعادة الميلان، واختلاف صورة الأنف بين الجهتين بسبب موضع المقعد، والخروج قبل الاتجاه بنحو نصف زاوية الميلان.", "reason": "من الذاكرة لـAFH الفصل 10 (FAA-H-8083-3C)؛ تحقق من الصياغة."},
-  {"claim_ar": "نظام ESP قد يضع قوة خفيفة على المقود نحو تقليل الميلان في الميلان الحاد.", "reason": "وصف عام لنظام ESP (انظر P034)؛ زاوية بدء عمله في 172 لم تُطابَق مع CRG وملحق POH ولم تُذكر."}
+  {
+   "claim_ar": "معايير ACS للانعطاف الحاد: ميلان {{fact:acs.steep_turn_bank}} تقريباً بتفاوت {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}، وسرعة الدخول سرعة المصنّع أو ما لا يتجاوز سرعة المناورة، ودورة في كل جهة.",
+   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task A؛ تحقق منها ومن أدنى ارتفاع للمناورة (لم يُذكر رقم)."
+  },
+  {
+   "claim_ar": "معامل الحمل نحو {{fact:phak.lf_bank_45}} عند الميلان {{fact:acs.steep_turn_bank}}.",
+   "reason": "قيمة محسوبة (1 ÷ جيب تمام الميلان) مقترحة بحالة needs_review؛ تحقق من الجدول في PHAK الفصل 5."
+  },
+  {
+   "claim_ar": "سرعة المناورة {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}.",
+   "reason": "الحقيقة weight.va_table_low بحالة needs_review (من الدرس P015)؛ تحقق من جدول IM Section 2."
+  },
+  {
+   "claim_ar": "تصحيح فقد الارتفاع في AFH: تقليل الميلان أولاً ثم رفع الأنف ثم إعادة الميلان، واختلاف صورة الأنف بين الجهتين بسبب موضع المقعد، والخروج قبل الاتجاه بنحو نصف زاوية الميلان.",
+   "reason": "من الذاكرة لـAFH الفصل 10 (FAA-H-8083-3C)؛ تحقق من الصياغة."
+  },
+  {
+   "claim_ar": "نظام ESP قد يضع قوة خفيفة على المقود نحو تقليل الميلان في الميلان الحاد.",
+   "reason": "وصف عام لنظام ESP (انظر P034)؛ زاوية بدء عمله في 172 لم تُطابَق مع CRG وملحق POH ولم تُذكر."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

@@ -35,13 +35,20 @@
   {
    "type": "text",
    "heading": "على شاشة NXi-style",
-   "text": "في لوحة G1000 NXi-style تظهر ترددات الملاحة في أعلى شاشة الطيران الرئيسية. تضبط المحطة بمقبض NAV، وتنقلها إلى الخانة النشطة بمفتاح التبديل، ثم تضغط مقبض صوت الملاحة لتسمع رمز مورس وتطابقه مع الخريطة. بعدها تضغط المفتاح الوظيفي CDI حتى تصبح الإبرة خضراء باسم جهاز الملاحة، وتختار المسار بالحلقة الصغيرة في مقبض CRS/BARO. والضغط على هذه الحلقة يضبط المسار مباشرة إلى المحطة.\n\nمؤشر الوضع الأفقي يدور مع اتجاه الطائرة، فيرسم الإبرة في مكانها الصحيح بالنسبة إلى المقدمة. هذا يجعله أسهل فهماً من مؤشر الانحراف التقليدي المنفصل الذي لا يعرف اتجاه الطائرة."
+   "text": "في لوحة G1000 NXi-style تظهر ترددات الملاحة في أعلى شاشة الطيران الرئيسية. تضبط المحطة بمقبض NAV، وتنقلها إلى الخانة النشطة بمفتاح التبديل، ثم تضغط مقبض صوت الملاحة لتسمع رمز مورس وتطابقه مع الخريطة. بعدها تضغط المفتاح الوظيفي CDI حتى تصبح الإبرة خضراء باسم جهاز الملاحة، وتختار المسار بالحلقة الصغيرة في مقبض CRS/BARO. والضغط على هذه الحلقة يضبط المسار مباشرة إلى المحطة.\n\nمؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) يدور مع اتجاه الطائرة، فيرسم الإبرة في مكانها الصحيح بالنسبة إلى المقدمة. هذا يجعله أسهل فهماً من مؤشر الانحراف التقليدي المنفصل الذي لا يعرف اتجاه الطائرة."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض الملاحة ومفتاح التبديل ومقبض الصوت والتعريف، ومفتاح CDI، ومقبض المسار، ومؤشر الوضع الأفقي",
    "panel": "nxi",
-   "hotspots": ["nav_knob", "nav_ff_transfer", "nav_vol_id", "pfd_softkeys", "crs_baro", "hsi"]
+   "hotspots": [
+    "nav_knob",
+    "nav_ff_transfer",
+    "nav_vol_id",
+    "pfd_softkeys",
+    "crs_baro",
+    "hsi"
+   ]
   },
   {
    "type": "steps",
@@ -68,7 +75,10 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزعنفة التي يُركَّب عليها عادة هوائي الملاحة، والشاشتان اللتان تعرضان الإبرة",
-   "parts": ["vertical_stabilizer", "g1000_displays_gi275"],
+   "parts": [
+    "vertical_stabilizer",
+    "g1000_displays_gi275"
+   ],
    "mode": "focus"
   },
   {
@@ -110,8 +120,18 @@
   "nav.vor_freq_band",
   "nav.vor_cdi_full_scale"
  ],
- "parts": ["vertical_stabilizer", "g1000_displays_gi275"],
- "cockpit": ["nav_knob", "nav_ff_transfer", "nav_vol_id", "pfd_softkeys", "crs_baro", "hsi"],
+ "parts": [
+  "vertical_stabilizer",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "nav_knob",
+  "nav_ff_transfer",
+  "nav_vol_id",
+  "pfd_softkeys",
+  "crs_baro",
+  "hsi"
+ ],
  "quiz": [
   {
    "q_ar": "ما الشعاع (Radial) في الملاحة بمحطة VOR؟",
@@ -170,12 +190,30 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 16 (VOR navigation: radials, CDI, TO/FROM, tracking, reverse sensing, VOR checks)"},
-  {"id": "AIM", "loc": "Chapter 1, Section 1 (1-1-3 VOR; 1-1-4 VOR receiver check) (verify paragraphs)"},
-  {"id": "IFH", "loc": "Chapter 9 (VOR, HSI, DME)"},
-  {"id": "CFR91", "loc": "91.171 (VOR equipment check for IFR operations)"},
-  {"id": "CRG", "loc": "NAV radios; CDI source selection; course knob"},
-  {"id": "NXI-PG", "loc": "Navigation: VOR/LOC tuning and identification"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (VOR navigation: radials, CDI, TO/FROM, tracking, reverse sensing, VOR checks)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, Section 1 (1-1-3 VOR; 1-1-4 VOR receiver check) (verify paragraphs)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9 (VOR, HSI, DME)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.171 (VOR equipment check for IFR operations)"
+  },
+  {
+   "id": "CRG",
+   "loc": "NAV radios; CDI source selection; course knob"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "Navigation: VOR/LOC tuning and identification"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

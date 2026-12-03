@@ -6,7 +6,9 @@
  "order": 17,
  "title_ar": "الوعي بالدوران اللولبي",
  "title_en": "Spin awareness",
- "acs": ["VII.D"],
+ "acs": [
+  "VII.D"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -58,24 +60,35 @@
   {
    "type": "text",
    "heading": "جهة الدوران والأدوات في القمرة",
-   "text": "تحتاج جهة الدوران لتختار الدواسة الصحيحة. يذكر AFH أن الطائرة الرمزية في منسّق الانعطاف أو إبرة الانعطاف تدل على الجهة، أما الكرة فقد تشير إلى أي جهة حسب موقع الجهاز في الطائرة، فلا تعتمد عليها. وفي شاشة الطيران بنظام G1000 NXi-style يظهر مؤشر معدل الانعطاف أعلى مؤشر الوضع الأفقي، ومع ذلك انظر أيضاً إلى دوران الأرض أمامك.\n\nوفي الوقاية استعمل ما يعطيك إنذاراً مبكراً: منبّه الانهيار، ومؤشر زاوية الهجوم في الطائرات منذ {{fact:cockpit.aoa_since}}، ومؤشر الانزلاق في الوسط."
+   "text": "تحتاج جهة الدوران لتختار الدواسة الصحيحة. يذكر AFH أن الطائرة الرمزية في منسّق الانعطاف أو إبرة الانعطاف تدل على الجهة، أما الكرة فقد تشير إلى أي جهة حسب موقع الجهاز في الطائرة، فلا تعتمد عليها. وفي شاشة الطيران بنظام G1000 NXi-style يظهر مؤشر معدل الانعطاف أعلى مؤشر الوضع الأفقي، ومع ذلك انظر أيضاً إلى دوران الأرض أمامك.\n\nوفي الوقاية استعمل ما يعطيك إنذاراً مبكراً: منبّه الانهيار، ومؤشر زاوية الهجوم في الطائرات منذ {{fact:cockpit.aoa_since}}، ومؤشر الانزلاق (Slip/skid indicator) في الوسط."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الوضع الأفقي ومؤشر زاوية الهجوم والخانق",
    "panel": "nxi",
-   "hotspots": ["attitude", "hsi", "aoa_indicator", "throttle"]
+   "hotspots": [
+    "attitude",
+    "hsi",
+    "aoa_indicator",
+    "throttle"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: منسّق الانعطاف",
    "panel": "classic",
-   "hotspots": ["turn_coordinator"]
+   "hotspots": [
+    "turn_coordinator"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دفة الاتجاه ودفة الارتفاع والجنيحان",
-   "parts": ["rudder", "elevator", "aileron"],
+   "parts": [
+    "rudder",
+    "elevator",
+    "aileron"
+   ],
    "mode": "focus"
   },
   {
@@ -95,10 +108,37 @@
    "text": "الدوران اللولبي يحتاج انهياراً وانعراجاً معاً، وأخطره ما يبدأ من انعطاف منزلق قرب الأرض. الوقاية أسهل بكثير من الاستعادة: طيران متناسق، وزاوية هجوم تحت الحرجة، وإعادة محاولة بدل الشد. وإن حدث فالمنطق العام: القدرة إلى الحد الأدنى، والجنيحان في الوسط، ودواسة كاملة عكس الدوران، والمقود إلى الأمام، ثم خروج لطيف. والإجراء الخاص بطائرتك تجده في POH."
   }
  ],
- "key_terms": ["spin", "autorotation", "spiral_dive", "cross_controlled_stall", "stall", "angle_of_attack", "coordinated_flight", "slip_skid_indicator", "rudder", "center_of_gravity", "go_around"],
- "facts_used": ["speed.vne", "cockpit.aoa_since"],
- "parts": ["rudder", "elevator", "aileron", "rudder_pedals", "control_wheel"],
- "cockpit": ["attitude", "hsi", "aoa_indicator", "throttle", "turn_coordinator"],
+ "key_terms": [
+  "spin",
+  "autorotation",
+  "spiral_dive",
+  "cross_controlled_stall",
+  "stall",
+  "angle_of_attack",
+  "coordinated_flight",
+  "slip_skid_indicator",
+  "rudder",
+  "center_of_gravity",
+  "go_around"
+ ],
+ "facts_used": [
+  "speed.vne",
+  "cockpit.aoa_since"
+ ],
+ "parts": [
+  "rudder",
+  "elevator",
+  "aileron",
+  "rudder_pedals",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "attitude",
+  "hsi",
+  "aoa_indicator",
+  "throttle",
+  "turn_coordinator"
+ ],
  "quiz": [
   {
    "q_ar": "ما الشرطان اللازمان معاً لحدوث الدوران اللولبي؟",
@@ -157,11 +197,26 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VII, Task D"},
-  {"id": "AFH", "loc": "Chapter 5"},
-  {"id": "AFH", "loc": "Chapter 8"},
-  {"id": "PHAK8", "loc": "Chapter 8"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "ACS",
+   "loc": "Area VII, Task D"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -184,5 +239,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

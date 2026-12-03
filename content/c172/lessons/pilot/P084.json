@@ -6,7 +6,9 @@
  "order": 84,
  "title_ar": "إعادة المحاولة / الهبوط المرفوض",
  "title_en": "Go-around / rejected landing",
- "acs": ["IV.N"],
+ "acs": [
+  "IV.N"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -53,19 +55,32 @@
   {
    "type": "text",
    "heading": "المسار والاتصال",
-   "text": "بعد أن يستقر الصعود، ابتعد قليلاً إلى جانب المدرج كما يوصي AFH، خصوصاً إن كان السبب طائرة على المدرج أو تقلع منه. هكذا تراها ولا تصعد فوقها مباشرة. ثم تابع دائرة المطار (Traffic pattern) أو تعليمات المراقبة.\n\nالطيران قبل الكلام: أكمل القدرة والوضع والتهيئة أولاً، ثم أبلغ المراقبة أو حركة المطار أنك تعيد المحاولة. وفي لوحة NXi يوجد زر GA بجانب الخانق: يضع مرشد الطيران في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يضيف القدرة؛ القدرة بيدك دائماً."
+   "text": "بعد أن يستقر الصعود، ابتعد قليلاً إلى جانب المدرج كما يوصي AFH، خصوصاً إن كان السبب طائرة على المدرج أو تقلع منه. هكذا تراها ولا تصعد فوقها مباشرة. ثم تابع دائرة المطار (Traffic pattern) أو تعليمات المراقبة.\n\nالطيران قبل الكلام: أكمل القدرة والوضع والتهيئة أولاً، ثم أبلغ المراقبة أو حركة المطار أنك تعيد المحاولة. وفي لوحة NXi يوجد زر GA بجانب الخانق: يضع مرشد الطيران (Flight director, FD) في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يضيف القدرة؛ القدرة بيدك دائماً."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها ودفة الاتجاه",
-   "parts": ["wing_flaps", "elevator", "elevator_trim_tab", "rudder", "rudder_pedals"],
+   "parts": [
+    "wing_flaps",
+    "elevator",
+    "elevator_trim_tab",
+    "rudder",
+    "rudder_pedals"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وزر GA وذراع القلابات وعجلة الموازنة وشريط السرعة ومؤشر الموقف",
    "panel": "nxi",
-   "hotspots": ["throttle", "ga_button", "flap_lever_indicator", "trim_wheel_indicator", "airspeed_tape", "attitude"]
+   "hotspots": [
+    "throttle",
+    "ga_button",
+    "flap_lever_indicator",
+    "trim_wheel_indicator",
+    "airspeed_tape",
+    "attitude"
+   ]
   },
   {
    "type": "callout",
@@ -89,10 +104,48 @@
    "text": "إعادة المحاولة قرار أمان مبكر لا اعتراف بالفشل. رتّبها في ذهنك قبل كل هبوط: القدرة الكاملة، ثم الوضع بضغط أمامي ودواسة يمنى، ثم القلابات على مراحل والسرعة التي في POH، ثم الموازنة، ثم المسار بجانب المدرج والاتصال. والمرجع دائماً قائمة POH لطائرتك ومدربك."
   }
  ],
- "key_terms": ["go_around", "balked_landing", "stabilized_approach", "flaps", "trim_tab", "torque_reaction", "p_factor", "best_rate_climb_speed", "best_angle_climb_speed", "traffic_pattern", "flight_director", "stall"],
- "facts_used": ["flaps.setting_20", "speed.balked_landing", "flaps.setting_10", "speed.vy_sl", "speed.vx_sl"],
- "parts": ["wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "trim_wheel_indicator", "rudder", "rudder_pedals", "control_wheel", "engine_io360"],
- "cockpit": ["throttle", "ga_button", "flap_lever_indicator", "trim_wheel_indicator", "airspeed_tape", "attitude", "mixture", "mic_switch"],
+ "key_terms": [
+  "go_around",
+  "balked_landing",
+  "stabilized_approach",
+  "flaps",
+  "trim_tab",
+  "torque_reaction",
+  "p_factor",
+  "best_rate_climb_speed",
+  "best_angle_climb_speed",
+  "traffic_pattern",
+  "flight_director",
+  "stall"
+ ],
+ "facts_used": [
+  "flaps.setting_20",
+  "speed.balked_landing",
+  "flaps.setting_10",
+  "speed.vy_sl",
+  "speed.vx_sl"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "trim_wheel_indicator",
+  "rudder",
+  "rudder_pedals",
+  "control_wheel",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "throttle",
+  "ga_button",
+  "flap_lever_indicator",
+  "trim_wheel_indicator",
+  "airspeed_tape",
+  "attitude",
+  "mixture",
+  "mic_switch"
+ ],
  "quiz": [
   {
    "q_ar": "ما الترتيب الصحيح لعناصر إعادة المحاولة كما يشرحه AFH؟",
@@ -151,21 +204,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task N (Go-Around/Rejected Landing)"},
-  {"id": "AFH", "loc": "Chapter 9 (Approaches and Landings: go-around / rejected landing)"},
-  {"id": "PHAK", "loc": "Chapter 5 (left-turning tendencies)"},
-  {"id": "IM", "loc": "Section 4 (Balked landing: checklist and amplified procedures)"},
-  {"id": "IM", "loc": "Sections 2, 4 (climb speeds)"},
-  {"id": "NXI-PG", "loc": "AFCS (go-around mode)"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task N (Go-Around/Rejected Landing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (Approaches and Landings: go-around / rejected landing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (left-turning tendencies)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (Balked landing: checklist and amplified procedures)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2, 4 (climb speeds)"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "AFCS (go-around mode)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "الهبوط المرفوض في IM بكلماتنا: القدرة الكاملة، ثم القلابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} مع سرعة آمنة حتى تجاوز العوائق، ثم سحبها كاملة بحذر بعد ارتفاع آمن وسرعة كافية والتسارع إلى سرعة الصعود العادية.", "reason": "ملخص من الذاكرة لقائمة IM Section 4 وشرحها الموسع، متسق مع P077 وP082؛ السرعة المطلوبة قبل السحب الكامل لم تُذكر لأنها غير موجودة في content/facts. طابقه مع POH طائرات NXi."},
-  {"claim_ar": "ترتيب AFH لإعادة المحاولة: القدرة ثم الوضع ثم التهيئة، والقرار المبكر أفضل، والابتعاد إلى جانب المدرج بعد استقرار الصعود لرؤية الحركة.", "reason": "من الذاكرة لـAFH الفصل 9 (FAA-H-8083-3C)؛ تحقق من الصياغة."},
-  {"claim_ar": "زر GA يضع مرشد الطيران في نمط إعادة المحاولة ولا يضيف القدرة.", "reason": "وصف نقطة القمرة ga_button يحمل needs_review عن فصل الطيار الآلي؛ لم يُطابَق سلوك الزر مع POH وملحق الطيار الآلي لطائرة 172 NXi."},
-  {"claim_ar": "عناصر مهمة ACS لإعادة المحاولة: قرار في وقته، وقدرة الإقلاع فوراً، ووضع الصعود بسرعة أفضل زاوية أو أفضل معدل، وسحب القلابات في وقته، والحفاظ على المسار، والالتزام بالمراقبة، واستعمال قائمة الفحص.", "reason": "ملخص من الذاكرة لـACS Area IV, Task N (FAA-S-ACS-6C)؛ تفاوت السرعة لم يُذكر لأنه غير موجود في content/facts."},
-  {"claim_ar": "سرعتا أفضل معدل وأفضل زاوية صعود {{fact:speed.vy_sl}} و{{fact:speed.vx_sl}} عند مستوى البحر بعد سحب القلابات.", "reason": "من IM إصدار 2004 وللتدريب فقط؛ طابقها مع POH طائرات NXi الحالية."}
+  {
+   "claim_ar": "الهبوط المرفوض في IM بكلماتنا: القدرة الكاملة، ثم القلابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} مع سرعة آمنة حتى تجاوز العوائق، ثم سحبها كاملة بحذر بعد ارتفاع آمن وسرعة كافية والتسارع إلى سرعة الصعود العادية.",
+   "reason": "ملخص من الذاكرة لقائمة IM Section 4 وشرحها الموسع، متسق مع P077 وP082؛ السرعة المطلوبة قبل السحب الكامل لم تُذكر لأنها غير موجودة في content/facts. طابقه مع POH طائرات NXi."
+  },
+  {
+   "claim_ar": "ترتيب AFH لإعادة المحاولة: القدرة ثم الوضع ثم التهيئة، والقرار المبكر أفضل، والابتعاد إلى جانب المدرج بعد استقرار الصعود لرؤية الحركة.",
+   "reason": "من الذاكرة لـAFH الفصل 9 (FAA-H-8083-3C)؛ تحقق من الصياغة."
+  },
+  {
+   "claim_ar": "زر GA يضع مرشد الطيران في نمط إعادة المحاولة ولا يضيف القدرة.",
+   "reason": "وصف نقطة القمرة ga_button يحمل needs_review عن فصل الطيار الآلي؛ لم يُطابَق سلوك الزر مع POH وملحق الطيار الآلي لطائرة 172 NXi."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS لإعادة المحاولة: قرار في وقته، وقدرة الإقلاع فوراً، ووضع الصعود بسرعة أفضل زاوية أو أفضل معدل، وسحب القلابات في وقته، والحفاظ على المسار، والالتزام بالمراقبة، واستعمال قائمة الفحص.",
+   "reason": "ملخص من الذاكرة لـACS Area IV, Task N (FAA-S-ACS-6C)؛ تفاوت السرعة لم يُذكر لأنه غير موجود في content/facts."
+  },
+  {
+   "claim_ar": "سرعتا أفضل معدل وأفضل زاوية صعود {{fact:speed.vy_sl}} و{{fact:speed.vx_sl}} عند مستوى البحر بعد سحب القلابات.",
+   "reason": "من IM إصدار 2004 وللتدريب فقط؛ طابقها مع POH طائرات NXi الحالية."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

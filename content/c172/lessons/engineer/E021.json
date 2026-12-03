@@ -6,7 +6,9 @@
  "order": 21,
  "title_ar": "الرفع والإسناد",
  "title_en": "Jacking and lifting (ATA 07)",
- "ata": ["07"],
+ "ata": [
+  "07"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -46,7 +48,15 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته وجهاز الهبوط وحاجز مخروط الذيل والمثبت الأفقي الذي لا يُضغط عليه",
-   "parts": ["wing", "wing_strut", "main_gear_strut", "main_wheel_tire", "nose_gear_strut", "tailcone_bulkhead", "horizontal_stabilizer"],
+   "parts": [
+    "wing",
+    "wing_strut",
+    "main_gear_strut",
+    "main_wheel_tire",
+    "nose_gear_strut",
+    "tailcone_bulkhead",
+    "horizontal_stabilizer"
+   ],
    "mode": "focus"
   },
   {
@@ -81,7 +91,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الرفع من موضع «يبدو قوياً» بدل نقطة الرفع المخصصة.\n\nثانياً: رفع جانب واحد كثيراً قبل الآخر فتميل الطائرة وتنزلق عن الوسادة.\n\nثالثاً: نسيان قفل الأمان، أو العمل تحت الطائرة قبل إحكامه.\n\nرابعاً: تجاهل الوقود في الخزانات، فيتغير مركز الثقل وتميل الطائرة إلى الخلف."
+   "text": "أولاً: الرفع من موضع «يبدو قوياً» بدل نقطة الرفع المخصصة.\n\nثانياً: رفع جانب واحد كثيراً قبل الآخر فتميل الطائرة وتنزلق عن الوسادة.\n\nثالثاً: نسيان قفل الأمان، أو العمل تحت الطائرة قبل إحكامه.\n\nرابعاً: تجاهل الوقود في الخزانات، فيتغير مركز الثقل (Center of gravity) وتميل الطائرة إلى الخلف."
   },
   {
    "type": "text",
@@ -177,8 +187,14 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 2, Section 8"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -205,5 +221,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

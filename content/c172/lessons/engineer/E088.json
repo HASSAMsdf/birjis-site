@@ -6,7 +6,10 @@
  "order": 88,
  "title_ar": "نظام بادئ التشغيل",
  "title_en": "Starter system (80-10)",
- "ata": ["80", "80-10"],
+ "ata": [
+  "80",
+  "80-10"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -36,12 +39,18 @@
   {
    "type": "text",
    "heading": "كيف يدير البادئ المحرك؟",
-   "text": "البادئ في محركات الطيران الصغيرة محرك كهربائي يعمل بالتيار المستمر ويدير عمود المرفق مباشرة، ويشرح PP أنه يُصمم ليعطي عزماً كبيراً عند بدء الدوران. في مقدمته ترس صغير يتقدم عند التشغيل ليعشّق حلقة التروس (Ring gear) المثبتة على حامل خلف المروحة في محرك {{fact:engine.model}}، فيديرها حتى تبدأ الاشتعالات. وحين يعمل المحرك ويسبق البادئ، يمنع قابض أحادي الاتجاه (Overrunning clutch) أو آلية الفصل المحرك من إدارة البادئ بسرعته العالية، ثم يرتد الترس حين يتوقف البادئ.\n\nوفي الطائرات بالمغانيط تؤخر وصلة الدفع الشرارة أثناء الدوران البطيء، كما في E083. فإن تعطلت قد يرتد المحرك عكسياً عند التشغيل (Kickback)، فيصدم البادئ وحلقة التروس، وتظهر الأسنان المكسورة أو المتآكلة."
+   "text": "البادئ في محركات الطيران الصغيرة محرك كهربائي يعمل بالتيار المستمر ويدير عمود المرفق مباشرة، ويشرح PP أنه يُصمم ليعطي عزماً كبيراً عند بدء الدوران. في مقدمته ترس صغير يتقدم عند التشغيل ليعشّق حلقة التروس (Ring gear) المثبتة على حامل خلف المروحة في محرك {{fact:engine.model}}، فيديرها حتى تبدأ الاشتعالات. وحين يعمل المحرك ويسبق البادئ، يمنع قابض أحادي الاتجاه (Overrunning clutch) أو آلية الفصل المحرك من إدارة البادئ بسرعته العالية، ثم يرتد الترس حين يتوقف البادئ.\n\nوفي الطائرات بالمغانيط تؤخر وصلة الدفع (Impulse coupling) الشرارة أثناء الدوران البطيء، كما في E083. فإن تعطلت قد يرتد المحرك عكسياً عند التشغيل (Kickback)، فيصدم البادئ وحلقة التروس، وتظهر الأسنان المكسورة أو المتآكلة."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية ووحدة توزيع الطاقة ومحرك البادئ والمروحة التي خلفها حلقة التروس",
-   "parts": ["battery", "power_distribution_jbox", "starter_motor", "propeller", "ignition_switch"],
+   "parts": [
+    "battery",
+    "power_distribution_jbox",
+    "starter_motor",
+    "propeller",
+    "ignition_switch"
+   ],
    "mode": "system"
   },
   {
@@ -53,7 +62,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال بموقع START والمفتاح الرئيسي وجهد الناقل وتيار البطارية",
    "panel": "nxi",
-   "hotspots": ["ignition_switch", "master_switch", "eis_strip"]
+   "hotspots": [
+    "ignition_switch",
+    "master_switch",
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
@@ -89,10 +102,40 @@
    "text": "تيار البادئ لا يمر في القمرة: مفتاح الإشعال يشغّل مرحّلاً يصل البطارية بالبادئ بكابل غليظ، ولا يعمل ذلك إلا ونصف BAT مشغل. البادئ يعشّق حلقة التروس خلف المروحة ثم ينفصل حين يعمل المحرك. التزم بدورة العمل في POH، وشخّص من البطارية والأطراف والتأريض قبل أن تتهم البادئ، وتعامل مع البادئ الذي لا يتوقف كحالة إطفاء فورية."
   }
  ],
- "key_terms": ["starter", "contactor", "ring_gear", "overrunning_clutch", "starter_duty_cycle", "kickback", "impulse_coupling", "master_switch", "voltage_drop", "ground_strap", "wiring_diagram"],
- "facts_used": ["elec.battery", "ignition.positions", "engine.model"],
- "parts": ["starter_motor", "battery", "power_distribution_jbox", "master_avionics_switches", "ignition_switch", "propeller", "crankshaft", "magnetos", "engine_io360"],
- "cockpit": ["ignition_switch", "master_switch", "eis_strip"],
+ "key_terms": [
+  "starter",
+  "contactor",
+  "ring_gear",
+  "overrunning_clutch",
+  "starter_duty_cycle",
+  "kickback",
+  "impulse_coupling",
+  "master_switch",
+  "voltage_drop",
+  "ground_strap",
+  "wiring_diagram"
+ ],
+ "facts_used": [
+  "elec.battery",
+  "ignition.positions",
+  "engine.model"
+ ],
+ "parts": [
+  "starter_motor",
+  "battery",
+  "power_distribution_jbox",
+  "master_avionics_switches",
+  "ignition_switch",
+  "propeller",
+  "crankshaft",
+  "magnetos",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "master_switch",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا يمر تيار البادئ في مفتاح الإشعال؟",
@@ -151,12 +194,30 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 5 (Engine Starting Systems)"},
-  {"id": "PP", "loc": "Chapter 4 (impulse coupling)"},
-  {"id": "P43D", "loc": "(c), (d)"},
-  {"id": "AC43.13", "loc": "Chapter 11 (aircraft electrical systems: batteries, terminals) (verify section)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IPC", "loc": "Starter (ATA 80-10 grouping per the Birjis catalog)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 5 (Engine Starting Systems)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4 (impulse coupling)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (d)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11 (aircraft electrical systems: batteries, terminals) (verify section)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IPC",
+   "loc": "Starter (ATA 80-10 grouping per the Birjis catalog)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -25,13 +25,18 @@
   {
    "type": "text",
    "heading": "كم وقوداً معك؟",
-   "text": "انظر داخل كل خزان بعينك من فتحة التعبئة، واستعمل مسطرة قياس الوقود (Fuel dipstick) المدرّجة لطراز طائرتك، لأن شكل الخزان في الجناح يجعل التقدير بالعين صعباً. لا تعتمد على مؤشرات الكمية وحدها.\n\nفي 172S حسب IM: الوقود القابل للاستعمال في الخزانين ممتلئين {{fact:fuel.usable}}، أي {{fact:fuel.usable_per_tank}} في كل خزان. وداخل فتحة التعبئة علامة التعبئة المخفضة (Reduced fill indicator): التعبئة حتى أسفلها تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان، وهي مفيدة حين تحتاج حمولة أكبر.\n\nثم اضبط مجمّع الوقود (Fuel totalizer) على الكمية الفعلية: فيه قيمتان جاهزتان، {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة، وإلا فأدخل الكمية بنفسك. تذكّر أن المجمّع يحسب من تدفق الوقود والرقم الذي أدخلته، ولا يقيس الخزانات. وخطط رحلتك بالوقود القابل للاستعمال مع الاحتياطي (الدرس P043)."
+   "text": "انظر داخل كل خزان بعينك من فتحة التعبئة، واستعمل مسطرة قياس الوقود (Fuel dipstick) المدرّجة لطراز طائرتك، لأن شكل الخزان في الجناح يجعل التقدير بالعين صعباً. لا تعتمد على مؤشرات الكمية وحدها.\n\nفي 172S حسب IM: الوقود القابل للاستعمال (Usable fuel) في الخزانين ممتلئين {{fact:fuel.usable}}، أي {{fact:fuel.usable_per_tank}} في كل خزان. وداخل فتحة التعبئة علامة التعبئة المخفضة (Reduced fill indicator): التعبئة حتى أسفلها تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان، وهي مفيدة حين تحتاج حمولة أكبر.\n\nثم اضبط مجمّع الوقود (Fuel totalizer) على الكمية الفعلية: فيه قيمتان جاهزتان، {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة، وإلا فأدخل الكمية بنفسك. تذكّر أن المجمّع يحسب من تدفق الوقود والرقم الذي أدخلته، ولا يقيس الخزانات. وخطط رحلتك بالوقود القابل للاستعمال مع الاحتياطي (الدرس P043)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط مؤشرات المحرك حيث كمية الوقود وتدفقه، والشاشة متعددة الوظائف لضبط مجمّع الوقود، ومنتقي الوقود وصمام القطع",
    "panel": "nxi",
-   "hotspots": ["eis_strip", "mfd", "fuel_selector", "fuel_shutoff_valve"]
+   "hotspots": [
+    "eis_strip",
+    "mfd",
+    "fuel_selector",
+    "fuel_shutoff_valve"
+   ]
   },
   {
    "type": "text",
@@ -58,7 +63,15 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانا الوقود وأغطيتهما وخط التهوية، وصمامات التصريف والمصفاة والخزان الاحتياطي ومنتقي الوقود",
-   "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_sampler_drain", "fuel_strainer", "fuel_reservoir_tank", "fuel_selector_valve"],
+   "parts": [
+    "fuel_tank",
+    "fuel_filler_cap",
+    "fuel_vent_line",
+    "fuel_sampler_drain",
+    "fuel_strainer",
+    "fuel_reservoir_tank",
+    "fuel_selector_valve"
+   ],
    "mode": "system"
   },
   {
@@ -112,8 +125,21 @@
   "fuel.totalizer_preset_full",
   "fuel.totalizer_preset_reduced"
  ],
- "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_sampler_drain", "fuel_strainer", "fuel_reservoir_tank", "fuel_selector_valve"],
- "cockpit": ["eis_strip", "mfd", "fuel_selector", "fuel_shutoff_valve"],
+ "parts": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "fuel_vent_line",
+  "fuel_sampler_drain",
+  "fuel_strainer",
+  "fuel_reservoir_tank",
+  "fuel_selector_valve"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mfd",
+  "fuel_selector",
+  "fuel_shutoff_valve"
+ ],
  "quiz": [
   {
    "q_ar": "متى تأخذ عينات الوقود، ومن أين؟",
@@ -172,11 +198,26 @@
   }
  ],
  "sources": [
-  {"id": "AFH", "loc": "Chapter 2 (Ground operations: fuel quantity, grade and contamination checks during the preflight)"},
-  {"id": "PHAK", "loc": "Chapter 7 (Fuel systems: fuel grades and colors, fuel contamination, refueling procedures and static electricity)"},
-  {"id": "IM", "loc": "Section 1 and Section 2 (fuel capacities, approved grades); Section 4 (preflight fuel checks); Section 7 (fuel system, reduced fill indicator); Section 8 (servicing) (facts only)"},
-  {"id": "CAP172S", "loc": "Fuel totalizer presets"},
-  {"id": "SSL28", "loc": "Fuel handling: misfueling, water contamination, sampling after refueling (facts only)"}
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground operations: fuel quantity, grade and contamination checks during the preflight)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (Fuel systems: fuel grades and colors, fuel contamination, refueling procedures and static electricity)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1 and Section 2 (fuel capacities, approved grades); Section 4 (preflight fuel checks); Section 7 (fuel system, reduced fill indicator); Section 8 (servicing) (facts only)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Fuel totalizer presets"
+  },
+  {
+   "id": "SSL28",
+   "loc": "Fuel handling: misfueling, water contamination, sampling after refueling (facts only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

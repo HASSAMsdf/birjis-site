@@ -21,7 +21,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "نادراً ما تأتي الريح على امتداد المدرج تماماً. وكثير من حوادث فقد السيطرة على المدرج يقع في الإقلاع أو الهبوط مع ريح مستعرضة: طائرة تلمس المدرج وهي تنجرف جانباً، أو جناح ترفعه الريح بعد الملامسة، أو طائرة تنحرف نحو حافة المدرج.\n\nفي الدرس P044 تعلمت تحليل الريح إلى مكوّنيها. هنا التقنية نفسها: كيف تستعمل الجنيحات (Aileron, ATA 27) ودفة الاتجاه (Rudder, ATA 27) معاً في الإقلاع والاقتراب والملامسة، كما يشرحها AFH ويذكرها IM لطراز 172S، بكلماتنا."
+   "text": "نادراً ما تأتي الريح على امتداد المدرج تماماً. وكثير من حوادث فقد السيطرة على المدرج يقع في الإقلاع أو الهبوط مع ريح مستعرضة: طائرة تلمس المدرج وهي تنجرف جانباً، أو جناح ترفعه الريح بعد الملامسة (Touchdown)، أو طائرة تنحرف نحو حافة المدرج.\n\nفي الدرس P044 تعلمت تحليل الريح إلى مكوّنيها. هنا التقنية نفسها: كيف تستعمل الجنيحات (Aileron, ATA 27) ودفة الاتجاه (Rudder, ATA 27) معاً في الإقلاع والاقتراب والملامسة، كما يشرحها AFH ويذكرها IM لطراز 172S، بكلماتنا."
   },
   {
    "type": "text",
@@ -41,7 +41,7 @@
   {
    "type": "text",
    "heading": "الاقتراب: زاوية التصحيح أو الجناح المنخفض",
-   "text": "في طريقة زاوية التصحيح (Crab method) تدير المقدمة نحو الريح بقدر يلغي الانجراف، فتسير على امتداد المدرج والمقدمة منحرفة عنه. وهي مريحة في الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات بقدر يوقف الانجراف، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. وكثير من الطيارين يجمعون بينهما: زاوية تصحيح في الاقتراب النهائي، ثم الانتقال إلى الجناح المنخفض قبل التسوية. ويذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم.\n\nفي الريح القوية استعمل أقل قلابات يكفيها طول المدرج، حسب IM. وقد تحس اهتزازاً خفيفاً في دفة الارتفاع إن انزلقت بدواسة كاملة والقلابات فوق {{fact:flaps.setting_20}}، ويذكر IM أن ذلك لا يؤثر على التحكم. ومع الهبّات زِد سرعة الاقتراب بجزء من فرق الهبّات (Gust factor) كما يشرح AFH."
+   "text": "في طريقة زاوية التصحيح (Crab method) تدير المقدمة نحو الريح بقدر يلغي الانجراف، فتسير على امتداد المدرج والمقدمة منحرفة عنه. وهي مريحة في الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات بقدر يوقف الانجراف، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. وكثير من الطيارين يجمعون بينهما: زاوية تصحيح في الاقتراب النهائي، ثم الانتقال إلى الجناح المنخفض قبل التسوية (Round out). ويذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم.\n\nفي الريح القوية استعمل أقل قلابات يكفيها طول المدرج، حسب IM. وقد تحس اهتزازاً خفيفاً في دفة الارتفاع إن انزلقت بدواسة كاملة والقلابات فوق {{fact:flaps.setting_20}}، ويذكر IM أن ذلك لا يؤثر على التحكم. ومع الهبّات زِد سرعة الاقتراب بجزء من فرق الهبّات (Gust factor) كما يشرح AFH."
   },
   {
    "type": "text",
@@ -51,14 +51,27 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيحات ودفة الاتجاه والقلابات وجهاز الهبوط",
-   "parts": ["aileron", "rudder", "wing_flaps", "main_gear_strut", "nose_gear_strut", "control_wheel", "rudder_pedals"],
+   "parts": [
+    "aileron",
+    "rudder",
+    "wing_flaps",
+    "main_gear_strut",
+    "nose_gear_strut",
+    "control_wheel",
+    "rudder_pedals"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم وذراع القلابات وشريط السرعة ومؤشر الموقف",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "flap_lever_indicator", "airspeed_tape", "attitude"]
+   "hotspots": [
+    "control_wheel",
+    "flap_lever_indicator",
+    "airspeed_tape",
+    "attitude"
+   ]
   },
   {
    "type": "callout",
@@ -82,10 +95,42 @@
    "text": "قرر على الأرض هل الريح ضمن حدودك، والقيمة المثبتة ليست حداً. في الإقلاع: الجنيح كاملاً نحو الريح ثم تقليله مع السرعة، ومغادرة الأرض بحزم، ثم زاوية التصحيح. في الاقتراب: زاوية التصحيح أو الجناح المنخفض أو الجمع بينهما. في الملامسة: لا انجراف والمحور موازٍ للمدرج، ثم زيادة الجنيح نحو الريح حتى تتوقف. وإن نفد التصحيح فأعد المحاولة. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["crosswind_component", "max_demonstrated_crosswind", "weathervaning", "side_load", "crab_method", "sideslip", "gust_factor", "aileron", "rudder", "touchdown", "flare", "go_around"],
- "facts_used": ["wind.max_demo_xwind", "flaps.setting_20"],
- "parts": ["aileron", "rudder", "wing_flaps", "flap_switch_indicator", "control_wheel", "rudder_pedals", "main_gear_strut", "nose_gear_strut", "steering_bungee", "main_wheel_tire"],
- "cockpit": ["control_wheel", "flap_lever_indicator", "airspeed_tape", "attitude"],
+ "key_terms": [
+  "crosswind_component",
+  "max_demonstrated_crosswind",
+  "weathervaning",
+  "side_load",
+  "crab_method",
+  "sideslip",
+  "gust_factor",
+  "aileron",
+  "rudder",
+  "touchdown",
+  "flare",
+  "go_around"
+ ],
+ "facts_used": [
+  "wind.max_demo_xwind",
+  "flaps.setting_20"
+ ],
+ "parts": [
+  "aileron",
+  "rudder",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "control_wheel",
+  "rudder_pedals",
+  "main_gear_strut",
+  "nose_gear_strut",
+  "steering_bungee",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "flap_lever_indicator",
+  "airspeed_tape",
+  "attitude"
+ ],
  "quiz": [
   {
    "q_ar": "تبدأ درج الإقلاع والريح المستعرضة من اليسار. كيف تضع عجلة التحكم في البداية؟",
@@ -144,19 +189,46 @@
   }
  ],
  "sources": [
-  {"id": "AFH", "loc": "Chapter 6 (Takeoffs and Departure Climbs: crosswind takeoff)"},
-  {"id": "AFH", "loc": "Chapter 9 (Approaches and Landings: crosswind approach and landing, crab and wing-low methods, gusty winds)"},
-  {"id": "PHAK", "loc": "Chapter 11 (crosswind and headwind component chart)"},
-  {"id": "ACS", "loc": "Area IV, Tasks A and B (wind correction elements of normal takeoff and landing)"},
-  {"id": "IM", "loc": "Section 4 (crosswind takeoff and landing, maximum demonstrated crosswind)"}
+  {
+   "id": "AFH",
+   "loc": "Chapter 6 (Takeoffs and Departure Climbs: crosswind takeoff)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (Approaches and Landings: crosswind approach and landing, crab and wing-low methods, gusty winds)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (crosswind and headwind component chart)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area IV, Tasks A and B (wind correction elements of normal takeoff and landing)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (crosswind takeoff and landing, maximum demonstrated crosswind)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يذكر IM أن الإقلاع في ريح مستعرضة قوية يكون بأقل قلابات يسمح بها طول المدرج، مع تسارع إلى سرعة أعلى قليلاً من المعتاد ثم مغادرة الأرض بحزم، ثم انعطاف متناسق نحو الريح.", "reason": "ملخص بكلماتنا من الذاكرة للإجراءات الموسعة في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."},
-  {"claim_ar": "يذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم، وأن الهبوط في ريح قوية يكون بأقل قلابات يكفيها طول المدرج، وأن اهتزازاً خفيفاً في دفة الارتفاع قد يُحس مع دواسة كاملة والقلابات فوق {{fact:flaps.setting_20}} دون أثر على التحكم.", "reason": "من الذاكرة للإجراءات الموسعة في IM Section 4 (الهبوط بريح مستعرضة)؛ تحقق من النص."},
-  {"claim_ar": "زيادة سرعة الاقتراب بجزء من فرق الهبّات كما يشرح AFH.", "reason": "AFH Chapter 9 يذكر نصف فرق الهبّات حسب الدرسين P044 وP077؛ تحقق من النص في الطبعة 3C."},
-  {"claim_ar": "عناصر الريح المستعرضة مدمجة في مهمتي ACS للإقلاع والهبوط العاديين (Area IV, Tasks A and B).", "reason": "من الذاكرة لـFAA-S-ACS-6C؛ الكتالوج لا يذكر ACS لهذا الدرس، فبقي الحقل acs فارغاً. تحقق من العناصر."}
+  {
+   "claim_ar": "يذكر IM أن الإقلاع في ريح مستعرضة قوية يكون بأقل قلابات يسمح بها طول المدرج، مع تسارع إلى سرعة أعلى قليلاً من المعتاد ثم مغادرة الأرض بحزم، ثم انعطاف متناسق نحو الريح.",
+   "reason": "ملخص بكلماتنا من الذاكرة للإجراءات الموسعة في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."
+  },
+  {
+   "claim_ar": "يذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم، وأن الهبوط في ريح قوية يكون بأقل قلابات يكفيها طول المدرج، وأن اهتزازاً خفيفاً في دفة الارتفاع قد يُحس مع دواسة كاملة والقلابات فوق {{fact:flaps.setting_20}} دون أثر على التحكم.",
+   "reason": "من الذاكرة للإجراءات الموسعة في IM Section 4 (الهبوط بريح مستعرضة)؛ تحقق من النص."
+  },
+  {
+   "claim_ar": "زيادة سرعة الاقتراب بجزء من فرق الهبّات كما يشرح AFH.",
+   "reason": "AFH Chapter 9 يذكر نصف فرق الهبّات حسب الدرسين P044 وP077؛ تحقق من النص في الطبعة 3C."
+  },
+  {
+   "claim_ar": "عناصر الريح المستعرضة مدمجة في مهمتي ACS للإقلاع والهبوط العاديين (Area IV, Tasks A and B).",
+   "reason": "من الذاكرة لـFAA-S-ACS-6C؛ الكتالوج لا يذكر ACS لهذا الدرس، فبقي الحقل acs فارغاً. تحقق من العناصر."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

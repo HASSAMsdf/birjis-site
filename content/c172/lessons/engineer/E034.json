@@ -6,7 +6,10 @@
  "order": 34,
  "title_ar": "الفحص غير الإتلافي",
  "title_en": "Nondestructive inspection (NDI)",
- "ata": ["20", "51"],
+ "ata": [
+  "20",
+  "51"
+ ],
  "level": "advanced",
  "duration_min": 13,
  "objectives_ar": [
@@ -20,7 +23,7 @@
   {
    "type": "text",
    "heading": "شق لا تراه العين",
-   "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي للبند."
+   "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل (Corrosion) قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي للبند."
   },
   {
    "type": "text",
@@ -48,7 +51,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: البوصلة المغناطيسية التي قد تتأثر بقطعة بقيت ممغنطة",
    "panel": "nxi",
-   "hotspots": ["magnetic_compass"]
+   "hotspots": [
+    "magnetic_compass"
+   ]
   },
   {
    "type": "text",
@@ -63,7 +68,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع قد يطلب الدليل فحصها بطريقة غير إتلافية، مثل قاعدة المحرك وأرجل جهاز الهبوط ودعامة الجناح والمروحة",
-   "parts": ["engine_mount", "main_gear_strut", "wing_strut", "propeller"],
+   "parts": [
+    "engine_mount",
+    "main_gear_strut",
+    "wing_strut",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
@@ -106,8 +116,16 @@
   "sid"
  ],
  "facts_used": [],
- "parts": ["engine_mount", "main_gear_strut", "wing_strut", "propeller", "cylinder_assembly"],
- "cockpit": ["magnetic_compass"],
+ "parts": [
+  "engine_mount",
+  "main_gear_strut",
+  "wing_strut",
+  "propeller",
+  "cylinder_assembly"
+ ],
+ "cockpit": [
+  "magnetic_compass"
+ ],
  "quiz": [
   {
    "q_ar": "أي طريقة لا تصلح لفحص قطعة من الألومنيوم؟",
@@ -166,8 +184,14 @@
   }
  ],
  "sources": [
-  {"id": "AC43.13", "loc": "Chapter 5"},
-  {"id": "GEN", "loc": "Chapter 10"}
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -194,5 +218,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }

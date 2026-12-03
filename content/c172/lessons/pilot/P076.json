@@ -6,7 +6,9 @@
  "order": 76,
  "title_ar": "الإقلاع والصعود العادي",
  "title_en": "Normal takeoff and climb",
- "acs": ["IV.A"],
+ "acs": [
+  "IV.A"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -31,7 +33,7 @@
   {
    "type": "text",
    "heading": "درج الإقلاع",
-   "text": "ادفع الخانق إلى أقصاه بسلاسة، لا بضربة واحدة. وفي الثواني الأولى افحص: الدورات بكامل الخانق قريبة مما يتوقعه POH (المدى الثابت في IM {{fact:engine.static_rpm}})، وضغط الزيت وحرارته في الأخضر، والسرعة الجوية بدأت ترتفع. المحرك الخشن أو الدورات المنخفضة أو السرعة التي لا تتحرك سبب لإلغاء الإقلاع (Rejected takeoff): الخانق إلى الخمول، والفرامل بالقدر اللازم، والطائرة على خط المنتصف.\n\nمع ازدياد القدرة تميل الطائرة إلى اليسار بفعل رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة (الدرس P014). صحّح بدواسة اليمين، ونظرك إلى طرف المدرج البعيد لا إلى الأنف. وكلما زادت السرعة احتجت دواسة أقل، لأن دفة الاتجاه صارت أقوى أثراً. أبقِ دفة الارتفاع قرب الوسط، ولا تضغط العجلة الأمامية على المدرج بدفع المقود."
+   "text": "ادفع الخانق إلى أقصاه بسلاسة، لا بضربة واحدة. وفي الثواني الأولى افحص: الدورات بكامل الخانق قريبة مما يتوقعه POH (المدى الثابت في IM {{fact:engine.static_rpm}})، وضغط الزيت وحرارته في الأخضر، والسرعة الجوية بدأت ترتفع. المحرك الخشن أو الدورات المنخفضة أو السرعة التي لا تتحرك سبب لإلغاء الإقلاع (Rejected takeoff): الخانق إلى الخمول، والفرامل بالقدر اللازم، والطائرة على خط المنتصف.\n\nمع ازدياد القدرة تميل الطائرة إلى اليسار بفعل رد فعل العزم (Torque reaction) والتيار الحلزوني (Spiraling slipstream) والحمل غير المتماثل للمروحة (الدرس P014). صحّح بدواسة اليمين، ونظرك إلى طرف المدرج البعيد لا إلى الأنف. وكلما زادت السرعة احتجت دواسة أقل، لأن دفة الاتجاه صارت أقوى أثراً. أبقِ دفة الارتفاع قرب الوسط، ولا تضغط العجلة الأمامية على المدرج بدفع المقود."
   },
   {
    "type": "callout",
@@ -42,7 +44,7 @@
   {
    "type": "text",
    "heading": "رفع الأنف والصعود",
-   "text": "عند سرعة رفع الأنف (Rotation) اسحب المقود بسلاسة حتى ترتفع العجلة الأمامية، وثبّت وضع الإقلاع، فتغادر الطائرة الأرض حين تكون جاهزة. لا تنتزعها مبكراً، فتطفو في التأثير الأرضي (Ground effect) ثم تهبط ثانية، ولا تبقيها على الأرض أكثر من اللازم.\n\nبعد مغادرة الأرض ثبّت وضع الصعود بالنظر إلى الأفق، ثم راجع السرعة واضبط الوضع بقدر صغير حتى تستقر على سرعة الصعود، واضبط الموازنة. ابقَ على امتداد خط منتصف المدرج، وصحّح الانجراف بزاوية تصحيح نحو الريح، ودواسة اليمين ما زالت لازمة ليبقى مؤشر الانزلاق في الوسط. إن أقلعت بقلابات فاسحبها بعد تجاوز العوائق وبلوغ ارتفاع آمن وسرعة كافية حسب POH، وتوقّع هبوطاً خفيفاً في الوضع حين تُسحب.\n\nبعد بلوغ ارتفاع آمن انتقل إلى الصعود في الطريق (Cruise climb): أنف أخفض قليلاً يعطيك رؤية أفضل للحركة أمامك وتبريداً أفضل للمحرك. راقب حرارة الزيت ورؤوس الأسطوانات، وأفقر الخليط في الارتفاع حسب POH. وانعطف من ضلع المغادرة حسب إجراءات دائرة المطار (الدرس P063)."
+   "text": "عند سرعة رفع الأنف (Rotation) اسحب المقود بسلاسة حتى ترتفع العجلة الأمامية، وثبّت وضع الإقلاع، فتغادر الطائرة الأرض حين تكون جاهزة. لا تنتزعها مبكراً، فتطفو في التأثير الأرضي (Ground effect) ثم تهبط ثانية، ولا تبقيها على الأرض أكثر من اللازم.\n\nبعد مغادرة الأرض ثبّت وضع الصعود بالنظر إلى الأفق، ثم راجع السرعة واضبط الوضع بقدر صغير حتى تستقر على سرعة الصعود، واضبط الموازنة. ابقَ على امتداد خط منتصف المدرج، وصحّح الانجراف بزاوية تصحيح نحو الريح، ودواسة اليمين ما زالت لازمة ليبقى مؤشر الانزلاق في الوسط. إن أقلعت بقلابات فاسحبها بعد تجاوز العوائق وبلوغ ارتفاع آمن وسرعة كافية حسب POH، وتوقّع هبوطاً خفيفاً في الوضع حين تُسحب.\n\nبعد بلوغ ارتفاع آمن انتقل إلى الصعود في الطريق (Cruise climb): أنف أخفض قليلاً يعطيك رؤية أفضل للحركة أمامك وتبريداً أفضل للمحرك. راقب حرارة الزيت ورؤوس الأسطوانات، وأفقر الخليط في الارتفاع حسب POH. وانعطف من ضلع المغادرة (Departure leg) حسب إجراءات دائرة المطار (الدرس P063)."
   },
   {
    "type": "diagram",
@@ -52,14 +54,29 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها ودفة الاتجاه والمروحة",
-   "parts": ["wing_flaps", "elevator", "elevator_trim_tab", "rudder", "propeller", "nose_gear_strut"],
+   "parts": [
+    "wing_flaps",
+    "elevator",
+    "elevator_trim_tab",
+    "rudder",
+    "propeller",
+    "nose_gear_strut"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وشريط المحرك وشريط السرعة ومؤشر الموقف وعجلة الموازنة وذراع القلابات",
    "panel": "nxi",
-   "hotspots": ["throttle", "mixture", "eis_strip", "airspeed_tape", "attitude", "trim_wheel_indicator", "flap_lever_indicator"]
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip",
+    "airspeed_tape",
+    "attitude",
+    "trim_wheel_indicator",
+    "flap_lever_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -83,10 +100,54 @@
    "text": "اصطف على خط المنتصف بالتهيئة الصحيحة، وادفع الخانق بسلاسة، وافحص المحرك والسرعة مبكراً، وألغِ الإقلاع دون تردد إن لم يكن كل شيء طبيعياً. حافظ على الاتجاه بدواسة اليمين، وارفع الأنف عند سرعته، واصعد بالسرعة الصحيحة مع تصحيح الانجراف، واسحب القلابات في وقتها. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["rotation", "rejected_takeoff", "cruise_climb", "best_rate_climb_speed", "best_angle_climb_speed", "torque_reaction", "spiraling_slipstream", "p_factor", "ground_effect", "static_rpm", "takeoff_briefing", "departure_leg"],
- "facts_used": ["flaps.setting_10", "engine.static_rpm", "speed.rotate_normal", "speed.takeoff_climb", "speed.vy_sl", "speed.vx_sl", "speed.climb_normal", "speed.engine_fail_after_to_noflap", "speed.engine_fail_after_to_flaps"],
- "parts": ["wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "trim_wheel_indicator", "rudder", "rudder_pedals", "control_wheel", "propeller", "engine_io360", "nose_gear_strut"],
- "cockpit": ["throttle", "mixture", "eis_strip", "airspeed_tape", "attitude", "trim_wheel_indicator", "flap_lever_indicator", "hsi"],
+ "key_terms": [
+  "rotation",
+  "rejected_takeoff",
+  "cruise_climb",
+  "best_rate_climb_speed",
+  "best_angle_climb_speed",
+  "torque_reaction",
+  "spiraling_slipstream",
+  "p_factor",
+  "ground_effect",
+  "static_rpm",
+  "takeoff_briefing",
+  "departure_leg"
+ ],
+ "facts_used": [
+  "flaps.setting_10",
+  "engine.static_rpm",
+  "speed.rotate_normal",
+  "speed.takeoff_climb",
+  "speed.vy_sl",
+  "speed.vx_sl",
+  "speed.climb_normal",
+  "speed.engine_fail_after_to_noflap",
+  "speed.engine_fail_after_to_flaps"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "trim_wheel_indicator",
+  "rudder",
+  "rudder_pedals",
+  "control_wheel",
+  "propeller",
+  "engine_io360",
+  "nose_gear_strut"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip",
+  "airspeed_tape",
+  "attitude",
+  "trim_wheel_indicator",
+  "flap_lever_indicator",
+  "hsi"
+ ],
  "quiz": [
   {
    "q_ar": "في بداية درج الإقلاع بدأت الطائرة تنحرف إلى اليسار. ما السبب الأرجح وما التصحيح؟",
@@ -145,21 +206,54 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task A (Normal Takeoff and Climb)"},
-  {"id": "AFH", "loc": "Chapter 6 (Takeoffs and Departure Climbs: normal takeoff, initial climb)"},
-  {"id": "AFH", "loc": "Chapter 18 (Emergency Procedures: engine failure after takeoff) (verify chapter)"},
-  {"id": "PHAK", "loc": "Chapter 5 (left-turning tendencies: torque, spiraling slipstream, P-factor)"},
-  {"id": "IM", "loc": "Section 4 (Normal takeoff, wing flap settings, enroute climb, engine failure after takeoff)"},
-  {"id": "IM", "loc": "Sections 2 and 7 (static RPM)"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task A (Normal Takeoff and Climb)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6 (Takeoffs and Departure Climbs: normal takeoff, initial climb)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (Emergency Procedures: engine failure after takeoff) (verify chapter)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (left-turning tendencies: torque, spiraling slipstream, P-factor)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (Normal takeoff, wing flap settings, enroute climb, engine failure after takeoff)"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2 and 7 (static RPM)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "رفع الأنف في الإقلاع العادي عند {{fact:speed.rotate_normal}}، والصعود بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}.", "reason": "الحقيقتان مقترحتان في content/facts.d/P076.json بحالة needs_review من الذاكرة لقائمة IM Section 4؛ تحقق منهما ومن POH طائرات NXi."},
-  {"claim_ar": "القلابات للإقلاع العادي في 172S من صفر حتى {{fact:flaps.setting_10}}، ولا يُعتمد الإقلاع بأكثر من ذلك.", "reason": "من الذاكرة لملاحظة إعدادات القلابات في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."},
-  {"claim_ar": "فحص الدورات بكامل الخانق في بداية درج الإقلاع ومقارنتها بالمدى الثابت {{fact:engine.static_rpm}}.", "reason": "المدى من IM للتشغيل الثابت؛ ربطه بفحص درج الإقلاع اجتهاد تعليمي كما في الدرس P041، فطابقه مع IM Section 4 (فحص القدرة في الإقلاع)."},
-  {"claim_ar": "سرعات الصعود وسرعة الصعود في الطريق وسرعتا عطل المحرك بعد الإقلاع مأخوذة من IM إصدار 2004.", "reason": "مطابقة سرعات IM 2004 لـPOH طائرات NXi الحالية قيد التحقق (needs_review_seed)."},
-  {"claim_ar": "رقم فصل AFH للطوارئ (الفصل 18 في FAA-H-8083-3C).", "reason": "من الذاكرة؛ تحقق من فهرس الطبعة 3C."}
+  {
+   "claim_ar": "رفع الأنف في الإقلاع العادي عند {{fact:speed.rotate_normal}}، والصعود بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}.",
+   "reason": "الحقيقتان مقترحتان في content/facts.d/P076.json بحالة needs_review من الذاكرة لقائمة IM Section 4؛ تحقق منهما ومن POH طائرات NXi."
+  },
+  {
+   "claim_ar": "القلابات للإقلاع العادي في 172S من صفر حتى {{fact:flaps.setting_10}}، ولا يُعتمد الإقلاع بأكثر من ذلك.",
+   "reason": "من الذاكرة لملاحظة إعدادات القلابات في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."
+  },
+  {
+   "claim_ar": "فحص الدورات بكامل الخانق في بداية درج الإقلاع ومقارنتها بالمدى الثابت {{fact:engine.static_rpm}}.",
+   "reason": "المدى من IM للتشغيل الثابت؛ ربطه بفحص درج الإقلاع اجتهاد تعليمي كما في الدرس P041، فطابقه مع IM Section 4 (فحص القدرة في الإقلاع)."
+  },
+  {
+   "claim_ar": "سرعات الصعود وسرعة الصعود في الطريق وسرعتا عطل المحرك بعد الإقلاع مأخوذة من IM إصدار 2004.",
+   "reason": "مطابقة سرعات IM 2004 لـPOH طائرات NXi الحالية قيد التحقق (needs_review_seed)."
+  },
+  {
+   "claim_ar": "رقم فصل AFH للطوارئ (الفصل 18 في FAA-H-8083-3C).",
+   "reason": "من الذاكرة؛ تحقق من فهرس الطبعة 3C."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

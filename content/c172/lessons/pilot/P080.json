@@ -6,7 +6,9 @@
  "order": 80,
  "title_ar": "الهبوط على أرض لينة",
  "title_en": "Soft-field approach and landing",
- "acs": ["IV.D"],
+ "acs": [
+  "IV.D"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "الاقتراب",
-   "text": "اعرف حال المدرج قبل أن تصل: الماء والطين والعشب الطويل والحفر. وجدول الهبوط في POH لا يغطي الطين والرمل والثلج، فإن لم تكن الأرض صالحة فلا تهبط عليها إلا في الطوارئ.\n\nالاقتراب نفسه مثل الاقتراب العادي (الدرس P077): مستقر، بسرعة ثابتة، على مسار نحو نقطة تصويب (Aiming point) تختارها في الجزء الأصلح من المدرج. ويذكر AFH أن القلابات تساعدك على الملامسة بأقل سرعة، فيُفضَّل استعمالها حين يكون ذلك عملياً. اتبع POH طائرتك ومدربك في الوضع والسرعة."
+   "text": "اعرف حال المدرج قبل أن تصل: الماء والطين والعشب الطويل والحفر. وجدول الهبوط في POH لا يغطي الطين والرمل والثلج، فإن لم تكن الأرض صالحة فلا تهبط عليها إلا في الطوارئ.\n\nالاقتراب نفسه مثل الاقتراب العادي (الدرس P077): مستقر، بسرعة ثابتة، على مسار نحو نقطة تصويب (Aiming point) تختارها في الجزء الأصلح من المدرج. ويذكر AFH أن القلابات تساعدك على الملامسة (Touchdown) بأقل سرعة، فيُفضَّل استعمالها حين يكون ذلك عملياً. اتبع POH طائرتك ومدربك في الوضع والسرعة."
   },
   {
    "type": "callout",
@@ -42,7 +44,7 @@
   {
    "type": "text",
    "heading": "بعد الملامسة",
-   "text": "أبقِ المقود مسحوباً لتبقى العجلة الأمامية مرفوعة أطول وقت ممكن، ثم أنزلها برفق حين تضعف دفة الارتفاع، واستمر في سحب المقود بعدها لتخفيف الحمل عنها.\n\nلا تفرمل إلا عند الضرورة، فالفرامل على الأرض اللينة تنقل الحمل إلى العجلة الأمامية وتغرز العجلات. والأرض نفسها تبطئك. وقد تحتاج قليلاً من القدرة لتبقى متحركاً: الطائرة المتوقفة على أرض لينة قد لا تتحرك ثانية (الدرس P079). تابع الحركة حتى أرض صلبة قبل أن تتوقف.\n\nويذكر AFH أنه لا يُنصح عادة بسحب القلابات أثناء الدرج بعد الهبوط على أرض لينة، لأن انتباهك كله مطلوب للتحكم بالطائرة."
+   "text": "أبقِ المقود مسحوباً لتبقى العجلة الأمامية مرفوعة أطول وقت ممكن، ثم أنزلها برفق حين تضعف دفة الارتفاع، واستمر في سحب المقود بعدها لتخفيف الحمل عنها.\n\nلا تفرمل إلا عند الضرورة، فالفرامل على الأرض اللينة تنقل الحمل إلى العجلة الأمامية وتغرز العجلات. والأرض نفسها تبطئك. وقد تحتاج قليلاً من القدرة لتبقى متحركاً: الطائرة المتوقفة على أرض لينة قد لا تتحرك ثانية (الدرس P079). تابع الحركة حتى أرض صلبة قبل أن تتوقف.\n\nويذكر AFH أنه لا يُنصح عادة بسحب القلابات أثناء الدرج بعد الهبوط (Landing roll) على أرض لينة، لأن انتباهك كله مطلوب للتحكم بالطائرة."
   },
   {
    "type": "steps",
@@ -58,14 +60,29 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلة الأمامية ودعامتها والإطارات وأغطية العجلات والقلابات والمكابح",
-   "parts": ["nose_gear_strut", "nose_wheel_tire", "main_gear_strut", "main_wheel_tire", "wheel_fairing", "wing_flaps", "disc_brake"],
+   "parts": [
+    "nose_gear_strut",
+    "nose_wheel_tire",
+    "main_gear_strut",
+    "main_wheel_tire",
+    "wheel_fairing",
+    "wing_flaps",
+    "disc_brake"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وعجلة التحكم وذراع القلابات وشريط السرعة ومؤشر زاوية الهجوم",
    "panel": "nxi",
-   "hotspots": ["throttle", "control_wheel", "flap_lever_indicator", "airspeed_tape", "aoa_indicator", "trim_wheel_indicator"]
+   "hotspots": [
+    "throttle",
+    "control_wheel",
+    "flap_lever_indicator",
+    "airspeed_tape",
+    "aoa_indicator",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -89,10 +106,43 @@
    "text": "اقترب اقتراباً مستقراً كالهبوط العادي، ثم أطل التسوية داخل التأثير الأرضي، واستعمل قليلاً من القدرة عند الحاجة لتلمس الأرض بهدوء بأقل سرعة والأنف مرتفع. أبقِ العجلة الأمامية مرفوعة، وتجنب الفرامل، واستمر في الحركة والمقود مسحوب حتى أرض صلبة. وإن لم يكن الاقتراب أو الأرض مناسبين فأعد المحاولة. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["soft_field_landing", "stabilized_approach", "aiming_point", "flare", "touchdown", "ground_effect", "landing_roll", "flaps", "go_around", "stall"],
- "facts_used": ["speed.approach_flaps30", "speed.approach_noflap", "flaps.setting_30"],
- "parts": ["nose_gear_strut", "nose_wheel_tire", "main_gear_strut", "main_wheel_tire", "wheel_fairing", "wing_flaps", "flap_switch_indicator", "elevator", "control_wheel", "disc_brake"],
- "cockpit": ["throttle", "control_wheel", "flap_lever_indicator", "airspeed_tape", "aoa_indicator", "trim_wheel_indicator"],
+ "key_terms": [
+  "soft_field_landing",
+  "stabilized_approach",
+  "aiming_point",
+  "flare",
+  "touchdown",
+  "ground_effect",
+  "landing_roll",
+  "flaps",
+  "go_around",
+  "stall"
+ ],
+ "facts_used": [
+  "speed.approach_flaps30",
+  "speed.approach_noflap",
+  "flaps.setting_30"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_wheel_tire",
+  "main_gear_strut",
+  "main_wheel_tire",
+  "wheel_fairing",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "control_wheel",
+  "disc_brake"
+ ],
+ "cockpit": [
+  "throttle",
+  "control_wheel",
+  "flap_lever_indicator",
+  "airspeed_tape",
+  "aoa_indicator",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "ما الغاية الأساسية من تقنية الهبوط على أرض لينة؟",
@@ -151,20 +201,50 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task D (Soft-Field Approach and Landing)"},
-  {"id": "AFH", "loc": "Chapter 9 (Approaches and Landings: soft-field approach and landing)"},
-  {"id": "PHAK", "loc": "Chapter 11 (landing performance: runway surface)"},
-  {"id": "IM", "loc": "Section 4 (normal landing speeds)"},
-  {"id": "IM", "loc": "Section 7 (flap settings)"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task D (Soft-Field Approach and Landing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (Approaches and Landings: soft-field approach and landing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (landing performance: runway surface)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (normal landing speeds)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (flap settings)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يذكر AFH أن القلابات تساعد على الملامسة بأقل سرعة فيُفضَّل استعمالها حين يكون ذلك عملياً، وأن سحبها أثناء الدرج بعد الهبوط على أرض لينة لا يُنصح به عادة.", "reason": "من الذاكرة لـAFH Chapter 9 (soft-field approach and landing)؛ تحقق من النص في الطبعة 3C."},
-  {"claim_ar": "يذكر AFH أن قليلاً من القدرة أثناء التسوية والملامسة يجعل النزول الأخير أنعم ويساعد على إبقاء الأنف مرتفعاً.", "reason": "من الذاكرة لـAFH Chapter 9؛ تحقق من الصياغة."},
-  {"claim_ar": "جدول الهبوط في POH لا يغطي الطين والرمل والثلج.", "reason": "متسق مع تقرير batch-15 (ملاحظات الجدول للريح والعشب الجاف فقط)؛ تحقق من ملاحظات جدول IM Section 5."},
-  {"claim_ar": "عناصر مهمة ACS للهبوط على أرض لينة: اقتراب مستقر، وملامسة هادئة بلا انجراف على خط المنتصف، وأدوات التحكم في وضعها وسرعة كافية للدرج على الأرض اللينة.", "reason": "ملخص من الذاكرة لـACS Area IV, Task D (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."},
-  {"claim_ar": "سرعات الاقتراب في 172S مأخوذة من IM إصدار 2004.", "reason": "مطابقة سرعات IM 2004 لـPOH طائرات NXi الحالية قيد التحقق (needs_review_seed)."}
+  {
+   "claim_ar": "يذكر AFH أن القلابات تساعد على الملامسة بأقل سرعة فيُفضَّل استعمالها حين يكون ذلك عملياً، وأن سحبها أثناء الدرج بعد الهبوط على أرض لينة لا يُنصح به عادة.",
+   "reason": "من الذاكرة لـAFH Chapter 9 (soft-field approach and landing)؛ تحقق من النص في الطبعة 3C."
+  },
+  {
+   "claim_ar": "يذكر AFH أن قليلاً من القدرة أثناء التسوية والملامسة يجعل النزول الأخير أنعم ويساعد على إبقاء الأنف مرتفعاً.",
+   "reason": "من الذاكرة لـAFH Chapter 9؛ تحقق من الصياغة."
+  },
+  {
+   "claim_ar": "جدول الهبوط في POH لا يغطي الطين والرمل والثلج.",
+   "reason": "متسق مع تقرير batch-15 (ملاحظات الجدول للريح والعشب الجاف فقط)؛ تحقق من ملاحظات جدول IM Section 5."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS للهبوط على أرض لينة: اقتراب مستقر، وملامسة هادئة بلا انجراف على خط المنتصف، وأدوات التحكم في وضعها وسرعة كافية للدرج على الأرض اللينة.",
+   "reason": "ملخص من الذاكرة لـACS Area IV, Task D (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."
+  },
+  {
+   "claim_ar": "سرعات الاقتراب في 172S مأخوذة من IM إصدار 2004.",
+   "reason": "مطابقة سرعات IM 2004 لـPOH طائرات NXi الحالية قيد التحقق (needs_review_seed)."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

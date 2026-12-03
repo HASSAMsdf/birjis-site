@@ -6,7 +6,9 @@
  "order": 52,
  "title_ar": "فحص كابلات التحكم ووصلات الشد",
  "title_en": "Control cable inspection and turnbuckles",
- "ata": ["27"],
+ "ata": [
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -47,13 +49,17 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكابل والبكرة ووصلة الشد",
-   "parts": ["control_cable", "pulley", "turnbuckle"],
+   "parts": [
+    "control_cable",
+    "pulley",
+    "turnbuckle"
+   ],
    "mode": "explode"
   },
   {
    "type": "text",
    "heading": "وصلة الشد",
-   "text": "وصلة الشد (Turnbuckle) أسطوانة بلولب يميني في طرف ويساري في الآخر، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان فيتغير شد الكابل.\n\nبعد الضبط تُفحص نقطتان. الأولى: دخول اللولب. يجب أن يدخل اللولب في الأسطوانة بما يكفي من الجهتين، وألا يظهر خارجها أكثر مما يسمح به المرجع. الثانية: التأمين. تُؤمَّن الوصلة إما بسلك الأمان (Safety wire) بطريقة اللف التي يصفها المرجع، مع لف الطرفين حول ساق الطرف الملولب، وإما بمشبك قفل وصلة الشد (Locking clip) يدخل في مجرى الأسطوانة والطرف معاً. سلك الأمان لا يُعاد استعماله، والمشبك يُفحص أنه داخل في مكانه كاملاً."
+   "text": "وصلة الشد (Turnbuckle) أسطوانة بلولب يميني في طرف ويساري في الآخر، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان فيتغير شد الكابل (Cable tension).\n\nبعد الضبط تُفحص نقطتان. الأولى: دخول اللولب. يجب أن يدخل اللولب في الأسطوانة بما يكفي من الجهتين، وألا يظهر خارجها أكثر مما يسمح به المرجع. الثانية: التأمين. تُؤمَّن الوصلة إما بسلك الأمان (Safety wire) بطريقة اللف التي يصفها المرجع، مع لف الطرفين حول ساق الطرف الملولب، وإما بمشبك قفل وصلة الشد (Locking clip) يدخل في مجرى الأسطوانة والطرف معاً. سلك الأمان لا يُعاد استعماله، والمشبك يُفحص أنه داخل في مكانه كاملاً."
   },
   {
    "type": "callout",
@@ -77,9 +83,26 @@
    "text": "افحص الكابل على طوله كله وهو يتحرك، بالقماش والانثناء والنظر، وركّز على مواضع البكرات والأدلة والنهايات. اقرأ آثار البكرات لتعرف السبب. وافحص في وصلة الشد دخول اللولب وتأمينها. وحدود الرفض من المرجع لا من التقدير."
   }
  ],
- "key_terms": ["control_cable", "broken_wire", "swaged_terminal", "pulley", "fairlead", "turnbuckle", "safety_wire", "locking_clip", "cable_tension", "corrosion", "acceptable_data"],
+ "key_terms": [
+  "control_cable",
+  "broken_wire",
+  "swaged_terminal",
+  "pulley",
+  "fairlead",
+  "turnbuckle",
+  "safety_wire",
+  "locking_clip",
+  "cable_tension",
+  "corrosion",
+  "acceptable_data"
+ ],
  "facts_used": [],
- "parts": ["control_cable", "pulley", "turnbuckle", "bellcrank"],
+ "parts": [
+  "control_cable",
+  "pulley",
+  "turnbuckle",
+  "bellcrank"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -128,8 +151,14 @@
   }
  ],
  "sources": [
-  {"id": "AC43.13", "loc": "Chapter 7 (Section 8)"},
-  {"id": "AF", "loc": "Chapter 2"}
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7 (Section 8)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -148,5 +177,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

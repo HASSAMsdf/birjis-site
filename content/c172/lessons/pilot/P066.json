@@ -52,7 +52,12 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي لمطابقة اتجاه المدرج، والشاشة متعددة الوظائف لخريطة المطار، ومفاتيح الأضواء، ومقبض الاتصال",
    "panel": "nxi",
-   "hotspots": ["hsi", "mfd", "electrical_switches", "com_knob"]
+   "hotspots": [
+    "hsi",
+    "mfd",
+    "electrical_switches",
+    "com_knob"
+   ]
   },
   {
    "type": "text",
@@ -62,13 +67,17 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دواسات دفة الاتجاه ونابض التوجيه اللذان تدرج بهما، وطرف الجناح حيث أضواء الموقع والوميض",
-   "parts": ["rudder_pedals", "steering_bungee", "wingtip"],
+   "parts": [
+    "rudder_pedals",
+    "steering_bungee",
+    "wingtip"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "بعد الهبوط",
-   "text": "اخرج من المدرج عند أول ممر مناسب أو حيث يطلب البرج، ولا تتوقف حتى تتجاوز الطائرة كلها علامة موقع الانتظار من جهتها المتقطعة. ولا تنعطف إلى مدرج آخر، ولا تستدر لتدرج عكس الاتجاه على المدرج، ولا تنتقل إلى تردد المراقبة الأرضية وأنت عليه، إلا بتعليمات من البرج."
+   "text": "اخرج من المدرج عند أول ممر مناسب أو حيث يطلب البرج، ولا تتوقف حتى تتجاوز الطائرة كلها علامة موقع الانتظار من جهتها المتقطعة. ولا تنعطف إلى مدرج آخر، ولا تستدر لتدرج عكس الاتجاه على المدرج، ولا تنتقل إلى تردد المراقبة الأرضية (Ground control) وأنت عليه، إلا بتعليمات من البرج."
   },
   {
    "type": "callout",
@@ -113,8 +122,17 @@
   "anticollision_lights"
  ],
  "facts_used": [],
- "parts": ["rudder_pedals", "steering_bungee", "wingtip"],
- "cockpit": ["hsi", "mfd", "electrical_switches", "com_knob"],
+ "parts": [
+  "rudder_pedals",
+  "steering_bungee",
+  "wingtip"
+ ],
+ "cockpit": [
+  "hsi",
+  "mfd",
+  "electrical_switches",
+  "com_knob"
+ ],
  "quiz": [
   {
    "q_ar": "أي مما يلي يُعد توغلاً على المدرج؟",
@@ -173,10 +191,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: runway incursion avoidance, hot spots, taxi route planning)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground operations: taxiing) and Chapter 1 (runway incursion avoidance)"},
-  {"id": "AIM", "loc": "Chapter 4, Section 3 (taxiing; line up and wait; exiting the runway after landing; use of aircraft lights); Chapter 2, Section 3 (holding position markings, stop bars, runway guard lights) (verify paragraphs)"},
-  {"id": "CFR91", "loc": "91.129(i) (takeoff, landing, taxi clearance at airports with an operating control tower) (verify)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: runway incursion avoidance, hot spots, taxi route planning)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground operations: taxiing) and Chapter 1 (runway incursion avoidance)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, Section 3 (taxiing; line up and wait; exiting the runway after landing; use of aircraft lights); Chapter 2, Section 3 (holding position markings, stop bars, runway guard lights) (verify paragraphs)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.129(i) (takeoff, landing, taxi clearance at airports with an operating control tower) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

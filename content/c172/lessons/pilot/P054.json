@@ -6,7 +6,9 @@
  "order": 54,
  "title_ar": "الملاحة بالمعالم والحساب الميت",
  "title_en": "Pilotage and dead reckoning",
- "acs": ["VI.A"],
+ "acs": [
+  "VI.A"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -30,7 +32,7 @@
   {
    "type": "text",
    "heading": "الحساب الميت",
-   "text": "الحساب الميت (Dead reckoning) أن تحسب موقعك من اتجاه طيرانك وسرعتك والزمن والريح. أساسه علاقة بسيطة: المسافة تساوي السرعة الأرضية (Groundspeed) مضروبة في الزمن. فإن عرفت المسار وسرعتك الأرضية وطرت الاتجاه الصحيح، عرفت أين ستكون بعد زمن معلوم.\n\nيبدأ الحساب من المسار الحقيقي (True course) الذي تقيسه على الخريطة. الريح تدفع الطائرة جانباً، فتضيف أو تطرح زاوية تصحيح الريح (Wind correction angle) لتحصل على الاتجاه الحقيقي (True heading). ثم تطبق الاختلاف المغناطيسي المكتوب على الخريطة: الشرقي يُطرح والغربي يُضاف، فتحصل على الاتجاه المغناطيسي (Magnetic heading). وأخيراً تطبق انحراف البوصلة من البطاقة تحتها، فتحصل على اتجاه البوصلة (Compass heading) الذي تطيره فعلاً.\n\nأما المسار المغناطيسي (Magnetic course) فهو المسار الحقيقي بعد تطبيق الاختلاف وحده، وتحتاجه لاختيار ارتفاع الطيران المستوي. وزاوية التصحيح والسرعة الأرضية تأتيان من مثلث الرياح، وهو موضوع الدرس التالي."
+   "text": "الحساب الميت (Dead reckoning) أن تحسب موقعك من اتجاه طيرانك وسرعتك والزمن والريح. أساسه علاقة بسيطة: المسافة تساوي السرعة الأرضية (Groundspeed) مضروبة في الزمن. فإن عرفت المسار وسرعتك الأرضية وطرت الاتجاه الصحيح، عرفت أين ستكون بعد زمن معلوم.\n\nيبدأ الحساب من المسار الحقيقي (True course) الذي تقيسه على الخريطة. الريح تدفع الطائرة جانباً، فتضيف أو تطرح زاوية تصحيح الريح (Wind correction angle) لتحصل على الاتجاه الحقيقي (True heading). ثم تطبق الاختلاف المغناطيسي (Magnetic variation) المكتوب على الخريطة: الشرقي يُطرح والغربي يُضاف، فتحصل على الاتجاه المغناطيسي (Magnetic heading). وأخيراً تطبق انحراف البوصلة (Compass deviation) من البطاقة تحتها، فتحصل على اتجاه البوصلة (Compass heading) الذي تطيره فعلاً.\n\nأما المسار المغناطيسي (Magnetic course) فهو المسار الحقيقي بعد تطبيق الاختلاف وحده، وتحتاجه لاختيار ارتفاع الطيران المستوي. وزاوية التصحيح والسرعة الأرضية تأتيان من مثلث الرياح، وهو موضوع الدرس التالي."
   },
   {
    "type": "steps",
@@ -52,13 +54,22 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي ومقبض علامة الاتجاه، والبوصلة المغناطيسية، والمؤقت من مفتاح TMR/REF",
    "panel": "nxi",
-   "hotspots": ["hsi", "hdg_knob", "magnetic_compass", "pfd_softkeys"]
+   "hotspots": [
+    "hsi",
+    "hdg_knob",
+    "magnetic_compass",
+    "pfd_softkeys"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التقليدية: مؤشر الاتجاه الذي تعيد ضبطه على البوصلة، والساعة ومؤقتها",
    "panel": "classic",
-   "hotspots": ["heading_indicator", "magnetic_compass", "clock_oat_voltmeter"]
+   "hotspots": [
+    "heading_indicator",
+    "magnetic_compass",
+    "clock_oat_voltmeter"
+   ]
   },
   {
    "type": "text",
@@ -106,7 +117,14 @@
   "phak.hi_realign"
  ],
  "parts": [],
- "cockpit": ["hsi", "hdg_knob", "magnetic_compass", "pfd_softkeys", "heading_indicator", "clock_oat_voltmeter"],
+ "cockpit": [
+  "hsi",
+  "hdg_knob",
+  "magnetic_compass",
+  "pfd_softkeys",
+  "heading_indicator",
+  "clock_oat_voltmeter"
+ ],
  "quiz": [
   {
    "q_ar": "ما الحساب الميت؟",
@@ -165,9 +183,18 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VI, Task A (Pilotage and Dead Reckoning)"},
-  {"id": "PHAK", "loc": "Chapter 16 (Pilotage, dead reckoning, the navigation log)"},
-  {"id": "PHAK", "loc": "Chapter 8 (magnetic compass: variation and deviation; heading indicator)"}
+  {
+   "id": "ACS",
+   "loc": "Area VI, Task A (Pilotage and Dead Reckoning)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Pilotage, dead reckoning, the navigation log)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8 (magnetic compass: variation and deviation; heading indicator)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

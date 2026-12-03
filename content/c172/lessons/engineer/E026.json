@@ -6,7 +6,9 @@
  "order": 26,
  "title_ar": "الخدمة: الوقود والزيت والإطارات والدعامة",
  "title_en": "Servicing: fuel, oil, tires, strut, brakes (ATA 12)",
- "ata": ["12"],
+ "ata": [
+  "12"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +22,7 @@
   {
    "type": "text",
    "heading": "عمل يومي لا يُستهان به",
-   "text": "في مدرسة طيران قد تطير الطائرة نفسها رحلات كثيرة في اليوم، وبين كل رحلتين يتزود أحدهم بالوقود، ويفحص الزيت، وينظر إلى الإطارات. خدمة الطائرة (Servicing, ATA 12) تبدو عملاً بسيطاً، لكن خطأً صغيراً فيها، مثل غطاء زيت غير محكم أو ماء في الوقود، قد يوقف المحرك في الجو.\n\nفي نموذج FAA تدخل بعض أعمال الخدمة، كإضافة الهواء أو السائل إلى الدعامات وتعبئة السائل الهيدروليكي، في الصيانة الوقائية التي درستها في E004. القيم في هذا الدرس من دليل المعلومات لطائرة 172S، وطائرتك قد يختلف دليلها."
+   "text": "في مدرسة طيران قد تطير الطائرة نفسها رحلات كثيرة في اليوم، وبين كل رحلتين يتزود أحدهم بالوقود، ويفحص الزيت، وينظر إلى الإطارات. خدمة الطائرة (Servicing, ATA 12) تبدو عملاً بسيطاً، لكن خطأً صغيراً فيها، مثل غطاء زيت غير محكم أو ماء في الوقود، قد يوقف المحرك في الجو.\n\nفي نموذج FAA تدخل بعض أعمال الخدمة، كإضافة الهواء أو السائل إلى الدعامات وتعبئة السائل الهيدروليكي، في الصيانة الوقائية (Preventive maintenance) التي درستها في E004. القيم في هذا الدرس من دليل المعلومات لطائرة 172S، وطائرتك قد يختلف دليلها."
   },
   {
    "type": "text",
@@ -30,7 +32,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: غطاء تعبئة الوقود، وكأس العينة وصمام التصريف، وغطاء تعبئة الزيت ومقياسه",
-   "parts": ["fuel_filler_cap", "fuel_sampler_drain", "fuel_strainer", "oil_filler_dipstick"],
+   "parts": [
+    "fuel_filler_cap",
+    "fuel_sampler_drain",
+    "fuel_strainer",
+    "oil_filler_dipstick"
+   ],
    "mode": "focus"
   },
   {
@@ -51,14 +58,22 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الإطارات الرئيسية والأمامي، والدعامة الأمامية، والأسطوانة الرئيسية للمكابح والمكبح القرصي",
-   "parts": ["main_wheel_tire", "nose_wheel_tire", "nose_gear_strut", "brake_master_cylinder", "disc_brake"],
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "nose_gear_strut",
+    "brake_master_cylinder",
+    "disc_brake"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشرات كمية الوقود وضغط الزيت وحرارته في شريط المحرك",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "callout",
@@ -120,7 +135,9 @@
   "brake_master_cylinder",
   "disc_brake"
  ],
- "cockpit": ["eis_strip"],
+ "cockpit": [
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "متى تُنفخ الدعامة الأمامية في 172S إلى الضغط المذكور في دليل المعلومات؟",
@@ -179,9 +196,18 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 1, Section 2, Section 8"},
-  {"id": "AF", "loc": "Chapter 13"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Section 2, Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -208,5 +234,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

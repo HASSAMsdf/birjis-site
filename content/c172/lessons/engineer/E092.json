@@ -6,7 +6,11 @@
  "order": 92,
  "title_ar": "حماية الدوائر وفحص الأسلاك",
  "title_en": "Circuit protection and wiring inspection",
- "ata": ["24", "24-60", "20"],
+ "ata": [
+  "24",
+  "24-60",
+  "20"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -37,7 +41,14 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحات القواطع حسب النواقل",
    "panel": "nxi",
-   "hotspots": ["cb_ess_bus", "cb_bus1", "cb_bus2", "cb_avn_bus1", "cb_avn_bus2", "cb_xfeed"]
+   "hotspots": [
+    "cb_ess_bus",
+    "cb_bus1",
+    "cb_bus2",
+    "cb_avn_bus1",
+    "cb_avn_bus2",
+    "cb_xfeed"
+   ]
   },
   {
    "type": "text",
@@ -61,13 +72,19 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: وحدة توزيع الطاقة والجدار الناري والبطارية والقلابات حيث تمر الأسلاك قرب أجزاء متحركة",
-   "parts": ["power_distribution_jbox", "firewall", "battery", "wing_flaps", "g1000_displays_gi275"],
+   "parts": [
+    "power_distribution_jbox",
+    "firewall",
+    "battery",
+    "wing_flaps",
+    "g1000_displays_gi275"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "قاطع يفصل بتكرار",
-   "text": "مثال: قاطع القلابات يفصل كلما شُغّلت. القاطع هنا أدى عمله، والسؤال أين العطل. افصل الحمل وقس مقاومة السلك إلى الهيكل والطاقة معزولة: قراءة منخفضة تعني قصراً، فتتبع الحزمة إلى مواضع الاحتكاك، خصوصاً حيث تتحرك الأسلاك مع القلابات. إن كان السلك سليماً فابحث في الحمل نفسه: محرك القلابات وآليته ومفاتيح الحد كما في E051، فالآلية التي تعلق تسحب تياراً أكبر. واختبار الاستمرارية والطاقة معزولة، وقياس هبوط الجهد والدائرة تحت الحمل، أداتان تكمل إحداهما الأخرى. ولا تُغلق المهمة حتى يعمل الحمل دورة كاملة دون أن يفصل القاطع."
+   "text": "مثال: قاطع القلابات يفصل كلما شُغّلت. القاطع هنا أدى عمله، والسؤال أين العطل. افصل الحمل وقس مقاومة السلك إلى الهيكل والطاقة معزولة: قراءة منخفضة تعني قصراً، فتتبع الحزمة إلى مواضع الاحتكاك، خصوصاً حيث تتحرك الأسلاك مع القلابات. إن كان السلك سليماً فابحث في الحمل نفسه: محرك القلابات وآليته ومفاتيح الحد كما في E051، فالآلية التي تعلق تسحب تياراً أكبر. واختبار الاستمرارية والطاقة معزولة، وقياس هبوط الجهد (Voltage drop) والدائرة تحت الحمل، أداتان تكمل إحداهما الأخرى. ولا تُغلق المهمة حتى يعمل الحمل دورة كاملة دون أن يفصل القاطع."
   },
   {
    "type": "text",
@@ -91,10 +108,44 @@
    "text": "القاطع والمصهر يحميان السلك، فلا تكبّر قيمتهما ولا تتجاوزهما، ولا تعد القاطع قبل معرفة السبب. افحص الأسلاك أينما مرت: الاحتكاك والمشابك والمسار والموصلات والأطراف والأرضي. وشخّص بالقياس، وأصلح بالطرق المعتمدة، ولا تضف حملاً دون تحليل وحماية وتوثيق."
   }
  ],
- "key_terms": ["circuit_breaker", "fuse", "trip_free_circuit_breaker", "wire_bundle", "wire_chafing", "cushion_clamp", "drip_loop", "crimp_terminal", "bonding", "shielding", "voltage_drop", "electrical_load_analysis"],
- "facts_used": ["elec.system", "cb.pitot_heat", "cb.flaps"],
- "parts": ["power_distribution_jbox", "firewall", "battery", "wing_flaps", "pitot_static", "master_avionics_switches", "g1000_displays_gi275", "alternator_belt"],
- "cockpit": ["cb_ess_bus", "cb_bus1", "cb_bus2", "cb_avn_bus1", "cb_avn_bus2", "cb_xfeed", "light_switches_breakers"],
+ "key_terms": [
+  "circuit_breaker",
+  "fuse",
+  "trip_free_circuit_breaker",
+  "wire_bundle",
+  "wire_chafing",
+  "cushion_clamp",
+  "drip_loop",
+  "crimp_terminal",
+  "bonding",
+  "shielding",
+  "voltage_drop",
+  "electrical_load_analysis"
+ ],
+ "facts_used": [
+  "elec.system",
+  "cb.pitot_heat",
+  "cb.flaps"
+ ],
+ "parts": [
+  "power_distribution_jbox",
+  "firewall",
+  "battery",
+  "wing_flaps",
+  "pitot_static",
+  "master_avionics_switches",
+  "g1000_displays_gi275",
+  "alternator_belt"
+ ],
+ "cockpit": [
+  "cb_ess_bus",
+  "cb_bus1",
+  "cb_bus2",
+  "cb_avn_bus1",
+  "cb_avn_bus2",
+  "cb_xfeed",
+  "light_switches_breakers"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يحمي قاطع الدائرة أولاً؟",
@@ -153,10 +204,22 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 9 (Aircraft Electrical System: circuit protection devices; wiring installation)"},
-  {"id": "AC43.13", "loc": "Chapter 11 (Aircraft Electrical Systems: wire selection, circuit protection, wiring installation, connectors and terminals) (verify sections)"},
-  {"id": "P43D", "loc": "(e), (i)"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "AF",
+   "loc": "Chapter 9 (Aircraft Electrical System: circuit protection devices; wiring installation)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11 (Aircraft Electrical Systems: wire selection, circuit protection, wiring installation, connectors and terminals) (verify sections)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e), (i)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

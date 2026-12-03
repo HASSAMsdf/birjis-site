@@ -6,7 +6,10 @@
  "order": 84,
  "title_ar": "خدمة شمعات الإشعال",
  "title_en": "Spark plug service",
- "ata": ["74", "74-20"],
+ "ata": [
+  "74",
+  "74-20"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -25,12 +28,17 @@
   {
    "type": "text",
    "heading": "تركيب الشمعة وأنواعها",
-   "text": "للشمعة جسم معدني ملولب، وعازل خزفي، وقطب مركزي يصله الجهد العالي من الحزمة، وقطب أرضي أو أكثر على الجسم. والشرارة تقفز في فجوة الشمعة (Spark plug gap) بين القطبين. وشمعات الطائرات مدرّعة: طرفها العلوي غلاف معدني يتصل به سلك الحزمة المدرّع.\n\nنوعان شائعان: الشمعة ذات الأقطاب الكبيرة (Massive-electrode plug) بأقطاب أرضية سميكة، والشمعة ذات الأقطاب الدقيقة (Fine-wire plug) بأقطاب رفيعة من معادن نفيسة، أطول عمراً وأقل اتساخاً لكنها أغلى وأكثر حساسية للضرب.\n\nوالمدى الحراري للشمعة (Heat range) هو قدرتها على تصريف حرارة طرف العازل. الشمعة الساخنة تحتفظ بحرارة أكثر فتحرق الترسبات، لكنها في محرك حار قد تسبب الاشتعال المسبق. والباردة تصرف الحرارة بسرعة، لكنها في محرك بارد التشغيل تتسخ. لذلك لا تُركّب إلا الأنواع التي يعتمدها صانع المحرك لهذا المحرك."
+   "text": "للشمعة جسم معدني ملولب، وعازل خزفي، وقطب مركزي يصله الجهد العالي من الحزمة، وقطب أرضي أو أكثر على الجسم. والشرارة تقفز في فجوة الشمعة (Spark plug gap) بين القطبين. وشمعات الطائرات مدرّعة: طرفها العلوي غلاف معدني يتصل به سلك الحزمة المدرّع.\n\nنوعان شائعان: الشمعة ذات الأقطاب الكبيرة (Massive-electrode plug) بأقطاب أرضية سميكة، والشمعة ذات الأقطاب الدقيقة (Fine-wire plug) بأقطاب رفيعة من معادن نفيسة، أطول عمراً وأقل اتساخاً لكنها أغلى وأكثر حساسية للضرب.\n\nوالمدى الحراري للشمعة (Heat range) هو قدرتها على تصريف حرارة طرف العازل. الشمعة الساخنة تحتفظ بحرارة أكثر فتحرق الترسبات، لكنها في محرك حار قد تسبب الاشتعال المسبق (Preignition). والباردة تصرف الحرارة بسرعة، لكنها في محرك بارد التشغيل تتسخ. لذلك لا تُركّب إلا الأنواع التي يعتمدها صانع المحرك لهذا المحرك."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشمعات في رؤوس الأسطوانات وأسلاك الحزمة إليها",
-   "parts": ["spark_plug", "ignition_harness", "cylinder_assembly", "magnetos"],
+   "parts": [
+    "spark_plug",
+    "ignition_harness",
+    "cylinder_assembly",
+    "magnetos"
+   ],
    "mode": "focus"
   },
   {
@@ -68,7 +76,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال لفحص المغناطيسين بعد الخدمة، وحرارة العادم في شريط المؤشرات",
    "panel": "nxi",
-   "hotspots": ["ignition_switch", "eis_strip"]
+   "hotspots": [
+    "ignition_switch",
+    "eis_strip"
+   ]
   },
   {
    "type": "check",
@@ -81,10 +92,35 @@
    "text": "اقرأ الشمعة قبل أن تنظفها، فلونها وترسباتها تخبرك عن الخليط والزيت وحرارة الأسطوانة. نظّف بالأدوات الصحيحة، واضبط الفجوة بالقطب الأرضي، واختبر تحت الضغط، ودوّر حسب المخطط. ركّب بحلقة جديدة ولولبة تبدأ باليد وعزم الصانع، واستبعد الشمعة التي سقطت. ولا تستعمل إلا الأنواع المعتمدة لهذا المحرك."
   }
  ],
- "key_terms": ["spark_plug", "fouled_spark_plug", "heat_range", "massive_electrode_plug", "fine_wire_plug", "carbon_fouling", "oil_fouling", "lead_fouling", "spark_plug_gap", "plug_rotation", "anti_seize_compound", "preignition"],
- "facts_used": ["ignition.plugs_per_cylinder"],
- "parts": ["spark_plug", "ignition_harness", "cylinder_assembly", "magnetos", "piston_rings", "valves"],
- "cockpit": ["ignition_switch", "eis_strip"],
+ "key_terms": [
+  "spark_plug",
+  "fouled_spark_plug",
+  "heat_range",
+  "massive_electrode_plug",
+  "fine_wire_plug",
+  "carbon_fouling",
+  "oil_fouling",
+  "lead_fouling",
+  "spark_plug_gap",
+  "plug_rotation",
+  "anti_seize_compound",
+  "preignition"
+ ],
+ "facts_used": [
+  "ignition.plugs_per_cylinder"
+ ],
+ "parts": [
+  "spark_plug",
+  "ignition_harness",
+  "cylinder_assembly",
+  "magnetos",
+  "piston_rings",
+  "valves"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "شمعة سفلية عليها ترسبات سوداء مبتلة لزجة. ما السبب الأرجح؟",
@@ -143,10 +179,22 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 4 (spark plugs: inspection, maintenance, rotation)"},
-  {"id": "PHAK", "loc": "Chapter 7 (ignition system; spark plug fouling)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IPC", "loc": "Ignition (ATA 74-20 grouping per the Birjis catalog)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 4 (spark plugs: inspection, maintenance, rotation)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (ignition system; spark plug fouling)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IPC",
+   "loc": "Ignition (ATA 74-20 grouping per the Birjis catalog)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

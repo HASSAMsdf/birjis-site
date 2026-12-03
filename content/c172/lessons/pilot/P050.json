@@ -51,7 +51,7 @@
   {
    "type": "text",
    "heading": "ماذا يقول لك المثال؟",
-   "text": "السقف (Ceiling) هو أدنى طبقة مكسورة أو مطبقة، أو الرؤية الرأسية VV. في المثال السقف هو طبقة BKN015، لا طبقة OVC030. والفرق الصغير بين الحرارة ونقطة الندى مع مطر خفيف وغبش يقول إن الهواء قريب من التشبع، وإن الرؤية والسقف قد يسوءان. والهبّات تعني فرقاً كبيراً في الريح عليك أن تحسب مكوّنه المستعرض."
+   "text": "السقف (Ceiling) هو أدنى طبقة مكسورة أو مطبقة، أو الرؤية الرأسية VV. في المثال السقف هو طبقة BKN015، لا طبقة OVC030. والفرق الصغير بين الحرارة ونقطة الندى (Dew point) مع مطر خفيف وغبش يقول إن الهواء قريب من التشبع، وإن الرؤية والسقف قد يسوءان. والهبّات تعني فرقاً كبيراً في الريح عليك أن تحسب مكوّنه المستعرض."
   },
   {
    "type": "callout",
@@ -73,7 +73,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف، وقد تعرض تقارير الطقس المنقولة عبر وصلة البيانات",
    "panel": "nxi",
-   "hotspots": ["mfd"]
+   "hotspots": [
+    "mfd"
+   ]
   },
   {
    "type": "callout",
@@ -89,7 +91,7 @@
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "METAR رصد، وSPECI رصد خاص عند التغير، وTAF تنبؤ لفترة. اقرأ المجموعات بترتيبها: المطار والوقت، والريح، والرؤية، والطقس، والغيوم، والحرارة ونقطة الندى، والضغط. حدد السقف من أدنى طبقة مكسورة أو مطبقة، وراقب الفرق بين الحرارة ونقطة الندى، واقرأ تغيرات TAF حول وقت وصولك، وانتبه لوحدات ICAO."
+   "text": "METAR رصد، وSPECI رصد خاص عند التغير، وTAF تنبؤ لفترة. اقرأ المجموعات بترتيبها: المطار والوقت، والريح، والرؤية، والطقس، والغيوم، والحرارة ونقطة الندى، والضغط. حدد السقف من أدنى طبقة مكسورة أو مطبقة، وراقب الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread)، واقرأ تغيرات TAF حول وقت وصولك، وانتبه لوحدات ICAO."
   }
  ],
  "key_terms": [
@@ -107,7 +109,9 @@
  ],
  "facts_used": [],
  "parts": [],
- "cockpit": ["mfd"],
+ "cockpit": [
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "في مجموعة الريح 24015G25KT، ما معنى الأرقام الثلاثة الأولى؟",
@@ -166,9 +170,18 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 13 (aviation weather reports: METAR; aviation forecasts: TAF)"},
-  {"id": "AWH", "loc": "Observations (METAR/SPECI) and aviation forecasts (TAF) chapters (verify chapter numbers)"},
-  {"id": "AIM", "loc": "Chapter 7, Section 1 (weather reports and forecasts; verify paragraphs)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 13 (aviation weather reports: METAR; aviation forecasts: TAF)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Observations (METAR/SPECI) and aviation forecasts (TAF) chapters (verify chapter numbers)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 7, Section 1 (weather reports and forecasts; verify paragraphs)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -195,5 +208,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

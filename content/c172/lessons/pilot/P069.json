@@ -6,7 +6,9 @@
  "order": 69,
  "title_ar": "الفحص الخارجي قبل الطيران",
  "title_en": "Preflight walk-around",
- "acs": ["II.A"],
+ "acs": [
+  "II.A"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +22,7 @@
   {
    "type": "text",
    "heading": "لماذا تفحص طائرة طارت قبل ساعة؟",
-   "text": "يقول لك زميلك: «الطائرة طارت قبل ساعة ولا مشكلة فيها». لكن في تلك الساعة ربما وضع أحدهم قفل أدوات التحكم، أو بنى طائر عشاً في مدخل الهواء، أو بقي غطاء الوقود مفتوحاً بعد التزود. في نموذج FAA قائد الطائرة هو المسؤول عن تقرير أنها في حالة تسمح بالطيران الآمن، والفحص الخارجي (Preflight inspection) أداته الأولى. تطلب مهمة ACS في المنطقة الثانية (المهمة A) أن تجريه بقائمة، وأن تقرر بعده هل الطائرة صالحة للرحلة."
+   "text": "يقول لك زميلك: «الطائرة طارت قبل ساعة ولا مشكلة فيها». لكن في تلك الساعة ربما وضع أحدهم قفل أدوات التحكم، أو بنى طائر عشاً في مدخل الهواء، أو بقي غطاء الوقود مفتوحاً بعد التزود. في نموذج FAA قائد الطائرة (Pilot in command, PIC) هو المسؤول عن تقرير أنها في حالة تسمح بالطيران الآمن، والفحص الخارجي (Preflight inspection) أداته الأولى. تطلب مهمة ACS في المنطقة الثانية (المهمة A) أن تجريه بقائمة، وأن تقرر بعده هل الطائرة صالحة للرحلة."
   },
   {
    "type": "callout",
@@ -31,18 +33,26 @@
   {
    "type": "text",
    "heading": "قبل أن تخرج: الوثائق والمقصورة",
-   "text": "تأكد أن الوثائق المطلوبة في الطائرة، وأن الفحوص الدورية سارية (الدرس P003)، واقرأ قائمة الأعطال المسجلة. ثم في المقصورة: أزل قفل أدوات التحكم (Control lock)، وتأكد أن الإشعال والإلكترونيات مطفأة. شغّل المفتاح الرئيسي لحظات لتقرأ كمية الوقود والتنبيهات على شريط مؤشرات المحرك، وأنزل القلابات إن طلبت قائمتك ذلك لتفحصها من الخارج، ثم أطفئه.\n\nوفي طائرات G1000 NXi انتبه لمفتاح البطارية الاحتياطية: إن بقي على ARM وأنت تطفئ المفتاح الرئيسي فستبقى شاشة الطيران الرئيسية تعمل على البطارية الاحتياطية فتستنزفها، فاتبع ترتيب قائمتك. وتأكد كذلك من منتقي الوقود وصمام القطع وعجلة الموازنة كما تطلب القائمة."
+   "text": "تأكد أن الوثائق المطلوبة في الطائرة، وأن الفحوص الدورية سارية (الدرس P003)، واقرأ قائمة الأعطال المسجلة. ثم في المقصورة: أزل قفل أدوات التحكم (Control lock)، وتأكد أن الإشعال والإلكترونيات مطفأة. شغّل المفتاح الرئيسي لحظات لتقرأ كمية الوقود والتنبيهات على شريط مؤشرات المحرك، وأنزل القلابات إن طلبت قائمتك ذلك لتفحصها من الخارج، ثم أطفئه.\n\nوفي طائرات G1000 NXi انتبه لمفتاح البطارية الاحتياطية (Standby battery): إن بقي على ARM وأنت تطفئ المفتاح الرئيسي فستبقى شاشة الطيران الرئيسية تعمل على البطارية الاحتياطية فتستنزفها، فاتبع ترتيب قائمتك. وتأكد كذلك من منتقي الوقود وصمام القطع وعجلة الموازنة كما تطلب القائمة."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي ومفتاح البطارية الاحتياطية وشريط مؤشرات المحرك، ومنتقي الوقود وصمام القطع وذراع القلابات وعجلة الموازنة",
    "panel": "nxi",
-   "hotspots": ["master_switch", "stby_batt_switch", "eis_strip", "fuel_selector", "fuel_shutoff_valve", "flap_lever_indicator", "trim_wheel_indicator"]
+   "hotspots": [
+    "master_switch",
+    "stby_batt_switch",
+    "eis_strip",
+    "fuel_selector",
+    "fuel_shutoff_valve",
+    "flap_lever_indicator",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "text",
    "heading": "الدورة حول الطائرة",
-   "text": "امشِ حول الطائرة بالترتيب نفسه في كل مرة، فالترتيب الثابت يمنع النسيان. وفي كل منطقة انظر بعين تبحث عن خلل، لا بعين تريد أن تنتهي: أضرار، وتسربات، وأجزاء غير مثبتة، وأشياء لا تنتمي إلى الطائرة. ولا تنسَ الصقيع والجليد: يجب أن تكون الأسطح نظيفة منه تماماً قبل الإقلاع."
+   "text": "امشِ حول الطائرة بالترتيب نفسه في كل مرة، فالترتيب الثابت يمنع النسيان. وفي كل منطقة انظر بعين تبحث عن خلل، لا بعين تريد أن تنتهي: أضرار، وتسربات، وأجزاء غير مثبتة، وأشياء لا تنتمي إلى الطائرة. ولا تنسَ الصقيع (Frost) والجليد: يجب أن تكون الأسطح نظيفة منه تماماً قبل الإقلاع."
   },
   {
    "type": "steps",
@@ -59,18 +69,36 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم والقلابات والإطارات والدعامات التي تمر عليها في الدورة",
-   "parts": ["rudder", "elevator", "elevator_trim_tab", "aileron", "wing_flaps", "wing_strut", "main_wheel_tire", "nose_gear_strut", "nose_wheel_tire"],
+   "parts": [
+    "rudder",
+    "elevator",
+    "elevator_trim_tab",
+    "aileron",
+    "wing_flaps",
+    "wing_strut",
+    "main_wheel_tire",
+    "nose_gear_strut",
+    "nose_wheel_tire"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "الزيت",
-   "text": "افتح باب الوصول إلى مقياس مستوى الزيت واقرأه. حسب IM لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}، وللرحلات الطويلة يُملأ نحو {{fact:oil.sump}}. أضف فقط الزيت من النوع والدرجة اللذين يعتمدهما POH، ثم تأكد أن غطاء المقياس محكم؛ غطاء مفتوح قد يرش الزيت على الزجاج ويفرغ المحرك."
+   "text": "افتح باب الوصول إلى مقياس مستوى الزيت (Oil dipstick) واقرأه. حسب IM لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}، وللرحلات الطويلة يُملأ نحو {{fact:oil.sump}}. أضف فقط الزيت من النوع والدرجة اللذين يعتمدهما POH، ثم تأكد أن غطاء المقياس محكم؛ غطاء مفتوح قد يرش الزيت على الزجاج ويفرغ المحرك."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مقياس الزيت ومرشح الهواء والمروحة ومخروطها، وأنبوب بيتو وفتحة الضغط الساكن وغطاء الوقود وخط التهوية",
-   "parts": ["oil_filler_dipstick", "induction_air_filter", "propeller", "spinner", "pitot_static", "fuel_filler_cap", "fuel_vent_line"],
+   "parts": [
+    "oil_filler_dipstick",
+    "induction_air_filter",
+    "propeller",
+    "spinner",
+    "pitot_static",
+    "fuel_filler_cap",
+    "fuel_vent_line"
+   ],
    "mode": "focus"
   },
   {
@@ -119,8 +147,35 @@
   "oil.min_operate",
   "oil.sump"
  ],
- "parts": ["control_lock", "rudder", "elevator", "elevator_trim_tab", "aileron", "wing_flaps", "wing_strut", "main_wheel_tire", "nose_gear_strut", "nose_wheel_tire", "shimmy_damper", "oil_filler_dipstick", "induction_air_filter", "propeller", "spinner", "pitot_static", "fuel_filler_cap", "fuel_vent_line"],
- "cockpit": ["master_switch", "stby_batt_switch", "eis_strip", "fuel_selector", "fuel_shutoff_valve", "flap_lever_indicator", "trim_wheel_indicator"],
+ "parts": [
+  "control_lock",
+  "rudder",
+  "elevator",
+  "elevator_trim_tab",
+  "aileron",
+  "wing_flaps",
+  "wing_strut",
+  "main_wheel_tire",
+  "nose_gear_strut",
+  "nose_wheel_tire",
+  "shimmy_damper",
+  "oil_filler_dipstick",
+  "induction_air_filter",
+  "propeller",
+  "spinner",
+  "pitot_static",
+  "fuel_filler_cap",
+  "fuel_vent_line"
+ ],
+ "cockpit": [
+  "master_switch",
+  "stby_batt_switch",
+  "eis_strip",
+  "fuel_selector",
+  "fuel_shutoff_valve",
+  "flap_lever_indicator",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "من المسؤول في نموذج FAA عن تقرير أن الطائرة في حالة تسمح بالطيران الآمن قبل الرحلة؟",
@@ -179,11 +234,26 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area II, Task A (Preflight Assessment)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground operations: preflight assessment of the aircraft, visual inspection)"},
-  {"id": "PHAK", "loc": "Chapter 9 (aircraft documents) and Chapter 8 (pitot-static system blockage)"},
-  {"id": "CFR91", "loc": "91.7 (civil aircraft airworthiness); 91.103 (preflight action) (verify)"},
-  {"id": "IM", "loc": "Section 4 (preflight inspection and oil quantity; facts only, checklist not copied) and Section 7 (locations of pitot tube, static port, stall warning opening, fuel vent)"}
+  {
+   "id": "ACS",
+   "loc": "Area II, Task A (Preflight Assessment)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground operations: preflight assessment of the aircraft, visual inspection)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9 (aircraft documents) and Chapter 8 (pitot-static system blockage)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.7 (civil aircraft airworthiness); 91.103 (preflight action) (verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (preflight inspection and oil quantity; facts only, checklist not copied) and Section 7 (locations of pitot tube, static port, stall warning opening, fuel vent)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

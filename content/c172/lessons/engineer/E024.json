@@ -6,7 +6,9 @@
  "order": 24,
  "title_ar": "الإيقاف والربط والتخزين",
  "title_en": "Parking, tie-down, storage and return to service (ATA 10)",
- "ata": ["10"],
+ "ata": [
+  "10"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -35,7 +37,14 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة الجناح وقفل أدوات التحكم وأنبوب بيتو وخط تهوية الوقود وغطاء المحرك، وكلها تحتاج حماية أثناء الإيقاف والتخزين",
-   "parts": ["wing_strut", "control_lock", "pitot_static", "fuel_vent_line", "cowling_baffling", "rudder"],
+   "parts": [
+    "wing_strut",
+    "control_lock",
+    "pitot_static",
+    "fuel_vent_line",
+    "cowling_baffling",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
@@ -78,7 +87,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف ومفتاح الإشعال اللذين تراجعهما قبل تحريك طائرة مخزنة أو تشغيلها",
    "panel": "nxi",
-   "hotspots": ["parking_brake", "ignition_switch"]
+   "hotspots": [
+    "parking_brake",
+    "ignition_switch"
+   ]
   },
   {
    "type": "check",
@@ -93,7 +105,7 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الطائرة الواقفة تحتاج حواجز وقفلاً للتحكم، والطائرة المعرضة للريح تحتاج ربطاً صحيحاً وأقفالاً وأغطية. والتخزين الأطول له مستويات يحددها دليل الطائرة ودليل المحرك، وأخطر أعدائه الرطوبة داخل المحرك. وعند الإعادة إلى الخدمة تُزال كل الأغطية بقائمة، ويُفحص الوقود والإطارات والبطارية والسجلات، قبل أي تشغيل أو طيران."
+   "text": "الطائرة الواقفة تحتاج حواجز وقفلاً للتحكم، والطائرة المعرضة للريح تحتاج ربطاً صحيحاً وأقفالاً وأغطية. والتخزين الأطول له مستويات يحددها دليل الطائرة ودليل المحرك، وأخطر أعدائه الرطوبة داخل المحرك. وعند الإعادة إلى الخدمة (Approval for return to service) تُزال كل الأغطية بقائمة، ويُفحص الوقود والإطارات والبطارية والسجلات، قبل أي تشغيل أو طيران."
   }
  ],
  "key_terms": [
@@ -129,7 +141,10 @@
   "magnetos",
   "propeller"
  ],
- "cockpit": ["parking_brake", "ignition_switch"],
+ "cockpit": [
+  "parking_brake",
+  "ignition_switch"
+ ],
  "quiz": [
   {
    "q_ar": "في أي حالة ينبّه دليل المعلومات إلى عدم ضبط فرامل الوقوف عند إيقاف 172؟",
@@ -188,10 +203,22 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "SL114", "loc": "Publications list only; refers to SL L180 for engine preservation"},
-  {"id": "91.409", "loc": "(a)"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "SL114",
+   "loc": "Publications list only; refers to SL L180 for engine preservation"
+  },
+  {
+   "id": "91.409",
+   "loc": "(a)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -218,5 +245,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

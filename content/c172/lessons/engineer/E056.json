@@ -6,7 +6,11 @@
  "order": 56,
  "title_ar": "خدمة دعامة العجلة الأمامية هواء/زيت",
  "title_en": "Air/oil nose strut servicing",
- "ata": ["32", "32-20", "12"],
+ "ata": [
+  "32",
+  "32-20",
+  "12"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -25,18 +29,23 @@
   {
    "type": "text",
    "heading": "كيف تعمل",
-   "text": "يشرح كتاب هيكل الطائرة في فصله الثالث عشر الدعامة الهوائية الزيتية: أسطوانة عليا مثبتة في الطائرة، ومكبس سفلي ينزلق داخلها ويحمل العجلة. في الداخل حجرتان بينهما فتحة ضيقة، وقد تضبط إبرة المعايرة (Metering pin) مساحتها مع الحركة.\n\nعند الملامسة ينضغط المكبس فيُدفع السائل عبر الفتحة الضيقة. هذه المقاومة تحوّل جزءاً كبيراً من طاقة الصدمة إلى حرارة، فلا ترتد الطائرة. وفي الوقت نفسه ينضغط الهواء فوق السائل ويعمل كنابض يحمل وزن الأنف. لذلك نحتاج الاثنين بالكمية الصحيحة: السائل لتبديد الطاقة، والهواء لحمل الوزن وتحديد امتداد الدعامة (Strut extension).\n\nوفي دعامات سيسنا الأمامية تعيد حدبة التوسيط العجلة إلى الوسط حين تمتد الدعامة، ويثبّت ذراع منع الدوران (Torque link) العجلة في اتجاه الدعامة، ويُربط بها مخمد الاهتزاز (Shimmy damper) ونابض التوجيه."
+   "text": "يشرح كتاب هيكل الطائرة في فصله الثالث عشر الدعامة الهوائية الزيتية: أسطوانة عليا مثبتة في الطائرة، ومكبس سفلي ينزلق داخلها ويحمل العجلة. في الداخل حجرتان بينهما فتحة ضيقة، وقد تضبط إبرة المعايرة (Metering pin) مساحتها مع الحركة.\n\nعند الملامسة ينضغط المكبس فيُدفع السائل عبر الفتحة الضيقة. هذه المقاومة تحوّل جزءاً كبيراً من طاقة الصدمة إلى حرارة، فلا ترتد الطائرة. وفي الوقت نفسه ينضغط الهواء فوق السائل ويعمل كنابض يحمل وزن الأنف. لذلك نحتاج الاثنين بالكمية الصحيحة: السائل لتبديد الطاقة، والهواء لحمل الوزن وتحديد امتداد الدعامة (Strut extension).\n\nوفي دعامات سيسنا الأمامية تعيد حدبة التوسيط العجلة إلى الوسط حين تمتد الدعامة، ويثبّت ذراع منع الدوران (Torque link) العجلة في اتجاه الدعامة، ويُربط بها مخمد الاهتزاز (Shimmy damper) ونابض التوجيه (Steering bungee)."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة العجلة الأمامية والعجلة ومخمد الاهتزاز",
-   "parts": ["nose_gear_strut", "nose_wheel_tire", "shimmy_damper", "nose_gear_fork"],
+   "parts": [
+    "nose_gear_strut",
+    "nose_wheel_tire",
+    "shimmy_damper",
+    "nose_gear_fork"
+   ],
    "mode": "cutaway"
   },
   {
    "type": "text",
    "heading": "القيم المعتمدة في 172S",
-   "text": "حسب دليل المعلومات تُملأ الدعامة بالسائل الهيدروليكي {{fact:fluid.hydraulic}}، ويُضبط ضغط الهواء على {{fact:strut.nose_pressure}} والدعامة بلا حمل، أي ممتدة بالكامل وليس عليها وزن الطائرة. السائل نفسه يُستعمل في المكابح. وللإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، فلا تخلط بين ضغط الإطار وضغط الدعامة. الضغط المذكور لا يُقاس والطائرة واقفة على عجلتها الأمامية؛ القراءة حينها أعلى ولا تُقارن بالقيمة."
+   "text": "حسب دليل المعلومات تُملأ الدعامة بالسائل الهيدروليكي (Hydraulic fluid) {{fact:fluid.hydraulic}}، ويُضبط ضغط الهواء على {{fact:strut.nose_pressure}} والدعامة بلا حمل، أي ممتدة بالكامل وليس عليها وزن الطائرة. السائل نفسه يُستعمل في المكابح. وللإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، فلا تخلط بين ضغط الإطار وضغط الدعامة. الضغط المذكور لا يُقاس والطائرة واقفة على عجلتها الأمامية؛ القراءة حينها أعلى ولا تُقارن بالقيمة."
   },
   {
    "type": "steps",
@@ -72,9 +81,32 @@
    "text": "في الدعامة الهوائية الزيتية يبدد السائل الطاقة ويحمل الهواء الوزن. في 172S السائل والضغط المعتمدان من دليل المعلومات، والضغط يُقاس والدعامة ممتدة بلا حمل. الخدمة تبدأ بتفريغ الهواء بأمان، ثم السائل وإخراج الهواء المحبوس، ثم النفخ، وتنتهي بفحص التسرب والتسجيل."
   }
  ],
- "key_terms": ["shock_strut", "metering_pin", "strut_extension", "hydraulic_fluid", "servicing", "centering_cam", "torque_link", "shimmy_damper", "steering_bungee", "wheel_chock"],
- "facts_used": ["fluid.hydraulic", "strut.nose_pressure", "tire.nose_size", "tire.nose_pressure"],
- "parts": ["nose_gear_strut", "nose_wheel_tire", "shimmy_damper", "nose_gear_fork", "steering_bungee", "propeller"],
+ "key_terms": [
+  "shock_strut",
+  "metering_pin",
+  "strut_extension",
+  "hydraulic_fluid",
+  "servicing",
+  "centering_cam",
+  "torque_link",
+  "shimmy_damper",
+  "steering_bungee",
+  "wheel_chock"
+ ],
+ "facts_used": [
+  "fluid.hydraulic",
+  "strut.nose_pressure",
+  "tire.nose_size",
+  "tire.nose_pressure"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_wheel_tire",
+  "shimmy_damper",
+  "nose_gear_fork",
+  "steering_bungee",
+  "propeller"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -123,8 +155,14 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -147,5 +185,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

@@ -6,7 +6,10 @@
  "order": 78,
  "title_ar": "خدمة فوهات الحقن",
  "title_en": "Injector nozzle service",
- "ata": ["73", "73-10"],
+ "ata": [
+  "73",
+  "73-10"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,7 +33,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الفوهات في رؤوس الأسطوانات وخطوطها من صمام التوزيع",
-   "parts": ["fuel_injection_nozzle", "fuel_distribution_valve", "cylinder_assembly"],
+   "parts": [
+    "fuel_injection_nozzle",
+    "fuel_distribution_valve",
+    "cylinder_assembly"
+   ],
    "mode": "focus"
   },
   {
@@ -42,12 +49,15 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: حرارة العادم وتدفق الوقود في شريط المؤشرات، والخليط",
    "panel": "nxi",
-   "hotspots": ["eis_strip", "mixture"]
+   "hotspots": [
+    "eis_strip",
+    "mixture"
+   ]
   },
   {
    "type": "text",
    "heading": "تأكيد التشخيص",
-   "text": "لا تستبدل الفوهات كلها على الشك. سجّل حرارة العادم لكل أسطوانة عند قدرة ثابتة، ثم افحص أولاً تسربات السحب حول تلك الأسطوانة، لأنها تعطي العرض نفسه. وإن سمح دليل الصيانة، بدّل فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة وأعد التشغيل: إن انتقلت الحرارة العالية مع الفوهة فالعيب فيها، وإن بقيت في مكانها فابحث في السحب أو الصمامات أو الإشعال. وسجّل أي تبديل في سجل الصيانة حتى لا يضيع أثر الفوهة."
+   "text": "لا تستبدل الفوهات كلها على الشك. سجّل حرارة العادم لكل أسطوانة عند قدرة ثابتة، ثم افحص أولاً تسربات السحب حول تلك الأسطوانة، لأنها تعطي العرض نفسه. وإن سمح دليل الصيانة، بدّل فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة وأعد التشغيل: إن انتقلت الحرارة العالية مع الفوهة فالعيب فيها، وإن بقيت في مكانها فابحث في السحب أو الصمامات أو الإشعال. وسجّل أي تبديل في سجل الصيانة (Maintenance record) حتى لا يضيع أثر الفوهة."
   },
   {
    "type": "steps",
@@ -90,10 +100,34 @@
    "text": "الفوهة تقيس نصيب أسطوانتها من الوقود بفتحة معايَرة، ومنفذ الهواء يساعد على رذاذ منتظم. انسدادها يُفقر أسطوانة واحدة فترتفع حرارتها. أكّد التشخيص بالمقارنة والتبديل، ونظّف بالمذيب والهواء في عكس التدفق، ولا تلمس الفتحة بسلك. وكل الخطوات والعزوم والحدود من تعليمات الصانع."
   }
  ],
- "key_terms": ["fuel_injection_nozzle", "air_bleed_nozzle", "nozzle_restrictor", "nozzle_flow_check", "backup_wrench", "fuel_distribution_valve", "exhaust_gas_temperature", "cylinder_head_temperature", "troubleshooting", "maintenance_record"],
- "facts_used": ["engine.model"],
- "parts": ["fuel_injection_nozzle", "fuel_distribution_valve", "cylinder_assembly", "intake_pipe", "cowling_baffling", "fuel_shutoff_valve", "aux_fuel_pump"],
- "cockpit": ["eis_strip", "mixture"],
+ "key_terms": [
+  "fuel_injection_nozzle",
+  "air_bleed_nozzle",
+  "nozzle_restrictor",
+  "nozzle_flow_check",
+  "backup_wrench",
+  "fuel_distribution_valve",
+  "exhaust_gas_temperature",
+  "cylinder_head_temperature",
+  "troubleshooting",
+  "maintenance_record"
+ ],
+ "facts_used": [
+  "engine.model"
+ ],
+ "parts": [
+  "fuel_injection_nozzle",
+  "fuel_distribution_valve",
+  "cylinder_assembly",
+  "intake_pipe",
+  "cowling_baffling",
+  "fuel_shutoff_valve",
+  "aux_fuel_pump"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا تُنظف فتحة الفوهة بسلك أو مثقاب؟",
@@ -152,11 +186,26 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 2"},
-  {"id": "PHAK", "loc": "Chapter 7 (fuel injection systems)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "IPC", "loc": "Fuel injection nozzles and lines (ATA 73 grouping per the Birjis catalog)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (fuel injection systems)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IPC",
+   "loc": "Fuel injection nozzles and lines (ATA 73 grouping per the Birjis catalog)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

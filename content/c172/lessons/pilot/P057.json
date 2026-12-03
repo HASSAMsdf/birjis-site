@@ -20,7 +20,7 @@
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في الدرس P033 تعلمت إدخال خطة الرحلة والتوجه المباشر. هنا تتعلم ما يجري خلف الخط الأرجواني: كيف يحدد النظام موقعك، وكيف تقرأ الإبرة الأرجوانية وحساسيتها، ومتى لا تثق بها. الملاحة بالأقمار الصناعية دقيقة وسهلة إلى حد يجعل الطيار يتوقف عن التفكير، وهذا خطرها الأكبر. يشرح PHAK في الفصل السادس عشر، وAIM في الفصل الأول، هذا النظام وحدوده."
+   "text": "في الدرس P033 تعلمت إدخال خطة الرحلة والتوجه المباشر (Direct-To). هنا تتعلم ما يجري خلف الخط الأرجواني: كيف يحدد النظام موقعك، وكيف تقرأ الإبرة الأرجوانية وحساسيتها، ومتى لا تثق بها. الملاحة بالأقمار الصناعية دقيقة وسهلة إلى حد يجعل الطيار يتوقف عن التفكير، وهذا خطرها الأكبر. يشرح PHAK في الفصل السادس عشر، وAIM في الفصل الأول، هذا النظام وحدوده."
   },
   {
    "type": "text",
@@ -36,7 +36,12 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي والإبرة الأرجوانية، والمفاتيح الوظيفية CDI وOBS وNearest، والخريطة المتحركة وعصا مداها",
    "panel": "nxi",
-   "hotspots": ["hsi", "pfd_softkeys", "mfd", "joystick"]
+   "hotspots": [
+    "hsi",
+    "pfd_softkeys",
+    "mfd",
+    "joystick"
+   ]
   },
   {
    "type": "text",
@@ -63,7 +68,9 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشتان اللتان تعرضان الخطة والخريطة والإبرة الأرجوانية",
-   "parts": ["g1000_displays_gi275"],
+   "parts": [
+    "g1000_displays_gi275"
+   ],
    "mode": "focus"
   },
   {
@@ -107,8 +114,15 @@
   "nav.gps_cdi_enroute",
   "nav.gps_cdi_terminal"
  ],
- "parts": ["g1000_displays_gi275"],
- "cockpit": ["hsi", "pfd_softkeys", "mfd", "joystick"],
+ "parts": [
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "hsi",
+  "pfd_softkeys",
+  "mfd",
+  "joystick"
+ ],
  "quiz": [
   {
    "q_ar": "ما الفرق الأساسي بين انحراف الإبرة الأرجوانية وانحراف إبرة VOR؟",
@@ -167,11 +181,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 16 (GPS)"},
-  {"id": "AIM", "loc": "Chapter 1, Section 1 (GPS, RAIM, WAAS, GPS interference) (verify paragraphs)"},
-  {"id": "IFH", "loc": "Chapter 9 (GPS, RAIM, CDI scaling, OBS mode)"},
-  {"id": "CRG", "loc": "GPS navigation; CDI and OBS softkeys; Nearest"},
-  {"id": "NXI-PG", "loc": "GPS navigation and flight phase annunciation"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (GPS)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, Section 1 (GPS, RAIM, WAAS, GPS interference) (verify paragraphs)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9 (GPS, RAIM, CDI scaling, OBS mode)"
+  },
+  {
+   "id": "CRG",
+   "loc": "GPS navigation; CDI and OBS softkeys; Nearest"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "GPS navigation and flight phase annunciation"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

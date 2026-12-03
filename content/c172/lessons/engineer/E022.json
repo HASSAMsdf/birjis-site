@@ -6,7 +6,9 @@
  "order": 22,
  "title_ar": "التسوية والوزن",
  "title_en": "Leveling and weighing (ATA 08)",
- "ata": ["08"],
+ "ata": [
+  "08"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -20,7 +22,7 @@
   {
    "type": "text",
    "heading": "طائرة تغيّرت ولم يتغيّر رقمها",
-   "text": "في الهنجر طائرة سيسنا 172S خرجت للتو من إعادة طلاء كاملة، وقبلها رُكّبت فيها معدات جديدة وأزيلت أخرى. يسألك المالك: هل ما زال رقم الوزن الفارغ في سجلها صحيحاً؟ الطلاء وحده يضيف وزناً، وقد يزيح مركز الثقل نحو الذيل. والطيار يبدأ كل حساب حمولة من هذا الرقم ومن مركز ثقله، فإن كان خاطئاً كان كل حساب بعده خاطئاً.\n\nفصل التسوية والوزن ATA 08 يجيب عن سؤالين: كيف نضع الطائرة في الوضع المرجعي الذي حدده المصنّع؟ وكيف نزنها ونحسب مركز ثقلها بدقة؟"
+   "text": "في الهنجر طائرة سيسنا 172S خرجت للتو من إعادة طلاء كاملة، وقبلها رُكّبت فيها معدات جديدة وأزيلت أخرى. يسألك المالك: هل ما زال رقم الوزن الفارغ في سجلها صحيحاً؟ الطلاء وحده يضيف وزناً، وقد يزيح مركز الثقل (Center of gravity) نحو الذيل. والطيار يبدأ كل حساب حمولة من هذا الرقم ومن مركز ثقله، فإن كان خاطئاً كان كل حساب بعده خاطئاً.\n\nفصل التسوية والوزن ATA 08 يجيب عن سؤالين: كيف نضع الطائرة في الوضع المرجعي الذي حدده المصنّع؟ وكيف نزنها ونحسب مركز ثقلها بدقة؟"
   },
   {
    "type": "text",
@@ -56,7 +58,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلات التي توضع تحتها الموازين، والدعامة الأمامية التي تؤثر في التسوية، وخزانات الوقود وصمامات تصريفه",
-   "parts": ["main_wheel_tire", "nose_wheel_tire", "nose_gear_strut", "fuel_tank", "fuel_sampler_drain"],
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "nose_gear_strut",
+    "fuel_tank",
+    "fuel_sampler_drain"
+   ],
    "mode": "focus"
   },
   {
@@ -178,9 +186,18 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 6"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, current revision on FAA DRS (leveling means, datum)"},
-  {"id": "IM", "loc": "Section 2, Section 6, Section 8"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, current revision on FAA DRS (leveling means, datum)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Section 6, Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -203,5 +220,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }

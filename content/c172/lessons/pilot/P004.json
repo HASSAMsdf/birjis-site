@@ -6,7 +6,9 @@
  "order": 4,
  "title_ar": "المعدات المطلوبة والمعطلة",
  "title_en": "Required and inoperative equipment",
- "acs": ["I.B"],
+ "acs": [
+  "I.B"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -36,18 +38,29 @@
    "type": "cockpit",
    "label": "اعرض في القمرة الكلاسيكية: عدادات الطيران بالرؤية نهاراً",
    "panel": "classic",
-   "hotspots": ["asi", "altimeter", "tach", "oil_temp_press", "fuel_qty_l_r"]
+   "hotspots": [
+    "asi",
+    "altimeter",
+    "tach",
+    "oil_temp_press",
+    "fuel_qty_l_r"
+   ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في قمرة NXi: الشاشتان اللتان تعرضان هذه المعلومات، والبوصلة، ومفاتيح الأضواء وتسخين البيتو",
    "panel": "nxi",
-   "hotspots": ["pfd", "mfd", "magnetic_compass", "electrical_switches"]
+   "hotspots": [
+    "pfd",
+    "mfd",
+    "magnetic_compass",
+    "electrical_switches"
+   ]
   },
   {
    "type": "text",
    "heading": "طريقة القرار: أربعة أسئلة",
-   "text": "أغلب طائرات 172 تعمل بلا قائمة حد أدنى من المعدات. في هذه الحالة يسمح نموذج FAA بالطيران مع المعدات المعطلة (Inoperative equipment) بشروط، تشرحها النشرة الاستشارية AC 91-67A. اسأل عن الجهاز المعطل أربعة أسئلة: هل تشترطه قواعد التشغيل لهذا النوع من الطيران؟ هل هو في قائمة KOEL أو قائمة معدات الدليل لهذا النوع من التشغيل؟ هل يشترطه توجيه صلاحية؟ هل تشترطه شهادة النوع؟\n\nإن كان الجواب «نعم» لأي سؤال، فالطائرة غير صالحة لهذه الرحلة حتى يُصلح الجهاز أو يصدر تصريح الطيران الخاص. وإن كانت الأجوبة كلها «لا»، فيجب قبل الطيران أن يُزال الجهاز أو يُعطَّل، وأن توضع عليه لوحة إرشادية (Placard) مكتوب عليها «معطل» (INOPERATIVE)، وأن يقرر الطيار أو فني مؤهل أن العطل لا يشكل خطراً على الرحلة."
+   "text": "أغلب طائرات 172 تعمل بلا قائمة حد أدنى من المعدات. في هذه الحالة يسمح نموذج FAA بالطيران مع المعدات المعطلة (Inoperative equipment) بشروط، تشرحها النشرة الاستشارية AC 91-67A. اسأل عن الجهاز المعطل أربعة أسئلة: هل تشترطه قواعد التشغيل لهذا النوع من الطيران؟ هل هو في قائمة KOEL أو قائمة معدات الدليل لهذا النوع من التشغيل؟ هل يشترطه توجيه صلاحية؟ هل تشترطه شهادة النوع؟\n\nإن كان الجواب «نعم» لأي سؤال، فالطائرة غير صالحة لهذه الرحلة حتى يُصلح الجهاز أو يصدر تصريح الطيران الخاص (Special flight permit). وإن كانت الأجوبة كلها «لا»، فيجب قبل الطيران أن يُزال الجهاز أو يُعطَّل، وأن توضع عليه لوحة إرشادية (Placard) مكتوب عليها «معطل» (INOPERATIVE)، وأن يقرر الطيار أو فني مؤهل أن العطل لا يشكل خطراً على الرحلة."
   },
   {
    "type": "steps",
@@ -63,7 +76,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنبوب بيتو المسخّن، وطرف الجناح حيث أضواء الموقع، وجهاز ELT",
-   "parts": ["pitot_static", "wingtip", "elt"],
+   "parts": [
+    "pitot_static",
+    "wingtip",
+    "elt"
+   ],
    "mode": "focus"
   },
   {
@@ -114,8 +131,22 @@
   "elt"
  ],
  "facts_used": [],
- "parts": ["pitot_static", "wingtip", "elt"],
- "cockpit": ["asi", "altimeter", "tach", "oil_temp_press", "fuel_qty_l_r", "pfd", "mfd", "magnetic_compass", "electrical_switches"],
+ "parts": [
+  "pitot_static",
+  "wingtip",
+  "elt"
+ ],
+ "cockpit": [
+  "asi",
+  "altimeter",
+  "tach",
+  "oil_temp_press",
+  "fuel_qty_l_r",
+  "pfd",
+  "mfd",
+  "magnetic_compass",
+  "electrical_switches"
+ ],
  "quiz": [
   {
    "q_ar": "طائرة 172S بلا قائمة MEL وفيها جهاز معطل. أي مما يلي ليس من الأسئلة الأربعة لتقرير الطيران؟",
@@ -174,11 +205,26 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task B"},
-  {"id": "CFR91", "loc": "91.205(b)(11)(14)(16); 91.205(c); 91.213"},
-  {"id": "AC91-67A", "loc": "Operations without an MEL (14 CFR 91.213(d))"},
-  {"id": "PHAK", "loc": "Chapter 9"},
-  {"id": "IM", "loc": "Section 2"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task B"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.205(b)(11)(14)(16); 91.205(c); 91.213"
+  },
+  {
+   "id": "AC91-67A",
+   "loc": "Operations without an MEL (14 CFR 91.213(d))"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -213,5 +259,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }

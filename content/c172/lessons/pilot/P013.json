@@ -26,7 +26,7 @@
   {
    "type": "text",
    "heading": "ثلاثة محاور وثلاثة أسطح رئيسية",
-   "text": "تدور الطائرة حول ثلاثة محاور تمر كلها بمركز الثقل. الجُنيحان (Aileron, ATA 27) على الحافة الخلفية لطرفي الجناحين يحركان الطائرة في الدوران حول المحور الطولي: تدير المقود إلى اليسار فيرتفع الجنيح الأيسر وينزل الأيمن، فيزيد رفع الجناح الأيمن وتميل الطائرة إلى اليسار.\n\nدفة الارتفاع (Elevator, ATA 27) خلف المثبت الأفقي تحرك الأنف حول المحور العرضي: تسحب المقود فترتفع الدفة، فتنخفض مؤخرة الطائرة ويرتفع الأنف. وتدفعه فيحدث العكس.\n\nدفة الاتجاه (Rudder, ATA 27) خلف المثبت العمودي تحرك الأنف يميناً ويساراً حول المحور العمودي. تضغط الدواسة اليمنى فيتجه الأنف إلى اليمين. وعلى الأرض تتصل الدواستان أيضاً بتوجيه العجلة الأمامية، وتفصيل ذلك في الدرس P026.\n\nفي 172S تصل هذه الأسطح بالأوامر وصلاً ميكانيكياً بكابلات (Control cable) وبكرات وأذرع زاوية، بلا معزز هيدروليكي. لذلك تشعر في المقود بضغط الهواء على الأسطح، ويزيد هذا الضغط مع السرعة."
+   "text": "تدور الطائرة حول ثلاثة محاور تمر كلها بمركز الثقل. الجُنيحان (Aileron, ATA 27) على الحافة الخلفية لطرفي الجناحين يحركان الطائرة في الدوران حول المحور الطولي: تدير المقود إلى اليسار فيرتفع الجنيح الأيسر وينزل الأيمن، فيزيد رفع الجناح الأيمن وتميل الطائرة إلى اليسار.\n\nدفة الارتفاع (Elevator, ATA 27) خلف المثبت الأفقي (Horizontal stabilizer) تحرك الأنف حول المحور العرضي: تسحب المقود فترتفع الدفة، فتنخفض مؤخرة الطائرة ويرتفع الأنف. وتدفعه فيحدث العكس.\n\nدفة الاتجاه (Rudder, ATA 27) خلف المثبت العمودي (Vertical stabilizer) تحرك الأنف يميناً ويساراً حول المحور العمودي. تضغط الدواسة اليمنى فيتجه الأنف إلى اليمين. وعلى الأرض تتصل الدواستان أيضاً بتوجيه العجلة الأمامية، وتفصيل ذلك في الدرس P026.\n\nفي 172S تصل هذه الأسطح بالأوامر وصلاً ميكانيكياً بكابلات (Control cable) وبكرات وأذرع زاوية، بلا معزز هيدروليكي. لذلك تشعر في المقود بضغط الهواء على الأسطح، ويزيد هذا الضغط مع السرعة."
   },
   {
    "type": "diagram",
@@ -36,7 +36,14 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم وكابلاتها وبكراتها وأذرعها",
-   "parts": ["aileron", "elevator", "rudder", "control_cable", "pulley", "bellcrank"],
+   "parts": [
+    "aileron",
+    "elevator",
+    "rudder",
+    "control_cable",
+    "pulley",
+    "bellcrank"
+   ],
    "mode": "system"
   },
   {
@@ -58,7 +65,12 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: المقود وعجلة الموازنة وذراع القلّابات وزر فصل الطيار الآلي والموازنة",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "trim_wheel_indicator", "flap_lever_indicator", "ap_trim_disconnect"]
+   "hotspots": [
+    "control_wheel",
+    "trim_wheel_indicator",
+    "flap_lever_indicator",
+    "ap_trim_disconnect"
+   ]
   },
   {
    "type": "steps",
@@ -88,10 +100,46 @@
    "text": "من الأخطاء: الطيران بالموازنة بدل المقود، ونسيان الدواسات في الانعطاف، والحركات الكبيرة المتلاحقة، وإنزال القلّابات فوق حد سرعتها.\n\nالخلاصة: الجنيحان للدوران، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج، والقلّابات للرفع والمقاومة عند السرعة المنخفضة، ولسان الموازنة لإزالة الضغط. افحصها حرة وصحيحة قبل كل إقلاع، والمرجع هو POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["aileron", "elevator", "rudder", "flaps", "trim_tab", "horizontal_stabilizer", "vertical_stabilizer", "adverse_yaw", "coordinated_flight", "slip_skid_indicator", "induced_drag"],
- "facts_used": ["flaps.settings", "flaps.max", "speed.vfe_10", "speed.vfe_10_30"],
- "parts": ["aileron", "elevator", "rudder", "elevator_trim_tab", "wing_flaps", "flap_switch_indicator", "trim_wheel_indicator", "control_wheel", "rudder_pedals", "control_cable", "pulley", "bellcrank", "control_lock"],
- "cockpit": ["control_wheel", "trim_wheel_indicator", "flap_lever_indicator", "ap_trim_disconnect"],
+ "key_terms": [
+  "aileron",
+  "elevator",
+  "rudder",
+  "flaps",
+  "trim_tab",
+  "horizontal_stabilizer",
+  "vertical_stabilizer",
+  "adverse_yaw",
+  "coordinated_flight",
+  "slip_skid_indicator",
+  "induced_drag"
+ ],
+ "facts_used": [
+  "flaps.settings",
+  "flaps.max",
+  "speed.vfe_10",
+  "speed.vfe_10_30"
+ ],
+ "parts": [
+  "aileron",
+  "elevator",
+  "rudder",
+  "elevator_trim_tab",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "trim_wheel_indicator",
+  "control_wheel",
+  "rudder_pedals",
+  "control_cable",
+  "pulley",
+  "bellcrank",
+  "control_lock"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "trim_wheel_indicator",
+  "flap_lever_indicator",
+  "ap_trim_disconnect"
+ ],
  "quiz": [
   {
    "q_ar": "تدير المقود إلى اليسار في الطيران. ماذا يحدث للجنيحين؟",
@@ -150,11 +198,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 6"},
-  {"id": "AFH", "loc": "Chapter 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "CAPCL", "loc": ""}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "CAPCL",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -173,5 +236,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

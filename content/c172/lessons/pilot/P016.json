@@ -26,7 +26,7 @@
   {
    "type": "text",
    "heading": "ماذا يحدث قرب السطح؟",
-   "text": "الجناح الذي يصنع الرفع يدفع الهواء خلفه إلى الأسفل، وهذا هو التيار الهابط (Downwash). وعند طرفيه يلتف الهواء من تحت الجناح إلى فوقه فيصنع دوامات أطراف الجناح (Wingtip vortices). التيار الهابط يميل الريح النسبية التي يلقاها الجناح فعلياً، فيميل الرفع قليلاً إلى الخلف، وهذا الميل هو المقاومة المستحثة (Induced drag).\n\nحين يقترب الجناح من الأرض لا يجد الهواء مكاناً كافياً ليتجه إلى الأسفل، فيضعف التيار الهابط وتضعف الدوامات. النتيجة كما يشرحها PHAK: تقل المقاومة المستحثة، ويصنع الجناح رفعاً أكبر عند زاوية الهجوم نفسها، أو الرفع نفسه بزاوية هجوم أصغر، وتحتاج دفعاً أقل لتحافظ على السرعة."
+   "text": "الجناح الذي يصنع الرفع يدفع الهواء خلفه إلى الأسفل، وهذا هو التيار الهابط (Downwash). وعند طرفيه يلتف الهواء من تحت الجناح إلى فوقه فيصنع دوامات أطراف الجناح (Wingtip vortices). التيار الهابط يميل الريح النسبية (Relative wind) التي يلقاها الجناح فعلياً، فيميل الرفع قليلاً إلى الخلف، وهذا الميل هو المقاومة المستحثة (Induced drag).\n\nحين يقترب الجناح من الأرض لا يجد الهواء مكاناً كافياً ليتجه إلى الأسفل، فيضعف التيار الهابط وتضعف الدوامات. النتيجة كما يشرحها PHAK: تقل المقاومة المستحثة، ويصنع الجناح رفعاً أكبر عند زاوية الهجوم (Angle of attack) نفسها، أو الرفع نفسه بزاوية هجوم أصغر، وتحتاج دفعاً أقل لتحافظ على السرعة."
   },
   {
    "type": "text",
@@ -36,7 +36,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وطرفاه والقلّابات",
-   "parts": ["wing", "wingtip", "wing_flaps"],
+   "parts": [
+    "wing",
+    "wingtip",
+    "wing_flaps"
+   ],
    "mode": "focus"
   },
   {
@@ -58,7 +62,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شريطا السرعة والارتفاع",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "altitude_tape"]
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape"
+   ]
   },
   {
    "type": "callout",
@@ -77,10 +84,35 @@
    "text": "قرب السطح يضعف التيار الهابط ودوامات الأطراف، فتقل المقاومة المستحثة ويصنع الجناح رفعاً أكبر بالزاوية نفسها. لذلك تطفو الطائرة إن هبطت بسرعة زائدة، وقد ترتفع مبكراً في الإقلاع ثم تعجز عن الصعود. اضبط سرعتك في الاقتراب، وأقلع بالسرعة الموصى بها، واستعمل التأثير الأرضي عمداً فقط في الإقلاع من أرض لينة. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["ground_effect", "induced_drag", "downwash", "wingtip_vortices", "lift", "angle_of_attack", "relative_wind", "flare", "touchdown", "density_altitude", "static_port"],
- "facts_used": ["dim.c172_span", "speed.approach_flaps30", "speed.vx_sl", "speed.vy_sl"],
- "parts": ["wing", "wingtip", "wing_flaps", "pitot_static"],
- "cockpit": ["airspeed_tape", "altitude_tape"],
+ "key_terms": [
+  "ground_effect",
+  "induced_drag",
+  "downwash",
+  "wingtip_vortices",
+  "lift",
+  "angle_of_attack",
+  "relative_wind",
+  "flare",
+  "touchdown",
+  "density_altitude",
+  "static_port"
+ ],
+ "facts_used": [
+  "dim.c172_span",
+  "speed.approach_flaps30",
+  "speed.vx_sl",
+  "speed.vy_sl"
+ ],
+ "parts": [
+  "wing",
+  "wingtip",
+  "wing_flaps",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape"
+ ],
  "quiz": [
   {
    "q_ar": "ما السبب الرئيسي لنقص المقاومة المستحثة داخل التأثير الأرضي؟",
@@ -139,11 +171,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 5"},
-  {"id": "AFH", "loc": "Chapter 6"},
-  {"id": "AFH", "loc": "Chapter 9"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "W172", "loc": "Specifications"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "W172",
+   "loc": "Specifications"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -162,5 +209,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

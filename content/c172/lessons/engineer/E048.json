@@ -6,7 +6,10 @@
  "order": 48,
  "title_ar": "الجنيحات",
  "title_en": "Ailerons",
- "ata": ["27", "27-10"],
+ "ata": [
+  "27",
+  "27-10"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -45,7 +48,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيح ومسار تحكمه من عجلة التحكم",
-   "parts": ["aileron", "control_wheel", "bellcrank", "control_cable"],
+   "parts": [
+    "aileron",
+    "control_wheel",
+    "bellcrank",
+    "control_cable"
+   ],
    "mode": "system"
   },
   {
@@ -80,13 +88,35 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الجنيحان يتحركان في اتجاهين متعاكسين فيولّدان الدوران، ومعه انعراج معاكس يقلله التصميم ويصححه الطيار بالدفة. في 172 تصل الحركة بكابلات وأذرع زاوية وكابل موازنة رابط. الفحص يشمل الاتجاه والحرية والارتخاء والمفصلات والموازنة، والقيم كلها من الوثائق المعتمدة."
+   "text": "الجنيحان يتحركان في اتجاهين متعاكسين فيولّدان الدوران، ومعه انعراج معاكس يقلله التصميم ويصححه الطيار بالدفة. في 172 تصل الحركة بكابلات وأذرع زاوية وكابل موازنة رابط. الفحص يشمل الاتجاه والحرية والارتخاء (Free play) والمفصلات والموازنة، والقيم كلها من الوثائق المعتمدة."
   }
  ],
- "key_terms": ["aileron", "adverse_yaw", "differential_aileron", "frise_aileron", "balance_cable", "bellcrank", "control_cable", "balance_weight", "flutter", "free_play", "coordinated_flight", "induced_drag"],
+ "key_terms": [
+  "aileron",
+  "adverse_yaw",
+  "differential_aileron",
+  "frise_aileron",
+  "balance_cable",
+  "bellcrank",
+  "control_cable",
+  "balance_weight",
+  "flutter",
+  "free_play",
+  "coordinated_flight",
+  "induced_drag"
+ ],
  "facts_used": [],
- "parts": ["aileron", "control_wheel", "bellcrank", "control_cable", "pulley", "wing"],
- "cockpit": ["control_wheel"],
+ "parts": [
+  "aileron",
+  "control_wheel",
+  "bellcrank",
+  "control_cable",
+  "pulley",
+  "wing"
+ ],
+ "cockpit": [
+  "control_wheel"
+ ],
  "quiz": [
   {
    "q_ar": "أدار الطيار العجلة يميناً. ماذا يحدث للجنيحين؟",
@@ -134,10 +164,22 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "PHAK", "loc": "Chapter 6"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, control surface movements"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, control surface movements"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -160,5 +202,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

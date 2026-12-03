@@ -30,7 +30,7 @@
   {
    "type": "text",
    "heading": "التيار الحلزوني",
-   "text": "الهواء الذي تدفعه المروحة إلى الخلف لا يسير مستقيماً، بل يلتف حول جسم الطائرة في حلزون باتجاه دوران المروحة. هذا التيار الحلزوني (Spiraling slipstream) يصعد من تحت الجسم ويضرب المثبت العمودي من جهته اليسرى، فيدفع الذيل إلى اليمين والأنف إلى اليسار.\n\nيشتد أثره حين تكون القدرة عالية والسرعة منخفضة، لأن الحلزون يكون أضيق والتفافه أشد. وفي السرعات العالية يتمدد الحلزون فيقل أثره."
+   "text": "الهواء الذي تدفعه المروحة إلى الخلف لا يسير مستقيماً، بل يلتف حول جسم الطائرة في حلزون باتجاه دوران المروحة. هذا التيار الحلزوني (Spiraling slipstream) يصعد من تحت الجسم ويضرب المثبت العمودي (Vertical stabilizer) من جهته اليسرى، فيدفع الذيل إلى اليمين والأنف إلى اليسار.\n\nيشتد أثره حين تكون القدرة عالية والسرعة منخفضة، لأن الحلزون يكون أضيق والتفافه أشد. وفي السرعات العالية يتمدد الحلزون فيقل أثره."
   },
   {
    "type": "text",
@@ -45,25 +45,34 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة ومخروطها والمثبت العمودي ودفة الاتجاه",
-   "parts": ["propeller", "spinner", "vertical_stabilizer", "rudder"],
+   "parts": [
+    "propeller",
+    "spinner",
+    "vertical_stabilizer",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "متى تشتد ومتى تخف؟",
-   "text": "تجتمع الأسباب الأربعة حين تكون القدرة عالية والسرعة منخفضة وزاوية الهجوم كبيرة: الإقلاع، والصعود بسرعة {{fact:speed.vy_sl}} أو {{fact:speed.vx_sl}} عند مستوى البحر، والطيران البطيء، والانهيار مع القدرة، وإعادة المحاولة. يذكر PHAK أن المصممين يضبطون الطائرة عادة لتكون متوازنة في طيران الإبحار، فيبقى على الطيار أن يصحح في المراحل الأخرى.\n\nالتصحيح الأساسي دواسة دفة الاتجاه (Rudder, ATA 27) اليمنى، بقدر يبقي مؤشر الانزلاق (Slip/skid indicator) في الوسط والأنف على الاتجاه المطلوب. في الإقلاع زد الضغط تدريجياً مع زيادة القدرة والسرعة، ثم حافظ عليه في الصعود. وحين تخفض القدرة للنزول تقل الحاجة إليه، فخففه أيضاً."
+   "text": "تجتمع الأسباب الأربعة حين تكون القدرة عالية والسرعة منخفضة وزاوية الهجوم كبيرة: الإقلاع، والصعود بسرعة {{fact:speed.vy_sl}} أو {{fact:speed.vx_sl}} عند مستوى البحر، والطيران البطيء، والانهيار مع القدرة، وإعادة المحاولة (Go-around). يذكر PHAK أن المصممين يضبطون الطائرة عادة لتكون متوازنة في طيران الإبحار، فيبقى على الطيار أن يصحح في المراحل الأخرى.\n\nالتصحيح الأساسي دواسة دفة الاتجاه (Rudder, ATA 27) اليمنى، بقدر يبقي مؤشر الانزلاق (Slip/skid indicator) في الوسط والأنف على الاتجاه المطلوب. في الإقلاع زد الضغط تدريجياً مع زيادة القدرة والسرعة، ثم حافظ عليه في الصعود. وحين تخفض القدرة للنزول تقل الحاجة إليه، فخففه أيضاً."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف ومثلث الانزلاق تحته",
    "panel": "nxi",
-   "hotspots": ["attitude"]
+   "hotspots": [
+    "attitude"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: منسّق الانعطاف وكرة الانزلاق",
    "panel": "classic",
-   "hotspots": ["turn_coordinator"]
+   "hotspots": [
+    "turn_coordinator"
+   ]
   },
   {
    "type": "callout",
@@ -82,10 +91,37 @@
    "text": "من الأخطاء: تصحيح الاتجاه بالجنيحين وحدهما فتطير الطائرة منزلقة، وترك الدواسة اليمنى فجأة بعد الإقلاع، ونسيان أن الحاجة إليها تتغير مع كل تغيير في القدرة أو السرعة.\n\nالخلاصة: رد فعل العزم والتيار الحلزوني والحمل غير المتماثل والمبادرة الجيروسكوبية تدفع الأنف إلى اليسار، وأشدها عند القدرة العالية والسرعة المنخفضة. تصحيحها دواسة يمنى بقدر يبقي مؤشر الانزلاق في الوسط. والمرجع العملي مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["propeller", "rudder", "vertical_stabilizer", "angle_of_attack", "slip_skid_indicator", "coordinated_flight", "torque_reaction", "spiraling_slipstream", "p_factor", "gyroscopic_precession", "go_around"],
- "facts_used": ["engine.model", "speed.vy_sl", "speed.vx_sl"],
- "parts": ["propeller", "spinner", "engine_io360", "vertical_stabilizer", "rudder", "rudder_pedals"],
- "cockpit": ["attitude", "turn_coordinator", "throttle"],
+ "key_terms": [
+  "propeller",
+  "rudder",
+  "vertical_stabilizer",
+  "angle_of_attack",
+  "slip_skid_indicator",
+  "coordinated_flight",
+  "torque_reaction",
+  "spiraling_slipstream",
+  "p_factor",
+  "gyroscopic_precession",
+  "go_around"
+ ],
+ "facts_used": [
+  "engine.model",
+  "speed.vy_sl",
+  "speed.vx_sl"
+ ],
+ "parts": [
+  "propeller",
+  "spinner",
+  "engine_io360",
+  "vertical_stabilizer",
+  "rudder",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "attitude",
+  "turn_coordinator",
+  "throttle"
+ ],
  "quiz": [
   {
    "q_ar": "في الصعود بقدرة عالية وزاوية هجوم كبيرة، أي شفرة من المروحة تصنع دفعاً أكبر في 172S؟",
@@ -144,11 +180,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 5"},
-  {"id": "AFH", "loc": "Chapter 6"},
-  {"id": "PHAK8", "loc": "Chapter 8"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 4"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -163,5 +214,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

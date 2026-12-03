@@ -6,7 +6,12 @@
  "order": 91,
  "title_ar": "النظام الكهربائي 28 فولت",
  "title_en": "28 V electrical system (ATA 24)",
- "ata": ["24", "24-30", "24-40", "24-60"],
+ "ata": [
+  "24",
+  "24-30",
+  "24-40",
+  "24-60"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,7 +35,7 @@
   {
    "type": "text",
    "heading": "المصادر والتحكم",
-   "text": "المولد المتناوب (Alternator, ATA 24) مصدر الطاقة في الطيران، يديره المحرك بسير، وقدرته حسب دليل المعلومات {{fact:elec.alternator}}. في داخله ملف المجال (Field winding) على الجزء الدوار، يغذيه تيار صغير يصنع مجالاً مغناطيسياً، وحوله ملفات ثابتة يتولد فيها تيار متناوب، ثم تحوّله ثنائيات المقوّم (Rectifier) الداخلية إلى تيار مستمر.\n\nوحدة تحكم المولد (Alternator control unit) تقيس جهد النظام وتغيّر تيار ملف المجال فيبقى الجهد ثابتاً مع تغير الأحمال والدورات. وفيها الحماية من الجهد الزائد (Overvoltage protection): إن ارتفع الجهد فوق حد معين قطعت تيار المجال ففصلت المولد. وتشغّل تنبيه الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}.\n\nوالبطارية الرئيسية بطارية رصاص حمضية (Lead-acid battery) جهدها {{fact:elec.battery}}، أقل من جهد النظام عن قصد، فيشحنها المولد ما دام يعمل. وفي طائرات NXi بطارية احتياطية تغذي الناقل الأساسي وحده لمدة {{fact:elec.stby_batt_min}} على الأقل، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي الإلكتروني تكفيه {{fact:elec.gi275_batt_min}} على الأقل. وهناك مقبس للطاقة الخارجية يصل عبر مرحّله."
+   "text": "المولد المتناوب (Alternator, ATA 24) مصدر الطاقة في الطيران، يديره المحرك بسير، وقدرته حسب دليل المعلومات {{fact:elec.alternator}}. في داخله ملف المجال (Field winding) على الجزء الدوار، يغذيه تيار صغير يصنع مجالاً مغناطيسياً، وحوله ملفات ثابتة يتولد فيها تيار متناوب، ثم تحوّله ثنائيات المقوّم (Rectifier) الداخلية إلى تيار مستمر.\n\nوحدة تحكم المولد (Alternator control unit) تقيس جهد النظام وتغيّر تيار ملف المجال فيبقى الجهد ثابتاً مع تغير الأحمال والدورات. وفيها الحماية من الجهد الزائد (Overvoltage protection): إن ارتفع الجهد فوق حد معين قطعت تيار المجال ففصلت المولد. وتشغّل تنبيه الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}.\n\nوالبطارية الرئيسية بطارية رصاص حمضية (Lead-acid battery) جهدها {{fact:elec.battery}}، أقل من جهد النظام عن قصد، فيشحنها المولد ما دام يعمل. وفي طائرات NXi بطارية احتياطية تغذي الناقل الأساسي (Essential bus) وحده لمدة {{fact:elec.stby_batt_min}} على الأقل، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي الإلكتروني تكفيه {{fact:elec.gi275_batt_min}} على الأقل. وهناك مقبس للطاقة الخارجية يصل عبر مرحّله."
   },
   {
    "type": "diagram",
@@ -40,7 +45,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية والمولد وسيره ووحدة تحكمه ووحدة توزيع الطاقة ومقبس الطاقة الخارجية",
-   "parts": ["battery", "alternator_belt", "alternator_control_unit", "power_distribution_jbox", "external_power_receptacle"],
+   "parts": [
+    "battery",
+    "alternator_belt",
+    "alternator_control_unit",
+    "power_distribution_jbox",
+    "external_power_receptacle"
+   ],
    "mode": "system"
   },
   {
@@ -52,7 +63,13 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي ومفتاح الإلكترونيات ومفتاح البطارية الاحتياطية وقراءات الجهد والتيار",
    "panel": "nxi",
-   "hotspots": ["master_switch", "avionics_switch", "stby_batt_switch", "eis_strip", "cb_bus1"]
+   "hotspots": [
+    "master_switch",
+    "avionics_switch",
+    "stby_batt_switch",
+    "eis_strip",
+    "cb_bus1"
+   ]
   },
   {
    "type": "text",
@@ -88,10 +105,51 @@
    "text": "نظام 172S تيار مستمر أحادي السلك: المولد مصدر الطيران، ووحدة تحكمه تنظم الجهد وتحميه، والبطارية الرئيسية للتشغيل والاحتياط، والاحتياطية للناقل الأساسي. المرحّلات تبقي الكابلات الثقيلة في حجرة المحرك، والنواقل والقواطع توزع وتحمي. ابحث أولاً في الأطراف والأرضي، وشخّص الشحن من السير إلى المجال إلى الخرج."
   }
  ],
- "key_terms": ["alternator", "field_winding", "rectifier", "alternator_control_unit", "overvoltage_protection", "lead_acid_battery", "standby_battery", "single_wire_system", "contactor", "bus_bar", "essential_bus", "ammeter"],
- "facts_used": ["elec.system", "elec.alternator", "elec.low_volts", "elec.battery", "elec.stby_batt_min", "cockpit.gi275_after", "elec.gi275_batt_min"],
- "parts": ["battery", "alternator_belt", "alternator_control_unit", "power_distribution_jbox", "master_avionics_switches", "external_power_receptacle", "g1000_displays_gi275", "firewall"],
- "cockpit": ["master_switch", "avionics_switch", "stby_batt_switch", "eis_strip", "cb_bus1", "cb_bus2", "cb_ess_bus", "cb_xfeed", "ammeter_vacuum", "annunciators"],
+ "key_terms": [
+  "alternator",
+  "field_winding",
+  "rectifier",
+  "alternator_control_unit",
+  "overvoltage_protection",
+  "lead_acid_battery",
+  "standby_battery",
+  "single_wire_system",
+  "contactor",
+  "bus_bar",
+  "essential_bus",
+  "ammeter"
+ ],
+ "facts_used": [
+  "elec.system",
+  "elec.alternator",
+  "elec.low_volts",
+  "elec.battery",
+  "elec.stby_batt_min",
+  "cockpit.gi275_after",
+  "elec.gi275_batt_min"
+ ],
+ "parts": [
+  "battery",
+  "alternator_belt",
+  "alternator_control_unit",
+  "power_distribution_jbox",
+  "master_avionics_switches",
+  "external_power_receptacle",
+  "g1000_displays_gi275",
+  "firewall"
+ ],
+ "cockpit": [
+  "master_switch",
+  "avionics_switch",
+  "stby_batt_switch",
+  "eis_strip",
+  "cb_bus1",
+  "cb_bus2",
+  "cb_ess_bus",
+  "cb_xfeed",
+  "ammeter_vacuum",
+  "annunciators"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا جهد البطارية الرئيسية {{fact:elec.battery}} أقل من جهد النظام {{fact:elec.system}}؟",
@@ -150,13 +208,34 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 9 (Aircraft Electrical System)"},
-  {"id": "GEN", "loc": "Chapter 12 (fundamentals of electricity) (verify chapter)"},
-  {"id": "AC43.13", "loc": "Chapter 11 (Aircraft Electrical Systems: batteries) (verify section)"},
-  {"id": "P43D", "loc": "(c)"},
-  {"id": "PHAK", "loc": "Chapter 7 (electrical system)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "Electrical system (standby battery, GI 275)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 9 (Aircraft Electrical System)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12 (fundamentals of electricity) (verify chapter)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11 (Aircraft Electrical Systems: batteries) (verify section)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (electrical system)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Electrical system (standby battery, GI 275)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

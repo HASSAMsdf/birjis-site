@@ -26,7 +26,7 @@
   {
    "type": "text",
    "heading": "المقياس والشبكة والطبعة",
-   "text": "الخريطة القطاعية مصممة للطيران بالرؤية في الطائرات البطيئة والمتوسطة، ومقياسها {{fact:chart.sectional_scale}}. شبكتها من خطوط العرض (Latitude) الممتدة شرقاً وغرباً، وتقيس البعد عن خط الاستواء، وخطوط الطول (Longitude) الممتدة شمالاً وجنوباً. بها تحدد موقع أي نقطة، وتقيس المسار الحقيقي بالمنقلة على خط طول قريب من منتصف المسار.\n\nولكل خريطة طبعة بتاريخ، وتُستبدل الطبعات كل {{fact:chart.sectional_cycle_days}} تقريباً. الطيران بطبعة منتهية يعني أبراجاً جديدة غير مرسومة وتغييرات في المجال الجوي والترددات. وما يتغير بين الطبعات تجده في دليل المطارات (Chart Supplement) وفي النوتام. وقبل أي شيء اقرأ مفتاح الرموز في الخريطة نفسها، ففيه تفسير كل ما يأتي."
+   "text": "الخريطة القطاعية مصممة للطيران بالرؤية في الطائرات البطيئة والمتوسطة، ومقياسها {{fact:chart.sectional_scale}}. شبكتها من خطوط العرض (Latitude) الممتدة شرقاً وغرباً، وتقيس البعد عن خط الاستواء، وخطوط الطول (Longitude) الممتدة شمالاً وجنوباً. بها تحدد موقع أي نقطة، وتقيس المسار الحقيقي بالمنقلة على خط طول قريب من منتصف المسار.\n\nولكل خريطة طبعة بتاريخ، وتُستبدل الطبعات كل {{fact:chart.sectional_cycle_days}} تقريباً. الطيران بطبعة منتهية يعني أبراجاً جديدة غير مرسومة وتغييرات في المجال الجوي والترددات. وما يتغير بين الطبعات تجده في دليل المطارات (Chart Supplement) وفي النوتام (NOTAM). وقبل أي شيء اقرأ مفتاح الرموز في الخريطة نفسها، ففيه تفسير كل ما يأتي."
   },
   {
    "type": "text",
@@ -64,7 +64,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الخريطة المتحركة وعصا مداها، وشريط الارتفاع الذي تقارنه بأرقام الخريطة",
    "panel": "nxi",
-   "hotspots": ["mfd", "joystick", "altitude_tape"]
+   "hotspots": [
+    "mfd",
+    "joystick",
+    "altitude_tape"
+   ]
   },
   {
    "type": "callout",
@@ -116,7 +120,11 @@
   "airspace.class_e_floor_common"
  ],
  "parts": [],
- "cockpit": ["mfd", "joystick", "altitude_tape"],
+ "cockpit": [
+  "mfd",
+  "joystick",
+  "altitude_tape"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يمثل رقم أقصى ارتفاع (MEF) في مربع على الخريطة القطاعية؟",
@@ -175,10 +183,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 16 (Aeronautical charts: sectional charts, latitude and longitude)"},
-  {"id": "PHAK", "loc": "Chapter 15 (Airspace and its chart depiction)"},
-  {"id": "CUG", "loc": "VFR terms and symbols: airports, obstructions, MEF, airspace, navaids (verify section names)"},
-  {"id": "AIM", "loc": "Chapter 3, Sections 2 and 4 (controlled airspace; special use airspace)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Aeronautical charts: sectional charts, latitude and longitude)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15 (Airspace and its chart depiction)"
+  },
+  {
+   "id": "CUG",
+   "loc": "VFR terms and symbols: airports, obstructions, MEF, airspace, navaids (verify section names)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 3, Sections 2 and 4 (controlled airspace; special use airspace)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

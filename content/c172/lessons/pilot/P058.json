@@ -6,7 +6,9 @@
  "order": 58,
  "title_ar": "تخطيط الرحلة وتقديم خطة الطيران",
  "title_en": "Cross-country planning and flight plans",
- "acs": ["I.D"],
+ "acs": [
+  "I.D"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -25,7 +27,7 @@
   {
    "type": "text",
    "heading": "المسار والارتفاع",
-   "text": "ابدأ بالخريطة القطاعية (P053): ارسم خطاً من المغادرة إلى الوصول، ثم عدّله ليتجنب المجالات المقيدة والتضاريس العالية والمساحات الخالية من أماكن الهبوط، وليمر قرب مطارات تصلح للتحويل. أحياناً يكون المسار الأطول قليلاً هو الأذكى.\n\nثم اختر الارتفاع: فوق أرقام أقصى ارتفاع على المسار بهامش، وتحت الغيوم بالبعد المطلوب، وحيث الريح أنسب. وفي نموذج FAA، حين تطير مستوياً على ارتفاع يزيد على {{fact:vfr.cruise_alt_min_agl}} فوق السطح وتحت المجال الجوي من الفئة A، تتبع قاعدة ارتفاعات الطيران المستوي بالرؤية (VFR cruising altitudes). للمسار المغناطيسي من الشمال مروراً بالشرق حتى ما قبل الجنوب ارتفاع بآلاف فردية زائد {{fact:vfr.cruise_alt_offset}}، ومن الجنوب مروراً بالغرب حتى ما قبل الشمال آلاف زوجية زائد المقدار نفسه. القاعدة تعتمد على المسار المغناطيسي، لا على اتجاه المقدمة."
+   "text": "ابدأ بالخريطة القطاعية (P053): ارسم خطاً من المغادرة إلى الوصول، ثم عدّله ليتجنب المجالات المقيدة والتضاريس العالية والمساحات الخالية من أماكن الهبوط، وليمر قرب مطارات تصلح للتحويل. أحياناً يكون المسار الأطول قليلاً هو الأذكى.\n\nثم اختر الارتفاع: فوق أرقام أقصى ارتفاع على المسار بهامش، وتحت الغيوم بالبعد المطلوب، وحيث الريح أنسب. وفي نموذج FAA، حين تطير مستوياً على ارتفاع يزيد على {{fact:vfr.cruise_alt_min_agl}} فوق السطح وتحت المجال الجوي من الفئة A، تتبع قاعدة ارتفاعات الطيران المستوي بالرؤية (VFR cruising altitudes). للمسار المغناطيسي من الشمال مروراً بالشرق حتى ما قبل الجنوب ارتفاع بآلاف فردية زائد {{fact:vfr.cruise_alt_offset}}، ومن الجنوب مروراً بالغرب حتى ما قبل الشمال آلاف زوجية زائد المقدار نفسه. القاعدة تعتمد على المسار المغناطيسي (Magnetic course, MC)، لا على اتجاه المقدمة."
   },
   {
    "type": "steps",
@@ -49,7 +51,10 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الوقود وحجرة الأمتعة، وكلاهما يدخل في حساب الوقود والوزن والاتزان",
-   "parts": ["fuel_tank", "baggage_compartment"],
+   "parts": [
+    "fuel_tank",
+    "baggage_compartment"
+   ],
    "mode": "focus"
   },
   {
@@ -61,7 +66,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح صفحة الخطة ومقبض إدارة الرحلة والخريطة، لتدخل المسار نفسه الذي في سجلك",
    "panel": "nxi",
-   "hotspots": ["fpl", "fms_knob", "mfd"]
+   "hotspots": [
+    "fpl",
+    "fms_knob",
+    "mfd"
+   ]
   },
   {
    "type": "callout",
@@ -83,7 +92,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "اختيار الارتفاع باتجاه المقدمة بدل المسار المغناطيسي. ونسيان تفعيل خطة الطيران أو إغلاقها. والتخطيط بلا ريح، أو بالسعة الكلية للوقود. وإهمال النوتام وقيود الطيران المؤقتة. وعدم اختيار بديل قبل الإقلاع. وخطة على الورق لا تطابق ما أُدخل في نظام الملاحة."
+   "text": "اختيار الارتفاع باتجاه المقدمة بدل المسار المغناطيسي. ونسيان تفعيل خطة الطيران أو إغلاقها. والتخطيط بلا ريح، أو بالسعة الكلية للوقود. وإهمال النوتام (NOTAM) وقيود الطيران المؤقتة. وعدم اختيار بديل قبل الإقلاع. وخطة على الورق لا تطابق ما أُدخل في نظام الملاحة."
   },
   {
    "type": "text",
@@ -115,8 +124,15 @@
   "reg.vfr_reserve_night",
   "flightplan.sar_after_eta"
  ],
- "parts": ["fuel_tank", "baggage_compartment"],
- "cockpit": ["fpl", "fms_knob", "mfd"],
+ "parts": [
+  "fuel_tank",
+  "baggage_compartment"
+ ],
+ "cockpit": [
+  "fpl",
+  "fms_knob",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "ما الغرض الأساسي من خطة الطيران للطيران بالرؤية في نموذج FAA؟",
@@ -175,12 +191,30 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task D (Cross-Country Flight Planning)"},
-  {"id": "PHAK", "loc": "Chapter 16 (Flight planning, the navigation log, filing a VFR flight plan)"},
-  {"id": "AIM", "loc": "Chapter 5, Section 1 (preflight; VFR flight plans) and Chapter 6, Section 2 (search and rescue) (verify paragraphs)"},
-  {"id": "CFR91", "loc": "91.103; 91.151(a); 91.159"},
-  {"id": "IM", "loc": "Section 2 (maximum weight, usable fuel)"},
-  {"id": "IM", "loc": "Section 5 (performance)"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task D (Cross-Country Flight Planning)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Flight planning, the navigation log, filing a VFR flight plan)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 5, Section 1 (preflight; VFR flight plans) and Chapter 6, Section 2 (search and rescue) (verify paragraphs)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.103; 91.151(a); 91.159"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (maximum weight, usable fuel)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5 (performance)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

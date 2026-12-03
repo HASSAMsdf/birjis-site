@@ -6,7 +6,12 @@
  "order": 80,
  "title_ar": "فحص العادم وخطر أول أكسيد الكربون",
  "title_en": "Exhaust system and carbon-monoxide risk",
- "ata": ["78", "78-10", "78-20", "21-40"],
+ "ata": [
+  "78",
+  "78-10",
+  "78-20",
+  "21-40"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,7 +35,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأنابيب الصاعدة والكاتم مع غلاف التسخين وأنبوب العادم الخلفي",
-   "parts": ["exhaust_riser", "muffler_heat_shroud", "tailpipe", "cylinder_assembly", "firewall"],
+   "parts": [
+    "exhaust_riser",
+    "muffler_heat_shroud",
+    "tailpipe",
+    "cylinder_assembly",
+    "firewall"
+   ],
    "mode": "xray"
   },
   {
@@ -41,7 +52,7 @@
   {
    "type": "text",
    "heading": "ماذا يطلب القانون؟",
-   "text": "في الفحص السنوي وفحص 100 ساعة تطلب الفقرة (d) من الملحق D في Part 43، ضمن مجموعة المحرك والكنّة، فحص أنابيب العادم بحثاً عن الشقوق والعيوب وسوء التثبيت، وفحص الأنظمة كلها بحثاً عن سوء التركيب وسوء الحالة العامة والعيوب وضعف التثبيت. وهذا نموذج FAA؛ أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضيف أو تختلف، ودليل الصيانة قد يطلب فحوصاً أكثر تفصيلاً."
+   "text": "في الفحص السنوي (Annual inspection) وفحص 100 ساعة تطلب الفقرة (d) من الملحق D في Part 43، ضمن مجموعة المحرك والكنّة، فحص أنابيب العادم بحثاً عن الشقوق والعيوب وسوء التثبيت، وفحص الأنظمة كلها بحثاً عن سوء التركيب وسوء الحالة العامة والعيوب وضعف التثبيت. وهذا نموذج FAA؛ أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضيف أو تختلف، ودليل الصيانة قد يطلب فحوصاً أكثر تفصيلاً."
   },
   {
    "type": "steps",
@@ -72,7 +83,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبضا التدفئة والهواء اللذان يغلقهما الطيار عند الشك في أول أكسيد الكربون",
    "panel": "nxi",
-   "hotspots": ["cabin_heat", "cabin_air"]
+   "hotspots": [
+    "cabin_heat",
+    "cabin_air"
+   ]
   },
   {
    "type": "check",
@@ -85,10 +99,33 @@
    "text": "العادم يعمل في حرارة واهتزاز دائمين، فيتشقق ويرق ويرتخي. والشق تحت غلاف التسخين يعني أول أكسيد الكربون في المقصورة. افحص كل الأجزاء بعد نزع الغلاف، وابحث عن الترسبات حول الوصلات، وانظر داخل الكاتم، واختبر التسرب حين يطلب الدليل. استبدل أو أصلح بالطرق المعتمدة، وشغّل وافحص بعد العمل، وسجّل كل شيء."
   }
  ],
- "key_terms": ["exhaust_system", "exhaust_riser", "muffler", "heat_shroud", "slip_joint", "muffler_baffle", "exhaust_leak_test", "carbon_monoxide", "co_detector", "hypemic_hypoxia", "annual_inspection"],
+ "key_terms": [
+  "exhaust_system",
+  "exhaust_riser",
+  "muffler",
+  "heat_shroud",
+  "slip_joint",
+  "muffler_baffle",
+  "exhaust_leak_test",
+  "carbon_monoxide",
+  "co_detector",
+  "hypemic_hypoxia",
+  "annual_inspection"
+ ],
  "facts_used": [],
- "parts": ["exhaust_riser", "muffler_heat_shroud", "tailpipe", "cylinder_assembly", "firewall", "cowling_baffling", "cabin_heat_air_controls"],
- "cockpit": ["cabin_heat", "cabin_air"],
+ "parts": [
+  "exhaust_riser",
+  "muffler_heat_shroud",
+  "tailpipe",
+  "cylinder_assembly",
+  "firewall",
+  "cowling_baffling",
+  "cabin_heat_air_controls"
+ ],
+ "cockpit": [
+  "cabin_heat",
+  "cabin_air"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يُنزع غلاف التسخين عند فحص كاتم الصوت؟",
@@ -147,13 +184,34 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 3 (reciprocating engine exhaust systems)"},
-  {"id": "AC43.13", "loc": "Chapter 8 (exhaust systems section) (verify)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "AF", "loc": "Chapter 16 (exhaust shroud heaters; carbon monoxide detectors)"},
-  {"id": "PHAK", "loc": "Chapter 17 (carbon monoxide poisoning)"},
-  {"id": "AIM", "loc": "Chapter 8, Section 1 (carbon monoxide poisoning in flight) (verify paragraph)"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "PP",
+   "loc": "Chapter 3 (reciprocating engine exhaust systems)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8 (exhaust systems section) (verify)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16 (exhaust shroud heaters; carbon monoxide detectors)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17 (carbon monoxide poisoning)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 8, Section 1 (carbon monoxide poisoning in flight) (verify paragraph)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

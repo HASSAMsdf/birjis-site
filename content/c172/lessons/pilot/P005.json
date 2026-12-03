@@ -45,14 +45,21 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزان الوقود ومنطقة الأمتعة والعجلة الرئيسية، وأرقامها في الأقسام 1 و6 و8",
-   "parts": ["fuel_tank", "baggage_compartment", "main_wheel_tire"],
+   "parts": [
+    "fuel_tank",
+    "baggage_compartment",
+    "main_wheel_tire"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ألوان شريط السرعة تأتي من القسم 2، وكذلك علامات حدود المحرك في شريط مؤشراته على حافة الشاشة متعددة الوظائف",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "mfd"]
+   "hotspots": [
+    "airspeed_tape",
+    "mfd"
+   ]
   },
   {
    "type": "text",
@@ -95,7 +102,7 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "دليل تشغيل الطيار مرتب في تسعة أقسام قياسية: عام، والحدود، والطوارئ، والإجراءات العادية، والأداء، والوزن والاتزان، والأنظمة، والخدمة، والملاحق. في 172S هو الدليل المعتمد لطائرتك ويجب أن يكون على متنها. ودليل المعلومات للدراسة فقط، وأرقام هذا الموقع منه، فلا تشغّل بها."
+   "text": "دليل تشغيل الطيار مرتب في تسعة أقسام قياسية: عام، والحدود، والطوارئ، والإجراءات العادية، والأداء، والوزن والاتزان (Weight and balance)، والأنظمة، والخدمة، والملاحق. في 172S هو الدليل المعتمد لطائرتك ويجب أن يكون على متنها. ودليل المعلومات للدراسة فقط، وأرقام هذا الموقع منه، فلا تشغّل بها."
   }
  ],
  "key_terms": [
@@ -123,8 +130,15 @@
   "tire.main_pressure",
   "oil.sump"
  ],
- "parts": ["fuel_tank", "baggage_compartment", "main_wheel_tire"],
- "cockpit": ["airspeed_tape", "mfd"],
+ "parts": [
+  "fuel_tank",
+  "baggage_compartment",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "أي قسم من الدليل يحوي حدود السرعة والوزن الأقصى ومدى مركز الثقل، وهو معتمد من FAA؟",
@@ -183,8 +197,14 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 9"},
-  {"id": "IM", "loc": "Sections 1, 2, 4, 6, 7, 8"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 1, 2, 4, 6, 7, 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -215,5 +235,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

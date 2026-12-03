@@ -6,7 +6,10 @@
  "order": 19,
  "title_ar": "نظام فصول ATA iSpec 2200",
  "title_en": "ATA iSpec 2200 chapter system",
- "ata": ["00", "05"],
+ "ata": [
+  "00",
+  "05"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +23,7 @@
   {
    "type": "text",
    "heading": "لغة واحدة لكل الطائرات",
-   "text": "مهندس في مطار عراقي يعمل اليوم على سيسنا 172S، وغداً يساعد في فحص طائرة نقل كبيرة. الطائرتان مختلفتان تماماً، لكن إن أراد جهاز الهبوط في كلتيهما فهو يفتح الفصل 32 في دليل الصيانة (Maintenance Manual). هذا هو نظام فصول ATA (ATA chapter): ترقيم موحد لأنظمة الطائرة وأجزائها، تستعمله أدلة الصيانة، وكتالوج القطع المصوّر (Illustrated Parts Catalog, IPC)، وتقارير الأعطال، وسجلات الموثوقية.\n\nبدأ النظام مواصفةً لجمعية النقل الجوي الأمريكية اسمها ATA Spec 100، ثم دُمجت لاحقاً في مواصفة أوسع هي iSpec 2200. ويشرح كتاب المهندس العام من FAA هذا الترقيم ضمن حديثه عن وثائق الصيانة."
+   "text": "مهندس في مطار عراقي يعمل اليوم على سيسنا 172S، وغداً يساعد في فحص طائرة نقل كبيرة. الطائرتان مختلفتان تماماً، لكن إن أراد جهاز الهبوط (Landing gear) في كلتيهما فهو يفتح الفصل 32 في دليل الصيانة (Maintenance Manual). هذا هو نظام فصول ATA (ATA chapter): ترقيم موحد لأنظمة الطائرة وأجزائها، تستعمله أدلة الصيانة، وكتالوج القطع المصوّر (Illustrated Parts Catalog, IPC)، وتقارير الأعطال، وسجلات الموثوقية.\n\nبدأ النظام مواصفةً لجمعية النقل الجوي الأمريكية اسمها ATA Spec 100، ثم دُمجت لاحقاً في مواصفة أوسع هي iSpec 2200. ويشرح كتاب المهندس العام من FAA هذا الترقيم ضمن حديثه عن وثائق الصيانة."
   },
   {
    "type": "text",
@@ -46,7 +49,14 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع من فصول مختلفة (المروحة، والمغناطيس، ومنتقي الوقود، ودعامة العجلة، ودفة الارتفاع، والبطارية)",
-   "parts": ["propeller", "magnetos", "fuel_selector_valve", "main_gear_strut", "elevator", "battery"],
+   "parts": [
+    "propeller",
+    "magnetos",
+    "fuel_selector_valve",
+    "main_gear_strut",
+    "elevator",
+    "battery"
+   ],
    "mode": "system"
   },
   {
@@ -58,7 +68,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: عناصر من فصول مختلفة (الشاشة الرئيسية، ومنتقي الوقود، والمفتاح الرئيسي)",
    "panel": "nxi",
-   "hotspots": ["pfd", "fuel_selector", "master_switch"]
+   "hotspots": [
+    "pfd",
+    "fuel_selector",
+    "master_switch"
+   ]
   },
   {
    "type": "callout",
@@ -166,9 +180,18 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "ATA", "loc": "ATA 100 chapter list"},
-  {"id": "IPC", "loc": ""}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "ATA",
+   "loc": "ATA 100 chapter list"
+  },
+  {
+   "id": "IPC",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -203,5 +226,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }

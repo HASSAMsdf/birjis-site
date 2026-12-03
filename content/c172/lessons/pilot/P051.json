@@ -6,7 +6,9 @@
  "order": 51,
  "title_ar": "منتجات الطقس",
  "title_en": "Weather products: GFA, AIRMET, SIGMET, PIREP",
- "acs": ["I.C"],
+ "acs": [
+  "I.C"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -25,7 +27,7 @@
   {
    "type": "text",
    "heading": "خرائط GFA",
-   "text": "خرائط التنبؤات الرسومية للطيران (Graphical Forecasts for Aviation, GFA) أداة على الإنترنت في الولايات المتحدة تجمع على خريطة واحدة الأرصاد والتنبؤات: السقف والرؤية، والغيوم، والطقس الحاضر، والجليد، والاضطراب، والرياح في الأعلى، مع إمكانية اختيار الوقت والارتفاع. وقد حلت محل نشرة التنبؤ المنطقي المكتوبة لمعظم البلاد.\n\nقيمتها أنها تريك الصورة الكبيرة على طول مسارك، فتعرف أين يسوء الطقس قبل أن تقرأ تقارير المطارات واحداً واحداً."
+   "text": "خرائط التنبؤات الرسومية للطيران (Graphical Forecasts for Aviation, GFA) أداة على الإنترنت في الولايات المتحدة تجمع على خريطة واحدة الأرصاد والتنبؤات: السقف والرؤية، والغيوم، والطقس الحاضر، والجليد، والاضطراب (Turbulence)، والرياح في الأعلى، مع إمكانية اختيار الوقت والارتفاع. وقد حلت محل نشرة التنبؤ المنطقي المكتوبة لمعظم البلاد.\n\nقيمتها أنها تريك الصورة الكبيرة على طول مسارك، فتعرف أين يسوء الطقس قبل أن تقرأ تقارير المطارات واحداً واحداً."
   },
   {
    "type": "text",
@@ -74,7 +76,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف، وقد تعرض طبقات الطقس المنقولة عبر وصلة البيانات",
    "panel": "nxi",
-   "hotspots": ["mfd"]
+   "hotspots": [
+    "mfd"
+   ]
   },
   {
    "type": "callout",
@@ -109,7 +113,9 @@
  ],
  "facts_used": [],
  "parts": [],
- "cockpit": ["mfd"],
+ "cockpit": [
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "أي نوع من تنبيهات AIRMET يحذر من الجليد المتوسط ويذكر مستوى التجمد؟",
@@ -168,10 +174,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 13 (GFA, AIRMET, SIGMET, convective SIGMET, PIREP)"},
-  {"id": "ACS", "loc": "Area I, Task C (Weather Information)"},
-  {"id": "AWH", "loc": "Aviation weather products chapters: advisories and PIREPs (verify chapter numbers)"},
-  {"id": "AIM", "loc": "Chapter 7, Section 1 (in-flight aviation weather advisories, PIREPs; verify paragraphs)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 13 (GFA, AIRMET, SIGMET, convective SIGMET, PIREP)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task C (Weather Information)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Aviation weather products chapters: advisories and PIREPs (verify chapter numbers)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 7, Section 1 (in-flight aviation weather advisories, PIREPs; verify paragraphs)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -202,5 +220,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

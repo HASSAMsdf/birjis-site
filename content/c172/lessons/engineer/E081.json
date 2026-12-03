@@ -6,7 +6,11 @@
  "order": 81,
  "title_ar": "تدفئة وتهوية المقصورة وإزالة الضباب",
  "title_en": "Cabin heat, ventilation and defrost (ATA 21)",
- "ata": ["21", "21-20", "21-40"],
+ "ata": [
+  "21",
+  "21-20",
+  "21-40"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -25,12 +29,18 @@
   {
    "type": "text",
    "heading": "التدفئة بغلاف العادم",
-   "text": "يصف كتاب فنيي صيانة الهيكل التدفئة بغلاف العادم (Exhaust shroud heater) بأنها أبسط أنواع التدفئة في الطائرات الصغيرة: لا سخان مستقل، بل غلاف معدني حول كاتم صوت العادم يمر فيه هواء خارجي فيسخن بملامسة جدار الكاتم. ويحذر الكتاب من أن هذا القرب من العادم هو مصدر خطر أول أكسيد الكربون، فيحتاج النظام إلى فحص دقيق، ويُنصح بكاشف أول أكسيد الكربون.\n\nفي 172S يسير الهواء الساخن من الغلاف في أنبوب هواء مرن (Flexible air duct) إلى صمام التدفئة عند الجدار الناري (Cabin heat valve)، يفتحه مقبض التدفئة CABIN HT بقدر ما يُسحب، عبر كابل دفع وسحب. ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. يلتقي الهواءان في مجمّع خلف الجدار الناري، ثم يخرجان من فتحات قرب الأرضية ومن فتحات إزالة الضباب عند قاعدة الزجاج الأمامي."
+   "text": "يصف كتاب فنيي صيانة الهيكل التدفئة بغلاف العادم (Exhaust shroud heater) بأنها أبسط أنواع التدفئة في الطائرات الصغيرة: لا سخان مستقل، بل غلاف معدني حول كاتم صوت العادم (Muffler) يمر فيه هواء خارجي فيسخن بملامسة جدار الكاتم. ويحذر الكتاب من أن هذا القرب من العادم هو مصدر خطر أول أكسيد الكربون، فيحتاج النظام إلى فحص دقيق، ويُنصح بكاشف أول أكسيد الكربون (Carbon monoxide detector).\n\nفي 172S يسير الهواء الساخن من الغلاف في أنبوب هواء مرن (Flexible air duct) إلى صمام التدفئة عند الجدار الناري (Cabin heat valve)، يفتحه مقبض التدفئة CABIN HT بقدر ما يُسحب، عبر كابل دفع وسحب. ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. يلتقي الهواءان في مجمّع خلف الجدار الناري، ثم يخرجان من فتحات قرب الأرضية ومن فتحات إزالة الضباب عند قاعدة الزجاج الأمامي."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكاتم وغلاف التسخين والجدار الناري ومقبضا التدفئة والهواء وفتحات الضباب",
-   "parts": ["muffler_heat_shroud", "firewall", "cabin_heat_air_controls", "defroster_outlets", "windshield"],
+   "parts": [
+    "muffler_heat_shroud",
+    "firewall",
+    "cabin_heat_air_controls",
+    "defroster_outlets",
+    "windshield"
+   ],
    "mode": "system"
   },
   {
@@ -42,7 +52,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض التدفئة ومقبض الهواء",
    "panel": "nxi",
-   "hotspots": ["cabin_heat", "cabin_air"]
+   "hotspots": [
+    "cabin_heat",
+    "cabin_air"
+   ]
   },
   {
    "type": "callout",
@@ -80,10 +93,33 @@
    "text": "تدفئة 172S هواء يسخن حول كاتم العادم، يتحكم به صمام عند الجدار الناري ومقبض في القمرة، ويُمزج بهواء خارجي، ويخرج إلى الأرضية والزجاج، وكمية هواء الزجاج يضبطها صمام على كل فتحة ضباب. فتحات السقف تهوية مستقلة. والهواء الدافئ يزيل الضباب لا الجليد. افحص المقبضين والكابلات والصمامات والأنابيب والمداخل، وتأكد أن الصمام يُغلق بإحكام، ولا تنسَ أن فحص الكاتم وغلافه جزء من صلاحية التدفئة نفسها."
   }
  ],
- "key_terms": ["exhaust_shroud_heater", "heat_shroud", "cabin_heat_valve", "flexible_air_duct", "fresh_air_vent", "defroster", "dew_point", "carbon_monoxide", "co_detector", "muffler", "firewall"],
+ "key_terms": [
+  "exhaust_shroud_heater",
+  "heat_shroud",
+  "cabin_heat_valve",
+  "flexible_air_duct",
+  "fresh_air_vent",
+  "defroster",
+  "dew_point",
+  "carbon_monoxide",
+  "co_detector",
+  "muffler",
+  "firewall"
+ ],
  "facts_used": [],
- "parts": ["cabin_heat_air_controls", "defroster_outlets", "muffler_heat_shroud", "firewall", "windshield", "cowling_baffling"],
- "cockpit": ["cabin_heat", "cabin_air", "cabin_heat_air"],
+ "parts": [
+  "cabin_heat_air_controls",
+  "defroster_outlets",
+  "muffler_heat_shroud",
+  "firewall",
+  "windshield",
+  "cowling_baffling"
+ ],
+ "cockpit": [
+  "cabin_heat",
+  "cabin_air",
+  "cabin_heat_air"
+ ],
  "quiz": [
   {
    "q_ar": "من أين يأتي الهواء الساخن لتدفئة مقصورة 172S؟",
@@ -142,10 +178,22 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 16 (exhaust shroud heaters; carbon monoxide detectors)"},
-  {"id": "IM", "loc": "Section 7 (cabin heating, ventilating and defrosting)"},
-  {"id": "PHAK", "loc": "Chapter 7 (heating systems) (verify)"},
-  {"id": "P43D", "loc": "(c), (d)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 16 (exhaust shroud heaters; carbon monoxide detectors)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (cabin heating, ventilating and defrosting)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (heating systems) (verify)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

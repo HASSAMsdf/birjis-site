@@ -6,7 +6,9 @@
  "order": 88,
  "title_ar": "مناورات المرجع الأرضي",
  "title_en": "Ground reference maneuvers",
- "acs": ["V.B"],
+ "acs": [
+  "V.B"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -21,7 +23,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في دائرة المطار تطير أضلاعاً مستقيمة وانعطافات حول مدرج ثابت، والريح تدفعك طوال الوقت. إن لم تصحح الانجراف ضاقت الدائرة أو اتسعت، وتجاوزت خط المدرج في الانعطاف الأخير. مناورات المرجع الأرضي (Ground reference maneuvers) تدربك على ذلك بعيداً عن المطار، على ارتفاع منخفض نسبياً، وانتباهك مقسوم بين الطائرة والأرض والحركة.\n\nمهمة ACS (Area V, Task B) يختار فيها الفاحص مناورة على الأقل: المسار المستطيل، أو منعطفات S، أو الدوران حول نقطة. والمعايير: تصحيح انجراف كافٍ، والطيران المتناسق، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}. نشرحها من AFH الفصل 7، بكلماتنا."
+   "text": "في دائرة المطار (Traffic pattern) تطير أضلاعاً مستقيمة وانعطافات حول مدرج ثابت، والريح تدفعك طوال الوقت. إن لم تصحح الانجراف ضاقت الدائرة أو اتسعت، وتجاوزت خط المدرج في الانعطاف الأخير. مناورات المرجع الأرضي (Ground reference maneuvers) تدربك على ذلك بعيداً عن المطار، على ارتفاع منخفض نسبياً، وانتباهك مقسوم بين الطائرة والأرض والحركة.\n\nمهمة ACS (Area V, Task B) يختار فيها الفاحص مناورة على الأقل: المسار المستطيل (Rectangular course)، أو منعطفات S (S-turns across a road)، أو الدوران حول نقطة (Turns around a point). والمعايير: تصحيح انجراف كافٍ، والطيران المتناسق (Coordinated flight)، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}. نشرحها من AFH الفصل 7، بكلماتنا."
   },
   {
    "type": "text",
@@ -56,14 +58,24 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح العلوي والجنيح ودفة الاتجاه",
-   "parts": ["wing", "wingtip", "aileron", "rudder"],
+   "parts": [
+    "wing",
+    "wingtip",
+    "aileron",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف وشريطي الارتفاع والسرعة ومؤشر الوضع الأفقي",
    "panel": "nxi",
-   "hotspots": ["attitude", "altitude_tape", "airspeed_tape", "hsi"]
+   "hotspots": [
+    "attitude",
+    "altitude_tape",
+    "airspeed_tape",
+    "hsi"
+   ]
   },
   {
    "type": "callout",
@@ -82,10 +94,40 @@
    "text": "ميلان ثابت طوال الانعطاف فيتشوه المسار. ونسيان زاوية التصحيح في الأضلاع. وفقد الارتفاع لأن النظر كله على الأرض. والانعطاف غير المتناسق. وعبور الخط في منعطفات S والجناحان مائلان. واختيار بُعد يجعل الميلان حاداً.\n\nالخلاصة: السرعة الأرضية تحدد الميلان؛ أشده والريح خلفك وأخفه والريح أمامك. صحح الانجراف في الأضلاع، وقسم انتباهك، وابقَ متناسقاً. وهذه المهارات نفسها تجعل دائرة المطار دقيقة. والمرجع مدربك."
   }
  ],
- "key_terms": ["ground_reference_maneuver", "rectangular_course", "s_turns", "turns_around_a_point", "groundspeed", "ground_track", "wind_correction_angle", "crab_method", "coordinated_flight", "clearing_turn", "cross_controlled_stall", "traffic_pattern"],
- "facts_used": ["acs.altitude_tol", "acs.airspeed_tol", "acs.ground_ref_alt_agl"],
- "parts": ["wing", "wingtip", "aileron", "rudder", "control_wheel", "rudder_pedals"],
- "cockpit": ["attitude", "altitude_tape", "airspeed_tape", "hsi", "mfd"],
+ "key_terms": [
+  "ground_reference_maneuver",
+  "rectangular_course",
+  "s_turns",
+  "turns_around_a_point",
+  "groundspeed",
+  "ground_track",
+  "wind_correction_angle",
+  "crab_method",
+  "coordinated_flight",
+  "clearing_turn",
+  "cross_controlled_stall",
+  "traffic_pattern"
+ ],
+ "facts_used": [
+  "acs.altitude_tol",
+  "acs.airspeed_tol",
+  "acs.ground_ref_alt_agl"
+ ],
+ "parts": [
+  "wing",
+  "wingtip",
+  "aileron",
+  "rudder",
+  "control_wheel",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "attitude",
+  "altitude_tape",
+  "airspeed_tape",
+  "hsi",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يتغير الميلان اللازم أثناء الدوران حول نقطة مع وجود ريح؟",
@@ -144,17 +186,38 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area V, Task B (Ground Reference Maneuvers)"},
-  {"id": "AFH", "loc": "Chapter 7 (Ground Reference Maneuvers: rectangular course, S-turns, turns around a point)"},
-  {"id": "PHAK", "loc": "Chapter 16 (wind correction angle, groundspeed)"},
-  {"id": "CFR91", "loc": "91.119 (minimum safe altitudes)"}
+  {
+   "id": "ACS",
+   "loc": "Area V, Task B (Ground Reference Maneuvers)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 7 (Ground Reference Maneuvers: rectangular course, S-turns, turns around a point)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (wind correction angle, groundspeed)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.119 (minimum safe altitudes)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "معايير ACS لمناورات المرجع الأرضي: يختار الفاحص مناورة على الأقل، والدخول على ارتفاع {{fact:acs.ground_ref_alt_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}.", "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP088.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task B؛ تحقق منها."},
-  {"claim_ar": "يوصي AFH بالدخول في الانعطافات والريح خلفك، وباختيار بُعد يجعل أشد ميلان معتدلاً.", "reason": "من الذاكرة لـAFH الفصل 7؛ الحد الأعلى العددي للميلان لم يُذكر لأنه غير موجود في content/facts. تحقق من النص في FAA-H-8083-3C."},
-  {"claim_ar": "الإحالة إلى الارتفاعات الدنيا الآمنة في 14 CFR 91.119 دون أرقام.", "reason": "تحقق في eCFR؛ وأنظمة سلطة الطيران المحلية (مثل سلطة الطيران المدني العراقية) قد تختلف."}
+  {
+   "claim_ar": "معايير ACS لمناورات المرجع الأرضي: يختار الفاحص مناورة على الأقل، والدخول على ارتفاع {{fact:acs.ground_ref_alt_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}.",
+   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP088.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task B؛ تحقق منها."
+  },
+  {
+   "claim_ar": "يوصي AFH بالدخول في الانعطافات والريح خلفك، وباختيار بُعد يجعل أشد ميلان معتدلاً.",
+   "reason": "من الذاكرة لـAFH الفصل 7؛ الحد الأعلى العددي للميلان لم يُذكر لأنه غير موجود في content/facts. تحقق من النص في FAA-H-8083-3C."
+  },
+  {
+   "claim_ar": "الإحالة إلى الارتفاعات الدنيا الآمنة في 14 CFR 91.119 دون أرقام.",
+   "reason": "تحقق في eCFR؛ وأنظمة سلطة الطيران المحلية (مثل سلطة الطيران المدني العراقية) قد تختلف."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

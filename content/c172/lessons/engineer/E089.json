@@ -6,7 +6,10 @@
  "order": 89,
  "title_ar": "فحص المروحة ثابتة الخطوة",
  "title_en": "Fixed-pitch propeller inspection (ATA 61)",
- "ata": ["61", "61-10"],
+ "ata": [
+  "61",
+  "61-10"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -30,7 +33,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة ومخروطها وعمود المرفق الذي تُثبت على شفته",
-   "parts": ["propeller", "spinner", "crankshaft"],
+   "parts": [
+    "propeller",
+    "spinner",
+    "crankshaft"
+   ],
    "mode": "explode"
   },
   {
@@ -51,7 +58,7 @@
   {
    "type": "text",
    "heading": "الحزّ والشق والانحناء",
-   "text": "الحزّ الصغير الذي حوافه حادة يُعالج بالتنعيم (Blending): إزالة معدن قليل بالمبرد والصنفرة حتى يصبح التجويف ناعماً بلا زوايا، فيتوزع الإجهاد بدل أن يتركز. لكن متى يُسمح بالتنعيم، وأين على الشفرة، وإلى أي عمق، فهذا تحدده بيانات صانع المروحة وحدها؛ نشرح الطريقة في E090.\n\nأما الشق فلا يُنعَّم ليختفي: إن شككت في خط يشبه الشق فتأكد بالفحص بالسائل النافذ (Liquid penetrant)، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. والشفرة المنحنية لا تُقوَّم في الساحة أبداً، لأن التقويم على البارد قد يخفي شقوقاً داخلية. والتآكل النقري تحت الطلاء يُكشف بإزالة الطلاء في المنطقة المشكوك فيها، ثم يُقيَّم بالحدود نفسها."
+   "text": "الحزّ الصغير الذي حوافه حادة يُعالج بالتنعيم (Blending): إزالة معدن قليل بالمبرد والصنفرة حتى يصبح التجويف ناعماً بلا زوايا، فيتوزع الإجهاد بدل أن يتركز. لكن متى يُسمح بالتنعيم، وأين على الشفرة، وإلى أي عمق، فهذا تحدده بيانات صانع المروحة وحدها؛ نشرح الطريقة في E090.\n\nأما الشق فلا يُنعَّم ليختفي: إن شككت في خط يشبه الشق فتأكد بالفحص بالسائل النافذ (Liquid penetrant)، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. والشفرة المنحنية لا تُقوَّم في الساحة أبداً، لأن التقويم على البارد قد يخفي شقوقاً داخلية. والتآكل النقري (Pitting corrosion) تحت الطلاء يُكشف بإزالة الطلاء في المنطقة المشكوك فيها، ثم يُقيَّم بالحدود نفسها."
   },
   {
    "type": "callout",
@@ -68,7 +75,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: دورات المحرك في شريط المؤشرات، تُقرأ في التشغيل الثابت بكامل الخانق",
    "panel": "nxi",
-   "hotspots": ["eis_strip", "throttle"]
+   "hotspots": [
+    "eis_strip",
+    "throttle"
+   ]
   },
   {
    "type": "check",
@@ -83,13 +93,41 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مروحة 172S قطعة واحدة ثابتة الخطوة تُثبت على شفة عمود المرفق، والإجهاد يتركز في الحواف والجذور. افحصها نظيفة وبضوء قوي: الحواف، ووجه الشفرة وظهرها، والجذور، والبراغي وتأمينها، والزيت، والمخروط. الحزّ ضمن حدود الصانع يُنعَّم، والشق والانحناء والارتطام تخرج من الساحة إلى الصانع ومحطة الإصلاح. وكل قيمة من بيانات صانع المروحة."
+   "text": "مروحة 172S قطعة واحدة ثابتة الخطوة تُثبت على شفة عمود المرفق، والإجهاد يتركز في الحواف والجذور. افحصها نظيفة وبضوء قوي: الحواف، ووجه الشفرة وظهرها (Blade face and blade back)، والجذور، والبراغي وتأمينها، والزيت، والمخروط. الحزّ ضمن حدود الصانع يُنعَّم، والشق والانحناء والارتطام تخرج من الساحة إلى الصانع ومحطة الإصلاح. وكل قيمة من بيانات صانع المروحة."
   }
  ],
- "key_terms": ["propeller", "fixed_pitch_propeller", "crankshaft_flange", "blade_angle", "blade_face", "blending", "liquid_penetrant", "pitting_corrosion", "fretting_corrosion", "prop_strike", "propeller_overhaul", "static_rpm"],
- "facts_used": ["prop.model", "prop.blades", "prop.diameter", "engine.static_rpm"],
- "parts": ["propeller", "spinner", "crankshaft", "engine_io360", "engine_mount"],
- "cockpit": ["eis_strip", "throttle", "tach"],
+ "key_terms": [
+  "propeller",
+  "fixed_pitch_propeller",
+  "crankshaft_flange",
+  "blade_angle",
+  "blade_face",
+  "blending",
+  "liquid_penetrant",
+  "pitting_corrosion",
+  "fretting_corrosion",
+  "prop_strike",
+  "propeller_overhaul",
+  "static_rpm"
+ ],
+ "facts_used": [
+  "prop.model",
+  "prop.blades",
+  "prop.diameter",
+  "engine.static_rpm"
+ ],
+ "parts": [
+  "propeller",
+  "spinner",
+  "crankshaft",
+  "engine_io360",
+  "engine_mount"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle",
+  "tach"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يتركز فحص الحزوز في الجزء الخارجي من الحافة الأمامية للشفرة؟",
@@ -148,11 +186,26 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 7 (Propellers: fixed-pitch propellers; propeller inspection and maintenance)"},
-  {"id": "AC43.13", "loc": "Chapter 8 (propellers section) (verify)"},
-  {"id": "P43D", "loc": "(h)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"}
+  {
+   "id": "PP",
+   "loc": "Chapter 7 (Propellers: fixed-pitch propellers; propeller inspection and maintenance)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8 (propellers section) (verify)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(h)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

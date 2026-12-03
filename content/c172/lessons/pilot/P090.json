@@ -6,7 +6,9 @@
  "order": 90,
  "title_ar": "الانهيار بدون قدرة",
  "title_en": "Power-off stalls",
- "acs": ["VII.B"],
+ "acs": [
+  "VII.B"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "الانهيار وزاوية الهجوم",
-   "text": "الانهيار يحدث حين تتجاوز زاوية الهجوم (Angle of attack) الزاوية الحرجة، فينفصل الهواء عن سطح الجناح العلوي ويقل الرفع فجأة (الدرس P011). وهذا يحدث عند أي سرعة وأي وضع وأي قدرة. السرعة دليل فقط.\n\nفي 172S يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. وفي IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل. والقاعدة: الميلان يرفع معامل الحمل فيرفع سرعة الانهيار، ونقص الوزن يخفضها."
+   "text": "الانهيار يحدث حين تتجاوز زاوية الهجوم (Angle of attack) الزاوية الحرجة، فينفصل الهواء عن سطح الجناح العلوي ويقل الرفع فجأة (الدرس P011). وهذا يحدث عند أي سرعة وأي وضع وأي قدرة. السرعة دليل فقط.\n\nفي 172S يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. وفي IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل. والقاعدة: الميلان يرفع معامل الحمل (Load factor) فيرفع سرعة الانهيار، ونقص الوزن يخفضها."
   },
   {
    "type": "text",
@@ -70,14 +72,27 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات ودفة الارتفاع والجنيح ودفة الاتجاه",
-   "parts": ["wing", "wing_flaps", "elevator", "aileron", "rudder"],
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "elevator",
+    "aileron",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة ومؤشر الموقف والخانق وذراع القلابات وزر فصل الطيار الآلي",
    "panel": "nxi",
-   "hotspots": ["aoa_indicator", "airspeed_tape", "attitude", "throttle", "flap_lever_indicator", "ap_trim_disconnect"]
+   "hotspots": [
+    "aoa_indicator",
+    "airspeed_tape",
+    "attitude",
+    "throttle",
+    "flap_lever_indicator",
+    "ap_trim_disconnect"
+   ]
   },
   {
    "type": "callout",
@@ -96,10 +111,55 @@
    "text": "الانهيار بدون قدرة يحاكي الاقتراب والهبوط، حين تكون القدرة قليلة والقلابات نازلة والأرض قريبة. تعرّف على علاماته، وأبقِ الطيران متناسقاً. وفي الاستعادة خفّض زاوية الهجوم أولاً، ثم سوِّ الجناحين، ثم القدرة، ثم القلابات على مراحل، ثم الصعود، واسحب بتدرج حتى لا تنهار مرة ثانية. والمرجع مدربك وPOH طائرتك."
   }
  ],
- "key_terms": ["power_off_stall", "stall", "angle_of_attack", "critical_angle_of_attack", "stall_warning", "aoa_indicator", "load_factor", "secondary_stall", "spin", "coordinated_flight", "normal_category", "flaps"],
- "facts_used": ["speed.arc_white", "speed.arc_green", "cockpit.aoa_since", "acs.slow_stall_min_agl", "speed.approach_noflap", "speed.approach_flaps30", "acs.heading_tol", "acs.stall_max_bank", "acs.slow_stall_bank_tol", "flaps.setting_20", "flaps.setting_10", "speed.vx_sl", "speed.vy_sl"],
- "parts": ["wing", "wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "aileron", "rudder", "rudder_pedals", "control_wheel"],
- "cockpit": ["aoa_indicator", "airspeed_tape", "attitude", "throttle", "flap_lever_indicator", "ap_trim_disconnect", "trim_wheel_indicator"],
+ "key_terms": [
+  "power_off_stall",
+  "stall",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "stall_warning",
+  "aoa_indicator",
+  "load_factor",
+  "secondary_stall",
+  "spin",
+  "coordinated_flight",
+  "normal_category",
+  "flaps"
+ ],
+ "facts_used": [
+  "speed.arc_white",
+  "speed.arc_green",
+  "cockpit.aoa_since",
+  "acs.slow_stall_min_agl",
+  "speed.approach_noflap",
+  "speed.approach_flaps30",
+  "acs.heading_tol",
+  "acs.stall_max_bank",
+  "acs.slow_stall_bank_tol",
+  "flaps.setting_20",
+  "flaps.setting_10",
+  "speed.vx_sl",
+  "speed.vy_sl"
+ ],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "aileron",
+  "rudder",
+  "rudder_pedals",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "aoa_indicator",
+  "airspeed_tape",
+  "attitude",
+  "throttle",
+  "flap_lever_indicator",
+  "ap_trim_disconnect",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي يسبب الانهيار الهوائي دائماً؟",
@@ -158,22 +218,58 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VII, Task B (Power-Off Stalls)"},
-  {"id": "AFH", "loc": "Chapter 5 (Maintaining Aircraft Control: stalls, stall recognition, stall recovery, secondary stall, power-off stalls)"},
-  {"id": "PHAK", "loc": "Chapter 5 (angle of attack, stalls, load factor)"},
-  {"id": "IM", "loc": "Section 2 (airspeed markings, maneuver limits)"},
-  {"id": "IM", "loc": "Section 4 (approach speeds; stalls: amplified procedures)"},
-  {"id": "IM", "loc": "Section 5 (stall speeds)"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "ACS",
+   "loc": "Area VII, Task B (Power-Off Stalls)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (Maintaining Aircraft Control: stalls, stall recognition, stall recovery, secondary stall, power-off stalls)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (angle of attack, stalls, load factor)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (airspeed markings, maneuver limits)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (approach speeds; stalls: amplified procedures)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5 (stall speeds)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "معايير ACS للانهيار بدون قدرة: الدخول من نزول مستقر بتهيئة الاقتراب أو الهبوط، والاستعادة فوق {{fact:acs.slow_stall_min_agl}}، والاتجاه {{fact:acs.heading_tol}} أو ميلان حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}}، والتعرف على العلامات ثم الاستعادة فوراً بعد اكتمال الانهيار.", "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json وP090.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task B؛ تحقق منها."},
-  {"claim_ar": "ترتيب الاستعادة في AFH: فصل الطيار الآلي، ثم خفض زاوية الهجوم (مع الموازنة نحو الأسفل إن لزم)، ثم تسوية الجناحين، ثم القدرة، ثم العودة إلى المسار.", "reason": "من الذاكرة لإجراء استعادة الانهيار في AFH الفصل 5 (FAA-H-8083-3C)؛ متسق مع P025. تحقق من الصياغة."},
-  {"claim_ar": "تقليل القلابات بعد الاستعادة إلى {{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة.", "reason": "تطبيق لمنطق الهبوط المرفوض في IM Section 4؛ لا قائمة استعادة انهيار بهذا التسلسل في IM حسب علمنا. تحقق من POH وإجراء المدرسة."},
-  {"claim_ar": "الدوران اللولبي المقصود غير مسموح في الفئة العادية.", "reason": "من الذاكرة لحدود المناورات في IM Section 2؛ تحقق من النص في POH طائرتك. لم يُذكر أي اعتماد لفئة أخرى عمداً."},
-  {"claim_ar": "في IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل، وبداية القوسين الأبيض والأخضر سرعتا الانهيار عند الوزن الأقصى.", "reason": "قيم الجدول غير موجودة في content/facts فلم تُذكر؛ تحقق من وصف الجدول ومن علامات المؤشر في IM للتدريب فقط."}
+  {
+   "claim_ar": "معايير ACS للانهيار بدون قدرة: الدخول من نزول مستقر بتهيئة الاقتراب أو الهبوط، والاستعادة فوق {{fact:acs.slow_stall_min_agl}}، والاتجاه {{fact:acs.heading_tol}} أو ميلان حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}}، والتعرف على العلامات ثم الاستعادة فوراً بعد اكتمال الانهيار.",
+   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json وP090.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task B؛ تحقق منها."
+  },
+  {
+   "claim_ar": "ترتيب الاستعادة في AFH: فصل الطيار الآلي، ثم خفض زاوية الهجوم (مع الموازنة نحو الأسفل إن لزم)، ثم تسوية الجناحين، ثم القدرة، ثم العودة إلى المسار.",
+   "reason": "من الذاكرة لإجراء استعادة الانهيار في AFH الفصل 5 (FAA-H-8083-3C)؛ متسق مع P025. تحقق من الصياغة."
+  },
+  {
+   "claim_ar": "تقليل القلابات بعد الاستعادة إلى {{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة.",
+   "reason": "تطبيق لمنطق الهبوط المرفوض في IM Section 4؛ لا قائمة استعادة انهيار بهذا التسلسل في IM حسب علمنا. تحقق من POH وإجراء المدرسة."
+  },
+  {
+   "claim_ar": "الدوران اللولبي المقصود غير مسموح في الفئة العادية.",
+   "reason": "من الذاكرة لحدود المناورات في IM Section 2؛ تحقق من النص في POH طائرتك. لم يُذكر أي اعتماد لفئة أخرى عمداً."
+  },
+  {
+   "claim_ar": "في IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل، وبداية القوسين الأبيض والأخضر سرعتا الانهيار عند الوزن الأقصى.",
+   "reason": "قيم الجدول غير موجودة في content/facts فلم تُذكر؛ تحقق من وصف الجدول ومن علامات المؤشر في IM للتدريب فقط."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

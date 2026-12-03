@@ -6,7 +6,9 @@
  "order": 71,
  "title_ar": "إدارة حجرة القيادة وقوائم الفحص",
  "title_en": "Flight deck management and checklists",
- "acs": ["II.B"],
+ "acs": [
+  "II.B"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -36,13 +38,20 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المقاعد وسككها والأحزمة والباب وحجرة الأمتعة وعجلة التحكم والدواسات",
-   "parts": ["seats_rails", "safety_belts", "cabin_door", "baggage_compartment", "control_wheel", "rudder_pedals"],
+   "parts": [
+    "seats_rails",
+    "safety_belts",
+    "cabin_door",
+    "baggage_compartment",
+    "control_wheel",
+    "rudder_pedals"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "إحاطة الركاب",
-   "text": "في نموذج FAA يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزام المقعد وحزام الكتف ويفكهما، وأُبلغ بربطهما في الدرج والإقلاع والهبوط. ويضيف الطيار الجيد: كيف يُفتح الباب ويُخرج في الطوارئ، وأين مطفأة الحريق، وكيف تُضبط التهوية، وأن الكلام يتوقف في الدرج والإقلاع والاقتراب والهبوط، وهذا ما يسمى حجرة القيادة المعقمة (Sterile cockpit)، وأن يخبرك الراكب بأي طائرة يراها ويشير إليها.\n\nبعض المدارس تستعمل كلمة تذكير لهذه العناصر. المهم ألا تنسى أياً منها، وأن تسأل الراكب في النهاية إن كان عنده سؤال."
+   "text": "في نموذج FAA يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزام المقعد وحزام الكتف (Shoulder harness) ويفكهما، وأُبلغ بربطهما في الدرج والإقلاع والهبوط. ويضيف الطيار الجيد: كيف يُفتح الباب ويُخرج في الطوارئ، وأين مطفأة الحريق، وكيف تُضبط التهوية، وأن الكلام يتوقف في الدرج والإقلاع والاقتراب والهبوط، وهذا ما يسمى حجرة القيادة المعقمة (Sterile cockpit)، وأن يخبرك الراكب بأي طائرة يراها ويشير إليها.\n\nبعض المدارس تستعمل كلمة تذكير لهذه العناصر. المهم ألا تنسى أياً منها، وأن تسأل الراكب في النهاية إن كان عنده سؤال."
   },
   {
    "type": "text",
@@ -64,7 +73,13 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشتين ولوحة الصوت حيث الاتصال الداخلي مع الراكب، ومفاتيح الطيار الآلي، وعجلة التحكم",
    "panel": "nxi",
-   "hotspots": ["pfd", "mfd", "audio_panel", "afcs_keys", "control_wheel"]
+   "hotspots": [
+    "pfd",
+    "mfd",
+    "audio_panel",
+    "afcs_keys",
+    "control_wheel"
+   ]
   },
   {
    "type": "check",
@@ -74,7 +89,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قراءة القائمة دون تنفيذ بنودها فعلاً. وتجاوز القائمة لأنك «تحفظها». واستعمال قائمة لطائرة أخرى. وترك أشياء حرة في المقصورة. ونسيان إحاطة الركاب أو اختصارها. والحديث مع الراكب في الاقتراب. وبرمجة الشاشات والطائرة في مرحلة حرجة. وترك المقود قبل تأكيد التسليم."
+   "text": "قراءة القائمة دون تنفيذ بنودها فعلاً. وتجاوز القائمة لأنك «تحفظها». واستعمال قائمة لطائرة أخرى. وترك أشياء حرة في المقصورة. ونسيان إحاطة الركاب (Passenger briefing) أو اختصارها. والحديث مع الراكب في الاقتراب. وبرمجة الشاشات والطائرة في مرحلة حرجة. وترك المقود قبل تأكيد التسليم."
   },
   {
    "type": "callout",
@@ -104,8 +119,21 @@
   "seat_rail"
  ],
  "facts_used": [],
- "parts": ["seats_rails", "safety_belts", "cabin_door", "baggage_compartment", "control_wheel", "rudder_pedals"],
- "cockpit": ["pfd", "mfd", "audio_panel", "afcs_keys", "control_wheel"],
+ "parts": [
+  "seats_rails",
+  "safety_belts",
+  "cabin_door",
+  "baggage_compartment",
+  "control_wheel",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "pfd",
+  "mfd",
+  "audio_panel",
+  "afcs_keys",
+  "control_wheel"
+ ],
  "quiz": [
   {
    "q_ar": "في نموذج FAA، ما الذي يجب أن يتأكد منه قائد الطائرة في إحاطة الركاب على الأقل؟",
@@ -164,10 +192,22 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area II, Task B (Flight Deck Management)"},
-  {"id": "AFH", "loc": "Chapter 1 (use of checklists; positive exchange of flight controls) and Chapter 2 (Ground operations: cockpit management, passenger briefing)"},
-  {"id": "PHAK", "loc": "Chapter 2 (Aeronautical Decision-Making: single-pilot resource management, situational awareness, workload management, automation management)"},
-  {"id": "CFR91", "loc": "91.105; 91.107 (safety belts and passenger briefing) (verify)"}
+  {
+   "id": "ACS",
+   "loc": "Area II, Task B (Flight Deck Management)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 1 (use of checklists; positive exchange of flight controls) and Chapter 2 (Ground operations: cockpit management, passenger briefing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2 (Aeronautical Decision-Making: single-pilot resource management, situational awareness, workload management, automation management)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.105; 91.107 (safety belts and passenger briefing) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

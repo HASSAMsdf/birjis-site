@@ -6,7 +6,11 @@
  "order": 50,
  "title_ar": "دفة الاتجاه ونابض التوجيه",
  "title_en": "Rudder and steering bungee",
- "ata": ["27", "27-20", "32-50"],
+ "ata": [
+  "27",
+  "27-20",
+  "32-50"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -20,7 +24,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "عامل في الساحة سحب طائرة 172 بقضيب السحب وأدارها بزاوية حادة ليدخلها الهنجر. في الرحلة التالية لاحظ الطيار أن الطائرة تنحرف أثناء الدرج والدواسات في الوسط. السحب بزاوية تتجاوز حدود التوجيه قد يتلف أجزاءه. لفهم ذلك يجب أن نعرف كيف ترتبط دفة الاتجاه (Rudder, ATA 27) بالعجلة الأمامية عبر نابض التوجيه (Steering bungee, ATA 32)."
+   "text": "عامل في الساحة سحب طائرة 172 بقضيب السحب (Tow bar) وأدارها بزاوية حادة ليدخلها الهنجر. في الرحلة التالية لاحظ الطيار أن الطائرة تنحرف أثناء الدرج والدواسات في الوسط. السحب بزاوية تتجاوز حدود التوجيه قد يتلف أجزاءه. لفهم ذلك يجب أن نعرف كيف ترتبط دفة الاتجاه (Rudder, ATA 27) بالعجلة الأمامية عبر نابض التوجيه (Steering bungee, ATA 32)."
   },
   {
    "type": "text",
@@ -35,7 +39,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدواسات ونابض التوجيه ودعامة العجلة الأمامية ودفة الاتجاه",
-   "parts": ["rudder_pedals", "steering_bungee", "nose_gear_strut", "rudder"],
+   "parts": [
+    "rudder_pedals",
+    "steering_bungee",
+    "nose_gear_strut",
+    "rudder"
+   ],
    "mode": "system"
   },
   {
@@ -76,9 +85,32 @@
    "text": "الدواسات تحرك دفة الاتجاه بكابلات، وتحرك العجلة الأمامية عبر نابض التوجيه. النابض يتيح توجيهاً محدوداً بالدواسات، وأكثر بالفرملة التفاضلية، ويترك الدفة حرة في الجو حين تتوسط العجلة. احترم حدود السحب، وافحص الدفة والنابض والمصدّات معاً."
   }
  ],
- "key_terms": ["rudder", "vertical_stabilizer", "steering_bungee", "rudder_horn", "centering_cam", "control_stop", "differential_braking", "toe_brakes", "adverse_yaw", "tow_bar", "rudder_gust_lock", "tricycle_gear"],
- "facts_used": ["steer.bungee_deg", "steer.diff_brake_deg"],
- "parts": ["rudder", "rudder_pedals", "steering_bungee", "nose_gear_strut", "vertical_stabilizer", "control_cable"],
+ "key_terms": [
+  "rudder",
+  "vertical_stabilizer",
+  "steering_bungee",
+  "rudder_horn",
+  "centering_cam",
+  "control_stop",
+  "differential_braking",
+  "toe_brakes",
+  "adverse_yaw",
+  "tow_bar",
+  "rudder_gust_lock",
+  "tricycle_gear"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg"
+ ],
+ "parts": [
+  "rudder",
+  "rudder_pedals",
+  "steering_bungee",
+  "nose_gear_strut",
+  "vertical_stabilizer",
+  "control_cable"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -127,11 +159,26 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "PHAK", "loc": "Chapter 6"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

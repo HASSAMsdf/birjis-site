@@ -6,7 +6,11 @@
  "order": 73,
  "title_ar": "محركات O-320 في 172N/P",
  "title_en": "Older 172N/P O-320 engines",
- "ata": ["71", "72", "73"],
+ "ata": [
+  "71",
+  "72",
+  "73"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -25,7 +29,7 @@
   {
    "type": "text",
    "heading": "المحرك والقدرة",
-   "text": "حسب بحث سابق قيد التحقق، تحمل 172N محرك O-320-H2AD وتحمل 172P محرك O-320-D2J، وكلاهما من لايكومنغ بأربع أسطوانات متقابلة أفقياً وتبريد بالهواء، وقدرتهما المقننة {{fact:o320.power}}. أما 172S فتحمل {{fact:engine.model}} بسعة {{fact:engine.displacement}} وقدرة {{fact:engine.power}}. وفي تسمية لايكومنغ يدل الرقم تقريباً على السعة بالبوصات المكعبة، ويدل حرف I في أول الاسم على حقن الوقود؛ فغيابه في O-320 يعني مكربناً.\n\nويذكر البحث نفسه أن محرك O-320-H2AD اشتهر بمشكلات في الرافعات وعمود الكامات صدرت بشأنها توجيهات صلاحية. فمن يصون 172N يراجع توجيهات الصلاحية الخاصة بمحركها، لا توجيهات محرك 172S."
+   "text": "حسب بحث سابق قيد التحقق، تحمل 172N محرك O-320-H2AD وتحمل 172P محرك O-320-D2J، وكلاهما من لايكومنغ بأربع أسطوانات متقابلة أفقياً وتبريد بالهواء، وقدرتهما المقننة {{fact:o320.power}}. أما 172S فتحمل {{fact:engine.model}} بسعة {{fact:engine.displacement}} وقدرة {{fact:engine.power}}. وفي تسمية لايكومنغ يدل الرقم تقريباً على السعة بالبوصات المكعبة، ويدل حرف I في أول الاسم على حقن الوقود (Fuel injection)؛ فغيابه في O-320 يعني مكربناً.\n\nويذكر البحث نفسه أن محرك O-320-H2AD اشتهر بمشكلات في الرافعات وعمود الكامات صدرت بشأنها توجيهات صلاحية. فمن يصون 172N يراجع توجيهات الصلاحية الخاصة بمحركها، لا توجيهات محرك 172S."
   },
   {
    "type": "text",
@@ -40,14 +44,28 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أجزاء الحقن والمضخات وباب الهواء البديل في 172S، وهي ما لا تجده في 172N/P",
-   "parts": ["fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "engine_fuel_pump", "aux_fuel_pump", "alternate_air_door"],
+   "parts": [
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle",
+    "engine_fuel_pump",
+    "aux_fuel_pump",
+    "alternate_air_door"
+   ],
    "mode": "system"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط ومنتقي الوقود وعدادات المحرك في اللوحة الكلاسيكية",
    "panel": "classic",
-   "hotspots": ["throttle", "mixture", "fuel_selector", "tach", "oil_temp_press", "egt"]
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "fuel_selector",
+    "tach",
+    "oil_temp_press",
+    "egt"
+   ]
   },
   {
    "type": "text",
@@ -82,10 +100,48 @@
    "text": "طرازا 172N و172P يحملان محرك O-320 بمكربن ذي عوامة ووقود يصل بالجاذبية، مع تسخين للمكربن ومضخة تحضير يدوية، وقدرة أقل من 172S. المبادئ المشتركة كثيرة، لكن الأرقام والحدود والتوجيهات تخص كل طراز. ابدأ دائماً بلوحتي البيانات والصحيفة والسجلات، وخذ كل رقم من وثائق الطائرة نفسها."
   }
  ],
- "key_terms": ["float_carburetor", "carburetor_icing", "carburetor_heat", "gravity_feed_system", "fuel_primer", "fuel_injection", "alternate_air", "horizontally_opposed_engine", "airworthiness_directive", "stc", "tcds", "engine_data_plate"],
- "facts_used": ["o320.power", "engine.model", "engine.displacement", "engine.power", "ignition.plugs_per_cylinder"],
- "parts": ["engine_io360", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "engine_fuel_pump", "aux_fuel_pump", "alternate_air_door", "air_box", "muffler_heat_shroud", "fuel_selector_valve", "fuel_strainer"],
- "cockpit": ["throttle", "mixture", "fuel_selector", "tach", "oil_temp_press", "egt"],
+ "key_terms": [
+  "float_carburetor",
+  "carburetor_icing",
+  "carburetor_heat",
+  "gravity_feed_system",
+  "fuel_primer",
+  "fuel_injection",
+  "alternate_air",
+  "horizontally_opposed_engine",
+  "airworthiness_directive",
+  "stc",
+  "tcds",
+  "engine_data_plate"
+ ],
+ "facts_used": [
+  "o320.power",
+  "engine.model",
+  "engine.displacement",
+  "engine.power",
+  "ignition.plugs_per_cylinder"
+ ],
+ "parts": [
+  "engine_io360",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "engine_fuel_pump",
+  "aux_fuel_pump",
+  "alternate_air_door",
+  "air_box",
+  "muffler_heat_shroud",
+  "fuel_selector_valve",
+  "fuel_strainer"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "fuel_selector",
+  "tach",
+  "oil_temp_press",
+  "egt"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي يدل عليه غياب الحرف I من بداية اسم المحرك O-320؟",
@@ -144,14 +200,38 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 1"},
-  {"id": "PP", "loc": "Chapter 2"},
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "TCDS-3A12", "loc": "Model 172N and 172P sections"},
-  {"id": "W172", "loc": "Variants: 172N, 172P"},
-  {"id": "SL114", "loc": "Lycoming publications list"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "PP",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "Model 172N and 172P sections"
+  },
+  {
+   "id": "W172",
+   "loc": "Variants: 172N, 172P"
+  },
+  {
+   "id": "SL114",
+   "loc": "Lycoming publications list"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

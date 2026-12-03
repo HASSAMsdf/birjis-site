@@ -6,7 +6,10 @@
  "order": 43,
  "title_ar": "الأبواب والنوافذ والزجاج الأمامي",
  "title_en": "Doors, windows and windshield (ATA 52/56)",
- "ata": ["52", "56"],
+ "ata": [
+  "52",
+  "56"
+ ],
  "level": "beginner",
  "duration_min": 11,
  "objectives_ar": [
@@ -31,7 +34,7 @@
   {
    "type": "text",
    "heading": "مادة الزجاج",
-   "text": "الزجاج الأمامي (Windshield, ATA 56) ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic) من نوع الأكريليك (Acrylic) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة."
+   "text": "الزجاج الأمامي (Windshield, ATA 56) ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic) من نوع الأكريليك (Acrylic) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة (Static electricity)."
   },
   {
    "type": "steps",
@@ -47,7 +50,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزجاج الأمامي وباب المقصورة وفتحات إزالة الضباب تحت الزجاج",
-   "parts": ["windshield", "cabin_door", "defroster_outlets", "fuselage"],
+   "parts": [
+    "windshield",
+    "cabin_door",
+    "defroster_outlets",
+    "fuselage"
+   ],
    "mode": "focus"
   },
   {
@@ -101,7 +109,13 @@
  "facts_used": [
   "speed.windows_open_max"
  ],
- "parts": ["windshield", "cabin_door", "defroster_outlets", "fuselage", "baggage_compartment"],
+ "parts": [
+  "windshield",
+  "cabin_door",
+  "defroster_outlets",
+  "fuselage",
+  "baggage_compartment"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -161,11 +175,26 @@
   }
  ],
  "sources": [
-  {"id": "P43D", "loc": "(c)"},
-  {"id": "AF", "loc": "Chapter 7"},
-  {"id": "AC43.13", "loc": "Chapter 3"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

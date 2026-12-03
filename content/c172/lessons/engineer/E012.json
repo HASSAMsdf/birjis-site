@@ -6,7 +6,13 @@
  "order": 12,
  "title_ar": "مجموعة المقصورة وحجرة القيادة",
  "title_en": "Cabin and cockpit group",
- "ata": ["05", "25", "56", "27", "24"],
+ "ata": [
+  "05",
+  "25",
+  "56",
+  "27",
+  "24"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -47,7 +53,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المقاعد وسككها والأحزمة والزجاج الأمامي وقفل أدوات التحكم",
-   "parts": ["seats_rails", "safety_belts", "windshield", "control_lock"],
+   "parts": [
+    "seats_rails",
+    "safety_belts",
+    "windshield",
+    "control_lock"
+   ],
    "mode": "focus"
   },
   {
@@ -64,7 +75,13 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشات والجهاز الاحتياطي والبوصلة التي يشملها بند الأجهزة",
    "panel": "nxi",
-   "hotspots": ["pfd", "mfd", "audio_panel", "standby_gi275", "magnetic_compass"]
+   "hotspots": [
+    "pfd",
+    "mfd",
+    "audio_panel",
+    "standby_gi275",
+    "magnetic_compass"
+   ]
   },
   {
    "type": "text",
@@ -75,12 +92,19 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: أدوات التحكم التي تُجرَّب إلى نهايات مداها",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "throttle", "mixture", "flap_lever_indicator", "trim_wheel_indicator", "fuel_selector"]
+   "hotspots": [
+    "control_wheel",
+    "throttle",
+    "mixture",
+    "flap_lever_indicator",
+    "trim_wheel_indicator",
+    "fuel_selector"
+   ]
   },
   {
    "type": "text",
    "heading": "البطارية وكل الأنظمة",
-   "text": "تضع الفقرة البطاريات في هذه المجموعة، مع أن البطارية الرئيسية في 172S، وجهدها {{fact:elec.battery}}، مركّبة حسب ما نعرفه أمام الجدار الناري لا داخل المقصورة. المكان لا يغيّر الواجب: افحص التثبيت، ونظافة الأطراف، وعلامات التآكل أو تسرب الحمض، وحالة الشحن.\n\nوبند «كل الأنظمة» يغطي ما خلف اللوحة وتحت الأرضية: حزم الأسلاك وأي احتكاك فيها، وخطوط الأجهزة، وأزرار التدفئة والتهوية وفتحات إزالة الضباب. وانتبه خاصة لنظام التدفئة: هواؤه يمر حول كاتم صوت العادم، وأي شق هناك قد يُدخل أول أكسيد الكربون إلى المقصورة."
+   "text": "تضع الفقرة البطاريات في هذه المجموعة، مع أن البطارية الرئيسية في 172S، وجهدها {{fact:elec.battery}}، مركّبة حسب ما نعرفه أمام الجدار الناري (Firewall) لا داخل المقصورة. المكان لا يغيّر الواجب: افحص التثبيت، ونظافة الأطراف، وعلامات التآكل أو تسرب الحمض، وحالة الشحن.\n\nوبند «كل الأنظمة» يغطي ما خلف اللوحة وتحت الأرضية: حزم الأسلاك وأي احتكاك فيها، وخطوط الأجهزة، وأزرار التدفئة والتهوية وفتحات إزالة الضباب. وانتبه خاصة لنظام التدفئة: هواؤه يمر حول كاتم صوت العادم، وأي شق هناك قد يُدخل أول أكسيد الكربون إلى المقصورة."
   },
   {
    "type": "callout",
@@ -222,11 +246,26 @@
   }
  ],
  "sources": [
-  {"id": "P43D", "loc": "(c)"},
-  {"id": "GEN", "loc": "Chapter 10"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": ""},
-  {"id": "CASA-SEAT", "loc": ""}
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": ""
+  },
+  {
+   "id": "CASA-SEAT",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -249,5 +288,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-11-30"
+ "updated": "2026-12-03"
 }

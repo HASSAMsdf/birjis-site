@@ -25,7 +25,7 @@
   {
    "type": "text",
    "heading": "كيف تنشأ الريح",
-   "text": "يتحرك الهواء من الضغط المرتفع إلى الضغط المنخفض، والقوة التي تدفعه هي قوة فرق الضغط (Pressure gradient force). كلما تقاربت خطوط الضغط المتساوي على الخريطة كان الفرق أكبر والريح أقوى.\n\nلكن الأرض تدور، فتنشأ قوة كوريوليس (Coriolis force) التي تحرف الهواء المتحرك إلى اليمين في نصف الكرة الشمالي. في الأعلى يتوازن الأثران تقريباً، فتهب الريح موازية لخطوط الضغط. لذلك تدور الريح في نصفنا الشمالي باتجاه عقارب الساعة حول منطقة الضغط المرتفع، وعكسها حول المنخفض.\n\nقرب سطح الأرض يبطئ الاحتكاك الريح، فيضعف أثر كوريوليس، وتعبر الريح خطوط الضغط مائلة نحو المنخفض. لذلك تختلف الريح على الأرض غالباً عن الريح على ارتفاع قليل، في السرعة والاتجاه معاً."
+   "text": "يتحرك الهواء من الضغط المرتفع إلى الضغط المنخفض، والقوة التي تدفعه هي قوة فرق الضغط (Pressure gradient force). كلما تقاربت خطوط الضغط المتساوي على الخريطة كان الفرق أكبر والريح أقوى.\n\nلكن الأرض تدور، فتنشأ قوة كوريوليس (Coriolis force) التي تحرف الهواء المتحرك إلى اليمين في نصف الكرة الشمالي. في الأعلى يتوازن الأثران تقريباً، فتهب الريح موازية لخطوط الضغط. لذلك تدور الريح في نصفنا الشمالي باتجاه عقارب الساعة حول منطقة الضغط المرتفع (High-pressure system)، وعكسها حول المنخفض.\n\nقرب سطح الأرض يبطئ الاحتكاك الريح، فيضعف أثر كوريوليس، وتعبر الريح خطوط الضغط مائلة نحو المنخفض. لذلك تختلف الريح على الأرض غالباً عن الريح على ارتفاع قليل، في السرعة والاتجاه معاً."
   },
   {
    "type": "text",
@@ -46,7 +46,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شاشة الطيران الرئيسية ومفاتيحها الوظيفية، ومنها خيار عرض الريح المحسوبة",
    "panel": "nxi",
-   "hotspots": ["pfd", "pfd_softkeys"]
+   "hotspots": [
+    "pfd",
+    "pfd_softkeys"
+   ]
   },
   {
    "type": "callout",
@@ -87,7 +90,10 @@
  ],
  "facts_used": [],
  "parts": [],
- "cockpit": ["pfd", "pfd_softkeys"],
+ "cockpit": [
+  "pfd",
+  "pfd_softkeys"
+ ],
  "quiz": [
   {
    "q_ar": "في نصف الكرة الشمالي، كيف تدور الريح في الأعلى حول منطقة الضغط المنخفض؟",
@@ -146,9 +152,18 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 12 (wind and pressure, Coriolis, local winds, wind shear, air masses, fronts)"},
-  {"id": "AWH", "loc": "Chapters on global circulation, local winds, air masses, fronts and wind shear (verify chapter numbers)"},
-  {"id": "NXI-PG", "loc": "PFD wind data display option"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12 (wind and pressure, Coriolis, local winds, wind shear, air masses, fronts)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapters on global circulation, local winds, air masses, fronts and wind shear (verify chapter numbers)"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "PFD wind data display option"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -171,5 +186,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

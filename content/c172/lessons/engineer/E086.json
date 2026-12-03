@@ -6,7 +6,12 @@
  "order": 86,
  "title_ar": "نظام الزيت",
  "title_en": "Oil system (72-50/79)",
- "ata": ["72-50", "79", "79-20", "79-30"],
+ "ata": [
+  "72-50",
+  "79",
+  "79-20",
+  "79-30"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -35,7 +40,14 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الحوض والمضخة والمرشح والمبرّد وصمامه ومقياس الزيت",
-   "parts": ["oil_sump_screen", "oil_pump", "oil_filter", "oil_cooler", "oil_cooler_bypass_valve", "oil_filler_dipstick"],
+   "parts": [
+    "oil_sump_screen",
+    "oil_pump",
+    "oil_filter",
+    "oil_cooler",
+    "oil_cooler_bypass_valve",
+    "oil_filler_dipstick"
+   ],
    "mode": "system"
   },
   {
@@ -60,7 +72,7 @@
   {
    "type": "text",
    "heading": "ماذا لو وجدت معدناً؟",
-   "text": "تطلب الفقرة (d) من الملحق D في Part 43 فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. والسؤال بعد ذلك: هل هذا طبيعي؟ بضع ذرات لامعة دقيقة قد تكون مقبولة، أما الرقائق والقطع الكبيرة فإنذار. حدد هل المعدن حديدي أم لا بالمغناطيس، وقدّر كميته وحجمه، وقارنه بالفحص السابق وبنتائج تحليل الزيت. ثم ارجع إلى إرشادات صانع المحرك، فهي تحدد هل يكفي فحص قريب بعد ساعات قليلة، أم يلزم فحص بالمنظار والانضغاط، أم يُوقف المحرك عن الطيران. لا تُطِر الطائرة «لترى ما يحدث»."
+   "text": "تطلب الفقرة (d) من الملحق D في Part 43 فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. والسؤال بعد ذلك: هل هذا طبيعي؟ بضع ذرات لامعة دقيقة قد تكون مقبولة، أما الرقائق والقطع الكبيرة فإنذار. حدد هل المعدن حديدي أم لا بالمغناطيس، وقدّر كميته وحجمه، وقارنه بالفحص السابق وبنتائج تحليل الزيت (Oil analysis). ثم ارجع إلى إرشادات صانع المحرك، فهي تحدد هل يكفي فحص قريب بعد ساعات قليلة، أم يلزم فحص بالمنظار والانضغاط، أم يُوقف المحرك عن الطيران. لا تُطِر الطائرة «لترى ما يحدث»."
   },
   {
    "type": "callout",
@@ -72,7 +84,9 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت وحرارته في شريط المؤشرات",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
@@ -90,10 +104,45 @@
    "text": "الزيت في 172S يُسحب من الحوض عبر المصفاة، وتدفعه المضخة عبر صمام التنظيم والمرشح والمبرّد إلى المحامل، ثم يعود بالجاذبية. تغيير الزيت فرصة للتشخيص: افحص المصفاة، واقطع المرشح، وسجّل ما تجد، وارجع إلى إرشادات الصانع عند وجود معدن. راقب الضغط في أول تشغيل، وشخّص بالترتيب قبل أن تضبط أي صمام."
   }
  ],
- "key_terms": ["wet_sump", "oil_suction_screen", "oil_pressure_relief_valve", "full_flow_oil_filter", "oil_cooler", "thermostatic_bypass_valve", "oil_filter_cutter", "ashless_dispersant_oil", "oil_analysis", "crankcase_breather", "dipstick"],
- "facts_used": ["engine.model", "oil.sump", "oil.total", "oil.min_operate", "oil.press_normal", "oil.press_min", "oil.press_max", "oil.temp_max_f"],
- "parts": ["oil_sump_screen", "oil_pump", "oil_filter", "oil_cooler", "oil_cooler_bypass_valve", "oil_filler_dipstick", "accessory_housing", "crankcase", "rocker_box_cover", "cowling_baffling"],
- "cockpit": ["eis_strip", "oil_temp_press"],
+ "key_terms": [
+  "wet_sump",
+  "oil_suction_screen",
+  "oil_pressure_relief_valve",
+  "full_flow_oil_filter",
+  "oil_cooler",
+  "thermostatic_bypass_valve",
+  "oil_filter_cutter",
+  "ashless_dispersant_oil",
+  "oil_analysis",
+  "crankcase_breather",
+  "dipstick"
+ ],
+ "facts_used": [
+  "engine.model",
+  "oil.sump",
+  "oil.total",
+  "oil.min_operate",
+  "oil.press_normal",
+  "oil.press_min",
+  "oil.press_max",
+  "oil.temp_max_f"
+ ],
+ "parts": [
+  "oil_sump_screen",
+  "oil_pump",
+  "oil_filter",
+  "oil_cooler",
+  "oil_cooler_bypass_valve",
+  "oil_filler_dipstick",
+  "accessory_housing",
+  "crankcase",
+  "rocker_box_cover",
+  "cowling_baffling"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "oil_temp_press"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا تطلب الفقرة (d) من الملحق D في Part 43 في مصافي الزيت وسدادات تصريف الحوض؟",
@@ -152,13 +201,34 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 6 (Lubrication and Cooling Systems)"},
-  {"id": "PHAK", "loc": "Chapter 7 (oil systems)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "IPC", "loc": "Oil system (ATA 72-50/79 grouping per the Birjis catalog)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 6 (Lubrication and Cooling Systems)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (oil systems)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "IPC",
+   "loc": "Oil system (ATA 72-50/79 grouping per the Birjis catalog)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

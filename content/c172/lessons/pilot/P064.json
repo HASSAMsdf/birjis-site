@@ -58,7 +58,7 @@
   {
    "type": "text",
    "heading": "إعادة القراءة",
-   "text": "إعادة القراءة (Readback) هي أن تكرر التعليمات المهمة بكلماتها، ثم نداء طائرتك، ليسمع المراقب ما فهمته ويصحح الخطأ في الحال. أعد قراءة تعيين المدرج، وتعليمات الانتظار قبل المدرج (Hold short instruction)، وتصاريح الدخول إلى المدرج أو عبوره أو الإقلاع أو الهبوط، والارتفاعات والاتجاهات والترددات ورموز المرسل المجيب.\n\nكلمة Roger لا تكفي أبداً رداً على تعليمات الانتظار قبل المدرج. وفي نموذج FAA تُلزم اللائحة 91.123 قائد الطائرة باتباع التصريح الذي قبله، فإن لم تفهمه فاسأل قبل أن تنفذ."
+   "text": "إعادة القراءة (Readback) هي أن تكرر التعليمات المهمة بكلماتها، ثم نداء طائرتك، ليسمع المراقب ما فهمته ويصحح الخطأ في الحال. أعد قراءة تعيين المدرج، وتعليمات الانتظار قبل المدرج (Hold short instruction)، وتصاريح الدخول إلى المدرج أو عبوره أو الإقلاع أو الهبوط، والارتفاعات والاتجاهات والترددات ورموز المرسل المجيب.\n\nكلمة Roger لا تكفي أبداً رداً على تعليمات الانتظار قبل المدرج. وفي نموذج FAA تُلزم اللائحة 91.123 قائد الطائرة (Pilot in command, PIC) باتباع التصريح الذي قبله، فإن لم تفهمه فاسأل قبل أن تنفذ."
   },
   {
    "type": "check",
@@ -74,12 +74,22 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة الصوت ومقابض الاتصال ومفتاح التبديل ومفتاح الإرسال والميكروفون اليدوي",
    "panel": "nxi",
-   "hotspots": ["audio_panel", "com_knob", "com_ff_transfer", "com_vol_sq", "mic_switch", "hand_mic"]
+   "hotspots": [
+    "audio_panel",
+    "com_knob",
+    "com_ff_transfer",
+    "com_vol_sq",
+    "mic_switch",
+    "hand_mic"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: عجلة التحكم التي يحمل مقبضها مفتاح الإرسال، ومفاتيح الإلكترونيات التي تشغّل أجهزة الاتصال",
-   "parts": ["control_wheel", "master_avionics_switches"],
+   "parts": [
+    "control_wheel",
+    "master_avionics_switches"
+   ],
    "mode": "focus"
   },
   {
@@ -91,7 +101,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الضغط على مفتاح الإرسال قبل الاستماع، فتقاطع غيرك. والرسالة الطويلة التي يمكن قولها بنصف كلماتها. والرد بكلمة Roger على ما يجب إعادة قراءته. والانتقال إلى تردد جديد دون إعادة قراءته، ثم النداء على التردد الخطأ. ونسيان رفع الإصبع عن المفتاح. والسكوت عن تعليمات غير مفهومة بدل السؤال عنها."
+   "text": "الضغط على مفتاح الإرسال (Push-to-talk switch) قبل الاستماع، فتقاطع غيرك. والرسالة الطويلة التي يمكن قولها بنصف كلماتها. والرد بكلمة Roger على ما يجب إعادة قراءته. والانتقال إلى تردد جديد دون إعادة قراءته، ثم النداء على التردد الخطأ. ونسيان رفع الإصبع عن المفتاح. والسكوت عن تعليمات غير مفهومة بدل السؤال عنها."
   },
   {
    "type": "callout",
@@ -120,8 +130,18 @@
   "active_frequency"
  ],
  "facts_used": [],
- "parts": ["control_wheel", "master_avionics_switches"],
- "cockpit": ["audio_panel", "com_knob", "com_ff_transfer", "com_vol_sq", "mic_switch", "hand_mic"],
+ "parts": [
+  "control_wheel",
+  "master_avionics_switches"
+ ],
+ "cockpit": [
+  "audio_panel",
+  "com_knob",
+  "com_ff_transfer",
+  "com_vol_sq",
+  "mic_switch",
+  "hand_mic"
+ ],
  "quiz": [
   {
    "q_ar": "ما الترتيب المناسب لنداء أول على برج المطار وأنت في الجو؟",
@@ -180,9 +200,18 @@
   }
  ],
  "sources": [
-  {"id": "AIM", "loc": "Chapter 4, Section 2 (Radio Communications Phraseology and Techniques: phonetic alphabet, figures, contact procedures); Chapter 4, Section 1 (ATIS, UNICOM, CTAF); Chapter 3, Section 2 (two-way communications in Class C and D); Pilot/Controller Glossary (verify paragraphs)"},
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: radio communications, ATC services, ATIS)"},
-  {"id": "CFR91", "loc": "91.123; 91.129; 91.130; 91.131 (verify)"}
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, Section 2 (Radio Communications Phraseology and Techniques: phonetic alphabet, figures, contact procedures); Chapter 4, Section 1 (ATIS, UNICOM, CTAF); Chapter 3, Section 2 (two-way communications in Class C and D); Pilot/Controller Glossary (verify paragraphs)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: radio communications, ATC services, ATIS)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.123; 91.129; 91.130; 91.131 (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

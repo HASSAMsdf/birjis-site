@@ -31,7 +31,7 @@
   {
    "type": "text",
    "heading": "مسار الوقود إلى المحرك",
-   "text": "ينزل الوقود من الخزانين بالجاذبية إلى صمام انتقاء الخزان في القمرة بمواضعه الثلاثة: الأيسر، والأيمن، والاثنان معاً (BOTH). ومنه إلى خزان احتياطي صغير تحت الأرضية. بعدها يمر بالمضخة الإضافية الكهربائية، ثم بصمام قطع الوقود، ثم بالمصفاة التي تحجز الماء والرواسب ولها صمام تصريف في أسفلها.\n\nبعد المصفاة تدفع مضخة يديرها المحرك الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الخانق والخليط، ويوزعه صمام التوزيع على فوهات الأسطوانات الأربع. تفصيل الحقن في الدرس P019."
+   "text": "ينزل الوقود من الخزانين بالجاذبية إلى صمام انتقاء الخزان في القمرة بمواضعه الثلاثة: الأيسر، والأيمن، والاثنان معاً (BOTH). ومنه إلى خزان احتياطي صغير تحت الأرضية. بعدها يمر بالمضخة الإضافية الكهربائية، ثم بصمام قطع الوقود، ثم بالمصفاة التي تحجز الماء والرواسب ولها صمام تصريف في أسفلها.\n\nبعد المصفاة تدفع مضخة يديرها المحرك الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الخانق والخليط (Mixture)، ويوزعه صمام التوزيع على فوهات الأسطوانات الأربع. تفصيل الحقن في الدرس P019."
   },
   {
    "type": "diagram",
@@ -41,7 +41,21 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مكونات نظام الوقود من الخزانين إلى الفوهات",
-   "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_sampler_drain", "fuel_selector_valve", "fuel_reservoir_tank", "aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"],
+   "parts": [
+    "fuel_tank",
+    "fuel_filler_cap",
+    "fuel_vent_line",
+    "fuel_sampler_drain",
+    "fuel_selector_valve",
+    "fuel_reservoir_tank",
+    "aux_fuel_pump",
+    "fuel_shutoff_valve",
+    "fuel_strainer",
+    "engine_fuel_pump",
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle"
+   ],
    "mode": "system"
   },
   {
@@ -53,13 +67,20 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: منتقي الوقود وصمام القطع والخليط وشريط مؤشرات المحرك",
    "panel": "nxi",
-   "hotspots": ["fuel_selector", "fuel_shutoff_valve", "mixture", "eis_strip"]
+   "hotspots": [
+    "fuel_selector",
+    "fuel_shutoff_valve",
+    "mixture",
+    "eis_strip"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مؤشرا كمية الوقود",
    "panel": "classic",
-   "hotspots": ["fuel_qty_l_r"]
+   "hotspots": [
+    "fuel_qty_l_r"
+   ]
   },
   {
    "type": "text",
@@ -88,10 +109,49 @@
    "text": "في 172S خزانان في الجناحين، والوقود ينزل بالجاذبية عبر المنتقي والخزان الاحتياطي والمضخة الإضافية وصمام القطع والمصفاة، ثم مضخة المحرك ووحدة الوقود والهواء إلى الفوهات. احسب بالوقود القابل للاستعمال فقط، وتحقق بعينك، وأقلع وأهبط والمنتقي على BOTH، وافحص التهوية والعينات. والمرجع POH طائرتك ومدربك."
   }
  ],
- "key_terms": ["usable_fuel", "unusable_fuel", "fuel_totalizer", "fuel_starvation", "fuel_exhaustion", "fuel_contamination", "fuel_sampling", "fuel_injection", "mixture"],
- "facts_used": ["fuel.per_tank", "fuel.usable_per_tank", "fuel.total", "fuel.usable", "fuel.unusable", "fuel.reduced_usable_per_tank", "fuel.totalizer_preset_full", "fuel.totalizer_preset_reduced"],
- "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_sampler_drain", "fuel_selector_valve", "fuel_reservoir_tank", "aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"],
- "cockpit": ["fuel_selector", "fuel_shutoff_valve", "mixture", "eis_strip", "fuel_qty_l_r"],
+ "key_terms": [
+  "usable_fuel",
+  "unusable_fuel",
+  "fuel_totalizer",
+  "fuel_starvation",
+  "fuel_exhaustion",
+  "fuel_contamination",
+  "fuel_sampling",
+  "fuel_injection",
+  "mixture"
+ ],
+ "facts_used": [
+  "fuel.per_tank",
+  "fuel.usable_per_tank",
+  "fuel.total",
+  "fuel.usable",
+  "fuel.unusable",
+  "fuel.reduced_usable_per_tank",
+  "fuel.totalizer_preset_full",
+  "fuel.totalizer_preset_reduced"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "fuel_vent_line",
+  "fuel_sampler_drain",
+  "fuel_selector_valve",
+  "fuel_reservoir_tank",
+  "aux_fuel_pump",
+  "fuel_shutoff_valve",
+  "fuel_strainer",
+  "engine_fuel_pump",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle"
+ ],
+ "cockpit": [
+  "fuel_selector",
+  "fuel_shutoff_valve",
+  "mixture",
+  "eis_strip",
+  "fuel_qty_l_r"
+ ],
  "quiz": [
   {
    "q_ar": "عند تخطيط رحلة في 172S، أي كمية تستعمل في الحساب؟",
@@ -150,16 +210,46 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "AFH", "loc": "Chapter 2"},
-  {"id": "AFH", "loc": "Chapter 18"},
-  {"id": "CFR91", "loc": "91.151(a)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "Fuel totalizer"},
-  {"id": "CAPCL", "loc": ""},
-  {"id": "SSL28", "loc": ""}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.151(a)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Fuel totalizer"
+  },
+  {
+   "id": "CAPCL",
+   "loc": ""
+  },
+  {
+   "id": "SSL28",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -198,5 +288,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }
