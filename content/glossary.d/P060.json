@@ -1,0 +1,8 @@
+[
+ {"id": "five_cs", "en": "The five Cs (lost procedures: Climb, Communicate, Confess, Comply, Conserve)", "ar": "قاعدة Cs الخمس", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وسيلة تذكير تختلف عناصرها بين المصادر"},
+ {"id": "circle_of_uncertainty", "en": "Circle of uncertainty", "ar": "دائرة الشك", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المنطقة التي يُحتمل أن تكون فيها الطائرة منذ آخر موقع مؤكد"},
+ {"id": "line_feature", "en": "Line feature (catch feature)", "ar": "المعلم الخطي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ معلم طويل لا يمكن تفويته كنهر أو طريق رئيسي أو سكة حديد أو ساحل"},
+ {"id": "position_fix", "en": "Position fix (cross-radial fix)", "ar": "تحديد الموقع", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقاطع شعاعين من محطتين يعطي موقع الطائرة"},
+ {"id": "emergency_frequency", "en": "Emergency frequency (VHF guard)", "ar": "تردد الطوارئ", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "precautionary_landing", "en": "Precautionary landing", "ar": "الهبوط الاحترازي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ هبوط مقصود والطائرة ما زالت تعمل، قبل أن يصبح الوضع طارئاً"}
+]
