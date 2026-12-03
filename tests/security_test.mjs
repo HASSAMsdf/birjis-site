@@ -292,14 +292,18 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     fs.writeFileSync(path.join(g1, "notes.md"), "a code looks like BRJ-XXXXX-XXXXX-XXXXX-XXXXX\n"); const s2 = scan();
     // a word on the line (test, example, dummy...) does not exempt a code, only a test file's path does (security review nit)
     fs.writeFileSync(path.join(g1, "notes.md"), "my test code " + code + " (example, dummy)\n"); const s3 = scan();
-    fs.rmSync(path.join(g1, "notes.md")); fs.mkdirSync(path.join(g1, "tests")); fs.writeFileSync(path.join(g1, "tests", "fixture.md"), code + "\n"); const s4 = scan();
-    // only a test file's path exempts a code: a folder tests/ (or test/, __tests__/), or a name like x_test.mjs, x.test.js, x.spec.mjs. A path
-    // that merely contains the word (latest, contest, attestation, greatest, .example) is scanned, and a code glued to other text (x_<code>,
-    // <code>x) is still a code (security review: the exemption was a substring match on the path, and \b missed those two)
+    fs.rmSync(path.join(g1, "notes.md")); fs.mkdirSync(path.join(g1, "tests")); fs.writeFileSync(path.join(g1, "tests", "fixture.mjs"), code + "\n"); const s4 = scan();
+    // only a test file's path exempts a code: a script (.js .mjs .ts .py .sh...) in a folder tests/ (or test/, __tests__/), or named like
+    // x_test.mjs, x.test.js, x.spec.mjs. A path that merely contains the word (latest, contest, attestation, greatest, .example) is scanned,
+    // and a code glued to other text (x_<code>, <code>x) is still a code (security review: the exemption was a substring match on the path,
+    // and \b missed those two). Nor does a test-like name or folder exempt a file that is not a script: docs/codes-test.md,
+    // docs/codes.spec.txt, notes/test/codes.md, test/fixture.txt (security review nit: the name exempted it, whatever the extension)
     const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(g1, f)), { recursive: true }); fs.writeFileSync(path.join(g1, f), t + "\n"); };
     const flag = { "docs/latest-codes.md": code, "contest/winners.txt": code, "owner/attestation.md": code, "owner/greatest-hits.txt": code,
-      "owner/codes.example.md": code, ".env.example": "CODE=" + code, "docs/underscore.md": "x_" + code, "docs/suffix.md": code + "x", "docs/glued.md": "الرمز" + code + "abc" };
-    const skip = { "tools/codes/x_test.mjs": code, "site/a.test.js": code, "src/b.spec.mjs": code, "test/fixture.txt": code, "docs/ph.md": "x_BRJ-XXXXX-XXXXX-XXXXX-XXXXXx" };
+      "owner/codes.example.md": code, ".env.example": "CODE=" + code, "docs/underscore.md": "x_" + code, "docs/suffix.md": code + "x", "docs/glued.md": "الرمز" + code + "abc",
+      "docs/codes-test.md": code, "docs/codes.spec.txt": code, "notes/test/codes.md": code, "test/fixture.txt": code, "tests/fixture.json": code, "__tests__/codes.md": code };
+    const skip = { "tools/codes/x_test.mjs": code, "site/a.test.js": code, "src/b.spec.mjs": code, "test/fixture.py": code, "__tests__/c.ts": code, "notes/test/run.sh": code,
+      "docs/ph.md": "x_BRJ-XXXXX-XXXXX-XXXXX-XXXXXx" };
     for (const [f, t] of Object.entries({ ...flag, ...skip })) put(f, t); const s5 = scan(); fs.rmSync(g1, { recursive: true, force: true });
     const got = [...s5.stdout.matchAll(/^SECRET\? (.+):1: plain prepaid code/gm)].map((m) => m[1]).sort();
     ok(s5.status === 1 && JSON.stringify(got) === JSON.stringify(Object.keys(flag).sort()) && !s5.stdout.includes(code),
@@ -307,7 +311,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     ok(s1.status === 1 && /notes\.md:1: plain prepaid code/.test(s1.stdout) && !s1.stdout.includes(code) && s2.status === 0,
       "check:secrets flags a plain prepaid code (without printing it), not the BRJ-XXXXX placeholder: " + s1.stdout.trim().split("\n").pop() + " | " + s2.stdout.trim());
     ok(s3.status === 1 && /notes\.md:1: plain prepaid code/.test(s3.stdout) && !s3.stdout.includes(code) && s4.status === 0,
-      "check:secrets flags a code on a line that says test or example; a file under tests/ is still skipped: " + s3.stdout.trim().split("\n").pop() + " | " + s4.stdout.trim()); }
+      "check:secrets flags a code on a line that says test or example; a test script under tests/ is still skipped: " + s3.stdout.trim().split("\n").pop() + " | " + s4.stdout.trim()); }
   let g = gen(csv); const rows = fs.existsSync(csv) ? fs.readFileSync(csv, "utf8").trim().split("\n") : [], sc = rows.slice(1).map((l) => l.split(","));
   ok(g.status === 0 && rows[0] === "code,kind,sections,days,batch" && sc.length === 5 && sc.filter((c) => c[1] === "owner").length === 1 && sc.every((c) => /^BRJ(-[0-9A-HJKMNP-TV-Z]{5}){4}$/.test(c[0])), "seed generator: 4 section codes + 1 owner code (BRJ- + 20 Crockford characters) in the CSV " + g.stderr);
   seedPlain = sc.map((c) => c[0]); const msrc = fs.existsSync(mod) ? fs.readFileSync(mod, "utf8") : "";

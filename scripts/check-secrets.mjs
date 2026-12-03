@@ -15,8 +15,10 @@ const P = [
   [/BRJ(?!(?:-X{5}){4})(-[0-9A-HJKMNP-TV-Z]{5}){4}/, "plain prepaid code (BRJ-)", "path"],
 ];
 const SKIP = /check-secrets|example|test|fake|forged|dummy|correct-horse/i;   // test files and obvious placeholders
-// a test file: anything under a folder named tests, test or __tests__, or a file named like x_test.mjs, x-test.js, x.test.js or x.spec.mjs
-const TEST_FILE = /(^|\/)(tests?|__tests__)\/|[._-](test|spec)\.[^/]*$/i;
+// a test file: a script (.js .mjs .cjs .ts .mts .cts .jsx .tsx .py .sh) under a folder named tests, test or __tests__, or named like x_test.mjs,
+// x-test.js, x.test.js or x.spec.mjs. Any other file is never one, whatever its name or folder: docs/codes-test.md, docs/codes.spec.txt,
+// notes/test/codes.md and tests/fixture.json are scanned (security review nit: the name alone exempted them, whatever the extension)
+const TEST_FILE = /(?:(?:^|\/)(?:tests?|__tests__)\/(?:[^/]+\/)*[^/]+|[._-](?:test|spec))\.(?:[cm]?[jt]s|[jt]sx|py|sh)$/i;
 const bad = [];
 for (const f of files) { if (/^\.env(\.|$)/.test(f) && f !== ".env.example") { bad.push(`${f}: .env file is tracked`); continue; }
   const t = fs.readFileSync(f, "utf8"); t.split("\n").forEach((line, i) => { for (const [re, what, only] of P) if (re.test(line) && !(only === "path" ? TEST_FILE.test(f) : SKIP.test(f + line))) bad.push(`${f}:${i + 1}: ${what}`); }); }
