@@ -1,0 +1,3 @@
+[
+ {"key": "o320.power", "value": 160, "unit": "hp", "source_id": "W172", "loc": "Variants: 172N and 172P (verify)", "status": "needs_review", "note": "القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية"}
+]
