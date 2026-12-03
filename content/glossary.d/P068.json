@@ -1,0 +1,5 @@
+[
+ {"id": "empty_field_myopia", "en": "Empty-field myopia", "ar": "قِصر النظر في الفراغ", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل العين إلى التركيز على مسافة قريبة حين لا يوجد في السماء ما تركز عليه"},
+ {"id": "clearing_turn", "en": "Clearing turn", "ar": "منعطف الاستطلاع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انعطاف قبل المناورة للتأكد أن المنطقة حولك وتحتك خالية"},
+ {"id": "peripheral_vision", "en": "Peripheral vision", "ar": "الرؤية المحيطية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الرؤية خارج مركز النظر، ضعيفة في التفاصيل وحساسة للحركة"}
+]

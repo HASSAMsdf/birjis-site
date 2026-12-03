@@ -1,0 +1,6 @@
+[
+ {"id": "fuel_sampler_cup", "en": "Fuel sampler cup (fuel tester)", "ar": "كأس أخذ عينة الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كأس شفافة بطرف يدفع ساق صمام التصريف السريع"},
+ {"id": "fuel_dipstick", "en": "Calibrated fuel dipstick", "ar": "مسطرة قياس الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسطرة مدرّجة لطراز الطائرة وشكل خزانها تُدخل من فتحة التعبئة"},
+ {"id": "reduced_fill_indicator", "en": "Reduced fuel fill indicator (filler neck tab)", "ar": "علامة التعبئة المخفضة", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ علامة داخل فتحة التعبئة، والتعبئة حتى أسفلها تعطي كمية مخفضة معروفة"},
+ {"id": "jet_fuel", "en": "Jet fuel (Jet A, kerosene-based turbine fuel)", "ar": "وقود الطائرات النفاثة", "ata": "12", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يصلح لمحرك مكبسي يعمل بالبنزين الجوي"}
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "air_bleed_nozzle", "en": "Air-bleed injection nozzle", "ar": "فوهة الحقن ذات منفذ الهواء", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nozzle_restrictor", "en": "Calibrated nozzle restrictor (orifice insert)", "ar": "فتحة الفوهة المعايَرة", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nozzle_flow_check", "en": "Injector nozzle flow check", "ar": "فحص تدفق الفوهات", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "backup_wrench", "en": "Backup wrench (holding wrench)", "ar": "مفتاح الإسناد", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
