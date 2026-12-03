@@ -148,6 +148,17 @@ export async function grantMonths(user, months, why) {
   });
 }
 export const normEmail = (e) => String(e || "").trim().toLowerCase();
+/* the form of an e-mail that the failed sign-in counters use (account.mjs login). If the Blobs edge percent-decodes a key path,
+   student%40example.com and %73tudent@example.com reach the same e/ key as student@example.com, and each spelling had a counter of its own,
+   so the cap per e-mail could be spread over many spellings (security review). Percent escapes are decoded again while that changes
+   anything, at most 3 times (an escape that does not decode stays as it is), then the result is trimmed and lower-cased. Only the counters use
+   it: the account is still looked up by the address as typed, so an older account with a literal % (100%real@example.com) still signs in. */
+const pctRun = (m) => { try { return decodeURIComponent(m); } catch { return m.replace(/%([0-7][0-9a-f])/gi, (_, h) => String.fromCharCode(parseInt(h, 16))); } };
+export function loginCanon(email) {
+  let s = String(email || "");
+  for (let i = 0; i < 3; i++) { const d = s.replace(/(?:%[0-9a-f]{2})+/gi, pctRun); if (d === s) break; s = d; }
+  return s.trim().toLowerCase();
+}
 /* a NEW address only (register, Google sign-up). It becomes a storage key (e/<email>), and @netlify/blobs puts a key into the URL path
    unencoded: "/", "\", "?", "#", "%" and control characters are refused, so an address can never leave e/ or its store ("../", "%2e%2e",
    "\..\", "?…", "#…": security review, path-traversal e-mail). Sign-in never re-checks this, so an older account keeps working. */

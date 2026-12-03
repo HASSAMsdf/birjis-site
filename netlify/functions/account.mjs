@@ -7,7 +7,7 @@
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy, SECTION_IDS, priceOf, audit } from "../lib/commerce.mjs";
 import { overLimit, noteFailure, env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
-  grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, keyOk, DAY } from "../lib/acct.mjs";
+  grantMonths, normEmail, loginCanon, validEmail, newId, tooMany, sameOrigin, keyOk, DAY } from "../lib/acct.mjs";
 
 export const config = {
   path: ["/api/auth/*", "/api/pay/*", "/api/admin/*"],
@@ -87,15 +87,20 @@ export default async function account(req, context) {
     return signedIn(u, req, 201);
   }
   if (path === "/api/auth/login" && req.method === "POST") {
-    const b = await body(req), email = normEmail(b.email);
+    const b = await body(req), email = normEmail(b.email), canon = loginCanon(email);
     /* wrong passwords are counted per address + e-mail (8 in 15 minutes), so someone elsewhere cannot lock a student out of
-       password sign-in (security review L6); a much higher cap per e-mail still slows guessing spread over many addresses */
-    const W = 15 * 60_000, fIpE = "loginf:" + ip + "|" + email, fE = "loginf:" + email;
+       password sign-in (security review L6); a much higher cap per e-mail still slows guessing spread over many addresses. The e-mail is
+       counted in its canonical form (acct.mjs loginCanon): every percent spelling of one address shares its counters */
+    const W = 15 * 60_000, fIpE = "loginf:" + ip + "|" + canon, fE = "loginf:" + canon;
     if (tooMany("login:" + ip, 20, W) || overLimit(fIpE, 8, W) || overLimit(fE, 100, W)) return json(429, { error: "rate_limited" });
     /* an e-mail that cannot be a storage key (../, %2e, \, ?, #, a control character) matches no account: the normal wrong_login, counted,
        with no Blobs request (it would resolve to another key: an alias of a real account, or a key outside e/) */
-    const ek = "e/" + email, ref = keyOk(ek) && (await store.get(ek)), cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
-    if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) { noteFailure(fIpE, W); noteFailure(fE, W); return json(401, { error: "wrong_login" }); }
+    const ek = "e/" + email, ref = keyOk(ek) && (await store.get(ek));
+    /* and once an account is found, per account too (the same cap as per e-mail): any other spelling that reaches it counts here as well */
+    const fU = ref?.id ? "loginfu:" + ref.id : "";
+    if (fU && overLimit(fU, 100, W)) return json(429, { error: "rate_limited" });
+    const cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
+    if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) { noteFailure(fIpE, W); noteFailure(fE, W); if (fU) noteFailure(fU, W); return json(401, { error: "wrong_login" }); }
     u.last = Date.now(); await store.set("u/" + u.id, u, { onlyIfMatch: cur.etag });   /* skipped if the record changed meanwhile (M2) */
     return signedIn(u, req);
   }

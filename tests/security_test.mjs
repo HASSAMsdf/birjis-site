@@ -511,11 +511,13 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message) } }));   // account.mjs has no try/catch: a throw is Netlify's 500
 // One edge for every such block: the store wrappers cache the Blobs store they made first, and with it this stub. It lists by prefix
 // (GET without a key, ?prefix=). EDGE.on() switches the real wrappers in (no test store), EDGE.off() puts the in-memory stores back.
+// EDGE.decode(true) models an edge that percent-decodes each path segment of the key (unknown for the real one: both are tested).
 const EDGE = (() => {
-  const edge = new Map(), log = []; let en = 0, saved = null;
+  const edge = new Map(), log = []; let en = 0, saved = null, dec = false;
+  const keyOf = (raw) => (dec ? raw.split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }).join("/") : raw);
   const fetch = async (input, init = {}) => {
     const u = new URL(String(input)), m = String(init.method || "GET").toUpperCase(), h = new Headers(init.headers || {});
-    const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname), id = p ? `${p[1]}|${p[2] || ""}` : "?";
+    const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname), id = p ? `${p[1]}|${keyOf(p[2] || "")}` : "?";
     log.push({ m, store: p?.[1], key: p?.[2] || "" });
     const e = edge.get(id);
     if (m === "GET" && p?.[2]) return e ? new Response(e.v, { status: 200, headers: { etag: e.t, "content-type": "application/json" } }) : new Response("", { status: 404 });
@@ -527,7 +529,7 @@ const EDGE = (() => {
     return new Response(JSON.stringify({ blobs: [...edge.keys()].filter((k) => k.startsWith(pre)).sort().map((k) => ({ key: k.slice(k.indexOf("|") + 1), etag: edge.get(k).t })), directories: [] }),
       { status: 200, headers: { "content-type": "application/json" } });
   };
-  return { edge, log, fetch,
+  return { edge, log, fetch, decode: (on) => { dec = !!on; },
     plant: (store, key, v) => edge.set(`${store}|${key}`, { v: JSON.stringify(v), t: `"e${++en}"` }),   // straight into the edge, as an older deploy left it
     on() { saved = [globalThis.fetch, globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT]; globalThis.fetch = fetch;
       process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
@@ -639,6 +641,41 @@ const EDGE = (() => {
     ok(JSON.stringify(await mm.list("audit/")) === JSON.stringify(["audit/ok"]), "planted list key: memStore lists the same way (a key put straight into it is skipped)");
   } finally { console.warn = warn0; EDGE.off(); }
 }
+
+// ---- failed sign-ins are counted per account, whatever the spelling (security review: if the Blobs edge percent-decodes key paths,
+// student%40example.com and %73tudent@example.com reach student@example.com's e/ key, and each spelling had its own loginf:<email> counter, so
+// the cap of 100 per e-mail could be spread over many spellings). The counters key on acct.mjs loginCanon(); once the account is found, the
+// failure is also counted per user id. The lookup still uses the address as typed: an older account with a literal % signs in.
+{ const AC = await import("../netlify/lib/acct.mjs"), ip = ((i) => () => `10.7.${i >> 8 & 255}.${++i & 255}`)(0), pw = "correct-horse-1";
+  const login = (email, password = pw) => noThrow(call(account, "/api/auth/login", { email, password }, { ip: ip() }));
+  const make = async (s, emails) => { const id = AC.newId(); await s.set("u/" + id, { id, email: emails[0], name: "", pw: AC.hashPassword(pw), sv: 0, paidUntil: 0, created: Date.now(), last: 0 });
+    for (const e of emails) await s.set("e/" + e, { id }); return id; };
+  ok(["canon-a%40example.com", "%63anon-a@example.com", "%2563anon-a@example.com", " CANON-A%40Example.COM ", "canon%2Da@example.com"].every((e) => AC.loginCanon(e) === "canon-a@example.com")
+    && AC.loginCanon("100%real@example.com") === "100%real@example.com", "sign-in counter: percent spellings of one e-mail share one canonical form, a literal % stays");
+  // 100 wrong passwords spread over 5 spellings (20 each, a new address each time): the real address with the right password is then held
+  await make(US, ["canon-a@example.com"]); const sp = ["canon-a%40example.com", "%63anon-a@example.com", "%2563anon-a@example.com", "CANON-A%40EXAMPLE.COM", "canon%2Da@example.com"];
+  let st = []; for (let i = 0; i < 100; i++) st.push((await login(sp[i % 5], "wrong-pass-" + i)).st);
+  r = await login("canon-a@example.com");
+  ok(st.every((x) => x === 401) && r.st === 429 && r.j.error === "rate_limited", "sign-in counter: 100 failures over 5 percent spellings reach the cap of the e-mail itself " + r.st);
+  // two spellings whose canonical forms differ but that reach the same account (what any aliasing at the edge gives): counted per user id
+  await make(US, ["peruid-a@example.com", "peruid-b@example.com"]); st = [];
+  for (let i = 0; i < 100; i++) st.push((await login(i % 2 ? "peruid-b@example.com" : "peruid-a@example.com", "wrong-pass-" + i)).st);
+  r = await login("peruid-a@example.com");
+  ok(st.every((x) => x === 401) && r.st === 429, "sign-in counter: 100 failures over two spellings of one account (50 each) reach the cap per account " + r.st);
+  // an older account whose e-mail has a literal % (made before the new e-mail rule) still signs in, also after a few wrong passwords
+  for (const old of ["100%real-canon@example.com", "pct%25lit@example.com"]) { await make(US, [old]);
+    const w = [await login(old, "wrong-pass"), await login(old, "wrong-pass")]; r = await login(old);
+    ok(w.every((x) => x.st === 401) && r.st === 200 && r.j.user?.email === old, "sign-in counter: an older account with a literal % still signs in: " + old + " " + r.st); }
+  // the real Blobs client on an edge that decodes key paths: %63anon-b@ signs in as canon-b@ (the alias itself is not new), and
+  // 8 wrong passwords from one address over 4 spellings hold that address for the real spelling (the cap per address + e-mail)
+  EDGE.on(); EDGE.decode(true);
+  try { await make(await AC.db(), ["canon-b@example.com"]); const one = "10.7.255.1", fromOne = (email, password = pw) => noThrow(call(account, "/api/auth/login", { email, password }, { ip: one }));
+    const a0 = await login("%63anon-b@example.com"); st = [];
+    for (const e of ["canon-b%40example.com", "%63anon-b@example.com", "%2563anon-b@example.com", "canon%2Db@example.com"]) for (let i = 0; i < 2; i++) st.push((await fromOne(e, "wrong-pass-" + i)).st);
+    r = await fromOne("canon-b@example.com");
+    ok(a0.st === 200 && a0.j.user?.email === "canon-b@example.com" && st.every((x) => x === 401) && r.st === 429,
+      "sign-in counter, decoding edge: a percent alias reaches the account, and 8 failures over 4 aliases from one address hold that address " + a0.st + " " + r.st);
+  } finally { EDGE.decode(false); EDGE.off(); } }
 
 // ---- XSS: content is plain text; the shared renderer escapes everything (and the validator refuses HTML in content)
 const R = await import("../site/v2/render.mjs");
