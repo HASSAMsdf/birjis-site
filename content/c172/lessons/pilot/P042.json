@@ -51,7 +51,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات والمكابح والعجلات الرئيسية",
-   "parts": ["wing_flaps", "disc_brake", "main_wheel_tire", "brake_master_cylinder"],
+   "parts": [
+    "wing_flaps",
+    "disc_brake",
+    "main_wheel_tire",
+    "brake_master_cylinder"
+   ],
    "mode": "focus"
   },
   {
@@ -63,7 +68,12 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات وشريط السرعة والخانق والموازنة",
    "panel": "nxi",
-   "hotspots": ["flap_lever_indicator", "airspeed_tape", "throttle", "trim_wheel_indicator"]
+   "hotspots": [
+    "flap_lever_indicator",
+    "airspeed_tape",
+    "throttle",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
@@ -109,8 +119,18 @@
   "speed.balked_landing",
   "wind.max_demo_xwind"
  ],
- "parts": ["wing_flaps", "disc_brake", "main_wheel_tire", "brake_master_cylinder"],
- "cockpit": ["flap_lever_indicator", "airspeed_tape", "throttle", "trim_wheel_indicator"],
+ "parts": [
+  "wing_flaps",
+  "disc_brake",
+  "main_wheel_tire",
+  "brake_master_cylinder"
+ ],
+ "cockpit": [
+  "flap_lever_indicator",
+  "airspeed_tape",
+  "throttle",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "مع بقاء كل العوامل الأخرى ثابتة، أي تغيير يطيل مسافة الهبوط؟",
@@ -154,7 +174,7 @@
     "تقلل سرعة الاقتراب تحت سرعة الدليل لتعوّض"
    ],
    "answer": 1,
-   "explain_ar": "الجدول للمدرج الجاف، وملاحظاته تشمل الريح والعشب الجاف فقط. البلل يضعف الاحتكاك وقد يسبب انزلاقاً مائياً، فالقرار هنا قرار الطيار بهامش إضافي. وخفض السرعة تحت سرعة الدليل يقرّبك من الانهيار الهوائي."
+   "explain_ar": "الجدول للمدرج الجاف، ولا تذكر ملاحظاته أي تصحيح للمدرج المبتل. البلل يضعف الاحتكاك وقد يسبب انزلاقاً مائياً، فالقرار هنا قرار الطيار بهامش إضافي. وخفض السرعة تحت سرعة الدليل يقرّبك من الانهيار الهوائي."
   },
   {
    "q_ar": "تجاوزت نقطة القرار التي حددتها على المدرج والطائرة ما زالت تطفو. ما التصرف الصحيح؟",
@@ -169,11 +189,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 11 (landing performance factors, performance charts)"},
-  {"id": "AFH", "loc": "Chapter 9 (approaches and landings: stabilized approach, short-field landing, go-around)"},
-  {"id": "IM", "loc": "Section 5 (short-field landing distance chart)"},
-  {"id": "IM", "loc": "Section 4 (approach and balked-landing speeds, demonstrated crosswind)"},
-  {"id": "IM", "loc": "Section 2 (maximum landing weight)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (landing performance factors, performance charts)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (approaches and landings: stabilized approach, short-field landing, go-around)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5 (short-field landing distance chart)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (approach and balked-landing speeds, demonstrated crosswind)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (maximum landing weight)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -193,8 +228,12 @@
   {
    "claim_ar": "تعريف الانزلاق المائي وأثر المدرج المبتل والعشب على الفرملة.",
    "reason": "شرح عام من PHAK Chapter 11 من الذاكرة بلا أرقام؛ تحقق من موضع الشرح في الطبعة 25C."
+  },
+  {
+   "claim_ar": "ملاحظات جدول الهبوط القصير في دليل 172S تشمل أيضاً افتراض أسلوب الهبوط القصير في القسم 4، وتصحيحاً للهبوط بالقلابات مرفوعة.",
+   "reason": "من ذاكرة المدقق (batch-15)؛ تحقق من IM Section 5، ولا تُذكر أرقام التصحيح قبل إضافتها كحقائق."
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

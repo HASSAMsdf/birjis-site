@@ -31,7 +31,7 @@
    "type": "steps",
    "title": "قراءة جدول الزمن والوقود والمسافة للصعود",
    "items": [
-    "ادخل الجدول بالارتفاع الضغطي (Pressure altitude) والحرارة عند ارتفاع الطيران المستوي، واقرأ الزمن والوقود والمسافة من مستوى البحر.",
+    "ادخل الجدول بالارتفاع الضغطي (Pressure altitude) لارتفاع الطيران المستوي (الجدول مبني على الحرارة القياسية)، واقرأ الزمن والوقود والمسافة من مستوى البحر.",
     "اقرأ القيم نفسها لارتفاع المطار.",
     "اطرح قيم المطار من قيم ارتفاع الطيران المستوي؛ الفرق هو ما يكلفه صعودك فعلاً.",
     "أضف وقود التشغيل والدرج والإقلاع كما تذكره ملاحظة الجدول.",
@@ -61,7 +61,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الجناح ومنتقي الوقود ووحدة الحقن",
-   "parts": ["fuel_tank", "fuel_selector_valve", "fuel_air_control_unit"],
+   "parts": [
+    "fuel_tank",
+    "fuel_selector_valve",
+    "fuel_air_control_unit"
+   ],
    "mode": "system"
   },
   {
@@ -73,7 +77,12 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الخليط وشريط المحرك والشاشة متعددة الوظائف ومنتقي الوقود",
    "panel": "nxi",
-   "hotspots": ["mixture", "eis_strip", "mfd", "fuel_selector"]
+   "hotspots": [
+    "mixture",
+    "eis_strip",
+    "mfd",
+    "fuel_selector"
+   ]
   },
   {
    "type": "callout",
@@ -127,8 +136,18 @@
   "fuel.totalizer_preset_full",
   "fuel.totalizer_preset_reduced"
  ],
- "parts": ["fuel_tank", "fuel_selector_valve", "fuel_air_control_unit", "engine_io360"],
- "cockpit": ["mixture", "eis_strip", "mfd", "fuel_selector"],
+ "parts": [
+  "fuel_tank",
+  "fuel_selector_valve",
+  "fuel_air_control_unit",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "mixture",
+  "eis_strip",
+  "mfd",
+  "fuel_selector"
+ ],
  "quiz": [
   {
    "q_ar": "المطار على ارتفاع متوسط، وستطير مستوياً أعلى منه. كيف تحسب وقود الصعود من جدول الزمن والوقود والمسافة؟",
@@ -187,12 +206,30 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 11 (climb performance, cruise performance, range and endurance, performance charts)"},
-  {"id": "CFR91", "loc": "91.151(a)"},
-  {"id": "IM", "loc": "Section 5 (time, fuel and distance to climb; cruise performance)"},
-  {"id": "IM", "loc": "Section 4 (climb speeds, leaning)"},
-  {"id": "IM", "loc": "Section 2 (fuel capacity, usable and unusable fuel)"},
-  {"id": "CAP172S", "loc": "Fuel totalizer presets"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (climb performance, cruise performance, range and endurance, performance charts)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.151(a)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5 (time, fuel and distance to climb; cruise performance)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (climb speeds, leaning)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (fuel capacity, usable and unusable fuel)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Fuel totalizer presets"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -202,7 +239,7 @@
    "reason": "تحقق في eCFR: الحقيقتان مقترحتان في content/facts.d/P043.json بحالة needs_review ومن الذاكرة. والأنظمة العراقية قد تختلف."
   },
   {
-   "claim_ar": "بنية جدول الزمن والوقود والمسافة للصعود (القيم من مستوى البحر، وطرح قيم المطار، وملاحظة بدل التشغيل والدرج والإقلاع، وتصحيح الحرارة).",
+   "claim_ar": "بنية جدول الزمن والوقود والمسافة للصعود (مبني على الحرارة القياسية ويُدخل بالارتفاع الضغطي، والقيم من مستوى البحر، وطرح قيم المطار، وملاحظة بدل التشغيل والدرج والإقلاع، وتصحيح الحرارة غير القياسية بملاحظة تحت الجدول).",
    "reason": "ملخص بكلماتنا من الذاكرة لجدول IM Section 5 وشرح PHAK Chapter 11؛ طابقه مع الجدول في POH الطائرة."
   },
   {
@@ -219,5 +256,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

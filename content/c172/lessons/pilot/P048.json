@@ -35,7 +35,7 @@
   {
    "type": "text",
    "heading": "أنواع الاضطراب",
-   "text": "الاضطراب (Turbulence) له مصادر عدة. الحملي يأتي من تيارات صاعدة فوق الأرض الساخنة. والميكانيكي (Mechanical turbulence) يأتي من الريح حين تمر فوق مبانٍ وتلال. والموجة الجبلية (Mountain wave) تتكون حين تعبر ريح قوية سلسلة جبال، وقد ترافقها غيوم عدسية ودوامات شديدة تحت الموجة. وقص الرياح يسبب اضطراباً عند حدود الطبقات وحول الجبهات. والاضطراب في الهواء الصافي (Clear air turbulence) يحدث غالباً على ارتفاعات عالية قرب التيار النفاث، بلا غيوم تنذر به.\n\nتصنف التقارير الشدة إلى خفيف ومتوسط وشديد وبالغ الشدة. في الخفيف تشعر بهزات بسيطة. وفي المتوسط تتغير الوضعية والسرعة ويشد الحزام الركاب. وفي الشديد تفقد السيطرة مؤقتاً. والبالغ الشدة قد يسبب ضرراً بالهيكل."
+   "text": "الاضطراب (Turbulence) له مصادر عدة. الحملي يأتي من تيارات صاعدة فوق الأرض الساخنة. والميكانيكي (Mechanical turbulence) يأتي من الريح حين تمر فوق مبانٍ وتلال. والموجة الجبلية (Mountain wave) تتكون حين تعبر ريح قوية سلسلة جبال، وقد ترافقها غيوم عدسية ودوامات شديدة تحت الموجة. وقص الرياح يسبب اضطراباً عند حدود الطبقات وحول الجبهات. والاضطراب في الهواء الصافي (Clear air turbulence) يحدث غالباً على ارتفاعات عالية قرب التيار النفاث، بلا غيوم تنذر به.\n\nتصنف التقارير الشدة إلى خفيف ومتوسط وشديد وبالغ الشدة. في الخفيف تشعر بهزات بسيطة. وفي المتوسط تتغير الوضعية والسرعة ويشد الحزام الركاب. وفي الشديد تتغير الوضعية والارتفاع والسرعة تغيراً كبيراً مفاجئاً، وقد تفقد السيطرة لحظياً. والبالغ الشدة قد يسبب ضرراً بالهيكل."
   },
   {
    "type": "text",
@@ -46,7 +46,11 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة ومؤشر الموقف والشاشة متعددة الوظائف",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "attitude", "mfd"]
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "mfd"
+   ]
   },
   {
    "type": "callout",
@@ -91,8 +95,15 @@
   "speed.vno",
   "wx.ts_avoid_distance"
  ],
- "parts": ["windshield", "g1000_displays_gi275"],
- "cockpit": ["airspeed_tape", "attitude", "mfd"],
+ "parts": [
+  "windshield",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "أي مجموعة شروط تلزم معاً لتكوّن عاصفة رعدية؟",
@@ -151,10 +162,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 12 (thunderstorms, life cycle, hazards, turbulence, wind shear)"},
-  {"id": "AIM", "loc": "Chapter 7, Section 1 (thunderstorms, microbursts, turbulence reporting; verify paragraphs)"},
-  {"id": "AWH", "loc": "Thunderstorm and turbulence chapters (verify chapter numbers)"},
-  {"id": "IM", "loc": "Section 2 (airspeed limitations and markings)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12 (thunderstorms, life cycle, hazards, turbulence, wind shear)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 7, Section 1 (thunderstorms, microbursts, turbulence reporting; verify paragraphs)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Thunderstorm and turbulence chapters (verify chapter numbers)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (airspeed limitations and markings)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -177,5 +200,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

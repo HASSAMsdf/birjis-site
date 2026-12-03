@@ -40,12 +40,14 @@
   {
    "type": "text",
    "heading": "ضغط المحطة والخرائط",
-   "text": "المطار المرتفع يقيس ضغطاً أقل من مطار على شاطئ البحر، حتى لو كان الطقس واحداً. لذلك يُحوَّل ضغط المحطة (Station pressure) حسابياً إلى ما يكون عليه عند مستوى البحر، فتصبح المقارنة بين المحطات ممكنة. هذا الرقم المصحّح هو ضغط ضبط مقياس الارتفاع (Altimeter setting)، ويسمى في نظام ICAO باسم QNH.\n\nعلى خرائط الطقس تُوصل النقاط المتساوية في الضغط بخطوط تسمى خطوط الضغط المتساوي (Isobars). منطقة الضغط المرتفع (High-pressure system) يهبط فيها الهواء ويدفأ، فيكون الطقس فيها عادة صحواً مع رؤية قد يحدّها الضباب الدخاني أو الغبار. ومنطقة الضغط المنخفض (Low-pressure system) يصعد فيها الهواء ويبرد، فتكثر فيها الغيوم والأمطار والطقس السيئ. وتقارب خطوط الضغط يعني فرقاً كبيراً في مسافة قصيرة، أي رياحاً قوية."
+   "text": "المطار المرتفع يقيس ضغطاً أقل من مطار على شاطئ البحر، حتى لو كان الطقس واحداً. لذلك يُحوَّل ضغط المحطة (Station pressure) حسابياً إلى ما يكون عليه عند مستوى البحر، فتصبح المقارنة بين المحطات ممكنة. وللتحويل صورتان متقاربتان لكنهما ليستا رقماً واحداً: ضغط مستوى البحر الذي تُرسم منه خطوط الضغط المتساوي على خرائط الطقس، وضغط ضبط مقياس الارتفاع (Altimeter setting، وفي ICAO اسمه QNH) المحسوب على افتراض الجو القياسي ليقرأ الجهاز ارتفاع المطار وهو على الأرض.\n\nعلى خرائط الطقس تُوصل النقاط المتساوية في الضغط بخطوط تسمى خطوط الضغط المتساوي (Isobars). منطقة الضغط المرتفع (High-pressure system) يهبط فيها الهواء ويدفأ، فيكون الطقس فيها عادة صحواً مع رؤية قد يحدّها الضباب الدخاني أو الغبار. ومنطقة الضغط المنخفض (Low-pressure system) يصعد فيها الهواء ويبرد، فتكثر فيها الغيوم والأمطار والطقس السيئ. وتقارب خطوط الضغط يعني فرقاً كبيراً في مسافة قصيرة، أي رياحاً قوية."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة الضغط الساكن التي يقيس منها مقياس الارتفاع ضغط الهواء",
-   "parts": ["pitot_static"],
+   "parts": [
+    "pitot_static"
+   ],
    "mode": "focus"
   },
   {
@@ -57,13 +59,18 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض ضغط الارتفاع وشريط الارتفاع",
    "panel": "nxi",
-   "hotspots": ["crs_baro", "altitude_tape"]
+   "hotspots": [
+    "crs_baro",
+    "altitude_tape"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التقليدية: مقياس الارتفاع ونافذة ضبط الضغط",
    "panel": "classic",
-   "hotspots": ["altimeter"]
+   "hotspots": [
+    "altimeter"
+   ]
   },
   {
    "type": "callout",
@@ -109,8 +116,15 @@
   "isa.press_lapse",
   "isa.temp_lapse"
  ],
- "parts": ["pitot_static", "g1000_displays_gi275"],
- "cockpit": ["crs_baro", "altitude_tape", "altimeter"],
+ "parts": [
+  "pitot_static",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "crs_baro",
+  "altitude_tape",
+  "altimeter"
+ ],
  "quiz": [
   {
    "q_ar": "في أي طبقة من الغلاف الجوي يحدث معظم الطقس الذي يهم طيار سيسنا 172؟",
@@ -132,7 +146,7 @@
     "لأن الجو القياسي يُمنع استعماله في المطارات"
    ],
    "answer": 2,
-   "explain_ar": "المطار المرتفع يقيس دائماً ضغطاً أقل. التصحيح إلى مستوى البحر يلغي أثر ارتفاع المحطة، فتظهر مناطق الضغط الحقيقية، ويصبح الرقم صالحاً لضبط مقياس الارتفاع."
+   "explain_ar": "المطار المرتفع يقيس دائماً ضغطاً أقل. التصحيح إلى مستوى البحر يلغي أثر ارتفاع المحطة، فتظهر مناطق الضغط الحقيقية. ومن التحويل نفسه بطريقة الجو القياسي يأتي ضغط ضبط مقياس الارتفاع."
   },
   {
    "q_ar": "أي وصف يناسب منطقة الضغط المنخفض عادة؟",
@@ -169,10 +183,22 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 12 (atmosphere composition and layers, atmospheric pressure, pressure systems, altimetry)"},
-  {"id": "PHAK", "loc": "Chapter 4 (standard atmosphere, pressure and temperature lapse; verify chapter)"},
-  {"id": "PHAK8", "loc": "Chapter 8 (altimeter, altimeter errors)"},
-  {"id": "AWH", "loc": "Atmospheric pressure and altimetry chapters (verify chapter numbers)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12 (atmosphere composition and layers, atmospheric pressure, pressure systems, altimetry)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4 (standard atmosphere, pressure and temperature lapse; verify chapter)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (altimeter, altimeter errors)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Atmospheric pressure and altimetry chapters (verify chapter numbers)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -196,8 +222,12 @@
   {
    "claim_ar": "أرقام فصول AWH التي تشرح الضغط وقياس الارتفاع.",
    "reason": "لم يُتحقق من ترقيم فصول FAA-H-8083-28."
+  },
+  {
+   "claim_ar": "ضغط مستوى البحر الذي تُرسم منه خطوط الضغط المتساوي يختلف عن ضغط ضبط مقياس الارتفاع المحسوب على افتراض الجو القياسي، وقد يختلفان بعدة هكتوباسكال في المحطات المرتفعة.",
+   "reason": "من AWH (فصل الضغط وقياس الارتفاع) بحسب المدقق؛ رقم الفصل لم يُتحقق منه (batch-15)."
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
