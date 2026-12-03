@@ -6,7 +6,12 @@
  "order": 77,
  "title_ar": "نظام حقن الوقود",
  "title_en": "Fuel injection system",
- "ata": ["73", "73-10", "73-20", "73-30"],
+ "ata": [
+  "73",
+  "73-10",
+  "73-20",
+  "73-30"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -30,7 +35,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مسار الوقود من مضخة المحرك إلى الوحدة وصمام التوزيع والفوهات",
-   "parts": ["engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "intake_pipe"],
+   "parts": [
+    "engine_fuel_pump",
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle",
+    "intake_pipe"
+   ],
    "mode": "system"
   },
   {
@@ -46,13 +57,17 @@
   {
    "type": "text",
    "heading": "مزايا الحقن وعيوبه",
-   "text": "يعدّد PHAK مزايا الحقن: لا جليد ناتج عن تبخر الوقود كما في المكربن، وتوزيع أفضل للوقود بين الأسطوانات، واستجابة أسرع للخانق، وتحكم أدق بالخليط، وتشغيل أسهل في البرد. ويذكر عيوبه: صعوبة تشغيل المحرك الحار، والانسداد البخاري على الأرض في الأيام الحارة، وصعوبة إعادة تشغيل محرك توقف لانقطاع الوقود. وسبب العيبين الأولين واحد: بعد إيقاف محرك حار تسخن الخطوط الرفيعة فوق الأسطوانات فيتبخر الوقود فيها، ولهذا يختلف إجراء التشغيل الحار في POH عن البارد.\n\nلكن غياب المكربن لا يعني غياب الجليد: قد يتراكم الجليد على مدخل الهواء أو المرشح، ولهذا يوجد باب الهواء البديل، وهو موضوع الدرس E079."
+   "text": "يعدّد PHAK مزايا الحقن: تقليل الجليد الناتج عن تبخر الوقود، وتوزيع أفضل للوقود بين الأسطوانات، واستجابة أسرع للخانق، وتحكم أدق بالخليط، وتشغيل أسهل في البرد. ويذكر عيوبه: صعوبة تشغيل المحرك الحار، والانسداد البخاري على الأرض في الأيام الحارة، وصعوبة إعادة تشغيل محرك توقف لانقطاع الوقود. وسبب العيبين الأولين واحد: بعد إيقاف محرك حار تسخن الخطوط الرفيعة فوق الأسطوانات فيتبخر الوقود فيها، ولهذا يختلف إجراء التشغيل الحار في POH عن البارد.\n\nلكن غياب المكربن لا يعني غياب الجليد: قد يتراكم الجليد على مدخل الهواء أو المرشح، ولهذا يوجد باب الهواء البديل، وهو موضوع الدرس E079."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وتدفق الوقود في شريط مؤشرات المحرك",
    "panel": "nxi",
-   "hotspots": ["throttle", "mixture", "eis_strip"]
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
@@ -88,10 +103,38 @@
    "text": "نظام الحقن في 172S: مضختان، ووحدة تقيس الوقود بنسبة الهواء حسب الخانق والخليط، وصمام توزيع يقسم الوقود بالتساوي ويقطعه نظيفاً، وفوهة في كل أسطوانة ترش باستمرار. مزاياه الدقة والتوزيع وغياب جليد المكربن، وعيبه البخار مع المحرك الحار. افحص التسرب والتثبيت والوصلات ومدى حركة الذراعين، واترك إصلاح الوحدة لمن يحمل تعليمات صانعها."
   }
  ],
- "key_terms": ["fuel_injection", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "continuous_flow_injection", "venturi", "idle_cutoff", "mixture", "throttle", "fuel_flow", "vapor_lock", "alternate_air"],
- "facts_used": ["engine.model"],
- "parts": ["fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "engine_fuel_pump", "aux_fuel_pump", "intake_pipe", "air_box", "cylinder_assembly"],
- "cockpit": ["throttle", "mixture", "eis_strip"],
+ "key_terms": [
+  "fuel_injection",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "continuous_flow_injection",
+  "venturi",
+  "idle_cutoff",
+  "mixture",
+  "throttle",
+  "fuel_flow",
+  "vapor_lock",
+  "alternate_air"
+ ],
+ "facts_used": [
+  "engine.model"
+ ],
+ "parts": [
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "engine_fuel_pump",
+  "aux_fuel_pump",
+  "intake_pipe",
+  "air_box",
+  "cylinder_assembly"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ما الجزء الذي تحل محله وحدة التحكم بالوقود والهواء في محرك الحقن؟",
@@ -150,11 +193,26 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 2"},
-  {"id": "PHAK", "loc": "Chapter 7 (fuel injection systems)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IPC", "loc": "Fuel injection section (ATA 73-10 grouping per the Birjis catalog)"},
-  {"id": "P43D", "loc": "(d)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (fuel injection systems)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IPC",
+   "loc": "Fuel injection section (ATA 73-10 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

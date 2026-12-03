@@ -6,7 +6,10 @@
  "order": 75,
  "title_ar": "أخذ عينات الوقود والتلوث",
  "title_en": "Fuel sampling and contamination",
- "ata": ["28", "12"],
+ "ata": [
+  "28",
+  "12"
+ ],
  "level": "beginner",
  "duration_min": 11,
  "objectives_ar": [
@@ -30,12 +33,18 @@
   {
    "type": "text",
    "heading": "أين ومتى؟",
-   "text": "حسب دليل المعلومات تؤخذ العينات قبل أول رحلة في اليوم وبعد كل تزود، من كل نقاط التصريف: صمامات التصريف السريع (Quick-drain valves) أسفل كل خزان في الجناحين، وصمام الخزان الاحتياطي أسفل الجسم، وصمام تصريف المصفاة. عدد نقاط الجناح يختلف بين الطائرات حسب رقمها التسلسلي، فاعرفه من دليل طائرتك ولا تكتفِ بواحدة.\n\nبعد التزود انتظر قليلاً حتى يستقر الماء والشوائب في الأسفل. وإن كانت الطائرة واقفة على أرض مائلة فقد يتجمع الماء بعيداً عن صمام التصريف، فلا تطمئن إلى عينة نظيفة واحدة."
+   "text": "حسب دليل المعلومات تؤخذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف: صمامات التصريف السريع (Quick-drain valves) أسفل كل خزان في الجناحين، وصمام الخزان الاحتياطي أسفل الجسم، وصمام تصريف المصفاة. عدد نقاط الجناح يختلف بين الطائرات حسب رقمها التسلسلي، فاعرفه من دليل طائرتك ولا تكتفِ بواحدة.\n\nبعد التزود انتظر قليلاً حتى يستقر الماء والشوائب في الأسفل. وإن كانت الطائرة واقفة على أرض مائلة فقد يتجمع الماء بعيداً عن صمام التصريف، فلا تطمئن إلى عينة نظيفة واحدة."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كأس العينة وصمامات التصريف في الخزانين والخزان الاحتياطي والمصفاة",
-   "parts": ["fuel_sampler_drain", "fuel_tank", "fuel_reservoir_tank", "fuel_strainer", "fuel_filler_cap"],
+   "parts": [
+    "fuel_sampler_drain",
+    "fuel_tank",
+    "fuel_reservoir_tank",
+    "fuel_strainer",
+    "fuel_filler_cap"
+   ],
    "mode": "xray"
   },
   {
@@ -76,12 +85,32 @@
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الماء والشوائب والكائنات الدقيقة والوقود الخطأ أعداء المحرك. خذ العينات قبل أول رحلة وبعد كل تزود، من كل نقاط التصريف، بعد أن يستقر الوقود. اقرأ الكأس: الماء في الأسفل، والشوائب، واللون والرائحة، وكرر حتى يصفو. وإن تكرر الماء فابحث عن مصدره في الأغطية والتهوية والوقود، وإن اشتد التلوث فصرّف النظام ونظّفه حسب الدليل."
+   "text": "الماء والشوائب والكائنات الدقيقة والوقود الخطأ أعداء المحرك. خذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف، بعد أن يستقر الوقود. اقرأ الكأس: الماء في الأسفل، والشوائب، واللون والرائحة، وكرر حتى يصفو. وإن تكرر الماء فابحث عن مصدره في الأغطية والتهوية والوقود، وإن اشتد التلوث فصرّف النظام ونظّفه حسب الدليل."
   }
  ],
- "key_terms": ["fuel_sampling", "fuel_contamination", "free_water", "entrained_water", "microbial_growth", "fuel_grade", "quick_drain_valve", "avgas", "misfueling", "static_electricity", "grounding", "fuel_strainer"],
+ "key_terms": [
+  "fuel_sampling",
+  "fuel_contamination",
+  "free_water",
+  "entrained_water",
+  "microbial_growth",
+  "fuel_grade",
+  "quick_drain_valve",
+  "avgas",
+  "misfueling",
+  "static_electricity",
+  "grounding",
+  "fuel_strainer"
+ ],
  "facts_used": [],
- "parts": ["fuel_sampler_drain", "fuel_tank", "fuel_reservoir_tank", "fuel_strainer", "fuel_filler_cap", "fuel_vent_line"],
+ "parts": [
+  "fuel_sampler_drain",
+  "fuel_tank",
+  "fuel_reservoir_tank",
+  "fuel_strainer",
+  "fuel_filler_cap",
+  "fuel_vent_line"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -98,13 +127,13 @@
   {
    "q_ar": "متى يطلب دليل المعلومات أخذ عينات الوقود؟",
    "choices_ar": [
-    "قبل أول رحلة في اليوم وبعد كل تزود",
+    "قبل كل رحلة وبعد كل تزود",
     "في الفحص السنوي فقط",
     "حين يتعثر المحرك فقط",
     "مرة كل أسبوع"
    ],
    "answer": 0,
-   "explain_ar": "العينات قبل أول رحلة تكشف الماء الذي تجمع أثناء الوقوف، وبعد التزود تكشف الوقود الملوث أو الخطأ."
+   "explain_ar": "العينات قبل كل رحلة تكشف الماء الذي تجمع أثناء الوقوف، وبعد التزود تكشف الوقود الملوث أو الخطأ."
   },
   {
    "q_ar": "يعود الماء في عينات طائرة بعد كل مطر. ما أول ما يفحصه المهندس؟",
@@ -141,11 +170,26 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 14"},
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "SSL28", "loc": "Fuel handling and contamination"}
+  {
+   "id": "AF",
+   "loc": "Chapter 14"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "SSL28",
+   "loc": "Fuel handling and contamination"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -155,8 +199,8 @@
    "reason": "From memory of IM Section 4/8 and lesson P020; the exact number and location of drains per serial range must be confirmed in the POH of the aircraft."
   },
   {
-   "claim_ar": "يطلب دليل المعلومات أخذ العينات قبل أول رحلة في اليوم وبعد كل تزود.",
-   "reason": "From memory of IM Section 4/8 wording; confirm."
+   "claim_ar": "يطلب دليل المعلومات أخذ العينات قبل كل رحلة وبعد كل تزود.",
+   "reason": "172R/172S manual text found by search: before each flight and after each refueling; 'first flight of the day' is older 172N wording — open IM Sections 4 and 8 to confirm (batch-08)."
   },
   {
    "claim_ar": "أنواع التلوث: الماء الحر والمعلّق، والشوائب الصلبة، والنمو الميكروبي الأشيع في الوقود النفاث، والوقود الخطأ.",

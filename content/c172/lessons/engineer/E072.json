@@ -6,7 +6,11 @@
  "order": 72,
  "title_ar": "فك وتركيب المحرك",
  "title_en": "Engine removal and installation",
- "ata": ["71", "71-00", "71-20"],
+ "ata": [
+  "71",
+  "71-00",
+  "71-20"
+ ],
  "level": "advanced",
  "duration_min": 12,
  "objectives_ar": [
@@ -47,7 +51,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة وقاعدة المحرك والجدار الناري عند الفك",
-   "parts": ["engine_io360", "propeller", "spinner", "engine_mount", "firewall"],
+   "parts": [
+    "engine_io360",
+    "propeller",
+    "spinner",
+    "engine_mount",
+    "firewall"
+   ],
    "mode": "explode"
   },
   {
@@ -64,7 +74,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبضا الخانق والخليط اللذان يُضبط مداهما بعد التركيب",
    "panel": "nxi",
-   "hotspots": ["throttle", "mixture"]
+   "hotspots": [
+    "throttle",
+    "mixture"
+   ]
   },
   {
    "type": "steps",
@@ -81,7 +94,7 @@
   {
    "type": "text",
    "heading": "التسجيل والموافقة",
-   "text": "تبيّن النشرة الاستشارية AC 43.9-1G ما يُكتب في سجل الصيانة (Maintenance record): وصف العمل، والتاريخ، واسم من أداه وتوقيعه، ومن وافق على الإعادة إلى الخدمة. وإن رُكّب محرك من طراز مختلف عما في صحيفة بيانات الطائرة فهذا تعديل يحتاج موافقة معتمدة، كما في الدرس E007. وفي العراق تحكم هذه المسائل أنظمة سلطة الطيران المدني."
+   "text": "تبيّن النشرة الاستشارية AC 43-9D ما يُكتب في سجل الصيانة (Maintenance record) حسب 14 CFR 43.9: وصف العمل، وتاريخ إنجازه، واسم من أداه إن لم يكن هو من يوافق على الإعادة إلى الخدمة، وتوقيع من يوافق على الإعادة إلى الخدمة ورقم شهادته ونوعها. أما النموذج FAA Form 337 للإصلاحات والتعديلات الكبيرة فتشرح AC 43.9-1G طريقة تعبئته. وإن رُكّب محرك من طراز مختلف عما في صحيفة بيانات الطائرة فهذا تعديل يحتاج موافقة معتمدة، كما في الدرس E007. وفي العراق تحكم هذه المسائل أنظمة سلطة الطيران المدني."
   },
   {
    "type": "check",
@@ -94,10 +107,39 @@
    "text": "فك المحرك يبدأ بسبب موثق وخطة: وثائق وقطع ورافعة وحامل ذيل وتعليم لكل وصلة. اجعل الطائرة آمنة، وافصل الأنظمة واحداً واحداً، وارفع ببطء. استغل غياب المحرك لفحص القاعدة والجدار. ركّب بالعزوم والتأمين الصحيحين، واضبط الخانق والخليط، ثم زيّت مسبقاً وشغّل وافحص التسربات، وسجّل العمل."
   }
  ],
- "key_terms": ["engine_hoist", "tail_stand", "engine_control_rigging", "pre_oiling", "engine_break_in", "overhaul_tbo", "oil_analysis", "p_lead", "engine_mount", "maintenance_record", "weight_and_balance", "return_to_service"],
- "facts_used": ["oil.sump"],
- "parts": ["engine_io360", "engine_mount", "firewall", "propeller", "spinner", "cowling_baffling", "fuel_air_control_unit", "starter_motor", "magnetos", "oil_filter"],
- "cockpit": ["throttle", "mixture"],
+ "key_terms": [
+  "engine_hoist",
+  "tail_stand",
+  "engine_control_rigging",
+  "pre_oiling",
+  "engine_break_in",
+  "overhaul_tbo",
+  "oil_analysis",
+  "p_lead",
+  "engine_mount",
+  "maintenance_record",
+  "weight_and_balance",
+  "return_to_service"
+ ],
+ "facts_used": [
+  "oil.sump"
+ ],
+ "parts": [
+  "engine_io360",
+  "engine_mount",
+  "firewall",
+  "propeller",
+  "spinner",
+  "cowling_baffling",
+  "fuel_air_control_unit",
+  "starter_motor",
+  "magnetos",
+  "oil_filter"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يُركَّب حامل الذيل قبل رفع المحرك من الطائرة؟",
@@ -156,11 +198,30 @@
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 8"},
-  {"id": "AC43.9-1G", "loc": "Maintenance record entries"},
-  {"id": "GEN", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "SL114", "loc": "Lycoming publications list"}
+  {
+   "id": "PP",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "AC43-9D",
+   "loc": "Maintenance record entries"
+  },
+  {
+   "id": "AC43.9-1G",
+   "loc": "Form 337"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "SL114",
+   "loc": "Lycoming publications list"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -186,8 +247,8 @@
    "reason": "From memory of Lycoming break-in and installation guidance; identify the current Lycoming document before citing."
   },
   {
-   "claim_ar": "محتوى قيد سجل الصيانة: وصف العمل والتاريخ واسم المنفذ وتوقيعه ومن وافق على الإعادة للخدمة.",
-   "reason": "From memory of AC 43.9-1G and 14 CFR 43.9; verify, and follow Iraqi CAA record rules."
+   "claim_ar": "محتوى قيد سجل الصيانة حسب 14 CFR 43.9: وصف العمل، وتاريخ إنجازه، واسم من أداه إن لم يكن هو من يوافق على الإعادة إلى الخدمة، وتوقيع الموافق ورقم شهادته ونوعها.",
+   "reason": "14 CFR 43.9 paragraph from memory and AC 43-9D; verify in eCFR, and follow Iraqi CAA record rules (batch-08)."
   },
   {
    "claim_ar": "تركيب محرك من طراز مختلف عن صحيفة بيانات الطائرة تعديل يحتاج موافقة معتمدة.",
