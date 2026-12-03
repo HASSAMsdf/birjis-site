@@ -657,6 +657,23 @@ const EDGE = (() => {
     ok(JSON.stringify(await mm.list("audit/")) === JSON.stringify(["audit/ok"]), "planted list key: memStore lists the same way (a key put straight into it is skipped)");
   } finally { console.warn = warn0; EDGE.off(); }
 }
+// ...and a listed key that passes keyOk whole can still name a ref that does not (security review): paymentsOf() reads pay/<ref> for each
+// upay/<uid>/<ref>. On an edge that decodes the path, the old register's .../upay/<id>/a%20/x planted upay/<id>/a /x, whose ref "a " ends in a
+// space: safeKey() threw on pay/a , and that account's /api/account and the admin's /api/admin2/user for it answered 500 for good
+{ const AC = await import("../netlify/lib/acct.mjs");
+  EDGE.on(); EDGE.decode(true);
+  try {
+    const s = await AC.db(), now = Date.now(), oid = AC.newId(), email = "upay-ref@example.com", COM = "site:" + C.storeName();
+    await s.set("u/" + oid, { id: oid, email, name: "", owner: true, sv: 0, paidUntil: 0, created: now, last: now }); await s.set("e/" + email, { id: oid });
+    const O = "birjis_s=" + AC.makeSession({ id: oid, sv: 0 }), ref = (await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: O })).j?.ref;
+    const junk = [`upay/${oid}/a /x`, `upay/${oid}/. /y`]; for (const k of junk) EDGE.plant(COM, k, { at: new Date(now).toISOString() });
+    const keyed = (await (await C.cdb()).list(`upay/${oid}/`)).length;
+    r = await noThrow(call(fns.commerce, "/api/account", undefined, { cookie: O }));
+    ok(!!ref && keyed === 3 && r.st === 200 && r.j.payments.length === 1 && r.j.payments[0].ref === ref, "planted upay ref: /api/account -> 200 with the real payment only " + r.st + " " + keyed);
+    r = await noThrow(call(fns.admin2, "/api/admin2/user?email=" + email, undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.payments.length === 1 && r.j.payments[0].ref === ref, "planted upay ref: /api/admin2/user -> 200 with the real payment only " + r.st);
+  } finally { EDGE.decode(false); EDGE.off(); }
+}
 
 // ---- failed sign-ins are counted per account, whatever the spelling (security review: if the Blobs edge percent-decodes key paths,
 // student%40example.com and %73tudent@example.com reach student@example.com's e/ key, and each spelling had its own loginf:<email> counter, so

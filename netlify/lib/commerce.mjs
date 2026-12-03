@@ -217,8 +217,11 @@ export async function refundPayment(ref, reason, now = Date.now()) {
   }
   return null;
 }
+// upay/<uid>/<ref> names the payment pay/<ref>. A listed key passes keyOk as a whole, yet its ref may not: upay/<uid>/a /x, planted by the
+// register before the e-mail check on an edge that decodes the path, gives the ref "a " (a trailing space), and safeKey() threw on pay/a ,
+// so that account's page and the admin's view of it answered 500 for good. Such a ref is skipped, never read (security review).
 export async function paymentsOf(uid) {
-  const db = await cdb(); const refs = (await db.list(`upay/${uid}/`)).map((k) => k.split("/")[2]);
+  const db = await cdb(); const refs = (await db.list(`upay/${uid}/`)).map((k) => k.split("/")[2]).filter((r) => keyOk(`pay/${r}`));
   const out = []; for (const r of refs.slice(-50)) { const p = await db.get(`pay/${r}`); if (p) out.push(publicPayment(p)); } return out.reverse();
 }
 export const publicPayment = (p) => ({ ref: p.ref, section_id: p.section_id, provider: p.provider, amount: p.amount, currency: p.currency, status: p.status, created_at: p.created_at });
