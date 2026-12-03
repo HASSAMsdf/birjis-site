@@ -16,7 +16,7 @@
 // webhook, the return page and the reconciliation job can all race safely.
 // Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
 import crypto from "node:crypto";
-import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey } from "./acct.mjs";
+import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey, listedKeys } from "./acct.mjs";
 import { seedNorm, seedHash, asciiDigits } from "./seed.mjs";
 import { SEED_CODES } from "./seed-codes.mjs";
 import PRICING from "../../config/pricing.json" with { type: "json" };
@@ -41,7 +41,7 @@ export function memStore() {   // same interface as the Blobs wrapper, with ETag
       m.set(k, { v: structuredClone(v), t: `"e${++n}"` }); return true;
     },
     async del(k) { m.delete(safeKey(k)); },
-    async list(prefix) { return [...m.keys()].filter((k) => k.startsWith(prefix)).sort(); },
+    async list(prefix) { return listedKeys([...m.keys()].filter((k) => k.startsWith(prefix)).sort(), prefix); },   // a key put straight into m is skipped too
   };
 }
 export async function cdb() {
@@ -49,12 +49,12 @@ export async function cdb() {
   if (store) return store;
   const { getStore } = await import("@netlify/blobs");
   const s = getStore({ name: storeName(), consistency: "strong" });
-  store = {   // every key passes safeKey() first: no "..", "%2e", "\", "?", "#" or control character reaches the Blobs URL (acct.mjs)
+  store = {   // every key passes safeKey() first: no "..", "%2e", "\", "?", "#" or control character reaches the Blobs URL (acct.mjs); a listed key that would not pass is skipped (acct.mjs listedKeys)
     get: async (k) => s.get(safeKey(k), { type: "json" }),
     getMeta: async (k) => { const r = await s.getWithMetadata(safeKey(k), { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
     set: async (k, v, cond = {}) => { const r = await s.setJSON(safeKey(k), v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
     del: async (k) => s.delete(safeKey(k)),
-    list: async (prefix) => { const out = []; for await (const page of s.list({ prefix, paginate: true })) out.push(...page.blobs.map((b) => b.key)); return out; },
+    list: async (prefix) => { const out = []; for await (const page of s.list({ prefix, paginate: true })) out.push(...page.blobs.map((b) => b.key)); return listedKeys(out, prefix); },
   };
   return store;
 }

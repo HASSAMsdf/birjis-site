@@ -495,9 +495,11 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
 // the real store wrappers against a fake Blobs edge: a fetch stub that answers by the path the edge would receive (fetch never sends a
 // #fragment) and records every request. The Blobs client keeps the fetch it found when the store was made, so the stub stays with it.
 const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message) } }));   // account.mjs has no try/catch: a throw is Netlify's 500
-{ const AC = await import("../netlify/lib/acct.mjs"), fetch0 = globalThis.fetch, saved = [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT];
-  const edge = new Map(), log = []; let en = 0;
-  globalThis.fetch = async (input, init = {}) => {
+// One edge for every such block: the store wrappers cache the Blobs store they made first, and with it this stub. It lists by prefix
+// (GET without a key, ?prefix=). EDGE.on() switches the real wrappers in (no test store), EDGE.off() puts the in-memory stores back.
+const EDGE = (() => {
+  const edge = new Map(), log = []; let en = 0, saved = null;
+  const fetch = async (input, init = {}) => {
     const u = new URL(String(input)), m = String(init.method || "GET").toUpperCase(), h = new Headers(init.headers || {});
     const p = /^\/(?:region:[^/]+\/)?SITEID\/([^/]+)(?:\/(.*))?$/.exec(u.pathname), id = p ? `${p[1]}|${p[2] || ""}` : "?";
     log.push({ m, store: p?.[1], key: p?.[2] || "" });
@@ -507,10 +509,19 @@ const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message)
       if ((h.get("if-none-match") === "*" && e) || (h.has("if-match") && e?.t !== h.get("if-match"))) return new Response("", { status: 412 });
       const t = `"e${++en}"`; edge.set(id, { v: String(init.body), t }); return new Response("", { status: 200, headers: { etag: t } }); }
     if (m === "DELETE") { edge.delete(id); return new Response(null, { status: 204 }); }
-    return new Response(JSON.stringify({ blobs: [], directories: [] }), { status: 200, headers: { "content-type": "application/json" } });
+    const pre = `${p?.[1]}|${u.searchParams.get("prefix") || ""}`;
+    return new Response(JSON.stringify({ blobs: [...edge.keys()].filter((k) => k.startsWith(pre)).sort().map((k) => ({ key: k.slice(k.indexOf("|") + 1), etag: edge.get(k).t })), directories: [] }),
+      { status: 200, headers: { "content-type": "application/json" } });
   };
-  process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
-  delete globalThis.__BIRJIS_TEST_STORE; delete globalThis.__BIRJIS_TEST_COMMERCE;
+  return { edge, log, fetch,
+    plant: (store, key, v) => edge.set(`${store}|${key}`, { v: JSON.stringify(v), t: `"e${++en}"` }),   // straight into the edge, as an older deploy left it
+    on() { saved = [globalThis.fetch, globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE, process.env.NETLIFY_BLOBS_CONTEXT]; globalThis.fetch = fetch;
+      process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ siteID: "SITEID", token: "test-token-not-real", edgeURL: "https://edge.invalid", uncachedEdgeURL: "https://uncached-edge.invalid" })).toString("base64");
+      delete globalThis.__BIRJIS_TEST_STORE; delete globalThis.__BIRJIS_TEST_COMMERCE; },
+    off() { [globalThis.fetch, globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE] = saved; if (saved[3] === undefined) delete process.env.NETLIFY_BLOBS_CONTEXT; else process.env.NETLIFY_BLOBS_CONTEXT = saved[3]; } };
+})();
+{ const AC = await import("../netlify/lib/acct.mjs"), { edge, log } = EDGE;
+  EDGE.on();
   try {
     const hex = () => crypto.randomBytes(32).toString("hex"), ip = ((i) => () => "10.0.9." + ++i)(0);
     const reg = (email) => noThrow(call(account, "/api/auth/register", { email, password: "correct-horse-1" }, { ip: ip() }));
@@ -556,7 +567,7 @@ const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message)
       r = await login(old); ok(r.st === 200 && r.j.user?.email === old, "traversal: an older account whose e-mail is now refused for new accounts still signs in: " + old + " " + r.st); }
     const outside = log.filter((x) => x.m === "PUT" && !(x.store === "site:birjis-accounts" && /^(u|e)\//.test(x.key)));
     ok(!outside.length && ![...edge.keys()].some((k) => /seed|\|g\//.test(k)), "traversal: no PUT reached a key outside u/ and e/ of the accounts store " + JSON.stringify(outside));
-  } finally { globalThis.fetch = fetch0; [globalThis.__BIRJIS_TEST_STORE, globalThis.__BIRJIS_TEST_COMMERCE] = saved; if (saved[2] === undefined) delete process.env.NETLIFY_BLOBS_CONTEXT; else process.env.NETLIFY_BLOBS_CONTEXT = saved[2]; }
+  } finally { EDGE.off(); }
 }
 // ...and every other route that builds a key from request data answers normally (no 500): memStore refuses the same keys as the wrappers
 { const T = `x/../../u/${ua}`;
@@ -573,6 +584,47 @@ const noThrow = (p) => p.catch((e) => ({ st: 500, j: { error: String(e?.message)
   process.env.ZAINCASH_SECRET = "zc-legacy-test-" + crypto.randomBytes(8).toString("hex");
   r = await noThrow(call(account, "/api/pay/zaincash/return?token=" + jwt({ orderId: "x/../../u/" + ua, status: "success" }, process.env.ZAINCASH_SECRET), undefined)); delete process.env.ZAINCASH_SECRET;
   ok(r.st === 302 && r.loc === "/?paid=bad", "traversal: the legacy ZainCash return with a path order id -> /?paid=bad " + r.st); }
+
+// ---- a key planted by an older deploy under a LISTED prefix (security review: safeKey() also threw on keys that list() returned, so one such key
+// broke /api/admin2/audit, /api/admin/users, /api/admin2/payments?status=pending and the daily job for good). The register before the e-mail
+// check (still on production main and on older deploy permalinks) plants them: x@y.zz/../../audit-owner/p%2e#.ab wrote audit-owner/p%2e (an
+// edge that decodes the path gets p%252e and stores p%2e). Planted straight into the fake edge here, next to real data, and read through the
+// REAL Blobs client and the real store wrappers: every route answers 200 with the real data, the daily job finishes, and no request is made
+// for a planted key; the wrappers warn with a count, never the key.
+{ const AC = await import("../netlify/lib/acct.mjs"), warns = [], warn0 = console.warn, bad = ["p%2e", "q%2E%2e", "a%2fb", "a%5Cb"];
+  EDGE.on(); console.warn = (...a) => warns.push(a.join(" "));
+  try {
+    const s = await AC.db(), cs = await C.cdb(), ACC = "site:birjis-accounts", COM = "site:" + C.storeName(), now = Date.now(), at = new Date(now).toISOString();
+    const oid = AC.newId(); await s.set("u/" + oid, { id: oid, email: "edge-owner@example.com", name: "", owner: true, sv: 0, paidUntil: 0, created: now, last: now });
+    await s.set("e/edge-owner@example.com", { id: oid }); const O = "birjis_s=" + AC.makeSession({ id: oid, sv: 0 });
+    await s.set(`audit-owner/${at}-0123456789abcdef`, { admin: "edge-owner@example.com", action: "owner_claim", target: "edge-owner@example.com", detail: {}, at });
+    await C.audit("edge-owner@example.com", "edge_list_test", "x");
+    const co = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: O }), ref = co.j?.ref;
+    await mock.complete(ref, mock.sign("page:" + ref), "paid"); const pi = await cs.get("pend/" + ref); await cs.set("pend/" + ref, { ...pi, at: new Date(now - 2 * 3600_000).toISOString() });
+    await C.setExpiry(oid, 2, now + 7 * 86400_000 - 3600_000, "admin", "list test");
+    for (const b of bad) { for (const k of ["audit-owner/", "u/", "e/"]) EDGE.plant(ACC, k + b, { id: "planted" });
+      for (const k of ["audit/", "ent/", "pend/", "pay/", `upay/${oid}/`, `note/${oid}/`]) EDGE.plant(COM, k + b, { id: "planted" }); }
+    const n0 = EDGE.log.length, isBad = (k) => bad.some((b) => String(k).endsWith(b));
+    r = await noThrow(call(fns.admin2, "/api/admin2/payments?status=pending", undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.payments.some((p) => p.ref === ref), "planted list key: /api/admin2/payments?status=pending -> 200 with the real pending payment " + r.st);
+    r = await noThrow(call(fns.admin2, "/api/admin2/audit", undefined, { cookie: O })); const acts = (r.j?.audit || []).map((a) => a.action);
+    ok(r.st === 200 && acts.includes("owner_claim") && acts.includes("edge_list_test"), "planted list key: /api/admin2/audit -> 200 with the owner claim and this deploy's entry " + r.st + " " + JSON.stringify(acts).slice(0, 80));
+    r = await noThrow(call(account, "/api/admin/users", undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.users.some((u) => u.email === "edge-owner@example.com") && r.j.total === [...EDGE.edge.keys()].filter((k) => k.startsWith(ACC + "|u/") && !isBad(k)).length,
+      "planted list key: /api/admin/users -> 200 with every real user, counting none of the planted keys " + r.st + " " + JSON.stringify(r.j).slice(0, 60));
+    r = await noThrow(call(fns.admin2, "/api/admin2/user?email=edge-owner@example.com", undefined, { cookie: O }));
+    ok(r.st === 200 && r.j.payments.some((p) => p.ref === ref), "planted list key: /api/admin2/user -> 200 with its payments " + r.st);
+    r = await noThrow(call(fns.commerce, "/api/account", undefined, { cookie: O })); ok(r.st === 200 && r.j.payments.length === 1, "planted list key: /api/account -> 200 " + r.st);
+    let d = null; try { d = await daily(now, { deployContext: "deploy-preview" }); } catch (e) { d = { threw: e.message }; }
+    ok(d && !d.threw && d.reconciled === 1 && d.reminders === 1 && (await C.getPayment(ref)).status === "paid" && (await C.noticesOf(oid)).length === 1,
+      "planted list key: the daily job finishes, sends the reminder and settles the real pending payment " + JSON.stringify(d));
+    const asked = EDGE.log.slice(n0).filter((x) => x.key && isBad(x.key));
+    ok(!asked.length && warns.length > 0 && warns.every((w) => /skipped \d+ unsafe key/.test(w) && !bad.some((b) => w.includes(b))),
+      "planted list key: never read, and the wrappers warn with a count and no key " + JSON.stringify(warns.slice(0, 2)) + " " + asked.length);
+    let mm = C.memStore(); mm.m.set("audit/" + bad[0], { v: {}, t: "x" }); await mm.set("audit/ok", {});
+    ok(JSON.stringify(await mm.list("audit/")) === JSON.stringify(["audit/ok"]), "planted list key: memStore lists the same way (a key put straight into it is skipped)");
+  } finally { console.warn = warn0; EDGE.off(); }
+}
 
 // ---- XSS: content is plain text; the shared renderer escapes everything (and the validator refuses HTML in content)
 const R = await import("../site/v2/render.mjs");

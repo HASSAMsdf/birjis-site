@@ -24,12 +24,23 @@ export const SESSION_MAX_DAYS = 400;
    ends the path at "?" or "#" and drops tab, CR, LF and a trailing space. Such a key reads or writes ANOTHER key, or another store. Every
    store wrapper (db() here, cdb() and memStore() in commerce.mjs) refuses one before any request: safeKey() throws. A route that builds a
    key from request data checks keyOk() first and answers 400/401/404 instead. "/" stays allowed: keys are prefix/rest, and an older account's
-   e-mail may contain one (only validEmail, for new accounts, refuses it). A list() prefix goes into the query string, encoded: not checked. */
+   e-mail may contain one (only validEmail, for new accounts, refuses it). A list() prefix goes into the query string, encoded: not checked;
+   the keys a list() returns are checked (listedKeys below). */
 const UNSAFE_KEY = /(^|\/)\.{1,2}(\/|$)|[?#\\\x00-\x1f\x7f]|%(2e|2f|5c)| $/i;
 export const keyOk = (k) => typeof k === "string" && k !== "" && !UNSAFE_KEY.test(k);
 export function safeKey(k) {
   if (!keyOk(k)) throw new Error("unsafe storage key refused (a dot segment, ?, #, \\, %2e/%2f/%5c, a control character or a trailing space)");
   return k;
+}
+/* list() returns the keys a store holds, and an older deploy (production before this check, or an old deploy's permalink) could plant one
+   that fails keyOk under a listed prefix (register with the e-mail x@y.zz/../../audit-owner/p%2e#.ab wrote audit-owner/p%2e). Every caller
+   reads what it lists, and safeKey() would throw on that key and break the whole list for good: the admin log, /api/admin/users,
+   /api/admin2/payments and the daily job. Every list wrapper (db() here, cdb() and memStore() in commerce.mjs) skips such keys and warns with
+   their count only (no key in the log). */
+export function listedKeys(keys, prefix = "") {
+  const out = keys.filter(keyOk);
+  if (out.length < keys.length) console.warn(`storage list ${String(prefix).split("/")[0]}/: skipped ${keys.length - out.length} unsafe key(s)`);
+  return out;
 }
 
 let store = null;
@@ -43,7 +54,7 @@ export async function db() {
     getMeta: async (k) => { const r = await s.getWithMetadata(safeKey(k), { type: "json" }); return r ? { data: r.data, etag: r.etag } : null; },
     set: async (k, v, cond = {}) => { const r = await s.setJSON(safeKey(k), v, cond.onlyIfNew ? { onlyIfNew: true } : cond.onlyIfMatch ? { onlyIfMatch: cond.onlyIfMatch } : {}); return r?.modified !== false; },
     del: async (k) => s.delete(safeKey(k)),
-    list: async (prefix) => (await s.list({ prefix })).blobs.map((b) => b.key),
+    list: async (prefix) => listedKeys((await s.list({ prefix })).blobs.map((b) => b.key), prefix),
   };
   return store;
 }
