@@ -1,0 +1,7 @@
+[
+ {"id": "metar", "en": "METAR (aviation routine weather report)", "ar": "تقرير الرصد الجوي للمطار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "speci", "en": "SPECI (special weather report)", "ar": "التقرير الجوي الخاص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "taf", "en": "TAF (terminal aerodrome forecast)", "ar": "نشرة التنبؤ للمطار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "utc", "en": "Coordinated Universal Time (UTC, Zulu)", "ar": "التوقيت العالمي المنسق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "prevailing_visibility", "en": "Prevailing visibility", "ar": "الرؤية السائدة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

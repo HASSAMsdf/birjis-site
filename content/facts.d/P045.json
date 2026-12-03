@@ -1,0 +1,7 @@
+[
+ {"key": "isa.sl_temp_c", "value": 15, "unit": "°C", "source_id": "PHAK", "loc": "Chapter 4 / Chapter 12 (verify)", "status": "needs_review", "note": "حرارة الجو القياسي عند مستوى البحر؛ من الذاكرة: تحقق في PHAK"},
+ {"key": "isa.sl_press_inhg", "value": 29.92, "unit": "inHg", "source_id": "PHAK", "loc": "Chapter 4 / Chapter 12 (verify)", "status": "needs_review", "note": "ضغط الجو القياسي عند مستوى البحر بوحدة الإنش زئبق؛ من الذاكرة: تحقق في PHAK"},
+ {"key": "isa.sl_press_hpa", "value": 1013.2, "unit": "hPa", "source_id": "PHAK", "loc": "Chapter 4 / Chapter 12 (verify)", "status": "needs_review", "note": "ضغط الجو القياسي عند مستوى البحر بالهكتوباسكال (يساوي الملليبار)؛ من الذاكرة: تحقق في PHAK"},
+ {"key": "isa.temp_lapse", "value": 2, "unit": "°C per 1,000 ft", "source_id": "PHAK", "loc": "Chapter 4 / Chapter 12 (verify)", "status": "needs_review", "note": "معدل انخفاض الحرارة مع الارتفاع في الجو القياسي (تقريبي، حتى التروبوبوز)؛ من الذاكرة: تحقق في PHAK"},
+ {"key": "isa.press_lapse", "value": 1, "unit": "inHg per 1,000 ft", "source_id": "PHAK", "loc": "Chapter 4 / Chapter 12 (verify)", "status": "needs_review", "note": "معدل انخفاض الضغط مع الارتفاع في الطبقات المنخفضة (تقريبي)؛ من الذاكرة: تحقق في PHAK"}
+]
