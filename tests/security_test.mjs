@@ -301,7 +301,9 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(g1, f)), { recursive: true }); fs.writeFileSync(path.join(g1, f), t + "\n"); };
     const flag = { "docs/latest-codes.md": code, "contest/winners.txt": code, "owner/attestation.md": code, "owner/greatest-hits.txt": code,
       "owner/codes.example.md": code, ".env.example": "CODE=" + code, "docs/underscore.md": "x_" + code, "docs/suffix.md": code + "x", "docs/glued.md": "الرمز" + code + "abc",
-      "docs/codes-test.md": code, "docs/codes.spec.txt": code, "notes/test/codes.md": code, "test/fixture.txt": code, "tests/fixture.json": code, "__tests__/codes.md": code };
+      "docs/codes-test.md": code, "docs/codes.spec.txt": code, "notes/test/codes.md": code, "test/fixture.txt": code, "tests/fixture.json": code, "__tests__/codes.md": code,
+      // names git prints C-quoted without -z: Arabic letters, an accent, a double quote (security review: they were skipped silently)
+      "docs/أكواد-الطلاب.md": code, "ملاحظات/notes.md": code, "docs/codes é.md": code, 'docs/codes"q.md': code };
     const skip = { "tools/codes/x_test.mjs": code, "site/a.test.js": code, "src/b.spec.mjs": code, "test/fixture.py": code, "__tests__/c.ts": code, "notes/test/run.sh": code,
       "docs/ph.md": "x_BRJ-XXXXX-XXXXX-XXXXX-XXXXXx" };
     for (const [f, t] of Object.entries({ ...flag, ...skip })) put(f, t); const s5 = scan(); fs.rmSync(g1, { recursive: true, force: true });

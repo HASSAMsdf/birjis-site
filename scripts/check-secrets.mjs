@@ -2,7 +2,9 @@
 // npm run check:secrets — scans every file git tracks (or would add) for things that look like secrets. Run before each commit.
 // gitleaks is not installed in this environment, so these are the usual patterns; .env files must never be tracked.
 import { execFileSync } from "node:child_process"; import fs from "node:fs";
-const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { encoding: "utf8" }).split("\n").filter(Boolean)
+// -z: without it git prints a path with non-ASCII letters (an Arabic file name) or a double quote C-quoted ("docs/\330\243..."), the
+// existsSync filter below then dropped it and its secrets were never scanned (security review)
+const files = execFileSync("git", ["ls-files", "-z", "-co", "--exclude-standard"], { encoding: "utf8" }).split("\0").filter(Boolean)
   .filter((f) => !/^(node_modules|dist|build)\//.test(f) && !/\.(png|jpe?g|woff2?|glb|ktx2|pdf|ico)$/i.test(f) && fs.existsSync(f) && fs.statSync(f).size < 5e6);
 const P = [
   [/sk-ant-[A-Za-z0-9_\-]{20,}/, "Anthropic API key"], [/AKIA[0-9A-Z]{16}/, "AWS key"], [/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/, "private key"],
