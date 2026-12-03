@@ -6,7 +6,9 @@
  "order": 73,
  "title_ar": "الدرج على الأرض",
  "title_en": "Taxiing",
- "acs": ["II.D"],
+ "acs": [
+  "II.D"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "البداية: اختبار الفرامل والتحكم بالسرعة",
-   "text": "قبل الحركة انظر حولك، وحرّر فرامل الوقوف، وأعطِ قدرة قليلة حتى تبدأ الطائرة بالتحرك، ثم أرجع الخانق قليلاً، فالطائرة تحتاج قدرة للبدء أكثر مما تحتاج لتستمر. وبعد أمتار قليلة اضغط الفرامل بلطف لتتأكد أنها تبطئ الطائرة بالتساوي. هذا الاختبار يجب أن يكون فور بدء الحركة، لا بعد أن تقترب من طائرة أخرى.\n\nتحكم بالسرعة بالخانق أولاً. يقترح AFH سرعة تقارب مشي إنسان مسرع، وأبطأ من ذلك في الازدحام والمنعطفات والريح القوية. استعمل الفرامل بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها: الضغط المستمر يسخّن مكابح أطراف الدواسات (Toe brakes) ويُضعفها. وإن احتجت فرملة دائمة لتبطئ فالقدرة أكثر من اللازم."
+   "text": "قبل الحركة انظر حولك، وحرّر فرامل الوقوف، وأعطِ قدرة قليلة حتى تبدأ الطائرة بالتحرك، ثم أرجع الخانق قليلاً، فالطائرة تحتاج قدرة للبدء أكثر مما تحتاج لتستمر. وبعد أمتار قليلة اضغط الفرامل بلطف لتتأكد أنها تبطئ الطائرة بالتساوي. هذا الاختبار يجب أن يكون فور بدء الحركة، لا بعد أن تقترب من طائرة أخرى.\n\nتحكم بالسرعة بالخانق أولاً. والإرشاد الشائع في التدريب سرعة تقارب مشي إنسان مسرع، وأبطأ من ذلك في الازدحام والمنعطفات والريح القوية. استعمل الفرامل بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها: الضغط المستمر يسخّن مكابح أطراف الدواسات (Toe brakes) ويُضعفها. وإن احتجت فرملة دائمة لتبطئ فالقدرة أكثر من اللازم."
   },
   {
    "type": "text",
@@ -36,7 +38,15 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة الأنف ونابض التوجيه ومخمد الاهتزاز والمكابح والدواسات",
-   "parts": ["nose_gear_strut", "steering_bungee", "shimmy_damper", "nose_wheel_tire", "disc_brake", "brake_master_cylinder", "rudder_pedals"],
+   "parts": [
+    "nose_gear_strut",
+    "steering_bungee",
+    "shimmy_damper",
+    "nose_wheel_tire",
+    "disc_brake",
+    "brake_master_cylinder",
+    "rudder_pedals"
+   ],
    "mode": "focus"
   },
   {
@@ -69,7 +79,14 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وفرامل الوقوف وعجلة التحكم ومؤشر الموقف ومؤشر الوضع الأفقي والبوصلة",
    "panel": "nxi",
-   "hotspots": ["throttle", "parking_brake", "control_wheel", "attitude", "hsi", "magnetic_compass"]
+   "hotspots": [
+    "throttle",
+    "parking_brake",
+    "control_wheel",
+    "attitude",
+    "hsi",
+    "magnetic_compass"
+   ]
   },
   {
    "type": "callout",
@@ -93,10 +110,47 @@
    "text": "اختبر الفرامل فور الحركة، وتحكم بالسرعة بالخانق، واستعمل الفرامل بضغطات قصيرة. وجّه بالدواسات، وأضف الفرملة التفاضلية بلطف للمنعطف الضيق. ضع عجلة التحكم حسب الريح وغيّرها مع كل منعطف. اعرف مكانك على مخطط المطار، ولا تعبر علامة الانتظار دون إذن. والمرجع مدربك وPOH طائرتك وأنظمة سلطة الطيران في بلدك."
   }
  ],
- "key_terms": ["taxiing", "toe_brakes", "differential_braking", "steering_bungee", "weathervaning", "quartering_headwind", "quartering_tailwind", "airport_diagram", "hot_spot", "holding_position_marking", "runway_incursion", "jet_blast"],
- "facts_used": ["steer.bungee_deg", "steer.diff_brake_deg"],
- "parts": ["nose_gear_strut", "steering_bungee", "shimmy_damper", "nose_wheel_tire", "main_wheel_tire", "disc_brake", "brake_master_cylinder", "rudder_pedals", "control_wheel", "aileron", "elevator", "propeller"],
- "cockpit": ["throttle", "parking_brake", "control_wheel", "attitude", "hsi", "magnetic_compass", "electrical_switches"],
+ "key_terms": [
+  "taxiing",
+  "toe_brakes",
+  "differential_braking",
+  "steering_bungee",
+  "weathervaning",
+  "quartering_headwind",
+  "quartering_tailwind",
+  "airport_diagram",
+  "hot_spot",
+  "holding_position_marking",
+  "runway_incursion",
+  "jet_blast"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "steering_bungee",
+  "shimmy_damper",
+  "nose_wheel_tire",
+  "main_wheel_tire",
+  "disc_brake",
+  "brake_master_cylinder",
+  "rudder_pedals",
+  "control_wheel",
+  "aileron",
+  "elevator",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "parking_brake",
+  "control_wheel",
+  "attitude",
+  "hsi",
+  "magnetic_compass",
+  "electrical_switches"
+ ],
  "quiz": [
   {
    "q_ar": "متى يجب أن تختبر الفرامل في الدرج؟",
@@ -155,19 +209,46 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area II, Task D (Taxiing)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground Operations: taxiing, brake check, taxiing in wind)"},
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: airport markings and signs, runway incursion avoidance)"},
-  {"id": "IM", "loc": "Section 7 (nose wheel steering, brake system)"}
+  {
+   "id": "ACS",
+   "loc": "Area II, Task D (Taxiing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground Operations: taxiing, brake check, taxiing in wind)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: airport markings and signs, runway incursion avoidance)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (nose wheel steering, brake system)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يقترح AFH سرعة درج تقارب مشي إنسان مسرع.", "reason": "من الذاكرة لـAFH Chapter 2 (FAA-H-8083-3C)؛ تحقق من الصياغة."},
-  {"claim_ar": "أوضاع عجلة التحكم في الدرج: نحو الريح ودفة الارتفاع قرب الوسط في الريح الأمامية الجانبية، وبعيداً عن الريح ومدفوعة للأمام في الخلفية الجانبية، لطائرة بعجلة أمامية.", "reason": "ملخص من الذاكرة لشكل AFH Chapter 2 عن الدرج في الريح؛ تحقق من الشكل والفصل في الطبعة 3C."},
-  {"claim_ar": "فحص أجهزة الطيران في منعطفات الدرج: تغير الاتجاه في مؤشر الوضع الأفقي والبوصلة، وحركة مؤشر الانزلاق إلى خارج المنعطف، وثبات مؤشر الموقف.", "reason": "ممارسة تدريبية شائعة؛ تحقق من ورودها في AFH Chapter 2 أو قائمة POH، ومن سلوك مؤشر الانزلاق في شاشات NXi."},
-  {"claim_ar": "عناصر مهمة ACS للدرج: اختبار الفرامل، والتحكم بالاتجاه والسرعة دون قدرة أو فرملة زائدة، وأوضاع أدوات التحكم للريح، والالتزام بالعلامات والتعليمات.", "reason": "ملخص من الذاكرة لـACS Area II, Task D (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."},
-  {"claim_ar": "لا عبور لعلامة الانتظار دون إذن صريح في المطار المراقب، والنظر في الاتجاهين وإعلان النية في المطار غير المراقب.", "reason": "نموذج FAA (AIM وPHAK Chapter 14)؛ أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف."}
+  {
+   "claim_ar": "الإرشاد الشائع في التدريب سرعة درج تقارب مشي إنسان مسرع.",
+   "reason": "يرد في AOPA Flight Training ودليل مدربي هيئة نيوزيلندا حسب البحث (batch-18)، ولم يوجد في نص AFH Chapter 2؛ تحقق قبل نسبته إلى AFH."
+  },
+  {
+   "claim_ar": "أوضاع عجلة التحكم في الدرج: نحو الريح ودفة الارتفاع قرب الوسط في الريح الأمامية الجانبية، وبعيداً عن الريح ومدفوعة للأمام في الخلفية الجانبية، لطائرة بعجلة أمامية.",
+   "reason": "ملخص من الذاكرة لشكل AFH Chapter 2 عن الدرج في الريح؛ تحقق من الشكل والفصل في الطبعة 3C."
+  },
+  {
+   "claim_ar": "فحص أجهزة الطيران في منعطفات الدرج: تغير الاتجاه في مؤشر الوضع الأفقي والبوصلة، وحركة مؤشر الانزلاق إلى خارج المنعطف، وثبات مؤشر الموقف.",
+   "reason": "ممارسة تدريبية شائعة؛ تحقق من ورودها في AFH Chapter 2 أو قائمة POH، ومن سلوك مؤشر الانزلاق في شاشات NXi."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS للدرج: اختبار الفرامل، والتحكم بالاتجاه والسرعة دون قدرة أو فرملة زائدة، وأوضاع أدوات التحكم للريح، والالتزام بالعلامات والتعليمات.",
+   "reason": "ملخص من الذاكرة لـACS Area II, Task D (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."
+  },
+  {
+   "claim_ar": "لا عبور لعلامة الانتظار دون إذن صريح في المطار المراقب، والنظر في الاتجاهين وإعلان النية في المطار غير المراقب.",
+   "reason": "نموذج FAA (AIM وPHAK Chapter 14)؛ أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

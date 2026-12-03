@@ -6,7 +6,9 @@
  "order": 74,
  "title_ar": "فحص ما قبل الإقلاع",
  "title_en": "Before-takeoff check and run-up",
- "acs": ["II.F"],
+ "acs": [
+  "II.F"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -36,7 +38,7 @@
     "أدوات التحكم حرة وصحيحة: أدر عجلة التحكم يميناً فيرتفع الجنيح الأيمن وينخفض الأيسر، واسحبها فترتفع دفة الارتفاع. انظر إلى الأسطح نفسها، لا إلى العجلة فقط.",
     "أجهزة الطيران: لا علامات X حمراء، ومقياسا الارتفاع مضبوطان، والجهاز الاحتياطي يعمل.",
     "الوقود: الكمية كافية، والمنتقي على BOTH، والخليط كما تطلب القائمة.",
-    "لسان الموازنة (Trim tab) على علامة الإقلاع."
+    "عجلة الموازنة (Trim) على علامة الإقلاع في مؤشرها."
    ]
   },
   {
@@ -47,14 +49,31 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغناطيسين وأسلاك الإشعال والشمعات وأسطح التحكم ولسان الموازنة",
-   "parts": ["magnetos", "ignition_harness", "spark_plug", "aileron", "elevator", "elevator_trim_tab", "wing_flaps"],
+   "parts": [
+    "magnetos",
+    "ignition_harness",
+    "spark_plug",
+    "aileron",
+    "elevator",
+    "elevator_trim_tab",
+    "wing_flaps"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط ومفتاح الإشعال وشريط المحرك وعجلة الموازنة وذراع القلابات",
    "panel": "nxi",
-   "hotspots": ["throttle", "mixture", "ignition_switch", "eis_strip", "trim_wheel_indicator", "flap_lever_indicator", "control_wheel", "parking_brake"]
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "ignition_switch",
+    "eis_strip",
+    "trim_wheel_indicator",
+    "flap_lever_indicator",
+    "control_wheel",
+    "parking_brake"
+   ]
   },
   {
    "type": "text",
@@ -88,10 +107,52 @@
    "text": "اختر مكاناً صلباً والمقدمة نحو الريح إن أمكن، وثبّت الفرامل وراقب الخارج. افحص أدوات التحكم بالنظر إلى الأسطح، والأجهزة والوقود والموازنة. شغّل المحرك على قيمة الفحص وافحص كل مغناطيس، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. ثم الخمول والترددات والقلابات، وإحاطة تقرر فيها مسبقاً متى تلغي الإقلاع. والمرجع قائمة POH لطائرتك ومدربك."
   }
  ],
- "key_terms": ["before_takeoff_check", "run_up_area", "engine_run_up", "magneto_check", "hot_magneto", "p_lead", "fouled_spark_plug", "takeoff_briefing", "trim_tab", "flaps", "checklist"],
- "facts_used": ["runup.rpm", "runup.mag_drop_max", "runup.mag_diff_max", "flaps.setting_10"],
- "parts": ["magnetos", "ignition_harness", "spark_plug", "ignition_switch", "aileron", "elevator", "elevator_trim_tab", "trim_wheel_indicator", "wing_flaps", "flap_switch_indicator", "control_wheel", "propeller"],
- "cockpit": ["throttle", "mixture", "ignition_switch", "eis_strip", "trim_wheel_indicator", "flap_lever_indicator", "control_wheel", "parking_brake", "fuel_selector", "afcs_keys", "pfd"],
+ "key_terms": [
+  "before_takeoff_check",
+  "run_up_area",
+  "engine_run_up",
+  "magneto_check",
+  "hot_magneto",
+  "p_lead",
+  "fouled_spark_plug",
+  "takeoff_briefing",
+  "trim_tab",
+  "flaps",
+  "checklist"
+ ],
+ "facts_used": [
+  "runup.rpm",
+  "runup.mag_drop_max",
+  "runup.mag_diff_max",
+  "flaps.setting_10"
+ ],
+ "parts": [
+  "magnetos",
+  "ignition_harness",
+  "spark_plug",
+  "ignition_switch",
+  "aileron",
+  "elevator",
+  "elevator_trim_tab",
+  "trim_wheel_indicator",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "control_wheel",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "ignition_switch",
+  "eis_strip",
+  "trim_wheel_indicator",
+  "flap_lever_indicator",
+  "control_wheel",
+  "parking_brake",
+  "fuel_selector",
+  "afcs_keys",
+  "pfd"
+ ],
  "quiz": [
   {
    "q_ar": "في فحص المغانيط كان الهبوط على R ضمن الحد، وعلى L ضمن الحد، لكن الفرق بينهما أكبر من حد POH. ما القرار؟",
@@ -150,19 +211,46 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area II, Task F (Before Takeoff Check)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground Operations: before takeoff check, engine run-up)"},
-  {"id": "PHAK", "loc": "Chapter 7 (ignition system, magneto check)"},
-  {"id": "IM", "loc": "Section 4 (Before takeoff: normal and amplified procedures)"}
+  {
+   "id": "ACS",
+   "loc": "Area II, Task F (Before Takeoff Check)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground Operations: before takeoff check, engine run-up)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (ignition system, magneto check)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (Before takeoff: normal and amplified procedures)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "دورات فحص المغانيط {{fact:runup.rpm}}، وأقصى هبوط لكل مغناطيس {{fact:runup.mag_drop_max}}، وأقصى فرق بين الهبوطين {{fact:runup.mag_diff_max}}.", "reason": "الحقائق مقترحة في content/facts.d/E071.json بحالة needs_review من الذاكرة؛ تحقق في IM Section 4 وPOH الطائرة."},
-  {"claim_ar": "القلابات للإقلاع في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH ونوع الإقلاع.", "reason": "من الذاكرة لـIM Section 4 (الإقلاع العادي والقصير)؛ تحقق من مطابقته لـPOH طائرات NXi."},
-  {"claim_ar": "تسلسل قائمة ما قبل الإقلاع بكلماتنا: المقاعد والأبواب، وأدوات التحكم، والأجهزة، والوقود والخليط، والموازنة، ثم التشغيل الأرضي، والخمول، والترددات، والطيار الآلي، والقلابات، والأضواء.", "reason": "ملخص من الذاكرة لقائمة IM Section 4؛ قد يختلف الترتيب والبنود في POH طائرات NXi وفي قائمة المدرسة."},
-  {"claim_ar": "إمكان محاولة تنظيف الشمعة المتسخة حسب POH ثم إعادة الفحص.", "reason": "من الدرس P022 وIM من الذاكرة؛ تحقق من الإجراء في POH."},
-  {"claim_ar": "عناصر مهمة ACS لفحص ما قبل الإقلاع: معرفة سبب كل بند، والمكان المناسب، وتقسيم الانتباه، والتأكد من المحرك والتهيئة، وخطر تغيير المدرج المفاجئ.", "reason": "ملخص من الذاكرة لـACS Area II, Task F (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."}
+  {
+   "claim_ar": "دورات فحص المغانيط {{fact:runup.rpm}}، وأقصى هبوط لكل مغناطيس {{fact:runup.mag_drop_max}}، وأقصى فرق بين الهبوطين {{fact:runup.mag_diff_max}}.",
+   "reason": "الحقائق مقترحة في content/facts.d/E071.json بحالة needs_review من الذاكرة؛ تحقق في IM Section 4 وPOH الطائرة."
+  },
+  {
+   "claim_ar": "القلابات للإقلاع في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH ونوع الإقلاع.",
+   "reason": "من الذاكرة لـIM Section 4 (الإقلاع العادي والقصير)؛ تحقق من مطابقته لـPOH طائرات NXi."
+  },
+  {
+   "claim_ar": "تسلسل قائمة ما قبل الإقلاع بكلماتنا: المقاعد والأبواب، وأدوات التحكم، والأجهزة، والوقود والخليط، والموازنة، ثم التشغيل الأرضي، والخمول، والترددات، والطيار الآلي، والقلابات، والأضواء.",
+   "reason": "ملخص من الذاكرة لقائمة IM Section 4؛ قد يختلف الترتيب والبنود في POH طائرات NXi وفي قائمة المدرسة."
+  },
+  {
+   "claim_ar": "إمكان محاولة تنظيف الشمعة المتسخة حسب POH ثم إعادة الفحص.",
+   "reason": "من الدرس P022 وIM من الذاكرة؛ تحقق من الإجراء في POH."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS لفحص ما قبل الإقلاع: معرفة سبب كل بند، والمكان المناسب، وتقسيم الانتباه، والتأكد من المحرك والتهيئة، وخطر تغيير المدرج المفاجئ.",
+   "reason": "ملخص من الذاكرة لـACS Area II, Task F (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

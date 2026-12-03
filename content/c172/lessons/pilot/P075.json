@@ -6,7 +6,9 @@
  "order": 75,
  "title_ar": "ما بعد الهبوط والإيقاف والتأمين",
  "title_en": "After landing, parking and securing",
- "acs": ["XII.A"],
+ "acs": [
+  "XII.A"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -48,7 +50,16 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف والخانق والخليط ومفتاح الإشعال والمفتاح الرئيسي والبطارية الاحتياطية وعداد الساعات",
    "panel": "nxi",
-   "hotspots": ["parking_brake", "throttle", "mixture", "ignition_switch", "master_switch", "stby_batt_switch", "avionics_switch", "hour_meter"]
+   "hotspots": [
+    "parking_brake",
+    "throttle",
+    "mixture",
+    "ignition_switch",
+    "master_switch",
+    "stby_batt_switch",
+    "avionics_switch",
+    "hour_meter"
+   ]
   },
   {
    "type": "callout",
@@ -59,12 +70,20 @@
   {
    "type": "text",
    "heading": "تأمين الطائرة",
-   "text": "ركّب قفل أدوات التحكم (Control lock) حتى لا تضرب الريح الأسطح بعضها ببعض. وضع حواجز العجلات (Wheel chock)، ولا تعتمد على فرامل الوقوف لمدة طويلة. ثم الربط بالأرض (Tie-down) من الجناحين والذيل بحبال مشدودة بقدر معقول وعُقد مناسبة، حسب POH وتعليمات المطار. وركّب غطاء أنبوب بيتو (Pitot cover) وأغطية مداخل الهواء إن وُجدت، وأغلق النوافذ والأبواب. وفي ريح قوية متوقعة فكّر في الهنجر.\n\nوإن احتجت إلى دفع الطائرة بقضيب السحب فلا تتجاوز حد انعطاف العجلة الأمامية، وهو في IM {{fact:tow.nose_turn_limit}} لكل جهة، فتجاوزه يتلف أجزاء التوجيه في جهاز الهبوط الأمامي."
+   "text": "ركّب قفل أدوات التحكم (Control lock) حتى لا تضرب الريح الأسطح بعضها ببعض. وضع حواجز العجلات (Wheel chock)، ولا تعتمد على فرامل الوقوف لمدة طويلة. ثم الربط بالأرض (Tie-down) من الجناحين والذيل بحبال مشدودة بقدر معقول وعُقد مناسبة، حسب POH وتعليمات المطار. وركّب غطاء أنبوب بيتو (Pitot cover) وأغطية مداخل الهواء إن وُجدت، وأغلق النوافذ والأبواب، وضع منتقي الوقود على خزان واحد (LEFT أو RIGHT) إن طلبت ذلك قائمة POH، حتى لا ينتقل الوقود بين الخزانين والطائرة واقفة. وفي ريح قوية متوقعة فكّر في الهنجر.\n\nوعند سحب الطائرة أو دفعها بقضيب السحب لا تُدِر العجلة الأمامية أبعد من حدها. ويذكر IM عند السحب بمركبة ألا تتجاوز {{fact:tow.nose_turn_limit}} عن المنتصف لكل جهة، فتجاوزه يتلف جهاز الهبوط الأمامي."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قفل أدوات التحكم وأنبوب بيتو والمروحة والإطارات ودعامة الأنف",
-   "parts": ["control_lock", "pitot_static", "propeller", "nose_gear_strut", "nose_wheel_tire", "main_wheel_tire", "wing_strut"],
+   "parts": [
+    "control_lock",
+    "pitot_static",
+    "propeller",
+    "nose_gear_strut",
+    "nose_wheel_tire",
+    "main_wheel_tire",
+    "wing_strut"
+   ],
    "mode": "focus"
   },
   {
@@ -88,10 +107,52 @@
    "text": "تابع الطيران بالطائرة حتى تخرج كلها من المدرج وتتجاوز علامة الانتظار، ثم القائمة. قف في مكان آمن، وأوقف المحرك بالخليط، ثم الإشعال والمفتاح الرئيسي. لا نزول قبل توقف المروحة، وكل مروحة حية. أمّن الطائرة بالقفل والحواجز والربط والأغطية، وافحصها بعد الطيران، وسجّل ما لاحظته. والمرجع قائمة POH لطائرتك وتعليمات مطارك وسلطة الطيران في بلدك."
   }
  ],
- "key_terms": ["holding_position_marking", "ground_control", "engine_shutdown", "idle_cutoff", "hot_magneto", "elt", "control_lock", "wheel_chock", "tie_down", "pitot_cover", "postflight_inspection", "discrepancy_list"],
- "facts_used": ["com.emergency_vhf", "tow.nose_turn_limit"],
- "parts": ["control_lock", "pitot_static", "propeller", "nose_gear_strut", "steering_bungee", "nose_wheel_tire", "main_wheel_tire", "disc_brake", "wing_strut", "wing_flaps", "cabin_door", "elt", "magnetos"],
- "cockpit": ["parking_brake", "throttle", "mixture", "ignition_switch", "master_switch", "stby_batt_switch", "avionics_switch", "electrical_switches", "flap_lever_indicator", "hour_meter", "elt_remote", "com_knob"],
+ "key_terms": [
+  "holding_position_marking",
+  "ground_control",
+  "engine_shutdown",
+  "idle_cutoff",
+  "hot_magneto",
+  "elt",
+  "control_lock",
+  "wheel_chock",
+  "tie_down",
+  "pitot_cover",
+  "postflight_inspection"
+ ],
+ "facts_used": [
+  "com.emergency_vhf",
+  "tow.nose_turn_limit"
+ ],
+ "parts": [
+  "control_lock",
+  "pitot_static",
+  "propeller",
+  "nose_gear_strut",
+  "steering_bungee",
+  "nose_wheel_tire",
+  "main_wheel_tire",
+  "disc_brake",
+  "wing_strut",
+  "wing_flaps",
+  "cabin_door",
+  "elt",
+  "magnetos"
+ ],
+ "cockpit": [
+  "parking_brake",
+  "throttle",
+  "mixture",
+  "ignition_switch",
+  "master_switch",
+  "stby_batt_switch",
+  "avionics_switch",
+  "electrical_switches",
+  "flap_lever_indicator",
+  "hour_meter",
+  "elt_remote",
+  "com_knob"
+ ],
  "quiz": [
   {
    "q_ar": "متى تعتبر الطائرة خارج المدرج بعد الهبوط؟",
@@ -150,24 +211,70 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area XII, Task A (After Landing, Parking and Securing)"},
-  {"id": "AFH", "loc": "Chapter 2 (Ground Operations: after landing, parking, engine shutdown, postflight, securing)"},
-  {"id": "AFH", "loc": "Chapter 9 (after-landing roll and clearing the runway)"},
-  {"id": "PHAK", "loc": "Chapter 14 (runway holding position markings, exiting the runway)"},
-  {"id": "AIM", "loc": "Chapter 6, Section 2 (ELT: monitoring the emergency frequency before shutdown) (verify paragraph)"},
-  {"id": "IM", "loc": "Section 4 (After landing, securing airplane)"},
-  {"id": "IM", "loc": "Section 8 (Ground handling: towing, tie-down)"}
+  {
+   "id": "ACS",
+   "loc": "Area XII, Task A (After Landing, Parking and Securing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (Ground Operations: after landing, parking, engine shutdown, postflight, securing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (after-landing roll and clearing the runway)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (runway holding position markings, exiting the runway)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Section 2 (ELT: monitoring the emergency frequency before shutdown) (verify paragraph)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (After landing, securing airplane)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8 (Ground handling: towing, tie-down)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يوصي AIM بالاستماع إلى تردد الطوارئ {{fact:com.emergency_vhf}} قبل إيقاف المحرك أو إطفاء الإلكترونيات، للتأكد أن جهاز ELT لم يعمل بالخطأ.", "reason": "الحقيقة com.emergency_vhf مقترحة في facts.d/P060.json بحالة needs_review؛ والتوصية من الذاكرة لـAIM Chapter 6, Section 2؛ تحقق من الفقرة."},
-  {"claim_ar": "حد انعطاف العجلة الأمامية عند السحب بقضيب السحب في IM {{fact:tow.nose_turn_limit}} لكل جهة.", "reason": "الحقيقة مقترحة في facts.d/E023.json بحالة needs_review من الذاكرة؛ تحقق في IM Section 8."},
-  {"claim_ar": "تسلسل الإيقاف بكلماتنا: فرامل الوقوف، والخانق إلى الخمول، وإطفاء المعدات والإلكترونيات، ثم الخليط إلى القطع، ثم الإشعال على OFF، ثم المفتاح الرئيسي والبطارية الاحتياطية.", "reason": "ملخص من الذاكرة لقائمة IM Section 4 وCAPCL؛ طابقه مع POH طائرات NXi (ومنها دورات الخمول قبل الإيقاف)."},
-  {"claim_ar": "بنود ما بعد الهبوط: القلابات للأعلى، والأضواء، وتسخين البيتو، والمرسل المجيب حسب تعليمات المطار.", "reason": "ملخص من الذاكرة؛ تحقق من قائمة IM Section 4. ووضع المرسل المجيب على الأرض يتبع AIM وتعليمات السلطة المحلية."},
-  {"claim_ar": "الطائرة خارج المدرج حين تتجاوز كلها علامة الانتظار، ولا يُغيَّر التردد إلى المراقبة الأرضية قبل الخروج ما لم يُطلب.", "reason": "نموذج FAA (AIM Chapter 4, Section 3 وPHAK Chapter 14) من الذاكرة؛ أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف."},
-  {"claim_ar": "الإيقاف بقطع الخليط لا يترك في الأسطوانات وقوداً غير محترق يجعل تحريك المروحة أخطر.", "reason": "شرح تعليمي شائع؛ تحقق من صياغته في AFH Chapter 2 أو PHAK Chapter 7."},
-  {"claim_ar": "عناصر مهمة ACS لما بعد الهبوط: تجنب التوغل، والوقوف في مكان مناسب، والقائمة، والفحص بعد الطيران وتسجيل العيوب، والتأمين.", "reason": "ملخص من الذاكرة لـACS Area XII, Task A (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."}
+  {
+   "claim_ar": "يوصي AIM بالاستماع إلى تردد الطوارئ {{fact:com.emergency_vhf}} قبل إيقاف المحرك أو إطفاء الإلكترونيات، للتأكد أن جهاز ELT لم يعمل بالخطأ.",
+   "reason": "الحقيقة com.emergency_vhf مقترحة في facts.d/P060.json بحالة needs_review؛ والتوصية من الذاكرة لـAIM Chapter 6, Section 2؛ تحقق من الفقرة."
+  },
+  {
+   "claim_ar": "حد انعطاف العجلة الأمامية عند السحب بمركبة في IM {{fact:tow.nose_turn_limit}} لكل جهة، وتطبيقه على السحب باليد اجتهاد.",
+   "reason": "الحقيقة مقترحة في facts.d/E023.json بحالة needs_review من الذاكرة؛ تحقق في IM Section 8."
+  },
+  {
+   "claim_ar": "تسلسل الإيقاف بكلماتنا: فرامل الوقوف، والخانق إلى الخمول، وإطفاء المعدات والإلكترونيات، ثم الخليط إلى القطع، ثم الإشعال على OFF، ثم المفتاح الرئيسي والبطارية الاحتياطية.",
+   "reason": "ملخص من الذاكرة لقائمة IM Section 4 وCAPCL؛ طابقه مع POH طائرات NXi (ومنها دورات الخمول قبل الإيقاف)."
+  },
+  {
+   "claim_ar": "بنود ما بعد الهبوط: القلابات للأعلى، والأضواء، وتسخين البيتو، والمرسل المجيب حسب تعليمات المطار.",
+   "reason": "ملخص من الذاكرة؛ تحقق من قائمة IM Section 4. ووضع المرسل المجيب على الأرض يتبع AIM وتعليمات السلطة المحلية."
+  },
+  {
+   "claim_ar": "الطائرة خارج المدرج حين تتجاوز كلها علامة الانتظار، ولا يُغيَّر التردد إلى المراقبة الأرضية قبل الخروج ما لم يُطلب.",
+   "reason": "نموذج FAA (AIM Chapter 4, Section 3 وPHAK Chapter 14) من الذاكرة؛ أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف."
+  },
+  {
+   "claim_ar": "الإيقاف بقطع الخليط لا يترك في الأسطوانات وقوداً غير محترق يجعل تحريك المروحة أخطر.",
+   "reason": "شرح تعليمي شائع؛ تحقق من صياغته في AFH Chapter 2 أو PHAK Chapter 7."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS لما بعد الهبوط: تجنب التوغل، والوقوف في مكان مناسب، والقائمة، والفحص بعد الطيران وتسجيل العيوب، والتأمين.",
+   "reason": "ملخص من الذاكرة لـACS Area XII, Task A (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."
+  },
+  {
+   "claim_ar": "تُختم قائمة تأمين الطائرة في POH بوضع منتقي الوقود على خزان واحد (LEFT أو RIGHT) حتى لا ينتقل الوقود بين الخزانين.",
+   "reason": "من تقرير التدقيق batch-18 كما يعرف قائمة 172S؛ تحقق في IM Section 4 وPOH طائرة NXi."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"
