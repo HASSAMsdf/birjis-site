@@ -49,7 +49,8 @@ head = f'''<!doctype html>
 <meta name="twitter:image" content="{URL}og.png">
 {AI_META}<script type="application/ld+json">{ld}</script>
 '''
-tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p></noscript>\n</body>\n</html>\n"
+FOOT_LINKS = " · ".join(f'<a href="{h}">{t}</a>' for h, t in [("/c172/", "سيسنا 172"), ("/b737/", "بوينغ 737"), ("/a380-b747/", "A380 و747"), ("/about/", "من نحن"), ("/contact/", "تواصل معنا"), ("/credits/", "المصادر والاعتمادات"), ("/privacy/", "الخصوصية"), ("/terms/", "الشروط"), ("/refund/", "سياسة الاسترجاع")])
+tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p><p>{FOOT_LINKS}</p></noscript>\n</body>\n</html>\n"
 out = ROOT + "/dist/site"; os.makedirs(out, exist_ok=True)
 body = src[len(APP_TITLE_LINE):-1]
 # a real document: the app fragment starts with head content (meta, fonts, one <style>) and goes on with the page markup
