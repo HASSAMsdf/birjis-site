@@ -6,7 +6,9 @@
  "order": 59,
  "title_ar": "التحويل إلى مطار بديل",
  "title_en": "Diversion",
- "acs": ["VI.C"],
+ "acs": [
+  "VI.C"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -54,17 +56,27 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح التحويل السريع: المفاتيح البرمجية والتوجه المباشر والخريطة وعلامة الاتجاه، ثم تردد الاتصال وشريط المحرك",
    "panel": "nxi",
-   "hotspots": ["pfd_softkeys", "direct_to", "mfd", "hdg_knob", "com_knob", "eis_strip"]
+   "hotspots": [
+    "pfd_softkeys",
+    "direct_to",
+    "mfd",
+    "hdg_knob",
+    "com_knob",
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
    "heading": "الوقود عند التحويل",
-   "text": "التحويل غالباً يزيد المسافة. احسب الوقود الذي ستصل به، لا الذي معك الآن. في نموذج FAA يجب أن يبقى عند الوصول احتياطي لا يقل عن {{fact:reg.vfr_reserve_day}} نهاراً. وإن كان التحويل بسبب الوقود نفسه فاختر الأقرب ولا تساوم. راجع وضع مبدل خزانات الوقود حسب قائمة التدقيق المعتمدة للطائرة."
+   "text": "التحويل غالباً يزيد المسافة. احسب الوقود الذي ستصل به، لا الذي معك الآن. قاعدة الاحتياطي في نموذج FAA ({{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً) شرط لبدء الرحلة، لكن اجعلها هدفك عند التحويل أيضاً: خطّط لتصل إلى البديل وما زال معك احتياطي لا يقل عنها. وإن كان التحويل بسبب الوقود نفسه فاختر الأقرب ولا تساوم. راجع وضع مبدل خزانات الوقود حسب قائمة التدقيق المعتمدة للطائرة."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الوقود ومبدل الخزانات، فالوقود المتبقي هو ما يقرر مداك عند التحويل",
-   "parts": ["fuel_tank", "fuel_selector_valve"],
+   "parts": [
+    "fuel_tank",
+    "fuel_selector_valve"
+   ],
    "mode": "system"
   },
   {
@@ -103,10 +115,21 @@
   "flight_plan"
  ],
  "facts_used": [
-  "reg.vfr_reserve_day"
+  "reg.vfr_reserve_day",
+  "reg.vfr_reserve_night"
  ],
- "parts": ["fuel_tank", "fuel_selector_valve"],
- "cockpit": ["pfd_softkeys", "direct_to", "mfd", "hdg_knob", "com_knob", "eis_strip"],
+ "parts": [
+  "fuel_tank",
+  "fuel_selector_valve"
+ ],
+ "cockpit": [
+  "pfd_softkeys",
+  "direct_to",
+  "mfd",
+  "hdg_knob",
+  "com_knob",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ما الطريقة الأفضل لمقاومة الانحياز للاستمرار في الخطة في رحلة ملاحية؟",
@@ -165,18 +188,36 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VI, Task C (Diversion)"},
-  {"id": "PHAK", "loc": "Chapter 16 (Diversion to an alternate)"},
-  {"id": "PHAK", "loc": "Chapter 2 (Aeronautical decision-making)"},
-  {"id": "AIM", "loc": "Chapter 5, Section 1 (VFR flight plans: changes and closing) (verify)"},
-  {"id": "CFR91", "loc": "91.151(a)"},
-  {"id": "CRG", "loc": "Nearest airports and Direct-to (facts only)"}
+  {
+   "id": "ACS",
+   "loc": "Area VI, Task C (Diversion)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Diversion to an alternate)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2 (Aeronautical decision-making)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 5, Section 1 (VFR flight plans: changes and closing) (verify)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.151(a)"
+  },
+  {
+   "id": "CRG",
+   "loc": "Nearest airports and Direct-to (facts only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "احتياطي الوقود عند الوصول لا يقل عن {{fact:reg.vfr_reserve_day}} نهاراً.",
+   "claim_ar": "شرط الاحتياطي لبدء الرحلة (91.151(a)): {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً.",
    "reason": "تحقق في eCFR: 14 CFR 91.151(a) من الذاكرة؛ الحقيقة مقترحة في content/facts.d/P043.json بحالة needs_review. والأنظمة العراقية قد تختلف."
   },
   {

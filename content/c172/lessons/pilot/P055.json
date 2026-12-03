@@ -63,13 +63,17 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي حيث تقارن اتجاه المقدمة بالمسار الأرضي، والمفاتيح الوظيفية التي تفتح عرض الريح المحسوبة، والشاشة متعددة الوظائف",
    "panel": "nxi",
-   "hotspots": ["hsi", "pfd_softkeys", "mfd"]
+   "hotspots": [
+    "hsi",
+    "pfd_softkeys",
+    "mfd"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "خطأ في الريح خطأ في الوقود",
-   "text": "الريح تُسمّى بالاتجاه الذي تأتي منه: ريح «من الشمال» تدفع الطائرة نحو الجنوب. قلب هذا الاتجاه يعطيك زاوية تصحيح في الجهة الخاطئة، فيضاعف الانجراف بدل أن يلغيه، ويعطيك سرعة أرضية متفائلة. وإن كانت الريح الأمامية أقوى من التنبؤ فراجع الوقود عند أول نقطة مراجعة، لا عند آخرها."
+   "text": "الريح تُسمّى بالاتجاه الذي تأتي منه: ريح «من الشمال» تدفع الطائرة نحو الجنوب. قلب هذا الاتجاه يعطيك زاوية تصحيح في الجهة الخاطئة، فيضاعف الانجراف بدل أن يلغيه، ويعطيك سرعة أرضية خاطئة، متفائلة إن كانت الريح الحقيقية أمامية. وإن كانت الريح الأمامية أقوى من التنبؤ فراجع الوقود عند أول نقطة مراجعة، لا عند آخرها."
   },
   {
    "type": "check",
@@ -105,7 +109,11 @@
   "isa.sl_press_inhg"
  ],
  "parts": [],
- "cockpit": ["hsi", "pfd_softkeys", "mfd"],
+ "cockpit": [
+  "hsi",
+  "pfd_softkeys",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "ما المتجهات الثلاثة في مثلث الرياح؟",
@@ -164,11 +172,26 @@
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 16 (Dead reckoning: the wind triangle, vectors, flight computers)"},
-  {"id": "AWH", "loc": "Winds and temperatures aloft forecast (FB) (verify chapter)"},
-  {"id": "PHAK", "loc": "Chapter 8 (pressure altitude)"},
-  {"id": "CRG", "loc": "PFD wind display; MFD track and groundspeed data"},
-  {"id": "NXI-PG", "loc": "PFD options: wind vector"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16 (Dead reckoning: the wind triangle, vectors, flight computers)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Winds and temperatures aloft forecast (FB) (verify chapter)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8 (pressure altitude)"
+  },
+  {
+   "id": "CRG",
+   "loc": "PFD wind display; MFD track and groundspeed data"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "PFD options: wind vector"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -6,7 +6,9 @@
  "order": 52,
  "title_ar": "قرار الإقلاع والحدود الشخصية",
  "title_en": "Go/no-go decisions and personal minimums",
- "acs": ["I.C"],
+ "acs": [
+  "I.C"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -26,7 +28,7 @@
   {
    "type": "text",
    "heading": "القانوني ليس آمناً بالضرورة",
-   "text": "الحدود الدنيا للطقس للطيران بالرؤية (الدرس P008) هي أدنى ما يسمح به القانون، لا ما يناسب كل طيار. ففي نموذج FAA لا تقل الرؤية في معظم المجال الخاضع للمراقبة عن {{fact:vfr.vis_basic}}، ولا تدخل بالرؤية المنطقة السطحية لمطار في مجال مراقَب إن كان السقف أقل من {{fact:vfr.ceiling_surface_area}}. هذه الأرقام وُضعت لطيار مؤهل في ظروف عادية. هي لا تعرف أنك لم تطر منذ أسابيع، ولا أن الرحلة ليلاً فوق أرض بلا أضواء، ولا أنك متعب.\n\nلذلك يضع الطيار الحكيم حدوده الشخصية (Personal minimums): حدوداً يكتبها لنفسه مسبقاً، أعلى من القانونية، تناسب تدريبه وخبرته وحداثته والطائرة التي يطير بها. ميزتها أنها تُقرَّر وأنت هادئ على الأرض، لا وأنت تحت ضغط الركاب والوقت."
+   "text": "الحدود الدنيا للطقس للطيران بالرؤية (الدرس P008) هي أدنى ما يسمح به القانون، لا ما يناسب كل طيار. ففي نموذج FAA لا تقل الرؤية في معظم المجال الخاضع للمراقبة عن {{fact:vfr.vis_basic}}، ولا تطير بالرؤية تحت السقف داخل حدود المنطقة السطحية لمطار في مجال مراقَب إن كان السقف أقل من {{fact:vfr.ceiling_surface_area}}، إلا بتصريح الطيران بالرؤية الخاص (Special VFR). هذه الأرقام وُضعت لطيار مؤهل في ظروف عادية. هي لا تعرف أنك لم تطر منذ أسابيع، ولا أن الرحلة ليلاً فوق أرض بلا أضواء، ولا أنك متعب.\n\nلذلك يضع الطيار الحكيم حدوده الشخصية (Personal minimums): حدوداً يكتبها لنفسه مسبقاً، أعلى من القانونية، تناسب تدريبه وخبرته وحداثته والطائرة التي يطير بها. ميزتها أنها تُقرَّر وأنت هادئ على الأرض، لا وأنت تحت ضغط الركاب والوقت."
   },
   {
    "type": "text",
@@ -36,7 +38,11 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الطائرة جزء من القرار، ومنها الوقود والإطارات وأنبوب بيتو التي تفحصها قبل كل رحلة",
-   "parts": ["fuel_tank", "main_wheel_tire", "pitot_static"],
+   "parts": [
+    "fuel_tank",
+    "main_wheel_tire",
+    "pitot_static"
+   ],
    "mode": "focus"
   },
   {
@@ -66,7 +72,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف التي قد تعرض طقساً محدَّثاً، وشريط المحرك حيث تراقب الوقود في الجو",
    "panel": "nxi",
-   "hotspots": ["mfd", "eis_strip"]
+   "hotspots": [
+    "mfd",
+    "eis_strip"
+   ]
   },
   {
    "type": "check",
@@ -111,8 +120,15 @@
   "reg.vfr_reserve_day",
   "reg.vfr_reserve_night"
  ],
- "parts": ["fuel_tank", "main_wheel_tire", "pitot_static"],
- "cockpit": ["mfd", "eis_strip"],
+ "parts": [
+  "fuel_tank",
+  "main_wheel_tire",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "mfd",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ما العلاقة الصحيحة بين الحدود الشخصية والحدود الدنيا القانونية للطقس؟",
@@ -171,17 +187,32 @@
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task C (Weather Information: go/no-go decision)"},
-  {"id": "PHAK", "loc": "Chapter 2 (Aeronautical Decision-Making: PAVE, IMSAFE, the 3P model)"},
-  {"id": "RMH", "loc": "Chapters on hazard identification, risk assessment and personal minimums (verify chapter numbers)"},
-  {"id": "CFR91", "loc": "91.155; 91.151(a)"},
-  {"id": "IM", "loc": "Section 4 (maximum demonstrated crosswind)"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task C (Weather Information: go/no-go decision)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2 (Aeronautical Decision-Making: PAVE, IMSAFE, the 3P model)"
+  },
+  {
+   "id": "RMH",
+   "loc": "Chapters on hazard identification, risk assessment and personal minimums (verify chapter numbers)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.155; 91.151(a)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (maximum demonstrated crosswind)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "الرؤية الدنيا {{fact:vfr.vis_basic}} في معظم المجال الخاضع للمراقبة، والسقف الأدنى {{fact:vfr.ceiling_surface_area}} لدخول المنطقة السطحية بالرؤية.",
+   "claim_ar": "الرؤية الدنيا {{fact:vfr.vis_basic}} في معظم المجال الخاضع للمراقبة، ولا طيران بالرؤية تحت سقف أقل من {{fact:vfr.ceiling_surface_area}} داخل المنطقة السطحية إلا بتصريح الطيران بالرؤية الخاص.",
    "reason": "تحقق في eCFR: 14 CFR 91.155 من الذاكرة؛ الحقيقتان مقترحتان في content/facts.d/P008.json بحالة needs_review. والأنظمة العراقية قد تختلف."
   },
   {
