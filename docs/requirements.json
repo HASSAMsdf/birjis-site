@@ -345,7 +345,8 @@
   "category": "content",
   "description": "تدقيق حقائق بـsubagent مستقل لكل دفعة",
   "verify_steps": "progress.md يسجل نتائج كل دفعة",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-03: 26 independent fact-check reports in docs/factcheck (batch-00..20 for E001–E100 and P001–P100, parts-01..05 for the 100 cards), every finding fixed and committed; progress.md logs each batch; strict validate engineer=100 pilot=100 parts=100 errors=0; REVIEW-QUEUE 1696 items"
  },
  {
   "id": "R050",
