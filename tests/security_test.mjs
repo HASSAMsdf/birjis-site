@@ -171,6 +171,15 @@ r = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: ADM }); ok(
 // ---- monthly subscribers before v2 keep their access (migration)
 const mu = await US.get("u/" + ub); mu.paidUntil = Date.now() + 10 * 86400_000; delete mu.migratedV2; await US.set("u/" + ub, mu);
 r = await call(account, "/api/auth/me", undefined, { cookie: B }); ok(r.j.user.ent?.["3"]?.live && r.j.user.ent["3"].source === "migration", "monthly subscriber gets the migration sections");
+// L2: a visit on a preview migrates the subscriber in the preview store only; production still migrates them (no flag on the shared user record)
+{ const LM = await signup("l2@example.com"), lid = await uid("l2@example.com"), pv = C.memStore();
+  const u0 = await US.get("u/" + lid); u0.paidUntil = Date.now() + 20 * 86400_000; await US.set("u/" + lid, u0);
+  globalThis.__BIRJIS_TEST_COMMERCE = pv; r = await call(account, "/api/auth/me", undefined, { cookie: LM, ctx: "deploy-preview" }); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+  ok(r.j.user.ent?.["3"]?.live && !!(await pv.get("mig/" + lid)) && !(await US.get("u/" + lid)).migratedV2, "L2: the preview visit migrates into the preview store, and the user record keeps no flag");
+  r = await call(account, "/api/auth/me", undefined, { cookie: LM, ctx: "production" });
+  ok(r.j.user.ent?.["3"]?.live && r.j.user.ent["3"].source === "migration" && !!(await cm.get("mig/" + lid)), "L2: production still migrates the subscriber after a preview visit");
+  const e3 = (await cm.get(`ent/${lid}/3`)).updated_at; await call(account, "/api/auth/me", undefined, { cookie: LM, ctx: "production" });
+  ok((await cm.get(`ent/${lid}/3`)).updated_at === e3, "L2: the migration runs once per store (marker mig/<uid>)"); }
 
 // ---- M2: a password change that lands between /api/auth/me's read and its write is not undone (the stolen cookie and the old password die)
 const RU = await signup("race@example.com"), ruid = await uid("race@example.com");

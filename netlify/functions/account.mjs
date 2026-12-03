@@ -69,7 +69,7 @@ export default async function account(req, context) {
     const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() && !v2Sales() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0, v2sales: v2Sales() };
     if (!u) return json(200, { user: null, config: cfg });
     let ent, changed = false;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
-    try { changed = await migrateLegacy(u, null); ent = await entitlementsOf(u.id); } catch { ent = undefined; }
+    try { await migrateLegacy(u); ent = await entitlementsOf(u.id); } catch { ent = undefined; }   /* writes only the commerce store (L2) */
     if (Date.now() - (u.last || 0) > DAY) { u.last = Date.now(); changed = true; }   /* "last seen" to the day: most page loads write nothing */
     /* written only if nothing changed the record since it was read (M2: an older copy must never undo a password change or a sign-out
        everywhere); on a conflict the newer record wins and this small update is simply skipped */

@@ -13,7 +13,7 @@ function factsOf(doc, P) { const out = {}; for (const m of JSON.stringify(doc).m
 async function allowed(req, sec) {
   const u = await currentUser(req); if (!u) return { code: 401 };
   if (isAdmin(u)) return { u };
-  try { await migrateLegacy(u, null); } catch {}
+  try { await migrateLegacy(u); } catch {}
   if (await hasEntitlement(u.id, sec)) return { u };
   if ((sec === 2 || sec === 3) && isActive(u)) return { u };   // a monthly subscriber not yet migrated keeps the airliner library
   return { code: 402 };

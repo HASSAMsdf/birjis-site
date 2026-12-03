@@ -5,6 +5,7 @@
 //   upay/<uid>/<ref>         index of a user's payments          pend/<ref>   index of pending payments (for reconciliation)
 //   wh/<provider>/<eventId>  a processed webhook event (written onlyIfNew: a repeated event is a no-op)
 //   used/<provider>/<txn>    a gateway transaction already used to settle a payment {ref} (onlyIfNew: one transaction pays one payment)
+//   mig/<uid>                a monthly subscriber before v2 was given the migration sections in THIS store {at, paidUntil} (onlyIfNew)
 //   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
 //   audit/<iso>-<id>         admin action                          prog/<uid>   progress     note/<uid>/<sec>-<days>  renewal reminder
 // There are no transactions in Blobs: every state change that must happen once is a conditional write (onlyIfNew, or onlyIfMatch
@@ -114,13 +115,18 @@ export async function revoke(uid, sec, reason, now = Date.now()) {
   throw new Error("entitlement write conflict");
 }
 // existing subscribers of the monthly plan (user.paidUntil) keep access: the sections of pricing.migration_sections until their current end
-export async function migrateLegacy(user, saveUser, now = Date.now()) {
-  if (!user || user.migratedV2 || !(user.paidUntil > now)) return false;
+// The "done" marker lives in this deploy's commerce store, not on the user record: the accounts store is shared by previews and
+// production, so a flag there let one preview visit stop production from ever migrating that student (security review L2).
+// An old user.migratedV2 is ignored for the same reason (only v2 code, i.e. previews, ever wrote it). Grants first (they are
+// idempotent), the marker after, so a failure half-way is simply retried on the next visit.
+export async function migrateLegacy(user, _unused, now = Date.now()) {
+  if (!user || !(user.paidUntil > now)) return false;
+  const db = await cdb(), key = `mig/${user.id}`; if (await db.get(key)) return false;
   for (const sec of PRICING.migration_sections || [1]) {
     const e = await getEntitlement(user.id, sec);
     if (!e || !isLive(e, now) || Date.parse(e.expires_at) < user.paidUntil) await setExpiry(user.id, sec, user.paidUntil, "migration", "monthly subscriber before v2", now);
   }
-  user.migratedV2 = new Date(now).toISOString(); if (saveUser) await saveUser(user); return true;
+  await db.set(key, { at: new Date(now).toISOString(), paidUntil: user.paidUntil }, { onlyIfNew: true }); return true;
 }
 
 // ---- payments
