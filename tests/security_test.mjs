@@ -438,6 +438,36 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   } finally { SC.SEED_CODES.splice(SC.SEED_CODES.length - extra.length, extra.length); globalThis.__BIRJIS_TEST_COMMERCE = cm; globalThis.__BIRJIS_TEST_STORE = US; }
 }
 
+// ---- codes typed on an Arabic or Kurdish keyboard (security review: seedNorm and normCode deleted Arabic-Indic U+0660-0669 and Persian
+// U+06F0-06F9 digits, and redeem.mjs cut the input to 40 characters before a pasted label came off, so a right code was "invalid" and
+// used up the 5 attempts in 15 minutes). TEST seed codes pushed into SEED_CODES and taken out after; a voucher made here.
+{ const hOf = (c) => SD.seedHash(SD.seedNorm(c)), extra = [], digits = (c) => (c.match(/[0-9]/g) || []).length;
+  const AR = (c) => c.replace(/[0-9]/g, (d) => String.fromCharCode(0x660 + Number(d))), FA = (c) => c.replace(/[0-9]/g, (d) => String.fromCharCode(0x6F0 + Number(d)));
+  // generated codes are ASCII, so their normal form (and so every stored hash) is the same as before the digit mapping
+  let same = 0; for (let i = 0; i < 10000; i++) { const s = SD.newSeedCode(), v = C.newCode();
+    if (SD.asciiDigits(s) === s && SD.seedNorm(s) === s.slice(4).replace(/-/g, "") && SD.asciiDigits(v) === v && C.normCode(v) === v.slice(5).replace(/-/g, "")) same++; }
+  ok(same === 10000 && SD.asciiDigits("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669 \u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9") === "0123456789 0123456789",
+    "digits: asciiDigits maps Arabic-Indic and Persian digits to 0-9, and 10,000 generated seed codes and vouchers normalise as before (no stored hash changes) " + same);
+  const add = () => { let code; do code = SD.newSeedCode(); while (digits(code) < 3); extra.push({ h: hOf(code), kind: "sections", sections: [1], days: 30, batch: "test-digits" }); return code; };
+  const [cAr, cFa, cLo, cLb] = [add(), add(), add(), add()], label = "كود التفعيل الخاص بك هو: " + cLb;
+  SC.SEED_CODES.push(...extra);
+  try {
+    const DG = await signup("digits@example.com"), dg = await uid("digits@example.com");
+    for (const [code, real, what] of [[AR(cAr), cAr, "typed with Arabic-Indic digits"], [FA(cFa), cFa, "typed with Persian digits"], [cLo.replace(/-/g, "").toLowerCase(), cLo, "typed in lower case without dashes"], [label, cLb, `pasted after an Arabic label (${label.length} characters)`]]) {
+      r = await call(fns.redeem, "/api/redeem", { code }, { cookie: DG });
+      ok(r.st === 200 && r.j.kind === "sections" && JSON.stringify(r.j.sections) === "[1]" && (await cm.get("seed/" + hOf(real)))?.by === dg && (!/Arabic-Indic/.test(what) || /[\u0660-\u0669]/.test(code)) && (!/Persian/.test(what) || /[\u06F0-\u06F9]/.test(code)) && (!/label/.test(what) || label.length > 40),
+        `digits: a seed code ${what} redeems -> 200 ${r.st} ${JSON.stringify(r.j)}`);
+    }
+    let vc; do vc = (await C.makeVouchers({ admin: "owner@example.com", sec: 3, days: 30, count: 1 })).codes[0]; while (digits(vc) < 2);
+    const DV = await signup("digits-v@example.com"), dv = await uid("digits-v@example.com");
+    r = await call(fns.redeem, "/api/redeem", { code: AR(vc) }, { cookie: DV });
+    ok(r.st === 200 && r.j.section_id === 3 && (await C.getEntitlement(dv, 3))?.status === "active", `digits: a voucher typed with Arabic-Indic digits redeems -> 200 ${r.st} ${JSON.stringify(r.j)}`);
+    const DJ = await signup("digits-junk@example.com"), junk = [];
+    for (const code of ["\u061F".repeat(5000), "\u0661".repeat(5000), "x".repeat(5000)]) { const j = await call(fns.redeem, "/api/redeem", { code }, { cookie: DJ }); junk.push(j.st + ":" + j.j?.error); }
+    ok(junk.every((x) => x === "400:invalid") && !(await C.getEntitlement(await uid("digits-junk@example.com"), 1)), "digits: 5,000 characters of junk (punctuation, Arabic digits, letters) -> 400 invalid " + junk.join(","));
+  } finally { SC.SEED_CODES.splice(SC.SEED_CODES.length - extra.length, extra.length); }
+}
+
 // ---- path traversal through a Netlify Blobs key (security review: "path-traversal e-mail at /api/auth/register"). @netlify/blobs 11.x puts
 // the key into the URL path unencoded, and new URL() resolves "..", "%2e%2e" and "\" and cuts "?…" and "#…": the e-mail
 // x@y.zz/../../seed-owner/<hash>#.ab wrote the owner code's marker. memStore normalises nothing, so this drives the REAL Blobs client through

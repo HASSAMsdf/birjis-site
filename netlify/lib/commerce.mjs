@@ -17,7 +17,7 @@
 // Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
 import crypto from "node:crypto";
 import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey } from "./acct.mjs";
-import { seedNorm, seedHash } from "./seed.mjs";
+import { seedNorm, seedHash, asciiDigits } from "./seed.mjs";
 import { SEED_CODES } from "./seed-codes.mjs";
 import PRICING from "../../config/pricing.json" with { type: "json" };
 import SECTIONS from "../../content/sections.json" with { type: "json" };
@@ -234,7 +234,7 @@ export async function firstTimeEvent(provider, eventId, body) {
 // ---- vouchers: random readable codes, only their hash is stored (with a pepper from the environment)
 const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I/L
 export function newCode() { const b = crypto.randomBytes(12); let s = ""; for (const x of b) s += ALPHA[x % ALPHA.length]; return `BRJS-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`; }
-export const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BRJS/, "");
+export const normCode = (c) => asciiDigits(c).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BRJS/, "");   // Arabic/Persian digits as 0-9
 export function codeHash(code) {
   const pepper = env("VOUCHER_PEPPER"); if (pepper.length < 16) throw new Error("VOUCHER_PEPPER missing");
   return crypto.createHash("sha256").update(pepper + ":" + normCode(code)).digest("hex");
