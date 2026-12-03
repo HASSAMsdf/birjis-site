@@ -33,7 +33,7 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   pg._errs.forEach((e) => fails.push('viewer: ' + e)); await pg.close();
   // phones, tablets, desktops and landscape phones: every toolbar button (⋯ and fullscreen too) inside the bar, the stage and the screen, at
   // 44 px or more, and no sideways page scroll; the ⋯ panel between the stage's top and the bar, scrolling inside (its first list can be
-  // reached) and with no sideways overflow; the part card and a tour step above the bar; no floating part label over the open card (phones,
+  // reached) and with no sideways overflow; the part card and every tour step above the bar; no floating part label over the open card (phones,
   // tablets, desktops, landscape), also after turning a landscape phone with a part open to portrait, and the label back after turning again
   for (const ws of ['360', '390', '412', '430', '480', '768', '1024', '1280', '844x390', '915x412']) { const [w, h] = ws.split('x').map(Number), W = h ? `${w}x${h}` : `${w}px`;
     pg = await page({ w, h }); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
@@ -51,9 +51,14 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
     const lab = () => pg.evaluate(() => { const v = document.querySelector('.vcard'), c = v.getBoundingClientRect(), shown = [...document.querySelectorAll('.vlabel')].filter((l) => getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 0);
       return { card: !v.hidden, shown: shown.length, over: v.hidden ? 0 : shown.filter((l) => { const r = l.getBoundingClientRect(); return r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length }; });
     for (const id of ['nose_gear_strut', 'propeller']) { await pg.evaluate((id) => __v3d.select(id), id); await pg.waitForTimeout(1100); const l = await lab(); ok(l.card && !l.over, `viewer ${W}: no part label over the open card (${id}) ${JSON.stringify(l)}`); }
-    if (!h) { await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${W}: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")'); }
+    const tr = await pg.evaluate(() => { __v3d.select(null); const out = [], b = document.querySelector('.vbar').getBoundingClientRect(), s = document.querySelector('.vwrap').getBoundingClientRect(), box = document.querySelector('.vtour'); let n = 0;
+      for (const t of ['walkaround', 'fuel', 'cables', 'electrical', 'engine']) { __v3d.tour(t);
+        for (let i = 0; i < 20 && !box.hidden; i++) { const r = box.getBoundingClientRect(); n++; if (r.bottom > b.top + 0.5 || r.top < s.top - 0.5) out.push(`${t} ${i + 1}: gap ${Math.round(b.top - r.bottom)} top ${Math.round(r.top - s.top)}`);
+          const next = box.querySelector('[data-t=next]'); if (/إنهاء/.test(next.textContent)) break; next.click(); }
+        __v3d.tour(''); } return { n, out }; });
+    ok(tr.n >= 25 && !tr.out.length, `viewer ${W}: every guided-tour step (${tr.n}, five tours) sits inside the stage and above the bar ${tr.out.join('; ')}`);
     if (ws === '844x390') { const turn = async (w, h) => { await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(1200); return lab(); };
-      await pg.evaluate('__v3d.tour(""); __v3d.select("propeller")'); await pg.waitForTimeout(1100); const l0 = await lab(), l1 = await turn(390, 844), l2 = await turn(844, 390);
+      await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(1100); const l0 = await lab(), l1 = await turn(390, 844), l2 = await turn(844, 390);
       ok(l0.card && l0.shown && !l0.over && l1.card && !l1.over && l2.card && l2.shown && !l2.over, `viewer 844x390 → 390x844 → 844x390 with the propeller open: the label shows beside the card, hides where it would cover it, shows again ${JSON.stringify([l0, l1, l2])}`); }
     pg._errs.forEach((e) => fails.push(`viewer ${W}: ` + e)); await pg.close(); }
   // anchors under the sticky header (360, 390, 412, 480 px phones and a 1280 px desktop): the hub's lesson buttons land with the first module

@@ -159,14 +159,16 @@ main{flex:1;padding-block-end:40px}
 .vcard{position:absolute;inset-block-start:12px;inset-inline-start:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 100px);overflow:auto;background:rgba(17,17,20,.95);border:1px solid var(--line);border-radius:16px;padding:12px 16px;z-index:2}
 .vcard h3{margin:.1em 0 0}.vcard .x{position:absolute;inset-inline-end:8px;top:6px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer;width:36px;height:36px}
 .vcard .toolbar .btn{min-height:38px;padding:6px 12px;font-size:14px}
-.vtour{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:min(360px,calc(100% - 24px));background:rgba(17,17,20,.95);border:1px solid var(--accent);border-radius:16px;padding:12px 16px;z-index:2}
+/* a guided-tour step stays between the stage's top and the bar (8 px above it) and scrolls inside when longer: on landscape phones
+   (844x390, 915x412) the stage is only about 300 px tall and a step is up to 285 px */
+.vtour{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:min(360px,calc(100% - 24px));max-block-size:calc(100% - 90px);overflow-y:auto;background:rgba(17,17,20,.95);border:1px solid var(--accent);border-radius:16px;padding:12px 16px;z-index:2}
 .vtour .btn{min-height:38px;padding:6px 12px;font-size:14px}
 .vhint{position:absolute;inset-block-start:10px;inset-inline-end:14px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
 .vcard~.vhint,.vtour:not([hidden])~.vhint{display:none}
 @media (max-width:720px){.vcard{inset-block-start:auto;inset-block-end:70px;inset-inline:8px;width:auto;max-height:45%}.vtour{inset-inline:8px;width:auto}.vhint{display:none}}
 /* phones (up to 560 px the 9–10 tools do not fit in one row of 44 px targets): a 2×5 grid of 44 px buttons that always fits (250 px),
    with the ⋯ panel and the part card moved above it; the ⋯ panel and a long tour step scroll inside the stage instead of reaching the bar */
-@media (max-width:560px){.vbar{display:grid;grid-template-columns:repeat(5,44px);gap:4px;padding:6px;overflow:visible}.vmore{inset-block-end:126px;max-block-size:calc(100% - 138px)}.vcard{inset-block-end:126px}.vtour{max-block-size:calc(100% - 138px);overflow-y:auto}}
+@media (max-width:560px){.vbar{display:grid;grid-template-columns:repeat(5,44px);gap:4px;padding:6px;overflow:visible}.vmore{inset-block-end:126px;max-block-size:calc(100% - 138px)}.vcard{inset-block-end:126px}.vtour{max-block-size:calc(100% - 138px)}}
 /* cockpit */
 .cockpit-app{display:grid;gap:12px}
 .ck-top{justify-content:space-between;align-items:center;margin:0}.ck-top .tabs{margin:0}.ck-var{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
