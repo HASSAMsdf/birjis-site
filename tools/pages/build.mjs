@@ -39,7 +39,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
 const H = crypto.createHash("sha256"); for (const f of walk(tmp).sort()) H.update(path.relative(tmp, f) + fs.readFileSync(f)); H.update(JSON.stringify(SITE_DATA));
 const HASH = H.digest("hex").slice(0, 10), ASSET = `/v2/${HASH}/`;
 fs.writeFileSync(path.join(tmp, "site-data.js"), `window.BIRJIS_SOURCES=${JSON.stringify(SITE_DATA.sources)};window.BIRJIS_PARTS=${JSON.stringify(SITE_DATA.parts)};window.BIRJIS_DIAGRAMS=${JSON.stringify(SITE_DATA.diagrams)};window.BIRJIS_MODULES=${JSON.stringify(SITE_DATA.modules)};window.BIRJIS_ASSET=${JSON.stringify(ASSET)};`);
-fs.rmSync(path.join(OUT, "v2"), { recursive: true, force: true }); fs.cpSync(tmp, path.join(OUT, "v2", HASH), { recursive: true });
+fs.rmSync(path.join(OUT, "v2"), { recursive: true, force: true }); fs.rmSync(path.join(OUT, "c172"), { recursive: true, force: true });   // every page under /c172/ is made below: a lesson page left by an earlier drafts build must not stay fs.cpSync(tmp, path.join(OUT, "v2", HASH), { recursive: true });
 
 // ---------- page shell
 const NAV = [["/", "التطبيق"], ["/c172/", "سيسنا 172"], ["/b737/", "بوينغ 737"], ["/a380-b747/", "A380 و747"]];
