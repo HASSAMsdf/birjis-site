@@ -64,14 +64,16 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     clean(S, T); await S.ctx.close();
   }
 
-  // ---- c172.html#parts=… on a phone: the stage lands below the sticky header (two lines here), no part label shows through the card
-  { const S = await open(390, 844, F('c172.html', '#parts=nose_gear_strut')), pg = S.pg, T = 'c172.html#parts=nose_gear_strut 390px';
+  // ---- c172.html#parts=… on phones and a desktop: the stage lands 8 px below the sticky header (one or two lines here, and shorter once the
+  // inline Arabic font has swapped in), not under it; no part label shows through the card
+  for (const [w, h] of [[360, 844], [390, 844], [412, 844], [480, 844], [1280, 800]]) {
+    const S = await open(w, h, F('c172.html', '#parts=nose_gear_strut')), pg = S.pg, T = `c172.html#parts=nose_gear_strut ${w}px`;
     try {
-      await ready(pg); await pg.waitForTimeout(1500);
+      await ready(pg); await pg.evaluate('document.fonts.ready'); await pg.waitForTimeout(1500);
       const d = await pg.evaluate(() => { const h = document.querySelector('.rv-top').getBoundingClientRect().bottom, s = document.querySelector('.v3d').getBoundingClientRect().top, c = document.querySelector('.vcard').getBoundingClientRect();
         const over = [...document.querySelectorAll('.vlabel')].filter((l) => { const r = l.getBoundingClientRect(); return getComputedStyle(l).display !== 'none' && r.width > 0 && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length;
-        return { header: Math.round(h), stage: Math.round(s), y: Math.round(scrollY), card: !document.querySelector('.vcard').hidden, over }; });
-      ok((await cardTitle(pg)) === NAME.nose_gear_strut && d.y > 0 && d.stage >= d.header, `${T}: the part is selected and the stage lands below the header ${JSON.stringify(d)}`);
+        return { header: Math.round(h), stage: Math.round(s), y: Math.round(scrollY), end: scrollY >= document.documentElement.scrollHeight - innerHeight - 1, card: !document.querySelector('.vcard').hidden, over }; });
+      ok((await cardTitle(pg)) === NAME.nose_gear_strut && d.y > 0 && d.stage >= d.header && (Math.abs(d.stage - d.header - 8) <= 2 || d.end), `${T}: the part is selected and the stage lands 8 px below the header ${JSON.stringify(d)}`);
       ok(d.card && !d.over, `${T}: no part label overlaps the open card ${JSON.stringify(d)}`);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     clean(S, T); await S.ctx.close(); }

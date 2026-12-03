@@ -9,7 +9,9 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(SITE, p); if (!f.startsWith(SITE) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
-  const page = async (o = {}) => { const pg = await b.newPage(o.w ? { viewport: { width: o.w, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 860 } }); pg._errs = []; pg.on('pageerror', (e) => pg._errs.push(String(e.stack || e).slice(0, 400)));
+  // o.w (and o.h): a touch screen of that size below 1000 px, a desktop above; o.fontGate: a promise the woff2 fonts wait for (a slow phone)
+  const page = async (o = {}) => { const mob = !!o.w && o.w < 1000; const pg = await b.newPage(o.w ? { viewport: { width: o.w, height: o.h || (mob ? 844 : 800) }, isMobile: mob, hasTouch: mob } : { viewport: { width: 1280, height: 860 } }); pg._errs = []; pg.on('pageerror', (e) => pg._errs.push(String(e.stack || e).slice(0, 400)));
+    if (o.fontGate) await pg.route('**/*.woff2', async (r) => { await o.fontGate; await r.continue().catch(() => {}); });
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) })); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
   // ---- viewer
   let pg = await page(); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
@@ -45,21 +47,25 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
     const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${w}px: the part card sits above the bar ${JSON.stringify(cd)}`);
     await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${w}px: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")');
     pg._errs.forEach((e) => fails.push(`viewer ${w}px: ` + e)); await pg.close(); }
-  // anchors under the sticky header (390 px): the hub's lesson buttons land with the first module below the header, «شغّل المجسّم» and a
-  // #parts= deep link put the stage below it, and the part's floating label never shows through the part card
-  { const below = (p, sel) => p.evaluate((sel) => { const h = document.querySelector('.top').getBoundingClientRect().bottom, r = document.querySelector(sel).getBoundingClientRect(); return { header: Math.round(h), top: Math.round(r.top), y: Math.round(scrollY) }; }, sel);
+  // anchors under the sticky header (360, 390, 412, 480 px phones and a 1280 px desktop): the hub's lesson buttons land with the first module
+  // below the header, «شغّل المجسّم» puts the stage below it, a #parts= deep link puts the stage 8 px below it even when the Arabic font
+  // arrives late (held here until the viewer has scrolled) and swaps in during the smooth scroll (at 360 px the text above the stage gets
+  // 58 px shorter), and the part's floating label never shows through the card
+  for (const w of [360, 390, 412, 480, 1280]) { const below = (p, sel) => p.evaluate((sel) => { const h = document.querySelector('.top').getBoundingClientRect().bottom, r = document.querySelector(sel).getBoundingClientRect(); return { header: Math.round(h), top: Math.round(r.top), y: Math.round(scrollY), end: scrollY >= document.documentElement.scrollHeight - innerHeight - 1 }; }, sel);
+    const press = (p, sel) => (w < 1000 ? p.tap(sel) : p.click(sel));
     for (const [t, btn] of [['engineer', 'دروس المهندس (100)'], ['pilot', 'دروس الطيار (100)']]) {
-      pg = await page({ w: 390 }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800);
-      await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/lessons/', { timeout: 15000 }), pg.tap(`.hero a[href="/c172/lessons/#${t}"]`)]); await pg.waitForTimeout(1200);
-      const a = await below(pg, `#${t} summary`); ok(a.y > 0 && a.top >= a.header, `anchors 390px: «${btn}» puts the first module below the header ${JSON.stringify(a)}`);
-      pg._errs.forEach((e) => fails.push(`anchors ${t}: ` + e)); await pg.close(); }
-    pg = await page({ w: 390 }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800); await pg.tap('.hero a[href="#viewer"]'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1000);
-    const v = await below(pg, '.v3d'); ok(v.y > 0 && v.top >= v.header, `anchors 390px: «شغّل المجسّم ثلاثي الأبعاد» puts the stage below the header ${JSON.stringify(v)}`); pg._errs.forEach((e) => fails.push('anchors viewer: ' + e)); await pg.close();
-    pg = await page({ w: 390 }); await pg.goto(U + '/c172/#parts=nose_gear_strut'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
+      pg = await page({ w }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800);
+      await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/lessons/', { timeout: 15000 }), press(pg, `.hero a[href="/c172/lessons/#${t}"]`)]); await pg.waitForTimeout(1200);
+      const a = await below(pg, `#${t} summary`); ok(a.y > 0 && a.top >= a.header, `anchors ${w}px: «${btn}» puts the first module below the header ${JSON.stringify(a)}`);
+      pg._errs.forEach((e) => fails.push(`anchors ${w}px ${t}: ` + e)); await pg.close(); }
+    pg = await page({ w }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800); await press(pg, '.hero a[href="#viewer"]'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1000);
+    const v = await below(pg, '.v3d'); ok(v.y > 0 && v.top >= v.header, `anchors ${w}px: «شغّل المجسّم ثلاثي الأبعاد» puts the stage below the header ${JSON.stringify(v)}`); pg._errs.forEach((e) => fails.push(`anchors ${w}px viewer: ` + e)); await pg.close();
+    let fonts; const gate = new Promise((x) => (fonts = x)); pg = await page({ w, fontGate: gate });
+    await pg.goto(U + '/c172/#parts=nose_gear_strut', { waitUntil: 'domcontentloaded' }); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); fonts(); await pg.evaluate('document.fonts.ready'); await pg.waitForTimeout(1200);
     const d = await below(pg, '.v3d'), lab = await pg.evaluate(() => { const c = document.querySelector('.vcard').getBoundingClientRect(), shown = [...document.querySelectorAll('.vlabel')].filter((l) => getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 0);
       return { card: !document.querySelector('.vcard').hidden, over: shown.filter((l) => { const r = l.getBoundingClientRect(); return r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length }; });
-    ok(d.y > 0 && d.top >= d.header, `anchors 390px: #parts=nose_gear_strut puts the stage below the header ${JSON.stringify(d)}`);
-    ok(lab.card && !lab.over, `anchors 390px: with the part card open no part label overlaps it ${JSON.stringify(lab)}`); pg._errs.forEach((e) => fails.push('anchors deep link: ' + e)); await pg.close(); }
+    ok(d.y > 0 && d.top >= d.header && (Math.abs(d.top - d.header - 8) <= 2 || d.end), `anchors ${w}px: #parts=nose_gear_strut (fonts late) puts the stage 8 px below the header ${JSON.stringify(d)}`);
+    ok(lab.card && !lab.over, `anchors ${w}px: with the part card open no part label overlaps it ${JSON.stringify(lab)}`); pg._errs.forEach((e) => fails.push(`anchors ${w}px deep link: ` + e)); await pg.close(); }
   // deep links: ?parts= (lessons on the site) and the same in the hash (#parts=, the review copy), also a new hash on the open page
   pg = await page(); await pg.goto(U + '/c172/?parts=propeller,spinner#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
   const nameOf = (id) => pg.evaluate((id) => JSON.parse(document.querySelector('#v3d').dataset.parts).find((p) => p[0] === id)[1], id), h3 = () => pg.evaluate('document.querySelector(".vcard").hidden?"":document.querySelector(".vcard h3").textContent');
