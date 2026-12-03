@@ -1,0 +1,8 @@
+[
+ {"id": "aeronautical_decision_making", "en": "Aeronautical decision-making (ADM)", "ar": "اتخاذ القرار الجوي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أسلوب منهجي لاختيار أفضل تصرف في ظروف الطيران"},
+ {"id": "personal_minimums", "en": "Personal minimums", "ar": "الحدود الشخصية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حدود يضعها الطيار لنفسه مسبقاً أعلى من الحدود القانونية"},
+ {"id": "pave_checklist", "en": "PAVE checklist (Pilot, Aircraft, enVironment, External pressures)", "ar": "قائمة PAVE", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الطيار والطائرة والبيئة والضغوط الخارجية"},
+ {"id": "risk_management", "en": "Risk management", "ar": "إدارة المخاطر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "external_pressure", "en": "External pressures", "ar": "الضغوط الخارجية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عوامل من خارج الرحلة تدفع الطيار إلى الإكمال"},
+ {"id": "plan_continuation_bias", "en": "Plan continuation bias", "ar": "الانحياز للاستمرار في الخطة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل الطيار إلى إكمال الخطة الأصلية رغم تغيّر الظروف"}
+]

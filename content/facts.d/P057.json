@@ -1,0 +1,5 @@
+[
+ {"key": "gps.min_sats_3d", "value": 4, "unit": "", "source_id": "PHAK", "loc": "Chapter 16, GPS (verify)", "status": "needs_review", "note": "أقل عدد من الأقمار الصناعية يحتاجه جهاز الاستقبال لتحديد الموقع في ثلاثة أبعاد مع الوقت؛ من الذاكرة: تحقق في PHAK وAIM"},
+ {"key": "nav.gps_cdi_enroute", "value": 2.0, "unit": "NM", "source_id": "IFH", "loc": "Chapter 9, GPS CDI scaling (verify)", "status": "needs_review", "note": "الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية في مرحلة الطيران بين المطارات؛ من الذاكرة: تحقق في IFH وAIM وCRG"},
+ {"key": "nav.gps_cdi_terminal", "value": 1.0, "unit": "NM", "source_id": "IFH", "loc": "Chapter 9, GPS CDI scaling (verify)", "status": "needs_review", "note": "الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية قرب مطاري المغادرة والوصول؛ من الذاكرة: تحقق في IFH وAIM وCRG"}
+]

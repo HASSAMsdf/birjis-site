@@ -1,0 +1,5 @@
+[
+ {"key": "vfr.cruise_alt_min_agl", "value": 3000, "unit": "ft AGL", "source_id": "CFR91", "loc": "91.159", "status": "needs_review", "note": "الارتفاع فوق السطح الذي تبدأ فوقه قاعدة ارتفاعات الطيران المستوي بالرؤية (تحت 18,000 ft MSL)؛ من الذاكرة: تحقق في eCFR"},
+ {"key": "vfr.cruise_alt_offset", "value": 500, "unit": "ft", "source_id": "CFR91", "loc": "91.159(a)(b)", "status": "needs_review", "note": "المقدار الذي يضاف إلى الآلاف الفردية (المسار المغناطيسي في النصف الشرقي) أو الزوجية (النصف الغربي) في قاعدة ارتفاعات الطيران المستوي بالرؤية؛ من الذاكرة: تحقق في eCFR"},
+ {"key": "flightplan.sar_after_eta", "value": 30, "unit": "min", "source_id": "AIM", "loc": "Chapter 5, Section 1 and Chapter 6, Section 2 (VFR flight plans; search and rescue) (verify)", "status": "needs_review", "note": "المدة بعد الوقت المقدر للوصول التي تبدأ بعدها إجراءات البحث إن لم تُغلق خطة الطيران بالرؤية؛ من الذاكرة: تحقق في AIM"}
+]
