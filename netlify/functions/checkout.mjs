@@ -1,7 +1,7 @@
 // POST /api/checkout {section, provider}: the browser sends a section id only; the price comes from config/pricing.json on the server.
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
 import { json, currentUser, sameOrigin, tooMany, isTester } from "../lib/acct.mjs";
-import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs";
+import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs"; import { sectionReady } from "../lib/ready.mjs";
 export const config = { path: "/api/checkout", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 export default async (req, context) => {
   try {
@@ -11,6 +11,8 @@ export default async (req, context) => {
     if (tooMany("co:" + u.id, 6, 10 * 60_000)) return json(429, { error: "slow_down" });
     const b = await req.json().catch(() => ({})); const sec = C.sectionById(b.section); if (!sec) return json(400, { error: "section" });
     const price = C.priceOf(sec.id); if (!price.sales_enabled) return json(409, { error: "sales_disabled" });
+    // nothing published for this section in this deploy's paid bundle yet (e.g. every Cessna lesson still a draft): do not take money (R080)
+    if (!sectionReady(sec.id)) return json(409, { error: "section_not_ready" });
     const ctx = { deployContext: context?.deploy?.context || process.env.CONTEXT || "" };
     const prov = String(b.provider || ""), a = adapter(prov); if (!a || !a.enabled(ctx)) return json(400, { error: "provider" });
     // the mock gateway (previews only) "pays" for free: only the admin and the MOCK_TESTERS may use it, or a preview would give away every paid lesson

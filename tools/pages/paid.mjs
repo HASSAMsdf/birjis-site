@@ -3,7 +3,7 @@
 // netlify/functions/content.mjs, so it travels inside the function bundle and NEVER inside the publish folder (dist/site).
 // Drafts are included only when PUBLISH_DRAFTS=true or in a deploy preview / branch deploy (CONTEXT), so production serves only
 // reviewed and published lessons (BRIEF: workstream_lessons, publishing policy).
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { summarize } from "../../netlify/lib/paid_summary.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const ls = (d) => (fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".json")).sort() : []);
@@ -26,6 +26,7 @@ export function build(e = process.env) {
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])) };
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "build/paid/content.json"), JSON.stringify(out));
+  fs.writeFileSync(path.join(ROOT, "build/paid/ready.json"), JSON.stringify(summarize(out)));   // counts only, read by checkout and /api/sections (R080)
   return { lessons: Object.keys(lessons).length, parts: Object.keys(parts).length, legacy: Object.keys(out.legacy.hand || {}).length, drafts };
 }
 if (import.meta.url === `file://${process.argv[1]}`) console.log("paid content:", JSON.stringify(build()));

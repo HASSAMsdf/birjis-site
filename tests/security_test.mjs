@@ -69,6 +69,20 @@ r = await call(fns.checkout, "/api/checkout", { section: 3, provider: "mock" }, 
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }); ok(r.st === 401, "checkout without sign-in -> 401");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, ctx: "production" }); ok(r.st === 400, "the mock gateway is off in production");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: B, origin: "https://evil.example" }); ok(r.st === 403, "cross-site checkout refused");
+// R080: a section with nothing published in this deploy's paid bundle is not sold, and /api/sections says ready:false
+{ const full = globalThis.__BIRJIS_TEST_PAID, R8 = await signup("r080@example.com");   // own user: checkout allows 6 tries per user in 10 minutes
+  globalThis.__BIRJIS_TEST_PAID = { ...full, publish_drafts: false, parts: {}, lessons: { E001: { id: "E001", status: "published", free: true }, E003: { id: "E003", status: "draft", free: false } } };
+  r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: R8 }); ok(r.st === 409 && r.j.error === "section_not_ready", "R080: no published Cessna lesson or part -> checkout 409 section_not_ready");
+  r = await call(fns.commerce, "/api/sections", undefined, { cookie: R8 }); const rd = Object.fromEntries(r.j.sections.map((x) => [x.id, x.ready]));
+  ok(r.st === 200 && rd[1] === false && rd[2] === true && rd[3] === true, "R080: /api/sections reports section 1 ready:false, the library sections ready " + JSON.stringify(rd));
+  r = await call(fns.commerce, "/api/account", undefined, { cookie: R8 }); ok(r.j.sections.find((x) => x.id === 1).ready === false, "R080: /api/account carries ready:false too");
+  globalThis.__BIRJIS_TEST_PAID = { ...globalThis.__BIRJIS_TEST_PAID, publish_drafts: true };   // a preview bundle built with drafts shows them, so it may sell them
+  r = await call(fns.commerce, "/api/sections"); ok(r.j.sections.find((x) => x.id === 1).ready === true, "R080: a drafts bundle (preview) counts its drafts");
+  globalThis.__BIRJIS_TEST_PAID = { ...full, legacy: { sections: [2, 3], hand: {} } };
+  r = await call(fns.checkout, "/api/checkout", { section: 2, provider: "mock" }, { cookie: R8 }); ok(r.st === 409 && r.j.error === "section_not_ready", "R080: an empty library bundle -> section 2 not sold");
+  globalThis.__BIRJIS_TEST_PAID = full; }
+{ const { summarize } = await import("../netlify/lib/paid_summary.mjs"), bp = path.join(ROOT, "build/paid");   // the built summary matches the built bundle
+  ok(JSON.stringify(summarize(JSON.parse(fs.readFileSync(bp + "/content.json", "utf8")))) === fs.readFileSync(bp + "/ready.json", "utf8"), "R080: build/paid/ready.json = summary of build/paid/content.json (counts only)"); }
 // H1: on a preview the mock gateway is for the admin and the MOCK_TESTERS only (a free mock "payment" would open every paid lesson and Meyslon)
 const E = await signup("e@example.com");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: E }); ok(r.st === 403 && r.j.error === "mock_testers_only", "preview: a visitor who is not a tester cannot pay with the mock gateway");
