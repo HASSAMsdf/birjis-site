@@ -6,7 +6,10 @@
  "order": 55,
  "title_ar": "العجلات الرئيسية ذات النابض الفولاذي",
  "title_en": "Spring-steel main gear",
- "ata": ["32", "32-10"],
+ "ata": [
+  "32",
+  "32-10"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -30,7 +33,12 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدعامة الرئيسية والعجلة والمكبح",
-   "parts": ["main_gear_strut", "main_wheel_tire", "disc_brake", "wheel_fairing"],
+   "parts": [
+    "main_gear_strut",
+    "main_wheel_tire",
+    "disc_brake",
+    "wheel_fairing"
+   ],
    "mode": "focus"
   },
   {
@@ -58,7 +66,7 @@
   {
    "type": "text",
    "heading": "التآكل والنشرات",
-   "text": "ذكر بحث سابق، قيد التحقق، نشرة صلاحية من سلطة الطيران الأسترالية عن تآكل وتشقق دعامات جهاز الهبوط الرئيسي في طائرات سيسنا. الفكرة العامة واضحة: الفولاذ عالي المتانة حساس لنقرة تآكل صغيرة، لأنها تركّز الإجهاد ويبدأ منها التعب المعدني. لا تُزل التآكل بالتجليخ العشوائي، ولا تتجاوز حدود الإزالة في الدليل، وأعد طبقة الحماية بعد المعالجة. وتحقق من النشرات وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
+   "text": "ذكر بحث سابق، قيد التحقق، نشرة من سلطة الطيران الأسترالية (AWB 51-006، 2008) عن تآكل وتشقق مجموعات التقوية (Stiffener assemblies) في جهاز الهبوط الرئيسي لطائرات سيسنا ذات الدعامات الفولاذية المسطحة القديمة، وهي لا تخص الدعامات الأنبوبية في 172S. أما المبدأ العام فيصح لكل دعامة فولاذية: الفولاذ عالي المتانة حساس لنقرة تآكل صغيرة، لأنها تركّز الإجهاد ويبدأ منها التعب المعدني. لا تُزل التآكل بالتجليخ العشوائي، ولا تتجاوز حدود الإزالة في الدليل، وأعد طبقة الحماية بعد المعالجة. وتحقق من النشرات وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
   },
   {
    "type": "callout",
@@ -77,9 +85,31 @@
    "text": "الدعامة الرئيسية في 172S نابض فولاذي يمتص الهبوط بالانثناء ويعيده. بساطتها لا تعني إهمالها: الطلاء يحمي من التآكل، والتآكل يبدأ التشقق، والانحناء يظهر في تآكل الإطار. افحص الدعامة ونقاط تثبيتها بعناية، وطبّق فحص الهبوط العنيف (Hard landing inspection) عند كل بلاغ."
   }
  ],
- "key_terms": ["landing_gear", "tricycle_gear", "spring_steel_gear", "wheel_alignment", "hard_landing_inspection", "shock_strut", "disc_brake", "pitting_corrosion", "metal_fatigue", "magnetic_particle", "liquid_penetrant", "jack_point"],
- "facts_used": ["tire.main_size", "tire.main_pressure"],
- "parts": ["main_gear_strut", "main_wheel_tire", "disc_brake", "wheel_fairing", "fuselage"],
+ "key_terms": [
+  "landing_gear",
+  "tricycle_gear",
+  "spring_steel_gear",
+  "wheel_alignment",
+  "hard_landing_inspection",
+  "shock_strut",
+  "disc_brake",
+  "pitting_corrosion",
+  "metal_fatigue",
+  "magnetic_particle",
+  "liquid_penetrant",
+  "jack_point"
+ ],
+ "facts_used": [
+  "tire.main_size",
+  "tire.main_pressure"
+ ],
+ "parts": [
+  "main_gear_strut",
+  "main_wheel_tire",
+  "disc_brake",
+  "wheel_fairing",
+  "fuselage"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -128,9 +158,22 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "CASA-51", "loc": "Corrosion and cracking of main landing gear assemblies"}
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "CASA-51",
+   "loc": "Corrosion and cracking of main landing gear assemblies"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -144,8 +187,8 @@
    "reason": "General Cessna spring-gear practice from memory; confirm in the maintenance manual."
   },
   {
-   "claim_ar": "نشرة صلاحية أسترالية عن تآكل وتشقق دعامات جهاز الهبوط الرئيسي في طائرات سيسنا.",
-   "reason": "CASA-51 is prior research; the link and the content are not verified."
+   "claim_ar": "نشرة أسترالية (AWB 51-006) عن تآكل وتشقق مجموعات التقوية في جهاز الهبوط الرئيسي لطائرات سيسنا ذات الدعامات الفولاذية المسطحة القديمة، لا الدعامات الأنبوبية في 172S.",
+   "reason": "CASA-51 من بحث سابق؛ الانطباق والمحتوى من ملخص بحث، والملف لم يُفتح (casa.gov.au محجوب). batch-06."
   },
   {
    "claim_ar": "وصف كتاب هيكل الطائرة الفصل 13 لجهاز الهبوط النابضي: البساطة، وإعادة الطاقة، وقلة التبديد.",
@@ -157,5 +200,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

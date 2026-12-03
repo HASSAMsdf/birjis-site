@@ -6,7 +6,11 @@
  "order": 57,
  "title_ar": "توجيه العجلة الأمامية ومخمد الاهتزاز",
  "title_en": "Nosewheel steering and shimmy damper",
- "ata": ["32", "32-50", "32-20"],
+ "ata": [
+  "32",
+  "32-50",
+  "32-20"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -30,7 +34,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: نابض التوجيه والدعامة الأمامية ومخمد الاهتزاز والشوكة والعجلة",
-   "parts": ["steering_bungee", "nose_gear_strut", "shimmy_damper", "nose_gear_fork", "nose_wheel_tire"],
+   "parts": [
+    "steering_bungee",
+    "nose_gear_strut",
+    "shimmy_damper",
+    "nose_gear_fork",
+    "nose_wheel_tire"
+   ],
    "mode": "system"
   },
   {
@@ -65,7 +75,7 @@
    "type": "callout",
    "tone": "safety",
    "title": "الاهتزاز ليس إزعاجاً فقط",
-   "text": "الاهتزاز العنيف قد يكسر الشوكة أو ذراع منع الدوران، أو يتلف نقاط تثبيت الدعامة، وانهيار العجلة الأمامية قد يضرب المروحة بالأرض. لا تُعِد الطائرة للخدمة بعد بلاغ اهتزاز قبل أن تجد السبب وتصلحه، وافحص الشوكة ونقاط التثبيت بحثاً عن شقوق. وعند السحب بقضيب السحب (Tow bar) لا تتجاوز حد الانعطاف الذي يذكره دليل المعلومات، ويُذكر أنه {{fact:tow.nose_turn_limit}} على كل جانب، وهذه القيمة قيد التحقق. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد."
+   "text": "الاهتزاز العنيف قد يكسر الشوكة أو ذراع منع الدوران، أو يتلف نقاط تثبيت الدعامة، وانهيار العجلة الأمامية قد يضرب المروحة بالأرض. لا تُعِد الطائرة للخدمة بعد بلاغ اهتزاز قبل أن تجد السبب وتصلحه، وافحص الشوكة ونقاط التثبيت بحثاً عن شقوق. وعند السحب بمركبة لا تتجاوز حد انعطاف العجلة الأمامية الذي يذكره دليل المعلومات، ويُذكر أنه {{fact:tow.nose_turn_limit}} على كل جانب، وهذه القيمة قيد التحقق. وفي التحريك اليدوي بقضيب السحب (Tow bar) لا تدفع العجلة إلى ما بعد مصدّات التوجيه. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد."
   },
   {
    "type": "check",
@@ -75,7 +85,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: معالجة العَرَض بالمخمد وحده وإهمال الخلوص في الوصلات.\n\nثانياً: تعبئة المخمد بسائل غير معتمد أو خلط نوعين مختلفين.\n\nثالثاً: تركيب مخمد من نوع آخر دون التأكد من اعتماده لهذه الطائرة.\n\nرابعاً: إهمال الاتزان وضغط الإطار، وهما سببان بسيطان وشائعان.\n\nخامساً: سحب الطائرة بزاوية تتجاوز الحد ثم عدم فحص التوجيه."
+   "text": "أولاً: معالجة العَرَض بالمخمد وحده وإهمال الخلوص في الوصلات.\n\nثانياً: تعبئة المخمد بسائل غير معتمد أو خلط نوعين مختلفين.\n\nثالثاً: تركيب مخمد من نوع آخر دون التأكد من اعتماده لهذه الطائرة.\n\nرابعاً: إهمال الاتزان وضغط الإطار، وهما سببان بسيطان وشائعان.\n\nخامساً: سحب الطائرة بمركبة بزاوية تتجاوز الحد ثم عدم فحص التوجيه."
   },
   {
    "type": "text",
@@ -83,9 +93,33 @@
    "text": "الدواسات توجّه العجلة الأمامية عبر نابض التوجيه في حدود معينة، وتزيدها الفرملة التفاضلية، وحدبة التوسيط تعيد العجلة إلى الوسط في الجو. والمخمد يقاوم الحركة السريعة ويسمح بالبطيئة. وكل بلاغ اهتزاز بحث عن سبب: السائل والتسرب، والخلوص، والاتزان، والضغط، ثم فحص ما قد يكون الاهتزاز أتلفه."
   }
  ],
- "key_terms": ["nosewheel_shimmy", "shimmy_damper", "steering_bungee", "steering_arm", "centering_cam", "torque_link", "differential_braking", "shock_strut", "hydraulic_fluid", "cotter_pin", "tow_bar"],
- "facts_used": ["steer.bungee_deg", "steer.diff_brake_deg", "fluid.hydraulic", "tow.nose_turn_limit"],
- "parts": ["steering_bungee", "shimmy_damper", "nose_gear_strut", "nose_gear_fork", "nose_wheel_tire", "rudder_pedals"],
+ "key_terms": [
+  "nosewheel_shimmy",
+  "shimmy_damper",
+  "steering_bungee",
+  "steering_arm",
+  "centering_cam",
+  "torque_link",
+  "differential_braking",
+  "shock_strut",
+  "hydraulic_fluid",
+  "cotter_pin",
+  "tow_bar"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg",
+  "fluid.hydraulic",
+  "tow.nose_turn_limit"
+ ],
+ "parts": [
+  "steering_bungee",
+  "shimmy_damper",
+  "nose_gear_strut",
+  "nose_gear_fork",
+  "nose_wheel_tire",
+  "rudder_pedals"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -133,7 +167,7 @@
    "explain_ar": "الاهتزاز ينشأ من الخلوص وعدم الاتزان والضغط غير الصحيح، والمخمد السليم لا يعوّض كل ذلك. الخيارات الأخرى لا علاقة لها بتذبذب العجلة."
   },
   {
-   "q_ar": "سُحبت الطائرة بقضيب السحب بزاوية تجاوزت حد الانعطاف. ما التصرف الصحيح قبل الرحلة التالية؟",
+   "q_ar": "سُحبت الطائرة بمركبة بزاوية تجاوزت حد الانعطاف. ما التصرف الصحيح قبل الرحلة التالية؟",
    "choices_ar": [
     "لا شيء ما دامت العجلة تبدو مستقيمة",
     "فحص التوجيه ومصدّاته ونابض التوجيه والشوكة بحثاً عن ضرر",
@@ -145,9 +179,18 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -173,7 +216,7 @@
    "reason": "Fact fluid.hydraulic covers the brakes and nose strut only (IM Section 8); the damper fluid is from memory."
   },
   {
-   "claim_ar": "حد انعطاف العجلة الأمامية عند السحب بقضيب السحب كما في الحقيقة tow.nose_turn_limit.",
+   "claim_ar": "حد انعطاف العجلة الأمامية عند السحب بمركبة كما في الحقيقة tow.nose_turn_limit.",
    "reason": "Fact tow.nose_turn_limit is needs_review (from memory of IM Section 8, Ground Handling)."
   }
  ],

@@ -6,7 +6,9 @@
  "order": 54,
  "title_ar": "عمود التحكم وقفل التحكم",
  "title_en": "Control yoke and control lock",
- "ata": ["27"],
+ "ata": [
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +22,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "تقارير الحوادث في العالم فيها طائرات حاولت الإقلاع وقفل أدوات التحكم (Control lock) ما زال في مكانه، فلم يستطع الطيار رفع الأنف. وفي جهة أخرى ذكر بحث سابق، قيد التحقق، نشرة صلاحية أسترالية تطلب فحص عمود التحكم الرئيسي في طائرات سيسنا 172 و180 و185. القطعتان صغيرتان، لكن كل حركة تحكم يبدأها الطيار تمر عبرهما."
+   "text": "تقارير الحوادث في العالم فيها طائرات حاولت الإقلاع وقفل أدوات التحكم (Control lock) ما زال في مكانه، فلم يستطع الطيار رفع الأنف. وفي جهة أخرى ذكر بحث سابق، قيد التحقق، نشرة أسترالية (AWB 27-4، 2003) توصي بفحص نير التحكم (Control yoke)، وهو الجزء خلف اللوحة الذي يحمل أنبوبي العجلتين ويحرك كابلات دفة الارتفاع، بحثاً عن تآكل داخلي من رطوبة محبوسة، في الطائرات المذكورة أرقامها في نشرة الصانع الخاصة به. القطعتان صغيرتان، لكن كل حركة تحكم يبدأها الطيار تمر عبرهما."
   },
   {
    "type": "text",
@@ -30,14 +32,22 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: عجلة التحكم وقفل أدوات التحكم",
-   "parts": ["control_wheel", "control_lock"],
+   "parts": [
+    "control_wheel",
+    "control_lock"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم ومفاتيحها ومفتاح الإشعال",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "ap_trim_disconnect", "mic_switch", "ignition_switch"]
+   "hotspots": [
+    "control_wheel",
+    "ap_trim_disconnect",
+    "mic_switch",
+    "ignition_switch"
+   ]
   },
   {
    "type": "steps",
@@ -48,7 +58,7 @@
     "افحص الأنبوب حيث يدخل اللوحة: آثار احتكاك، أو خدوش عميقة، أو تآكل.",
     "من خلف اللوحة حيث يمكن الوصول: افحص نقاط التثبيت واللحامات والوصلات بحثاً عن التشققات، وافحص السلاسل والتروس إن وُجدت.",
     "تأكد أن أسلاك مفاتيح العجلة لا تحتك ولا تُشد عند الحركة الكاملة.",
-    "طبّق النشرة الأسترالية ونشرات الصانع وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
+    "افحص النير من الداخل والخارج بحثاً عن التآكل حسب نشرة الصانع إن انطبقت على رقم طائرتك، وطبّق نشرات الصانع وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
    ]
   },
   {
@@ -78,10 +88,32 @@
    "text": "عمود التحكم يحمل حركتين: الدوران للجنيحين، والدفع والسحب لدفة الارتفاع. افحص ارتخاءه ومحامله وتشققاته وأسلاك مفاتيحه، وطبّق النشرات التي تنطبق. قفل أدوات التحكم يحمي الجنيحين ودفة الارتفاع من الريح، لا الدفة، ويُزال دائماً قبل التشغيل، ويتبعه فحص الحرية والاتجاه الصحيح."
   }
  ],
- "key_terms": ["control_column", "control_lock", "rudder_gust_lock", "free_and_correct", "control_cable", "torque_tube", "control_stop", "push_to_talk", "autopilot", "free_play"],
+ "key_terms": [
+  "control_column",
+  "control_lock",
+  "rudder_gust_lock",
+  "free_and_correct",
+  "control_cable",
+  "torque_tube",
+  "control_stop",
+  "push_to_talk",
+  "autopilot",
+  "free_play"
+ ],
  "facts_used": [],
- "parts": ["control_wheel", "control_lock", "aileron", "elevator", "control_cable"],
- "cockpit": ["control_wheel", "ap_trim_disconnect", "mic_switch", "ignition_switch"],
+ "parts": [
+  "control_wheel",
+  "control_lock",
+  "aileron",
+  "elevator",
+  "control_cable"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "ap_trim_disconnect",
+  "mic_switch",
+  "ignition_switch"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يقفل قفل أدوات التحكم الداخلي في سيسنا 172؟",
@@ -129,16 +161,25 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CASA-YOKE", "loc": "Cessna 172, 180 and 185 primary flight control yoke inspection"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CASA-YOKE",
+   "loc": "Cessna 172, 180 and 185 primary flight control yoke inspection"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "نشرة صلاحية أسترالية تطلب فحص عمود التحكم الرئيسي في سيسنا 172 و180 و185.",
-   "reason": "CASA-YOKE is prior research; the link, the bulletin number and the exact inspection areas are not verified. The lesson gives no details from it."
+   "claim_ar": "نشرة أسترالية (AWB 27-4) توصي بفحص نير التحكم بحثاً عن تآكل داخلي من رطوبة محبوسة، في طائرات سيسنا 172 و180 و185 المذكورة أرقامها في نشرة الصانع.",
+   "reason": "CASA-YOKE من بحث سابق؛ المحتوى من ملخصات بحث (casa.gov.au محجوب)، وانطباقها على 172S غير مؤكد (قيل إن تصميم النير تغيّر في الإنتاج). batch-06."
   },
   {
    "claim_ar": "آلية تحويل دوران العجلة إلى حركة كابلات الجنيحين في 172 تعتمد سلاسل وتروساً مسننة، والدفع والسحب يحرك ذراعاً أو أنبوب التواء متصلاً بكابلات دفة الارتفاع.",
@@ -154,5 +195,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }

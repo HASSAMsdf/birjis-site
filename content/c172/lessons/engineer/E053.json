@@ -6,7 +6,9 @@
  "order": 53,
  "title_ar": "ضبط الأسطح وقياس مداها",
  "title_en": "Rigging and travel measurement",
- "ata": ["27"],
+ "ata": [
+  "27"
+ ],
  "level": "advanced",
  "duration_min": 13,
  "objectives_ar": [
@@ -49,7 +51,13 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأسطح التي يُقاس مداها ووصلات الشد التي تضبطها",
-   "parts": ["aileron", "elevator", "rudder", "elevator_trim_tab", "turnbuckle"],
+   "parts": [
+    "aileron",
+    "elevator",
+    "rudder",
+    "elevator_trim_tab",
+    "turnbuckle"
+   ],
    "mode": "focus"
   },
   {
@@ -66,7 +74,7 @@
   {
    "type": "check",
    "q_ar": "قست مدى دفة الارتفاع فوجدته أقل من المعتمد في الاتجاهين بالمقدار نفسه تقريباً. ما أول ما تراجعه؟",
-   "a_ar": "صفر أداة القياس ووضع السطح المحايد، ثم المصدّات. خطأ متساوٍ في الاتجاهين غالباً من المصدّات أو الأداة، أما خطأ في اتجاه واحد فيوحي بوضع محايد غير صحيح."
+   "a_ar": "المدى ناقص في الاتجاهين معاً، فراجع أولاً المصدّات في الجهتين، ثم ما قد يوقف الحركة قبلها: مصدّات أداة التحكم في القمرة، أو شد زائد أو احتكاك أو عائق، وتأكد أنك تقيس بالأداة والنقطة المحددتين. أما نقص في اتجاه مع زيادة بالمقدار نفسه في الآخر فيدل غالباً على صفر خاطئ أو وضع محايد غير صحيح."
   },
   {
    "type": "text",
@@ -79,10 +87,37 @@
    "text": "الضبط يبدأ من الوضع المحايد المثبت، ثم الشد، ثم القضبان، ثم المدى والمصدّات، ثم التأمين والفحص التشغيلي والفحص المستقل والتسجيل. القيم من صحيفة البيانات ودليل الصيانة، والقياس بالطريقة التي تُعطى بها القيمة."
   }
  ],
- "key_terms": ["rigging", "control_surface_travel", "rigging_pin", "travel_protractor", "control_stop", "cable_tension", "tensiometer", "turnbuckle", "push_pull_rod", "leveling_means", "tcds", "maintenance_manual"],
- "facts_used": ["airframe.tcds"],
- "parts": ["aileron", "elevator", "rudder", "elevator_trim_tab", "turnbuckle", "control_cable", "control_wheel", "rudder_pedals"],
- "cockpit": ["control_wheel", "trim_wheel_indicator"],
+ "key_terms": [
+  "rigging",
+  "control_surface_travel",
+  "rigging_pin",
+  "travel_protractor",
+  "control_stop",
+  "cable_tension",
+  "tensiometer",
+  "turnbuckle",
+  "push_pull_rod",
+  "leveling_means",
+  "tcds",
+  "maintenance_manual"
+ ],
+ "facts_used": [
+  "airframe.tcds"
+ ],
+ "parts": [
+  "aileron",
+  "elevator",
+  "rudder",
+  "elevator_trim_tab",
+  "turnbuckle",
+  "control_cable",
+  "control_wheel",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "ما الخطوة التي يجب أن تسبق ضبط شد الكابلات؟",
@@ -130,9 +165,18 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, control surface movements"},
-  {"id": "AC43.13", "loc": "Chapter 7"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, control surface movements"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -159,5 +203,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
