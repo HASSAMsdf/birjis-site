@@ -1,0 +1,5 @@
+[
+ {"id": "engine_shutdown", "en": "Engine shutdown", "ar": "إيقاف المحرك", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ في 172S يتوقف المحرك عادة بسحب الخليط إلى قطع الخمول"},
+ {"id": "postflight_inspection", "en": "Postflight inspection", "ar": "الفحص بعد الطيران", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جولة حول الطائرة بعد الرحلة للبحث عن تسرب أو ضرر وتسجيل العيوب"},
+ {"id": "pitot_cover", "en": "Pitot cover", "ar": "غطاء أنبوب بيتو", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يُركَّب بعد الرحلة ويُزال في الفحص الخارجي"}
+]
