@@ -93,6 +93,21 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
       errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
     }
+    // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
+    // no month buttons; with v2 sales off both stay as they were
+    for (const on of [true, false]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, admin: true, ent: {} }, config: { pay: on ? '' : 'zaincash', priceIqd: 1000, v2sales: on } }) }));
+      await pg.route('**/api/auth/history', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"log":[]}' }));
+      await pg.goto(URL); await pg.waitForFunction('typeof acPlansOpen==="function"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+      await pg.evaluate('acPlansOpen()'); await pg.waitForSelector('#acPlans[open]');
+      const pl = await pg.evaluate('({pay:!!document.querySelector("#acPlans [data-acpay]"), acct:!!document.querySelector("#acPlans a[href=\'/account/\']")})');
+      await pg.keyboard.press('Escape'); await pg.evaluate('acOpen()'); await pg.waitForSelector('#acDlg[open] .acAdmin');
+      const ad = await pg.evaluate('({months:document.querySelectorAll("#acDlg .acAdmin button[name=do][value=\'1\'],#acDlg .acAdmin button[name=do][value=\'-1\']").length, find:!!document.querySelector("#acDlg .acAdmin button[value=find]"), reset:!!document.querySelector("#acDlg .acAdmin button[value=reset]")})');
+      if (on) ok(!pl.pay && pl.acct && !ad.months && ad.find && ad.reset, 'v2 sales on: no monthly ZainCash button (link to /account/), no admin month buttons ' + JSON.stringify([pl, ad]));
+      else ok(pl.pay && ad.months === 2 && ad.find, 'v2 sales off: the monthly plan and the admin months as before ' + JSON.stringify([pl, ad]));
+      errs.forEach((e) => fails.push(`v2 sales ${on}: ${e}`)); await ctx.close();
+    }
   }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();

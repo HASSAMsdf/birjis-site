@@ -151,9 +151,10 @@ function acRender(msg){
   if(ACCT.on&&!ACCT.user&&ACCT.cfg.google) acGoogle(d.querySelector("#acG"));
 }
 function acAdminHTML(){
+  /* with v2 sections on sale the months are gone from here (the server answers 410); sections are granted in /admin/ */
   const L=(a,e)=>esc(ilTA(a,e));
   return `<details class="acAdmin" open><summary>${L("صفحة الإدارة","Admin")}</summary><form class="acForm" data-acf="admin"><label>${L("بريد الطالب","Student email")}<input name="email" type="email" required dir="ltr"></label>
-    <div class="acRow"><button type="submit" class="btn" name="do" value="find">${L("ابحث","Find")}</button><button type="submit" class="btn pri" name="do" value="1">${L("+ شهر","+1 month")}</button><button type="submit" class="btn" name="do" value="3">${L("+ 3 أشهر","+3 months")}</button><button type="submit" class="btn" name="do" value="12">${L("+ سنة","+1 year")}</button><button type="submit" class="btn" name="do" value="-1">${L("− شهر","−1 month")}</button><button type="submit" class="btn" name="do" value="reset">${L("كلمة سر مؤقتة","Temporary password")}</button></div></form>
+    <div class="acRow"><button type="submit" class="btn" name="do" value="find">${L("ابحث","Find")}</button>${ACCT.v2&&ACCT.cfg.v2sales?"":`<button type="submit" class="btn pri" name="do" value="1">${L("+ شهر","+1 month")}</button><button type="submit" class="btn" name="do" value="3">${L("+ 3 أشهر","+3 months")}</button><button type="submit" class="btn" name="do" value="12">${L("+ سنة","+1 year")}</button><button type="submit" class="btn" name="do" value="-1">${L("− شهر","−1 month")}</button>`}<button type="submit" class="btn" name="do" value="reset">${L("كلمة سر مؤقتة","Temporary password")}</button></div></form>
     <div id="acAdminOut" class="status" aria-live="polite"></div><button type="button" class="btn" data-acusers="1">${L("قائمة المشتركين","List of accounts")}</button></details>`;
 }
 async function acSubmit(e){

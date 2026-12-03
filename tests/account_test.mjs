@@ -140,6 +140,24 @@ r = await call(account, "/api/pay/zaincash/return?token=" + zTok({ status: "fail
 r = await call(account, "/api/auth/history"); ok(r.st === 200 && r.j.log.some((h) => h.how === "zaincash") && r.j.log.some((h) => h.how === "admin") && !JSON.stringify(r.j).includes("owner@"), "own history: ZainCash and admin months, no admin email " + JSON.stringify(r.j));
 jar = ""; r = await call(account, "/api/auth/history"); ok(r.st === 401, "history needs sign-in");
 
+// L4 + R082/R091: once v2 sections are on sale the legacy monthly plan is closed: no new monthly payment, no admin months (a month
+// would become every section through the v2 migration); the legacy admin tools that stay write to the same audit log as admin2
+jar = ""; r = keep(await call(account, "/api/auth/google", { credential: gTok({ ...gp, email: "s@example.com", sub: "g-888" }) }));
+await call(account, "/api/pay/zaincash/start", {}); const s3 = readHs256(zcLast.token, "zc-secret"), until3 = (await call(account, "/api/auth/me")).j.user.paidUntil;   /* started before the switch */
+Object.assign(process.env, { PRICE_IQD_1: "15000", SALES_ENABLED: "1" });
+r = await call(account, "/api/pay/zaincash/start", {}); ok(r.st === 410 && r.j.error === "v2_sections", "L4: the legacy monthly ZainCash payment is closed when v2 sales are on " + r.st);
+r = await call(account, "/api/auth/me"); ok(r.j.config.pay === "" && r.j.config.v2sales === true, "L4: the page is told not to show the monthly button " + JSON.stringify(r.j.config));
+r = await call(account, "/api/admin/grant", { email: "s@example.com", months: 1 }, { cookie: owner }); ok(r.st === 410 && r.j.error === "v2_sections", "R082: legacy admin months are closed when v2 sales are on (sections are granted in /admin/)");
+const audits = async () => (await Promise.all((await CS.list("audit/")).map((k) => CS.get(k)))).map((a) => a.action + ":" + a.target);
+r = await call(account, "/api/admin/find", { email: "s@example.com" }, { cookie: owner }); ok(r.st === 200, "the legacy admin search still works");
+r = await call(account, "/api/admin/reset", { email: "victim@gmail.com" }, { cookie: owner }); ok(r.st === 200 && r.j.password, "the legacy temporary password still works");
+r = await call(account, "/api/admin/users", undefined, { cookie: owner }); const A9 = await audits();
+ok(r.st === 200 && A9.includes("legacy_find:s@example.com") && A9.includes("legacy_reset:victim@gmail.com") && A9.some((a) => a.startsWith("legacy_users:")), "R091: legacy admin actions are in the admin audit log " + JSON.stringify(A9));
+r = await call(account, "/api/pay/zaincash/return?token=" + zTok({ status: "success", orderid: s3.orderId, id: "tx124" })); ok(r.loc === "/?paid=1", "an order started before the switch is still honoured (the student paid)");
+r = await call(account, "/api/pay/zaincash/return?token=" + zTok({ status: "success", orderid: s3.orderId, id: "tx124" })); const u3 = (await call(account, "/api/auth/me")).j.user.paidUntil;
+ok(r.loc === "/?paid=1" && Math.abs(u3 - until3 - 30 * 864e5) < 60e3, "...and its month is added once");
+delete process.env.SALES_ENABLED; delete process.env.PRICE_IQD_1;
+
 srv.close();
 console.log(fails ? `ACCOUNTS: ${fails} of ${n} checks failed` : `ACCOUNTS OK: ${n} checks`);
 process.exit(fails ? 1 : 0);
