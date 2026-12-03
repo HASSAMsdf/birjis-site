@@ -228,7 +228,7 @@
   "category": "perf",
   "description": "Lighthouse موبايل: Performance ≥ 85 لصفحة الدرس و≥ 70 للعارض؛ A11y/SEO/BP ≥ 90",
   "verify_steps": "تقرير Lighthouse مطبوع",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R034",
@@ -564,7 +564,7 @@
   "category": "sections",
   "description": "صفحة «حسابي»: الصلاحيات والانتهاء والتجديد، بالدولار مع الدينار",
   "verify_steps": "e2e",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R082",

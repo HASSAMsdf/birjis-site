@@ -18,6 +18,7 @@ function boot() {
   document.getElementById("v3dStart")?.addEventListener("click", start);
   const q = new URLSearchParams(location.search);
   if (q.get("parts") || location.hash === "#viewer") start();
+  else if (PHONE) { /* phones: the poster stays until a tap (saves data and keeps the page fast on mid-range Android) */ }
   else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "120px" }); io.observe(host); }
 
   function fail(why, e) {

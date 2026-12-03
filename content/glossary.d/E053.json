@@ -1,0 +1,5 @@
+[
+ {"id": "rigging_pin", "en": "Rigging pin (neutral locking pin)", "ar": "دبوس الضبط", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "travel_protractor", "en": "Control-surface travel protractor (inclinometer)", "ar": "منقلة قياس مدى الحركة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "control_surface_travel", "en": "Control-surface travel (range of movement)", "ar": "مدى حركة سطح التحكم", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
