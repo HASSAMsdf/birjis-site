@@ -50,6 +50,24 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   ok(/تذكير التجديد/.test(acc) && /كود التفعيل|BRJS/.test(await pg.innerHTML('#account')) && /رحلتي/.test(acc) && /مدفوع/.test(acc), 'account: reminder, code box, journey, payment history');
   ok(/البيع غير مفتوح/.test(acc), 'account: a section not on sale says so');
   ok(/قريباً/.test(await pg.textContent('#account [data-sec="3"]')) && !(await pg.$('[data-buy="3"]')) && !!(await pg.$('[data-buy="1"]')), 'account: a section on sale but not ready (R080) shows «قريباً» and no buy button'); pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
+  // ---- the code box (answers mocked; the server side is in test:security): the owner's line, a used or wrong code, a prepaid code, the owner code
+  { const acct = async (owner) => { const p = await page(); await p.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: [], ent: {}, notices: [], payments: [], sections: [] }) }));
+      if (owner) await p.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, admin: true, owner: true }, config: {} }) }));
+      p._rd = { st: 400, j: { error: 'used' } }; await p.route('**/api/redeem', (r) => r.fulfill({ status: p._rd.st, contentType: 'application/json', body: JSON.stringify(p._rd.j) }));
+      await p.goto(U + '/account/'); await p.waitForSelector('#redeem'); return p; };
+    const send = async (p, st, j) => { p._rd = { st, j }; await p.evaluate(() => { document.querySelector('#redeemOut').textContent = ''; }); await p.fill('#redeem input[name=code]', 'BRJ-AAAAA-BBBBB-CCCCC-DDDDD');
+      await p.click('#redeem button'); await p.waitForFunction(() => document.querySelector('#redeemOut').textContent !== ''); return p.textContent('#redeemOut'); };
+    const iso = '2027-12-03T10:00:00.000Z', iso2 = '2028-01-02T10:00:00.000Z';
+    pg = await acct(true); ok(/صاحب الموقع: صلاحيات كاملة/.test(await pg.textContent('#account')) && !!(await pg.$('#account a[href="/admin/"]')), 'account: the site owner sees «صاحب الموقع: صلاحيات كاملة» and a link to the admin page');
+    const tu = await send(pg, 400, { error: 'used' }), ti = await send(pg, 400, { error: 'invalid' }), ty = await send(pg, 400, { error: 'already_yours' });
+    ok(/مستخدم من قبل/.test(tu) && /غير صحيح/.test(ti) && /مفعّل على حسابك/.test(ty), `account: used / wrong / already mine say so («${tu}» «${ti}» «${ty}»)`);
+    const t3 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2, 3], days: 365, expires_at: { 1: iso, 2: iso, 3: iso } });
+    ok(/^تم! تفعّلت الأقسام الثلاثة حتى .*2027\.$/.test(t3) && !/[٠-٩]/.test(t3), `account: a prepaid code for the three sections, with the server's date in Western digits («${t3}»)`); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close();
+    pg = await acct(false); const to = await send(pg, 200, { ok: true, kind: 'owner', owner: true }); ok(to === 'تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.', `account: the owner code («${to}»)`);
+    ok(!/صاحب الموقع: صلاحيات كاملة/.test(await pg.textContent('#account').then((t) => t.replace(to, ''))), 'account: an ordinary account has no owner line'); await pg.close();
+    pg = await acct(false); const t2 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2], days: 365, expires_at: { 1: iso2, 2: iso } });
+    ok(/^تم! تفعّلت الأقسام: سيسنا 172 حتى .*2028، بوينغ 737 حتى .*2027\.$/.test(t2), `account: two sections with different end dates are listed by name («${t2}»)`);
+    await pg.close(); pg = await acct(false); const tv = await send(pg, 200, { ok: true, section_id: 2, expires_at: iso }); ok(/^تم! تفعّل قسم بوينغ 737 حتى .*2027\.$/.test(tv), `account: an ordinary voucher reads as before («${tv}»)`); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close(); }
   // ---- L1: after a sign-in, ?next= goes only to a path on this site (a backslash or a tab makes a browser read another host)
   for (const [q, want] of [['/%5Cevil.example/', '/account/'], ['/%09/evil.example/', '/account/'], ['/about/', '/about/']]) {
     pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));

@@ -125,10 +125,11 @@ async function accountPage() {
     <p>${ok ? `<span class="chip ok">✓ مفعّل حتى ${esc(fmtDate(e.expires_at))}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">غير مفعّل</span>'}</p>
     ${s.ready === false ? '<p class="muted">قريباً: محتوى هذا القسم قيد المراجعة، والاشتراك يفتح أول ما يُنشر.</p>' : s.sales_enabled && provs.length ? `<div class="toolbar">${provs.map((p) => `<button class="btn${p === "mock" ? " ghost" : ""}" data-buy="${s.id}" data-prov="${esc(p)}">${ok ? "جدّد سنة" : "اشترك"} · ${esc({ zaincash: "زين كاش", qicard: "كي كارد", mock: "دفع تجريبي" }[p] || p)}</button>`).join("")}</div>` : `<p class="muted">${s.sales_enabled ? "الدفع الإلكتروني غير مفعّل بعد." : "البيع غير مفتوح لهذا القسم بعد."} يمكنك التفعيل بكود.</p>`}</div>`; };
   root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/" >التطبيق</a></p>
+  ${m.user.owner ? '<p><span class="chip ok">صاحب الموقع: صلاحيات كاملة</span> · <a href="/admin/">صفحة الإدارة</a></p>' : ""}
   ${q.get("pay") ? `<p id="payMsg" class="${q.get("pay") === "paid" ? "chip ok" : "err"}" role="status">${{ paid: "تم الدفع، وتفعّل القسم. شكراً!", pending: "الدفع قيد التأكيد… نتابع تلقائياً.", failed: "لم يكتمل الدفع، ولم يُخصم شيء يفعّل القسم.", invalid: "رابط الرجوع غير صالح.", unknown: "دفعة غير معروفة." }[q.get("pay")] || ""}</p>` : ""}
   ${(A.notices || []).length ? A.notices.map((n) => `<p class="callout warn"><strong class="ct">تذكير التجديد</strong>اشتراك ${esc(SEC_NAMES[n.section_id])} ينتهي بعد ${n.days_left} يوم (${esc(fmtDate(n.expires_at))}).</p>`).join("") : ""}
   <h2>الأقسام</h2><div class="grid">${A.sections.map(row).join("")}</div>
-  <h2>عندك كود تفعيل؟</h2><form id="redeem" class="toolbar"><input class="search" name="code" dir="ltr" autocomplete="off" placeholder="BRJS-XXXX-XXXX-XXXX" aria-label="كود التفعيل" required><button class="btn">فعّل</button></form><p id="redeemOut" role="status"></p>
+  <h2>عندك كود تفعيل؟</h2><form id="redeem" class="toolbar"><input class="search" name="code" dir="ltr" autocomplete="off" spellcheck="false" placeholder="BRJ-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="كود التفعيل" required><button class="btn">فعّل</button></form><p id="redeemOut" role="status"></p>
   <h2>رحلتي</h2><div id="journey"></div>
   <h2>سجل الدفعات</h2>${A.payments.length ? `<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>القسم</th><th>المبلغ</th><th>الطريقة</th><th>الحالة</th></tr></thead><tbody>${A.payments.map((p) => `<tr><td>${esc(fmtDate(p.created_at))}</td><td>${esc(SEC_NAMES[p.section_id])}</td><td><bdi>${NF.format(p.amount)} ${esc(p.currency)}</bdi></td><td>${esc(p.provider)}</td><td>${esc({ paid: "مدفوع", pending: "قيد التأكيد", failed: "فشل", refunded: "مُسترجع" }[p.status] || p.status)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">لا دفعات بعد.</p>'}
   <p class="muted"><a href="/refund/">سياسة الاسترجاع</a> · <a href="/terms/">الشروط</a></p>`;
@@ -136,9 +137,19 @@ async function accountPage() {
   for (const b of $$("[data-buy]", root)) b.addEventListener("click", async () => { b.disabled = true; const x = await api("/api/checkout", { method: "POST", body: JSON.stringify({ section: +b.dataset.buy, provider: b.dataset.prov, lang: "ar" }) });
     if (x.st === 200 && x.j.redirectUrl) location.href = x.j.redirectUrl; else { b.disabled = false; toast({ sales_disabled: "البيع غير مفتوح لهذا القسم.", section_not_ready: "محتوى هذا القسم لم يُنشر بعد.", provider: "طريقة الدفع غير متاحة.", gateway: "بوابة الدفع لم تستجب، جرّب بعد قليل.", slow_down: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر بدء الدفع."); } });
   $("#redeem").addEventListener("submit", async (e) => { e.preventDefault(); const code = e.target.code.value; const x = await api("/api/redeem", { method: "POST", body: JSON.stringify({ code }) });
-    $("#redeemOut").textContent = x.st === 200 ? `تم! تفعّل قسم ${SEC_NAMES[x.j.section_id]} حتى ${fmtDate(x.j.expires_at)}.` : ({ invalid: "الكود غير صحيح.", used: "هذا الكود مستخدم.", expired: "الكود منتهي.", already_yours: "فعّلت هذا الكود من قبل.", slow_down: "محاولات كثيرة، انتظر ربع ساعة.", not_configured: "الأكواد غير مفعّلة بعد على الموقع." }[x.j?.error] || "تعذّر التفعيل."); if (x.st === 200) setTimeout(() => location.reload(), 1500); });
+    $("#redeemOut").textContent = x.st === 200 ? redeemDone(x.j) : ({ invalid: "الكود غير صحيح. تأكد من الحروف والأرقام وجرّب مرة ثانية.", used: "هذا الكود مستخدم من قبل بحساب ثاني. كل كود يشتغل مرة وحدة.", expired: "الكود منتهي.", already_yours: "هذا الكود مفعّل على حسابك من قبل.", slow_down: "محاولات كثيرة، انتظر ربع ساعة.", not_configured: "الأكواد غير مفعّلة بعد على الموقع." }[x.j?.error] || "تعذّر التفعيل."); if (x.st === 200) setTimeout(() => location.reload(), 2500); });
   if (q.get("ref") && q.get("pay") === "pending") { let n = 0; const tick = async () => { const s = await api("/api/payments/status?ref=" + encodeURIComponent(q.get("ref"))); if (s.j?.status === "paid") location.replace("/account/?pay=paid"); else if (s.j?.status === "failed") location.replace("/account/?pay=failed"); else if (++n < 20) setTimeout(tick, 4000); }; tick(); }
   const buy = q.get("buy"); if (buy) $(`[data-sec="${CSS.escape(buy)}"]`, root)?.scrollIntoView({ block: "center" });
+}
+/* the success line of the code box, from the server's answer: a voucher (one section), a prepaid code (several sections, an end date for
+   each from the server) or the owner code */
+function redeemDone(j) {
+  if (j.kind === "owner") return "تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.";
+  if (j.kind !== "sections") return `تم! تفعّل قسم ${SEC_NAMES[j.section_id]} حتى ${fmtDate(j.expires_at)}.`;
+  const secs = (j.sections || []).map(Number), ex = j.expires_at || {}, days = [...new Set(secs.map((s) => fmtDate(ex[s])))];
+  const all = Object.keys(SEC_NAMES).every((s) => secs.includes(+s)), names = secs.map((s) => SEC_NAMES[s]).join(" و");
+  if (days.length === 1) return all ? `تم! تفعّلت الأقسام الثلاثة حتى ${days[0]}.` : secs.length === 1 ? `تم! تفعّل قسم ${names} حتى ${days[0]}.` : `تم! تفعّلت الأقسام: ${names} حتى ${days[0]}.`;
+  return `تم! تفعّلت ${all ? "الأقسام الثلاثة" : "الأقسام"}: ${secs.map((s) => `${SEC_NAMES[s]} حتى ${fmtDate(ex[s])}`).join("، ")}.`;
 }
 function journey(el) {
   const p = progress(), done = Object.values(p.lessons).filter((x) => x.done).length;
