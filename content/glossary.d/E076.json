@@ -1,0 +1,8 @@
+[
+ {"id": "auxiliary_fuel_pump", "en": "Auxiliary (boost) fuel pump", "ar": "مضخة الوقود الإضافية", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "engine_driven_fuel_pump", "en": "Engine-driven fuel pump", "ar": "مضخة الوقود التي يديرها المحرك", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "positive_displacement_pump", "en": "Positive-displacement pump", "ar": "مضخة الإزاحة الموجبة", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pressure_relief_valve", "en": "Pressure relief valve (fuel pump)", "ar": "صمام تنفيس الضغط", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pump_bypass_valve", "en": "Bypass valve (fuel pump)", "ar": "صمام تجاوز المضخة", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vapor_lock", "en": "Vapor lock", "ar": "الانسداد البخاري", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
