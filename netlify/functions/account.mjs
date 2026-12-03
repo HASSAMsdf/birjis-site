@@ -6,7 +6,7 @@
 // Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy, SECTION_IDS, priceOf, audit } from "../lib/commerce.mjs";
-import { env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
+import { overLimit, noteFailure, env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
   grantMonths, normEmail, validEmail, newId, tooMany, sameOrigin, DAY } from "../lib/acct.mjs";
 
 export const config = {
@@ -88,9 +88,12 @@ export default async function account(req, context) {
   }
   if (path === "/api/auth/login" && req.method === "POST") {
     const b = await body(req), email = normEmail(b.email);
-    if (tooMany("login:" + ip, 20, 15 * 60_000) || tooMany("login:" + email, 8, 15 * 60_000)) return json(429, { error: "rate_limited" });
+    /* wrong passwords are counted per address + e-mail (8 in 15 minutes), so someone elsewhere cannot lock a student out of
+       password sign-in (security review L6); a much higher cap per e-mail still slows guessing spread over many addresses */
+    const W = 15 * 60_000, fIpE = "loginf:" + ip + "|" + email, fE = "loginf:" + email;
+    if (tooMany("login:" + ip, 20, W) || overLimit(fIpE, 8, W) || overLimit(fE, 100, W)) return json(429, { error: "rate_limited" });
     const ref = await store.get("e/" + email), cur = ref && (await store.getMeta("u/" + ref.id)), u = cur?.data;
-    if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) return json(401, { error: "wrong_login" });
+    if (!u || !u.pw || !checkPassword(String(b.password || ""), u.pw)) { noteFailure(fIpE, W); noteFailure(fE, W); return json(401, { error: "wrong_login" }); }
     u.last = Date.now(); await store.set("u/" + u.id, u, { onlyIfMatch: cur.etag });   /* skipped if the record changed meanwhile (M2) */
     return signedIn(u, req);
   }

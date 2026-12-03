@@ -64,8 +64,13 @@ r = keep(await call(account, "/api/auth/login", { email: "S@example.com", passwo
 const before = jar;
 r = keep(await call(account, "/api/auth/logout", { everywhere: true }));
 r = await call(account, "/api/auth/me", undefined, { cookie: before }); ok(r.j.user === null, "signed out everywhere: old cookie no longer works");
-let st = 0; for (let i = 0; i < 9; i++) st = (await call(account, "/api/auth/login", { email: "victim@example.com", password: "nope nope" }, { ip: "10.9.9." + i })).st;
-ok(st === 429, "too many wrong passwords for one email -> 429");
+// L6: wrong passwords are counted per address + e-mail: guessing from one address stops, but nobody elsewhere can lock the student out
+let st = 0; for (let i = 0; i < 9; i++) st = (await call(account, "/api/auth/login", { email: "s@example.com", password: "nope nope" }, { ip: "10.9.9.9" })).st;
+ok(st === 429, "too many wrong passwords from one address for one email -> 429");
+r = await call(account, "/api/auth/login", { email: "s@example.com", password: "correct horse" }, { ip: "10.9.9.9" }); ok(r.st === 429, "L6: that address stays blocked for this email, even with the right password");
+{ const sts = []; for (let i = 0; i < 9; i++) sts.push((await call(account, "/api/auth/login", { email: "s@example.com", password: "nope nope" }, { ip: "10.9.8." + i })).st);
+  ok(sts.every((x) => x === 401), "L6: wrong passwords spread over other addresses are refused one by one, not locked " + sts); }
+r = await call(account, "/api/auth/login", { email: "s@example.com", password: "correct horse" }, { ip: "10.9.7.1" }); ok(r.st === 200, "L6: the student signs in from their own address while someone else fails on theirs");
 
 // ask.mjs: Meyslon on the server answers subscribers only
 process.env.ANTHROPIC_API_KEY = "test-key";

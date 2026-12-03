@@ -130,6 +130,9 @@ export function tooMany(key, max, ms, now = Date.now()) {
   if (hits.size > 10000) for (const [k, v] of hits) if (!v.length || now - v[v.length - 1] > ms) hits.delete(k);
   return false;
 }
+/* the same counter, split in two for failures only: check first, count only what failed (a right password costs nothing) */
+export function overLimit(key, max, ms, now = Date.now()) { const a = (hits.get(key) || []).filter((t) => now - t < ms); hits.set(key, a); return a.length >= max; }
+export function noteFailure(key, ms, now = Date.now()) { tooMany(key, Infinity, ms, now); }
 /* requests that change something must come from the site itself */
 export function sameOrigin(req) {
   const o = req.headers.get("origin");
