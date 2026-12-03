@@ -813,13 +813,13 @@
   "category": "verify",
   "description": "Pull Request مفتوح مع Deploy Preview؛ الإنتاج لم يُلمس",
   "verify_steps": "رابط PR",
-  "passes": false
+  "passes": true
  },
  {
   "id": "R116",
   "category": "verify",
   "description": "التقرير النهائي بالعربية البسيطة بالبنود الستة",
   "verify_steps": "الرسالة الأخيرة",
-  "passes": false
+  "passes": true
  }
 ]
