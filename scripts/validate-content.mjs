@@ -60,7 +60,7 @@ const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT "); for (
 const PN = /\bP\/N\b|\b\d{7}-\d{1,3}\b|\b0\d{6}\b/;
 function texts(o, out = [], key = "") {
   if (typeof o === "string") { if (!/^(id|track|module|status|updated|type|tone|diagram|panel|mode|level|reviewed_by|loc)$/.test(key)) out.push([key, o]); }
-  else if (Array.isArray(o)) o.forEach((x) => texts(x, out, key)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!/^(title_ar|title_en|sources|facts_used|key_terms|parts|cockpit|hotspots|related|lessons|mesh_nodes|ata|acs|camera|explode|id)$/.test(k)) texts(v, out, k);
+  else if (Array.isArray(o)) o.forEach((x) => texts(x, out, key)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!/^(title_ar|title_en|name_ar|name_en|sources|facts_used|key_terms|parts|cockpit|hotspots|related|lessons|mesh_nodes|ata|acs|camera|explode|id)$/.test(k)) texts(v, out, k);
   return out;
 }
 const words = (s) => s.replace(/\{\{fact:[^}]+\}\}/g, "X").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
