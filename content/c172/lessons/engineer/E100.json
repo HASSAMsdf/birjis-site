@@ -6,7 +6,9 @@
  "order": 100,
  "title_ar": "الوزن والاتزان بعد تغيير المعدات",
  "title_en": "Weight and balance after equipment changes",
- "ata": ["08"],
+ "ata": [
+  "08"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -53,13 +55,19 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: معدات يغيّر تركيبها أو نقلها مركز الثقل، من البطارية عند الجدار الناري إلى اللوحة وحجرة الأمتعة وجهاز ELT في الذيل",
-   "parts": ["battery", "firewall", "g1000_displays_gi275", "baggage_compartment", "elt"],
+   "parts": [
+    "battery",
+    "firewall",
+    "g1000_displays_gi275",
+    "baggage_compartment",
+    "elt"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "إلى أين يتحرك مركز الثقل؟",
-   "text": "قبل أن تحسب، توقّع الاتجاه، فهذا يكشف أخطاء الإشارة. إزالة وزن أمام مركز الثقل تنقله إلى الخلف، وإزالة وزن خلفه تنقله إلى الأمام. إضافة وزن أمامه تنقله إلى الأمام، وإضافة وزن خلفه تنقله إلى الخلف. وإضافة وزن عند مركز الثقل تماماً تزيد الوزن ولا تحرك المركز. وكلما بعدت المعدة عن مركز الثقل كبر أثرها، لأن العزم يكبر مع الذراع.\n\nفي مثال التحديث: إزالة المضخات من علبة الملحقات وراء المحرك، والأجهزة من اللوحة، تخفف المقدمة، ونقل جهاز إلى الذيل يزيد الأثر نفسه، فيتوقع المهندس انتقال مركز الثقل نحو الخلف. فإن خرج الحساب بعكس ذلك فابحث عن خطأ في الإشارة أو في جمع العزوم."
+   "text": "قبل أن تحسب، توقّع الاتجاه، فهذا يكشف أخطاء الإشارة. إزالة وزن أمام مركز الثقل تنقله إلى الخلف، وإزالة وزن خلفه تنقله إلى الأمام. إضافة وزن أمامه تنقله إلى الأمام، وإضافة وزن خلفه تنقله إلى الخلف. وإضافة وزن عند مركز الثقل تماماً تزيد الوزن ولا تحرك المركز. وكلما بعدت المعدة عن مركز الثقل كبر أثرها، لأن العزم يكبر مع الذراع.\n\nفي مثال التحديث: إزالة المضخات من علبة الملحقات وراء المحرك، والأجهزة القديمة من اللوحة، ونقل جهاز إلى الذيل، كلها تدفع مركز الثقل نحو الخلف؛ أما الجهاز الاحتياطي والإلكترونيات الجديدة في اللوحة فتدفعه نحو الأمام. فالاتجاه الصافي يتوقف على الفرق بين ما أُزيل وما رُكّب في المقدمة. توقّع اتجاه كل بند وحده، وتأكد أن إشارة عزمه في الجدول تطابق توقعك؛ فإن لم تطابقه فابحث عن خطأ في الإشارة أو في جمع العزوم."
   },
   {
    "type": "callout",
@@ -83,9 +91,34 @@
    "text": "كل معدة تُركّب أو تُزال أو تُنقل تغيّر الوزن الفارغ أو مركز ثقله أو كليهما. ابدأ من آخر سجل ساري، واجمع الأوزان والعزوم واطرحها بأذرع من مصادر موثوقة وبالإشارة الصحيحة، ولا تنسَ الملحقات. توقّع اتجاه انتقال مركز الثقل قبل الحساب، وتحقق من التحميل الأسوأ، ثم حدّث قائمة المعدات والسجل وعلّم القديم. وأعد الوزن الفعلي حين لا يعود الحساب موثوقاً."
   }
  ],
- "key_terms": ["weight_and_balance", "basic_empty_weight", "empty_weight_cg", "datum", "arm", "moment", "center_of_gravity", "useful_load", "cg_limits", "equipment_list", "weight_balance_record", "adverse_loading_check", "ballast", "major_alteration"],
- "facts_used": ["weight.max_takeoff_landing", "weight.utility_takeoff"],
- "parts": ["battery", "firewall", "g1000_displays_gi275", "baggage_compartment", "elt", "accessory_housing"],
+ "key_terms": [
+  "weight_and_balance",
+  "basic_empty_weight",
+  "empty_weight_cg",
+  "datum",
+  "arm",
+  "moment",
+  "center_of_gravity",
+  "useful_load",
+  "cg_limits",
+  "equipment_list",
+  "weight_balance_record",
+  "adverse_loading_check",
+  "ballast",
+  "major_alteration"
+ ],
+ "facts_used": [
+  "weight.max_takeoff_landing",
+  "weight.utility_takeoff"
+ ],
+ "parts": [
+  "battery",
+  "firewall",
+  "g1000_displays_gi275",
+  "baggage_compartment",
+  "elt",
+  "accessory_housing"
+ ],
  "cockpit": [],
  "quiz": [
   {
@@ -145,11 +178,26 @@
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 6 (Aircraft Weight and Balance: equipment changes, adverse-loading checks, ballast, records)"},
-  {"id": "AC43.13", "loc": "Chapter 10 (Weight and Balance) (verify)"},
-  {"id": "IM", "loc": "Section 2 (weight limits); Section 6 (weight and balance, equipment list)"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, current revision on FAA DRS (datum, CG range)"},
-  {"id": "AC43.9-1G", "loc": "Form 337 (major alterations)"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 6 (Aircraft Weight and Balance: equipment changes, adverse-loading checks, ballast, records)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 10 (Weight and Balance) (verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (weight limits); Section 6 (weight and balance, equipment list)"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, current revision on FAA DRS (datum, CG range)"
+  },
+  {
+   "id": "AC43.9-1G",
+   "loc": "Form 337 (major alterations)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -171,7 +219,7 @@
    "reason": "From memory of GEN Chapter 6; when an adverse-loading check is required and how ballast is approved and placarded must be checked in GEN Chapter 6 and AC 43.13-1B (chapter number needs_review)."
   },
   {
-   "claim_ar": "مثال التحديث: إزالة المضخات والأجهزة من الأمام ونقل جهاز إلى الذيل ينقل مركز الثقل نحو الخلف.",
+   "claim_ar": "مثال التحديث: الإزالة من الأمام والنقل إلى الذيل يدفعان مركز الثقل نحو الخلف، والإضافة في اللوحة تدفعه نحو الأمام، والاتجاه الصافي من الحساب.",
    "reason": "Qualitative reasoning only; actual locations of the removed vacuum pumps and instruments relative to the empty-weight CG of a given 172 are not in content/facts."
   },
   {

@@ -6,7 +6,10 @@
  "order": 97,
  "title_ar": "جهاز إرسال الطوارئ",
  "title_en": "ELT (ATA 25/23)",
- "ata": ["25", "23"],
+ "ata": [
+  "25",
+  "23"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -30,13 +33,18 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT في مخروط الذيل والحاجز وحجرة الأمتعة أمامه",
-   "parts": ["elt", "tailcone_bulkhead", "baggage_compartment", "fuselage"],
+   "parts": [
+    "elt",
+    "tailcone_bulkhead",
+    "baggage_compartment",
+    "fuselage"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "الترددات: القديم والأحدث",
-   "text": "حسب دليل المعلومات لعام 2004 يبث جهاز 172S على الترددين {{fact:elt.freqs_im}}، وهي إشارة صوتية متقطعة تلتقطها الطائرات والمحطات الأرضية القريبة. وقد توقف نظام كوسباس-سارسات (Cospas-Sarsat) للأقمار الصناعية عن معالجة هذين الترددين في 2009، فلم يعد هذا الجهاز يُلتقط من الفضاء.\n\nأما الأجهزة الأحدث فتبث على {{fact:elt.freq_406}} رسالة رقمية تحمل رمز تعريف الجهاز (Beacon hex ID)، وتلتقطها الأقمار فتعرف فرق البحث والإنقاذ أي طائرة هذه، وقد تحمل موقعها إن وُصل الجهاز بمصدر ملاحة. وتبث معها عادةً على {{fact:com.emergency_vhf}} لتوجيه الفرق في المرحلة الأخيرة. نوع الجهاز يختلف من طائرة إلى أخرى، فالمرجع لوحة بياناته وملحق POH الخاص به، لا ما تتوقعه."
+   "text": "حسب دليل المعلومات لعام 2004 يبث جهاز 172S على الترددين {{fact:elt.freqs_im}}، وهي نغمة صوتية متموجة تنخفض طبقتها وتتكرر بسرعة، تلتقطها الطائرات والمحطات الأرضية القريبة. وقد توقف نظام كوسباس-سارسات (Cospas-Sarsat) للأقمار الصناعية عن معالجة هذين الترددين في 2009، فلم يعد هذا الجهاز يُلتقط من الفضاء.\n\nأما الأجهزة الأحدث فتبث على {{fact:elt.freq_406}} رسالة رقمية تحمل رمز تعريف الجهاز (Beacon hex ID)، وتلتقطها الأقمار فتعرف فرق البحث والإنقاذ أي طائرة هذه، وقد تحمل موقعها إن وُصل الجهاز بمصدر ملاحة. وتبث معها عادةً على {{fact:com.emergency_vhf}} لتوجيه الفرق في المرحلة الأخيرة. نوع الجهاز يختلف من طائرة إلى أخرى، فالمرجع لوحة بياناته وملحق POH الخاص به، لا ما تتوقعه."
   },
   {
    "type": "text",
@@ -66,7 +74,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح البعيد لجهاز ELT، ومقبض الاتصال للاستماع إلى تردد الطوارئ",
    "panel": "nxi",
-   "hotspots": ["elt_remote", "com_knob"]
+   "hotspots": [
+    "elt_remote",
+    "com_knob"
+   ]
   },
   {
    "type": "check",
@@ -84,10 +95,37 @@
    "text": "جهاز ELT صندوق ببطاريته وحساس صدمته، في مخروط الذيل، بهوائي خارجي ومفتاح بعيد. الأجهزة القديمة تبث على ترددين لم تعد الأقمار تعالجهما، والأحدث ترسل رسالة رقمية بهوية الطائرة. افحصه في موعده: التركيب واتجاهه، والبطارية وتآكلها وتاريخها، والمفاتيح والحساس، والكابل والهوائي والإشارة. استبدل البطارية بشروط اللائحة، واكتب التاريخ على الجهاز وفي السجل، واختبر دون أن تطلق استغاثة."
   }
  ],
- "key_terms": ["elt", "crash_sensor", "antenna", "lithium_battery", "cospas_sarsat", "beacon_hex_id", "search_and_rescue", "access_panel", "maintenance_record"],
- "facts_used": ["elt.freqs_im", "elt.freq_406", "com.emergency_vhf", "reg.elt_inspection_months", "reg.elt_battery_use_hr", "reg.elt_battery_life_pct"],
- "parts": ["elt", "tailcone_bulkhead", "baggage_compartment", "fuselage", "g1000_displays_gi275"],
- "cockpit": ["elt_remote", "com_knob", "audio_panel"],
+ "key_terms": [
+  "elt",
+  "crash_sensor",
+  "antenna",
+  "lithium_battery",
+  "cospas_sarsat",
+  "beacon_hex_id",
+  "search_and_rescue",
+  "access_panel",
+  "maintenance_record"
+ ],
+ "facts_used": [
+  "elt.freqs_im",
+  "elt.freq_406",
+  "com.emergency_vhf",
+  "reg.elt_inspection_months",
+  "reg.elt_battery_use_hr",
+  "reg.elt_battery_life_pct"
+ ],
+ "parts": [
+  "elt",
+  "tailcone_bulkhead",
+  "baggage_compartment",
+  "fuselage",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "elt_remote",
+  "com_knob",
+  "audio_panel"
+ ],
  "quiz": [
   {
    "q_ar": "متى تطلب الفقرة 91.207 استبدال بطارية ELT غير القابلة للشحن؟",
@@ -128,7 +166,7 @@
     "تشغيله على ON دقائق في الساحة لتسمعه الطائرات",
     "فك الهوائي ثم تشغيله في أي وقت",
     "تشغيله في الجو للتأكد",
-    "اتباع طريقة صانعه، مثل وضع الاختبار الذاتي، وفي الأوقات التي يحددها AIM، ثم التأكد من عودته إلى ARM"
+    "اتباع طريقة صانعه، مثل وضع الاختبار الذاتي، وفي الأوقات التي يحددها الصانع وAIM، ثم التأكد من عودته إلى ARM"
    ],
    "answer": 3,
    "explain_ar": "الإرسال الحقيقي على تردد الأقمار يطلق إجراءات بحث فعلية. وضع الاختبار الذاتي يرسل رسالة اختبار، والتوقيت والمدة يحددهما الصانع وAIM."
@@ -146,11 +184,26 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 11 (Communication and Navigation: emergency locator transmitter)"},
-  {"id": "CFR91", "loc": "91.207(a)(c)(d)(f) (verify in eCFR)"},
-  {"id": "AIM", "loc": "Chapter 6, Section 2 (emergency locator transmitter testing) (verify paragraph)"},
-  {"id": "IM", "loc": "Section 7 (emergency locator transmitter)"},
-  {"id": "CAP172S", "loc": ""}
+  {
+   "id": "AF",
+   "loc": "Chapter 11 (Communication and Navigation: emergency locator transmitter)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.207(a)(c)(d)(f) (verify in eCFR)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Section 2 (emergency locator transmitter testing) (verify paragraph)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (emergency locator transmitter)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

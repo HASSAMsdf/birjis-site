@@ -6,7 +6,10 @@
  "order": 95,
  "title_ar": "نظام الفاكيوم مقابل نظام AHRS",
  "title_en": "Vacuum system (older) vs G1000 AHRS (ATA 37)",
- "ata": ["37", "34-20"],
+ "ata": [
+  "37",
+  "34-20"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -20,7 +23,7 @@
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر طائرتان 172S: الأولى بعدادات تناظرية من منتصف العقد الأول من هذا القرن، والثانية بلوحة G1000 NXi-style حديثة. المالك يسأل: لماذا تتضمن خطة صيانة الأولى مضخات ومرشحات، والثانية لا؟ الجواب في مصدر معلومات الموقف والاتجاه. الأولى تديرها مضخات فاكيوم وجيروسكوبات دوارة تبلى، والثانية تحسبها مستشعرات إلكترونية بلا أجزاء متحركة. والفرق يغير طريقة الفحص وطريقة ظهور العطل. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا."
+   "text": "في الهنجر طائرتان 172S: الأولى بعدادات تناظرية من منتصف العقد الأول من هذا القرن، والثانية بلوحة G1000 NXi-style مسلَّمة بعد {{fact:cockpit.gi275_after}}. المالك يسأل: لماذا تتضمن خطة صيانة الأولى مضخات ومرشحات، والثانية لا؟ الجواب في مصدر معلومات الموقف والاتجاه. الأولى تديرها مضخات فاكيوم وجيروسكوبات دوارة تبلى، والثانية تحسبها مستشعرات إلكترونية بلا أجزاء متحركة. والفرق يغير طريقة الفحص وطريقة ظهور العطل. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا."
   },
   {
    "type": "text",
@@ -36,23 +39,33 @@
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مؤشر الموقف ومؤشر الاتجاه ومنسق الانعطاف ومقياس الفاكيوم ولوحة التنبيهات",
    "panel": "classic",
-   "hotspots": ["ai", "heading_indicator", "turn_coordinator", "ammeter_vacuum", "annunciators"]
+   "hotspots": [
+    "ai",
+    "heading_indicator",
+    "turn_coordinator",
+    "ammeter_vacuum",
+    "annunciators"
+   ]
   },
   {
    "type": "text",
    "heading": "AHRS: موقف بلا أجزاء دوارة",
-   "text": "في لوحة G1000 NXi-style يأتي الموقف والاتجاه الرئيسيان من نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34)، لا من الفاكيوم. داخله مستشعرات ذات حالة صلبة (Solid-state sensor) تقيس معدل الدوران حول المحاور الثلاثة والتسارع على امتدادها، ويحسب منها الحاسوب الموقف باستمرار، ويستعين ببيانات أخرى مثل السرعة الجوية ليصحح انحرافه. والاتجاه يأتيه من مقياس مغناطيسي (Magnetometer) مركّب بعيداً عن مصادر المغناطيسية في الطائرة.\n\nوفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 الاحتياطي ببطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل محل الأجهزة الاحتياطية الميكانيكية، ولم يعد في الطائرة نظام فاكيوم إطلاقاً. أما طائرات NXi منذ {{fact:nxi.since}} وقبل ذلك فتحمل أجهزة احتياطية ميكانيكية، ومصدر تشغيل مؤشر الموقف الاحتياطي فيها يُعرف من سجلات الطائرة وقائمة معداتها، لا من الذاكرة."
+   "text": "في لوحة G1000 NXi-style يأتي الموقف والاتجاه الرئيسيان من نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34)، لا من الفاكيوم. داخله مستشعرات ذات حالة صلبة (Solid-state sensor) تقيس معدل الدوران حول المحاور الثلاثة والتسارع على امتدادها، ويحسب منها الحاسوب الموقف باستمرار، ويستعين ببيانات أخرى مثل السرعة الجوية ليصحح انحرافه. والاتجاه يأتيه من مقياس مغناطيسي (Magnetometer) مركّب بعيداً عن مصادر المغناطيسية في الطائرة.\n\nوفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 الاحتياطي ببطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل محل الأجهزة الاحتياطية الميكانيكية، ولم يعد في الطائرة نظام فاكيوم إطلاقاً. أما طائرات NXi منذ {{fact:nxi.since}} وقبل ذلك فتحمل أجهزة احتياطية ميكانيكية، وتذكر المراجع أن مؤشر الموقف الاحتياطي فيها يديره الفاكيوم بمضخة واحدة، فتبقى في خطة صيانتها مضخة ومرشح؛ والتأكيد من سجلات الطائرة وقائمة معداتها."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشات والجهاز الاحتياطي، وعلبة الملحقات حيث تُركّب مضخات الفاكيوم في الطائرة التناظرية",
-   "parts": ["g1000_displays_gi275", "accessory_housing", "engine_io360"],
+   "parts": [
+    "g1000_displays_gi275",
+    "accessory_housing",
+    "engine_io360"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "كيف يظهر العطل في كل نظام؟",
-   "text": "عطل الفاكيوم خبيث: حين يضعف الفاكيوم يتباطأ الجيروسكوب، فيميل مؤشر الموقف ببطء أو ينحرف مؤشر الاتجاه دون علم أو إنذار على الجهاز نفسه. الدليل الوحيد مقياس الفاكيوم والتنبيه ومقارنة الأجهزة. والمضخة الجافة قد تتعطل فجأة دون مقدمات حين تنكسر ريشها.\n\nأما نظام AHRS فيراقب نفسه: إن فقد بياناته أو شك فيها ظهرت علامة X حمراء على الموقف أو الاتجاه، وقد يتعطل الاتجاه وحده إن فقد بيانات المقياس المغناطيسي. لكن الاتجاه قد يخطئ دون علامة إن تغيرت البيئة المغناطيسية حول المقياس، كقطعة فولاذية أو سلك جديد يحمل تياراً قريباً منه."
+   "text": "عطل الفاكيوم خبيث: حين يضعف الفاكيوم يتباطأ الجيروسكوب، فيميل مؤشر الموقف ببطء أو ينحرف مؤشر الاتجاه دون علم أو إنذار على الجهاز نفسه غالباً. الدليل الوحيد مقياس الفاكيوم والتنبيه ومقارنة الأجهزة. والمضخة الجافة قد تتعطل فجأة دون مقدمات حين تنكسر ريشها.\n\nأما نظام AHRS فيراقب نفسه: إن فقد بياناته أو شك فيها ظهرت علامة X حمراء على الموقف أو الاتجاه، وقد يتعطل الاتجاه وحده إن فقد بيانات المقياس المغناطيسي. لكن الاتجاه قد يخطئ دون علامة إن تغيرت البيئة المغناطيسية حول المقياس، كقطعة فولاذية أو سلك جديد يحمل تياراً قريباً منه."
   },
   {
    "type": "steps",
@@ -76,7 +89,12 @@
    "type": "cockpit",
    "label": "في لوحة NXi: مؤشر الموقف ومؤشر الوضع الأفقي والأجهزة الاحتياطية",
    "panel": "nxi",
-   "hotspots": ["attitude", "hsi", "standby_2017_2022", "standby_gi275"]
+   "hotspots": [
+    "attitude",
+    "hsi",
+    "standby_2017_2022",
+    "standby_gi275"
+   ]
   },
   {
    "type": "check",
@@ -89,10 +107,46 @@
    "text": "في 172 التناظرية تدير مضخات الفاكيوم جيروسكوبي الموقف والاتجاه، وفحصها خراطيم ومرشحات ومنظم ومضخات تبلى وتتعطل فجأة. وفي لوحة NXi يحسب نظام AHRS الموقف بمستشعرات ذات حالة صلبة ويأخذ الاتجاه من مقياس مغناطيسي، وفحصه تثبيت وموصلات وبيئة مغناطيسية ومعايرة بعد الاستبدال. وبعد {{fact:cockpit.gi275_after}} لا فاكيوم في الطائرة الجديدة أصلاً. اعرف أولاً ما في طائرتك من سجلاتها."
   }
  ],
- "key_terms": ["vacuum_system", "vacuum_pump", "vacuum_regulator", "central_air_filter", "suction_gauge", "attitude_indicator", "heading_indicator", "turn_coordinator", "rigidity_in_space", "ahrs", "solid_state_sensor", "magnetometer", "standby_instruments", "red_x"],
- "facts_used": ["vac.normal", "vac.low_annunciation", "cockpit.gi275_after", "elec.gi275_batt_min", "nxi.since"],
- "parts": ["g1000_displays_gi275", "accessory_housing", "engine_io360", "master_avionics_switches"],
- "cockpit": ["ai", "heading_indicator", "turn_coordinator", "ammeter_vacuum", "annunciators", "attitude", "hsi", "standby_2017_2022", "standby_gi275"],
+ "key_terms": [
+  "vacuum_system",
+  "vacuum_pump",
+  "vacuum_regulator",
+  "central_air_filter",
+  "suction_gauge",
+  "attitude_indicator",
+  "heading_indicator",
+  "turn_coordinator",
+  "rigidity_in_space",
+  "ahrs",
+  "solid_state_sensor",
+  "magnetometer",
+  "standby_instruments",
+  "red_x"
+ ],
+ "facts_used": [
+  "vac.normal",
+  "vac.low_annunciation",
+  "cockpit.gi275_after",
+  "elec.gi275_batt_min",
+  "nxi.since"
+ ],
+ "parts": [
+  "g1000_displays_gi275",
+  "accessory_housing",
+  "engine_io360",
+  "master_avionics_switches"
+ ],
+ "cockpit": [
+  "ai",
+  "heading_indicator",
+  "turn_coordinator",
+  "ammeter_vacuum",
+  "annunciators",
+  "attitude",
+  "hsi",
+  "standby_2017_2022",
+  "standby_gi275"
+ ],
  "quiz": [
   {
    "q_ar": "في طائرة 172S بلوحة NXi مسلَّمة بعد سنة دخول GI 275، من أين يأتي الموقف الرئيسي على الشاشة؟",
@@ -114,7 +168,7 @@
     "لأنه يسبب علامة X حمراء لا يفهمها الطيار"
    ],
    "answer": 2,
-   "explain_ar": "مؤشرا الموقف والاتجاه الفراغيان لا يحملان علامة عطل؛ يضعف دوران العجلة فتتدهور الدقة تدريجياً. الدليل مقياس الفاكيوم والتنبيه ومقارنة الأجهزة، ومنسق الانعطاف كهربائي فيبقى سليماً."
+   "explain_ar": "مؤشرا الموقف والاتجاه الفراغيان في اللوحة التناظرية غالباً لا يحملان علامة عطل؛ يضعف دوران العجلة فتتدهور الدقة تدريجياً. الدليل مقياس الفاكيوم والتنبيه ومقارنة الأجهزة، ومنسق الانعطاف كهربائي فيبقى سليماً."
   },
   {
    "q_ar": "بعد تركيب دعامة فولاذية وحزمة أسلاك جديدة قرب المقياس المغناطيسي، اشتكى الطيار من خطأ ثابت في الاتجاه دون علامة X. ما أول ما تشك فيه؟",
@@ -151,11 +205,26 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 10 (Aircraft Instrument Systems: gyroscopic instruments, vacuum systems, AHRS)"},
-  {"id": "PHAK8", "loc": "Chapter 8 (gyroscopic flight instruments, vacuum system, AHRS)"},
-  {"id": "IM", "loc": "Section 7 (vacuum system and gyro instruments)"},
-  {"id": "CRG", "loc": "AHRS / Flight Instruments (PFD)"},
-  {"id": "CAP172S", "loc": "Standby instruments / GI 275 standby"}
+  {
+   "id": "AF",
+   "loc": "Chapter 10 (Aircraft Instrument Systems: gyroscopic instruments, vacuum systems, AHRS)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (gyroscopic flight instruments, vacuum system, AHRS)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (vacuum system and gyro instruments)"
+  },
+  {
+   "id": "CRG",
+   "loc": "AHRS / Flight Instruments (PFD)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Standby instruments / GI 275 standby"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

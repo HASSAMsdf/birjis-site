@@ -6,7 +6,9 @@
  "order": 98,
  "title_ar": "نظام التحذير من الانهيار",
  "title_en": "Stall warning system",
- "ata": ["27"],
+ "ata": [
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -35,7 +37,10 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الحافة الأمامية للجناح الأيسر حيث فتحة المنبه",
-   "parts": ["wing", "wing_skin"],
+   "parts": [
+    "wing",
+    "wing_skin"
+   ],
    "mode": "focus"
   },
   {
@@ -47,7 +52,10 @@
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة",
    "panel": "nxi",
-   "hotspots": ["aoa_indicator", "airspeed_tape"]
+   "hotspots": [
+    "aoa_indicator",
+    "airspeed_tape"
+   ]
   },
   {
    "type": "steps",
@@ -65,7 +73,7 @@
    "type": "callout",
    "tone": "safety",
    "title": "نقطة التحذير ليست للاجتهاد",
-   "text": "فتحة أعلى أو أدنى قليلاً من موضعها الصحيح تجعل المنبه يصفر متأخراً، وقد لا يسمعه الطيار إلا مع الانهيار نفسه. لا تحرّك الفتحة ولا تعدّل شكل الحافة حولها إلا بالطريقة المعتمدة، وإن احتاج التحقق إلى طيران فليقم به طيار مؤهل على ارتفاع آمن حسب الدليل. والفتحة في الحافة الأمامية تحتاج سلماً ثابتاً، لا الوقوف على العجلة أو الدعامة."
+   "text": "فتحة أدنى قليلاً من موضعها الصحيح تؤخر الصفير، وقد لا يسمعه الطيار إلا مع الانهيار نفسه؛ وفتحة أعلى منه تجعله يصفر مبكراً في الطيران العادي فيتعوّد الطيار تجاهله. لا تحرّك الفتحة ولا تعدّل شكل الحافة حولها إلا بالطريقة المعتمدة، وإن احتاج التحقق إلى طيران فليقم به طيار مؤهل على ارتفاع آمن حسب الدليل. والفتحة في الحافة الأمامية تحتاج سلماً ثابتاً، لا الوقوف على العجلة أو الدعامة."
   },
   {
    "type": "check",
@@ -78,10 +86,33 @@
    "text": "منبه 172 فتحة في الحافة الأمامية للجناح الأيسر وأنبوب وصفّارة قصبة، يصفر حين تنقل زاوية الهجوم الكبيرة منطقة الضغط المنخفض إلى الفتحة، ويعمل دون كهرباء. مؤشر زاوية الهجوم وحماية ESP أنظمة استشارية أو مساعدة منفصلة. افحص الفتحة والحافة والأنبوب والصفّارة، واختبر بالسحب اللطيف لا بالنفخ، وتحقق من نقطة التحذير بعد أي إصلاح قرب الفتحة حسب الدليل المعتمد."
   }
  ],
- "key_terms": ["stall_warning", "stall_warning_inlet", "reed_horn", "stagnation_point", "angle_of_attack", "critical_angle_of_attack", "stall", "lift_detector", "aoa_indicator", "esp", "functional_check"],
- "facts_used": ["cockpit.aoa_since", "esp.low_speed_protection"],
- "parts": ["wing", "wing_skin", "front_spar"],
- "cockpit": ["aoa_indicator", "airspeed_tape", "asi"],
+ "key_terms": [
+  "stall_warning",
+  "stall_warning_inlet",
+  "reed_horn",
+  "stagnation_point",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "stall",
+  "lift_detector",
+  "aoa_indicator",
+  "esp",
+  "functional_check"
+ ],
+ "facts_used": [
+  "cockpit.aoa_since",
+  "esp.low_speed_protection"
+ ],
+ "parts": [
+  "wing",
+  "wing_skin",
+  "front_spar"
+ ],
+ "cockpit": [
+  "aoa_indicator",
+  "airspeed_tape",
+  "asi"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي يجعل صفّارة منبه الانهيار في 172 تصفر؟",
@@ -92,7 +123,7 @@
     "ضغط بيتو حين يقل عن حد معين"
    ],
    "answer": 2,
-   "explain_ar": "المنبه هوائي: مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية وتصير الفتحة في منطقة ضغط منخفض، فيُسحب الهواء عبر الصفّارة. المفتاح الكهربائي وصف لكاشف الرفع في طائرات أخرى."
+   "explain_ar": "المنبه هوائي: مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية وتصير الفتحة في منطقة ضغط منخفض، فيُسحب الهواء عبر الصفّارة. المفتاح الكهربائي وصف لكاشف الرفع في منبهات انهيار طائرات أخرى."
   },
   {
    "q_ar": "انقطعت كهرباء الطائرة كلها في الجو. ما حال منبه الانهيار الهوائي؟",
@@ -140,11 +171,26 @@
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 10 (Aircraft Instrument Systems: stall warning and angle of attack indicators)"},
-  {"id": "PHAK", "loc": "Chapter 5 (angle of attack, stalls)"},
-  {"id": "AFH", "loc": "Chapter 5 (stall warning)"},
-  {"id": "IM", "loc": "Section 4, Section 7 (stall warning system)"},
-  {"id": "CAP172S", "loc": "AoA indicator; ESP"}
+  {
+   "id": "AF",
+   "loc": "Chapter 10 (Aircraft Instrument Systems: stall warning and angle of attack indicators)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (angle of attack, stalls)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (stall warning)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Section 7 (stall warning system)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator; ESP"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
@@ -159,7 +205,7 @@
   },
   {
    "claim_ar": "تغيّر موضع الفتحة أو شكل الحافة حولها يغيّر نقطة التحذير، والضبط والتحقق بالطريقة التي يحددها دليل الصيانة، وقد يحتاج التحقق إلى طيران.",
-   "reason": "General principle from AF Chapter 10 written from memory; whether the 172 inlet has an adjustment and how the warning point is checked come from the 172 maintenance manual (not in sources.json)."
+   "reason": "General principle from AF Chapter 10 written from memory; the direction of the effect (low inlet = late, high inlet = early) is from aerodynamics (batch-10 fact-check); whether the 172 inlet has an adjustment and how the warning point is checked come from the 172 maintenance manual (not in sources.json)."
   },
   {
    "claim_ar": "مؤشر زاوية الهجوم قياسي منذ {{fact:cockpit.aoa_since}} وله مستشعر مستقل عن منبه الانهيار.",
