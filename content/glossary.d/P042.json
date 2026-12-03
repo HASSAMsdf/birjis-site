@@ -1,0 +1,4 @@
+[
+ {"id": "landing_distance", "en": "Total landing distance (over an obstacle)", "ar": "مسافة الهبوط الكلية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من عبور العائق المرجعي في الجدول حتى التوقف التام"},
+ {"id": "hydroplaning", "en": "Hydroplaning", "ar": "الانزلاق المائي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ركوب الإطار طبقة ماء تفقده الاحتكاك"}
+]
