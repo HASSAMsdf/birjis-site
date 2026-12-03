@@ -22,6 +22,8 @@ bdi{unicode-bidi:isolate}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.86);backdrop-filter:blur(10px);border-block-end:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+/* in-page anchors land below the sticky header (53 px on phones, 59 px on desktop): /c172/lessons/#engineer and #pilot, /c172/#viewer */
+[data-track],#viewer{scroll-margin-block-start:72px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;flex:0 0 auto}
 .brand img{width:30px;height:30px;border-radius:8px}
 .nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}

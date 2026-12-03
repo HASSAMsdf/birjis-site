@@ -45,6 +45,21 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
     const cd = await above('.vcard'); ok(cd.gap >= 0, `viewer ${w}px: the part card sits above the bar ${JSON.stringify(cd)}`);
     await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(700); const tr = await above('.vtour'); ok(tr.gap >= 0 && tr.top >= 0, `viewer ${w}px: a guided tour step (fuel) sits above the bar ${JSON.stringify(tr)}`); await pg.evaluate('__v3d.tour("")');
     pg._errs.forEach((e) => fails.push(`viewer ${w}px: ` + e)); await pg.close(); }
+  // anchors under the sticky header (390 px): the hub's lesson buttons land with the first module below the header, «شغّل المجسّم» and a
+  // #parts= deep link put the stage below it, and the part's floating label never shows through the part card
+  { const below = (p, sel) => p.evaluate((sel) => { const h = document.querySelector('.top').getBoundingClientRect().bottom, r = document.querySelector(sel).getBoundingClientRect(); return { header: Math.round(h), top: Math.round(r.top), y: Math.round(scrollY) }; }, sel);
+    for (const [t, btn] of [['engineer', 'دروس المهندس (100)'], ['pilot', 'دروس الطيار (100)']]) {
+      pg = await page({ w: 390 }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800);
+      await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/lessons/', { timeout: 15000 }), pg.tap(`.hero a[href="/c172/lessons/#${t}"]`)]); await pg.waitForTimeout(1200);
+      const a = await below(pg, `#${t} summary`); ok(a.y > 0 && a.top >= a.header, `anchors 390px: «${btn}» puts the first module below the header ${JSON.stringify(a)}`);
+      pg._errs.forEach((e) => fails.push(`anchors ${t}: ` + e)); await pg.close(); }
+    pg = await page({ w: 390 }); await pg.goto(U + '/c172/'); await pg.waitForTimeout(800); await pg.tap('.hero a[href="#viewer"]'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1000);
+    const v = await below(pg, '.v3d'); ok(v.y > 0 && v.top >= v.header, `anchors 390px: «شغّل المجسّم ثلاثي الأبعاد» puts the stage below the header ${JSON.stringify(v)}`); pg._errs.forEach((e) => fails.push('anchors viewer: ' + e)); await pg.close();
+    pg = await page({ w: 390 }); await pg.goto(U + '/c172/#parts=nose_gear_strut'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
+    const d = await below(pg, '.v3d'), lab = await pg.evaluate(() => { const c = document.querySelector('.vcard').getBoundingClientRect(), shown = [...document.querySelectorAll('.vlabel')].filter((l) => getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 0);
+      return { card: !document.querySelector('.vcard').hidden, over: shown.filter((l) => { const r = l.getBoundingClientRect(); return r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length }; });
+    ok(d.y > 0 && d.top >= d.header, `anchors 390px: #parts=nose_gear_strut puts the stage below the header ${JSON.stringify(d)}`);
+    ok(lab.card && !lab.over, `anchors 390px: with the part card open no part label overlaps it ${JSON.stringify(lab)}`); pg._errs.forEach((e) => fails.push('anchors deep link: ' + e)); await pg.close(); }
   // deep links: ?parts= (lessons on the site) and the same in the hash (#parts=, the review copy), also a new hash on the open page
   pg = await page(); await pg.goto(U + '/c172/?parts=propeller,spinner#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
   const nameOf = (id) => pg.evaluate((id) => JSON.parse(document.querySelector('#v3d').dataset.parts).find((p) => p[0] === id)[1], id), h3 = () => pg.evaluate('document.querySelector(".vcard").hidden?"":document.querySelector(".vcard h3").textContent');

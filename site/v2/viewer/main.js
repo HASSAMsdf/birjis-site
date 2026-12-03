@@ -131,6 +131,7 @@ function boot() {
       if (!selected) { card.hidden = true; labObj.visible = false; req(); return; }
       if (!visibleChain(selected)) { if (selected.userData.internal) setMode("xray", true); }
       tint(selected, true); label(selected); showCard(id); if (focus) fit([selected]); window.dispatchEvent(new CustomEvent("birjis:part", { detail: id }));
+      if (matchMedia("(max-width:720px)").matches) { labObj.visible = false; req(); }   // narrow screens: the card (at the stage's bottom) names the part; the floating label would show through it
       try { const p = JSON.parse(localStorage.getItem("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.parts.includes(id)) { p.parts.push(id); localStorage.setItem("birjis-v2-progress", JSON.stringify(p)); } } catch {}
     }
     function showCard(id) { const p = PARTS[id];
@@ -243,7 +244,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
     function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode");
       if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
-      if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); host.scrollIntoView({ block: "start" }); } return want; }
+      if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50);
+        // the stage lands below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it
+        const hdr = document.querySelector(".top, .rv-top"), hs = hdr && getComputedStyle(hdr);
+        host.style.scrollMarginTop = (hs && /sticky|fixed/.test(hs.position) ? Math.ceil((parseFloat(hs.top) || 0) + hdr.getBoundingClientRect().height) + 8 : 0) + "px";
+        host.scrollIntoView({ block: "start" }); } return want; }
     const want = deep();
     addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
