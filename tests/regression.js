@@ -76,16 +76,22 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
   // v2: the airliner library's paid text comes from the server (tools/pages/legacy_split.mjs); a section-2 subscriber gets it, a free user sees the lock
   if (fs.existsSync(ROOT + '/build/paid/legacy.json') && fs.readFileSync(SITE + '/index.html', 'utf8').includes('<meta name="birjis-legacy" content="split">')) {
     const LEG = JSON.parse(fs.readFileSync(ROOT + '/build/paid/legacy.json', 'utf8'));
-    for (const [who, ent] of [['subscriber', { 2: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['free user', {}]]) {
+    const SUB = { 2: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, PASSES = [['subscriber', SUB], ['free user', {}]];
+    if (Object.keys(LEG.en || {}).length) PASSES.push(['subscriber in English', SUB, 'en']);   // the lesson's English left the page's dictionary and comes with it
+    for (const [who, ent, lang] of PASSES) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
       await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent }, config: {} }) }));
-      await pg.route('**/api/legacy/lesson/**', (r) => { const m = r.request().url().match(/lesson\/([a-z0-9]+)\/(\d+)/); const L = LEG.hand[m[1] + ':' + m[2]]; r.fulfill({ status: L ? 200 : 404, contentType: 'application/json', body: JSON.stringify({ lesson: L }) }); });
+      await pg.route('**/api/legacy/lesson/**', (r) => { const m = r.request().url().match(/lesson\/([a-z0-9]+)\/(\d+)/); const L = LEG.hand[m[1] + ':' + m[2]]; r.fulfill({ status: L ? 200 : 404, contentType: 'application/json', body: JSON.stringify({ lesson: L, en: (LEG.en || {})[m[1] + ':' + m[2]] || {} }) }); });
       await pg.goto(URL); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1500); }
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1500);
       const st = await pg.evaluate('({intro:Array.isArray(LESSONS[Object.keys(LESSONS)[0]][3].intro), lock:!!document.querySelector("#lArt .acLock"), text:document.querySelector("#lArt").innerText.length})');
-      if (who === 'subscriber') ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
-      else ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
-      errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${who === 'subscriber' ? 'paid' : 'locked'}.png` }); await ctx.close();
+      if (ent === SUB) ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
+      if (lang === 'en') { const key = (await pg.evaluate('Object.keys(LESSONS)[0]')) + ':3', want = Object.values((LEG.en || {})[key] || {}).filter((s) => s.length > 40 && !/[<&]/.test(s));
+        const txt = await pg.evaluate('document.querySelector("#lArt").innerText.replace(/\\s+/g," ")'), shown = want.filter((s) => txt.includes(s.replace(/\s+/g, ' ').slice(0, 40)));
+        ok(want.length && shown.length >= Math.ceil(want.length / 2), `v2 ${who}: the lesson's English came from the server and is shown (${shown.length}/${want.length} long sentences)`); }
+      if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
+      errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
     }
   }
   // sign-in gate for a visitor (no session)

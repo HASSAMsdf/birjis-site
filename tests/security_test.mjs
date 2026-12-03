@@ -1,6 +1,6 @@
 // npm run test:security — sections, entitlements, payments, webhooks, vouchers, admin and paid-content protection (v2).
 // In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
-import crypto from "node:crypto"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import crypto from "node:crypto"; import fs from "node:fs"; import zlib from "node:zlib"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mem = new Map();
 globalThis.__BIRJIS_TEST_STORE = { get: async (k) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), set: async (k, v) => void mem.set(k, JSON.stringify(v)),
@@ -9,7 +9,7 @@ const C = await import("../netlify/lib/commerce.mjs");
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
 const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex");
 globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
-  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } } }, facts: {}, glossary: {} };
+  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
 const SITE = "https://birjis3.netlify.app";
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
@@ -39,7 +39,7 @@ ok(r.cc === "private, no-store", "paid responses are private, no-store");
 await C.grant(ua, 1, 365, "admin", null);
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 200 && JSON.stringify(r.j).includes(SECRET_TEXT), "section 1 entitlement opens a section-1 lesson");
 r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200, "section 1 entitlement opens a detailed part card");
-r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402, "section 1 does NOT open the airliner library (sections 2/3)");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402 && !JSON.stringify(r.j).includes("Paid library English"), "section 1 does NOT open the airliner library (sections 2/3), nor its English");
 r = await call(fns.content, "/api/legacy/lesson/itf/3"); ok(r.st === 401, "airliner library without sign-in -> 401");
 await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "expired entitlement is refused");
@@ -108,7 +108,7 @@ const codes = r.t.trim().split("\n").slice(1).map((l) => l.split(",")[0]); ok(r.
 const dump = JSON.stringify([...cm.m.entries()]); ok(!codes.some((c) => dump.includes(c) || dump.includes(C.normCode(c))), "codes are stored as hashes only");
 r = await call(fns.redeem, "/api/redeem", { code: codes[0].toLowerCase() }, { cookie: A }); ok(r.st === 200 && r.j.section_id === 2, "code redeemed (case-insensitive)");
 r = await call(fns.redeem, "/api/redeem", { code: codes[0] }, { cookie: B }); ok(r.st === 400 && r.j.error === "used", "a used code cannot be used again");
-r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 200 && r.j.lesson.intro[0].includes("مدفوع"), "section 2 from a code opens the airliner library");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 200 && r.j.lesson.intro[0].includes("مدفوع") && r.j.en?.AbCd1234 === "Paid library English", "section 2 from a code opens the airliner library, with its English");
 const D = await signup("d@example.com"); await call(fns.redeem, "/api/redeem", { code: codes[1] }, { cookie: D });
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: D }); ok(r.st === 402, "section 2 does not open a section-1 lesson");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: D }); ok(r.st === 200, "a section-2 code opens the shared airliner library");
@@ -170,6 +170,11 @@ if (fs.existsSync(site)) {
   const lp = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).probes || [] : [];
   const page = fs.readFileSync(path.join(site, "index.html"), "utf8"); let lleaks = 0; for (const pr of lp) if (page.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
   ok(lp.length > 10 && lleaks === 0, `no paid airliner-library text in the site page (${lp.length} probes)`);
+  // the English of those lessons left the page's compressed dictionary (const ILDATA) too: decode it and look for the moved sentences
+  const LJ = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {};
+  if (LJ.en_probes) { const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";
+    let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
+    ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`); }
   ok(leaks === 0, `no paid lesson text in dist/site (${probes} lessons probed, ${files.length} files)`);
 }
 console.log(fails ? `SECURITY FAILED: ${fails} of ${n}` : `SECURITY OK: ${n} checks`); process.exit(fails ? 1 : 0);

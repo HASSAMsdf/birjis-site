@@ -4,8 +4,13 @@
    (netlify/functions/content.mjs checks section 2 or 3, or a monthly subscriber before v2) and put back into LESSONS before drawing. */
 const LP={busy:new Set()};
 const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null); };
+/* the English of a paid lesson left the page's dictionary too: it comes with the lesson ({hash: english}) and is merged into IL.d
+   now, or when the dictionary loads later (English chosen after the lesson was opened) */
+function lpEn(map){ if(!map||typeof map!=="object") return; IL.lpd=Object.assign(IL.lpd||{},map); if(IL.d){ Object.assign(IL.d,map); IL.cache.clear(); } }
+(function(){ const o=ilExtraMerge; ilExtraMerge=function(){ o(); if(IL.lpd&&IL.d){ Object.assign(IL.d,IL.lpd); IL.cache.clear(); } }; })();
 function lpFetch(b,i){
   return fetch(`/api/legacy/lesson/${encodeURIComponent(b)}/${i|0}`,{credentials:"same-origin"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+    lpEn(j.en);
     const l=LESSONS[b][i], f=j.lesson||{}; ["intro","note","quiz","eq","ref"].forEach(k=>{ l[k]=f[k]!=null?f[k]:(k==="ref"?"":[]); }); try{ LIDXC=null; }catch(e){} return true; });
 }
 ilExtra([["جارٍ تحميل الدرس…","Loading the lesson…"],["تعذّر تحميل الدرس من الخادم. تأكد من الاتصال ثم أعد المحاولة.","The lesson could not be loaded from the server. Check the connection and try again."],["أعد المحاولة","Try again"]]);

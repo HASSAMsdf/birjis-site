@@ -23,7 +23,7 @@ export default async (req, context) => {
     C_bind(context); const lg = new URL(req.url).pathname.match(/^\/api\/legacy\/lesson\/([a-z0-9]{1,12})\/(\d{1,3})$/);
     if (lg) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), L = P.legacy?.hand?.[`${lg[1]}:${lg[2]}`]; if (!L) return json(404, { error: "not_found" });
       if (!(await anyOf(req, P.legacy.sections || [2, 3]))) { const u = await currentUser(req); return json(u ? 402 : 401, { error: u ? "subscribers_only" : "signin", sections: P.legacy.sections || [2, 3] }); }
-      return json(200, { lesson: L }); }
+      return json(200, { lesson: L, en: P.legacy.en?.[`${lg[1]}:${lg[2]}`] || {} }); }   // en: the lesson's English translations (left the page's dictionary)
     const m = new URL(req.url).pathname.match(/^\/api\/(lesson|part)\/(\d)\/([A-Za-z0-9_\-]{1,80})$/); if (!m || req.method !== "GET") return json(404, { error: "not_found" });
     const [, kind, s, id] = m, sec = Number(s), P = paid();
     if (kind === "lesson") {
