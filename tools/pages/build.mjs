@@ -215,7 +215,7 @@ add("/a380-b747/cockpit/", page({ title: "قمرتا A380 و747-400 (المنا�
 add("/account/", page({ title: "حسابي", desc: "اشتراكاتك في أقسام بيرجس، والتجديد، وأكواد التفعيل، ورحلتك التعليمية.", p: "/account/", noindex: true, body: `<h1>حسابي</h1><div id="account"><div class="skel"></div></div>` }));
 PUBLIC.pop();
 add("/admin/", page({ title: "الإدارة", desc: "إدارة الاشتراكات والأكواد والدفعات.", p: "/admin/", noindex: true, body: `<h1>الإدارة</h1><div id="admin"><div class="skel"></div></div>` })); PUBLIC.pop();
-const srcList = (lic) => SOURCES.filter((s) => s.license === lic && s.url).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank"><bdi>${esc(s.id)}</bdi> — <bdi>${esc(s.title)}</bdi></a>${s.notes ? ` <small class="muted">${esc(s.notes.split(";")[0])}</small>` : ""}</li>`).join("");
+const srcList = (lic) => SOURCES.filter((s) => s.license === lic && s.url).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank"><bdi>${esc(s.id)}</bdi> — <bdi>${esc(s.title)}</bdi></a></li>`).join("");
 const info = (p, title, desc, html) => add(p, page({ title, desc, p, body: `<div class="prose"><h1>${esc(title)}</h1>${html}</div>` }), "0.3");
 info("/credits/", "المصادر والاعتمادات", "مصادر محتوى بيرجس وتراخيص الخطوط والمكتبات والمجسّمات.", `<p>${esc(NOT_AFFILIATED)}</p>
 <h2>مصادر حكومية عامة (تُترجم وتُكيَّف مع ذكر المصدر)</h2><p class="muted">أعمال حكومية أمريكية بلا حقوق نشر (17 U.S.C. §105).</p><ul>${srcList("us-gov-public-domain")}</ul>
