@@ -321,9 +321,18 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   { const x = await US.get("u/" + o1); x.last = 0; await US.set("u/" + o1, x); }   // make /me write the record
   await call(account, "/api/auth/me", undefined, { cookie: O1 }); r = await call(account, "/api/auth/login", { email: "boss@example.com", password: "correct-horse-1" }, { ip: "10.0.3.1" });
   ok(r.j.user?.owner === true && (await US.get("u/" + o1)).owner === true && (await US.get("u/" + o1)).last > 0, "owner code: the flag survives the record writes of /me and sign-in");
-  { const x = await US.get("u/" + o1); delete x.owner; await US.set("u/" + o1, x); }   // a claim cut short after its marker
+  // a finished claim (marker done) is final: the same account again changes nothing. Here the flag was taken off by hand, and it stays off.
+  const ownKey = "seed-owner/" + hOf(own), nOwnAudit = async () => (await C.auditList(1000)).filter((a) => a.action === "owner_claim" && a.target === "boss@example.com").length;
+  { const x = await US.get("u/" + o1); delete x.owner; await US.set("u/" + o1, x); }
+  const oa0 = await nOwnAudit(), ou0 = (await US.getMeta("u/" + o1)).etag;
   r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O1 });
-  ok(r.st === 400 && r.j.error === "already_yours" && (await US.get("u/" + o1)).owner === true, "owner code: the same account again -> already_yours, and the flag is set");
+  ok(r.st === 400 && r.j.error === "already_yours" && (await US.get(ownKey))?.done === true && (await US.getMeta("u/" + o1)).etag === ou0 && (await nOwnAudit()) === oa0 && oa0 === 1,
+    "owner code: after a finished claim (done) the same account again -> already_yours, the user record is not written, no new audit entry");
+  // a marker without done (a claim cut short after it, or a marker the code before the done flag wrote): the same account finishes it
+  { const m = await US.get(ownKey); delete m.done; await US.set(ownKey, m); }
+  r = await call(fns.redeem, "/api/redeem", { code: own }, { cookie: O1 });
+  ok(r.st === 200 && r.j.kind === "owner" && (await US.get("u/" + o1)).owner === true && (await US.get(ownKey))?.done === true && (await nOwnAudit()) === 1,
+    "owner code: a marker without done -> the same account finishes the claim (200, owner true, done), still one owner_claim entry " + r.st);
 
   // no route copies a request into the user record: owner (or admin, paidUntil, sv, id, g) sent by the browser is ignored everywhere
   const evil = { owner: true, admin: true, paidUntil: 4e12, sv: 7, g: "x", id: "evil" };
@@ -352,6 +361,55 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   const cE = SC.SEED_CODES.slice(0, SC.SEED_CODES.length - 5);
   ok(!/BRJ[-\s]?[0-9A-Z]{5}/.test(rest) && !/[0-9A-HJKMNP-TV-Z]{20}/.test(rest) && cE.length === hs.length && cE.every((e) => /^[0-9a-f]{64}$/.test(e.h) && (e.kind === "owner" || (e.kind === "sections" && e.days > 0 && e.sections.length > 0))),
     `committed seed module (netlify/lib/seed-codes.mjs): ${cE.length} entries, sha256 hashes only, no plain code`); }
+
+// ---- seed codes: a finished redemption is final, one cut short is finished by a resend, and each is logged once (security review: a code
+// replayed for 365 more days once 50 later grants pushed its id out of applied[]; a redemption cut short and completed by a resend that
+// answered 400 already_yours and was never logged, for sections and for the owner code). TEST codes pushed into SEED_CODES, taken out after.
+{ const hOf = (c) => SD.seedHash(SD.seedNorm(c)), D365 = 365 * 86400_000, extra = [];
+  const add = (kind, batch) => { const code = SD.newSeedCode(), h = hOf(code); extra.push(kind === "owner" ? { h, kind, batch } : { h, kind, sections: [1, 2, 3], days: 365, batch }); return code; };
+  const cR = add("sections", "test-replay"), cT = add("sections", "test-cut"), cO = add("owner", "test-owner-cut"), cC = add("sections", "test-race"), cS = add("sections", "test-same");
+  const nAudit = async (action, email) => (await C.auditList(1000)).filter((a) => a.action === action && a.target === email).length;
+  const ends = async (id) => { const o = []; for (const s of [1, 2, 3]) { const e = await C.getEntitlement(id, s); o.push(e && e.status === "active" ? Date.parse(e.expires_at) : 0); } return o; };
+  // a store whose first write of one key throws (a Blobs error or a timeout half-way), otherwise the store itself
+  const failOnce = (s, key) => { let armed = true; return { ...s, set: async (k, v, c) => { if (armed && k === key) { armed = false; throw new Error("test: write failed half-way"); } return s.set(k, v, c); } }; };
+  SC.SEED_CODES.push(...extra);
+  try {
+    // replay: redeemed, then 50 later grants on every section (vouchers, payments...), then the same code again: nothing more
+    const RP = await signup("replay@example.com"), rp = await uid("replay@example.com");
+    r = await call(fns.redeem, "/api/redeem", { code: cR }, { cookie: RP }); const rok = r.st === 200;
+    for (let i = 0; i < 50; i++) for (const s of [1, 2, 3]) await C.grant(rp, s, 1, "voucher", `vch:replay-test-${i}`);
+    const e50 = await ends(rp); r = await call(fns.redeem, "/api/redeem", { code: cR }, { cookie: RP }); const e51 = await ends(rp);
+    ok(rok && r.st === 400 && r.j.error === "already_yours" && e51.every((x, i) => x === e50[i]) && (await nAudit("seed_redeem", "replay@example.com")) === 1,
+      "seed code: after 50 later grants on each section the same account again -> already_yours, 0 extra days, no new audit entry " + JSON.stringify(e51.map((x, i) => (x - e50[i]) / 86400_000)));
+    // cut short: the write of section 2 fails after the marker (500), the resend finishes it: 200, 365 days per section, logged once
+    const CT = await signup("cut@example.com"), ct = await uid("cut@example.com"), t0 = Date.now();
+    globalThis.__BIRJIS_TEST_COMMERCE = failOnce(cm, `ent/${ct}/2`); const r1 = await call(fns.redeem, "/api/redeem", { code: cT }, { cookie: CT }); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+    const half = await ends(ct), mk1 = await cm.get("seed/" + hOf(cT)); r = await call(fns.redeem, "/api/redeem", { code: cT }, { cookie: CT }); const full = await ends(ct);
+    ok(r1.st === 500 && half[0] > 0 && half[1] === 0 && mk1?.by === ct && !mk1.done, "seed code: a redemption cut short after its marker (500): section 1 written, section 2 not, marker not done");
+    ok(r.st === 200 && r.j.kind === "sections" && JSON.stringify(r.j.sections) === "[1,2,3]" && full.every((x) => Math.abs(x - (t0 + D365)) < 120_000) && (await cm.get("seed/" + hOf(cT)))?.done === true
+      && (await nAudit("seed_redeem", "cut@example.com")) === 1, "seed code: the same account sends it again -> 200, 365 days per section (no double grant), done, exactly one seed_redeem entry " + r.st);
+    r = await call(fns.redeem, "/api/redeem", { code: cT }, { cookie: CT });
+    ok(r.st === 400 && r.j.error === "already_yours" && JSON.stringify(await ends(ct)) === JSON.stringify(full) && (await nAudit("seed_redeem", "cut@example.com")) === 1, "seed code: ...and once more -> already_yours, nothing changes");
+    // the owner code cut short the same way: the user record write fails after the marker
+    const CO = await signup("owner-cut@example.com"), co = await uid("owner-cut@example.com");
+    globalThis.__BIRJIS_TEST_STORE = failOnce(US, "u/" + co); const o1 = await call(fns.redeem, "/api/redeem", { code: cO }, { cookie: CO }); globalThis.__BIRJIS_TEST_STORE = US;
+    const oHalf = (await US.get("u/" + co)).owner; r = await call(fns.redeem, "/api/redeem", { code: cO }, { cookie: CO }); const meO = (await call(account, "/api/auth/me", undefined, { cookie: CO })).j.user;
+    ok(o1.st === 500 && oHalf !== true && r.st === 200 && r.j.kind === "owner" && r.j.owner === true && meO.owner === true && meO.admin === true && (await US.get("seed-owner/" + hOf(cO)))?.done === true
+      && (await nAudit("owner_claim", "owner-cut@example.com")) === 1, "owner code: a claim cut short after its marker (500) -> the same account again: 200, owner and admin, done, exactly one owner_claim entry " + o1.st + "/" + r.st);
+    r = await call(fns.redeem, "/api/redeem", { code: cO }, { cookie: CO }); ok(r.st === 400 && r.j.error === "already_yours" && (await nAudit("owner_claim", "owner-cut@example.com")) === 1, "owner code: ...and once more -> already_yours");
+    // at the same moment (the in-memory stores yield between every read and write, like network round trips)
+    const slow = (s) => { const y = () => new Promise((res) => setTimeout(res, Math.random() * 3)), w = {}; for (const f of ["get", "getMeta", "set", "del", "list"]) w[f] = async (...a) => { await y(); const v = await s[f](...a); await y(); return v; }; return w; };
+    const racers = Array.from({ length: 20 }, (_, i) => ({ id: `race-${i}-${crypto.randomBytes(3).toString("hex")}`, email: `race${i}@example.com` }));
+    globalThis.__BIRJIS_TEST_COMMERCE = slow(cm); const rs = await Promise.all(racers.map((u) => C.redeemCode(u, cC))); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+    const wi = rs.findIndex((x) => x.ok); let owners = 0; for (const u of racers) if (await cm.get(`ent/${u.id}/1`)) owners++;
+    ok(rs.filter((x) => x.ok).length === 1 && rs.filter((x) => x.reason === "used").length === 19 && owners === 1 && !!(await cm.get(`ent/${racers[wi]?.id}/3`)) && (await nAudit("seed_redeem", racers[wi]?.email)) === 1,
+      "seed code: 20 accounts send one code at the same moment -> one winner (ok), 19 used, one account with the sections, one audit entry");
+    const one = { id: "same-" + crypto.randomBytes(3).toString("hex"), email: "same@example.com" }, t1 = Date.now();
+    globalThis.__BIRJIS_TEST_COMMERCE = slow(cm); const rs2 = await Promise.all(Array.from({ length: 10 }, () => C.redeemCode(one, cS, t1))); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+    ok(rs2.some((x) => x.ok) && rs2.every((x) => x.ok || x.reason === "already_yours") && (await ends(one.id)).every((x) => x === t1 + D365) && (await nAudit("seed_redeem", "same@example.com")) === 1,
+      "seed code: one account sends it 10 times at the same moment -> exactly 365 days per section and one audit entry " + JSON.stringify(rs2.map((x) => x.reason || "ok")));
+  } finally { SC.SEED_CODES.splice(SC.SEED_CODES.length - extra.length, extra.length); globalThis.__BIRJIS_TEST_COMMERCE = cm; globalThis.__BIRJIS_TEST_STORE = US; }
+}
 
 // ---- path traversal through a Netlify Blobs key (security review: "path-traversal e-mail at /api/auth/register"). @netlify/blobs 11.x puts
 // the key into the URL path unencoded, and new URL() resolves "..", "%2e%2e" and "\" and cuts "?…" and "#…": the e-mail

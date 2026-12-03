@@ -7,7 +7,8 @@
 //   used/<provider>/<txn>    a gateway transaction already used to settle a payment {ref} (onlyIfNew: one transaction pays one payment)
 //   mig/<uid>                a monthly subscriber before v2 was given the migration sections in THIS store {at, paidUntil} (onlyIfNew)
 //   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
-//   seed/<sha256>            a prepaid seed code of kind "sections" already redeemed {by: user id, at, batch} (onlyIfNew: one account per code)
+//   seed/<sha256>            a prepaid seed code of kind "sections" already redeemed {by: user id, at, batch, done} (onlyIfNew: one account
+//                            per code; done: true once its grants and its audit entry are written)
 //   audit/<iso>-<id>         admin action                          prog/<uid>   progress     note/<uid>/<sec>-<days>  renewal reminder
 // There are no transactions in Blobs: every state change that must happen once is a conditional write (onlyIfNew, or onlyIfMatch
 // with the ETag that was read), retried on conflict. A payment is granted at most once (applied[] on the entitlement), so a
@@ -260,32 +261,51 @@ export async function redeemVoucher(user, code, now = Date.now()) {
 // Netlify setting: no VOUCHER_PEPPER, no ADMIN_EMAILS. Returns null when the code is not a seed code (the caller answers "invalid").
 //   kind "sections": one account per code. The marker seed/<h> is written onlyIfNew in THIS deploy's commerce store (bindDeploy), like
 //     vouchers and entitlements, so a code tried on a preview still works once in production. The grants come after the marker and
-//     are idempotent (applyId seed:<h16>:<section>), so the same account sending the code again only completes a grant cut short.
+//     are idempotent (applyId seed:<h16>:<section>).
 //   kind "owner": once ever. The marker seed-owner/<h> is in the ACCOUNTS store, which previews and production share, and the
 //     flag owner: true is written on the user record with updateUser (ETag, retried: security review M2). isAdmin() honours it.
+// Both markers get done: true only after the grants (or the flag) AND the audit entry (security review: seed codes replayed, or
+// completed unaudited). So a resend by the same account
+//   - after a finished redemption (done) answers already_yours and grants nothing: no extra days, however many grants came since;
+//   - after one cut short by an error or a timeout (no done; also every marker written before this flag existed) finishes it
+//     (idempotent grants, then the audit) and answers ok, like the first time.
+// The audit entry's key comes from the claim (the marker's time and 16 hex characters of the hash) and is written onlyIfNew, so a
+// finished redemption is logged once, even when two resends finish it at the same moment. It is written before done (at least once).
 // The audit log gets the first 16 hex characters of the hash, never the code.
 export async function redeemSeed(user, code, now = Date.now(), list = SEED_CODES) {
   const n = seedNorm(code); if (!n) return null;
   const h = seedHash(n), e = list.find((x) => x && x.h === h); if (!e) return null;
   const h16 = h.slice(0, 16), at = new Date(now).toISOString(), mark = { by: user.id, at, batch: String(e.batch || "") };
   if (e.kind === "owner") {
-    const adb = await accountsDb(), k = `seed-owner/${h}`; let again = false;
-    if (!(await adb.set(k, mark, { onlyIfNew: true }))) { if ((await adb.get(k))?.by !== user.id) return { ok: false, reason: "used" }; again = true; }
-    await updateUser(user.id, (x) => { if (x.owner === true) return false; x.owner = true; });   // also repairs a flag lost half-way
-    if (again) return { ok: false, reason: "already_yours" };
-    await audit(user.email, "owner_claim", user.email, { code: h16, batch: mark.batch });
+    const adb = await accountsDb(), k = `seed-owner/${h}`, c = await seedClaim(adb, k, mark, user.id); if (c.reason) return { ok: false, reason: c.reason };
+    await updateUser(user.id, (x) => { if (x.owner === true) return false; x.owner = true; });   // also sets a flag lost half-way
+    await audit(user.email, "owner_claim", user.email, { code: h16, batch: mark.batch }, `${c.marker.at || at}-${h16}`);
+    await seedDone(adb, k);
     return { ok: true, kind: "owner", owner: true };
   }
   if (e.kind !== "sections") return null;
   const secs = [...new Set((e.sections || []).map(Number))].filter((s) => sectionById(s)), days = Number(e.days);
   if (!secs.length || !Number.isInteger(days) || days < 1 || days > 3650) return null;   // a malformed entry opens nothing
-  const db = await cdb(), k = `seed/${h}`; let again = false;
-  if (!(await db.set(k, mark, { onlyIfNew: true }))) { if ((await db.get(k))?.by !== user.id) return { ok: false, reason: "used" }; again = true; }
+  const db = await cdb(), k = `seed/${h}`, c = await seedClaim(db, k, mark, user.id); if (c.reason) return { ok: false, reason: c.reason };
   const expires_at = {};
   for (const s of secs) expires_at[s] = (await grant(user.id, s, days, "seed", `seed:${h16}:${s}`, now)).entitlement.expires_at;
-  if (again) return { ok: false, reason: "already_yours" };
-  await audit(user.email, "seed_redeem", user.email, { code: h16, batch: mark.batch, sections: secs, days, expires_at });
+  await audit(user.email, "seed_redeem", user.email, { code: h16, batch: mark.batch, sections: secs, days, expires_at }, `${c.marker.at || at}-${h16}`);
+  await seedDone(db, k);
   return { ok: true, kind: "sections", sections: secs, days, expires_at };
+}
+// the code's marker: {marker} when this account may go on (it just claimed the code, or its own claim is not done yet), else {reason}
+async function seedClaim(store, k, mark, uid) {
+  if (await store.set(k, mark, { onlyIfNew: true })) return { marker: mark };
+  const m = await store.get(k);
+  if (m?.by !== uid) return { reason: "used" };
+  return m.done === true ? { reason: "already_yours" } : { marker: m };
+}
+// done: true on the marker, onlyIfMatch the ETag that was read (db.set answers true or false), retried; stops once another request set it
+async function seedDone(store, k) {
+  for (let i = 0; i < 8; i++) {
+    const cur = await store.getMeta(k); if (!cur?.data || cur.data.done === true) return;
+    if (await store.set(k, { ...cur.data, done: true }, { onlyIfMatch: cur.etag })) return;
+  }
 }
 // POST /api/redeem: a peppered voucher first (only when VOUCHER_PEPPER is set), then the seed codes. Both misses answer the same
 // "invalid", so the answer never says which kind of code was tried.
@@ -296,9 +316,10 @@ export async function redeemCode(user, code, now = Date.now(), list = SEED_CODES
 }
 
 // ---- audit log and progress
-export async function audit(admin, action, target, detail = {}) {
+// `once`: a key the caller fixes for an action that must be logged once (a seed code's redemption): written onlyIfNew, a repeat is a no-op
+export async function audit(admin, action, target, detail = {}, once = "") {
   const at = new Date().toISOString();
-  await (await cdb()).set(`audit/${at}-${crypto.randomBytes(4).toString("hex")}`, { admin, action, target, detail, at });
+  await (await cdb()).set(`audit/${once || `${at}-${crypto.randomBytes(4).toString("hex")}`}`, { admin, action, target, detail, at }, once ? { onlyIfNew: true } : {});
 }
 export async function auditList(limit = 200) { const db = await cdb(); const ks = (await db.list("audit/")).slice(-limit).reverse(); const out = []; for (const k of ks) out.push(await db.get(k)); return out; }
 const PROG_MAX = 60_000;

@@ -4,7 +4,8 @@
 //   u/<id>      the user {id,email,name,pw,g,sv,paidUntil,created,last,owner}   owner: true is written ONLY by redeemSeed (commerce.mjs)
 //               for the one-time owner code; no route copies a request body into the record, each sets named fields
 //   e/<email>   -> {id}          g/<googleSub> -> {id}          o/<orderId> -> a payment order
-//   seed-owner/<sha256>  the owner code was redeemed {by: user id, at, batch} (onlyIfNew; this store is shared, so it is once ever)
+//   seed-owner/<sha256>  the owner code was redeemed {by: user id, at, batch, done} (onlyIfNew; this store is shared, so it is once ever;
+//                        done: true once the flag and the audit entry are written: commerce.mjs redeemSeed)
 // Every read-modify-write of u/<id> goes through updateUser(): read with its ETag, write onlyIfMatch, retry on conflict, so a
 // concurrent change (a new password, "sign out everywhere", a month paid) is never overwritten by an older copy (security review M2).
 // Tests replace the store with globalThis.__BIRJIS_TEST_STORE (commerce.mjs memStore(): the same methods, with ETags).
