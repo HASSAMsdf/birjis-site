@@ -72,6 +72,29 @@ ${P.needs_review?.length ? `<section class="review"><h2>قيد التحقق</h2>
 </article>`);
 });
 
+// ---------- the final report (docs/FINAL-REPORT.md) as a view: a small Markdown subset, every text escaped
+function mdInline(t) { return esc(t).replace(/`([^`]+)`/g, (_, c) => `<code dir="ltr">${c}</code>`).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>")
+  .replace(/https:\/\/[^\s<)،]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener"><bdi>${u}</bdi></a>`); }
+function md(src) {
+  const out = []; const stack = []; let para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${mdInline(para.join(" "))}</p>`); para = []; } };
+  const close = (depth) => { while (stack.length > depth) out.push(`</li></${stack.pop()}>`); };
+  for (const line of src.split("\n")) {
+    const h = line.match(/^(#{1,3}) (.*)$/), li = line.match(/^( *)([-*]|\d+\.) (.*)$/), q = line.match(/^> ?(.*)$/);
+    if (h) { flush(); close(0); out.push(`<h${h[1].length + 1}>${mdInline(h[2])}</h${h[1].length + 1}>`); continue; }
+    if (li) { flush(); const depth = Math.floor(li[1].length / 2) + 1, tag = /\d/.test(li[2]) ? "ol" : "ul";
+      if (stack.length < depth) { out.push(`<${tag}><li>`); stack.push(tag); } else { close(depth); out.push("</li><li>"); }
+      out.push(mdInline(li[3])); continue; }
+    if (q) { flush(); close(0); out.push(`<aside class="callout info" role="note">${mdInline(q[1])}</aside>`); continue; }
+    if (!line.trim()) { flush(); continue; }
+    if (stack.length && /^ +\S/.test(line)) { out.push(" " + mdInline(line.trim())); continue; }
+    close(0); para.push(line.trim());
+  }
+  flush(); close(0); return out.join("\n");
+}
+const REPORT = fs.existsSync(path.join(ROOT, "docs/FINAL-REPORT.md")) ? md(fs.readFileSync(path.join(ROOT, "docs/FINAL-REPORT.md"), "utf8")) : "";
+if (REPORT) arts.unshift(`<article class="lesson" data-v="report" hidden><p class="crumbs"><a href="#">الفهرس</a> / التقرير النهائي</p>${REPORT}<nav class="toolbar"><a class="btn ghost" href="#">الفهرس</a></nav></article>`);
+
 // ---------- the page
 const font = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(ROOT, "dist/site/vendor/fonts", f)).toString("base64");
 const AR = "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC", LA = "U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2190-2193,U+2212";
@@ -108,6 +131,7 @@ main.rv-in{padding-block:20px 48px;display:block}
 .chip.draft{color:var(--warn);border-color:rgba(224,166,66,.5)}
 .crumbs{color:var(--muted);font-size:13px;margin:0 0 6px}
 a[aria-disabled="true"]{opacity:.7;cursor:default}
+[data-v="report"] a,[data-v="report"] code{overflow-wrap:anywhere;word-break:break-word}
 .rv-app{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-block:8px 18px}
 .rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}
 </style>
@@ -123,6 +147,7 @@ a[aria-disabled="true"]{opacity:.7;cursor:default}
 <div><b>${n(counts.drafts)}</b><span>درساً بحالة مسودة (تنتظر مراجعة بشرية)</span></div>
 <div><b>${n(counts.nr)}</b><span>نقطة «قيد التحقق» داخل المحتوى</span></div>
 </div>
+${REPORT ? `<div class="rv-app"><p>التقرير النهائي: شنو خلص بالأرقام، شلون تجرّبه، شنو نحتاج منك، والمخاطر الباقية.</p><a class="btn" href="#report">اقرأ التقرير النهائي</a></div>` : ""}
 <div class="rv-app"><p>التطبيق القديم (A380 و747 و737، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
