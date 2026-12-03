@@ -1,0 +1,4 @@
+[
+ {"id": "power_off_stall", "en": "Power-off stall (approach-to-landing stall)", "ar": "الانهيار بدون قدرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انهيار بتهيئة الاقتراب أو الهبوط وقدرة منخفضة يحاكي المرحلة الأخيرة من الاقتراب"},
+ {"id": "secondary_stall", "en": "Secondary stall", "ar": "الانهيار الثانوي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انهيار ثانٍ يحدث حين يُسحب المقود بقوة قبل أن تكفي السرعة بعد استعادة الانهيار الأول"}
+]

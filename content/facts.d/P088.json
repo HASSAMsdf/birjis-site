@@ -1,0 +1,3 @@
+[
+ {"key": "acs.ground_ref_alt_agl", "value": "600–1,000", "unit": "ft AGL", "source_id": "ACS", "loc": "Area V, Task B (Ground Reference Maneuvers), skills: plan the maneuver (verify); see also AFH Chapter 7", "status": "needs_review", "note": "مدى ارتفاع الدخول فوق الأرض في مناورات المرجع الأرضي (المسار المستطيل ومنعطفات S والدوران حول نقطة) في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C وAFH الفصل 7، مع الالتزام بالارتفاعات الدنيا الآمنة"}
+]
