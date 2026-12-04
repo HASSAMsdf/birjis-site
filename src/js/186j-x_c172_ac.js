@@ -44,7 +44,9 @@ function c7Merge(){
   if(typeof C7D==="undefined"||!C7D.parts) return;
   C7D.parts.forEach(r=>{
     const id=r[0], k="c7_"+id, internal=!!r[5], cam=r[8];
-    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:C7_SYS[r[4]]||"struct",sum:r[7]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
+    /* the system colour and filter: flight controls for every ATA 27 part (the elevator, rudder and trim tab sit in the tail group C,
+       the control lock in the cabin group B), otherwise from the catalog group; the library still groups by the catalog letter */
+    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
     C7_IDS.push(k);
     /* the part's camera (v2 axes) as the app's [azimuth, elevation] */
     if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
