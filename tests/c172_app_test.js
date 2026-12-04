@@ -100,6 +100,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(await pg.evaluate(`GLOK&&S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `tab ${t} on the Cessna: 3D still on`); }
     await pg.evaluate('setTab("spec")'); await pg.waitForTimeout(200);
     const spec = await pg.evaluate('document.getElementById("tp").innerText'); ok(/IO-360/.test(spec) && !AIRLINER.test(spec), 'specs are the Cessna\'s, with no airliner name');
+    // every value and source sits in a <bdi>, so "180 BHP", "−1.52 g" and the manual's title read in their own order inside the RTL table
+    const sp = await pg.evaluate(() => [...document.querySelectorAll('table.spec tbody tr')].map(tr => { const v = tr.children[2], s = tr.children[3], b = v.querySelector('bdi'), tn = b && b.firstChild, t = v.textContent;
+      let order = true; if (tn && tn.nodeType === 3 && /^[\d−-]/.test(t) && /[A-Za-z]$/.test(t)) { const r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, 1); const a = r.getBoundingClientRect().left; r.setStart(tn, t.length - 1); r.setEnd(tn, t.length); order = a < r.getBoundingClientRect().left; }
+      return { t, bdi: !!b && b.textContent === t && !!s.querySelector('bdi'), order }; }));
+    ok(sp.length > 10 && sp.every(r => r.bdi), 'spec tab: every value and source cell is isolated in <bdi>');
+    ok(sp.every(r => r.order), 'spec tab: Latin-unit values are drawn number first: ' + JSON.stringify(sp.filter(r => !r.order).map(r => r.t)));
     await pg.evaluate('setTab("mat")'); await pg.waitForTimeout(200); ok(/لا توجد بيانات مواد/.test(await pg.evaluate('document.getElementById("tp").innerText')), 'materials tab says there is no data yet');
     await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(300);
     ok(await pg.evaluate('!document.querySelector("#tp .ck")&&!!document.querySelector("#tp .c7note")'), 'cockpit tab: a note, never the A380 panel');

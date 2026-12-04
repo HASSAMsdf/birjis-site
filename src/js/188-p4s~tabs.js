@@ -21,7 +21,7 @@ function renderTab(){
     $tp.innerHTML = uiPartsHTML();
     uiPartsMount($tp);
   } else if(S.tab==="spec"){
-    $tp.innerHTML = `<div class="tablewrap"><table class="spec"><thead><tr><th></th><th>البند</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>${SPECS[S.ac].map(([a,b,c])=>`<tr><td class="sico">${SPECICON[SPEC_ICON[a]]||""}</td><td>${esc(a)}</td><td>${esc(b)}</td><td class="src">${esc(c)}</td></tr>`).join("")}</tbody></table></div>`;
+    $tp.innerHTML = `<div class="tablewrap"><table class="spec"><thead><tr><th></th><th>البند</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>${SPECS[S.ac].map(([a,b,c])=>`<tr><td class="sico">${SPECICON[SPEC_ICON[a]]||""}</td><td>${esc(a)}</td><td><bdi>${esc(b)}</bdi></td><td class="src"><bdi>${esc(c)}</bdi></td></tr>`).join("")}</tbody></table></div>`;
   } else if(S.tab==="mat"){
     const ids=Object.keys(MATS[S.ac]||{});
     if(!ids.length){ $tp.innerHTML=`<div class="uiEmpty"><b>لا توجد بيانات مواد لهذه الطائرة بعد</b></div>`; return; }   /* (c7) the Cessna has no materials table yet */
