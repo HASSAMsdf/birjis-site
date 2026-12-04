@@ -194,6 +194,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
     ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
     await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
+    // the five Cessna part animations: label and description in English
+    for (const id of ['c7_aileron', 'c7_elevator', 'c7_rudder', 'c7_wing_flaps', 'c7_propeller']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
+      const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');
+      ok(a[0] && a[1] && !AR.test(a[0] + a[1]), `English ${id} animation label and description: ` + JSON.stringify(a)); }
     // the card's group badge and a lock box read in the language's own direction inside the RTL card
     await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(600);
     const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);

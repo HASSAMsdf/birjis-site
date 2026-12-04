@@ -68,7 +68,13 @@ function c7Merge(){
   ANIM.c7_rudder={t:"rot",ax:"y",pv:"build",a:ANIM.fin.a.slice(),v0:ANIM.fin.v0,lbl:"دفة الاتجاه تتحرك يميناً ويساراً",d:"دواستا القدمين تحركان دفة الاتجاه فيدور أنف الطائرة يميناً أو يساراً حول محورها الرأسي."};
   ANIM.c7_wing_flaps={t:"rot",ax:"x",pv:"build",a:[ANIM.flaps.a[0],fmax],v0:0,lbl:"القلّابات تنزل",d:"تنزل القلّابات على مراحل فيزيد الرفع والمقاومة، فتقلع الطائرة وتهبط بسرعة أقل."};
   ANIM.c7_propeller={t:"spin",ax:"z",pv:"build",spd:ANIM.eng_fan.spd,v0:ANIM.eng_fan.v0,lbl:"دوران المروحة",d:"المحرك يدير المروحة مباشرة فتسحب الهواء وتعطي قوة الدفع. السرعة هنا تتبع المنزلق."};
-  c7Extra(["c7_aileron","c7_elevator","c7_rudder","c7_wing_flaps","c7_propeller"].map(k=>[ANIM[k].lbl,{c7_aileron:"The ailerons roll the aircraft",c7_elevator:"The elevator raises or lowers the nose",c7_rudder:"The rudder moves left and right",c7_wing_flaps:"The flaps go down",c7_propeller:"Propeller turning"}[k]]));
+  /* each label and description in English: [label, description] */
+  const EN={c7_aileron:["The ailerons roll the aircraft","The ailerons move opposite each other: one goes up and the other down, so the two wings make different lift and the aircraft rolls about its longitudinal axis."],
+    c7_elevator:["The elevator raises or lowers the nose","Pulling the control wheel raises the elevator's trailing edge and the nose comes up; pushing it lowers the nose. The trim tab moves with it."],
+    c7_rudder:["The rudder moves left and right","The rudder pedals move the rudder, and the nose turns left or right about the vertical axis."],
+    c7_wing_flaps:["The flaps go down","The flaps go down in stages, adding lift and drag, so the aircraft takes off and lands at a lower speed."],
+    c7_propeller:["Propeller turning","The engine turns the propeller directly; it pulls the air back and gives the thrust. The speed here follows the slider."]};
+  c7Extra([].concat.apply([],Object.keys(EN).map(k=>[[ANIM[k].lbl,EN[k][0]],[ANIM[k].d,EN[k][1]]])));
 })();
 
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
