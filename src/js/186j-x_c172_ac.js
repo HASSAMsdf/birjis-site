@@ -10,6 +10,30 @@ const C7_IDS=[];   /* c7_<id> in catalog order */
 function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
 /* parts of the Home tiles and the cinematic Home: the airliner library's count (the Cessna's parts are not added to it; AMENDMENTS B5) */
 function uiPartsCount(){ return Object.keys(PARTS).filter(id=>PARTS[id].only!=="c172").length; }
+/* the Cessna's English (c7Extra in place of ilExtra): a Cessna text whose Arabic the dictionary already translates otherwise (the
+   airliners' «مخروط المروحة» is "Fan spinner", «دوران المروحة» "Fan rotation") keeps that English, and the Cessna's applies only while the
+   Cessna is on screen (C7_ALT); every other Cessna pair joins the dictionary. So the A380, 747 and 737 read in English exactly as before.
+   Each merge first takes out the entries the Cessna added (C7_SET), then compares with the translation the app gives without them. */
+const C7_EN=[], C7_ALT=new Map(), C7_SET={};
+let c7ilT=null;
+function c7Extra(pairs){ (pairs||[]).forEach(p=>{ if(p&&p[0]&&p[1]!=null) C7_EN.push([p[0],p[1]]); }); if(IL.d) c7Merge(); }
+function c7Merge(){
+  if(!IL.d||!c7ilT) return;
+  Object.keys(C7_SET).forEach(h=>{ if(IL.d[h]===C7_SET[h]) delete IL.d[h]; delete C7_SET[h]; });
+  IL.cache.clear(); C7_ALT.clear();
+  const add=[];
+  C7_EN.forEach(([ar,en])=>{ const k=ilC(ar), was=c7ilT(k,false,0); if(was==null) add.push([ilH(k),en]); else if(was!==en) C7_ALT.set(k,en); });
+  add.forEach(([h,en])=>{ IL.d[h]=en; C7_SET[h]=en; });
+  IL.cache.clear();
+}
+(function(){
+  const oM=ilExtraMerge, oT=ilTrans; let fam=null; c7ilT=oT;
+  ilExtraMerge=function(){ oM(); c7Merge(); };
+  ilTrans=function(k,html,lv){ const f=typeof S!=="undefined"&&S.ac==="c172";
+    if(f!==fam){ fam=f; if(IL.cache) IL.cache.clear(); }   /* a composite text cached for the other family is worked out again */
+    if(f&&C7_ALT.size){ const v=C7_ALT.get(k); if(v!==undefined) return v; }
+    return oT(k,html,lv); };
+})();
 
 /* the 100 parts: name, English name, ATA, system colour from the catalog group, function; group parts get `kids` when the model is built */
 (function(){
@@ -26,7 +50,7 @@ function uiPartsCount(){ return Object.keys(PARTS).filter(id=>PARTS[id].only!=="
   AC.c172={name:"Cessna 172S"};
   SPECS.c172=(C7D.specs||[]).map(r=>[r[0],r[1],r[2]]);   /* label, value (verified fact), source */
   MATS.c172={};
-  try{ ilExtra(C7D.parts.map(r=>[r[1],r[2]]).concat((C7D.specs||[]).map(r=>[r[0],r[4]]))); }catch(e){}
+  try{ c7Extra(C7D.parts.map(r=>[r[1],r[2]]).concat((C7D.specs||[]).map(r=>[r[0],r[4]]))); }catch(e){}
 })();
 
 /* motions: the hinge ranges and the propeller speed are the airliners' own values (copied, not new numbers); the flaps stop at the
@@ -38,7 +62,7 @@ function uiPartsCount(){ return Object.keys(PARTS).filter(id=>PARTS[id].only!=="
   ANIM.c7_rudder={t:"rot",ax:"y",pv:"build",a:ANIM.fin.a.slice(),v0:ANIM.fin.v0,lbl:"دفة الاتجاه تتحرك يميناً ويساراً",d:"دواستا القدمين تحركان دفة الاتجاه فيدور أنف الطائرة يميناً أو يساراً حول محورها الرأسي."};
   ANIM.c7_wing_flaps={t:"rot",ax:"x",pv:"build",a:[ANIM.flaps.a[0],fmax],v0:0,lbl:"القلّابات تنزل",d:"تنزل القلّابات على مراحل فيزيد الرفع والمقاومة، فتقلع الطائرة وتهبط بسرعة أقل."};
   ANIM.c7_propeller={t:"spin",ax:"z",pv:"build",spd:ANIM.eng_fan.spd,v0:ANIM.eng_fan.v0,lbl:"دوران المروحة",d:"المحرك يدير المروحة مباشرة فتسحب الهواء وتعطي قوة الدفع. السرعة هنا تتبع المنزلق."};
-  ilExtra(["c7_aileron","c7_elevator","c7_rudder","c7_wing_flaps","c7_propeller"].map(k=>[ANIM[k].lbl,{c7_aileron:"The ailerons roll the aircraft",c7_elevator:"The elevator raises or lowers the nose",c7_rudder:"The rudder moves left and right",c7_wing_flaps:"The flaps go down",c7_propeller:"Propeller turning"}[k]]));
+  c7Extra(["c7_aileron","c7_elevator","c7_rudder","c7_wing_flaps","c7_propeller"].map(k=>[ANIM[k].lbl,{c7_aileron:"The ailerons roll the aircraft",c7_elevator:"The elevator raises or lowers the nose",c7_rudder:"The rudder moves left and right",c7_wing_flaps:"The flaps go down",c7_propeller:"Propeller turning"}[k]]));
 })();
 
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
@@ -153,7 +177,7 @@ const C7A_TXT={
   flyX:["الطيران بالسيسنا 172 لم يُضف بعد. اختر طائرة أخرى ثم ابدأ.","Flying the Cessna 172 is not available yet. Pick another aircraft, then start."],
   mat:["لا توجد بيانات مواد لهذه الطائرة بعد","No materials data for this aircraft yet"],
   eff:["الطائرات الكبيرة في الموقع","The site's airliners"]};
-ilExtra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
+c7Extra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
 (function(){
   const oH=ckHTML, oM=ckMount;
   ckHTML=function(){ if(S.ac!=="c172") return oH();
@@ -210,7 +234,7 @@ const C7C_TXT={
   desc:["الوصف","Description"], loc:["مكانها","Where it is"], insp:["نقاط الفحص (للمهندس)","Inspection points (for the engineer)"],
   pil:["ملاحظات الطيار","Pilot notes"], rel:["قطع ذات صلة","Related parts"], les:["اعرضها في الدروس","In the lessons"],
   nr:["قيد التحقق","Being checked"], draft:["مسودة قيد المراجعة","Draft under review"], grp:["المجموعة","Group"]};
-ilExtra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
+c7Extra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
 /* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
    the same text with the facts written in, still escaped */
 function c7Inline(t,F){ try{ return C7R.inline(t,F||{}); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }

@@ -152,6 +152,26 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300); ok(await pg.evaluate('document.querySelectorAll("#flat .hs[data-id^=\\"c7_\\"]").length===0'), 'back on the A380 the drawing is the A380\'s');
     errs.forEach(e => ok(false, 'no 3D: ' + e)); await ctx.close(); }
 
+  // 3. English: the Cessna's English never changes an airliner's, and the Cessna's own texts are English
+  { const { pg, ctx, errs } = await page();
+    await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(800);
+    // the dictionary replayed with every registered pair: no pair may replace an existing translation, except two older ones
+    // (both from before the Cessna joined the app)
+    const OLD = ['المجسّم ثلاثي الأبعاد', 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.'];
+    const ov = await pg.evaluate(() => { const j = JSON.parse(dlrUnz(ILDATA.z, ILDATA.n)), d = Object.assign({}, j.d || {}), out = [];
+      (IL.extra || []).forEach(p => { const h = ilH(ilC(p[0])); if (h in d && d[h] !== p[1]) out.push(p[0]); d[h] = p[1]; });
+      setAc('a380'); const air = C7_EN.filter(([ar]) => { const h = ilH(ilC(ar)); return h in d && ilT(ar) !== d[h]; }).map(p => p[0]);
+      return { out, air, n: C7_EN.length }; });
+    ok(ov.out.every(a => OLD.includes(a)), 'no registered English pair replaces an existing translation: ' + JSON.stringify(ov.out.filter(a => !OLD.includes(a))));
+    ok(ov.n > 100 && ov.air.length === 0, `on an airliner, none of the ${ov.n} Cessna pairs changes a translation: ` + JSON.stringify(ov.air));
+    const tr = await pg.evaluate(() => { const r = {}; for (const ac of ['a380', 'c172']) { setAc(ac); r[ac] = [ilT('مخروط المروحة'), ilT('دوران المروحة')]; } return r; });
+    ok(tr.a380[0] === 'Fan spinner' && tr.a380[1] === 'Fan rotation', 'A380 in English keeps «Fan spinner» and «Fan rotation»: ' + JSON.stringify(tr.a380));
+    ok(tr.c172[0] === 'Propeller spinner' && tr.c172[1] === 'Propeller turning', 'the Cessna in English says «Propeller spinner» and «Propeller turning»: ' + JSON.stringify(tr.c172));
+    ok(await pg.evaluate('C7D.parts.every(r=>ilT(r[1])===r[2])'), 'on the Cessna every part name is its catalog English name');
+    await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
+    const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
+    errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
+
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
