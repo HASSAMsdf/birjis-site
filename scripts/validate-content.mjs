@@ -3,7 +3,8 @@
 // exactly 100 engineer + 100 pilot lessons + 100 parts matching the catalogs (which must match BRIEF.md verbatim), unique ids,
 // every source / fact / glossary term / part / cockpit hotspot / lesson reference resolves, no free number with a unit
 // (numbers come from content/facts/c172s.json as {{fact:key}}), at least one U.S.-government source per lesson,
-// 500–1000 words of body, the disclaimer, no Cessna part numbers; and the legacy app's generated Cessna files are fresh (c172_gen --check).
+// 500–1000 words of body, the disclaimer, no Cessna part numbers; the cockpit modes' paid texts (content/c172/cockpit-modes.json);
+// and the legacy app's generated Cessna files are fresh (c172_gen --check).
 // Last line: "engineer=N pilot=N parts=N errors=E".
 // flags: --partial (missing lessons/parts are not errors: for work in progress), --only=E001,P030 (only these files), --warn (print warnings)
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
@@ -132,6 +133,19 @@ for (const c of PCAT) {
   for (const l of P.lessons) if (!LIDS.has(l)) err(where, `lessons: unknown lesson ${l}`);
 }
 for (const f of pfiles) if (!PCAT.some((c) => `${c.id}.json` === f)) err(`parts/${f}`, "not in the catalog");
+
+// ---- the texts of the cockpit's subscriber modes (PAID: served by /api/cockpit/1, never published): schema, facts, sources, no free number,
+// and every checklist step's hotspot exists on the panel it is shown on (a hotspot of panel "both" is on both)
+const ckmFile = path.join(ROOT, "content/c172/cockpit-modes.json");
+if (fs.existsSync(ckmFile) && !ONLY.length) { const M = rd("content/c172/cockpit-modes.json"), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where);
+  if (Array.isArray(M.checklist)) { common(M, where);
+    const PANEL = fs.existsSync(ckFile) ? new Map(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.panel])) : new Map();
+    M.checklist.forEach((st, i) => { for (const [p, id] of Object.entries(st.hotspots || {})) {
+      if (!(st.panels || []).includes(p)) err(where, `checklist step ${i + 1}: a ${p} hotspot on a step not shown on the ${p} panel`);
+      else if (!CK.has(id)) err(where, `checklist step ${i + 1}: unknown cockpit hotspot ${id}`);
+      else if (PANEL.size && PANEL.get(id) !== p && PANEL.get(id) !== "both") err(where, `checklist step ${i + 1}: hotspot ${id} is not on the ${p} panel (it is on ${PANEL.get(id)})`); } });
+    for (const p of ["nxi", "classic"]) if (!M.checklist.some((st) => (st.panels || []).includes(p))) err(where, `no checklist step for the ${p} panel`); } }
+else if (!fs.existsSync(ckmFile)) err("c172/cockpit-modes.json", "missing: the cockpit's checklist, simulation and failure texts (served by /api/cockpit/1)");
 
 if (WARN) warnings.forEach((w) => console.log("WARN", w));
 errors.forEach((e) => console.log("ERROR", e));

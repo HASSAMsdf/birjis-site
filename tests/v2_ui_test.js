@@ -5,13 +5,18 @@ const { chromium } = require('playwright'); const http = require('http'), fs = r
 const SITE = path.join(path.dirname(__dirname), 'dist/site');
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } } }, config: {} };
+// GET /api/cockpit/1 is mocked with the paid texts of the cockpit modes as the content function serves them (the server side is in test:security)
+const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'content/c172/cockpit-modes.json'), 'utf8')); delete CKM.note; delete CKM.sources;
 (async () => {
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(SITE, p); if (!f.startsWith(SITE) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   // o.w (and o.h): a touch screen of that size below 1000 px, a desktop above; o.fontGate: a promise the woff2 fonts wait for (a slow phone)
+  // pg._ck counts the requests for /api/cockpit/1; pg._ckSt is its status (o.ckSt, 200 by default) and pg._ckGate a promise it waits for
   const page = async (o = {}) => { const mob = !!o.w && o.w < 1000; const pg = await b.newPage(o.w ? { viewport: { width: o.w, height: o.h || (mob ? 844 : 800) }, isMobile: mob, hasTouch: mob } : { viewport: { width: 1280, height: 860 } }); pg._errs = []; pg.on('pageerror', (e) => pg._errs.push(String(e.stack || e).slice(0, 400)));
     if (o.fontGate) await pg.route('**/*.woff2', async (r) => { await o.fontGate; await r.continue().catch(() => {}); });
+    pg._ck = 0; pg._ckSt = o.ckSt || 200; await pg.route('**/api/cockpit/1', async (r) => { pg._ck++; if (pg._ckGate) await pg._ckGate; const st = pg._ckSt;
+      await r.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(st === 200 ? { modes: CKM, facts: {} } : { error: st === 401 ? 'signin' : 'subscribers_only', section: 1 }) }).catch(() => {}); });
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) })); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
   // ---- viewer
   let pg = await page(); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
@@ -111,6 +116,7 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   await pg.evaluate('__ck.setMode("sim"); __ck.S.roll=15; __ck.S.ias=90; __ck.S.vs=1000'); await pg.waitForTimeout(1500); const sim = await pg.textContent('#simOut'); ok(/معدل الانعطاف/.test(sim), 'cockpit: simulation readout'); const vs1 = await pg.evaluate('__ck.S.vsShown'); ok(vs1 > 100 && vs1 < 900, `cockpit: VSI lags (shows ${Math.round(vs1)} of 1000 after 1.5 s)`);
   await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click()); ok(/أعلى قليلاً/.test(await pg.textContent('#failOut')), 'cockpit: alternate static demo'); await pg.evaluate(() => document.querySelector('[data-f="backup"]').click()); ok(/الوضع الاحتياطي/.test(await pg.textContent('#failOut')), 'cockpit: DISPLAY BACKUP demo');
   await pg.evaluate(() => document.querySelector('[data-p="classic"]').click()); await pg.waitForTimeout(400); await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="vac"]').click()); ok(/الفاكيوم/.test(await pg.textContent('#failOut')), 'cockpit: classic panel and vacuum failure');
+  ok(pg._ck === 1, `cockpit: the texts of check, sim and fail came from GET /api/cockpit/1, asked once for the whole visit (${pg._ck} requests)`);
   // every card on both panels and both NXi variants: a {{fact:key}} is its value only when the fact is verified (content/facts + facts.d),
   // a fact under review is «قيد التحقق» with no number, and no card shows «؟» (an unknown key); ignition_switch's year is in facts.d
   { const FX = {}; for (const f of [path.join(path.dirname(__dirname), 'content/facts/c172s.json'), ...fs.readdirSync(path.join(path.dirname(__dirname), 'content/facts.d')).map((x) => path.join(path.dirname(__dirname), 'content/facts.d', x))]) for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!FX[x.key]) FX[x.key] = x;
@@ -144,6 +150,26 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   const sb = await pg.evaluate('({n:__ck.spots().length, std:__ck.spots().includes("standby_2017_2022"), blocked:(()=>{try{localStorage;return false}catch(e){return true}})()})');
   ok(sb.blocked && sb.n >= 60 && sb.std && !pg._errs.length, `cockpit: with storage blocked it starts and switches to the 2017–2022 standby instruments ${JSON.stringify(sb)} ${pg._errs.join(' | ')}`);
   await pg.close();
+  // the paid mode texts are not in the page (content/c172/cockpit-modes.json → GET /api/cockpit/1): signed out, the lock box and no request;
+  // refused (402), «نصوص هذا الوضع للمشتركين» with a retry while the sliders and failure buttons still work; the retry loads the checklist
+  pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+  await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  const lk = []; for (const m of ['check', 'sim', 'fail']) { await pg.evaluate((m) => __ck.setMode(m), m); lk.push(/للمشتركين في قسم سيسنا 172/.test(await pg.textContent('#ckMode')) && !(await pg.$('#ckNext, .sims, [data-f]'))); }
+  ok(lk.every(Boolean) && pg._ck === 0, `cockpit: signed out, check, sim and fail show the lock box and the page never asks for the texts (${lk}, ${pg._ck} requests)`);
+  pg._errs.forEach((e) => fails.push('cockpit signed out: ' + e)); await pg.close();
+  pg = await page({ ckSt: 402 }); await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  await pg.evaluate('__ck.setMode("check")'); await pg.waitForSelector('[data-ckretry]', { timeout: 5000 }).catch(() => {});
+  const no = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, next:!!document.querySelector("#ckNext"), retry:!!document.querySelector("[data-ckretry]")})');
+  await pg.evaluate('__ck.setMode("sim")'); const ns = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, sl:document.querySelectorAll(".sims input[type=range]").length})');
+  await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click());
+  const nf = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, out:document.querySelector("#failOut").textContent, on:document.querySelector("[data-f=alt_static]").getAttribute("aria-pressed")})');
+  ok(/نصوص هذا الوضع للمشتركين/.test(no.t) && !no.next && no.retry && /نصوص هذا الوضع للمشتركين/.test(ns.t) && ns.sl === 6 && !/حرّك المنزلقات/.test(ns.t) && /نصوص هذا الوضع للمشتركين/.test(nf.t) && nf.out === '' && nf.on === 'true',
+    `cockpit: refused (402), check shows «نصوص هذا الوضع للمشتركين» and a retry; sim keeps its six sliders and fail its buttons, without the texts ${JSON.stringify([no.next, no.retry, ns.sl, nf.out, nf.on])}`);
+  { let open; pg._ckSt = 200; pg._ckGate = new Promise((o) => (open = o)); await pg.evaluate('__ck.setMode("check")'); await pg.evaluate(() => document.querySelector('[data-ckretry]').click()); await pg.waitForTimeout(150);
+    const wait = await pg.evaluate('!!document.querySelector("#ckWait")'); open(); await pg.waitForSelector('#ckNext', { timeout: 5000 }).catch(() => {});
+    const got = await pg.evaluate('({next:!!document.querySelector("#ckNext"), t:document.querySelector("#ckMode").textContent})');
+    ok(wait && got.next && /الخطوة 1 من 20/.test(got.t) && pg._ck === 2, `cockpit: the retry shows «جارٍ تحميل…» and then the checklist (${wait}, ${got.next}, ${pg._ck} requests)`); }
+  pg._errs.forEach((e) => fails.push('cockpit refused: ' + e)); await pg.close();
   // ---- account page («حسابي»): entitlements, renewal, prices in USD and IQD, reminder, code box, journey, payments
   pg = await page(); await pg.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: ['mock'],
     ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z', source: 'mock' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }], progress: {}, payments: [{ ref: 'BRJ-X', section_id: 1, provider: 'mock', amount: 15000, currency: 'IQD', status: 'paid', created_at: '2026-12-01T00:00:00Z' }],

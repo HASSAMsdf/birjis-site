@@ -2,11 +2,13 @@
 //   GET /api/lesson/:section/:id     a lesson body (+ the facts and glossary terms it uses). Free lessons (first of each unit) need no entitlement.
 //   GET /api/part/:section/:id       a detailed part card
 //   GET /api/legacy/lesson/:book/:i   the text of an airliner-library lesson (sections 2 and 3 share the library; tools/pages/legacy_split.mjs)
+//   GET /api/cockpit/1               the texts of the Cessna cockpit's subscriber modes (checklist steps, simulation and failure explanations,
+//                                    content/c172/cockpit-modes.json): section 1 or an admin, no free variant
 // The data comes from build/paid/content.json, bundled INTO this function at build time (tools/pages/paid.mjs), never published as a file.
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
 import { json as j0, currentUser, isAdmin, isActive } from "../lib/acct.mjs"; import { hasEntitlement, migrateLegacy } from "../lib/commerce.mjs";
 import BUNDLE from "../../build/paid/content.json" with { type: "json" };
-export const config = { path: ["/api/lesson/*", "/api/part/*", "/api/legacy/*"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
+export const config = { path: ["/api/lesson/*", "/api/part/*", "/api/legacy/*", "/api/cockpit/*"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 const json = (s, o) => j0(s, o, { "cache-control": "private, no-store" });
 const paid = () => globalThis.__BIRJIS_TEST_PAID || BUNDLE;
 function factsOf(doc, P) { const out = {}; for (const m of JSON.stringify(doc).matchAll(/\{\{fact:([^}]+)\}\}/g)) if (P.facts[m[1]]) out[m[1]] = P.facts[m[1]]; return out; }
@@ -24,6 +26,10 @@ export default async (req, context) => {
     if (lg) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), L = P.legacy?.hand?.[`${lg[1]}:${lg[2]}`]; if (!L) return json(404, { error: "not_found" });
       if (!(await anyOf(req, P.legacy.sections || [2, 3]))) { const u = await currentUser(req); return json(u ? 402 : 401, { error: u ? "subscribers_only" : "signin", sections: P.legacy.sections || [2, 3] }); }
       return json(200, { lesson: L, en: P.legacy.en?.[`${lg[1]}:${lg[2]}`] || {} }); }   // en: the lesson's English translations (left the page's dictionary)
+    const ck = new URL(req.url).pathname.match(/^\/api\/cockpit\/(\d)$/);
+    if (ck) { if (req.method !== "GET") return json(405, { error: "method" }); const M = ck[1] === "1" ? paid().cockpit_modes : null; if (!M) return json(404, { error: "not_found" });
+      const a = await allowed(req, 1); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: 1 });
+      return json(200, { modes: M, facts: factsOf(M, paid()) }); }
     const m = new URL(req.url).pathname.match(/^\/api\/(lesson|part)\/(\d)\/([A-Za-z0-9_\-]{1,80})$/); if (!m || req.method !== "GET") return json(404, { error: "not_found" });
     const [, kind, s, id] = m, sec = Number(s), P = paid();
     if (kind === "lesson") {

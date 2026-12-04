@@ -1,13 +1,16 @@
 // Birjis interactive Cessna 172S cockpit: an original SVG panel (G1000 NXi-style, 2017–2022 or 2023+, and a classic six-pack).
 // The panel is never mirrored (dir=ltr) — only cards and text are RTL. Every hotspot is <g role="button" tabindex="0" aria-label>.
 // Modes: explore (free) · «أين الجهاز؟» quiz · checklist (our own words, refer to the POH) · simple simulation (no physics) · failures.
-// Hotspot texts come from content/c172/cockpit.json; airspeed arcs, standard rate and the gyro realign interval from the verified facts (opts.facts).
+// Hotspot texts come from content/c172/cockpit.json; airspeed arcs and the standard rate from the verified facts (opts.facts).
 //
 // mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
 // the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
 // opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b")
 //       facts ({key:{value,unit,status}}, verified values only are shown) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
 //       theme ("light"|"dark": the tokens of .cockpit-app[data-theme], base.css)
+//       loadModes() → Promise<the paid texts of check, sim and fail (content/c172/cockpit-modes.json) | null>: asked once, only while paid
+//       noTextsHTML(mode) (the box shown in a paid mode when those texts are not available in this copy)
+// This file carries no paid text: the checklist steps and the simulation and failure explanations come only from loadModes/setModesData.
 // The animation loop runs only while a moving mode is open, the root is in the document and the page is visible; unmount() stops it for good
 // and empties the root.
 import CK from "../../../content/c172/cockpit.json" with { type: "json" };
@@ -26,13 +29,14 @@ export function mountCockpit(root, opts = {}) {
   const FA = opts.facts || {}, F = Object.fromEntries(Object.entries(FA).filter(([, f]) => f && f.status === "verified"));
   const range = (k) => String(F[k]?.value ?? "").split("–").map(Number);
   const ARCS = { white: range("speed.arc_white"), green: range("speed.arc_green"), yellow: range("speed.arc_yellow"), red: Number(F["speed.redline"]?.value) };
-  const STD = Number(F["phak.standard_rate"]?.value) || 3, REALIGN = Number(F["phak.hi_realign"]?.value) || 15;
+  const STD = Number(F["phak.standard_rate"]?.value) || 3;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // {{fact:key}} → «value unit»; a fact still under review shows «قيد التحقق» and no number; an unknown key «؟» (validate:content refuses it)
   const factTxt = (s) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; if (f) return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
     return FA[k] ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟"; });
   const ids = (h) => (Array.isArray(h) ? h : String(h || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
-  let PAID = !!opts.paid, dead = false;
+  let PAID = !!opts.paid, dead = false, MODES;
+  const noTexts = typeof opts.noTextsHTML === "function" ? opts.noTextsHTML : () => `<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع للمشتركين</strong>تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.${typeof opts.loadModes === "function" ? ` <button class="btn ghost" data-ckretry>أعد المحاولة</button>` : ""}</div>`;
   let panel = opts.panel === "classic" ? "classic" : "nxi", variant = ["2017-2022", "2023+"].includes(opts.variant) ? opts.variant : store.get("birjis-ck-var") || "2023+", modeName = "explore", HL = ids(opts.highlight);
   if (!["2017-2022", "2023+"].includes(variant)) variant = "2023+";
   const setTheme = (t) => { if (THEMES.includes(t)) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme"); };
@@ -228,47 +232,49 @@ export function mountCockpit(root, opts = {}) {
     const id = QZ.ids[QZ.i]; modeBox.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(HS[id].name_ar)}؟</h3><p class="muted" dir="ltr" style="text-align:end">${esc(HS[id].name_en)}</p><p id="qzFb" aria-live="assertive"></p>`; }
   function quizAnswer(id) { const need = QZ.ids[QZ.i], ok = id === need, fb = root.querySelector("#qzFb"); if (!fb || !spots[need]) return; spots[need].classList.add("ok"); if (!ok) spots[id]?.classList.add("no");
     if (ok) QZ.score++; fb.textContent = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${HS[need].name_ar}`; QZ.i++; setTimeout(() => { if (dead) return; Object.values(spots).forEach((s) => s.classList.remove("ok", "no")); quizAsk(); }, ok ? 700 : 1800); }
-  // checklist (our own words; the order follows the reference sequence of the brief's appendix D — always use the POH checklist of your aircraft)
-  const STEPS_OF = () => [
-    ["", "قبل التشغيل", "أكمل الفحص الخارجي، وأحِط الركاب بالسلامة، واضبط المقاعد والأحزمة."], ["parking_brake", "قبل التشغيل", "اختبر الفرامل ثم ثبّت فرامل الوقوف."],
-    [panel === "nxi" ? "cb_ess_bus" : "light_switches_breakers", "قبل التشغيل", "تأكد أن كل قواطع الدوائر داخلة."], [panel === "nxi" ? "electrical_switches" : "light_switches_breakers", "قبل التشغيل", "المعدات الكهربائية كلها مطفأة."],
-    [panel === "nxi" ? "avionics_switch" : "radio_stack", "قبل التشغيل", "مفتاح الإلكترونيات مطفأ حتى لا تتعرض الأجهزة لتذبذب جهد التشغيل."], ["fuel_selector", "قبل التشغيل", "منتقي الوقود على «كلاهما» (BOTH)."], ["fuel_shutoff_valve", "قبل التشغيل", "صمام قطع الوقود مدفوع للداخل (الوقود يتدفق)."],
-    ["throttle", "التشغيل", "افتح الخانق قليلاً جداً."], ["mixture", "التشغيل", "الخليط على القطع الكامل في البداية."],
-    ...(panel === "nxi" ? [["stby_batt_switch", "التشغيل", "اختبر البطارية الاحتياطية: المصباح يبقى مضيئاً طوال الاختبار، ثم ضعها على وضع التسليح (ARM) وتأكد أن الشاشة الرئيسية اشتغلت."], ["eis_strip", "التشغيل", "لا علامات X حمراء على مؤشرات المحرك، وقراءات النواقل والبطارية ضمن ما تطلبه قائمة POH."]] : []),
-    ["", "التشغيل", "تأكد أن منطقة المروحة خالية تماماً من الناس والأشياء."], ["master_switch", "التشغيل", "المفتاح الرئيسي تشغيل."], [panel === "nxi" ? "electrical_switches" : "light_switches_breakers", "التشغيل", "ضوء المنارة تشغيل لتحذير من حولك."],
-    ["ignition_switch", "التشغيل", "أدر مفتاح الإشعال إلى البدء، وقدّم الخليط بنعومة عندما يدور المحرك، ثم اترك المفتاح يرجع إلى «كلاهما»."], [panel === "nxi" ? "eis_strip" : "oil_temp_press", "بعد التشغيل", "تأكد فوراً من ارتفاع ضغط الزيت، ومن أن المولد يشحن."],
-    [panel === "nxi" ? "avionics_switch" : "radio_stack", "بعد التشغيل", "الإلكترونيات تشغيل، ثم راجع قاعدة البيانات على الشاشة متعددة الوظائف."], [panel === "nxi" ? "crs_baro" : "altimeter", "بعد التشغيل", "اضبط مقياس الارتفاع (والاحتياطي) على الضغط المحلي."],
-    ["flap_lever_indicator", "بعد التشغيل", "القلّابات للأعلى."], ["parking_brake", "بعد التشغيل", "حرّر فرامل الوقوف عندما تكون جاهزاً للدرج."],
-  ];
-  function checkStart() { let i = 0; const STEPS = STEPS_OF(); const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
-      modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p><p class="muted">${esc(phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${STEPS.length}</bdi></p><p style="font-size:18px">${esc(t)}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>السابق</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "التالي" : "من البداية"}</button></div>`;
+  // the paid texts of check, sim and fail (content/c172/cockpit-modes.json, GET /api/cockpit/1): the mode code stays here, the words do not.
+  // MODES: undefined = not asked yet · "loading" · null = not available here · the object once it arrived (opts.loadModes or setModesData)
+  const texts = () => { if (MODES && typeof MODES === "object") return MODES; if (MODES === undefined && PAID && typeof opts.loadModes === "function") loadModes(); return null; };
+  const waitBox = (m) => (MODES === "loading" ? `<p class="muted" id="ckWait">جارٍ تحميل نصوص هذا الوضع…</p>` : noTexts(m));
+  function checkStart() { const T = texts(); if (!T) { modeBox.innerHTML = waitBox("check"); return; }
+    let i = 0; const STEPS = T.checklist.filter((s) => (s.panels || []).includes(panel)).map((s) => [(s.hotspots || {})[panel] || "", s.phase_ar, s.step_ar]); if (!STEPS.length) { modeBox.innerHTML = noTexts("check"); return; }
+    const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
+      modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p><p class="muted">${esc(phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${STEPS.length}</bdi></p><p style="font-size:18px">${factTxt(t)}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>السابق</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "التالي" : "من البداية"}</button></div>`;
       root.querySelector("#ckPrev").onclick = () => { i = Math.max(0, i - 1); show(); }; root.querySelector("#ckNext").onclick = () => { i = (i + 1) % STEPS.length; show(); }; }; show(); }
-  function simUI(m) { runLoop();
+  // sim and fail: the sliders and failure buttons work without the texts; the explanations come with them
+  const effect = (f) => { const T = texts(), x = T && T.failures ? T.failures[f] : null; return x ? factTxt(x.effect_ar) : ""; };
+  function simUI(m) { runLoop(); const T = texts();
     const sl = (k, label, min, max, step = 1) => `<label class="field">${label} <output id="o_${k}">${S[k]}</output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}"></label>`;
-    modeBox.innerHTML = m === "sim" ? `<p class="muted">حرّك المنزلقات وراقب الأجهزة. لا فيزياء هنا: الهدف فهم ماذا يعرض كل جهاز. أقواس عداد السرعة من بيانات الطائرة.</p>
+    modeBox.innerHTML = m === "sim" ? `${T ? `<p class="muted">${factTxt(T.sim_intro_ar)}</p>` : waitBox(m)}
       <div class="sims">${sl("ias", "السرعة IAS (kt)", 0, 170)}${sl("alt", "الارتفاع (ft)", 0, 12000, 50)}${sl("pitch", "الميل الطولي °", -20, 20)}${sl("roll", "الميلان °", -45, 45)}${sl("vs", "معدل الصعود (ft/min)", -1500, 1500, 50)}${sl("rpm", "RPM", 0, 2800, 10)}</div>
-      <p id="simOut" class="muted"></p>${panel === "classic" ? `<button class="btn ghost" id="realign">اضبط مؤشر الاتجاه على البوصلة</button> <small class="muted">ينحرف الجيروسكوب مع الوقت: أعد ضبطه نحو كل ${REALIGN} دقيقة (مسرَّع هنا للعرض).</small>` : ""}`
-      : `<p class="muted">جرّب الأعطال وراقب كيف تتغير القراءات (القيم هنا للعرض فقط).</p><div class="toolbar"><button class="btn ghost" data-f="alt_static" aria-pressed="${S.alt_static}">مصدر الضغط الساكن البديل</button>${panel === "classic" ? `<button class="btn ghost" data-f="vac" aria-pressed="${S.vac}">فشل الفاكيوم</button>` : `<button class="btn ghost" data-f="backup" aria-pressed="${S.backup}">زر DISPLAY BACKUP</button>`}</div><p id="failOut"></p><p id="simOut" class="muted"></p>`;
+      <p id="simOut" class="muted"></p>${panel === "classic" ? `<button class="btn ghost" id="realign">اضبط مؤشر الاتجاه على البوصلة</button>${T ? ` <small class="muted">${factTxt(T.sim_realign_ar)}</small>` : ""}` : ""}`
+      : `${T ? `<p class="muted">${factTxt(T.fail_intro_ar)}</p>` : waitBox(m)}<div class="toolbar"><button class="btn ghost" data-f="alt_static" aria-pressed="${S.alt_static}">مصدر الضغط الساكن البديل</button>${panel === "classic" ? `<button class="btn ghost" data-f="vac" aria-pressed="${S.vac}">فشل الفاكيوم</button>` : `<button class="btn ghost" data-f="backup" aria-pressed="${S.backup}">زر DISPLAY BACKUP</button>`}</div><p id="failOut"></p><p id="simOut" class="muted"></p>`;
     modeBox.querySelectorAll("input[type=range]").forEach((r) => r.addEventListener("input", () => { S[r.dataset.k] = Number(r.value); modeBox.querySelector("#o_" + r.dataset.k).textContent = r.value; }));
     modeBox.querySelector("#realign")?.addEventListener("click", () => (S.hiDrift = 0));
     modeBox.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { const f = b.dataset.f; S[f] = !S[f]; b.setAttribute("aria-pressed", String(S[f])); const o = modeBox.querySelector("#failOut");
-      if (f === "alt_static") { if (S[f]) S.pulse = 500; o.textContent = S[f] ? "مع المصدر البديل (هواء المقصورة أقل ضغطاً): مقياس الارتفاع يقرأ أعلى قليلاً، والسرعة أعلى قليلاً، والـVSI يُظهر صعوداً لحظياً ثم يستقر." : ""; }
-      if (f === "vac") { S.t = 0; o.textContent = S[f] ? "فشل الفاكيوم: مؤشر الشفط ينخفض ويظهر تنبيه الفاكيوم، ومؤشرا الموقف والاتجاه يفقدان دقتهما تدريجياً. اعتمد على منسق الانعطاف (كهربائي) والبوصلة والأجهزة الهوائية." : ""; }
-      if (f === "backup") { inst.mfdScr?.setAttribute("fill", S[f] ? "#000" : "#0b1626"); inst.mfdMap?.setAttribute("visibility", S[f] ? "hidden" : "visible"); o.textContent = S[f] ? "الوضع الاحتياطي: الشاشة المتبقية تعرض معلومات الطيران الأساسية ومعها شريط المحرك. هذا ما يحدث أيضاً عند فشل إحدى الشاشتين." : ""; } })); }
+      if (f === "alt_static") { if (S[f]) S.pulse = 500; }
+      if (f === "vac") S.t = 0;
+      if (f === "backup") { inst.mfdScr?.setAttribute("fill", S[f] ? "#000" : "#0b1626"); inst.mfdMap?.setAttribute("visibility", S[f] ? "hidden" : "visible"); }
+      o.innerHTML = S[f] ? effect(f) : ""; })); }
+  // the texts arrive (or turn out to be unavailable): an open check, sim or fail mode is drawn again with them
+  function loadModes() { MODES = "loading"; Promise.resolve().then(() => opts.loadModes()).then((d) => d, () => null).then((d) => { if (!dead && MODES === "loading") setModesData(d); }); }
+  function setModesData(d) { if (dead) return; MODES = d && typeof d === "object" && Array.isArray(d.checklist) ? d : null; if (["check", "sim", "fail"].includes(modeName)) setMode(modeName); }
+  modeBox.addEventListener("click", (e) => { if (e.target.closest("[data-ckretry]")) { if (MODES === null) MODES = undefined; setMode(modeName); } });
 
   root.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { panel = b.dataset.p; root.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-selected", String(x === b))); root.querySelector(".ck-var").hidden = panel !== "nxi"; build(); setMode(modeName); }));
   root.querySelector("#ckVar").addEventListener("change", (e) => { variant = e.target.value; store.set("birjis-ck-var", variant); build(); setMode(modeName); });
   root.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
   root.querySelector(`[data-p="${panel}"]`).setAttribute("aria-selected", "true"); root.querySelector(`[data-p="${panel === "nxi" ? "classic" : "nxi"}"]`).setAttribute("aria-selected", "false"); root.querySelector(".ck-var").hidden = panel !== "nxi";
-  build(); setMode("explore");
+  build(); setMode("explore"); if (PAID && typeof opts.loadModes === "function") loadModes();
 
   return {
     spots: () => Object.keys(spots), S, setMode, setTheme,
     get paid() { return PAID; },
     // a sign-in or a payment after the mount: the open mode is drawn again (lock box or the mode itself)
-    setPaid(p) { if (dead) return; const was = PAID; PAID = !!p; if (was !== PAID) setMode(modeName); },
+    setPaid(p) { if (dead) return; const was = PAID; PAID = !!p; if (PAID && !was && MODES === null) MODES = undefined;   // a new subscriber asks again
+      if (PAID && MODES === undefined && typeof opts.loadModes === "function") loadModes(); if (was !== PAID) setMode(modeName); },
     highlight(h) { if (dead) return; HL = ids(h); highlight(HL.filter((x) => spots[x])); },
-    setModesData() {},   // the paid mode texts (content/c172/cockpit-modes.json) arrive here once they leave this file
+    setModesData,
     unmount() { if (dead) return; stopLoop(); dead = true; detach(); root.innerHTML = ""; root.removeAttribute("data-theme"); },
   };
 }

@@ -6,9 +6,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
-const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex");
+const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex"), CK_SECRET = "خطوة-سرية-من-قائمة-الفحص-" + crypto.randomBytes(4).toString("hex");
 globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
-  parts: { wing: { id: "wing", description_ar: "x" } }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } } }, facts: {}, glossary: {} };
+  parts: { wing: { id: "wing", description_ar: "x" } },
+  cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
 const SITE = "https://birjis3.netlify.app";
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
@@ -53,6 +54,19 @@ r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(
 await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "revoked entitlement is refused");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: ADM }); ok(r.st === 200, "admin can read paid content");
+// the texts of the cockpit's subscriber modes (GET /api/cockpit/1, content/c172/cockpit-modes.json): section 1 or an admin, private, no free variant
+{ const CK = "/api/cockpit/1", has = (x) => JSON.stringify(x.j || {}).includes(CK_SECRET), pv = (x) => x.cc === "private, no-store";
+  let k = await call(fns.content, CK); ok(k.st === 401 && k.j.error === "signin" && !has(k) && pv(k), "cockpit mode texts without sign-in -> 401 (private, no-store)");
+  k = await call(fns.content, CK, undefined, { cookie: B }); ok(k.st === 402 && k.j.error === "subscribers_only" && !has(k) && pv(k), "cockpit mode texts signed in without section 1 -> 402 (private, no-store)");
+  const S2 = await signup("cockpit-s2@example.com"); await C.grant(await uid("cockpit-s2@example.com"), 2, 365, "admin", null);
+  k = await call(fns.content, CK, undefined, { cookie: S2 }); ok(k.st === 402 && !has(k), "cockpit mode texts: section 2 alone does not open them -> 402");
+  const S1 = await signup("cockpit-s1@example.com"), u1 = await uid("cockpit-s1@example.com"); await C.grant(u1, 1, 365, "admin", null);
+  k = await call(fns.content, CK, undefined, { cookie: S1 }); ok(k.st === 200 && has(k) && Array.isArray(k.j.modes.checklist) && pv(k), "cockpit mode texts: section 1 -> 200 with the steps (private, no-store)");
+  await C.setExpiry(u1, 1, Date.now() - 1000, "admin", "test expired"); k = await call(fns.content, CK, undefined, { cookie: S1 }); ok(k.st === 402 && !has(k), "cockpit mode texts: an expired section 1 -> 402");
+  k = await call(fns.content, CK, undefined, { cookie: ADM }); ok(k.st === 200 && has(k) && pv(k), "cockpit mode texts: an admin -> 200 (private, no-store)");
+  k = await call(fns.content, "/api/cockpit/2", undefined, { cookie: ADM }); const k0 = await call(fns.content, "/api/cockpit/0");
+  ok(k.st === 404 && !has(k) && k0.st === 404 && !has(k0), "cockpit mode texts: no other variant (/api/cockpit/2, /api/cockpit/0 -> 404)");
+  k = await call(fns.content, CK, {}, { cookie: ADM }); ok(k.st === 405 && !has(k), "cockpit mode texts: POST -> 405"); }
 
 // ---- the browser cannot write entitlements: no route takes one, and progress ignores foreign fields
 const before = (await cm.list("ent/")).length;
@@ -805,12 +819,20 @@ const publicText = lessonFiles.filter((lf) => free.has(path.basename(lf, ".json"
 for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const P = JSON.parse(fs.readFileSync(path.join(partDir, pf)));
   const cand = [P.description_ar || "", ...(P.inspection_ar || []), ...(P.pilot_notes_ar || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
   for (const probe of cand.slice(0, 3)) partProbes.push([P.id, probe]); }
-// the tripwire and the lesson and part probes over a set of files; returns their expanded texts
+// the cockpit's subscriber-mode texts (content/c172/cockpit-modes.json: checklist steps, simulation and failure explanations) left the public
+// cockpit JS for GET /api/cockpit/1: every sentence of them is a probe, unless it is public anyway (a free lesson, the hotspot cards)
+const ckProbes = []; { const f = path.join(ROOT, "content/c172/cockpit-modes.json"), pub = publicText + fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
+  if (fs.existsSync(f)) { const M = JSON.parse(fs.readFileSync(f, "utf8")), all = [...M.checklist.map((x) => x.step_ar), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, ...Object.values(M.failures).map((x) => x.effect_ar)];
+    for (const t of all) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/).map((x) => x.trim()).filter((x) => x.length > 15 && !pub.includes(x))) ckProbes.push(probe); } }
+ok(ckProbes.length >= 25, `cockpit mode texts: ${ckProbes.length} probes from content/c172/cockpit-modes.json`);
+// the tripwire and the lesson, part and cockpit probes over a set of files; returns their expanded texts
 const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 }, pages = files.map((f) => LEAK.expand(fs.readFileSync(f, "utf8"), st)), rel = (i) => path.relative(ROOT, files[i]);
   let trips = 0, leaks = 0, pleaks = 0;
   pages.forEach((txt, i) => { for (const h of LEAK.hitsIn(txt)) { trips++; console.log("LEAK tripwire", rel(i), h); } });
   for (const [id, probe] of lessonProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { leaks++; console.log("LEAK", id, "in", rel(i)); } });
   for (const [id, probe] of partProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", id, "in", rel(i)); } });
+  let cleaks = 0; for (const probe of ckProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { cleaks++; console.log("LEAK cockpit mode text in", rel(i) + ":", probe.slice(0, 40)); } });
+  ok(cleaks === 0, `no paid cockpit-mode text (checklist steps, simulation and failure explanations) in ${where} (${ckProbes.length} probes, ${files.length} files)`);
   ok(!trips && !st.failed && st.opened >= minPayloads, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key in ${where} (${files.length} files, ${st.opened} compressed payloads opened${st.failed ? ", " + st.failed + " UNREADABLE" : ""})`);
   ok(pleaks === 0, `no paid part-card text in ${where} (${partProbes.length} probes)`);
   ok(leaks === 0, `no paid lesson text in ${where} (${lessonProbes.length} lessons probed, ${files.length} files)`);

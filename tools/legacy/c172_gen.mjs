@@ -184,7 +184,7 @@ export const TARGETS = {
 };
 
 // what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs)
-const PAID_KEY = /(?<![.\w$])(["']?)(?:objectives_ar|choices_ar|explain_ar|description_ar|location_ar|inspection_ar|pilot_notes_ar)\1\s*:|BIRJIS_C172_REVIEW/;
+const PAID_KEY = /(?<![.\w$])(["']?)(?:objectives_ar|choices_ar|explain_ar|description_ar|location_ar|inspection_ar|pilot_notes_ar|phase_ar|step_ar|sim_intro_ar|sim_realign_ar|fail_intro_ar|effect_ar)\1\s*:|BIRJIS_C172_REVIEW/;
 export const FORBIDDEN = [[/<\/?script/i, "<script or </script (ends the page's script)"], [/<!--/, "<!-- (HTML comment in a classic script)"], [/^\s*-->/m, "a line starting --> (HTML comment)"],
   [/\bimport\s*\(/, "import( (the page is one classic script)"], [/نسخة المراجعة/, "the review copy's name"], [/href="atlas\.html"|index\.html#E|#part-/, "a review-copy link"], [PAID_KEY, "a paid field as an object key, or the review payload"]];
 export function problems(code) { return FORBIDDEN.filter(([re]) => re.test(code)).map(([, what]) => what); }

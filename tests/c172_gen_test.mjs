@@ -24,7 +24,8 @@ import LEAK from "./lib/leak.cjs";
 const require = createRequire(import.meta.url), acorn = require("acorn");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
-const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar"];
+const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
+  "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];   // the last six: content/c172/cockpit-modes.json
 // generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs).
 // A paid field as an object key stays forbidden in them too (4), and C7D itself, the data, is checked for paid field names in 7.
 const READS_PAID = new Set(["src/js/186h-x_c172_data.gen.js"]);
