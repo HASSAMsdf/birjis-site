@@ -7,9 +7,9 @@
    Subscription page (#acPlans): what is free and what the subscription opens, the price, how to pay, the current state with the
    days left, the payment history, and short answers. Nothing here invents a price: $50 is the owner's, dinars only if PRICE_IQD is set. */
 const AC_FEAT=[
-  ["المجسّمات ثلاثية الأبعاد للطائرات الثلاث وسيسنا 172","3D models of the three airliners and the Cessna 172",1,1],
-  ["الأجزاء الرئيسية (41 بكل طائرة) بأسمائها ووظائفها","The main parts (41 per aircraft) with names and functions",1,1],
-  ["أول 25 درساً تفاعلياً","The first 25 interactive lessons",1,1],
+  ["المجسّمات ثلاثية الأبعاد للطائرات الأربع: A380 و747 و737 وسيسنا 172","3D models of the four aircraft: A380, 747, 737 and Cessna 172",1,1],
+  ["الأجزاء الرئيسية (41 بكل طائرة كبيرة، و100 قطعة للسيسنا) بأسمائها ووظائفها","The main parts (41 per airliner, 100 for the Cessna) with names and functions",1,1],
+  ACCT.v2?["أول درس من كل كتاب","The first lesson of each book",1,1]:["أول 25 درساً تفاعلياً","The first 25 interactive lessons",1,1],   /* the website (v2) frees lesson 1 of each book (legacy_split.mjs); the Claude copies the first 25 */
   ["القاموس، المحاكي، القمرة، بطاقات AMM التدريبية والدفتر","Glossary, simulator, flight deck, training AMM cards and notebook",1,1],
   ["كل الدروس: 274 درساً في 14 كتاباً","Every lesson: 274 lessons in 14 books",0,1],
   ["تفاصيل كل القطع الفرعية (193 قطعة): المكوّنات والمثبّتات ونقاط الفحص","Details of every sub-part (193): components, fasteners and inspection points",0,1],
@@ -69,7 +69,7 @@ function acGateRender(msg){
       <button type="submit" class="btn pri">${nw?acL("أنشئ الحساب وابدأ","Create the account and start"):acL("دخول","Sign in")}</button>
     </form>
     <p class="acSw">${nw?`${acL("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acgm="login">${acL("سجّل دخولك","Sign in")}</button>`:`${acL("أول مرة هنا؟","First time here?")} <button type="button" class="lnk" data-acgm="new">${acL("أنشئ حساباً مجانياً","Create a free account")}</button>`}</p>
-    <p class="acGateFree">${acL("الحساب مجاني: المجسّمات ثلاثية الأبعاد والأجزاء الرئيسية وأول 25 درساً. والاشتراك يفتح كل شي.","The account is free: the 3D models, the main parts and the first 25 lessons. The subscription opens everything.")}</p>
+    <p class="acGateFree">${ACCT.v2?acL("الحساب مجاني: مجسّمات الطائرات الأربع وأجزاؤها الرئيسية وأول درس من كل كتاب. وكل قسم باشتراك سنوي يفتح دروسه وقطعه.","The account is free: the four aircraft's 3D models, their main parts and the first lesson of each book. Each section's yearly subscription opens its lessons and parts."):acL("الحساب مجاني: مجسّمات الطائرات الأربع وأجزاؤها الرئيسية وأول 25 درساً. والاشتراك يفتح كل شي.","The account is free: the four aircraft's 3D models, their main parts and the first 25 lessons. The subscription opens everything.")}</p>
     <div class="acGateFt"><div class="acLangSw" role="group" aria-label="${acL("لغة الموقع","Site language")}"><button type="button" data-acglang="ar" lang="ar" aria-pressed="${IL.lang!=="en"}">العربية</button><button type="button" data-acglang="en" lang="en" aria-pressed="${IL.lang==="en"}">English</button></div>
       <p class="status">${acL("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة. نحفظ بريدك لحسابك واشتراكك فقط، وكلمة السر تُحفظ مشفّرة.","For educational use only, not for operation or maintenance. We keep your email only for your account and subscription; the password is stored hashed.")}</p></div>
   </div>`;

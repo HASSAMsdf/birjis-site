@@ -161,7 +161,7 @@ ${RV_CSS}
 </div>
 <div class="rv-app"><p>المجسّم الجديد لسيسنا 172 يشتغل هنا بلا خادم: 100 قطعة مسمّاة، والتفكيك، والأشعة السينية، والمقطع، والأنظمة، ومختبر المحرك، والجولات الموجّهة. اضغط أي قطعة لتفتح بطاقتها هنا.</p><a class="btn" href="c172.html">افتح المجسّم ثلاثي الأبعاد (100 قطعة)</a></div>
 ${REPORT ? `<div class="rv-app"><p>التقرير النهائي: شنو خلص بالأرقام، شلون تجرّبه، شنو نحتاج منك، والمخاطر الباقية.</p><a class="btn" href="#report">اقرأ التقرير النهائي</a></div>` : ""}
-<div class="rv-app"><p>التطبيق القديم (A380 و747 و737، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
+<div class="rv-app"><p>التطبيق القديم (A380 و747 و737 وسيسنا 172، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
 ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${lists[k].join("")}</ul>`).join("\n")}

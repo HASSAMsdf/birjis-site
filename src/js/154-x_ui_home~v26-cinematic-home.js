@@ -3,6 +3,8 @@
    (continue, shortcuts, daily picks) and the stage fades out and stops rendering.
    Only when WebGL works and the user has not asked for reduced motion; otherwise the plain dashboard Home is shown (x_ui_home.js).
    The same #view element is used for the stage and for the "plane" destination, so the scene is borrowed (environment "stage") and handed back. ---------- */
+/* four aircraft since the Cessna 172 joined the selector (A380, 747, 737, 172); the old three-aircraft line keeps its pair in ILDATA */
+ilExtra([["نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of four real aircraft. Take them apart, look inside, learn each part with simple lessons, then fly them yourself."]]);
 const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0};
 const UIS_CH={
   hero:{xray:false,spin:true,view:"three"},
@@ -46,10 +48,10 @@ function uiStageHTML(){
   <section class="idHero" data-ch="hero" aria-label="البداية"><div class="idIn">
     <span class="idEy">BIRJIS · الطائرات التفاعلية</span>
     <h2 class="idH">افتح الطائرة <em>قطعة قطعة</em></h2>
-    <p class="idSub">نموذج ثلاثي الأبعاد لثلاث طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
+    <p class="idSub">نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
     <div class="idCta">${go("go:parts","ابدأ الاستكشاف",true)}${go("go:fly","حلّق الآن")}</div>
     ${cont}
-    <div class="idSt"><div><b data-uicnt="${parts}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="3">0</b><span>طائرات</span></div></div>
+    <div class="idSt"><div><b data-uicnt="${parts}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="4">0</b><span>طائرات</span></div></div>
     <div class="idScroll" aria-hidden="true"><i></i><span>اسحب للأسفل</span></div>
   </div></section>
   ${card("out","01","من الخارج","دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحركات وجهاز الهبوط. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.",["الأجنحة","الذيل","المحركات","جهاز الهبوط"],go("go:parts","افتح المجسّم",true))}
