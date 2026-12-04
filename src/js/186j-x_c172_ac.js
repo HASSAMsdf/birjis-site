@@ -293,7 +293,8 @@ function c7Shown(F){ const o={}; Object.keys(F||{}).forEach(k=>{ const f=F[k]; o
 function c7CardHTML(p,F,state){
   const FV=c7Shown(F), T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,FV), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
   let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
-  if(IL.lang==="en") h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
+  /* said once per card: under the function line (c7ArNote, placed before this block is drawn) or else here */
+  if(IL.lang==="en"&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
   const d=String(p.description_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x)}</p>`).join(""));
   if(p.location_ar) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(p.location_ar)}</p>`);

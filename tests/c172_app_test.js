@@ -249,6 +249,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // the free function line stays Arabic: in English the card says so right under it, on a Cessna part only
     await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(500);
     ok(await pg.evaluate('(()=>{ const n=document.getElementById("c7ArNote"); return !!n&&n.previousElementSibling===document.getElementById("cSum")&&/Arabic only/.test(n.textContent); })()'), 'English Cessna card: «Arabic only for now» under the Arabic function line');
+    // with the detailed card shown (as /api/part/1 or the review copy draw it), the card still says it once
+    ok(await pg.evaluate('(()=>{ document.getElementById("c7Det").innerHTML=c7CardHTML({status:"published",description_ar:"وصف"},{},"fetch"); return document.getElementById("card").textContent.split("Arabic only for now").length-1; })()') === 1, 'English Cessna card with its detailed block: «Arabic only for now» once');
     // the card's group badge and a lock box read in the language's own direction inside the RTL card
     await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(600);
     const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);
