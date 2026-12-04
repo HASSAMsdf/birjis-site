@@ -1,12 +1,12 @@
 // Birjis interactive Cessna 172S cockpit: an original SVG panel (G1000 NXi-style, 2017–2022 or 2023+, and a classic six-pack).
 // The panel is never mirrored (dir=ltr) — only cards and text are RTL. Every hotspot is <g role="button" tabindex="0" aria-label>.
 // Modes: explore (free) · «أين الجهاز؟» quiz · checklist (our own words, refer to the POH) · simple simulation (no physics) · failures.
-// Hotspot texts come from content/c172/cockpit.json; airspeed arcs, standard rate and the gyro realign interval from the facts (opts.facts).
+// Hotspot texts come from content/c172/cockpit.json; airspeed arcs, standard rate and the gyro realign interval from the verified facts (opts.facts).
 //
 // mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
 // the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
 // opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b")
-//       facts ({key:{value,unit,status}}) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
+//       facts ({key:{value,unit,status}}, verified values only are shown) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
 //       theme ("light"|"dark": the tokens of .cockpit-app[data-theme], base.css)
 // The animation loop runs only while a moving mode is open, the root is in the document and the page is visible; unmount() stops it for good
 // and empties the root.
@@ -21,12 +21,16 @@ const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="tru
 const THEMES = ["light", "dark"];
 
 export function mountCockpit(root, opts = {}) {
-  const F = opts.facts || {}, store = opts.storage || safeStorage, lockHTML = typeof opts.lockHTML === "function" ? opts.lockHTML : DEFAULT_LOCK;
+  const store = opts.storage || safeStorage, lockHTML = typeof opts.lockHTML === "function" ? opts.lockHTML : DEFAULT_LOCK;
+  // the facts map (content/facts + facts.d, as tools/pages/paid.mjs merges them): only a VERIFIED value is ever drawn or written out
+  const FA = opts.facts || {}, F = Object.fromEntries(Object.entries(FA).filter(([, f]) => f && f.status === "verified"));
   const range = (k) => String(F[k]?.value ?? "").split("–").map(Number);
   const ARCS = { white: range("speed.arc_white"), green: range("speed.arc_green"), yellow: range("speed.arc_yellow"), red: Number(F["speed.redline"]?.value) };
   const STD = Number(F["phak.standard_rate"]?.value) || 3, REALIGN = Number(F["phak.hi_realign"]?.value) || 15;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const factTxt = (s) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; return f ? `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>` : "؟"; });
+  // {{fact:key}} → «value unit»; a fact still under review shows «قيد التحقق» and no number; an unknown key «؟» (validate:content refuses it)
+  const factTxt = (s) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; if (f) return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
+    return FA[k] ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟"; });
   const ids = (h) => (Array.isArray(h) ? h : String(h || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
   let PAID = !!opts.paid, dead = false;
   let panel = opts.panel === "classic" ? "classic" : "nxi", variant = ["2017-2022", "2023+"].includes(opts.variant) ? opts.variant : store.get("birjis-ck-var") || "2023+", modeName = "explore", HL = ids(opts.highlight);

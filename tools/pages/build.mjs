@@ -28,8 +28,11 @@ const DIAGRAMS = fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdir
 // ---------- assets: /v2/<hash>/ (bundled with esbuild: three.js 0.187 + the viewer + the cockpit, minified)
 const SRC = path.join(ROOT, "site/v2"); const tmp = path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
 const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
+// "birjis:facts": the facts the cockpit shows, content/facts + facts.d merged by the same rule as paid.mjs (loadFacts), as {key:{value,unit,status}}
+const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
+  b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(loadFacts().map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status }]))) })); } };
 await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, target: ["es2020", "chrome80", "safari14"],
-  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
 for (const extra of ["viewer/poster.svg"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
