@@ -196,8 +196,13 @@ function c7View(k){
     const V=c7View(view==="side"?"side":"plan"), r=V.rows.find(q=>"c7_"+q[0]===id);
     if(!r) return (THUMBS[key]="");
     const hl=r[1]==="int"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
-    const css=`<style>${THUMB_BASE}.hs{opacity:.2}.hs[data-id="${id}"]{fill:#F08A4B;stroke:#B83A08;stroke-width:2;opacity:1}</style>`;
-    return (THUMBS[key]=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${V.w} ${V.h}">${css}${V.gl}${V.thumbExt}${hl}</svg>`));
+    /* a part too small to see at thumbnail size (every outline under 24 units across: the trim tab, the drains, a cap) gets a ring
+       around each of its outlines */
+    const bx=r.slice(2).map(q=>{ const n=q.split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);
+      return [Math.min.apply(null,xs),Math.min.apply(null,ys),Math.max.apply(null,xs),Math.max.apply(null,ys)]; });
+    const mk=bx.every(b=>Math.max(b[2]-b[0],b[3]-b[1])<24)?bx.map(b=>`<circle class="mk" cx="${Math.round((b[0]+b[2])*5)/10}" cy="${Math.round((b[1]+b[3])*5)/10}" r="22"/>`).join(""):"";
+    const css=`<style>${THUMB_BASE}.hs{opacity:.2}.hs[data-id="${id}"]{fill:#F08A4B;stroke:#B83A08;stroke-width:2;opacity:1}.mk{fill:none;stroke:#B83A08;stroke-width:5}</style>`;
+    return (THUMBS[key]=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${V.w} ${V.h}">${css}${V.gl}${V.thumbExt}${hl}${mk}</svg>`));
   };
 })();
 
