@@ -252,10 +252,18 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const r = await pg.evaluate(CK_HITS), ids = Object.keys(r);
       const bad = ids.filter((id) => !r[id].own || r[id].stolen > Math.max(1, r[id].n * 0.02)).map((id) => `${id} ${JSON.stringify({ n: r[id].n, own: r[id].own, stolen: r[id].stolen, by: r[id].by })}`);
       ok(ids.length >= 30 && !bad.length, `cockpit ${panel} ${variant}: each of the ${ids.length} hotspots opens from its own drawing, none taken by another's invisible area: ${bad.join('; ')}`);
-      const wrong = [];
+      const wrong = [], leak = [];
       for (const id of ids) { if (!r[id].pt) continue; await pg.mouse.click(r[id].pt[0], r[id].pt[1]);
-        const sel = await pg.evaluate(() => { const s = document.querySelector('#tp .ck7host').shadowRoot.querySelector('.hs.sel'); return s ? s.dataset.id : null; }); if (sel !== id) wrong.push(`${id}→${sel}`); }
+        // the card it opens never holds the value of a fact that is not verified ("GDU 1050", "406", a year), its «قيد التحقق:» chip included
+        const c = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, s = sr.querySelector('.hs.sel'), F = C7D.facts, esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const parts = (k) => String(F[k].value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x)), K = Object.keys(F);
+          const ver = new Set(K.filter((k) => F[k].status === 'verified').flatMap(parts));   // 121.5 is verified in elt.freqs_im: not a leak
+          const t = sr.querySelector('#ckCard').textContent, shows = K.filter((k) => F[k].status !== 'verified').filter((k) => parts(k).filter((x) => !ver.has(x))
+            .some((x) => new RegExp(`(?<![\\w.])${esc(x)}(?![\\w.])`).test(t)));
+          return { sel: s ? s.dataset.id : null, shows }; });
+        if (c.sel !== id) wrong.push(`${id}→${c.sel}`); if (c.shows.length) leak.push(`${id}: ${c.shows.join(' ')}`); }
       ok(!wrong.length, `cockpit ${panel} ${variant}: a real click on each hotspot's drawing opens its own card ${wrong.join(', ')}`);
+      ok(!leak.length, `cockpit ${panel} ${variant}: no card shows the value of a fact under review (chip included) ${leak.join('; ')}`);
     }
     errs.forEach(e => ok(false, 'cockpit taps: ' + e)); await ctx.close(); }
   // 2c. the cockpit deep link at 1280×800 (tests/regression.js covers 390 and 1440): the fuel selector, the panel's lowest device, is

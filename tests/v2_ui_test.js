@@ -129,14 +129,21 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   { const FX = {}; for (const f of [path.join(path.dirname(__dirname), 'content/facts/c172s.json'), ...fs.readdirSync(path.join(path.dirname(__dirname), 'content/facts.d')).map((x) => path.join(path.dirname(__dirname), 'content/facts.d', x))]) for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!FX[x.key]) FX[x.key] = x;
     const HSD = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'content/c172/cockpit.json'), 'utf8')).hotspots.map((h) => [h.id, h]));
     const seen = new Set(), bad = []; let nr = 0;
+    // the value of every fact that is not verified (each part of it with a digit and 3+ characters: "GDU 1050", "406"): never anywhere
+    // in a card, its «قيد التحقق:» chip included (AMENDMENTS B1; scripts/validate-content.mjs checks the claims the same way)
+    // (a part that a verified fact also has, 121.5 in elt.freqs_im, is not a leak)
+    const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x));
+    const VERPARTS = new Set(Object.values(FX).filter((f) => f.status === 'verified').flatMap(valParts));
+    const NVRE = Object.values(FX).filter((f) => f.status !== 'verified').map((f) => [f.key, valParts(f).filter((x) => !VERPARTS.has(x))])
+      .filter(([, q]) => q.length).map(([k, q]) => [k, new RegExp(q.map((x) => `(?<![\\w.])${reEsc(x)}(?![\\w.])`).join('|'))]);
     for (const [p, v] of [['nxi', '2023+'], ['nxi', '2017-2022'], ['classic', '']]) {
       await pg.evaluate(([p, v]) => { document.querySelector(`[data-p="${p}"]`).click(); if (v) { const s = document.querySelector('#ckVar'); s.value = v; s.dispatchEvent(new Event('change')); } }, [p, v]); await pg.waitForTimeout(300);
       for (const id of await pg.evaluate('__ck.spots()')) { seen.add(id); const c = await pg.evaluate((id) => { __ck.highlight(id); const b = document.getElementById('ckCard'); return { t: b.textContent, facts: [...b.querySelectorAll('.fact')].map((e) => e.textContent), nr: [...b.querySelectorAll('.nr')].map((e) => e.dataset.k) }; }, id);
         const keys = [...(HSD[id].desc_ar.matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g))].map((m) => m[1]), ver = keys.filter((k) => FX[k] && FX[k].status === 'verified'), un = keys.filter((k) => FX[k] && FX[k].status !== 'verified');
-        const shownNr = un.filter((k) => c.facts.some((t) => t.includes(String(FX[k].value)))); nr += c.nr.length;
+        const shownNr = un.filter((k) => c.facts.some((t) => t.includes(String(FX[k].value)))).concat(NVRE.filter(([, re]) => re.test(c.t)).map(([k]) => k)); nr += c.nr.length;
         if (/؟/.test(c.t) || c.facts.length !== ver.length || JSON.stringify(c.nr) !== JSON.stringify(un) || shownNr.length) bad.push(`${p}${v} ${id}: ${c.facts.length}/${ver.length} facts, nr ${JSON.stringify(c.nr)} want ${JSON.stringify(un)}${/؟/.test(c.t) ? ' «؟»' : ''}${shownNr.length ? ' shows ' + shownNr : ''}`); } }
     await pg.evaluate('__ck.highlight("")');
-    ok(!bad.length && seen.size >= 80 && nr >= 2 && seen.has('ignition_switch'), `cockpit: no card shows «؟»; verified facts show their value, facts under review «قيد التحقق» with no number (${seen.size} hotspots, ${nr} under review) ${bad.slice(0, 4).join(' | ')}`); }
+    ok(!bad.length && seen.size >= 80 && nr >= 2 && seen.has('ignition_switch') && NVRE.length > 20, `cockpit: no card shows «؟»; verified facts show their value, facts under review «قيد التحقق» with no number, and no card text (chip included) holds the value of a fact under review (${seen.size} hotspots, ${nr} under review) ${bad.slice(0, 4).join(' | ')}`); }
   // the loop (site/v2/cockpit/embed.js): it draws only while the page is visible, stops for good on unmount() (which empties the cockpit)
   // and when the cockpit leaves the document without one (the app's tab switch); __ck.S.t is the loop's clock
   const tick = async () => { const a = await pg.evaluate('__ck.S.t'); await pg.waitForTimeout(400); return (await pg.evaluate('__ck.S.t')) - a; };
