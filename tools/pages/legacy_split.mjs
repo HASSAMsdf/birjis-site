@@ -7,13 +7,15 @@
 //   English: the translations of those lessons leave the page's compressed dictionary (ILDATA) and are served with the lesson.
 // The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/... when an entitled user opens a lesson).
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
-import * as acorn from "acorn";
+import * as acorn from "acorn"; import { c7KeysIn, isC7Book } from "./legacy_c7.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = path.join(ROOT, "dist/site"), PAGE = path.join(SITE, "index.html");
 let html = fs.readFileSync(PAGE, "utf8");
 if (html.includes('<head>\n<meta name="birjis-legacy" content="split">')) { console.log("legacy split: already done"); process.exit(0); }
 
 // 1) the lessons' text, extracted once from the running page by tools/pages/legacy_extract.mjs (committed; the build has no browser)
 const RT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8")); RT.books = {};
+// the Cessna 172 books (c7e/c7p) are section 1, never the airliner library: a c7 key here means an older extractor wrote the file
+const c7 = c7KeysIn(RT); if (c7.length) { console.error(`legacy split FAILED: content/legacy/lessons.json holds Cessna 172 books (${c7.join(", ")}); run npm run legacy:extract again`); process.exit(1); }
 // 2) find the literals in the page's script and blank the paid values
 const sStart = html.lastIndexOf("<script>") + "<script>".length, sEnd = html.indexOf("</script>", sStart), code = html.slice(sStart, sEnd);
 const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", allowHashBang: true });
@@ -29,7 +31,7 @@ const edits = [], seen = new Set(), books = {};
   }
   if (n.type === "CallExpression" && n.callee.type === "Identifier" && n.callee.name === "dlRegisterBook" && n.arguments[0]?.type === "ObjectExpression") {
     const o = n.arguments[0], id = str(prop(o, "id")?.value), rt = RT.books[id];
-    if (id && rt) { const free = JSON.stringify(rt.arr.slice(0, 1)), z = zlib.deflateRawSync(Buffer.from(free, "utf8"), { level: 9 }).toString("base64");
+    if (id && rt && !isC7Book(id)) { const free = JSON.stringify(rt.arr.slice(0, 1)), z = zlib.deflateRawSync(Buffer.from(free, "utf8"), { level: 9 }).toString("base64");
       const pz = prop(o, "z"), pn = prop(o, "zn"), pr = prop(o, "raw");
       if (pz) edits.push([pz.value.start, pz.value.end, JSON.stringify(z)]); if (pn) edits.push([pn.value.start, pn.value.end, String(Buffer.byteLength(free))]); if (pr) edits.push([pr.value.start, pr.value.end, JSON.stringify(free)]);
       books[id] = JSON.stringify(rt.arr); }
@@ -59,6 +61,7 @@ const kept = new Set(Object.values(DICT.d)), enProbes = [...new Set(Object.value
 const dj = JSON.stringify(DICT), dz = zlib.deflateRawSync(Buffer.from(dj, "utf8"), { level: 9 }).toString("base64");
 out = out.replace(IM[0], () => `const ILDATA={n:${Buffer.byteLength(dj)},z:"${dz}"}`);
 acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" });   // still valid JavaScript
+if (c7KeysIn({ hand: paidHand, books, en }).length) { console.error("legacy split FAILED: a Cessna 172 book would reach the paid airliner file"); process.exit(1); }   // nothing written yet
 html = html.slice(0, sStart) + out + html.slice(sEnd);
 html = html.replace("<head>", '<head>\n<meta name="birjis-legacy" content="split">');
 fs.mkdirSync(path.join(ROOT, "build/site-unsplit"), { recursive: true }); fs.writeFileSync(path.join(ROOT, "build/site-unsplit/index.html"), fs.readFileSync(PAGE));   // kept for tests of the monthly model (the Claude copy behaves like this)

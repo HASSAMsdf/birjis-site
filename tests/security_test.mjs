@@ -776,6 +776,14 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
   ok(bad.every((x) => x === "/account/"), "L1: an off-site ?next= (backslash, tab, //, scheme) goes to /account/ " + JSON.stringify(bad));
   ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/E002/?a=1#q")) === "/c172/lessons/engineer/E002/?a=1#q", "L1: a path on this site is kept"); }
 
+// ---- B4: the Cessna 172 books (c7e/c7p, section 1) never enter the airliner library's files (sections 2 and 3, served by /api/legacy):
+// tools/pages/legacy_extract.mjs and legacy_split.mjs skip them and fail on a c7 key
+{ const { c7KeysIn } = await import("../tools/pages/legacy_c7.mjs"), LJ = JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8"));
+  const pl = path.join(ROOT, "build/paid/legacy.json"), PJ = fs.existsSync(pl) ? JSON.parse(fs.readFileSync(pl, "utf8")) : null, bad = [...c7KeysIn(LJ), ...c7KeysIn(PJ)];
+  ok(c7KeysIn({ titles: { c7e: {} }, hand: [{ b: "c7p" }, { b: "itf" }], books: ["c7x"] }).length === 3 && c7KeysIn({ hand: { "c7e:2": {} }, en: { "c7p:1": {} }, books: { b737: "" } }).length === 2,
+    "B4 self-test: c7KeysIn finds Cessna books in both legacy file shapes");
+  ok(LJ.hand.length >= 260 && Object.keys(LJ.titles).length >= 14 && !bad.length, `B4: content/legacy/lessons.json${PJ ? " and build/paid/legacy.json" : ""} hold no Cessna 172 book (${LJ.hand.length} library lessons) ${bad.join(" ")}`); }
+
 // ---- paid content is not in the publish folder, nor in the Claude copies (PLAN 0.1: leak tripwires before any Cessna code enters the page)
 // Each file is searched as tests/lib/leak.cjs expands it: its text, its \u escapes decoded, and every {z,n} raw-deflate payload opened
 // (the page's ILDATA today). The tripwire: no BIRJIS_C172_REVIEW (the private review payload) and no paid field as an object key.
