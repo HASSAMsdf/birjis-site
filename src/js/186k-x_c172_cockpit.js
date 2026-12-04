@@ -20,9 +20,10 @@
      ?ac=c172&tab=ckpt&hl=<hotspot>[,<hotspot>]&panel=classic|nxi (186e) and, later, the lessons' cockpit links. */
 const CK7={m:null,hl:"",panel:"",modes:null,obs:null};
 const CK7_TXT={
-  /* foot: HTML. Each Latin run in its own <bdi> («Ltd.» with its period, which the bidi algorithm would otherwise carry to the far side of
-     «Garmin»); the English side stays plain text. The pair is keyed by that exact HTML (ilMixed translates the whole run, 138). */
-  foot:["لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.","An original panel drawn for Birjis in the G1000 NXi style (not a picture of a Garmin unit). Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries."],
+  /* foot: the one line under the cockpit (the cockpit's own «لوحة أصلية… دليل POH» line is off here: note:false): for learning only, use
+     the POH, and the trademarks. HTML: each Latin run in its own <bdi> («Ltd.» with its period, which the bidi algorithm would otherwise
+     carry to the far side of «Garmin»); the English side stays plain text. The pair is keyed by that exact HTML (ilMixed, 138). */
+  foot:["لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> للتعليم فقط، وليست صورة لجهاز <bdi>Garmin</bdi> حقيقي. استخدم دائماً دليل <bdi>POH</bdi> لطائرتك وقائمة فحصها. <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.","An original panel drawn for Birjis in the G1000 NXi style, for learning only, not a picture of a real Garmin unit. Always use your aircraft's POH and its checklist. Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries."],
   miss:["قمرة السيسنا 172 التفاعلية لا تعمل في هذه النسخة من الصفحة.","The interactive Cessna 172 cockpit does not run in this copy of the page."]};
 c7Extra(Object.keys(CK7_TXT).map(k=>CK7_TXT[k]));
 /* where the paid mode texts live in this copy (see above) */
@@ -64,7 +65,7 @@ function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT
     w.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7part]"); if(b){ setTab("parts"); select(b.dataset.c7part); } });
     const host=w.querySelector("#ck7Host"); if(!host) return;
     try{
-      CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
+      CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),note:false,panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
         theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts});
     }catch(e){ CK7.m=null; console.error(e); w.innerHTML=ck7Miss(); return; }
     if(!CK7.obs&&typeof MutationObserver!=="undefined"){ CK7.obs=new MutationObserver(()=>{ try{ if(CK7.m) CK7.m.setTheme(uiThemeNow()); }catch(e){} });

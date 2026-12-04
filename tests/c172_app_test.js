@@ -158,7 +158,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const ft = await pg.evaluate(() => { const p = document.querySelector('#tp .ck7foot .ckfoot'), bs = [...p.querySelectorAll('bdi')], w = bs.find((x) => /Ltd\.$/.test(x.textContent)); let order = false;
       if (w) { const t = w.firstChild, r = document.createRange(); r.setStart(t, t.length - 2); r.setEnd(t, t.length - 1); const d = r.getBoundingClientRect(); r.setStart(t, t.length - 1); r.setEnd(t, t.length); order = r.getBoundingClientRect().left >= d.right - 1; }
       return { bdi: bs.map((x) => x.textContent), loose: [...p.childNodes].filter((n) => n.nodeType === 3 && /[A-Za-z]/.test(n.data)).map((n) => n.data), order }; });
-    ok(!ft.loose.length && ft.bdi.length === 5 && ft.order, 'cockpit tab: the trademark line isolates every Latin run in <bdi>, «Garmin Ltd.» reads in order ' + JSON.stringify(ft));
+    ok(!ft.loose.length && ft.bdi.length === 6 && ft.order, 'cockpit tab: the trademark line isolates every Latin run in <bdi>, «Garmin Ltd.» reads in order ' + JSON.stringify(ft));
+    // one «لوحة أصلية…» line under the cockpit, not two: the cockpit's own note is off (note:false) and the app's line says it all
+    // (for learning only, the POH, the trademarks)
+    const one = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), all = h.shadowRoot.textContent + document.querySelector('#tp').textContent, f = document.querySelector('#tp .ck7foot').textContent;
+      return { n: (all.match(/لوحة أصلية مرسومة لبيرجس/g) || []).length, poh: /للتعليم فقط/.test(f) && /POH/.test(f) && /علامتان تجاريتان/.test(f) }; });
+    ok(one.n === 1 && one.poh, 'cockpit tab: one «لوحة أصلية…» line under the cockpit, with the learning-only, POH and trademark words ' + JSON.stringify(one));
     const ckq = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot; sr.querySelector('.hs[data-id]').dispatchEvent(new MouseEvent('click', { bubbles: true })); const card = !sr.querySelector('#ckCard').hidden;
       CK7.m.setMode('quiz'); const l = document.querySelector('#ck7Lock .acLock'); return { card, lock: l ? l.textContent.replace(/\s+/g, ' ') : '', slot: !!sr.querySelector('#ckMode slot[name="lock"]') }; });
     ok(ckq.card && ckq.slot && /سيسنا 172/.test(ckq.lock), `cockpit tab: explore opens a card; the quiz shows the section-1 lock «${ckq.lock.slice(0, 60)}»`);

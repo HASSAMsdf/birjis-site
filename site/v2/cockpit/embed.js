@@ -12,6 +12,7 @@
 //       theme ("light"|"dark": the tokens of .cockpit-app[data-theme], base.css)
 //       loadModes() → Promise<the paid texts of check, sim and fail (content/c172/cockpit-modes.json) | null>: asked once, only while paid
 //       noTextsHTML(mode) (the box shown in a paid mode when those texts are not available in this copy)
+//       note (false: no «لوحة أصلية… دليل POH» line under the cockpit, where the host page writes its own: the app's .ck7foot, 186k)
 // This file carries no paid text: the checklist steps and the simulation and failure explanations come only from loadModes/setModesData.
 // The animation loop runs only while a moving mode is open, the root is in the document and the page is visible; unmount() stops it for good
 // and empties the root.
@@ -55,7 +56,7 @@ export function mountCockpit(root, opts = {}) {
   <div class="ck-stage"><div class="ck-svgwrap" dir="ltr"></div><div class="ck-zoom"><button data-z="in" aria-label="تكبير">＋</button><button data-z="out" aria-label="تصغير">－</button><button data-z="0" aria-label="إعادة الحجم">⤢</button></div></div>
   <div class="ck-side"><div id="ckMode"></div><div id="ckCard" class="card" hidden aria-live="polite"></div></div>
   <details class="mod"><summary>كل نقاط اللوحة (قائمة نصية)</summary><ul class="items" id="ckList"></ul></details>
-  <p class="muted" style="font-size:13px">لوحة أصلية مرسومة لبيرجس للتعليم فقط، وليست صورة جهاز حقيقي. استخدم دائماً دليل POH لطائرتك وقائمة فحصها.</p>`;
+  ${opts.note === false ? "" : `<p class="muted" style="font-size:13px">لوحة أصلية مرسومة لبيرجس للتعليم فقط، وليست صورة جهاز حقيقي. استخدم دائماً دليل POH لطائرتك وقائمة فحصها.</p>`}`;
   const wrap = root.querySelector(".ck-svgwrap"), cardBox = root.querySelector("#ckCard"), modeBox = root.querySelector("#ckMode");
   root.querySelector("#ckVar").value = variant;
   let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900], FRAMES = {}, BOX = {};   // FRAMES: a display (PFD, MFD, audio panel) → the devices drawn inside its frame; BOX: what each hotspot draws
