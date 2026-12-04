@@ -328,7 +328,10 @@ export function mountCockpit(root, opts = {}) {
 
   root.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { panel = b.dataset.p; root.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-selected", String(x === b))); root.querySelector(".ck-var").hidden = panel !== "nxi"; build(); setMode(modeName); }));
   root.querySelector("#ckVar").addEventListener("change", (e) => { variant = e.target.value; store.set("birjis-ck-var", variant); build(); setMode(modeName); });
-  root.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+  // a mode tab the user clicks: its box (the lock, the question, the steps) sits under the panel, below the fold on a desktop screen where
+  // the panel fills the first screen, so it is scrolled into view, only as far as needed (block "nearest"); setMode() from code does not scroll
+  root.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { setMode(b.dataset.m);
+    requestAnimationFrame(() => { if (dead || !root.isConnected) return; try { modeBox.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch {} }); }));
   root.querySelector(`[data-p="${panel}"]`).setAttribute("aria-selected", "true"); root.querySelector(`[data-p="${panel === "nxi" ? "classic" : "nxi"}"]`).setAttribute("aria-selected", "false"); root.querySelector(".ck-var").hidden = panel !== "nxi";
   build(); setMode("explore"); if (PAID && typeof opts.loadModes === "function") loadModes();
   if (HL.some((x) => spots[x])) reveal();   // opened with hotspots lit (a lesson link, the app's deep link): they are in view

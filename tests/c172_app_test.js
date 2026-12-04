@@ -273,6 +273,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const dl = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="fuel_selector"]'); if (!k) return null; const q = k.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;
       return { lit: k.classList.contains('hl'), card: !sr.querySelector('#ckCard').hidden, seen: y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h, y: Math.round(y), sy: Math.round(scrollY) }; });
     ok(!!dl && dl.lit && dl.card && dl.seen, 'cockpit deep link at 1280×800: the fuel selector is lit, its card open, and it is in view: ' + JSON.stringify(dl));
+    // a mode tab clicked at 1280×800, where the panel fills the first screen: the mode box under it (here the quiz's section-1 lock)
+    // is scrolled into view and not under the app's bars
+    for (const m of ['quiz', 'check']) {
+      await pg.evaluate(() => scrollTo(0, 0)); await pg.evaluate((m) => document.querySelector('#tp .ck7host').shadowRoot.querySelector(`[data-m="${m}"]`).click(), m); await pg.waitForTimeout(400);
+      // (the box stretches to the open card's height in its grid row: the lock, its content, is what must show)
+      const mb = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), l = document.querySelector('#ck7Lock .acLock'), b = l ? l.getBoundingClientRect() : { top: -1, bottom: 0, left: 0, right: 0, height: 0 };
+        return { top: Math.round(b.top), bottom: Math.round(b.bottom), sy: Math.round(scrollY), lock: !!l, seen: b.height > 0 && b.top >= 0 && b.bottom <= innerHeight + 1 && h.contains(document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2)) }; });   // the lock is slotted light DOM: inside the host
+      ok(mb.lock && mb.seen, `cockpit mode tab «${m}» at 1280×800: its box (the lock) is scrolled into view ${JSON.stringify(mb)}`); }
     errs.forEach(e => ok(false, 'cockpit deep link: ' + e)); await ctx.close(); }
 
   // 3. English: the Cessna's English never changes an airliner's, and the Cessna's own texts are English
