@@ -94,20 +94,24 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     clean(S, T); await S.ctx.close(); }
 
-  // ---- atlas.html (the app): the «Cessna 172» button and the section-1 Home card open c172.html, and the card links the lessons
+  // ---- atlas.html (the app): the Cessna 172 is the fourth aircraft of the selector (no separate button); the section-1 Home card links
+  // c172.html and the lessons
   { const S = await open(1280, 800, F('atlas.html'), { app: true }), pg = S.pg, T = 'atlas.html';
     try {
-      await pg.waitForFunction('typeof setTab==="function"&&typeof c7Where==="function"&&!!document.getElementById("c7Btn")', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
-      ok(await pg.evaluate('!document.querySelector(\'meta[name="birjis-acct"]\')&&c7Where().hub==="c172.html"&&!document.getElementById("c7Btn").hasAttribute("aria-haspopup")'), `${T}: the review copy names c172.html as the Cessna section`);
+      await pg.waitForFunction('typeof setTab==="function"&&typeof c7Where==="function"&&!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      ok(await pg.evaluate('!document.querySelector(\'meta[name="birjis-acct"]\')&&c7Where().hub==="c172.html"&&!document.getElementById("c7Btn")'), `${T}: the review copy names c172.html as the Cessna section, and has no separate Cessna button`);
       await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
       const card = await pg.evaluate('[...document.querySelectorAll(".secv2c")][0]?.querySelectorAll("a.btn")?[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn").length&&[...[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn")].map((a)=>a.getAttribute("href")):[]');
       ok(JSON.stringify(card) === '["c172.html","index.html"]' && !(await pg.$('[data-secac="c172"]')), `${T}: section-1 Home card links the 3D model and the lessons ${JSON.stringify(card)}`);
       // the strip is redrawn on every account change ("acct": the preview sign-in, the owner check); its airliner buttons must still work after that
       await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=b737]").click()'); await pg.waitForTimeout(900);
       ok(await pg.evaluate('document.querySelectorAll(".secv2").length<=1&&S.ac==="b737"&&S.tab==="parts"'), `${T}: after an account change the redrawn section-2 card button still opens the 737 in the viewer`);
+      // the 172 button of the selector picks the Cessna inside the app (no other page)
+      await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
+      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts`);
       await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
-      await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('#c7Btn')]);
-      ok(!(await pg.evaluate('!!document.querySelector(".c7")')) && pg.url().endsWith('/c172.html'), `${T}: the «Cessna 172» button opens c172.html (not the old dialog)`);
+      await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]);
+      ok(pg.url().endsWith('/c172.html'), `${T}: the section-1 card's 3D model link opens c172.html`);
       await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     S.errs.forEach((e) => fails.push(`${T}: ${e}`)); ok(S.net.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: only the hosts an artifact allows (cdnjs, Google Fonts)`); await S.ctx.close(); }
@@ -155,18 +159,18 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         r.writeHead(200, { 'content-type': T0['.html'] }); r.end(body); });
       await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}/`, local = (u) => u.startsWith(U);
       const appOk = (S, T) => { S.errs.forEach((e) => fails.push(`${T}: ${e}`)); const ext = S.net.filter((u) => !local(u)); ok(ext.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: no host but the artifact's (cdnjs, Google Fonts) ${[...new Set(ext)].slice(0, 3).join(' ')}`); };
-      // the app: 737, 747 and A380 open in the viewer; the Cessna card links the model and the titles; the «Cessna 172» button opens the model
+      // the app: 737, 747, 172 and A380 open in the viewer; the Cessna card links the model and the titles, and its model link opens c172.html
       { const S = await open(1280, 800, U, { app: true }), pg = S.pg, T = 'public app';
         try {
-          await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.getElementById("c7Btn")', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+          await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
           ok(await pg.evaluate('c7Where().hub==="c172.html"&&c7Where().lessons==="lessons.html"'), `${T}: the Cessna section is c172.html and lessons.html`);
-          const acs = []; for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
-          ok(JSON.stringify(acs) === '["b737","b747","a380"]', `${T}: the 737, the 747 and the A380 each open in the viewer ${JSON.stringify(acs)}`);
+          const acs = []; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
+          ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
           const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');
           ok(JSON.stringify(card) === '["c172.html","lessons.html"]', `${T}: section-1 Home card links the model and the titles ${JSON.stringify(card)}`);
-          await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('#c7Btn')]); await ready(pg); await pg.waitForTimeout(1500);
-          ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: «Cessna 172» opens the new viewer with 100 parts`);
+          await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]); await ready(pg); await pg.waitForTimeout(1500);
+          ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the section-1 card's model link opens the new viewer with 100 parts`);
           await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);
           const C = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:!!document.querySelector(".vbar .vlink"), nav:[...document.querySelectorAll("main > .toolbar a")].map((a)=>a.getAttribute("href"))})');
           ok(JSON.stringify(C.card) === '["lessons.html#part-propeller"]' && !C.cockpit && JSON.stringify(C.nav) === '["lessons.html","index.html"]', `${T} → c172.html: the card links the titles page, the bar no cockpit, the page the titles and the app ${JSON.stringify(C)}`);
@@ -178,7 +182,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           await Promise.all([pg.waitForURL((u) => /c172\.html#parts=propeller$/.test(u.href), { timeout: 15000 }), pg.click('li.hit a')]); await ready(pg); await pg.waitForTimeout(1200);
           ok((await cardTitle(pg)) === NAME.propeller, `${T} → c172.html: the part's row on the titles page shows it on the plane`);
           await Promise.all([pg.waitForURL((u) => u.pathname === '/' || u.pathname.endsWith('/index.html'), { timeout: 15000 }), pg.click('main > .toolbar a[href="index.html"]')]);
-          await pg.waitForFunction('!!document.getElementById("c7Btn")', null, { timeout: 30000 }); ok(true, `${T} → c172.html: «رجوع للتطبيق» opens the app again`);
+          await pg.waitForFunction('!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); ok(true, `${T} → c172.html: «رجوع للتطبيق» opens the app again`);
         } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
         appOk(S, T); await S.ctx.close(); }
       // the titles page on a phone: right to left, no sideways scroll, #P010 opens the pilot list on that lesson, the search finds a part

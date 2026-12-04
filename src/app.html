@@ -195,20 +195,7 @@ html.acGateOn,html.acGateOn body{overflow:hidden}
 .acBan{display:flex;align-items:center;gap:10px;margin:8px auto;max-width:900px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-size:14px}
 .acBan span{flex:1;line-height:1.5}.acBan .btn{min-height:40px}
 .acBan .x{min-width:40px;min-height:40px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
-/* Cessna 172 viewer (x_c172.js) */
-.c7{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:12px;background:rgba(0,0,0,.6)}
-.c7Box{display:grid;grid-template-rows:auto 1fr auto;width:min(980px,100%);height:min(720px,calc(100dvh - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}
-.c7Box header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 14px 8px}
-.c7Box h2{margin:0;font-size:18px}
-.c7Box header .status{margin:4px 0 0;font-size:13px;line-height:1.5}
-.c7Box .x{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:26px;cursor:pointer}
-.c7View{position:relative;min-height:0}
-.c7View canvas{display:block;width:100%;height:100%;cursor:grab}
-.c7Hint{position:absolute;inset-inline:0;bottom:8px;margin:0;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
-.c7Fail{margin:16px;line-height:1.6}
-.c7Bar{display:flex;gap:8px;padding:8px 14px 12px}
-.c7Bar .btn{min-height:44px}
-/* phones: with the Cessna 172 button and the account button the header has seven items; keep the logo mark whole and drop the
+/* phones: with the four aircraft (A380, 747, 737, 172) and the account button the header has seven items; keep the logo mark whole and drop the
    clipped word mark (the name is in the welcome card and the page title), tighten the aircraft buttons a little */
 @media (max-width:480px){html body .top .brand{flex:0 0 auto;width:auto;margin-inline-end:auto}html body .top .brand>div{display:none}}
 @media (max-width:400px){html body .top .seg button{padding:0 6px}html body .top{gap:6px}}
@@ -1048,6 +1035,7 @@ footer{margin-top:var(--s4)}
       <button type="button" data-ac="a380" aria-pressed="true"><span class="uiLg">Airbus </span>A380</button>
       <button type="button" data-ac="b747" aria-pressed="false"><span class="uiLg">Boeing </span>747</button>
       <button type="button" data-ac="b737" aria-pressed="false"><span class="uiLg">Boeing </span>737</button>
+      <button type="button" data-ac="c172" aria-pressed="false"><span class="uiLg">Cessna </span>172</button>
     </div>
     <input id="q" type="search" dir="auto" placeholder="ابحث عن قطعة" aria-label="ابحث عن قطعة">
     <button type="button" class="uiTheme" id="uiTheme" aria-label="التبديل إلى الوضع الداكن"></button>

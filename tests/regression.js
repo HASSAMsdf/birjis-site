@@ -38,7 +38,8 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       ok(pc.length > 0 && pc.every(v => v === '234'), `${T}: Home parts tiles say 234 (${pc.join(',')})`);
       await shot('01-home');
       // aircraft switching
-      for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`document.querySelector('[data-ac="${ac}"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate(`S.ac===${JSON.stringify(ac)}`), `${T}: aircraft ${ac} selected`); }
+      // (a model is built on the main thread on its first pick, the Cessna's too: wait for it, not a fixed time)
+      for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate(`document.querySelector('[data-ac="${ac}"]').click()`); const got = await pg.waitForFunction(`S.ac===${JSON.stringify(ac)}`, null, { timeout: 30000 }).then(() => true, () => false); await pg.waitForTimeout(800); ok(got, `${T}: aircraft ${ac} selected`); }
       await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1200); await shot('02-viewer');
       // toolbar
       for (const id of ['bExplode', 'bXray', 'bFlow', 'bPlayAll']) {
@@ -66,20 +67,28 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
       await pg.waitForTimeout(400); await shot('06-glossary');
       for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
-      // Cessna 172: on the website the top button and the section-1 Home card take the student to the v2 section /c172/
-      // (the new viewer with the 100 named parts, the engineer and pilot lessons), not to the old 3D-only dialog
-      const c7 = await pg.evaluate('!!document.getElementById("c7Btn")'); ok(c7, `${T}: Cessna 172 button present`);
-      if (c7) {
+      // Cessna 172: the fourth aircraft of the app's own selector (no separate «Cessna 172» button, no jump to another page); the
+      // v2 section pages /c172/ (the new viewer with the 100 named parts, the engineer and pilot lessons) stay one link away on the
+      // section-1 Home card
+      const seg = await pg.evaluate('[...document.querySelectorAll(".top .seg button")].map(b=>b.dataset.ac)');
+      ok(JSON.stringify(seg) === '["a380","b747","b737","c172"]' && await pg.evaluate('!document.getElementById("c7Btn")'), `${T}: the selector has four aircraft, the 172 last, and no separate Cessna button ${JSON.stringify(seg)}`);
+      await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(500);
+      await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      const c7 = await pg.evaluate('({path:location.pathname, pressed:[...document.querySelectorAll(".top .seg [aria-pressed=true]")].map(b=>b.dataset.ac), vis:Object.keys(PARTS).filter(partVisible).length, other:Object.keys(PARTS).filter(partVisible).some(k=>!k.startsWith("c7_")), key:typeof GL!=="undefined"&&GL.dbg()?GL.dbg().key:null})');
+      ok(c7.path === '/' && JSON.stringify(c7.pressed) === '["c172"]' && c7.vis === 100 && !c7.other && (c7.key === null || c7.key === 'c172'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts ${JSON.stringify(c7)}`);
+      await shot('08-c172-app');
+      for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `${T}: with the Cessna picked, section ${t} opens`); }
+      await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate('S.ac==="a380"'), `${T}: back to the A380`);
+      {
         await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
         ok(await pg.evaluate('!!document.querySelector(".secv2c a.btn[href=\'/c172/\']")&&!document.querySelector("[data-secac=c172]")'), `${T}: section-1 Home card links to /c172/`);
-        ok(await pg.evaluate('!document.getElementById("c7Btn").hasAttribute("aria-haspopup")'), `${T}: the Cessna button is not a dialog button on the website`);
-        await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/', { timeout: 15000 }), pg.click('#c7Btn')]);
+        await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/', { timeout: 15000 }), pg.click('.secv2c a.btn[href="/c172/"]')]);
         await pg.waitForSelector('#v3d'); await pg.waitForTimeout(1500);
         const hub = await pg.evaluate(() => ({ path: location.pathname, v3d: !!document.querySelector('#viewer #v3d[data-parts]'), parts: JSON.parse(document.querySelector('#v3d').dataset.parts).length,
           eng: !!document.querySelector('.hero a[href="/c172/lessons/#engineer"]'), pil: !!document.querySelector('.hero a[href="/c172/lessons/#pilot"]'), viewer: !!document.querySelector('.hero a[href="#viewer"]'), list: document.querySelectorAll('#viewer details .items li').length }));
-        ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the Cessna button lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
+        ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the section-1 card's link lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
         ok(hub.eng && hub.pil && hub.viewer, `${T}: /c172/ offers the engineer and pilot lessons and the 3D viewer at the top`);
-        await shot('08-c172');
+        await shot('08b-c172-hub');
         await pg.goBack({ waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
       }
       // Meyslon offline tier answers

@@ -7,7 +7,7 @@
 |---|---|---|
 | 1 | فتح كل الأقسام الـ19 (home, parts, spec, mat, fx, ctl, learn, dash, review, gloss, books, notes, ckpt, fly, amm, lab, sim, ask, cam) بالعربي والإنجليزي على 360 و1280px بلا أخطاء console | `tests/smoke.js` (76 فتحة) |
 | 2 | الخط العربي المستضاف ذاتياً وthree.js r128 من `vendor/`، ولا طلب لموقع خارجي | `tests/smoke.js` |
-| 3 | تبديل الطائرة A380 / 747 / 737 | `tests/regression.js` |
+| 3 | تبديل الطائرة A380 / 747 / 737 / سيسنا 172 | `tests/regression.js` |
 | 4 | أزرار العارض: إعادة الضبط، تفكيك، داخل الطائرة (X-ray)، تدفق الهواء، تشغيل كل الحركات، ملء الشاشة، للدفتر | `tests/regression.js` (تبديل aria-pressed) |
 | 5 | زوايا العرض، البيئات (هنجر/في الجو/استوديو)، استوديو الطلاء | `tests/regression.js` (القوائم موجودة) |
 | 6 | بطاقة القطعة: فكّ القطعة، تشغيل الحركة، اسأل المهندس، قطع ذات صلة، عرض كل التفاصيل | `tests/regression.js`، `tests/smoke.js` |
@@ -20,7 +20,7 @@
 | 13 | ميسلون بثلاث طبقات (Claude داخل الصفحة ← خادم ← محلي)، والكاميرا | `tests/ai_test.js` (53)، `tests/ai_function_test.mjs` (27) |
 | 14 | الحسابات على الخادم: تسجيل، دخول، Google، خروج، كلمة السر، السجل، زين كاش، المشرف | `tests/account_test.mjs` (42) |
 | 15 | شاشة الدخول أولاً، صفحة الاشتراك، تذكير التجديد، وضع المعاينة بنسخة Claude، صلاحية المالك | `tests/acct_page_test.js` (40)، `tests/regression.js` |
-| 16 | زر Cessna 172 وبطاقة القسم 1: بالموقع يوديان لقسم `/c172/` (المجسّم الجديد بـ100 قطعة ودروس المهندس والطيار)؛ عارض الـ3D فقط القديم باقٍ بنسخة Claude العادية | `tests/regression.js`، `tests/c172_test.js` (نسخة Claude)، `tests/review_book_test.js` (نسخة المراجعة: `c172.html` بلا خادم، `npm run review:book`) |
+| 16 | سيسنا 172 الطائرة الرابعة بالمحدِّد (A380، 747، 737، 172 أخيراً): زرها يختار السيسنا داخل التطبيق نفسه (المجسّم و100 قطعة وبطاقة القطعة)، وما في زر منفصل؛ بطاقة القسم 1 بالموقع بعدها توصل لصفحات `/c172/`. حوار الـ3D فقط القديم تقاعد إلى `legacy/` (انظر `legacy/README.md`) | `tests/regression.js`، `tests/c172_test.js` (نسخة Claude: 1280/360/320، إنجليزي، بلا 3D)، `tests/c172_app_test.js`، `tests/review_book_test.js` (`npm run review:book`) |
 | 17 | HTML صالح، الروابط، حزمة التحويل للموقع القديم | `html-validate`، `tools/check_links.py` |
 | 18 | الإشعار «للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة» | `tools/check_links.py` / grep |
 

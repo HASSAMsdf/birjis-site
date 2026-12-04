@@ -26,8 +26,8 @@ ilExtra([["من نحن","About"],["تواصل معنا","Contact"],["المصا�
 function secV2Foot(){ const L=(a,b)=>ilTA(a,b), a=(h,ar,en)=>`<a href="${h}">${L(ar,en)}</a>`;
   return `<footer class="secv2f"><nav aria-label="${L("روابط الموقع","Site links")}">${a("/about/","من نحن","About")}${a("/contact/","تواصل معنا","Contact")}${a("/credits/","المصادر والاعتمادات","Sources and credits")}${a("/privacy/","الخصوصية","Privacy")}${a("/terms/","الشروط","Terms")}${a("/refund/","سياسة الاسترجاع","Refund policy")}${a("/contact/#social","تابعنا","Follow us")}</nav>
 <p>${L("بيرجس موقع تعليمي مستقل، غير تابع لـBoeing أو Airbus أو Textron Aviation أو Garmin أو Lycoming ولا معتمد منها؛ الأسماء تُستخدم للتعريف بالطائرات فقط. Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.","Birjis is an independent educational website, not affiliated with or endorsed by Boeing, Airbus, Textron Aviation, Garmin or Lycoming; the names only identify the aircraft. Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries.")}<br>${L("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.","For educational use only, not for operation or maintenance.")}</p></footer>`; }
-/* the Claude copy's card buttons (no links there): Cessna opens its own view, the airliners pick the aircraft in the viewer */
-function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.secac==="c172"){ const c=document.getElementById("c7Btn"); if(c) c.click(); } else { setAc(b.dataset.secac); setTab("parts"); } })); }
+/* the card buttons: each picks its aircraft in the app's viewer (the Cessna 172 too: it is the fourth aircraft of the app) */
+function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.addEventListener("click",()=>{ setAc(b.dataset.secac); setTab("parts"); })); }
 (function(){
   const orig=uiHomeMount;
   uiHomeMount=function(root){ orig(root); try{ if(document.querySelector('meta[name="birjis-acct"]')&&!root.querySelector(".secv2f")) root.insertAdjacentHTML("beforeend",secV2Foot());

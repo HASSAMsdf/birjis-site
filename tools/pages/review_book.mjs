@@ -252,7 +252,7 @@ const c172 = c172Page({
 fs.writeFileSync(path.join(OUT, "c172.html"), c172);
 
 const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
-// a second page of an artifact gets no wrapper of its own; BIRJIS_C172 sends its «Cessna 172» button and section-1 card here (191-x_c172.js c7Where)
+// a second page of an artifact gets no wrapper of its own; BIRJIS_C172 names these pages for the section-1 Home card (191-x_c172.js c7Where)
 if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
 else console.warn("review book: dist/aircraft-atlas.html missing (run ./build.sh); atlas.html not written");
 // ---------- dist/app: the PUBLIC Claude copy (the owner's shared link): the app, the viewer, and the titles only
