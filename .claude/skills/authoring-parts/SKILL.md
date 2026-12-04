@@ -22,3 +22,4 @@ description: Writes or revises Birjis Cessna 172 part cards (content/c172/parts/
 
 ## بعد الكتابة
 `node tools/content/fill_part_geometry.mjs <id...>` ثم `node scripts/validate-content.mjs --partial --only=<id> --warn` حتى `errors=0`.
+بعدها `node tools/legacy/c172_gen.mjs` حتى تتحدّث ملفات السيسنا داخل التطبيق (`src/js/*.gen.js`)، وإلا `./check.sh` يفشل.

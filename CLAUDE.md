@@ -26,6 +26,7 @@
 | `npm run legacy:extract` | فقط إذا تغيّرت دروس المكتبة القديمة في `src/js` (يحتاج Playwright) |
 | `node tools/content/catalog_from_brief.py --check` | الكتالوجات = ملاحق البرومبت حرفياً |
 | `python3 tools/content/author_pack.py` | يحدّث حزمة الكتّاب بعد تعديل facts/glossary |
+| `node tools/legacy/c172_gen.mjs` | بعد تعديل facts/sources/glossary/الكتالوج/القطع/`render.mjs`/`model.js`: يكتب ملفات السيسنا بالتطبيق (`src/js/*.gen.js`)؛ `--check` في check.sh |
 
 ## أين الأشياء
 - **التطبيق القديم** (A380/747/737، 274 درساً، القمرة، الطيران، AMM، الدفتر، ميسلون): `src/app.html` + `src/js/*` بترتيب `src/manifest.txt` (r128). ملفات v2 فيه: `186e-x_sections.js` (بطاقات الأقسام و`?ac=`)، `186f-x_legacy_paid.js` (جلب نص الدروس المدفوعة)، و`acLocked` في `186c`.

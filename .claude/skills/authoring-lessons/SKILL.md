@@ -15,6 +15,7 @@ description: Writes or revises one Birjis Cessna 172 lesson (engineer E001–E10
 4. شغّل بالضبط: `node scripts/validate-content.mjs --partial --only=<ID> --warn` وصحّح حتى `errors=0`. راجع كل تحذير «bare numbers».
 5. مصطلح جديد غير موجود ← `content/glossary.d/<ID>.json`. رقم ضروري غير موجود ← `content/facts.d/<ID>.json` بحالة `needs_review` ومصدر من sources.json، ولا تخمّن القيمة: إن لم تكن متأكداً فلا تكتب الرقم أصلاً واكتب الفكرة بلا رقم.
 6. لا تغيّر `status` عن `draft` أبداً، ولا تلمس ملفات دروس أخرى.
+7. إذا غيّرت facts أو sources أو glossary أو الكتالوج: شغّل `node tools/legacy/c172_gen.mjs` حتى تتحدّث ملفات السيسنا داخل التطبيق (`src/js/*.gen.js`)، وإلا `./check.sh` يفشل.
 
 ## أهم ثلاث قواعد
 - **لا رقم تقني بوحدة إلا `{{fact:key}}`**. الرمز يُعرض «القيمة + الوحدة» (مثلاً `{{fact:speed.vne}}` ← «163 KIAS»)، فلا تكتب الوحدة بعده.
