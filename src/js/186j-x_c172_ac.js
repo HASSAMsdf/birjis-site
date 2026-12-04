@@ -6,6 +6,10 @@
    and hangar size, never printed. The model's axes: v2 +X forward, +Y up, +Z right; the app's: nose at -z, +x right, wheels on y=0. */
 const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel"};
 const C7_IDS=[];   /* c7_<id> in catalog order */
+/* the catalog groups' titles in English (the catalog has group_title_ar only; the library and the card name the group in English) */
+const C7_GRP_EN={A:"Airframe",B:"Doors, windows and cabin",C:"Empennage (tail group)",D:"Flight controls",E:"Landing gear and brakes",F:"Engine",
+  G:"Lubrication system",H:"Fuel and injection system",I:"Induction, exhaust and cooling",J:"Ignition and starting",K:"Propeller",L:"Electrical system",
+  M:"Instruments, avionics and safety"};
 /* a verified fact as text ("180 BHP"), or "" (a fact that waits for review is never shown) */
 function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
 /* parts of the Home tiles and the cinematic Home: the airliner library's count (the Cessna's parts are not added to it; AMENDMENTS B5) */
@@ -46,7 +50,9 @@ function c7Merge(){
     if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
       MAIN_ANG[k]=[Math.atan2(dx,dz),Math.acos(Math.max(-1,Math.min(1,dy/n)))]; }
   });
-  Object.keys(C7D.groups||{}).sort().forEach(L=>UI_GRP7.push({id:"c7"+L,ar:String(C7D.groups[L]).replace(/،[^،]*$/,"").trim(),ata:[],c:C7_SYS[L]||"struct",bk:[],lt:L}));
+  Object.keys(C7D.groups||{}).sort().forEach(L=>UI_GRP7.push({id:"c7"+L,ar:String(C7D.groups[L]).replace(/،[^،]*$/,"").trim(),en:C7_GRP_EN[L]||"",ata:[],c:C7_SYS[L]||"struct",bk:[],lt:L}));
+  /* the library in English: the 13 group titles and the browse line under «تصفّح كل القطع» (150 writes it with this count) */
+  c7Extra(UI_GRP7.filter(g=>g.en).map(g=>[g.ar,g.en]).concat([[`مرتبة في ${UI_GRP7.length} مجموعة بحسب أنظمة الطائرة`,`Sorted into ${UI_GRP7.length} groups by aircraft system`]]));
   AC.c172={name:"Cessna 172S"};
   SPECS.c172=(C7D.specs||[]).map(r=>[r[0],r[1],r[2]]);   /* label, value (verified fact), source */
   MATS.c172={};

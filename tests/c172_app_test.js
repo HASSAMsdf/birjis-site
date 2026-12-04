@@ -168,6 +168,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(tr.a380[0] === 'Fan spinner' && tr.a380[1] === 'Fan rotation', 'A380 in English keeps «Fan spinner» and «Fan rotation»: ' + JSON.stringify(tr.a380));
     ok(tr.c172[0] === 'Propeller spinner' && tr.c172[1] === 'Propeller turning', 'the Cessna in English says «Propeller spinner» and «Propeller turning»: ' + JSON.stringify(tr.c172));
     ok(await pg.evaluate('C7D.parts.every(r=>ilT(r[1])===r[2])'), 'on the Cessna every part name is its catalog English name');
+    // the parts library on the Cessna: the browse line and the 13 group titles in English
+    await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(700);
+    const AR = /[\u0600-\u06FF]/;
+    const sub = await pg.evaluate('(document.querySelector("#uiPB .uiBt small")||{}).textContent||""'); ok(sub && !AR.test(sub), 'English: the browse line has no Arabic: ' + sub);
+    await pg.evaluate('document.querySelector("#uiPB [data-uibrowse]").click()'); await pg.waitForTimeout(600);
+    const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
+    ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
+    await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
     await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
     const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
