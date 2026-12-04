@@ -3,7 +3,7 @@
 // exactly 100 engineer + 100 pilot lessons + 100 parts matching the catalogs (which must match BRIEF.md verbatim), unique ids,
 // every source / fact / glossary term / part / cockpit hotspot / lesson reference resolves, no free number with a unit
 // (numbers come from content/facts/c172s.json as {{fact:key}}), at least one U.S.-government source per lesson,
-// 500–1000 words of body, the disclaimer, no Cessna part numbers.
+// 500–1000 words of body, the disclaimer, no Cessna part numbers; and the legacy app's generated Cessna files are fresh (c172_gen --check).
 // Last line: "engineer=N pilot=N parts=N errors=E".
 // flags: --partial (missing lessons/parts are not errors: for work in progress), --only=E001,P030 (only these files), --warn (print warnings)
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
@@ -20,6 +20,10 @@ const check = (validate, data, where) => { if (!validate(data)) for (const e of 
 // ---- base files
 try { execFileSync("python3", [path.join(ROOT, "tools/content/catalog_from_brief.py"), "--check"], { stdio: "pipe" }); }
 catch (e) { err("content/catalog", "the catalogs differ from the appendices of docs/BRIEF.md (" + String(e.stdout || e.message).trim() + ")"); }
+// the legacy app's generated Cessna files (src/js/*.gen.js) are built from facts, sources, the catalogs, the part cards' function_ar /
+// camera / explode, model.js and render.mjs: after such an edit (fill_part_geometry, a fact-check fix) regenerate them, or check.sh fails
+try { execFileSync(process.execPath, [path.join(ROOT, "tools/legacy/c172_gen.mjs"), "--check"], { stdio: "pipe" }); }
+catch (e) { err("src/js/*.gen.js", "the Cessna files of the legacy app are out of date: run node tools/legacy/c172_gen.mjs (" + String(e.stderr || e.stdout || e.message).trim().split("\n").slice(-1)[0] + ")"); }
 const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
 let FACTS = rd("content/facts/c172s.json"); const SOURCES = rd("content/sources.json"), SECTIONS = rd("content/sections.json");
 let GLOSS = rd("content/glossary.json");
