@@ -73,6 +73,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
       if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, id) === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
+    ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'Arabic Cessna card: no «Arabic only» note');
     { const t = await pg.evaluate('(document.querySelector("#uiCardMeta .c7grp")||{}).textContent'); ok(t === 'المجموعة M · الأجهزة والإلكترونيات والسلامة', 'Arabic group badge keeps its space and order: ' + t); }
     // X-ray shows the internal parts
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
@@ -198,6 +199,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const id of ['c7_aileron', 'c7_elevator', 'c7_rudder', 'c7_wing_flaps', 'c7_propeller']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');
       ok(a[0] && a[1] && !AR.test(a[0] + a[1]), `English ${id} animation label and description: ` + JSON.stringify(a)); }
+    // the free function line stays Arabic: in English the card says so right under it, on a Cessna part only
+    await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('(()=>{ const n=document.getElementById("c7ArNote"); return !!n&&n.previousElementSibling===document.getElementById("cSum")&&/Arabic only/.test(n.textContent); })()'), 'English Cessna card: «Arabic only for now» under the Arabic function line');
     // the card's group badge and a lock box read in the language's own direction inside the RTL card
     await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(600);
     const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);
@@ -206,6 +210,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500);
     const lk = await pg.evaluate(() => { const id = Object.keys(PARTS).find(k => PARTS[k].parent && partVisible(k)); select(id); const l = document.querySelector('#card .acLock'); return l ? { dir: getComputedStyle(l).direction, t: l.textContent.trim().slice(0, 60) } : { id }; });
     ok(lk.dir === 'ltr', 'English lock box on the card is left to right: ' + JSON.stringify(lk));
+    ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'English airliner card: no Cessna «Arabic only» note');
     await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
     const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }

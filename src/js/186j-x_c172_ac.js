@@ -281,6 +281,8 @@ function c7CardHTML(p,F,state){
   return h;
 }
 const C7C={}, C7P={};   /* this session's answers of /api/part/1/<id>: {st, j} (200, 404 and a second 402 are kept); C7P: requests on the way */
+function c7ArNote(on){ const sm=document.getElementById("cSum"), n=document.getElementById("c7ArNote");
+  if(on&&sm&&!n) sm.insertAdjacentHTML("afterend",`<p class="status" id="c7ArNote" data-il-skip>This is available in Arabic only for now.</p>`); else if(!on&&n) n.remove(); }
 function c7Note(k,btn){ return `<p class="status c7st" role="note">${C7C_TXT[k][0]}${btn||""}</p>`; }
 function c7Card(id){
   const box=document.getElementById("c7Det"), p=PARTS[id], card=document.getElementById("card"); if(!box||!p) return;
@@ -292,6 +294,7 @@ function c7Card(id){
     const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
     if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
+  c7ArNote(IL.lang==="en"&&!!p.sum);   /* the free function line is Arabic only: say so in English (PLAN 3.7) */
   if(card) card.classList.remove("acLocked"); box.hidden=false;
   if(st==="absent"){ box.innerHTML=c7Note("site"); return; }
   if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
@@ -325,7 +328,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   const o=acCardLock;
   acCardLock=function(id){
     const box=document.getElementById("c7Det");
-    if(!acC7Part(id)){ if(box){ box.hidden=true; box.innerHTML=""; } ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=false; }); return o(id); }
+    if(!acC7Part(id)){ c7ArNote(false); if(box){ box.hidden=true; box.innerHTML=""; } ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=false; }); return o(id); }
     c7Card(id);
   };
   document.addEventListener("il-lang",()=>{ try{ if(S.sel&&acC7Part(S.sel)&&!document.getElementById("card").hidden) showCard(S.sel); }catch(e){} });
