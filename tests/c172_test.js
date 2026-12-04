@@ -2,7 +2,8 @@
 // the selector has four buttons (A380, 747, 737, 172: the 172 last) and no separate «Cessna 172» button; the 172 button picks the
 // Cessna in the app's own viewer and draws its model; a part card opens with its free part and says the full card is on the Birjis
 // website (no lock, no request); the Cockpit tab shows the Cessna's cockpit (explore free; the other modes «على موقع بيرجس»); the
-// airliners come back; it fits 1280, 360 and 320 px; it speaks English; and with no 3D the Cessna's 2D drawing is there. Screenshots go to tests/c172_out/ for a human look. (The old 3D-only dialog and its test are in legacy/.)
+// airliners come back; the Lessons tab has the Cessna's two books after the library's, titles only (for the owner too); it fits
+// 1280, 360 and 320 px; it speaks English; and with no 3D the Cessna's 2D drawing is there. Screenshots go to tests/c172_out/ for a human look. (The old 3D-only dialog and its test are in legacy/.)
 // The copy loads three.js r128 from cdnjs and the fonts from Google: both are answered here from node_modules (no network).
 // usage: node tests/c172_test.js        (after ./build.sh)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -79,6 +80,31 @@ fs.mkdirSync(OUT, { recursive: true });
     } catch (e) { ok(false, `${tag}: ${String(e).slice(0, 300)}`); }
     await done(S, tag);
   }
+  // the Cessna lessons (186l) in this copy: two books after the 14 library books, TITLES ONLY for everyone, the owner too (the text is
+  // on the Birjis website); the library keeps its first 25 free lessons and its Home numbers
+  { const S = await open(360), pg = S.pg;
+    try {
+      const lessons = () => pg.evaluate(() => { const lib = Object.keys(LESSONS).filter((b) => !LBOOK[b].ac), free = [];
+        lib.forEach((b) => LESSONS[b].forEach((l, i) => { if (!acLocked('lesson', b, i)) free.push(b + ':' + i); }));
+        return { keys: Object.keys(LESSONS).join(), free, c7open: ['c7e', 'c7p'].reduce((a, b) => a + LESSONS[b].filter((l, i) => !acLocked('lesson', b, i)).length, 0), st: c7State('lesson', 'E001'),
+          tiles: ['درس', 'كتاباً'].map((w) => [...document.querySelectorAll('[data-uicnt]')].filter((x) => x.nextElementSibling && x.nextElementSibling.textContent.trim() === w).map((x) => x.dataset.uicnt).join()) }; });
+      let L = await lessons();
+      ok(L.keys === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && L.free.length === 25 && L.free[24] === 'foa:5' && L.c7open === 0 && L.st === 'absent' && L.tiles.join('|') === '274|14',
+        `lessons: the Cessna books after the 14; a visitor has the library's first 25 lessons (to foa:5), no Cessna lesson text, Home 274 / 14 ${JSON.stringify([L.free.length, L.free[24], L.c7open, L.st, L.tiles])}`);
+      const art = (b, i) => pg.evaluate(([b, i]) => { lrnOpen(b, i, false); const a = document.querySelector('#lArt'), l = a.querySelector('.acLock');
+        return { h: (a.querySelector('h3') || {}).textContent, en: (a.querySelector('.len') || {}).textContent, want: [LESSONS[b][i].ar, LESSONS[b][i].en], mod: (a.querySelector('.c7lmeta') || {}).textContent || '',
+          lock: l ? l.textContent.replace(/\s+/g, ' ') : '', btn: !!(l && l.querySelector('a,button')), body: !!a.querySelector('.c7l,.lquiz,.objectives,canvas'), n: a.innerText.length }; }, [b, i]);
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500);
+      for (const who of ['visitor', 'owner']) {
+        if (who === 'owner') { await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300); }
+        for (const [b, i] of [['c7e', 0], ['c7p', 47]]) { const a = await art(b, i);
+          ok(a.h === a.want[0] && a.en === a.want[1] && /الوحدة/.test(a.mod) && /على موقع بيرجس/.test(a.lock) && /سيسنا 172/.test(a.lock) && !a.btn && !a.body && a.n < 400,
+            `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`); }
+      }
+      L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
+      await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');
+    } catch (e) { ok(false, `lessons: ${String(e).slice(0, 300)}`); }
+    await done(S, 'lessons'); }
   // English: the button, the card and its note in English
   { const S = await open(1280, { en: true }), pg = S.pg;
     try {

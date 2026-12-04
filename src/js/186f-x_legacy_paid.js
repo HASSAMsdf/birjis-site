@@ -3,7 +3,7 @@
    (the Claude copy keeps everything). When an entitled user opens such a lesson, the text is fetched from /api/legacy/lesson/<book>/<i>
    (netlify/functions/content.mjs checks section 2 or 3, or a monthly subscriber before v2) and put back into LESSONS before drawing. */
 const LP={busy:new Set()};
-const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null); };
+const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null&&!acC7Book(b)); };   /* the Cessna books (186l) are never the library's */
 /* the English of a paid lesson left the page's dictionary too: it comes with the lesson ({hash: english}) and is merged into IL.d
    now, or when the dictionary loads later (English chosen after the lesson was opened) */
 /* only well-formed entries (security review I1): a key is an 8-character dictionary hash (this also keeps out __proto__), a value

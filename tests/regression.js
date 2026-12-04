@@ -22,6 +22,7 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
   for (const [w, h, dev] of [[390, 844, 'mobile'], [1440, 900, 'desktop']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    pg.on('request', q => { if (/\/api\/lesson\//.test(q.url())) errs.push('asked for a Cessna lesson this deploy does not publish: ' + q.url().slice(-40)); });
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
     await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
     await pg.route('**/api/progress', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));   // /c172/ (common.js) syncs a signed-in student's journey
@@ -37,6 +38,14 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       // the Home parts tiles keep counting the airliner library only (the Cessna's 100 parts are counted on its own pages)
       const pc = await pg.evaluate('[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()==="قطعة").map(b=>b.dataset.uicnt)');
       ok(pc.length > 0 && pc.every(v => v === '234'), `${T}: Home parts tiles say 234 (${pc.join(',')})`);
+      // the lessons and books tiles keep the library's numbers on a production build: the Cessna books (186l) are drafts here, so this
+      // deploy shows none of their lessons (AMENDMENTS B5, PLAN D17)
+      const lt = await pg.evaluate('["درس","كتاباً"].map(w=>[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()===w).map(b=>b.dataset.uicnt))');
+      ok(lt[0].length > 0 && lt[0].every(v => v === '274') && lt[1].length > 0 && lt[1].every(v => v === '14'), `${T}: Home lessons and books tiles say 274 and 14 (${JSON.stringify(lt)})`);
+      // the Cessna books come after the 14 library books, so every walk of the books (the Claude copies' first 25, lesson of the day) meets the library first
+      const bk = await pg.evaluate('({k:Object.keys(LESSONS), l:Object.keys(LBOOK), n:[LESSONS.c7e.length,LESSONS.c7p.length], ac:[LBOOK.c7e.ac,LBOOK.c7p.ac], st:dlStats()})');
+      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === '100,100' && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
+        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books of 100 lessons; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
       await shot('01-home');
       // aircraft switching
       // (a model is built on the main thread on its first pick, the Cessna's too: wait for it, not a fixed time)
@@ -63,6 +72,16 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       // learn: a lesson
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(1200); await shot('05-learn');
       ok(await pg.evaluate('(document.getElementById("tp")||document.body).innerText.length>200'), `${T}: lessons area has content`);
+      // the Cessna books: their own group after the library's; in production every Cessna lesson is a draft, so its title shows with
+      // «الدرس قيد المراجعة», no buy button and no request (never fetch an id that is not in the birjis-c7l meta: AMENDMENTS B6)
+      const lg = await pg.evaluate('({g:[...document.querySelectorAll("#tp .lgh")].map(h=>h.textContent.trim()), b:[...document.querySelectorAll("#tp .lbk")].map(x=>x.dataset.book)})');
+      ok(lg.g[lg.g.length - 1] === 'سيسنا 172' && lg.g.length === 3 && lg.b.slice(-2).join() === 'c7e,c7p' && lg.b.length === 16, `${T}: the Lessons tab lists the group «سيسنا 172» after the library's, with its two books last ${JSON.stringify(lg)}`);
+      for (const [b7, i7] of [['c7e', 0], ['c7e', 1], ['c7p', 0]]) {
+        await pg.evaluate(`lrnOpen("${b7}",${i7},false)`); await pg.waitForTimeout(300);
+        const a7 = await pg.evaluate(`({t:document.querySelector("#lArt").innerText, buy:!!document.querySelector("#lArt a[href*='buy=']"), h:(document.querySelector("#lArt h3")||{}).textContent, want:LESSONS["${b7}"][${i7}].ar, st:c7State("lesson",LESSONS["${b7}"][${i7}].id)})`);
+        ok(a7.st === 'review' && a7.h === a7.want && /الدرس قيد المراجعة/.test(a7.t) && /الوحدة/.test(a7.t) && !a7.buy, `${T}: ${b7}:${i7} (production, a draft) shows its title, its module and «الدرس قيد المراجعة», with no buy button ${JSON.stringify(a7.t.slice(0, 90))}`);
+      }
+      await pg.evaluate('lrnOpen("itf",0,false)'); await pg.waitForTimeout(300);
       // glossary search
       await pg.evaluate('setTab("gloss")'); await pg.waitForTimeout(800);
       const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
@@ -172,6 +191,10 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
         await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1200);
         const LL = await pg.evaluate('(()=>{const l=document.querySelector("#lArt .acLock"); return l?l.textContent.replace(/\\s+/g," "):""})()');
         ok(LL.includes(`737 (${PRICE[2].price_usd}$ سنوياً)`) && LL.includes(`(${PRICE[3].price_usd}$ سنوياً)`) && /A380/.test(LL), `sections: a library lesson's lock still names both airliner sections «${LL.slice(0, 120)}»`);
+        // a Cessna lesson (186l): the first lesson of each module is free (the build's free flag: 23), the others are section 1, whose lock
+        // names that section alone with its price and buys it
+        const C7 = await pg.evaluate('({free:["c7e","c7p"].reduce((a,b)=>a+LESSONS[b].filter((l,i)=>!acLocked("lesson",b,i)).length,0), f0:acLocked("lesson","c7e",0), l1:acLocked("lesson","c7e",1), h:(()=>{const d=document.createElement("div"); d.innerHTML=acLockHTML("lesson",AC_SEC.c172); const l=d.querySelector(".acLock"); return {t:l.textContent.replace(/\\s+/g," "), href:l.querySelector("a").getAttribute("href")}; })()})');
+        ok(C7.free === 23 && !C7.f0 && C7.l1 && C7.h.href === '/account/?buy=1' && C7.h.t.includes(`(${PRICE[1].price_usd}$ سنوياً)`) && !/737|A380/.test(C7.h.t), `sections: a free user opens the 23 module-first Cessna lessons; the others are locked to section 1 alone, with its price ${JSON.stringify(C7)}`);
       } catch (e) { fails.push(`sections: ${String(e).slice(0, 240)}`); }
       errs.forEach((e) => fails.push(`sections: ${e}`)); await ctx.close(); }
     // the Cessna 172 part card in the app (186j c7Card, A7): the name and function are free; the detailed card is section 1 and comes from

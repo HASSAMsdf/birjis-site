@@ -196,6 +196,7 @@ js/186h-x_c172_data.gen.js
 js/186i-x_c172_ck.gen.js
 js/186j-x_c172_ac.js
 js/186k-x_c172_cockpit.js
+js/186l-x_c172_lessons.js
 js/187-p4s~aircraft-and-search.js
 js/188-p4s~tabs.js
 js/189-p4s~section.js

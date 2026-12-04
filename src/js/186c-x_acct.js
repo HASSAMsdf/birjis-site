@@ -19,7 +19,7 @@ const acPaid=()=>{ if(!ACCT.on) return false; if(ACCT.off) return true; if(ACCT.
   if(!ACCT.loaded||ACCT.net){ const c=acCache(); return !!(c&&c.u>Date.now()); } return false; };
 /* lesson number in book order (the books in the order the site lists them) */
 let AC_IDX=null;
-function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }
+function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ if(acC7Book(k)) return; AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }   /* the Cessna books (186l) are not numbered: they have their own rule */
 /* v2 (site package with <meta name="birjis-legacy" content="split">): three yearly sections. The airliner library is shared by sections 2 and 3,
    the first lesson of every book is free, and the detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
 ACCT.v2=!!document.querySelector('meta[name="birjis-legacy"]');
@@ -39,6 +39,12 @@ function acSecOf(kind,a){
 /* the owner's private review copy carries the Cessna's text itself (BIRJIS_C172.full, written by tools/pages/review_book.mjs only) */
 const acC7Full=()=>!!(window.BIRJIS_C172&&window.BIRJIS_C172.full);
 function acLocked(kind,a,b){
+  /* a Cessna lesson (186l), b = its index. The review copy has them all. The Claude copies have the titles only, for everyone, the owner
+     too (the text is not in this copy, so nothing here can open it). The website: the first lesson of each module is free (the build's
+     free flag, the same rule as paid.mjs and content.mjs), the rest is section 1; an admin or an old monthly subscriber passes and the
+     server decides (a 402 then shows this lock). Whether the lesson is published in this deploy at all is c7State, asked first. */
+  if(kind==="lesson"&&acC7Book(a)){ if(acC7Full()) return false; if(!ACCT.v2) return true; if(acPaid()) return false;
+    const l=LESSONS[a]&&LESSONS[a][b]; return !(l&&l.free)&&!acSecLive(AC_SEC.c172); }
   if(acPaid()) return false;
   /* a Cessna part: its name, ATA, group and function are free; the detailed card (186j c7Card) is section 1, in every copy */
   if(kind==="part"&&acC7Part(a)) return !acC7Full()&&!acSecLive(1);
