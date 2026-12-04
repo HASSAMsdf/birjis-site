@@ -281,7 +281,10 @@ function c7Card(id){
   const src=p.src, st=c7State("part",src);
   /* the free part: the catalog group next to the level and ATA badges */
   try{ const m=document.getElementById("uiCardMeta"), g=p.c7g, gt=typeof C7D!=="undefined"&&C7D.groups&&C7D.groups[g];
-    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip>${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gt&&IL.lang!=="en"?" · "+esc(String(gt).replace(/،[^،]*$/,"").trim()):""}</span>`); }catch(e){}
+    /* one inner span: the badge is a flex box, so loose text and the <bdi> would be separate items (the space lost, their order
+       flipped in English); dir="auto" gives the line its own direction in each language */
+    const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
+    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
   if(card) card.classList.remove("acLocked"); box.hidden=false;
   if(st==="absent"){ box.innerHTML=c7Note("site"); return; }

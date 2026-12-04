@@ -50,17 +50,18 @@ const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" 
 /* the lock box. v2 (the website): the section that opens it, named with its yearly price from SEC_V2 (186e, = config/pricing.json; tests/
    regression.js compares them), and «الاشتراك» buys that section. sec = 1, 2 or 3 names that one section; [2,3] (the airliner library,
    the default for a lesson) names both airliner sections, as before, and buys the one on screen. Without sec: acSecOf(kind) of what is on
-   screen. The Claude copies (no server) keep the demo text. */
+   screen. The Claude copies (no server) keep the demo text. dir="auto": the box takes the direction of its own text, so an English lock
+   reads left to right inside the card, which stays RTL. */
 function acLockHTML(kind,sec){
   const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
   if(ACCT.v2){ const s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, sv=n=>SEC_V2.find(x=>x.id===n)||{id:n,ar:"",en:"",usd:""};
     let how, buy;
     if(Array.isArray(s)){ const a=sv(2), c=sv(3); how=ilTA(`ضمن اشتراك قسم بوينغ 737 (${a.usd}$ سنوياً) أو قسم A380 و747 (${c.usd}$ سنوياً).`,`Included in the Boeing 737 section ($${a.usd} a year) or the A380 + 747 section ($${c.usd} a year).`); buy=typeof S!=="undefined"&&S.ac==="b737"?2:3; }
     else { const x=sv(s); how=ilTA(`ضمن اشتراك قسم ${x.ar} (${x.usd}$ سنوياً).`,`Included in the ${x.en} section ($${x.usd} a year).`); buy=s; }
-    return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
+    return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
-  return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
+  return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
 }
 /* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked.
    A Cessna part has its own detail block (186j c7Card wraps this function). */

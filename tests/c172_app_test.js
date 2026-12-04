@@ -73,6 +73,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
       if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, id) === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
+    { const t = await pg.evaluate('(document.querySelector("#uiCardMeta .c7grp")||{}).textContent'); ok(t === 'المجموعة M · الأجهزة والإلكترونيات والسلامة', 'Arabic group badge keeps its space and order: ' + t); }
     // X-ray shows the internal parts
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
     const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
@@ -189,6 +190,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
     ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
     await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
+    // the card's group badge and a lock box read in the language's own direction inside the RTL card
+    await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(600);
+    const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);
+      return { t: i.textContent, dir: getComputedStyle(i).direction, groupLeftOfLetter: r.getBoundingClientRect().right <= b.getBoundingClientRect().left + 1 }; });
+    ok(bd && bd.t === 'Group K · Propeller' && bd.dir === 'ltr' && bd.groupLeftOfLetter, 'English group badge reads «Group K · Propeller» left to right: ' + JSON.stringify(bd));
+    await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500);
+    const lk = await pg.evaluate(() => { const id = Object.keys(PARTS).find(k => PARTS[k].parent && partVisible(k)); select(id); const l = document.querySelector('#card .acLock'); return l ? { dir: getComputedStyle(l).direction, t: l.textContent.trim().slice(0, 60) } : { id }; });
+    ok(lk.dir === 'ltr', 'English lock box on the card is left to right: ' + JSON.stringify(lk));
     await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
     const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
