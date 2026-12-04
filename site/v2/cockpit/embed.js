@@ -51,7 +51,7 @@ export function mountCockpit(root, opts = {}) {
   <p class="muted" style="font-size:13px">لوحة أصلية مرسومة لبيرجس للتعليم فقط، وليست صورة جهاز حقيقي. استخدم دائماً دليل POH لطائرتك وقائمة فحصها.</p>`;
   const wrap = root.querySelector(".ck-svgwrap"), cardBox = root.querySelector("#ckCard"), modeBox = root.querySelector("#ckMode");
   root.querySelector("#ckVar").value = variant;
-  let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900];
+  let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900], FRAMES = {};   // FRAMES: a display (PFD, MFD, audio panel) → the devices drawn inside its frame
 
   function hot(id, parent, draw) {   // a hotspot: role=button, focusable, 44px-ish targets drawn bigger than the art when small
     const h = HS[id]; if (!h) { const k = g({}, parent); draw(k); return k; }
@@ -106,8 +106,13 @@ export function mountCockpit(root, opts = {}) {
     return P; }
   function tapAreas(hits) {
     const PC = Object.fromEntries(Object.entries(spots).map(([id, k]) => [id, pieces(k)])), rect = (b, attrs) => el("rect", { x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1], fill: "transparent", ...attrs });
+    // a display drawn as one frame (a rect of at least 85% of its area: the PFD, the MFD, the audio panel) and the devices inside it:
+    // the quiz takes a tap on the attitude, a tape or a bezel key as a tap on the PFD it asked for
+    const B = Object.fromEntries(Object.entries(PC).map(([id, P]) => [id, P.reduce(uni, null)])); FRAMES = {};
+    for (const [id, k] of Object.entries(spots)) { const f = B[id] && [...k.children].filter((c) => c.tagName === "rect").map(drawn).find((x) => x && area(x) >= 0.85 * area(B[id]));
+      const inner = f ? Object.keys(spots).filter((o) => o !== id && B[o] && holds(f, B[o])) : []; if (inner.length) FRAMES[id] = new Set(inner); }
     const under = [];
-    for (const [id, k] of Object.entries(spots)) { const P = PC[id]; if (!P.length) continue; const b = P.reduce(uni, null);
+    for (const [id, k] of Object.entries(spots)) { const P = PC[id]; if (!P.length) continue; const b = B[id];
       if (b[2] - b[0] < MIN_TAP || b[3] - b[1] < MIN_TAP) {   // a small device: up to 52×52 in its own group, short of every neighbour
         const gx = Math.max(0, MIN_TAP - (b[2] - b[0])) / 2, gy = Math.max(0, MIN_TAP - (b[3] - b[1])) / 2; let r = [b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy];
         for (const [o, Q] of Object.entries(PC)) if (o !== id) for (const c of Q) { if (holds(c, b) || cut(c, b) || !cut(c, r)) continue;
@@ -277,7 +282,7 @@ export function mountCockpit(root, opts = {}) {
       if (QZ.score >= 9) try { const p = JSON.parse(store.get("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.badges.includes("cockpit_master")) { p.badges.push("cockpit_master"); store.set("birjis-v2-progress", JSON.stringify(p)); } } catch {}
       return; }
     const id = QZ.ids[QZ.i]; modeBox.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(HS[id].name_ar)}؟</h3><p class="muted" dir="ltr" style="text-align:end">${esc(HS[id].name_en)}</p><p id="qzFb" aria-live="assertive"></p>`; }
-  function quizAnswer(id) { const need = QZ.ids[QZ.i], ok = id === need, fb = root.querySelector("#qzFb"); if (!fb || !spots[need]) return; spots[need].classList.add("ok"); if (!ok) spots[id]?.classList.add("no");
+  function quizAnswer(id) { const need = QZ.ids[QZ.i], ok = id === need || !!(FRAMES[need] && FRAMES[need].has(id)), fb = root.querySelector("#qzFb"); if (!fb || !spots[need]) return; spots[need].classList.add("ok"); if (!ok) spots[id]?.classList.add("no");
     if (ok) QZ.score++; fb.textContent = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${HS[need].name_ar}`; QZ.i++; setTimeout(() => { if (dead) return; Object.values(spots).forEach((s) => s.classList.remove("ok", "no")); quizAsk(); }, ok ? 700 : 1800); }
   // the paid texts of check, sim and fail (content/c172/cockpit-modes.json, GET /api/cockpit/1): the mode code stays here, the words do not.
   // MODES: undefined = not asked yet · "loading" · null = not available here · the object once it arrived (opts.loadModes or setModesData)
