@@ -133,6 +133,10 @@ if (DATA) {
     const site = ctxOf(new Set(L.body.filter((b) => b.type === "diagram").map((b) => b.diagram)), "/v2/0123456789/"), claude = ctxOf(new Set(), "");
     const a = lessonBody(L, site), b = C7R.lessonBody(L, site), c = C7R.lessonBody(L, claude);
     ok(a === b && a.length > 2000 && c === lessonBody(L, claude) && !/<img/.test(c) && (!/"diagram"/.test(JSON.stringify(L.body)) || /<img/.test(a)), `C7R.lessonBody(${id}) = render.mjs lessonBody (${a.length} chars); with the Claude copies' context no <img>`); }
+  // lessonParts: the app shows every piece but the quiz (it draws its own button quiz); lessonBody is the pieces joined, in LESSON_PARTS order
+  { const L = rd("content/c172/lessons/engineer/E002.json"), cx = ctxOf(new Set(), ""), P = C7R.lessonParts(L, cx), K = Array.from(C7R.LESSON_PARTS || []);
+    ok(K.join() === "objectives,body,terms,quiz,review,sources,disclaimer" && K.map((k) => P[k]).join("\n") === lessonBody(L, cx) && /<fieldset/.test(P.quiz) && K.filter((k) => k !== "quiz").every((k) => !/<fieldset|quizf/.test(P[k])) && /disclaimer/.test(P.disclaimer),
+      "C7R.lessonParts(E002): seven pieces in LESSON_PARTS order, joined = lessonBody; only the quiz piece holds the v2 quiz form"); }
   const texts = D.parts.slice(0, 20).map((r) => r[7]).concat(["{{fact:speed.vne}} و{{fact:load.normal_neg_flaps_up}} و{{fact:speed.rotate_normal}} و{{fact:no.such}}"]);
   ok(texts.every((t) => C7R.inline(t, FM) === inline(t, FM)) && Object.values(FM).every((f) => C7R.factText(f) === factText(f)), "C7R.inline and C7R.factText = render.mjs (a verified, a negative, a needs_review and a missing fact)");
 }

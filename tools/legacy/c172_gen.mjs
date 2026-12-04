@@ -11,7 +11,7 @@
 //          did not load: the file then only defines C7M, so the no-3D path still boots), and three's BufferGeometryUtils to a merge of
 //          the non-indexed position + normal geometries that model.js merge() hands over (r128's global build has none).
 //   data   src/js/186h-x_c172_data.gen.js   C7D, the PUBLIC Cessna data (no lesson body, no part card text), and C7R, the namespace
-//          of site/v2/render.mjs (esc, factText, inline, block, DISCLAIMER, lessonBody, safeNext) as an IIFE: the same renderer the
+//          of site/v2/render.mjs (esc, factText, inline, block, DISCLAIMER, lessonParts, LESSON_PARTS, lessonBody, safeNext) as an IIFE: the same renderer the
 //          /c172/ pages use, for the lesson bodies and part cards the app gets per copy (website: /api/lesson/1 and /api/part/1; the
 //          private review copy: review_book.mjs; the public link: never). Built from content/catalog/*.json, content/c172/parts/*.json
 //          (function_ar, camera, explode only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
