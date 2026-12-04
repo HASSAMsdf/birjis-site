@@ -51,7 +51,7 @@ function uiBodyHTML(){
     const rx=UIP.q?uiRx(uiToks(UIP.q)):null, rows=res.slice(pg*UI_PAGE,(pg+1)*UI_PAGE);
     return `<div class="uiHd"><h3>${res.length?`${res.length} نتيجة`:"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}`;
   }
-  const total=ix.list.filter(uiPass).length;
+  const gl=new Set(uiGrpList().map(g=>g.id)), total=ix.list.filter(r=>gl.has(r.g)&&uiPass(r)).length;   /* (c7) what the groups below list: this family's groups (with «على هذه الطائرة» off too) */
   if(UIP.mode==="browse"){
     return `<div class="uiHd"><button type="button" class="uiBk" data-uihome>${uiSvg.back}الأجزاء الرئيسية</button><h3>تصفّح كل القطع <em>${total}</em></h3></div><div class="uiAcc">${uiGrpList().map(g=>uiGroupHTML(g)).join("")}</div>`;
   }

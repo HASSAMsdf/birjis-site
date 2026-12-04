@@ -76,7 +76,8 @@ function uiResults(){
   const ix=uiIndex(), toks=UIP.q?uiToks(UIP.q):null, out=[];
   for(const r of ix.list){ if(!uiPass(r)) continue; if(toks){ const s=uiScore(r,toks); if(s) out.push([s,r]); } else out.push([0,r]); }
   if(toks) out.sort((a,b)=>b[0]-a[0]);
-  else out.sort((a,b)=>(b[1].main-a[1].main)||uiGrpList().findIndex(g=>g.id===a[1].g)-uiGrpList().findIndex(g=>g.id===b[1].g)||(+a[1].ch||0)-(+b[1].ch||0)||a[1].lv-b[1].lv);
+  else { const gl=uiGrpList(), gi=r=>{ const i=gl.findIndex(g=>g.id===r.g); return i<0?gl.length:i; };   /* (c7) a part of the other family (its group is not listed here) comes after this aircraft's */
+    out.sort((a,b)=>(b[1].main-a[1].main)||gi(a[1])-gi(b[1])||(+a[1].ch||0)-(+b[1].ch||0)||a[1].lv-b[1].lv); }
   return out.map(x=>x[1]);
 }
 /* highlight: an Arabic-aware pattern (alef forms, ya/alef-maqsura, ta-marbuta/ha, optional diacritics) over the already escaped text */

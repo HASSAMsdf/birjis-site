@@ -107,6 +107,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // the Cessna's own library groups, part of the day and the offline AI index
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
     ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    { const lib = await pg.evaluate(() => { const r = {}, ac0 = S.ac; for (const ac of ['c172', 'a380']) { setAc(ac); for (const here of [true, false]) { UIP.here = here; UIP.mode = 'browse'; renderTab();
+        const tot = +document.querySelector('#uiPB .uiHd em').textContent, sum = [...document.querySelectorAll('#uiPB .uiGh em')].reduce((s, e) => s + +e.textContent, 0); r[ac + (here ? ' here' : ' all')] = [tot, sum]; } }
+        UIP.here = true; UIP.mode = 'home'; setAc(ac0); renderTab(); return r; });
+      ok(Object.values(lib).every(([t, s]) => t === s && t > 0), 'browse total equals what its groups list, with «على هذه الطائرة» on and off: ' + JSON.stringify(lib)); }
     { const c = await pg.evaluate(() => { UIP.sys = 'ctrl'; const ids = uiIndex().list.filter(r => r.id.startsWith('c7_') && uiPass(r)).map(r => r.id); UIP.sys = ''; return { ids, wrong: C7_IDS.filter(id => /(^|\/|\s)27($|\/)/.test(PARTS[id].ata) !== (PARTS[id].sys === 'ctrl')) }; });
       ok(['c7_elevator', 'c7_rudder', 'c7_elevator_trim_tab', 'c7_control_lock', 'c7_aileron'].every(id => c.ids.includes(id)) && c.wrong.length === 0, 'the flight-controls filter lists every ATA 27 Cessna part (elevator, rudder, trim tab too): ' + JSON.stringify(c.wrong)); }
     // a row whose Arabic name ends in Latin text (the engine «… IO-360-L2A») keeps its flags whole after the name: the name is isolated
