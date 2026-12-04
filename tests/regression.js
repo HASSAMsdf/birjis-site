@@ -1,7 +1,8 @@
 // Regression test of the CURRENT features (docs/REGRESSION.md), run before and after every v2 change.
 // It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
 // aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
-// the notebook database, the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
+// the notebook database, every old storage key and a notebook page seeded before the first load and read back after a reload (R011),
+// the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
 // ?ac=&tab=, its part card per account, its cockpit per account and the cockpit deep link) and the sign-in gate. With --shots DIR it also saves screenshots
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
@@ -149,6 +150,59 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach(e => fails.push(`${T}: ${e}`)); await ctx.close();
   }
+  // R011 (docs/requirements.json): what older versions saved keeps loading. The old keys are seeded before the first load (atlas-*,
+  // birjis-*, bw-* in localStorage, and a page in the IndexedDB notebook birjis-notes) and read back by the app, then again after a
+  // reload: progress in the lesson index, the note in its own lesson (a library lesson, and a Cessna lesson in review mode: its text is a
+  // fixture the test builds from content/, never in src/ or a dist copy), the star, spaced review, the streak and goal, the profile,
+  // the points, the language, the welcome keys and the notebook page.
+  { const FIX = require('./lib/c7fixture.cjs')(['E001']), NOTE_L = 'ملاحظة قديمة على درس المكتبة', NOTE_C = 'ملاحظة قديمة على درس سيسنا', NB_TXT = 'نص ملاحظة قديمة بالدفتر', BW_LAST = String(Date.now() - 3600e3);
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.route('**/api/**', (r) => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.addInitScript(() => { window.BIRJIS_C172 = { full: true }; });   // review mode: the Cessna lesson's text is the fixture below
+    await pg.addInitScript(([NOTE_L, NOTE_C, NB_TXT, BW_LAST]) => { try { if (localStorage.getItem('r011-seeded')) return; localStorage.setItem('r011-seeded', '1');
+      const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), now = Date.now();
+      const S = { 'atlas-lrn-done': ['itf:0', 'c7e:0'], 'atlas-lrn': { b: 'foa', i: 0 }, 'atlas-notes': { 'l:foa:0': NOTE_L, 'l:c7e:0': NOTE_C }, 'atlas-fav': ['l:foa:0'],
+        'atlas-srs': { 'itf:0:0': { b: 0, due: now - 60e3, w: 1, t: now - 86400e3 } }, 'atlas-days': { [day]: { l: 1, r: 0 } }, 'atlas-goal': 3, 'atlas-theme': 'dark',
+        'birjis-profile': { name: 'طالبة', role: 'pilot', since: '2026-01-01' }, 'birjis-xp': { f: 0, l: 240, aw: { 'l:lesson:itf:0': 1 } } };
+      Object.keys(S).forEach((k) => localStorage.setItem(k, JSON.stringify(S[k])));
+      localStorage.setItem('birjis-lang', 'en'); localStorage.setItem('bw-seen', '1'); localStorage.setItem('bw-last', BW_LAST);
+      const q = indexedDB.open('birjis-notes', 1);
+      q.onupgradeneeded = () => { const db = q.result; if (!db.objectStoreNames.contains('pages')) db.createObjectStore('pages', { keyPath: 'id' }); if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'id' }).createIndex('page', 'page'); };
+      q.onsuccess = () => { const db = q.result, tx = db.transaction('pages', 'readwrite'); tx.objectStore('pages').put({ id: 'r011old', title: 'دفتر قديم', t: now, strokes: [], texts: [{ id: 't1', x: 0.1, y: 0.2, w: 0.6, c: '#ffffff', s: 3, v: NB_TXT }], imgs: [], hf: 1, paper: 'lined' }); tx.oncomplete = () => db.close(); };
+    } catch (e) {} }, [NOTE_L, NOTE_C, NB_TXT, BW_LAST]);
+    const load = async (url) => { await pg.goto(url, { waitUntil: 'load' }); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"&&typeof STUDY!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX); };
+    const read = async (T, lang) => {
+      const k = await pg.evaluate((lang) => ({ lang: IL.lang, html: document.documentElement.lang, done: ['itf:0', 'c7e:0'].map((x) => LDONE.has(x)), fav: STUDY.fav.has('l:foa:0'), goal: STUDY.goal,
+        srs: !!STUDY.srs['itf:0:0'], due: LESSONS.itf[0].quiz.length ? srsDue().includes('itf:0:0') : null, streak: streak(), name: (myProfile() || {}).name, xp: lvLoad().l, aw: !!lvLoad().aw['l:lesson:itf:0'],
+        bw: [bwLS('bw-seen', ''), bwLS('bw-last', '')], hi: bwText('ar') }), lang);
+      ok(k.lang === lang && k.html === lang, `R011 ${T}: birjis-lang read: the app opens in ${lang} ${JSON.stringify([k.lang, k.html])}`);
+      ok(k.done.every(Boolean) && k.fav && k.goal === 3 && k.srs && k.due !== false && k.streak >= 1, `R011 ${T}: atlas-lrn-done, atlas-fav, atlas-goal, atlas-srs and atlas-days read ${JSON.stringify(k).slice(0, 260)}`);
+      ok(k.name === 'طالبة' && k.xp >= 240 && k.aw && k.bw[0] === '1' && k.bw[1] === BW_LAST && k.hi.includes('طالبة'), `R011 ${T}: birjis-profile, birjis-xp and the bw-* keys read; the welcome greets by name ${JSON.stringify([k.name, k.xp, k.aw, k.bw, k.hi.slice(0, 80)])}`);
+      // progress shown, and each note in its own lesson
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800);
+      const lib = await pg.evaluate(() => ({ at: LRN.book + ':' + LRN.i, note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:foa:0"]') || {}).value || '', open: !!(document.querySelector('#lArt .lnotebox') || {}).open,
+        star: (document.querySelector('#lArt [data-star="l:foa:0"]') || { getAttribute: () => '' }).getAttribute('aria-pressed'), pill: (() => { lrnOpen('itf', 0, false); return (document.querySelector('#lIdx [data-li="0"]') || {}).className || ''; })() }));
+      ok(lib.at === 'foa:0' && lib.note === NOTE_L && lib.open && lib.star === 'true' && /dn/.test(lib.pill), `R011 ${T}: atlas-lrn read: the Lessons tab reopens the last lesson foa:0 with its old note and star; itf:0 shows ✓ ${JSON.stringify(lib)}`);
+      await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(400);
+      const c7 = await pg.evaluate(() => ({ st: c7State('lesson', 'E001'), body: !!document.querySelector('#lArt .c7l .lbody'), note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:c7e:0"]') || {}).value || '', pill: (document.querySelector('#lIdx [data-li="0"]') || {}).className || '' }));
+      ok(c7.st === 'inline' && c7.body && c7.note === NOTE_C && /dn/.test(c7.pill), `R011 ${T}: the Cessna lesson c7e:0 (review mode) shows ✓ and its old note ${JSON.stringify(c7)}`);
+      await pg.evaluate('lrnOpen("foa",0,false)'); await pg.waitForTimeout(200);
+      // the notebook page kept in IndexedDB birjis-notes
+      await pg.evaluate('setTab("notes")'); await pg.waitForTimeout(1500);
+      const nb = await pg.evaluate(() => ({ opts: [...document.querySelectorAll('#nbPick option')].map((o) => o.textContent), txt: [...document.querySelectorAll('#nbBoard .nbT textarea')].map((t) => t.value) }));
+      ok(nb.opts.includes('دفتر قديم') && nb.txt.includes(NB_TXT), `R011 ${T}: the old notebook page opens with its text ${JSON.stringify(nb)}`);
+    };
+    try {
+      await load(URL); await read('first load', 'en');
+      await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
+      await pg.reload({ waitUntil: 'load' }); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"&&typeof STUDY!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX);
+      await read('after reload', 'ar');
+    } catch (e) { fails.push(`R011: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`R011: ${e}`)); await ctx.close(); }
   // v2: the airliner library's paid text comes from the server (tools/pages/legacy_split.mjs); a section-2 subscriber gets it, a free user sees the lock
   if (fs.existsSync(ROOT + '/build/paid/legacy.json') && fs.readFileSync(SITE + '/index.html', 'utf8').includes('<meta name="birjis-legacy" content="split">')) {
     const LEG = JSON.parse(fs.readFileSync(ROOT + '/build/paid/legacy.json', 'utf8'));

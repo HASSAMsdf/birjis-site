@@ -2,7 +2,7 @@
    so no content is duplicated. Adaptive: starts medium, a right answer makes the next one harder and a wrong one easier; topics are balanced and biased by the visitor's field.
    Result: a level (مبتدئ / متوسط / متقدّم / خبير), a score ring, bars per topic, three suggested lessons, and Maysaloon's spoken evaluation; saved in the profile (x_profile.js).
    API: myAssessOpen(), myAsPool(), myAsScore(list), myAsReport(res,name,lang), myAsRec(res,role) ---------- */
-const MYAS_SKIPB={ast:1,sse:1};
+const MYAS_SKIPB={ast:1,sse:1,c7e:1,c7p:1};   /* c7e / c7p: the Cessna books (186l); their quiz text arrives with the lesson, as HTML, in some copies only */
 const MYAS_BTOPIC={itf:"aero",foa:"aero",aaf:"aero",tof:"aero",rds:"perf",mof:"perf",str:"str",fsc:"sys",asy:"sys",prf:"perf",nav:"nav",mnt:"mnt"};
 const MYAS_BBASE={itf:1,asy:1.1,prf:1.3,nav:1.2,mnt:1.3,rds:1.8,mof:2,aaf:2,foa:2.2,str:2.3,fsc:2.5,tof:2.2};
 const MYAS_PROP=/محرك|دفع|نفاث|توربين|مروح|احتراق|ضاغط|عادم|propuls|engine|thrust|turbine|propeller|compressor/i;

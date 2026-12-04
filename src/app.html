@@ -458,6 +458,48 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .lqo .btn.ok{border-color:var(--hyd);color:var(--hyd);background:color-mix(in srgb,var(--hyd) 12%,var(--panel))}
 .lqo .btn.no{border-color:var(--power);color:var(--power);background:color-mix(in srgb,var(--power) 10%,var(--panel))}
 .lqa{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+/* Cessna 172 lessons in the Lessons tab (186l): render.mjs's pieces on the app's own colours (both themes), logical sides only */
+#lArt .c7l{display:grid;gap:12px;min-width:0;max-width:75ch;line-height:1.85;overflow-wrap:anywhere}
+#lArt .c7l h2{margin:.6em 0 0;font-size:17px;font-weight:600}
+#lArt .c7l p{margin:0}#lArt .c7l ul,#lArt .c7l ol{margin:0;padding-inline-start:22px}
+#lArt .c7l .objectives,#lArt .c7l .terms dl div,#lArt .c7l details.check,#lArt .c7l .diagram{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#lArt .c7l .objectives{padding:4px 16px 10px}#lArt .c7l .objectives h2{margin-top:.5em}
+#lArt .c7l .lbody{display:grid;gap:10px}
+#lArt .c7l .fact{font-family:var(--font-mono);font-size:.94em;background:color-mix(in srgb,var(--fuel) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--fuel) 30%,var(--line));border-radius:6px;padding:0 5px;white-space:nowrap}
+#lArt .c7l .fact.unverified{border-style:dashed}
+#lArt .c7l .nr{font-size:11px;color:var(--fuel);border:1px solid color-mix(in srgb,var(--fuel) 50%,var(--line));border-radius:999px;padding:0 6px;margin-inline-start:4px}
+#lArt .c7l .callout{border:1px solid var(--line);border-inline-start:4px solid var(--ctrl);background:var(--panel);border-radius:12px;padding:10px 14px}
+#lArt .c7l .callout .ct{display:block;color:var(--ctrl);font-size:14px}
+#lArt .c7l .callout.tip{border-inline-start-color:var(--hyd)}#lArt .c7l .callout.tip .ct{color:var(--hyd)}
+#lArt .c7l .callout.warn{border-inline-start-color:var(--fuel)}#lArt .c7l .callout.warn .ct{color:var(--fuel)}
+#lArt .c7l .callout.safety{border-inline-start-color:var(--power);background:color-mix(in srgb,var(--power) 6%,var(--panel))}#lArt .c7l .callout.safety .ct{color:var(--power)}
+#lArt .c7l .steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px}
+#lArt .c7l .steps li{counter-increment:s;position:relative;padding-inline-start:40px}
+#lArt .c7l .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+#lArt .c7l .diagram{margin:0;padding:12px}#lArt .c7l .diagram img{display:block;width:100%;height:auto;border-radius:8px}
+#lArt .c7l .diagram figcaption{color:var(--muted);font-size:13.5px;margin-top:6px}
+#lArt .c7l .dg-soon{aspect-ratio:16/7;display:grid;place-items:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+#lArt .c7l .cta{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+#lArt .c7l .cta .ic{font-size:22px;color:var(--accent)}#lArt .c7l .cta small{display:block;color:var(--muted)}
+#lArt .c7l details.check{padding:10px 14px}#lArt .c7l details.check summary{cursor:pointer;font-weight:600;min-height:32px}
+#lArt .c7l .terms dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin:0}
+#lArt .c7l .terms dl div{padding:8px 12px}#lArt .c7l .terms dt{font-weight:600}#lArt .c7l .terms dd{margin:0;color:var(--muted)}
+#lArt .c7l .review{border:1px dashed color-mix(in srgb,var(--fuel) 50%,var(--line));border-radius:14px;padding:4px 16px 10px}#lArt .c7l .review h2{color:var(--fuel)}
+#lArt .c7l .sources li{margin:.3em 0}
+#lArt .c7l .disclaimer{padding:10px 14px;border-radius:12px;background:var(--panel2);color:var(--muted);font-size:13.5px}
+#lArt .c7lmeta,#lArt .c7lst{margin:0}
+#lArt .c7lbadge{margin:0}#lArt .c7draft{color:var(--fuel);border-color:color-mix(in srgb,var(--fuel) 50%,var(--line));background:color-mix(in srgb,var(--fuel) 10%,var(--panel))}
+#lArt .c7lar{margin:0;color:var(--fuel)}
+.lidx .c7mh{flex:0 0 auto;align-self:center;margin:0;padding-inline:8px 2px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lidx .c7mh:not(:first-child){border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.lidx button[data-rv]{color:var(--muted)}.lidx button[data-rv][aria-current="true"]{color:var(--accent)}
+.c7pickw{display:grid;gap:8px;min-width:0}.c7pickw .status{margin:0}
+.c7pk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.c7pk select{flex:1 1 200px;width:0;min-width:0;max-width:100%;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:6px 12px;font:inherit;font-size:14px}
+@media (min-width:900px){
+  .lidx .c7mh{grid-column:1/-1;padding-inline:2px;margin-top:6px;white-space:normal}.lidx .c7mh:not(:first-child){border-inline-start:0;padding-inline-start:2px;border-top:1px solid var(--line);padding-top:8px}
+  .c7pk{display:none}
+}
 .lqa:empty{display:none}
 .ltutor{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel));padding:12px 14px;display:grid;gap:10px;min-width:0}
 .ltutor[hidden]{display:none}

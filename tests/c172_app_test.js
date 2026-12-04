@@ -2,7 +2,8 @@
 // model picks a Cessna part, X-ray shows the internal parts, explode moves them, every tab and dock button keeps the 3D view on, the
 // HUD / specs / card name no airliner and print no model-box number, switching back to the airliners works with the same part counts
 // and no new WebGL context, the AI links and the offline index follow the family, the no-3D drawing of the Cessna is clickable, and
-// every hotspot of its cockpit opens from its own drawing.
+// every hotspot of its cockpit opens from its own drawing, and the Cessna lessons open in the Lessons tab as the private review copy
+// shows them (a fixture built by the test from content/).
 // usage: node tests/c172_app_test.js        (after npm run build)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', CK_HITS = require('./lib/ck_hits.cjs');
@@ -338,6 +339,94 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
     const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
+
+  // 4. the Cessna lessons in the Lessons tab as the owner's private review copy shows them (C3). The test makes the website build a
+  // review copy (BIRJIS_C172.full) and hands it a fixture built from content/ (tests/lib/c7fixture.cjs): the text itself is never in
+  // src/ or a dist copy. The article: the library's header, star and navigation, module / level / minutes, the draft badge,
+  // render.mjs's pieces without its own quiz, then the library quiz (done-marking, spaced review), tutor, note, sources, notice.
+  { const FIX = require('./lib/c7fixture.cjs')(['E001', 'E002', 'E023', 'P001']);
+    const theme = async (pg, t) => pg.evaluate((t) => { document.documentElement.dataset.theme = t; const pr = document.createElement('div'); pr.style.cssText = 'background:var(--panel);color:var(--ink)'; document.body.appendChild(pr);
+      const cs = getComputedStyle(pr), want = [cs.backgroundColor, cs.color]; pr.remove();
+      const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number), lum = (c) => { const v = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const obj = document.querySelector('#lArt .c7l .objectives'), p = document.querySelector('#lArt .c7l .lbody p'), m = document.querySelector('#lArt .c7lmeta');
+      const ob = obj ? getComputedStyle(obj).backgroundColor : '', pc = p ? getComputedStyle(p).color : '';
+      return { t, panel: ob === want[0], ink: pc === want[1], c1: +cr(pc, ob).toFixed(2), c2: m ? +cr(getComputedStyle(m).color, getComputedStyle(document.body).backgroundColor).toFixed(2) : 0 }; }, t);
+    for (const vp of [{ width: 360, height: 760 }, { width: 320, height: 640 }]) {
+      const W = vp.width, api = [];
+      const { pg, ctx, errs } = await page(async (pg) => { pg.on('request', (q) => { if (/\/api\/lesson\//.test(q.url())) api.push(q.url()); }); await pg.addInitScript(() => { window.BIRJIS_C172 = { full: true }; }); }, vp);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX);
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800);
+      await pg.evaluate('document.querySelector(\'.lbk[data-book="c7e"]\').click()'); await pg.waitForTimeout(600);
+      const a = await pg.evaluate(() => { const art = document.getElementById('lArt'), q = (s) => art.querySelector(s), L = LESSONS.c7e[0];
+        const seq = ['.c7l .lbody', '.lquiz', '#lTut', '.lnotebox', '.c7lsrc .sources', '.c7ldisc', '.lnav'].map(q), inOrder = seq.every(Boolean) && seq.every((e, i) => !i || (seq[i - 1].compareDocumentPosition(e) & 4));
+        return { st: c7State('lesson', 'E001'), at: [LRN.book, LRN.i], h3: (q('.lhd h3') || {}).textContent, star: !!q('.lhd [data-star="l:c7e:0"]'), meta: (q('.c7lmeta') || {}).textContent || '',
+          badge: (q('.uiBadge.c7draft') || {}).textContent || '', obj: !!q('.c7l .objectives li'), blocks: art.querySelectorAll('.c7l .lbody > *').length, skip: !!q('.c7l[data-il-skip]'),
+          v2quiz: !!q('.c7l .quiz, .c7l fieldset, .c7l input[type=radio]'), lq: art.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, why: L.quiz.every((x) => typeof x.why === 'string' && !/[<>]/.test(x.why) && x.why.length > 10),
+          inOrder, disc: (q('.c7ldisc') || {}).textContent || '', src: art.querySelectorAll('.c7lsrc .sources li').length, nav: art.querySelectorAll('.lnav [data-nav]').length,
+          sep: document.querySelectorAll('#lIdx .c7mh').length, mods: new Set(C7D.lessons.filter((r) => r[1] === 'engineer').map((r) => r[2])).size, pick: document.querySelectorAll('#c7Pick select option').length,
+          pickShown: (() => { const s = document.querySelector('#c7Pick select'); return !!s && s.getBoundingClientRect().width > 0; })(), canvas: !!q('#lCv') }; });
+      ok(a.st === 'inline' && a.at.join() === 'c7e,0', `${W}px review mode: the engineer book opens its first lesson inline ` + JSON.stringify([a.st, a.at]));
+      ok(a.h3 === await pg.evaluate('C7D.lessons[0][3]'), `${W}px: the lesson header carries its title: ` + a.h3);
+      ok(a.star, `${W}px: the star of the lesson (atlas-fav key l:c7e:0)`);
+      ok(/الوحدة\s*E1/.test(a.meta) && /المستوى: (مبتدئ|متوسط|متقدم)/.test(a.meta) && /\d+\s*دقيقة/.test(a.meta), `${W}px: module, level and minutes under the title: ` + a.meta);
+      ok(a.badge === 'مسودة قيد المراجعة', `${W}px: the draft badge: ` + a.badge);
+      ok(a.obj && a.blocks >= 3 && a.skip && !a.v2quiz && !a.canvas, `${W}px: render.mjs's objectives and body inside .c7l[data-il-skip], without its own quiz or a canvas ` + JSON.stringify([a.obj, a.blocks, a.skip, a.v2quiz, a.canvas]));
+      ok(a.lq === a.nq && a.nq >= 3 && a.why, `${W}px: the library quiz holds the lesson's ${a.nq} questions, each explanation plain text (${a.lq})`);
+      ok(a.inOrder, `${W}px: body, quiz, tutor, note, sources, notice, navigation in that order`);
+      ok(a.disc === 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة' && a.src >= 1 && a.nav === 2, `${W}px: the sources, the learning-only notice and the two navigation buttons ` + JSON.stringify([a.disc, a.src, a.nav]));
+      ok(a.sep === a.mods && a.pick === a.mods && a.pickShown, `${W}px: one separator per module in the index (${a.sep}) and the phone module picker (${a.pick} of ${a.mods}, shown ${a.pickShown})`);
+      // a fact that is not verified is never written out: its place reads «قيد التحقق»; a verified one shows its value
+      await pg.evaluate('lrnOpen("c7e",22,false)'); await pg.waitForTimeout(400);
+      const fx = await pg.evaluate(() => { const F = C7D.facts, out = { ver: 0, held: 0, bad: [] }; document.querySelectorAll('#lArt .fact[data-k]').forEach((e) => { const f = F[e.dataset.k], t = e.textContent.trim();
+        if (f && f.status === 'verified') { out.ver++; if (t !== C7R.factText(f)) out.bad.push(e.dataset.k + '=' + t); } else { out.held++; if (t !== 'قيد التحقق') out.bad.push(e.dataset.k + '=' + t); } }); return out; });
+      ok(fx.ver > 0 && !fx.bad.length, `${W}px E023: verified facts show their value, the rest «قيد التحقق» (${fx.ver} verified, ${fx.held} held) ${fx.bad.join(' ')}`);
+      // the module picker opens the first lesson of the chosen module
+      const m3 = await pg.evaluate(() => { const s = document.querySelector('#c7Pick select'), o = s.options[2]; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return +o.value; }); await pg.waitForTimeout(400);
+      ok(await pg.evaluate('LRN.book+":"+LRN.i') === 'c7e:' + m3 && await pg.evaluate(`LESSONS.c7e[${m3}].mod`) === 'E3', `${W}px: the module picker opens module E3's first lesson (c7e:${m3})`);
+      // the library quiz: a wrong answer is recorded for spaced review; all right marks the lesson done
+      await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(400);
+      const ans = await pg.evaluate('LESSONS.c7e[0].quiz.map(q=>q.a)');
+      await pg.click(`#lArt .lquiz [data-q="0"][data-o="${ans[0] === 0 ? 1 : 0}"]`); await pg.waitForTimeout(150);
+      const s1 = await pg.evaluate(() => ({ srs: !!STUDY.srs['c7e:0:0'], ls: /"c7e:0:0"/.test(localStorage.getItem('atlas-srs') || ''), done: LDONE.has('c7e:0'), why: (document.getElementById('lqa0') || {}).textContent || '' }));
+      ok(s1.srs && s1.ls && !s1.done && /^ليس تماماً\. /.test(s1.why), `${W}px: a wrong answer adds an atlas-srs entry (c7e:0:0) and shows the explanation ` + JSON.stringify(s1).slice(0, 200));
+      for (let qi = 0; qi < ans.length; qi++) { await pg.click(`#lArt .lquiz [data-q="${qi}"][data-o="${ans[qi]}"]`); await pg.waitForTimeout(80); }
+      const s2 = await pg.evaluate(() => ({ done: LDONE.has('c7e:0'), ls: JSON.parse(localStorage.getItem('atlas-lrn-done') || '[]').includes('c7e:0'), pill: (document.querySelector('#lIdx [data-li="0"]') || {}).className || '', due: srsDue().includes('c7e:0:0') }));
+      ok(s2.done && s2.ls && /dn/.test(s2.pill) && s2.due, `${W}px: all right marks c7e:0 done (LDONE, atlas-lrn-done, ✓ in the index) and its question is due for review ` + JSON.stringify(s2));
+      // the student's note on a Cessna lesson is kept under its lesson key, like a library lesson's
+      await pg.evaluate(() => { const d = document.querySelector('#lArt .lnotebox'); if (d) d.open = true; }); await pg.waitForTimeout(100);
+      const nt = await pg.evaluate(() => { const t = document.querySelector('#lArt .lnotebox textarea'); if (!t) return null; t.value = 'ملاحظة اختبار'; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); return true; }); await pg.waitForTimeout(700);
+      ok(nt && await pg.evaluate('(JSON.parse(localStorage.getItem("atlas-notes")||"{}")["l:c7e:0"]||"").includes("ملاحظة اختبار")'), `${W}px: the note box keeps the Cessna lesson's note in atlas-notes under l:c7e:0`);
+      // no sideways scroll: the page and every box of the article stay inside the screen
+      for (const id of [[0, 'E001'], [22, 'E023']]) { await pg.evaluate(`lrnOpen("c7e",${id[0]},false)`); await pg.waitForTimeout(300);
+        const sc = await pg.evaluate(() => { const out = []; document.querySelectorAll('#lArt, #lArt *, #c7Pick, #c7Pick *, #lIdx').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) out.push((e.className || e.tagName) + ':' + Math.round(r.left) + '..' + Math.round(r.right)); });
+          return { doc: document.documentElement.scrollWidth, body: document.body.scrollWidth, w: innerWidth, out: out.slice(0, 5) }; });
+        ok(sc.doc <= sc.w && sc.body <= sc.w && !sc.out.length, `${W}px ${id[1]}: no sideways scroll; the article, the picker and the index strip stay inside the screen ` + JSON.stringify(sc)); }
+      await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
+      for (const t of ['dark', 'light']) { const th = await theme(pg, t);
+        ok(th.panel && th.ink && th.c1 >= 4.5 && th.c2 >= 4.5, `${W}px ${t}: the lesson's boxes and text use the app's colours, readable (${JSON.stringify(th)})`); }
+      ok(!api.length, `${W}px review mode: no request to /api/lesson/ ` + api.join(' '));
+      if (W === 360) {
+        // wide screen: the index is a grid with the module separators; the picker is for phones only
+        await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(300);
+        const wd = await pg.evaluate(() => { const s = document.querySelector('#c7Pick .c7pk'), h = document.querySelector('#lIdx .c7mh:nth-of-type(2)'), g = document.getElementById('lIdx');
+          return { pk: s ? getComputedStyle(s).display : '?', grid: getComputedStyle(g).display, full: h ? Math.abs(h.getBoundingClientRect().width - g.getBoundingClientRect().width) < 4 : false }; });
+        ok(wd.pk === 'none' && wd.grid === 'grid' && wd.full, '1280px: the index grid with full-width module separators, no picker ' + JSON.stringify(wd));
+        await pg.setViewportSize(vp); await pg.waitForTimeout(200);
+        // English: titles in English, the module line in English, and one «Arabic only for now» line above the Arabic text
+        await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900);
+        const en = await pg.evaluate(() => { const art = document.getElementById('lArt'); return { h3: (art.querySelector('.lhd h3') || {}).textContent || '', want: C7D.lessons[0][4], meta: (art.querySelector('.c7lmeta') || {}).textContent || '',
+          ar: [...art.querySelectorAll('.c7lar')].map((e) => e.textContent), pill: (document.querySelector('#lIdx [data-li="1"]') || {}).textContent || '', want1: C7D.lessons[1][4],
+          opt: (document.querySelector('#c7Pick option') || {}).textContent || '', badge: (art.querySelector('.c7draft') || {}).textContent || '', disc: (art.querySelector('.c7ldisc') || {}).textContent || '' }; });
+        ok(en.h3 === en.want && en.pill.includes(en.want1), 'English: the lesson and the index show the English titles ' + JSON.stringify([en.h3, en.pill]));
+        ok(/^Module E1/.test(en.meta) && /Level: (Beginner|Intermediate|Advanced)/.test(en.meta) && /\d+ min/.test(en.meta) && /^Module E1/.test(en.opt), 'English: the module line, level, minutes and picker ' + JSON.stringify([en.meta, en.opt]));
+        ok(en.ar.length === 1 && en.ar[0] === 'This is available in Arabic only for now.', 'English: «This is available in Arabic only for now.» once ' + JSON.stringify(en.ar));
+        ok(en.badge === 'Draft under review' && /^For education only/.test(en.disc), 'English: the draft badge and the notice in English ' + JSON.stringify([en.badge, en.disc]));
+        await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
+        ok(/الوحدة/.test(await pg.evaluate('(document.querySelector("#lArt .c7lmeta")||{}).textContent||""')), 'back to Arabic: the module line in Arabic again');
+      }
+      errs.forEach((e) => ok(false, `lessons ${W}px: ` + e)); await ctx.close(); }
+  }
 
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);

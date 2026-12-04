@@ -74,7 +74,8 @@
   "category": "regression",
   "description": "بيانات المستخدم (localStorage و IndexedDB birjis-notes) تبقى تُحمَّل",
   "verify_steps": "اختبار e2e يزرع المفاتيح القديمة ويتأكد من قراءتها",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-04: tests/regression.js block R011 → 12/12 ok (REGRESSION OK: 196 checks): atlas-lrn/-lrn-done/-notes/-fav/-srs/-days/-goal/-theme, birjis-profile/-xp/-lang, bw-seen/-last and a birjis-notes IndexedDB page seeded before the first load are read on load and after a reload; the notes come back in their lessons (library foa:0, Cessna c7e:0 in review mode from a test fixture)"
  },
  {
   "id": "R012",
