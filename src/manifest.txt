@@ -191,6 +191,7 @@ js/186c-x_acct.js
 js/186d-x_acct~plans.js
 js/186e-x_sections.js
 js/186f-x_legacy_paid.js
+js/186g-x_c172_model.gen.js
 js/187-p4s~aircraft-and-search.js
 js/188-p4s~tabs.js
 js/189-p4s~section.js

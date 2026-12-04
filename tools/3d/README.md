@@ -10,4 +10,6 @@
 5. **نسختان**: `*-hero.glb` (‎-si 0.3) للتحميل الأول و`*-detail.glb` (‎-si 0.6) للاستكشاف؛ ضعهما في `site/v2/models/` واربطهما بالعارض.
 6. **التحقق**: `npm run check:3d` (المثلثات وdraw calls والعقد).
 
+بعد أي تعديل على `site/v2/viewer/model.js`: شغّل `node tools/legacy/c172_gen.mjs` (يبني نفس المجسّم للتطبيق القديم على three r128 في `src/js/186g-x_c172_model.gen.js`)، ثم `npm run check:3d` (يحدّث `content/c172/model-nodes.json`). `./check.sh` يفشل إذا الملف المولَّد قديم، و`tests/c172_gen_test.mjs` يقارن صناديق القطع المئة على r128 مع `model-nodes.json`.
+
 الشعارات وعلامات التسجيل وشعارات شركات الطيران تُزال من الخامات قبل أي شيء.
