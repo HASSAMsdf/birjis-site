@@ -3,6 +3,7 @@
 // its links go to this copy's views (index.html#part-…, index.html#E…/P…), not to the site; the lessons' «show on the plane» links in
 // index.html open c172.html#parts=… with those parts selected; index.html's start view has the button to it; atlas.html's «Cessna 172»
 // button and its section-1 Home card open c172.html (and the card links the lessons), not the old 3D-only dialog.
+// Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
 const ROOT = path.dirname(__dirname), DIR = ROOT + '/dist/review', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
@@ -109,6 +110,73 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     S.errs.forEach((e) => fails.push(`${T}: ${e}`)); ok(S.net.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: only the hosts an artifact allows (cdnjs, Google Fonts)`); await S.ctx.close(); }
+
+  // ---- dist/app: the PUBLIC Claude copy (the owner's shared link): the app, the viewer, the titles. Nothing paid in it: no paragraph or list
+  // item of any lesson or part card (every one of them in dist/review/index.html, except a part's function, which the site's viewer shows to
+  // everyone), no draft status, no review-copy wording. Served here as the artifact serves it: index.html is a fragment the artifact wraps.
+  { const APP = ROOT + '/dist/app', files = ['index.html', 'c172.html', 'lessons.html'];
+    if (!files.every((f) => fs.existsSync(path.join(APP, f)))) fails.push('dist/app: index.html, c172.html or lessons.html missing (run node tools/pages/review_book.mjs)');
+    else {
+      const flat = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      const rv = fs.readFileSync(DIR + '/index.html', 'utf8'), paid = new Set();
+      for (const m of rv.matchAll(/<article class="lesson" data-v="((?:E|P|part-)[^"]*)"[^>]*>([\s\S]*?)<\/article>/g)) {
+        const body = m[2].replace(/<p class="lead">[\s\S]*?<\/p>/g, (x) => (m[1].startsWith('part-') ? '' : x))   // a part's function is public (the viewer's data)
+          .replace(/<p class="disclaimer"[^>]*>[\s\S]*?<\/p>/g, '');   // and so is the educational-use notice
+        for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40) paid.add(x); } }
+      const app = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(APP, f), 'utf8')])), appText = Object.fromEntries(files.map((f) => [f, flat(app[f])]));
+      const leaks = [...paid].filter((x) => files.some((f) => appText[f].includes(x)));
+      ok(paid.size > 3000 && !leaks.length, `dist/app holds no paragraph of the ${paid.size} paid lesson and part-card texts ${leaks.slice(0, 2).map((x) => x.slice(0, 60)).join(' | ')}`);
+      // the markup of the two new pages (their styles hold the site's .badge-draft class, unused), and the app's links
+      const markup = (h) => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '');
+      const bad = [...['c172.html', 'lessons.html'].filter((f) => /نسخة المراجعة|مسودة|قيد المراجعة|class="badge-draft"|href="index\.html#|href="atlas\.html"/.test(markup(app[f]))),
+        ...(/نسخة المراجعة|href="atlas\.html"|index\.html#(?:[EP]\d|part-)/.test(app['index.html']) ? ['index.html'] : [])];
+      ok(!bad.length, 'dist/app: no draft status, no review-copy wording, no link to the review copy ' + bad.join(' '));
+      ok(app['index.html'].startsWith('<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html"};</script>\n') && !/^<!doctype/i.test(app['index.html']), 'dist/app/index.html is the app as a fragment (the artifact wraps it), its Cessna section = c172.html + lessons.html');
+      const L = app['lessons.html'], nE = (L.match(/<li data-id="E\d{3}">/g) || []).length, nP = (L.match(/<li data-id="P\d{3}">/g) || []).length, nParts = (L.match(/<li data-id="part-[a-z0-9-]+"><a href="c172\.html#parts=/g) || []).length;
+      ok(nE === 100 && nP === 100 && nParts === 100, `lessons.html: 100 + 100 lesson titles and 100 parts, each part linking the model (${nE}, ${nP}, ${nParts})`);
+      const http = require('http'), T0 = { '.html': 'text/html; charset=utf-8' };
+      const srv = http.createServer((q, r) => { let f = decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/+/, '') || 'index.html'; if (!files.includes(f)) { r.writeHead(404); return r.end(); }
+        let body = app[f]; if (f === 'index.html') body = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body>\n' + body + '\n</body></html>';
+        r.writeHead(200, { 'content-type': T0['.html'] }); r.end(body); });
+      await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}/`, local = (u) => u.startsWith(U);
+      const appOk = (S, T) => { S.errs.forEach((e) => fails.push(`${T}: ${e}`)); const ext = S.net.filter((u) => !local(u)); ok(ext.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: no host but the artifact's (cdnjs, Google Fonts) ${[...new Set(ext)].slice(0, 3).join(' ')}`); };
+      // the app: 737, 747 and A380 open in the viewer; the Cessna card links the model and the titles; the «Cessna 172» button opens the model
+      { const S = await open(1280, 800, U, { app: true }), pg = S.pg, T = 'public app';
+        try {
+          await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.getElementById("c7Btn")', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+          ok(await pg.evaluate('c7Where().hub==="c172.html"&&c7Where().lessons==="lessons.html"'), `${T}: the Cessna section is c172.html and lessons.html`);
+          const acs = []; for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
+          ok(JSON.stringify(acs) === '["b737","b747","a380"]', `${T}: the 737, the 747 and the A380 each open in the viewer ${JSON.stringify(acs)}`);
+          await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
+          const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');
+          ok(JSON.stringify(card) === '["c172.html","lessons.html"]', `${T}: section-1 Home card links the model and the titles ${JSON.stringify(card)}`);
+          await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('#c7Btn')]); await ready(pg); await pg.waitForTimeout(1500);
+          ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: «Cessna 172» opens the new viewer with 100 parts`);
+          await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);
+          const C = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:!!document.querySelector(".vbar .vlink"), nav:[...document.querySelectorAll("main > .toolbar a")].map((a)=>a.getAttribute("href"))})');
+          ok(JSON.stringify(C.card) === '["lessons.html#part-propeller"]' && !C.cockpit && JSON.stringify(C.nav) === '["lessons.html","index.html"]', `${T} → c172.html: the card links the titles page, the bar no cockpit, the page the titles and the app ${JSON.stringify(C)}`);
+          await pg.evaluate('__v3d.select(null); __v3d.tour("fuel")'); await pg.waitForTimeout(800);
+          ok(/^lessons\.html#[EP]\d{3}$/.test(await pg.evaluate('(document.querySelector(".vtour a.btn")||{}).getAttribute?.("href")||""')), `${T} → c172.html: a guided tour links its lesson title`); await pg.evaluate('__v3d.tour(""); __v3d.select("propeller")'); await pg.waitForTimeout(600);
+          await Promise.all([pg.waitForURL((u) => /lessons\.html#part-propeller$/.test(u.href), { timeout: 15000 }), pg.click('.vcard a.btn')]); await pg.waitForTimeout(800);
+          const H = await pg.evaluate('({tab:document.querySelector(".rv-tabs [aria-selected=true]").dataset.for, hit:(document.querySelector("li.hit")||{}).dataset?.id, shown:!!document.querySelector("li.hit")&&!document.querySelector("li.hit").closest("ul").hidden})');
+          ok(H.tab === 'parts' && H.hit === 'part-propeller' && H.shown, `${T} → lessons.html: «البطاقة الكاملة» opens the parts list on the propeller ${JSON.stringify(H)}`);
+          await Promise.all([pg.waitForURL((u) => /c172\.html#parts=propeller$/.test(u.href), { timeout: 15000 }), pg.click('li.hit a')]); await ready(pg); await pg.waitForTimeout(1200);
+          ok((await cardTitle(pg)) === NAME.propeller, `${T} → c172.html: the part's row on the titles page shows it on the plane`);
+          await Promise.all([pg.waitForURL((u) => u.pathname === '/' || u.pathname.endsWith('/index.html'), { timeout: 15000 }), pg.click('main > .toolbar a[href="index.html"]')]);
+          await pg.waitForFunction('!!document.getElementById("c7Btn")', null, { timeout: 30000 }); ok(true, `${T} → c172.html: «رجوع للتطبيق» opens the app again`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
+        appOk(S, T); await S.ctx.close(); }
+      // the titles page on a phone: right to left, no sideways scroll, #P010 opens the pilot list on that lesson, the search finds a part
+      { const S = await open(390, 844, U + 'lessons.html#P010'), pg = S.pg, T = 'public lessons.html 390px';
+        try {
+          await pg.waitForTimeout(800);
+          const D = await pg.evaluate('({rtl:document.documentElement.dir==="rtl"&&document.documentElement.lang==="ar", wide:document.documentElement.scrollWidth<=innerWidth+1, tab:document.querySelector(".rv-tabs [aria-selected=true]").dataset.for, hit:(document.querySelector("li.hit")||{}).dataset?.id, inView:(()=>{const r=(document.querySelector("li.hit")||document.body).getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()})');
+          ok(D.rtl && D.wide && D.tab === 'pilot' && D.hit === 'P010' && D.inView, `${T}: rtl, no sideways scroll, #P010 opens the pilot list on P010 ${JSON.stringify(D)}`);
+          await pg.fill('#q', NAME.propeller); await pg.waitForTimeout(300);
+          ok(await pg.evaluate((n) => [...document.querySelectorAll('li[data-id]')].filter((li) => !li.hidden && !li.closest('ul').hidden).some((li) => li.textContent.includes(n)), NAME.propeller), `${T}: the search finds «${NAME.propeller}»`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
+        appOk(S, T); await S.ctx.close(); }
+      srv.close(); } }
 
   await b.close();
   oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));

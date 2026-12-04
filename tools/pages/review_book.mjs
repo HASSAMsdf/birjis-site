@@ -8,6 +8,10 @@
 // payments need the server: they are reviewed on the Netlify deploy preview instead.
 // Links between the pages: index.html#E001 (a lesson), index.html#part-<id with - for _> (a part card), c172.html#parts=a,b&mode=xray
 // (parts lit on the plane; the hash, not ?parts=, because only the hash never reaches the server that hosts the copy).
+// It also writes dist/app/, the PUBLIC Claude copy of the app (the owner's shared link, 2026-12-04: "the app + the Cessna model, the
+// lessons as titles only"): index.html is the airliner app, c172.html the same viewer, lessons.html the 200 lesson titles and the 100
+// part names. No lesson text, no part card, no draft status, no report: only what the website shows to a visitor (the viewer's names
+// and functions are the site's own /c172/ data). tests/review_book_test.js checks that nothing paid reaches dist/app.
 // Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
@@ -203,8 +207,9 @@ if (/<!--/.test(js) || /\bimport\s*\(/.test(js)) throw new Error("review book: t
 const v2dir = path.join(ROOT, "dist/site/v2"), dataDir = fs.existsSync(v2dir) ? fs.readdirSync(v2dir).filter((d) => fs.existsSync(path.join(v2dir, d, "site-data.js"))) : [];
 if (dataDir.length !== 1) throw new Error("review book: expected one dist/site/v2/<hash>/site-data.js (run npm run build)");
 const siteData = fs.readFileSync(path.join(v2dir, dataDir[0], "site-data.js"), "utf8").replace(/</g, "\\u003c") + 'window.BIRJIS_ASSET="";';   // the site's own data (build.mjs); "<" only occurs inside its strings
-const VIEW_LINKS = 'window.BIRJIS_VIEWER_LINKS={part:function(id){return "index.html#part-"+String(id).replace(/_/g,"-")},lesson:function(id){return "index.html#"+id},ask:null,cockpit:null};';
-const c172 = `<!doctype html>
+/* the viewer page; o: the header's brand and note, the toolbar, where a part of the text list goes, the viewer's links (BIRJIS_VIEWER_LINKS)
+   and the line under the viewer. The review copy and the public copy differ only in these. */
+const c172Page = (o) => `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -222,26 +227,99 @@ ${RV_CSS}
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="rv-top"><div class="rv-in"><a class="rv-brand" href="index.html">بيرجس <small>نسخة المراجعة</small></a><p class="rv-note">${NOTICE}. مجسّم سيسنا 172 يشتغل هنا بلا خادم.</p></div></header>
+<header class="rv-top"><div class="rv-in">${o.brand}<p class="rv-note">${o.note}</p></div></header>
 <main class="rv-in rv-c7" id="main">
 <h1>مجسّم سيسنا 172 ثلاثي الأبعاد</h1>
-<p class="lead">100 قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته وتفتح بطاقته. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
-<div class="toolbar"><a class="btn ghost" href="index.html">دروس المهندس والطيار والقطع</a><a class="btn ghost" href="atlas.html">التطبيق القديم</a></div>
+<p class="lead">100 قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته${o.cardLead}. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
+<div class="toolbar">${o.nav}</div>
 <section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-autostart data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
 <div class="poster"><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p><p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
-<details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items rv-list">${PCAT.map((p) => `<li><a href="index.html#${pid(p.id)}"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
-<p class="muted" style="font-size:13px">المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم. القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).</p></section>
+<details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items rv-list">${PCAT.map((p) => `<li><a href="${o.partHref(p)}"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
+<p class="muted" style="font-size:13px">${o.foot}</p></section>
 <p class="disclaimer">${esc(DISCLAIMER)}</p>
 </main>
-<script>${siteData}${VIEW_LINKS}</script>
+<script>${siteData}${o.links}</script>
 <script>${js}</script>
 </body>
 </html>
 `;
+const c172 = c172Page({
+  brand: '<a class="rv-brand" href="index.html">بيرجس <small>نسخة المراجعة</small></a>', note: `${NOTICE}. مجسّم سيسنا 172 يشتغل هنا بلا خادم.`, cardLead: " وتفتح بطاقته",
+  nav: '<a class="btn ghost" href="index.html">دروس المهندس والطيار والقطع</a><a class="btn ghost" href="atlas.html">التطبيق القديم</a>',
+  partHref: (p) => `index.html#${pid(p.id)}`,
+  links: 'window.BIRJIS_VIEWER_LINKS={part:function(id){return "index.html#part-"+String(id).replace(/_/g,"-")},lesson:function(id){return "index.html#"+id},ask:null,cockpit:null};',
+  foot: "المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم. القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify)." });
 fs.writeFileSync(path.join(OUT, "c172.html"), c172);
 
 const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
 // a second page of an artifact gets no wrapper of its own; BIRJIS_C172 sends its «Cessna 172» button and section-1 card here (191-x_c172.js c7Where)
 if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
 else console.warn("review book: dist/aircraft-atlas.html missing (run ./build.sh); atlas.html not written");
+// ---------- dist/app: the PUBLIC Claude copy (the owner's shared link): the app, the viewer, and the titles only
+const APP = path.join(ROOT, "dist/app");
+fs.rmSync(APP, { recursive: true, force: true }); fs.mkdirSync(APP, { recursive: true });
+const tlist = { engineer: [], pilot: [], parts: [] };
+for (const t of ["engineer", "pilot"]) { let mod = "";
+  for (const c of CAT[t]) { if (c.module !== mod) { mod = c.module; tlist[t].push(`<li class="grp"><bdi>${esc(c.module)}</bdi> · ${esc(c.module_title_ar)}</li>`); }
+    tlist[t].push(`<li data-id="${c.id}"><span class="row"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)} <small class="muted"><bdi>${esc(c.title_en)}</bdi></small></span><span class="chip lock">للمشتركين</span></span></li>`); } }
+grp = "";
+for (const c of PCAT) { if (c.group !== grp) { grp = c.group; tlist.parts.push(`<li class="grp"><bdi>${esc(c.group)}</bdi> · ${esc(c.group_title_ar)}</li>`); }
+  tlist.parts.push(`<li data-id="${pid(c.id)}"><a href="c172.html#parts=${esc(c.id)}"><span class="id">${String(c.no).padStart(3, "0")}</span><span class="t">${esc(c.name_ar)} <small class="muted"><bdi>${esc(c.name_en)}</bdi></small></span><span class="chip"><bdi>ATA ${esc(c.ata)}</bdi></span><span class="chip">◎ على الطائرة</span></a></li>`); }
+const APP_BRAND = '<a class="rv-brand" href="index.html">بيرجس</a>';
+const appLessons = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيرجس: دروس سيسنا 172</title>
+<meta name="robots" content="noindex">
+<style>
+${faces}
+${css}
+${RV_CSS}
+.rv-list .row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.rv-list li.hit .row,.rv-list li.hit a{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="rv-top"><div class="rv-in">${APP_BRAND}<p class="rv-note">${NOTICE}.</p></div></header>
+<main class="rv-in" id="main">
+<h1>دروس سيسنا 172</h1>
+<p class="lead">${n(CAT.engineer.length)} درس لمسار المهندس و${n(CAT.pilot.length)} لمسار الطيار، و${n(PCAT.length)} قطعة على المجسّم. هنا العناوين فقط: نص الدروس وبطاقات القطع الكاملة للمشتركين في القسم 1 على موقع بيرجس.</p>
+<div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (100 قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق (737 و747 وA380)</a></div>
+<div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
+<p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
+${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${tlist[k].join("")}</ul>`).join("\n")}
+<p class="disclaimer">${esc(DISCLAIMER)}</p>
+</main>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var tab="engineer";
+  function pick(t){ tab=t; $$(".rv-tabs [data-for]").forEach(function(x){ x.setAttribute("aria-selected",x.dataset.for===t?"true":"false"); }); filter(); }
+  $$(".rv-tabs [data-for]").forEach(function(b){ b.addEventListener("click",function(){ pick(b.dataset.for); }); });
+  function filter(){ var q=$("#q").value.trim().toLowerCase();
+    $$(".rv-list").forEach(function(ul){ ul.hidden=q?false:ul.dataset.list!==tab;
+      $$("li",ul).forEach(function(li){ li.hidden=!!q&&(li.classList.contains("grp")||li.textContent.toLowerCase().indexOf(q)<0); }); }); }
+  $("#q").addEventListener("input",filter);
+  /* #E001, #P010 or #part-<id> (the viewer's links): open that list and mark the row */
+  function go(){ var h=location.hash.slice(1); try{ h=decodeURIComponent(h); }catch(e){} $$("li.hit").forEach(function(li){ li.classList.remove("hit"); });
+    var li=null; $$("li[data-id]").forEach(function(x){ if(x.dataset.id===h) li=x; }); if(!li) return;
+    pick(li.closest("[data-list]").dataset.list); li.classList.add("hit"); li.scrollIntoView({block:"center"}); }
+  addEventListener("hashchange",go); go();
+})();
+</script>
+</body>
+</html>
+`;
+const appC172 = c172Page({ brand: APP_BRAND, note: `${NOTICE}.`, cardLead: "",
+  nav: '<a class="btn ghost" href="lessons.html">دروس سيسنا (العناوين)</a><a class="btn ghost" href="index.html">رجوع للتطبيق (737 و747 وA380)</a>',
+  partHref: (p) => `c172.html#parts=${esc(p.id)}`,
+  links: 'window.BIRJIS_VIEWER_LINKS={part:function(id){return "lessons.html#part-"+String(id).replace(/_/g,"-")},lesson:function(id){return "lessons.html#"+id},ask:null,cockpit:null};',
+  foot: "المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم. القمرة التفاعلية وبطاقات القطع الكاملة واسأل ميسلون على موقع بيرجس." });
+fs.writeFileSync(path.join(APP, "c172.html"), appC172); fs.writeFileSync(path.join(APP, "lessons.html"), appLessons);
+// the app is the artifact's own page, so it stays a fragment (the artifact wraps it, as for the link published since 2026-11)
+if (fs.existsSync(atlas)) fs.writeFileSync(path.join(APP, "index.html"), '<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
+console.log(`public copy: dist/app/index.html (the app), c172.html (${Math.round(Buffer.byteLength(appC172) / 1024)} KB), lessons.html (${Math.round(Buffer.byteLength(appLessons) / 1024)} KB, titles only)`);
 console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB), c172.html (${Math.round(Buffer.byteLength(c172) / 1024)} KB, viewer script ${Math.round(js.length / 1024)} KB)`);
