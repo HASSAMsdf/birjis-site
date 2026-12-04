@@ -107,14 +107,19 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
         const CKN = Object.fromEntries(JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.map((h) => [h.id, h.name_ar]));
         const ckLit = (ids) => pg.evaluate((ids) => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot; if (!sr) return null; const c = sr.querySelector('#ckCard'), sel = (p) => (sr.querySelector(`[data-p="${p}"]`) || {}).getAttribute?.('aria-selected');
           return { ac: S.ac, tab: S.tab, classic: sel('classic'), nxi: sel('nxi'), lit: ids.map((i) => { const k = sr.querySelector(`.hs[data-id="${i}"]`); return k ? k.classList.contains('hl') : null; }), first: (sr.querySelector(`.hs[data-id="${ids[0]}"]`) || { classList: { contains: () => false } }).classList.contains('sel'),
-            card: c && !c.hidden ? (c.querySelector('h3') || {}).textContent : '' }; }, ids);
+            card: c && !c.hidden ? (c.querySelector('h3') || {}).textContent : '', seen: (() => { const k = sr.querySelector(`.hs[data-id="${ids[0]}"]`), w = sr.querySelector('.ck-svgwrap'); if (!k || !w) return null;
+              const q = k.getBoundingClientRect(), r = w.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;   // the lit hotspot is inside the (zoomed) panel and the window, under no bar
+              return x > r.left && x < r.right && y > r.top && y < r.bottom && x > 0 && x < innerWidth && y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h; })() }; }, ids);
         await pg.goto(URL + '?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
         let dl = await ckLit(['altimeter', 'fuel_selector']);
-        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter, `${T}: /?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open ${JSON.stringify(dl)}`);
+        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open, the altimeter in view ${JSON.stringify(dl)}`);
+        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        dl = await ckLit(['fuel_selector']);   // the lowest device of the panel: the phone's zoomed panel pans to it and the page scrolls to it
+        ok(!!dl && dl.lit[0] === true && dl.card === CKN.fuel_selector && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=fuel_selector lands on the fuel selector: lit, its card open, inside the panel and the window ${JSON.stringify(dl)}`);
         await shot('08c-c172-cockpit');
         await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(800);
         await pg.evaluate('c7Cockpit("fuel_selector,../x","nxi")'); await pg.waitForTimeout(1200); dl = await ckLit(['fuel_selector']);
-        ok(!!dl && dl.ac === 'c172' && dl.tab === 'ckpt' && dl.nxi === 'true' && dl.lit[0] === true && dl.first && dl.card === CKN.fuel_selector, `${T}: c7Cockpit("fuel_selector","nxi") from the A380 opens the Cessna cockpit on the NXi panel with the fuel selector lit and open ${JSON.stringify(dl)}`);
+        ok(!!dl && dl.ac === 'c172' && dl.tab === 'ckpt' && dl.nxi === 'true' && dl.lit[0] === true && dl.first && dl.card === CKN.fuel_selector && dl.seen, `${T}: c7Cockpit("fuel_selector","nxi") from the A380 opens the Cessna cockpit on the NXi panel with the fuel selector lit, open and in view ${JSON.stringify(dl)}`);
         await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForFunction('S.ac==="a380"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
       }
       // Meyslon offline tier answers

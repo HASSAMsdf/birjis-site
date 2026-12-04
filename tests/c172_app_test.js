@@ -258,6 +258,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(!wrong.length, `cockpit ${panel} ${variant}: a real click on each hotspot's drawing opens its own card ${wrong.join(', ')}`);
     }
     errs.forEach(e => ok(false, 'cockpit taps: ' + e)); await ctx.close(); }
+  // 2c. the cockpit deep link at 1280×800 (tests/regression.js covers 390 and 1440): the fuel selector, the panel's lowest device, is
+  // lit, its card open, and the page scrolls it into view
+  { const { pg, ctx, errs } = await page();
+    await pg.goto(URL + '?ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+    const dl = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="fuel_selector"]'); if (!k) return null; const q = k.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;
+      return { lit: k.classList.contains('hl'), card: !sr.querySelector('#ckCard').hidden, seen: y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h, y: Math.round(y), sy: Math.round(scrollY) }; });
+    ok(!!dl && dl.lit && dl.card && dl.seen, 'cockpit deep link at 1280×800: the fuel selector is lit, its card open, and it is in view: ' + JSON.stringify(dl));
+    errs.forEach(e => ok(false, 'cockpit deep link: ' + e)); await ctx.close(); }
 
   // 3. English: the Cessna's English never changes an airliner's, and the Cessna's own texts are English
   { const { pg, ctx, errs } = await page();

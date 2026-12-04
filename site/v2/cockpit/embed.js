@@ -5,7 +5,8 @@
 //
 // mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
 // the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
-// opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b")
+// opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b":
+//       lit, the first one's card open, panned to on a zoomed panel and scrolled into view when the cockpit opens)
 //       facts ({key:{value,unit,status}}, verified values only are shown) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
 //       theme ("light"|"dark": the tokens of .cockpit-app[data-theme], base.css)
 //       loadModes() → Promise<the paid texts of check, sim and fail (content/c172/cockpit-modes.json) | null>: asked once, only while paid
@@ -51,7 +52,7 @@ export function mountCockpit(root, opts = {}) {
   <p class="muted" style="font-size:13px">لوحة أصلية مرسومة لبيرجس للتعليم فقط، وليست صورة جهاز حقيقي. استخدم دائماً دليل POH لطائرتك وقائمة فحصها.</p>`;
   const wrap = root.querySelector(".ck-svgwrap"), cardBox = root.querySelector("#ckCard"), modeBox = root.querySelector("#ckMode");
   root.querySelector("#ckVar").value = variant;
-  let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900], FRAMES = {};   // FRAMES: a display (PFD, MFD, audio panel) → the devices drawn inside its frame
+  let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900], FRAMES = {}, BOX = {};   // FRAMES: a display (PFD, MFD, audio panel) → the devices drawn inside its frame; BOX: what each hotspot draws
 
   function hot(id, parent, draw) {   // a hotspot: role=button, focusable, 44px-ish targets drawn bigger than the art when small
     const h = HS[id]; if (!h) { const k = g({}, parent); draw(k); return k; }
@@ -108,7 +109,7 @@ export function mountCockpit(root, opts = {}) {
     const PC = Object.fromEntries(Object.entries(spots).map(([id, k]) => [id, pieces(k)])), rect = (b, attrs) => el("rect", { x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1], fill: "transparent", ...attrs });
     // a display drawn as one frame (a rect of at least 85% of its area: the PFD, the MFD, the audio panel) and the devices inside it:
     // the quiz takes a tap on the attitude, a tape or a bezel key as a tap on the PFD it asked for
-    const B = Object.fromEntries(Object.entries(PC).map(([id, P]) => [id, P.reduce(uni, null)])); FRAMES = {};
+    const B = Object.fromEntries(Object.entries(PC).map(([id, P]) => [id, P.reduce(uni, null)])); FRAMES = {}; BOX = B;
     for (const [id, k] of Object.entries(spots)) { const f = B[id] && [...k.children].filter((c) => c.tagName === "rect").map(drawn).find((x) => x && area(x) >= 0.85 * area(B[id]));
       const inner = f ? Object.keys(spots).filter((o) => o !== id && B[o] && holds(f, B[o])) : []; if (inner.length) FRAMES[id] = new Set(inner); }
     const under = [];
@@ -224,7 +225,13 @@ export function mountCockpit(root, opts = {}) {
     ${h.checklist_steps?.length ? `<p class="muted">في قائمة الفحص: ${h.checklist_steps.map(esc).join("، ")}</p>` : ""}${h.needs_review?.length ? `<p class="chip draft">قيد التحقق: ${h.needs_review.map((n) => esc(n.claim_ar)).join(" · ")}</p>` : ""}`; }
   function list() { const ul = root.querySelector("#ckList"); ul.innerHTML = Object.keys(spots).filter((id) => HS[id]).map((id) => `<li><a href="#" data-id="${id}"><span class="t">${esc(HS[id].name_ar)}</span><small class="muted" dir="ltr">${esc(HS[id].name_en)}</small></a></li>`).join("");
     ul.onclick = (e) => { const a = e.target.closest("[data-id]"); if (!a) return; e.preventDefault(); tap(a.dataset.id); spots[a.dataset.id]?.focus(); }; }
-  function highlight(ids) { Object.values(spots).forEach((s) => s.classList.remove("hl")); ids.forEach((i) => spots[i]?.classList.add("hl")); if (ids[0]) showCard(ids[0]); }
+  function highlight(ids) { Object.values(spots).forEach((s) => s.classList.remove("hl")); ids.forEach((i) => spots[i]?.classList.add("hl")); if (ids[0]) { centre(ids[0]); showCard(ids[0]); } }
+  // a zoomed-in panel (the phone's start) pans to put this hotspot in its middle, kept inside the panel: a lesson link, a deep link or a
+  // checklist step never lights a device out of sight
+  function centre(id) { if (!svg || !spots[id] || vb[2] >= 1600) return; let b = BOX[id]; if (!b) { try { const r = spots[id].getBBox(); b = [r.x, r.y, r.x + r.width, r.y + r.height]; } catch { return; } }
+    vb[0] = Math.min(1600 - vb[2], Math.max(0, (b[0] + b[2] - vb[2]) / 2)); vb[1] = Math.min(900 - vb[3], Math.max(0, (b[1] + b[3] - vb[3]) / 2)); svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" ")); }
+  // the page scrolls the first lit hotspot (else the cockpit) to the middle of the window, once the layout is in place
+  function reveal() { const id = HL.find((x) => spots[x]); requestAnimationFrame(() => setTimeout(() => { if (dead || !root.isConnected) return; try { (spots[id] || root).scrollIntoView({ block: "center", inline: "nearest" }); } catch {} }, 60)); }
 
   // ---- zoom and pan (pinch on phones, wheel/drag on desktop)
   function zoomInit() { const ptrs = new Map(); let last = null;
@@ -290,7 +297,7 @@ export function mountCockpit(root, opts = {}) {
   const waitBox = (m) => (MODES === "loading" ? `<p class="muted" id="ckWait">جارٍ تحميل نصوص هذا الوضع…</p>` : noTexts(m));
   function checkStart() { const T = texts(); if (!T) { modeBox.innerHTML = waitBox("check"); return; }
     let i = 0; const STEPS = T.checklist.filter((s) => (s.panels || []).includes(panel)).map((s) => [(s.hotspots || {})[panel] || "", s.phase_ar, s.step_ar]); if (!STEPS.length) { modeBox.innerHTML = noTexts("check"); return; }
-    const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
+    const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); centre(id); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
       modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p><p class="muted">${esc(phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${STEPS.length}</bdi></p><p style="font-size:18px">${factTxt(t)}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>السابق</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "التالي" : "من البداية"}</button></div>`;
       root.querySelector("#ckPrev").onclick = () => { i = Math.max(0, i - 1); show(); }; root.querySelector("#ckNext").onclick = () => { i = (i + 1) % STEPS.length; show(); }; }; show(); }
   // sim and fail: the sliders and failure buttons work without the texts; the explanations come with them
@@ -318,6 +325,7 @@ export function mountCockpit(root, opts = {}) {
   root.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
   root.querySelector(`[data-p="${panel}"]`).setAttribute("aria-selected", "true"); root.querySelector(`[data-p="${panel === "nxi" ? "classic" : "nxi"}"]`).setAttribute("aria-selected", "false"); root.querySelector(".ck-var").hidden = panel !== "nxi";
   build(); setMode("explore"); if (PAID && typeof opts.loadModes === "function") loadModes();
+  if (HL.some((x) => spots[x])) reveal();   // opened with hotspots lit (a lesson link, the app's deep link): they are in view
 
   return {
     spots: () => Object.keys(spots), S, setMode, setTheme,
