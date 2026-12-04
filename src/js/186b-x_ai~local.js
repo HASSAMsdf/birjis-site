@@ -92,8 +92,14 @@ function ailLessonText(b,i,it){
   else if(eq.length) L.push(ailL("في الدرس معادلة تقدر تجربها بالمنزلقات.","The lesson has an equation you can try with its sliders."));
   return L.join("\n");
 }
+/* where a Cessna part's detailed card is, in the words its card uses (186j c7State): the Claude copies «on the Birjis website», a deploy
+   that does not publish it yet «under review», the website for a reader without section 1 the section-1 lock line, else nothing */
+function ailC7Where(id){ try{ const st=c7State("part",id), T=k=>ilTA(C7C_TXT[k][0],C7C_TXT[k][1]);
+  if(st==="absent") return "\n"+T("site"); if(st==="review") return "\n"+T("rev");
+  if(st==="fetch"&&acLocked("part",id)) return "\n"+ilTA("البطاقة التفصيلية للمشتركين في قسم سيسنا 172.","The detailed card is for Cessna 172 section subscribers.");
+  }catch(e){} return ""; }
 function ailDocText(d,it){
-  if(d.k==="part"&&typeof acC7Part==="function"&&acC7Part(d.id)) return ailPartText(d.id,it)+(acLocked("part",d.id)?"\n"+ilTA("البطاقة التفصيلية للمشتركين في قسم سيسنا 172.","The detailed card is for Cessna 172 section subscribers."):"");   /* a Cessna part's name, ATA and function are free (its PARTS entry holds nothing else) */
+  if(d.k==="part"&&typeof acC7Part==="function"&&acC7Part(d.id)) return ailPartText(d.id,it)+ailC7Where(d.id);   /* a Cessna part's name, ATA and function are free (its PARTS entry holds nothing else) */
   if(d.k==="part"&&typeof acLocked==="function"&&acLocked("part",d.id)) return `${ailName(PARTS[d.id].ar,PARTS[d.id].en)} · ${PARTS[d.id].ata}\n`+ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
   if(d.k==="lesson"){ const q=d.id.split(":"); if(typeof acLocked==="function"&&acLocked("lesson",q[0],+q[1])) return ilTA("درس «","The lesson «")+ailT(LESSONS[q[0]][+q[1]].ar)+"» "+ilTA("للمشتركين.","is for subscribers."); }
   if(d.k==="part") return ailPartText(d.id,it);

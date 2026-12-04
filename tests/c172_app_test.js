@@ -115,6 +115,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate(() => { const ix = uiIndex(), h = uiRow(ix.by.c7_engine_io360, null), d = document.createElement('div'); d.innerHTML = h; const b = d.querySelector('.uiRt b > bdi'); return !!b && /IO-360-L2A$/.test(b.textContent); }), 'library row: the part name sits in its own <bdi>');
     ok(String(ui.pod).startsWith('c7_'), 'part of the day is a Cessna part: ' + ui.pod);
     ok(ui.hits.length > 0 && ui.hits.every(h => h.startsWith('c7_')), 'the offline index on the Cessna finds Cessna parts only: ' + ui.hits.join(' '));
+    { const ai = await pg.evaluate('[ailDocText({k:"part",id:"c7_wing"},{}), document.getElementById("c7Det")&&C7C_TXT.rev[0]]');   // this build publishes no card: the card and the AI both say «قيد المراجعة»
+      ok(ai[0].includes(ai[1]) && !/للمشتركين/.test(ai[0]), 'the offline AI names the card\'s own state (under review here): ' + JSON.stringify(ai[0].split('\n').slice(-1)[0].slice(0, 50))); }
     // every tab and every dock control keeps 3D on
     const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
     for (const t of tabs) { if (t === 'fly') continue; await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(300);

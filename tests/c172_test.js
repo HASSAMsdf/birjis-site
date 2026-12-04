@@ -56,6 +56,8 @@ fs.mkdirSync(OUT, { recursive: true });
       const c = await pg.evaluate('({open:!document.getElementById("card").hidden, t:document.getElementById("cTitle").textContent, sum:document.getElementById("cSum").textContent, det:document.getElementById("c7Det").innerText, lock:!!document.querySelector("#card .acLock"), st:c7State("part","propeller")})');
       ok(c.open && c.t === PROP.name_ar && c.sum.length > 20 && !c.lock, `${tag}: the propeller's card opens with its name and function, no lock ${JSON.stringify([c.t, c.sum.slice(0, 40)])}`);
       ok(c.st === 'absent' && /البطاقة الكاملة على موقع بيرجس/.test(c.det), `${tag}: the detailed card is «على موقع بيرجس» in this copy ${JSON.stringify(c.det.slice(0, 60))}`);
+      const ai = await pg.evaluate('ailDocText({k:"part",id:"c7_propeller"},{})');
+      ok(/البطاقة الكاملة على موقع بيرجس/.test(ai) && !/للمشتركين/.test(ai), `${tag}: the offline AI says where the card is in the same words: ${JSON.stringify(ai.split('\n').slice(-1)[0].slice(0, 60))}`);
       await pg.screenshot({ path: `${OUT}/c172-${tag.replace(/ /g, '-')}-card.png` });
       await pick(pg, 'a380');
       ok(await pg.evaluate('S.ac==="a380"&&GL.dbg().key==="a380"&&GLOK&&!Object.keys(PARTS).filter(partVisible).some(k=>k.startsWith("c7_"))'), `${tag}: the A380 comes back, with no Cessna part`);
