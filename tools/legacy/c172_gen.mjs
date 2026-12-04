@@ -34,6 +34,15 @@
 //                     cable run apart, a bent run cut into straighter lengths, overlapping solids joined), largest first
 //          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
 //          lesson's terms come with the lesson (content.mjs already returns them; the review payload carries them in C5).
+//   cockpit src/js/186i-x_c172_ck.gen.js  BIRJIS_CK172 = {mount(host, opts)}: the /c172/cockpit/ page's own cockpit (site/v2/cockpit/
+//          embed.js mountCockpit, with instruments.js and content/c172/cockpit.json) for the app's Cockpit tab (186k-x_c172_cockpit.js).
+//          mount attaches an open shadow root to host (the app's .card, .tabs and .hs rules would break the panel in the light DOM) and
+//          puts site/v2/base.css in it (minified, :root → :host, plus :host{display:block}), then a <div class="cockpit-app" dir="rtl"
+//          lang="ar"> (the cockpit is Arabic, also in the app's English mode; the panel inside stays dir="ltr"), and returns
+//          mountCockpit's handle (its unmount() also empties the shadow root). The cockpit code is evaluated on the first mount, not
+//          when the page's script loads: a browser that cannot run it loses the Cessna cockpit only (the glue then says so in one line).
+//          No fetch( and no /api/ in it: the texts of check, sim and fail (paid, content/c172/cockpit-modes.json) come through
+//          opts.loadModes, which the glue gives per copy; none of their sentences may be in this file (checked here and in the test).
 // Every output is built with esbuild target es2018 (the app's one script parses at ES2018 today; ?. ?? and catch{} are lowered, so
 // older phones keep the whole app), charset utf8 (Arabic stays readable for the leak probes) and is checked here, and again in
 // tests/c172_gen_test.mjs, for strings that would break the page or leak: </script, <script, <!--, a line starting -->, import(,
@@ -178,9 +187,52 @@ async function dataCode() {
     + `var C7D=${json};\n` + await iife("C7R", 'export * from "./site/v2/render.mjs";');
 }
 
+// ---------- cockpit: BIRJIS_CK172 (the v2 cockpit in a shadow root)
+// base.css for the shadow root: minified; its one :root block (the tokens) becomes :host, and the host is a block in the cockpit's font
+async function cockpitCss() {
+  const raw = fs.readFileSync(path.join(ROOT, "site/v2/base.css"), "utf8"), min = (await esbuild.transform(raw, { loader: "css", minify: true, charset: "utf8", legalComments: "none" })).code.trim();
+  if ((min.match(/:root\b/g) || []).length !== 1 || !min.includes(":root{")) throw new Error("cockpit: site/v2/base.css must have exactly one :root{…} block (it becomes :host)");
+  return min.replace(":root{", ":host{") + ":host{display:block;font:15px/1.75 var(--font);color:var(--ink)}";
+}
+// the sentences of the paid mode texts (the same cut as tests/security_test.mjs's cockpit probes): none may be in the bundle
+export function cockpitModeSentences() {
+  const f = path.join(ROOT, "content/c172/cockpit-modes.json"); if (!fs.existsSync(f)) return [];
+  const M = rd("content/c172/cockpit-modes.json"), pub = fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
+  const all = [...(M.checklist || []).flatMap((x) => [x.step_ar, x.phase_ar]), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, ...Object.values(M.failures || {}).map((x) => x && x.effect_ar)];
+  return all.flatMap((t) => String(t || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 15 && !pub.includes(s));
+}
+const CK_ENTRY = `import { mountCockpit } from "./site/v2/cockpit/embed.js";
+import CSS from "c7ck:css";
+export function mount(host, opts) {
+  const sr = host.shadowRoot || host.attachShadow({ mode: "open" });
+  while (sr.firstChild) sr.removeChild(sr.firstChild);
+  const st = document.createElement("style"), app = document.createElement("div");
+  st.textContent = CSS; app.className = "cockpit-app"; app.setAttribute("dir", "rtl"); app.setAttribute("lang", "ar");
+  sr.appendChild(st); sr.appendChild(app);
+  const h = mountCockpit(app, opts || {}), un = h.unmount;
+  h.unmount = () => { un(); while (sr.firstChild) sr.removeChild(sr.firstChild); };
+  h.root = app;
+  return h;
+}`;
+async function cockpitCode() {
+  const css = await cockpitCss();
+  const plug = { name: "c7-ck", setup(b) { b.onResolve({ filter: /^c7ck:css$/ }, () => ({ path: "css", namespace: "c7ck" }));
+    b.onLoad({ filter: /^css$/, namespace: "c7ck" }, () => ({ contents: `export default ${JSON.stringify(css)};`, loader: "js" })); } };
+  const inner = (await iife("C7CK", CK_ENTRY, [plug])).trim();
+  if (!inner.startsWith("var C7CK=")) throw new Error("cockpit: unexpected bundle shape");
+  // evaluated on the first mount only (lazy): nothing of the cockpit runs while the page's one script loads
+  return header("cockpit", "site/v2/cockpit/embed.js (instruments.js, content/c172/cockpit.json) and site/v2/base.css", "the v2 cockpit in a shadow root (BIRJIS_CK172)")
+    + `var BIRJIS_CK172=function(){var M=null;function L(){if(!M){${inner}\nM=C7CK}return M}return{mount:function(h,o){return L().mount(h,o)}}}();\n`;
+}
+// the cockpit bundle makes no request and holds no paid mode text: the glue (186k) gives it the texts per copy
+const cockpitCheck = (code) => { const s = cockpitModeSentences().filter((x) => code.includes(x));
+  return [...(/\bfetch\s*\(/.test(code) ? ["fetch( (the cockpit bundle makes no request: opts.loadModes does)"] : []), ...(code.includes("/api/") ? ["/api/ (no server path in the cockpit bundle)"] : []),
+    ...(s.length ? [`a paid cockpit-mode sentence («${s[0].slice(0, 30)}…», ${s.length} in all)`] : [])]; };
+
 export const TARGETS = {
   model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
   data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
+  cockpit: { file: "src/js/186i-x_c172_ck.gen.js", build: cockpitCode, check: cockpitCheck },
 };
 
 // what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs)
@@ -191,7 +243,7 @@ export function problems(code) { return FORBIDDEN.filter(([re]) => re.test(code)
 
 export async function generate(name) {
   const t = TARGETS[name]; if (!t) throw new Error(`unknown target ${name} (${Object.keys(TARGETS).join(", ")})`);
-  const code = await t.build(), bad = problems(code); if (bad.length) throw new Error(`${t.file}: ${bad.join("; ")}`);
+  const code = await t.build(), bad = [...problems(code), ...(t.check ? t.check(code) : [])]; if (bad.length) throw new Error(`${t.file}: ${bad.join("; ")}`);
   return code.endsWith("\n") ? code : code + "\n";
 }
 

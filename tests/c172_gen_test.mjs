@@ -16,8 +16,11 @@
 //     (a spec value or a written-out {{fact:key}} in a part's function, both from VERIFIED facts); the free lessons = the server's
 //  8. C7R (the same file) renders exactly as the ESM site/v2/render.mjs: lessonBody, inline and factText give the same HTML for three
 //     lessons; with the Claude copies' context (no diagram files) a lesson has no <img>
+//  9. the cockpit (--target cockpit, BIRJIS_CK172): makes no request (no fetch(, no /api/), holds none of the paid mode sentences of
+//     content/c172/cockpit-modes.json (the field names only as reads, READS_PAID), keeps Arabic as UTF-8, carries base.css with :host
+//     in place of :root, and runs nothing at load: BIRJIS_CK172.mount exists, the cockpit code is evaluated on the first mount only
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
-import { TARGETS, generate, SPEC_ROWS } from "../tools/legacy/c172_gen.mjs";
+import { TARGETS, generate, SPEC_ROWS, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
 import { lessonBody, inline, factText } from "../site/v2/render.mjs";
 import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
 import LEAK from "./lib/leak.cjs";
@@ -26,9 +29,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
 const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
   "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];   // the last six: content/c172/cockpit-modes.json
-// generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs).
-// A paid field as an object key stays forbidden in them too (4), and C7D itself, the data, is checked for paid field names in 7.
-const READS_PAID = new Set(["src/js/186h-x_c172_data.gen.js"]);
+// generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs),
+// the cockpit file reads the mode texts it is given (s.step_ar, T.sim_intro_ar, x.effect_ar…). A paid field as an object key stays
+// forbidden in them too (4), C7D itself, the data, is checked for paid field names in 7, and the cockpit for the mode sentences in 9.
+const READS_PAID = new Set(["src/js/186h-x_c172_data.gen.js", "src/js/186i-x_c172_ck.gen.js"]);
 const FORBID = [[/<script/i, "<script"], [/<\/script/i, "</script"], [/<!--/, "<!--"], [/^\s*-->/m, "a line starting -->"], [/\bimport\s*\(/, "import("],
   [/نسخة المراجعة/, "«نسخة المراجعة»"], [/href="atlas\.html"/, 'href="atlas.html"'], [/index\.html#E/, "index.html#E"], [/#part-/, "#part-"]];
 const es2018 = (code) => { try { acorn.parse(code, { ecmaVersion: 2018, sourceType: "script" }); return ""; } catch (e) { return e.message; } };
@@ -131,6 +135,19 @@ if (DATA) {
     ok(a === b && a.length > 2000 && c === lessonBody(L, claude) && !/<img/.test(c) && (!/"diagram"/.test(JSON.stringify(L.body)) || /<img/.test(a)), `C7R.lessonBody(${id}) = render.mjs lessonBody (${a.length} chars); with the Claude copies' context no <img>`); }
   const texts = D.parts.slice(0, 20).map((r) => r[7]).concat(["{{fact:speed.vne}} و{{fact:load.normal_neg_flaps_up}} و{{fact:speed.rotate_normal}} و{{fact:no.such}}"]);
   ok(texts.every((t) => C7R.inline(t, FM) === inline(t, FM)) && Object.values(FM).every((f) => C7R.factText(f) === factText(f)), "C7R.inline and C7R.factText = render.mjs (a verified, a negative, a needs_review and a missing fact)");
+}
+
+// ---- 9: the cockpit file (BIRJIS_CK172), when that target exists
+const CKF = TARGETS.cockpit && TARGETS.cockpit.file;
+if (CKF) {
+  const c = code[CKF], sent = cockpitModeSentences(), inC = sent.filter((x) => c.includes(x));
+  ok(sent.length >= 25 && !inC.length, `${CKF}: none of the ${sent.length} paid mode sentences of content/c172/cockpit-modes.json ${inC.slice(0, 2).join(" | ")}`);
+  ok(!/\bfetch\s*\(/.test(c) && !c.includes("/api/") && !/XMLHttpRequest|sendBeacon/.test(c), `${CKF}: makes no request (no fetch(, no /api/, no XMLHttpRequest)`);
+  const css = (c.match(/:host\{--bg:/g) || []).length;
+  ok(css === 1 && !/:root\b/.test(c) && c.includes(":host{display:block;") && c.includes(".cockpit-app[data-theme=light]") && c.includes("استكشاف") && !/\\u06[0-9a-f]{2}/i.test(c),
+    `${CKF}: base.css inside with :host for :root (no :root left), the light theme tokens, Arabic kept as UTF-8 (no \\u06xx escapes)`);
+  const ctx = vm.createContext({ console }); vm.runInContext(c, ctx, { filename: CKF });
+  ok(vm.runInContext("typeof BIRJIS_CK172==='object'&&typeof BIRJIS_CK172.mount==='function'&&typeof C7CK==='undefined'&&typeof mountCockpit==='undefined'", ctx), `${CKF}: defines BIRJIS_CK172.mount only, and evaluates the cockpit on the first mount (nothing else at load)`);
 }
 
 console.log(fails ? `C172 GEN FAILED: ${fails} of ${n}` : `C172 GEN OK: ${n} checks`); process.exit(fails ? 1 : 0);
