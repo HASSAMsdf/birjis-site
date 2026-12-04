@@ -124,6 +124,18 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click()); ok(/أعلى قليلاً/.test(await pg.textContent('#failOut')), 'cockpit: alternate static demo'); await pg.evaluate(() => document.querySelector('[data-f="backup"]').click()); ok(/الوضع الاحتياطي/.test(await pg.textContent('#failOut')), 'cockpit: DISPLAY BACKUP demo');
   await pg.evaluate(() => document.querySelector('[data-p="classic"]').click()); await pg.waitForTimeout(400); await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="vac"]').click()); ok(/الفاكيوم/.test(await pg.textContent('#failOut')), 'cockpit: classic panel and vacuum failure');
   ok(pg._ck === 1, `cockpit: the texts of check, sim and fail came from GET /api/cockpit/1, asked once for the whole visit (${pg._ck} requests)`);
+  // the dials draw verified facts only, never a typed number (embed.js num/span): the suction band runs exactly over vac.normal; the
+  // tach and the EIS RPM dial show the redline mark and no green arc (no fact gives the arc's low end)
+  { const FD = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'content/facts/c172s.json'), 'utf8')).map((x) => [x.key, x]));
+    const vn = String(FD['vac.normal'].value).split('–').map(Number), A = (v) => -130 + v / 10 * 260, P = (d) => { const a = (d - 90) * Math.PI / 180; return [100 + 38 * Math.cos(a), 420 + 38 * Math.sin(a)]; };
+    await pg.evaluate(() => document.querySelector('[data-p="classic"]').click()); await pg.waitForTimeout(300);
+    const cl = await pg.evaluate(() => ({ vac: [...document.querySelectorAll('.hs[data-id="ammeter_vacuum"] path[stroke="#2fa86a"]')].map((e) => e.getAttribute('d')),
+      tachG: document.querySelectorAll('.hs[data-id="tach"] path[stroke="#2fa86a"]').length, tachR: document.querySelectorAll('.hs[data-id="tach"] line[stroke="#e0453a"]').length }));
+    const m = /^M([\d.-]+) ([\d.-]+) A[\d.]+ [\d.]+ 0 [01] 1 ([\d.-]+) ([\d.-]+)$/.exec(cl.vac[0] || ''), near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.5;
+    const vacOk = FD['vac.normal'].status === 'verified' && cl.vac.length === 1 && !!m && near([+m[1], +m[2]], P(A(vn[0]))) && near([+m[3], +m[4]], P(A(vn[1])));
+    await pg.evaluate(() => document.querySelector('[data-p="nxi"]').click()); await pg.waitForTimeout(300);
+    const nx = await pg.evaluate(() => ({ g: document.querySelectorAll('.hs[data-id="eis_strip"] path[stroke="#2fa86a"]').length, r: document.querySelectorAll('.hs[data-id="eis_strip"] line[stroke="#e0453a"]').length }));
+    ok(vacOk && cl.tachG === 0 && cl.tachR === 1 && nx.g === 0 && nx.r === 1, `cockpit dials: the suction band is vac.normal (${vn.join('–')}) end to end; the tach and the EIS RPM dial show the redline mark and no green arc ${JSON.stringify({ cl, nx })}`); }
   // every card on both panels and both NXi variants: a {{fact:key}} is its value only when the fact is verified (content/facts + facts.d),
   // a fact under review is «قيد التحقق» with no number, and no card shows «؟» (an unknown key); ignition_switch's year is in facts.d
   { const FX = {}; for (const f of [path.join(path.dirname(__dirname), 'content/facts/c172s.json'), ...fs.readdirSync(path.join(path.dirname(__dirname), 'content/facts.d')).map((x) => path.join(path.dirname(__dirname), 'content/facts.d', x))]) for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!FX[x.key]) FX[x.key] = x;

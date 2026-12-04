@@ -1,7 +1,8 @@
 // Birjis interactive Cessna 172S cockpit: an original SVG panel (G1000 NXi-style, 2017–2022 or 2023+, and a classic six-pack).
 // The panel is never mirrored (dir=ltr) — only cards and text are RTL. Every hotspot is <g role="button" tabindex="0" aria-label>.
 // Modes: explore (free) · «أين الجهاز؟» quiz · checklist (our own words, refer to the POH) · simple simulation (no physics) · failures.
-// Hotspot texts come from content/c172/cockpit.json; airspeed arcs and the standard rate from the verified facts (opts.facts).
+// Hotspot texts come from content/c172/cockpit.json; airspeed arcs, the suction band, the RPM redline and the standard rate from the
+// verified facts (opts.facts), with no typed fallback.
 //
 // mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
 // the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
@@ -30,7 +31,12 @@ export function mountCockpit(root, opts = {}) {
   const FA = opts.facts || {}, F = Object.fromEntries(Object.entries(FA).filter(([, f]) => f && f.status === "verified"));
   const range = (k) => String(F[k]?.value ?? "").split("–").map(Number);
   const ARCS = { white: range("speed.arc_white"), green: range("speed.arc_green"), yellow: range("speed.arc_yellow"), red: Number(F["speed.redline"]?.value) };
-  const STD = Number(F["phak.standard_rate"]?.value) || 3;
+  // the dial bands and marks come from verified facts only, never a number typed here: a missing fact draws no band, no mark, no turn
+  // trend. There is no fact for the tachometer's green arc, so the tach and the EIS RPM dial show the redline mark alone.
+  const num = (k) => { const v = Number(F[k]?.value); return Number.isFinite(v) && v > 0 ? v : null; };
+  const span = (k) => { const r = range(k); return r.length === 2 && r.every(Number.isFinite) && r[0] < r[1] ? r : null; };
+  const STD = num("phak.standard_rate"), RED = num("engine.tach_redline"), VAC = span("vac.normal"), VAC_MID = VAC ? (VAC[0] + VAC[1]) / 2 : 0;
+  const rpmMarks = RED ? [{ v: RED }] : [], turnOf = (rate) => (STD ? rate / STD : 0);
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // {{fact:key}} → «value unit»; a fact still under review shows «قيد التحقق» and no number; an unknown key «؟» (validate:content refuses it)
   const factTxt = (s) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; if (f) return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
@@ -158,10 +164,10 @@ export function mountCockpit(root, opts = {}) {
   function classic() {
     hot("annunciators", svg, (k) => { el("rect", { x: 240, y: 76, width: 330, height: 26, rx: 4, fill: "#101114" }, k); inst.ann = {}; [["OIL PRESS", 290], ["L VAC", 380], ["VAC R", 450], ["VOLTS", 525]].forEach(([t, x]) => (inst.ann[t] = text(t, x, 89, { "font-size": 11, fill: "#333" }, k))); });
     hot("clock_oat_voltmeter", svg, (k) => { el("circle", { cx: 100, cy: 160, r: 46, fill: "#0c0d0f", stroke: "#3a3d44", "stroke-width": 6 }, k); text("12:00", 100, 160, { "font-size": 13 }, k); });
-    hot("ammeter_vacuum", svg, (k) => (inst.vac = gauge(100, 420, 46, { min: 0, max: 10, bands: [[4.5, 5.5, "#2fa86a"]], label: "SUCTION" }, k)));
+    hot("ammeter_vacuum", svg, (k) => (inst.vac = gauge(100, 420, 46, { min: 0, max: 10, bands: VAC ? [[VAC[0], VAC[1], "#2fa86a"]] : [], label: "SUCTION" }, k)));
     hot("asi", svg, (k) => (inst.asi = asiDial(250, 200, 72, ARCS, k))); hot("ai", svg, (k) => (inst.ai = attitude(420, 200, 72, k))); hot("altimeter", svg, (k) => (inst.alt = altimeter(590, 200, 72, k)));
     hot("turn_coordinator", svg, (k) => (inst.tc = turnCoordinator(250, 390, 72, k))); hot("heading_indicator", svg, (k) => (inst.hi = headingCard(420, 390, 72, k))); hot("vsi", svg, (k) => (inst.vsi = vsiDial(590, 390, 72, k)));
-    hot("tach", svg, (k) => (inst.tach = gauge(760, 300, 62, { min: 0, max: 3500, label: "RPM ×100", bands: [[2100, Number(F["engine.tach_redline"]?.value) || 2700, "#2fa86a"]], marks: [{ v: Number(F["engine.tach_redline"]?.value) || 2700 }] }, k)));
+    hot("tach", svg, (k) => (inst.tach = gauge(760, 300, 62, { min: 0, max: 3500, label: "RPM ×100", marks: rpmMarks }, k)));
     hot("radio_stack", svg, (k) => { for (let i = 0; i < 4; i++) { el("rect", { x: 880, y: 90 + i * 100, width: 300, height: 82, rx: 6, fill: "#151619", stroke: "#3a3d44" }, k); el("rect", { x: 900, y: 108 + i * 100, width: 150, height: 30, fill: "#2b0d0d" }, k); text(["COM/NAV", "COM/NAV", "XPDR", "AUDIO"][i], 1110, 123 + i * 100, { "font-size": 11, fill: "#9aa" }, k); } });
     hot("fuel_qty_l_r", svg, (k) => { gauge(1280, 140, 42, { min: 0, max: 1, label: "FUEL L", bands: [[0, 0.1, "#c0392b"]] }, k).set(0.8); gauge(1400, 140, 42, { min: 0, max: 1, label: "FUEL R", bands: [[0, 0.1, "#c0392b"]] }, k).set(0.75); });
     hot("oil_temp_press", svg, (k) => { gauge(1280, 270, 42, { min: 0, max: 1, label: "OIL T", bands: [[0.25, 0.8, "#2fa86a"]] }, k).set(0.55); gauge(1400, 270, 42, { min: 0, max: 1, label: "OIL P", bands: [[0.35, 0.75, "#2fa86a"]] }, k).set(0.6); });
@@ -213,7 +219,7 @@ export function mountCockpit(root, opts = {}) {
     el("rect", { x: x - 2, y: mid - 15, width: w + 4, height: 30, fill: "#000", stroke: "#fff" }, k); const read = text("0", x + w / 2, mid, { "font-size": 16 }, k);
     return { set: (v) => { mv.setAttribute("transform", `translate(0 ${v * ppu})`); read.textContent = String(Math.round(v)); } };
   }
-  function eis(x, y, k) { el("rect", { x, y, width: 110, height: 356, fill: "#111" }, k); const rpm = gauge(x + 55, y + 55, 42, { min: 0, max: 3000, bands: [[2100, Number(F["engine.tach_redline"]?.value) || 2700, "#2fa86a"]], marks: [{ v: Number(F["engine.tach_redline"]?.value) || 2700 }] }, k);
+  function eis(x, y, k) { el("rect", { x, y, width: 110, height: 356, fill: "#111" }, k); const rpm = gauge(x + 55, y + 55, 42, { min: 0, max: 3000, marks: rpmMarks }, k);
     const rt = text("0", x + 55, y + 112, { "font-size": 15 }, k); text("RPM", x + 55, y + 128, { "font-size": 9, fill: "#aaa" }, k);
     ["FFLOW GPH", "OIL PSI", "OIL °F", "FUEL QTY GAL", "EGT / CHT", "BUS VOLTS M/E", "BATT AMPS M/S"].forEach((t, i) => { text(t, x + 55, y + 150 + i * 29, { "font-size": 8, fill: "#aaa" }, k); el("rect", { x: x + 12, y: y + 158 + i * 29, width: 86, height: 5, fill: "#2fa86a", opacity: 0.8 }, k); });
     return { set: (v) => { rpm.set(v); rt.textContent = String(Math.round(v / 10) * 10); } }; }
@@ -259,10 +265,10 @@ export function mountCockpit(root, opts = {}) {
     const ias = S.ias + iasErr, alt = S.alt + altErr, aiRoll = S.vac ? S.roll * (1 - vacT) + 25 * vacT : S.roll, aiPitch = S.vac ? S.pitch * (1 - vacT) - 6 * vacT : S.pitch;
     inst.asi?.set(ias); inst.sbAsi?.set(ias); inst.tapeIas?.set(ias); inst.alt?.set(alt); inst.sbAlt?.set(alt); inst.tapeAlt?.set(alt);
     inst.ai?.set(aiPitch, aiRoll); inst.pfdAtt?.set(S.pitch, S.roll); inst.sbAi?.set(S.pitch, S.roll);
-    inst.tc?.set(rate, STD); inst.hi?.set(S.hdg + S.hiDrift); inst.pfdHsi?.set(S.hdg); inst.vsi?.set(S.vsShown); inst.vsPtr?.setAttribute("y", 268 - Math.max(-110, Math.min(110, S.vsShown / 2000 * 110)));
-    inst.pfdTurn?.setAttribute("d", `M335 330 h${Math.max(-90, Math.min(90, (rate / STD) * 40))}`); inst.tach?.set(S.rpm); inst.eis?.set(S.rpm); inst.vac?.set(S.vac ? Math.max(0, 5 - S.t % 1000 / 3) : 5);
+    inst.tc?.set(turnOf(rate), 1); inst.hi?.set(S.hdg + S.hiDrift); inst.pfdHsi?.set(S.hdg); inst.vsi?.set(S.vsShown); inst.vsPtr?.setAttribute("y", 268 - Math.max(-110, Math.min(110, S.vsShown / 2000 * 110)));
+    inst.pfdTurn?.setAttribute("d", `M335 330 h${Math.max(-90, Math.min(90, turnOf(rate) * 40))}`); inst.tach?.set(S.rpm); inst.eis?.set(S.rpm); inst.vac?.set(S.vac ? Math.max(0, VAC_MID - S.t % 1000 / 3) : VAC_MID);
     if (inst.ann) for (const t of ["L VAC", "VAC R"]) inst.ann[t].setAttribute("fill", S.vac ? "#e6b33a" : "#333");
-    const out = root.querySelector("#simOut"); if (out) out.innerHTML = `معدل الانعطاف <bdi>${rate.toFixed(1)}°/s</bdi> ${Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">انعطاف بالمعدل القياسي</span>' : ""} · <bdi>VSI</bdi> يُظهر <bdi>${Math.round(S.vsShown)}</bdi> من <bdi>${S.vs}</bdi> <bdi>ft/min</bdi> (يتأخر قليلاً) · انحراف مؤشر الاتجاه <bdi>${S.hiDrift.toFixed(1)}°</bdi>`; }
+    const out = root.querySelector("#simOut"); if (out) out.innerHTML = `معدل الانعطاف <bdi>${rate.toFixed(1)}°/s</bdi> ${STD && Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">انعطاف بالمعدل القياسي</span>' : ""} · <bdi>VSI</bdi> يُظهر <bdi>${Math.round(S.vsShown)}</bdi> من <bdi>${S.vs}</bdi> <bdi>ft/min</bdi> (يتأخر قليلاً) · انحراف مؤشر الاتجاه <bdi>${S.hiDrift.toFixed(1)}°</bdi>`; }
   function frame(t) { raf = 0;
     if (dead || !want) return;
     if (!root.isConnected) { want = false; lastT = 0; detach(); return; }   // the cockpit left the page without unmount(): stop for good
