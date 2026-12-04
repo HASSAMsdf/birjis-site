@@ -593,6 +593,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .dock{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 .dock::-webkit-scrollbar{display:none}
 .dock>*{flex:0 0 auto}
+/* the Cessna's 2D drawing (no 3D; its viewBox is cropped to the aircraft) ends above the floating toolbar, so the tail is never under it */
+.flat:has(> svg.c7v){padding-block-end:84px}
 @media (max-width:1240px){
   .dock button,.dock select{padding-inline:9px;font-size:13px}
   #bReset .bl,#bFull .bl,#bNote .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

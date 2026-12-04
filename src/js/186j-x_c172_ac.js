@@ -156,15 +156,31 @@ function c7BuildAircraft(opt){
 
 /* 2D drawing (no 3D) and thumbnails from the generated outlines (C7D.views: plan nose up, side nose left; largest first; a row holds
    one outline per piece of the part, so the two tanks or the cable runs are drawn apart, never as one hull across the cabin) */
-const C7V={};
+/* small outlines (under 14 units on a side, about 12 px on a phone: the propeller, trim tab, strut, wheels…) take a tap a few px
+   around them: each layer is drawn as [the other outlines][an invisible wide copy of each small outline (a transparent stroke of
+   about 20 screen px; inline style, so .sel never paints it)][the small outlines], so a tap on any outline still opens that outline's
+   part and a tap just beside a small one opens it rather than the larger part under it. The first, largest outline of a part is its
+   one keyboard stop; the others are only for the pointer. */
+const C7V={}, C7_HIT="fill:none;stroke:transparent;stroke-width:12px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:stroke";
+const c7Thin=q=>{ const n=q.split(/[ ,]/).map(Number); let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
+  for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } return Math.min(x1-x0,y1-y0)<14; };
 function c7View(k){
   if(C7V[k]) return C7V[k];
-  const V=C7D.views[k], reg=[], rows=[]; let ext="", int="", tx="";
+  const V=C7D.views[k], reg=[], rows=[], L={ext:["","",""],int:["","",""]}; let tx="";
   V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
-    const pts=r.slice(2), h=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" role="button" tabindex="0" aria-label="${esc(p.ar)}" points="${q}"/>`).join("");
-    reg.push([k,r[1],id]); if(r[1]==="int") int+=h; else { ext+=h; tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); } });
+    const pts=r.slice(2), b=L[r[1]==="int"?"int":"ext"];
+    pts.forEach((q,i)=>{ const t=c7Thin(q);
+      b[t?2:0]+=`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" ${i?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${esc(p.ar)}"`} points="${q}"/>`;
+      if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`; });
+    reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
+  const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
-  return C7V[k]={svg:`<svg viewBox="0 0 ${V.w} ${V.h}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
+  /* the drawing's viewBox is the aircraft plus a margin (the frame's empty band is not drawn), so the parts come out larger */
+  let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0; rows.forEach(r=>r.slice(2).forEach(q=>{ const n=q.split(/[ ,]/).map(Number);
+    for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } }));
+  if(gl) y1=Math.max(y1,V.gy);
+  const vb=x1>x0&&y1>y0?[Math.max(0,x0-8),Math.max(0,y0-8),Math.min(V.w,x1+8)-Math.max(0,x0-8),Math.min(V.h,y1+8)-Math.max(0,y0-8)].map(v=>Math.round(v*10)/10).join(" "):`0 0 ${V.w} ${V.h}`;
+  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
 }
 (function(){
   const oViews=views, oThumb=partThumb, oBest=bestView;

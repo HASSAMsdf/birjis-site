@@ -176,12 +176,31 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('S.xray=true; applyFlat()'); ok(await pg.evaluate('document.querySelectorAll("#flat .layer-int .hs").length>0&&document.getElementById("flat").dataset.layer==="int"'), 'the 2D X-ray layer has the internal parts');
     // a part in separate pieces is drawn piece by piece: the cable runs as thin lengths (no delta-wing triangles), the two tanks apart
     // (no hull across the cabin), the nose and main fairings apart; a selected part lights up in all its outlines
-    const xr = await pg.evaluate(() => { const P = (id) => [...document.querySelectorAll(`#flat .hs[data-id="${id}"]`)], A = (e) => { const p = [...e.points]; return Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2; };
+    const xr = await pg.evaluate(() => { const P = (id) => [...document.querySelectorAll(`#flat .hs:not(.hit)[data-id="${id}"]`)], A = (e) => { const p = [...e.points]; return Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2; };
       const cabin = new DOMPoint(200, 155); select('c7_fuel_tank'); applyFlat();
       return { cable: P('c7_control_cable').map((e) => Math.round(A(e))), tanks: P('c7_fuel_tank').length, across: P('c7_fuel_tank').some((e) => e.isPointInFill(cabin)), fair: P('c7_wheel_fairing').length,
         sel: P('c7_fuel_tank').every((e) => e.classList.contains('sel')) }; });
     ok(xr.cable.length >= 4 && Math.max(...xr.cable) < 600 && xr.tanks >= 2 && !xr.across && xr.fair === 3 && xr.sel, '2D X-ray: one outline per piece, no hull across the cabin, the selected part lit in every piece ' + JSON.stringify(xr));
-    await pg.evaluate('closeCard&&closeCard()').catch(() => {});
+    // small outlines take the tap a few px around them (a transparent stroke under the small outlines, over the rest): every region
+    // under 10 px on a side that shows on top somewhere (along its long side) also owns a point 5 px beside it; a real click
+    // there opens it (the trim tab, the case in the review); one keyboard stop per part; the hit copies are never focusable
+    await pg.evaluate('clearSel(); S.xray=false; applyFlat()'); await pg.waitForTimeout(200);
+    const tap = await pg.evaluate(() => { const small = [], miss = [], under = [], own = (x, y, id) => { const t = document.elementFromPoint(x, y), h = t && t.closest('.hs'); return !!h && h.dataset.id === id; };
+      document.querySelectorAll('#flat .layer-ext .hs:not(.hit)[data-id^="c7_"]').forEach((e) => { const r = e.getBoundingClientRect(), id = e.dataset.id; if (!r.width && !r.height) return; if (Math.min(r.width, r.height) >= 10) return;
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2, wx = r.width >= r.height ? r.width : 0, wy = r.width >= r.height ? 0 : r.height; small.push(id);
+        if (![0, -0.2, 0.2, -0.4, 0.4].some((f) => own(cx + f * wx, cy + f * wy, id))) { under.push(id); return; }
+        const at = [[r.right + 5, cy], [r.left - 5, cy], [cx, r.bottom + 5], [cx, r.top - 5]].find(([x, y]) => own(x, y, id));
+        if (!at) miss.push(id); else if (id === 'c7_elevator_trim_tab') window.__tabAt = [at[0] - r.left, at[1] - r.top]; });
+      const stops = {}; document.querySelectorAll('#flat .hs[tabindex]').forEach((e) => { stops[e.dataset.id] = (stops[e.dataset.id] || 0) + 1; });
+      return { small: small.length, miss, under, tab: window.__tabAt || null, multi: Object.keys(stops).filter((k) => stops[k] > 1), hitFocus: document.querySelectorAll('#flat .hs.hit[tabindex]').length }; });
+    // the parts the review named must all be tappable; at most two crowded nose parts may stay hard to reach in this phone-size plan
+    // (the propeller seen edge-on lies under the spinner, the nose-gear fork between the strut and the fairing: both open from the list)
+    const NAMED = ['c7_spinner', 'c7_rudder', 'c7_elevator', 'c7_elevator_trim_tab', 'c7_wing_strut', 'c7_main_wheel_tire', 'c7_main_gear_strut', 'c7_cabin_door', 'c7_wingtip', 'c7_vertical_stabilizer'], left = tap.miss.concat(tap.under);
+    ok(tap.small > 20 && !NAMED.some((id) => left.includes(id)) && left.length <= 2 && !tap.multi.length && !tap.hitFocus, `2D drawing: the small regions take a tap 5 px beside them (${tap.small} small; still hard here: ${left.join(', ') || 'none'}), one keyboard stop per part ` + JSON.stringify({ miss: tap.miss, under: tap.under, multi: tap.multi }));
+    if (tap.tab) { const at = await pg.evaluate((d) => { const r = document.querySelector('#flat .layer-ext .hs:not(.hit)[data-id="c7_elevator_trim_tab"]').getBoundingClientRect(); return [r.left + d[0], r.top + d[1]]; }, tap.tab);
+      await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(400); }
+    ok(tap.tab && await pg.evaluate('S.sel') === 'c7_elevator_trim_tab', 'a click 5 px beside the 2D trim tab opens the trim tab: ' + JSON.stringify(tap.tab));
+    await pg.evaluate('clearSel()');
     const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
     for (const t of tabs) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(200); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `no-3D tab ${t} on the Cessna opens`); }
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300); ok(await pg.evaluate('document.querySelectorAll("#flat .hs[data-id^=\\"c7_\\"]").length===0'), 'back on the A380 the drawing is the A380\'s');
