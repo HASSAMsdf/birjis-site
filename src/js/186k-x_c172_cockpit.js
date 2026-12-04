@@ -15,7 +15,9 @@
      is dir="ltr" (embed.js).
    - Leaving the tab (renderTab calls ckStop first), another aircraft or a re-render unmounts it: the animation loop stops and the shadow
      root is emptied (a host that leaves the page without that stops its loop by itself). Without BIRJIS_CK172, or if it cannot start in
-     this browser, the tab says so in one line: never the A380 for the Cessna. */
+     this browser, the tab says so in one line: never the A380 for the Cessna.
+   - c7Cockpit(hl, panel) opens it from anywhere with hotspots lit (the first one's card open) and a panel: the deep link
+     ?ac=c172&tab=ckpt&hl=<hotspot>[,<hotspot>]&panel=classic|nxi (186e) and, later, the lessons' cockpit links. */
 const CK7={m:null,hl:"",panel:"",modes:null,obs:null};
 const CK7_TXT={
   foot:["لوحة أصلية مرسومة لبيرجس بأسلوب G1000 NXi-style (وليست صورة لجهاز Garmin). Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.","An original panel drawn for Birjis in the G1000 NXi style (not a picture of a Garmin unit). Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries."],
@@ -55,10 +57,10 @@ function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT
     return `<div class="ck7"><div class="ck7host" id="ck7Host"><div slot="lock" id="ck7Lock"></div></div>
       <div class="ck7foot"><p class="status ckfoot">${CK7_TXT.foot[0]}</p><button type="button" class="btn sm" data-c7part="c7_g1000_displays_gi275">${C7A_TXT.ckB[0]}</button></div></div>`; };
   ckMount=function(root){ if(S.ac!=="c172") return oM(root);
+    const hl=CK7.hl, panel=CK7.panel; CK7.hl=""; CK7.panel="";   /* a deep link's highlight and panel (c7Cockpit) serve one mount */
     const w=root.querySelector(".ck7"); if(!w) return;
     w.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7part]"); if(b){ setTab("parts"); select(b.dataset.c7part); } });
     const host=w.querySelector("#ck7Host"); if(!host) return;
-    const hl=CK7.hl, panel=CK7.panel; CK7.hl=""; CK7.panel="";   /* a deep link's highlight and panel (c7Cockpit) serve one mount */
     try{
       CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
         theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts});
@@ -72,3 +74,12 @@ function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT
   document.addEventListener("acct",()=>{ try{ if(acLocked("cockpit","check")) CK7.modes=null; if(CK7.m) CK7.m.setPaid(!acLocked("cockpit","quiz")); }catch(e){} });
   document.addEventListener("il-lang",()=>{ try{ ck7ArSync(); const l=document.getElementById("ck7Lock"); if(l&&l.firstChild) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); }catch(e){} });
 })();
+/* the Cessna's Cockpit tab with hotspots lit and a panel (see above). hl: hotspot ids ("a,b" or an array; anything else is dropped),
+   panel: "classic" or "nxi" (else the cockpit's default). setAc redraws the open tab, so the cockpit is mounted once, with them. */
+function c7Cockpit(hl,panel){
+  CK7.hl=(Array.isArray(hl)?hl:String(hl||"").split(",")).map(s=>String(s).trim()).filter(s=>/^[a-z0-9_]{1,60}$/.test(s)).slice(0,12).join(",");
+  CK7.panel=panel==="classic"||panel==="nxi"?panel:"";
+  if(S.tab==="ckpt"){ if(S.ac!=="c172") setAc("c172"); else renderTab(); return; }
+  if(S.ac!=="c172") setAc("c172");
+  setTab("ckpt");
+}

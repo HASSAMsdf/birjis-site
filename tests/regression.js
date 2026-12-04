@@ -2,7 +2,7 @@
 // It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
 // aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
 // the notebook database, the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
-// ?ac=&tab=, its part card per account) and the sign-in gate. With --shots DIR it also saves screenshots
+// ?ac=&tab=, its part card per account, its cockpit per account and the cockpit deep link) and the sign-in gate. With --shots DIR it also saves screenshots
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -102,6 +102,19 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===100'), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
         await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
+        // the cockpit deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's
+        // card open (the altimeter is on the classic panel only); then the same hook from an airliner, on the NXi panel
+        const CKN = Object.fromEntries(JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.map((h) => [h.id, h.name_ar]));
+        const ckLit = (ids) => pg.evaluate((ids) => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot; if (!sr) return null; const c = sr.querySelector('#ckCard'), sel = (p) => (sr.querySelector(`[data-p="${p}"]`) || {}).getAttribute?.('aria-selected');
+          return { ac: S.ac, tab: S.tab, classic: sel('classic'), nxi: sel('nxi'), lit: ids.map((i) => { const k = sr.querySelector(`.hs[data-id="${i}"]`); return k ? k.classList.contains('hl') : null; }), first: (sr.querySelector(`.hs[data-id="${ids[0]}"]`) || { classList: { contains: () => false } }).classList.contains('sel'),
+            card: c && !c.hidden ? (c.querySelector('h3') || {}).textContent : '' }; }, ids);
+        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        let dl = await ckLit(['altimeter', 'fuel_selector']);
+        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter, `${T}: /?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open ${JSON.stringify(dl)}`);
+        await shot('08c-c172-cockpit');
+        await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(800);
+        await pg.evaluate('c7Cockpit("fuel_selector,../x","nxi")'); await pg.waitForTimeout(1200); dl = await ckLit(['fuel_selector']);
+        ok(!!dl && dl.ac === 'c172' && dl.tab === 'ckpt' && dl.nxi === 'true' && dl.lit[0] === true && dl.first && dl.card === CKN.fuel_selector, `${T}: c7Cockpit("fuel_selector","nxi") from the A380 opens the Cessna cockpit on the NXi panel with the fuel selector lit and open ${JSON.stringify(dl)}`);
         await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForFunction('S.ac==="a380"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
       }
       // Meyslon offline tier answers

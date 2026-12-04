@@ -4,7 +4,8 @@
    stays on the selector); the section's own pages are secondary links: on the website its pages (/c172/, /b737/, /a380-b747/) and
    «اشترك» while it is not live; in the Claude copies with Cessna pages (window.BIRJIS_C172, see c7Where in 191-x_c172.js) card 1
    links the full v2 model and the lessons pages. Deep links: ?ac=c172|b737|b747|a380 picks the aircraft and opens Parts, or the
-   section ?tab=<id> when both are given; ?tab=<id> alone opens a section. */
+   section ?tab=<id> when both are given; ?tab=<id> alone opens a section. ?ac=c172&tab=ckpt also takes &hl=<hotspot>[,<hotspot>] and
+   &panel=classic|nxi: the Cessna's cockpit (186k c7Cockpit) with those hotspots lit, the first one's card open, on that panel. */
 const SEC_V2=[
   {id:1,ac:"c172",ar:"سيسنا 172",en:"Cessna 172",usd:10,path:"/c172/",sumAr:"200 درس للمهندس والطيار، و100 قطعة على المجسّم، وقمرة G1000 NXi-style وكلاسيكية.",sumEn:"200 engineer and pilot lessons, 100 parts on the model, a G1000 NXi-style and a classic cockpit."},
   {id:2,ac:"b737",ar:"بوينغ 737",en:"Boeing 737",usd:15,path:"/b737/",sumAr:"مجسّم 737-800 بقطعه، ودروس المكتبة الهندسية، وقمرة على مستوى المناطق.",sumEn:"The 737-800 model and its parts, the engineering library, a zone-level cockpit."},
@@ -40,6 +41,7 @@ function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.
   document.addEventListener("acct",()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } });
   /* deep links from the section pages (/c172/ «افتح في التطبيق» is /?ac=c172): the aircraft, then Parts or the ?tab given with it */
   addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab"), t=tab&&document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)?tab:null;
-    if(ac&&["a380","b737","b747","c172"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab(t||"parts"); }
+    if(ac==="c172"&&t==="ckpt"&&typeof c7Cockpit==="function") c7Cockpit(q.get("hl"),q.get("panel"));
+    else if(ac&&["a380","b737","b747","c172"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab(t||"parts"); }
     else if(t) setTab(t); }catch(e){ console.error(e); } },400));
 })();
