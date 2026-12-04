@@ -33,6 +33,7 @@ const acC7Part=id=>!!(typeof PARTS!=="undefined"&&PARTS[id]&&PARTS[id].only==="c
 function acSecOf(kind,a){
   if(kind==="lesson") return acC7Book(a)?1:[2,3];
   if(kind==="part"){ if(acC7Part(a)) return 1; const s=AC_SEC[typeof S!=="undefined"&&S.ac]; return s>1?s:3; }
+  if(kind==="cockpit") return AC_SEC.c172;   /* only the Cessna's cockpit has subscriber modes (186k); the airliners' stay free */
   return AC_SEC[a]||0;   /* any other kind: a = the aircraft */
 }
 /* the owner's private review copy carries the Cessna's text itself (BIRJIS_C172.full, written by tools/pages/review_book.mjs only) */
@@ -41,6 +42,8 @@ function acLocked(kind,a,b){
   if(acPaid()) return false;
   /* a Cessna part: its name, ATA, group and function are free; the detailed card (186j c7Card) is section 1, in every copy */
   if(kind==="part"&&acC7Part(a)) return !acC7Full()&&!acSecLive(1);
+  /* the Cessna cockpit (186k), a = its mode: explore is free; the quiz, checklist, simulation and failures are section 1, in every copy */
+  if(kind==="cockpit") return a!=="explore"&&!acC7Full()&&!acSecLive(AC_SEC.c172);
   if(ACCT.v2){ if(kind==="lesson") return b>0&&!acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
   if(kind==="lesson") return acLessonNo(a,b)>=AC_FREE_LESSONS;
   if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
@@ -53,13 +56,16 @@ const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" 
    screen. The Claude copies (no server) keep the demo text. dir="auto": the box takes the direction of its own text, so an English lock
    reads left to right inside the card, which stays RTL. */
 function acLockHTML(kind,sec){
-  const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
+  const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):kind==="cockpit"?ilTA("الاختبار وقائمة الفحص والمحاكاة والأعطال للمشتركين.","The quiz, checklist, simulation and failures are for subscribers.")
+    :ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
   if(ACCT.v2){ const s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, sv=n=>SEC_V2.find(x=>x.id===n)||{id:n,ar:"",en:"",usd:""};
     let how, buy;
     if(Array.isArray(s)){ const a=sv(2), c=sv(3); how=ilTA(`ضمن اشتراك قسم بوينغ 737 (${a.usd}$ سنوياً) أو قسم A380 و747 (${c.usd}$ سنوياً).`,`Included in the Boeing 737 section ($${a.usd} a year) or the A380 + 747 section ($${c.usd} a year).`); buy=typeof S!=="undefined"&&S.ac==="b737"?2:3; }
     else { const x=sv(s); how=ilTA(`ضمن اشتراك قسم ${x.ar} (${x.usd}$ سنوياً).`,`Included in the ${x.en} section ($${x.usd} a year).`); buy=s; }
     return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
+  /* the Cessna cockpit's modes in a Claude copy: the section that opens them is sold on the website */
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
+    :kind==="cockpit"&&ACCT.preview?ilTA("ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
   return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
 }
@@ -223,4 +229,5 @@ function acPaidReturn(){
   (ACCT.ready||Promise.resolve()).then(()=>acPlansOpen(q==="1"?ilTA("تم الدفع، شكراً! اشتراكك فعّال الآن.","Paid, thank you! Your subscription is active now."):q==="0"?ilTA("لم يكتمل الدفع. ما انسحب منك شي، وتكدر تحاول مرة ثانية.","The payment did not go through. Nothing was charged; you can try again."):ilTA("تعذّر التحقق من الدفع. إذا انسحب المبلغ تواصل مع الموقع.","The payment could not be verified. If you were charged, contact the site.")));
 }
 document.addEventListener("il-lang",()=>{ acBtnSync(); const d=document.getElementById("acDlg"); if(d&&d.open) acRender(); });
-ilExtra([["هذا الدرس للمشتركين.","This lesson is for subscribers."],["تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers."]]);
+ilExtra([["هذا الدرس للمشتركين.","This lesson is for subscribers."],["تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers."],
+  ["الاختبار وقائمة الفحص والمحاكاة والأعطال للمشتركين.","The quiz, checklist, simulation and failures are for subscribers."],["ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website."]]);

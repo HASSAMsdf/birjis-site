@@ -200,6 +200,56 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
           ok(a.det && a.ins, `${T}: an airliner part has no Cessna block and keeps its inspection list ${JSON.stringify(a)}`);
         } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
         errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-10-c7card-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+      }
+      // the Cessna cockpit in the app's Cockpit tab (186k, B5): the /c172/cockpit/ cockpit in a shadow root; explore is free, the quiz,
+      // checklist, simulation and failures are section 1 (the lock in the light DOM, slotted in); the texts of check / sim / fail come
+      // from /api/cockpit/1 only for section 1 or the owner; leaving the tab removes it and stops its loop. Same page as above (the
+      // visibility meta injected), every other /api/ answer a 404.
+      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKBODY = JSON.stringify({ modes: { checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
+      for (const [who, ent] of [['anonymous', null], ['free user', {}], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['owner', 'owner']]) {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
+        pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+        await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJ }));
+        await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        const user = ent === null ? null : ent === 'owner' ? { ...ME.user, admin: true, owner: true, ent: {} } : { ...ME.user, ent }, open = ent === 'owner' || !!(ent && ent[1]);
+        await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }));
+        let bought = false;   // the server's answer follows a payment made during the test
+        await pg.route('**/api/cockpit/**', (r) => { asked.push(r.request().url().replace(/^[a-z]+:\/\/[^/]+/, ''));
+          r.fulfill(open || bought ? { status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: CKBODY } : { status: ent === null ? 401 : 402, contentType: 'application/json', body: '{}' }); });
+        const T = `c7 cockpit ${who}`;
+        const box = () => pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, m = sr && sr.querySelector('#ckMode'), l = document.getElementById('ck7Lock'), s = sr && sr.querySelector('#ckMode slot[name="lock"]'), a = l && l.querySelector('.acLock');
+          return { mode: m ? m.innerText.replace(/\s+/g, ' ') : '', slotted: !!(s && s.assignedElements().includes(l)), lock: a ? { t: a.textContent.replace(/\s+/g, ' '), href: (a.querySelector('a') || {}).getAttribute?.('href'), h: a.getBoundingClientRect().height } : null }; });
+        try {
+          await pg.goto(URL); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+          await pg.evaluate('setAc("c172"); setTab("ckpt")'); await pg.waitForTimeout(1200);
+          const c = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, w = sr && sr.querySelector('.ck-svgwrap');
+            return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
+              foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+          ok(c.host && c.hs >= 60 && !c.airliner && c.ltr && c.app && c.m && c.sideways <= 0, `${T}: the Cockpit tab holds the Cessna cockpit in a shadow root (${c.hs} hotspots, panel ltr, no airliner panel, no sideways scroll ${c.sideways})`);
+          ok(/Garmin وG1000 علامتان تجاريتان/.test(c.foot), `${T}: the trademark line is under the cockpit`);
+          // explore: free for everybody, a tap opens the hotspot's card
+          const ex = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="fuel_selector"]') || sr.querySelector('.hs[data-id]'); k.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            const card = sr.querySelector('#ckCard'); return { id: k.dataset.id, open: !card.hidden, sel: k.classList.contains('sel'), name: (card.querySelector('h3') || {}).textContent || '' }; });
+          ok(ex.open && ex.sel && ex.name.length > 2 && !(await box()).lock, `${T}: explore is free: a tap opens the card of ${ex.id} «${ex.name}»`);
+          for (const m of ['quiz', 'check']) {
+            await pg.evaluate((k) => CK7.m.setMode(k), m); await pg.waitForTimeout(900); const x = await box();
+            if (!open) ok(!!x.lock && x.slotted && x.lock.h > 20 && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && !/737|A380/.test(x.lock.t), `${T}: ${m} is locked, the light-DOM lock box names section 1 and buys it ${JSON.stringify(x.lock)}`);
+            else if (m === 'quiz') ok(!x.lock && /أين:/.test(x.mode), `${T}: the quiz is open «${x.mode.slice(0, 50)}»`);
+            else ok(!x.lock && x.mode.includes(CKM.checklist[0].phase_ar) && /الخطوة 1 من/.test(x.mode), `${T}: the checklist shows its steps from /api/cockpit/1 «${x.mode.slice(0, 70)}»`);
+          }
+          ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
+          if (ent && !open) {   // a payment while the tab is open: the "acct" event opens the mode and asks for the texts
+            bought = true; await pg.evaluate('ACCT.user={...ACCT.user,ent:{1:{live:true,expires_at:"2027-12-01T00:00:00Z"}}}; acRefresh()'); await pg.waitForTimeout(600);
+            const y = await box(); ok(!y.slotted && /الخطوة 1 من/.test(y.mode) && asked.join() === '/api/cockpit/1', `${T}: after section 1 is bought the open checklist is drawn with its steps «${y.mode.slice(0, 50)}» ${asked.join(' ')}`);
+          }
+          // leaving the tab: the host is gone, CK7.m is cleared and the handle's loop no longer runs
+          await pg.evaluate('CK7.m.setMode("explore"); window.__ck7=CK7.m'); await pg.waitForTimeout(400);
+          const t0 = await pg.evaluate('__ck7.S.t'); await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(300);
+          const t1 = await pg.evaluate('__ck7.S.t'); await pg.waitForTimeout(600);
+          const g = await pg.evaluate('({host:!!document.querySelector(".ck7host"), m:CK7.m, t:__ck7.S.t})');
+          ok(t0 > 0 && !g.host && g.m === null && g.t === t1, `${T}: after setTab("parts") the cockpit is removed and its loop stopped ${JSON.stringify({ t0, t1, ...g })}`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+        errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close();
       } }
     // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
     // no month buttons; with v2 sales off both stay as they were

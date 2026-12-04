@@ -146,9 +146,21 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(sp.length > 10 && sp.every(r => r.bdi), 'spec tab: every value and source cell is isolated in <bdi>');
     ok(sp.every(r => r.order), 'spec tab: Latin-unit values are drawn number first: ' + JSON.stringify(sp.filter(r => !r.order).map(r => r.t)));
     await pg.evaluate('setTab("mat")'); await pg.waitForTimeout(200); ok(/لا توجد بيانات مواد/.test(await pg.evaluate('document.getElementById("tp").innerText')), 'materials tab says there is no data yet');
-    await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(300);
-    ok(await pg.evaluate('!document.querySelector("#tp .ck")&&!!document.querySelector("#tp .c7note")'), 'cockpit tab: a note, never the A380 panel');
-    await pg.evaluate('document.querySelector("#tp [data-c7part]").click()'); await pg.waitForTimeout(500); ok(await pg.evaluate('S.tab==="parts"&&S.sel==="c7_g1000_displays_gi275"'), 'the cockpit note opens the displays on the model');
+    // the Cockpit tab: the Cessna's own cockpit (186k) in a shadow root, never the A380 panel; explore free; a free student's quiz is
+    // locked (section 1); its button under the cockpit opens the displays on the model
+    await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(600);
+    const ck = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot; return { sr: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), note: !!document.querySelector('#tp .c7note'),
+      ltr: !!sr && (sr.querySelector('.ck-svgwrap') || {}).getAttribute?.('dir') === 'ltr', theme: sr ? sr.querySelector('.cockpit-app').getAttribute('data-theme') : '', app: uiThemeNow() }; });
+    ok(ck.sr && ck.hs >= 60 && !ck.airliner && !ck.note && ck.ltr, `cockpit tab: the Cessna cockpit (${ck.hs} hotspots, panel ltr), never the A380 panel`);
+    ok(ck.theme === ck.app, `cockpit tab: the cockpit follows the app's theme (${ck.theme} / ${ck.app})`);
+    const ckq = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot; sr.querySelector('.hs[data-id]').dispatchEvent(new MouseEvent('click', { bubbles: true })); const card = !sr.querySelector('#ckCard').hidden;
+      CK7.m.setMode('quiz'); const l = document.querySelector('#ck7Lock .acLock'); return { card, lock: l ? l.textContent.replace(/\s+/g, ' ') : '', slot: !!sr.querySelector('#ckMode slot[name="lock"]') }; });
+    ok(ckq.card && ckq.slot && /سيسنا 172/.test(ckq.lock), `cockpit tab: explore opens a card; the quiz shows the section-1 lock «${ckq.lock.slice(0, 60)}»`);
+    // «/» (the search shortcut, 147) typed in a field inside the cockpit's shadow root stays in that field (e.composedPath()[0])
+    await pg.evaluate('document.querySelector("#tp .ck7host").shadowRoot.querySelector("#ckVar").focus()'); await pg.keyboard.press('/'); await pg.waitForTimeout(300);
+    ok(await pg.evaluate('S.tab==="ckpt"&&!!document.querySelector("#tp .ck7host")&&document.querySelector("#tp .ck7host").shadowRoot.activeElement.id==="ckVar"'), '«/» in a field of the cockpit does not jump to the search');
+    await pg.evaluate('document.querySelector("#tp .ck7foot [data-c7part]").click()'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('S.tab==="parts"&&S.sel==="c7_g1000_displays_gi275"&&!document.querySelector(".ck7host")&&CK7.m===null'), 'the button under the cockpit opens the displays on the model (the cockpit is unmounted)');
     await pg.evaluate('setTab("ctl")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")&&!document.querySelector("#tp .mcLsk")'), 'MCDU tab: the Cessna note');
     await pg.evaluate('setTab("amm")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'AMM tab: the airliner-tasks note');
     await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'fly tab: the Cessna note');
@@ -172,6 +184,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const r = await pg.evaluate(() => ({ key: GL.dbg().key, gl: GLOK, vis: Object.keys(PARTS).filter(partVisible).length }));
       ok(r.key === ac && r.gl && r.vis === AIRLINER_VISIBLE[ac], `back to ${ac}: ${JSON.stringify(r)}`); }
     ok(await pg.evaluate('window.__glN') === gl0, `ten Cessna/airliner switches add no WebGL context (${gl0} -> ${await pg.evaluate('window.__glN')})`);
+    // the same on the Cockpit tab: each switch leaves exactly one cockpit (the Cessna's or the airliner's), and still no new WebGL context
+    await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(300); const ckOne = [];
+    for (let i = 0; i < 10; i++) for (const ac of ['c172', ['a380', 'b737', 'b747'][i % 3]]) { await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(150);
+      const r = await pg.evaluate(() => ({ ck7: document.querySelectorAll('.ck7host').length, ck: document.querySelectorAll('#tp .ck').length, m: !!CK7.m, tab: S.tab }));
+      if (!(r.tab === 'ckpt' && r.ck7 + r.ck === 1 && (ac === 'c172' ? r.ck7 === 1 && r.m : r.ck === 1 && !r.m))) ckOne.push(ac + ' ' + JSON.stringify(r)); }
+    ok(!ckOne.length, 'ten Cessna/airliner switches on the Cockpit tab leave exactly one cockpit each time ' + ckOne.slice(0, 3).join(' '));
+    ok(await pg.evaluate('window.__glN') === gl0, `the Cockpit-tab switches add no WebGL context (${gl0} -> ${await pg.evaluate('window.__glN')})`);
+    await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(300);
     errs.forEach(e => ok(false, 'with 3D: ' + e)); await ctx.close(); }
 
   // 2. no 3D (three.js blocked): the Cessna's 2D drawing is clickable, its parts open

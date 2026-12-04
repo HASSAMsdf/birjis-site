@@ -1,7 +1,7 @@
 /* ---------- Cessna 172: the fourth aircraft of the app (prefix c7) ----------
    Its 100 parts join PARTS as c7_<id> (only:"c172"), its 3D model is the v2 model (C7M, 186g) rebuilt as the app's B by
    c7BuildAircraft (buildAircraft hands "c172" over to it), and every aircraft-keyed site gets the Cessna case: specs, materials,
-   2D drawing and thumbnails, HUD, cockpit and MCDU tabs, AMM note, the flight refusal, the library groups.
+   2D drawing and thumbnails, HUD, MCDU tab, AMM note, the flight refusal, the library groups (its cockpit tab: 186k).
    Numbers shown to the student come only from verified C7D facts. GEO.c172 (the model's box) is internal: camera, explode scale
    and hangar size, never printed. The model's axes: v2 +X forward, +Y up, +Z right; the app's: nose at -z, +x right, wheels on y=0. */
 const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel"};
@@ -214,7 +214,9 @@ function c7View(k){
     h.innerHTML=`<span><b>CESSNA 172S</b></span>${pw?`<span>${esc(pw)}</span>`:""}${mt?`<span>MTOW ${esc(mt)}</span>`:""}`; };
 })();
 
-/* cockpit tab: the Cessna's own cockpit comes later (B5); until then a note, never the A380 panel */
+/* the Cessna's notes in the tabs it has no airliner content for. Its cockpit is 186k (the v2 cockpit in the Cockpit tab): ckT and ckB
+   serve its one-line fallback and its «show the displays on the model» button there; ckP was the note shown before it came, kept with
+   its English (no translation is deleted) */
 const C7A_TXT={
   ckT:["قمرة سيسنا 172","Cessna 172 cockpit"],
   ckP:["القمرة التفاعلية للسيسنا 172 لم تُضف إلى هذا القسم بعد. شاشات القمرة وعجلة التحكم ودواسات القدمين موجودة الآن كقطع على المجسّم.","The interactive Cessna 172 cockpit is not in this section yet. The cockpit displays, control wheel and rudder pedals are parts on the model now."],
@@ -228,11 +230,6 @@ const C7A_TXT={
   eff:["الطائرات الكبيرة في الموقع","The site's airliners"]};
 c7Extra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
 (function(){
-  const oH=ckHTML, oM=ckMount;
-  ckHTML=function(){ if(S.ac!=="c172") return oH();
-    return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT.ckT[0]}</b><p>${C7A_TXT.ckP[0]}</p><button type="button" class="btn" data-c7part="c7_g1000_displays_gi275">${C7A_TXT.ckB[0]}</button></div>`; };
-  ckMount=function(root){ if(S.ac!=="c172") return oM(root);
-    const b=root.querySelector("[data-c7part]"); if(b) b.addEventListener("click",()=>{ setTab("parts"); select(b.dataset.c7part); }); };
   /* MCDU tab: the 172 has none */
   const oMH=mcHTML, oMM=mcMount;
   mcHTML=function(){ if(S.ac!=="c172") return oMH();

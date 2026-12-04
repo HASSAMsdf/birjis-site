@@ -1,8 +1,8 @@
 // The Cessna 172 as the fourth aircraft of the app, in the plain Claude copy (dist/aircraft-atlas.html: no server, no /c172/ pages):
 // the selector has four buttons (A380, 747, 737, 172: the 172 last) and no separate «Cessna 172» button; the 172 button picks the
 // Cessna in the app's own viewer and draws its model; a part card opens with its free part and says the full card is on the Birjis
-// website (no lock, no request); the airliners come back; it fits 1280, 360 and 320 px; it speaks English; and with no 3D the Cessna's
-// 2D drawing is there. Screenshots go to tests/c172_out/ for a human look. (The old 3D-only dialog and its test are in legacy/.)
+// website (no lock, no request); the Cockpit tab shows the Cessna's cockpit (explore free; the other modes «على موقع بيرجس»); the
+// airliners come back; it fits 1280, 360 and 320 px; it speaks English; and with no 3D the Cessna's 2D drawing is there. Screenshots go to tests/c172_out/ for a human look. (The old 3D-only dialog and its test are in legacy/.)
 // The copy loads three.js r128 from cdnjs and the fonts from Google: both are answered here from node_modules (no network).
 // usage: node tests/c172_test.js        (after ./build.sh)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -59,6 +59,20 @@ fs.mkdirSync(OUT, { recursive: true });
       const ai = await pg.evaluate('ailDocText({k:"part",id:"c7_propeller"},{})');
       ok(/البطاقة الكاملة على موقع بيرجس/.test(ai) && !/للمشتركين/.test(ai), `${tag}: the offline AI says where the card is in the same words: ${JSON.stringify(ai.split('\n').slice(-1)[0].slice(0, 60))}`);
       await pg.screenshot({ path: `${OUT}/c172-${tag.replace(/ /g, '-')}-card.png` });
+      // the Cockpit tab: the Cessna's own cockpit (186k) in a shadow root; explore works; for a visitor the quiz and the checklist are
+      // locked with «على موقع بيرجس»; the owner (simulated here) opens them, but the checklist's texts are not in this copy
+      await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(800);
+      const k = await pg.evaluate(() => { const sr = (document.querySelector('#tp .ck7host') || {}).shadowRoot; if (!sr) return null; sr.querySelector('.hs[data-id]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return { hs: sr.querySelectorAll('.hs').length, card: !sr.querySelector('#ckCard').hidden, airliner: !!document.querySelector('#tp .ck'), wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      ok(!!k && k.hs >= 60 && k.card && !k.airliner && !k.wide, `${tag}: the Cockpit tab shows the Cessna cockpit, explore opens a card, no sideways scroll ${JSON.stringify(k)}`);
+      const mode = (m) => pg.evaluate((m) => new Promise((o) => { CK7.m.setMode(m); setTimeout(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, s = sr.querySelector('#ckMode slot[name="lock"]'), l = document.getElementById('ck7Lock');
+        o({ lock: s && s.assignedElements().includes(l) ? l.textContent.replace(/\s+/g, ' ') : '', box: sr.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), wide: document.documentElement.scrollWidth > innerWidth + 1 }); }, 300); }), m);
+      for (const m of ['quiz', 'check']) { const x = await mode(m); ok(/على موقع بيرجس/.test(x.lock) && /سيسنا 172/.test(x.lock) && !x.wide, `${tag}: ${m} is locked for a visitor, «على موقع بيرجس» ${JSON.stringify(x.lock.slice(0, 90))}`); }
+      await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300);
+      const oc = await mode('check'), oq = await mode('quiz');
+      ok(!oc.lock && /نصوص هذا الوضع على موقع بيرجس للمشتركين/.test(oc.box) && !oq.lock && /أين:/.test(oq.box), `${tag}: the owner opens the modes; the checklist says its texts are on the website ${JSON.stringify(oc.box.slice(0, 60))}`);
+      await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh(); setTab("parts")'); await pg.waitForTimeout(300);
+      ok(await pg.evaluate('!document.querySelector(".ck7host")&&CK7.m===null'), `${tag}: leaving the Cockpit tab removes the cockpit`);
       await pick(pg, 'a380');
       ok(await pg.evaluate('S.ac==="a380"&&GL.dbg().key==="a380"&&GLOK&&!Object.keys(PARTS).filter(partVisible).some(k=>k.startsWith("c7_"))'), `${tag}: the A380 comes back, with no Cessna part`);
     } catch (e) { ok(false, `${tag}: ${String(e).slice(0, 300)}`); }
@@ -72,6 +86,11 @@ fs.mkdirSync(OUT, { recursive: true });
       const c = await pg.evaluate('({t:document.getElementById("cTitle").textContent, en:document.getElementById("cEn").textContent, det:document.getElementById("c7Det").innerText})');
       ok(c.t === PROP.name_en && c.en === PROP.name_en && /full card is on the Birjis website/.test(c.det) && !/[ء-ي]/.test(c.det), 'English card: ' + JSON.stringify(c).slice(0, 160));
       await pg.screenshot({ path: `${OUT}/c172-en.png` });
+      // the Cessna cockpit stays Arabic and says so once in English; its lock box is in English
+      await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(700); await pg.evaluate('CK7.m.setMode("quiz")'); await pg.waitForTimeout(300);
+      const e = await pg.evaluate('({note:(document.getElementById("ck7Ar")||{}).textContent||"", n:document.querySelectorAll("#ck7Ar").length, lock:(document.querySelector("#ck7Lock .acLock")||{}).textContent||"", foot:(document.querySelector("#tp .ck7foot")||{}).textContent||""})');
+      ok(e.n === 1 && /Arabic only for now/.test(e.note) && /for subscribers/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot), 'English cockpit: one «Arabic only for now» note, the lock and the footer in English ' + JSON.stringify(e).slice(0, 200));
+      await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(400); ok(await pg.evaluate('!document.getElementById("ck7Ar")'), 'back in Arabic: the note is gone');
     } catch (e) { ok(false, `en: ${String(e).slice(0, 300)}`); }
     await done(S, 'en'); }
   // no 3D (three.js blocked): the 172 button still picks the Cessna, and its 2D drawing is there
