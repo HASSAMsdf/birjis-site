@@ -24,6 +24,9 @@ const UI_GRP=[
   {id:"eng1",ar:"المحرك: المروحة والضاغط والاحتراق والتوربين",ata:["71","72","75"],c:"power",bk:["eng","prp","faa"]},
   {id:"eng2",ar:"المحرك: الوقود والتحكم والزيت والعادم",ata:["73","74","76","77","78","79","80"],c:"power",bk:["eng","prp","faa"]},
   {id:"oth",ar:"أخرى",ata:[],c:"struct",bk:["sys","faa","mtc"]}];
+/* the Cessna's own groups (catalog groups A-M, filled by 186j from C7D): the library browses these on the Cessna */
+const UI_GRP7=[];
+function uiGrpList(){ return S.ac==="c172"?UI_GRP7:UI_GRP; }
 const UI_CHX={"44":"أنظمة المقصورة","46":"أنظمة المعلومات","31":"أنظمة العرض والتسجيل","33":"الأضواء","34":"الملاحة"};
 const UI_PAGE=50;
 /* library state (kept while you move between tabs) */
@@ -32,17 +35,17 @@ let UIX=null, uiT=0;
 
 const uiShort=k=>(SYS[k]?SYS[k].ar:k).replace(/\s*\(.*$/,"");
 function uiChName(ch){ try{ const m=ATA_CH.find(a=>a[0]===ch); if(m) return m[1].replace(/\s*\(.*$/,""); }catch(e){} return UI_CHX[ch]||""; }
-const uiGrpOf=id=>UI_GRP.find(g=>g.id===id)||UI_GRP[UI_GRP.length-1];
+const uiGrpOf=id=>UI_GRP.find(g=>g.id===id)||UI_GRP7.find(g=>g.id===id)||UI_GRP[UI_GRP.length-1];
 /* one flat index over PARTS: normalised search fields, ATA chapter, group, level; rebuilt only when the number of parts changes */
 function uiIndex(){
   const ks=Object.keys(PARTS);
   if(UIX&&UIX.n===ks.length) return UIX;
   const chg={}; UI_GRP.forEach(g=>g.ata.forEach(a=>{ chg[a]=g.id; }));
   const list=ks.map(id=>{ const p=PARTS[id], m=(p.ata||"").match(/\d+/), ch=m?m[0]:"";
-    return {id, ch, g:chg[ch]||"oth", lv:p.lv||(p.parent?2:1), main:!p.parent, a:arNorm(p.ar+" "+(p.short||"")), e:(p.en||"").toLowerCase(), t:(p.ata||"").toLowerCase(),
+    return {id, ch, g:p.c7g?"c7"+p.c7g:(chg[ch]||"oth"), lv:p.lv||(p.parent?2:1), main:p.c7g?!p.int:!p.parent, a:arNorm(p.ar+" "+(p.short||"")), e:(p.en||"").toLowerCase(), t:(p.ata||"").toLowerCase(),
       c:arNorm((p.comps||[]).map(c=>c[0]+" "+c[1]).join(" ")), s:arNorm(p.sum||"")}; });
   const by=Object.create(null); list.forEach(r=>{ by[r.id]=r; });
-  const sorted={}; UI_GRP.forEach(g=>{ sorted[g.id]=list.filter(r=>r.g===g.id).sort((x,y)=>(+x.ch||0)-(+y.ch||0)||(y.main-x.main)||x.lv-y.lv||PARTS[x.id].ar.localeCompare(PARTS[y.id].ar,"ar")); });
+  const sorted={}; UI_GRP.concat(UI_GRP7).forEach(g=>{ sorted[g.id]=list.filter(r=>r.g===g.id).sort((x,y)=>(+x.ch||0)-(+y.ch||0)||(y.main-x.main)||x.lv-y.lv||PARTS[x.id].ar.localeCompare(PARTS[y.id].ar,"ar")); });
   UIX={n:ks.length, list, by, sorted};
   return UIX;
 }
@@ -73,7 +76,7 @@ function uiResults(){
   const ix=uiIndex(), toks=UIP.q?uiToks(UIP.q):null, out=[];
   for(const r of ix.list){ if(!uiPass(r)) continue; if(toks){ const s=uiScore(r,toks); if(s) out.push([s,r]); } else out.push([0,r]); }
   if(toks) out.sort((a,b)=>b[0]-a[0]);
-  else out.sort((a,b)=>(b[1].main-a[1].main)||UI_GRP.findIndex(g=>g.id===a[1].g)-UI_GRP.findIndex(g=>g.id===b[1].g)||(+a[1].ch||0)-(+b[1].ch||0)||a[1].lv-b[1].lv);
+  else out.sort((a,b)=>(b[1].main-a[1].main)||uiGrpList().findIndex(g=>g.id===a[1].g)-uiGrpList().findIndex(g=>g.id===b[1].g)||(+a[1].ch||0)-(+b[1].ch||0)||a[1].lv-b[1].lv);
   return out.map(x=>x[1]);
 }
 /* highlight: an Arabic-aware pattern (alef forms, ya/alef-maqsura, ta-marbuta/ha, optional diacritics) over the already escaped text */

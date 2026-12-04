@@ -24,11 +24,12 @@ const ailPlain=h=>String(h==null?"":h).replace(/<[^>]*>/g," ").replace(/&[a-z]+;
 const ailArr=x=>Array.isArray(x)?x:(x?[x]:[]);
 function ailCount(toks){ const m=new Map(); toks.forEach(t=>m.set(t,(m.get(t)||0)+1)); return m; }
 function ailBuild(){
-  if(AIL.docs) return; const D=[];
+  const fam=S.ac==="c172"?"c172":"air";   /* (c7) one index per family: the Cessna's parts on the Cessna, the airliner parts on the airliners */
+  if(AIL.docs&&AIL.fam===fam) return; const D=[]; AIL.fam=fam;
   /* names: the title outside and inside its brackets, each normalised; a question that contains one of them is about this entry */
   const names=t=>{ const n=arNorm(t), a=[n.replace(/\(.*?\)/g," ")]; n.replace(/\(([^)]*)\)/g,(x,y)=>{ a.push(y); return x; }); return a.map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x.length>3); };
   const add=(k,id,go,title,body,en)=>{ const ta=ailTok(title), te=en?ailTok(en):[]; D.push({k,id,go,ti:ailCount(ta.concat(te)),bo:ailCount(ailTok(body)),nm:names(title).concat(en&&en.length>3?[en.toLowerCase()]:[]),tA:new Set(ta),tE:new Set(te)}); };
-  try{ Object.keys(PARTS).forEach(id=>{ const p=PARTS[id]; add("part",id,"part:"+id,p.ar,[p.sum,p.ata,(p.comps||[]).map(c=>c.join(" ")).join(" "),(p.insp||[]).join(" "),(p.fast||[]).map(c=>c.join(" ")).join(" ")].join(" "),p.en); }); }catch(e){}
+  try{ Object.keys(PARTS).forEach(id=>{ const p=PARTS[id]; if((p.only==="c172")!==(fam==="c172")) return; add("part",id,"part:"+id,p.ar,[p.sum,p.ata,(p.comps||[]).map(c=>c.join(" ")).join(" "),(p.insp||[]).join(" "),(p.fast||[]).map(c=>c.join(" ")).join(" ")].join(" "),p.en); }); }catch(e){}
   try{ Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{
     if(l._dl){ let e=null; try{ e=dlIdxEntry(b,i); }catch(er){} add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,e?e.x:"",l.en); return; }
     add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),l.alt||"",l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}

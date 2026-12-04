@@ -1,0 +1,138 @@
+// The Cessna 172 as the fourth aircraft of the app (C7T): setAc("c172") builds its 100 parts from the v2 model, a click on the
+// model picks a Cessna part, X-ray shows the internal parts, explode moves them, every tab and dock button keeps the 3D view on, the
+// HUD / specs / card name no airliner and print no model-box number, switching back to the airliners works with the same part counts
+// and no new WebGL context, the AI links and the offline index follow the family, and the no-3D drawing of the Cessna is clickable.
+// usage: node tests/c172_app_test.js        (after npm run build)
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+const AIRLINER_VISIBLE = { a380: 192, b737: 202, b747: 219 };   // visible parts per airliner before the Cessna joined (must not change)
+const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
+(async () => {
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  async function page(setup, vp) {
+    const ctx = await b.newContext({ viewport: vp || { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push('page error: ' + String(e.stack || e).slice(0, 600)));
+    pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 300)); });
+    await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me')
+      ? r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"student","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' })
+      : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    // every WebGL context the page makes, so switching aircraft can be shown to add none
+    await pg.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext, seen = new WeakSet(); window.__glN = 0;
+      HTMLCanvasElement.prototype.getContext = function (k, o) { const c = g.call(this, k, o); if (c && /webgl/i.test(k) && !seen.has(this)) { seen.add(this); window.__glN++; } return c; }; });
+    if (setup) await setup(pg);
+    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+    await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(400);
+    return { pg, ctx, errs };
+  }
+  const AIRLINER = /737|A380|BOEING|AIRBUS|747/i;
+
+  // 1. with 3D
+  { const { pg, ctx, errs } = await page();
+    ok(await pg.evaluate('GLOK'), '3D is on at start');
+    for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(300);
+      ok(await pg.evaluate(`Object.keys(PARTS).filter(partVisible).length`) === AIRLINER_VISIBLE[ac], `${ac}: visible parts unchanged (${AIRLINER_VISIBLE[ac]})`); }
+    ok(await pg.evaluate('uiPartsCount()===Object.keys(PARTS).length-100'), 'Home part count leaves the Cessna parts out');
+    const gl0 = await pg.evaluate('window.__glN');
+    await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(1500);
+    const s = await pg.evaluate(() => { const B = GL.dbg(), ids = Object.keys(PARTS).filter(k => k.startsWith('c7_'));
+      return { key: B.key, n: ids.length, byId: ids.filter(k => (B.byId[k] || []).length > 0).length, vis: Object.keys(PARTS).filter(partVisible), gl: GLOK,
+        hud: document.getElementById('hud').textContent, geo: GEO.c172, int: ids.filter(k => PARTS[k].int).length }; });
+    ok(s.key === 'c172' && s.gl, 'setAc("c172") draws the Cessna with 3D on ' + JSON.stringify([s.key, s.gl]));
+    ok(s.n === 100 && s.byId === 100, `100 c7_* parts, each with meshes (${s.n} / ${s.byId})`);
+    ok(s.vis.length === 100 && s.vis.every(k => k.startsWith('c7_')), `the Cessna shows only its 100 parts (${s.vis.length})`);
+    ok(!AIRLINER.test(s.hud) && /CESSNA 172S/.test(s.hud), 'HUD names the Cessna only: ' + s.hud);
+    const geoNums = [s.geo.L, s.geo.span, s.geo.H].map(v => [v.toFixed(1), v.toFixed(2), String(Math.round(v))]).flat();
+    const hudNums = (s.hud.match(/[\d.,]+/g) || []).map(t => t.replace(/,/g, '')).filter(t => /\d/.test(t) && t !== '172');
+    ok(hudNums.every(t => !geoNums.includes(t)) && !/SPAN|LENGTH/.test(s.hud), 'HUD prints no model-box number: ' + JSON.stringify(hudNums));
+    ok(await pg.evaluate('(()=>{ const t=document.getElementById("hud").textContent; return [c7Fact("engine.power"),c7Fact("weight.max_takeoff_landing")].every(f=>f&&t.includes(f)); })()'), 'HUD numbers are verified facts');
+    // a click on the model picks a Cessna part
+    await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
+    const pt = await pg.evaluate(() => { const p = GL.project('c7_fuselage'), r = document.getElementById('gl').getBoundingClientRect(); return p && p.ok ? { x: r.left + p.x, y: r.top + p.y } : null; });
+    ok(!!pt, 'the fuselage is on screen');
+    if (pt) { await pg.mouse.click(pt.x, pt.y); await pg.waitForTimeout(700); const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_'), 'a click on the model picks a Cessna part: ' + sel); }
+    // the card
+    for (const id of ['c7_wing', 'c7_crankcase', 'c7_g1000_displays_gi275']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
+      const c = await pg.evaluate(() => ({ open: !document.getElementById('card').hidden, t: document.getElementById('card').innerText, fig: !!document.querySelector('#cFig img'), xray: S.xray }));
+      ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
+      ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
+    // X-ray shows the internal parts
+    await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
+    const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
+    ok(xr === s.int && s.int === 69, `X-ray shows the ${s.int} internal parts (${xr})`);
+    await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
+    // explode moves the parts (the engine parts too)
+    const pos = () => pg.evaluate(() => { const B = GL.dbg(), o = {}; ['c7_propeller', 'c7_crankcase', 'c7_wing_skin', 'c7_main_wheel_tire'].forEach(k => { const m = B.byId[k][0]; m.updateMatrixWorld(true); const v = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld); o[k] = [v.x, v.y, v.z]; }); return o; });
+    const p0 = await pos(); await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForTimeout(1800); const p1 = await pos();
+    const moved = Object.keys(p0).filter(k => Math.hypot(p1[k][0] - p0[k][0], p1[k][1] - p0[k][1], p1[k][2] - p0[k][2]) > 0.2);
+    ok(moved.length === 4, 'explode moves the propeller, the engine, the wing and the wheels: ' + moved.join(' '));
+    await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForTimeout(1200);
+    // the hinged surfaces turn about their own hinge (the left aileron the other way)
+    await pg.evaluate('GL.setAnim("c7_aileron", 1, false); GL.kick()'); await pg.waitForTimeout(400);
+    const q = await pg.evaluate(() => { const B = GL.dbg(); return B.byId.c7_aileron.map(m => ({ mir: m.userData.mirror, x: +m.quaternion.x.toFixed(3) })); });
+    ok(q.length === 2 && q[0].x !== 0 && Math.sign(q[0].x) === -Math.sign(q[1].x) && q[0].mir !== q[1].mir, 'the ailerons turn opposite ways about the lateral axis (one up, one down) ' + JSON.stringify(q));
+    await pg.evaluate('GL.setAnim("c7_aileron", ANIM.c7_aileron.v0, false)');
+    // the Cessna's own library groups, part of the day and the offline AI index
+    const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
+    ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    ok(String(ui.pod).startsWith('c7_'), 'part of the day is a Cessna part: ' + ui.pod);
+    ok(ui.hits.length > 0 && ui.hits.every(h => h.startsWith('c7_')), 'the offline index on the Cessna finds Cessna parts only: ' + ui.hits.join(' '));
+    // every tab and every dock control keeps 3D on
+    const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
+    for (const t of tabs) { if (t === 'fly') continue; await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(300);
+      ok(await pg.evaluate(`GLOK&&S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `tab ${t} on the Cessna: 3D still on`); }
+    await pg.evaluate('setTab("spec")'); await pg.waitForTimeout(200);
+    const spec = await pg.evaluate('document.getElementById("tp").innerText'); ok(/IO-360/.test(spec) && !AIRLINER.test(spec), 'specs are the Cessna\'s, with no airliner name');
+    await pg.evaluate('setTab("mat")'); await pg.waitForTimeout(200); ok(/لا توجد بيانات مواد/.test(await pg.evaluate('document.getElementById("tp").innerText')), 'materials tab says there is no data yet');
+    await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(300);
+    ok(await pg.evaluate('!document.querySelector("#tp .ck")&&!!document.querySelector("#tp .c7note")'), 'cockpit tab: a note, never the A380 panel');
+    await pg.evaluate('document.querySelector("#tp [data-c7part]").click()'); await pg.waitForTimeout(500); ok(await pg.evaluate('S.tab==="parts"&&S.sel==="c7_g1000_displays_gi275"'), 'the cockpit note opens the displays on the model');
+    await pg.evaluate('setTab("ctl")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")&&!document.querySelector("#tp .mcLsk")'), 'MCDU tab: the Cessna note');
+    await pg.evaluate('setTab("amm")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'AMM tab: the airliner-tasks note');
+    await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'fly tab: the Cessna note');
+    await pg.evaluate('FLY.opts.ac="c172"; document.getElementById("flyGo").click()'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('!FLY.on&&/السيسنا 172/.test(document.getElementById("flySt").textContent)&&S.ac==="c172"&&GLOK'), 'a saved c172 flight is refused with a sentence');
+    await pg.evaluate('FLY.opts.ac="a380"; setTab("parts")'); await pg.waitForTimeout(400);
+    ok(await pg.evaluate('document.getElementById("bFlow").disabled'), 'the airflow button is off on the Cessna');
+    for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
+      ok(await pg.evaluate('GLOK'), `dock ${id} on the Cessna: 3D still on`); }
+    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {
+      for (const v of vals) { await pg.evaluate(`(()=>{ const e=document.getElementById(${JSON.stringify(sel)}); e.value=${JSON.stringify(v)}; e.dispatchEvent(new Event("change",{bubbles:true})); })()`); await pg.waitForTimeout(350);
+        ok(await pg.evaluate('GLOK'), `dock ${sel}=${v} on the Cessna: 3D still on`); } }
+    // the AI link to a Cessna part from an airliner switches the aircraft first, and back
+    await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(400);
+    ok(await pg.evaluate('!document.getElementById("bFlow").disabled'), 'the airflow button is back on the A380');
+    ok(await pg.evaluate('ailSearch("الجنيح").every(x=>!String(x[1].id).startsWith("c7_"))'), 'the offline index on an airliner has no Cessna part');
+    await pg.evaluate('aiGo("part:c7_wing")'); await pg.waitForTimeout(800); ok(await pg.evaluate('S.ac==="c172"&&S.sel==="c7_wing"&&GLOK'), 'aiGo on a Cessna part switches to the Cessna and opens it');
+    // switching back and forth: same counts, no new WebGL context
+    for (let i = 0; i < 10; i++) { await pg.evaluate(`setAc(${JSON.stringify(['a380', 'b737', 'b747'][i % 3])})`); await pg.waitForTimeout(150); await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(150); }
+    for (const ac of ['a380', 'b737', 'b747']) { await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(400);
+      const r = await pg.evaluate(() => ({ key: GL.dbg().key, gl: GLOK, vis: Object.keys(PARTS).filter(partVisible).length }));
+      ok(r.key === ac && r.gl && r.vis === AIRLINER_VISIBLE[ac], `back to ${ac}: ${JSON.stringify(r)}`); }
+    ok(await pg.evaluate('window.__glN') === gl0, `ten Cessna/airliner switches add no WebGL context (${gl0} -> ${await pg.evaluate('window.__glN')})`);
+    errs.forEach(e => ok(false, 'with 3D: ' + e)); await ctx.close(); }
+
+  // 2. no 3D (three.js blocked): the Cessna's 2D drawing is clickable, its parts open
+  { const { pg, ctx, errs } = await page(pg => pg.route('**/vendor/three-r128.min.js', r => r.abort('failed')), { width: 400, height: 820 });
+    ok(await pg.evaluate('!GLOK'), 'no 3D when three.js is blocked');
+    await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(500);
+    const f = await pg.evaluate(() => ({ n: document.querySelectorAll('#flat .hs[data-id^="c7_"]').length, other: document.querySelectorAll('#flat .hs:not([data-id^="c7_"])').length, hud: document.getElementById('hud').textContent }));
+    ok(f.n > 20 && f.other === 0, `the 2D drawing is the Cessna's (${f.n} outlines)`);
+    ok(!AIRLINER.test(f.hud), 'no-3D HUD names the Cessna only');
+    await pg.evaluate('document.getElementById("glFailOk").click()'); await pg.waitForTimeout(200);   // the "no 3D" card covers the drawing until it is closed
+    const box = await pg.evaluate(() => { const e = document.querySelector('#flat .hs[data-id="c7_fuselage"]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    if (box) { await pg.mouse.click(box.x, box.y); await pg.waitForTimeout(500); }
+    const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_') && await pg.evaluate('!document.getElementById("card").hidden'), 'a click on the 2D drawing opens a Cessna part: ' + sel);
+    await pg.evaluate('S.xray=true; applyFlat()'); ok(await pg.evaluate('document.querySelectorAll("#flat .layer-int .hs").length>0&&document.getElementById("flat").dataset.layer==="int"'), 'the 2D X-ray layer has the internal parts');
+    const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
+    for (const t of tabs) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(200); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `no-3D tab ${t} on the Cessna opens`); }
+    await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300); ok(await pg.evaluate('document.querySelectorAll("#flat .hs[data-id^=\\"c7_\\"]").length===0'), 'back on the A380 the drawing is the A380\'s');
+    errs.forEach(e => ok(false, 'no 3D: ' + e)); await ctx.close(); }
+
+  await b.close(); srv.close();
+  console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

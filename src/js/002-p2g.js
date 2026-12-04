@@ -9,7 +9,7 @@
 function subParts(list){ list.forEach(o=>{ const id=o[0]; PARTS[id]=Object.assign({short:o[1].replace(/\s*\(.*$/,""),thumb:o[5],id},{ar:o[1],en:o[2],ata:o[3],sys:o[4],parent:o[5],loc:o[6],sum:o[7],comps:o[8],fast:o[9],insp:o[10]},o[11]||{}); delete PARTS[id].id; }); }
 const jbOnlyHas=(o,ac)=>!o||(Array.isArray(o)?o.indexOf(ac)>=0:o===ac);   /* does a part's `only` filter allow this aircraft */
 const jbOnlyFirst=o=>Array.isArray(o)?o[0]:o;
-const jbOnlyTxt=o=>(Array.isArray(o)?o:[o]).map(k=>k==="a380"?"A380":k==="b747"?"747":"737").join(" و");
+const jbOnlyTxt=o=>(Array.isArray(o)?o:[o]).map(k=>k==="a380"?"A380":k==="b747"?"747":k==="c172"?"172":"737").join(" و");
 function partLoc(id,ac){
   const p=PARTS[id]; if(!p||!p.loc) return null; const c=GEO[ac||S.ac], d=Array.isArray(p.loc)?p.loc:(p.loc[ac||S.ac]||(ac==="b747"||S.ac==="b747"&&!ac?p.loc.a380:null)), V=THREE.Vector3, L=c.L; let v=null; if(!d) return null;
   const sgn=d[4]==="l"?-1:1;
@@ -25,7 +25,10 @@ function partLoc(id,ac){
   else if(d[0]==="D"){ const dd=(c.doorList||[]).find(q=>q.n===d[1]); if(!dd) return null; const sd=d[2]==="l"?-1:1, q=sidePoint(c,dd.X,dd.z); q.x*=sd; v=q; }
   return v;
 }
-const partVisible=id=>{ const p=PARTS[id]; return !!p&&jbOnlyHas(p.only,S.ac); };
+/* two families: the Cessna shows only its own parts (only:"c172"); the airliners never show those and keep their own `only` rule */
+const partVisible=id=>{ const p=PARTS[id]; return !!p&&(S.ac==="c172"?p.only==="c172":(p.only!=="c172"&&jbOnlyHas(p.only,S.ac))); };
+/* the aircraft that shows a part: its own family first (a generic airliner part seen from the Cessna opens on the A380) */
+function partAc(id){ const p=PARTS[id]; if(!p) return S.ac; if(p.only==="c172") return "c172"; if(p.only) return jbOnlyFirst(p.only); return S.ac==="c172"?"a380":S.ac; }
 
 subParts([
 /* ---- sensors and probes (ATA 34, 30) ---- */

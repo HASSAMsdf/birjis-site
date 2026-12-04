@@ -275,7 +275,7 @@ async function nbFromView(){
   if(typeof GL==="undefined"||!GL||typeof GL.snap!=="function") return; let c=null; try{ c=GL.snap(1600); }catch(e){ c=null; }
   if(!c){ try{ alert("تعذّر التقاط صورة المجسّم."); }catch(e){} return; }
   const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)); if(!blob) return;
-  const en=document.documentElement.lang==="en", an=S.ac==="a380"?"Airbus A380-800":S.ac==="b747"?"Boeing 747-400":"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
+  const en=document.documentElement.lang==="en", an=(AC[S.ac]&&AC[S.ac].name)||"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
   try{ if(NB.root&&NB.cur) await nbSave(); }catch(e){}
   await nbPageFromImage(blob,pn?pn+" · "+an:an,c.width/c.height,"لقطة من المجسّم الثلاثي الأبعاد"); setTab("notes");
 }

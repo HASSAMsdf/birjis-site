@@ -30,7 +30,7 @@ function uiLessonOfDay(){
   let k=uiHash(tot,7); for(const b of bs){ if(k<LESSONS[b].length) return {b,i:k}; k-=LESSONS[b].length; } return null;
 }
 function uiPartOfDay(){
-  const ks=Object.keys(PARTS).filter(id=>!PARTS[id].only).sort(); return ks.length?ks[uiHash(ks.length,11)]:null;
+  const ks=Object.keys(PARTS).filter(id=>partVisible(id)&&(S.ac==="c172"||!PARTS[id].only)).sort(); return ks.length?ks[uiHash(ks.length,11)]:null;
 }
 function uiHomeHTML(){
   const st=streak(), td=STUDY.days[today()]||{l:0,r:0}, goal=Math.max(1,STUDY.goal||2), tot=totalLessons(), dn=totalDone(), due=srsDue().length, hr=new Date().getHours();
@@ -75,7 +75,7 @@ function uiHomeHTML(){
     ${pod?`<article class="uiDay"><span class="uiDk">قطعة اليوم</span><div class="uiDi">${thumb(pod)}</div><b>${esc(PARTS[pod].ar)}</b><small dir="ltr">${esc(PARTS[pod].en||"")}</small><p>${esc(typeof ilTrunc==="function"?ilTrunc(PARTS[pod].sum||"",120):(PARTS[pod].sum||"").slice(0,120)+((PARTS[pod].sum||"").length>120?"…":""))}</p><button type="button" class="btn" data-uih="part:${pod}">اعرضها على الطائرة</button></article>`:""}
     ${lod&&LL?`<article class="uiDay"><span class="uiDk">درس اليوم</span><div class="uiDi uiDl">${uiIcon.book}</div><b>${esc(LL.ar)}</b><small>${esc(LBOOK[lod.b].ar)}${LL.min?` · ${LL.min} دقيقة`:""}${LL.lv?` · ${UI_LVN[LL.lv]||""}`:""}</small><p>${LDONE.has(lod.b+":"+lod.i)?"أكملت هذا الدرس من قبل، ويمكنك مراجعته بسرعة.":"درس قصير مناسب لبداية اليوم."}</p><button type="button" class="btn" data-uih="lesson:${lod.b}:${lod.i}">ابدأ الدرس</button></article>`:""}
   </div></section>
-  <section class="uiStats" aria-label="أرقام"><div><b data-uicnt="${Object.keys(PARTS).length}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="${ds.books}">0</b><span>كتاباً</span></div></section>
+  <section class="uiStats" aria-label="أرقام"><div><b data-uicnt="${uiPartsCount()}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="${ds.books}">0</b><span>كتاباً</span></div></section>
   ${typeof bwReplayHTML==="function"?bwReplayHTML():""}
   ${typeof abHTML==="function"?abHTML():""}
   </div>`;

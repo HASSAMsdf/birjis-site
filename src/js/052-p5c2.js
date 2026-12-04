@@ -233,6 +233,7 @@ const GL = !HAS3D ? null : (()=>{
 
   function setFlow(on){
     flowOn=!!on;
+    if(B&&B.key==="c172"){ if(flowObj) flowObj.visible=false; dirty=true; shDirty=true; return; }   /* (c7) no airflow model for the Cessna yet (its #bFlow is off); flowOn is kept, so an airliner gets the flow back */
     if(flowOn&&B&&(!flowObj||flowKey!==B.key)){
       if(flowObj) scene.remove(flowObj);
       flowObj=makeFlow(B.c); flowKey=B.key; scene.add(flowObj);
@@ -427,7 +428,7 @@ const GL = !HAS3D ? null : (()=>{
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */
     const intSel=list.some(id=>PARTS[id]&&PARTS[id].int);   /* an X-ray part is framed before the sync that makes its layer visible */
     B.root.traverse(m=>{
-      const u=m.userData; if(!u||!u.id||u.child||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+      const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;   /* u.cf: a part that rides on another part's mesh (the Cessna trim tab) is still framed */
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const mb=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
       if(xr&&!both){ const cx=(mb.min.x+mb.max.x)/2; if(cx<xr[0]||cx>xr[1]) return; }
@@ -472,7 +473,7 @@ const GL = !HAS3D ? null : (()=>{
   function project(ids){
     if(!B||!ready) return null; const list=[].concat(ids);
     const box=new THREE.Box3(); let n=0; const hasR=symR(list);
-    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||u.child||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); n++; });
     if(!n) return null;

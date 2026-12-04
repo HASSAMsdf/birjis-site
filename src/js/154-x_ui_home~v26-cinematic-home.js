@@ -33,7 +33,7 @@ function uiStageOK(){
 
 function uiStageHTML(){
   if(!uiStageOK()) return "";
-  const parts=Object.keys(PARTS).length, ds=(typeof dlStats==="function")?dlStats():{lessons:totalLessons()};
+  const parts=uiPartsCount(), ds=(typeof dlStats==="function")?dlStats():{lessons:totalLessons()};
   const last=uiLastLesson(), L=last&&LESSONS[last.b]&&LESSONS[last.b][last.i];
   const cont=L?`<button type="button" class="idCont" data-uih="lesson:${last.b}:${last.i}"><span><small>${last.cont?"تابع الدرس":"ابدأ درسك الأول"}</small><b>${esc(L.ar)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:"";
   const card=(k,no,t,p,tags,btns)=>`<section class="idCh" data-ch="${k}" aria-label="${t}"><div class="idCard"><span class="idNo">${no}</span><h3>${t}</h3><p>${p}</p><div class="idTags">${tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="idCta">${btns}</div></div></section>`;
@@ -95,8 +95,8 @@ function uiStageGo(k,force){
     const env=c.env||"stage"; if(GL.getEnv()!==env) GL.setEnv(env);
     if(S.xray!==c.xray){ S.xray=c.xray; S.xrayAuto=false; if(typeof syncDock==="function") syncDock(); GL.sync(); }
     if(!c.spin) GL.setSpin(false);
-    if(c.focus==="eng") GL.focus(ENG,engXR(),false,[Math.PI-0.55,1.0]);
-    else if(c.focus==="cock") GL.focus(["flightdeck"],null,false,[Math.PI+0.62,1.22]);
+    if(c.focus==="eng") GL.focus(engIds(),engXR(),false,[Math.PI-0.55,1.0]);
+    else if(c.focus==="cock") GL.focus([S.ac==="c172"?"c7_g1000_displays_gi275":"flightdeck"],null,false,[Math.PI+0.62,1.22]);
     else { if(!(k==="hero"&&!UIS.open)) GL.setZoom(uiSPhone()?1.75:(c.env==="sky"?1.25:1.18)); GL.setView(c.view); }
     if(c.spin) GL.setSpin(true);
     if(k==="hero"&&!UIS.open) uiIntroApply(); else uiStageShift();

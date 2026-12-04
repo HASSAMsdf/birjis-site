@@ -25,8 +25,8 @@ function uiPartsMount(root){
     if(t.id==="uiPclr"){ inp.value=""; uiSetQ(""); inp.focus(); return; }
     if(t.dataset.pick){
       const id=t.dataset.pick;
-      if(t.dataset.other){ (typeof setAcSoft==="function"?setAcSoft:setAc)(jbOnlyFirst(PARTS[id].only)); }
-      select(id);
+      if(t.dataset.other) setAcSoft(partAc(id),()=>select(id));   /* the part opens once its aircraft is drawn (a model built on this click comes a frame later) */
+      else select(id);
       try{ const r=$view.getBoundingClientRect(); if(r.bottom<60) $view.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(er){}
       return; }
     if("uisys" in t.dataset){ UIP.sys=t.dataset.uisys; UIP.pg=0; uiRender(); return; }

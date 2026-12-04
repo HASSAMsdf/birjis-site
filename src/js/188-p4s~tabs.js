@@ -23,7 +23,8 @@ function renderTab(){
   } else if(S.tab==="spec"){
     $tp.innerHTML = `<div class="tablewrap"><table class="spec"><thead><tr><th></th><th>البند</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>${SPECS[S.ac].map(([a,b,c])=>`<tr><td class="sico">${SPECICON[SPEC_ICON[a]]||""}</td><td>${esc(a)}</td><td>${esc(b)}</td><td class="src">${esc(c)}</td></tr>`).join("")}</tbody></table></div>`;
   } else if(S.tab==="mat"){
-    const ids=Object.keys(MATS[S.ac]);
+    const ids=Object.keys(MATS[S.ac]||{});
+    if(!ids.length){ $tp.innerHTML=`<div class="uiEmpty"><b>لا توجد بيانات مواد لهذه الطائرة بعد</b></div>`; return; }   /* (c7) the Cessna has no materials table yet */
     $tp.innerHTML = `<div class="matgrid">${Object.keys(MATLBL).map(k=>{
       const mine=ids.filter(id=>MATS[S.ac][id][0]===k); if(!mine.length) return "";   /* main parts first, the sub-parts folded below */
       const ok=mine.every(id=>MATS[S.ac][id][1]==="مؤكد");

@@ -118,7 +118,7 @@ function ammCard(t){
       <div class="tbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k}"><i style="width:${Math.round(100*k/n)}%"></i></div></header>
     <section><h4 dir="ltr">1. REASON FOR THE JOB</h4><p>${esc(t.reason)}</p></section>
     <section><h4 dir="ltr">2. JOB SET-UP INFORMATION</h4>
-      <dl class="tinfo"><div><dt>الفاعلية</dt><dd>${esc(AC[S.ac].name)} (تعليمي)</dd></div><div><dt>المنطقة</dt><dd>${esc(t.zone)}</dd></div><div><dt>لوحات الوصول</dt><dd>${esc(t.panels)}</dd></div>
+      <dl class="tinfo"><div><dt>الفاعلية</dt><dd>${esc(S.ac==="c172"?"الطائرات الكبيرة في الموقع":AC[S.ac].name)} (تعليمي)</dd></div><div><dt>المنطقة</dt><dd>${esc(t.zone)}</dd></div><div><dt>لوحات الوصول</dt><dd>${esc(t.panels)}</dd></div>
       <div><dt>الأدوات والمعدات</dt><dd>${t.tools.map(esc).join("<br>")||"—"}</dd></div><div><dt>المواد المستهلكة</dt><dd>${t.cons.map(esc).join("<br>")||"—"}</dd></div><div><dt>المراجع</dt><dd>${t.refs.map(esc).join("<br>")}</dd></div></dl></section>
     ${t.warn.map(w=>`<div class="twarn"><b dir="ltr">WARNING</b><p>${esc(w)}</p></div>`).join("")}
     ${t.caut.map(w=>`<div class="tcaut"><b dir="ltr">CAUTION</b><p>${esc(w)}</p></div>`).join("")}

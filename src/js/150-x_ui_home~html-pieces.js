@@ -23,7 +23,7 @@ function uiFiltHTML(){
   return sys+lv;
 }
 function uiRow(r,rx){
-  const p=PARTS[r.id], other=p.only&&!jbOnlyHas(p.only,S.ac);
+  const p=PARTS[r.id], other=!partVisible(r.id);   /* (c7) a part of the other family counts as "other" too */
   return `<button type="button" class="uiRow${other?" uiOther":""}" data-pick="${r.id}" aria-pressed="${r.id===S.sel}"${other?' data-other="1"':""}>`
     +`<span class="uiLv" data-lv="${r.lv}" role="img" aria-label="${UI_LVN[r.lv]}"><i></i><i></i><i></i></span>`
     +`<span class="uiRt"><b>${uiHl(p.ar,rx)}${p.only?`<em class="uiFlag">${jbOnlyTxt(p.only)} فقط</em>`:""}${p.int?'<em class="uiFlag">داخلية</em>':""}</b><small>${uiHl(p.en||"",rx)}</small></span>`
@@ -50,15 +50,15 @@ function uiBodyHTML(){
   }
   const total=ix.list.filter(uiPass).length;
   if(UIP.mode==="browse"){
-    return `<div class="uiHd"><button type="button" class="uiBk" data-uihome>${uiSvg.back}الأجزاء الرئيسية</button><h3>تصفّح كل القطع <em>${total}</em></h3></div><div class="uiAcc">${UI_GRP.map(g=>uiGroupHTML(g)).join("")}</div>`;
+    return `<div class="uiHd"><button type="button" class="uiBk" data-uihome>${uiSvg.back}الأجزاء الرئيسية</button><h3>تصفّح كل القطع <em>${total}</em></h3></div><div class="uiAcc">${uiGrpList().map(g=>uiGroupHTML(g)).join("")}</div>`;
   }
   const nMain=ix.list.filter(r=>r.main&&partVisible(r.id)).length;
   return `<div class="uiHd"><h3>الأجزاء الرئيسية <em>${nMain}</em></h3></div>${uiGridHTML()}
-    <button type="button" class="uiBrowse" data-uibrowse><span class="uiBi">${uiSvg.layers}</span><span class="uiBt"><b>تصفّح كل القطع (${total})</b><small>مرتبة بحسب فصول ATA في ${UI_GRP.length-1} مجموعة، من الأساسي إلى المتقدّم</small></span>${uiSvg.go}</button>`;
+    <button type="button" class="uiBrowse" data-uibrowse><span class="uiBi">${uiSvg.layers}</span><span class="uiBt"><b>تصفّح كل القطع (${total})</b><small>${S.ac==="c172"?`مرتبة في ${UI_GRP7.length} مجموعة بحسب أنظمة الطائرة`:`مرتبة بحسب فصول ATA في ${UI_GRP.length-1} مجموعة، من الأساسي إلى المتقدّم`}</small></span>${uiSvg.go}</button>`;
 }
 function uiGroupHTML(g){
   const all=uiIndex().sorted[g.id].filter(uiPass); if(!all.length&&g.id==="oth") return "";
-  const open=UIP.grp===g.id, a=g.ata.length?(g.ata.length>1?g.ata[0]+"–"+g.ata[g.ata.length-1]:g.ata[0]):"•";
+  const open=UIP.grp===g.id, a=g.lt?g.lt:g.ata.length?(g.ata.length>1?g.ata[0]+"–"+g.ata[g.ata.length-1]:g.ata[0]):"•";
   let body="";
   if(open){
     const chs=[...new Set(all.map(r=>r.ch))], items=UIP.ch?all.filter(r=>r.ch===UIP.ch):all, pg=Math.min(UIP.pg,Math.max(0,Math.ceil(items.length/UI_PAGE)-1)); UIP.pg=pg;

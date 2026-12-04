@@ -22,6 +22,7 @@ node tests/ai_function_test.mjs
 node tests/account_test.mjs
 node tests/acct_page_test.js
 node tests/c172_test.js
+node tests/c172_app_test.js         # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
 node tests/ai_test.js
 node tests/regression.js
 node tests/security_test.mjs

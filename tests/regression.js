@@ -33,6 +33,9 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
     try {
       await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(2000);
       ok(await pg.evaluate('document.documentElement.getAttribute("data-theme")==="dark"||document.body.className.includes("dark")||localStorage.getItem("atlas-theme")==="dark"'), `${T}: saved theme key still read`);
+      // the Home parts tiles keep counting the airliner library only (the Cessna's 100 parts are counted on its own pages)
+      const pc = await pg.evaluate('[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()==="قطعة").map(b=>b.dataset.uicnt)');
+      ok(pc.length > 0 && pc.every(v => v === '234'), `${T}: Home parts tiles say 234 (${pc.join(',')})`);
       await shot('01-home');
       // aircraft switching
       for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`document.querySelector('[data-ac="${ac}"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate(`S.ac===${JSON.stringify(ac)}`), `${T}: aircraft ${ac} selected`); }

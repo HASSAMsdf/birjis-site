@@ -13,7 +13,7 @@ function focusSel(id, cam){
   else if(cam){
     if(pm==="engine") GL.focus(ENG,null,false,[Math.PI-0.12,1.28],true);   /* (v32) every engine, from the front (was the inboard engine only) */
     else {
-      GL.focus(pm, null, det, det?(ED[id].cam||[Math.PI-0.7,0.95]):MAIN_ANG[pm]);   /* (the right-hand copies of an engine part are one merged mesh over both engines, so no x-range filter here) */
+      GL.focus(partGrp(pm)||pm, null, det, det?(ED[id].cam||[Math.PI-0.7,0.95]):MAIN_ANG[pm]);   /* (c7) a Cessna group part is framed with the parts inside it */   /* (the right-hand copies of an engine part are one merged mesh over both engines, so no x-range filter here) */
       if(det&&ED[id].cat==="E"&&typeof edEngines==="function"){ const es=edEngines(GL.dbg()); if(es.length){ const e=es[0]; GL.focusPoint({x:e.x,y:e.y,z:e.zf+e.r*2.4},Math.max(4.5,e.r*8)); } }   /* then close on the inboard engine: it carries the name chips */
     }
   }

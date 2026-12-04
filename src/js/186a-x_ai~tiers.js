@@ -116,7 +116,8 @@ function aiLinksHTML(L){
 function aiGo(go){
   const m=/^(\w+):(.*)$/.exec(go||""); if(!m) return; const k=m[1], v=m[2];
   try{
-    if(k==="part"&&PARTS[v]){ setTab("parts"); select(v); const el=document.getElementById("view"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+    if(k==="part"&&PARTS[v]){ if(!partVisible(v)) setAc(partAc(v)); setTab("parts"); select(v);   /* (c7) a part of another aircraft (a c7_* part from an airliner) switches the aircraft first */
+      const el=document.getElementById("view"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
     else if(k==="lesson"){ const q=v.split(":"), b=q[0], i=+q[1]; if(!LESSONS[b]||!LESSONS[b][i]) return; try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){} LRN.book=b; LRN.i=i; setTab("learn"); const a=document.getElementById("lArt"); if(a&&a.scrollIntoView) a.scrollIntoView({behavior:"smooth",block:"start"}); }
     else if(k==="lsearch"){ LRN.pendingQ=v; setTab("learn"); }
     else if(k==="gloss"){ GL_Q.q=v; GL_Q.cat="all"; setTab("gloss"); }
