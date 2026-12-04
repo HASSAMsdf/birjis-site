@@ -102,9 +102,13 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(await pg.evaluate('!document.querySelector(\'meta[name="birjis-acct"]\')&&c7Where().hub==="c172.html"&&!document.getElementById("c7Btn")'), `${T}: the review copy names c172.html as the Cessna section, and has no separate Cessna button`);
       await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
       const card = await pg.evaluate('[...document.querySelectorAll(".secv2c")][0]?.querySelectorAll("a.btn")?[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn").length&&[...[...document.querySelectorAll(".secv2c")][0].querySelectorAll("a.btn")].map((a)=>a.getAttribute("href")):[]');
-      ok(JSON.stringify(card) === '["c172.html","index.html"]' && !(await pg.$('[data-secac="c172"]')), `${T}: section-1 Home card links the 3D model and the lessons ${JSON.stringify(card)}`);
+      ok(JSON.stringify(card) === '["c172.html","index.html"]', `${T}: section-1 Home card links the full model and the lessons ${JSON.stringify(card)}`);
+      // its first button «افتح في التطبيق» picks the Cessna in the app itself (AMENDMENTS 14: this line used to say there is none)
+      ok(await pg.evaluate('(b=>!!b&&b.dataset.secac==="c172"&&b.textContent.trim()==="افتح في التطبيق")(document.querySelector(".secv2c .secv2b>*"))'), `${T}: section-1 Home card opens the Cessna in the app first`);
+      await pg.click('.secv2c [data-secac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"', null, { timeout: 30000 }).catch(() => {});
+      ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&location.pathname.endsWith("/atlas.html")'), `${T}: «افتح في التطبيق» on the section-1 card picks the Cessna and opens Parts`);
       // the strip is redrawn on every account change ("acct": the preview sign-in, the owner check); its airliner buttons must still work after that
-      await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=b737]").click()'); await pg.waitForTimeout(900);
+      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600); await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=b737]").click()'); await pg.waitForTimeout(900);
       ok(await pg.evaluate('document.querySelectorAll(".secv2").length<=1&&S.ac==="b737"&&S.tab==="parts"'), `${T}: after an account change the redrawn section-2 card button still opens the 737 in the viewer`);
       // the 172 button of the selector picks the Cessna inside the app (no other page)
       await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
@@ -168,7 +172,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
           const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');
-          ok(JSON.stringify(card) === '["c172.html","lessons.html"]', `${T}: section-1 Home card links the model and the titles ${JSON.stringify(card)}`);
+          ok(JSON.stringify(card) === '["c172.html","lessons.html"]' && await pg.evaluate('!!document.querySelector(".secv2c .secv2b>[data-secac=c172]:first-child")'), `${T}: section-1 Home card opens the Cessna in the app, and links the model and the titles ${JSON.stringify(card)}`);
           await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]); await ready(pg); await pg.waitForTimeout(1500);
           ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the section-1 card's model link opens the new viewer with 100 parts`);
           await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);

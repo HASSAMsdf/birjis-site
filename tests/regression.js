@@ -1,7 +1,8 @@
 // Regression test of the CURRENT features (docs/REGRESSION.md), run before and after every v2 change.
 // It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
 // aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
-// the notebook database, the Cessna 172 button (it opens the v2 section /c172/) and the sign-in gate. With --shots DIR it also saves screenshots
+// the notebook database, the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
+// ?ac=&tab=, its part card per account) and the sign-in gate. With --shots DIR it also saves screenshots
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -79,9 +80,15 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       await shot('08-c172-app');
       for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `${T}: with the Cessna picked, section ${t} opens`); }
       await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate('S.ac==="a380"'), `${T}: back to the A380`);
+      // the Home cards: «افتح في التطبيق» first on each card picks its aircraft in the app and opens Parts (card 3 the A380); the
+      // section pages stay as a secondary link
       {
         await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
-        ok(await pg.evaluate('!!document.querySelector(".secv2c a.btn[href=\'/c172/\']")&&!document.querySelector("[data-secac=c172]")'), `${T}: section-1 Home card links to /c172/`);
+        const hc = await pg.evaluate('[...document.querySelectorAll(".secv2c")].map(c=>{const f=c.querySelector(".secv2b>*"); return [f&&f.dataset.secac, f&&f.textContent.trim(), [...c.querySelectorAll("a.btn")].map(a=>a.getAttribute("href"))[0]]})');
+        ok(JSON.stringify(hc) === JSON.stringify([['c172', 'افتح في التطبيق', '/c172/'], ['b737', 'افتح في التطبيق', '/b737/'], ['a380', 'افتح في التطبيق', '/a380-b747/']]), `${T}: each Home card opens its aircraft in the app first, then links its section pages ${JSON.stringify(hc)}`);
+        await pg.click('.secv2c [data-secac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&location.pathname==="/"'), `${T}: section-1 card «افتح في التطبيق» picks the Cessna in the app and opens Parts`);
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
         await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/', { timeout: 15000 }), pg.click('.secv2c a.btn[href="/c172/"]')]);
         await pg.waitForSelector('#v3d'); await pg.waitForTimeout(1500);
         const hub = await pg.evaluate(() => ({ path: location.pathname, v3d: !!document.querySelector('#viewer #v3d[data-parts]'), parts: JSON.parse(document.querySelector('#v3d').dataset.parts).length,
@@ -89,7 +96,13 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
         ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the section-1 card's link lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
         ok(hub.eng && hub.pil && hub.viewer, `${T}: /c172/ offers the engineer and pilot lessons and the 3D viewer at the top`);
         await shot('08b-c172-hub');
-        await pg.goBack({ waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+        // the hub's «افتح في التطبيق» comes back to the app with the Cessna picked; ?ac= and ?tab= together open that section of it
+        await Promise.all([pg.waitForURL((u) => u.pathname === '/' && u.search === '?ac=c172', { timeout: 15000 }), pg.click('.hero .toolbar a[href="/?ac=c172"]')]);
+        await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===100'), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
+        await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
+        await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForFunction('S.ac==="a380"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
       }
       // Meyslon offline tier answers
       await pg.evaluate('setTab("ask")'); await pg.waitForTimeout(600);

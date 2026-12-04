@@ -93,6 +93,11 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   pg = await page(); await pg.goto(U + '/c172/#parts=spinner&mode=xray'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
   ok((await h3()) === (await nameOf('spinner')) && (await pg.getAttribute('.vbar [data-a="xray"]', 'aria-pressed')) === 'true', 'viewer: #parts=spinner&mode=xray in the hash starts the viewer, selects the part and turns X-ray on');
   pg._errs.forEach((e) => fails.push('hash deep link: ' + e)); await pg.close();
+  // the hub links the app with the Cessna picked: the Cessna 172 is the fourth aircraft of the app (186e reads ?ac=c172)
+  pg = await page(); await pg.goto(U + '/c172/'); await pg.waitForTimeout(500);
+  const toApp = await pg.evaluate('[...document.querySelectorAll(".hero .toolbar a")].filter((a)=>a.getAttribute("href")==="/?ac=c172").map((a)=>a.textContent.trim())');
+  ok(JSON.stringify(toApp) === '["افتح في التطبيق"]', `hub: «افتح في التطبيق» links the app with the Cessna picked (/?ac=c172) ${JSON.stringify(toApp)}`);
+  pg._errs.forEach((e) => fails.push('hub app link: ' + e)); await pg.close();
   pg = await page({ nogl: true }); await pg.goto(U + '/c172/#viewer'); await pg.waitForTimeout(2500);
   ok(/تعذّر تشغيل العرض/.test(await pg.textContent('#v3d')) && (await pg.evaluate('document.querySelectorAll("#viewer details .items li").length')) === 100, 'viewer: without WebGL a message, retry and the text list'); await pg.close();
   // ---- cockpit
