@@ -30,7 +30,8 @@
 //            views    the 2D drawings for the no-3D path and the thumbnails (views("c172"), which cannot build the model without
 //                     three.js): plan {w,h,r} (nose up, right wing right) and side {w,h,gy,r} (nose left, ground at gy), the same
 //                     400×400 / 400×176 frames as the airliners' planView/sideView. r = [id, "ext"|"int", "x,y x,y …", …] per part
-//                     (its whole subtree; a part on both sides of the centreline has two outlines in plan), biggest first
+//                     (its whole subtree), parts biggest first: one outline per piece (shapes(): the two tanks, the three fairings and each
+//                     cable run apart, a bent run cut into straighter lengths, overlapping solids joined), largest first
 //          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
 //          lesson's terms come with the lesson (content.mjs already returns them; the review payload carries them in C5).
 // Every output is built with esbuild target es2018 (the app's one script parses at ES2018 today; ?. ?? and catch{} are lowered, so
@@ -90,9 +91,18 @@ async function modelPoints() {
   const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8"), ctx);
   vm.runInContext(await modelCode(), ctx);
+  // per part: its pieces, each the triangles (x,y,z ×3, world space) of one connected run of a mesh (triangles that share a vertex
+  // position): merged geometries keep their separate solids apart (the two fuel tanks, the four cable runs, the three fairings)
   return vm.runInContext(`(() => { const M = C7M.buildC172(); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
-    for (const [id, g] of Object.entries(M.parts)) { const a = []; g.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position;
-      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); a.push(v.x, v.y, v.z); } }); out[id] = { p: a, internal: !!g.userData.internal }; }
+    for (const [id, g] of Object.entries(M.parts)) { const pieces = []; g.traverse((m) => { if (!m.isMesh) return;
+      const p = m.geometry.attributes.position, ix = m.geometry.index, nt = ix ? ix.count : p.count, at = (t) => (ix ? ix.getX(t) : t);
+      const up = Array.from({ length: p.count }, (_, i) => i), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) up[a] = b; };
+      const seen = new Map(); for (let i = 0; i < p.count; i++) { const k = Math.round(p.getX(i) * 1e4) + "," + Math.round(p.getY(i) * 1e4) + "," + Math.round(p.getZ(i) * 1e4); if (seen.has(k)) join(i, seen.get(k)); else seen.set(k, i); }
+      for (let t = 0; t + 2 < nt; t += 3) { join(at(t), at(t + 1)); join(at(t + 1), at(t + 2)); }
+      const W = []; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); W.push(v.x, v.y, v.z); }
+      const by = new Map(); for (let t = 0; t + 2 < nt; t += 3) { const r = find(at(t)); let a = by.get(r); if (!a) by.set(r, (a = [])); for (let j = 0; j < 3; j++) { const i = at(t + j) * 3; a.push(W[i], W[i + 1], W[i + 2]); } }
+      for (const a of by.values()) pieces.push(a); });
+      out[id] = { pieces, internal: !!g.userData.internal }; }
     return JSON.stringify(out); })()`, ctx);
 }
 const f1 = (n) => Math.round(n * 10) / 10;
@@ -108,19 +118,38 @@ function outline(pts) {
   const area = (i) => { const a = h[(i + h.length - 1) % h.length], b = h[i], c = h[(i + 1) % h.length]; return Math.abs(cross(a, b, c)) / 2; };
   while (h.length > 3) { let k = 0, m = Infinity; for (let i = 0; i < h.length; i++) { const a = area(i); if (a < m) { m = a; k = i; } } if (m >= 2 && h.length <= 14) break; h.splice(k, 1); }
   const sz = h.reduce((s, q, i) => s + cross([0, 0], q, h[(i + 1) % h.length]), 0) / 2;
-  return { pts: h.map((q) => f1(q[0]) + "," + f1(q[1])).join(" "), area: Math.abs(sz) };
+  return { pts: h.map((q) => f1(q[0]) + "," + f1(q[1])).join(" "), area: Math.abs(sz), h };
+}
+// a part's outlines in one view, from its pieces (each a list of 2D triangles): a piece whose outline holds much more empty area than
+// the piece covers (a bent cable run) is cut in two across its longer side, again while that holds (6 times at most); then two outlines
+// become one while their joint outline adds little area (overlapping solids, small parts side by side), the pair that adds least first
+function shapes(pieces) {
+  const tri = (a, b, c) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2, cover = (T) => T.reduce((s, t) => s + tri(...t), 0);
+  const box = (P) => P.reduce((b, q) => [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[0]), Math.max(b[3], q[1])], [Infinity, Infinity, -Infinity, -Infinity]);
+  const cut = (T, d) => { const P = T.flat(), o = outline(P);
+    if (d < 6 && T.length > 1 && o.area - cover(T) > 150) { const [x0, y0, x1, y1] = box(P), ax = x1 - x0 >= y1 - y0 ? 0 : 1, mid = ax ? (y0 + y1) / 2 : (x0 + x1) / 2;
+      const A = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 < mid), B = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 >= mid);
+      if (A.length && B.length) return cut(A, d + 1).concat(cut(B, d + 1)); }
+    return [{ o, b: box(P) }]; };
+  const L = pieces.flatMap((T) => cut(T, 0));
+  for (;;) { let best = null;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j];
+      if (Math.max(a.b[0], b.b[0]) - Math.min(a.b[2], b.b[2]) > 20 || Math.max(a.b[1], b.b[1]) - Math.min(a.b[3], b.b[3]) > 20) continue;
+      const P = a.o.h.concat(b.o.h), o = outline(P), add = o.area - a.o.area - b.o.area;
+      if (o.area <= 1.15 * (a.o.area + b.o.area) + 20 && (!best || add < best.add)) best = { i, j, add, m: { o, b: box(P) } }; }
+    if (!best) break; L.splice(best.j, 1); L.splice(best.i, 1, best.m); }
+  return L.map((x) => x.o).sort((a, b) => b.area - a.area);
 }
 function views(geo, PCAT) {
   let X0 = Infinity, X1 = -Infinity, Y1 = -Infinity, Z0 = Infinity, Z1 = -Infinity;
-  for (const { p } of Object.values(geo)) for (let i = 0; i < p.length; i += 3) { X0 = Math.min(X0, p[i]); X1 = Math.max(X1, p[i]); Y1 = Math.max(Y1, p[i + 1]); Z0 = Math.min(Z0, p[i + 2]); Z1 = Math.max(Z1, p[i + 2]); }
+  for (const { pieces } of Object.values(geo)) for (const p of pieces) for (let i = 0; i < p.length; i += 3) { X0 = Math.min(X0, p[i]); X1 = Math.max(X1, p[i]); Y1 = Math.max(Y1, p[i + 1]); Z0 = Math.min(Z0, p[i + 2]); Z1 = Math.max(Z1, p[i + 2]); }
   const L = X1 - X0, span = Z1 - Z0, sp = Math.min(372 / span, 340 / L), py0 = (400 - L * sp) / 2, ss = Math.min(372 / L, 138 / Y1), sx0 = (400 - L * ss) / 2, gy = 152;
+  const toPlan = (p, i) => [200 + p[i + 2] * sp, py0 + (X1 - p[i]) * sp], toSide = (p, i) => [sx0 + (X1 - p[i]) * ss, gy - p[i + 1] * ss];
+  const tris = (p, f) => { const T = []; for (let i = 0; i < p.length; i += 9) T.push([f(p, i), f(p, i + 3), f(p, i + 6)]); return T; };
   const plan = [], side = [];
-  for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.p.length) throw new Error(`data: part ${c.id} not built by the model`);
-    const layer = g.internal ? "int" : "ext", P = [], S = [], L1 = [], R1 = []; let mid = false;
-    for (let i = 0; i < g.p.length; i += 3) { const x = g.p[i], y = g.p[i + 1], z = g.p[i + 2], q = [200 + z * sp, py0 + (X1 - x) * sp];
-      P.push(q); (z < 0 ? L1 : R1).push(q); if (Math.abs(z) <= 0.02) mid = true; S.push([sx0 + (X1 - x) * ss, gy - y * ss]); }
-    const po = !mid && L1.length && R1.length ? [outline(L1), outline(R1)] : [outline(P)], so = outline(S);
-    plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, so.pts], so.area]); }
+  for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.pieces.length) throw new Error(`data: part ${c.id} not built by the model`);
+    const layer = g.internal ? "int" : "ext", po = shapes(g.pieces.map((p) => tris(p, toPlan))), so = shapes(g.pieces.map((p) => tris(p, toSide)));
+    plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, ...so.map((o) => o.pts)], so.reduce((s, o) => s + o.area, 0)]); }
   const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
   return { plan: { w: 400, h: 400, r: order(plan) }, side: { w: 400, h: 176, gy, r: order(side) } };
 }

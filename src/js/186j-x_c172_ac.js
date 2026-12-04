@@ -154,13 +154,14 @@ function c7BuildAircraft(opt){
   return B;
 }
 
-/* 2D drawing (no 3D) and thumbnails from the generated outlines (C7D.views: plan nose up, side nose left; largest first) */
+/* 2D drawing (no 3D) and thumbnails from the generated outlines (C7D.views: plan nose up, side nose left; largest first; a row holds
+   one outline per piece of the part, so the two tanks or the cable runs are drawn apart, never as one hull across the cabin) */
 const C7V={};
 function c7View(k){
   if(C7V[k]) return C7V[k];
   const V=C7D.views[k], reg=[], rows=[]; let ext="", int="", tx="";
   V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
-    const pts=[r[2]].concat(r[3]?[r[3]]:[]), h=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" role="button" tabindex="0" aria-label="${esc(p.ar)}" points="${q}"/>`).join("");
+    const pts=r.slice(2), h=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" role="button" tabindex="0" aria-label="${esc(p.ar)}" points="${q}"/>`).join("");
     reg.push([k,r[1],id]); if(r[1]==="int") int+=h; else { ext+=h; tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); } });
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
   return C7V[k]={svg:`<svg viewBox="0 0 ${V.w} ${V.h}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
@@ -169,7 +170,7 @@ function c7View(k){
   const oViews=views, oThumb=partThumb, oBest=bestView;
   views=function(ac){ if(ac!=="c172") return oViews(ac); return CACHE.c172||(CACHE.c172={plan:c7View("plan"),side:c7View("side")}); };
   /* the view where the part's outline covers more of the drawing */
-  const area=(k,id)=>{ const r=c7View(k).rows.find(q=>"c7_"+q[0]===id); if(!r) return 0; const n=r[2].split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);
+  const area=(k,id)=>{ const r=c7View(k).rows.find(q=>"c7_"+q[0]===id); if(!r) return 0; const n=r.slice(2).join(" ").split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);
     return (Math.max.apply(null,xs)-Math.min.apply(null,xs)+1)*(Math.max.apply(null,ys)-Math.min.apply(null,ys)+1)/(c7View(k).w*c7View(k).h); };
   bestView=function(ac,id){ if(ac!=="c172") return oBest(ac,id); return area("side",id)>area("plan",id)?"side":"plan"; };
   /* a light thumbnail: the outer outlines and the part itself (an inner part is drawn on top) */
@@ -178,7 +179,7 @@ function c7View(k){
     const key="c172|"+id+"|"+view; if(THUMBS[key]!==undefined) return THUMBS[key];
     const V=c7View(view==="side"?"side":"plan"), r=V.rows.find(q=>"c7_"+q[0]===id);
     if(!r) return (THUMBS[key]="");
-    const hl=r[1]==="int"?[r[2]].concat(r[3]?[r[3]]:[]).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
+    const hl=r[1]==="int"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
     const css=`<style>${THUMB_BASE}.hs{opacity:.2}.hs[data-id="${id}"]{fill:#F08A4B;stroke:#B83A08;stroke-width:2;opacity:1}</style>`;
     return (THUMBS[key]=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${V.w} ${V.h}">${css}${V.gl}${V.thumbExt}${hl}</svg>`));
   };

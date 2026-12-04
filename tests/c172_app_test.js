@@ -174,6 +174,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     if (box) { await pg.mouse.click(box.x, box.y); await pg.waitForTimeout(500); }
     const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_') && await pg.evaluate('!document.getElementById("card").hidden'), 'a click on the 2D drawing opens a Cessna part: ' + sel);
     await pg.evaluate('S.xray=true; applyFlat()'); ok(await pg.evaluate('document.querySelectorAll("#flat .layer-int .hs").length>0&&document.getElementById("flat").dataset.layer==="int"'), 'the 2D X-ray layer has the internal parts');
+    // a part in separate pieces is drawn piece by piece: the cable runs as thin lengths (no delta-wing triangles), the two tanks apart
+    // (no hull across the cabin), the nose and main fairings apart; a selected part lights up in all its outlines
+    const xr = await pg.evaluate(() => { const P = (id) => [...document.querySelectorAll(`#flat .hs[data-id="${id}"]`)], A = (e) => { const p = [...e.points]; return Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2; };
+      const cabin = new DOMPoint(200, 155); select('c7_fuel_tank'); applyFlat();
+      return { cable: P('c7_control_cable').map((e) => Math.round(A(e))), tanks: P('c7_fuel_tank').length, across: P('c7_fuel_tank').some((e) => e.isPointInFill(cabin)), fair: P('c7_wheel_fairing').length,
+        sel: P('c7_fuel_tank').every((e) => e.classList.contains('sel')) }; });
+    ok(xr.cable.length >= 4 && Math.max(...xr.cable) < 600 && xr.tanks >= 2 && !xr.across && xr.fair === 3 && xr.sel, '2D X-ray: one outline per piece, no hull across the cabin, the selected part lit in every piece ' + JSON.stringify(xr));
+    await pg.evaluate('closeCard&&closeCard()').catch(() => {});
     const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
     for (const t of tabs) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(200); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `no-3D tab ${t} on the Cessna opens`); }
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300); ok(await pg.evaluate('document.querySelectorAll("#flat .hs[data-id^=\\"c7_\\"]").length===0'), 'back on the A380 the drawing is the A380\'s');
