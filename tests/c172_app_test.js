@@ -1,10 +1,11 @@
 // The Cessna 172 as the fourth aircraft of the app (C7T): setAc("c172") builds its 100 parts from the v2 model, a click on the
 // model picks a Cessna part, X-ray shows the internal parts, explode moves them, every tab and dock button keeps the 3D view on, the
 // HUD / specs / card name no airliner and print no model-box number, switching back to the airliners works with the same part counts
-// and no new WebGL context, the AI links and the offline index follow the family, and the no-3D drawing of the Cessna is clickable.
+// and no new WebGL context, the AI links and the offline index follow the family, the no-3D drawing of the Cessna is clickable, and
+// every hotspot of its cockpit opens from its own drawing.
 // usage: node tests/c172_app_test.js        (after npm run build)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site';
+const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', CK_HITS = require('./lib/ck_hits.cjs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const AIRLINER_VISIBLE = { a380: 192, b737: 202, b747: 219 };   // visible parts per airliner before the Cessna joined (must not change)
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
@@ -237,6 +238,26 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const t of tabs) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(200); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `no-3D tab ${t} on the Cessna opens`); }
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300); ok(await pg.evaluate('document.querySelectorAll("#flat .hs[data-id^=\\"c7_\\"]").length===0'), 'back on the A380 the drawing is the A380\'s');
     errs.forEach(e => ok(false, 'no 3D: ' + e)); await ctx.close(); }
+
+  // 2b. the cockpit's tap areas (tests/lib/ck_hits.cjs): on both NXi variants and the classic panel, at full zoom, every hotspot opens
+  // from its own drawing; no other hotspot's invisible rect takes a point of it (the attitude's and the tapes' clipped drawing, the
+  // two yokes, the small keys side by side); and a real mouse click on its drawing opens its own card. A tall window keeps the whole
+  // panel under the app's bars.
+  { const { pg, ctx, errs } = await page(null, { width: 1280, height: 1100 });
+    await pg.evaluate('setAc("c172"); setTab("ckpt")'); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(600);
+    for (const [panel, variant] of [['nxi', '2023+'], ['nxi', '2017-2022'], ['classic', '']]) {
+      await pg.evaluate(async ([p, v]) => { const sr = document.querySelector('#tp .ck7host').shadowRoot; sr.querySelector(`[data-p="${p}"]`).click(); await new Promise((o) => setTimeout(o, 150));
+        if (v) { const s = sr.querySelector('#ckVar'); s.value = v; s.dispatchEvent(new Event('change')); await new Promise((o) => setTimeout(o, 150)); }
+        sr.querySelector('[data-z="0"]').click(); sr.querySelector('svg.ck-svg').scrollIntoView({ block: 'end' }); await new Promise((o) => setTimeout(o, 300)); }, [panel, variant]);
+      const r = await pg.evaluate(CK_HITS), ids = Object.keys(r);
+      const bad = ids.filter((id) => !r[id].own || r[id].stolen > Math.max(1, r[id].n * 0.02)).map((id) => `${id} ${JSON.stringify({ n: r[id].n, own: r[id].own, stolen: r[id].stolen, by: r[id].by })}`);
+      ok(ids.length >= 30 && !bad.length, `cockpit ${panel} ${variant}: each of the ${ids.length} hotspots opens from its own drawing, none taken by another's invisible area: ${bad.join('; ')}`);
+      const wrong = [];
+      for (const id of ids) { if (!r[id].pt) continue; await pg.mouse.click(r[id].pt[0], r[id].pt[1]);
+        const sel = await pg.evaluate(() => { const s = document.querySelector('#tp .ck7host').shadowRoot.querySelector('.hs.sel'); return s ? s.dataset.id : null; }); if (sel !== id) wrong.push(`${id}→${sel}`); }
+      ok(!wrong.length, `cockpit ${panel} ${variant}: a real click on each hotspot's drawing opens its own card ${wrong.join(', ')}`);
+    }
+    errs.forEach(e => ok(false, 'cockpit taps: ' + e)); await ctx.close(); }
 
   // 3. English: the Cessna's English never changes an airliner's, and the Cessna's own texts are English
   { const { pg, ctx, errs } = await page();

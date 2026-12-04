@@ -63,15 +63,62 @@ export function mountCockpit(root, opts = {}) {
     svg = el("svg", { viewBox: vb.join(" "), class: "ck-svg", role: "img", "aria-label": panel === "nxi" ? "لوحة سيسنا 172S بأسلوب G1000 NXi" : "لوحة سيسنا 172 الكلاسيكية" }, wrap);
     el("rect", { x: 0, y: 0, width: 1600, height: 900, fill: "#55595f" }, svg); el("rect", { x: 0, y: 0, width: 1600, height: 66, fill: "#1a1b1e" }, svg);
     el("rect", { x: 0, y: 545, width: 1600, height: 355, fill: "#4a4e54" }, svg);
+    const hits = g({ class: "ck-hits" }, svg);   // the gap-filling tap areas: under every drawing (tapAreas)
     hot("magnetic_compass", svg, (k) => { el("rect", { x: 768, y: 6, width: 64, height: 50, rx: 8, fill: "#111" }, k); text("N 3 6", 800, 31, { "font-size": 13 }, k); });
     if (panel === "nxi") nxi(); else classic();
     lower();
     for (const [id, k] of Object.entries(spots)) { k.addEventListener("click", () => tap(id)); k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(id); } }); }
-    // touch targets: every hotspot gets an invisible hit area of at least 52×52 panel units (≥ 24 CSS px at the phone's starting zoom)
-    for (const k of Object.values(spots)) { try { const b = k.getBBox(), W = Math.max(52, b.width), H = Math.max(52, b.height); k.prepend(el("rect", { x: b.x - (W - b.width) / 2, y: b.y - (H - b.height) / 2, width: W, height: H, fill: "transparent" })); } catch {} }
+    try { tapAreas(hits); } catch {}
     if (matchMedia("(max-width: 720px)").matches && vb[2] === 1600) vb = [0, 60, 860, 483.75];   // phones start zoomed in (drag to pan, pinch to zoom)
     svg.setAttribute("viewBox", vb.join(" "));
     list(); highlight(HL.filter((x) => spots[x])); zoomInit();
+  }
+  // ---- tap areas. A hotspot takes a tap on its own drawing (the browser hits no clipped-away pixel), so a device drawn above another
+  // (the tapes on the attitude, a knob on the PFD bezel) wins there by itself. Two kinds of invisible rects add to that, both measured
+  // from what is DRAWN (getBBox ignores clip-path: the attitude ball and the tapes are cut to their clip, a stroke adds half its width):
+  // - the gaps inside a hotspot (between its two gauges, its switches) take a tap from one rect per cluster of its drawing, all in ONE
+  //   layer under every drawing (`hits`), largest first: a smaller device's rect lies above a bigger one, and none covers a drawing;
+  // - a device smaller than 52 panel units (≥ 24 CSS px at the phone's starting zoom) also gets a rect of up to 52×52 in its own group,
+  //   cut back so it never reaches a neighbour: only a hotspot that holds it whole (the PFD bezel under its knobs) lies beneath it.
+  const MIN_TAP = 52, JOIN = MIN_TAP / 2;
+  const area = (b) => (b[2] - b[0]) * (b[3] - b[1]);
+  const uni = (a, b) => (!a ? b : !b ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+  const cut = (a, b) => { const r = [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])]; return r[0] < r[2] && r[1] < r[3] ? r : null; };
+  const holds = (a, b) => a[0] <= b[0] && a[1] <= b[1] && a[2] >= b[2] && a[3] >= b[3];
+  const gap = (a, b) => Math.max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]);
+  function clipBox(id) { const c = svg.querySelector(`clipPath[id="${id}"]`), s = c && c.firstElementChild, n = (k) => Number(s.getAttribute(k)) || 0; if (!s) return null;
+    if (s.tagName === "circle") return [n("cx") - n("r"), n("cy") - n("r"), n("cx") + n("r"), n("cy") + n("r")];
+    return s.tagName === "rect" ? [n("x"), n("y"), n("x") + n("width"), n("y") + n("height")] : null; }
+  // [x0, y0, x1, y1] of what a node draws, in its parent's user space (its clip-path and its own transform applied)
+  function drawn(n) {
+    const tag = n.tagName; if (tag === "defs" || tag === "clipPath") return null;
+    let b = null;
+    if (tag === "g") for (const c of n.children) b = uni(b, drawn(c));
+    else { let r = null; try { r = n.getBBox(); } catch {} if (r && (r.width || r.height)) { const s = n.getAttribute("stroke"), w = s && s !== "none" ? (Number(n.getAttribute("stroke-width")) || 1) / 2 : 0; b = [r.x - w, r.y - w, r.x + r.width + w, r.y + r.height + w]; } }
+    const cp = /url\(#([^)]+)\)/.exec(n.getAttribute("clip-path") || ""), c = cp && clipBox(cp[1]); if (b && c) b = cut(b, c);
+    const t = n.transform && n.transform.baseVal; if (b && t && t.numberOfItems) { const m = t.consolidate().matrix, P = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      b = [Math.min(...P.map((p) => p[0])), Math.min(...P.map((p) => p[1])), Math.max(...P.map((p) => p[0])), Math.max(...P.map((p) => p[1]))]; }
+    return b;
+  }
+  // a hotspot's drawing as clusters: pieces less than JOIN apart are one (two far yokes are two, a row of switches one)
+  function pieces(k) { const P = [...k.children].map(drawn).filter(Boolean);
+    for (let joined = true; joined; ) { joined = false; for (let i = 0; i < P.length && !joined; i++) for (let j = i + 1; j < P.length; j++) if (gap(P[i], P[j]) < JOIN) { P[i] = uni(P[i], P[j]); P.splice(j, 1); joined = true; break; } }
+    return P; }
+  function tapAreas(hits) {
+    const PC = Object.fromEntries(Object.entries(spots).map(([id, k]) => [id, pieces(k)])), rect = (b, attrs) => el("rect", { x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1], fill: "transparent", ...attrs });
+    const under = [];
+    for (const [id, k] of Object.entries(spots)) { const P = PC[id]; if (!P.length) continue; const b = P.reduce(uni, null);
+      if (b[2] - b[0] < MIN_TAP || b[3] - b[1] < MIN_TAP) {   // a small device: up to 52×52 in its own group, short of every neighbour
+        const gx = Math.max(0, MIN_TAP - (b[2] - b[0])) / 2, gy = Math.max(0, MIN_TAP - (b[3] - b[1])) / 2; let r = [b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy];
+        for (const [o, Q] of Object.entries(PC)) if (o !== id) for (const c of Q) { if (holds(c, b) || cut(c, b) || !cut(c, r)) continue;
+          const opts = [c[0] >= b[2] && [r[0], r[1], Math.min(r[2], c[0]), r[3]], c[2] <= b[0] && [Math.max(r[0], c[2]), r[1], r[2], r[3]], c[1] >= b[3] && [r[0], r[1], r[2], Math.min(r[3], c[1])], c[3] <= b[1] && [r[0], Math.max(r[1], c[3]), r[2], r[3]]].filter(Boolean);
+          r = opts.sort((x, y) => area(y) - area(x))[0] || r; }
+        k.prepend(rect(r, { "data-pad": "" }));
+      }
+      for (const p of P) under.push([id, p]);
+    }
+    under.sort((a, b) => area(b[1]) - area(a[1])).forEach(([id, p]) => hits.append(rect(p, { "data-hit": id, cursor: "pointer" })));
+    hits.addEventListener("click", (e) => { const id = e.target.getAttribute && e.target.getAttribute("data-hit"); if (id && spots[id]) tap(id); });
   }
   function nxi() {
     hot("aoa_indicator", svg, (k) => { el("rect", { x: 720, y: 10, width: 30, height: 46, rx: 5, fill: "#111" }, k); for (const [y, c] of [[16, "#e0453a"], [27, "#e6b33a"], [38, "#2fa86a"]]) el("path", { d: `M727 ${y} l8 6 l8 -6`, stroke: c, "stroke-width": 3, fill: "none" }, k); });
