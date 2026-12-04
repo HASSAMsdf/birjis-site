@@ -119,11 +119,20 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     if (!files.every((f) => fs.existsSync(path.join(APP, f)))) fails.push('dist/app: index.html, c172.html or lessons.html missing (run node tools/pages/review_book.mjs)');
     else {
       const flat = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-      const rv = fs.readFileSync(DIR + '/index.html', 'utf8'), paid = new Set();
+      // render.mjs's own fixed wording is no lesson text: the app carries render.mjs (C7R in src/js/186h-x_c172_data.gen.js), so its string
+      // literals are in dist/app, and the review copy prints them in every lesson (the «هذه النقاط تنتظر مراجعة…» line of the review
+      // section). An EXACT list, read from render.mjs itself: each text between two tags of each of its string literals and template parts.
+      // A paragraph is left out only when it IS one of them (no length or pattern filter, so a real lesson text is never hidden).
+      const STATIC = new Set(); { const add = (s) => String(s).split(/<[^>]*>/).map(flat).filter(Boolean).forEach((x) => STATIC.add(x));
+        const visit = (n) => { if (!n || typeof n.type !== 'string') return; if (n.type === 'Literal' && typeof n.value === 'string') add(n.value); if (n.type === 'TemplateElement') add(n.value.cooked);
+          for (const v of Object.values(n)) { if (Array.isArray(v)) v.forEach(visit); else if (v && typeof v.type === 'string') visit(v); } };
+        visit(require('acorn').parse(fs.readFileSync(ROOT + '/site/v2/render.mjs', 'utf8'), { ecmaVersion: 'latest', sourceType: 'module' })); }
+      const rv = fs.readFileSync(DIR + '/index.html', 'utf8'), paid = new Set(), fixed = new Set();
       for (const m of rv.matchAll(/<article class="lesson" data-v="((?:E|P|part-)[^"]*)"[^>]*>([\s\S]*?)<\/article>/g)) {
         const body = m[2].replace(/<p class="lead">[\s\S]*?<\/p>/g, (x) => (m[1].startsWith('part-') ? '' : x))   // a part's function is public (the viewer's data)
           .replace(/<p class="disclaimer"[^>]*>[\s\S]*?<\/p>/g, '');   // and so is the educational-use notice
-        for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40) paid.add(x); } }
+        for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40) (STATIC.has(x) ? fixed : paid).add(x); } }
+      ok(STATIC.size > 20 && [...fixed].every((x) => STATIC.has(x)), `render.mjs's fixed wording left out of the paid texts, exactly: ${STATIC.size} strings read from render.mjs, ${fixed.size} of them in the lessons (${[...fixed].map((x) => '«' + x.slice(0, 30) + '…»').join(' ')})`);
       // searched as tests/lib/leak.cjs expands a file: its text, its \u escapes decoded and every {z,n} raw-deflate payload opened
       const st = { opened: 0, failed: 0 }, app = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(APP, f), 'utf8')])), appText = Object.fromEntries(files.map((f) => [f, LEAK.expandParts(app[f], 3, st).map(flat).join(' \n ')]));
       const leaks = [...paid].filter((x) => files.some((f) => appText[f].includes(x)));

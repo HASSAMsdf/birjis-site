@@ -10,13 +10,39 @@
 //          {buildC172, SYS, CYL} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
 //          did not load: the file then only defines C7M, so the no-3D path still boots), and three's BufferGeometryUtils to a merge of
 //          the non-indexed position + normal geometries that model.js merge() hands over (r128's global build has none).
+//   data   src/js/186h-x_c172_data.gen.js   C7D, the PUBLIC Cessna data (no lesson body, no part card text), and C7R, the namespace
+//          of site/v2/render.mjs (esc, factText, inline, block, DISCLAIMER, lessonBody, safeNext) as an IIFE: the same renderer the
+//          /c172/ pages use, for the lesson bodies and part cards the app gets per copy (website: /api/lesson/1 and /api/part/1; the
+//          private review copy: review_book.mjs; the public link: never). Built from content/catalog/*.json, content/c172/parts/*.json
+//          (function_ar, camera, explode only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
+//          three r128 for the 2D views) and site/v2/render.mjs. C7D fields (arrays keep the page small):
+//            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode],
+//                     catalog order; function_ar with every {{fact:key}} written out as render.mjs factText does (verified facts only)
+//            groups   {A: group_title_ar, …}      modules {E1: module_title_ar, …}
+//            lessons  [id, track, module, title_ar, title_en, free], catalog order (engineer then pilot); free = the first lesson of
+//                     each module (paid.mjs freeLessonIds, the server's own rule)
+//            sources  {id: {title, url, license}} (as site-data.js publishes them)
+//            facts    {key: {value, unit, status, source_id}} (facts + facts.d, as paid.mjs loadFacts merges them)
+//            specs    [label_ar, value, source, fact key, label_en]: the spec tab, from VERIFIED facts only (value = factText)
+//            diagrams the lesson diagram ids that exist as files (site/v2/diagrams, none today). The asset base differs per copy: the
+//                     website serves them under its hashed /v2/<hash>/ (build.mjs), the Claude copies have no files, so they render
+//                     with an empty diagrams set and show render.mjs's «مخطط قيد الإعداد» placeholder, never a broken <img>
+//            views    the 2D drawings for the no-3D path and the thumbnails (views("c172"), which cannot build the model without
+//                     three.js): plan {w,h,r} (nose up, right wing right) and side {w,h,gy,r} (nose left, ground at gy), the same
+//                     400×400 / 400×176 frames as the airliners' planView/sideView. r = [id, "ext"|"int", "x,y x,y …", …] per part
+//                     (its whole subtree; a part on both sides of the centreline has two outlines in plan), biggest first
+//          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
+//          lesson's terms come with the lesson (content.mjs already returns them; the review payload carries them in C5).
 // Every output is built with esbuild target es2018 (the app's one script parses at ES2018 today; ?. ?? and catch{} are lowered, so
 // older phones keep the whole app), charset utf8 (Arabic stays readable for the leak probes) and is checked here, and again in
 // tests/c172_gen_test.mjs, for strings that would break the page or leak: </script, <script, <!--, a line starting -->, import(,
 // the review copy's markers and a paid field used as an object key.
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
+import { factText } from "../../site/v2/render.mjs";
+import { loadFacts, freeLessonIds } from "../pages/paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 
 // three -> the page's global r128; BufferGeometryUtils -> a merge that r128 can run (both are virtual modules, no files)
 const THREE_GLOBAL = 'module.exports=(typeof THREE!=="undefined"&&THREE)||{};';
@@ -40,10 +66,92 @@ async function iife(globalName, contents, plugins = []) {
 }
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
+const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
+  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128]);
+
+// ---------- data: C7D (public) + C7R (render.mjs)
+// the spec tab: [fact key, label_ar, label_en]; every key must be a VERIFIED fact (else the generator fails), labels hold no number
+export const SPEC_ROWS = [
+  ["engine.model", "المحرك", "Engine"], ["engine.power", "قدرة المحرك", "Engine power"], ["engine.power_rpm", "دورات المحرك عند القدرة القصوى", "Engine speed at rated power"],
+  ["engine.cylinders", "عدد الأسطوانات", "Cylinders"], ["engine.displacement", "سعة الأسطوانات", "Displacement"],
+  ["prop.blades", "عدد شفرات المروحة", "Propeller blades"], ["prop.diameter", "قطر المروحة", "Propeller diameter"],
+  ["fuel.total", "سعة الوقود الكلية", "Total fuel capacity"], ["fuel.usable", "الوقود القابل للاستعمال", "Usable fuel"], ["oil.total", "سعة الزيت الكلية", "Total oil capacity"],
+  ["weight.max_takeoff_landing", "الوزن الأقصى للإقلاع والهبوط", "Maximum takeoff and landing weight"], ["weight.ramp", "الوزن الأقصى على الأرض", "Maximum ramp weight"],
+  ["loading.wing", "حمل الجناح", "Wing loading"], ["loading.power", "حمل القدرة", "Power loading"],
+  ["speed.vne", "السرعة التي لا تُتجاوز أبداً (VNE)", "Never-exceed speed (VNE)"], ["speed.vno", "أقصى سرعة إنشائية للطيران العادي (VNO)", "Maximum structural cruising speed (VNO)"],
+  ["speed.va_2550", "سرعة المناورة بالوزن الأقصى (VA)", "Maneuvering speed at maximum weight (VA)"],
+  ["speed.vx_sl", "أفضل زاوية صعود عند مستوى سطح البحر (VX)", "Best angle of climb at sea level (VX)"], ["speed.vy_sl", "أفضل معدل صعود عند مستوى سطح البحر (VY)", "Best rate of climb at sea level (VY)"],
+  ["speed.best_glide", "أفضل سرعة انزلاق", "Best glide speed"], ["wind.max_demo_xwind", "أقصى ريح جانبية مُثبتة", "Maximum demonstrated crosswind"],
+  ["load.normal_pos_flaps_up", "معامل الحمل الموجب الأقصى، الفئة العادية (القلّابات مرفوعة)", "Positive load limit, normal category (flaps up)"],
+  ["load.normal_neg_flaps_up", "معامل الحمل السالب الأقصى، الفئة العادية (القلّابات مرفوعة)", "Negative load limit, normal category (flaps up)"],
+  ["flaps.settings", "درجات القلّابات", "Flap settings"], ["elec.system", "النظام الكهربائي", "Electrical system"]];
+// the model, built here on three r128 by the very C7M code the app runs: every part's vertices in world space (its whole subtree)
+async function modelPoints() {
+  const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8"), ctx);
+  vm.runInContext(await modelCode(), ctx);
+  return vm.runInContext(`(() => { const M = C7M.buildC172(); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
+    for (const [id, g] of Object.entries(M.parts)) { const a = []; g.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); a.push(v.x, v.y, v.z); } }); out[id] = { p: a, internal: !!g.userData.internal }; }
+    return JSON.stringify(out); })()`, ctx);
+}
+const f1 = (n) => Math.round(n * 10) / 10;
+// convex hull (monotone chain) of 2D points, then fewer points: the corner that changes the outline least goes, while it changes it by
+// under 2 square units or there are more than 14 corners
+function outline(pts) {
+  const seen = new Set(), p = [];
+  for (const [x, y] of pts) { const k = f1(x) + "," + f1(y); if (!seen.has(k)) { seen.add(k); p.push([f1(x), f1(y)]); } }
+  p.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = (list) => { const h = []; for (const q of list) { while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+  let h = p.length < 3 ? p : half(p).concat(half(p.slice().reverse()));
+  if (h.length < 3) { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), y0 = Math.min(...ys), y1 = Math.max(...ys, y0 + 1); h = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+  const area = (i) => { const a = h[(i + h.length - 1) % h.length], b = h[i], c = h[(i + 1) % h.length]; return Math.abs(cross(a, b, c)) / 2; };
+  while (h.length > 3) { let k = 0, m = Infinity; for (let i = 0; i < h.length; i++) { const a = area(i); if (a < m) { m = a; k = i; } } if (m >= 2 && h.length <= 14) break; h.splice(k, 1); }
+  const sz = h.reduce((s, q, i) => s + cross([0, 0], q, h[(i + 1) % h.length]), 0) / 2;
+  return { pts: h.map((q) => f1(q[0]) + "," + f1(q[1])).join(" "), area: Math.abs(sz) };
+}
+function views(geo, PCAT) {
+  let X0 = Infinity, X1 = -Infinity, Y1 = -Infinity, Z0 = Infinity, Z1 = -Infinity;
+  for (const { p } of Object.values(geo)) for (let i = 0; i < p.length; i += 3) { X0 = Math.min(X0, p[i]); X1 = Math.max(X1, p[i]); Y1 = Math.max(Y1, p[i + 1]); Z0 = Math.min(Z0, p[i + 2]); Z1 = Math.max(Z1, p[i + 2]); }
+  const L = X1 - X0, span = Z1 - Z0, sp = Math.min(372 / span, 340 / L), py0 = (400 - L * sp) / 2, ss = Math.min(372 / L, 138 / Y1), sx0 = (400 - L * ss) / 2, gy = 152;
+  const plan = [], side = [];
+  for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.p.length) throw new Error(`data: part ${c.id} not built by the model`);
+    const layer = g.internal ? "int" : "ext", P = [], S = [], L1 = [], R1 = []; let mid = false;
+    for (let i = 0; i < g.p.length; i += 3) { const x = g.p[i], y = g.p[i + 1], z = g.p[i + 2], q = [200 + z * sp, py0 + (X1 - x) * sp];
+      P.push(q); (z < 0 ? L1 : R1).push(q); if (Math.abs(z) <= 0.02) mid = true; S.push([sx0 + (X1 - x) * ss, gy - y * ss]); }
+    const po = !mid && L1.length && R1.length ? [outline(L1), outline(R1)] : [outline(P)], so = outline(S);
+    plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, so.pts], so.area]); }
+  const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
+  return { plan: { w: 400, h: 400, r: order(plan) }, side: { w: 400, h: 176, gy, r: order(side) } };
+}
+async function dataCode() {
+  const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], free = freeLessonIds();
+  const FL = loadFacts(), FACTS = Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]));
+  const SRC = rd("content/sources.json"), SOURCES = Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]));
+  const card = (id) => { const f = `content/c172/parts/${id}.json`; if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`data: ${f} missing`); return rd(f); };
+  const resolve = (t, where) => String(t || "").replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = FACTS[k];
+    if (!f || f.status !== "verified") throw new Error(`data: ${where} uses {{fact:${k}}}, which is ${f ? f.status : "not a fact"}: only verified facts are written into the public data`); return factText(f); });
+  const geo = JSON.parse(await modelPoints());
+  const parts = PC.map((c) => { const P = card(c.id), cam = P.camera || {}; if (!geo[c.id]) throw new Error(`data: part ${c.id} not built by the model`);
+    return [c.id, c.name_ar, c.name_en, c.ata, c.group, geo[c.id].internal, !!c.schematic, resolve(P.function_ar, `parts/${c.id}.json function_ar`), [cam.pos || [], cam.target || []], P.explode || [0, 0, 0]]; });
+  const specs = SPEC_ROWS.map(([k, ar, en]) => { const f = FL.find((x) => x.key === k);
+    if (!f || f.status !== "verified") throw new Error(`data: spec row ${k} is ${f ? f.status : "not a fact"}: the spec tab shows verified facts only`);
+    if (/\d/.test(ar + en)) throw new Error(`data: spec label of ${k} holds a number`);
+    const S = SOURCES[f.source_id]; if (!S) throw new Error(`data: spec row ${k}: unknown source ${f.source_id}`);
+    return [ar, factText(FACTS[k]), f.loc ? `${S.title}، ${f.loc}` : S.title, k, en]; });
+  const C7D = { parts, groups: Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar])), lessons: CAT.map((c) => [c.id, c.track, c.module, c.title_ar, c.title_en, free.has(c.id)]),
+    modules: Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar])), sources: SOURCES, facts: FACTS, specs,
+    diagrams: fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort() : [],
+    views: views(geo, PC) };
+  // JSON is a JS literal once U+2028/2029 are escaped (an ES2018 string may not hold them); "<" too, so no markup can form in the page
+  const json = JSON.stringify(C7D).replace(/[\u2028\u2029<]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  return header("data", "content/catalog, content/c172/parts (function, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
+    + `var C7D=${json};\n` + await iife("C7R", 'export * from "./site/v2/render.mjs";');
+}
+
 export const TARGETS = {
-  model: { file: "src/js/186g-x_c172_model.gen.js",
-    build: async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-      + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128]) },
+  model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
+  data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
 };
 
 // what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs)

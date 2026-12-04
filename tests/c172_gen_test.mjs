@@ -11,14 +11,23 @@
 //  5. a vm WITHOUT three.js (it did not load: the no-3D path, 190-p4s~start.js): every generated file runs, in manifest order, no throw
 //  6. a vm with node_modules/three (r128, the app's): C7M.buildC172() gives 100 parts, 117 meshes and 28,214 triangles, and every part's
 //     box and explode equal content/c172/model-nodes.json (measured by check:3d in the /c172/ viewer on three r187)
+//  7. C7D (the public data, --target data) holds only what it may: its fields, no paid field name anywhere; the catalog, source and
+//     group texts exactly as in content/; every number that is not geometry (camera, explode, the 2D views) is a facts-map entry
+//     (a spec value or a written-out {{fact:key}} in a part's function, both from VERIFIED facts); the free lessons = the server's
+//  8. C7R (the same file) renders exactly as the ESM site/v2/render.mjs: lessonBody, inline and factText give the same HTML for three
+//     lessons; with the Claude copies' context (no diagram files) a lesson has no <img>
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
-import { TARGETS, generate } from "../tools/legacy/c172_gen.mjs";
+import { TARGETS, generate, SPEC_ROWS } from "../tools/legacy/c172_gen.mjs";
+import { lessonBody, inline, factText } from "../site/v2/render.mjs";
+import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
 import LEAK from "./lib/leak.cjs";
 const require = createRequire(import.meta.url), acorn = require("acorn");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
 const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar"];
-const READS_PAID = new Set([]);   // generated files that render paid content (they read L.objectives_ar…, never hold a value): none yet
+// generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs).
+// A paid field as an object key stays forbidden in them too (4), and C7D itself, the data, is checked for paid field names in 7.
+const READS_PAID = new Set(["src/js/186h-x_c172_data.gen.js"]);
 const FORBID = [[/<script/i, "<script"], [/<\/script/i, "</script"], [/<!--/, "<!--"], [/^\s*-->/m, "a line starting -->"], [/\bimport\s*\(/, "import("],
   [/نسخة المراجعة/, "«نسخة المراجعة»"], [/href="atlas\.html"/, 'href="atlas.html"'], [/index\.html#E/, "index.html#E"], [/#part-/, "#part-"]];
 const es2018 = (code) => { try { acorn.parse(code, { ecmaVersion: 2018, sourceType: "script" }); return ""; } catch (e) { return e.message; } };
@@ -71,5 +80,56 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }
     if (["center", "size"].some((k) => a[k].some((x, i) => Math.abs(x - b[k][i]) > 0.011)) || JSON.stringify(a.explode) !== JSON.stringify(b.explode)) diff.push(id); }
   ok(Object.keys(J).length === 100 && !diff.length, `on r128 every part's box (0.01 m) and explode equal content/c172/model-nodes.json, the /c172/ viewer on r187 (else run npm run check:3d) ${diff.slice(0, 5).join(", ")}`); }
+
+// ---- 7, 8: the data file (C7D + C7R), when that target exists
+const DATA = TARGETS.data && TARGETS.data.file;
+if (DATA) {
+  const ctx = vm.createContext({ console }); vm.runInContext(code[DATA], ctx, { filename: DATA });
+  const D = JSON.parse(vm.runInContext("JSON.stringify(C7D)", ctx)), C7R = vm.runInContext("C7R", ctx);
+  const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8")), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], SRC = rd("content/sources.json");
+  const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), free = freeLessonIds();
+  // fields, and no paid field name in the data at all (as a key or anywhere in its text)
+  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views"], json = JSON.stringify(D);
+  ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
+  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
+  const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
+  keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
+  // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
+  ok(D.parts.length === 100 && D.parts.every((r, i) => same(r.slice(0, 5), [PC[i].id, PC[i].name_ar, PC[i].name_en, PC[i].ata, PC[i].group]) && r[6] === !!PC[i].schematic && typeof r[5] === "boolean"),
+    "C7D.parts: the 100 parts in catalog order, id / names / ATA / group / schematic as content/catalog/parts.json, internal from the model");
+  ok(same(D.groups, Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar]))) && same(D.modules, Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar]))), "C7D.groups and C7D.modules = the catalog's titles");
+  ok(D.lessons.length === 200 && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
+    "C7D.lessons: the 200 catalog rows (id, track, module, titles) in catalog order");
+  ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 23, `C7D.lessons: free = the first lesson of each module, the server's own rule (${free.size})`);
+  ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]))), "C7D.sources = content/sources.json (title, url, license), as site-data.js publishes them");
+  ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]))), `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, status, source)`);
+  // every number that is not geometry is a facts-map entry: a JSON number only in the geometry or the facts map; a digit in a text only
+  // in the catalog/source texts above, or written out from a verified fact (spec values, {{fact:key}} in a function)
+  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23])(\.|$)/;
+  const walk = (v, p) => { if (GEOM.test(p)) return; if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p ? `${p}.${i}` : String(i))); if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
+    if (typeof v === "number") stray.push(`${p}=${v}`); else if (typeof v === "string" && /\d/.test(v) && !VERBATIM.test(p) && !/^parts\.\d+\.7$|^specs\.\d+\.1$/.test(p)) stray.push(`${p}=«${v.slice(0, 40)}»`); };
+  walk(D, ""); ok(!stray.length, `C7D: no number outside the geometry, the facts map and the catalog texts ${stray.slice(0, 4).join(" | ")}`);
+  const fnBad = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`), src = String(P.function_ar || ""), keys = [...src.matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].map((m) => m[1]);
+    return /\d/.test(src.replace(/\{\{fact:[^}]+\}\}/g, "")) || keys.some((k) => !FM[k] || FM[k].status !== "verified") || r[7] !== src.replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => factText(FM[k])); }).map((r) => r[0]);
+  ok(!fnBad.length, `C7D.parts: each function = the part card's function_ar, its numbers only {{fact:key}} of verified facts, written out as factText ${fnBad.slice(0, 5).join(", ")}`);
+  const camBad = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`); return !same(r[8], [P.camera.pos, P.camera.target]) || !same(r[9], P.explode); }).map((r) => r[0]);
+  ok(!camBad.length, `C7D.parts: camera and explode = the part card's (numbers only) ${camBad.slice(0, 5).join(", ")}`);
+  const specBad = D.specs.filter((r, i) => { const f = FM[r[3]], S = f && SRC.find((s) => s.id === f.source_id);
+    return !f || f.status !== "verified" || r[3] !== SPEC_ROWS[i][0] || r[1] !== factText(f) || /\d/.test(r[0] + r[4]) || r[2] !== (f.loc ? `${S.title}، ${f.loc}` : S.title); }).map((r) => r[3]);
+  ok(D.specs.length === SPEC_ROWS.length && D.specs.length >= 20 && !specBad.length, `C7D.specs: ${D.specs.length} rows, each a VERIFIED fact written out as factText with its source, labels without numbers ${specBad.join(", ")}`);
+  // the 2D views: every part once in each, on its layer, inside the frame
+  for (const v of ["plan", "side"]) { const V = D.views[v], ids = V.r.map((r) => r[0]), inF = V.r.every((r) => r.slice(2).every((s) => s.split(" ").length >= 3 && s.split(" ").every((q) => { const [x, y] = q.split(",").map(Number); return x >= 0 && x <= V.w && y >= 0 && y <= V.h; })));
+    ok(ids.length === 100 && new Set(ids).size === 100 && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the 100 parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
+  // 8: C7R = render.mjs
+  const PCN = Object.fromEntries(PC.map((p) => [p.id, p.name_ar])), GL = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
+  const ctxOf = (diagrams, asset) => ({ facts: FM, glossary: GL, sources: D.sources, diagrams, asset, partName: (p) => PCN[p] });
+  for (const id of ["E001", "P010", "P076"]) { const t = id[0] === "E" ? "engineer" : "pilot", L = rd(`content/c172/lessons/${t}/${id}.json`);
+    const site = ctxOf(new Set(L.body.filter((b) => b.type === "diagram").map((b) => b.diagram)), "/v2/0123456789/"), claude = ctxOf(new Set(), "");
+    const a = lessonBody(L, site), b = C7R.lessonBody(L, site), c = C7R.lessonBody(L, claude);
+    ok(a === b && a.length > 2000 && c === lessonBody(L, claude) && !/<img/.test(c) && (!/"diagram"/.test(JSON.stringify(L.body)) || /<img/.test(a)), `C7R.lessonBody(${id}) = render.mjs lessonBody (${a.length} chars); with the Claude copies' context no <img>`); }
+  const texts = D.parts.slice(0, 20).map((r) => r[7]).concat(["{{fact:speed.vne}} و{{fact:load.normal_neg_flaps_up}} و{{fact:speed.rotate_normal}} و{{fact:no.such}}"]);
+  ok(texts.every((t) => C7R.inline(t, FM) === inline(t, FM)) && Object.values(FM).every((f) => C7R.factText(f) === factText(f)), "C7R.inline and C7R.factText = render.mjs (a verified, a negative, a needs_review and a missing fact)");
+}
 
 console.log(fails ? `C172 GEN FAILED: ${fails} of ${n}` : `C172 GEN OK: ${n} checks`); process.exit(fails ? 1 : 0);
