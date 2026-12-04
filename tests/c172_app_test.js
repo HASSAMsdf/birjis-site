@@ -113,6 +113,11 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(Object.values(lib).every(([t, s]) => t === s && t > 0), 'browse total equals what its groups list, with «على هذه الطائرة» on and off: ' + JSON.stringify(lib)); }
     { const c = await pg.evaluate(() => { UIP.sys = 'ctrl'; const ids = uiIndex().list.filter(r => r.id.startsWith('c7_') && uiPass(r)).map(r => r.id); UIP.sys = ''; return { ids, wrong: C7_IDS.filter(id => /(^|\/|\s)27($|\/)/.test(PARTS[id].ata) !== (PARTS[id].sys === 'ctrl')) }; });
       ok(['c7_elevator', 'c7_rudder', 'c7_elevator_trim_tab', 'c7_control_lock', 'c7_aileron'].every(id => c.ids.includes(id)) && c.wrong.length === 0, 'the flight-controls filter lists every ATA 27 Cessna part (elevator, rudder, trim tab too): ' + JSON.stringify(c.wrong)); }
+    // the detailed card never writes out a fact that is not verified (AMENDMENTS B1): «قيد التحقق» in its place, verified ones as they are
+    { const h = await pg.evaluate(() => { const F = { 'engine.power': C7D.facts['engine.power'], 'elt.freq_406': C7D.facts['elt.freq_406'], 'com.emergency_vhf': C7D.facts['com.emergency_vhf'] };
+        const d = document.createElement('div'); d.innerHTML = c7CardHTML({ status: 'published', description_ar: 'القدرة {{fact:engine.power}} والتردد {{fact:elt.freq_406}}', inspection_ar: ['استمع على {{fact:com.emergency_vhf}}'] }, F, 'fetch');
+        return { st: [F['engine.power'].status, F['elt.freq_406'].status, F['com.emergency_vhf'].status], t: d.textContent }; });
+      ok(h.st.join() === 'verified,needs_review,needs_review' && h.t.includes('180 BHP') && !/406|121\.5/.test(h.t) && (h.t.match(/قيد التحقق/g) || []).length === 2, 'the fetched card writes verified facts only, «قيد التحقق» for the others ' + JSON.stringify(h.t)); }
     // a part too small to see in its card thumbnail (the trim tab, the fuel drains) is ringed there; a large one (the wing) is not
     { const t = await pg.evaluate(() => { const svg = (id) => decodeURIComponent(partThumb('c172', id, bestView('c172', id)).split(',').slice(1).join(','));
         const ring = (id) => (svg(id).match(/<circle class="mk" cx="([\d.]+)" cy="([\d.]+)"/) || []).slice(1).map(Number);

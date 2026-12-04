@@ -287,8 +287,11 @@ c7Extra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
 /* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
    the same text with the facts written in, still escaped */
 function c7Inline(t,F){ try{ return C7R.inline(t,F||{}); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }
+/* AMENDMENTS B1 in the app: a number shown to the student comes from a VERIFIED fact. The card's text (from /api/part/1, or the
+   review copy's inline data) may cite a fact still under review; its value is never written out: that spot reads «قيد التحقق» */
+function c7Shown(F){ const o={}; Object.keys(F||{}).forEach(k=>{ const f=F[k]; o[k]=f&&f.status==="verified"?f:{value:"قيد التحقق",unit:"",status:"withheld",source_id:f&&f.source_id||""}; }); return o; }
 function c7CardHTML(p,F,state){
-  const T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,F), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
+  const FV=c7Shown(F), T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,FV), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
   let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
   if(IL.lang==="en") h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
   const d=String(p.description_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
