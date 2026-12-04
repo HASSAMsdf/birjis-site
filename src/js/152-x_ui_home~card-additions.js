@@ -10,7 +10,7 @@ function uiRelated(id){
 function uiCardExtra(id){
   const p=PARTS[id], r=uiIndex().by[id], m=document.getElementById("uiCardMeta"), rel=document.getElementById("uiCardRel"), rf=document.getElementById("uiCardRef"); if(!p||!r||!m) return;
   const cn=uiChName(r.ch), kids=Object.keys(PARTS).filter(k=>PARTS[k].parent===id&&partVisible(k)).length;
-  m.innerHTML=`<span class="uiBadge uiB${r.lv}">المستوى: ${UI_LVN[r.lv]}</span>${r.ch?`<span class="uiBadge">ATA ${r.ch}${cn?" · "+esc(cn):""}</span>`:""}${p.only?`<span class="uiBadge">${jbOnlyTxt(p.only)} فقط</span>`:""}`;
+  m.innerHTML=`<span class="uiBadge uiB${r.lv}">المستوى: ${UI_LVN[r.lv]}</span>${r.ch?`<span class="uiBadge">ATA ${r.ch}${cn?" · "+esc(cn):""}</span>`:""}${uiOnlyShown(p)?`<span class="uiBadge">${jbOnlyTxt(p.only)} فقط</span>`:""}`;
   const bk=(p.bk&&UI_BK[p.bk])?[p.bk]:uiGrpOf(r.g).bk.slice(0,2);
   rf.hidden=!bk.length; rf.querySelector("div").innerHTML=bk.map(k=>`<p class="uiBook"><b dir="ltr">${esc(UI_BK[k]||k)}</b></p>`).join("")+`<p class="status">مراجع عامة للتوسّع في الموضوع، وليست نصاً منقولاً.</p>`;
   const ids=uiRelated(id);

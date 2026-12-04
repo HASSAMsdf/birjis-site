@@ -107,6 +107,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
     ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
     // a row whose Arabic name ends in Latin text (the engine «… IO-360-L2A») keeps its flags whole after the name: the name is isolated
+    { const f = await pg.evaluate(() => { const ix = uiIndex(), on = C7_IDS.filter(id => /172 فقط/.test(uiRow(ix.by[id], null))).length; setAc('a380'); const off = /172 فقط/.test(uiRow(uiIndex().by.c7_wing, null)), air = Object.keys(PARTS).filter(k => PARTS[k].only === 'a380' && partVisible(k)).slice(0, 1).map(k => /A380 فقط/.test(uiRow(uiIndex().by[k], null))); setAc('c172'); return { on, off, air }; });
+      ok(f.on === 0 && f.off && f.air.every(Boolean), 'the «172 فقط» flag is left out on the Cessna, kept for a Cessna part seen from an airliner, and an airliner-only flag stays: ' + JSON.stringify(f)); }
     ok(await pg.evaluate(() => { const ix = uiIndex(), h = uiRow(ix.by.c7_engine_io360, null), d = document.createElement('div'); d.innerHTML = h; const b = d.querySelector('.uiRt b > bdi'); return !!b && /IO-360-L2A$/.test(b.textContent); }), 'library row: the part name sits in its own <bdi>');
     ok(String(ui.pod).startsWith('c7_'), 'part of the day is a Cessna part: ' + ui.pod);
     ok(ui.hits.length > 0 && ui.hits.every(h => h.startsWith('c7_')), 'the offline index on the Cessna finds Cessna parts only: ' + ui.hits.join(' '));
