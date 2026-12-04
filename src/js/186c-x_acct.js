@@ -63,9 +63,10 @@ function acLockHTML(kind,sec){
     if(Array.isArray(s)){ const a=sv(2), c=sv(3); how=ilTA(`ضمن اشتراك قسم بوينغ 737 (${a.usd}$ سنوياً) أو قسم A380 و747 (${c.usd}$ سنوياً).`,`Included in the Boeing 737 section ($${a.usd} a year) or the A380 + 747 section ($${c.usd} a year).`); buy=typeof S!=="undefined"&&S.ac==="b737"?2:3; }
     else { const x=sv(s); how=ilTA(`ضمن اشتراك قسم ${x.ar} (${x.usd}$ سنوياً).`,`Included in the ${x.en} section ($${x.usd} a year).`); buy=s; }
     return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
-  /* the Cessna cockpit's modes in a Claude copy: the section that opens them is sold on the website */
+  /* the Cessna (section 1: its cockpit modes, its detailed part cards) in a Claude copy: that section is sold on the website alone. This
+     copy's own plans (one monthly price, the cockpit free) are not its plans, so the box says where it is and has no button to them. */
+  if(sec===AC_SEC.c172) return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(ilTA("ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website."))}</span></span>`;
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
-    :kind==="cockpit"&&ACCT.preview?ilTA("ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
   return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
 }

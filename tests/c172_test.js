@@ -66,8 +66,9 @@ fs.mkdirSync(OUT, { recursive: true });
         return { hs: sr.querySelectorAll('.hs').length, card: !sr.querySelector('#ckCard').hidden, airliner: !!document.querySelector('#tp .ck'), wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
       ok(!!k && k.hs >= 60 && k.card && !k.airliner && !k.wide, `${tag}: the Cockpit tab shows the Cessna cockpit, explore opens a card, no sideways scroll ${JSON.stringify(k)}`);
       const mode = (m) => pg.evaluate((m) => new Promise((o) => { CK7.m.setMode(m); setTimeout(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, s = sr.querySelector('#ckMode slot[name="lock"]'), l = document.getElementById('ck7Lock');
-        o({ lock: s && s.assignedElements().includes(l) ? l.textContent.replace(/\s+/g, ' ') : '', box: sr.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), wide: document.documentElement.scrollWidth > innerWidth + 1 }); }, 300); }), m);
-      for (const m of ['quiz', 'check']) { const x = await mode(m); ok(/على موقع بيرجس/.test(x.lock) && /سيسنا 172/.test(x.lock) && !x.wide, `${tag}: ${m} is locked for a visitor, «على موقع بيرجس» ${JSON.stringify(x.lock.slice(0, 90))}`); }
+        o({ lock: s && s.assignedElements().includes(l) ? l.textContent.replace(/\s+/g, ' ') : '', btn: !!l.querySelector('button,a,[data-acplans],[data-acopen]'), box: sr.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), wide: document.documentElement.scrollWidth > innerWidth + 1 }); }, 300); }), m);
+      // the box says where the section is, with no button to this copy's own plans dialog (its monthly price lists the cockpit as free)
+      for (const m of ['quiz', 'check']) { const x = await mode(m); ok(/على موقع بيرجس/.test(x.lock) && /سيسنا 172/.test(x.lock) && !x.btn && !/\$|شهر/.test(x.lock) && !x.wide, `${tag}: ${m} is locked for a visitor, «على موقع بيرجس», no plans button and no price ${JSON.stringify(x.lock.slice(0, 90))}`); }
       await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300);
       const oc = await mode('check'), oq = await mode('quiz');
       ok(!oc.lock && /نصوص هذا الوضع على موقع بيرجس للمشتركين/.test(oc.box) && !oq.lock && /أين:/.test(oq.box), `${tag}: the owner opens the modes; the checklist says its texts are on the website ${JSON.stringify(oc.box.slice(0, 60))}`);
