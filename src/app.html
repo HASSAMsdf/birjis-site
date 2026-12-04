@@ -116,6 +116,17 @@ p{margin:0}
 .acLock .acLk{width:18px;height:18px;margin:0;opacity:1;color:var(--accent)}
 .acLock .btn{min-height:44px}
 .acLockBox{padding:12px 0}
+/* a Cessna 172 part's detail block (186j c7Card): the card from /api/part/1, the lock, or where the card is */
+.c7det{display:grid;gap:6px;margin:2px 0 10px}
+.c7det h3{margin:8px 0 0;font-size:15px}
+.c7det p,.c7det li{margin:0;line-height:1.75;font-size:14px}
+.c7det ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.c7det .fact{font-weight:600;white-space:nowrap}
+.c7det .nr{display:inline-block;margin-inline-start:4px;padding:0 6px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.c7det .c7chips{display:flex;flex-wrap:wrap;gap:6px}
+.c7det .c7chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font-size:13px}
+.c7det .c7skel{height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,var(--panel))}
+.c7det .c7st{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 [data-lock] span{opacity:.75}
 /* sign-in screen first (x_acct~plans.js) */
 .acGate{position:fixed;inset:0;z-index:100001;display:grid;overflow:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(80% 55% at 50% -5%,rgb(244 177 62 / .26),transparent 62%),radial-gradient(70% 50% at 50% 108%,rgb(43 108 184 / .2),transparent 70%),linear-gradient(180deg,var(--sky1,var(--bg)),var(--bg) 62%,var(--sky2,var(--bg)))}
@@ -1093,6 +1104,7 @@ footer{margin-top:var(--s4)}
       </section>
       <div class="cfig" id="cFig"></div>
       <p id="cSum"></p>
+      <div class="c7det" id="c7Det" hidden></div>
       <p class="status" id="cMat"></p>
       <div class="cact">
         <button class="btn" type="button" id="cPull" aria-pressed="false">فكّ القطعة</button>

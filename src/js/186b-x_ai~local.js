@@ -93,6 +93,7 @@ function ailLessonText(b,i,it){
   return L.join("\n");
 }
 function ailDocText(d,it){
+  if(d.k==="part"&&typeof acC7Part==="function"&&acC7Part(d.id)) return ailPartText(d.id,it)+(acLocked("part",d.id)?"\n"+ilTA("البطاقة التفصيلية للمشتركين في قسم سيسنا 172.","The detailed card is for Cessna 172 section subscribers."):"");   /* a Cessna part's name, ATA and function are free (its PARTS entry holds nothing else) */
   if(d.k==="part"&&typeof acLocked==="function"&&acLocked("part",d.id)) return `${ailName(PARTS[d.id].ar,PARTS[d.id].en)} · ${PARTS[d.id].ata}\n`+ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
   if(d.k==="lesson"){ const q=d.id.split(":"); if(typeof acLocked==="function"&&acLocked("lesson",q[0],+q[1])) return ilTA("درس «","The lesson «")+ailT(LESSONS[q[0]][+q[1]].ar)+"» "+ilTA("للمشتركين.","is for subscribers."); }
   if(d.k==="part") return ailPartText(d.id,it);
@@ -120,7 +121,7 @@ function aiLocalAnswer(q,o){
   return {text,links};
 }
 /* the camera without tiers a and b: the student names the part, the page explains it */
-function aiPartAnswer(id){ if(typeof acLocked==="function"&&acLocked("part",id)) return {text:ailDocText({k:"part",id},{}),links:[]}; return {text:ailPartText(id,{comp:true,insp:true}),links:[]}; }
+function aiPartAnswer(id){ if(typeof acLocked==="function"&&acLocked("part",id)&&!(typeof acC7Part==="function"&&acC7Part(id))) return {text:ailDocText({k:"part",id},{}),links:[]}; return {text:ailPartText(id,{comp:true,insp:true}),links:[]}; }
 
 /* ---- the lesson tutor offline: built from the open lesson (its introduction, live readouts, controls, notes and quiz) ---- */
 function aiTutorLocal(kind,q){

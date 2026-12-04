@@ -176,3 +176,105 @@ ilExtra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
   flyStart=function(){ if(FLY.opts&&FLY.opts.ac==="c172"){ refuse(); return; } return oS.apply(this,arguments); };
   flyStartSoft=function(){ if(FLY.opts&&FLY.opts.ac==="c172"){ refuse(); return; } return oSS.apply(this,arguments); };
 })();
+
+/* ---- the Cessna part card's detail block (A7). The free part (name, English name, ATA, group, function) is in the card for everyone;
+   the detailed card (description, where it is, inspection points, pilot notes, related parts, lessons) is section 1 and lives in one
+   place per copy, given by c7State:
+     "inline"  the owner's private review copy (BIRJIS_C172.full): its own data in C7_INLINE (filled by that copy only);
+     "fetch"   the website, for an item listed in this deploy's visibility meta (tools/pages/c7_site.mjs): /api/part/1/<id>;
+     "review"  the website, for an item this deploy does not publish yet (drafts in production): «قيد المراجعة», no request;
+     "absent"  the Claude copies: «البطاقة الكاملة على موقع بيرجس».
+   The state comes first and the lock second, and an id that is not in the meta is never fetched (AMENDMENTS B6). */
+const C7_INLINE={parts:null,lessons:null};
+let C7_VIS=null;
+function c7Visible(kind,id){
+  if(!C7_VIS){ C7_VIS={};
+    [["lesson","birjis-c7l"],["part","birjis-c7p"]].forEach(([k,n])=>{ let c=""; try{ const m=document.querySelector(`meta[name="${n}"]`); c=m&&m.getAttribute("content")||""; }catch(e){}
+      C7_VIS[k]=new Set(c.split(",").map(s=>s.trim()).filter(Boolean)); }); }
+  return !!(C7_VIS[kind]&&C7_VIS[kind].has(id));
+}
+function c7State(kind,id){
+  id=String(id||"").replace(/^c7_/,"");
+  if(acC7Full()) return "inline";
+  if(ACCT.v2) return c7Visible(kind,id)?"fetch":"review";
+  return "absent";
+}
+const C7C_TXT={
+  rev:["البطاقة التفصيلية قيد المراجعة: تُنشر بعد أن يراجعها مهندس أو طيار مؤهل.","The detailed card is under review: it is published once a qualified engineer or pilot has checked it."],
+  site:["البطاقة الكاملة على موقع بيرجس: الوصف ومكان القطعة ونقاط الفحص وملاحظات الطيار.","The full card is on the Birjis website: the description, where the part is, the inspection points and the pilot notes."],
+  load:["جارٍ تحميل البطاقة التفصيلية…","Loading the detailed card…"],
+  err:["تعذّر تحميل البطاقة التفصيلية. تأكد من الاتصال.","The detailed card could not be loaded. Check the connection."],
+  retry:["أعد المحاولة","Try again"],
+  in:["سجّل دخولك لرؤية البطاقة التفصيلية.","Sign in to see the detailed card."],
+  inB:["تسجيل الدخول","Sign in"],
+  desc:["الوصف","Description"], loc:["مكانها","Where it is"], insp:["نقاط الفحص (للمهندس)","Inspection points (for the engineer)"],
+  pil:["ملاحظات الطيار","Pilot notes"], rel:["قطع ذات صلة","Related parts"], les:["اعرضها في الدروس","In the lessons"],
+  nr:["قيد التحقق","Being checked"], draft:["مسودة قيد المراجعة","Draft under review"], grp:["المجموعة","Group"]};
+ilExtra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
+/* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
+   the same text with the facts written in, still escaped */
+function c7Inline(t,F){ try{ return C7R.inline(t,F||{}); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }
+function c7CardHTML(p,F,state){
+  const T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,F), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
+  let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
+  if(IL.lang==="en") h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
+  const d=String(p.description_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x)}</p>`).join(""));
+  if(p.location_ar) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(p.location_ar)}</p>`);
+  if(p.inspection_ar&&p.inspection_ar.length) h+=`<h3>${T("insp")}</h3>`+sk(`<ul>${li(p.inspection_ar)}</ul>`);
+  if(p.pilot_notes_ar&&p.pilot_notes_ar.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(p.pilot_notes_ar)}</ul>`);
+  const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
+  if(rel.length) h+=`<h3>${T("rel")}</h3><div class="c7chips">${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
+  const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
+  if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
+    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x}/">${t}</a>`:`<span class="uiBadge" data-c7lesson="${x}">${t}</span>`; }).join("")}</div>`;
+  if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
+  return h;
+}
+const C7C={}, C7P={};   /* this session's answers of /api/part/1/<id>: {st, j} (200, 404 and a second 402 are kept); C7P: requests on the way */
+function c7Note(k,btn){ return `<p class="status c7st" role="note">${C7C_TXT[k][0]}${btn||""}</p>`; }
+function c7Card(id){
+  const box=document.getElementById("c7Det"), p=PARTS[id], card=document.getElementById("card"); if(!box||!p) return;
+  const src=p.src, st=c7State("part",src);
+  /* the free part: the catalog group next to the level and ATA badges */
+  try{ const m=document.getElementById("uiCardMeta"), g=p.c7g, gt=typeof C7D!=="undefined"&&C7D.groups&&C7D.groups[g];
+    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip>${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gt&&IL.lang!=="en"?" · "+esc(String(gt).replace(/،[^،]*$/,"").trim()):""}</span>`); }catch(e){}
+  ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
+  if(card) card.classList.remove("acLocked"); box.hidden=false;
+  if(st==="absent"){ box.innerHTML=c7Note("site"); return; }
+  if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
+  if(st==="inline"){ const d=C7_INLINE.parts&&C7_INLINE.parts[src]; box.innerHTML=d?c7CardHTML(d.part||d,d.facts||{},st):c7Note("rev"); return; }
+  if(acLocked("part",id)){ if(card) card.classList.add("acLocked"); box.innerHTML=acLockHTML("part",1); return; }
+  const c=C7C[src];
+  if(c) return c7Show(id,c);
+  box.innerHTML=`<p class="status" role="status">${C7C_TXT.load[0]}</p><div class="c7skel"></div><div class="c7skel" style="width:70%"></div>`;
+  if(!C7P[src]) c7Fetch(id,src);
+}
+function c7Show(id,c){
+  const box=document.getElementById("c7Det"); if(!box||S.sel!==id) return;
+  if(c.st===200) box.innerHTML=c7CardHTML(c.j.part,c.j.facts,"fetch");
+  else if(c.st===404) box.innerHTML=c7Note("rev");
+  else if(c.st===402) box.innerHTML=acLockHTML("part",1);
+  else if(c.st===401) box.innerHTML=c7Note("in",` <button type="button" class="btn pri" data-acopen="1">${C7C_TXT.inB[0]}</button>`);
+  else box.innerHTML=c7Note("err",` <button type="button" class="btn" data-c7retry="${esc(id)}">${C7C_TXT.retry[0]}</button>`);
+}
+async function c7Fetch(id,src){
+  let st=0, j={}; C7P[src]=1;
+  try{ const r=await fetch("/api/part/1/"+encodeURIComponent(src),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>({})); }catch(e){ st=0; }
+  delete C7P[src]; const c={st,j};
+  if(st===200&&!(j&&j.part)) c.st=0;   /* an answer without the card is a failure: retry */
+  if(c.st===200||c.st===404) C7C[src]=c;   /* a 404 ({} or not_found) is «قيد المراجعة», never «retry» */
+  else if(c.st===402){ if(C7C._re) C7C[src]=c; else { C7C._re=1; try{ acLoad(); }catch(e){} } }   /* the account changed on the server: reload it once, then the lock */
+  c7Show(id,c);
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7retry]"); if(!b) return; const id=b.dataset.c7retry; if(PARTS[id]){ delete C7C[PARTS[id].src]; c7Card(id); } });
+/* the card of every part goes through acCardLock (showCard, 180): a Cessna part gets its detail block, an airliner part the card as before */
+(function(){
+  const o=acCardLock;
+  acCardLock=function(id){
+    const box=document.getElementById("c7Det");
+    if(!acC7Part(id)){ if(box){ box.hidden=true; box.innerHTML=""; } ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=false; }); return o(id); }
+    c7Card(id);
+  };
+  document.addEventListener("il-lang",()=>{ try{ if(S.sel&&acC7Part(S.sel)&&!document.getElementById("card").hidden) showCard(S.sel); }catch(e){} });
+})();

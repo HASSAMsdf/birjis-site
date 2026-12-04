@@ -134,6 +134,51 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
         ok(LL.includes(`737 (${PRICE[2].price_usd}$ سنوياً)`) && LL.includes(`(${PRICE[3].price_usd}$ سنوياً)`) && /A380/.test(LL), `sections: a library lesson's lock still names both airliner sections «${LL.slice(0, 120)}»`);
       } catch (e) { fails.push(`sections: ${String(e).slice(0, 240)}`); }
       errs.forEach((e) => fails.push(`sections: ${e}`)); await ctx.close(); }
+    // the Cessna 172 part card in the app (186j c7Card, A7): the name and function are free; the detailed card is section 1 and comes from
+    // /api/part/1/<id>, only for an id this deploy lists in its visibility meta (tools/pages/c7_site.mjs). The production build lists none,
+    // so the meta is injected here (route() on the page, AMENDMENTS B6): propeller and spinner are "published", the wing is not.
+    { const PCARD = JSON.parse(fs.readFileSync(ROOT + '/content/c172/parts/propeller.json', 'utf8')), FACTS = {};
+      for (const f of [ROOT + '/content/facts/c172s.json', ...fs.readdirSync(ROOT + '/content/facts.d').filter((x) => x.endsWith('.json')).map((x) => ROOT + '/content/facts.d/' + x)])
+        for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!FACTS[x.key]) FACTS[x.key] = { value: x.value, unit: x.unit, status: x.status, source_id: x.source_id };
+      const PAGE = fs.readFileSync(SITE + '/index.html', 'utf8'), META = '<meta name="birjis-c7p" content="">';
+      ok(PAGE.includes(META) && PAGE.includes('<meta name="birjis-c7l" content="">'), 'c7 card: the production page lists no Cessna lesson or part card in its visibility metas (drafts hidden)');
+      const INJ = PAGE.replace(META, '<meta name="birjis-c7p" content="propeller,spinner">');
+      const PER = [['anonymous', null, 200], ['free user', {}, 200], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, 200], ['owner', 'owner', 404], ['section 1, network down', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, 0]];
+      for (const [who, ent, ans] of PER) {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
+        pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 404 / failed request itself is expected here
+        await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJ }));
+        await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        const user = ent === null ? null : ent === 'owner' ? { ...ME.user, admin: true, owner: true, ent: {} } : { ...ME.user, ent };
+        await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }));
+        let down = ans === 0;
+        await pg.route('**/api/part/**', (r) => { asked.push(r.request().url().replace(/^[a-z]+:\/\/[^/]+/, '')); if (down) return r.abort('failed');
+          if (ans !== 404 && r.request().url().endsWith('/api/part/1/propeller')) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify({ part: PCARD, facts: FACTS }) });
+          r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }); });
+        const T = `c7 card ${who}`;
+        try {
+          await pg.goto(URL); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+          if (ent === null) ok(await pg.evaluate('!!document.getElementById("acGate")&&!document.getElementById("acGate").hidden'), `${T}: the sign-in screen comes first`);
+          await pg.evaluate('setTab("parts"); setAc("c172")'); await pg.waitForTimeout(1500);
+          const card = (id) => pg.evaluate((k) => { select(k); return new Promise((o) => setTimeout(() => { const d = document.getElementById('c7Det'), l = d.querySelector('.acLock'); o({ open: !document.getElementById('card').hidden, sum: document.getElementById('cSum').textContent, shown: !d.hidden, text: d.innerText.replace(/\s+/g, ' '),
+            lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, retry: !!d.querySelector('[data-c7retry]'), ins: d.querySelectorAll('ul li').length, rel: d.querySelectorAll('[data-uirel^="c7_"]').length, les: [...d.querySelectorAll('a[data-c7lesson]')].map((a) => a.getAttribute('href')),
+            grp: (document.querySelector('#uiCardMeta .c7grp') || {}).textContent || '', st: c7State('part', k) }); }, 900)); }, id);
+          const c = await card('c7_propeller'), fn = PCARD.function_ar;
+          ok(c.open && c.shown && c.sum === fn && /K/.test(c.grp) && c.st === 'fetch', `${T}: the propeller card has its free part (name, function, group ${JSON.stringify(c.grp)}) and the detail block`);
+          if (ent === null || (ent && typeof ent === 'object' && !ent[1])) ok(!!c.lock && c.lock.href === '/account/?buy=1' && /سيسنا 172/.test(c.lock.t) && !/737|A380/.test(c.lock.t) && !asked.length, `${T}: locked, section 1 named and bought, nothing asked of the server ${JSON.stringify(c.lock)} ${asked.join(' ')}`);
+          if (ans === 200 && ent && ent[1]) ok(!c.lock && c.text.includes(PCARD.location_ar.slice(0, 30)) && c.text.includes('الوصف') && c.ins === PCARD.inspection_ar.length + PCARD.pilot_notes_ar.length + (PCARD.needs_review || []).length && c.rel === PCARD.related.length && c.les.length === PCARD.lessons.length && c.les.every((h) => /^\/c172\/lessons\/(engineer|pilot)\/[EP]\d{3}\/$/.test(h)) && asked.join() === '/api/part/1/propeller',
+            `${T}: the detailed card comes from /api/part/1/propeller and is shown (${c.ins} list items, ${c.rel} related parts, ${c.les.length} lesson links) ${asked.join(' ')}`);
+          if (ans === 404) ok(!c.lock && !c.retry && /قيد المراجعة/.test(c.text) && asked.join() === '/api/part/1/propeller', `${T}: a 404 says «قيد المراجعة», no retry ${JSON.stringify(c.text.slice(0, 80))}`);
+          if (ans === 0) { ok(c.retry && /تعذّر/.test(c.text), `${T}: a failed request offers «أعد المحاولة» ${JSON.stringify(c.text.slice(0, 80))}`);
+            down = false; await pg.evaluate('document.querySelector("#c7Det [data-c7retry]").click()'); await pg.waitForTimeout(900); ok(await pg.evaluate('document.getElementById("c7Det").innerText.includes("الوصف")'), `${T}: «أعد المحاولة» loads the card`); }
+          // an id this deploy does not publish is never asked for: «قيد المراجعة» for everyone, the owner included
+          const n0 = asked.length, w = await card('c7_wing');
+          ok(w.st === 'review' && /قيد المراجعة/.test(w.text) && !w.lock && asked.length === n0, `${T}: the wing (not in the meta) is «قيد المراجعة» and never fetched ${JSON.stringify(w.text.slice(0, 60))}`);
+          const a = await pg.evaluate('(setAc("a380"), select("engine"), new Promise((o)=>setTimeout(()=>o({det:document.getElementById("c7Det").hidden, ins:!document.getElementById("cIns").closest("details").hidden}),600)))');
+          ok(a.det && a.ins, `${T}: an airliner part has no Cessna block and keeps its inspection list ${JSON.stringify(a)}`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+        errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-10-c7card-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+      } }
     // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
     // no month buttons; with v2 sales off both stay as they were
     for (const on of [true, false]) {

@@ -35,8 +35,12 @@ function acSecOf(kind,a){
   if(kind==="part"){ if(acC7Part(a)) return 1; const s=AC_SEC[typeof S!=="undefined"&&S.ac]; return s>1?s:3; }
   return AC_SEC[a]||0;   /* any other kind: a = the aircraft */
 }
+/* the owner's private review copy carries the Cessna's text itself (BIRJIS_C172.full, written by tools/pages/review_book.mjs only) */
+const acC7Full=()=>!!(window.BIRJIS_C172&&window.BIRJIS_C172.full);
 function acLocked(kind,a,b){
   if(acPaid()) return false;
+  /* a Cessna part: its name, ATA, group and function are free; the detailed card (186j c7Card) is section 1, in every copy */
+  if(kind==="part"&&acC7Part(a)) return !acC7Full()&&!acSecLive(1);
   if(ACCT.v2){ if(kind==="lesson") return b>0&&!acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
   if(kind==="lesson") return acLessonNo(a,b)>=AC_FREE_LESSONS;
   if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
@@ -58,7 +62,8 @@ function acLockHTML(kind,sec){
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
   return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
 }
-/* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked */
+/* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked.
+   A Cessna part has its own detail block (186j c7Card wraps this function). */
 function acCardLock(id){
   const lock=acLocked("part",id), card=document.getElementById("card"); if(card) card.classList.toggle("acLocked",lock); if(!lock) return;
   const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part",acSecOf("part",id));

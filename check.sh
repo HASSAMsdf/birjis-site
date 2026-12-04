@@ -10,6 +10,7 @@ node tools/legacy/c172_gen.mjs --check   # the Cessna files of the legacy app (s
 python3 tools/mksite.py
 node tools/pages/legacy_split.mjs     # v2: the airliner library's paid text leaves the site page (build/paid/legacy.json)
 node tools/pages/paid.mjs             # v2: paid content bundled into the content function, never into dist/site
+node tools/pages/c7_site.mjs          # the Cessna lesson and part ids this deploy publishes, as two metas of the site page (the app never asks for another)
 node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
 node tests/c172_gen_test.mjs          # those files: classic ES2018 (and the page's script), no forbidden strings, run without three.js, the model on r128
 node scripts/validate-content.mjs ${VALIDATE_FLAGS:-}
