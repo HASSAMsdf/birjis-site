@@ -24,6 +24,17 @@ function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).
    the first lesson of every book is free, and the detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
 ACCT.v2=!!document.querySelector('meta[name="birjis-legacy"]');
 const acSecLive=n=>!!(ACCT.user&&ACCT.user.ent&&ACCT.user.ent[n]&&ACCT.user.ent[n].live);
+/* one section map: which section sells each aircraft (= content/sections.json "aircraft"; tests/regression.js compares them). The section
+   of an item comes from the item: a Cessna book or part (LBOOK[b].ac / PARTS[id].only "c172") is section 1 whatever is on screen; the
+   airliner library is shared by sections 2 and 3 ([2,3]); an airliner sub-part belongs to the section of the airliner on screen. */
+const AC_SEC={c172:1,b737:2,a380:3,b747:3};
+const acC7Book=b=>!!(typeof LBOOK!=="undefined"&&LBOOK[b]&&LBOOK[b].ac==="c172");
+const acC7Part=id=>!!(typeof PARTS!=="undefined"&&PARTS[id]&&PARTS[id].only==="c172");
+function acSecOf(kind,a){
+  if(kind==="lesson") return acC7Book(a)?1:[2,3];
+  if(kind==="part"){ if(acC7Part(a)) return 1; const s=AC_SEC[typeof S!=="undefined"&&S.ac]; return s>1?s:3; }
+  return AC_SEC[a]||0;   /* any other kind: a = the aircraft */
+}
 function acLocked(kind,a,b){
   if(acPaid()) return false;
   if(ACCT.v2){ if(kind==="lesson") return b>0&&!acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
@@ -32,9 +43,17 @@ function acLocked(kind,a,b){
   return false;
 }
 const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
-function acLockHTML(kind){
+/* the lock box. v2 (the website): the section that opens it, named with its yearly price from SEC_V2 (186e, = config/pricing.json; tests/
+   regression.js compares them), and «الاشتراك» buys that section. sec = 1, 2 or 3 names that one section; [2,3] (the airliner library,
+   the default for a lesson) names both airliner sections, as before, and buys the one on screen. Without sec: acSecOf(kind) of what is on
+   screen. The Claude copies (no server) keep the demo text. */
+function acLockHTML(kind,sec){
   const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
-  if(ACCT.v2) return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(ilTA("ضمن اشتراك قسم بوينغ 737 (15$ سنوياً) أو قسم A380 و747 (20$ سنوياً).","Included in the Boeing 737 section ($15 a year) or the A380 + 747 section ($20 a year)."))}</span> <a class="btn pri" href="/account/?buy=${typeof S!=="undefined"&&S.ac==="b737"?2:3}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`;
+  if(ACCT.v2){ const s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, sv=n=>SEC_V2.find(x=>x.id===n)||{id:n,ar:"",en:"",usd:""};
+    let how, buy;
+    if(Array.isArray(s)){ const a=sv(2), c=sv(3); how=ilTA(`ضمن اشتراك قسم بوينغ 737 (${a.usd}$ سنوياً) أو قسم A380 و747 (${c.usd}$ سنوياً).`,`Included in the Boeing 737 section ($${a.usd} a year) or the A380 + 747 section ($${c.usd} a year).`); buy=typeof S!=="undefined"&&S.ac==="b737"?2:3; }
+    else { const x=sv(s); how=ilTA(`ضمن اشتراك قسم ${x.ar} (${x.usd}$ سنوياً).`,`Included in the ${x.en} section ($${x.usd} a year).`); buy=s; }
+    return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
   return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
@@ -42,7 +61,7 @@ function acLockHTML(kind){
 /* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked */
 function acCardLock(id){
   const lock=acLocked("part",id), card=document.getElementById("card"); if(card) card.classList.toggle("acLocked",lock); if(!lock) return;
-  const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part");
+  const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part",acSecOf("part",id));
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k); if(e) e.innerHTML=""; });
 }
 /* after sign-in, a payment or sign-out: redraw what depends on it */

@@ -7,6 +7,8 @@ const SEC_V2=[
   {id:1,ac:"c172",ar:"سيسنا 172",en:"Cessna 172",usd:10,path:"/c172/",sumAr:"200 درس للمهندس والطيار، و100 قطعة على المجسّم، وقمرة G1000 NXi-style وكلاسيكية.",sumEn:"200 engineer and pilot lessons, 100 parts on the model, a G1000 NXi-style and a classic cockpit."},
   {id:2,ac:"b737",ar:"بوينغ 737",en:"Boeing 737",usd:15,path:"/b737/",sumAr:"مجسّم 737-800 بقطعه، ودروس المكتبة الهندسية، وقمرة على مستوى المناطق.",sumEn:"The 737-800 model and its parts, the engineering library, a zone-level cockpit."},
   {id:3,ac:"a380",ar:"إيرباص A380 وبوينغ 747",en:"Airbus A380 + Boeing 747",usd:20,path:"/a380-b747/",sumAr:"مجسّما A380 و747-400 بقطعهما، ودروس المكتبة الهندسية، وقمرتان على مستوى المناطق.",sumEn:"The A380 and 747-400 models and their parts, the engineering library, two zone-level cockpits."}];
+/* the lock box's wording for one section (acLockHTML, 186c), in both languages, from the same list */
+ilExtra(SEC_V2.map(s=>[`ضمن اشتراك قسم ${s.ar} (${s.usd}$ سنوياً).`,`Included in the ${s.en} section ($${s.usd} a year).`]));
 ilExtra([["الأقسام","Sections"],["اشتراك سنوي مستقل لكل قسم","A separate yearly subscription for each section"],["سنوياً","per year"],["مفعّل حتى ","Active until "],["افتح القسم","Open the section"],["اشترك","Subscribe"],["على الموقع","on the website"],["المجسّم ثلاثي الأبعاد","The 3D model"],["الدروس","Lessons"]]);
 function secV2Live(id){ try{ const u=ACCT&&ACCT.user; if(!u) return null; if(u.admin||u.owner) return "∞"; const e=u.ent&&u.ent[id]; return e&&e.live?e.expires_at:null; }catch(e){ return null; } }
 function secV2HTML(){

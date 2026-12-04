@@ -107,6 +107,30 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
       errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
     }
+    // one section map (186c AC_SEC, 186e SEC_V2): the page's map = content/sections.json and its prices = config/pricing.json; a free user's
+    // sub-part lock names the section of the aircraft on screen only (737 → section 2, A380 → section 3) and buys it; a library lesson's
+    // lock names both airliner sections, as before
+    { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent: {} }, config: {} }) }));
+      try {
+        await pg.goto(URL); await pg.waitForFunction('typeof acLockHTML==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+        const SECS = JSON.parse(fs.readFileSync(ROOT + '/content/sections.json', 'utf8')), PRICE = JSON.parse(fs.readFileSync(ROOT + '/config/pricing.json', 'utf8')).sections;
+        const want = Object.fromEntries(SECS.flatMap((s) => s.aircraft.map((a) => [a, s.id]))), got = await pg.evaluate('({sec:AC_SEC, v2:SEC_V2.map((s)=>({id:s.id,ac:s.ac,usd:s.usd}))})');
+        const sorted = (o) => JSON.stringify(Object.entries(o).sort());
+        ok(sorted(got.sec) === sorted(want), `sections: the page's AC_SEC = content/sections.json ${sorted(got.sec)}`);
+        ok(got.v2.length === SECS.length && got.v2.every((s) => PRICE[String(s.id)] && s.usd === PRICE[String(s.id)].price_usd && want[s.ac] === s.id), `sections: the page's SEC_V2 prices = config/pricing.json ${JSON.stringify(got.v2)}`);
+        for (const [ac, sec, other] of [['b737', 2, /A380|747/], ['a380', 3, /737/]]) {
+          await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(1200);
+          const id = await pg.evaluate('Object.keys(PARTS).find((k)=>PARTS[k].parent&&partVisible(k)&&acLocked("part",k))||""');
+          if (id) { await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(800); }
+          const L = await pg.evaluate('(()=>{const l=document.querySelector("#cSum .acLock"); return l?{t:l.textContent.replace(/\\s+/g," "), href:l.querySelector("a")&&l.querySelector("a").getAttribute("href")}:null})()');
+          ok(!!id && !!L && L.href === `/account/?buy=${sec}` && L.t.includes(`(${PRICE[sec].price_usd}$ سنوياً)`) && !other.test(L.t), `sections: on the ${ac} a free user's sub-part lock (${id}) names section ${sec} only and buys it ${JSON.stringify(L)}`);
+        }
+        await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1200);
+        const LL = await pg.evaluate('(()=>{const l=document.querySelector("#lArt .acLock"); return l?l.textContent.replace(/\\s+/g," "):""})()');
+        ok(LL.includes(`737 (${PRICE[2].price_usd}$ سنوياً)`) && LL.includes(`(${PRICE[3].price_usd}$ سنوياً)`) && /A380/.test(LL), `sections: a library lesson's lock still names both airliner sections «${LL.slice(0, 120)}»`);
+      } catch (e) { fails.push(`sections: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`sections: ${e}`)); await ctx.close(); }
     // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
     // no month buttons; with v2 sales off both stay as they were
     for (const on of [true, false]) {
