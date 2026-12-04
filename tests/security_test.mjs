@@ -1,6 +1,7 @@
 // npm run test:security — sections, entitlements, payments, webhooks, vouchers, admin and paid-content protection (v2).
 // In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
 import crypto from "node:crypto"; import fs from "node:fs"; import zlib from "node:zlib"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import LEAK from "./lib/leak.cjs";   // the leak tripwires (PLAN 0.1), shared with review_book_test and c172_gen_test
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
@@ -775,38 +776,55 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
   ok(bad.every((x) => x === "/account/"), "L1: an off-site ?next= (backslash, tab, //, scheme) goes to /account/ " + JSON.stringify(bad));
   ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/E002/?a=1#q")) === "/c172/lessons/engineer/E002/?a=1#q", "L1: a path on this site is kept"); }
 
-// ---- paid content is not in the publish folder
+// ---- paid content is not in the publish folder, nor in the Claude copies (PLAN 0.1: leak tripwires before any Cessna code enters the page)
+// Each file is searched as tests/lib/leak.cjs expands it: its text, its \u escapes decoded, and every {z,n} raw-deflate payload opened
+// (the page's ILDATA today). The tripwire: no BIRJIS_C172_REVIEW (the private review payload) and no paid field as an object key.
+{ const st = { opened: 0, failed: 0 }, z = (t) => zlib.deflateRawSync(Buffer.from(t, "utf8")).toString("base64"), inner = '{"description_ar":"x"}', mid = `const Y={n:${inner.length},z:"${z(inner)}"}`;
+  ok(LEAK.tripHits(`var X={z:"${z(mid)}",zn:${Buffer.byteLength(mid)}};`, st).length === 1 && st.opened === 2 && LEAK.tripHits("x={pilot_notes_ar:[]}").length === 1 && LEAK.tripHits("window.BIRJIS_C172_REVIEW={}").length === 1
+    && !LEAK.tripHits("L.description_ar.map(f);x?.objectives_ar;const n=1,z=2").length && LEAK.expand("\\u0633\\u064a").includes("سي"),
+    "leak tripwire self-test: a paid key inside a payload inside a payload is found, the review payload's name too; reading a field is not a hit; \\u escapes are decoded"); }
 const site = path.join(ROOT, "dist/site");
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+const lessonFiles = ["engineer", "pilot"].flatMap((t) => { const dd = path.join(ROOT, "content/c172/lessons", t); return fs.existsSync(dd) ? fs.readdirSync(dd).map((x) => path.join(dd, x)) : []; });
+const free = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, `content/catalog/${t}.json`)))) if (!seen.has(c.module)) { seen.add(c.module); free.add(c.id); } }
+const lessonProbes = [];   // one sentence of every paid lesson's first text block
+for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
+  const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (probe) lessonProbes.push([L.id, probe]); }
+// part cards: function_ar is public, description/inspection/pilot notes are paid; a sentence that also appears in a free (public) lesson is
+// public anyway, so it is no probe
+const partDir = path.join(ROOT, "content/c172/parts"), partProbes = [];
+const publicText = lessonFiles.filter((lf) => free.has(path.basename(lf, ".json"))).map((lf) => fs.readFileSync(lf, "utf8")).join("\n");
+for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const P = JSON.parse(fs.readFileSync(path.join(partDir, pf)));
+  const cand = [P.description_ar || "", ...(P.inspection_ar || []), ...(P.pilot_notes_ar || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
+  for (const probe of cand.slice(0, 3)) partProbes.push([P.id, probe]); }
+// the tripwire and the lesson and part probes over a set of files; returns their expanded texts
+const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 }, pages = files.map((f) => LEAK.expand(fs.readFileSync(f, "utf8"), st)), rel = (i) => path.relative(ROOT, files[i]);
+  let trips = 0, leaks = 0, pleaks = 0;
+  pages.forEach((txt, i) => { for (const h of LEAK.hitsIn(txt)) { trips++; console.log("LEAK tripwire", rel(i), h); } });
+  for (const [id, probe] of lessonProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { leaks++; console.log("LEAK", id, "in", rel(i)); } });
+  for (const [id, probe] of partProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", id, "in", rel(i)); } });
+  ok(!trips && !st.failed && st.opened >= minPayloads, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key in ${where} (${files.length} files, ${st.opened} compressed payloads opened${st.failed ? ", " + st.failed + " UNREADABLE" : ""})`);
+  ok(pleaks === 0, `no paid part-card text in ${where} (${partProbes.length} probes)`);
+  ok(leaks === 0, `no paid lesson text in ${where} (${lessonProbes.length} lessons probed, ${files.length} files)`);
+  return pages; };
 if (fs.existsSync(site)) {
-  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
   const files = walk(site).filter((f) => /\.(html|js|json|txt|xml|css|webmanifest)$/.test(f));
-  const lessonFiles = ["engineer", "pilot"].flatMap((t) => { const dd = path.join(ROOT, "content/c172/lessons", t); return fs.existsSync(dd) ? fs.readdirSync(dd).map((x) => path.join(dd, x)) : []; });
-  const free = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, `content/catalog/${t}.json`)))) if (!seen.has(c.module)) { seen.add(c.module); free.add(c.id); } }
-  let leaks = 0, probes = 0;
-  for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
-    const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (!probe) continue; probes++;
-    for (const f of files) if (fs.readFileSync(f, "utf8").includes(probe)) { leaks++; console.log("LEAK", L.id, "in", path.relative(ROOT, f)); } }
-  // part cards: function_ar is public, description/inspection/pilot notes are paid
-  const partDir = path.join(ROOT, "content/c172/parts"); let pleaks = 0, pprobes = 0;
-  const pages = files.map((f) => fs.readFileSync(f, "utf8"));
-  // a sentence that also appears in a free (public) lesson is public anyway: skip it as a probe
-  const publicText = lessonFiles.filter((lf) => free.has(path.basename(lf, ".json"))).map((lf) => fs.readFileSync(lf, "utf8")).join("\n");
-  for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const P = JSON.parse(fs.readFileSync(path.join(partDir, pf)));
-    const cand = [P.description_ar || "", ...(P.inspection_ar || []), ...(P.pilot_notes_ar || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
-    for (const probe of cand.slice(0, 3)) { pprobes++; pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", P.id, "in", path.relative(ROOT, files[i])); } }); } }
-  ok(pprobes === 0 || pleaks === 0, `no paid part-card text in dist/site (${pprobes} probes)`);
+  const pages = scan(files, "dist/site", 1);   // 1: the page's ILDATA is opened
   const lp = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).probes || [] : [];
-  const page = fs.readFileSync(path.join(site, "index.html"), "utf8"); let lleaks = 0; for (const pr of lp) if (page.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
+  const page = fs.readFileSync(path.join(site, "index.html"), "utf8"), pageX = pages[files.indexOf(path.join(site, "index.html"))]; let lleaks = 0; for (const pr of lp) if (pageX.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
   ok(lp.length > 10 && lleaks === 0, `no paid airliner-library text in the site page (${lp.length} probes)`);
   // the English of those lessons left the page's compressed dictionary (const ILDATA) too: decode it and look for the moved sentences
   const LJ = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {};
   if (LJ.en_probes) { const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";
     let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
     ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`); }
-  ok(leaks === 0, `no paid lesson text in dist/site (${probes} lessons probed, ${files.length} files)`);
   // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
   ok(seedHs.length >= 5 && seedPlain.length === 5 && sleaks === 0 && !walk(site).some((f) => /seed/i.test(path.basename(f))), `no seed code, seed hash or seed module in dist/site (${seedHs.length} hashes, ${files.length} files)`);
 }
+// the Claude copies: the plain one (build.sh) and the public link (dist/app, from tools/pages/review_book.mjs when it has run). They keep the
+// airliner library by design, so only the Cessna probes and the tripwire apply. dist/review is the private review copy and is not searched.
+{ const app = path.join(ROOT, "dist/app"), copies = [path.join(ROOT, "dist/aircraft-atlas.html"), ...(fs.existsSync(app) ? fs.readdirSync(app).filter((f) => f.endsWith(".html")).map((f) => path.join(app, f)) : [])].filter((f) => fs.existsSync(f));
+  if (copies.length) scan(copies, "the Claude copies (dist/aircraft-atlas.html" + (copies.length > 1 ? ", dist/app" : "") + ")", 1); }
 console.log(fails ? `SECURITY FAILED: ${fails} of ${n}` : `SECURITY OK: ${n} checks`); process.exit(fails ? 1 : 0);

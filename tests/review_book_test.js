@@ -6,6 +6,7 @@
 // Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const LEAK = require('./lib/leak.cjs');   // the leak tripwires (PLAN 0.1), shared with security_test and c172_gen_test
 const ROOT = path.dirname(__dirname), DIR = ROOT + '/dist/review', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
 const F = (f, hash = '') => pathToFileURL(path.join(DIR, f)).href + hash;
@@ -123,9 +124,14 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         const body = m[2].replace(/<p class="lead">[\s\S]*?<\/p>/g, (x) => (m[1].startsWith('part-') ? '' : x))   // a part's function is public (the viewer's data)
           .replace(/<p class="disclaimer"[^>]*>[\s\S]*?<\/p>/g, '');   // and so is the educational-use notice
         for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40) paid.add(x); } }
-      const app = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(APP, f), 'utf8')])), appText = Object.fromEntries(files.map((f) => [f, flat(app[f])]));
+      // searched as tests/lib/leak.cjs expands a file: its text, its \u escapes decoded and every {z,n} raw-deflate payload opened
+      const st = { opened: 0, failed: 0 }, app = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(APP, f), 'utf8')])), appText = Object.fromEntries(files.map((f) => [f, LEAK.expandParts(app[f], 3, st).map(flat).join(' \n ')]));
       const leaks = [...paid].filter((x) => files.some((f) => appText[f].includes(x)));
-      ok(paid.size > 3000 && !leaks.length, `dist/app holds no paragraph of the ${paid.size} paid lesson and part-card texts ${leaks.slice(0, 2).map((x) => x.slice(0, 60)).join(' | ')}`);
+      ok(paid.size > 3000 && !leaks.length && st.opened >= 1 && !st.failed, `dist/app holds no paragraph of the ${paid.size} paid lesson and part-card texts (${st.opened} compressed payloads opened) ${leaks.slice(0, 2).map((x) => x.slice(0, 60)).join(' | ')}`);
+      // the tripwire: no private review payload (BIRJIS_C172_REVIEW) and no paid field as an object key, in dist/app nor in the plain Claude copy
+      const plain = ROOT + '/dist/aircraft-atlas.html', trips = [...files.map((f) => ['dist/app/' + f, app[f]]), ...(fs.existsSync(plain) ? [['dist/aircraft-atlas.html', fs.readFileSync(plain, 'utf8')]] : [])]
+        .flatMap(([f, t]) => LEAK.tripHits(t).map((h) => `${f}: ${h}`));
+      ok(fs.existsSync(plain) && !trips.length, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key (${LEAK.PAID_FIELDS.join(', ')}) in dist/app or dist/aircraft-atlas.html ${trips.slice(0, 3).join(' | ')}`);
       // the markup of the two new pages (their styles hold the site's .badge-draft class, unused), and the app's links
       const markup = (h) => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '');
       const bad = [...['c172.html', 'lessons.html'].filter((f) => /نسخة المراجعة|مسودة|قيد المراجعة|class="badge-draft"|href="index\.html#|href="atlas\.html"/.test(markup(app[f]))),
