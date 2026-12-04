@@ -30,6 +30,17 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     return { pg, ctx, errs };
   }
   const AIRLINER = /737|A380|BOEING|AIRBUS|747/i;
+  // rays from the camera to 27 points of a box (the whole aircraft, or a part's meshes) that a visible hangar mesh cuts (the crane, the
+  // lights: the overhead set ignores picking, so its triangles are tested directly)
+  const hangarBlocks = (pg, id) => pg.evaluate((id) => { const cs = GL.camState(), t = new THREE.Vector3().fromArray(cs.t), B = GL.dbg(), ap = GL.ap();
+    if (!ap || GL.getEnv() !== 'hangar') return -1;
+    const cam = new THREE.Vector3(t.x + cs.r * Math.sin(cs.phi) * Math.sin(cs.theta), t.y + cs.r * Math.cos(cs.phi), t.z + cs.r * Math.sin(cs.phi) * Math.cos(cs.theta));
+    const bb = new THREE.Box3(); if (id) (B.byId[id] || []).forEach(m => bb.expandByObject(m)); else bb.setFromObject(B.root);
+    const meshes = []; ap.group.updateMatrixWorld(true); ap.group.traverse(m => { if (!m.isMesh) return; for (let q = m; q; q = q.parent) if (!q.visible) return; meshes.push(m); });
+    const rc = new THREE.Raycaster(); let n = 0;
+    for (const x of [0, 0.5, 1]) for (const y of [0.05, 0.5, 1]) for (const z of [0, 0.5, 1]) { const p = new THREE.Vector3(bb.min.x + x * (bb.max.x - bb.min.x), bb.min.y + y * (bb.max.y - bb.min.y), bb.min.z + z * (bb.max.z - bb.min.z)), d = p.clone().sub(cam), L = d.length();
+      rc.set(cam, d.normalize()); rc.far = L * 0.98; const hits = []; meshes.forEach(m => THREE.Mesh.prototype.raycast.call(m, rc, hits)); if (hits.length) n++; }
+    return n; }, id || null);
 
   // 1. with 3D
   { const { pg, ctx, errs } = await page();
@@ -52,6 +63,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('(()=>{ const t=document.getElementById("hud").textContent; return [c7Fact("engine.power"),c7Fact("weight.max_takeoff_landing")].every(f=>f&&t.includes(f)); })()'), 'HUD numbers are verified facts');
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
+    ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
     const pt = await pg.evaluate(() => { const p = GL.project('c7_fuselage'), r = document.getElementById('gl').getBoundingClientRect(); return p && p.ok ? { x: r.left + p.x, y: r.top + p.y } : null; });
     ok(!!pt, 'the fuselage is on screen');
     if (pt) { await pg.mouse.click(pt.x, pt.y); await pg.waitForTimeout(700); const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_'), 'a click on the model picks a Cessna part: ' + sel); }
@@ -59,6 +71,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const id of ['c7_wing', 'c7_crankcase', 'c7_g1000_displays_gi275']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const c = await pg.evaluate(() => ({ open: !document.getElementById('card').hidden, t: document.getElementById('card').innerText, fig: !!document.querySelector('#cFig img'), xray: S.xray }));
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
+      if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, id) === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
     // X-ray shows the internal parts
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
