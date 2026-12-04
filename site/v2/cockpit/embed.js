@@ -1,0 +1,270 @@
+// Birjis interactive Cessna 172S cockpit: an original SVG panel (G1000 NXi-style, 2017–2022 or 2023+, and a classic six-pack).
+// The panel is never mirrored (dir=ltr) — only cards and text are RTL. Every hotspot is <g role="button" tabindex="0" aria-label>.
+// Modes: explore (free) · «أين الجهاز؟» quiz · checklist (our own words, refer to the POH) · simple simulation (no physics) · failures.
+// Hotspot texts come from content/c172/cockpit.json; airspeed arcs, standard rate and the gyro realign interval from the facts (opts.facts).
+//
+// mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
+// the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
+// opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b")
+//       facts ({key:{value,unit,status}}) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
+//       theme ("light"|"dark": the tokens of .cockpit-app[data-theme], base.css)
+// The animation loop runs only while a moving mode is open, the root is in the document and the page is visible; unmount() stops it for good
+// and empties the root.
+import CK from "../../../content/c172/cockpit.json" with { type: "json" };
+import { el, g, text, asiDial, attitude, altimeter, turnCoordinator, headingCard, vsiDial, gauge, knob, key, rocker } from "./instruments.js";
+
+const HS = Object.fromEntries(CK.hotspots.map((h) => [h.id, h]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// localStorage can be missing or throw (a Claude artifact with blocked storage, a private window): every read and write is guarded
+const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع للمشتركين في قسم سيسنا 172</h3><p class="muted">الاستكشاف مجاني للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال ضمن الاشتراك السنوي.</p><a class="btn" href="/account/?buy=1">اشترك أو فعّل كوداً</a></div>`;
+const THEMES = ["light", "dark"];
+
+export function mountCockpit(root, opts = {}) {
+  const F = opts.facts || {}, store = opts.storage || safeStorage, lockHTML = typeof opts.lockHTML === "function" ? opts.lockHTML : DEFAULT_LOCK;
+  const range = (k) => String(F[k]?.value ?? "").split("–").map(Number);
+  const ARCS = { white: range("speed.arc_white"), green: range("speed.arc_green"), yellow: range("speed.arc_yellow"), red: Number(F["speed.redline"]?.value) };
+  const STD = Number(F["phak.standard_rate"]?.value) || 3, REALIGN = Number(F["phak.hi_realign"]?.value) || 15;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const factTxt = (s) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; return f ? `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>` : "؟"; });
+  const ids = (h) => (Array.isArray(h) ? h : String(h || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
+  let PAID = !!opts.paid, dead = false;
+  let panel = opts.panel === "classic" ? "classic" : "nxi", variant = ["2017-2022", "2023+"].includes(opts.variant) ? opts.variant : store.get("birjis-ck-var") || "2023+", modeName = "explore", HL = ids(opts.highlight);
+  if (!["2017-2022", "2023+"].includes(variant)) variant = "2023+";
+  const setTheme = (t) => { if (THEMES.includes(t)) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme"); };
+  setTheme(opts.theme);
+  root.innerHTML = `<div class="ck-top toolbar">
+  <div class="tabs" role="tablist" aria-label="اللوحة"><button role="tab" data-p="nxi">G1000 NXi-style</button><button role="tab" data-p="classic">كلاسيكية</button></div>
+  <label class="ck-var">النسخة <select id="ckVar"><option value="2017-2022">2017–2022 (احتياطي ميكانيكي)</option><option value="2023+">2023+ (GI 275، بلا فاكيوم)</option></select></label></div>
+  <div class="tabs ck-modes" role="tablist" aria-label="الوضع"><button role="tab" data-m="explore">استكشاف</button><button role="tab" data-m="quiz">أين الجهاز؟</button><button role="tab" data-m="check">قائمة الفحص</button><button role="tab" data-m="sim">محاكاة</button><button role="tab" data-m="fail">أعطال</button></div>
+  <div class="ck-stage"><div class="ck-svgwrap" dir="ltr"></div><div class="ck-zoom"><button data-z="in" aria-label="تكبير">＋</button><button data-z="out" aria-label="تصغير">－</button><button data-z="0" aria-label="إعادة الحجم">⤢</button></div></div>
+  <div class="ck-side"><div id="ckMode"></div><div id="ckCard" class="card" hidden aria-live="polite"></div></div>
+  <details class="mod"><summary>كل نقاط اللوحة (قائمة نصية)</summary><ul class="items" id="ckList"></ul></details>
+  <p class="muted" style="font-size:13px">لوحة أصلية مرسومة لبيرجس للتعليم فقط، وليست صورة جهاز حقيقي. استخدم دائماً دليل POH لطائرتك وقائمة فحصها.</p>`;
+  const wrap = root.querySelector(".ck-svgwrap"), cardBox = root.querySelector("#ckCard"), modeBox = root.querySelector("#ckMode");
+  root.querySelector("#ckVar").value = variant;
+  let svg, inst = {}, spots = {}, vb = [0, 0, 1600, 900];
+
+  function hot(id, parent, draw) {   // a hotspot: role=button, focusable, 44px-ish targets drawn bigger than the art when small
+    const h = HS[id]; if (!h) { const k = g({}, parent); draw(k); return k; }
+    const k = g({ class: "hs", "data-id": id, role: "button", tabindex: 0, "aria-label": `${h.name_ar} (${h.name_en})` }, parent); draw(k);
+    spots[id] = k; return k;
+  }
+  function build() {
+    wrap.innerHTML = ""; spots = {}; inst = {};
+    svg = el("svg", { viewBox: vb.join(" "), class: "ck-svg", role: "img", "aria-label": panel === "nxi" ? "لوحة سيسنا 172S بأسلوب G1000 NXi" : "لوحة سيسنا 172 الكلاسيكية" }, wrap);
+    el("rect", { x: 0, y: 0, width: 1600, height: 900, fill: "#55595f" }, svg); el("rect", { x: 0, y: 0, width: 1600, height: 66, fill: "#1a1b1e" }, svg);
+    el("rect", { x: 0, y: 545, width: 1600, height: 355, fill: "#4a4e54" }, svg);
+    hot("magnetic_compass", svg, (k) => { el("rect", { x: 768, y: 6, width: 64, height: 50, rx: 8, fill: "#111" }, k); text("N 3 6", 800, 31, { "font-size": 13 }, k); });
+    if (panel === "nxi") nxi(); else classic();
+    lower();
+    for (const [id, k] of Object.entries(spots)) { k.addEventListener("click", () => tap(id)); k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(id); } }); }
+    // touch targets: every hotspot gets an invisible hit area of at least 52×52 panel units (≥ 24 CSS px at the phone's starting zoom)
+    for (const k of Object.values(spots)) { try { const b = k.getBBox(), W = Math.max(52, b.width), H = Math.max(52, b.height); k.prepend(el("rect", { x: b.x - (W - b.width) / 2, y: b.y - (H - b.height) / 2, width: W, height: H, fill: "transparent" })); } catch {} }
+    if (matchMedia("(max-width: 720px)").matches && vb[2] === 1600) vb = [0, 60, 860, 483.75];   // phones start zoomed in (drag to pan, pinch to zoom)
+    svg.setAttribute("viewBox", vb.join(" "));
+    list(); highlight(HL.filter((x) => spots[x])); zoomInit();
+  }
+  function nxi() {
+    hot("aoa_indicator", svg, (k) => { el("rect", { x: 720, y: 10, width: 30, height: 46, rx: 5, fill: "#111" }, k); for (const [y, c] of [[16, "#e0453a"], [27, "#e6b33a"], [38, "#2fa86a"]]) el("path", { d: `M727 ${y} l8 6 l8 -6`, stroke: c, "stroke-width": 3, fill: "none" }, k); });
+    // PFD
+    hot("pfd", svg, (k) => { el("rect", { x: 30, y: 80, width: 610, height: 455, rx: 16, fill: "#24262a", stroke: "#3a3d44", "stroke-width": 3 }, k); el("rect", { x: 95, y: 108, width: 480, height: 360, fill: "#000" }, k); });
+    const scr = g({}, svg);
+    hot("attitude", scr, (k) => (inst.pfdAtt = attitude(335, 270, 0, k, { square: true, w: 480, h: 360 })));
+    hot("airspeed_tape", scr, (k) => (inst.tapeIas = tape(110, 140, 70, 260, k, { ppu: 4, arcs: true })));
+    hot("altitude_tape", scr, (k) => (inst.tapeAlt = tape(490, 140, 76, 260, k, { ppu: 0.6, step: 20, label: 100, top: 13000 })));
+    inst.vsBar = g({}, scr); el("rect", { x: 568, y: 160, width: 7, height: 220, fill: "#111" }, inst.vsBar); inst.vsPtr = el("rect", { x: 566, y: 268, width: 11, height: 4, fill: "#fff", class: "mv" }, inst.vsBar);
+    hot("hsi", scr, (k) => { el("circle", { cx: 335, cy: 400, r: 66, fill: "rgba(27,29,33,.92)" }, k); inst.pfdHsi = headingCard(335, 400, 62, k, { rose: false }); });
+    el("rect", { x: 95, y: 468, width: 480, height: 0, fill: "#000" }, scr);
+    inst.pfdTurn = el("path", { d: "M335 330 h0", stroke: "#ff3bd4", "stroke-width": 5, class: "mv" }, scr);
+    hot("pfd_softkeys", svg, (k) => { for (let i = 0; i < 12; i++) key(100 + i * 39.5, 490, 34, 18, "", k); });
+    for (const [id, x, y] of [["nav_vol_id", 62, 130], ["nav_ff_transfer", 62, 180], ["nav_knob", 62, 240]]) hot(id, svg, (k) => (id.endsWith("transfer") ? key(x - 20, y - 10, 40, 20, "↔", k, { size: 13 }) : knob(x, y, id === "nav_knob" ? 22 : 16, k)));
+    for (const [id, x, y, lab] of [["com_vol_sq", 608, 130], ["com_ff_transfer", 608, 180, "↔"], ["com_knob", 608, 240], ["crs_baro", 608, 305], ["joystick", 608, 360], ["direct_to", 590, 408, "D→"], ["menu", 626, 408, "MENU"], ["fpl", 590, 432, "FPL"], ["proc", 626, 432, "PROC"], ["clr", 590, 456, "CLR"], ["ent", 626, 456, "ENT"], ["fms_knob", 608, 500]])
+      hot(id, svg, (k) => (lab ? key(x - 17, y - 10, 34, 20, lab, k, { size: 8 }) : knob(x, y, ["com_knob", "fms_knob", "crs_baro"].includes(id) ? 20 : 15, k)));
+    // audio panel with the red DISPLAY BACKUP button
+    hot("audio_panel", svg, (k) => { el("rect", { x: 650, y: 80, width: 100, height: 455, rx: 10, fill: "#202226", stroke: "#3a3d44", "stroke-width": 2 }, k); for (let i = 0; i < 9; i++) key(662, 100 + i * 38, 76, 26, ["COM1", "COM2", "NAV1", "NAV2", "MKR", "DME", "PA", "SPKR", "PILOT"][i], k, { size: 9 }); });
+    hot("display_backup", svg, (k) => key(662, 470, 76, 40, "DISPLAY BACKUP", k, { fill: "#8a1f1a", size: 8 }));
+    // MFD with the engine strip (EIS) and the AFCS keys on its bezel
+    hot("mfd", svg, (k) => { el("rect", { x: 760, y: 80, width: 610, height: 455, rx: 16, fill: "#24262a", stroke: "#3a3d44", "stroke-width": 3 }, k); inst.mfdScr = el("rect", { x: 820, y: 108, width: 480, height: 360, fill: "#0b1626" }, k);
+      inst.mfdMap = g({}, k); for (let i = 0; i < 6; i++) el("path", { d: `M${950 + i * 50} 120 q40 160 -20 340`, stroke: "#163a2a", "stroke-width": 26, fill: "none" }, inst.mfdMap); el("path", { d: "M1120 280 l12 -30 l12 30 l-12 -8 z", fill: "#fff" }, inst.mfdMap); });
+    hot("eis_strip", svg, (k) => (inst.eis = eis(822, 110, k)));
+    hot("hdg_knob", svg, (k) => knob(792, 130, 15, k)); hot("alt_knob", svg, (k) => knob(792, 470, 18, k));
+    hot("afcs_keys", svg, (k) => { ["AP", "FD", "NAV", "ALT", "VS", "FLC", "HDG", "APR", "VNV", "UP", "DN"].forEach((t, i) => key(774 + (i % 2) * 0, 165 + i * 25, 36, 20, t, k, { size: 8 })); });
+    // standby: three mechanical instruments (2017–2022) or one GI 275 (2023+)
+    if (variant === "2017-2022") hot("standby_2017_2022", svg, (k) => { inst.sbAsi = asiDial(1460, 145, 52, ARCS, k); inst.sbAi = attitude(1460, 290, 52, k); inst.sbAlt = altimeter(1460, 440, 52, k); });
+    else hot("standby_gi275", svg, (k) => { el("rect", { x: 1392, y: 190, width: 136, height: 136, rx: 18, fill: "#1b1d21", stroke: "#3a3d44", "stroke-width": 3 }, k); inst.sbAi = attitude(1460, 258, 0, k, { square: true, w: 112, h: 112 }); text("STBY", 1460, 340, { "font-size": 10, fill: "#a1a1aa" }, k); });
+  }
+  function classic() {
+    hot("annunciators", svg, (k) => { el("rect", { x: 240, y: 76, width: 330, height: 26, rx: 4, fill: "#101114" }, k); inst.ann = {}; [["OIL PRESS", 290], ["L VAC", 380], ["VAC R", 450], ["VOLTS", 525]].forEach(([t, x]) => (inst.ann[t] = text(t, x, 89, { "font-size": 11, fill: "#333" }, k))); });
+    hot("clock_oat_voltmeter", svg, (k) => { el("circle", { cx: 100, cy: 160, r: 46, fill: "#0c0d0f", stroke: "#3a3d44", "stroke-width": 6 }, k); text("12:00", 100, 160, { "font-size": 13 }, k); });
+    hot("ammeter_vacuum", svg, (k) => (inst.vac = gauge(100, 420, 46, { min: 0, max: 10, bands: [[4.5, 5.5, "#2fa86a"]], label: "SUCTION" }, k)));
+    hot("asi", svg, (k) => (inst.asi = asiDial(250, 200, 72, ARCS, k))); hot("ai", svg, (k) => (inst.ai = attitude(420, 200, 72, k))); hot("altimeter", svg, (k) => (inst.alt = altimeter(590, 200, 72, k)));
+    hot("turn_coordinator", svg, (k) => (inst.tc = turnCoordinator(250, 390, 72, k))); hot("heading_indicator", svg, (k) => (inst.hi = headingCard(420, 390, 72, k))); hot("vsi", svg, (k) => (inst.vsi = vsiDial(590, 390, 72, k)));
+    hot("tach", svg, (k) => (inst.tach = gauge(760, 300, 62, { min: 0, max: 3500, label: "RPM ×100", bands: [[2100, Number(F["engine.tach_redline"]?.value) || 2700, "#2fa86a"]], marks: [{ v: Number(F["engine.tach_redline"]?.value) || 2700 }] }, k)));
+    hot("radio_stack", svg, (k) => { for (let i = 0; i < 4; i++) { el("rect", { x: 880, y: 90 + i * 100, width: 300, height: 82, rx: 6, fill: "#151619", stroke: "#3a3d44" }, k); el("rect", { x: 900, y: 108 + i * 100, width: 150, height: 30, fill: "#2b0d0d" }, k); text(["COM/NAV", "COM/NAV", "XPDR", "AUDIO"][i], 1110, 123 + i * 100, { "font-size": 11, fill: "#9aa" }, k); } });
+    hot("fuel_qty_l_r", svg, (k) => { gauge(1280, 140, 42, { min: 0, max: 1, label: "FUEL L", bands: [[0, 0.1, "#c0392b"]] }, k).set(0.8); gauge(1400, 140, 42, { min: 0, max: 1, label: "FUEL R", bands: [[0, 0.1, "#c0392b"]] }, k).set(0.75); });
+    hot("oil_temp_press", svg, (k) => { gauge(1280, 270, 42, { min: 0, max: 1, label: "OIL T", bands: [[0.25, 0.8, "#2fa86a"]] }, k).set(0.55); gauge(1400, 270, 42, { min: 0, max: 1, label: "OIL P", bands: [[0.35, 0.75, "#2fa86a"]] }, k).set(0.6); });
+    hot("egt", svg, (k) => gauge(1280, 400, 42, { min: 0, max: 1, label: "EGT" }, k).set(0.5));
+    hot("elt_remote", svg, (k) => key(1450, 380, 70, 34, "ELT", k, { size: 10 }));
+  }
+  function lower() {
+    const L = svg;
+    hot("master_switch", L, (k) => { rocker(70, 600, 34, 60, "ALT", k, { red: true }); rocker(108, 600, 34, 60, "BAT", k, { red: true }); });
+    if (panel === "nxi") { hot("stby_batt_switch", L, (k) => { rocker(170, 600, 34, 60, "STBY BATT", k); el("circle", { cx: 187, cy: 588, r: 6, fill: "#2a5e3a", class: "lamp" }, k); });
+      hot("avionics_switch", L, (k) => { rocker(230, 600, 30, 60, "BUS1", k); rocker(264, 600, 30, 60, "BUS2", k); });
+      hot("electrical_switches", L, (k) => ["BCN", "LAND", "TAXI", "NAV", "STRB", "PITOT"].forEach((t, i) => rocker(330 + i * 40, 600, 32, 60, t, k)));
+      hot("dimming_panel", L, (k) => [0, 1, 2, 3].forEach((i) => knob(620 + i * 38, 625, 13, k)));
+      hot("hour_meter", L, (k) => key(220, 700, 60, 26, "00000", k, { size: 10 }));
+      hot("power_outlet_12v_10a", L, (k) => el("circle", { cx: 330, cy: 712, r: 14, fill: "#111", stroke: "#888" }, k));
+      hot("aux_audio_jack", L, (k) => el("circle", { cx: 380, cy: 712, r: 9, fill: "#111", stroke: "#888" }, k));
+      hot("chart_light_dimmer", L, (k) => knob(430, 712, 13, k));
+      hot("alt_static_valve", L, (k) => key(470, 700, 50, 24, "ALT STAT", k, { size: 8 }));
+      hot("cabin_heat", L, (k) => key(560, 700, 50, 24, "HEAT", k, { fill: "#6b1d18", size: 9 })); hot("cabin_air", L, (k) => key(620, 700, 50, 24, "AIR", k, { fill: "#1d3f6b", size: 9 }));
+      hot("elt_remote", L, (k) => key(690, 700, 50, 24, "ELT", k, { size: 9 }));
+      hot("cb_ess_bus", L, (k) => cbRow(70, 800, 4, "ESS", k)); hot("cb_avn_bus1", L, (k) => cbRow(190, 800, 4, "AVN1", k)); hot("cb_avn_bus2", L, (k) => cbRow(310, 800, 4, "AVN2", k));
+      hot("cb_bus1", L, (k) => cbRow(430, 800, 5, "BUS1", k)); hot("cb_bus2", L, (k) => cbRow(570, 800, 5, "BUS2", k)); hot("cb_xfeed", L, (k) => cbRow(710, 800, 2, "XFEED", k));
+      hot("ga_button", L, (k) => key(745, 610, 30, 20, "GA", k, { size: 9 }));
+      hot("ap_trim_disconnect", L, (k) => key(1210, 850, 40, 20, "AP/TRIM", k, { fill: "#8a1f1a", size: 7 })); hot("mic_switch", L, (k) => key(1260, 850, 30, 20, "PTT", k, { size: 8 }));
+      hot("hand_mic", L, (k) => el("rect", { x: 1500, y: 640, width: 40, height: 70, rx: 12, fill: "#151619", stroke: "#666" }, k));
+    } else {
+      hot("light_switches_breakers", L, (k) => { ["BCN", "LAND", "TAXI", "NAV", "STRB"].forEach((t, i) => rocker(170 + i * 40, 600, 32, 60, t, k)); cbRow(70, 800, 10, "BREAKERS", k); });
+      hot("pitot_heat", L, (k) => rocker(380, 600, 32, 60, "PITOT", k));
+      hot("dimmers", L, (k) => [0, 1, 2, 3].forEach((i) => knob(470 + i * 36, 625, 12, k)));
+      hot("alt_static", L, (k) => key(760, 720, 50, 22, "ALT STAT", k, { size: 7 }));
+      hot("cabin_heat_air", L, (k) => { key(560, 700, 50, 24, "HEAT", k, { fill: "#6b1d18", size: 9 }); key(620, 700, 50, 24, "AIR", k, { fill: "#1d3f6b", size: 9 }); });
+    }
+    hot("ignition_switch", L, (k) => { knob(110, 715, 26, k, { color: "#1a1c20" }); text("OFF R L BOTH START", 110, 752, { "font-size": 7, fill: "#ccc" }, k); });
+    hot("throttle", L, (k) => { el("rect", { x: 795, y: 620, width: 14, height: 70, fill: "#888" }, k); el("circle", { cx: 802, cy: 615, r: 20, fill: "#111", stroke: "#555", "stroke-width": 2 }, k); });
+    hot("mixture", L, (k) => { el("rect", { x: 863, y: 620, width: 12, height: 70, fill: "#888" }, k); el("circle", { cx: 869, cy: 615, r: 17, fill: "#b8322c", stroke: "#701", "stroke-width": 2 }, k); });
+    hot("flap_lever_indicator", L, (k) => { el("rect", { x: 940, y: 600, width: 40, height: 100, rx: 6, fill: "#1a1c20" }, k); ["0", "10", "20", "FULL"].forEach((t, i) => text(t, 1000, 612 + i * 26, { "font-size": 9 }, k)); inst.flap = el("rect", { x: 946, y: 606, width: 28, height: 14, rx: 3, fill: "#ddd", class: "mv" }, k); });
+    hot("parking_brake", L, (k) => key(700, 760, 60, 24, "PARK BRK", k, { size: 8 }));
+    hot("fuel_shutoff_valve", L, (k) => { el("rect", { x: 820, y: 770, width: 30, height: 40, rx: 4, fill: "#b8322c" }, k); text("FUEL", 835, 790, { "font-size": 7 }, k); });
+    hot("trim_wheel_indicator", L, (k) => { el("rect", { x: 900, y: 740, width: 26, height: 110, rx: 10, fill: "#1a1c20" }, k); for (let i = 0; i < 9; i++) el("line", { x1: 902, y1: 748 + i * 12, x2: 924, y2: 748 + i * 12, stroke: "#555" }, k); });
+    hot("fuel_selector", L, (k) => { el("circle", { cx: 835, cy: 862, r: 30, fill: "#2b2e33", stroke: "#666", "stroke-width": 2 }, k); text("BOTH", 835, 835, { "font-size": 8 }, k); text("L", 800, 865, { "font-size": 9 }, k); text("R", 870, 865, { "font-size": 9 }, k); inst.sel = el("rect", { x: 830, y: 838, width: 10, height: 30, fill: "#ddd", class: "mv" }, k); });
+    hot("control_wheel", L, (k) => { for (const cx of [340, 1260]) el("path", { d: `M${cx - 120} 900 q0 -70 50 -78 h140 q50 8 50 78`, stroke: "#151619", "stroke-width": 22, fill: "none", "stroke-linecap": "round" }, k); });
+  }
+  const cbRow = (x, y, n, label, k) => { for (let i = 0; i < n; i++) { el("circle", { cx: x + 12 + i * 26, cy: y, r: 9, fill: "#111", stroke: "#888" }, k); } text(label, x + (n * 26) / 2, y + 22, { "font-size": 8, fill: "#ccc" }, k); };
+  function tape(x, y, w, h, parent, { ppu, step = 10, label = 20, arcs = false, top: topV }) {
+    const k = g({}, parent), id = "tc" + Math.random().toString(36).slice(2, 7), cp = el("clipPath", { id }, el("defs", {}, k)); el("rect", { x, y, width: w, height: h }, cp);
+    el("rect", { x, y, width: w, height: h, fill: "rgba(0,0,0,.55)" }, k); const inner = g({ "clip-path": `url(#${id})` }, k), mv = g({ class: "mv" }, inner), mid = y + h / 2;
+    if (arcs) for (const [[a, b], c] of [[ARCS.white, "#fff"], [ARCS.green, "#2fa86a"], [ARCS.yellow, "#e6b33a"]]) if (!isNaN(a)) el("rect", { x: x + w - 6, y: mid - b * ppu, width: 5, height: (b - a) * ppu, fill: c }, mv);
+    const top = topV || (arcs ? 220 : 20000); for (let v = 0; v <= top; v += step) { const yy = mid - v * ppu; el("line", { x1: x + w - 16, y1: yy, x2: x + w - 6, y2: yy, stroke: "#fff" }, mv); if (v % label === 0) text(String(v), x + w / 2 - 6, yy, { "font-size": 13 }, mv); }
+    el("rect", { x: x - 2, y: mid - 15, width: w + 4, height: 30, fill: "#000", stroke: "#fff" }, k); const read = text("0", x + w / 2, mid, { "font-size": 16 }, k);
+    return { set: (v) => { mv.setAttribute("transform", `translate(0 ${v * ppu})`); read.textContent = String(Math.round(v)); } };
+  }
+  function eis(x, y, k) { el("rect", { x, y, width: 110, height: 356, fill: "#111" }, k); const rpm = gauge(x + 55, y + 55, 42, { min: 0, max: 3000, bands: [[2100, Number(F["engine.tach_redline"]?.value) || 2700, "#2fa86a"]], marks: [{ v: Number(F["engine.tach_redline"]?.value) || 2700 }] }, k);
+    const rt = text("0", x + 55, y + 112, { "font-size": 15 }, k); text("RPM", x + 55, y + 128, { "font-size": 9, fill: "#aaa" }, k);
+    ["FFLOW GPH", "OIL PSI", "OIL °F", "FUEL QTY GAL", "EGT / CHT", "BUS VOLTS M/E", "BATT AMPS M/S"].forEach((t, i) => { text(t, x + 55, y + 150 + i * 29, { "font-size": 8, fill: "#aaa" }, k); el("rect", { x: x + 12, y: y + 158 + i * 29, width: 86, height: 5, fill: "#2fa86a", opacity: 0.8 }, k); });
+    return { set: (v) => { rpm.set(v); rt.textContent = String(Math.round(v / 10) * 10); } }; }
+
+  // ---- cards, list, highlight
+  function tap(id) { if (modeName === "quiz") return quizAnswer(id); showCard(id); }
+  function showCard(id) { const h = HS[id]; if (!h) return; Object.values(spots).forEach((s) => s.classList.remove("sel")); spots[id]?.classList.add("sel");
+    cardBox.hidden = false; cardBox.innerHTML = `<h3 style="margin-top:0">${esc(h.name_ar)}</h3><p class="muted" dir="ltr" style="text-align:end">${esc(h.name_en)}</p><p>${factTxt(h.desc_ar)}</p>
+    ${h.checklist_steps?.length ? `<p class="muted">في قائمة الفحص: ${h.checklist_steps.map(esc).join("، ")}</p>` : ""}${h.needs_review?.length ? `<p class="chip draft">قيد التحقق: ${h.needs_review.map((n) => esc(n.claim_ar)).join(" · ")}</p>` : ""}`; }
+  function list() { const ul = root.querySelector("#ckList"); ul.innerHTML = Object.keys(spots).filter((id) => HS[id]).map((id) => `<li><a href="#" data-id="${id}"><span class="t">${esc(HS[id].name_ar)}</span><small class="muted" dir="ltr">${esc(HS[id].name_en)}</small></a></li>`).join("");
+    ul.onclick = (e) => { const a = e.target.closest("[data-id]"); if (!a) return; e.preventDefault(); tap(a.dataset.id); spots[a.dataset.id]?.focus(); }; }
+  function highlight(ids) { Object.values(spots).forEach((s) => s.classList.remove("hl")); ids.forEach((i) => spots[i]?.classList.add("hl")); if (ids[0]) showCard(ids[0]); }
+
+  // ---- zoom and pan (pinch on phones, wheel/drag on desktop)
+  function zoomInit() { const ptrs = new Map(); let last = null;
+    const apply = () => svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
+    const zoom = (f, cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2) => { const w = Math.min(1600, Math.max(300, vb[2] * f)), h = (w * 900) / 1600; vb = [cx - ((cx - vb[0]) * w) / vb[2], cy - ((cy - vb[1]) * h) / vb[3], w, h]; clamp(); apply(); };
+    const clamp = () => { vb[0] = Math.min(1600 - vb[2], Math.max(0, vb[0])); vb[1] = Math.min(900 - vb[3], Math.max(0, vb[1])); };
+    const toSvg = (e) => { const r = svg.getBoundingClientRect(); return [vb[0] + ((e.clientX - r.left) / r.width) * vb[2], vb[1] + ((e.clientY - r.top) / r.height) * vb[3]]; };
+    svg.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey && vb[2] === 1600) return; e.preventDefault(); const [x, y] = toSvg(e); zoom(e.deltaY > 0 ? 1.15 : 0.87, x, y); }, { passive: false });
+    svg.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, e); last = null; });
+    svg.addEventListener("pointermove", (e) => { if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, e);
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (last) zoom(last / d, ...toSvg({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 })); last = d; }
+      else if (ptrs.size === 1 && vb[2] < 1600) { const r = svg.getBoundingClientRect(); vb[0] -= ((e.clientX - prev.clientX) / r.width) * vb[2]; vb[1] -= ((e.clientY - prev.clientY) / r.height) * vb[3]; clamp(); apply(); } });
+    const up = (e) => { ptrs.delete(e.pointerId); last = null; }; svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+    root.querySelector(".ck-zoom").onclick = (e) => { const z = e.target.closest("button")?.dataset.z; if (z === "in") zoom(0.75); else if (z === "out") zoom(1.33); else if (z === "0") { vb = [0, 0, 1600, 900]; apply(); } }; }
+
+  // ---- simulation state (no physics: the sliders set what the instruments show)
+  const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, hiDrift: 0, alt_static: false, vac: false, backup: false, t: 0, pulse: 0 };
+  // the loop: `want` = a moving mode is open; a frame is drawn only while the root is in the document and the page is visible
+  let raf = 0, lastT = 0, want = false;
+  function step(t) { const dt = Math.min(0.1, (t - (lastT || t)) / 1000); lastT = t; S.t += dt;
+    const tau = 2.5; S.vsShown += (S.vs + S.pulse - S.vsShown) * (1 - Math.exp(-dt / tau)); S.pulse *= Math.exp(-dt / 1.2);   // VSI lag: steady reading after a few seconds
+    const v = Math.max(30, S.ias) * 0.5144, rate = ((9.81 * Math.tan((S.roll * Math.PI) / 180)) / v) * (180 / Math.PI);   // turn rate from bank and speed
+    S.hdg = (S.hdg + rate * dt + 360) % 360; S.alt = Math.max(0, S.alt + (S.vs / 60) * dt); S.hiDrift += dt * (RM ? 0.02 : 0.08) * (S.vac ? 6 : 1);   // drift exaggerated for the demonstration
+    const altErr = S.alt_static ? 40 : 0, iasErr = S.alt_static ? 4 : 0, vacT = S.vac ? Math.min(1, S.t % 1000 / 20) : 0;
+    const ias = S.ias + iasErr, alt = S.alt + altErr, aiRoll = S.vac ? S.roll * (1 - vacT) + 25 * vacT : S.roll, aiPitch = S.vac ? S.pitch * (1 - vacT) - 6 * vacT : S.pitch;
+    inst.asi?.set(ias); inst.sbAsi?.set(ias); inst.tapeIas?.set(ias); inst.alt?.set(alt); inst.sbAlt?.set(alt); inst.tapeAlt?.set(alt);
+    inst.ai?.set(aiPitch, aiRoll); inst.pfdAtt?.set(S.pitch, S.roll); inst.sbAi?.set(S.pitch, S.roll);
+    inst.tc?.set(rate, STD); inst.hi?.set(S.hdg + S.hiDrift); inst.pfdHsi?.set(S.hdg); inst.vsi?.set(S.vsShown); inst.vsPtr?.setAttribute("y", 268 - Math.max(-110, Math.min(110, S.vsShown / 2000 * 110)));
+    inst.pfdTurn?.setAttribute("d", `M335 330 h${Math.max(-90, Math.min(90, (rate / STD) * 40))}`); inst.tach?.set(S.rpm); inst.eis?.set(S.rpm); inst.vac?.set(S.vac ? Math.max(0, 5 - S.t % 1000 / 3) : 5);
+    if (inst.ann) for (const t of ["L VAC", "VAC R"]) inst.ann[t].setAttribute("fill", S.vac ? "#e6b33a" : "#333");
+    const out = root.querySelector("#simOut"); if (out) out.innerHTML = `معدل الانعطاف <bdi>${rate.toFixed(1)}°/s</bdi> ${Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">انعطاف بالمعدل القياسي</span>' : ""} · <bdi>VSI</bdi> يُظهر <bdi>${Math.round(S.vsShown)}</bdi> من <bdi>${S.vs}</bdi> <bdi>ft/min</bdi> (يتأخر قليلاً) · انحراف مؤشر الاتجاه <bdi>${S.hiDrift.toFixed(1)}°</bdi>`; }
+  function frame(t) { raf = 0;
+    if (dead || !want) return;
+    if (!root.isConnected) { want = false; lastT = 0; detach(); return; }   // the cockpit left the page without unmount(): stop for good
+    if (document.hidden) { lastT = 0; return; }   // a hidden page draws nothing; onVisible starts the loop again
+    step(t); raf = requestAnimationFrame(frame); }
+  const stopLoop = () => { want = false; if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; };
+  const runLoop = () => { want = true; if (!raf && !dead) raf = requestAnimationFrame(frame); };
+  const onVisible = () => { if (dead) return; if (!root.isConnected) return detach(); if (!document.hidden && want && !raf) raf = requestAnimationFrame(frame); };
+  const detach = () => document.removeEventListener("visibilitychange", onVisible);
+  document.addEventListener("visibilitychange", onVisible);
+
+  // ---- modes
+  function setMode(m) { if (dead) return; modeName = m; root.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === m))); stopLoop(); Object.values(spots).forEach((s) => s.classList.remove("ok", "no", "step"));
+    if (m !== "explore" && !PAID) { modeBox.innerHTML = lockHTML(m); return; }
+    if (m === "explore") { modeBox.innerHTML = `<p class="muted">اضغط أي جهاز أو مفتاح لتعرف ما هو وماذا يفعل الطيار به. كبّر باصبعين على الهاتف.</p>`; runLoop(); }
+    if (m === "quiz") quizStart();
+    if (m === "check") checkStart();
+    if (m === "sim" || m === "fail") simUI(m); }
+  // «أين الجهاز؟»
+  let QZ = null;
+  function quizStart() { const ids = Object.keys(spots).filter((i) => HS[i]).sort(() => Math.random() - 0.5).slice(0, 10); QZ = { ids, i: 0, score: 0 }; quizAsk(); }
+  function quizAsk() { if (dead || modeName !== "quiz") return;
+    if (QZ.i >= QZ.ids.length) { modeBox.innerHTML = `<h3>النتيجة: <bdi>${QZ.score}</bdi> من <bdi>${QZ.ids.length}</bdi></h3><button class="btn" id="qzAgain">مرة ثانية</button>`; root.querySelector("#qzAgain").onclick = quizStart;
+      if (QZ.score >= 9) try { const p = JSON.parse(store.get("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.badges.includes("cockpit_master")) { p.badges.push("cockpit_master"); store.set("birjis-v2-progress", JSON.stringify(p)); } } catch {}
+      return; }
+    const id = QZ.ids[QZ.i]; modeBox.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(HS[id].name_ar)}؟</h3><p class="muted" dir="ltr" style="text-align:end">${esc(HS[id].name_en)}</p><p id="qzFb" aria-live="assertive"></p>`; }
+  function quizAnswer(id) { const need = QZ.ids[QZ.i], ok = id === need, fb = root.querySelector("#qzFb"); if (!fb || !spots[need]) return; spots[need].classList.add("ok"); if (!ok) spots[id]?.classList.add("no");
+    if (ok) QZ.score++; fb.textContent = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${HS[need].name_ar}`; QZ.i++; setTimeout(() => { if (dead) return; Object.values(spots).forEach((s) => s.classList.remove("ok", "no")); quizAsk(); }, ok ? 700 : 1800); }
+  // checklist (our own words; the order follows the reference sequence of the brief's appendix D — always use the POH checklist of your aircraft)
+  const STEPS_OF = () => [
+    ["", "قبل التشغيل", "أكمل الفحص الخارجي، وأحِط الركاب بالسلامة، واضبط المقاعد والأحزمة."], ["parking_brake", "قبل التشغيل", "اختبر الفرامل ثم ثبّت فرامل الوقوف."],
+    [panel === "nxi" ? "cb_ess_bus" : "light_switches_breakers", "قبل التشغيل", "تأكد أن كل قواطع الدوائر داخلة."], [panel === "nxi" ? "electrical_switches" : "light_switches_breakers", "قبل التشغيل", "المعدات الكهربائية كلها مطفأة."],
+    [panel === "nxi" ? "avionics_switch" : "radio_stack", "قبل التشغيل", "مفتاح الإلكترونيات مطفأ حتى لا تتعرض الأجهزة لتذبذب جهد التشغيل."], ["fuel_selector", "قبل التشغيل", "منتقي الوقود على «كلاهما» (BOTH)."], ["fuel_shutoff_valve", "قبل التشغيل", "صمام قطع الوقود مدفوع للداخل (الوقود يتدفق)."],
+    ["throttle", "التشغيل", "افتح الخانق قليلاً جداً."], ["mixture", "التشغيل", "الخليط على القطع الكامل في البداية."],
+    ...(panel === "nxi" ? [["stby_batt_switch", "التشغيل", "اختبر البطارية الاحتياطية: المصباح يبقى مضيئاً طوال الاختبار، ثم ضعها على وضع التسليح (ARM) وتأكد أن الشاشة الرئيسية اشتغلت."], ["eis_strip", "التشغيل", "لا علامات X حمراء على مؤشرات المحرك، وقراءات النواقل والبطارية ضمن ما تطلبه قائمة POH."]] : []),
+    ["", "التشغيل", "تأكد أن منطقة المروحة خالية تماماً من الناس والأشياء."], ["master_switch", "التشغيل", "المفتاح الرئيسي تشغيل."], [panel === "nxi" ? "electrical_switches" : "light_switches_breakers", "التشغيل", "ضوء المنارة تشغيل لتحذير من حولك."],
+    ["ignition_switch", "التشغيل", "أدر مفتاح الإشعال إلى البدء، وقدّم الخليط بنعومة عندما يدور المحرك، ثم اترك المفتاح يرجع إلى «كلاهما»."], [panel === "nxi" ? "eis_strip" : "oil_temp_press", "بعد التشغيل", "تأكد فوراً من ارتفاع ضغط الزيت، ومن أن المولد يشحن."],
+    [panel === "nxi" ? "avionics_switch" : "radio_stack", "بعد التشغيل", "الإلكترونيات تشغيل، ثم راجع قاعدة البيانات على الشاشة متعددة الوظائف."], [panel === "nxi" ? "crs_baro" : "altimeter", "بعد التشغيل", "اضبط مقياس الارتفاع (والاحتياطي) على الضغط المحلي."],
+    ["flap_lever_indicator", "بعد التشغيل", "القلّابات للأعلى."], ["parking_brake", "بعد التشغيل", "حرّر فرامل الوقوف عندما تكون جاهزاً للدرج."],
+  ];
+  function checkStart() { let i = 0; const STEPS = STEPS_OF(); const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
+      modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p><p class="muted">${esc(phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${STEPS.length}</bdi></p><p style="font-size:18px">${esc(t)}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>السابق</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "التالي" : "من البداية"}</button></div>`;
+      root.querySelector("#ckPrev").onclick = () => { i = Math.max(0, i - 1); show(); }; root.querySelector("#ckNext").onclick = () => { i = (i + 1) % STEPS.length; show(); }; }; show(); }
+  function simUI(m) { runLoop();
+    const sl = (k, label, min, max, step = 1) => `<label class="field">${label} <output id="o_${k}">${S[k]}</output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}"></label>`;
+    modeBox.innerHTML = m === "sim" ? `<p class="muted">حرّك المنزلقات وراقب الأجهزة. لا فيزياء هنا: الهدف فهم ماذا يعرض كل جهاز. أقواس عداد السرعة من بيانات الطائرة.</p>
+      <div class="sims">${sl("ias", "السرعة IAS (kt)", 0, 170)}${sl("alt", "الارتفاع (ft)", 0, 12000, 50)}${sl("pitch", "الميل الطولي °", -20, 20)}${sl("roll", "الميلان °", -45, 45)}${sl("vs", "معدل الصعود (ft/min)", -1500, 1500, 50)}${sl("rpm", "RPM", 0, 2800, 10)}</div>
+      <p id="simOut" class="muted"></p>${panel === "classic" ? `<button class="btn ghost" id="realign">اضبط مؤشر الاتجاه على البوصلة</button> <small class="muted">ينحرف الجيروسكوب مع الوقت: أعد ضبطه نحو كل ${REALIGN} دقيقة (مسرَّع هنا للعرض).</small>` : ""}`
+      : `<p class="muted">جرّب الأعطال وراقب كيف تتغير القراءات (القيم هنا للعرض فقط).</p><div class="toolbar"><button class="btn ghost" data-f="alt_static" aria-pressed="${S.alt_static}">مصدر الضغط الساكن البديل</button>${panel === "classic" ? `<button class="btn ghost" data-f="vac" aria-pressed="${S.vac}">فشل الفاكيوم</button>` : `<button class="btn ghost" data-f="backup" aria-pressed="${S.backup}">زر DISPLAY BACKUP</button>`}</div><p id="failOut"></p><p id="simOut" class="muted"></p>`;
+    modeBox.querySelectorAll("input[type=range]").forEach((r) => r.addEventListener("input", () => { S[r.dataset.k] = Number(r.value); modeBox.querySelector("#o_" + r.dataset.k).textContent = r.value; }));
+    modeBox.querySelector("#realign")?.addEventListener("click", () => (S.hiDrift = 0));
+    modeBox.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { const f = b.dataset.f; S[f] = !S[f]; b.setAttribute("aria-pressed", String(S[f])); const o = modeBox.querySelector("#failOut");
+      if (f === "alt_static") { if (S[f]) S.pulse = 500; o.textContent = S[f] ? "مع المصدر البديل (هواء المقصورة أقل ضغطاً): مقياس الارتفاع يقرأ أعلى قليلاً، والسرعة أعلى قليلاً، والـVSI يُظهر صعوداً لحظياً ثم يستقر." : ""; }
+      if (f === "vac") { S.t = 0; o.textContent = S[f] ? "فشل الفاكيوم: مؤشر الشفط ينخفض ويظهر تنبيه الفاكيوم، ومؤشرا الموقف والاتجاه يفقدان دقتهما تدريجياً. اعتمد على منسق الانعطاف (كهربائي) والبوصلة والأجهزة الهوائية." : ""; }
+      if (f === "backup") { inst.mfdScr?.setAttribute("fill", S[f] ? "#000" : "#0b1626"); inst.mfdMap?.setAttribute("visibility", S[f] ? "hidden" : "visible"); o.textContent = S[f] ? "الوضع الاحتياطي: الشاشة المتبقية تعرض معلومات الطيران الأساسية ومعها شريط المحرك. هذا ما يحدث أيضاً عند فشل إحدى الشاشتين." : ""; } })); }
+
+  root.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { panel = b.dataset.p; root.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-selected", String(x === b))); root.querySelector(".ck-var").hidden = panel !== "nxi"; build(); setMode(modeName); }));
+  root.querySelector("#ckVar").addEventListener("change", (e) => { variant = e.target.value; store.set("birjis-ck-var", variant); build(); setMode(modeName); });
+  root.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+  root.querySelector(`[data-p="${panel}"]`).setAttribute("aria-selected", "true"); root.querySelector(`[data-p="${panel === "nxi" ? "classic" : "nxi"}"]`).setAttribute("aria-selected", "false"); root.querySelector(".ck-var").hidden = panel !== "nxi";
+  build(); setMode("explore");
+
+  return {
+    spots: () => Object.keys(spots), S, setMode, setTheme,
+    get paid() { return PAID; },
+    // a sign-in or a payment after the mount: the open mode is drawn again (lock box or the mode itself)
+    setPaid(p) { if (dead) return; const was = PAID; PAID = !!p; if (was !== PAID) setMode(modeName); },
+    highlight(h) { if (dead) return; HL = ids(h); highlight(HL.filter((x) => spots[x])); },
+    setModesData() {},   // the paid mode texts (content/c172/cockpit-modes.json) arrive here once they leave this file
+    unmount() { if (dead) return; stopLoop(); dead = true; detach(); root.innerHTML = ""; root.removeAttribute("data-theme"); },
+  };
+}

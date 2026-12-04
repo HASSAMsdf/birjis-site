@@ -111,7 +111,26 @@ const ME = { user: { email: 't@example.com', ent: { 1: { live: true, expires_at:
   await pg.evaluate('__ck.setMode("sim"); __ck.S.roll=15; __ck.S.ias=90; __ck.S.vs=1000'); await pg.waitForTimeout(1500); const sim = await pg.textContent('#simOut'); ok(/معدل الانعطاف/.test(sim), 'cockpit: simulation readout'); const vs1 = await pg.evaluate('__ck.S.vsShown'); ok(vs1 > 100 && vs1 < 900, `cockpit: VSI lags (shows ${Math.round(vs1)} of 1000 after 1.5 s)`);
   await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click()); ok(/أعلى قليلاً/.test(await pg.textContent('#failOut')), 'cockpit: alternate static demo'); await pg.evaluate(() => document.querySelector('[data-f="backup"]').click()); ok(/الوضع الاحتياطي/.test(await pg.textContent('#failOut')), 'cockpit: DISPLAY BACKUP demo');
   await pg.evaluate(() => document.querySelector('[data-p="classic"]').click()); await pg.waitForTimeout(400); await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="vac"]').click()); ok(/الفاكيوم/.test(await pg.textContent('#failOut')), 'cockpit: classic panel and vacuum failure');
+  // the loop (site/v2/cockpit/embed.js): it draws only while the page is visible, stops for good on unmount() (which empties the cockpit)
+  // and when the cockpit leaves the document without one (the app's tab switch); __ck.S.t is the loop's clock
+  const tick = async () => { const a = await pg.evaluate('__ck.S.t'); await pg.waitForTimeout(400); return (await pg.evaluate('__ck.S.t')) - a; };
+  const hide = (h) => pg.evaluate((h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); }, h);
+  const runs = await tick(); await hide(true); await pg.waitForTimeout(100); const hid = await tick(); await hide(false); const back = await tick();
+  ok(runs > 0.1 && hid === 0 && back > 0.1, `cockpit: the loop runs (${runs.toFixed(2)} s), stands still while the page is hidden (${hid}), runs again when it shows (${back.toFixed(2)} s)`);
+  await pg.evaluate('__ck.unmount()'); const gone = await tick(), empty = await pg.evaluate('document.getElementById("cockpit").children.length');
+  ok(gone === 0 && empty === 0, `cockpit: after unmount() the loop is stopped (${gone}) and #cockpit is empty (${empty} children)`);
   pg._errs.forEach((e) => fails.push('cockpit: ' + e)); await pg.close();
+  pg = await page(); await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  const live = await tick(); await pg.evaluate('document.getElementById("cockpit").remove()'); await pg.waitForTimeout(100); const off = await tick();
+  ok(live > 0.1 && off === 0, `cockpit: taken out of the page without unmount(), the loop stops by itself (${live.toFixed(2)} s, then ${off})`);
+  pg._errs.forEach((e) => fails.push('cockpit loop: ' + e)); await pg.close();
+  // blocked storage (a Claude artifact, a private window): the cockpit still starts, and a variant change does not throw
+  pg = await page(); await pg.addInitScript(() => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage blocked'); } }); });
+  await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  await pg.evaluate(() => { const s = document.querySelector('#ckVar'); s.value = '2017-2022'; s.dispatchEvent(new Event('change')); }); await pg.waitForTimeout(200);
+  const sb = await pg.evaluate('({n:__ck.spots().length, std:__ck.spots().includes("standby_2017_2022"), blocked:(()=>{try{localStorage;return false}catch(e){return true}})()})');
+  ok(sb.blocked && sb.n >= 60 && sb.std && !pg._errs.length, `cockpit: with storage blocked it starts and switches to the 2017–2022 standby instruments ${JSON.stringify(sb)} ${pg._errs.join(' | ')}`);
+  await pg.close();
   // ---- account page («حسابي»): entitlements, renewal, prices in USD and IQD, reminder, code box, journey, payments
   pg = await page(); await pg.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: ['mock'],
     ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z', source: 'mock' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }], progress: {}, payments: [{ ref: 'BRJ-X', section_id: 1, provider: 'mock', amount: 15000, currency: 'IQD', status: 'paid', created_at: '2026-12-01T00:00:00Z' }],
