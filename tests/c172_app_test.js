@@ -84,6 +84,19 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const moved = Object.keys(p0).filter(k => Math.hypot(p1[k][0] - p0[k][0], p1[k][1] - p0[k][1], p1[k][2] - p0[k][2]) > 0.2);
     ok(moved.length === 4, 'explode moves the propeller, the engine, the wing and the wheels: ' + moved.join(' '));
     await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForTimeout(1200);
+    // «فكّ القطعة» moves what it names: every Cessna part offering it has meshes that answer for it (a group answers through its
+    // parts), and pulling the wing, the engine, the trim tab and a crankcase moves a visible mesh of it by more than 0.1 m
+    const pullable = await pg.evaluate(() => { const B = GL.dbg(); return C7_IDS.filter(id => !PARTS[id].parent && !(B.byId[id] || []).some(m => (m.userData.pg || []).some(q => q[0] === id && Math.hypot(q[1], q[2], q[3]) > 0))); });
+    ok(pullable.length === 0, 'every Cessna part with «فكّ القطعة» has a mesh it moves: ' + pullable.join(' '));
+    for (const id of ['c7_wing', 'c7_engine_io360', 'c7_elevator_trim_tab', 'c7_crankcase']) {
+      await pg.evaluate(`clearSel(); select(${JSON.stringify(id)})`); await pg.waitForTimeout(900);
+      const at = () => pg.evaluate((id) => { const B = GL.dbg(); return (B.byId[id] || []).filter(m => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }).map(m => { m.updateMatrixWorld(true); return new THREE.Vector3().setFromMatrixPosition(m.matrixWorld).toArray(); }); }, id);
+      const vis = await pg.evaluate('!document.getElementById("cPull").hidden'); const a = await at();
+      await pg.evaluate('document.getElementById("cPull").click()'); await pg.waitForTimeout(1500); const z = await at();
+      const mv = a.length && z.length === a.length ? Math.max(...a.map((p, i) => Math.hypot(z[i][0] - p[0], z[i][1] - p[1], z[i][2] - p[2]))) : 0;
+      ok(vis && mv > 0.1, `${id}: «فكّ القطعة» moves a visible mesh ${mv.toFixed(2)} m (${a.length} meshes)`);
+      await pg.evaluate('document.getElementById("cPull").click()'); await pg.waitForTimeout(300); }
+    await pg.evaluate('clearSel(); S.xray=false; syncDock(); GL.sync()'); await pg.waitForTimeout(300);
     // the hinged surfaces turn about their own hinge (the left aileron the other way)
     await pg.evaluate('GL.setAnim("c7_aileron", 1, false); GL.kick()'); await pg.waitForTimeout(400);
     const q = await pg.evaluate(() => { const B = GL.dbg(); return B.byId.c7_aileron.map(m => ({ mir: m.userData.mirror, x: +m.quaternion.x.toFixed(3) })); });

@@ -109,13 +109,18 @@ function c7BuildAircraft(opt){
   Object.keys(kids).forEach(id=>{ if(PARTS["c7_"+id]) PARTS["c7_"+id].kids=kids[id]; });
   /* explode: the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length */
   const exOf=g=>{ const e=new T.Vector3(); for(let q=g;q;q=q.parent){ const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],x[2])); } return e.applyMatrix4(ROT).divideScalar(c.L); };
+  /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
+     the airliners' default pull length, 052 PULLD [0,0.35,0]), so pulling the wing or the engine moves every mesh in it the same way */
+  const PL=0.35, pgC={};
+  const pgDir=q=>{ const k=q.userData.part_id; if(!pgC[k]){ const e=exOf(q); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
+  const pgOf=(o,pid)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
   const W=new T.Matrix4(), riders=[];
   M.root.traverse(o=>{
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
     const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
     const lay=P.int?"int":"ext", g=o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld)), m=new T.Mesh(g,B.mat(id,mkOf(pid,o.material),lay));
-    const d=exOf(pOf(o)||M.parts[pid]), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false};
+    const d=exOf(pOf(o)||M.parts[pid]), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg:pgOf(o,pid)};
     const pv=pivOf(o), own=pv&&pOf(pv);
     m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
     if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
@@ -126,8 +131,16 @@ function c7BuildAircraft(opt){
     B.root.add(m);
   });
   prepAnim(B);
+  const rid=[];
   riders.forEach(([m,hid])=>{ const host=(B.byId[hid]||[]).find(h=>h.parent===B.root); if(!host){ B.root.add(m); return; }
-    const p=host.userData.P||[0,0,0]; m.geometry.translate(-p[0],-p[1],-p[2]); m.userData.child=true; m.userData.cf=true; host.add(m); });
+    const p=host.userData.P||[0,0,0]; m.geometry.translate(-p[0],-p[1],-p[2]); m.userData.child=true; m.userData.cf=true; host.add(m); rid.push(m); });
+  /* a rider pulled by itself (the trim tab) comes off its host; pulled with its host's group it simply rides along (052 calls this
+     each frame with the pulled values and the pull length) */
+  const hq=new T.Quaternion(), rv=new T.Vector3();
+  B.c7Pull=(pulled,k)=>rid.forEach(m=>{ const u=m.userData, hp=m.parent.userData.pg||[]; let nv=0, g=null;
+    (u.pg||[]).forEach(q=>{ if(hp.some(z=>z[0]===q[0])) return; const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } });
+    if(!g){ m.position.set(0,0,0); return; }
+    rv.set(g[1],g[2],g[3]).multiplyScalar(nv*k).applyQuaternion(hq.copy(m.parent.quaternion).conjugate()); m.position.copy(rv); });
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
   return B;
