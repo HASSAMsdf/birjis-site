@@ -20,7 +20,9 @@
      ?ac=c172&tab=ckpt&hl=<hotspot>[,<hotspot>]&panel=classic|nxi (186e) and, later, the lessons' cockpit links. */
 const CK7={m:null,hl:"",panel:"",modes:null,obs:null};
 const CK7_TXT={
-  foot:["لوحة أصلية مرسومة لبيرجس بأسلوب G1000 NXi-style (وليست صورة لجهاز Garmin). Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.","An original panel drawn for Birjis in the G1000 NXi style (not a picture of a Garmin unit). Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries."],
+  /* foot: HTML. Each Latin run in its own <bdi> («Ltd.» with its period, which the bidi algorithm would otherwise carry to the far side of
+     «Garmin»); the English side stays plain text. The pair is keyed by that exact HTML (ilMixed translates the whole run, 138). */
+  foot:["لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.","An original panel drawn for Birjis in the G1000 NXi style (not a picture of a Garmin unit). Garmin and G1000 are trademarks of Garmin Ltd. or its subsidiaries."],
   miss:["قمرة السيسنا 172 التفاعلية لا تعمل في هذه النسخة من الصفحة.","The interactive Cessna 172 cockpit does not run in this copy of the page."]};
 c7Extra(Object.keys(CK7_TXT).map(k=>CK7_TXT[k]));
 /* where the paid mode texts live in this copy (see above) */

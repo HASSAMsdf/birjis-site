@@ -190,7 +190,7 @@ ${fn ? `<p class="lead">${fn}</p>` : ""}
 // ---------- cockpit page
 add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/",
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
-  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب G1000 NXi-style (وليست صورة لجهاز Garmin). Garmin وG1000 علامتان تجاريتان لـGarmin Ltd. أو شركاتها التابعة.</p><div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
+  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p><div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
 function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";
