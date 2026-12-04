@@ -106,6 +106,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // the Cessna's own library groups, part of the day and the offline AI index
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
     ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    // a row whose Arabic name ends in Latin text (the engine «… IO-360-L2A») keeps its flags whole after the name: the name is isolated
+    ok(await pg.evaluate(() => { const ix = uiIndex(), h = uiRow(ix.by.c7_engine_io360, null), d = document.createElement('div'); d.innerHTML = h; const b = d.querySelector('.uiRt b > bdi'); return !!b && /IO-360-L2A$/.test(b.textContent); }), 'library row: the part name sits in its own <bdi>');
     ok(String(ui.pod).startsWith('c7_'), 'part of the day is a Cessna part: ' + ui.pod);
     ok(ui.hits.length > 0 && ui.hits.every(h => h.startsWith('c7_')), 'the offline index on the Cessna finds Cessna parts only: ' + ui.hits.join(' '));
     // every tab and every dock control keeps 3D on

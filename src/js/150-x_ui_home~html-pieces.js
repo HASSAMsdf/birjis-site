@@ -26,7 +26,7 @@ function uiRow(r,rx){
   const p=PARTS[r.id], other=!partVisible(r.id);   /* (c7) a part of the other family counts as "other" too */
   return `<button type="button" class="uiRow${other?" uiOther":""}" data-pick="${r.id}" aria-pressed="${r.id===S.sel}"${other?' data-other="1"':""}>`
     +`<span class="uiLv" data-lv="${r.lv}" role="img" aria-label="${UI_LVN[r.lv]}"><i></i><i></i><i></i></span>`
-    +`<span class="uiRt"><b>${uiHl(p.ar,rx)}${p.only?`<em class="uiFlag">${jbOnlyTxt(p.only)} فقط</em>`:""}${p.int?'<em class="uiFlag">داخلية</em>':""}</b><small>${uiHl(p.en||"",rx)}</small></span>`
+    +`<span class="uiRt"><b><bdi>${uiHl(p.ar,rx)}</bdi>${p.only?`<em class="uiFlag">${jbOnlyTxt(p.only)} فقط</em>`:""}${p.int?'<em class="uiFlag">داخلية</em>':""}</b><small>${uiHl(p.en||"",rx)}</small></span>`
     +`<span class="uiTags"><span class="uiSy"><i class="uiDot" style="--c:var(--${p.sys})"></i>${esc(uiShort(p.sys))}</span><span class="uiMeta">${esc(((p.ata||"").replace(/\s*\/.*$/,"")).replace(/^ATA\s*/,"ATA "))}</span></span></button>`;
 }
 function uiPager(total,pg){
