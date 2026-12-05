@@ -542,6 +542,38 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       ok(s.strips === 1 && s.live.every((t) => !t) && s.buy.every(Boolean), 'section cards: after sign-out every card offers «اشترك» again ' + JSON.stringify(s));
     } catch (e) { fails.push(`section cards: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`section cards: ${e}`)); await ctx.close(); }
+  // the notebook's downloads (143 nbDlSave): on the website (no window.claude) the PNG dialog's «تنزيل» and an attachment's «تنزيل» are
+  // plain download links, as before; in a Claude copy granted the downloads capability (window.claude.use("downloads"), mocked here)
+  // the same clicks save through it with the file's own Blob and the browser downloads nothing; a refusal other than «declined» says so
+  for (const claude of [false, true]) { const T = claude ? 'notebook in a Claude copy' : 'notebook on the website';
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+    try {
+      await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+      if (claude) await pg.addInitScript(() => { window.__saves = []; window.__dlMode = 'ok';
+        const dl = Object.freeze({ save: (q) => { window.__saves.push({ filename: q.filename, blob: q.data instanceof Blob, type: q.data && q.data.type, size: q.data && q.data.size });
+          return window.__dlMode === 'ok' ? Promise.resolve({ status: 'saved' }) : Promise.reject({ code: window.__dlMode, message: 'refused' }); } });
+        window.claude = Object.freeze({ use: (n) => Promise.resolve(n === 'downloads' ? dl : null) }); });
+      await pg.goto(URL); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      await pg.evaluate('setTab("notes")'); await pg.waitForTimeout(1200);
+      const dlName = async (sel) => { const p = pg.waitForEvent('download', { timeout: claude ? 4000 : 15000 }).then((d) => d.suggestedFilename(), () => null); await pg.click(sel); await pg.waitForTimeout(400); return p; };
+      await pg.click('#nbPng'); await pg.waitForSelector('#nbPngDl', { timeout: 8000 }); await pg.waitForTimeout(500);   // the dialog settles (a click on a link that is being replaced downloads nothing)
+      const png = await dlName('#nbPngDl');
+      await pg.evaluate(async () => { document.getElementById('nbPngX').click(); await nbPutMedia({ id: nbId(), page: NB.cur.id, kind: 'image', mime: 'image/png', blob: new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], { type: 'image/png' }), dur: 0, t: Date.now() }); await nbLoadMedia(); });
+      const att = await dlName('#nbList a[data-nbm]');
+      if (!claude) ok(png === 'birjis-note.png' && att === 'birjis-image-1.png', `${T}: «تنزيل» downloads the page picture and the attachment as before ` + JSON.stringify({ png, att }));
+      else {
+        const sv = await pg.evaluate('window.__saves');
+        ok(png === null && att === null && sv.length === 2 && sv[0].filename === 'birjis-note.png' && sv[0].blob && sv[0].type === 'image/png' && sv[0].size > 1000 && sv[1].filename === 'birjis-image-1.png' && sv[1].blob && sv[1].size === 8,
+          `${T}: «تنزيل» saves through the downloads capability (no browser download) ` + JSON.stringify({ png, att, sv }));
+        await pg.evaluate('window.__dlMode="rate_limited"'); await pg.click('#nbList a[data-nbm]'); await pg.waitForTimeout(300);
+        const st = await pg.evaluate('document.getElementById("nbSt").textContent');
+        await pg.evaluate('window.__dlMode="declined"; nbStatus("")'); await pg.click('#nbList a[data-nbm]'); await pg.waitForTimeout(300);
+        const st2 = await pg.evaluate('document.getElementById("nbSt").textContent');
+        ok(/طلب حفظ آخر مفتوح/.test(st) && st2 === '', `${T}: a busy save says so, a declined one says nothing ` + JSON.stringify({ st, st2 }));
+      }
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
