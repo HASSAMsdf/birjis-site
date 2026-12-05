@@ -2312,17 +2312,19 @@ LAB.electrical=function(P){
     var asx=bus0+(x1-bus0)*0.12; eWire(g,[[asx,eBy],[asx,aBy-16]],pw,cur*0.3,t,C,2); eWire(g,[[asx,aBy-4],[asx,aBy]],pw&&st.avn,cur*0.3,t,C,2);
     sw(g,asx,aBy-10,8,st.avn,C,null,{}); if(!M.ph) K.tx(g,EL.avs,asx+10,aBy-10,{s:8.5,c:C.muted,a:"left",mw:wd*0.2});
     /* loads hanging on the buses */
-    function ld(x,y,lab,on){ line(g,[[x,y],[x,y+s*0.9]],on?K.mix(C.panel,C.accent,0.7):K.mix(C.panel,C.ink,0.25),1.6); if(on) tokens(g,[[x,y],[x,y+s*0.9]],t,2,1.8,C.accent,10+cur*40);
-      var lw2=Math.min(s*4.4,(x1-bus0)*0.3); box(g,x-lw2/2,y+s*0.9,lw2,s*1.1,C,C.sys,{on:on}); K.tx(g,lab,x,y+s*1.45,{s:Math.max(8.5,M.sm-1),c:on?C.ink:C.muted,mw:lw2-4}); }
-    var lx=[0.35,0.6,0.85].map(function(f){ return bus0+(x1-bus0)*f; });
-    ld(lx[0],mBy,EL.lights,pw); ld(lx[1],mBy,EL.pitot,pw); ld(lx[2],mBy,EL.flaps,pw); ld(lx[1],eBy,EL.pfd,pw); ld(lx[1],aBy,EL.radio,pw&&st.avn);
+    function ld(x,y,lab,on,solo){ line(g,[[x,y],[x,y+s*0.9]],on?K.mix(C.panel,C.accent,0.7):K.mix(C.panel,C.ink,0.25),1.6); if(on) tokens(g,[[x,y],[x,y+s*0.9]],t,2,1.8,C.accent,10+cur*40);
+      var ls=Math.max(8.5,M.sm-1), lw2=solo?Math.min(Math.max(s*4.4,K.tw(g,lab,ls,400,false)+10),(x1-bus0)*0.6):Math.min(s*4.4,(x1-bus0)*0.3,lx[1]-lx[0]-6); box(g,x-lw2/2,y+s*0.9,lw2,s*1.1,C,C.sys,{on:on}); K.tx(g,lab,x,y+s*1.45,{s:ls,c:on?C.ink:C.muted,mw:lw2-4}); }
+    /* three loads on the main bus, a box narrower than their spacing (a phone spreads them over more of the bus) */
+    var lx=(M.ph?[0.28,0.57,0.86]:[0.35,0.6,0.85]).map(function(f){ return bus0+(x1-bus0)*f; });
+    ld(lx[0],mBy,EL.lights,pw); ld(lx[1],mBy,EL.pitot,pw); ld(lx[2],mBy,EL.flaps,pw); ld(lx[1],eBy,EL.pfd,pw,true); ld(lx[1],aBy,EL.radio,pw&&st.avn,true);   /* alone on their bus: as wide as the label */
     /* battery → BAT half → main bus */
     eBatt(g,bx,by,bw,bh,C,null,m.ib<-0.01); K.tx(g,EL.batt,bx+bw/2,by+bh*0.4,{s:M.sm,c:C.ink,w:600,mw:bw-6}); if(BV) K.tx(g,BV,bx+bw/2,by+bh*0.75,{s:8.5,c:C.muted,m:true});
     var dis=m.ib<-0.01, bpath=[[bx+bw,by+bh/2],[mx-10,by+bh/2],[mx-10,mBy],[bus0,mBy]];
     line(g,bpath,m.bat?K.mix(C.panel,C.accent,0.7):K.mix(C.panel,C.ink,0.25),2.4); if(dis) tokens(g,bpath,t,5,2.6,C.power,10+(-m.ib)*1.2);
     /* alternator → control unit → main bus */
     eAlt(g,ax,ay,ar,m.alt,t,C,m.alt); K.tx(g,EL.alt,ax,ay+ar+9,{s:M.sm,c:m.alt?C.ink:C.muted,w:600}); if(ARt&&!M.ph) K.tx(g,ARt,ax,ay-ar-8,{s:8.5,c:C.muted,m:true});
-    var ux=x0+bw*0.95, uw=Math.max(34,bw*0.62), uh=Math.max(16,hA*0.1); box(g,ux,ay-uh/2,uw,uh,C,C.sys,{on:m.alt,t:EL.acu,s:8.5});
+    /* the control unit box is as wide as its label (up to the wire that climbs to the bus) */
+    var ux=M.ph?ax+ar+8:x0+bw*0.95, uw=Math.min(Math.max(34,bw*0.62,K.tw(g,EL.acu,8.5,500,false)+10),mx+6-ux), uh=Math.max(16,hA*0.1); box(g,ux,ay-uh/2,uw,uh,C,C.sys,{on:m.alt,t:EL.acu,s:8.5});
     line(g,[[ax+ar,ay],[ux,ay]],m.alt?K.mix(C.panel,C.accent,0.7):K.mix(C.panel,C.ink,0.25),2.4);
     var apath=[[ux+uw,ay],[mx+10,ay],[mx+10,mBy],[bus0,mBy]]; line(g,apath,m.alt?K.mix(C.panel,C.accent,0.7):K.mix(C.panel,C.ink,0.25),2.4); if(m.alt&&m.ia>0) tokens(g,apath,t,6,2.6,C.accent,10+m.ia*1.2);
     /* master switch: split rocker */
