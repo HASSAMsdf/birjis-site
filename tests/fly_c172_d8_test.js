@@ -1,0 +1,162 @@
+// D8: the Cessna 172's companions in the Fly tab, in the real page (dist/site), Arabic and English:
+//   missions   «اهبط بالطيارات الثلاث» (allac) keeps the airliners' progress exactly; a Cessna landing fills «اهبط بالسيسنا» (c7land)
+//   texts      the setup form's scenario cards and help, the in-flight «?» panel and the engine-failure message are the Cessna's (no
+//              gear, spoilers, reverse, autothrottle), English in English; the 737's stay as they were
+//   ATC        VFR-style lines (takeoff clearance, the pattern at «the usual pattern altitude» with no number, cleared to land,
+//              maintain VFR, the engine-stop answer), no cleared altitude, no flight level / ILS / «the autopilot flares»
+//   over-G     161 s.ev.overG: OVER G and a red G row on the HUD, the coach's line with the verified limit in its caption, evLog once
+//   sound      a piston voice that follows s.rpm[0] (engine-cycle and firing frequencies), the stall horn from c7FlyHorn; none for the 737
+// usage: node tests/fly_c172_d8_test.js     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.woff2': 'font/woff2' };
+const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
+const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|autopilot/i;
+(async () => {
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(res => srv.listen(0, '127.0.0.1', res)); const URL = `http://127.0.0.1:${srv.address().port}/`;
+  // the autoplay switch lets the AudioContext run without a trusted click, so the sound graph's values move
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+  async function open(lang, init) {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"student","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));   // a signed-in student (the sign-in screen stays away; no address needed)
+    if (init) await pg.addInitScript(init);
+    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof c7Fly==="function"', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
+    if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900); }
+    return { pg, errs, close: () => ctx.close() };
+  }
+  const fly = async (pg, ac, scn, extra) => { await pg.evaluate(`setTab("fly"); FLY.opts.ac="${ac}"; FLY.opts.scn="${scn}"; FLY.opts.hints=false; ${extra || ''} document.querySelector("#flyGo").click()`);
+    await pg.waitForFunction(ac => FLY.on === true && FLY.key === ac && !!FLY.s, ac, { timeout: 30000 }); await pg.waitForTimeout(800); };
+  const stop = async pg => { await pg.evaluate('flyStop()'); await pg.waitForTimeout(400); };
+  const vis = (pg, sel) => pg.evaluate(sel => [...document.querySelectorAll(sel)].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed').map(e => e.textContent.trim().replace(/\s+/g, ' ')), sel);
+
+  // ---- 1. missions (Arabic page): two airliners landed before; the Cessna's landing leaves «الثلاث» at 2/3, the 747's completes it ----
+  { const P = await open('ar', () => { try { localStorage.setItem('birjis-xp', JSON.stringify({ f: 0, l: 0, aw: { 'landac:a380': 1, 'landac:b737': 1 } })); } catch (e) {} }), pg = P.pg;
+    const ms = () => pg.evaluate(() => { const m = {}; lvMissions().forEach(x => { m[x.m.id] = [x.p, x.m.goal, x.done]; }); return { allac: m.allac, c7land: m.c7land, keys: Object.keys(lvLoad().aw).filter(k => /^(landac|c7land):/.test(k)) }; });
+    const def = await pg.evaluate(() => { const a = LV_MS.find(m => m.id === 'allac'), c = LV_MS.find(m => m.id === 'c7land'); return { a: a && [a.ar, a.goal, a.pre], c: c && [c.ar, c.en, c.goal, c.pre] }; });
+    ok(def.a && def.a[0] === 'اهبط بالطيارات الثلاث' && def.a[1] === 3 && def.a[2] === 'landac:', `missions: «الثلاث» is as it was (${JSON.stringify(def.a)})`);
+    ok(def.c && def.c[0] === 'اهبط بالسيسنا' && def.c[1] === 'Land the Cessna' && def.c[3] === 'c7land:', `missions: «اهبط بالسيسنا» / "Land the Cessna" exists, counting c7land: (${JSON.stringify(def.c)})`);
+    const m0 = await ms();
+    await fly(pg, 'c172', 'approach'); await pg.evaluate('FLY.score={sink:120,off:1,td:300,ias:60,pitch:2,st:3,onRwy:true}; flyScore(FLY.score,false)'); await pg.waitForTimeout(200); const m1 = await ms(); await stop(pg);
+    await fly(pg, 'b747', 'approach'); await pg.evaluate('FLY.score={sink:120,off:1,td:300,ias:140,pitch:2,st:3,onRwy:true}; flyScore(FLY.score,false)'); await pg.waitForTimeout(200); const m2 = await ms(); await stop(pg);
+    ok(JSON.stringify(m0.allac) === '[2,3,false]' && JSON.stringify(m1.allac) === JSON.stringify(m0.allac), `missions: a Cessna landing leaves «الثلاث» unchanged (${JSON.stringify(m0.allac)} → ${JSON.stringify(m1.allac)})`);
+    ok(!m1.keys.includes('landac:c172') && m1.keys.some(k => /^c7land:c172/.test(k)) && JSON.stringify(m1.c7land) === '[1,1,true]', `missions: the Cessna's landing marks c7land:, not landac: (${m1.keys.join(' ')}; c7land ${JSON.stringify(m1.c7land)})`);
+    ok(JSON.stringify(m2.allac) === '[3,3,true]', `missions: the third airliner still completes «الثلاث» (${JSON.stringify(m2.allac)})`);
+    ok(!P.errs.length, `missions: no page errors (${P.errs.join(' | ')})`); await P.close(); }
+
+  for (const lang of ['ar', 'en']) {
+    const P = await open(lang), pg = P.pg, L = `[${lang}]`;
+    // ---- 2. the setup form and the help (the Cessna chip, then back to the 737) ----
+    await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(500);
+    await pg.evaluate('FLY.opts.ac="b737"; flySaveOpts(); setTab("fly")'); await pg.waitForTimeout(700); await pg.evaluate('document.querySelector(".fhelpd").open=true'); await pg.waitForTimeout(150);
+    const airScn = await vis(pg, '.flysetup [data-fo="scn"] small'), airHelp = await vis(pg, '.flysetup .fhelpd li');
+    await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="c172"]\').click()'); await pg.waitForTimeout(500);
+    const c7Scn = await vis(pg, '.flysetup [data-fo="scn"] small'), c7Help = await vis(pg, '.flysetup .fhelpd li');
+    await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="b737"]\').click()'); await pg.waitForTimeout(500);
+    const backScn = await vis(pg, '.flysetup [data-fo="scn"] small'), backHelp = await vis(pg, '.flysetup .fhelpd li');
+    ok(c7Scn.length >= 4 && JSON.stringify(c7Scn) !== JSON.stringify(airScn) && !c7Scn.some(t => /spoiler|reverse|عكس الدفع|السبويلر|ارفع العجلات|retract the gear/i.test(t)), `${L} setup: the Cessna's scenario cards are its own (${c7Scn.slice(0, 2).join(' | ')})`);
+    ok(c7Help.some(t => /fixed landing gear|العجلات ثابتة/.test(t)) && JSON.stringify(c7Help) !== JSON.stringify(airHelp), `${L} setup: the help names what the Cessna has not`);
+    ok(JSON.stringify(backScn) === JSON.stringify(airScn) && JSON.stringify(backHelp) === JSON.stringify(airHelp), `${L} setup: back on the 737, its cards and help are as they were`);
+    if (lang === 'en') { const leak = [...c7Scn, ...c7Help].filter(t => AR.test(t)); ok(!leak.length, `${L} setup: no Arabic in the Cessna's cards and help (${leak.join(' | ')})`); }
+
+    // ---- 3. the in-flight «?» panel and the engine-failure message ----
+    await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="c172"]\').click()'); await pg.waitForTimeout(300);
+    await fly(pg, 'c172', 'engineout', 'FLY.opts.atc=true;');
+    await pg.evaluate('flyAction("help")'); await pg.waitForTimeout(400); const c7Fly = await vis(pg, '#fHelp li'); await pg.evaluate('flyAction("help")'); await pg.waitForTimeout(150);
+    const H = await pg.evaluate(i => [C7F_HELP.none[i], C7F_HELP.keys[i]], lang === 'ar' ? 0 : 1);
+    ok(c7Fly.includes(H[0]) && c7Fly.includes(H[1]) && !c7Fly.some(t => /(^|[\s·])[GXR]\s/.test(t)) && (lang === 'ar' || !c7Fly.some(t => AR.test(t))), `${L} in flight: the «?» panel is the Cessna's (its keys without G, X, R)${lang === 'en' ? ', in English' : ''} (${c7Fly.slice(-3).join(' | ')})`);
+    const ef = await pg.evaluate(() => { const s = FLY.s; FLY.paused = true; s.parkBrake = false; FLY.brake = false; fphSetLever(s, 1); const sp = fphSpeeds(s); let t = 0;
+      while (t < 120 && !s.failDone) { FLY.stick.y = fphInfo(s).ias > sp.vr ? 0.6 : 0; flyStepFor(1 / 30); t += 1 / 30; } flyStepFor(0.3);
+      return { failDone: !!s.failDone, eng: s.eng[0], msgVar: FLY.msg, log: FAC.log.map(x => [x.en, x.ex.ar, x.ex.en]), done: Object.keys(FAC.done).filter(k => FAC.done[k]), altCl: FAC.altCl, want: C7F_B.efMsg }; });
+    await pg.waitForTimeout(500); const fMsg = await pg.evaluate('document.getElementById("fMsg").textContent');
+    ok(ef.failDone && ef.eng === false, `${L} engine-out: the scenario's failure stops the Cessna's engine`);
+    ok(lang === 'ar' ? fMsg === ef.want[0] : fMsg === ef.want[1], `${L} engine-out: the message is the single engine's («${fMsg}»)`);
+    ok(ef.log.some(l => l[0] === 'Birjis one, roger engine failure. Land at your discretion.') && ef.done.includes('c7ef'), `${L} ATC: the controller answers the engine stop`);
+    await pg.evaluate('FLY.paused=false'); await stop(pg);
+    await fly(pg, 'b737', 'engineout', 'FLY.opts.atc=true;');
+    const efA = await pg.evaluate(() => { const s = FLY.s; FLY.paused = true; s.parkBrake = false; FLY.brake = false; fphSetLever(s, 1); const sp = fphSpeeds(s); let t = 0;
+      while (t < 150 && !s.failDone) { FLY.stick.y = fphInfo(s).ias > sp.vr ? 0.6 : 0; flyStepFor(1 / 30); t += 1 / 30; } return { failDone: !!s.failDone, msg: FLY.msg, eo: FAC.log.map(x => x.en) }; });
+    ok(efA.failDone && efA.msg === 'فشل محرك! ثبّت الاتجاه بالدفّة' && efA.eo.includes('Birjis one, engine failure. Say your intentions.'), `${L} engine-out: the 737's message and controller are as they were («${efA.msg}»)`);
+    await pg.evaluate('FLY.paused=false'); await stop(pg);
+
+    // ---- 4. the controller: each scenario's line, the pattern after liftoff, no altitude, no airliner phrases; the 737's unchanged ----
+    const atc = {};
+    for (const scn of ['takeoff', 'approach', 'cruise']) {
+      await fly(pg, 'c172', scn, 'FLY.opts.atc=true;');
+      atc[scn] = await pg.evaluate(scn => { const s = FLY.s; FLY.paused = true; flyStepFor(0.5);
+        if (scn === 'takeoff') { s.parkBrake = false; FLY.brake = false; fphSetLever(s, 1); const sp = fphSpeeds(s); let t = 0;
+          while (t < 120 && !FAC.done.air) { FLY.stick.y = fphInfo(s).ias > sp.vr ? 0.5 : 0; flyStepFor(1 / 15); t += 1 / 15; if (!s.ground && s.last.agl > 30 && s.last.agl < 300) s.p.y += 130; } }   /* lifted off: past 400 ft at once (the line is under test, not the piloting) */
+        const el = document.getElementById('faAtc'), X = el && el.querySelector('.faatcX').textContent;
+        return { log: FAC.log.map(x => [x.en, x.ex.ar, x.ex.en, x.expect ? x.expect.ar : '', x.expect ? x.expect.en : '']), altCl: FAC.altCl, X }; }, scn);
+      await pg.evaluate('FLY.paused=false'); await stop(pg);
+    }
+    ok(atc.takeoff.log[0] && atc.takeoff.log[0][0] === 'Birjis one, runway three six, cleared for takeoff.', `${L} ATC: takeoff clearance first (${atc.takeoff.log.map(l => l[0]).join(' / ')})`);
+    ok(atc.takeoff.log.some(l => l[0] === 'Birjis one, climb to pattern altitude, make left traffic runway three six.' && /ارتفاع الدورة المعتاد/.test(l[1]) && /usual pattern altitude/.test(l[2]) && !/\d/.test(l[1].replace(/المدرج 36|runway 36/g, '')) && !/\d/.test(l[2].replace(/runway 36/g, ''))), `${L} ATC: after liftoff, the pattern at «ارتفاع الدورة المعتاد» with no altitude number`);
+    ok(atc.approach.log[0] && atc.approach.log[0][0] === 'Birjis one, runway three six, cleared to land.', `${L} ATC: on final, cleared to land`);
+    ok(atc.cruise.log[0] && atc.cruise.log[0][0] === 'Birjis one, radar contact. Maintain VFR.', `${L} ATC: in the cruise, maintain VFR`);
+    const all = [...atc.takeoff.log, ...atc.approach.log, ...atc.cruise.log, ...ef.log];
+    ok(!all.some(l => BAD.test(l.join(' '))), `${L} ATC: no flight level, thousand, ILS, flare or autopilot in the Cessna's lines (${all.filter(l => BAD.test(l.join(' '))).map(l => l[0]).join(' / ')})`);
+    ok([atc.takeoff, atc.approach, atc.cruise].every(a => a.altCl === null) && ef.altCl === null, `${L} ATC: no cleared altitude, so no altitude prompt`);
+    if (lang === 'en') ok(![atc.takeoff.X, atc.approach.X, atc.cruise.X].some(t => !t || AR.test(t)) && !all.some(l => AR.test(l[2] + l[4])), `${L} ATC: the strip's explanation is English (${atc.cruise.X})`);
+    await fly(pg, 'b737', 'cruise', 'FLY.opts.atc=true;');
+    const atcA = await pg.evaluate(() => { FLY.paused = true; flyStepFor(0.5); return { log: FAC.log.map(x => x.en), altCl: FAC.altCl }; });
+    ok(atcA.log[0] === 'Birjis one, maintain flight level three five zero. Radar contact.' && atcA.altCl === 35000, `${L} ATC: the 737's cruise is as it was (${atcA.log[0]}, ${atcA.altCl})`);
+    await pg.evaluate('FLY.paused=false'); await stop(pg);
+
+    // ---- 5. over-G: real with lowered limits; the HUD (drawn at a time in the warnings' lit phase), the coach, evLog ----
+    await fly(pg, 'c172', 'cruise');
+    const og = await pg.evaluate(() => { const s = FLY.s, A = s.A, lim = A.lim, r = {}; FLY.paused = true; FLY.evLog = []; let ft = null;
+      const f0 = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t) { if (ft) ft.push([String(t), String(this.fillStyle)]); return f0.apply(this, arguments); };
+      const hud = () => { ft = []; flyHud(fphInfo(s), 500); const f = ft; ft = null; const gi = f.findIndex(x => x[0] === 'G'); return { over: f.filter(x => x[0] === 'OVER G').length, gCol: gi >= 0 && f[gi + 1] ? f[gi + 1][1] : '' }; };
+      r.off = hud();
+      A.lim = Object.assign({}, lim, { nzPos: 0.5, nzPosFlaps: 0.5 }); flyStepFor(0.25); r.real = !!s.ev.overG; flyEvents(); flyEvents(); A.lim = lim; r.log1 = FLY.evLog.filter(x => x === 'over-g').length;
+      r.on = hud(); r.red = FH.red;
+      const ov = () => bobFlightCands(s, fphInfo(s)).filter(x => x.k === 'overg').map(x => [x.t, x.c || '', x.p]); r.up = ov(); const nz0 = s.last.nz, fl0 = s.flaps;
+      s.flaps = 1; r.dn = ov(); s.last.nz = -1.2; r.negFl = ov(); s.flaps = 0; r.neg = ov(); s.last.nz = nz0; s.flaps = fl0;
+      r.facts = [c7Fact('load.normal_pos_flaps_up'), c7Fact('load.normal_pos_flaps_down'), c7Fact('load.normal_neg_flaps_up')];
+      s.ev.overG = false; flyEvents(); r.after = ov().length; r.offAgain = hud(); s.ev.overG = true; flyEvents(); r.log2 = FLY.evLog.filter(x => x === 'over-g').length; s.ev.overG = false; flyEvents();
+      r.tr = [C7F_B.overg, C7F_B.overg_up, C7F_B.overg_dn, C7F_B.overg_neg].map(p => p ? ilT(p[0]) : '');
+      CanvasRenderingContext2D.prototype.fillText = f0; FLY.paused = false; return r; });
+    await stop(pg);
+    ok(og.real && og.log1 === 1, `${L} over-G: past the limit 161 sets s.ev.overG, and evLog gets "over-g" once (${og.log1})`);
+    ok(og.on.over > 0 && og.on.gCol === og.red && og.off.over === 0 && og.off.gCol !== og.red && og.offAgain.over === 0, `${L} over-G: OVER G and a red G row on the HUD only while it lasts`);
+    ok(og.up.length === 1 && og.up[0][2] === 3 && og.facts[0] && og.up[0][1].includes(og.facts[0]) && og.dn[0] && og.facts[1] && og.dn[0][1].includes(og.facts[1]) && og.neg[0] && og.facts[2] && og.neg[0][1].includes(og.facts[2]) && og.negFl[0] && og.negFl[0][1] === '' && og.after === 0,
+      `${L} over-G: the coach's line, its caption the verified limit that applies (${og.up[0] && og.up[0][1]} / ${og.dn[0] && og.dn[0][1]} / ${og.neg[0] && og.neg[0][1]})`);
+    ok(og.log2 === 2, `${L} over-G: a new excursion logs again (${og.log2})`);
+    if (lang === 'en') ok(og.tr.every(t => t && !AR.test(t)), `${L} over-G: the coach's lines translate to English (${og.tr[0]})`);
+    await fly(pg, 'b737', 'cruise');
+    const ogA = await pg.evaluate(() => { const s = FLY.s, r = { lim: !!s.A.lim }; FLY.paused = true; FLY.evLog = []; s.ev.overG = true; flyEvents(); r.cand = bobFlightCands(s, fphInfo(s)).filter(x => x.k === 'overg').length; r.log = FLY.evLog.length; s.ev.overG = false; FLY.paused = false; return r; });
+    ok(!ogA.lim && ogA.cand === 0 && ogA.log === 0, `${L} over-G: nothing for the 737`);
+    await stop(pg);
+
+    // ---- 6. sound (Arabic page only: language-independent): the piston voice follows the RPM, the horn the stall-warning margin ----
+    if (lang === 'ar') {
+      await pg.evaluate('ffSndToggle(true)'); await fly(pg, 'c172', 'cruise');
+      const step = (sec, fn) => pg.evaluate(([sec, fn]) => { const s = FLY.s; FLY.paused = true; if (fn) (new Function('s', fn))(s); if (sec) flyStepFor(sec); ffS.acc = 0.05; ffSndUpdate(fphInfo(s), s, 0.05); }, [sec, fn]);
+      const rd = () => pg.evaluate(() => { const P = ffS.p7, s = FLY.s; if (!P) return null; const v = a => a.value;
+        return { state: ffS.ctx.state, rpm: s.rpm[0], cyl: P.cyl, bl: P.bl, o: v(P.o.frequency), mo: v(P.mo.frequency), hg: v(P.hg.gain), ng: v(P.ng.gain), pg: v(P.pg.gain), hn: v(P.hn.gain), horn: c7FlyHorn(s, fphInfo(s)) }; });
+      await step(2, 'fphSetLever(s,1)'); await pg.waitForTimeout(600); const full = await rd();
+      await step(8, 'fphSetLever(s,0.25)'); await pg.waitForTimeout(600); const low = await rd();
+      await step(0, 's.ev.stall=true'); await pg.waitForTimeout(400); const horn = await rd();
+      await step(0, 's.ev.stall=false'); await pg.waitForTimeout(400); const hornOff = await rd();
+      await step(6, 's.eng[0]=false'); await pg.waitForTimeout(600); const off = await rd();
+      await pg.evaluate('FLY.paused=false'); await stop(pg);
+      const near = (a, b) => Math.abs(a - b) < Math.max(0.05, b * 0.01);
+      ok(full && full.state === 'running' && full.cyl > 0 && full.bl > 0, `sound: the Cessna's piston voice is built (${JSON.stringify(full && { state: full.state, cyl: full.cyl, bl: full.bl })})`);
+      ok(full && low && near(full.o, full.rpm / 120) && near(low.o, low.rpm / 120) && near(full.mo, full.rpm / 60 * full.cyl / 2) && near(low.mo, low.rpm / 60 * low.cyl / 2) && low.rpm < full.rpm - 300 && low.hg < full.hg,
+        `sound: the engine-cycle and firing frequencies follow the RPM (${full && Math.round(full.rpm)} rpm → ${full && full.o.toFixed(2)} / ${full && full.mo.toFixed(2)} Hz; ${low && Math.round(low.rpm)} rpm → ${low && low.o.toFixed(2)} / ${low && low.mo.toFixed(2)} Hz)`);
+      ok(horn && horn.horn && horn.hn > 0.1 && hornOff && !hornOff.horn && hornOff.hn < 0.01, `sound: the stall horn follows c7FlyHorn (${horn && horn.hn.toFixed(2)} → ${hornOff && hornOff.hn.toFixed(2)})`);
+      ok(off && off.hg < 0.01 && off.ng < 0.01, `sound: the firing stops with the engine (${off && off.hg.toFixed(3)} / ${off && off.ng.toFixed(3)}; windmilling ${off && Math.round(off.rpm)} rpm, swish ${off && off.pg.toFixed(3)})`);
+      await fly(pg, 'b737', 'cruise'); const a = await pg.evaluate(() => ({ p7: ffS.p7, ctx: !!ffS.ctx, nodes: ffS.nodes })); await stop(pg);
+      ok(a.ctx && a.p7 === null, `sound: none of it for the 737 (p7 ${a.p7}, ${a.nodes} nodes)`);
+      await pg.evaluate('ffSndToggle(false)');
+    }
+    ok(!P.errs.length, `${L} no page errors (${P.errs.join(' | ')})`); await P.close();
+  }
+  await b.close(); srv.close();
+  console.log(fails.length ? `FLY C172 D8 FAILED: ${fails.length} of ${n}` : `FLY C172 D8 OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

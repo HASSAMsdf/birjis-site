@@ -28,6 +28,7 @@ node tests/c172_app_test.js         # the Cessna as the fourth aircraft of the l
 node tools/pages/review_book.mjs    # the owner's private review copy (local only, never deployed): the labs test opens its app
 node tests/c172_labs_test.js        # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 node tests/ai_test.js
+node tests/fly_c172_d8_test.js      # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en
 node tests/regression.js
 node tests/security_test.mjs
 node tests/v2_ui_test.js
