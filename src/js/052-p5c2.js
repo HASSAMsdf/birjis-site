@@ -134,7 +134,9 @@ const GL = !HAS3D ? null : (()=>{
     ready=true;
   }
   function ndc(e){ const r=cvs.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); }
-  function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); const h=ray.intersectObjects(pick,false); return h.length?h[0].object.userData.id:null; }
+  function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); let h=ray.intersectObjects(pick,false);
+    if(ren.localClippingEnabled) h=h.filter(x=>{ const cp=x.object.material.clippingPlanes; return !cp||cp.every(q=>q.distanceToPoint(x.point)>=0); });   /* (c7) the Cessna's cutaway (186p): a click passes through the skin it cut away */
+    return h.length?h[0].object.userData.id:null; }
   function tap(e){ const id=hitId(e); if(id&&H.pick) H.pick(id); }
   function hover(e){
     if(hoverPend) return; hoverPend=true;
@@ -524,6 +526,10 @@ const GL = !HAS3D ? null : (()=>{
     lend:()=>{ if(!B) return null; lent=true; running=false; scene.remove(B.root); return B; },
     restore:()=>{ if(!B) return; B.root.position.set(0,0,0); B.root.quaternion.identity(); B.root.scale.set(1,1,1); scene.add(B.root); lent=false; for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; lastDoor=-1; applyEnvMode(); applyEnv(); sync(); dirty=true; },
     pose:()=>moveParts(performance.now()),
+    /* (c7) the Cessna's cutaway (186p): the clipping planes its shell materials carry are honoured only while this is on; this
+       renderer's alone (the flight draws with its own) */
+    setClip:on=>{ if(!ren) return; ren.localClippingEnabled=!!on; if(on) touched=true; dirty=true; shDirty=true; },   /* the turn-table stops: the cut faces the camera that opened it */
+    clipOn:()=>!!(ren&&ren.localClippingEnabled),
     info:()=>ren?{calls:ren.info.render.calls,tris:ren.info.render.triangles,geos:ren.info.memory.geometries,tex:ren.info.memory.textures,ap:airport?(()=>{ let n=0; airport.group.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine) n++; }); return n; })():0}:null,
     camState:()=>({r:sph.r,theta:sph.theta,phi:sph.phi,t:tgt.toArray(),goalR:goal.r,goalT:goal.t.toArray(),goalOn:goal.on,goalTh:vgoal?vgoal.theta:null,goalPh:vgoal?vgoal.phi:null,R0}),
     setCam:(th,ph,r,t)=>{ sph.theta=th; sph.phi=ph; sph.r=r; if(t) tgt.set(t[0],t[1],t[2]); goal.on=false; vgoal=null; touched=true; camEase=0.12; dirty=true; },

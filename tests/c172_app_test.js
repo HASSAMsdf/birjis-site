@@ -222,6 +222,42 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(300); await pg.evaluate('setAc("b737")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('!C7X.lab&&!document.getElementById("c7xRow")&&!document.getElementById("c7xBox")&&!document.getElementById("uiMore").classList.contains("c7x")&&GLOK'), 'E1: the lab ends with the aircraft, and an airliner\'s «المزيد» has no Cessna row');
     await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(800);
+    // E2 (186p): the cutaway. Clicked in «المزيد»: the app renderer's local clipping on, one plane on the shell materials only (paint,
+    // stripes, glass), the internal parts shown; a click where the near skin was cut away picks the part behind it; the slider moves
+    // the plane; its close button, the flight and an airliner leave no clipping anywhere
+    const pickAt = async (fr) => { const r = await pg.evaluate(() => { const b = document.getElementById('gl').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }), out = [];
+      for (const [fx, fy] of fr) { await pg.evaluate('clearSel()'); await pg.mouse.click(r[0] + r[2] * fx, r[1] + r[3] * fy); await pg.waitForTimeout(400); out.push(await pg.evaluate('S.sel?[S.sel,!!PARTS[S.sel].int]:null')); }
+      return out; };
+    const SIDE = 'clearSel(); GL.setCam(Math.PI/2,1.35,9,[0,1.1,-0.6])', FR = [[0.45, 0.5], [0.5, 0.55], [0.55, 0.45]];
+    await pg.evaluate(SIDE); await pg.waitForTimeout(400); const pk0 = await pickAt(FR);
+    ok(pk0.every(h => !h || !h[1]), 'E2: before the cut, a side-view click picks no internal part ' + JSON.stringify(pk0));
+    await pg.evaluate(SIDE); await pg.waitForTimeout(300);
+    await pg.click('#uiMoreBtn'); await pg.waitForTimeout(300); await pg.click('#bCut'); await pg.waitForTimeout(900);
+    const c1 = await pg.evaluate(() => { const B = GL.dbg(), M = B.mats.filter(m => m.clippingPlanes && m.clippingPlanes.length);
+      return { cut: C7X.cut, clip: GL.clipOn(), gl: GLOK, n: M.length, shell: M.every(m => m.userData.layer === 'ext' && /^(skin|wing|stripe|acc|glass)$/.test(m.userData.mk)), mk: [...new Set(M.map(m => m.userData.mk))].sort(),
+        int: B.root.children.filter(m => m.userData && m.userData.layer === 'int' && m.visible).length, box: !document.getElementById('c7xBox').hidden && !!document.getElementById('c7xCutR'), more: document.getElementById('uiMore').hidden, pressed: document.getElementById('bCut').getAttribute('aria-pressed'), k: C7X.plane.constant }; });
+    ok(c1.cut && c1.clip && c1.gl && c1.n > 0 && c1.shell && c1.mk.join() === 'acc,glass,skin,stripe,wing', 'E2: the cutaway clips the shell materials only, with local clipping on ' + JSON.stringify(c1));
+    ok(c1.int > 0 && c1.box && c1.more && c1.pressed === 'true', `E2: the internal parts show (${c1.int} meshes), the box with its slider is open, «المزيد» closed`);
+    const pk1 = await pickAt(FR);
+    ok(pk1.some(h => h && h[1]), 'E2: a click where the near skin is cut away picks an internal part behind it ' + JSON.stringify(pk1));
+    await pg.evaluate('select("c7_wing"); clearSel()'); await pg.waitForTimeout(300);   // (an internal pick turned X-ray on by itself)
+    await pg.evaluate(() => { const r = document.getElementById('c7xCutR'); r.value = '20'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await pg.waitForTimeout(300);
+    ok(await pg.evaluate('C7X.cut&&C7X.cutV===20&&Math.abs(C7X.plane.constant-(-0.7+0.2*1.6))<1e-9&&GLOK'), 'E2: the slider moves the plane');
+    await pg.click('[data-c7x="cutx"]'); await pg.waitForTimeout(600);
+    ok(await pg.evaluate('!C7X.cut&&!GL.clipOn()&&GL.dbg().mats.every(m=>!m.clippingPlanes&&!m.hasOwnProperty("onBeforeCompile"))&&GL.dbg().root.children.every(m=>!(m.userData&&m.userData.layer==="int"&&m.visible))&&GLOK'), 'E2: «أغلق المقطع» takes every plane and the tint away, and hides the internal parts again');
+    await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(300);
+    ok(await pg.evaluate('C7X.lab&&!C7X.cut&&!GL.clipOn()'), 'E2: the lab and the cutaway are one at a time'); await pg.evaluate('c7xLab(false)'); await pg.waitForTimeout(300);
+    // the flight borrows the model: the cut ends first, and the flight's own renderer never clips
+    await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('window.__c7B=GL.dbg(); setTab("fly")'); await pg.waitForTimeout(300);
+    await pg.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="takeoff"; FLY.opts.hints=false; document.getElementById("flyGo").click()'); await pg.waitForTimeout(1500);
+    const fl = await pg.evaluate(() => ({ on: FLY.on, cut: C7X.cut, clip: GL.clipOn(), fren: !!FLY.ren && FLY.ren.localClippingEnabled, planes: window.__c7B.mats.filter(m => m.clippingPlanes).length }));
+    ok(fl.on && !fl.cut && !fl.clip && fl.fren === false && fl.planes === 0, 'E2: a flight after the cut: no plane on the model, no local clipping in either renderer ' + JSON.stringify(fl));
+    await pg.evaluate('flyStop()'); await pg.waitForTimeout(500); await pg.evaluate('FLY.opts.ac="a380"; setTab("parts")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('GLOK&&!GL.clipOn()&&GL.dbg().key==="c172"'), 'E2: back from the flight, the viewer draws the Cessna with no clipping');
+    // an airliner: the cut ends with the Cessna, and no airliner material ever carries a plane
+    await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('!C7X.cut&&!GL.clipOn()&&GL.dbg().mats.every(m=>!m.clippingPlanes)&&window.__c7B.mats.every(m=>!m.clippingPlanes)&&!document.getElementById("bCut")&&GLOK'), 'E2: on the A380 no clipping, no plane on its materials or the Cessna\'s, no cut button');
+    await pg.evaluate('delete window.__c7B; setAc("c172")'); await pg.waitForTimeout(800);
     // the AI link to a Cessna part from an airliner switches the aircraft first, and back
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('!document.getElementById("bFlow").disabled'), 'the airflow button is back on the A380');
@@ -374,6 +410,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     { const t = await pg.evaluate('[document.getElementById("bLab").textContent,document.getElementById("c7xBox").innerText,getComputedStyle(document.getElementById("c7xBox")).direction]');
       ok(t[0] === 'Engine lab' && t[1] && !AR.test(t[1]) && t[2] === 'ltr', 'English: the engine lab button and box are English, left to right: ' + JSON.stringify(t)); }
     await pg.evaluate('c7xLab(false)'); await pg.waitForTimeout(300);
+    await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(500);
+    { const t = await pg.evaluate('[document.getElementById("bCut").textContent,document.getElementById("c7xBox").innerText,document.querySelector("#c7xBox .c7xRng").textContent]');
+      ok(t[0] === 'Cutaway' && t[1] && !AR.test(t[1]) && t[2] === 'Cut position', 'English: the cutaway button, box and slider name are English: ' + JSON.stringify(t)); }
+    await pg.evaluate('c7xCut(false)'); await pg.waitForTimeout(300);
     // the five Cessna part animations: label and description in English
     for (const id of ['c7_aileron', 'c7_elevator', 'c7_rudder', 'c7_wing_flaps', 'c7_propeller']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');
