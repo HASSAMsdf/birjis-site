@@ -95,10 +95,10 @@ if (DATA) {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], SRC = rd("content/sources.json");
   const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), free = freeLessonIds();
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
-  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views"], json = JSON.stringify(D);
+  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
   const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
-  const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
+  const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
   ok(D.parts.length === 100 && D.parts.every((r, i) => same(r.slice(0, 5), [PC[i].id, PC[i].name_ar, PC[i].name_en, PC[i].ata, PC[i].group]) && r[6] === !!PC[i].schematic && typeof r[5] === "boolean"),
@@ -107,11 +107,12 @@ if (DATA) {
   ok(D.lessons.length === 200 && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
     "C7D.lessons: the 200 catalog rows (id, track, module, titles) in catalog order");
   ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 23, `C7D.lessons: free = the first lesson of each module, the server's own rule (${free.size})`);
+  { const H = rd("content/c172/cockpit.json").hotspots; ok(same(D.hotspots, Object.fromEntries(H.map((h) => [h.id, h.name_ar]))) && Object.keys(D.hotspots).length === H.length, `C7D.hotspots = the cockpit hotspots' Arabic names (${Object.keys(D.hotspots).length})`); }
   ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]))), "C7D.sources = content/sources.json (title, url, license), as site-data.js publishes them");
   ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]))), `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, status, source)`);
   // every number that is not geometry is a facts-map entry: a JSON number only in the geometry or the facts map; a digit in a text only
   // in the catalog/source texts above, or written out from a verified fact (spec values, {{fact:key}} in a function)
-  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23])(\.|$)/;
+  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots)(\.|$)/;
   const walk = (v, p) => { if (GEOM.test(p)) return; if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p ? `${p}.${i}` : String(i))); if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
     if (typeof v === "number") stray.push(`${p}=${v}`); else if (typeof v === "string" && /\d/.test(v) && !VERBATIM.test(p) && !/^parts\.\d+\.7$|^specs\.\d+\.1$/.test(p)) stray.push(`${p}=«${v.slice(0, 40)}»`); };
   walk(D, ""); ok(!stray.length, `C7D: no number outside the geometry, the facts map and the catalog texts ${stray.slice(0, 4).join(" | ")}`);

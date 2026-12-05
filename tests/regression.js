@@ -409,8 +409,9 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
               // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»
               // opens the Cessna's Cockpit tab with the airspeed tape lit on the NXi panel. The links keep the site's own pages for a new tab.
               await open(0);
-              const L0 = await pg.evaluate(() => [...document.querySelectorAll('#lArt .c7l a.cta')].map((a) => ({ k: a.classList.contains('show3d') ? 's' : 'c', parts: a.dataset.c7parts, mode: a.dataset.c7mode, hl: a.dataset.c7hl, panel: a.dataset.c7panel, href: a.getAttribute('href') })));
-              const s3 = L0.find((a) => a.k === 's'), ck = L0.find((a) => a.k === 'c');
+              const L0 = await pg.evaluate(() => [...document.querySelectorAll('#lArt .c7l a.cta')].map((a) => ({ k: a.classList.contains('show3d') ? 's' : 'c', parts: a.dataset.c7parts, mode: a.dataset.c7mode, hl: a.dataset.c7hl, panel: a.dataset.c7panel, href: a.getAttribute('href'), small: (a.querySelector('small') || {}).textContent || '' })));
+              const s3 = L0.find((a) => a.k === 's'), ck = L0.find((a) => a.k === 'c'), tape = await pg.evaluate('C7D.hotspots.airspeed_tape');
+              ok(!!ck && !!tape && ck.small === tape && !/airspeed_tape/.test(ck.small), `${T}: E001's cockpit link names the instrument it lights («${tape}»), not its id: ${ck && ck.small}`);
               ok(!!s3 && s3.parts === 'engine_io360,propeller' && s3.mode === 'focus' && s3.href === '/c172/?parts=engine_io360,propeller&mode=focus#viewer' && !!ck && ck.hl === 'airspeed_tape' && ck.panel === 'nxi' && ck.href === '/c172/cockpit/?hl=airspeed_tape&panel=nxi',
                 `${T}: E001's links name the parts and the hotspot for the app and keep the site's pages as their address ${JSON.stringify(L0)}`);
               const ac0 = await pg.evaluate('S.ac'); await pg.click('#lArt .c7l a.show3d');

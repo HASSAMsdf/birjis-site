@@ -30,6 +30,8 @@
 //            views    the 2D drawings for the no-3D path and the thumbnails (views("c172"), which cannot build the model without
 //                     three.js): plan {w,h,r} (nose up, right wing right) and side {w,h,gy,r} (nose left, ground at gy), the same
 //                     400×400 / 400×176 frames as the airliners' planView/sideView. r = [id, "ext"|"int", "x,y x,y …", …] per part
+//            hotspots {id: name_ar}: the cockpit hotspots' names (content/c172/cockpit.json, public: the cockpit bundle has them too), so
+//                     a lesson's «اعرض في القمرة» link names the instruments it lights (render.mjs ctx.hotspotName), not their ids
 //                     (its whole subtree), parts biggest first: one outline per piece (shapes(): the two tanks, the three fairings and each
 //                     cable run apart, a bent run cut into straighter lengths, overlapping solids joined), largest first
 //          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
@@ -180,7 +182,7 @@ async function dataCode() {
   const C7D = { parts, groups: Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar])), lessons: CAT.map((c) => [c.id, c.track, c.module, c.title_ar, c.title_en, free.has(c.id)]),
     modules: Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar])), sources: SOURCES, facts: FACTS, specs,
     diagrams: fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort() : [],
-    views: views(geo, PC) };
+    views: views(geo, PC), hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])) };
   // JSON is a JS literal once U+2028/2029 are escaped (an ES2018 string may not hold them); "<" too, so no markup can form in the page
   const json = JSON.stringify(C7D).replace(/[\u2028\u2029<]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
   return header("data", "content/catalog, content/c172/parts (function, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")

@@ -33,7 +33,7 @@ export function block(b, ctx) {
       return `<figure class="diagram" data-d="${esc(b.diagram)}">${has ? `<img src="${esc(ctx.asset || "")}diagrams/${esc(b.diagram)}.svg" alt="${esc(b.caption)}" loading="lazy" width="640" height="360">` : `<div class="dg-soon">مخطط قيد الإعداد</div>`}<figcaption>${inline(b.caption, F)}</figcaption></figure>`; }
     case "show3d": { const names = b.parts.map((p) => ctx.partName?.(p) || p);
       return `<a class="cta show3d" href="/c172/?parts=${b.parts.map(encodeURIComponent).join(",")}${b.mode ? "&mode=" + esc(b.mode) : ""}#viewer"><span class="ic" aria-hidden="true">◎</span><span>${b.label ? inline(b.label, F) : "اعرض على الطائرة"}<small>${names.map(esc).join("، ")}</small></span></a>`; }
-    case "cockpit": return `<a class="cta cockpit" href="/c172/cockpit/?hl=${b.hotspots.map(encodeURIComponent).join(",")}&panel=${esc(b.panel || "nxi")}"><span class="ic" aria-hidden="true">⌖</span><span>${b.label ? inline(b.label, F) : "اعرض في القمرة"}<small>${b.hotspots.map((h) => `<bdi>${esc(h)}</bdi>`).join("، ")}</small></span></a>`;
+    case "cockpit": return `<a class="cta cockpit" href="/c172/cockpit/?hl=${b.hotspots.map(encodeURIComponent).join(",")}&panel=${esc(b.panel || "nxi")}"><span class="ic" aria-hidden="true">⌖</span><span>${b.label ? inline(b.label, F) : "اعرض في القمرة"}<small>${b.hotspots.map((h) => `<bdi>${esc(ctx.hotspotName?.(h) || h)}</bdi>`).join("، ")}</small></span></a>`;
     case "check": return `<details class="check"><summary>${inline(b.q_ar, F)}</summary><div>${paras(b.a_ar, F)}</div></details>`;
     default: return "";
   }

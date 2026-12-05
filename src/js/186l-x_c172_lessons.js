@@ -161,7 +161,7 @@ function c7lFill(l,d){
   const plain=t=>String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText(F[k]));
   l._doc=D; l._draft=d.draft!=null?!!d.draft:!(D.status==="published"||D.status==="reviewed");
   l._ctx={facts:F,glossary:d.glossary||{},sources:Object.assign({},C.sources||{},d.sources||{}),diagrams:new Set(),asset:d.asset||"",
-    partName:p=>PARTS["c7_"+p]?PARTS["c7_"+p].ar:p};
+    partName:p=>PARTS["c7_"+p]?PARTS["c7_"+p].ar:p, hotspotName:h=>(C.hotspots||{})[h]};   /* a cockpit link names its instruments (C7D.hotspots) */
   l.intro=D.summary_ar?[I(D.summary_ar)]:[]; l.note=(D.objectives_ar||[]).map(I);
   l.quiz=(D.quiz||[]).filter(q=>![q.q_ar].concat(q.choices_ar||[]).some(t=>c7lHeld(t,R))).map(q=>({q:I(q.q_ar),o:(q.choices_ar||[]).map(I),a:q.answer|0,why:plain(q.explain_ar)}));
   try{ LIDXC=null; }catch(e){}
