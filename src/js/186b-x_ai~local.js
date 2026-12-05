@@ -30,8 +30,10 @@ function ailBuild(){
   const names=t=>{ const n=arNorm(t), a=[n.replace(/\(.*?\)/g," ")]; n.replace(/\(([^)]*)\)/g,(x,y)=>{ a.push(y); return x; }); return a.map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x.length>3); };
   const add=(k,id,go,title,body,en)=>{ const ta=ailTok(title), te=en?ailTok(en):[]; D.push({k,id,go,ti:ailCount(ta.concat(te)),bo:ailCount(ailTok(body)),nm:names(title).concat(en&&en.length>3?[en.toLowerCase()]:[]),tA:new Set(ta),tE:new Set(te)}); };
   try{ Object.keys(PARTS).forEach(id=>{ const p=PARTS[id]; if((p.only==="c172")!==(fam==="c172")) return; add("part",id,"part:"+id,p.ar,[p.sum,p.ata,(p.comps||[]).map(c=>c.join(" ")).join(" "),(p.insp||[]).join(" "),(p.fast||[]).map(c=>c.join(" ")).join(" ")].join(" "),p.en); }); }catch(e){}
-  /* the Cessna books (186l) join the Cessna's index only: the airliners' index stays as it was */
+  /* the Cessna books (186l) join the Cessna's index only: the airliners' index stays as it was. A Cessna lesson this copy does not show
+     (c7lShown: neither its text here nor published in this deploy) is never cited or linked */
   try{ Object.keys(LESSONS).filter(b=>fam==="c172"||!(LBOOK[b]&&LBOOK[b].ac==="c172")).forEach(b=>LESSONS[b].forEach((l,i)=>{
+    if(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)) return;
     if(l._dl){ let e=null; try{ e=dlIdxEntry(b,i); }catch(er){} add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,e?e.x:"",l.en); return; }
     add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),l.alt||"",l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}
   try{ GLOSS.forEach((g,i)=>add("gloss",i,"gloss:"+g.en,g.ar,g.d,g.en)); }catch(e){}

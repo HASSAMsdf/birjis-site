@@ -109,6 +109,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // the Cessna's own library groups, part of the day and the offline AI index
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
     ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    // the offline AI never cites or links a Cessna lesson this copy does not show (production: every one is a draft, «قيد المراجعة»)
+    { const ai = await pg.evaluate(() => { const a = aiLocalAnswer('شهادة النوع وتسلسل طرازات 172'); return { hid: c7lHidden().length, idx: AIL.docs.filter((d) => d.k === 'lesson' && /^c7/.test(String(d.id))).length, links: (a.links || []).map((l) => l.go).filter((g) => /^lesson:c7/.test(g)), text: /سيسنا 172: مسار/.test(a.text || '') }; });
+      ok(ai.hid === 200 && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the 200 lessons this copy does not show ' + JSON.stringify(ai)); }
     { const lib = await pg.evaluate(() => { const r = {}, ac0 = S.ac; for (const ac of ['c172', 'a380']) { setAc(ac); for (const here of [true, false]) { UIP.here = here; UIP.mode = 'browse'; renderTab();
         const tot = +document.querySelector('#uiPB .uiHd em').textContent, sum = [...document.querySelectorAll('#uiPB .uiGh em')].reduce((s, e) => s + +e.textContent, 0); r[ac + (here ? ' here' : ' all')] = [tot, sum]; } }
         UIP.here = true; UIP.mode = 'home'; setAc(ac0); renderTab(); return r; });
