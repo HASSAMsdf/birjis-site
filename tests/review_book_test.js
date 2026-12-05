@@ -9,6 +9,7 @@
 // Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, the plan and the journey vs the Cessna lessons this copy shows
 const LEAK = require('./lib/leak.cjs');   // the leak tripwires (PLAN 0.1), shared with security_test and c172_gen_test
 const ROOT = path.dirname(__dirname), DIR = ROOT + '/dist/review', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
@@ -135,6 +136,9 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts`);
       // the Cessna's text is in this copy: every Cessna item reads "inline", nothing is locked, nothing is asked of a server
       ok(await pg.evaluate('acC7Full()&&!!C7_INLINE.lessons&&!!C7_INLINE.parts&&!!C7_INLINE.ckmodes&&["E001","E002","P100"].every((x)=>c7State("lesson",x)==="inline")&&c7State("part","propeller")==="inline"&&!acLocked("lesson","c7e",1)&&!acLocked("part","c7_propeller")&&!acLocked("cockpit","check")'), `${T}: the review payload fills C7_INLINE; every Cessna lesson, card and cockpit mode is "inline" and open`);
+      // every Cessna lesson is readable here: the lesson of the day and the daily plan may offer them, the journey lists both books
+      const lod = await pg.evaluate(LOD_PROBE);
+      ok(!lod.bad.length && lod.c7.length > 50 && lod.planC7.length > 100 && lod.dash === 2, `${T}: lesson of the day (730 days: ${lod.c7.length} Cessna lessons) and the daily plan offer the Cessna lessons too, the journey lists both books ${JSON.stringify({ ...lod, c7: lod.c7.length, planC7: lod.planC7.length })}`);
       // a Cessna lesson (E002, not a free one): its text, the draft badge, the library quiz; all right marks it done
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(800);
       const RL = RVP.lessons ? RVP.lessons.lessons.E002 : null;
@@ -223,6 +227,8 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
           ok(await pg.evaluate('c7Where().hub==="c172.html"&&c7Where().lessons==="lessons.html"'), `${T}: the Cessna section is c172.html and lessons.html`);
           ok(await pg.evaluate('!acC7Full()&&typeof BIRJIS_C172_REVIEW==="undefined"&&!C7_INLINE.lessons&&!C7_INLINE.parts&&!C7_INLINE.ckmodes&&c7State("lesson","E001")==="absent"&&c7State("part","propeller")==="absent"'), `${T}: no review payload: every Cessna lesson and card is "absent" (titles and names only)`);
+          const lod = await pg.evaluate(LOD_PROBE);
+          ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey offer no Cessna lesson (titles only here) and keep the library's picks ${JSON.stringify(lod).slice(0, 200)}`);
           const acs = []; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
           ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);

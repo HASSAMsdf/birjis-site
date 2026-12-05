@@ -59,6 +59,34 @@ function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forE
   totalLessons=function(){ return oT()-c7lHidden().length; };
   totalDone=function(){ return oD()-c7lHidden().filter(([b,i])=>LDONE.has(b+":"+i)).length; };
 })();
+/* ---- the companions: Meyslon in a Cessna lesson, and the lists that pick lessons by themselves ----
+   Meyslon (074): a Cessna lesson has no sliders or readouts, so no «اشرح القراءات الآن» or «اقترح تجربة»; its «مثال من الواقع» asks for
+   an example from the Cessna 172 (not the A380, 747 or 737), and every question to him says the lesson is about the Cessna. */
+const C7L_TUT={skip:{reading:1,experiment:1},
+  example:"أعطني مثالاً حقيقياً من تشغيل طائرة سيسنا 172 أو صيانتها يوضّح فكرة هذا الدرس.",
+  ctx:"(هذا الدرس من دروس طائرة سيسنا 172: اجعل أمثلتك منها، لا من طائرات الركاب.)"};
+function c7lTutOn(){ try{ const l=lrnCur(); return !!(l&&l._c7); }catch(e){ return false; } }
+(function(){
+  const oH=tutHTML, oA=tutAsk, oP=tutPrompt;
+  tutHTML=function(){ if(!c7lTutOn()) return oH(); const all=TUT_CHIPS.slice();
+    TUT_CHIPS.splice(0,all.length,...all.filter(c=>!C7L_TUT.skip[c[0]])); try{ return oH(); }finally{ TUT_CHIPS.splice(0,TUT_CHIPS.length,...all); } };
+  tutAsk=function(k){ if(!c7lTutOn()) return oA(k); if(C7L_TUT.skip[k]) return;
+    if(k==="example"){ const c=TUT_CHIPS.find(x=>x[0]===k); return tutSend(c?c[1]:k,C7L_TUT.example,()=>aiTutorLocal(k)); } return oA(k); };
+  tutPrompt=function(task){ return oP(c7lTutOn()?task+"\n"+C7L_TUT.ctx:task); };
+})();
+/* the daily plan (my journey, and Home's «continue» once the last lesson is done) and the lesson of the day never land on a Cessna
+   lesson this copy does not show (c7lShown: its text is here or this deploy publishes it). A copy that shows none of them (production
+   while they are drafts, the Claude copies) picks exactly what it picked before the Cessna books were added: the same walk over the 14
+   library books, the same day hash. The journey's per-book list counts the shown lessons only (c7lBookN, 175). */
+(function(){
+  const oN=nextLessons;
+  nextLessons=function(n){ const h=c7lHidden().length; return h?oN(n+h).filter(([b,i])=>c7lShown(b,i)).slice(0,n):oN(n); };
+  uiLessonOfDay=function(){ const P=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(c7lShown(b,i)) P.push([b,i]); }));
+    if(!P.length) return null; const p=P[uiHash(P.length,7)]; return {b:p[0],i:p[1]}; };
+})();
+/* [lessons, done] of a book as this copy shows it (a library book: all of them) */
+function c7lBookN(b){ const L=LESSONS[b]||[]; if(!c7lBook(b)) return [L.length,lrnDoneN(b)];
+  let n=0, d=0; L.forEach((l,i)=>{ if(c7lShown(b,i)){ n++; if(LDONE.has(b+":"+i)) d++; } }); return [n,d]; }
 /* ---- opening a Cessna lesson: the state first, then the lock, then its text ---- */
 function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]}</p>`; }
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }

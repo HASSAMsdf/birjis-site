@@ -11,6 +11,7 @@ const ROOT = path.dirname(__dirname), SITE = process.env.SMOKE_SITE || ROOT + '/
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
 const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: false, admin: false, google: false, password: true }, config: {} };
+const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, the plan and the journey vs the Cessna lessons this copy shows
 (async () => {
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; let f = path.join(SITE, p);
     if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
@@ -47,6 +48,9 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
       const bk = await pg.evaluate('({k:Object.keys(LESSONS), l:Object.keys(LBOOK), n:[LESSONS.c7e.length,LESSONS.c7p.length], ac:[LBOOK.c7e.ac,LBOOK.c7p.ac], st:dlStats()})');
       ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === '100,100' && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
         `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books of 100 lessons; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
+      // lesson of the day, the daily plan and the journey: no Cessna lesson here (all drafts), and the same picks as before the Cessna books
+      const lod = await pg.evaluate(LOD_PROBE);
+      ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey never land on a Cessna lesson under review, and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);
       await shot('01-home');
       // aircraft switching
       // (a model is built on the main thread on its first pick, the Cessna's too: wait for it, not a fixed time)
@@ -392,6 +396,9 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
             await pg.goto(URL); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
             await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600);
             if (who === 'free user') {
+              // this deploy publishes E001 and E002: they may be the lesson of the day and are in the plan; no other Cessna lesson is (C7)
+              const lod = await pg.evaluate(LOD_PROBE);
+              ok(!lod.bad.length && lod.c7.every((id) => id === 'E001' || id === 'E002') && lod.planC7.join() === 'E001,E002' && !lod.planBad.length && lod.dash === 1, `${T}: lesson of the day and the plan offer only the published Cessna lessons (E001, E002), the journey lists the engineer book ${JSON.stringify(lod).slice(0, 300)}`);
               const x = await open(0); ok(body(x, 'E001') && asked.join() === 'E001', `${T}: E001 (free) comes from /api/lesson/1/E001 and is shown: text, ${x.q} quiz questions, draft badge, ${x.terms} terms and ${x.src} sources from the answer, ${x.fx.ver} verified facts and ${x.fx.held} «قيد التحقق» ${JSON.stringify({ ...x, t: x.t.slice(0, 60) }).slice(0, 300)} ${asked.join(' ')}`);
               const y = await open(1); ok(!!y.lock && y.lock.href === '/account/?buy=1' && /سيسنا 172/.test(y.lock.t) && !/737|A380/.test(y.lock.t) && y.h3 === y.want && y.pill && y.pill.lock && asked.join() === 'E001', `${T}: E002 is locked to section 1 (buy=1), its title shown, nothing asked of the server ${JSON.stringify(y.lock)} ${asked.join(' ')}`);
               const z = await open(2); ok(z.st === 'review' && /الدرس قيد المراجعة/.test(z.t) && !z.buy && !z.lock && z.pill && z.pill.rv && asked.join() === 'E001', `${T}: E003 (not in the meta) is «قيد المراجعة», no buy button, never asked for ${asked.join(' ')}`);

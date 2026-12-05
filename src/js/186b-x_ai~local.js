@@ -136,7 +136,9 @@ function aiTutorLocal(kind,q){
   const intro=ailArr(l.intro).map(x=>ailT(ailPlain(x))).join(" "), notes=ailArr(l.note).map(x=>ailT(ailPlain(x))).filter(Boolean);
   const ctl=(l.ctl||[]).map(c=>ailT(c.ar)), ro=(()=>{ try{ return l.ro(LRN.st||{}).map(([a])=>ailT(ailPlain(a))); }catch(e){ return []; } })();
   const lk=[{go:"lesson:"+LRN.book+":"+LRN.i,k:ailL("الدرس","Lesson"),t:ailT(l.ar)}];
-  if(kind==="simple") return {text:(intro?ailSent(intro,420):ailT(l.ar))+"\n"+ailL("حرّك منزلقات الدرس ولاحظ كيف تتغيّر القراءات؛ هذا أسرع طريق للفهم.","Move the lesson's sliders and watch the readouts change; that is the quickest way to understand it.")};
+  if(kind==="simple") return {text:(intro?ailSent(intro,420):ailT(l.ar))+"\n"+(l._c7   /* (c7) a Cessna lesson (186l) has no sliders: its links to the aircraft and the cockpit instead */
+    ?ailL("اقرأ أقسام الدرس، وجرّب روابطه التي تعرض القطع على الطائرة وفي القمرة، ثم اختبر نفسك بأسئلته.","Read the lesson's sections, try its links that show the parts on the aircraft and in the cockpit, then test yourself with its questions.")
+    :ailL("حرّك منزلقات الدرس ولاحظ كيف تتغيّر القراءات؛ هذا أسرع طريق للفهم.","Move the lesson's sliders and watch the readouts change; that is the quickest way to understand it."))};
   if(kind==="reading") return {text:s.ro?ailL("القراءات الآن: ","Readouts now: ")+ailT(s.ro)+(s.ctl?"\n"+ailL("بالقيم التي ضبطتها: ","With the values you set: ")+ailT(s.ctl):""):ailL("هذا الدرس لا يعرض قراءات رقمية.","This lesson shows no numeric readouts.")};
   if(kind==="example") return {text:notes.length?notes.slice(0,2).join("\n"):(intro?ailSent(intro,300):""),links:lk};
   if(kind==="experiment"){ if(!ctl.length) return {text:ailL("هذا الدرس ليس فيه منزلقات. جرّب الأزرار في الرسم ولاحظ ما يتغيّر.","This lesson has no sliders. Try the buttons in the drawing and watch what changes.")};

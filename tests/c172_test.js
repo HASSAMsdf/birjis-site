@@ -10,6 +10,7 @@ const { chromium } = require('playwright'); const http = require('http'), fs = r
 const ROOT = path.dirname(__dirname), APP = ROOT + '/dist/aircraft-atlas.html', OUT = __dirname + '/c172_out', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const PROP = JSON.parse(fs.readFileSync(ROOT + '/content/catalog/parts.json', 'utf8')).parts.find((p) => p.id === 'propeller');
 const TYPES = { '.html': 'text/html; charset=utf-8' };
+const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, the plan and the journey vs the Cessna lessons this copy shows
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
@@ -91,6 +92,9 @@ fs.mkdirSync(OUT, { recursive: true });
       let L = await lessons();
       ok(L.keys === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && L.free.length === 25 && L.free[24] === 'foa:5' && L.c7open === 0 && L.st === 'absent' && L.tiles.join('|') === '274|14',
         `lessons: the Cessna books after the 14; a visitor has the library's first 25 lessons (to foa:5), no Cessna lesson text, Home 274 / 14 ${JSON.stringify([L.free.length, L.free[24], L.c7open, L.st, L.tiles])}`);
+      // lesson of the day, the daily plan and the journey never land on a Cessna lesson (titles only here) and keep the library's picks
+      const lod = await pg.evaluate(LOD_PROBE);
+      ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `lessons: lesson of the day (730 days), the daily plan and the journey offer no Cessna lesson in this copy and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);
       const art = (b, i) => pg.evaluate(([b, i]) => { lrnOpen(b, i, false); const a = document.querySelector('#lArt'), l = a.querySelector('.acLock');
         return { h: (a.querySelector('h3') || {}).textContent, en: (a.querySelector('.len') || {}).textContent, want: [LESSONS[b][i].ar, LESSONS[b][i].en], mod: (a.querySelector('.c7lmeta') || {}).textContent || '',
           lock: l ? l.textContent.replace(/\s+/g, ' ') : '', btn: !!(l && l.querySelector('a,button')), body: !!a.querySelector('.c7l,.lquiz,.objectives,canvas'), n: a.innerText.length }; }, [b, i]);

@@ -29,14 +29,16 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
       if (B === '404') return r.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
       if (B === 'down') return r.abort('failed');
       return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"not_configured"}' }); });
+    if (o.c7) await pg.addInitScript(() => { window.BIRJIS_C172 = { full: true }; });   // review mode: every Cessna lesson is "inline" and open
     if (A !== 'none') await pg.addInitScript(mode => {
-      const sm = async (prompt, opts) => { window.__aCalls = (window.__aCalls || 0) + 1;
+      const sm = async (prompt, opts) => { window.__aCalls = (window.__aCalls || 0) + 1; window.__aLast = prompt;
         if (mode === 'ok') { const t = (opts && opts.images && opts.images.length) ? 'هذه عجلة الأنف.\nPART: gear_nose' : 'جواب Claude داخل الصفحة: الرفع قوة عمودية على تيار الهواء.'; if (opts && opts.onText) opts.onText({ text: t }); return { text: t }; }
         const e = new Error(mode); e.code = mode; throw e; };
       sm.limits = async () => ({ images: true });
       window.claude = { use: async () => sm };
     }, A);
     await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof aiAsk==="function"', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+    if (o.c7) await pg.evaluate((fx) => { C7_INLINE.lessons = fx; }, require('./lib/c7fixture.cjs')(o.c7));   // the review copy's Cessna lessons (a fixture from content/, tests only)
     if (o.en) { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(700); }
     return { ctx, pg, errs, hits };
   }
@@ -87,6 +89,26 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   await S.pg.evaluate('tutFree("ما معنى هذا الدرس؟")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
   ok((await S.pg.evaluate('(TUT.h[tutKey()]||[]).slice(-1)[0].text')).length > 15, '6 tutor free question');
   ok(await S.pg.evaluate('document.querySelector("#lTut [data-aimode]").dataset.tier==="c"'), '6 tutor mode line = offline'); await done(S, '6');
+  // 6b. Meyslon in a Cessna lesson (186l): no sliders there, so no «اشرح القراءات الآن» / «اقترح تجربة» chip; «مثال من الواقع» asks for an
+  // example from the Cessna 172 (not the A380, 747 or 737) and every question says the lesson is the Cessna's; offline answers stay useful
+  S = await open('ok', '404', { allow404: true, c7: ['E001'] }); await S.pg.evaluate('setTab("learn")'); await S.pg.waitForTimeout(500);
+  await S.pg.evaluate('lrnOpen("c7e",0,false)'); await S.pg.waitForTimeout(700);
+  const chips = () => S.pg.evaluate('[...document.querySelectorAll("#lTut [data-tut]")].map((b)=>b.dataset.tut).join()');
+  ok(await S.pg.evaluate('LRN.book==="c7e"&&!!document.querySelector("#lArt .c7l .lbody")&&!document.getElementById("lTut").hidden'), '6b the Cessna lesson E001 shows its text and the tutor');
+  let ch = await chips(); ok(ch === 'simple,example,quiz,pitfalls', '6b the Cessna lesson has no slider chips: ' + ch);
+  await S.pg.evaluate('window.__aLast=""; tutAsk("example")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
+  const pr = await S.pg.evaluate('window.__aLast||""');
+  ok(/سيسنا 172/.test(pr.split('المطلوب الآن:')[1] || '') && !/A380 أو 747 أو 737/.test(pr) && /طائرة سيسنا 172 أو صيانتها/.test(pr), '6b «مثال من الواقع» asks for a Cessna 172 example: ' + (pr.split('المطلوب الآن:')[1] || '').slice(0, 120));
+  await S.pg.evaluate('window.__aLast=""; tutAsk("simple")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
+  ok(/سيسنا 172/.test((await S.pg.evaluate('window.__aLast||""')).split('المطلوب الآن:')[1] || ''), '6b every question to the tutor says the lesson is the Cessna 172\'s');
+  const n0 = await S.pg.evaluate('(TUT.h[tutKey()]||[]).length'); await S.pg.evaluate('tutAsk("reading"); tutAsk("experiment")'); await S.pg.waitForTimeout(300);
+  ok((await S.pg.evaluate('(TUT.h[tutKey()]||[]).length')) === n0, '6b the slider tasks do nothing in a Cessna lesson');
+  const off = await S.pg.evaluate(() => ['simple', 'example', 'quiz', 'pitfalls'].map((k) => [k, (aiTutorLocal(k) || {}).text || '']));
+  off.forEach(([k, t]) => ok(t.length > 15 && !/منزلق/.test(t), `6b offline tutor "${k}" in a Cessna lesson: ${t.slice(0, 70)}`));
+  await S.pg.evaluate('lrnOpen("itf",0,false)'); await S.pg.waitForTimeout(500); ch = await chips();
+  ok(ch === 'simple,reading,example,experiment,quiz,pitfalls', '6b a library lesson keeps all six chips: ' + ch);
+  await S.pg.evaluate('window.__aLast=""; tutAsk("example")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
+  ok(/A380 أو 747 أو 737/.test(await S.pg.evaluate('window.__aLast||""')), '6b a library lesson keeps its airliner example'); await done(S, '6b');
   // 7. the camera: no tier that sees pictures -> manual picker; with the server -> the picture goes to it
   S = await open('none', '404', { allow404: true }); await S.pg.evaluate('setTab("cam")'); await S.pg.waitForTimeout(500);
   // the server may exist until it is tried: the photo is sent, the 404 hands over, the picker appears with a clear sentence
