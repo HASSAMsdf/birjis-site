@@ -160,6 +160,7 @@ js/158-x_ui_home~boeing-747-400-flight-deck.js
 js/159-x_ui_home~control-wheels.js
 js/160-x_ui_home~amm.js
 js/161-p8p.js
+js/161b-x_fly_c172.gen.js
 js/162-p8p~flight-world.js
 js/163-p8p~flight-simulator-instruments-drawn-on-a.js
 js/164-p8f.js

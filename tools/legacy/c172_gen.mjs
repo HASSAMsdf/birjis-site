@@ -45,6 +45,22 @@
 //          when the page's script loads: a browser that cannot run it loses the Cessna cockpit only (the glue then says so in one line).
 //          No fetch( and no /api/ in it: the texts of check, sim and fail (paid, content/c172/cockpit-modes.json) come through
 //          opts.loadModes, which the glue gives per copy; none of their sentences may be in this file (checked here and in the test).
+//   flight src/js/161b-x_fly_c172.gen.js  (right after 161-p8p.js) the Cessna 172 entry of every aircraft-keyed table of the flight
+//          simulator: FPH_AC.c172 (with prop, spd, lim, gal, eng, asi and scn for the later phase-D commits), FPH_FUEL.c172,
+//          FPH_M0.c172, FPH_CEIL.c172, FD_FAMILY.c172 and FE_PAR.c172, plus FPH_PROV.c172, where EVERY number of the file lives:
+//          {"<table path>" | "@<intermediate>": {kind, in, f, v, to?, show?}} (AMENDMENTS B1). kind is one of
+//            formula  a written formula of facts and math/unit constants (see flightCode)
+//            solve    computed so the simulator reproduces a published figure or the drawn model (to: what it reproduces)
+//            sourced  a needs_review fact read on its source page (content/facts.d/flight.json, or SOURCED_ELSEWHERE below)
+//            shared   the value the simulator already uses for an airliner (in names it: shared:FPH_AC.b737.fin, …)
+//          in lists the inputs: fact:<key>, prov:<entry>, shared:<airliner table path>, code:<what in 161-p8p.js>,
+//          model:<part id> (content/c172/model-nodes.json), unit:<name>. show:true marks a value the HUD, the coach or a spec row may
+//          DISPLAY: it must be a formula of VERIFIED facts only (no needs_review, shared, model or code input, at any depth), else this
+//          generator fails. A missing fact, a fact of the wrong status, or an input that disagrees with another (stall-table KIAS vs
+//          the arc lows, the power-loading cross-check, the tanks) also fails it, with the reason. The file's own code holds no number:
+//          it copies each v into its table (tests/c172_gen_test.mjs proves every numeric literal sits in a v of FPH_PROV).
+//          The airliner values it reads (shared, and the simulator's own constants) come from the real 161-p8p.js and
+//          123-x_fly_deck~fe.js, run here in a vm.
 // Every output is built with esbuild target es2018 (the app's one script parses at ES2018 today; ?. ?? and catch{} are lowered, so
 // older phones keep the whole app), charset utf8 (Arabic stays readable for the leak probes) and is checked here, and again in
 // tests/c172_gen_test.mjs, for strings that would break the page or leak: </script, <script, <!--, a line starting -->, import(,
@@ -231,10 +247,229 @@ const cockpitCheck = (code) => { const s = cockpitModeSentences().filter((x) => 
   return [...(/\bfetch\s*\(/.test(code) ? ["fetch( (the cockpit bundle makes no request: opts.loadModes does)"] : []), ...(code.includes("/api/") ? ["/api/ (no server path in the cockpit bundle)"] : []),
     ...(s.length ? [`a paid cockpit-mode sentence («${s[0].slice(0, 30)}…», ${s.length} in all)`] : [])]; };
 
+// ---------- flight: the Cessna 172 entries of the simulator's aircraft-keyed tables, every number with its provenance (B1)
+// the aircraft-keyed tables of the flight code that get a c172 entry (tests/fly_phys_test.js checks this list against the code)
+export const FLIGHT_TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"];
+// needs_review facts outside content/facts.d/flight.json whose value the D1 research read on the source page; the report must name them
+const SOURCED_ELSEWHERE = {
+  "pattern.altitude_typical": "docs/factcheck/flight-facts.md: confirmed on AIM 4-3-3 (propeller-driven aircraft)",
+  "glide.nm_per_1000ft": "docs/factcheck/flight-facts.md: agrees with IM Fig. 3-1 Maximum Glide (a graph only)" };
+// unit definitions (exact, by definition; none is an aircraft number): international pound and inch, US gallon, mechanical horsepower
+const UNIT = { LB: 0.45359237, IN: 0.0254, GAL_L: 3.785411784, NM: 1852 };
+// what the flight code itself uses, read from the real files in a vm: the airliner entries (shared values), the simulator's constants,
+// its ISA atmosphere, the ceiling an aircraft without its own gets, and the induced-drag law of fphStep
+function appShared() {
+  const ctx = { console, localStorage: { getItem: () => null, setItem() {} } }; ctx.window = ctx; vm.createContext(ctx);
+  const man = fs.readFileSync(path.join(ROOT, "src/manifest.txt"), "utf8").split("\n").map((l) => l.trim()).filter((l) => /^js\/(123-x_fly_deck~fe|161-p8p)\.js$/.test(l));
+  if (man.length !== 2) throw new Error("flight: src/manifest.txt must list js/123-x_fly_deck~fe.js and js/161-p8p.js");
+  for (const f of man) vm.runInContext(fs.readFileSync(path.join(ROOT, "src", f), "utf8"), ctx, { filename: f });
+  const J = (code) => JSON.parse(vm.runInContext(`JSON.stringify(${code})`, ctx));
+  const step = vm.runInContext("fphStep.toString()", ctx), m = /A\.k\*\(1-([0-9.]+)\*ge\)\*Math\.pow\(CL-([0-9.]+),2\)/.exec(step);
+  if (!m) throw new Error("flight: the induced-drag term of fphStep (161-p8p.js) changed: CD0/k must be solved again for its new form");
+  return { AC: J("FPH_AC"), FE: J("FE_PAR"), G: J("FPH_G"), KT: J("FPH_KT"), FT: J("FPH_FT"), RWY: J("FPH_RWY"), ceil0: J('fphCeilFt({A:{},key:"-"})'),
+    dens: (h) => J(`fphAtm(${JSON.stringify(h)}).dens`), rho0: J("fphAtm(0).rho"), cl0ffs: +m[2] };
+}
+async function flightCode() {
+  const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), FLIGHT = new Set(rd("content/facts.d/flight.json").map((f) => f.key));
+  const SRC = new Set(rd("content/sources.json").map((s) => s.id)), REPORT = fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8");
+  const A = appShared(), FT = A.FT, KT = A.KT, G0 = A.G, RHO0 = A.rho0, HP_W = 550 * FT * UNIT.LB * G0;   // 1 hp = 550 ft·lbf/s
+  const P = {}, fx = (k) => { const f = FM[k]; if (!f) throw new Error(`flight: fact ${k} is missing (B1: the generator fails, the c172 stays behind the flyStart refusal)`); return f; };
+  // a fact as an input: "verified" (a displayed value may use it), "review" (needs_review, read on its source: sourced input or solve
+  // target; a fact verified since is fine too)
+  const fact = (k, use) => { const f = fx(k);
+    if (use === "verified" && f.status !== "verified") throw new Error(`flight: ${k} is ${f.status}; this value needs a verified fact`);
+    if (use === "review" && f.status !== "verified") {
+      if (f.status !== "needs_review") throw new Error(`flight: ${k} is ${f.status}`);
+      if (!SRC.has(f.source_id)) throw new Error(`flight: ${k}: source ${f.source_id} is not in content/sources.json`);
+      if (!FLIGHT.has(k) && !(SOURCED_ELSEWHERE[k] && REPORT.includes("`" + k + "`"))) throw new Error(`flight: ${k} is needs_review outside content/facts.d/flight.json and no source read for it is on record (B1 sourced)`); }
+    return f.value; };
+  const num = (k, use) => { const v = fact(k, use); if (typeof v !== "number") throw new Error(`flight: ${k} must be a number, it is ${JSON.stringify(v)}`); return v; };
+  const range = (k, use) => { const m = /^\s*(-?[0-9.]+)\s*[–-]\s*(-?[0-9.]+)\s*$/.exec(String(fact(k, use))); if (!m) throw new Error(`flight: ${k} must be a range a–b`); return [+m[1], +m[2]]; };
+  const ftin = (k, use) => { const m = /^(\d+)'-(\d+)"$/.exec(String(fact(k, use))); if (!m) throw new Error(`flight: ${k} must be feet-inches like 36'-1"`); return +m[1] * 12 + +m[2]; };
+  const F = (k) => "fact:" + k, R = (k) => "prov:" + k, SH = (p) => "shared:" + p;
+  // one entry; v must be finite numbers (or arrays/objects of them, or strings for labels)
+  const put = (key, kind, inputs, f, v, extra = {}) => {
+    if (P[key]) throw new Error(`flight: ${key} twice`);
+    const bad = (x) => (typeof x === "number" ? !Number.isFinite(x) : Array.isArray(x) ? x.some(bad) : x && typeof x === "object" ? Object.values(x).some(bad) : typeof x !== "string");
+    if (bad(v)) throw new Error(`flight: ${key} = ${JSON.stringify(v)} is not finite`);
+    for (const i of inputs) if (i.startsWith("prov:") && !P[i.slice(5)]) throw new Error(`flight: ${key} uses ${i} before it exists`);
+    P[key] = { kind, in: inputs, f, v, ...extra }; return v; };
+  const at = (k) => P[k].v;
+  const lerp = (xs, ys, x) => { let i = 0; while (i < xs.length - 2 && x > xs[i + 1]) i++; const t = (x - xs[i]) / (xs[i + 1] - xs[i]); return ys[i] + (ys[i + 1] - ys[i]) * t; };
+  const AC = "FPH_AC.c172.", B737 = A.AC.b737;
+
+  // ---- weight, wing
+  const Wlb = num("weight.max_takeoff_landing", "verified"), WL = num("loading.wing", "verified"), PWR = num("engine.power", "verified");
+  if (Math.abs(Wlb / PWR - num("loading.power", "verified")) / num("loading.power", "verified") > 0.01) throw new Error("flight: weight / power disagrees with loading.power by more than 1 %");
+  const mass = put(AC + "mass", "formula", [F("weight.max_takeoff_landing"), "unit:LB"], "maximum takeoff and landing weight, lb × 0.45359237 (kg)", Wlb * UNIT.LB, { show: true });
+  const S = put(AC + "S", "formula", [F("weight.max_takeoff_landing"), F("loading.wing"), "code:FPH_FT"], "wing area = weight / wing loading (sq ft) × FPH_FT² (m²); cross-checked: weight / power = loading.power within 1 %", Wlb / WL * FT * FT);
+  const b = put(AC + "b", "sourced", [F("dim.wingspan"), "unit:IN"], "wing span, feet-inches → inches × 0.0254 (m)", ftin("dim.wingspan", "review") * UNIT.IN);
+  const AR = put("@AR", "formula", [R(AC + "b"), R(AC + "S")], "aspect ratio = span² / area", b * b / S);
+  put(AC + "CLa", "formula", [R("@AR")], "lift slope per radian of a straight finite wing (Helmbold): 2π·AR / (2 + √(AR² + 4))", 2 * Math.PI * AR / (2 + Math.sqrt(AR * AR + 4)));
+  const CLa = at(AC + "CLa");
+
+  // ---- flaps (4 detents) and their limits
+  const angles = [0, ...String(fact("flaps.settings", "verified")).match(/\d+/g).map(Number)];
+  if (angles.length !== 4 || angles[3] !== num("flaps.max", "verified") || angles.slice(1).some((a) => num(`flaps.setting_${a}`, "verified") !== a)) throw new Error("flight: flaps.settings must be three detents (each a flaps.setting_<angle> fact) ending at flaps.max");
+  put(AC + "flaps", "formula", [F("flaps.settings"), F("flaps.max")], "detent labels: up (0°) and the three flaps.settings angles", angles.map(String), { show: true });
+  const vne = num("speed.vne", "verified");
+  put(AC + "Vmo", "formula", [F("speed.vne")], "the never-exceed speed takes the Vmo role (overspeed, the red tape), KIAS", vne, { show: true });
+  put(AC + "vfe", "formula", [F("speed.vne"), F("speed.vfe_10"), F("speed.vfe_10_30")], "flap limit speed per detent, KIAS: up = Vne; 10° = speed.vfe_10; 20° and 30° = speed.vfe_10_30", [vne, num("speed.vfe_10", "verified"), num("speed.vfe_10_30", "verified"), num("speed.vfe_10_30", "verified")], { show: true });
+  const tf = range("flaps.takeoff_normal", "review")[1];
+  if (angles.indexOf(tf) < 0) throw new Error("flight: the upper end of flaps.takeoff_normal is not a detent");
+  put(AC + "takeoffFlaps", "sourced", [F("flaps.takeoff_normal"), R(AC + "flaps")], "takeoff detent: the upper end of the normal takeoff range (the IM's short-field setting too)", angles.indexOf(tf));
+  put(AC + "apprFlaps", "formula", [F("flaps.max"), R(AC + "flaps")], "approach detent: full flaps, as speed.approach_flaps30", angles.indexOf(num("flaps.max", "verified")));
+
+  // ---- airspeed calibration (IM Fig. 5-1): KIAS → KCAS per flap angle; the simulator flies in CAS (its IAS is EAS ≈ CAS down low)
+  const asi = {};
+  for (const f of FL) { const m = /^asi\.kcas_flaps(\d+)_(\d+)$/.exec(f.key); if (m) (asi[m[1]] = asi[m[1]] || []).push([+m[2], num(f.key, "review")]); }
+  for (const a of ["0", "10", "30"]) { if (!asi[a] || asi[a].length < 2) throw new Error(`flight: the airspeed calibration (asi.kcas_flaps${a}_*) is missing`); asi[a].sort((x, y) => x[0] - y[0]); }
+  put(AC + "asi", "sourced", FL.filter((f) => /^asi\.kcas_flaps/.test(f.key)).map((f) => F(f.key)), "airspeed calibration per flap angle: [KIAS, KCAS] rows (normal static source)", asi);
+  const cas = (kias, a) => { const t = asi[a]; if (kias < t[0][0] || kias > t[t.length - 1][0]) throw new Error(`flight: ${kias} KIAS is outside the flaps ${a} calibration`); return lerp(t.map((r) => r[0]), t.map((r) => r[1]), kias); };
+
+  // ---- lift: CLmax per detent from the stall table, CL0 from the 737's law
+  const arcG = range("speed.arc_green", "verified"), arcW = range("speed.arc_white", "verified");
+  if (num("speed.vs_kias_flaps0", "review") !== arcG[0] || num("speed.vs_kias_flaps30", "review") !== arcW[0]) throw new Error("flight: the stall table's KIAS (flaps up / 30°) are not the green / white arc lows");
+  const clmax = (vkt) => 2 * mass * G0 / (RHO0 * S * (vkt * KT) ** 2), C = [0, 10, 30].map((a) => clmax(num(`speed.vs_kcas_flaps${a}`, "review")));
+  const CLmax = put(AC + "CLmax", "solve", [F("speed.vs_kcas_flaps0"), F("speed.vs_kcas_flaps10"), F("speed.vs_kcas_flaps30"), F("speed.vs_kias_flaps0"), F("speed.vs_kias_flaps10"), F("speed.vs_kias_flaps30"),
+    F("speed.arc_green"), F("speed.arc_white"), R(AC + "mass"), R(AC + "S"), R(AC + "flaps"), "code:fphSpeeds (ρ0 = fphAtm(0).rho, FPH_G, FPH_KT)"],
+    "CLmax = 2·m·g / (ρ0·S·Vs²) with Vs the IM stall table's KCAS at 2550 lb per flap angle (20° linear between 10° and 30°); their KIAS are the green / white arc lows",
+    [C[0], C[1], lerp([10, 30], [C[1], C[2]], 20), C[2]], { to: "fphSpeeds(s).vs1g at the maximum weight = the stall table's KCAS, whose KIAS are the verified arc lows (flaps up, 30°)" });
+  const bl = B737.flaps.map(Number), bAs0 = (B737.CLmax[0] - B737.CL0[0]) / B737.CLa, bR = bl.map((_, i) => (i ? (B737.CL0[i] - B737.CL0[0]) / (B737.CLmax[i] - B737.CLmax[0]) : 0));
+  const cl00 = CLmax[0] - CLa * bAs0;
+  put(AC + "CL0", "shared", [SH("FPH_AC.b737.CL0"), SH("FPH_AC.b737.CLmax"), SH("FPH_AC.b737.CLa"), SH("FPH_AC.b737.flaps"), R(AC + "CLmax"), R(AC + "CLa")],
+    "lift at zero alpha per detent, by the 737's law: clean stall alpha = the 737's (CLmax−CL0)/CLa; a flap adds the share of its CLmax gain that the 737's flap of the same angle adds to CL0 (linear in its labels' degrees)",
+    angles.map((a, i) => (i ? cl00 + lerp(bl.slice(1), bR.slice(1), Math.max(a, bl[1])) * (CLmax[i] - CLmax[0]) : cl00)));
+
+  // ---- drag: the engine-off polar of the IM glide (best-glide speed and glide ratio) in fphStep's form CD0 + k·(CL − c)²
+  const vbg = num("speed.best_glide", "verified"), LD = num("glide.nm_per_1000ft", "review") * UNIT.NM / (1000 * FT), clmd = clmax(cas(vbg, "0")), c = A.cl0ffs;
+  const k = 1 / (2 * LD * (clmd - c));
+  put(AC + "k", "solve", [F("speed.best_glide"), F("glide.nm_per_1000ft"), R(AC + "asi"), R(AC + "mass"), R(AC + "S"), "code:fphStep induced drag k·(CL−c)², c", "unit:NM"],
+    "with CLbg = 2·m·g/(ρ0·S·V²) at the best-glide KIAS in CAS (calibration) and L/D = glide ratio (NM per 1000 ft): k = 1 / (2·L/D·(CLbg − c))", k, { to: "the drag polar's best L/D at the best-glide speed, engine off" });
+  put(AC + "CD0", "solve", [R(AC + "k"), F("speed.best_glide"), F("glide.nm_per_1000ft")], "CD0 = k·(CLbg² − c²), so (CD/CL) is least at CLbg; it holds the windmilling propeller and the fixed gear (engine-off glide)", k * (clmd * clmd - c * c), { to: "the best-glide speed and glide ratio, engine off" });
+  const bd = B737.dCDf;
+  put(AC + "dCDf", "shared", [SH("FPH_AC.b737.dCDf"), SH("FPH_AC.b737.flaps"), R(AC + "flaps")], "flap drag per detent: the 737's flap drag coefficient at the same flap angle (linear in its labels' degrees)", angles.map((a) => lerp(bl, bd, a)));
+  put(AC + "dCDg", "formula", [], "no gear drag term: the gear is fixed, its drag is inside CD0", 0);
+  put(AC + "dCDs", "formula", [], "no spoilers", 0);
+
+  // ---- engine and propeller (FPH_AC.c172.prop is for the propeller branch of D4; Tmax/sfc keep the jet code consistent until then)
+  const Pw = put(AC + "prop.P", "formula", [F("engine.power"), "unit:hp"], "rated power, BHP × 550 ft·lbf/s (W)", PWR * HP_W);
+  put(AC + "prop.rpm", "formula", [F("engine.power_rpm")], "RPM at rated power", num("engine.power_rpm", "verified"));
+  const D = put(AC + "prop.D", "formula", [F("prop.diameter"), "unit:IN"], "propeller diameter, in × 0.0254 (m)", num("prop.diameter", "verified") * UNIT.IN);
+  put(AC + "prop.blades", "formula", [F("prop.blades")], "blades", num("prop.blades", "verified"));
+  put(AC + "prop.rpmStatic", "formula", [F("engine.static_rpm")], "full-throttle RPM standing still (the propeller model's target)", range("engine.static_rpm", "verified"));
+  put(AC + "prop.rpmIdle", "sourced", [F("engine.idle_rpm")], "approximate idle RPM (a descriptive figure, not a limit)", num("engine.idle_rpm", "review"));
+  put(AC + "prop.eta", "sourced", [F("phak.prop_efficiency_range")], "propeller efficiency range (general, PHAK), as fractions", range("phak.prop_efficiency_range", "review").map((x) => x / 100));
+  put(AC + "prop.lapse", "formula", [], "full-throttle power = P × σ^lapse, σ = fphAtm density ratio: power in proportion to air density (normally aspirated)", 1);
+  const Tst = put(AC + "prop.Tstatic", "formula", [R(AC + "prop.P"), R(AC + "prop.D"), "code:fphAtm(0).rho"], "ideal static thrust (momentum theory, figure of merit 1): (2·ρ0·πD²/4·P²)^(1/3), an upper bound", Math.cbrt(2 * RHO0 * Math.PI * D * D / 4 * Pw * Pw));
+  const avg = put("@avgas", "sourced", [F("fuel.avgas_lb_per_gal"), "unit:LB"], "avgas, lb per US gallon × 0.45359237 (kg/gal)", num("fuel.avgas_lb_per_gal", "review") * UNIT.LB);
+  const gph = num("perf.cruise_8000_2700_gph", "review"), pct = num("perf.cruise_8000_2700_pct_bhp", "review") / 100;
+  const bsfc = put(AC + "prop.bsfc", "solve", [F("perf.cruise_8000_2700_gph"), F("perf.cruise_8000_2700_pct_bhp"), R("@avgas"), R(AC + "prop.P")], "fuel per energy (kg/J) = the cruise row's fuel flow (gal/h × kg/gal / 3600) ÷ its power (% × P)", gph * avg / 3600 / (pct * Pw), { to: "the IM cruise table's fuel flow at its power" });
+  put(AC + "Tmax", "formula", [R(AC + "prop.Tstatic")], "the jet code's maximum thrust: the static-thrust bound (until the propeller branch replaces it)", Tst);
+  put(AC + "sfc", "solve", [R(AC + "prop.bsfc"), R(AC + "prop.P"), R(AC + "Tmax")], "the jet code's fuel per thrust (kg/N/s) = bsfc × P / Tmax: full thrust burns the full-power flow", bsfc * Pw / Tst, { to: "the piston fuel flow at full power" });
+  fact("engine.model", "verified");
+  put(AC + "n", "formula", [F("engine.model")], "one engine (engine.model names one)", 1);
+  put(AC + "ey", "formula", [R(AC + "n")], "the one engine on the centre line (no lateral offset)", [0]);
+  put(AC + "eng.bhp", "formula", [F("engine.power")], "rated power, BHP", PWR, { show: true });
+  put(AC + "eng.rpm", "formula", [F("engine.power_rpm")], "RPM at rated power", num("engine.power_rpm", "verified"), { show: true });
+  put(AC + "eng.redline", "formula", [F("engine.tach_redline")], "tachometer red line, RPM", num("engine.tach_redline", "verified"), { show: true });
+  put(AC + "eng.flash", "formula", [F("engine.tach_flash_above")], "the RPM readout flashes above this", num("engine.tach_flash_above", "verified"), { show: true });
+  put(AC + "eng.rpmStatic", "formula", [F("engine.static_rpm")], "static full-throttle RPM band", range("engine.static_rpm", "verified"), { show: true });
+
+  // ---- geometry: the drawn model (content/c172/model-nodes.json, the C7M boxes) placed as 186j places it, and the CG range
+  const GEO = rd("content/c172/model-nodes.json").geometry, box = (id) => { const g = GEO[id]; if (!g) throw new Error(`flight: model part ${id} missing from content/c172/model-nodes.json`); return g; };
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity; for (const g of Object.values(GEO)) { x0 = Math.min(x0, g.center[0] - g.size[0] / 2); x1 = Math.max(x1, g.center[0] + g.size[0] / 2); y0 = Math.min(y0, g.center[1] - g.size[1] / 2); }
+  const cw = box("cowling_baffling"), fu = box("fuselage"), mw = box("main_wheel_tire"), nw = box("nose_wheel_tire"), se = box("seats_rails");
+  const fw = cw.center[0] - cw.size[0] / 2, cgIn = (num("cg.range_fwd_mtow", "review") + num("cg.range_aft", "review")) / 2;
+  const xcg = put("@xcg", "solve", ["model:cowling_baffling", F("cg.range_fwd_mtow"), F("cg.range_aft"), F("cg.datum"), "unit:IN"], "CG along the model (+x forward): the firewall (aft face of the cowling box) minus the middle of the CG range at the maximum weight (in aft of the datum, the firewall)", fw - cgIn * UNIT.IN, { to: "the drawn model" });
+  const MD = ["model:fuselage", "model:main_wheel_tire", "model:nose_wheel_tire", "model:seats_rails", "model:(all parts: the box 186j centres)"];
+  put(AC + "hm", "solve", [MD[0], MD[4]], "CG height above the ground (wheels down): the fuselage box's centre above the model's lowest point", fu.center[1] - y0, { to: "the drawn model" });
+  put(AC + "hb", "solve", [MD[0], MD[4]], "belly height: the fuselage box's bottom above the lowest point", fu.center[1] - fu.size[1] / 2 - y0, { to: "the drawn model" });
+  put(AC + "dm", "solve", [MD[1], R("@xcg")], "main axle behind the CG (m)", xcg - mw.center[0], { to: "the drawn model" });
+  put(AC + "dn", "solve", [MD[2], R("@xcg")], "nose axle ahead of the CG (m)", nw.center[0] - xcg, { to: "the drawn model" });
+  put(AC + "cgX", "solve", [MD[4], R("@xcg")], "CG station from the nose (the model's front)", x1 - xcg, { to: "the drawn model" });
+  put(AC + "eye", "solve", [MD[3], MD[4]], "pilot eye [right, up, back] in the app's model frame (nose at −L/2): the left front seat (left quarter, front half of the seats box) at the box's top",
+    [se.center[2] - se.size[2] / 4, se.center[1] + se.size[1] / 2 - y0, (x0 + x1) / 2 - (se.center[0] + se.size[0] / 4)], { to: "the drawn model (186m may refine it from the r128 build)" });
+  for (const f of ["thTail", "qmax", "pmax", "rmax", "fin"]) put(AC + f, "shared", [SH("FPH_AC.b737." + f)], { thTail: "tail-strike pitch (deg)", qmax: "pitch-rate limit (rad/s)", pmax: "roll-rate limit (rad/s)", rmax: "ground yaw-rate limit (rad/s)", fin: "yaw stiffness (the c172 has no asymmetric thrust)" }[f] + ", as the 737", B737[f]);
+
+  // ---- speeds, limits and fuel the HUD, the coach and the panel may show (verified facts only)
+  const SPD = { vx: "speed.vx_sl", vy: "speed.vy_sl", vxHi: "speed.vx_10000", vyHi: "speed.vy_10000", glide: "speed.best_glide", shortApp: "speed.short_approach", balked: "speed.balked_landing",
+    efNoFlap: "speed.engine_fail_after_to_noflap", efFlaps: "speed.engine_fail_after_to_flaps", shortTo: "speed.short_takeoff_50ft", prec: "speed.precautionary", va: "speed.va_2550", vno: "speed.vno", vne: "speed.vne" };
+  for (const [n, k2] of Object.entries(SPD)) { const v = num(k2, "verified"); put(AC + "spd." + n, "formula", [F(k2)], k2 + ", KIAS", v, { show: true }); }
+  const RNG = { app: "speed.approach_flaps30", appNoFlap: "speed.approach_noflap", climb: "speed.climb_normal", arcWhite: "speed.arc_white", arcGreen: "speed.arc_green", arcYellow: "speed.arc_yellow" };
+  for (const [n, k2] of Object.entries(RNG)) { const v = range(k2, "verified"); put(AC + "spd." + n, "formula", [F(k2)], k2 + ", KIAS [low, high]", v, { show: true }); }
+  const app = range("speed.approach_flaps30", "verified");
+  put(AC + "spd.vref", "formula", [F("speed.approach_flaps30")], "approach reference: the middle of the flaps-30 approach speeds, KIAS", (app[0] + app[1]) / 2, { show: true });
+  const LIM = { nzPos: "load.normal_pos_flaps_up", nzNeg: "load.normal_neg_flaps_up", nzPosFlaps: "load.normal_pos_flaps_down", xwind: "wind.max_demo_xwind", esp: "esp.low_speed_protection" };
+  for (const [n, k2] of Object.entries(LIM)) { const v = num(k2, "verified"); put(AC + "lim." + n, "formula", [F(k2)], `${k2} (${FM[k2].unit})`, v, { show: true }); }
+  const GAL = { total: "fuel.total", usable: "fuel.usable", perTank: "fuel.per_tank", usablePerTank: "fuel.usable_per_tank", reducedPerTank: "fuel.reduced_usable_per_tank" };
+  for (const [n, k2] of Object.entries(GAL)) { const v = num(k2, "verified"); put(AC + "gal." + n, "formula", [F(k2)], k2 + ", US gal", v, { show: true }); }
+
+  // ---- fuel (kg; FPH_FUEL) and start masses (FPH_M0)
+  if (num("fuel.per_tank", "verified") * 2 !== num("fuel.total", "verified")) throw new Error("flight: two wing tanks of fuel.per_tank must make fuel.total");
+  put("FPH_FUEL.c172.max", "formula", [F("fuel.usable"), R("@avgas")], "usable fuel, gal × kg/gal", num("fuel.usable", "verified") * avg);
+  put("FPH_FUEL.c172.std", "formula", [F("fuel.reduced_usable_per_tank"), R("@avgas")], "standard load: both tanks at the reduced (tab) fill, 2 × gal × kg/gal", 2 * num("fuel.reduced_usable_per_tank", "verified") * avg);
+  put("FPH_FUEL.c172.flow", "formula", [F("perf.cruise_8000_2700_gph"), R("@avgas")], "cruise burn (kg/h): the IM cruise row's gal/h × kg/gal", gph * avg);
+  put("FPH_FUEL.c172.mtow", "formula", [R(AC + "mass")], "planning limit of the takeoff mass: the maximum takeoff weight (kg)", mass);
+  put("FPH_FUEL.c172.cen", "formula", [F("fuel.per_tank"), F("fuel.total")], "no centre tank: two wing tanks of fuel.per_tank make fuel.total", 0);
+  for (const s of ["gate", "takeoff", "engineout", "approach", "cruise"]) put("FPH_M0.c172." + s, "formula", [R(AC + "mass")], "start mass: the maximum takeoff and landing weight (kg)", mass);
+  const svc = FM["perf.service_ceiling"];
+  if (svc && svc.status === "verified") put("FPH_CEIL.c172", "formula", [F("perf.service_ceiling")], "service ceiling (ft)", num("perf.service_ceiling", "verified"));
+  else put("FPH_CEIL.c172", "shared", ["code:fphCeilFt (an aircraft without a ceiling of its own)"], "no c172 ceiling until perf.service_ceiling (needs_review, unused) is verified (B1): the ceiling the shared fphCeilFt gives an aircraft without its own; this generator switches to that fact once it is verified", A.ceil0);
+  put("FE_PAR.c172", "shared", [SH("FE_PAR.b737")], "turbine start constants of the 737 (the c172 has no turbine start: no gate scenario in phase 1, RPM not N1); filled so no lookup falls back silently", A.FE.b737);
+
+  // ---- scenario rows (for D5's scenario table): positions in the simulator's world (runway 36, FPH_RWY)
+  const pat = put("@pattern_ft", "sourced", [F("pattern.altitude_typical")], "usual pattern height (ft AGL); scenario text names it without the number", num("pattern.altitude_typical", "review"));
+  put(AC + "scn.takeoff.flaps", "formula", [R(AC + "takeoffFlaps")], "takeoff detent", at(AC + "takeoffFlaps"));
+  put(AC + "scn.approach.alt", "formula", [R("@pattern_ft")], "approach start height: the pattern height (ft)", pat);
+  put(AC + "scn.approach.z", "formula", [R("@pattern_ft"), SH("FPH_RWY.gs"), SH("FPH_RWY.tdz")], "start on the glide path: z = height / tan(glide slope) + touchdown point (m south of the threshold)", pat * FT / Math.tan(A.RWY.gs * Math.PI / 180) + A.RWY.tdz);
+  put(AC + "scn.approach.ias", "formula", [R(AC + "spd.vref")], "approach speed, KIAS", at(AC + "spd.vref"), { show: true });
+  put(AC + "scn.approach.flaps", "formula", [R(AC + "apprFlaps")], "approach detent", at(AC + "apprFlaps"));
+  const calt = +/^perf\.cruise_(\d+)_/.exec("perf.cruise_8000_2700_gph")[1];   // the row's altitude is in its key (and its note, checked)
+  if (!String(FM["perf.cruise_8000_2700_gph"].note || "").includes(calt + " ft")) throw new Error("flight: the cruise row's altitude is not in its fact's note");
+  const ktas = num("perf.cruise_8000_2700_ktas", "review");
+  put(AC + "scn.cruise.alt", "sourced", [F("perf.cruise_8000_2700_gph")], "cruise altitude: the IM cruise row the fuel flow comes from (ft, in the key and the note)", calt);
+  put(AC + "scn.cruise.ktas", "sourced", [F("perf.cruise_8000_2700_ktas")], "that row's true airspeed (a calibration target, not shown)", ktas);
+  put(AC + "scn.cruise.pct", "sourced", [F("perf.cruise_8000_2700_pct_bhp")], "that row's power, fraction of the rated power", pct);
+  put(AC + "scn.cruise.v", "formula", [R(AC + "scn.cruise.ktas"), R(AC + "scn.cruise.alt"), "code:fphAtm density ratio"], "start speed in the simulator's IAS (EAS): KTAS × √σ(altitude)", ktas * Math.sqrt(A.dens(calt * FT)));
+  put(AC + "scn.engineout.eng", "formula", [R(AC + "n")], "the engine that fails: the one engine", 0);
+  put(AC + "scn.engineout.ias", "formula", [F("speed.engine_fail_after_to_noflap"), F("speed.engine_fail_after_to_flaps")], "speeds after an engine failure on takeoff [flaps up, flaps down], KIAS (coach)", [num("speed.engine_fail_after_to_noflap", "verified"), num("speed.engine_fail_after_to_flaps", "verified")], { show: true });
+
+  // ---- checks: kinds, display rule (verified facts only, at any depth), every table has its entry
+  const KINDS = new Set(["formula", "solve", "sourced", "shared"]), leaves = (key, seen = new Set()) => { if (seen.has(key)) return []; seen.add(key);
+    return P[key].in.flatMap((i) => (i.startsWith("prov:") ? [...(P[i.slice(5)].kind === "formula" ? [] : [`${i} (${P[i.slice(5)].kind})`]), ...leaves(i.slice(5), seen)] : [i])); };
+  for (const [key, e] of Object.entries(P)) {
+    for (const i of e.in) if (i.startsWith("fact:") && !FM[i.slice(5)]) throw new Error(`flight: ${key} names fact ${i.slice(5)}, which does not exist`);
+    if (!KINDS.has(e.kind)) throw new Error(`flight: ${key}: unknown kind ${e.kind}`);
+    if (e.kind === "solve" && !e.to) throw new Error(`flight: ${key}: a solve entry says what it reproduces (to)`);
+    if (e.show) { const bad = leaves(key).filter((i) => !(i.startsWith("fact:") && FM[i.slice(5)].status === "verified") && !i.startsWith("unit:"));
+      if (e.kind !== "formula" || bad.length) throw new Error(`flight: ${key} is shown but rests on ${e.kind !== "formula" ? e.kind : bad.join(", ")} (B1: shown numbers come from verified facts only)`); } }
+  // the strings and flags (no number): the name, the flight-deck family D9 draws ("ga"), and the flags D4/D5 read (fixed gear, no
+  // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust)
+  const FIXED = { "FPH_AC.c172.name": "Cessna 172S", "FD_FAMILY.c172": "ga", "FPH_AC.c172.fixedGear": true, "FPH_AC.c172.noReverse": true, "FPH_AC.c172.athr": false, "FPH_AC.c172.autoland": false,
+    "FPH_AC.c172.alphaFloor": false, "FPH_AC.c172.scn.approach.athr": false };
+  for (const t of FLIGHT_TABLES) if (![...Object.keys(P), ...Object.keys(FIXED)].some((k) => k === t + ".c172" || k.startsWith(t + ".c172."))) throw new Error(`flight: no entry for ${t}.c172`);
+
+  // the file: FPH_PROV (all numbers) + a number-free installer (copies each v, then FIXED, into its table)
+  const json = JSON.stringify({ c172: P }).replace(/[\u2028\u2029<]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+  const install = `(function(P,FIXED){
+  var out={};
+  function put(p,v){ var k=p.split("."), last=k.pop(), o=out; k.forEach(function(n){ o=o[n]=o[n]||{}; }); o[last]=v; }
+  Object.keys(P).forEach(function(p){ if(!p.startsWith("@")) put(p,JSON.parse(JSON.stringify(P[p].v))); });
+  Object.keys(FIXED).forEach(function(p){ put(p,FIXED[p]); });
+  ${FLIGHT_TABLES.map((t) => `if(typeof ${t}!=="undefined") ${t}.c172=out.${t}.c172;`).join("\n  ")}
+})(FPH_PROV.c172,${JSON.stringify(FIXED)});`;
+  const inst = (await esbuild.transform(install, { loader: "js", target: ["es2018"], charset: "utf8", minifyWhitespace: true, legalComments: "none" })).code.trim();
+  return header("flight", "content/facts + facts.d (verified facts; needs_review ones only as sourced inputs or solve targets), content/c172/model-nodes.json, and the airliner values of 161-p8p.js / 123-x_fly_deck~fe.js", "the c172 entries of the flight simulator's aircraft-keyed tables, with FPH_PROV")
+    + "/* Numbers live ONLY in FPH_PROV.c172 (kind formula / solve / sourced / shared, inputs, formula text, value v; show:true = may be displayed: verified facts only).\n   The installer copies each v into its table when the table exists (161-p8p.js and the fly-deck files load before this one). */\n"
+    + `var FPH_PROV=${json};\n${inst}\n`;
+}
+
 export const TARGETS = {
   model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
   data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
   cockpit: { file: "src/js/186i-x_c172_ck.gen.js", build: cockpitCode, check: cockpitCheck },
+  flight: { file: "src/js/161b-x_fly_c172.gen.js", build: flightCode },
 };
 
 // what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs)

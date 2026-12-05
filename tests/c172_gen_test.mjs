@@ -19,6 +19,10 @@
 //  9. the cockpit (--target cockpit, BIRJIS_CK172): makes no request (no fetch(, no /api/), holds none of the paid mode sentences of
 //     content/c172/cockpit-modes.json (the field names only as reads, READS_PAID), keeps Arabic as UTF-8, carries base.css with :host
 //     in place of :root, and runs nothing at load: BIRJIS_CK172.mount exists, the cockpit code is evaluated on the first mount only
+// 10. the flight data (--target flight, 161b-x_fly_c172.gen.js, AMENDMENTS B1): every numeric literal of the file sits inside a v of
+//     FPH_PROV.c172 (the installer code holds none); each entry is formula / solve / sourced / shared with inputs and formula text; with
+//     161-p8p.js run first (no three.js) the installer puts the c172 entries in place, each equal to its v (tests/fly_phys_test.js checks
+//     the tables, the display rule and the physics with the real files)
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
 import { TARGETS, generate, SPEC_ROWS, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
 import { lessonBody, inline, factText } from "../site/v2/render.mjs";
@@ -153,6 +157,30 @@ if (CKF) {
     `${CKF}: base.css inside with :host for :root (no :root left), the light theme tokens, Arabic kept as UTF-8 (no \\u06xx escapes)`);
   const ctx = vm.createContext({ console }); vm.runInContext(c, ctx, { filename: CKF });
   ok(vm.runInContext("typeof BIRJIS_CK172==='object'&&typeof BIRJIS_CK172.mount==='function'&&typeof C7CK==='undefined'&&typeof mountCockpit==='undefined'", ctx), `${CKF}: defines BIRJIS_CK172.mount only, and evaluates the cockpit on the first mount (nothing else at load)`);
+}
+
+// ---- 10: the flight file (FPH_PROV), when that target exists
+const FLF = TARGETS.flight && TARGETS.flight.file;
+if (FLF) {
+  const c = code[FLF], ast = acorn.parse(c, { ecmaVersion: 2018, sourceType: "script", ranges: true });
+  // the value node of each entry's v inside `var FPH_PROV={c172:{…}}`, then every numeric literal must lie in one of them
+  const decl = ast.body.find((s) => s.type === "VariableDeclaration" && s.declarations[0].id.name === "FPH_PROV"), key = (p) => p.key.name || p.key.value;
+  const c172 = decl && decl.declarations[0].init.properties.find((p) => key(p) === "c172"), vs = [];
+  if (c172) for (const e of c172.value.properties) for (const p of e.value.properties) if (key(p) === "v") vs.push(p.value.range);
+  const lits = [], walk = (nd) => { if (!nd || typeof nd.type !== "string") return; if (nd.type === "Literal" && (typeof nd.value === "number" || typeof nd.value === "bigint")) lits.push(nd);
+    for (const k of Object.keys(nd)) { const v = nd[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === "string") walk(v); } };
+  walk(ast);
+  const outside = lits.filter((l) => !vs.some(([a, b]) => l.range[0] >= a && l.range[1] <= b));
+  ok(c172 && vs.length >= 50 && lits.length >= vs.length && !outside.length, `${FLF}: all ${lits.length} numeric literals are inside the v of an FPH_PROV.c172 entry (${vs.length}); none in the code (B1) ${outside.slice(0, 3).map((l) => c.slice(l.range[0] - 30, l.range[1] + 5)).join(" | ")}`);
+  const ctx = vm.createContext({ console }); vm.runInContext(fs.readFileSync(path.join(ROOT, "src/js/161-p8p.js"), "utf8"), ctx); vm.runInContext(c, ctx, { filename: FLF });
+  const R = JSON.parse(vm.runInContext("JSON.stringify({P:FPH_PROV.c172,AC:FPH_AC.c172,FU:FPH_FUEL.c172,M0:FPH_M0.c172,CE:FPH_CEIL.c172,three:typeof THREE})", ctx)), T = { FPH_AC: R.AC, FPH_FUEL: R.FU, FPH_M0: R.M0, FPH_CEIL: R.CE };
+  const KINDS = ["formula", "solve", "sourced", "shared"], FM = Object.fromEntries(loadFacts().map((f) => [f.key, f]));
+  const badE = Object.entries(R.P).filter(([, e]) => !KINDS.includes(e.kind) || !Array.isArray(e.in) || !(typeof e.f === "string" && e.f.length > 3) || !("v" in e) || (e.kind === "solve" && !e.to)
+    || e.in.some((i) => !/^(fact|prov|shared|code|model|unit):/.test(i) || (i.startsWith("fact:") && !FM[i.slice(5)]) || (i.startsWith("prov:") && !R.P[i.slice(5)]))).map(([k]) => k);
+  ok(!badE.length, `${FLF}: each FPH_PROV.c172 entry has a kind (formula / solve / sourced / shared), its inputs (existing facts and entries), formula text and v; solve entries say what they reproduce ${badE.slice(0, 4).join(", ")}`);
+  const val = (p) => { const [t, , ...rest] = p.split("."); return rest.reduce((o, k) => (o == null ? undefined : o[k]), T[t]); };
+  const wrong = Object.keys(R.P).filter((p) => /^FPH_(AC|FUEL|M0)\.c172\.|^FPH_CEIL\.c172$/.test(p)).filter((p) => JSON.stringify(p === "FPH_CEIL.c172" ? R.CE : val(p)) !== JSON.stringify(R.P[p].v));
+  ok(R.three === "undefined" && R.AC.name && R.AC.flaps.length === 4 && !wrong.length, `${FLF}: after 161-p8p.js, without three.js, the installer puts FPH_AC/FPH_FUEL/FPH_M0/FPH_CEIL.c172 in place, each value its v ${wrong.slice(0, 4).join(", ")}`);
 }
 
 console.log(fails ? `C172 GEN FAILED: ${fails} of ${n}` : `C172 GEN OK: ${n} checks`); process.exit(fails ? 1 : 0);
