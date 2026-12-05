@@ -81,11 +81,28 @@ function c7FlyFuelHTML(){
   const full=FLY.opts.fuel==="full", ch=(v,p,f,on)=>`<button type="button" class="chip" data-fo="fuel" data-fv="${v}" aria-pressed="${on}">${esc(c7T(p))}${f?` <bdi dir="ltr">${esc(f)}</bdi>`:""}</button>`;
   return `<div class="fsec" data-c7o hidden><h4>${esc(c7T(C7F_TXT.fuel))}</h4><div class="chips">${ch("std",C7F_TXT.fRd,c7Fact("fuel.totalizer_preset_reduced"),!full)}${ch("full",C7F_TXT.fFull,c7Fact("fuel.usable"),full)}</div><p class="status">${esc(c7T(C7F_TXT.fNote))}</p></div>`;
 }
+/* (D8) the scenario cards' descriptions for the Cessna (FPH_SCN's tell an airliner's story: V2, the gear, the other engines, ten
+   kilometres out), shown in place of the airliners' while the Cessna is the chosen aircraft; the approach starts at the pattern altitude,
+   a fact that waits for review, so it is named without its number (AMENDMENTS B1). The controls help: the Cessna has no gear lever,
+   spoilers, reverse or autothrottle (the setup page's list and the in-flight «?» panel, whose other lines stay the airliners' own). */
+const C7F_SD={
+  takeoff:["أنت على بداية المدرج 36. ادفع الدفع إلى الأقصى وحرّر الفرامل، وعند سرعة الرفع اسحب العصا بلطف، ثم اصعد بسرعة أفضل معدل صعود. العجلات ثابتة، فلا شيء يُرفع.","You are at the start of runway 36. Push the throttle to full and release the brakes; at rotation speed pull the stick gently, then climb at the best rate-of-climb speed. The gear is fixed, so there is nothing to raise."],
+  approach:["على الاقتراب النهائي من ارتفاع الدورة المعتاد، والقلابات كاملة. ثبّت سرعة الاقتراب بالدفع بيدك (لا دفع آلي)، وفعّل وضع الاقتراب (APPR) أو هبّط يدوياً.","On final from the usual pattern altitude, with full flaps. Hold the approach speed with the throttle by hand (no autothrottle), and arm the approach mode (APPR) or land by hand."],
+  cruise:["طيران حر على ارتفاع الرحلة، والطيار الآلي يثبّت الارتفاع والاتجاه. اضبط الدفع بيدك، فالسيسنا بلا دفع آلي.","A free flight at cruising altitude, with the autopilot holding the altitude and heading. Set the throttle by hand: the Cessna has no autothrottle."],
+  engineout:["سيتوقف المحرك الوحيد بعد الإقلاع بقليل. أنزل الأنف فوراً للحفاظ على السرعة، واهبط أمامك مباشرة.","The only engine will stop shortly after liftoff. Lower the nose at once to keep your airspeed, and land straight ahead."]};
+const C7F_HELP={
+  none:["السيسنا: العجلات ثابتة، ولا سبويلر ولا عكس دفع ولا دفع آلي، فاضبط الدفع بيدك.","The Cessna: fixed landing gear, no spoilers, no reverse thrust and no autothrottle, so set the throttle by hand."],
+  keys:["F وV قلابات · B فرامل · A طيار آلي · 1 إلى 5 كاميرات · P إيقاف · Esc خروج.","F and V flaps · B brakes · A autopilot · 1 to 5 cameras · P pause · Esc exit."]};
+c7Extra(Object.keys(C7F_SD).map(k=>C7F_SD[k]).concat(Object.keys(C7F_HELP).map(k=>C7F_HELP[k])));
+/* the in-flight «?» panel of a Cessna flight: the airliners' lines (166 flyAction "help") without the gear, spoiler, reverse and gate-start keys */
+const c7FlyHelpHTML=()=>`<b>الطيران</b><ul><li>العصا: اسحب للأسفل لرفع الأنف.</li><li>الدفع: المنزلق الأيمن.</li><li>الدفّة: المنزلق السفلي أو Q وE.</li><li>${esc(C7F_HELP.keys[0])}</li><li>${esc(C7F_HELP.none[0])}</li><li>اسحب على المشهد للتلفّت أو للدوران حول الطائرة.</li></ul>`;
 /* tags the airliner-only parts of the form once, then shows the parts of the chosen aircraft */
 function c7FlySetup(el){
   if(!el.dataset.c7f){ el.dataset.c7f="1";
     const q=s=>el.querySelector(s), sec=s=>{ const e=q(s); return e&&e.closest(".fsec"); }, tag=e=>{ if(e) e.setAttribute("data-c7x",""); };
     tag(q('[data-fo="scn"][data-fv="gate"]'));
+    el.querySelectorAll('[data-fo="scn"]').forEach(b=>{ const t=C7F_SD[b.dataset.fv], sm=b.querySelector("small"); if(!t||!sm) return; tag(sm); sm.insertAdjacentHTML("afterend",`<small data-c7o hidden>${esc(t[0])}</small>`); });
+    const hl=q(".fhelpd ul"); if(hl){ Array.prototype.forEach.call(hl.children,li=>{ if(/BCN/.test(li.textContent)) tag(li); }); hl.insertAdjacentHTML("beforeend",`<li data-c7o hidden>${esc(C7F_HELP.none[0])}</li>`); }
     const ds=sec('[data-fo="dest"]'); if(ds) Array.prototype.forEach.call(ds.children,c=>{ if(!c.querySelector('[data-ft="atc"]')) tag(c); });   /* the controller switch stays */
     tag(sec('[data-fo="load"]'));
     const fs=sec('[data-fo="fuel"]'); if(fs){ tag(fs); fs.insertAdjacentHTML("afterend",c7FlyFuelHTML()); }
@@ -144,6 +161,7 @@ function c7FlyPanels(){
   const oS=flyStart, oA=flyAction, oD=flyDom;
   flyStart=function(){ const r=oS.apply(this,arguments); try{ c7FlyPanels(); }catch(e){ console.error(e); } return r; };
   flyAction=function(a){ const s=FLY.s; if(!s||!c7Fly()) return oA.apply(this,arguments);
+    if(a==="help"){ FLY.help=!FLY.help; const h=document.getElementById("fHelp"); if(h){ h.hidden=!FLY.help; h.innerHTML=FLY.help?c7FlyHelpHTML():""; } return; }
     const t=C7F_ACT[a==="spd+"||a==="spd-"?"athr":a]; if(t){ flyMsg(c7T(t),2.5); return; }
     const m=/^alt([+-])$/.exec(a); if(m){ const ap=s.ap; ap.on=true; ap.alt=fphApAlt(s,ap.alt+(m[1]==="+"?1:-1)*(FLY.keys.Shift?500:100)).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
     return oA.apply(this,arguments); };
