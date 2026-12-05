@@ -56,6 +56,9 @@ const c7lBook=b=>!!(LBOOK[b]&&LBOOK[b].ac==="c172");
   c7Extra(Object.keys(C7L_TXT).map(k=>C7L_TXT[k]));
   c7Extra(rows.map(r=>[r[3],r[4]]),true);   /* the titles: in English whatever the aircraft on screen (C7_ALW, 186j) */
 })();
+/* a book of 100 lessons reads «100 درس» (lrnN, 057: Arabic counts 100–102 take the singular noun); in English that is plural, while the
+   dictionary's number + word rule would give «100 lesson». Every such count gets its own pair (ilExtra: the same on every aircraft) */
+(function(){ const p=[]; for(let h=100;h<1000;h+=100) for(let r=0;r<3;r++) p.push([(h+r)+" درس",(h+r)+" lessons"]); ilExtra(p); })();
 /* does this copy show the lesson at all (its text inline, or published in this deploy)? Locked or not: a published lesson counts */
 function c7lShown(b,i){ const l=LESSONS[b]&&LESSONS[b][i]; if(!l||!l._c7) return true; const s=c7State("lesson",l.id); return s==="inline"||s==="fetch"; }
 /* the Cessna lessons this copy does not show: [book, index] */

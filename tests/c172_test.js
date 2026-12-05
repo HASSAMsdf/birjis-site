@@ -123,6 +123,10 @@ fs.mkdirSync(OUT, { recursive: true });
       await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(700); await pg.evaluate('CK7.m.setMode("quiz")'); await pg.waitForTimeout(300);
       const e = await pg.evaluate('({note:(document.getElementById("ck7Ar")||{}).textContent||"", n:document.querySelectorAll("#ck7Ar").length, lock:(document.querySelector("#ck7Lock .acLock")||{}).textContent||"", foot:(document.querySelector("#tp .ck7foot")||{}).textContent||""})');
       ok(e.n === 1 && /Arabic only for now/.test(e.note) && /for subscribers/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot), 'English cockpit: one «Arabic only for now» note, the lock and the footer in English ' + JSON.stringify(e).slice(0, 200));
+      // the Lessons tab in English: a Cessna book counts «100 lessons» (plural), as the library books count theirs
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(700);
+      const bc = await pg.evaluate(() => ['c7e', 'c7p', 'asy'].map((b) => (document.querySelector(`.lbk[data-book="${b}"] em`) || {}).textContent || ''));
+      ok(bc[0] === '100 lessons' && bc[1] === '100 lessons' && /^\d+ lessons$/.test(bc[2]), 'English: the Cessna books count «100 lessons» ' + JSON.stringify(bc));
       await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(400); ok(await pg.evaluate('!document.getElementById("ck7Ar")'), 'back in Arabic: the note is gone');
     } catch (e) { ok(false, `en: ${String(e).slice(0, 300)}`); }
     await done(S, 'en'); }
