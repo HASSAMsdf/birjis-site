@@ -103,7 +103,9 @@ fs.mkdirSync(OUT, { recursive: true });
         if (who === 'owner') { await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300); }
         for (const [b, i] of [['c7e', 0], ['c7p', 47]]) { const a = await art(b, i);
           ok(a.h === a.want[0] && a.en === a.want[1] && /الوحدة/.test(a.mod) && /على موقع بيرجس/.test(a.lock) && /سيسنا 172/.test(a.lock) && !a.btn && !a.body && a.n < 400,
-            `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`); }
+            `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`);
+          // E001 is free on the website (the first lesson of its module): its box says so; P048 is for the section's subscribers
+          ok(i === 0 ? /مجاني/.test(a.lock) && !/للمشتركين/.test(a.lock) : /للمشتركين/.test(a.lock) && !/مجاني/.test(a.lock), `lessons ${who}: ${b}:${i} ${i === 0 ? 'is free on the website' : 'is for subscribers'}: ${a.lock.slice(0, 80)}`); }
       }
       L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');

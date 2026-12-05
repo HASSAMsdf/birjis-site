@@ -111,6 +111,11 @@ document.addEventListener("click",e=>{ const x=e.target&&e.target.closest&&e.tar
 /* ---- opening a Cessna lesson: the state first, then the lock, then its text ---- */
 function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]}</p>`; }
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }
+/* a Cessna lesson in a copy without its text (the Claude copies): the lock box says it is on the Birjis website; a lesson the website
+   gives free (the first of each module) says it is free there, not that it is for subscribers */
+const C7L_FREE=[["هذا الدرس مجاني.","This lesson is free."],["نصّه كاملاً على موقع بيرجس، وهذه النسخة فيها عناوين دروس سيسنا 172 فقط.","Its full text is on the Birjis website; this copy has the Cessna 172 lessons' titles only."]];
+function c7lAbsent(l){ if(!l||!l.free) return c7lLock(); const T=k=>esc(ilTA(C7L_FREE[k][0],C7L_FREE[k][1]));
+  return `<div class="acLockBox"><span class="acLock c7lfree" role="note" dir="auto"><b>${T(0)}</b> <span>${T(1)}</span></span></div>`; }
 function c7lHead(b,i,full){ const L=LESSONS[b], l=L[i];
   return `<header class="lhd"><span class="status">الدرس ${i+1} من ${L.length} · ${LBOOK[b].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${full?starBtn(lessonKey(b,i)):""}</div><span class="len">${l.en}</span>${c7lMeta(l)}</header>`; }
 /* the module line under the title (and, once the lesson's text is here, its level and minutes): written per language, so it skips the
@@ -279,7 +284,8 @@ document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closes
     if(!l||!l._c7){ const r=orig(b,i,scroll); c7lPick(); return r; }
     const st=c7State("lesson",l.id);
     if(st==="review") return c7lFrame(b,i,c7lNote("rev"),scroll);
-    if(st==="absent"||acLocked("lesson",b,i)) return c7lFrame(b,i,c7lLock(),scroll);
+    if(st==="absent") return c7lFrame(b,i,c7lAbsent(l),scroll);
+    if(acLocked("lesson",b,i)) return c7lFrame(b,i,c7lLock(),scroll);
     if(!l._doc&&st==="inline"){ const d=c7lInline(l.id); if(d) c7lFill(l,d); }
     if(!l._doc&&st==="fetch") return c7lGet(b,i,scroll);
     if(!l._doc) return c7lFrame(b,i,c7lNote("rev"),scroll);   /* the review copy without this lesson's text */
