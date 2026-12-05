@@ -59,6 +59,9 @@ stub._lab=m; stub.alt=IL.lang==="en"?m.alt_en:m.alt_ar;   // c7lAlt: again on ev
 ```
 
 - The search and Meyslon's offline index read `stub._q` («id module module-title»), so a lesson is still found by its id and module.
+  - The search (`lrnSearch`, 057) indexes a Cessna lesson's `alt` (the lab description) only where the lesson shows (`c7lShown`). A lesson
+    this copy does not show (production drafts, the Claude copy) is found by its title, id and module only. The `il-lang` handler in `186l`
+    resets the index (`LIDXC=null`) after `c7lAlt()`, so a shown lesson's description is searched in the language on screen.
 - English: `186l` passes `C7LAB_EN` to `c7Extra` (186j, the soft merge) after the stubs are built (a factory registers its pairs when it
   runs). Never `ilExtra` for these pairs: the last writer would win and change airliner English.
 - **Where it shows:** exactly where the lesson's text shows, i.e. only when `c7lArt` renders the article: `"inline"` in the owner's
@@ -66,6 +69,9 @@ stub._lab=m; stub.alt=IL.lang==="en"?m.alt_en:m.alt_ar;   // c7lAlt: again on ev
   `"review"` (production drafts), `"absent"` (the public Claude copy), the lock (acLocked, 401, 402), 404 and errors have no canvas, like
   a locked library lesson (`c7lFrame` keeps `LRN.cv=null`).
 
+- **A paused lab still answers an input:** `c7lLab` wraps `calc` for a lab with a `step`. While the loop is paused (`LRN.play` false),
+  each recalc also runs 30 steps of 0.05 s (`c7lSettle`), then puts `st.t` back, so needles and positions reach their new place.
+  `step` must therefore be safe to call from `calc` (it already may not change what `ro` or a slider label shows).
 - **Return only these keys:** `ctl`, `tog`, `pre`, `act`, `onSet`, `init`, `calc`, `step`, `draw`, `ro`, `eq`.
   - Never return `id`, `ar`, `en`, `mod`, `modT`, `free`, `alt`, `intro`, `note`, `quiz`, `ref`, `show` or `_c7`.
   - Any other key fails `tests/c172_labs_test.js`.
@@ -85,7 +91,7 @@ Framework semantics (from `057`, unchanged):
 | `step` | `(st, dt, W, H)` | every frame. `dt` ≤ 0.05 s; `st.t` is advanced by the framework |
 | `draw` | `(g, W, H, st, C)` | every frame. The canvas is already cleared with `C.panel` and the DPR transform is set; `W`, `H` are CSS px |
 | `ro` | `(st) → [[label, value], …]` | read-outs. 2–7 rows (aim for 3–6) of plain strings (no HTML except `<bdi>`, no `NaN`) |
-| `eq` | `["…"]` | formulas shown under the canvas. Plain text |
+| `eq` | `["…"]` | formulas shown under the canvas. Plain text: a formula (symbols, short variable names) or an Arabic line with its English pair (`a()`/`T()`), never English prose. `186l` wraps the Latin runs of an Arabic line in `<bdi>` (`c7lEqHTML`) and the box wraps lines on a phone (`.c7leq .eq`, app.html) |
 
 Binding rules from the framework:
 - **Only inputs refresh the page.** Slider labels and the `ro` panel are refreshed only after an input, a preset, a toggle or the act button (`lrnSync`), never per frame.
@@ -113,6 +119,9 @@ Read facts through the kit only. Never touch `C7D.facts` directly (`tests/c172_l
 Rules:
 - **Aircraft numbers come only from verified facts.** A Cessna-specific number (speed, capacity, pressure, limit, weight, station…) is drawn only from these calls.
   - When a call returns `null`, draw the item without a number. Never fall back to a literal.
+  - Where a scale or a slider needs a value anyway, the fallback is generic and visibly so: a relative `%` scale, or a round example value
+    tagged «مثال» that is **not** the value of any verified fact (`fact||N` with N a verified fact value fails the static check).
+  - A unitless verified integer from 1900 to 2100 is a year: `K.ft` writes it as plain digits (2016, not 2,016).
   - `tests/c172_labs_test.js` proxies every fact: reading `.value` or `.unit` of a non-verified fact while a lab runs fails.
 - **Allowed without facts:**
   - computed read-outs from slider values with written formulas and physical constants (ISA, g = 9.81, R = 287, γ = 1.4, π);
@@ -171,15 +180,21 @@ The canvas runs from about **340×220** (phone) to about **760×380** (desktop).
   4. value chips or a mini chart;
   5. progress dots.
 - **Phone:** drop secondary panels (insets, long captions). Keep the drawing, the focus label and the motion.
-- **Text bounds:** text never leaves the canvas and is never smaller than 8.5 px. `K.tx`/`K.plate` shrink text to fit and never cut it.
+- **Text bounds:** text never leaves the canvas and is never smaller than 8.5 px (`K.tx`/`K.plate` clamp the size; the test records any
+  smaller `fillText`). They shrink text to fit `mw` down to 8.5 px and never cut it, so a text still too wide at 8.5 px overflows: make
+  room instead (a second row, a phone layout, a shorter variant of the text), as E027, P095 and P097 do.
 - **Overlap:** avoid overlapping labels. Use `K.chips` for rows of values with leader lines.
 
 ## 6. Text, RTL and English
 
 - **Draw through the kit.** All text goes through `K.tx(g,s,x,y,{s,w,c,a,b,al,m,mw})` or `K.plate(...)`. These call `ltx(...,{rtl:true})` for Arabic, so Latin runs (units, terms like ATA, VOR, EGT) are isolated correctly. Do not call `fillText`.
 - **Arabic is short:** 1–5 words per label.
+- **Our own words:** no run of 5 Arabic words in a lab string may repeat the paid Cessna text (lesson bodies, objectives, quizzes, part
+  cards, cockpit modes) unless it is public anyway. The labs ship in the public page; the test fails such a run.
 - **English pairs:** every Arabic string the lab can draw, return in `ro`, or use as `ctl.ar`/`tog.ar`/`pre.ar`/`act.ar`/`ctl.f` output/`eq` must have an English pair in `C7LAB_EN`, via `K.en({...})` at file load.
   - `186l` runs `c7Extra(Object.entries(C7LAB_EN))` (the soft merge: a key the dictionary already translates differently applies only while the Cessna is on screen).
+  - A key the dictionary can only half translate goes to `C7_ALW` (every aircraft). The test fails if such a key is also an airliner text
+    in `src/js` (a whole string literal or a « · » piece).
   - In English mode the app translates canvas and page text by exact match.
 - **Shapes the translator understands:**
   - an exact string;
@@ -276,6 +291,18 @@ npm run test:labs        # node tests/c172_labs_test.js, after npm run build && 
   and at 360x203, the framework's sliders, buttons and readouts within the limits of section 2), plays 40 frames without changing a
   readout or a slider label, the real `lrnLoop` advances it, no lab reads a fact that is not verified, no console or page error, the
   worst frame time reported; then in English: no Arabic drawn or left in the controls and readouts, and nothing joins `IL.miss`.
+- the checks added by the fixer run (2026-12-05):
+  - formula lines: no English prose in an Arabic `eq` line (vm run); at 390 px every formula line fits its box, Arabic and English;
+  - a paused lab: a slider end, a toggle or a preset changes the canvas while paused. The inputs that legitimately draw nothing until
+    their own step or moment are listed in `QUIET`: E094 slider `rate`, P033 slider `tgt`, P064 slider `stn` and toggle `err`, P066
+    toggle `cl`, P100 slider `bk`;
+  - English sweep: each toggle, the act button up to 11 times, every slider end and preset, with play after each: nothing Arabic drawn;
+  - font floor: no canvas text under 8.5 px;
+  - numbers: the static `fact||N` check, a vm run with every fact unverified and one with every fact perturbed (a fact value with its
+    unit drawn without the fact fails); a year fact reads as a year;
+  - words: the 5-word overlap guard against the paid text; the `C7_ALW` guard;
+  - search: in the review copy a lab description finds its lesson in Arabic and, after a language switch, in English
+    (`tests/c172_app_test.js` checks the website copy leaves hidden lessons' descriptions out).
 - `LABS_IDS=E030,P018 node tests/c172_labs_test.js` runs the browser part for those lessons only (while fixing a lab).
 
 `tests/c172_app_test.js` drives eight lessons by hand (sliders, toggles, presets, act, play/pause, English canvas and controls, no
