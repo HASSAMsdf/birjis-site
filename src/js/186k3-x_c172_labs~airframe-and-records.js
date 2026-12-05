@@ -1722,15 +1722,19 @@ LAB.structure=function(P){ P=P||{}; var t=P.topic; return t==="wing"?stWing():t=
 /* =====================================================================================================================
    stations_wb — stations from the datum, jacking and tipping, weighing, equipment changes, weight limits, the loading calculation.
    P = {mode: stations|jack|weigh|equip|limits|calc}. Only verified weights, baggage stations and load factors are printed as facts;
-   empty weight, arms and the envelope are illustrative and carry the word «مثال».
+   empty weight, arms, fuel and the envelope are generic round examples (not the aircraft's own data, which is in its weight and
+   balance report) and carry the word «مثال». Without a verified maximum weight no envelope and no verdict are drawn.
    ===================================================================================================================== */
 TT([["المحطات والوزن والاتزان","Stations, weight and balance"]]);
 var WB={ st:T("المحطة الطولية","Fuselage station"), arm:T("الذراع","Arm"), mom:T("العزم","Moment"), w:T("الوزن","Weight"), cg:T("مركز الثقل","Centre of gravity"), dat:T("نقطة الإسناد","Datum"),
   a1:T("منطقة الأمتعة 1","Baggage area 1"), a2:T("منطقة الأمتعة 2","Baggage area 2"), bt:T("أقصى مجموع للأمتعة","Maximum total baggage"), approx:T("الرسم تقريبي","Drawing not to scale"),
   cgx:T("مركز الثقل (مثال)","Centre of gravity (example)"), wx:T("الوزن (مثال)","Weight (example)"), ew:T("الوزن الفارغ (مثال)","Empty weight (example)"), mx:T("العزم (مثال)","Moment (example)"),
   fwd:T("إلى الأمام","Forward"), aft:T("إلى الخلف","Aft"), same:T("لم يتغيّر","Unchanged"), ok:S.ok, over:S.over, ex:S.ex, rel:S.rel };
-/* the drawing: datum at the firewall (view x 73) and 1.293 view units per inch, so the verified baggage stations land on the baggage compartment */
-var WBX0=73, WBK=1.293, WBARM={nose:-11,main:70,front:37,rear:73,fuel:48,old:15}, WBW0=1640, WBCG0=39.4, WBR=[620,510,510];
+/* the drawing: datum at the firewall (view x 73) and 1.293 view units per inch, so the verified baggage stations land on the baggage compartment.
+   nose and main are where the drawing's wheels stand; the seat, fuel and device arms, the scale readings (nose, left, right) and so the
+   empty weight and CG are generic round examples */
+var WBX0=73, WBK=1.293, WBARM={nose:-11,main:70,front:40,rear:75,fuel:50,bag:100,old:15}, WBR=[600,500,500],
+  WBW0=WBR[0]+WBR[1]+WBR[2], WBCG0=(WBR[0]*WBARM.nose+(WBR[1]+WBR[2])*WBARM.main)/WBW0;
 function wbX(T,s){ return T.X(WBX0+s*WBK); }
 function wbS(vx){ return (vx-WBX0)/WBK; }
 function wbRuler(g,T,y,s0,s1,C,M,st0){ var x0=wbX(T,s0), x1=wbX(T,s1), ppi=Math.abs(wbX(T,1)-wbX(T,0)), lab=ppi*50>44?50:100, s;
@@ -1748,11 +1752,11 @@ var wbStations=(function(){
   var CAP=T("نقطة الإسناد والمحطات","Datum and stations"), SXR=T("رؤية داخلية","X-ray view"), SBAG=T("مناطق الأمتعة","Baggage areas"), SDIST=T("الذراع = المسافة من نقطة الإسناد","Arm = distance from the datum"),
     SFW=T("الجدار الناري","Firewall"), SPOS=T("موضع المؤشر","Pointer position"), SFWD=T("أمام نقطة الإسناد","Forward of the datum");
   var PRI=["spinner","propeller","engine_io360","firewall","g1000_displays_gi275","seats_rails","baggage_compartment","elt","tailcone_bulkhead","horizontal_stabilizer","rudder"];
-  return function(){ var r1=bagR("bag.area1_stations"), r2=bagR("bag.area2_stations"), m1=r1?(r1[0]+r1[1])/2:95, m2=r2?(r2[0]+r2[1])/2:125;
+  return function(){ var r1=bagR("bag.area1_stations"), r2=bagR("bag.area2_stations"), m1=r1?(r1[0]+r1[1])/2:null, m2=r2?(r2[0]+r2[1])/2:null;
     var P0=T("منطقة الأمتعة 1 · الوسط","Baggage area 1 · middle"), P1=T("منطقة الأمتعة 2 · الوسط","Baggage area 2 · middle");
     return {
-    ctl:[{k:"s",ar:SPOS,min:-40,max:240,step:1,v:Math.round(m1),f:function(v){ return K.nf(v,0)+" in"; }}], tog:[{k:"xr",ar:SXR,v:true},{k:"bag",ar:SBAG,v:true}],
-    pre:[{ar:SFW,set:{s:0}},{ar:P0,set:{s:Math.round(m1)}},{ar:P1,set:{s:Math.round(m2)}}],
+    ctl:[{k:"s",ar:SPOS,min:-40,max:240,step:1,v:m1!=null?Math.round(m1):0,f:function(v){ return K.nf(v,0)+" in"; }}], tog:[{k:"xr",ar:SXR,v:true},{k:"bag",ar:SBAG,v:true}],
+    pre:[{ar:SFW,set:{s:0}}].concat(m1!=null?[{ar:P0,set:{s:Math.round(m1)}}]:[],m2!=null?[{ar:P1,set:{s:Math.round(m2)}}]:[]),
     eq:[T("الذراع = المسافة من نقطة الإسناد (المحطة 0)","Arm = distance from the datum (station 0)"),T("العزم = الوزن × الذراع","Moment = weight × arm")],
     init:function(st){ st.ph=0; st.sv=st.s; },
     calc:function(st){ var s=st.s; st.zone=r1&&s>=r1[0]&&s<=r1[1]?1:r2&&s>r2[0]&&s<=r2[1]?2:0; },
@@ -1871,7 +1875,7 @@ var wbWeigh=(function(){
       /* the scale readings are illustrative, so the status line carries «مثال» */
       focus(g,(st.bad===1?SBAD1:st.bad===2?SBAD2:SGOOD)+" · "+WB.ex,W/2,fy,W,M,C,st.bad?C.power:C.hyd);
     },
-    ro:function(st){ return [[SNOSE,wbLb(st.net[0])],[SMAINS,wbLb(st.net[1]+st.net[2])],[WB.ew,wbLb(st.W)],[WB.mx,K.nf(st.M,0)+" lb·in"],[WB.cgx,wbIn(st.cg)],
+    ro:function(st){ return [[SNOSE,wbLb(st.net[0])+" · "+WB.ex],[SMAINS,wbLb(st.net[1]+st.net[2])+" · "+WB.ex],[WB.ew,wbLb(st.W)],[WB.mx,K.nf(st.M,0)+" lb·in"],[WB.cgx,wbIn(st.cg)],
       [SSTATE,st.bad===1?SBAD1:st.bad===2?SBAD2:SGOOD]]; }
   }; }; })();
 
@@ -1907,7 +1911,7 @@ var wbEquip=(function(){
       var dir=Math.abs(st.dcg)<0.05?WB.same:st.dcg>0?WB.aft:WB.fwd;
       focus(g,Math.abs(st.dcg)<0.05?SSH+": "+WB.same:st.dcg>0?SMA:SMF,W/2,fy,W,M,C,Math.abs(st.dcg)<0.05?C.hyd:C.accent);
     },
-    ro:function(st){ var r=[[SBEF,wbLb(WBW0)+" · "+wbIn(WBCG0)+" · "+WB.ex],[SAFTR,wbLb(st.W1)+" · "+wbIn(st.cg1)],[SSH,(st.dcg>=0?"+":"")+K.nf(st.dcg,2)+" in · "+(Math.abs(st.dcg)<0.05?WB.same:st.dcg>0?WB.aft:WB.fwd)],
+    ro:function(st){ var r=[[SBEF,wbLb(WBW0)+" · "+wbIn(WBCG0)+" · "+WB.ex],[SAFTR,wbLb(st.W1)+" · "+wbIn(st.cg1)+" · "+WB.ex],[SSH,(st.dcg>=0?"+":"")+K.nf(st.dcg,2)+" in · "+(Math.abs(st.dcg)<0.05?WB.same:st.dcg>0?WB.aft:WB.fwd)],
       [SOLDS,st.old?SINS:SREM],[SNEW,K.nf((st.adds||[]).length,0)]]; if(st.ul!=null) r.push([SUL,wbLb(st.ul)]); return r; }
   }; }; })();
 
@@ -1918,7 +1922,7 @@ var wbLimits=(function(){
     SMAXW=T("أقصى وزن","Maximum weight"), SMAXN=T("أقصى معامل حمل","Maximum load factor"), SNW=T("الحمل على الهيكل n × W","Load on the structure n × W"), SDES=T("من حمل التصميم","Of the design load"),
     SOVW=T("الوزن فوق الحد","Weight over the limit"), SOVN=T("معامل الحمل فوق الحد","Load factor over the limit");
   return function(){ var wn=K.num("weight.max_takeoff_landing"), wu=K.num("weight.utility_takeoff"), rn=K.num("weight.ramp"), ru=K.num("weight.utility_ramp"), nn=K.num("load.normal_pos_flaps_up"), nu=K.num("load.utility_pos_flaps_up");
-    var ok=wn!=null&&wu!=null&&nn!=null&&nu!=null, wlo=ok?Math.floor((wu-500)/100)*100:1500, whi=ok?Math.ceil(((rn||wn)+150)/50)*50:2700, nhi=ok?Math.max(nn,nu):4;
+    var ok=wn!=null&&wu!=null&&nn!=null&&nu!=null, wlo=ok?Math.floor((wu-500)/100)*100:1000, whi=ok?Math.ceil(((rn||wn)+150)/50)*50:3000, nhi=ok?Math.max(nn,nu):5;   /* without the facts: a plain range, no limit drawn */
     function cats(st){ var lw=st.ramp?[rn||wn,ru||wu]:[wn,wu]; return [{w:lw[0],n:nn,name:SNOR,kw:st.ramp?"weight.ramp":"weight.max_takeoff_landing",kn:"load.normal_pos_flaps_up"},{w:lw[1],n:nu,name:SUTI,kw:st.ramp?"weight.utility_ramp":"weight.utility_takeoff",kn:"load.utility_pos_flaps_up"}]; }
     return {
     ctl:[{k:"w",ar:SW,min:wlo,max:whi,step:10,v:ok?Math.round((wu-100)/10)*10:2000,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"n",ar:SN,min:1,max:nhi,step:0.1,v:2,f:function(v){ return K.nf(v,1)+" g"; }}],
@@ -1961,18 +1965,19 @@ var wbCalc=(function(){
     SPIL=T("طيار وراكب","Pilot and passenger"), SFOUR=T("أربعة ركاب","Four people"), SHEAVY=T("أمتعة ثقيلة","Heavy baggage"), STO=T("الإقلاع","Take-off"), SLD=T("الهبوط","Landing"),
     SOVW=T("الوزن فوق الحد","Weight over the limit"), SXAX=T("مركز الثقل ←","Centre of gravity →"), SUTZ=T("فئة المنفعة","Utility category");
   return function(){ var wn=K.num("weight.max_takeoff_landing"), wu=K.num("weight.utility_takeoff"), bmax=K.num("bag.area1_max"), btot=K.num("bag.total_max"), r1=bagR("bag.area1_stations");
-    var bArm=r1?(r1[0]+r1[1])/2:95, bLim=bmax!=null?Math.min(bmax,btot==null?bmax:btot):null, FUEL=240, BURN=150, wTop=wn!=null?wn:2550;
-    /* illustrative envelope in (CG in, W lb): forward limit moves aft above a knee; aft limit constant */
-    function env(w,util){ var top=util&&wu!=null?wu:wTop, knee=wTop*0.76, fw=w<=knee?35:35+(w-knee)/(wTop-knee)*6, af=util?40.5:47; return {f:fw,a:af,top:top}; }
-    function inEnv(cg,w,util){ var e=env(w,util); return w<=e.top+1e-9&&cg>=e.f-1e-9&&cg<=e.a+1e-9&&w>=1500; }
+    var bArm=r1?(r1[0]+r1[1])/2:WBARM.bag, bLim=bmax!=null?Math.min(bmax,btot==null?bmax:btot):null, FUEL=240, BURN=150, wTop=wn;
+    /* a generic round envelope in (CG in, W lb), not the aircraft's: the forward limit moves aft above a knee, the aft limit is constant.
+       It hangs on the verified maximum weight: without it there is no envelope and no verdict */
+    function env(w,util){ var top=util&&wu!=null?wu:wTop, knee=wTop*0.75, fw=w<=knee?36:36+(w-knee)/(wTop-knee)*4, af=util?41:46; return {f:fw,a:af,top:top}; }
+    function inEnv(cg,w,util){ if(wTop==null) return null; var e=env(w,util); return w<=e.top+1e-9&&cg>=e.f-1e-9&&cg<=e.a+1e-9&&w>=1500; }
     function sumUp(st,ldg){ var fuel=ldg?FUEL-BURN:FUEL, W=WBW0+st.f+st.r+st.b+fuel, Mm=WBW0*WBCG0+st.f*WBARM.front+st.r*WBARM.rear+st.b*bArm+fuel*WBARM.fuel; return {W:W,M:Mm,cg:Mm/W}; }
     return {
     ctl:[{k:"f",ar:SF,min:0,max:400,step:10,v:340,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"r",ar:SR,min:0,max:400,step:10,v:0,f:function(v){ return K.nf(v,0)+" lb"; }},
-      {k:"b",ar:SB,min:0,max:(bLim||120)+40,step:5,v:20,f:function(v){ return K.nf(v,0)+" lb"; }}],
-    tog:[{k:"ldg",ar:SLDG,v:false}], pre:[{ar:SPIL,set:{f:340,r:0,b:20}},{ar:SFOUR,set:{f:340,r:340,b:40}},{ar:SHEAVY,set:{f:170,r:0,b:(bLim||120)}}],
+      {k:"b",ar:SB,min:0,max:bLim!=null?bLim+40:200,step:5,v:20,f:function(v){ return K.nf(v,0)+" lb"; }}],
+    tog:[{k:"ldg",ar:SLDG,v:false}], pre:[{ar:SPIL,set:{f:340,r:0,b:20}},{ar:SFOUR,set:{f:340,r:340,b:40}},{ar:SHEAVY,set:{f:170,r:0,b:bLim!=null?bLim:150}}],
     eq:[T("العزم = الوزن × الذراع؛ مركز الثقل = Σ العزوم ÷ Σ الأوزان","Moment = weight × arm; CG = Σ moment / Σ weight"),T("الأذرع والوزن الفارغ والوقود والغلاف للتوضيح (مثال)","Arms, empty weight, fuel and envelope are illustrative (example)")],
     init:function(st){ st.ph=0; st.pv=null; },
-    calc:function(st){ st.to=sumUp(st,false); st.ld=sumUp(st,true); var p=st.ldg?st.ld:st.to; st.cur=p; st.inN=inEnv(p.cg,p.W,false); st.bov=bLim!=null&&st.b>bLim; st.wov=wn!=null&&st.to.W>wn; },
+    calc:function(st){ st.to=sumUp(st,false); st.ld=sumUp(st,true); var p=st.ldg?st.ld:st.to; st.cur=p; st.inN=inEnv(p.cg,p.W,false);   /* null: no envelope */ st.bov=bLim!=null&&st.b>bLim; st.wov=wn!=null&&st.to.W>wn; },
     step:function(st,dt){ st.ph+=dt; var p=st.ldg?st.ld:st.to; if(!st.pv) st.pv={cg:p.cg,W:p.W}; st.pv.cg=ez(st.pv.cg,p.cg,dt,4); st.pv.W=ez(st.pv.W,p.W,dt,4); },
     draw:function(g,W,H,st,C){
       var M=K.m(W,H), top=cap(g,W,M,C,CAP), fy=top+(M.fs+12)/2, by=top+M.fs+22, bh=H-M.pad-by, i;
@@ -1981,13 +1986,13 @@ var wbCalc=(function(){
       K.ac(g,T0,C,{int:true,keep:["seats_rails","baggage_compartment","fuel_tank"],al:0.95});
       var loads=[[WBARM.front,st.f,C.ctrl],[WBARM.rear,st.r,C.ctrl],[bArm,st.b,st.bov?C.power:C.accent],[WBARM.fuel,st.ldg?FUEL-BURN:FUEL,C.fuel]];
       loads.forEach(function(q,k){ if(q[1]<=0) return; var x=wbX(T0,q[0]), hh=Math.max(3,s*q[1]/14), yy=k===3?T0.Y(64):T0.Y(118); box(g,x-s*4,yy-hh,s*8,hh,2,K.alpha(q[2],0.75),q[2],1); });
-      var cxp=wbX(T0,st.pv?st.pv.cg:st.cur.cg); cgMark(g,cxp,T0.Y(100),Math.max(5,s*3.5),st.inN&&!st.wov?C.hyd:C.power,C);
+      var cxp=wbX(T0,st.pv?st.pv.cg:st.cur.cg); var good=st.inN==null?C.accent:st.inN&&!st.wov?C.hyd:C.power; cgMark(g,cxp,T0.Y(100),Math.max(5,s*3.5),good,C);
       if(!M.ph){ var ly=T0.Y(152)+M.sm*1.2; [[SF,WBARM.front],[SR,WBARM.rear],[SB,bArm]].forEach(function(q,k){ K.tx(g,q[0],wbX(T0,q[1]),ly+(k%2)*M.sm*1.2,{c:C.muted,s:M.sm*0.9}); }); }
       /* envelope chart */
-      var gx0=M.pad+M.sm*1.6, gx1=M.ph?W-M.pad-4:W-M.pad-aw-14, gy0=M.ph?by+ah+6:by+4, gy1=H-M.pad-M.sm*1.4, cgA=33, cgB=49, wA=1500, wB=wTop+150;
+      var gx0=M.pad+M.sm*1.6, gx1=M.ph?W-M.pad-4:W-M.pad-aw-14, gy0=M.ph?by+ah+6:by+4, gy1=H-M.pad-M.sm*1.4, cgA=33, cgB=49, wA=1500, wB=wTop!=null?wTop+150:wA+1200;   /* a plain axis without the fact (no number on it) */
       function X(cg){ return gx0+(gx1-gx0)*(cg-cgA)/(cgB-cgA); } function Y(w){ return gy1-(gy1-gy0)*(w-wA)/(wB-wA); }
       box(g,gx0,gy0,gx1-gx0,gy1-gy0,4,K.surf(C,0.03),C.line,1);
-      [false,true].forEach(function(u){ if(u&&wu==null) return; var pts=[], w; for(w=wA;w<=env(0,u).top+1;w+=25) pts.push([X(env(w,u).f),Y(w)]); var e=env(env(0,u).top,u); pts.push([X(e.a),Y(e.top)]); pts.push([X(e.a),Y(wA)]);
+      if(wTop!=null) [false,true].forEach(function(u){ if(u&&wu==null) return; var pts=[], w; for(w=wA;w<=env(0,u).top+1;w+=25) pts.push([X(env(w,u).f),Y(w)]); var e=env(env(0,u).top,u); pts.push([X(e.a),Y(e.top)]); pts.push([X(e.a),Y(wA)]);
         g.beginPath(); pts.forEach(function(p,j){ if(j) g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]); }); g.lineTo(X(env(wA,u).f),Y(wA)); g.closePath();
         g.fillStyle=K.alpha(u?C.hyd:C.ctrl,u?0.16:0.12); g.fill(); g.strokeStyle=u?C.hyd:C.ctrl; g.lineWidth=1.4; g.stroke(); });
       if(wn!=null){ seg(g,gx0,Y(wn),gx1,Y(wn),K.alpha(C.power,0.7),1,[4,3]); K.tx(g,K.ft("weight.max_takeoff_landing"),gx1-4,Y(wn)-M.sm*0.7,{c:C.power,s:M.sm*0.9,a:"right",m:true}); }
@@ -1995,12 +2000,12 @@ var wbCalc=(function(){
       K.tx(g,SENV,gx0+4,gy1-M.sm*0.7,{c:C.muted,s:M.sm*0.9,a:"left"});
       /* take-off and landing points and the line between */
       var pT=[X(st.to.cg),Y(st.to.W)], pL=[X(st.ld.cg),Y(st.ld.W)]; K.flow(g,[pT,pL],st.ph,K.alpha(C.fuel,0.9),1.6,{dash:4,gap:4,v:14});
-      dot(g,pL[0],pL[1],3.5,C.fuel); var pv=st.pv||st.cur, pp=[cl(X(pv.cg),gx0,gx1),cl(Y(pv.W),gy0,gy1)]; token(g,pp[0],pp[1],5,C,st.inN&&!st.wov?C.hyd:C.power); K.ping(g,pp[0],pp[1],7,st.ph,st.inN&&!st.wov?C.hyd:C.power);
+      dot(g,pL[0],pL[1],3.5,C.fuel); var pv=st.pv||st.cur, pp=[cl(X(pv.cg),gx0,gx1),cl(Y(pv.W),gy0,gy1)]; token(g,pp[0],pp[1],5,C,good); K.ping(g,pp[0],pp[1],7,st.ph,good);
       K.tx(g,SXAX,(gx0+gx1)/2,H-M.pad-M.sm*0.45,{c:C.muted,s:M.sm*0.9});
-      var msg=st.bov?SBOV:st.wov?SOVW:st.inN?SIN:SOUT; focus(g,(st.ldg?SLD:STO)+" · "+msg,W/2,fy,W,M,C,st.bov||st.wov||!st.inN?C.power:C.hyd);
+      var msg=st.bov?SBOV:st.wov?SOVW:st.inN==null?"":st.inN?SIN:SOUT; focus(g,(st.ldg?SLD:STO)+(msg?" · "+msg:""),W/2,fy,W,M,C,st.bov||st.wov||st.inN===false?C.power:st.inN==null?C.accent:C.hyd);
     },
-    ro:function(st){ var p=st.cur, r=[[STOW,wbLb(p.W)],[STOM,K.nf(p.M,0)+" lb·in"],[WB.cgx,wbIn(p.cg)],[SB,wbLb(st.b)+(bLim!=null?" · ≤ "+K.ft("bag.area1_max"):"")],
-      [SENV,st.inN?SIN:SOUT],[SFUEL,wbLb(st.ldg?FUEL-BURN:FUEL)]]; if(wn!=null) r.push([SOVW,st.wov?S.yes:S.no]); return r; }
+    ro:function(st){ var p=st.cur, r=[[STOW,wbLb(p.W)+" · "+WB.ex],[STOM,K.nf(p.M,0)+" lb·in"],[WB.cgx,wbIn(p.cg)],[SB,wbLb(st.b)+(bLim!=null?" · ≤ "+K.ft("bag.area1_max"):"")],
+      [SENV,st.inN==null?"—":st.inN?SIN:SOUT],[SFUEL,wbLb(st.ldg?FUEL-BURN:FUEL)]]; if(wn!=null) r.push([SOVW,st.wov?S.yes:S.no]); return r; }
   }; }; })();
 LAB.stations_wb=function(P){ P=P||{}; var m=P.mode; return m==="jack"?wbJack():m==="weigh"?wbWeigh():m==="equip"?wbEquip():m==="limits"?wbLimits():m==="calc"?wbCalc():wbStations(); };
 /*@@/c07@@*/
