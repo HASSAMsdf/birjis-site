@@ -37,6 +37,9 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
         const r = await pg.evaluate('({tab:S.tab,text:(document.getElementById("tp")||document.body).innerText.trim().length,over:document.documentElement.scrollWidth>innerWidth+1})');
         if (r.tab !== t) fails.push(`${tag}: section "${t}" did not open (still "${r.tab}")`); else if (r.text < 20) fails.push(`${tag}: section "${t}" is empty`); else opened++;
         if (r.over) warns.push(`${tag}: section "${t}" scrolls sideways`); flush(t);
+        if (lang === 'en' && t === 'learn') {   // the book list: a sub-line that only repeats the translated name is hidden
+          const dup = await pg.evaluate(`[...document.querySelectorAll('.lbk')].filter(k=>{ const n=k.querySelector('b'), s=k.querySelector('small'); return n&&s&&s.offsetParent&&n.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase(); }).map(k=>k.querySelector('b').textContent.trim()).slice(0,4)`);
+          if (dup.length) fails.push(`${tag}: book names repeated under themselves: ${dup.join(' | ')}`); }
       }
       await pg.evaluate('setTab("parts"); select(Object.keys(PARTS).filter(id=>partVisible(id))[3])'); await pg.waitForTimeout(700);
       if (!(await pg.evaluate('!document.getElementById("card").hidden'))) fails.push(`${tag}: the part card did not open`); flush('part card');

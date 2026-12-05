@@ -142,9 +142,12 @@ function ilTextNode(n){
 }
 /* an English sub-line that now repeats the (translated) title above it is hidden */
 function ilDup(n){
-  const p=n.parentNode; if(!p||p.nodeType!==1||!p.matches||!p.matches(".en,.len,.lbk small,.sub,.uiEn")) return;
+  const p=n.parentNode, eq=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase(); if(!p||p.nodeType!==1||!p.matches) return;
+  /* a book's name translated over a sub-line already in English (nothing in it to translate, so the check below never runs for it) */
+  if(p.matches(".lbk b")){ const nx=p.nextElementSibling; if(nx&&nx.matches("small")&&eq(nx.textContent,p.textContent)) nx.setAttribute("data-il-dup",""); return; }
+  if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")) return;
   const pv=p.previousElementSibling; if(!pv) return;
-  if(pv.textContent.trim().toLowerCase()===n.data.trim().toLowerCase()) p.setAttribute("data-il-dup","");
+  if(eq(pv.textContent,n.data)) p.setAttribute("data-il-dup","");
 }
 function ilAttrs(e){
   for(let i=0;i<IL_ATTRS.length;i++){ const a=IL_ATTRS[i]; const v=e.getAttribute(a); if(v&&IL_AR.test(v)) ilAttr(e,a,v); }
