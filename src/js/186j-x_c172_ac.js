@@ -305,6 +305,18 @@ function c7CardHTML(p,F,state){
   if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
   return h;
 }
+/* the review copy's detailed cards: C7_INLINE.parts, written by tools/pages/review_book.mjs alone, opened once (again if it is replaced).
+   Accepted forms: {parts:{<id>:<card>}, facts} (shared facts), the same as JSON text or a {z,n} raw-deflate payload (dlrUnz, 107), or one
+   entry per id ({<id>:<card>} or {<id>:{part, facts}}, like the /api/part/1/<id> answer). The facts the card cites come on top of the
+   page's own (C7D, public); c7CardHTML shows a fact only when it is verified. */
+let C7_PIN=null;
+function c7PartInline(src){
+  try{ const raw=typeof C7_INLINE!=="undefined"&&C7_INLINE.parts; if(!raw) return null;
+    if(!C7_PIN||C7_PIN.raw!==raw){ let d=raw; if(typeof d==="string") d=JSON.parse(d); else if(typeof d.z==="string"&&d.n&&!d.parts) d=JSON.parse(dlrUnz(d.z,d.n)); C7_PIN={raw,d}; }
+    const d=C7_PIN.d, C=typeof C7D!=="undefined"&&C7D.facts||{}, e=d.parts?d.parts[src]:d[src]; if(!e||typeof e!=="object") return null;
+    const p=d.parts?e:e.part||e; return p&&typeof p==="object"?{part:p,facts:Object.assign({},C,d.parts?d.facts:e.facts)}:null;
+  }catch(e){ return null; }
+}
 const C7C={}, C7P={};   /* this session's answers of /api/part/1/<id>: {st, j} (200, 404 and a second 402 are kept); C7P: requests on the way */
 function c7ArNote(on){ const sm=document.getElementById("cSum"), n=document.getElementById("c7ArNote");
   if(on&&sm&&!n) sm.insertAdjacentHTML("afterend",`<p class="status" id="c7ArNote" data-il-skip>This is available in Arabic only for now.</p>`); else if(!on&&n) n.remove(); }
@@ -323,7 +335,7 @@ function c7Card(id){
   if(card) card.classList.remove("acLocked"); box.hidden=false;
   if(st==="absent"){ box.innerHTML=c7Note("site"); return; }
   if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
-  if(st==="inline"){ const d=C7_INLINE.parts&&C7_INLINE.parts[src]; box.innerHTML=d?c7CardHTML(d.part||d,d.facts||{},st):c7Note("rev"); return; }
+  if(st==="inline"){ const d=c7PartInline(src); box.innerHTML=d?c7CardHTML(d.part,d.facts,st):c7Note("rev"); return; }
   if(acLocked("part",id)){ if(card) card.classList.add("acLocked"); box.innerHTML=acLockHTML("part",1); return; }
   const c=C7C[src];
   if(c) return c7Show(id,c);

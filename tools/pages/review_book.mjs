@@ -3,7 +3,11 @@
 // included) and the 100 part cards in full, in the site's own look; dist/review/c172.html is the new Cessna 172 3D viewer (site/v2/viewer,
 // three r187, the 100 named parts) working with no server: one inline script, the fonts, the styles and the data inline, not one request
 // to any host; dist/review/atlas.html is the airliner app (the Claude copy, dist/aircraft-atlas.html, which ./build.sh makes), told by
-// window.BIRJIS_C172 to open c172.html and index.html from its «Cessna 172» button and its section-1 Home card. It holds paid content,
+// window.BIRJIS_C172 to open c172.html and index.html from its section-1 Home card. atlas.html also carries, after the app's script, the
+// Cessna 172's paid text for the app itself (BIRJIS_C172.full plus window.BIRJIS_C172_REVIEW = {lessons, parts, ckmodes}, each a {n,z}
+// raw-deflate + base64 payload, copied into the app's C7_INLINE): the 200 lessons with their facts, glossary terms and sources, the 100
+// detailed part cards, and the cockpit's subscriber mode texts, so the Lessons, Parts and Cockpit tabs show them in this copy only
+// (src/js 186j/186k/186l, c7State "inline"; the name BIRJIS_C172_REVIEW never appears in src/). It holds paid content,
 // so it is published only as a private Claude artifact for review and never goes to dist/site (Netlify). The cockpit, Meyslon and
 // payments need the server: they are reviewed on the Netlify deploy preview instead.
 // Links between the pages: index.html#E001 (a lesson), index.html#part-<id with - for _> (a part card), c172.html#parts=a,b&mode=xray
@@ -13,10 +17,10 @@
 // part names. No lesson text, no part card, no draft status, no report: only what the website shows to a visitor (the viewer's names
 // and functions are the site's own /c172/ data). tests/review_book_test.js checks that nothing paid reaches dist/app.
 // Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
-import { loadFacts, loadGlossary, loadLessons, loadParts } from "./paid.mjs";
+import { loadFacts, loadGlossary, loadLessons, loadParts, loadCockpitModes } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
@@ -252,8 +256,37 @@ const c172 = c172Page({
 fs.writeFileSync(path.join(OUT, "c172.html"), c172);
 
 const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
-// a second page of an artifact gets no wrapper of its own; BIRJIS_C172 names these pages for the section-1 Home card (191-x_c172.js c7Where)
-if (fs.existsSync(atlas)) fs.writeFileSync(path.join(OUT, "atlas.html"), '<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
+// ---------- the app's own Cessna text, for atlas.html ONLY (never dist/app, dist/site or dist/aircraft-atlas.html). The shapes are the
+// server's: a lesson as /api/lesson/1/<id> gives it, with shared facts / glossary / sources maps (186l c7lInline); the part cards with the
+// facts they use (186j c7PartInline); the cockpit modes as paid.mjs bundles them for /api/cockpit/1 (186k ck7Inline). Each one is a {n,z}
+// raw-deflate + base64 payload (n = the JSON's byte count, opened once by the app's dlrUnz), the form tests/lib/leak.cjs opens, so the
+// tripwires would see it if it ever reached a public copy.
+const usedFacts = (docs) => { const k = new Set(); for (const m of JSON.stringify(docs).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)) k.add(m[1]);
+  return Object.fromEntries([...k].filter((x) => FACTS[x]).sort().map((x) => [x, { value: FACTS[x].value, unit: FACTS[x].unit, status: FACTS[x].status, source_id: FACTS[x].source_id }])); };
+const zpay = (o) => { const raw = Buffer.from(JSON.stringify(o), "utf8"); return { n: raw.length, z: zlib.deflateRawSync(raw, { level: 9 }).toString("base64") }; };
+const RV_LESSONS = {}; for (const t of ["engineer", "pilot"]) for (const c of CAT[t]) { const L = LESSONS[c.id]; if (!L) continue; const { reviewed_by, updated, disclaimer, ...rest } = L; RV_LESSONS[c.id] = rest; }
+const rvTerms = new Set(Object.values(RV_LESSONS).flatMap((L) => L.key_terms || [])), rvSrc = new Set(Object.values(RV_LESSONS).flatMap((L) => (L.sources || []).map((x) => x.id)));
+const RV_PARTS = Object.fromEntries(PCAT.filter((c) => PARTS[c.id]).map((c) => [c.id, PARTS[c.id]]));
+const CKM = loadCockpitModes();
+const REVIEW = {
+  lessons: zpay({ lessons: RV_LESSONS, facts: usedFacts(RV_LESSONS), glossary: Object.fromEntries([...rvTerms].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
+    sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }),
+  parts: zpay({ parts: RV_PARTS, facts: usedFacts(RV_PARTS) }),
+  ckmodes: CKM ? zpay({ checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }) : null };
+const rvJs = (p) => (p ? `{n:${p.n},z:"${p.z}"}` : "null");
+const RV_SCRIPT = `<script>/* the owner's private review copy only (tools/pages/review_book.mjs): the Cessna 172 lessons, detailed part cards and cockpit mode texts for the app */
+window.BIRJIS_C172_REVIEW={lessons:${rvJs(REVIEW.lessons)},parts:${rvJs(REVIEW.parts)},ckmodes:${rvJs(REVIEW.ckmodes)}};
+if(typeof C7_INLINE!=="undefined"){C7_INLINE.lessons=BIRJIS_C172_REVIEW.lessons;C7_INLINE.parts=BIRJIS_C172_REVIEW.parts;C7_INLINE.ckmodes=BIRJIS_C172_REVIEW.ckmodes;}
+</script>
+`;
+if (/<\/script|<!--/i.test(RV_SCRIPT.slice(8, -10))) throw new Error("review book: the app payload would end its <script> early");
+// a second page of an artifact gets no wrapper of its own; BIRJIS_C172 names these pages for the section-1 Home card (191-x_c172.js c7Where),
+// and full:true tells the app (186c acC7Full) that this copy carries the Cessna's text itself. The payload goes right after the app's own
+// script (it fills C7_INLINE, which that script declares; nothing reads it before the student opens a lesson, a card or the cockpit).
+let atlasKB = 0;
+if (fs.existsSync(atlas)) { const A = fs.readFileSync(atlas, "utf8"), end = A.lastIndexOf("</script>"); if (end < 0) throw new Error("review book: no </script> in dist/aircraft-atlas.html");
+  const page = '<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n' + A.slice(0, end + 9) + "\n" + RV_SCRIPT + A.slice(end + 9);
+  fs.writeFileSync(path.join(OUT, "atlas.html"), page); atlasKB = Math.round(Buffer.byteLength(page) / 1024); }
 else console.warn("review book: dist/aircraft-atlas.html missing (run ./build.sh); atlas.html not written");
 // ---------- dist/app: the PUBLIC Claude copy (the owner's shared link): the app, the viewer, and the titles only
 const APP = path.join(ROOT, "dist/app");
@@ -323,3 +356,4 @@ fs.writeFileSync(path.join(APP, "c172.html"), appC172); fs.writeFileSync(path.jo
 if (fs.existsSync(atlas)) fs.writeFileSync(path.join(APP, "index.html"), '<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html"};</script>\n' + fs.readFileSync(atlas, "utf8"));
 console.log(`public copy: dist/app/index.html (the app), c172.html (${Math.round(Buffer.byteLength(appC172) / 1024)} KB), lessons.html (${Math.round(Buffer.byteLength(appLessons) / 1024)} KB, titles only)`);
 console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB), c172.html (${Math.round(Buffer.byteLength(c172) / 1024)} KB, viewer script ${Math.round(js.length / 1024)} KB)`);
+console.log(`review app: dist/review/atlas.html (${atlasKB} KB) carries ${Object.keys(RV_LESSONS).length} lessons, ${Object.keys(RV_PARTS).length} part cards and ${CKM ? CKM.checklist.length : 0} checklist steps for the app (${Math.round(Object.values(REVIEW).reduce((a, p) => a + (p ? p.z.length : 0), 0) / 1024)} KB compressed)`);

@@ -3,6 +3,9 @@
 // its links go to this copy's views (index.html#part-…, index.html#E…/P…), not to the site; the lessons' «show on the plane» links in
 // index.html open c172.html#parts=… with those parts selected; index.html's start view has the button to it; atlas.html's «Cessna 172»
 // button and its section-1 Home card open c172.html (and the card links the lessons), not the old 3D-only dialog.
+// atlas.html is also the app with the Cessna's text inside it (BIRJIS_C172.full and the {n,z} review payload: 200 lessons, 100 detailed
+// part cards, the cockpit mode texts): a Cessna lesson opens with its text, draft badge and a working quiz, a part card shows its
+// description, the cockpit's checklist shows its steps. dist/app gets none of it, and no page is over 12 MB.
 // Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
@@ -21,6 +24,23 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>')), markup = src.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/, '');
   ok(!/@import|url\((?!data:)/i.test(css) && !/<(script|img|iframe)[^>]+src=|<link[^>]+href=/i.test(markup), 'c172.html loads no script, stylesheet, font or image by URL (all inline)');
   ok((src.match(/<\/script>/g) || []).length === 2, 'c172.html has exactly its two inline scripts (data + viewer)');
+  // ---- atlas.html: the app with the Cessna's own text, for this private copy only (tools/pages/review_book.mjs). BIRJIS_C172.full, then
+  // after the app's script the review payload: {n,z} raw-deflate payloads that tests/lib/leak.cjs opens (so the tripwires would catch
+  // it in a public copy): the 200 lessons (with facts, glossary terms and sources), the 100 detailed part cards and the cockpit modes
+  const AT = fs.readFileSync(DIR + '/atlas.html', 'utf8'), RVP = {};
+  ok(AT.startsWith('<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n'), 'atlas.html: BIRJIS_C172 names c172.html and index.html and says this copy carries the Cessna text (full:true)');
+  for (const p of LEAK.payloads(AT)) { let j = null; try { j = JSON.parse(p.text); } catch (e) {} if (!j) continue; if (j.lessons && !RVP.lessons) RVP.lessons = j; else if (j.parts && !RVP.parts) RVP.parts = j; else if (Array.isArray(j.checklist) && !RVP.ck) RVP.ck = j; }
+  const CKSRC = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8'));
+  const nL = RVP.lessons ? Object.keys(RVP.lessons.lessons).length : 0, nC = RVP.parts ? Object.keys(RVP.parts.parts).length : 0;
+  ok(nL === 200 && Object.values(RVP.lessons.lessons).every((L) => Array.isArray(L.body) && L.quiz.length >= 3 && L.objectives_ar.length) && Object.keys(RVP.lessons.glossary).length > 100 && Object.keys(RVP.lessons.sources).length > 10 && Object.keys(RVP.lessons.facts).length > 100,
+    `atlas.html: the review payload holds the 200 lessons with their facts, glossary terms and sources (${nL} lessons, ${RVP.lessons ? Object.keys(RVP.lessons.glossary).length : 0} terms)`);
+  ok(nC === 100 && Object.values(RVP.parts.parts).every((P) => typeof P.description_ar === 'string' && P.description_ar.length > 80), `atlas.html: the review payload holds the 100 detailed part cards (${nC})`);
+  ok(!!RVP.ck && RVP.ck.checklist.length === CKSRC.checklist.length && RVP.ck.checklist[0].step_ar === CKSRC.checklist[0].step_ar && typeof RVP.ck.fail_intro_ar === 'string', `atlas.html: the review payload holds the cockpit mode texts (${RVP.ck ? RVP.ck.checklist.length : 0} checklist steps)`);
+  ok(/<\/script>\n<script>\/\* the owner's private review copy only[^\n]*\nwindow\.BIRJIS_C172_REVIEW=\{lessons:\{n:\d+,z:"/.test(AT) && (AT.match(/<\/script>/g) || []).length === (fs.readFileSync(ROOT + '/dist/aircraft-atlas.html', 'utf8').match(/<\/script>/g) || []).length + 2 && LEAK.tripHits(AT).length > 0,
+    'atlas.html: the payload is its own script right after the app\'s, and the leak tripwire sees inside it');
+  // every page of both copies stays far below the artifact limit (16 MB)
+  for (const d of ['review', 'app']) for (const f of fs.existsSync(ROOT + '/dist/' + d) ? fs.readdirSync(ROOT + '/dist/' + d).filter((x) => x.endsWith('.html')) : []) {
+    const sz = fs.statSync(path.join(ROOT, 'dist', d, f)).size; ok(sz < 12e6, `dist/${d}/${f} is ${(sz / 1e6).toFixed(2)} MB (< 12 MB)`); }
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(w, h, url, o = {}) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [], net = [];
@@ -113,7 +133,30 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       // the 172 button of the selector picks the Cessna inside the app (no other page)
       await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
       ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts`);
-      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
+      // the Cessna's text is in this copy: every Cessna item reads "inline", nothing is locked, nothing is asked of a server
+      ok(await pg.evaluate('acC7Full()&&!!C7_INLINE.lessons&&!!C7_INLINE.parts&&!!C7_INLINE.ckmodes&&["E001","E002","P100"].every((x)=>c7State("lesson",x)==="inline")&&c7State("part","propeller")==="inline"&&!acLocked("lesson","c7e",1)&&!acLocked("part","c7_propeller")&&!acLocked("cockpit","check")'), `${T}: the review payload fills C7_INLINE; every Cessna lesson, card and cockpit mode is "inline" and open`);
+      // a Cessna lesson (E002, not a free one): its text, the draft badge, the library quiz; all right marks it done
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(800);
+      const RL = RVP.lessons ? RVP.lessons.lessons.E002 : null;
+      const ls = await pg.evaluate(() => { const a = document.getElementById('lArt'); return { at: LRN.book + ':' + LRN.i, body: ((a.querySelector('.c7l .lbody') || {}).innerText || '').replace(/\s+/g, ' '), obj: a.querySelectorAll('.c7l .objectives li').length, badge: (a.querySelector('.uiBadge.c7draft') || {}).textContent || '',
+        lq: a.querySelectorAll('.lquiz .lq').length, lock: !!a.querySelector('.acLock'), src: a.querySelectorAll('.c7lsrc .sources li').length, terms: a.querySelectorAll('.c7l .terms dt').length, ans: LESSONS.c7e[1].quiz.map((q) => q.a) }; });
+      const first = RL ? String(RL.body.find((x) => x.type === 'text').text).split(/\n\s*\n/)[0].replace(/\{\{fact:[^}]+\}\}/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ') : '?';
+      ok(ls.at === 'c7e:1' && ls.body.length > 500 && ls.body.includes(first) && ls.obj === RL.objectives_ar.length && ls.badge === 'مسودة قيد المراجعة' && ls.lq === RL.quiz.length && !ls.lock && ls.src === RL.sources.length && ls.terms > 0,
+        `${T}: the Cessna lesson c7e:1 (E002) opens with its text («${first}…», ${ls.body.length} chars), its ${ls.obj} objectives, the draft badge, ${ls.lq} quiz questions, ${ls.terms} terms and ${ls.src} sources`);
+      for (let qi = 0; qi < ls.ans.length; qi++) { await pg.click(`#lArt .lquiz [data-q="${qi}"][data-o="${ls.ans[qi]}"]`); await pg.waitForTimeout(80); }
+      ok(await pg.evaluate('LDONE.has("c7e:1")&&/dn/.test((document.querySelector(\'#lIdx [data-li="1"]\')||{}).className||"")'), `${T}: answering the ${ls.ans.length} questions right marks c7e:1 done (✓ in the index)`);
+      // a detailed part card: its description and inspection points
+      const PC = RVP.parts ? RVP.parts.parts.propeller : null;
+      await pg.evaluate('setTab("parts"); select("c7_propeller")'); await pg.waitForTimeout(900);
+      const pc = await pg.evaluate('(()=>{const d=document.getElementById("c7Det"); return {shown:!!d&&!d.hidden, t:d?d.innerText.replace(/\\s+/g," "):"", li:d?d.querySelectorAll("ul li").length:0, lock:!!document.querySelector("#card .acLock")};})()');
+      const desc = PC ? String(PC.description_ar).replace(/\{\{fact:[^}]+\}\}/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ') : '?';
+      ok(pc.shown && !pc.lock && pc.t.includes('الوصف') && pc.t.includes(desc) && pc.li >= PC.inspection_ar.length, `${T}: the propeller's detailed card shows its description («${desc}…») and ${pc.li} list items`);
+      // the cockpit's checklist mode: its steps come from the payload
+      await pg.evaluate('setTab("ckpt")'); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(600);
+      await pg.evaluate('CK7.m&&CK7.m.setMode("check")'); await pg.waitForTimeout(900);
+      const ck = await pg.evaluate('(()=>{const h=document.querySelector("#tp .ck7host"), m=h&&h.shadowRoot&&h.shadowRoot.querySelector("#ckMode"); return {m:m?m.innerText.replace(/\\s+/g," "):"", lock:!!document.querySelector("#ck7Lock .acLock")};})()');
+      ok(!ck.lock && ck.m.includes(CKSRC.checklist[0].phase_ar) && /الخطوة 1 من/.test(ck.m) && !/على موقع بيرجس/.test(ck.m), `${T}: the cockpit's checklist mode shows its steps from the payload «${ck.m.slice(0, 60)}»`);
+      await pg.evaluate('CK7.m&&CK7.m.setMode("explore"); setTab("home")'); await pg.waitForTimeout(600);
       await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]);
       ok(pg.url().endsWith('/c172.html'), `${T}: the section-1 card's 3D model link opens c172.html`);
       await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);
@@ -155,6 +198,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         ...(/نسخة المراجعة|href="atlas\.html"|index\.html#(?:[EP]\d|part-)/.test(app['index.html']) ? ['index.html'] : [])];
       ok(!bad.length, 'dist/app: no draft status, no review-copy wording, no link to the review copy ' + bad.join(' '));
       ok(app['index.html'].startsWith('<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html"};</script>\n') && !/^<!doctype/i.test(app['index.html']), 'dist/app/index.html is the app as a fragment (the artifact wraps it), its Cessna section = c172.html + lessons.html');
+      ok(app['index.html'].slice(app['index.html'].indexOf('\n') + 1) === fs.readFileSync(plain, 'utf8') && files.every((f) => !/BIRJIS_C172_REVIEW|full:true|C7_INLINE\.(lessons|parts|ckmodes)=/.test(app[f])), 'dist/app/index.html is that prefix plus dist/aircraft-atlas.html byte for byte: no review payload, no full:true');
       const L = app['lessons.html'], nE = (L.match(/<li data-id="E\d{3}">/g) || []).length, nP = (L.match(/<li data-id="P\d{3}">/g) || []).length, nParts = (L.match(/<li data-id="part-[a-z0-9-]+"><a href="c172\.html#parts=/g) || []).length;
       ok(nE === 100 && nP === 100 && nParts === 100, `lessons.html: 100 + 100 lesson titles and 100 parts, each part linking the model (${nE}, ${nP}, ${nParts})`);
       const http = require('http'), T0 = { '.html': 'text/html; charset=utf-8' };
@@ -168,6 +212,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         try {
           await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
           ok(await pg.evaluate('c7Where().hub==="c172.html"&&c7Where().lessons==="lessons.html"'), `${T}: the Cessna section is c172.html and lessons.html`);
+          ok(await pg.evaluate('!acC7Full()&&typeof BIRJIS_C172_REVIEW==="undefined"&&!C7_INLINE.lessons&&!C7_INLINE.parts&&!C7_INLINE.ckmodes&&c7State("lesson","E001")==="absent"&&c7State("part","propeller")==="absent"'), `${T}: no review payload: every Cessna lesson and card is "absent" (titles and names only)`);
           const acs = []; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
           ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
