@@ -17,7 +17,8 @@
 //     the c172 entries is a v of FPH_PROV.c172 and every v is in its table; the values the HUD, coach or spec rows may DISPLAY trace to
 //     verified facts only (B1); kinds and inputs are well formed; shared values equal the airliner values they name; the solved CLmax
 //     gives the stall table's KCAS in fphSpeeds; the c172 is still refused by flyStart (until D7).
-//  4. the propeller branch and the flags (D4), set by FPH_AC.c172 only: static full-throttle RPM inside the verified engine.static_rpm band,
+//  4. the propeller branch and the flags (D4), set by FPH_AC.c172 only: static full-throttle RPM inside the verified engine.static_rpm band
+//     (a consistency check of the engine law),
 //     fuel flow = bsfc × shaft power from both wing tanks, no reverse, fixed gear, no auto-thrust, no alpha floor, a stopped engine windmills.
 //  5. the Cessna 172 scenarios (D5), flown by its own pilots (tests/lib/fly_phys.cjs KEY_PILOTS) and stored bit-exactly in
 //     tests/fly_phys_c172.json: the takeoff starts on the runway (the gate is sanitised to it: no pushback, no taxi, no cargo) and lifts off
@@ -25,7 +26,8 @@
 //     glide path, couples, and never has auto-thrust; the cruise turns and climbs; the speeds come from the verified V-speeds through the
 //     indication table; the limit load factors bound the command and set the over-g warning.
 //  6. calibration (D11), flown in a fresh vm: the 1 g stall (level deceleration at idle, protection off) per detent in KIAS (fphKias)
-//     within ±3 kt of the verified arc lows (green: flaps up, white: full flaps); full-throttle static RPM inside the verified band; the
+//     within ±3 kt of the verified arc lows (green: flaps up, white: full flaps); full-throttle static RPM inside the verified band (a
+//     consistency check: prop.rpmS is the band's middle by construction); the
 //     best glide (engine stopped, a 2 kt sweep) at the verified speed.best_glide and its glide ratio ±10 % of glide.nm_per_1000ft; Vy
 //     climb ±10 % of perf.roc_sl; cruise ±10 % of the 8000 ft row's KTAS; the ground roll ±15 % of perf.to_ground_roll flown with the IM
 //     short-field technique (flaps 10°, full throttle before brake release, a full pull at the airspeed found by bisection that lifts off at
@@ -111,6 +113,25 @@ if (H.manifest().includes(C7F)) {
   const unknown = Object.keys(found).filter((k) => !SITES[k]), gone = Object.keys(SITES).filter((k) => !found[k]);
   ok(!unknown.length && !gone.length, `every aircraft-keyed object of the flight code is a c172 table or a listed later site (${Object.keys(SITES).length}) ${[...unknown.map((k) => "new " + k), ...gone.map((k) => "gone " + k)].join(", ")}`);
   ok(JSON.stringify(Object.entries(SITES).filter(([, v]) => v === "table").map(([k]) => k.split(":")[1]).sort()) === JSON.stringify(TABLES.slice().sort()), `the tables are the generator's FLIGHT_TABLES (${TABLES.join(", ")})`);
+  // and every comparison of the aircraft name in the same files (key === "a380" ternaries pick an airliner value without a table):
+  // file:expression → count, each with what the c172 gets there. A new one, or another count, fails until it is classified here
+  const NAME_SITES = { '125:fl.key==="a380"': [1, "rain on the A380's cockpit glass: the c172 gets the other airliners' glass (D8/D9 cockpit view)"],
+    '126:key==="b737"': [2, "tug size and nose-wheel radius at the gate: the c172 would get the large tug (gate, D7: the c172 gate starts on the runway)"],
+    '126:key!=="b737"': [1, "jet-bridge cargo door 'big' flag (gate, D7)"], '134:ffS.key==="b747"': [1, "the 747's autopilot chime: none for the c172 (sound family, D8/D9)"],
+    '161:key==="a380"': [6, "the airliners' scenario starts (gate, approach, cruise, takeoff masses and speeds): fphScenario's airliner branch, never the c172's (A.scn → fphScenarioOwn)"],
+    '161:key==="b747"': [6, "as above"], '168:FLY.key==="a380"': [1, "cockpit camera height over the body: the c172 gets +0 m on a 2.4 m base (D7/D8: its own eye, FPH_AC.c172.eye)"],
+    '168:FLY.key==="b747"': [1, "as above"] };
+  { const got = {}; for (const f of FLIGHT_SRC.filter((f) => !f.endsWith(".gen.js"))) { const src = fs.readFileSync(path.join(H.ROOT, "src", f), "utf8"), num = f.slice(3, 6);
+      for (const m of src.matchAll(/([\w$.]*\bkey|\bk|\bac)\s*[!=]==?\s*"(a380|b737|b747|c172)"|"(a380|b737|b747|c172)"\s*[!=]==?\s*([\w$.]*key)\b/g)) { const t = `${num}:${m[0].replace(/\s+/g, "")}`; got[t] = (got[t] || 0) + 1; } }
+    const diff = [...new Set([...Object.keys(got), ...Object.keys(NAME_SITES)])].filter((t) => (got[t] || 0) !== (NAME_SITES[t] ? NAME_SITES[t][0] : 0)).map((t) => `${t} ×${got[t] || 0} (listed ×${NAME_SITES[t] ? NAME_SITES[t][0] : 0})`);
+    ok(!diff.length, `every aircraft-name comparison of the flight code is a listed site (${Object.keys(NAME_SITES).length} kinds, ${Object.values(NAME_SITES).reduce((a, v) => a + v[0], 0)} places) ${diff.join(", ")}`); }
+  // D7/D8 display checklist (not tested here: these draw or speak numbers once the c172 is flyable, and must show verified facts only,
+  // in KIAS, through factText where a fact states the number): 103:73 the coach's "hold above sp.v2" (KCAS: show spd.vy in KIAS);
+  // 103:24 "engfail" (an engine side and "continue the takeoff": the c172 has one engine) and 103:65 "roll" (spoilers and reverse: the
+  // c172 has neither); 163:63 the R / REF bugs (sp.vr, sp.vref in KCAS; vref is an internal midpoint: show the range spd.app);
+  // 118:21 / 119:20 the PFD speed tapes and bugs (fphSpeeds, KCAS); 124:25, 124:45, 124:66-67 the fuel page and the fuel plan
+  // (FPH_FUEL.c172 max/std/flow are sourced kg values: show gallons through factText, the fuel.* facts); 116:10 boe = fam === "boeing"
+  // (FD_FAMILY.c172 "ga" draws the airbus-style deck until D9). The static RPM and the coach's full-flaps line are tested above.
 
   // the table files in manifest order (115, 123, 161, 161b), with and without the generated file
   const TF = /^js\/(115-x_fly_deck|123-x_fly_deck~fe|161-p8p|161b-x_fly_c172\.gen)\.js$/, stubs = { localStorage: { getItem: () => null, setItem() {} } };
@@ -179,7 +200,7 @@ if (H.manifest().includes(C7F)) {
   // static full-throttle RPM: parking brake set, throttle full for 30 s (the throttle spools as the jets' n1 does)
   { const s = tick(rwy(), 30, (s) => Q.fphSetLever(s, 1)), band = String(fv("engine.static_rpm")).split(/[–-]/).map(Number), r = s.rpm[0];
     ok(r >= band[0] && r <= band[1] && s.pw[0] > 0 && Math.abs(s.ff[0] - s.pw[0] * C.prop.bsfc) < 1e-15 && s.ground && Math.abs(s.p.z - 40) < 2,
-      `static full-throttle RPM ${r.toFixed(1)} is inside the verified engine.static_rpm ${band.join("–")} (parking brake set); shaft power ${(s.pw[0] / 1000).toFixed(1)} kW, thrust ${s.pT[0].toFixed(0)} N, fuel flow = bsfc × power`);
+      `static full-throttle RPM ${r.toFixed(1)} is inside the verified engine.static_rpm ${band.join("–")} (parking brake set; a consistency check of the engine law: rpmS is the band's middle by construction); shaft power ${(s.pw[0] / 1000).toFixed(1)} kW, thrust ${s.pT[0].toFixed(0)} N, fuel flow = bsfc × power`);
     tick(s, 20, (s) => Q.fphSetLever(s, 0));
     console.log(`info idle RPM standing still ${s.rpm[0].toFixed(1)} (engine.idle_rpm ${fv("engine.idle_rpm")}, ${facts.get("engine.idle_rpm").status}: the m0 solve target)`); }
   // the flags at work
@@ -302,9 +323,10 @@ if (H.manifest().includes(C7F)) {
     ok(arcs.every(([k, f]) => st[f] && Math.abs(st[f].kias - lo(k)) <= 3 && Math.abs(st[f].nz - 1) < 0.02 && Math.abs(st[f].dh) < 20),
       `calibration: the 1 g stall flown (level deceleration at idle) is ${arcs.map(([k, f]) => `${st[f] ? st[f].kias.toFixed(1) : "-"} KIAS at flaps ${KC.flaps[f]} (${k} low ${lo(k)})`).join(", ")}: within ±3 kt, at ${st.map((r) => r ? r.nz.toFixed(3) : "-").join(" / ")} g`);
     console.log(`info calibration: the 1 g stall at flaps 10 / 20 is ${st[1].kias.toFixed(1)} / ${st[2].kias.toFixed(1)} KIAS (speed.vs_kias_flaps10 ${fv("speed.vs_kias_flaps10")}, ${facts.get("speed.vs_kias_flaps10").status}; no figure for 20)`);
-    // static RPM: parking brake, full throttle for 30 s
+    // static RPM: parking brake, full throttle for 30 s. A consistency check, not a calibration: prop.rpmS is the middle of the band by
+    // construction, so this shows that the engine law and the throttle state reach it in the scenario
     { const s = K.fphScenario("c172", "takeoff"); for (let k = 0; k < 60 * 30; k++) { K.fphSetLever(s, 1); H.appTick(K, s); K.fphUpdate(s, 1 / 60); } const band = String(fv("engine.static_rpm")).split(/[–-]/).map(Number);
-      ok(s.rpm[0] >= band[0] && s.rpm[0] <= band[1], `calibration: full-throttle static RPM ${s.rpm[0].toFixed(1)} inside the verified engine.static_rpm ${band.join("–")}`); }
+      ok(s.rpm[0] >= band[0] && s.rpm[0] <= band[1], `consistency: full-throttle static RPM in the takeoff scenario ${s.rpm[0].toFixed(1)} inside the verified engine.static_rpm ${band.join("–")} (prop.rpmS is its middle by construction)`); }
     // best glide: engine stopped, flaps up, a KIAS held by pitch; the glide ratio after 45 s, over 45 s, for every 2 kt around speed.best_glide
     { const vbg = Number(fv("speed.best_glide")), sweep = [];
       for (let kt = vbg - 10; kt <= vbg + 10; kt += 2) { const s = K.fphNew("c172", { pos: [0, 6000 * FT, 0], ias: K.fphCas(K.fphNew("c172", {}), kt, 0), flaps: 0, n1: 0 }), tgt = K.fphCas(s, kt, 0), h = { prev: KI(s).ias }; let a = null;

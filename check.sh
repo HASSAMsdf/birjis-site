@@ -13,7 +13,7 @@ node tools/pages/paid.mjs             # v2: paid content bundled into the conten
 node tools/pages/c7_site.mjs          # the Cessna lesson and part ids this deploy publishes, as two metas of the site page (the app never asks for another)
 node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
 node tests/c172_gen_test.mjs          # those files: classic ES2018 (and the page's script), no forbidden strings, run without three.js, the model on r128
-node tests/fly_phys_test.js           # the flight physics headless (vm + three r128): the A380/737/747 trajectories are bit-identical to tests/fly_phys_snapshots.json
+node tests/fly_phys_test.js           # the flight physics headless (vm + three r128): A380/737/747 bit-identical to tests/fly_phys_snapshots.json and fly_phys_cover.json; the c172 data, its scenarios (tests/fly_phys_c172.json) and its calibration
 node scripts/validate-content.mjs ${VALIDATE_FLAGS:-}
 node scripts/check-secrets.mjs
 npx html-validate dist/site/index.html dist/old-site/index.html && echo "HTML OK"
