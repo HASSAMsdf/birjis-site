@@ -75,8 +75,33 @@ function bobChunks(t){
 function bobHost(el,active){ BOB.hosts.push({el,active}); }
 function bobHostShow(text,kind,ms){
   BOB.hosts.forEach(h=>{ if(!h.el) return; if(text&&h.active()){ h.el.textContent=text; h.el.className=h.el.className.replace(/\s*bobon|\s*bobn/g,"")+" bobon"+(kind==="note"?" bobn":""); h.el.hidden=false; } else { h.el.className=h.el.className.replace(/\s*bobon|\s*bobn/g,""); h.el.hidden=true; } });
+  BOB.capKind=text?kind:""; bobCapFit();
   clearTimeout(BOB.capT); if(text&&ms) BOB.capT=setTimeout(()=>bobHostShow("",""),ms);
 }
+/* the corner bubble covers no control (a button, a link, a field, a tab, the lesson's lock box) and no heading under it: above Meyslon as
+   before when that place is free, else higher up the same edge, then narrower (240, then 200 px, more lines). With no free place at all
+   it stays where it always was (false), except the first-visit greeting (kind "greet": a hint, while Meyslon waves), which waits unseen
+   (its time still runs) until a place is free. Placed again while it shows: when the page scrolls or resizes, and twice a second (a tab
+   or a lesson drawn under it). Layout boxes (offset*: a fixed box's are the viewport's), not the pop-in animation's transformed ones. */
+const BOB_CAP_AVOID='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4';
+function bobCapFit(){ const W=BOB.wid; if(!W) return; const c=W.cap;
+  if(c.hidden){ c.style.visibility=""; clearInterval(BOB.capIv); BOB.capIv=0; return; }
+  c.style.visibility=!bobCapPlace(c)&&BOB.capKind==="greet"?"hidden":""; if(!BOB.capIv) BOB.capIv=setInterval(bobCapFit,500); }
+function bobCapPlace(el){
+  try{ const st=el.style; st.top=st.bottom=st.maxWidth=""; if(el.hidden||!el.offsetWidth) return true;
+    const vw=innerWidth, vh=innerHeight, x=el.offsetLeft, y0=el.offsetTop, h0=el.offsetHeight, w0=el.offsetWidth, bot=y0+h0, obs=[];
+    document.querySelectorAll(BOB_CAP_AVOID).forEach(e=>{ if(e.closest("#bobW,#bobCap,#bobTab")) return; const r=e.getBoundingClientRect();
+      if(r.width>=1&&r.height>=1&&r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw) obs.push(r); });
+    if(!obs.length) return true;
+    const hit=(y,w,h)=>{ let a=0; for(const r of obs){ const ix=Math.min(x+w+4,r.right)-Math.max(x-4,r.left), iy=Math.min(y+h+4,r.bottom)-Math.max(y-4,r.top); if(ix>0&&iy>0) a+=ix*iy; } return a; };
+    if(!hit(y0,w0,h0)) return true;   /* the usual place is free */
+    for(const mw of [0,240,200]){ if(mw&&mw>=w0) continue; st.maxWidth=mw?mw+"px":""; const w=el.offsetWidth, h=el.offsetHeight;
+      for(let y=bot-h;y>=8;y-=12) if(!hit(y,w,h)){ st.top=Math.round(y)+"px"; st.bottom="auto"; return true; } }
+    st.maxWidth=""; return false;
+  }catch(e){ return true; }
+}
+{ let raf=0; const again=()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; bobCapFit(); }); };
+  addEventListener("scroll",again,{passive:true,capture:true}); addEventListener("resize",again,{passive:true}); }
 function bobNoteOnce(lang){
   if(lang==="en"){ if(BOB.noteDoneEn) return; BOB.noteDoneEn=true; bobLW("atlas-bob-note-en","1"); bobHostShow("Your device has no English voice, so Maysaloon's lines will appear as text.","note",6500); return; }
   if(BOB.noteDone) return; BOB.noteDone=true; bobLW("atlas-bob-note","1"); bobHostShow("جهازك ما عنده صوت عربي، راح تظهر العبارات مكتوبة","note",6500); }
@@ -116,7 +141,7 @@ function bobPump(){
 function bobChunk(it){
   if(BOB.cur!==it) return; if(it.ci>=it.chunks.length) return bobDone(it);
   const text=it.chunks[it.ci], sy=bobSyn(), tok=++BOB.tok, real=BOB.v&&bobCanSpeak(it.lang)&&!it.fake;
-  if(it.showCap||!real) bobHostShow(it.cap||(typeof myVcShown==="function"?myVcShown(text):text),"cap",0);
+  if(it.showCap||!real) bobHostShow(it.cap||(typeof myVcShown==="function"?myVcShown(text):text),it.o.capKind||"cap",0);
   const est=Math.max(1100,text.length*72/(it.o.rate||.95));
   if(!real){ it.fake=!BOB.v||it.fake; BOB.sp.on=BOB.v||it.showCap; bobApply(); it.tok=tok; it.ft=setTimeout(()=>{ if(BOB.cur===it){ it.ci++; bobChunk(it); } },est); return; }
   let u; try{ u=new SpeechSynthesisUtterance(text); }catch(e){ it.fake=true; return bobChunk(it); }
@@ -328,7 +353,7 @@ function bobShow(on){
 function bobGreet(){
   const W=bobWidget(); if(BOB.hid) return; W.api&&W.api.gesture("wave");
   const t="أهلاً بك! أنا ميسلون، مهندسك. اضغط عليّ وأنا أساعدك.";
-  if(BOB.unlocked) bobSay(t,{caption:true,key:"bobgreet",keyMs:60000}); else bobHostShow(t,"cap",5200);
+  if(BOB.unlocked) bobSay(t,{caption:true,key:"bobgreet",keyMs:60000,capKind:"greet"}); else bobHostShow(t,"greet",5200);
 }
 function bobInit(){
   if(window.bobAuto===false) return; try{ bobVoicesInit(); bobCss(); bobWidget(); setTimeout(()=>{ try{ if(!BOB.hid&&!bobLS("atlas-bob-seen",0)){ bobLW("atlas-bob-seen","1"); bobGreet(); } }catch(e){} },1400); }catch(e){ console.error(e); }

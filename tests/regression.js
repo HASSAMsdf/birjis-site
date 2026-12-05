@@ -574,6 +574,34 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       }
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
+  // Meyslon's first-visit greeting covers no control and no heading (the lessons tab: the book cards, the lesson's pills and lock box);
+  // with no free place it waits unseen, while a caption the student asked for keeps its usual place
+  for (const [w, h] of [[390, 844], [1280, 800]]) { const T = `greeting ${w}px`;
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+    try {
+      await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+      await pg.addInitScript(() => { try { localStorage.setItem('atlas-bob-seen', '1'); } catch (e) {} });   // no greeting of its own: the test shows it
+      await pg.goto(URL); await pg.waitForFunction('typeof setTab==="function"&&typeof bobHostShow==="function"&&typeof LRN!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      const at = () => pg.evaluate(() => { const c = document.getElementById('bobCap'); if (!c || c.hidden) return { st: 'hidden' }; if (getComputedStyle(c).visibility === 'hidden') return { st: 'waiting', sy: Math.round(scrollY) };
+        const q = c.getBoundingClientRect(), under = [];
+        document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4').forEach((e) => { if (e.closest('#bobW,#bobCap,#bobTab')) return; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+          if (Math.min(r.right, q.right) - Math.max(r.left, q.left) > 0 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 0) under.push(e.tagName + ':' + (e.textContent || '').trim().slice(0, 24)); });
+        return { st: 'shown', box: [Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height)], under }; });
+      const G = await pg.evaluate('"أهلاً بك! أنا ميسلون، مهندسك. اضغط عليّ وأنا أساعدك."');
+      await pg.evaluate('setTab("learn")'); await pg.waitForFunction('LESSONS.c7e&&LESSONS.c7e.length>5', null, { timeout: 15000 }); await pg.waitForTimeout(900);
+      await pg.evaluate('scrollTo(0,0)'); await pg.waitForTimeout(300);
+      await pg.evaluate((g) => bobHostShow(g, 'greet', 0), G); await pg.waitForTimeout(400); const a1 = await at();   // the book cards
+      await pg.evaluate('lrnOpen("c7e",5,false)'); await pg.waitForTimeout(500); await pg.evaluate(() => { const e = document.getElementById('lArt'); if (e) e.scrollIntoView({ block: 'start' }); });   // a Cessna lesson: its pills, then its text
+      await pg.waitForFunction(() => { const c = document.getElementById('bobCap'); return c && !c.hidden && getComputedStyle(c).visibility !== 'hidden'; }, null, { timeout: 6000 }).catch(() => {}); const a2 = await at();
+      await pg.evaluate(() => { const e = document.querySelector('.lbk[data-book="c7e"]'); if (e) e.scrollIntoView({ block: 'end' }); }); await pg.waitForTimeout(900); const a3 = await at();
+      const all = [a1, a2, a3];
+      ok(all.every((a) => a.st !== 'hidden') && all.every((a) => a.st !== 'shown' || !a.under.length) && a2.st === 'shown', `${T}: the greeting covers no control or heading, and shows beside a lesson's text ` + JSON.stringify(all));
+      await pg.evaluate(() => bobHostShow('', '')); await pg.evaluate(() => bobHostShow('سؤالك وصلني.', 'cap', 0)); await pg.waitForTimeout(300); const c1 = await at();
+      ok(c1.st === 'shown', `${T}: a caption the student asked for is never held back ` + JSON.stringify(c1));
+      await pg.evaluate(() => bobHostShow('', ''));
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
