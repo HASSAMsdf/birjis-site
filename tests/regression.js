@@ -424,6 +424,20 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
                 return { ac: S.ac, tab: S.tab, path: location.pathname + location.search + location.hash, lit: !!(k && k.classList.contains('hl')), first: !!(k && k.classList.contains('sel')), nxi: sel('nxi') }; });
               ok(cp.ac === 'c172' && cp.tab === 'ckpt' && cp.lit && cp.first && cp.nxi === 'true' && cp.path === '/', `${T}: «اعرض في القمرة» opens the Cessna's Cockpit tab on the NXi panel with the airspeed tape lit and selected, inside the app ${JSON.stringify(cp)}`);
               await pg.evaluate('setTab("learn")'); await settle();
+              // C8: one journey with the /c172/ pages (site/v2/common.js birjis-v2-progress, same origin): E002 finished here (every answer
+              // right) is there as done with score 100 and today's date; back the other way, a lesson finished on the v2 pages with every
+              // answer right (E001, score 100) joins the app's progress at the next load, even with atlas-lrn-done gone, but not one at 60 (P001)
+              const x2 = await open(1);
+              for (let qi = 0; qi < x2.nq; qi++) { const a = await pg.evaluate((q) => LESSONS.c7e[1].quiz[q].a, qi); await pg.click(`#lArt .lquiz [data-q="${qi}"][data-o="${a}"]`); await pg.waitForTimeout(60); }
+              const v2 = await pg.evaluate(() => ({ done: LDONE.has('c7e:1'), p: JSON.parse(localStorage.getItem('birjis-v2-progress') || 'null') })), e2 = v2.p && v2.p.lessons && v2.p.lessons.E002;
+              ok(v2.done && !!e2 && e2.done === true && e2.score === 100 && e2.at > 0 && v2.p.days.includes(new Date().toISOString().slice(0, 10)) && Array.isArray(v2.p.parts) && Array.isArray(v2.p.badges) && Object.keys(v2.p.lessons).join() === 'E002',
+                `${T}: E002 finished in the app (all ${x2.nq} answers right) is done in the website's v2 progress too ${JSON.stringify(v2.p)}`);
+              await pg.evaluate(() => { const p = JSON.parse(localStorage.getItem('birjis-v2-progress')); p.lessons.E001 = { done: true, score: 100, at: Date.now() }; p.lessons.P001 = { done: true, score: 60, at: Date.now() };
+                localStorage.setItem('birjis-v2-progress', JSON.stringify(p)); localStorage.removeItem('atlas-lrn-done'); });
+              await pg.reload(); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+              await pg.evaluate('setTab("learn")'); await settle(); await pg.evaluate('lrnOpen("c7e",0,false)'); await settle();
+              const back = await pg.evaluate(() => ({ e1: LDONE.has('c7e:0'), e2: LDONE.has('c7e:1'), p1: LDONE.has('c7p:0'), pill: [0, 1].map((i) => /dn/.test((document.querySelector(`#lIdx [data-li="${i}"]`) || {}).className || '')) }));
+              ok(back.e1 && back.e2 && !back.p1 && back.pill.every(Boolean), `${T}: after a reload the v2 progress comes back into the app: E001 and E002 done (✓ in the index), P001 at 60% not ${JSON.stringify(back)}`);
             } else if (who === 'owner, drafts not served') {
               const x = await open(0); ok(/الدرس قيد المراجعة/.test(x.t) && !x.retry && !x.buy && !x.lock && x.h3 === x.want && asked.join() === 'E001', `${T}: a 404 shows «الدرس قيد المراجعة», never «أعد المحاولة» or a buy button ${JSON.stringify(x.t.slice(0, 90))}`);
               await open(1); const y = await open(0); ok(/الدرس قيد المراجعة/.test(y.t) && asked.join() === 'E001,E002', `${T}: the 404 is kept for the session (no second request) ${asked.join(' ')}`);

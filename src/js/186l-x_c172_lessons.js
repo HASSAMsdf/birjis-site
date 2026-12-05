@@ -13,7 +13,8 @@
    Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build keeps «274 درساً
    من 14 كتاباً» (AMENDMENTS B5, PLAN D17).
    Links: a lesson's «اعرض على الطائرة» and «اعرض في القمرة» act inside the app (c7lLinks, c7ShowParts 186j, c7Cockpit 186k), and
-   c7OpenLesson(id) opens a lesson from a part card or anywhere else. */
+   c7OpenLesson(id) opens a lesson from a part card or anywhere else. Meyslon, the lesson of the day, the daily plan and the journey know
+   the Cessna lessons (they skip the ones this copy does not show), and on the website a finished lesson joins the /c172/ pages' progress. */
 const C7L={at:{}, pick:null};   /* at: lesson id → [book, index] */
 const C7L_BOOK={engineer:"c7e",pilot:"c7p"};
 const C7L_TXT={
@@ -87,6 +88,26 @@ function c7lTutOn(){ try{ const l=lrnCur(); return !!(l&&l._c7); }catch(e){ retu
 /* [lessons, done] of a book as this copy shows it (a library book: all of them) */
 function c7lBookN(b){ const L=LESSONS[b]||[]; if(!c7lBook(b)) return [L.length,lrnDoneN(b)];
   let n=0, d=0; L.forEach((l,i)=>{ if(c7lShown(b,i)){ n++; if(LDONE.has(b+":"+i)) d++; } }); return [n,d]; }
+/* ---- one journey on the website: the app and the /c172/ pages (site/v2/common.js, birjis-v2-progress on the same origin) ----
+   A Cessna lesson finished here (every quiz answer right: LDONE) is also written there as lessons[id] = {done, score:100, at}, with
+   today in days, as the v2 lesson page does; the v2 pages push that key to /api/progress for a signed-in student (their next load or
+   mark) and work out its badges themselves. A lesson finished on the v2 pages with every answer right (score 100) is read back into
+   LDONE when the app loads (a lower score is "done" there but not here: the app's done means all right). Website only (ACCT.v2): no
+   other copy has the v2 pages. */
+const C7L_V2="birjis-v2-progress";
+function c7lV2Get(){ try{ const p=JSON.parse(localStorage.getItem(C7L_V2)||"null"); return p&&typeof p==="object"&&!Array.isArray(p)?p:null; }catch(e){ return null; } }
+function c7lV2Done(b,i){
+  const l=LESSONS[b]&&LESSONS[b][i]; if(!ACCT.v2||!l||!l._c7||!/^[EP]\d{3}$/.test(l.id)) return;
+  try{ const p=c7lV2Get()||{}, L=p.lessons&&typeof p.lessons==="object"?p.lessons:{}, o=L[l.id]; if(o&&o.done&&Number(o.score)>=100) return;
+    L[l.id]={done:true,score:100,at:Date.now()}; p.lessons=L; ["parts","badges","days"].forEach(k=>{ if(!Array.isArray(p[k])) p[k]=[]; });
+    const today=new Date().toISOString().slice(0,10); if(p.days.indexOf(today)<0) p.days.push(today);
+    localStorage.setItem(C7L_V2,JSON.stringify(p)); }catch(e){}
+}
+(function(){ if(!ACCT.v2) return; const p=c7lV2Get(), L=p&&p.lessons; if(!L||typeof L!=="object") return;
+  Object.keys(L).forEach(id=>{ const v=L[id], at=Object.prototype.hasOwnProperty.call(C7L.at,id)&&C7L.at[id]; if(at&&v&&v.done===true&&Number(v.score)>=100) LDONE.add(at[0]+":"+at[1]); }); })();
+/* after the library's quiz click (lrnClick, on the Lessons tab's own element) has marked the lesson done */
+document.addEventListener("click",e=>{ const x=e.target&&e.target.closest&&e.target.closest("#lArt .lquiz [data-q]"); if(!x||!c7lBook(LRN.book)) return;
+  if(LDONE.has(LRN.book+":"+LRN.i)) c7lV2Done(LRN.book,LRN.i); });
 /* ---- opening a Cessna lesson: the state first, then the lock, then its text ---- */
 function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]}</p>`; }
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }
