@@ -32,10 +32,15 @@ const C7L_TXT={
   retry:["أعد المحاولة","Try again"],
   in:["سجّل دخولك لقراءة هذا الدرس.","Sign in to read this lesson."], inB:["تسجيل الدخول","Sign in"],
   disc:["للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة","For education only, not for operation or maintenance"]};
-/* a module's title without its lesson count («…، 8 دروس»); in English the module's number and its ATA chapters (the catalog has no
-   English module titles) */
+/* a module's title without its lesson count («…، 8 دروس»); in English «Module E3: <title> (ATA …)»: the catalog has no English module
+   titles, so they are translated here from its Arabic ones (the ATA chapters are read from the Arabic title, never typed again) */
+const C7L_MOD_EN={E1:"Systems, documents and records",E2:"Inspections and time limits",E3:"Aircraft general, handling and servicing",E4:"Standard practices",
+  E5:"Structures",E6:"Flight controls",E7:"Landing gear",E8:"The engine",E9:"Fuel, induction, exhaust and heating",E10:"Ignition, lubrication, starting and the propeller",
+  E11:"Electrical, lighting, instruments, avionics and weight",P1:"Pilot systems and documents",P2:"Aerodynamics",P3:"172S systems for the pilot",
+  P4:"Instruments and the G1000 NXi",P5:"Performance, weight and balance",P6:"Weather",P7:"Navigation and cross-country flights",P8:"Airport operations and communications",
+  P9:"Preflight and ground operations",P10:"Takeoffs, landings and go-arounds",P11:"Maneuvers",P12:"Emergencies and human factors"};
 function c7lModT(m){ const t=String((typeof C7D!=="undefined"&&C7D.modules&&C7D.modules[m])||""); return t.replace(/،\s*\d+\s*(دروس|درساً|درسا|درس)\s*$/,"").trim(); }
-function c7lModEn(m){ const a=/\((ATA [^)]*)\)/.exec(c7lModT(m)); return "Module "+m+(a?" ("+a[1]+")":""); }
+function c7lModEn(m){ const a=/\((ATA [^)]*)\)/.exec(c7lModT(m)), t=C7L_MOD_EN[m]; return "Module "+m+(t?": "+t:"")+(a?" ("+a[1]+")":""); }
 const c7lBook=b=>!!(LBOOK[b]&&LBOOK[b].ac==="c172");
 (function(){
   const rows=(typeof C7D!=="undefined"&&C7D.lessons)||[];

@@ -441,7 +441,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
           ar: [...art.querySelectorAll('.c7lar')].map((e) => e.textContent), pill: (document.querySelector('#lIdx [data-li="1"]') || {}).textContent || '', want1: C7D.lessons[1][4],
           opt: (document.querySelector('#c7Pick option') || {}).textContent || '', badge: (art.querySelector('.c7draft') || {}).textContent || '', disc: (art.querySelector('.c7ldisc') || {}).textContent || '' }; });
         ok(en.h3 === en.want && en.pill.includes(en.want1), 'English: the lesson and the index show the English titles ' + JSON.stringify([en.h3, en.pill]));
-        ok(/^Module E1/.test(en.meta) && /Level: (Beginner|Intermediate|Advanced)/.test(en.meta) && /\d+ min/.test(en.meta) && /^Module E1/.test(en.opt), 'English: the module line, level, minutes and picker ' + JSON.stringify([en.meta, en.opt]));
+        ok(/^Module E1: Systems, documents and records \(ATA 00\/05\)/.test(en.meta) && /Level: (Beginner|Intermediate|Advanced)/.test(en.meta) && /\d+ min/.test(en.meta) && /^Module E1: /.test(en.opt), 'English: the module line (with its English title), level, minutes and picker ' + JSON.stringify([en.meta, en.opt]));
+        // a pilot module (no ATA chapter) has its English title too, in the article and in the index separators
+        await pg.evaluate('lrnOpen("c7p",0,false)'); await pg.waitForTimeout(400);
+        const pm = await pg.evaluate(() => ({ meta: (document.querySelector('#lArt .c7lmeta') || {}).textContent || '', sep: (document.querySelector('#lIdx .c7mh') || {}).textContent || '' }));
+        ok(/^Module P1: Pilot systems and documents/.test(pm.meta) && pm.sep === 'Module P1: Pilot systems and documents', 'English: the pilot module P1 is named in English ' + JSON.stringify(pm));
+        await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         ok(en.ar.length === 1 && en.ar[0] === 'This is available in Arabic only for now.', 'English: «This is available in Arabic only for now.» once ' + JSON.stringify(en.ar));
         ok(en.badge === 'Draft under review' && /^For education only/.test(en.disc), 'English: the draft badge and the notice in English ' + JSON.stringify([en.badge, en.disc]));
         await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
