@@ -469,6 +469,124 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       errs.forEach((e) => ok(false, `lessons ${W}px: ` + e)); await ctx.close(); }
   }
 
+
+  // 5. the lessons' labs (186k1-186k5, docs/C172-LABS.md), driven by hand in the review copy (BIRJIS_C172.full and the fixture, as in 4),
+  // at a phone's width and a desktop's: canvas drawn, one slider per ctl, a slider / toggle / preset / action changes what the lab shows,
+  // the play button pauses and resumes it, a lesson without its text or another tab stops it, nothing Arabic in English, no sideways
+  // scroll. Then the frames that show no text show no lab: «قيد المراجعة» (the website, drafts unpublished), the lock (a published lesson
+  // for a free account) and the Claude copy (file://dist/aircraft-atlas.html). tests/c172_labs_test.js opens all 200.
+  { const IDS = ['E001', 'E031', 'E074', 'E076', 'E078', 'P011', 'P052', 'P095'], FIX = require('./lib/c7fixture.cjs')(IDS);
+    // what is really drawn on the lesson canvas (the app's English layer wraps fillText after this and calls it with its English)
+    const rec = () => { const P = CanvasRenderingContext2D.prototype, f = P.fillText, s = P.strokeText; window.__cvTx = [];
+      const keep = (c, t) => { if (c && c.id === 'lCv') { if (window.__cvTx.length > 4000) window.__cvTx.length = 0; window.__cvTx.push(String(t)); } };
+      P.fillText = function (t, x, y, w) { keep(this.canvas, t); return f.call(this, t, x, y, w); };
+      P.strokeText = function (t, x, y, w) { keep(this.canvas, t); return s.call(this, t, x, y, w); }; };
+    const seen = { ctl: 0, tog: 0, pre: 0, act: 0 };
+    for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+      const W = vp.width, { pg, ctx, errs } = await page(async (pg) => { await pg.addInitScript(() => { window.BIRJIS_C172 = { full: true }; }); await pg.addInitScript(rec); }, vp);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX);
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500);
+      await pg.evaluate(() => { window.__ar = new Set(); const AR = /[ء-ي]/, ISO = /[⁦-⁩‎‏‪-‮]/g;
+        window.__keep = (t) => { t = ilC(String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(ISO, '')); if (t && AR.test(t)) window.__ar.add(t); };
+        window.__nodes = () => ['.lctl', '.presets', '#lRo', '.leq'].forEach((q) => { const e = document.querySelector('#lArt ' + q), w = e && document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let x;
+          while (w && (x = w.nextNode())) { const t = ilC(x.data); if (t && AR.test(t)) window.__ar.add(t); } }); });
+      for (const id of IDS) {
+        await pg.evaluate((id) => c7OpenLesson(id), id); await pg.waitForTimeout(400);
+        const r = await pg.evaluate(async (id) => {
+          const l = lrnCur(), cv = document.getElementById('lCv'), art = document.getElementById('lArt'), st = LRN.st, out = { id, e: [], has: {} };
+          const frames = (n) => new Promise((ok) => { const f = () => (--n > 0 ? requestAnimationFrame(f) : ok()); requestAnimationFrame(f); });
+          const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+          if (!cv || LRN.cv !== cv || l.id !== id || c7State('lesson', id) !== 'inline') { out.e.push('no lab canvas in the inline lesson'); return out; }
+          const bg = (() => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = lrnColors().panel; x.fillRect(0, 0, 1, 1); return Array.from(x.getImageData(0, 0, 1, 1).data.slice(0, 3)); })();
+          const img = () => cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+          const inked = () => { const d = img(); let n = 0, t = 0; for (let i = 0; i < d.length; i += 64) { t++; if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 36) n++; } return n / t; };
+          const hash = () => { const d = img(); let h = 0; for (let i = 0; i < d.length; i += 28) h = (h * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7) >>> 0; return h; };
+          const shown = () => [...art.querySelectorAll('#lRo, .lctl')].map((e) => e.innerText).join('|');
+          const state = () => JSON.stringify(st, (k, v) => (k === 't' ? undefined : v));
+          const ctl = l.ctl || [], tog = l.tog || [], pre = l.pre || [];
+          out.has = { ctl: ctl.length, tog: tog.length, pre: pre.length, act: l.act ? 1 : 0 };
+          if (art.querySelectorAll('.lctl input[type=range]').length !== ctl.length) out.e.push('slider count is not the ctl count');
+          if (inked() < 0.02) out.e.push('blank canvas');
+          // play / pause: it opens playing; paused, time stands still; playing again, it moves
+          const play = art.querySelector('#lPlay'); if (!LRN.play || !play) out.e.push('not playing at open');
+          play.click(); await frames(2); const t0 = st.t; await wait(250);
+          if (LRN.play || st.t !== t0) out.e.push(`paused, yet the time moved (${t0} -> ${st.t})`);
+          // paused: a slider, a toggle, a preset and the action each change what the lab shows (the readouts, the label, the drawing or its state)
+          const sl = art.querySelector('.lctl input[type=range]');
+          if (sl) { const a = shown(), h = hash(), v = +sl.value; sl.value = String(v === +sl.min ? +sl.max : +sl.min); sl.dispatchEvent(new Event('input', { bubbles: true })); await frames(3);
+            if (st[ctl[0].k] !== +sl.value) out.e.push('the slider did not set its key'); if (shown() === a && hash() === h) out.e.push('the slider changed nothing on the page or the canvas'); }
+          const tb = art.querySelector('[data-tg]');
+          if (tb) { const k = tb.dataset.tg, was = !!st[k], a = shown(), h = hash(); tb.click(); await frames(3);
+            if (!!st[k] === was || tb.getAttribute('aria-pressed') !== String(!!st[k])) out.e.push('the toggle did not flip its key'); if (shown() === a && hash() === h) out.e.push('the toggle changed nothing'); }
+          let preOk = !pre.length; for (const pb of art.querySelectorAll('[data-pre]')) { const a = shown() + state(), h = hash(); pb.click(); await frames(3); if (shown() + state() !== a || hash() !== h) preOk = true; }
+          if (!preOk) out.e.push('no preset changed anything');
+          const ab = art.querySelector('[data-act]');
+          if (ab) { const a = shown() + state(), h = hash(); ab.click(); await frames(3); if (shown() + state() === a && hash() === h) out.e.push('the action changed nothing'); }
+          art.querySelector('#lPlay').click(); await frames(2); const t1 = st.t; await wait(250);
+          if (!LRN.play || !(st.t > t1)) out.e.push(`playing again, the time did not move (${t1} -> ${st.t})`);
+          return out; }, id);
+        Object.keys(seen).forEach((k) => { seen[k] += r.has[k] ? 1 : 0; });
+        ok(!r.e.length, `${W}px ${id}: its lab draws, one slider per ctl, play/pause, and every kind of input it has changes what it shows ${JSON.stringify(r.has)} ${r.e.join('; ')}`);
+        // Arabic: what this lab shows (canvas, controls, readouts), for the English check below
+        await pg.evaluate(() => { window.__cvTx = []; }); await pg.waitForTimeout(120);
+        await pg.evaluate(() => { const l = lrnCur(); window.__cvTx.forEach(window.__keep); (l.ro(LRN.st) || []).forEach((p) => p.forEach(window.__keep));
+          (l.ctl || []).concat(l.tog || [], l.pre || [], l.act ? [l.act] : []).forEach((c) => window.__keep(c.ar)); window.__nodes(); });
+        if (W === 390) { const sc = await pg.evaluate(() => { const out = []; document.querySelectorAll('#lArt, #lArt *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) out.push((e.className || e.tagName) + ':' + Math.round(r.left) + '..' + Math.round(r.right)); });
+            return { doc: document.documentElement.scrollWidth, w: innerWidth, cv: Math.round(document.getElementById('lCv').getBoundingClientRect().width), out: out.slice(0, 4) }; });
+          ok(sc.doc <= sc.w && !sc.out.length && sc.cv > 300, `390px ${id}: no sideways scroll with the lab; the canvas fills the column ${JSON.stringify(sc)}`); }
+      }
+      // a lesson whose text this copy lacks (E002: a frame) and another tab both stop the lab: no more frames drawn
+      await pg.evaluate(() => { c7OpenLesson('E001'); }); await pg.waitForTimeout(300);
+      const stop = await pg.evaluate(async () => { const l = lrnCur(), d = l.draw, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let n = 0; l.draw = function () { n++; return d.apply(this, arguments); };
+        try { await wait(300); const drew = n; c7OpenLesson('E002'); await wait(50); const a = n; await wait(400); const frame = { drew, after: n - a, cv: LRN.cv, canvas: !!document.getElementById('lCv'), st: c7State('lesson', 'E002'), at: lrnCur().id };
+          c7OpenLesson('E001'); await wait(300); const back = n; setTab('parts'); await wait(50); const b2 = n; await wait(400);
+          return { frame, back: back > a, tab: n - b2, run: LRN.run, tcv: LRN.cv }; } finally { l.draw = d; } });
+      ok(stop.frame.drew > 3 && stop.frame.after === 0 && stop.frame.cv === null && !stop.frame.canvas && stop.frame.at === 'E002' && stop.back && stop.tab === 0 && stop.run === false && stop.tcv === null,
+        `${W}px: E002 without its text in this copy (a frame, no canvas) and the Parts tab both stop the lab (no frame drawn, LRN.cv null, LRN.run false on the tab) ` + JSON.stringify(stop));
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(400);
+      // English: the same lessons, nothing Arabic drawn or left in the controls and readouts, nothing they show missing from the dictionary
+      await pg.evaluate('ilSetLang("en",{save:false}); ilMissStart()'); await pg.waitForTimeout(600);
+      for (const id of IDS) {
+        await pg.evaluate((id) => { c7OpenLesson(id); window.__cvTx = []; }, id); await pg.waitForTimeout(350);
+        const en = await pg.evaluate((id) => { const AR = /[ء-ي]/, ISO = /[⁦-⁩‎‏‪-‮]/g, art = document.getElementById('lArt'), cv = document.getElementById('lCv'), m = C7LAB_MAP[id];
+          const drawn = [...new Set(window.__cvTx.map((t) => t.replace(ISO, '')).filter((t) => AR.test(t)))], dom = ['.lctl', '.presets', '#lRo', '.leq'].map((q) => (art.querySelector(q) || {}).innerText || '').join(' | ');
+          return { n: window.__cvTx.length, drawn: drawn.slice(0, 4), dom: AR.test(dom) ? dom.replace(/\s+/g, ' ').slice(0, 160) : '', alt: cv ? cv.getAttribute('aria-label') === m.alt_en : false }; }, id);
+        ok(en.n > 0 && !en.drawn.length && !en.dom && en.alt, `${W}px English ${id}: the lab draws in English (${en.n} texts), its controls and readouts too, its aria-label the English alt ${en.drawn.join(' | ')} ${en.dom}`);
+      }
+      const miss = await pg.evaluate('ilMissGet().filter((k)=>window.__ar.has(k))'), nAr = await pg.evaluate('window.__ar.size');
+      ok(nAr > 40 && !miss.length, `${W}px English: none of the ${nAr} Arabic texts these labs show is missing from the dictionary ${miss.slice(0, 6).join(' | ')}`);
+      await pg.evaluate('ilSetLang("ar",{save:false})');
+      errs.forEach((e) => ok(false, `labs ${W}px: ` + e)); await ctx.close();
+    }
+    ok(Object.values(seen).every((v) => v > 0), 'the eight lessons cover every kind of input (slider, toggle, preset, action) ' + JSON.stringify(seen));
+    // the website as published (drafts not published): «قيد المراجعة» in both books, no canvas; a library lesson keeps its lab
+    { const { pg, ctx, errs } = await page();
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500);
+      const rv = await pg.evaluate(async () => { const o = {}; for (const b of ['c7e', 'c7p']) { lrnOpen(b, 0, false); await new Promise((ok) => setTimeout(ok, 200)); o[b] = { st: c7State('lesson', LESSONS[b][0].id), canvas: !!document.getElementById('lCv'), cv: LRN.cv, rev: /قيد المراجعة/.test(document.getElementById('lArt').textContent) }; }
+        lrnOpen('itf', 0, false); await new Promise((ok) => setTimeout(ok, 200)); o.itf = { canvas: !!document.getElementById('lCv'), cv: !!LRN.cv }; return o; });
+      ok(['c7e', 'c7p'].every((b) => rv[b].st === 'review' && !rv[b].canvas && rv[b].cv === null && rv[b].rev) && rv.itf.canvas && rv.itf.cv, 'the website: the Cessna lessons read «قيد المراجعة» with no lab canvas; the library lesson itf:0 keeps its lab ' + JSON.stringify(rv));
+      errs.forEach((e) => ok(false, 'website lessons: ' + e)); await ctx.close(); }
+    // a lesson this deploy publishes, for a free account: the lock, no canvas, no request for its text
+    { const api = []; const { pg, ctx, errs } = await page(async (pg) => {
+        pg.on('request', (q) => { if (/\/api\/lesson\//.test(q.url())) api.push(q.url()); });
+        await pg.route((u) => u.pathname === '/' || u.pathname === '/index.html', async (r) => { const res = await r.fetch(), body = (await res.text()).replace('<meta name="birjis-c7l" content="">', '<meta name="birjis-c7l" content="E002">');
+          r.fulfill({ response: res, body }); }); });
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500);
+      const lk = await pg.evaluate(async () => { lrnOpen('c7e', 1, false); await new Promise((ok) => setTimeout(ok, 300)); return { id: lrnCur().id, st: c7State('lesson', 'E002'), locked: acLocked('lesson', 'c7e', 1), canvas: !!document.getElementById('lCv'), cv: LRN.cv }; });
+      ok(lk.id === 'E002' && lk.st === 'fetch' && lk.locked && !lk.canvas && lk.cv === null && !api.length, 'the website, a published lesson (E002) for a free account: the lock, no lab canvas, no request ' + JSON.stringify([lk, api]));
+      errs.forEach((e) => ok(false, 'locked lesson: ' + e)); await ctx.close(); }
+    // the Claude copy: the titles only («على موقع بيرجس»), no canvas
+    { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', (e) => errs.push('page error: ' + String(e.stack || e).slice(0, 300)));
+      await pg.route(/^https?:/, (r) => r.abort());
+      await pg.goto(require('url').pathToFileURL(ROOT + '/dist/aircraft-atlas.html').href, { waitUntil: 'load' });
+      await pg.waitForFunction('typeof setTab==="function"&&typeof c7State==="function"', null, { timeout: 60000 }); await pg.waitForTimeout(800);
+      const ab = await pg.evaluate(async () => { setTab('learn'); await new Promise((ok) => setTimeout(ok, 300)); lrnOpen('c7e', 0, false); await new Promise((ok) => setTimeout(ok, 300));
+        return { st: c7State('lesson', 'E001'), canvas: !!document.getElementById('lCv'), cv: LRN.cv, id: lrnCur().id }; });
+      ok(ab.st === 'absent' && ab.id === 'E001' && !ab.canvas && ab.cv === null, 'the Claude copy (dist/aircraft-atlas.html): a Cessna lesson is a frame with no lab canvas ' + JSON.stringify(ab));
+      errs.forEach((e) => ok(false, 'Claude copy: ' + e)); await ctx.close(); }
+  }
+
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

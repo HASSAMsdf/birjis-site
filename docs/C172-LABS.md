@@ -278,8 +278,10 @@ npm run test:labs        # node tests/c172_labs_test.js, after npm run build && 
   worst frame time reported; then in English: no Arabic drawn or left in the controls and readouts, and nothing joins `IL.miss`.
 - `LABS_IDS=E030,P018 node tests/c172_labs_test.js` runs the browser part for those lessons only (while fixing a lab).
 
-`tests/c172_app_test.js` drives eight lessons by hand (sliders, presets, act, play, English canvas, 390 and 1280 px) and checks that
-the review, absent and lock frames carry no canvas.
+`tests/c172_app_test.js` drives eight lessons by hand (sliders, toggles, presets, act, play/pause, English canvas and controls, no
+sideways scroll, 390 and 1280 px), checks that a frame lesson and another tab stop the loop, and that the review, absent and lock frames
+carry no canvas. `tests/regression.js` checks the canvas after a 200 and its absence after 401/402/404/no answer;
+`tests/review_book_test.js` checks E001's lab in `dist/review/atlas.html`.
 
 Done means all of these for a changed lab:
 1. `npm run test:labs` passes.

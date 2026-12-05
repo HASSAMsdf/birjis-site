@@ -4,7 +4,7 @@
 // index.html open c172.html#parts=… with those parts selected; index.html's start view has the button to it; atlas.html's «Cessna 172»
 // button and its section-1 Home card open c172.html (and the card links the lessons), not the old 3D-only dialog.
 // atlas.html is also the app with the Cessna's text inside it (BIRJIS_C172.full and the {n,z} review payload: 200 lessons, 100 detailed
-// part cards, the cockpit mode texts): a Cessna lesson opens with its text, draft badge and a working quiz, a part card shows its
+// part cards, the cockpit mode texts): a Cessna lesson opens with its lab, text, draft badge and a working quiz, a part card shows its
 // description, the cockpit's checklist shows its steps. dist/app gets none of it, and no page is over 12 MB.
 // Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
@@ -139,6 +139,14 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       // every Cessna lesson is readable here: the lesson of the day and the daily plan may offer them, the journey lists both books
       const lod = await pg.evaluate(LOD_PROBE);
       ok(!lod.bad.length && lod.c7.length > 50 && lod.planC7.length > 100 && lod.dash === 2, `${T}: lesson of the day (730 days: ${lod.c7.length} Cessna lessons) and the daily plan offer the Cessna lessons too, the journey lists both books ${JSON.stringify({ ...lod, c7: lod.c7.length, planC7: lod.planC7.length })}`);
+      // the first Cessna lesson (E001) with its lab (186k1-186k5): the canvas drawn above the text, one slider per ctl
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(800);
+      const lab = await pg.evaluate(() => { const cv = document.getElementById('lCv'), l = LESSONS.c7e[0]; if (!cv) return { canvas: false };
+        const x = document.createElement('canvas').getContext('2d'); x.fillStyle = lrnColors().panel; x.fillRect(0, 0, 1, 1); const bg = x.getImageData(0, 0, 1, 1).data, d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0, t = 0; for (let i = 0; i < d.length; i += 64) { t++; if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 36) n++; }
+        return { canvas: true, id: l.id, lab: (l._lab || {}).lab, cv: LRN.cv === cv, inked: +(n / t).toFixed(3), sliders: document.querySelectorAll('#lArt .lctl input[type=range]').length, ctl: (l.ctl || []).length,
+          above: !!document.querySelector('#lArt .c7l') && !!(cv.compareDocumentPosition(document.querySelector('#lArt .c7l')) & 4) }; });
+      ok(lab.canvas && lab.id === 'E001' && !!lab.lab && lab.cv && lab.inked > 0.02 && lab.sliders === lab.ctl && lab.above, `${T}: the Cessna lesson c7e:0 (E001) shows its lab above its text, drawn, one slider per control ${JSON.stringify(lab)}`);
       // a Cessna lesson (E002, not a free one): its text, the draft badge, the library quiz; all right marks it done
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(800);
       const RL = RVP.lessons ? RVP.lessons.lessons.E002 : null;
