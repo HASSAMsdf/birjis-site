@@ -216,7 +216,8 @@
   "category": "perf",
   "description": "DPR ≤ 1.5–2 على الهاتف، رسم عند الحاجة فقط، ومستويات جودة تلقائية مع زر يدوي",
   "verify_steps": "check:3d + قراءة الكود",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-05, the app's 3D viewer (src/js/052 GL.quality, the «جودة العرض» menu #bQual in «المزيد», all four aircraft): three levels, high (pixel ratio ≤ 2, soft shadows, 2048 map), medium (≤ 1.5, 1024) and low (≤ 1, 512). «تلقائي» starts at high on a desktop and medium on a phone (≤ 1.5; low on a phone reporting ≤ 2 GB). On slow frames it lowers the pixel ratio to 0.8, then steps down one level at a time. A level picked by hand is kept in atlas-q3d. Drawing is on demand: no frame while nothing moves, and the ambient animations only at the low ambient rate. npm run check:3d → check:3d OK: «app phone: … quality auto (starts medium …, shadow map 1024)», «app desktop: … quality auto (starts high …, shadow map 2048)»; it fails if auto starts elsewhere. tests/c172_app_test.js R031 block checks the default level, idle frames, each level by hand, the stored choice, auto stepping down to medium and low with 60 ms frames, and the phone start. The airliners at the default level are unchanged: before/after shots (A380, 737, 747 at 1280×800 and 390×844) have the same draw calls and triangles, and their pixels differ only at run-to-run noise. Scope: the website's /c172/ viewer (site/v2/viewer) is not changed here; it still has two automatic levels (low on a phone, high otherwise) and its own manual menu."
  },
  {
   "id": "R032",
@@ -407,7 +408,8 @@
   "category": "3d",
   "description": "تفكيك مؤلَّف (الجناحان للخارج، المحرك للأمام، العجلات للأسفل)",
   "verify_steps": "لقطة exploded",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-05, the Cessna in the app's 3D viewer (src/js/186j C7_EXP, 052 moveParts). The explode is composed: each wing half goes out to its own side, the engine goes forward with the propeller further ahead, the wheels go down, the tail goes back, and the fuselage stays in place. Measured in the studio: wing halves ±1.50 m, engine 1.20 m forward, propeller 2.10 m forward, main wheels 0.75 m down, nose wheel 0.80 m down, tailplane 0.40 m back, fuselage 0. tests/c172_app_test.js R057 block checks each direction, and that closing the explode puts every piece back. The exploded shots (front, top, closed) were taken at 1280×800 and 390×844 in the working scratchpad, not in the repo. Scope: the website's /c172/ viewer (site/v2/viewer, model.js explode vectors) is not changed here; its wings still go up."
  },
  {
   "id": "R058",
