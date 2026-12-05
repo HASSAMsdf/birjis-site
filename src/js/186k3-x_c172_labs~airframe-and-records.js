@@ -16,6 +16,8 @@ function JP(a,b,sep){ sep=sep||" · "; var r=[a[0]+sep+b[0],a[1]+sep+b[1]]; TT([
 function EN0(ar){ var E=WIN.C7LAB_EN; return K.ar(ar)?(E&&E[ar]!=null?E[ar]:ar):ar; }
 /* J(arA,arB): the same, from two Arabic strings already paired (load time only) */
 function J(a,b,sep){ return JP([a,EN0(a)],[b,EN0(b)],sep)[0]; }
+/* readout labels used inside ro(): registered here, at load, because the books merge the English pairs once (186l), before any ro() runs */
+var LREMIND=T("تذكير","Reminder"), LVALUES=T("القيم","Values"), LTHEN=T("بعدها","Then"), LRAISE=T("ترفع المتانة","Raises the strength"), LNOEFF=T("لا تستجيب هنا","No effect here");
 var S={ step:T("الخطوة","Step"), next:T("الخطوة التالية","Next step"), node:T("العقدة","Node"), mean:T("معناها","What it means"), nxt:T("التالي","Next"),
   out:T("النتيجة","Outcome"), ex:T("مثال","Example"), rel:T("نسبي","Relative"), yes:T("نعم","Yes"), no:T("لا","No"), none:T("لا شيء","None"),
   ok:T("ضمن الحد","Within the limit"), over:T("تجاوز الحد","Over the limit") };
@@ -1077,7 +1079,7 @@ var hwSafe=(function(){
       if(!M.ph) K.tx(g,CPS[st.cp][0],cxn,by+bh-M.sm,{c:C.ink,s:M.sm,w:600,mw:qw-8});
       focus(g,st.dir?SHELD:SLOOSE,W/2,fy,W,M,C,st.dir?C.hyd:C.power);
     },
-    ro:function(st){ return [[SDIRR,st.dir?STIGHT:SLOOSD],[SVIB,K.nf(st.vib,0)+" %"],[SRES,st.dir?SHELD:SLOOSE],[SCP,CPS[st.cp][0]],[T("تذكير","Reminder"),SREUSE]]; }
+    ro:function(st){ return [[SDIRR,st.dir?STIGHT:SLOOSD],[SVIB,K.nf(st.vib,0)+" %"],[SRES,st.dir?SHELD:SLOOSE],[SCP,CPS[st.cp][0]],[LREMIND,SREUSE]]; }
   }; }; })();
 
 /* --- torque: wrench with an extension; a micrometer reading --- */
@@ -1283,7 +1285,7 @@ var smMat=(function(){
         K.tx(g,SSOL,hx0+(hx1-hx0)*0.27,hy0+htH*0.15-M.sm*0.8,{c:C.muted,s:M.sm}); K.tx(g,SQ,hx0+(hx1-hx0)*0.43,hy0+htH*0.5,{c:C.muted,s:M.sm,a:"right"}); K.tx(g,SAG,hx0+(hx1-hx0)*0.8,hy0+htH*0.65-M.sm*0.8,{c:C.muted,s:M.sm}); }
       focus(g,MT[st.m][0],W/2,fy,W,M,C,C.accent);
     },
-    ro:function(st){ var m=MT[st.m]; return [[SSEL,m[0]],[SUSE,m[3]],[SHT,st.ht?(st.m===0||st.m===2?T("ترفع المتانة","Raises the strength"):T("لا تستجيب هنا","No effect here")):S.no],[S.ex,SNOSPEC]]; }
+    ro:function(st){ var m=MT[st.m]; return [[SSEL,m[0]],[SUSE,m[3]],[SHT,st.ht?(st.m===0||st.m===2?LRAISE:LNOEFF):S.no],[S.ex,SNOSPEC]]; }
   }; }; })();
 
 /* --- crack: a crack in an acrylic window grows with load cycles; a stop hole halts it --- */
@@ -1358,7 +1360,7 @@ var smBend=(function(){
       K.tx(g,SFLAT,fx1,fy2-M.sm-4,{c:C.muted,s:M.sm,a:"right"}); K.tx(g,SBA,fx1-lA-bA/2,fy2+M.sm+4,{c:C.accent,s:M.sm,w:600});
       focus(g,st.tight?SCRK:SBA+": "+K.nf(st.ba,3)+" in",W/2,fy,W,M,C,st.tight?C.power:C.accent);
     },
-    ro:function(st){ return [[SANG,K.nf(st.a,0)+"°"],[SBA,K.nf(st.ba,3)+" in"],[SSB,K.nf(st.sb,3)+" in"],[STIGHT,st.tight?SCRK:SMIN],[T("القيم","Values"),S.ex]]; }
+    ro:function(st){ return [[SANG,K.nf(st.a,0)+"°"],[SBA,K.nf(st.ba,3)+" in"],[SSB,K.nf(st.sb,3)+" in"],[STIGHT,st.tight?SCRK:SMIN],[LVALUES,S.ex]]; }
   }; }; })();
 
 /* --- composite: tap test along a panel; a delamination sounds dull --- */
@@ -1497,7 +1499,7 @@ var cnNdi=(function(){
       var cur=pts[Math.round(cl(xp,0,100)/100*80)]; dot(g,cur[0],cur[1],3.2,st.hit?C.power:C.accent);
       focus(g,(st.hit||st.pind)?SIND:SNOIND,W/2,fy,W,M,C,(st.hit||st.pind)?C.power:C.hyd);
     },
-    ro:function(st){ return [[SSTEP,STP[st.s][0]],[SPEN,st.pind?SIND:SNOIND],[SEDDY,st.hit?SIND:SNOIND],[T("تذكير","Reminder"),SSIG]]; }
+    ro:function(st){ return [[SSTEP,STP[st.s][0]],[SPEN,st.pind?SIND:SNOIND],[SEDDY,st.hit?SIND:SNOIND],[LREMIND,SSIG]]; }
   }; }; })();
 
 /* --- fork: nose gear fork hot spots --- */
@@ -1544,7 +1546,7 @@ var cnFork=(function(){
       focus(g,SP[st.sp][0],W/2,fy,W,M,C,st.found?C.power:C.accent);
       if(!M.ph) sub(g,st.found?st.f:SP[st.sp][2],W/2,fy+(M.fs+12)/2+(M.sm+10)/2+2,W,M,C,st.found?C.power:null);
     },
-    ro:function(st){ return [[SSPOT,SP[st.sp][0]],[SWHY,SP[st.sp][2]],[SFND,st.f],[SACT,st.found?SREPL:SCLEAN],[T("بعدها","Then"),SREC]]; }
+    ro:function(st){ return [[SSPOT,SP[st.sp][0]],[SWHY,SP[st.sp][2]],[SFND,st.f],[SACT,st.found?SREPL:SCLEAN],[LTHEN,SREC]]; }
   }; }; })();
 LAB.corrosion_ndi=function(P){ P=P||{}; var t=P.topic; return t==="ndi"?cnNdi():t==="fork"?cnFork():cnTypes(); };
 /*@@/c05@@*/

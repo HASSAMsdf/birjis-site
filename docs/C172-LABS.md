@@ -84,7 +84,7 @@ Framework semantics (from `057`, unchanged):
 | `calc` | `(st)` | after init and after every input. Derive values here |
 | `step` | `(st, dt, W, H)` | every frame. `dt` ≤ 0.05 s; `st.t` is advanced by the framework |
 | `draw` | `(g, W, H, st, C)` | every frame. The canvas is already cleared with `C.panel` and the DPR transform is set; `W`, `H` are CSS px |
-| `ro` | `(st) → [[label, value], …]` | read-outs. 3–6 rows of plain strings (no HTML except `<bdi>`, no `NaN`) |
+| `ro` | `(st) → [[label, value], …]` | read-outs. 2–7 rows (aim for 3–6) of plain strings (no HTML except `<bdi>`, no `NaN`) |
 | `eq` | `["…"]` | formulas shown under the canvas. Plain text |
 
 Binding rules from the framework:
@@ -95,7 +95,8 @@ Binding rules from the framework:
 - **No HTML characters in labels.** `ctl.ar`, `tog.ar`, `pre.ar`, `act.ar` and `eq` lines are pasted into the page as HTML.
   - They must not contain `< > & "` (`tests/c172_labs_test.js` fails them).
   - `ro` strings are inserted as innerHTML too: plain text, optionally `<bdi>…</bdi>`.
-- **Keep controls few:** 1–3 `ctl`, 0–3 `tog`, 0–3 `pre`, 0 or 1 `act`.
+- **Keep controls few:** 0–3 `ctl`, 0–3 `tog`, 0–4 `pre`, 0 or 1 `act`, and at least one of them.
+  - A step-through lab may have only presets or the act button. With no slider, the tutor's «اقترح تجربة» says so and points to the buttons.
 
 ## 3. Facts: the only source of aircraft numbers
 

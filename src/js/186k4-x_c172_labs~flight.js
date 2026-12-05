@@ -2634,7 +2634,7 @@ LAB.vision=function(P){
     init:function(st){ st.t0=0; st.ix=0; },
     draw:function(g,W,H,st,C){ var M=K.m(W,H); if(tp==="scan") drawScan(g,W,H,st,C,M); else if(tp==="night") drawNight(g,W,H,st,C,M); else drawVest(g,W,H,st,C,M); },
     ro:function(st){
-      if(tp==="scan"){ var fs=focusSec(st); return [[VI.method,st.m?VI.meth:VI.meth0],[VI.sec,nf(fs+1)+" / 9"],[VI.bear,VI.none],[G.mean,VI.coll],[G.act,VI.act]]; }
+      if(tp==="scan"){ var fs=focusSec(st); return [[VI.method,st.m?VI.meth:VI.meth0],[VI.sec,st.au?VI.auto:nf(fs+1)+" / 9"],   /* the automatic scan moves with time; the panel refreshes only after an input */[VI.bear,VI.none],[G.mean,VI.coll],[G.act,VI.act]]; }
       if(tp==="night"){ if(st.il){ var I=IL[st.ix|0]; return [[VI.ill,I[0]],[G.mean,I[1]],[G.act,VI.trust]]; } var off=st.of/100; return [[VI.off,nf(st.of)+"%"],[G.state,off<0.12?VI.gone:VI.seen],[VI.adapt,st.br?VI.lost:nf(st.dk)+"%"],[G.act,st.br?VI.oneEye:VI.dimP]]; }
       var V=vest(st); return [[VI.ph,VP[V.ph]],[VI.feel,Math.abs(V.s)<0.06?VI.sN:V.s>0?VI.sT:VI.sO],[VI.real,V.w>0.02||(st.sp&&V.ph===2)?VI.turning:VI.level],[G.act,VI.trust]];
     }

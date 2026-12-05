@@ -1,4 +1,4 @@
-/* ---------- 172 lesson labs: which lab each of the 200 Cessna lessons uses (E001-E100, P001-P100) ----------
+/* ---------- 172 lesson labs: which lab each of the 200 lessons of the 172 uses (E001-E100, P001-P100) ----------
    id -> {lab: a key of window.C7LAB (186k1-186k4), params: given to the lab (186l deep-copies them per lesson), alt_ar / alt_en: the
    canvas's text alternative (its aria-label) in each language}. Public: no lesson text, only what the canvas draws. Contract:
    docs/C172-LABS.md. ---------- */

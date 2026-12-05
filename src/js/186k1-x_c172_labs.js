@@ -1,6 +1,6 @@
 /* ---------- 172 lesson labs: the shared kit (window.C7LK) and the reference lab "airframe_map" ----------
    Contract: docs/C172-LABS.md. Loads after 056/057 (ltx, nf, LF, LM, LRN), 108 (DL scenes) and 186h (C7D), before the labs
-   (186k2-186k4), the lesson map (186k5) and the Cessna books (186l), which give every stub its lab.
+   (186k2-186k4), the lesson map (186k5) and the 172 books (186l), which give every stub its lab.
    A lab is window.C7LAB[id] = function(P){ return {ctl,tog,pre,act,onSet,init,calc,step,draw,ro,eq}; } and its English pairs go into
    window.C7LAB_EN. Nothing here touches the DOM, fetches, or runs a timer: the lessons framework (lrnLoop) drives every frame.
    Numbers about the aircraft come only from C7D.facts entries whose status is "verified" (C7LK.fact/num/rng/ft); anything else is
