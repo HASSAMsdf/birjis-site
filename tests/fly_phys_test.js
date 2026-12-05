@@ -7,6 +7,10 @@
 //     EXACTLY with tests/fly_phys_snapshots.json: every double is written with full precision (JSON's shortest round-trip form; -0, NaN
 //     and ±Infinity as strings), so equal text = equal bits, an epsilon of 0. A Cessna change gated by flags the airliner entries do not set
 //     keeps this green; a change that moves an airliner by one bit fails it, naming the run, the second and the field.
+//  2b. the airliners' coverage runs (tests/lib/fly_phys.cjs COVER_RUNS: 18 runs, 6 per airliner, 3 to 5 minutes each), compared EXACTLY
+//     with tests/fly_phys_cover.json (every tick by its sha1, a row every 10 s): the paths the 60 s snapshots never reach, i.e. the landing
+//     rollout with reverse thrust, brakes and spoilers, a dive past Mmo / Vmo, the alpha floor and the unprotected stall, a flameout on an
+//     empty tank, the gate and a taxi (a stub gate pose), an offset approach in a crosswind; and each run reaches the paths it is for.
 //  3. the Cessna 172 data (src/js/161b-x_fly_c172.gen.js, tools/legacy/c172_gen.mjs --target flight), once it is in the manifest: every
 //     aircraft-keyed object of the flight code is a table with a c172 entry or a site a later phase-D commit handles (a new one fails);
 //     the airliner entries are the same with and without it; FPH_AC.c172 is complete; no 737 fallback (fuel, ceiling); every number of
@@ -29,6 +33,7 @@
 //     calibration target (B1), never a displayed number.
 // --update rewrites the airliner snapshots from today's code: only for an intended airliner change, said so in the commit message.
 // --update-c172 rewrites the c172 snapshots: for an intended c172 physics or scenario change, said so in the commit message.
+// --update-cover rewrites the airliner coverage runs from today's code: only for an intended airliner change, as --update.
 'use strict';
 const fs = require("fs"), path = require("path");
 const H = require("./lib/fly_phys.cjs");
@@ -69,6 +74,26 @@ if (S) { const want = Object.fromEntries(Object.entries(S.runs).map(([id, rows])
     if (ap.s.ap.lat !== "LOC" || ap.s.ap.vert !== "GS" || ap.s.ap.athr !== true || I(ap).alt > 1900 || ap.s.ev.crash) sane.push(`${k} approach: ${ap.s.ap.lat}/${ap.s.ap.vert}, ${Math.round(I(ap).alt)} ft`);
     if (Math.abs(P.fphAng(I(cr).hdg - 120)) > 6 || I(cr).alt < 35500 || cr.s.ap.alt !== 36000) sane.push(`${k} cruise: heading ${Math.round(I(cr).hdg)}, ${Math.round(I(cr).alt)} ft`); }
   ok(!sane.length, `the runs are real flights: takeoffs airborne, one engine failed in each engine-out, approaches on LOC/GS with auto-thrust, cruises turned and climbing ${sane.join(" | ")}`); }
+
+// ---- 2b. the coverage runs: the airliner paths the 60 s snapshots do not reach, longer, every tick hashed. tests/fly_phys_cover.json was
+// written from 023e549's 161-p8p.js (before phase D) and is the same bits with today's files
+{ const COVER = path.join(H.ROOT, "tests/fly_phys_cover.json"), CF = "birjis-fly-cover/1", P = H.load(), got = {}; H.evalIn(P, H.GATE_STUB);
+  for (const r of H.COVER_RUNS) got[H.coverName(r)] = H.cover(P, r);
+  if (process.argv.includes("--update-cover")) { fs.writeFileSync(COVER, `{"format":${JSON.stringify(CF)},"hz":60,"every":10,"pilots":"tests/lib/fly_phys.cjs COVER_PILOTS, COVER_RUNS (gate: GATE_STUB)","fields":${JSON.stringify(H.FIELDS)},"runs":{\n`
+      + H.COVER_RUNS.map((r) => { const id = H.coverName(r), c = got[id]; return `${JSON.stringify(id)}:{"sec":${r[2]},"digest":${JSON.stringify(c.digest)},"rows":[\n${c.rows.join(",\n")}\n]}`; }).join(",\n") + "\n}}\n");
+    console.log(`wrote ${path.relative(H.ROOT, COVER)} (${Math.round(fs.statSync(COVER).size / 1024)} KB)`); }
+  const CV = fs.existsSync(COVER) ? JSON.parse(fs.readFileSync(COVER, "utf8")) : null;
+  ok(CV && CV.format === CF && CV.hz === 60 && CV.every === 10 && JSON.stringify(CV.fields) === JSON.stringify(H.FIELDS) && Object.keys(CV.runs).length === H.COVER_RUNS.length && H.COVER_RUNS.length === 18,
+    `${path.relative(H.ROOT, COVER)}: format ${CF}, the ${H.COVER_RUNS.length} coverage runs, a row every 10 s and a digest of every tick`);
+  if (CV) { const bad = [];
+    for (const r of H.COVER_RUNS) { const id = H.coverName(r), c = got[id], w = CV.runs[id]; if (!w || w.sec !== r[2]) { bad.push(`${id}: not in the file (or another length)`); continue; }
+      const wr = w.rows.map(H.encodeRow), k = c.rows.findIndex((x, i) => x !== wr[i]);
+      if (c.rows.length !== wr.length) bad.push(`${id}: ${c.rows.length} rows, the file ${wr.length}`); else if (k >= 0) bad.push(`${id} at ${k * 10} s: ${firstDiff(c.rows[k], wr[k])}`);
+      else if (c.digest !== w.digest) bad.push(`${id}: a tick between the 10 s rows differs (sha1 ${c.digest.slice(0, 12)} ≠ ${w.digest.slice(0, 12)})`); }
+    ok(!bad.length, `the airliners' coverage runs are bit-identical to the file, every tick: ${H.COVER_RUNS.length} runs, ${H.COVER_RUNS.reduce((a, r) => a + r[2] * 60, 0)} ticks ${bad.slice(0, 4).join(" | ")}`); }
+  const need = { rollout: ["touch", "reverse", "spoilers", "brakes"], dive: ["mach", "overspeed"], slow: ["floor", "stall"], lowfuel: ["flameout"], gate: ["taxi"] };
+  const miss = H.COVER_RUNS.flatMap((r) => need[r[3]].filter((f) => !(got[H.coverName(r)].hit[f] > 0)).map((f) => `${H.coverName(r)}: no ${f}`));
+  ok(!miss.length, `each coverage run reaches its paths: the rollouts touch down and use reverse thrust, spoilers and brakes; the dives pass Mmo and set the overspeed warning; the slow flights hold the alpha floor, then stall unprotected; 40 kg of fuel flames out; the gate taxis ${miss.join(" | ")}`); }
 
 // ---- 3. the Cessna 172 data (tools/legacy/c172_gen.mjs --target flight → src/js/161b-x_fly_c172.gen.js), once it is in the manifest.
 // It only ADDS entries (the c172 stays behind the flyStart refusal until D7): the airliner snapshots above already run with it loaded.

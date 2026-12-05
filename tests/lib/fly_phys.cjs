@@ -18,7 +18,8 @@
 // Turbulence is off in every scenario (o.turb unset), so nothing calls Math.random and a run is deterministic.
 //
 // load(opts) options:
-//   files   the src/js files to run, in this order (default: physFiles(), the manifest lines matching PHYS_FILES)
+//   files   the src/js files to run, in this order (default: physFiles(), the manifest lines matching PHYS_FILES); relative to the root,
+//           or absolute (an older copy of a file, e.g. from git show)
 //   three   false = run without three.js (only the top level then works: the files must not throw while loading)
 //   stubs   extra globals for the vm (e.g. a localStorage stub when a test also loads a UI file)
 'use strict';
@@ -35,7 +36,7 @@ function load(opts = {}) {
   const root = opts.root || ROOT, files = opts.files || physFiles(root);
   const ctx = { console, ...(opts.stubs || {}) }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
   if (opts.three !== false) vm.runInContext(fs.readFileSync(path.join(root, "node_modules/three/build/three.min.js"), "utf8"), ctx, { filename: "three.min.js" });
-  for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+  for (const f of files) vm.runInContext(fs.readFileSync(path.isAbsolute(f) ? f : path.join(root, f), "utf8"), ctx, { filename: f });
   // top-level const/let/function names of the scripts are not properties of the vm's global object: read them by name
   const cache = new Map();
   const meta = { __ctx: ctx, files };
@@ -137,4 +138,46 @@ const exact = (v) => (typeof v === "number" ? (Object.is(v, -0) ? "-0" : Number.
 const encodeRow = (row) => JSON.stringify(exact(row));
 const encode = (rows) => rows.map(encodeRow);
 
-module.exports = { ROOT, PHYS_FILES, manifest, physFiles, load, evalIn, run, sample, FIELDS, PILOTS, KEY_PILOTS, ACT, appTick, encode, encodeRow, exact };
+// ---- coverage runs of the airliners (tests/fly_phys_cover.json): the paths of 161-p8p.js the 12 snapshot runs never reach, flown
+// longer: the landing rollout with reverse thrust, brakes and spoilers; a dive past Mmo / Vmo; the slow flight into the alpha floor and
+// then the unprotected stall; a flameout on an empty tank; the gate (engines started, brakes off, a taxi with rudder); an offset approach
+// in a crosswind. Every tick is hashed (sha1 of its sample row), and a row is kept every 10 s.
+const crypto = require("crypto");
+// the gate scenario needs the layout's gate pose (126-x_fly_gate, not loaded here): the same stub in every tree
+const GATE_STUB = "function fkGatePose(key,L){ const A=FPH_AC[key]; return {pos:[30-A.cgX*0.1,A.hm-0.12,-500],hdg:270}; }";
+const COVER_PILOTS = {
+  // the approach pilot, then on the ground: autopilot off, full reverse, brakes and spoilers, rudder on the centre line
+  rollout: () => { const tt = PILOTS.approach(); return (P, s, t) => { tt(P, s, t); if (s.ground && t > 40) { s.ap.on = false; P.fphSetLever(s, -1); s.brake = 1; s.spoilT = 1; s.inp.y = rudderHold(P, s, P.fphInfo(s)); } }; },
+  // autopilot turns, a climb and a 1500 fpm descent; then by hand at full thrust 8° nose down past Mmo / Vmo; then a full pull with a
+  // roll, the protection off after 160 s and the thrust at idle
+  dive: () => { const tt = timetable([[10, (P, s) => { s.ap.hdg = 120; }], [25, (P, s) => { s.ap.alt += 2000; }], [50, (P, s) => { s.ap.vert = "VS"; s.ap.vs = -1500; }], [80, (P, s) => { s.ap.on = false; s.ap.athr = false; }]]);
+    return (P, s, t) => { tt(P, s, t); const i = P.fphInfo(s);
+      if (t >= 80 && t < 130) { P.fphSetLever(s, 1); s.inp.p = clamp((-8 - i.pitch) * 0.1, -0.5, 0.5); }
+      if (t >= 130) { s.protect = t < 160; P.fphSetLever(s, t < 160 ? 0.3 : 0); s.inp.p = 1; s.inp.r = 0.3; } }; },
+  // the approach by hand at idle: a full pull with the protection on (alpha floor) for 40 s, then off with a little thrust and a roll
+  slow: () => (P, s, t) => { s.ap.on = false; s.ap.athr = false; s.protect = t < 40; P.fphSetLever(s, t < 40 ? 0 : 0.2); s.inp.p = 1; s.inp.r = t > 50 ? 0.5 : 0; },
+  // the cruise scenario's autopilot timetable (PILOTS.cruise) on 40 kg of fuel: the engines flame out
+  lowfuel: () => PILOTS.cruise(),
+  // the gate: engines on and brakes off at 2 s, then 30 % thrust and the rudder swinging
+  gate: () => (P, s, t) => { if (t >= 2 && !s.__on) { s.__on = true; s.eng.fill(true); s.parkBrake = false; s.brake = 0; } if (t >= 2) { P.fphSetLever(s, 0.3); s.inp.y = Math.sin(t / 7); } },
+};
+// [key, scenario, seconds, pilot, scenario options, setup]: setup "lowfuel" sets the fuel to 40 kg (zero-fuel mass kept), "wind" an 8 m/s
+// crosswind with a 4 m/s headwind
+const COVER_RUNS = ["a380", "b737", "b747"].flatMap((k) => [[k, "approach", 300, "rollout", {}], [k, "cruise", 200, "dive", {}], [k, "approach", 90, "slow", {}],
+  [k, "cruise", 120, "lowfuel", {}, "lowfuel"], [k, "gate", 80, "gate", { L: {} }], [k, "approach", 200, "rollout", { offset: 300 }, "wind"]]);
+const coverName = (r) => `${r[0]}/${r[1]}/${r[3]}${r[5] ? "+" + r[5] : ""}`;
+// one coverage run in P (a vm made by load(), with GATE_STUB evaluated): {rows (every 10 s), digest (every tick), hit (what it reached)}
+function cover(P, r) {
+  const [key, scn, sec, pil, o, setup] = r, HZ = 60, N = sec * HZ, pilot = COVER_PILOTS[pil]();
+  const s = P.fphScenario(key, scn, JSON.parse(JSON.stringify(o)));
+  if (setup === "lowfuel") { P.fphFuelSet(s, 40); s.zfm = s.mass - s.fuel; }
+  if (setup === "wind") s.wind.set(8, 0, -4);
+  const h = crypto.createHash("sha1"), rows = [encodeRow(sample(s, 0))], hit = { reverse: 0, spoilers: 0, brakes: 0, mach: 0, overspeed: 0, floor: 0, stall: 0, flameout: 0, taxi: 0, touch: 0 };
+  h.update(rows[0]);
+  for (let k = 1; k <= N; k++) { pilot(P, s, (k - 1) / HZ); appTick(P, s); P.fphUpdate(s, 1 / HZ); const row = encodeRow(sample(s, k / HZ)); h.update(row); if (k % (10 * HZ) === 0) rows.push(row);
+    const i = P.fphInfo(s); hit.reverse += s.ground && s.lever < 0 && s.n1[0] > 0.05; hit.spoilers += s.ground && s.spoil > 0.5; hit.brakes += s.ground && s.brake > 0.5 && i.gs > 5; hit.mach += i.mach > s.A.Mmo;
+    hit.overspeed += !!s.ev.overspeed; hit.floor += !!s.ev.floor; hit.stall += !!s.ev.stall && !s.protect; hit.flameout += s.flame.some((f) => f); hit.taxi += !!s.taxi && i.gs > 2; hit.touch += !!s.ev.touch; }
+  return { rows, digest: h.digest("hex"), hit };
+}
+
+module.exports = { ROOT, PHYS_FILES, manifest, physFiles, load, evalIn, run, sample, FIELDS, PILOTS, KEY_PILOTS, ACT, appTick, encode, encodeRow, exact, GATE_STUB, COVER_PILOTS, COVER_RUNS, coverName, cover };
