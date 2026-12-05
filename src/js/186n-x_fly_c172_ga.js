@@ -191,12 +191,13 @@ function c7GaPfd(g,h,info,s,ils,ts){
 function c7GaEis(g,x,y,w,h,s){
   const M=c7GaMarks(), fs=Math.min(w*0.11,h*0.045), on=s.eng[0]!==false, rpm=s.rpm?Math.max(0,s.rpm[0]):0, cx=x+w/2;
   g.fillStyle="#07090c"; g.fillRect(x,y,w,h); fdTx(g,"ENGINE",cx,y+fs*1.1,fs,"#fff");
-  /* RPM: a three-quarter dial up to engine.tach_flash_above, red from engine.tach_redline */
+  /* RPM: a three-quarter dial up to engine.tach_flash_above, red from engine.tach_redline; the digits read what the needle shows (a
+     stopped engine's windmilling RPM too) */
   if(M.rpmTop){ const r=Math.min(w*0.34,h*0.13), dy=y+h*0.2, a0=Math.PI*0.75, sw=Math.PI*1.5, A=v=>a0+sw*fdC(v/M.rpmTop,0,1);
     g.strokeStyle="#cfd6dc"; g.lineWidth=fs*0.18; g.beginPath(); g.arc(cx,dy,r,a0,M.rpmRed?A(M.rpmRed):a0+sw); g.stroke();
     if(M.rpmRed){ g.strokeStyle=C7GC.red; g.lineWidth=fs*0.36; g.beginPath(); g.arc(cx,dy,r,A(M.rpmRed),a0+sw); g.stroke(); }
     const a=A(rpm), red=M.rpmRed&&Math.round(rpm/10)*10>M.rpmRed;   /* red from the reading (to 10 RPM, as the digits): the red line itself reads white */ g.strokeStyle=red?C7GC.red:"#fff"; g.lineWidth=fs*0.22; g.beginPath(); g.moveTo(cx,dy); g.lineTo(cx+Math.cos(a)*r*1.02,dy+Math.sin(a)*r*1.02); g.stroke();
-    fdTx(g,on?String(Math.round(rpm/10)*10):"0",cx,dy+r*0.62,fs*1.15,red?C7GC.red:"#fff"); fdTx(g,"RPM",cx,dy+r*1.08,fs*0.85,C7GC.gry); }
+    fdTx(g,String(Math.round(rpm/10)*10),cx,dy+r*0.62,fs*1.15,red?C7GC.red:"#fff"); fdTx(g,"RPM",cx,dy+r*1.08,fs*0.85,C7GC.gry); }
   /* a bar with its markings: [lo, hi] spans of the scale (0 … top), a pointer at f (0 … top), no number */
   const bar=(by,lab,top,spans,f,ptr2)=>{ const bx=x+w*0.1, bw=w*0.8, bh=Math.max(1.2,fs*0.42), X=v=>bx+bw*fdC(v/top,0,1);
     fdTx(g,lab,x+w*0.08,by-fs*(ptr2?1.6:0.95),fs*0.8,"#fff","left",600,w*0.84); g.fillStyle="#2b3037"; g.fillRect(bx,by,bw,bh);
