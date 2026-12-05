@@ -203,8 +203,8 @@ if (H.manifest().includes(C7F)) {
   // speeds: fphSpeeds' v2 / vref / vy / vx / glide are A.vcas, the verified KIAS figures (A.spd) in KCAS through the indication table; fphKias
   // gives them back and fphCas inverts it; an airliner (no A.cal) passes through unchanged
   { const s = R.fphNew("c172", {}), sp = R.fphSpeeds(s), ang = RC.flaps.map(Number), d = (a) => ang.indexOf(a);
-    const pairs = [["v2", "vy", 0], ["vref", "vref", RC.apprFlaps], ["vy", "vy", 0], ["vx", "vx", 0], ["glide", "glide", 0], ["ef", "efNoFlap", RC.takeoffFlaps]];
-    const bad = pairs.filter(([v, k, f]) => Math.abs(R.fphKias(s, RC.vcas[v], f) - RC.spd[k]) > 1e-9 || (v !== "ef" && sp[v] !== RC.vcas[v]) || Math.abs(R.fphCas(s, RC.spd[k], f) - RC.vcas[v]) > 1e-9);
+    const pairs = [["v2", "vy", 0], ["vref", "vref", RC.apprFlaps], ["vy", "vy", 0], ["vx", "vx", 0], ["glide", "glide", 0], ["efUp", "efNoFlap", 0], ["efDn", "efFlaps", RC.takeoffFlaps]];
+    const bad = pairs.filter(([v, k, f]) => Math.abs(R.fphKias(s, RC.vcas[v], f) - RC.spd[k]) > 1e-9 || (!v.startsWith("ef") && sp[v] !== RC.vcas[v]) || Math.abs(R.fphCas(s, RC.spd[k], f) - RC.vcas[v]) > 1e-9);
     const b = H.load().fphNew("b737", {});
     ok(!bad.length && d(0) === 0 && R.fphKias(b, 150, 2) === 150 && R.fphCas(b, 150, 2) === 150 && sp.vr === sp.vs1g * 1.2,
       `c172 speeds from the verified V-speeds: ${pairs.map(([v, k, f]) => `${v} ${RC.vcas[v]} KCAS = ${RC.spd[k]} KIAS (flaps ${RC.flaps[f]})`).join(", ")}; airliners have no indication table ${bad.map((x) => x[0]).join(", ")}`); }

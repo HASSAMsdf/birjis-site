@@ -81,7 +81,7 @@ const PILOTS = {
 };
 
 // the Cessna 172's own pilots (its scenarios start differently: 161-p8p.js fphScenarioOwn). Gains and times are the test pilot's, not
-// the aircraft's; the speeds come from the aircraft (fphSpeeds: vr = 1.2 × the 1 g stall speed, v2 = its Vy; A.vcas.ef; scn.approach.n1).
+// the aircraft's; the speeds come from the aircraft (fphSpeeds: vr = 1.2 × the 1 g stall speed, v2 = its Vy; A.vcas.efUp / efDn; scn.approach.n1).
 const pitchTo = (i, th) => clamp((th - i.pitch) * 0.08, -0.3, 0.6);
 // takeoff: brakes off after 1 s, full throttle, at VR a firm pull until the wheels leave, then the climb speed v2 held by pitch (at
 // least 5° below 50 ft, so it does not settle back), flaps up above 200 ft; fixed gear
@@ -91,13 +91,13 @@ function c172Climb(P, s, t) {
   s.inp.p = s.ground ? (i.ias >= sp.vr ? 0.7 : 0) : pitchTo(i, clamp(7 + 0.8 * (i.ias - sp.v2), i.agl < 50 ? 5 : 0, 12)); s.inp.r = 0; s.inp.y = rudderHold(P, s, i);
   if (!s.ground && i.agl > 200 && s.flapsT > 0) P.fphSetFlaps(s, 0);
 }
-// engine failure after takeoff: until it comes, the takeoff; then throttle closed, the engine-failure glide speed held by pitch, a
-// flare below 20 ft, straight ahead, brakes on the ground
+// engine failure after takeoff: until it comes, the takeoff; then throttle closed, the engine-failure glide speed for the flaps it has
+// (A.vcas.efDn with flaps down, efUp with flaps up) held by pitch, a flare below 20 ft, straight ahead, brakes on the ground
 function c172EngineOut(P, s, t) {
   if (!s.failDone) return c172Climb(P, s, t);
   const i = P.fphInfo(s); P.fphSetLever(s, 0); s.inp.r = 0; s.inp.y = rudderHold(P, s, i);
   if (s.ground) { s.inp.p = 0; s.brake = 1; return; }
-  s.inp.p = pitchTo(i, i.agl < 20 ? 5 : clamp(-3 + 0.8 * (i.ias - s.A.vcas.ef), -10, 8));
+  s.inp.p = pitchTo(i, i.agl < 20 ? 5 : clamp(-3 + 0.8 * (i.ias - (s.flapsT > 0 ? s.A.vcas.efDn : s.A.vcas.efUp)), -10, 8));
 }
 const KEY_PILOTS = { c172: {
   takeoff: () => c172Climb,

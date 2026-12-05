@@ -457,12 +457,13 @@ async function flightCode() {
   const app = range("speed.approach_flaps30", "verified");
   put(AC + "spd.vref", "formula", [F("speed.approach_flaps30")], "approach reference: the middle of the flaps-30 approach speeds, KIAS", (app[0] + app[1]) / 2, { show: true });
   // the same speeds in the simulator's airspeed (KCAS through the indication table; never displayed: a display shows the KIAS above):
-  // fphSpeeds gives v2 = Vy (the climb speed to hold after takeoff) and vref = the approach reference, plus vy, vx and glide; ef = the
-  // engine-failure-after-takeoff glide speed (flaps up figure) at the takeoff flaps, for the coach of the engine-out scenario
+  // fphSpeeds gives v2 = Vy (the climb speed to hold after takeoff) and vref = the approach reference, plus vy, vx and glide; efUp / efDn =
+  // the engine-failure-after-takeoff glide speeds of the IM, flaps up (the flaps-up table) and flaps down (at the takeoff flaps, the
+  // configuration the engine-out scenario flies in), for its pilot and coach: the one for the flaps the aircraft has
   const tfa = angles[at(AC + "takeoffFlaps")], vc = { v2: kcasOf(at(AC + "spd.vy"), "0"), vref: kcasOf(at(AC + "spd.vref"), String(angles[at(AC + "apprFlaps")])), vy: kcasOf(at(AC + "spd.vy"), "0"),
-    vx: kcasOf(at(AC + "spd.vx"), "0"), glide: kcasOf(at(AC + "spd.glide"), "0"), ef: kcasOf(at(AC + "spd.efNoFlap"), String(tfa)) };
-  put(AC + "vcas", "formula", [R(AC + "spd.vy"), R(AC + "spd.vref"), R(AC + "spd.vx"), R(AC + "spd.glide"), R(AC + "spd.efNoFlap"), R(AC + "takeoffFlaps"), R(AC + "apprFlaps"), R(AC + "cal")],
-    "speeds in KCAS (the simulator's airspeed) through the indication table: v2 and vy = Vy (flaps up), vref = the approach reference (approach flaps), vx, glide (flaps up), ef = the engine-failure-after-takeoff glide speed, flaps-up figure, at the takeoff flaps", vc);
+    vx: kcasOf(at(AC + "spd.vx"), "0"), glide: kcasOf(at(AC + "spd.glide"), "0"), efUp: kcasOf(at(AC + "spd.efNoFlap"), "0"), efDn: kcasOf(at(AC + "spd.efFlaps"), String(tfa)) };
+  put(AC + "vcas", "formula", [R(AC + "spd.vy"), R(AC + "spd.vref"), R(AC + "spd.vx"), R(AC + "spd.glide"), R(AC + "spd.efNoFlap"), R(AC + "spd.efFlaps"), R(AC + "takeoffFlaps"), R(AC + "apprFlaps"), R(AC + "cal")],
+    "speeds in KCAS (the simulator's airspeed) through the indication table: v2 and vy = Vy (flaps up), vref = the approach reference (approach flaps), vx, glide (flaps up), efUp = the engine-failure-after-takeoff glide speed with flaps up (flaps-up table), efDn = the same with flaps down (at the takeoff flaps)", vc);
   const LIM = { nzPos: "load.normal_pos_flaps_up", nzNeg: "load.normal_neg_flaps_up", nzPosFlaps: "load.normal_pos_flaps_down", xwind: "wind.max_demo_xwind", esp: "esp.low_speed_protection" };
   for (const [n, k2] of Object.entries(LIM)) { const v = num(k2, "verified"); put(AC + "lim." + n, "formula", [F(k2)], `${k2} (${FM[k2].unit})`, v, { show: true }); }
   const GAL = { total: "fuel.total", usable: "fuel.usable", perTank: "fuel.per_tank", usablePerTank: "fuel.usable_per_tank", reducedPerTank: "fuel.reduced_usable_per_tank" };
