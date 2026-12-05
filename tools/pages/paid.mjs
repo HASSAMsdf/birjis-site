@@ -26,7 +26,8 @@ export function build(e = process.env) {
   const ck = loadCockpitModes(), cockpit_modes = ck ? { checklist: ck.checklist, sim_intro_ar: ck.sim_intro_ar, sim_realign_ar: ck.sim_realign_ar, fail_intro_ar: ck.fail_intro_ar, failures: ck.failures, facts_used: ck.facts_used || [] } : null;
   const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {} },
     facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
-    glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])) };
+    glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),
+    sources: Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])) };   // public (C7D, site-data.js); /api/lesson/1 sends the lesson's own
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "build/paid/content.json"), JSON.stringify(out));
   fs.writeFileSync(path.join(ROOT, "build/paid/ready.json"), JSON.stringify(summarize(out)));   // counts only, read by checkout and /api/sections (R080)

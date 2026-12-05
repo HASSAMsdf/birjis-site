@@ -3,7 +3,7 @@
 // aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
 // the notebook database, every old storage key and a notebook page seeded before the first load and read back after a reload (R011),
 // the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
-// ?ac=&tab=, its part card per account, its cockpit per account and the cockpit deep link) and the sign-in gate. With --shots DIR it also saves screenshots
+// ?ac=&tab=, its part card per account, its lessons per account (/api/lesson/1), its cockpit per account and the cockpit deep link) and the sign-in gate. With --shots DIR it also saves screenshots
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -345,7 +345,70 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
           ok(t0 > 0 && !g.host && g.m === null && g.t === t1, `${T}: after setTab("parts") the cockpit is removed and its loop stopped ${JSON.stringify({ t0, t1, ...g })}`);
         } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
         errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close();
-      } }
+      }
+      // the Cessna lessons on the website (186l c7lGet, C4): a lesson this deploy publishes (its id in the birjis-c7l meta, injected here:
+      // E001 free, E002 not) comes from /api/lesson/1/<id> with its facts, glossary terms and sources; E003 is not in the meta, so it is
+      // «الدرس قيد المراجعة» and never asked for. 200 → the article; 402 → the account is reloaded once, then the section-1 lock (buy=1);
+      // 404 → «قيد المراجعة» (never «أعد المحاولة»); 401 → sign in; no answer → «أعد المحاولة». The answers mimic content.mjs.
+      { const LF = require('./lib/c7fixture.cjs')(['E001', 'E002']), FREE = { E001: true, E002: false }, S1 = { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } };
+        const ans = (id) => { const L = LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
+          return { lesson: { ...L, free: FREE[id] }, facts: Object.fromEntries([...used].filter((k) => LF.facts[k]).map((k) => [k, LF.facts[k]])), glossary: Object.fromEntries((L.key_terms || []).filter((t) => LF.glossary[t]).map((t) => [t, LF.glossary[t]])),
+            sources: Object.fromEntries((L.sources || []).filter((x) => LF.sources[x.id]).map((x) => [x.id, LF.sources[x.id]])), draft: L.status === 'draft' }; };
+        const INJL = PAGE.replace('<meta name="birjis-c7l" content="">', '<meta name="birjis-c7l" content="E001,E002">');
+        // [who, the signed-in user, the server's answer per id: a status, 'ok' (200 with the lesson) or 'down' (no answer)]
+        const PERS = [['free user', { ...ME.user, ent: {} }, { E001: 'ok', E002: 402 }], ['section 1', { ...ME.user, ent: S1 }, { E001: 'ok', E002: 'ok' }],
+          ['owner, drafts not served', { ...ME.user, admin: true, owner: true, ent: {} }, { E001: 404, E002: 404 }], ['section 1, network down', { ...ME.user, ent: S1 }, { E002: 'down' }],
+          ['old monthly subscriber', { ...ME.user, active: true, paidUntil: Date.now() + 30 * 864e5, ent: {} }, { E002: 402 }], ['section 1, signed out on the server', { ...ME.user, ent: S1 }, { E002: 401 }]];
+        const read = (i) => { const a = document.getElementById('lArt'), l = a.querySelector('.acLock'), L = LESSONS.c7e[i], F = C7D.facts, fx = { ver: 0, held: 0, bad: [] };
+          a.querySelectorAll('.fact[data-k]').forEach((e) => { const f = F[e.dataset.k], t = e.textContent.trim(); if (f && f.status === 'verified') { fx.ver++; if (t !== C7R.factText(f)) fx.bad.push(e.dataset.k + '=' + t); } else { fx.held++; if (t !== 'قيد التحقق') fx.bad.push(e.dataset.k + '=' + t); } });
+          const pill = document.querySelector(`#lIdx [data-li="${i}"]`);
+          return { at: LRN.book + ':' + LRN.i, h3: (a.querySelector('.lhd h3') || {}).textContent, want: L.ar, st: c7State('lesson', L.id), t: a.innerText.replace(/\s+/g, ' '), body: ((a.querySelector('.c7l .lbody') || {}).innerText || '').length,
+            q: a.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, badge: !!a.querySelector('.c7draft'), terms: a.querySelectorAll('.c7l .terms dt').length, src: a.querySelectorAll('.c7lsrc .sources li').length, fx,
+            lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, buy: !!a.querySelector("a[href*='buy=']"), retry: !!a.querySelector('[data-c7lretry]'),
+            signin: !!a.querySelector('.c7lst [data-acopen]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null }; };
+        for (const [who, user, A] of PERS) {
+          const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = []; let me = 0;
+          pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 401/402/404 or failed request itself is expected here
+          await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJL }));
+          await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+          await pg.route('**/api/auth/me', (r) => { me++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }); });
+          await pg.route('**/api/lesson/**', (r) => { const id = r.request().url().split('/').pop(); asked.push(id); const a = A[id] ?? 404;
+            if (a === 'down') return r.abort('failed');
+            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id)) });
+            r.fulfill({ status: a, contentType: 'application/json', body: a === 404 ? '{"error":"not_found"}' : a === 402 ? '{"error":"subscribers_only","section":1}' : '{"error":"signin"}' }); });
+          // settled: no request on the way and no loading skeleton (the answers are mocked, but the page can be slow under load)
+          const settle = async (also = 'true') => { await pg.waitForTimeout(250); await pg.waitForFunction(`!Object.keys(C7L_NET.busy).length&&!document.querySelector("#lArt .c7skel")&&(${also})`, null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(250); };
+          const T = `c7 lessons ${who}`, open = async (i, also) => { await pg.evaluate((k) => lrnOpen('c7e', k, false), i); await settle(also); return pg.evaluate(read, i); };
+          const body = (x, id) => x.st === 'fetch' && x.h3 === x.want && x.body > 300 && x.q === x.nq && x.nq >= 3 && x.badge && !x.lock && !x.retry && x.terms === Object.keys(ans(id).glossary).length && x.src === Object.keys(ans(id).sources).length && x.src > 0 && x.fx.ver > 0 && !x.fx.bad.length;
+          try {
+            await pg.goto(URL); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+            await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600);
+            if (who === 'free user') {
+              const x = await open(0); ok(body(x, 'E001') && asked.join() === 'E001', `${T}: E001 (free) comes from /api/lesson/1/E001 and is shown: text, ${x.q} quiz questions, draft badge, ${x.terms} terms and ${x.src} sources from the answer, ${x.fx.ver} verified facts and ${x.fx.held} «قيد التحقق» ${JSON.stringify({ ...x, t: x.t.slice(0, 60) }).slice(0, 300)} ${asked.join(' ')}`);
+              const y = await open(1); ok(!!y.lock && y.lock.href === '/account/?buy=1' && /سيسنا 172/.test(y.lock.t) && !/737|A380/.test(y.lock.t) && y.h3 === y.want && y.pill && y.pill.lock && asked.join() === 'E001', `${T}: E002 is locked to section 1 (buy=1), its title shown, nothing asked of the server ${JSON.stringify(y.lock)} ${asked.join(' ')}`);
+              const z = await open(2); ok(z.st === 'review' && /الدرس قيد المراجعة/.test(z.t) && !z.buy && !z.lock && z.pill && z.pill.rv && asked.join() === 'E001', `${T}: E003 (not in the meta) is «قيد المراجعة», no buy button, never asked for ${asked.join(' ')}`);
+            } else if (who === 'section 1') {
+              const x = await open(1); ok(body(x, 'E002') && asked.join() === 'E002', `${T}: E002 comes from /api/lesson/1/E002 and is shown (${x.body} chars) ${asked.join(' ')}`);
+              await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
+            } else if (who === 'owner, drafts not served') {
+              const x = await open(0); ok(/الدرس قيد المراجعة/.test(x.t) && !x.retry && !x.buy && !x.lock && x.h3 === x.want && asked.join() === 'E001', `${T}: a 404 shows «الدرس قيد المراجعة», never «أعد المحاولة» or a buy button ${JSON.stringify(x.t.slice(0, 90))}`);
+              await open(1); const y = await open(0); ok(/الدرس قيد المراجعة/.test(y.t) && asked.join() === 'E001,E002', `${T}: the 404 is kept for the session (no second request) ${asked.join(' ')}`);
+            } else if (who === 'section 1, network down') {
+              const x = await open(1); ok(x.retry && /تعذّر تحميل الدرس/.test(x.t) && !x.lock && asked.join() === 'E002', `${T}: no answer offers «أعد المحاولة» ${JSON.stringify(x.t.slice(0, 90))}`);
+              A.E002 = 'ok'; await pg.evaluate('document.querySelector("#lArt [data-c7lretry]").click()'); await settle();
+              const y = await pg.evaluate(read, 1); ok(body(y, 'E002') && asked.join() === 'E002,E002', `${T}: «أعد المحاولة» asks again and shows the lesson ${asked.join(' ')}`);
+            } else if (who === 'old monthly subscriber') {
+              const m0 = me, x = await open(1, 'C7L_NET.res.E002');   // the first 402 is not kept: the second, after the account reload, is
+              ok(!!x.lock && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && me === m0 + 1 && asked.join() === 'E002,E002', `${T}: the server's 402 reloads the account once, asks once more, then shows the section-1 lock (buy=1) ${JSON.stringify({ me: me - m0, lock: x.lock })} ${asked.join(' ')}`);
+              const y = await open(1); ok(!!y.lock && asked.join() === 'E002,E002' && me === m0 + 1, `${T}: the second 402 is kept: no third request, no new account reload ${asked.join(' ')}`);
+            } else {
+              const x = await open(1); ok(x.signin && /سجّل دخولك لقراءة هذا الدرس/.test(x.t) && !x.buy && !x.retry && asked.join() === 'E002', `${T}: a 401 asks to sign in ${JSON.stringify(x.t.slice(0, 90))}`);
+            }
+            ok(asked.every((id) => id === 'E001' || id === 'E002'), `${T}: only ids in the birjis-c7l meta were asked for ${asked.join(' ')}`);
+          } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+          errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-11-c7lesson-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+        } }
+    }
     // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
     // no month buttons; with v2 sales off both stay as they were
     for (const on of [true, false]) {

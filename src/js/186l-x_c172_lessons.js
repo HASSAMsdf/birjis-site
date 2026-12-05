@@ -5,7 +5,8 @@
    Progress keys are the app's own: c7e:<i> / c7p:<i> in catalog order (the catalog is a fixed contract, catalog_from_brief.py --check).
    A lesson's TEXT is never in this file or in the page: it lives in one place per copy (c7State, 186j):
      "inline"  the owner's private review copy (BIRJIS_C172.full): C7_INLINE.lessons, written by tools/pages/review_book.mjs only;
-     "fetch"   the website, for a lesson listed in this deploy's visibility meta (birjis-c7l, tools/pages/c7_site.mjs): /api/lesson/1/<id>;
+     "fetch"   the website, for a lesson listed in this deploy's visibility meta (birjis-c7l, tools/pages/c7_site.mjs): /api/lesson/1/<id>
+               (c7lGet / c7lFetch below: 200 the text, 404 «قيد المراجعة», 401 sign in, 402 the lock, no answer «أعد المحاولة»);
      "review"  the website, for a lesson this deploy does not publish yet (every draft in production): «الدرس قيد المراجعة», no request;
      "absent"  the Claude copies: the title and the lock box («على موقع بيرجس»), for everyone, the owner too (the text is not in this copy).
    The state comes first and the lock second (acLocked "lesson", 186c: the first lesson of each module is free, the rest section 1).
@@ -23,6 +24,10 @@ const C7L_TXT={
   pick:["الوحدة","Module"],
   lv:["المستوى","Level"], beginner:["مبتدئ","Beginner"], intermediate:["متوسط","Intermediate"], advanced:["متقدم","Advanced"],
   min:["دقيقة","min"],
+  load:["جارٍ تحميل الدرس…","Loading the lesson…"],
+  err:["تعذّر تحميل الدرس من الخادم. تأكد من الاتصال ثم أعد المحاولة.","The lesson could not be loaded from the server. Check the connection and try again."],
+  retry:["أعد المحاولة","Try again"],
+  in:["سجّل دخولك لقراءة هذا الدرس.","Sign in to read this lesson."], inB:["تسجيل الدخول","Sign in"],
   disc:["للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة","For education only, not for operation or maintenance"]};
 /* a module's title without its lesson count («…، 8 دروس»); in English the module's number and its ATA chapters (the catalog has no
    English module titles) */
@@ -137,6 +142,41 @@ ${P.review}</div>
       <button class="btn" type="button" data-nav="1" ${i===L.length-1?"disabled":""}>الدرس التالي</button>
     </div>`;
 }
+/* ---- the website: a lesson this deploy publishes (c7State "fetch": its id is in the birjis-c7l meta, and no other id is ever asked
+   for, AMENDMENTS B6) comes from /api/lesson/1/<id> (netlify/functions/content.mjs: {lesson, facts, glossary, sources, draft}).
+   This session keeps each answer: 200 the text (c7lFill: it stays in the stub), 404 «الدرس قيد المراجعة» (a {} or not_found body;
+   never «أعد المحاولة», no buy button), 401 sign in, 402 the section-1 lock (buy=1). The first 402 reloads the account once
+   (acLoad, then acRefresh opens the lesson again): the server knew better, e.g. an old monthly subscriber not moved to the sections
+   yet, or a section that ended; the next 402 is kept. A 401/402 is kept only for the account it answered (a sign-in or a payment
+   asks again). No answer, a 5xx or a 200 without the lesson: «أعد المحاولة», as 186f does for the library. */
+const C7L_NET={res:{}, busy:{}, re:0};
+function c7lWho(){ const u=ACCT.user; return u?[u.email||"",u.active?1:0,u.admin?1:0,JSON.stringify(u.ent||{})].join("|"):""; }
+function c7lAns(st){ const T=k=>C7L_TXT[k][0];
+  if(st===404) return c7lNote("rev");
+  if(st===402) return c7lLock();
+  if(st===401) return `<p class="status c7lst" role="note">${T("in")} <button type="button" class="btn pri" data-acopen="1">${T("inB")}</button></p>`;
+  return `<p class="status c7lst" role="alert">${T("err")}</p><p class="c7lst"><button type="button" class="btn" data-c7lretry="1">${T("retry")}</button></p>`; }
+function c7lGet(b,i,scroll){
+  const l=LESSONS[b][i], id=l.id; let c=C7L_NET.res[id];
+  if(c&&c.who!=null&&c.who!==c7lWho()){ delete C7L_NET.res[id]; c=null; }   /* the account changed since that 401/402 */
+  if(c) return c7lFrame(b,i,c7lAns(c.st),scroll);
+  c7lFrame(b,i,`<p class="status c7lst" role="status">${C7L_TXT.load[0]}</p><div class="c7skel"></div><div class="c7skel" style="width:85%"></div><div class="c7skel" style="width:60%"></div>`,scroll);
+  if(!C7L_NET.busy[id]) c7lFetch(b,i);
+}
+async function c7lFetch(b,i){
+  const l=LESSONS[b][i], id=l.id; let st=0, j=null; C7L_NET.busy[id]=1;
+  try{ const r=await fetch("/api/lesson/1/"+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>null); }catch(e){ st=0; }
+  delete C7L_NET.busy[id];
+  const L=j&&j.lesson;
+  if(st===200&&!(L&&typeof L==="object"&&(L.id==null||L.id===id)&&Array.isArray(L.body)&&Array.isArray(L.quiz))) st=0;   /* an answer without this lesson is a failure */
+  if(st===200) c7lFill(l,j);
+  else if(st===404) C7L_NET.res[id]={st};
+  else if(st===401) C7L_NET.res[id]={st,who:c7lWho()};
+  else if(st===402){ if(C7L_NET.re) C7L_NET.res[id]={st,who:c7lWho()}; else { C7L_NET.re=1; try{ acLoad(); }catch(e){} } }
+  else st=0;
+  if(LRN.el&&LRN.book===b&&LRN.i===i){ if(st===200) lrnOpen(b,i,false); else c7lFrame(b,i,c7lAns(st),false); }
+}
+document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("[data-c7lretry]"); if(!x||!LRN.el||!LRN.el.contains(x)||!c7lBook(LRN.book)) return; lrnOpen(LRN.book,LRN.i,false); });
 (function(){ const o=lrnArt; lrnArt=function(){ const l=lrnCur(); return l&&l._c7&&l._doc?c7lArt():o(); }; })();
 (function(){
   const orig=lrnOpen;
@@ -147,7 +187,8 @@ ${P.review}</div>
     if(st==="review") return c7lFrame(b,i,c7lNote("rev"),scroll);
     if(st==="absent"||acLocked("lesson",b,i)) return c7lFrame(b,i,c7lLock(),scroll);
     if(!l._doc&&st==="inline"){ const d=c7lInline(l.id); if(d) c7lFill(l,d); }
-    if(!l._doc) return c7lFrame(b,i,c7lNote("rev"),scroll);   /* "fetch": /api/lesson/1/<id> (C4); the review copy without this lesson */
+    if(!l._doc&&st==="fetch") return c7lGet(b,i,scroll);
+    if(!l._doc) return c7lFrame(b,i,c7lNote("rev"),scroll);   /* the review copy without this lesson's text */
     const r=orig(b,i,scroll); c7lPick(); return r;
   };
 })();

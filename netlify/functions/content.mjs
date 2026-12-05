@@ -1,5 +1,5 @@
 // Paid content, served only to a signed-in user with a live entitlement for that section (or an admin):
-//   GET /api/lesson/:section/:id     a lesson body (+ the facts and glossary terms it uses). Free lessons (first of each unit) need no entitlement.
+//   GET /api/lesson/:section/:id     a lesson body (+ the facts, glossary terms and sources it uses). Free lessons (first of each unit) need no entitlement.
 //   GET /api/part/:section/:id       a detailed part card
 //   GET /api/legacy/lesson/:book/:i   the text of an airliner-library lesson (sections 2 and 3 share the library; tools/pages/legacy_split.mjs)
 //   GET /api/cockpit/1               the texts of the Cessna cockpit's subscriber modes (checklist steps, simulation and failure explanations,
@@ -11,6 +11,8 @@ import BUNDLE from "../../build/paid/content.json" with { type: "json" };
 export const config = { path: ["/api/lesson/*", "/api/part/*", "/api/legacy/*", "/api/cockpit/*"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 const json = (s, o) => j0(s, o, { "cache-control": "private, no-store" });
 const paid = () => globalThis.__BIRJIS_TEST_PAID || BUNDLE;
+// the sources a lesson cites ({title, url, license} by id, the public content/sources.json): only the ids in its own sources list
+function sourcesOf(L, P) { const S = P.sources || {}, out = {}; for (const s of Array.isArray(L.sources) ? L.sources : []) { const id = s && s.id; if (typeof id === "string" && Object.prototype.hasOwnProperty.call(S, id)) out[id] = S[id]; } return out; }
 function factsOf(doc, P) { const out = {}; for (const m of JSON.stringify(doc).matchAll(/\{\{fact:([^}]+)\}\}/g)) if (P.facts[m[1]]) out[m[1]] = P.facts[m[1]]; return out; }
 async function allowed(req, sec) {
   const u = await currentUser(req); if (!u) return { code: 401 };
@@ -36,7 +38,7 @@ export default async (req, context) => {
       const L = sec === 1 ? P.lessons[id] : null; if (!L) return json(404, { error: "not_found" });
       if (!L.free) { const a = await allowed(req, sec); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: sec }); }
       const terms = Object.fromEntries((L.key_terms || []).filter((t) => P.glossary?.[t]).map((t) => [t, P.glossary[t]]));
-      return json(200, { lesson: L, facts: factsOf(L, P), glossary: terms, draft: L.status === "draft" });
+      return json(200, { lesson: L, facts: factsOf(L, P), glossary: terms, sources: sourcesOf(L, P), draft: L.status === "draft" });
     }
     if (sec !== 1) return json(404, { error: "not_found" });
     const p = P.parts[id]; if (!p) return json(404, { error: "not_found" });

@@ -7,7 +7,8 @@ const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
 const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex"), CK_SECRET = "خطوة-سرية-من-قائمة-الفحص-" + crypto.randomBytes(4).toString("hex");
-globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [] } },
+globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [], sources: [{ id: "PHAK", loc: "Ch 1" }, { id: "NOT_A_SOURCE" }, { id: "__proto__" }, { id: "PHAK", loc: "Ch 2" }] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [], sources: [{ id: "AFH", loc: "" }] } },
+  sources: { PHAK: { title: "FAA-H-8083-25C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, AFH: { title: "FAA-H-8083-3C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, IM: { title: "IM", url: "", license: "facts-only" } },
   parts: { wing: { id: "wing", description_ar: "x" } },
   cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
@@ -42,10 +43,13 @@ const ua = await uid("a@example.com");
 let r = await call(fns.content, "/api/lesson/1/E002"); ok(r.st === 401, "lesson without sign-in -> 401");
 r = await call(fns.content, "/api/part/1/wing"); ok(r.st === 401, "part card without sign-in -> 401");
 r = await call(fns.content, "/api/lesson/1/E001"); ok(r.st === 200, "free lesson (first of its unit) opens without a subscription");
+ok(JSON.stringify(r.j.sources) === JSON.stringify({ AFH: globalThis.__BIRJIS_TEST_PAID.sources.AFH }), "a lesson's answer carries the sources it cites, and no other (free lesson: AFH only)");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402 && r.j.error === "subscribers_only", "signed in without the section -> 402");
+ok(!("sources" in r.j) && !("lesson" in r.j), "a 402 carries no lesson and no sources");
 ok(r.cc === "private, no-store", "paid responses are private, no-store");
 await C.grant(ua, 1, 365, "admin", null);
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 200 && JSON.stringify(r.j).includes(SECRET_TEXT), "section 1 entitlement opens a section-1 lesson");
+ok(r.j.sources && Object.keys(r.j.sources).join() === "PHAK" && r.j.sources.PHAK.title === "FAA-H-8083-25C" && Object.getPrototypeOf(r.j.sources) === Object.prototype, `/api/lesson/1: sources holds only the lesson's own ids that exist (PHAK; not AFH or IM, not an unknown id, not __proto__) ${JSON.stringify(Object.keys(r.j.sources || {}))}`);
 r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200, "section 1 entitlement opens a detailed part card");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402 && !JSON.stringify(r.j).includes("Paid library English"), "section 1 does NOT open the airliner library (sections 2/3), nor its English");
 r = await call(fns.content, "/api/legacy/lesson/itf/3"); ok(r.st === 401, "airliner library without sign-in -> 401");
