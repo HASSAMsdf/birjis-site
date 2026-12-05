@@ -26,7 +26,7 @@ function flyScoreTouch(t){
 }
 function flyScore(t,crash){
   const el=document.getElementById("fScore"); if(!el) return; const s=FLY.s, sc=FLY.score;
-  if(!crash&&sc&&!sc.lvDone){ sc.lvDone=1; try{ const t=Date.now(); lvMark("landac:"+FLY.key); if(FLY.opts.load==="cargo"&&(typeof fplKg!=="function"||fplKg()>0)) lvMark("cargo:"+t);   /* a cargo flight with no cargo does not count */ if(sc.sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sc.sink<300?10:sc.sink<700?5:0)); }catch(e){} }   /* flying level: a landing scores more when it is smooth */
+  if(!crash&&sc&&!sc.lvDone){ sc.lvDone=1; try{ const t=Date.now(); lvMark((typeof c7Fly==="function"&&c7Fly()?"c7land:":"landac:")+FLY.key);   /* (c7) a Cessna landing fills its own mission (140 c7land), not the airliners' «الثلاث» */ if(FLY.opts.load==="cargo"&&(typeof fplKg!=="function"||fplKg()>0)) lvMark("cargo:"+t);   /* a cargo flight with no cargo does not count */ if(sc.sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sc.sink<300?10:sc.sink<700?5:0)); }catch(e){} }   /* flying level: a landing scores more when it is smooth */
   let html;
   if(crash){ const why=FLY.crashSeen==="hard"?"هبوط عنيف جداً تجاوز تحمّل جهاز الهبوط.":FLY.crashSeen==="belly"?"لمست الطائرة المدرج وعجلاتها غير منزلة.":FLY.crashSeen==="overrun"?"خرجت الطائرة من نهاية المدرج.":"حدث تحطّم.";
     html=`<h3>تحطّمت الطائرة</h3><p>${why}</p><div class="fsbtn"><button type="button" class="btn pri" data-fs="again">أعد المحاولة</button><button type="button" class="btn" data-fs="exit">رجوع</button></div>`; }
