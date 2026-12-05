@@ -2730,7 +2730,8 @@ LAB.instruments=function(P){
         if(k%9===0&&r>=26) K.tx(g,["N","E","S","W"][k/9],cx+Math.cos(an)*r*0.55,cy+Math.sin(an)*r*0.55,{s:Math.max(8.5,r*0.18),c:"#DDE3E8",m:true,w:700}); }
       line(g,[[cx,cy-r*0.95],[cx,cy-r*0.6]],col,2.4); K.tx(g,lab,cx,cy+r+10,{s:8.5,c:C.muted,mw:r*2.4}); }
     card(hx,hy,rh,hdg+drift,INS.hiG,due?C.accent:C.hyd); card(cxp,hy,rh*0.8,hdg,INS.comp,C.hyd);
-    if(Math.abs(drift)>=1){ K.tx(g,"+"+nf(drift)+"°",(hx+cxp)/2,hy-rh*0.2,{s:M.sm,c:due?C.accent:C.muted,m:true,w:700}); }
+    /* the drift sits where the two dials curve apart (0.72 rh above their centres the gap is about 1.5 rh wide), clear of both bezels */
+    if(Math.abs(drift)>=1){ K.tx(g,"+"+nf(drift)+"°",hx+rh*1.38,hy-rh*0.72,{s:M.sm,c:due?C.accent:C.muted,m:true,w:700,mw:rh*1.3}); }
     /* top left: time bar to the realignment interval */
     var tx0=x0, tw=Math.min(wd*0.42,sx-rs-x0-16), ty=y0+M.sm*0.5;
     if(tw>60&&RE!=null){ var mx=30, f1=cl(st.dt/mx,0,1), fa=cl((st.al||0)/mx,0,1), fr=cl(((st.al||0)+RE)/mx,0,1);
