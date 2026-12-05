@@ -356,3 +356,41 @@ c7Extra(["overg","overg_up","overg_dn","overg_neg"].filter(k=>C7F_B[k]).map(k=>C
   /* per frame, beside the touchdown and the crash (168 flyEvents): once per excursion past the limit */
   flyEvents=function(){ const s=FLY.s; if(s&&c7Key(s.key)){ const o=!!s.ev.overG; if(o&&!s.c7og) FLY.evLog.push("over-g"); s.c7og=o; } return oE.apply(this,arguments); };
 })();
+
+/* ---------- D8: the controller for the Cessna (111 faAtcStep) ----------
+   The airliners' intro and departure lines are not the Cessna's: «maintain flight level three five zero», «climb and maintain five
+   thousand feet» and «expect ILS ... descend and maintain two thousand» are an airliner's (and the controller's altitude prompts then
+   print those feet). A Cessna flight gets local, VFR-style lines instead: the takeoff clearance, the traffic pattern after liftoff at
+   «the usual pattern altitude» (no number: the pattern altitude is not a verified fact), the landing clearance on final, «maintain VFR»
+   in the cruise, the controller's answer when the engine stops, and the welcome after a landing. No cleared altitude (FAC.altCl stays
+   null), so no altitude prompt; the trip lines (route, top of descent, «the autopilot flares») never come, as a Cessna has no trip
+   (FLY.opts.dest, above). The radio line is English phraseology, the explanation and the next action come in ar and en (111 picks one
+   by the language). */
+const C7F_ATC={
+  tof:{en:"Birjis one, runway three six, cleared for takeoff.",
+    ex:{ar:"مصرّح بالإقلاع من المدرج 36. ادفع الدفع إلى الأقصى وحرّر الفرامل.",en:"Cleared for takeoff runway 36. Push the throttle to full and release the brakes."},
+    expect:{ar:"ادفع الدفع إلى الأقصى.",en:"Throttle to full."}},
+  air:{en:"Birjis one, climb to pattern altitude, make left traffic runway three six.",
+    ex:{ar:"اصعد إلى ارتفاع الدورة المعتاد، ثم دُر يساراً في دورة المطار حول المدرج 36.",en:"Climb to the usual pattern altitude, then fly a left-hand traffic pattern around runway 36."},
+    expect:{ar:"اصعد بسرعة أفضل معدل صعود.",en:"Climb at the best rate-of-climb speed."}},
+  app:{en:"Birjis one, runway three six, cleared to land.",
+    ex:{ar:"مصرّح بالهبوط على المدرج 36. أنت على الاقتراب النهائي من ارتفاع الدورة المعتاد: ثبّت سرعة الاقتراب بالدفع، وفعّل APPR أو هبّط يدوياً.",en:"Cleared to land runway 36. You are on final from the usual pattern altitude: hold the approach speed with the throttle, and arm APPR or land by hand."},
+    expect:{ar:"ثبّت سرعة الاقتراب بالدفع.",en:"Hold the approach speed with the throttle."}},
+  cru:{en:"Birjis one, radar contact. Maintain VFR.",
+    ex:{ar:"مراقبة الرادار مفعّلة. واصل الطيران بالرؤية (VFR) على ارتفاعك الحالي.",en:"Radar contact. Keep flying by sight (VFR) at your present altitude."},
+    expect:{ar:"حافظ على ارتفاعك واتجاهك.",en:"Hold your altitude and heading."}},
+  ef:{en:"Birjis one, roger engine failure. Land at your discretion.",
+    ex:{ar:"علِم المراقب بتوقف المحرك. أنزل الأنف فوراً للحفاظ على السرعة، واهبط في أنسب مكان أمامك.",en:"The controller knows the engine has stopped. Lower the nose at once to keep your airspeed, and land at the best spot ahead."},
+    expect:{ar:"أنزل الأنف واهبط أمامك.",en:"Lower the nose and land ahead."}}};
+(function(){
+  const oA=faAtcStep;
+  faAtcStep=function(dt){ const s=FLY.s; if(!FAC.on||!s||!c7Key(s.key)) return oA.apply(this,arguments);
+    const d=FAC.done; d.introB=true; d.airB=true;   /* 111 skips its intro and departure lines; the rest (the clock, the throttled checks) runs as before */
+    oA.apply(this,arguments); if(!FAC.on) return; const scn=FAC.scn;
+    /* each line once (faAtcSay marks its key in FAC.done) */
+    if(!d.intro&&FAC.t>0.2) faAtcSay(scn==="approach"?C7F_ATC.app:scn==="cruise"?C7F_ATC.cru:C7F_ATC.tof,"intro");   /* takeoff, engine-out (the failure comes after liftoff): the takeoff clearance */
+    if(!d.air&&scn==="takeoff"&&!s.ground&&s.last&&s.last.agl>400) faAtcSay(C7F_ATC.air,"air");
+    if(!d.c7ef&&!s.ground&&s.eng[0]===false) faAtcSay(C7F_ATC.ef,"c7ef");   /* the scenario's failure, or an engine that ran dry */
+    if(!d.td&&s.ev.touch&&s.eng[0]!==false) faAtcSay(faLn("td"),"td");   /* a powered landing: «vacate the runway when able» (not after a forced landing) */
+  };
+})();
