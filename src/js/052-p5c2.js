@@ -86,13 +86,38 @@ const GL = !HAS3D ? null : (()=>{
 
   /* (v36) phones: a lighter tier. Fewer pixels (1.5 instead of 2), cheaper soft-shadow filter, smaller shadow map and a slower idle spin: the GPU and the main thread were both kept busy by a 30 fps idle render of ~390 draw calls */
   const PHONE=(()=>{ try{ return matchMedia("(max-width:700px)").matches||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700); }catch(e){ return false; } })();
+  /* (R031) three quality levels: high is the desktop tier above (pixel ratio up to 2, soft shadows, 2048 map), medium the phone tier
+     (1.5, plain filtered shadows, 1024), low a weak device's (1, 512). «تلقائي» (auto, the default) starts where this viewer always
+     started (high on a desktop, medium on a phone; low only on a phone that reports 2 GB of memory or less), lowers the pixel ratio
+     on a device that cannot keep up (as before), and once it is down to 0.8 and still slow it steps down a level. A level picked by
+     hand (#bQual in «المزيد») stays as picked, with no stepping, and is kept in "atlas-q3d". Nothing is drawn while nothing moves:
+     step() renders only when the view, a part, the turn-table, an animation, the marker or the airflow changed */
+  const QL={high:{pr:2,soft:true,map:2048},medium:{pr:1.5,soft:false,map:1024},low:{pr:1,soft:false,map:512}}, QORD=["high","medium","low"];
+  const qAuto=()=>{ try{ if(PHONE&&navigator.deviceMemory&&navigator.deviceMemory<=2) return "low"; }catch(e){} return PHONE?"medium":"high"; };
+  let qMode=(()=>{ try{ const v=localStorage.getItem("atlas-q3d"); return QORD.indexOf(v)>=0?v:"auto"; }catch(e){ return "auto"; } })(), qLv=qMode==="auto"?qAuto():qMode;
+  function applyQ(first,fresh){
+    const q=QL[qLv], st=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+    prMax=Math.min(window.devicePixelRatio||1,q.pr); if(first||fresh||qMode!=="auto"||prCur>prMax) prCur=prMax;   /* auto keeps a lower ratio it already stepped down to, unless it starts again */
+    ren.setPixelRatio(prCur);
+    if(!first&&(ren.shadowMap.type!==st||key.shadow.mapSize.x!==q.map)){
+      if(key.shadow.map){ key.shadow.map.dispose(); key.shadow.map=null; }   /* remade at the new size on the next shadow pass */
+      const nu=o=>{ if(o.material) [].concat(o.material).forEach(m=>{ m.needsUpdate=true; }); };   /* the shadow filter is compiled into each material: the scene's, and the kept aircraft and hangars out of it */
+      scene.traverse(nu); Object.keys(builds).forEach(k=>builds[k].root.traverse(nu)); Object.keys(hangars).forEach(k=>hangars[k].group.traverse(nu));
+    }
+    ren.shadowMap.type=st; key.shadow.mapSize.set(q.map,q.map);
+    if(!first){ slowN=0; resize(); dirty=true; shDirty=true; }
+  }
+  function setQ(m){
+    qMode=QORD.indexOf(m)>=0?m:"auto"; try{ if(qMode==="auto") localStorage.removeItem("atlas-q3d"); else localStorage.setItem("atlas-q3d",qMode); }catch(e){}
+    qLv=qMode==="auto"?qAuto():qMode; if(ren) applyQ(false,true);
+  }
   let ctxLost=false;
   function init(el,opts){
     host=el; H={pick:opts.pick,hover:opts.hover,fail:opts.fail||(()=>{}),frame:opts.frame,lost:opts.lost||(()=>{})}; getState=opts.getState;
     ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    prMax=prCur=Math.min(window.devicePixelRatio||1,PHONE?1.5:2); ren.setPixelRatio(prCur); ren.setClearColor(0x000000,0);
+    ren.setClearColor(0x000000,0);
     ren.outputEncoding=THREE.sRGBEncoding; ren.toneMapping=THREE.ACESFilmicToneMapping; ren.toneMappingExposure=1.0;
-    ren.shadowMap.enabled=true; ren.shadowMap.autoUpdate=false; ren.shadowMap.needsUpdate=true; ren.shadowMap.type=PHONE?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+    ren.shadowMap.enabled=true; ren.shadowMap.autoUpdate=false; ren.shadowMap.needsUpdate=true;
     cvs=ren.domElement; host.prepend(cvs);
     /* (v36) a lost WebGL context (memory pressure, a backgrounded tab, too many contexts) used to leave a dead canvas: say so, and draw again as soon as the browser gives it back */
     cvs.addEventListener("webglcontextlost",e=>{ e.preventDefault(); ctxLost=true; try{ H.lost(true); }catch(x){} });
@@ -104,8 +129,9 @@ const GL = !HAS3D ? null : (()=>{
     scene=new THREE.Scene(); cam=new THREE.PerspectiveCamera(34,1,0.3,4000);
     hemi=new THREE.HemisphereLight(0xE6EFFA,0x3E4A55,0.55); scene.add(hemi);
     key=new THREE.DirectionalLight(0xFFF6EA,1.55); key.castShadow=true;
-    key.shadow.mapSize.set(PHONE?1024:2048,PHONE?1024:2048); key.shadow.bias=-0.0006; key.shadow.normalBias=0.15;
+    key.shadow.bias=-0.0006; key.shadow.normalBias=0.15;
     scene.add(key); scene.add(key.target);
+    applyQ(true);   /* (R031) the pixel ratio, the shadow filter and the map size of the level */
     const fill=new THREE.DirectionalLight(0xDFEAFF,0.55); fill.position.set(-80,40,-60); scene.add(fill);
     ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:0.22}));
     ground.receiveShadow=true; scene.add(ground);
@@ -358,7 +384,8 @@ const GL = !HAS3D ? null : (()=>{
     let moving=false;
     for(const id in animPlay){ if(animPlay[id]){ animV[id]=0.5+0.5*Math.sin(sec*1.6); moving=true; } }
     ambientOn=false;
-    for(const id in ANIM){ const an=ANIM[id]; if((an.t==="glow"||an.t==="blink"||an.t==="breathe"||an.t==="spin")&&getV(id)>0.001){ ambientOn=true; break; } }   /* (v31) ambient only: drawn at a low rate, no shadow redraw */
+    for(const id in ANIM){ const an=ANIM[id]; if(/^c7_/.test(id)!==!!B.c7) continue;   /* (R031) only this aircraft's own: the Cessna's animations (c7_*) never keep an airliner drawing, nor the airliners' the Cessna */
+      if((an.t==="glow"||an.t==="blink"||an.t==="breathe"||an.t==="spin")&&getV(id)>0.001){ ambientOn=true; break; } }   /* (v31) ambient only: drawn at a low rate, no shadow redraw */
     if(B.c7) new Set(Object.keys(pulled).concat(Object.keys(pulledTgt))).forEach(k=>{ const cur=pulled[k]||0, tg=pulledTgt[k]||0; let nv=cur+(tg-cur)*0.14; if(Math.abs(tg-nv)<0.002) nv=tg; if(nv!==cur){ moving=true; pulled[k]=nv; } });   /* (c7) each pulled Cessna part (a group too, with no mesh of its own) moves once a frame */
     if(B.c7Pull) B.c7Pull(pulled,PULLK*L);   /* (c7) the riders (the trim tab on the elevator) */
     B.root.traverse(m=>{
@@ -476,8 +503,8 @@ const GL = !HAS3D ? null : (()=>{
     const t=performance.now();
     const busy=dirty||goal.on||vgoal||drag||pinch||lastMv||hoverPend;                         /* the viewer is being used: full rate */
     if(!busy){ const gap=(spin&&!touched)?(PHONE?44:30):95; if(t-lastStepT<gap) return; }                  /* idle: spin ~30 fps, ambient light animation ~10 fps */
-    else if(renderedLast&&lastStepT){                                                           /* adaptive resolution: only while rendering back to back */
-      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18&&prCur>0.8){ slowN=0; setPR(Math.max(0.8,prCur-0.25)); } } else if(dtf<26&&slowN>0) slowN--;
+    else if(renderedLast&&lastStepT&&qMode==="auto"){                                           /* adaptive resolution: only while rendering back to back, on «تلقائي» */
+      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(qLv!=="low"){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) down to 0.8 and still slow: one level down */
     }
     lastStepT=t;
     try{ step(); }catch(e){ running=false; console.error(e); H.fail(e); }
@@ -530,7 +557,9 @@ const GL = !HAS3D ? null : (()=>{
        renderer's alone (the flight draws with its own) */
     setClip:on=>{ if(!ren) return; ren.localClippingEnabled=!!on; if(on) touched=true; dirty=true; shDirty=true; },   /* the turn-table stops: the cut faces the camera that opened it */
     clipOn:()=>!!(ren&&ren.localClippingEnabled),
-    info:()=>ren?{calls:ren.info.render.calls,tris:ren.info.render.triangles,geos:ren.info.memory.geometries,tex:ren.info.memory.textures,ap:airport?(()=>{ let n=0; airport.group.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine) n++; }); return n; })():0}:null,
+    info:()=>ren?{calls:ren.info.render.calls,tris:ren.info.render.triangles,frame:ren.info.render.frame,geos:ren.info.memory.geometries,tex:ren.info.memory.textures,ap:airport?(()=>{ let n=0; airport.group.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine) n++; }); return n; })():0}:null,
+    /* (R031) the quality: GL.quality() reads it, GL.quality("auto"|"high"|"medium"|"low") sets it (kept in "atlas-q3d") */
+    quality:m=>{ if(m!==undefined) setQ(m); const q=QL[qLv]; return {mode:qMode,level:qLv,pr:prCur,prMax,soft:q.soft,map:q.map,auto:qAuto()}; },
     camState:()=>({r:sph.r,theta:sph.theta,phi:sph.phi,t:tgt.toArray(),goalR:goal.r,goalT:goal.t.toArray(),goalOn:goal.on,goalTh:vgoal?vgoal.theta:null,goalPh:vgoal?vgoal.phi:null,R0}),
     setCam:(th,ph,r,t)=>{ sph.theta=th; sph.phi=ph; sph.r=r; if(t) tgt.set(t[0],t[1],t[2]); goal.on=false; vgoal=null; touched=true; camEase=0.12; dirty=true; },
     reset:()=>{ touched=false; reset(false); dirty=true; },

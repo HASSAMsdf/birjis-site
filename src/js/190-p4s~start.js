@@ -21,7 +21,7 @@ function no3d(why){
   glFailShow(why||(!window.THREE?"script":"webgl"));
   $gl.hidden=true; $flat.hidden=false;
   $("#hint").textContent="اضغط على أي جزء";
-  ["#bFlow","#bLivery","#bReset","#bExplode","#bPlayAll","#bView","#bEnv"].forEach(s=>$(s).disabled=true);
+  ["#bFlow","#bLivery","#bReset","#bExplode","#bPlayAll","#bView","#bEnv","#bQual"].forEach(s=>$(s).disabled=true);
   $("#cPull").hidden=true; $("#cAnim").hidden=true; $("#cEng").hidden=true;
 }
 if(GLOK){

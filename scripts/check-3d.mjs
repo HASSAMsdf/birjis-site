@@ -47,7 +47,9 @@ for (const [w, h, name] of [[390, 844, "phone"], [1440, 900, "desktop"]]) {
     await press("bXray"); await pg.waitForTimeout(900); r.xray = await frame(); const xr = await pg.evaluate("S.xray"); await press("bXray"); await pg.waitForTimeout(500);
     await press("bExplode"); await pg.waitForTimeout(1800); r.exploded = await frame(); const ex = await pg.evaluate("S.exT>0.5"); await press("bExplode"); await pg.waitForTimeout(300);
     const ks = ["normal", "xray", "exploded"], max = Math.max(...ks.map((k) => r[k].calls)), tri = Math.max(...ks.map((k) => r[k].tris));
-    console.log(`app ${name}: Cessna 172 in the app's viewer; draw calls normal ${r.normal.calls} / xray ${r.xray.calls} / exploded ${r.exploded.calls}; triangles normal ${r.normal.tris} / xray ${r.xray.tris} / exploded ${r.exploded.tris}`);
+    const q = await pg.evaluate(() => (GL.quality ? GL.quality() : null));   // (R031) the app viewer's quality: «تلقائي» starts at high on a desktop, medium on a phone
+    console.log(`app ${name}: Cessna 172 in the app's viewer; draw calls normal ${r.normal.calls} / xray ${r.xray.calls} / exploded ${r.exploded.calls}; triangles normal ${r.normal.tris} / xray ${r.xray.tris} / exploded ${r.exploded.tris}; quality ${q ? `${q.mode} (starts ${q.auto}, now ${q.level}, pixel ratio ${q.pr} of at most ${q.prMax}, shadow map ${q.map})` : "?"}`);
+    if (!q || q.mode !== "auto" || q.auto !== (name === "phone" ? "medium" : "high") || q.prMax > (name === "phone" ? 1.5 : 2)) { bad++; console.log(`FAIL app ${name}: quality ${JSON.stringify(q)}`); }
     if (!ks.every((k) => r[k].key === "c172" && r[k].calls > 0 && r[k].tris > 0) || !xr || !ex) { bad++; console.log(`FAIL app ${name}: the Cessna's three views were not all measured (x-ray ${xr}, exploded ${ex}) ${JSON.stringify(r)}`); }
     if (max > 200 || tri > 300000) { bad++; console.log(`FAIL app ${name}: over budget (calls ${max}, triangles ${tri})`); }
   } catch (e) { bad++; console.log(`FAIL app ${name}: ${String(e).slice(0, 300)}`); }

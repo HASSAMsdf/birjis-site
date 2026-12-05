@@ -79,6 +79,34 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
       ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
       ok(lk.glow === 'c7_g1000_displays_gi275', 'E5: the displays glow, as on /c172/: ' + lk.glow); }
+    // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
+    // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
+    { const q0 = await pg.evaluate('GL.quality()');
+      ok(q0.mode === 'auto' && q0.auto === 'high' && ['high', 'medium', 'low'].includes(q0.level), 'R031: «تلقائي» by default, starting at the high level on a desktop ' + JSON.stringify(q0));
+      // the turning propeller (the Cessna's one ambient animation) is drawn at the low ambient rate; stopped, nothing moves and no frame is drawn
+      const idle = await pg.evaluate(async () => { const w = (ms) => new Promise((ok) => setTimeout(ok, ms)); GL.setSpin(false); const c = GL.camState(); GL.setCam(c.theta, c.phi, c.r, c.t); await w(1500);
+        const t0 = performance.now(), a0 = GL.info().frame; await w(2000); const amb = (GL.info().frame - a0) / ((performance.now() - t0) / 1000);
+        const p = GL.getAnim('c7_propeller'); GL.setAnim('c7_propeller', 0, false); await w(1500);
+        const f0 = GL.info().frame; await w(1500); const f1 = GL.info().frame; GL.kick(); await w(500); const f2 = GL.info().frame; GL.setAnim('c7_propeller', p.v, p.play); return { amb: +amb.toFixed(1), f: [f0, f1, f2], p }; });
+      ok(idle.p.v > 0 && idle.amb > 0 && idle.amb <= 11.5, 'R031: the idle propeller is drawn at the low ambient rate (about 10 frames a second at most): ' + idle.amb);
+      ok(idle.f[0] === idle.f[1] && idle.f[2] > idle.f[1], 'R031: with nothing moving no frame is drawn, and a change draws again ' + JSON.stringify(idle.f));
+      const man = await pg.evaluate(async () => { const r = {}, sel = document.getElementById('bQual'), w = (ms) => new Promise((ok) => setTimeout(ok, ms)), cv = document.querySelector('#gl canvas');
+        for (const v of ['low', 'medium', 'high', 'auto']) { sel.value = v; sel.dispatchEvent(new Event('change')); await w(600); let st = null; try { st = localStorage.getItem('atlas-q3d'); } catch (e) {}
+          r[v] = { q: GL.quality(), st, pr: +(cv.width / cv.clientWidth).toFixed(2), sel: sel.value, f: GL.info().frame, gl: GLOK }; syncDock(); r[v].kept = sel.value; }
+        return r; });
+      const L = man.low.q, M = man.medium.q, Hq = man.high.q, A = man.auto.q;
+      ok(L.mode === 'low' && L.level === 'low' && L.prMax <= 1 && L.map === 512 && !L.soft && man.low.st === 'low' && man.low.kept === 'low', 'R031: «منخفضة» by hand: pixel ratio up to 1, a 512 shadow map, kept ' + JSON.stringify(man.low));
+      ok(M.level === 'medium' && M.prMax <= 1.5 && M.map === 1024 && !M.soft && man.medium.st === 'medium', 'R031: «متوسطة» by hand: up to 1.5, plain filtered shadows, a 1024 map ' + JSON.stringify(man.medium));
+      ok(Hq.level === 'high' && Hq.prMax <= 2 && Hq.map === 2048 && Hq.soft && man.high.st === 'high', 'R031: «عالية» by hand: up to 2, soft shadows, a 2048 map ' + JSON.stringify(man.high));
+      ok(A.mode === 'auto' && A.level === 'high' && man.auto.st === null && man.auto.kept === 'auto', 'R031: «تلقائي» again forgets the level picked by hand ' + JSON.stringify(man.auto));
+      ok(Object.values(man).every((x) => x.gl && Math.abs(x.pr - x.q.pr) < 0.02), 'R031: 3D stays on at every level, and the canvas has the level\'s pixel ratio ' + JSON.stringify(Object.values(man).map((x) => [x.pr, x.q.pr])));
+      // a device that cannot keep up (each frame held for 60 ms): «تلقائي» lowers the pixel ratio to 0.8, then steps down to medium and to low
+      const slow = await pg.evaluate(async () => { const seen = []; let n = 0;
+        await new Promise((ok) => { const f = () => { const t = performance.now(); while (performance.now() - t < 60); GL.kick(); const q = GL.quality(); if (seen[seen.length - 1] !== q.level) seen.push(q.level);
+          if (++n < 160 && q.level !== 'low') requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
+        const q = GL.quality(); GL.quality('auto'); return { seen, n, q, back: GL.quality() }; });
+      ok(slow.seen.join() === 'high,medium,low' && slow.q.mode === 'auto' && slow.q.pr <= 0.8 + 1e-9 && slow.back.level === 'high', 'R031: on a slow device «تلقائي» goes down to 0.8, then to medium and low ' + JSON.stringify(slow));
+      await pg.evaluate('GL.reset()'); await pg.waitForTimeout(600); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
     ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
@@ -766,6 +794,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(ab.st === 'absent' && ab.id === 'E001' && !ab.canvas && ab.cv === null, 'the Claude copy (dist/aircraft-atlas.html): a Cessna lesson is a frame with no lab canvas ' + JSON.stringify(ab));
       errs.forEach((e) => ok(false, 'Claude copy: ' + e)); await ctx.close(); }
   }
+
+  // R031 on a phone-sized view: «تلقائي» starts at the medium level (pixel ratio up to 1.5, a 1024 shadow map)
+  { const { pg, ctx, errs } = await page(null, { width: 390, height: 844 });
+    const q = await pg.evaluate('GL.quality()');
+    ok(await pg.evaluate('GLOK'), 'phone view: 3D on');
+    ok(q.mode === 'auto' && q.auto === 'medium' && q.prMax <= 1.5 && (q.level !== 'medium' || q.map === 1024), 'R031: on a phone «تلقائي» starts at the medium level ' + JSON.stringify(q));
+    errs.forEach((e) => ok(false, 'phone quality: ' + e)); await ctx.close(); }
 
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
