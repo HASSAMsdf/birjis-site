@@ -52,7 +52,8 @@ const c7lBook=b=>!!(LBOOK[b]&&LBOOK[b].ac==="c172");
     L.push({id:r[0],ar:esc(r[3]),en:esc(r[4]),mod:r[2],modT:esc(mt),free:!!r[5],alt:r[0]+" "+r[2]+" "+mt,
       intro:[],note:[],eq:[],quiz:[],ref:"",ctl:[],tog:[],pre:[],ro:()=>[],draw(){},_c7:1}); });
   dlSetGroups({c172:C7L_TXT.grp[0]});
-  c7Extra(Object.keys(C7L_TXT).map(k=>C7L_TXT[k]).concat(rows.map(r=>[r[3],r[4]])));
+  c7Extra(Object.keys(C7L_TXT).map(k=>C7L_TXT[k]));
+  c7Extra(rows.map(r=>[r[3],r[4]]),true);   /* the titles: in English whatever the aircraft on screen (C7_ALW, 186j) */
 })();
 /* does this copy show the lesson at all (its text inline, or published in this deploy)? Locked or not: a published lesson counts */
 function c7lShown(b,i){ const l=LESSONS[b]&&LESSONS[b][i]; if(!l||!l._c7) return true; const s=c7State("lesson",l.id); return s==="inline"||s==="fetch"; }
