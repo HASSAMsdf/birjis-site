@@ -501,8 +501,12 @@ async function flightCode() {
   put(AC + "dm", "solve", [MD[1], R("@xcg")], "main axle behind the CG (m)", xcg - mw.center[0], { to: "the drawn model" });
   put(AC + "dn", "solve", [MD[2], R("@xcg")], "nose axle ahead of the CG (m)", nw.center[0] - xcg, { to: "the drawn model" });
   put(AC + "cgX", "solve", [MD[4], R("@xcg")], "CG station from the nose (the model's front)", x1 - xcg, { to: "the drawn model" });
-  put(AC + "eye", "solve", [MD[3], MD[4]], "pilot eye [right, up, back] in the app's model frame (nose at −L/2): the left front seat (left quarter, front half of the seats box) at the box's top",
-    [se.center[2] - se.size[2] / 4, se.center[1] + se.size[1] / 2 - y0, (x0 + x1) / 2 - (se.center[0] + se.size[0] / 4)], { to: "the drawn model (186m may refine it from the r128 build)" });
+  // the eye's height (D10, the seat view draws the cowling, wings and struts): halfway between the top of the instrument panel and the
+  // cabin roof under the wing, so the pilot looks over the glare shield and the cowling; the seats box's top was below the cowling's top
+  const dp = box("g1000_displays_gi275"), wk = box("wing_skin"), eyeY = (dp.center[1] + dp.size[1] / 2 + wk.center[1] - wk.size[1] / 2) / 2;
+  if (!(eyeY > cw.center[1] + cw.size[1] / 2 && eyeY > dp.center[1] + dp.size[1] / 2 && eyeY < wk.center[1] - wk.size[1] / 2)) throw new Error("flight: the eye is not above the panel and the cowling and under the wing");
+  put(AC + "eye", "solve", [MD[3], "model:g1000_displays_gi275", "model:wing_skin", MD[4]], "pilot eye [right, up, back] in the app's model frame (nose at −L/2): the left front seat (left quarter, front half of the seats box), halfway up between the top of the instrument panel (the displays box) and the cabin roof under the wing (the wing skin's bottom)",
+    [se.center[2] - se.size[2] / 4, eyeY - y0, (x0 + x1) / 2 - (se.center[0] + se.size[0] / 4)], { to: "the drawn model: over the glare shield and the cowling, under the wing (the seat view, 186o)" });
   for (const f of ["thTail", "qmax", "pmax", "rmax", "fin"]) put(AC + f, "shared", [SH("FPH_AC.b737." + f)], { thTail: "tail-strike pitch (deg)", qmax: "pitch-rate limit (rad/s)", pmax: "roll-rate limit (rad/s)", rmax: "ground yaw-rate limit (rad/s)", fin: "yaw stiffness (the c172 has no asymmetric thrust)" }[f] + ", as the 737", B737[f]);
 
   // ---- speeds, limits and fuel the HUD, the coach and the panel may show (verified facts only)
