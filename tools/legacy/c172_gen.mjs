@@ -342,6 +342,19 @@ async function flightCode() {
     "lift at zero alpha per detent, by the 737's law: clean stall alpha = the 737's (CLmax−CL0)/CLa; a flap adds the share of its CLmax gain that the 737's flap of the same angle adds to CL0 (linear in its labels' degrees)",
     angles.map((a, i) => (i ? cl00 + lerp(bl.slice(1), bR.slice(1), Math.max(a, bl[1])) * (CLmax[i] - CLmax[0]) : cl00)));
 
+  // ---- the airspeed indication: per flap angle, the calibration rows with the stall table's (KIAS, KCAS) pair in front. The pair
+  // replaces any calibration row at or below its KIAS: the IM gives the stall speed in both, and its calibration figure starts above
+  // the stall (flaps up, 10°) or, at 30°, gives another KCAS for 40 KIAS than the stall table does. fphKias / fphCas (161-p8p.js)
+  // interpolate it, mixing two angles' tables by the flap angle; the simulator flies in KCAS, a display shows KIAS
+  const cal = {};
+  for (const a of ["0", "10", "30"]) { const vk = num(`speed.vs_kias_flaps${a}`, "review"), vc = num(`speed.vs_kcas_flaps${a}`, "review");
+    cal[a] = [[vk, vc], ...asi[a].filter((r) => r[0] > vk)];
+    if (cal[a].some((r, i) => i && !(r[0] > cal[a][i - 1][0] && r[1] > cal[a][i - 1][1]))) throw new Error(`flight: the flaps ${a} indication table (calibration + stall pair) is not increasing`); }
+  put(AC + "cal", "sourced", [R(AC + "asi"), ...["0", "10", "30"].flatMap((a) => [F(`speed.vs_kias_flaps${a}`), F(`speed.vs_kcas_flaps${a}`)])],
+    "indication table per flap angle: [KIAS, KCAS] rows = the stall table's pair, then the calibration rows above its KIAS (normal static source)", cal);
+  const lin = (T, x, i, j) => { let n = 0; while (n < T.length - 2 && x > T[n + 1][i]) n++; const p = T[n], q = T[n + 1]; return p[j] + (q[j] - p[j]) * (x - p[i]) / (q[i] - p[i]); };
+  const kcasOf = (kias, a) => { if (!cal[a]) throw new Error(`flight: no indication table for flaps ${a}`); return lin(cal[a], kias, 0, 1); };
+
   // ---- drag: the engine-off polar of the IM glide (best-glide speed and glide ratio) in fphStep's form CD0 + k·(CL − c)²
   const vbg = num("speed.best_glide", "verified"), LD = num("glide.nm_per_1000ft", "review") * UNIT.NM / (1000 * FT), clmd = clmax(cas(vbg, "0")), c = A.cl0ffs;
   const k = 1 / (2 * LD * (clmd - c));
@@ -390,7 +403,7 @@ async function flightCode() {
   //  least that drag × V; none with the engine stopped, which keeps the IM glide). The fuel flow is bsfc × shaft power.
   const lapse = at(AC + "prop.lapse"), rpmR = at(AC + "prop.rpm"), sr = at(AC + "prop.rpmStatic"), CD0v = at(AC + "CD0"), Wn = mass * G0;
   const rpmS = put(AC + "prop.rpmS", "formula", [R(AC + "prop.rpmStatic")], "full-throttle RPM standing still: the middle of the static RPM band", (sr[0] + sr[1]) / 2);
-  put(AC + "prop.m0", "solve", [R(AC + "prop.rpmIdle"), R(AC + "prop.rpmS")], "manifold fraction at idle throttle = (idle RPM / static RPM)²: standing still, the propeller then turns at the idle RPM", (at(AC + "prop.rpmIdle") / rpmS) ** 2, { to: "the idle RPM standing still (engine.idle_rpm)" });
+  const m0 = put(AC + "prop.m0", "solve", [R(AC + "prop.rpmIdle"), R(AC + "prop.rpmS")], "manifold fraction at idle throttle = (idle RPM / static RPM)²: standing still, the propeller then turns at the idle RPM", (at(AC + "prop.rpmIdle") / rpmS) ** 2, { to: "the idle RPM standing still (engine.idle_rpm)" });
   const Ad = put(AC + "prop.Ad", "formula", [R(AC + "prop.D")], "propeller disc area πD²/4 (m²)", Math.PI * D * D / 4);
   const sgC = A.dens(calt * FT), rhoC = A.rho(calt * FT), VC = ktas * KT, pwC = pct * Pw;
   const mC = put("@cruise_m", "solve", [F(CR + "pct_bhp"), F(CR + "gph"), R(AC + "prop.P"), R(AC + "prop.rpm"), R(AC + "prop.lapse"), "code:fphAtm density ratio"],
@@ -442,6 +455,13 @@ async function flightCode() {
   for (const [n, k2] of Object.entries(RNG)) { const v = range(k2, "verified"); put(AC + "spd." + n, "formula", [F(k2)], k2 + ", KIAS [low, high]", v, { show: true }); }
   const app = range("speed.approach_flaps30", "verified");
   put(AC + "spd.vref", "formula", [F("speed.approach_flaps30")], "approach reference: the middle of the flaps-30 approach speeds, KIAS", (app[0] + app[1]) / 2, { show: true });
+  // the same speeds in the simulator's airspeed (KCAS through the indication table; never displayed: a display shows the KIAS above):
+  // fphSpeeds gives v2 = Vy (the climb speed to hold after takeoff) and vref = the approach reference, plus vy, vx and glide; ef = the
+  // engine-failure-after-takeoff glide speed (flaps up figure) at the takeoff flaps, for the coach of the engine-out scenario
+  const tfa = angles[at(AC + "takeoffFlaps")], vc = { v2: kcasOf(at(AC + "spd.vy"), "0"), vref: kcasOf(at(AC + "spd.vref"), String(angles[at(AC + "apprFlaps")])), vy: kcasOf(at(AC + "spd.vy"), "0"),
+    vx: kcasOf(at(AC + "spd.vx"), "0"), glide: kcasOf(at(AC + "spd.glide"), "0"), ef: kcasOf(at(AC + "spd.efNoFlap"), String(tfa)) };
+  put(AC + "vcas", "formula", [R(AC + "spd.vy"), R(AC + "spd.vref"), R(AC + "spd.vx"), R(AC + "spd.glide"), R(AC + "spd.efNoFlap"), R(AC + "takeoffFlaps"), R(AC + "apprFlaps"), R(AC + "cal")],
+    "speeds in KCAS (the simulator's airspeed) through the indication table: v2 and vy = Vy (flaps up), vref = the approach reference (approach flaps), vx, glide (flaps up), ef = the engine-failure-after-takeoff glide speed, flaps-up figure, at the takeoff flaps", vc);
   const LIM = { nzPos: "load.normal_pos_flaps_up", nzNeg: "load.normal_neg_flaps_up", nzPosFlaps: "load.normal_pos_flaps_down", xwind: "wind.max_demo_xwind", esp: "esp.low_speed_protection" };
   for (const [n, k2] of Object.entries(LIM)) { const v = num(k2, "verified"); put(AC + "lim." + n, "formula", [F(k2)], `${k2} (${FM[k2].unit})`, v, { show: true }); }
   const GAL = { total: "fuel.total", usable: "fuel.usable", perTank: "fuel.per_tank", usablePerTank: "fuel.usable_per_tank", reducedPerTank: "fuel.reduced_usable_per_tank" };
@@ -471,8 +491,23 @@ async function flightCode() {
   put(AC + "scn.cruise.ktas", "sourced", [F("perf.cruise_8000_2700_ktas")], "that row's true airspeed (a calibration target, not shown)", ktas);
   put(AC + "scn.cruise.pct", "sourced", [F("perf.cruise_8000_2700_pct_bhp")], "that row's power, fraction of the rated power", pct);
   put(AC + "scn.cruise.v", "formula", [R(AC + "scn.cruise.ktas"), R(AC + "scn.cruise.alt"), "code:fphAtm density ratio"], "start speed in the simulator's IAS (EAS): KTAS × √σ(altitude)", ktas * Math.sqrt(A.dens(calt * FT)));
+  put(AC + "scn.engineout.flaps", "formula", [R(AC + "takeoffFlaps")], "takeoff detent (the engine fails after a normal takeoff)", at(AC + "takeoffFlaps"));
   put(AC + "scn.engineout.eng", "formula", [R(AC + "n")], "the engine that fails: the one engine", 0);
   put(AC + "scn.engineout.ias", "formula", [F("speed.engine_fail_after_to_noflap"), F("speed.engine_fail_after_to_flaps")], "speeds after an engine failure on takeoff [flaps up, flaps down], KIAS (coach)", [num("speed.engine_fail_after_to_noflap", "verified"), num("speed.engine_fail_after_to_flaps", "verified")], { show: true });
+  // what the scenarios start with, in the simulator's units: airspeed (KCAS), position, throttle (n1, the manifold fraction's share
+  // between idle and full) and the engine failure's trigger (a height: an airspeed trigger near the liftoff speed came on the ground or
+  // in ground effect)
+  put(AC + "scn.approach.cas", "formula", [R(AC + "vcas")], "approach start airspeed: the approach reference in KCAS", vc.vref);
+  put(AC + "scn.approach.x", "formula", [], "start on the extended centre line (no lateral offset, m): on the localizer and the glide path", 0);
+  { const ap = at(AC + "apprFlaps"), sgA = A.dens(pat * FT), rhoA = A.rho(pat * FT), VA = vc.vref * KT / Math.sqrt(sgA), gs = A.RWY.gs * Math.PI / 180, qA = 0.5 * rhoA * VA * VA;
+    const DA = qA * S * (CD0v + k * (Wn * Math.cos(gs) / (qA * S) - c) ** 2 + at(AC + "dCDf")[ap]) - Wn * Math.sin(gs), wmA = dCDwm * qA * S;
+    const thr = (m) => { const pw = Pw * Math.sqrt(rpmS * rpmS * m * sgA ** (lapse - 1) + (60 * VA / (D * Jz)) ** 2) / rpmR * sgA ** lapse * m; return momT(etaP * pw, VA, rhoA) + (pw >= wmA * VA ? 1 : pw / (wmA * VA)) * wmA; };
+    if (!(thr(m0) < DA && thr(1) > DA)) throw new Error("flight: the approach glide path needs a throttle outside idle..full");
+    let a = m0, b2 = 1; for (let i = 0; i < 100; i++) { const mid = (a + b2) / 2; if (thr(mid) > DA) b2 = mid; else a = mid; }
+    put(AC + "scn.approach.n1", "solve", [R(AC + "scn.approach.cas"), R("@pattern_ft"), SH("FPH_RWY.gs"), R(AC + "dCDf"), R(AC + "apprFlaps"), R(AC + "CD0"), R(AC + "k"), R(AC + "prop.etaP"), R(AC + "prop.dCDwm"), R(AC + "prop.Jz"), R(AC + "prop.m0"), R(AC + "mass"), R(AC + "S"), "code:fphProp, fphStep drag, fphAtm"],
+      "approach throttle: thrust = drag − W·sin(glide slope) at the start airspeed, height and flaps (bisection on the manifold fraction m, then (m − m0)/(1 − m0))", ((a + b2) / 2 - m0) / (1 - m0), { to: "a steady descent on the glide slope at the approach reference, flaps 30, from the pattern height" }); }
+  put(AC + "scn.cruise.n1", "solve", [R("@cruise_m"), R(AC + "prop.m0")], "cruise throttle: the cruise row's manifold fraction as (m − m0)/(1 − m0)", (mC - m0) / (1 - m0), { to: "the cruise row's power and RPM at its altitude and true airspeed (level flight, by the propeller solve)" });
+  put(AC + "scn.engineout.agl", "formula", [R(AC + "b"), "code:fphStep ground effect exp(−h/(0.25·b))"], "the engine fails when the aircraft, airborne after the takeoff, climbs through one wingspan above the runway (m): out of ground effect (fphStep's ground-effect term is under 2 % there), in the initial climb", b);
 
   // ---- checks: kinds, display rule (verified facts only, at any depth), every table has its entry
   const KINDS = new Set(["formula", "solve", "sourced", "shared"]), leaves = (key, seen = new Set()) => { if (seen.has(key)) return []; seen.add(key);

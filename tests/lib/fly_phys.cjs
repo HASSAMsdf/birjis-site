@@ -8,10 +8,12 @@
 //   H.encode(r.rows)                       // the snapshot text of the rows (exact: see encode)
 //
 // What a run does, tick by tick (1/60 s, as flyFrame in 168-p8f~per-frame.js):
-//   1. the scripted pilot of the scenario (PILOTS[scn]) sets the stick, rudder, lever, flaps, gear and autopilot through the same
-//      fields and setters the overlay uses (fphSetLever, fphSetFlaps, fphSetGear, s.inp, s.ap: see flyAction in 166-p8f~overlay.js);
+//   1. the scripted pilot of the scenario (KEY_PILOTS[key][scn] when the aircraft has its own, else PILOTS[scn]) sets the stick,
+//      rudder, lever, flaps, gear and autopilot through the same fields and setters the overlay uses (fphSetLever, fphSetFlaps,
+//      fphSetGear, s.inp, s.ap: see flyAction in 166-p8f~overlay.js);
 //   2. appTick: the two lines of flyInputs (168:10,13) that change the physics state: the brakes follow the parking brake, and the
-//      scenario's engine failure (s.failAt) happens when the IAS reaches it;
+//      scenario's engine failure (s.failAt) happens when the IAS reaches it, or (failAt.agl, the c172's) when the aircraft, airborne,
+//      climbs through that height (m);
 //   3. fphUpdate(s, 1/60) (161-p8p.js), which sub-steps at 90 Hz.
 // Turbulence is off in every scenario (o.turb unset), so nothing calls Math.random and a run is deterministic.
 //
@@ -47,7 +49,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // the two lines of flyInputs (168-p8f~per-frame.js:10,13) that change the physics state
 function appTick(P, s) {
   if (s.parkBrake) s.brake = 1;
-  if (s.failAt && !s.failDone && P.fphInfo(s).ias >= s.failAt.ias) { s.eng[s.failAt.eng] = false; s.failDone = true; }
+  if (s.failAt && !s.failDone && (s.failAt.agl !== undefined ? !s.ground && s.last.agl >= s.failAt.agl : P.fphInfo(s).ias >= s.failAt.ias)) { s.eng[s.failAt.eng] = false; s.failDone = true; }
 }
 // rudder that holds runway heading 000 and the centre line (an engine failure yaws the aircraft); inp.y > 0 yaws right
 const rudderHold = (P, s, i) => clamp(-P.fphAng(i.hdg) * 0.5 - s.p.x * 0.02, -1, 1);
@@ -63,7 +65,7 @@ function takeoffPilot(P, s, t) {
 const ACT = {
   appr: (P, s) => { s.ap.appr = !s.ap.appr; if (!s.ap.appr) { s.ap.lat = "HDG"; s.ap.vert = "ALT"; } },
   hdg: (P, s, d) => { s.ap.on = true; s.ap.hdg = (s.ap.hdg + d * 10 + 360) % 360; s.ap.lat = "HDG"; s.ap.appr = false; },
-  alt: (P, s, d) => { s.ap.on = true; s.ap.alt = P.fphApAlt(s, s.ap.alt + d * 1000).v; s.ap.vert = "ALT"; s.ap.appr = false; },
+  alt: (P, s, d, step = 1000) => { s.ap.on = true; s.ap.alt = P.fphApAlt(s, s.ap.alt + d * step).v; s.ap.vert = "ALT"; s.ap.appr = false; },   // step 1000 = with Shift, 100 without
   spd: (P, s, d) => { s.ap.on = true; s.ap.spd = Math.max(110, Math.min(380, s.ap.spd + d * 5)); s.ap.athr = true; },
 };
 // a pilot that runs a timetable of actions [time s, fn] once each
@@ -78,6 +80,36 @@ const PILOTS = {
   cruise: () => timetable([[10, (P, s) => { for (let k = 0; k < 3; k++) ACT.hdg(P, s, 1); }], [25, (P, s) => ACT.alt(P, s, 1)], [45, (P, s) => { ACT.spd(P, s, 1); ACT.spd(P, s, 1); }]]),
 };
 
+// the Cessna 172's own pilots (its scenarios start differently: 161-p8p.js fphScenarioOwn). Gains and times are the test pilot's, not
+// the aircraft's; the speeds come from the aircraft (fphSpeeds: vr = 1.2 × the 1 g stall speed, v2 = its Vy; A.vcas.ef; scn.approach.n1).
+const pitchTo = (i, th) => clamp((th - i.pitch) * 0.08, -0.3, 0.6);
+// takeoff: brakes off after 1 s, full throttle, at VR a firm pull until the wheels leave, then the climb speed v2 held by pitch (at
+// least 5° below 50 ft, so it does not settle back), flaps up above 200 ft; fixed gear
+function c172Climb(P, s, t) {
+  const i = P.fphInfo(s), sp = P.fphSpeeds(s);
+  if (t >= 1) { s.parkBrake = false; s.brake = 0; P.fphSetLever(s, 1); }
+  s.inp.p = s.ground ? (i.ias >= sp.vr ? 0.7 : 0) : pitchTo(i, clamp(7 + 0.8 * (i.ias - sp.v2), i.agl < 50 ? 5 : 0, 12)); s.inp.r = 0; s.inp.y = rudderHold(P, s, i);
+  if (!s.ground && i.agl > 200 && s.flapsT > 0) P.fphSetFlaps(s, 0);
+}
+// engine failure after takeoff: until it comes, the takeoff; then throttle closed, the engine-failure glide speed held by pitch, a
+// flare below 20 ft, straight ahead, brakes on the ground
+function c172EngineOut(P, s, t) {
+  if (!s.failDone) return c172Climb(P, s, t);
+  const i = P.fphInfo(s); P.fphSetLever(s, 0); s.inp.r = 0; s.inp.y = rudderHold(P, s, i);
+  if (s.ground) { s.inp.p = 0; s.brake = 1; return; }
+  s.inp.p = pitchTo(i, i.agl < 20 ? 5 : clamp(-3 + 0.8 * (i.ias - s.A.vcas.ef), -10, 8));
+}
+const KEY_PILOTS = { c172: {
+  takeoff: () => c172Climb,
+  engineout: () => c172EngineOut,
+  // the scenario starts on the glide path on autopilot without auto-thrust, flaps full: arm APPR, and the throttle holds vref from the
+  // scenario's own setting
+  approach: () => { const tt = timetable([[0, (P, s) => ACT.appr(P, s)]]);
+    return (P, s, t) => { tt(P, s, t); P.fphSetLever(s, clamp(s.A.scn.approach.n1 + 0.04 * (P.fphSpeeds(s).vref - P.fphInfo(s).ias), 0, 1)); }; },
+  // the scenario starts on autopilot in level flight: turn 30° right, then climb 300 ft (three steps without Shift) at full throttle
+  cruise: () => timetable([[10, (P, s) => { for (let k = 0; k < 3; k++) ACT.hdg(P, s, 1); }], [25, (P, s) => { for (let k = 0; k < 3; k++) ACT.alt(P, s, 1, 100); P.fphSetLever(s, 1); }]]),
+} };
+
 // one sample of the state: every field the physics integrates or decides, engine arrays whole
 const FIELDS = ["t", "p[x,y,z]", "v[x,y,z]", "q[x,y,z,w]", "mass", "fuel", "tank[L,C,R]", "fuelUsed", "zfm", "flaps", "flapsT", "gear", "gearT", "spoil", "lever", "brake", "parkBrake", "ground", "mains",
   "n1[]", "eng[]", "ff[]", "flame[]", "ap[on,athr,lat,vert,appr,alt,hdg,spd,vs]", "last[alpha,gamma,nz,agl,beta]", "ev[stall,floor,overspeed,flapWarn,gearWarn,tail,ceiling,crash]", "failDone", "prevIas"];
@@ -91,7 +123,8 @@ function sample(s, t) {
 
 // run one scenario: sec seconds at 60 Hz, a row every `every` seconds (row 0 = the start state)
 function run(P, key, scn, opts = {}) {
-  const sec = opts.sec || 60, every = opts.every || 1, HZ = 60, pilot = opts.pilot || (PILOTS[scn] ? PILOTS[scn]() : () => {});
+  const sec = opts.sec || 60, every = opts.every || 1, HZ = 60, own = KEY_PILOTS[key] && KEY_PILOTS[key][scn],
+    pilot = opts.pilot || (own ? own() : PILOTS[scn] ? PILOTS[scn]() : () => {});
   const s = P.fphScenario(key, scn, opts.o || {}), rows = [sample(s, 0)], N = Math.round(sec * HZ), K = Math.round(every * HZ);
   for (let k = 1; k <= N; k++) { pilot(P, s, (k - 1) / HZ); appTick(P, s); P.fphUpdate(s, 1 / HZ); if (k % K === 0) rows.push(sample(s, k / HZ)); }
   return { key, scn, s, rows };
@@ -104,4 +137,4 @@ const exact = (v) => (typeof v === "number" ? (Object.is(v, -0) ? "-0" : Number.
 const encodeRow = (row) => JSON.stringify(exact(row));
 const encode = (rows) => rows.map(encodeRow);
 
-module.exports = { ROOT, PHYS_FILES, manifest, physFiles, load, evalIn, run, sample, FIELDS, PILOTS, ACT, appTick, encode, encodeRow, exact };
+module.exports = { ROOT, PHYS_FILES, manifest, physFiles, load, evalIn, run, sample, FIELDS, PILOTS, KEY_PILOTS, ACT, appTick, encode, encodeRow, exact };

@@ -91,11 +91,26 @@ function fphNew(key,o){
   if(o.wind) s.wind.set(o.wind[0],0,o.wind[1]); s.turb=o.turb||0;
   s.last.gamma=Math.atan2(s.v.y,Math.max(1,Math.hypot(s.v.x,s.v.z))); s.last.agl=Math.max(0,s.p.y-A.hm); return s;
 }
-/* speeds that depend on weight and flap setting, in knots IAS: 1g stall, rotation, V2 and approach reference */
+/* speeds that depend on weight and flap setting, in knots of the simulator's airspeed (fphInfo().ias): 1g stall, rotation, V2 and approach reference.
+   An aircraft with its own speeds (A.vcas, the c172: KCAS of verified KIAS figures) gives v2 = its climb speed Vy, vref = its approach reference, and
+   vy, vx, glide; a display converts them with fphKias (the verified KIAS figures themselves are A.spd). */
 function fphSpeeds(s,flaps){
   const A=s.A, f=flaps===undefined?s.flaps:flaps, CLm=fphLerpArr(A.CLmax,f), vs=Math.sqrt(2*s.mass*FPH_G/(1.225*A.S*CLm))/FPH_KT;
-  return {vs1g:vs,vr:vs*1.2,v2:vs*1.25,vref:vs*1.23};
+  const r={vs1g:vs,vr:vs*1.2,v2:vs*1.25,vref:vs*1.23};
+  if(A.vcas){ r.v2=A.vcas.v2; r.vref=A.vcas.vref; r.vy=A.vcas.vy; r.vx=A.vcas.vx; r.glide=A.vcas.glide; }
+  return r;
 }
+/* airspeed indication (A.cal: per flap angle, [KIAS, KCAS] rows, both increasing). The simulator flies in calibrated airspeed (its ias is the equivalent
+   airspeed, which is the calibrated one down low); fphKias gives the indicated airspeed a display shows, fphCas the reverse. Between two angles' tables the
+   result is mixed by the flap angle (A.flaps labels in degrees); beyond a table's ends its end segment is extended. Without A.cal both return their input. */
+const fphCalLin=(T,x,a,b)=>{ let i=0; while(i<T.length-2&&x>T[i+1][a]) i++; const p=T[i], q=T[i+1]; return p[b]+(q[b]-p[b])*(x-p[a])/(q[a]-p[a]); };
+function fphCalAt(s,v,flaps,a,b){
+  const A=s.A; if(!A.cal) return v; const deg=fphLerpArr(A.flaps.map(Number),flaps===undefined?s.flaps:flaps), ks=Object.keys(A.cal).map(Number).sort((x,y)=>x-y);
+  if(ks.length<2) return fphCalLin(A.cal[ks[0]],v,a,b);
+  let j=0; while(j<ks.length-2&&deg>ks[j+1]) j++; const t=fphClamp((deg-ks[j])/(ks[j+1]-ks[j]),0,1), u=fphCalLin(A.cal[ks[j]],v,a,b);
+  return u+(fphCalLin(A.cal[ks[j+1]],v,a,b)-u)*t;
+}
+const fphKias=(s,cas,flaps)=>fphCalAt(s,cas,flaps,1,0), fphCas=(s,kias,flaps)=>fphCalAt(s,kias,flaps,0,1);
 function fphInfo(s){
   const at=fphAtm(s.p.y), e=fphEuler(s.q), V=s.v.clone().sub(s.wind).length(), ias=V*Math.sqrt(at.dens)/FPH_KT;
   const o={ias,tas:V/FPH_KT,gs:Math.hypot(s.v.x,s.v.z)/FPH_KT,mach:V/at.a,alt:s.p.y/FPH_FT,vs:s.v.y/FPH_FT*60,hdg:e.hdg,pitch:e.pitch,bank:e.bank,aoa:s.last.alpha/FPH_D,
@@ -237,7 +252,7 @@ function fphStep(s,dt){
     /* pitch: stick (or autopilot) adds to the load factor that holds the present flight path; alpha is limited below the stall (protection) */
     const nzBase=Math.cos(gam)/Math.max(0.35,Math.cos(Math.min(Math.abs(ph),1.2))), fl=(!apOn||s.ap.vert!=="GS")?fphFlare(s,dt):null;
     let pit=apOn?cmd.apNz:(inp.p*(inp.p>0?1.0:0.8)+(fl===null?0:fl)); if(!apOn&&fl!==null&&inp.p>0.05) pit=Math.max(pit,inp.p);
-    let nzCmd=fphClamp(nzBase+pit,-0.6,2.4);
+    let nzCmd=A.lim?fphClamp(nzBase+pit,A.lim.nzNeg,s.flaps>0?A.lim.nzPosFlaps:A.lim.nzPos):fphClamp(nzBase+pit,-0.6,2.4);   /* A.lim: the aircraft's limit load factors */
     if(s.protect){ if(th>0.45) nzCmd=Math.min(nzCmd,nzBase-(th-0.45)*3.5); if(th<-0.26) nzCmd=Math.max(nzCmd,nzBase+(-0.26-th)*3.5); }      /* pitch attitude protection: about +26 and -15 deg */
     let aReq=(nzCmd*s.mass*FPH_G/Math.max(1,qd*A.S)-CL0-0.10*ge*(1-0.5*s.spoil))/A.CLa; aReq=fphClamp(aReq,-0.12,s.protect?as-0.035:as+0.12);
     wx=fphClamp(1.5*(aReq-alpha),-A.qmax*1.3,A.qmax*1.3);
@@ -262,6 +277,7 @@ function fphStep(s,dt){
   const ax=new V3(wx,wy,wz), w=ax.length(); if(w>1e-7){ ax.multiplyScalar(1/w); s.q.multiply(new THREE.Quaternion().setFromAxisAngle(ax,w*dt)).normalize(); }
   if(A.alphaFloor!==false){ if(s.protect&&!s.ground&&alpha>as-0.07){ s.ev.floor=true; s.lever=Math.max(s.lever,0.98); } else if(s.ev.floor&&alpha<as-0.12){ s.ev.floor=false; } }
   s.last.alpha=alpha; s.last.nz=Lm/(s.mass*FPH_G); s.last.agl=Math.max(0,s.p.y-A.hm); s.last.beta=beta;
+  if(A.lim) s.ev.overG=!s.ground&&(s.last.nz>(s.flaps>0?A.lim.nzPosFlaps:A.lim.nzPos)||s.last.nz<A.lim.nzNeg);   /* over the limit load (flaps up / any flaps) */
   s.ev.overspeed=ias/FPH_KT>A.Vmo||mach>A.Mmo; s.ev.gearWarn=!gearDown&&s.last.agl<150*FPH_FT&&s.v.y<0&&!s.ground; s.ev.flapWarn=ias/FPH_KT>fphLerpArr(A.vfe,s.flaps)+5; if(s.ev.tail&&!s.ground&&s.last.agl>15) s.ev.tail=false;   /* the tail-strike flag was never cleared: the red warning and Maysaloon's «lower the nose» repeated for the whole flight */
   fphBurn(s,dt);   /* fuel flow = thrust x sfc (a propeller engine: bsfc x shaft power), drawn from the tanks; empty tanks flame the engines out */
   const cm=fphCeilFt(s)*FPH_FT, hc=cm+500*FPH_FT; s.ev.ceiling=s.p.y>=cm+250*FPH_FT;     /* zoom climbs are damped above ceiling + 250 ft; hard safety clamp at ceiling + 500 ft */
@@ -279,19 +295,40 @@ const FPH_SCN={
   cruise:{ar:"رحلة على ارتفاع الطيران",d:"طيران حر على ارتفاع الرحلات. جرّب الطيار الآلي والارتفاعات والاتجاهات، ثم انزل إلى المدرج من قائمة السيناريوهات."},
   engineout:{ar:"فشل محرك أثناء الإقلاع",d:"سيتعطل أحد المحركات بعد سرعة القرار. حافظ على الاتجاه بالدفّة، واستمر بالإقلاع، وارفع العجلات، ولا تتجاوز سرعة الأمان V2."}
 };
+/* the start poses every aircraft shares: the threshold of runway 36 heading 000, and the cruise start east of the airport heading 090 */
+const fphRwyStart=(key,o)=>fphNew(key,Object.assign({pos:[0,FPH_AC[key].hm-0.12,40],hdg:0},o));
+const fphCruiseStart=(key,alt,o)=>fphNew(key,Object.assign({pos:[0,alt*FPH_FT,6000],hdg:90},o));
+/* an aircraft with its own scenario rows (A.scn, the c172: generated, every number in FPH_PROV) and start masses (FPH_M0). A scenario it has no row for
+   (the gate) starts on the runway. Approach: on the localizer and the glide path at the approach reference, approach flaps and the throttle that holds
+   the glide path; autopilot on in ALT/HDG (arm APPR to couple), auto-thrust as the row says. Cruise: the cruise row's altitude, airspeed and throttle,
+   autopilot on, no auto-thrust. Engine failure: engine R.eng when the aircraft climbs through the height R.agl (m) after takeoff. */
+function fphScenarioOwn(key,name,o){
+  const A=FPH_AC[key], R=A.scn[name], m=FPH_M0[key][name]; let s;
+  if(name==="approach"){
+    s=fphNew(key,{pos:[o.offset===undefined?R.x:o.offset,R.alt*FPH_FT,R.z],hdg:0,ias:R.cas,flaps:R.flaps,n1:R.n1,mass:m});
+    s.ap.on=true; s.ap.athr=R.athr; s.ap.spd=R.cas; s.ap.hdg=0; s.ap.alt=R.alt; s.ap.vert="ALT"; s.ap.lat="HDG";
+  } else if(name==="cruise"){
+    s=fphCruiseStart(key,R.alt,{ias:R.v,n1:R.n1,mass:m}); s.ap.on=true; s.ap.athr=false; s.ap.spd=R.v; s.ap.alt=R.alt; s.ap.hdg=90; s.ap.vert="ALT"; s.ap.lat="HDG";
+  } else {
+    s=fphRwyStart(key,{flaps:R.flaps,mass:m}); s.parkBrake=true;
+    if(name==="engineout") s.failAt={eng:R.eng,agl:R.agl};   /* by height, not airspeed (flyInputs, 168) */
+  }
+  return s;
+}
 function fphScenario(key,name,o){
   o=o||{}; const A=FPH_AC[key]; let s;
-  if(name==="gate"&&o.L&&typeof fkGatePose==="function"){
+  if(A.scn){ if(!A.scn[name]) name="takeoff"; s=fphScenarioOwn(key,name,o); }
+  else if(name==="gate"&&o.L&&typeof fkGatePose==="function"){
     const gp=fkGatePose(key,o.L); s=fphNew(key,{pos:gp.pos,hdg:gp.hdg,flaps:0,mass:key==="a380"?480000:key==="b747"?380000:72000}); s.parkBrake=true; s.eng.fill(false); s.taxi=true;
   } else if(name==="approach"){
     const d=13500, y=2000*FPH_FT, ias=key==="a380"?172:key==="b747"?168:178;
     s=fphNew(key,{pos:[o.offset===undefined?-420:o.offset,y,d],hdg:0,ias,flaps:1,gear:0,n1:0.35,mass:key==="a380"?330000:key==="b747"?280000:58000});
     s.ap.on=true; s.ap.athr=true; s.ap.spd=ias; s.ap.hdg=0; s.ap.alt=2000; s.ap.vert="ALT"; s.ap.lat="HDG";
   } else if(name==="cruise"){
-    const alt=35000, ias=key==="a380"?270:key==="b747"?275:250; s=fphNew(key,{pos:[0,alt*FPH_FT,6000],hdg:90,ias,gear:0,n1:0.7,mass:key==="a380"?340000:key==="b747"?330000:60000});
+    const alt=35000, ias=key==="a380"?270:key==="b747"?275:250; s=fphCruiseStart(key,alt,{ias,gear:0,n1:0.7,mass:key==="a380"?340000:key==="b747"?330000:60000});
     s.ap.on=true; s.ap.athr=true; s.ap.spd=ias; s.ap.alt=alt; s.ap.hdg=90; s.ap.vert="ALT"; s.ap.lat="HDG";
   } else {
-    s=fphNew(key,{pos:[0,A.hm-0.12,40],hdg:0,flaps:A.takeoffFlaps,mass:key==="a380"?(name==="engineout"?420000:480000):key==="b747"?(name==="engineout"?340000:380000):(name==="engineout"?68000:72000)}); s.parkBrake=true;
+    s=fphRwyStart(key,{flaps:A.takeoffFlaps,mass:key==="a380"?(name==="engineout"?420000:480000):key==="b747"?(name==="engineout"?340000:380000):(name==="engineout"?68000:72000)}); s.parkBrake=true;
     if(name==="engineout") s.failAt={eng:A.n===4?0:1,ias:fphSpeeds(s).vr-8};
   }
   fphFuelInit(s,name,o); s.scn=name; return s;

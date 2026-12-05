@@ -15,7 +15,13 @@
 //     gives the stall table's KCAS in fphSpeeds; the c172 is still refused by flyStart (until D7).
 //  4. the propeller branch and the flags (D4), set by FPH_AC.c172 only: static full-throttle RPM inside the verified engine.static_rpm band,
 //     fuel flow = bsfc × shaft power from both wing tanks, no reverse, fixed gear, no auto-thrust, no alpha floor, a stopped engine windmills.
-// --update rewrites the snapshots from today's code: only for an intended airliner change, said so in the commit message.
+//  5. the Cessna 172 scenarios (D5), flown by its own pilots (tests/lib/fly_phys.cjs KEY_PILOTS) and stored bit-exactly in
+//     tests/fly_phys_c172.json: the takeoff starts on the runway (the gate is sanitised to it: no pushback, no taxi, no cargo) and lifts off
+//     inside the runway and climbs; the engine-out stops engine 0 in the air at its height; the approach starts on the localizer and the
+//     glide path, couples, and never has auto-thrust; the cruise turns and climbs; the speeds come from the verified V-speeds through the
+//     indication table; the limit load factors bound the command and set the over-g warning.
+// --update rewrites the airliner snapshots from today's code: only for an intended airliner change, said so in the commit message.
+// --update-c172 rewrites the c172 snapshots: for an intended c172 physics or scenario change, said so in the commit message.
 'use strict';
 const fs = require("fs"), path = require("path");
 const H = require("./lib/fly_phys.cjs");
@@ -35,7 +41,7 @@ function compare(got, want) { const bad = [];
     const r = g.findIndex((x, i) => x !== w[i]); if (r >= 0) bad.push(`${id} at ${r * EVERY} s: ${firstDiff(g[r], w[r])}`); }
   return bad; }
 // one row per line, so a diff of the file shows the seconds that moved
-const write = (runs) => fs.writeFileSync(SNAP, `{"format":${JSON.stringify(FORMAT)},"hz":60,"sec":${SEC},"every":${EVERY},"pilots":"tests/lib/fly_phys.cjs PILOTS","fields":${JSON.stringify(H.FIELDS)},"runs":{\n`
+const write = (runs, file = SNAP, pilots = "PILOTS") => fs.writeFileSync(file, `{"format":${JSON.stringify(FORMAT)},"hz":60,"sec":${SEC},"every":${EVERY},"pilots":"tests/lib/fly_phys.cjs ${pilots}","fields":${JSON.stringify(H.FIELDS)},"runs":{\n`
   + Object.entries(runs).map(([id, rows]) => `${JSON.stringify(id)}:[\n${rows.join(",\n")}\n]`).join(",\n") + "\n}}\n");
 
 const t0 = Date.now(), A = flyAll(), B = flyAll();
@@ -144,6 +150,75 @@ if (H.manifest().includes(C7F)) {
   // fuel: the centre-line engine draws from both wing tanks alike; fphInfo gives the RPM (for the c172 only)
   { const s = tick(rwy(), 20, (s) => Q.fphSetLever(s, 1)), b = H.load().fphNew("b737", {});
     ok(s.fuelUsed > 0 && s.tank[0] === s.tank[2] && s.tank[1] === 0 && Q.fphInfo(s).rpm.length === 1 && !("rpm" in Q.fphInfo(b)), `the one engine on the centre line burns ${(s.fuelUsed * 1000).toFixed(0)} g from both wing tanks alike (no centre tank); fphInfo(s).rpm for the c172, none for an airliner`); }
+
+  // ---- 5. the c172 scenarios (D5), flown by KEY_PILOTS.c172 and stored bit-exactly next to the airliner snapshots
+  const C172_SNAP = path.join(H.ROOT, "tests/fly_phys_c172.json"), flyC = () => { const R = H.load(), out = {}; for (const sc of SCENARIOS) out[`c172/${sc}`] = H.encode(H.run(R, "c172", sc, { sec: SEC, every: EVERY }).rows); return out; };
+  const CA = flyC(), CB = flyC();
+  { const d = compare(CA, CB); ok(!d.length, `c172 deterministic: two fresh vms fly its ${SCENARIOS.length} scenarios bit for bit ${d.slice(0, 3).join(" | ")}`); }
+  if (process.argv.includes("--update-c172")) { write(CA, C172_SNAP, "KEY_PILOTS.c172"); console.log(`wrote ${path.relative(H.ROOT, C172_SNAP)} (${Math.round(fs.statSync(C172_SNAP).size / 1024)} KB)`); }
+  const CS = fs.existsSync(C172_SNAP) ? JSON.parse(fs.readFileSync(C172_SNAP, "utf8")) : null;
+  ok(CS && CS.format === FORMAT && CS.hz === 60 && CS.sec === SEC && CS.every === EVERY && JSON.stringify(CS.fields) === JSON.stringify(H.FIELDS) && Object.keys(CS.runs).length === SCENARIOS.length,
+    `${path.relative(H.ROOT, C172_SNAP)}: the ${SCENARIOS.length} c172 runs in the airliner snapshots' format`);
+  if (CS) { const d = compare(CA, Object.fromEntries(Object.entries(CS.runs).map(([id, rows]) => [id, rows.map(H.encodeRow)])));
+    ok(!d.length, `the c172 flies bit-identically to its snapshots (${SCENARIOS.length} runs × ${SEC / EVERY + 1} rows; a c172 change rewrites them with --update-c172) ${d.slice(0, 4).join(" | ")}`); }
+
+  // the scenarios themselves, tick by tick
+  const R = H.load(), RC = R.FPH_AC.c172, I = (s) => R.fphInfo(s), N = SEC * 60;
+  const fly = (sc, each) => { const s = R.fphScenario("c172", sc), pilot = H.KEY_PILOTS.c172[sc] ? H.KEY_PILOTS.c172[sc]() : () => {};
+    for (let k = 1; k <= N; k++) { pilot(R, s, (k - 1) / 60); const pre = { ground: s.ground, agl: s.last.agl, failDone: s.failDone }; H.appTick(R, s); R.fphUpdate(s, 1 / 60); if (each) each(s, k / 60, pre); } return s; };
+  // takeoff: from the runway threshold, parking brake set, engine running, takeoff flaps; lifts off inside the runway and climbs
+  { let lift = null, back = 0, low = 1e9; const s0 = R.fphScenario("c172", "takeoff"), y0 = s0.p.y;
+    const s = fly("takeoff", (s, t, pre) => { if (pre.ground && !s.ground && !lift) lift = { t, z: s.p.z, ias: I(s).ias }; if (lift && !pre.ground && s.ground) back++; if (t > SEC - 20) low = Math.min(low, s.v.y); });
+    const roll = lift ? (s0.p.z - lift.z) / R.FPH_FT : NaN;
+    ok(s0.scn === "takeoff" && s0.ground && s0.parkBrake && s0.eng.every(Boolean) && s0.flapsT === RC.scn.takeoff.flaps && s0.p.z === 40 && Math.abs(y0 - (RC.hm - 0.12)) < 1e-12 && !s0.taxi && !s0.failAt,
+      `c172 takeoff starts on the runway threshold: parking brake set, engine running, takeoff flaps ${RC.flaps[RC.scn.takeoff.flaps]}, no gate, taxi or engine failure`);
+    ok(lift && lift.z > -R.FPH_RWY.len && !back && !s.ground && I(s).agl > 200 && low > 0 && !s.ev.crash && !s.ev.stall && s.flapsT === 0,
+      `c172 takeoff lifts off inside the runway (${lift ? Math.round(roll) : "-"} ft of ground roll at ${lift ? lift.ias.toFixed(1) : "-"} KCAS, runway ${Math.round(R.FPH_RWY.len / R.FPH_FT)} ft), never touches again and climbs: ${Math.round(I(s).agl)} ft AGL at ${SEC} s, climbing the whole last 20 s, flaps up`); }
+  // the gate: the c172 has no gate row, so the gate (and any unknown name) starts as the takeoff does, with no pushback, taxi or cargo
+  { const g = R.fphScenario("c172", "gate", { L: {} }), t = R.fphScenario("c172", "takeoff");
+    ok(g.scn === "takeoff" && H.encodeRow(H.sample(g, 0)) === H.encodeRow(H.sample(t, 0)) && !g.taxi && g.eng.every(Boolean) && R.fphScenario("c172", "no-such").scn === "takeoff",
+      "c172 gate → takeoff: the same start state bit for bit (no gate pose, pushback, taxi or engines off); an unknown scenario name does the same"); }
+  // engine-out: the takeoff, then engine 0 stops when the aircraft, airborne, climbs through scn.engineout.agl (one wingspan)
+  { let at = null; const s = fly("engineout", (s, t, pre) => { if (!pre.failDone && s.failDone) at = { t, ground: pre.ground, agl: pre.agl }; });
+    ok(at && !at.ground && at.agl >= RC.scn.engineout.agl && at.agl < RC.scn.engineout.agl + 0.5 && RC.scn.engineout.agl === RC.b && s.eng[0] === false && s.pw[0] === 0 && s.ff[0] === 0 && s.pT[0] === 0 && s.failAt.eng === RC.scn.engineout.eng,
+      `c172 engine-out stops the engine in the air: at ${at ? at.t.toFixed(2) : "-"} s, ${at ? (at.agl / R.FPH_FT).toFixed(1) : "-"} ft AGL (one wingspan, ${(RC.b / R.FPH_FT).toFixed(1)} ft); then shaft power, fuel flow and thrust 0`);
+    console.log(`info c172 engine-out: the pilot glides straight ahead and lands on the runway (${s.ground ? "stopped" : "airborne"}, touchdown ${s.ev.touch ? Math.round(s.ev.touch.sink) + " fpm, on the runway " + s.ev.touch.onRwy : "-"}, crash ${s.ev.crash}); RPM ${s.rpm[0].toFixed(0)}`); }
+  // approach: on the localizer and the glide path from the first tick, at vref, approach flaps, ALT/HDG; arming APPR couples at once;
+  // auto-thrust never on (athr:false in the row and the flag), the throttle stays the pilot's
+  { const s0 = R.fphScenario("c172", "approach"), il = R.fphIls(s0); let athr = 0, lat = null, n = 0, ias = [1e9, -1e9];
+    const s = fly("approach", (s, t) => { if (s.ap.athr) athr++; if (!lat && s.ap.lat === "LOC" && s.ap.vert === "GS") lat = t; if (t > 10) { ias[0] = Math.min(ias[0], I(s).ias); ias[1] = Math.max(ias[1], I(s).ias); } n++; });
+    ok(s0.ap.athr === false && RC.scn.approach.athr === false && Math.abs(il.loc) < 0.05 && Math.abs(il.gs) < 0.05 && Math.abs(I(s0).ias - RC.vcas.vref) < 1e-9 && s0.flaps === RC.apprFlaps && s0.ap.on && s0.ap.vert === "ALT",
+      `c172 approach starts on profile: localizer ${il.loc.toFixed(3)}°, glide slope ${il.gs.toFixed(3)}°, at vref ${RC.vcas.vref} KCAS (${R.fphKias(s0, RC.vcas.vref).toFixed(1)} KIAS), flaps ${RC.flaps[RC.apprFlaps]}, autopilot ALT/HDG, no auto-thrust`);
+    ok(!athr && lat !== null && lat < 1 && s.ap.lat === "LOC" && s.ap.vert === "GS" && Math.abs(R.fphIls(s).gs) < 0.2 && Math.abs(R.fphIls(s).loc) < 0.2 && ias[0] > RC.vcas.vref - 3 && ias[1] < RC.vcas.vref + 3 && !s.ev.crash && I(s).alt < RC.scn.approach.alt - 200,
+      `c172 approach couples LOC/GS at ${lat === null ? "-" : lat.toFixed(2)} s and stays on it (${R.fphIls(s).loc.toFixed(2)}° / ${R.fphIls(s).gs.toFixed(2)}° at ${SEC} s, ${Math.round(I(s).alt)} ft); auto-thrust off in all ${n} ticks; the pilot's throttle holds ${ias[0].toFixed(1)}–${ias[1].toFixed(1)} KCAS`); }
+  // cruise: the cruise row's altitude and throttle, autopilot on without auto-thrust; turns 30° right and climbs 300 ft at full throttle
+  { const s0 = R.fphScenario("c172", "cruise"), s = fly("cruise");
+    ok(Math.abs(I(s0).alt - RC.scn.cruise.alt) < 1e-6 && s0.ap.athr === false && s0.n1[0] === RC.scn.cruise.n1 && Math.abs(R.fphAng(I(s).hdg - 120)) < 3 && Math.abs(I(s).alt - (RC.scn.cruise.alt + 300)) < 60 && s.ap.alt === RC.scn.cruise.alt + 300 && !s.ap.athr && !s.ev.stall && !s.ev.overG,
+      `c172 cruise starts at ${RC.scn.cruise.alt} ft on autopilot, no auto-thrust; turns to ${Math.round(I(s).hdg)} and climbs to ${Math.round(I(s).alt)} ft (target ${s.ap.alt}) at ${I(s).ias.toFixed(1)} KCAS, no stall`); }
+  // speeds: fphSpeeds' v2 / vref / vy / vx / glide are A.vcas, the verified KIAS figures (A.spd) in KCAS through the indication table; fphKias
+  // gives them back and fphCas inverts it; an airliner (no A.cal) passes through unchanged
+  { const s = R.fphNew("c172", {}), sp = R.fphSpeeds(s), ang = RC.flaps.map(Number), d = (a) => ang.indexOf(a);
+    const pairs = [["v2", "vy", 0], ["vref", "vref", RC.apprFlaps], ["vy", "vy", 0], ["vx", "vx", 0], ["glide", "glide", 0], ["ef", "efNoFlap", RC.takeoffFlaps]];
+    const bad = pairs.filter(([v, k, f]) => Math.abs(R.fphKias(s, RC.vcas[v], f) - RC.spd[k]) > 1e-9 || (v !== "ef" && sp[v] !== RC.vcas[v]) || Math.abs(R.fphCas(s, RC.spd[k], f) - RC.vcas[v]) > 1e-9);
+    const b = H.load().fphNew("b737", {});
+    ok(!bad.length && d(0) === 0 && R.fphKias(b, 150, 2) === 150 && R.fphCas(b, 150, 2) === 150 && sp.vr === sp.vs1g * 1.2,
+      `c172 speeds from the verified V-speeds: ${pairs.map(([v, k, f]) => `${v} ${RC.vcas[v]} KCAS = ${RC.spd[k]} KIAS (flaps ${RC.flaps[f]})`).join(", ")}; airliners have no indication table ${bad.map((x) => x[0]).join(", ")}`); }
+  // the limit load factors (verified load facts): the stick's load-factor command is bounded by them (flaps up / any flaps / negative),
+  // and the over-g warning is set exactly when the load factor in the air is beyond them. With the real limits the shared pitch law
+  // does not reach them by stick (info), so fresh vms lower them to show the bound (a full pull peaks lower than with the real limits,
+  // under the test limit) and the warning (a limit under 1 g: on in level flight)
+  { const pull = (Rx, ias, flaps) => { const s = Rx.fphNew("c172", { pos: [0, 1500, 0], ias, n1: 1, flaps }); s.protect = false; let mx = -9, og = 0, bad = 0; const L = Rx.FPH_AC.c172.lim;
+      for (let k = 0; k < 360; k++) { s.inp.p = k < 240 ? 1 : 0; Rx.fphUpdate(s, 1 / 60); mx = Math.max(mx, s.last.nz); if (s.ev.overG) og++; if (!!s.ev.overG !== (!s.ground && (s.last.nz > (s.flaps > 0 ? L.nzPosFlaps : L.nzPos) || s.last.nz < L.nzNeg))) bad++; } return { mx, og, bad }; };
+    const real = pull(R, 100, 0), realF = pull(R, 85, RC.apprFlaps), Rl = H.load(), Ll = Rl.FPH_AC.c172.lim; Ll.nzPos = 1.15; Ll.nzPosFlaps = 1.1; const lo = pull(Rl, 100, 0), loF = pull(Rl, 85, RC.apprFlaps);
+    const Rw = H.load(); Object.assign(Rw.FPH_AC.c172.lim, { nzPos: 0.95, nzPosFlaps: 0.95 }); const w = pull(Rw, 100, 0);
+    const src = fs.readFileSync(path.join(H.ROOT, "src/js/161-p8p.js"), "utf8");
+    ok(["nzPos", "nzNeg", "nzPosFlaps"].every((k) => PR["FPH_AC.c172.lim." + k].show && PR["FPH_AC.c172.lim." + k].in.every((i) => facts.get(i.slice(5)).status === "verified"))
+      && /nzCmd=A\.lim\?fphClamp\(nzBase\+pit,A\.lim\.nzNeg,s\.flaps>0\?A\.lim\.nzPosFlaps:A\.lim\.nzPos\)/.test(src) && ![real, realF, lo, loF, w].some((r) => r.bad) && lo.mx <= 1.15 && loF.mx <= 1.1 && lo.mx < real.mx - 0.2 && loF.mx < realF.mx - 0.2 && !real.og && w.og > 0,
+      `c172 limit loads from verified facts (${RC.lim.nzPos} / ${RC.lim.nzPosFlaps} with flaps / ${RC.lim.nzNeg} g) bound the stick's command (test limits 1.15 / 1.10 g: a full pull peaks at ${lo.mx.toFixed(2)} / ${loF.mx.toFixed(2)} g instead of ${real.mx.toFixed(2)} / ${realF.mx.toFixed(2)}); ev.overG = beyond them in the air, every tick (a 0.95 g test limit: on for ${w.og} ticks)`);
+    console.log(`info c172 full pull at 100 KCAS with the real limits: ${real.mx.toFixed(2)} g, over-g ${real.og ? "on" : "never"} (the shared pitch law: stick adds up to 1 g to the path-holding load factor, alpha lags by the path rate / 1.5)`); }
+  // the flaps of the 3D model: the flap fraction is the detent over the last detent (4 detents for the c172, 5 for the airliners: /4 as before)
+  ok(/set\("flaps",s\.flaps\/\(A\.flaps\.length-1\)\)/.test(fs.readFileSync(path.join(H.ROOT, "src/js/168-p8f~per-frame.js"), "utf8")) && AIR.every((k) => R.FPH_AC[k].flaps.length === 5) && RC.flaps.length === 4,
+    "the 3D flaps follow the detent over the last detent (168 flyAircraft): full flaps = 1 for the c172's 4 detents, the airliners' 5 unchanged (/4)");
 }
 
 console.log(fails ? `FLY PHYS FAILED: ${fails} of ${n}` : `FLY PHYS OK: ${n} checks (${((Date.now() - t0) / 1000).toFixed(1)} s)`); process.exit(fails ? 1 : 0);

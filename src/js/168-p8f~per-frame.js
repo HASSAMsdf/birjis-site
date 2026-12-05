@@ -10,7 +10,7 @@ function flyInputs(dt){
   s.brake=(FLY.brake||s.parkBrake)?1:0;
   if(s.ap.on&&(Math.abs(s.inp.p)>0.35||Math.abs(s.inp.r)>0.4)){ s.ap.on=false; s.ap.appr=false; flyMsg("تم فصل الطيار الآلي",2); flyApRefresh(); }
   if(s.ground&&FLY.rev&&s.lever>-0.3) FLY.rev=false; if(!s.ground) FLY.rev=false;
-  if(s.failAt&&!s.failDone&&fphInfo(s).ias>=s.failAt.ias){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg("فشل محرك! ثبّت الاتجاه بالدفّة",5); FLY.evLog.push("engine failure"); }
+  if(s.failAt&&!s.failDone&&(s.failAt.agl!==undefined?!s.ground&&s.last.agl>=s.failAt.agl:fphInfo(s).ias>=s.failAt.ias)){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg("فشل محرك! ثبّت الاتجاه بالدفّة",5); FLY.evLog.push("engine failure"); }
 }
 function flyEvents(){
   const s=FLY.s;
@@ -59,7 +59,7 @@ function flyAircraft(info){
   const set=(id,v)=>GL.setAnim(id,cl(v,0,1),false);
   set("aileron",0.5-0.5*cl(stk.r+(s.ap.on&&s.cmd.hasRoll?s.cmd.apRoll/A.pmax:0),-1,1));
   set("elevator",(-cl(stk.p+(s.ap.on?s.cmd.apNz:0),-1,1)*20+25)/45); set("fin",0.5+0.5*cl(stk.y,-1,1));
-  set("flaps",s.flaps/4); set("slats",s.flaps>0.2?1:0); set("spoilers",s.spoil);
+  set("flaps",s.flaps/(A.flaps.length-1)); set("slats",s.flaps>0.2?1:0); set("spoilers",s.spoil);
   ["gear_nose","gear_main","wheels"].forEach(id=>set(id,1-s.gear));
   set("eng_fan",0.12+0.88*nm); set("eng_tr",rev?Math.min(1,Math.max(0,-s.lever)*1.2):0);
   GL.pose();
