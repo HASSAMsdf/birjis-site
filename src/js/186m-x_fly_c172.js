@@ -195,6 +195,11 @@ function c7FlyPanels(){
    factors), a crosswind caution above the demonstrated crosswind (wind.max_demo_xwind), and no
    ALPHA FLOOR, TAIL STRIKE, GEAR or FIFTY / TEN call-outs. Every number drawn is the simulation's state or a verified fact. */
 const c7FlyAStall=s=>{ const A=s.A; return (fphLerpArr(A.CLmax,s.flaps)-fphLerpArr(A.CL0,s.flaps))/A.CLa/FPH_D; };   /* the stall angle of attack at these flaps, degrees */
+/* the autopilot cannot hold what it is asked: without auto-thrust 161 limits its climb by the airspeed (vsCap: nothing at sp.vr, a
+   descent below it), so below vr, in ALT under the selected altitude or in V/S with a climb or level selected, it sinks. The FMA's
+   vertical mode turns amber (here and on the panel, 186n) and the coach asks for power (C7F_B.apslow); the test is in the simulator's
+   own speeds and shows no number */
+const c7FlyApSlow=(s,info)=>{ const ap=s.ap; if(!ap.on||s.ground||s.A.athr!==false||!info||info.ias>=fphSpeeds(s).vr) return false; return ap.vert==="ALT"?info.alt<ap.alt:ap.vert==="VS"&&ap.vs>=0; };
 const c7FlyHorn=(s,info)=>!s.ground&&(s.ev.stall||info.aoa>c7FlyAStall(s)-3);   /* the horn: within 3° of the stall angle (the strip's red AOA margin) */
 const c7FlyXwKt=s=>Math.abs(s.wind.x)/FPH_KT;   /* the runway is 36 (heading 000): the crosswind is the east-west wind */
 const c7FlyXwind=s=>{ const L=s.A.lim; return !!(L&&L.xwind)&&c7FlyXwKt(s)>L.xwind; };
@@ -218,7 +223,7 @@ function c7FlyPFD(g,W,H,k,info,s,ils,bm){
   /* flight mode annunciator: lateral, vertical, autopilot (no thrust mode: the throttle is the pilot's) */
   const fma=[ap.on?(ap.lat==="LOC"?"LOC":"HDG"):"—",ap.on?(ap.vert==="GS"?"G/S":ap.vert==="VS"?"V/S":"ALT"):"—",ap.on?"AP":"AP OFF"];
   const fw=R*0.6, fy=cy-R-Math.max(34,R*0.46)-Math.max(20,R*0.2);
-  fma.forEach((t,i)=>fhText(g,t,cx+(i-1)*fw,fy,Math.max(10,R*0.13),(i===2&&!ap.on)?FH.amb:FH.grn));
+  const slow=c7FlyApSlow(s,info); fma.forEach((t,i)=>fhText(g,t,cx+(i-1)*fw,fy,Math.max(10,R*0.13),(i===2&&!ap.on)||(i===1&&slow)?FH.amb:FH.grn));
 }
 /* RPM (the engine's tachometer: green to the red line, red above it; X when the engine is stopped), then flaps, brakes, angle of attack, g */
 function c7FlyStrip(g,x,y,sz,s,info,rows){
@@ -344,11 +349,15 @@ C7F_B.stall0=["الطائرة ستفقد الرفع! أنزل الأنف للح�
 { const bg=c7Fact("speed.best_glide"); if(bg) C7F_B.glideC=[`توقف المحرك! ثبّت سرعة أفضل انزلاق، ${bg}، واختر حقلاً مناسباً للهبوط أمامك.`,`Engine failure! Hold the best glide speed, ${bg}, and pick a suitable field ahead to land in.`]; }
 c7Extra(["glide","glide2","stall0","glideC"].filter(k=>C7F_B[k]).map(k=>C7F_B[k]));
 const c7FlyGlide=s=>!s.ground&&s.eng[0]===false&&!(s.failDone&&s.failAt);   /* the engine stopped in the air, not by the takeoff scenario's failure */
+/* the autopilot below its speed (c7FlyApSlow above): add power, or take it off and fly by hand */
+C7F_B.apslow=["السرعة منخفضة فلا يستطيع الطيار الآلي تثبيت الارتفاع. زد الدفع.","The airspeed is too low for the autopilot to hold the altitude. Add throttle."];
+c7Extra([C7F_B.apslow]);
 (function(){
   const oC=bobFlightCands, oP=bobFlightPrompt;
   bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)) return c;
     const out=c.map(x=>x.k==="stall"&&s.eng[0]===false?Object.assign({},x,{t:C7F_B.stall0[0]}):x);
     if(c7FlyGlide(s)) out.push({k:"glide",t:C7F_B.glide[0],p:3,cd:1e9,c:C7F_B.glideC?C7F_B.glideC[0]:undefined},{k:"glide2",t:C7F_B.glide2[0],p:2,cd:30000});
+    else if(c7FlyApSlow(s,info)) out.push({k:"apslow",t:C7F_B.apslow[0],p:3,cd:12000});
     return out; };
   bobFlightPrompt=function(s,info,q){ if(!s||!c7Key(s.key)) return oP.apply(this,arguments);
     const ils=fphIls(s), w=FLY_WIND[FLY.opts.wind]||FLY_WIND.calm, F=c7Fact, on=s.eng[0]!==false, rpm=s.rpm?Math.round(s.rpm[0]/10)*10:0;

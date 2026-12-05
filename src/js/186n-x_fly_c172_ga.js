@@ -6,7 +6,8 @@
      simulator's IAS is KCAS) with the airspeed indicator's markings from the VERIFIED speed facts (white = speed.arc_white, green =
      speed.arc_green, yellow = speed.arc_yellow, red from speed.vne; a marking whose fact is not verified is not drawn), the altitude tape
      with the selected altitude, the vertical speed scale, the compass rose with the heading bug and, on an approach, the localizer
-     deviation and the glide slope, and the autopilot's modes along the top;
+     deviation and the glide slope, and the autopilot's modes along the top (the vertical mode amber when the airspeed is too low for
+   the autopilot to hold it, 186m c7FlyApSlow);
    - the MFD: an engine strip (RPM from s.rpm[0] on a dial with the tachometer's red line, engine.tach_redline, up to
      engine.tach_flash_above; the oil pressure on a bar with its verified markings, oil.press_min / press_normal / press_max, and no
      number, the simulation has no oil pressure: its pointer sits in the normal band while the engine runs; the fuel in each wing tank in
@@ -183,7 +184,7 @@ function c7GaPfd(g,h,info,s,ils,ts){
   /* the autopilot's modes: lateral, AP, vertical (green = active), an armed approach in white */
   g.fillStyle="rgba(0,0,0,0.8)"; g.fillRect(0,0,100,5.4); fdLn(g,0,5.4,100,5.4,"#3a4048",0.4);
   if(ap.on){ fdTx(g,ap.lat==="LOC"?"LOC":"HDG",22,2.8,3.4,C.grn); fdTx(g,"AP",50,2.8,3.4,C.grn);
-    fdTx(g,ap.vert==="GS"?"GS":ap.vert==="VS"?"VS "+ap.vs+"FPM":"ALT",76,2.8,3.4,C.grn,"center",600,30);
+    fdTx(g,ap.vert==="GS"?"GS":ap.vert==="VS"?"VS "+ap.vs+"FPM":"ALT",76,2.8,3.4,c7FlyApSlow(s,info)?C.yel:C.grn,"center",600,30);   /* amber: the airspeed is too low for it (186m) */
     if(ap.appr&&ap.lat!=="LOC") fdTx(g,"LOC",34,2.8,2.8,C.wht); if(ap.appr&&ap.vert!=="GS") fdTx(g,"GS",93,2.8,2.8,C.wht); }
 }
 /* ---------- MFD: the engine strip (and, on a 4:3 screen, the moving map, drawn by fhMap over the blit) ---------- */

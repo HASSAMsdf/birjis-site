@@ -5,6 +5,7 @@
 //   ATC        VFR-style lines (takeoff clearance, the pattern at «the usual pattern altitude» with no number, cleared to land,
 //              maintain VFR, the engine-stop answer), no cleared altitude, no flight level / ILS / «the autopilot flares»
 //   over-G     161 s.ev.overG: OVER G and a red G row on the HUD, the coach's line with the verified limit in its caption, evLog once
+//   AP speed   below its airspeed the autopilot cannot hold the altitude (161 vsCap): the FMA's vertical mode amber, the coach asks for power
 //   sound      a piston voice that follows s.rpm[0] (engine-cycle and firing frequencies), the stall horn from c7FlyHorn; none for the 737
 // usage: node tests/fly_c172_d8_test.js     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -132,6 +133,20 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     const ogA = await pg.evaluate(() => { const s = FLY.s, r = { lim: !!s.A.lim }; FLY.paused = true; FLY.evLog = []; s.ev.overG = true; flyEvents(); r.cand = bobFlightCands(s, fphInfo(s)).filter(x => x.k === 'overg').length; r.log = FLY.evLog.length; s.ev.overG = false; FLY.paused = false; return r; });
     ok(!ogA.lim && ogA.cand === 0 && ogA.log === 0, `${L} over-G: nothing for the 737`);
     await stop(pg);
+
+    // ---- 5b. the autopilot below its speed (161 vsCap, no auto-thrust): the FMA's vertical mode amber on the HUD and the panel, the coach asks for power; back with power ----
+    await fly(pg, 'c172', 'cruise');
+    const sl = await pg.evaluate(() => { const s = FLY.s; FLY.paused = true;
+      const fma = view => { flySetView(view); const t = [], f0 = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (x) { t.push([String(x), String(this.fillStyle)]); return f0.apply(this, arguments); };
+        try { for (const id in FD.cv) FD.cv[id].t = -1e9; flyHud(fphInfo(s), performance.now() + 1e5); } finally { CanvasRenderingContext2D.prototype.fillText = f0; } return t.filter(x => x[0] === 'ALT').map(x => x[1]).join(); };
+      const st = () => { const i = fphInfo(s); return { slow: c7FlyApSlow(s, i), cand: bobFlightCands(s, i).filter(c => c.k === 'apslow').length, chase: fma('chase'), cockpit: fma('cockpit') }; };
+      const r = { a: st() }; fphSetLever(s, 0); let t = 0; while (t < 240 && !c7FlyApSlow(s, fphInfo(s))) { flyStepFor(0.5); t += 0.5; } flyStepFor(3); r.b = st();
+      fphSetLever(s, 1); t = 0; while (t < 120 && c7FlyApSlow(s, fphInfo(s))) { flyStepFor(0.5); t += 0.5; } flyStepFor(2); r.c = st();
+      r.col = { amb: FH.amb, yel: C7GC.yel, grn: FH.grn, ggrn: C7GC.grn }; r.tr = ilT(C7F_B.apslow[0]); FLY.paused = false; return r; });
+    await stop(pg);
+    ok(!sl.a.slow && sl.a.chase === sl.col.grn && sl.a.cockpit === sl.col.ggrn && sl.b.slow && sl.b.cand === 1 && sl.b.chase === sl.col.amb && sl.b.cockpit === sl.col.yel && !sl.c.slow && sl.c.cand === 0 && sl.c.chase === sl.col.grn,
+      `${L} autopilot below its speed: ALT amber on the HUD and the panel with the coach's line, green again with power (${JSON.stringify([sl.a, sl.b, sl.c])})`);
+    if (lang === 'en') ok(sl.tr && !AR.test(sl.tr), `${L} autopilot below its speed: the coach's line in English (${sl.tr})`);
 
     // ---- 6. sound (Arabic page only: language-independent): the piston voice follows the RPM, the horn the stall-warning margin ----
     if (lang === 'ar') {
