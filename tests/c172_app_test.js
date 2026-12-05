@@ -312,6 +312,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const tr = await pg.evaluate(() => { const r = {}; for (const ac of ['a380', 'c172']) { setAc(ac); r[ac] = [ilT('مخروط المروحة'), ilT('دوران المروحة')]; } return r; });
     ok(tr.a380[0] === 'Fan spinner' && tr.a380[1] === 'Fan rotation', 'A380 in English keeps «Fan spinner» and «Fan rotation»: ' + JSON.stringify(tr.a380));
     ok(tr.c172[0] === 'Propeller spinner' && tr.c172[1] === 'Propeller turning', 'the Cessna in English says «Propeller spinner» and «Propeller turning»: ' + JSON.stringify(tr.c172));
+    // a Cessna text the dictionary has no entry for as a whole and can only half translate (it knows «انهيار» alone): the Cessna's
+    // English on every aircraft, while the whole word keeps the dictionary's
+    const half = await pg.evaluate(() => { c7Extra([['انهيار: زززز ججج', 'Stall: test words']]); const r = {}; for (const ac of ['a380', 'c172']) { setAc(ac); r[ac] = [ilT('انهيار: زززز ججج'), ilT('انهيار')]; } return r; });
+    ok(half.a380[0] === 'Stall: test words' && half.c172[0] === 'Stall: test words' && half.a380[1] === half.c172[1] && !/[\u0621-\u064A]/.test(half.a380[1]), 'a Cessna text the dictionary only half translates reads in the Cessna\'s English on every aircraft: ' + JSON.stringify(half));
     ok(await pg.evaluate('C7D.parts.every(r=>ilT(r[1])===r[2])'), 'on the Cessna every part name is its catalog English name');
     // the parts library on the Cessna: the browse line and the 13 group titles in English
     await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(700);
