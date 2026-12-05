@@ -124,3 +124,28 @@ function c7Pax(fn,self,args){ const o=FLY.opts, l=o.load; if(l!=="cargo"||!c7Key
   const oS=flyStart;
   flyStart=function(){ try{ c7FlySanitize(FLY.opts); }catch(e){} return oS.apply(this,arguments); };
 })();
+
+/* the in-flight panels: the takeoff / landing hub has no gear lever (fixed gear), speedbrake or reverse tile for the Cessna, and the
+   autopilot panel no A/THR button or SPD window (no auto-thrust); a key or button for them says why instead. The autopilot's ALT and
+   HDG windows follow the aircraft while the autopilot is off, so the first press starts from where it flies; ALT steps 100 ft (Shift:
+   500 ft, the V/S step). The airliners' panels are rebuilt as they were on their next start. */
+const C7F_ACT={
+  gear:["عجلات السيسنا ثابتة: لا ترتفع ولا تنزل.","The Cessna's landing gear is fixed: it does not retract."],
+  spoil:["السيسنا ليس فيها سبويلر.","The Cessna has no spoilers."],
+  rev:["السيسنا ليس فيها عكس دفع. خفّف الدفع واضغط الفرامل.","The Cessna has no reverse thrust. Close the throttle and brake."],
+  athr:["السيسنا بلا دفع آلي: اضبط الدفع بيدك.","The Cessna has no autothrottle: set the throttle by hand."]};
+c7Extra(Object.keys(C7F_ACT).map(k=>C7F_ACT[k]));
+function c7FlyPanels(){
+  const c=c7Fly(), g=id=>document.getElementById(id);
+  ["fGear","fSpoil","fRev","fAthr"].forEach(id=>{ const e=g(id); if(e) e.hidden=c; });
+  const sp=g("fa_spd"), w=sp&&sp.closest(".fapi"); if(w) w.hidden=c;
+}
+(function(){
+  const oS=flyStart, oA=flyAction, oD=flyDom;
+  flyStart=function(){ const r=oS.apply(this,arguments); try{ c7FlyPanels(); }catch(e){ console.error(e); } return r; };
+  flyAction=function(a){ const s=FLY.s; if(!s||!c7Fly()) return oA.apply(this,arguments);
+    const t=C7F_ACT[a==="spd+"||a==="spd-"?"athr":a]; if(t){ flyMsg(c7T(t),2.5); return; }
+    const m=/^alt([+-])$/.exec(a); if(m){ const ap=s.ap; ap.on=true; ap.alt=fphApAlt(s,ap.alt+(m[1]==="+"?1:-1)*(FLY.keys.Shift?500:100)).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
+    return oA.apply(this,arguments); };
+  flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
+})();
