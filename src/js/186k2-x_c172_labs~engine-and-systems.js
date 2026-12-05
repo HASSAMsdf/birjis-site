@@ -2346,10 +2346,12 @@ LAB.electrical=function(P){
     var rw=ss*2.2, rh=ss*2.4, rx=sx-rw/2+ss*0.6, ry=sy-rh/2;
     g.save(); g.fillStyle="#C8352B"; K.rr(g,rx-2,ry-2,rw+4,rh+4,5); g.fill(); g.restore();
     function half(x,on,lab){ g.save(); g.fillStyle=on?"#EDEDED":"#9A9A9A"; K.rr(g,x,on?ry:ry+rh*0.3,rw/2-1,rh*0.7,3); g.fill(); g.restore(); K.tx(g,lab,x+rw/4,(on?ry:ry+rh*0.3)+rh*0.35,{s:8.5,c:"#222",w:700,m:true}); }
-    half(rx,m.alt,"ALT"); half(rx+rw/2+1,m.bat,"BAT"); K.tx(g,EL.master,rx+rw/2,ry+rh+10,{s:M.sm,c:C.muted,mw:pw*0.45});
+    /* the master and avionics names share one row under the switches, the standby battery's (it spans both) a full row below */
+    var lr1=ry+rh+10, lr2=lr1+M.sm+5;
+    half(rx,m.alt,"ALT"); half(rx+rw/2+1,m.bat,"BAT"); K.tx(g,EL.master,rx+rw/2,lr1,{s:M.sm,c:C.muted,mw:pw*0.45});
     var s2x=x0+pw*0.62, s3x=x0+pw*0.85;
-    sw(g,s2x,sy,ss,true,C,null,{}); K.tx(g,"ARM",s2x,sy-ss*0.95-6,{s:8.5,c:C.muted,m:true}); K.tx(g,EL.stby,s2x,sy+ss+12+M.sm+2,{s:Math.max(8.5,M.sm-1),c:C.muted,mw:pw*0.5});
-    sw(g,s3x,sy,ss,st.avn,C,null,{hi:false}); K.tx(g,EL.tAvn,s3x,sy+ss+10,{s:Math.max(8.5,M.sm-1),c:C.muted,mw:pw*0.3});
+    sw(g,s2x,sy,ss,true,C,null,{}); K.tx(g,"ARM",s2x,sy-ss*0.95-6,{s:8.5,c:C.muted,m:true}); K.tx(g,EL.stby,s2x,lr2,{s:Math.max(8.5,M.sm-1),c:C.muted,mw:pw*0.5});
+    sw(g,s3x,sy,ss,st.avn,C,null,{hi:false}); K.tx(g,EL.tAvn,s3x,lr1,{s:Math.max(8.5,M.sm-1),c:C.muted,mw:pw*0.3});
     var gx2=x0+pw*0.5, gy2=y0+ph*0.86, gr2=Math.max(8,Math.min(14,ph*0.08)); eWire(g,[[gx2-gr2,gy2],[rx+rw*0.25,gy2],[rx+rw*0.25,ry+rh+M.sm+16]],m.alt,m.ia/60,t,C,2); eAlt(g,gx2,gy2,gr2,m.alt,t,C,m.alt); K.tx(g,EL.alt,gx2+gr2+6,gy2,{s:Math.max(8.5,M.sm-1),c:m.alt?C.ink:C.muted,a:"left",mw:pw*0.4});
     /* electrical readout screen on the right */
     var dx=x0+pw+wd*0.04, dw=x1-dx, dh=Math.min(hA,dw*0.75), dy=y0+(hA-dh)/2;
