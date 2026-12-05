@@ -26,7 +26,8 @@ let c7ilT=null;
    a title it already knows whole (such as «الجنيحات», which an airliner text also says) keeps the airliner's English on an airliner
    and the Cessna's while the Cessna is on screen (C7_ALT), so no airliner text changes. Any other Cessna text the dictionary has no
    entry for as a whole and can only half translate (Arabic letters left in its English, such as a lab's «انهيار: الهواء منفصل», where it knows
-   «انهيار» alone) gets the Cessna's English on every aircraft too: no airliner had a whole English for it. */
+   «انهيار» alone) gets the Cessna's English on every aircraft too: no airliner had a whole English for it. tests/c172_labs_test.js
+   checks that no text in C7_ALW is also an airliner text in src/js (a whole string literal or a « · » piece). */
 function c7Extra(pairs,always){ (pairs||[]).forEach(p=>{ if(p&&p[0]&&p[1]!=null){ C7_EN.push([p[0],p[1]]); if(always) C7_ALWK.add(ilC(p[0])); } }); if(IL.d) c7Merge(); }
 function c7Merge(){
   if(!IL.d||!c7ilT) return;

@@ -260,6 +260,12 @@ const writes = new Set(); let LABS = {}, MAP = {};
     for (const id of ids) res.en.push(await pg.evaluate((id) => window.__lab(id, true), id));
     const late = await pg.evaluate('Object.keys(window.C7LAB_EN||{}).filter((k)=>!window.__en0.has(k))');
     ok(!late.length, `every English pair of the labs is registered when the factories run (the books merge them once, at load), none from a frame or a readout later ${late.slice(0, 8).join(' | ')}`);
+    // C7_ALW (186j) gives a Cessna text its English on every aircraft, which is safe only while no airliner text is that same text: no
+    // key of it is a whole string literal, or a piece between « · » separators, in the sources outside the Cessna files
+    { const alw = await pg.evaluate('[...C7_ALW.keys()]'), D = ROOT + '/src/js', rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const AIR = fs.readdirSync(D).filter((f) => /\.js$/.test(f) && !/^186[g-l]|^191-x_c172/.test(f)).map((f) => fs.readFileSync(D + '/' + f, 'utf8')).join('\n');
+      const hit = alw.filter((k) => new RegExp('(?:["\'`>]| · )' + rx(k) + '(?:["\'`<]| · )').test(AIR));
+      ok(alw.length > 100 && !hit.length, `no text that takes the Cessna's English on every aircraft (C7_ALW, ${alw.length}) is an airliner text in src/js ${hit.slice(0, 6).join(' | ')}`); }
     const miss = await pg.evaluate('ilMissGet().filter((k)=>window.__labAr.has(k))'), viol = await pg.evaluate('[...window.__viol]'), labAr = await pg.evaluate('window.__labAr.size');
     await pg.evaluate('ilSetLang("ar",{save:false})');
     // a phone: every formula line wraps inside its box (no sideways scroll in the box or the page), Arabic and English
