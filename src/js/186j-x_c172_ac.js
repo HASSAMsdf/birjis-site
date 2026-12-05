@@ -22,14 +22,16 @@ const C7_EN=[], C7_ALT=new Map(), C7_SET={}, C7_ALW=new Map(), C7_ALWK=new Set()
 let c7ilT=null;
 /* always: whole texts that are the Cessna's alone, such as its lesson titles (the Lessons tab, Home, search and the journey show them
    whatever aircraft is on screen): when the airliner dictionary would give such a title a half translation (a part of it is a phrase
-   it knows), the Cessna's English wins on every aircraft (C7_ALW). Only that exact whole text matches, so no airliner text changes. */
+   it knows), the Cessna's English wins on every aircraft (C7_ALW). Only a text the dictionary has no entry for as a whole goes there:
+   a title it already knows whole (such as «الجنيحات», which an airliner text also says) keeps the airliner's English on an airliner
+   and the Cessna's while the Cessna is on screen (C7_ALT), so no airliner text changes. */
 function c7Extra(pairs,always){ (pairs||[]).forEach(p=>{ if(p&&p[0]&&p[1]!=null){ C7_EN.push([p[0],p[1]]); if(always) C7_ALWK.add(ilC(p[0])); } }); if(IL.d) c7Merge(); }
 function c7Merge(){
   if(!IL.d||!c7ilT) return;
   Object.keys(C7_SET).forEach(h=>{ if(IL.d[h]===C7_SET[h]) delete IL.d[h]; delete C7_SET[h]; });
   IL.cache.clear(); C7_ALT.clear(); C7_ALW.clear();
   const add=[];
-  C7_EN.forEach(([ar,en])=>{ const k=ilC(ar), was=c7ilT(k,false,0); if(was==null) add.push([ilH(k),en]); else if(was!==en) (C7_ALWK.has(k)?C7_ALW:C7_ALT).set(k,en); });
+  C7_EN.forEach(([ar,en])=>{ const k=ilC(ar), was=c7ilT(k,false,0); if(was==null) add.push([ilH(k),en]); else if(was!==en) (C7_ALWK.has(k)&&!(ilH(k) in IL.d)?C7_ALW:C7_ALT).set(k,en); });
   add.forEach(([h,en])=>{ IL.d[h]=en; C7_SET[h]=en; });
   IL.cache.clear();
 }
