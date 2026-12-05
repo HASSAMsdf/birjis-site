@@ -107,7 +107,7 @@ if (H.manifest().includes(C7F)) {
   // entry here, or a site a later commit of phase D handles. A new aircraft-keyed table makes this fail until it is listed.
   const SITES = { "115:FD_FAMILY": "table", "123:FE_FAM": "partial: a380 only, the family fallback after FD_FAMILY (which has c172)", "123:FE_PAR": "table",
     "124:P": "inline: fuel-truck spot of the gate refuelling (gate hidden for the c172 in phase 1, D7)", "126:hwF": "inline: jet bridge (gate, D7)", "126:hw": "inline: jet bridge / tug (gate, D7)",
-    "161:FPH_AC": "table", "161:FPH_FUEL": "table", "161:FPH_M0": "table", "161:FPH_CEIL": "table", "165:n": "inline: setup summary names (fly tab, D7)" };
+    "161:FPH_AC": "table", "161:FPH_FUEL": "table", "161:FPH_M0": "table", "161:FPH_CEIL": "table", "165:n": "inline: setup summary names (fly tab): the c172 has its entry (D7)" };
   const FLIGHT_SRC = H.manifest().filter((f) => /^js\/(103|111|11[5-9]|12\d|13\d|140|16[1-9]|186m)[a-z]?-/.test(f)), found = {};
   for (const f of FLIGHT_SRC) { const src = fs.readFileSync(path.join(H.ROOT, "src", f), "utf8"), num = f.slice(3, 6);
     for (const m of src.matchAll(/([A-Za-z_$][\w$]*)?\s*=?\s*\{\s*a380\s*:/g)) found[`${num}:${m[1] || "?"}`] = true; }
@@ -121,7 +121,8 @@ if (H.manifest().includes(C7F)) {
     '126:key!=="b737"': [1, "jet-bridge cargo door 'big' flag (gate, D7)"], '134:ffS.key==="b747"': [1, "the 747's autopilot chime: none for the c172 (sound family, D8/D9)"],
     '161:key==="a380"': [6, "the airliners' scenario starts (gate, approach, cruise, takeoff masses and speeds): fphScenario's airliner branch, never the c172's (A.scn → fphScenarioOwn)"],
     '161:key==="b747"': [6, "as above"], '168:FLY.key==="a380"': [1, "wing camera height over the body (168 flyCamera \"wing\"): the airliners' 2.4 m base plus this; the c172 never reaches it (the B.c7 branch puts the camera at its own eye height FPH_AC.c172.eye, under the high wing, D6)"],
-    '168:FLY.key==="b747"': [1, "as above"] };
+    '168:FLY.key==="b747"': [1, "as above"],
+    '186:k==="c172"': [1, "c7Key, the one aircraft-name test of the Cessna's fly-tab and flight gates (186m): every c172 branch there asks c7Key(FLY.key), c7Key(FLY.opts.ac) or c7Key(s.key)"] };
   { const got = {}; for (const f of FLIGHT_SRC.filter((f) => !f.endsWith(".gen.js"))) { const src = fs.readFileSync(path.join(H.ROOT, "src", f), "utf8"), num = f.slice(3, 6);
       for (const m of src.matchAll(/([\w$.]*\bkey|\bk|\bac)\s*[!=]==?\s*"(a380|b737|b747|c172)"|"(a380|b737|b747|c172)"\s*[!=]==?\s*([\w$.]*key)\b/g)) { const t = `${num}:${m[0].replace(/\s+/g, "")}`; got[t] = (got[t] || 0) + 1; } }
     const diff = [...new Set([...Object.keys(got), ...Object.keys(NAME_SITES)])].filter((t) => (got[t] || 0) !== (NAME_SITES[t] ? NAME_SITES[t][0] : 0)).map((t) => `${t} ×${got[t] || 0} (listed ×${NAME_SITES[t] ? NAME_SITES[t][0] : 0})`);

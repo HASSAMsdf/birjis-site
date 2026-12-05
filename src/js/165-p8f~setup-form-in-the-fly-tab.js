@@ -1,7 +1,7 @@
 /* ---------- setup form in the "fly" tab ---------- */
 /* the sticky start bar shows the choices in one line: aircraft · airport · scenario · time · weather (each its own span so the language layer can translate them one by one) */
 function flySumHTML(){
-  try{ const o=FLY.opts, n={a380:"A380",b747:"747",b737:"737"}, it=[n[o.ac]||String(o.ac||""),o.apt||"ORBI",FPH_SCN[o.scn]&&FPH_SCN[o.scn].ar,FW_TIMES[o.time]&&FW_TIMES[o.time].ar,FW_WX[o.wx]&&FW_WX[o.wx].ar].filter(Boolean);
+  try{ const o=FLY.opts, n={a380:"A380",b747:"747",b737:"737",c172:"Cessna 172"}, it=[n[o.ac]||String(o.ac||""),o.apt||"ORBI",FPH_SCN[o.scn]&&FPH_SCN[o.scn].ar,FW_TIMES[o.time]&&FW_TIMES[o.time].ar,FW_WX[o.wx]&&FW_WX[o.wx].ar].filter(Boolean);
     return it.map(t=>`<span dir="auto">${esc(t)}</span>`).join(""); }catch(e){ return ""; }
 }
 function flySumUpdate(el){ try{ const s=el.querySelector("#flySum"); if(s) s.innerHTML=flySumHTML(); }catch(e){} }
@@ -12,7 +12,7 @@ function flyHTML(){
     <p class="status">قيادة الطائرة بمنظور القمرة أو من الخارج. اضبط الأجواء والمساعدات ثم ابدأ. تشتغل بالمس على الجوال (يفضّل أفقياً) أو بلوحة المفاتيح.</p>
     ${typeof fkAptHTML==="function"?fkAptHTML(o.apt):""}
     ${typeof faDestHTML==="function"?faDestHTML():""}
-    <div class="fsec"><h4>الطائرة</h4><div class="chips">${chip("ac","a380","Airbus A380")}${chip("ac","b747","Boeing 747")}${chip("ac","b737","Boeing 737")}</div></div>
+    <div class="fsec"><h4>الطائرة</h4><div class="chips">${chip("ac","a380","Airbus A380")}${chip("ac","b747","Boeing 747")}${chip("ac","b737","Boeing 737")}${chip("ac","c172","Cessna 172")}</div></div>
     <div class="fsec"><h4>السيناريو</h4><div class="fscn">${FLY_SCN.map(k=>`<button type="button" class="fsc" data-fo="scn" data-fv="${k}" aria-pressed="${o.scn===k}"><b>${FPH_SCN[k].ar}</b><small>${FPH_SCN[k].d}</small></button>`).join("")}</div></div>
     <div class="fsec"><h4>الوقت</h4><div class="chips">${Object.keys(FW_TIMES).map(k=>chip("time",k,FW_TIMES[k].ar)).join("")}</div></div>
     <div class="fsec"><h4>الحمولة</h4><div class="chips">${chip("load","pax","ركاب")}${chip("load","cargo","شحن (كارجو)")}</div>${typeof fplHTML==="function"?fplHTML():""}</div>

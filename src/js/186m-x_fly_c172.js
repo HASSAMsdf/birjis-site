@@ -60,3 +60,67 @@ function c7FlyHideInt(){
   const oS=flyStart;
   flyStart=function(){ const r=oS.apply(this,arguments); try{ if(FLY.on&&FLY.B&&FLY.B.c7) c7FlyHideInt(); }catch(e){ console.error(e); } return r; };
 })();
+
+/* ---------- D7: the fly tab for the Cessna (the airliners never reach these branches) ----------
+   The one aircraft-name test of this file is c7Key (tests/fly_phys_test.js NAME_SITES "186:k"); a Cessna flight is c7Fly(). */
+const c7Key=k=>k==="c172";
+const c7Fly=()=>!!FLY.s&&c7Key(FLY.key);
+/* the setup form: the Cessna's scenarios are the runway ones; the gate (jet bridge, tug, pushback), the destinations (trips at airliner
+   cruise speed), the cargo load (tonnes) and the airliners' fuel plan (kg, hours) are hidden while the Cessna is the chosen aircraft, and
+   its own fuel choice shows instead: the reduced load or full tanks, in gallons from the verified facts */
+const C7F_SCN=["takeoff","approach","cruise","engineout"];
+const C7F_TXT={
+  fuel:["الوقود","Fuel"], fRd:["التعبئة المخفّضة","Reduced load"], fFull:["خزانات ممتلئة","Full tanks"],
+  fNote:["كل غالون إضافي يزيد الوزن، فتقل الحمولة حتى لا يتجاوز الوزن الحد الأقصى للإقلاع.","Every extra gallon adds weight, so the payload is cut to keep the weight within the maximum takeoff weight."]};
+c7Extra(Object.keys(C7F_TXT).map(k=>C7F_TXT[k]));
+const c7T=p=>ilTA(p[0],p[1]);
+/* a saved choice the Cessna has no use for (atlas-fly-opts {ac:"c172",scn:"gate"}) starts the takeoff instead; true when it changed */
+function c7FlySanitize(o){ if(!o||!c7Key(o.ac)||C7F_SCN.indexOf(o.scn)>=0) return false; o.scn="takeoff"; return true; }
+c7FlySanitize(FLY.opts);
+function c7FlyFuelHTML(){
+  const full=FLY.opts.fuel==="full", ch=(v,p,f,on)=>`<button type="button" class="chip" data-fo="fuel" data-fv="${v}" aria-pressed="${on}">${esc(c7T(p))}${f?` <bdi dir="ltr">${esc(f)}</bdi>`:""}</button>`;
+  return `<div class="fsec" data-c7o hidden><h4>${esc(c7T(C7F_TXT.fuel))}</h4><div class="chips">${ch("std",C7F_TXT.fRd,c7Fact("fuel.totalizer_preset_reduced"),!full)}${ch("full",C7F_TXT.fFull,c7Fact("fuel.usable"),full)}</div><p class="status">${esc(c7T(C7F_TXT.fNote))}</p></div>`;
+}
+/* tags the airliner-only parts of the form once, then shows the parts of the chosen aircraft */
+function c7FlySetup(el){
+  if(!el.dataset.c7f){ el.dataset.c7f="1";
+    const q=s=>el.querySelector(s), sec=s=>{ const e=q(s); return e&&e.closest(".fsec"); }, tag=e=>{ if(e) e.setAttribute("data-c7x",""); };
+    tag(q('[data-fo="scn"][data-fv="gate"]'));
+    const ds=sec('[data-fo="dest"]'); if(ds) Array.prototype.forEach.call(ds.children,c=>{ if(!c.querySelector('[data-ft="atc"]')) tag(c); });   /* the controller switch stays */
+    tag(sec('[data-fo="load"]'));
+    const fs=sec('[data-fo="fuel"]'); if(fs){ tag(fs); fs.insertAdjacentHTML("afterend",c7FlyFuelHTML()); }
+  }
+  const c=c7Key(FLY.opts.ac); el.querySelectorAll("[data-c7x]").forEach(e=>{ e.hidden=c; }); el.querySelectorAll("[data-c7o]").forEach(e=>{ e.hidden=!c; });
+}
+(function(){
+  const oM=flyMount;
+  flyMount=function(root){ oM.apply(this,arguments); const el=root&&root.querySelector&&root.querySelector(".flysetup"); if(!el) return;
+    try{ c7FlySetup(el);
+      el.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest('[data-fo="ac"]'); if(!b) return;
+        setTimeout(()=>{ try{ if(c7FlySanitize(FLY.opts)){ flySaveOpts(); el.querySelectorAll('[data-fo="scn"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.fv===FLY.opts.scn)); } c7FlySetup(el); flySumUpdate(el); }catch(x){ console.error(x); } },0); });
+    }catch(e){ console.error(e); } };
+})();
+/* the Cessna's scenarios load its own fuel choice (anything but full tanks is the reduced load: the airliners' "auto" would give the
+   approach three quarters of an hour of fuel) and no freight; the airliner calls go through untouched */
+(function(){
+  const o=fphScenario;
+  fphScenario=function(key,name,op){ if(c7Key(key)){ op=Object.assign({},op||{}); op.fuel=op.fuel==="full"?"full":"std"; op.payload=0; } return o.call(this,key,name,op); };
+})();
+/* no trip for the Cessna (the destinations assume an airliner's cruise): a local flight from the chosen airport */
+(function(){
+  const o=faTripFor;
+  faTripFor=function(){ return c7Key(FLY.opts.ac)?null:o.apply(this,arguments); };
+})();
+/* the saved cargo choice belongs to the airliners: a Cessna flight runs as a passenger flight (title, payload, freighter windows and the
+   cargo award of the landing) without changing the saved choice */
+function c7Pax(fn,self,args){ const o=FLY.opts, l=o.load; if(l!=="cargo"||!c7Key(FLY.key)) return fn.apply(self,args); o.load="pax"; try{ return fn.apply(self,args); } finally{ o.load=l; } }
+(function(){
+  const oR=flyReset, oSc=flyScore;
+  flyReset=function(){ return c7Pax(oR,this,arguments); };
+  flyScore=function(){ return c7Pax(oSc,this,arguments); };
+})();
+/* a start with a choice set after the page loaded (a test, another tab) is checked again */
+(function(){
+  const oS=flyStart;
+  flyStart=function(){ try{ c7FlySanitize(FLY.opts); }catch(e){} return oS.apply(this,arguments); };
+})();
