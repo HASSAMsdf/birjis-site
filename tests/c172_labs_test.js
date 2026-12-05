@@ -167,6 +167,14 @@ const writes = new Set(); let LABS = {}, MAP = {};
     ok(!late.length, `every English pair of the labs is registered when the factories run (the books merge them once, at load), none from a frame or a readout later ${late.slice(0, 8).join(' | ')}`);
     const miss = await pg.evaluate('ilMissGet().filter((k)=>window.__labAr.has(k))'), viol = await pg.evaluate('[...window.__viol]'), labAr = await pg.evaluate('window.__labAr.size');
     await pg.evaluate('ilSetLang("ar",{save:false})');
+    // a phone: every formula line wraps inside its box (no sideways scroll in the box or the page), Arabic and English
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(300); const wide = [];
+    for (const L of ['ar', 'en']) { if (L === 'en') { await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(400); }
+      wide.push(...await pg.evaluate(async ([ids, L]) => { const out = []; for (const id of ids) { c7OpenLesson(id); await new Promise((ok) => setTimeout(ok, L === 'en' ? 40 : 0));
+        document.querySelectorAll('#lArt .leq .eq').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${id} ${L}: ${e.textContent.slice(0, 40)}`); });
+        if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`${id} ${L}: the page scrolls sideways`); } return out; }, [ids, L])); }
+    await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.setViewportSize({ width: 1000, height: 800 });
+    ok(!wide.length, `at 390 px every lab formula line fits its box, Arabic and English (${wide.length}) ${wide.slice(0, 6).join(' | ')}`);
     for (const L of ['ar', 'en']) {
       const bad = res[L].filter((r) => r.e.length || r.st !== 'inline' || r.at !== r.id);
       ok(res[L].length === (ONLY.length ? ids.length : 200) && !bad.length, `${L === 'ar' ? 'Arabic' : 'English'}: the 200 lessons open with their labs in the review copy (inline), canvas drawn at their size and at 360x203, controls and readouts as the lab gives them, lrnLoop advancing them${L === 'en' ? ', nothing Arabic on the canvas or in the controls' : ''} (${res[L].length - bad.length} of ${res[L].length})` + bad.slice(0, 12).map((r) => `\n   ${r.id} (${r.lab}, ${r.st}): ${r.e.join('; ')}`).join('') + (bad.length > 12 ? `\n   and ${bad.slice(12).map((r) => r.id).join(' ')}` : ''));
