@@ -2382,7 +2382,9 @@ LAB.electrical=function(P){
     /* timeline: main battery (example) then standby battery (verified at least), electronic standby (verified at least) */
     var ty=y0+hA*0.6, tx0=x0, tx1=x1, tw=tx1-tx0, maxM=Math.max(f.min+(SB||0),(GB||0))*1.08+10, sc=tw/maxM, bh=Math.max(8,hA*0.07);
     function seg(x,w,y,col,lab,dash,up){ g.save(); g.fillStyle=col; K.rr(g,x,y,Math.max(2,w),bh,3); g.fill(); if(dash){ g.setLineDash([3,3]); g.strokeStyle=K.mix(C.panel,C.ink,0.5); g.lineWidth=1; g.stroke(); } g.restore();
-      K.tx(g,lab,Math.min(x1,x+w),up?y-M.sm/2-3:y+bh+M.sm/2+3,{s:Math.max(8.5,M.sm-1),c:C.muted,a:"right",mw:Math.max(30,Math.min(x1,x+w)-x0)}); }
+      /* the label ends where its bar ends; one too long for the room left of that point starts at the left edge instead */
+      var ls=Math.max(8.5,M.sm-1), ra=Math.min(x1,x+w), fit=K.tw(g,lab,ls,400,false)<=ra-x0;
+      K.tx(g,lab,fit?ra:x0,up?y-M.sm/2-3:y+bh+M.sm/2+3,{s:ls,c:C.muted,a:fit?"right":"left",mw:fit?Math.max(30,ra-x0):x1-x0}); }
     /* RTL timeline: time runs from the right edge to the left */
     var wM=f.min*sc, wS=(SB||0)*sc; seg(tx1-wM,wM,ty,K.mix(C.panel,C.sys,0.6),nf(f.min)+" "+EL.minW+" · "+G.ex,false);
     if(SB!=null) seg(tx1-wM-wS,wS,ty,st.arm?K.mix(C.panel,C.hyd,0.6):K.surf(C,0.1),st.arm?"≥ "+K.ft("elec.stby_batt_min"):EL.notArm,!st.arm,true);
