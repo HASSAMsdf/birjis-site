@@ -145,12 +145,22 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         `${T}: the Cessna lesson c7e:1 (E002) opens with its text («${first}…», ${ls.body.length} chars), its ${ls.obj} objectives, the draft badge, ${ls.lq} quiz questions, ${ls.terms} terms and ${ls.src} sources`);
       for (let qi = 0; qi < ls.ans.length; qi++) { await pg.click(`#lArt .lquiz [data-q="${qi}"][data-o="${ls.ans[qi]}"]`); await pg.waitForTimeout(80); }
       ok(await pg.evaluate('LDONE.has("c7e:1")&&/dn/.test((document.querySelector(\'#lIdx [data-li="1"]\')||{}).className||"")'), `${T}: answering the ${ls.ans.length} questions right marks c7e:1 done (✓ in the index)`);
+      // its «اعرض على الطائرة» keeps this copy's own viewer as its address (c172.html#parts=…, for a new tab) and acts inside the app (186l c7lLinks)
+      const s3 = await pg.evaluate(() => { const a = document.querySelector('#lArt .c7l a.show3d'); return a ? { href: a.getAttribute('href'), p: a.dataset.c7parts, m: a.dataset.c7mode || '' } : null; });
+      ok(!!s3 && s3.p && s3.href === `c172.html#parts=${s3.p}${s3.m ? '&mode=' + s3.m : ''}`, `${T}: c7e:1's «اعرض على الطائرة» names its parts for the app, its address this copy's viewer ${JSON.stringify(s3)}`);
+      await pg.click('#lArt .c7l a.show3d'); await pg.waitForFunction((p) => S.tab === 'parts' && S.sel === 'c7_' + p.split(',')[0], s3 ? s3.p : 'x', { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300);
+      ok(await pg.evaluate((p) => S.ac === 'c172' && S.tab === 'parts' && S.sel === 'c7_' + p.split(',')[0] && location.pathname.endsWith('/atlas.html') && !location.hash, s3 ? s3.p : 'x'), `${T}: a click shows the parts on the Cessna in the app (Parts tab, the first part selected), no other page`);
       // a detailed part card: its description and inspection points
       const PC = RVP.parts ? RVP.parts.parts.propeller : null;
       await pg.evaluate('setTab("parts"); select("c7_propeller")'); await pg.waitForTimeout(900);
       const pc = await pg.evaluate('(()=>{const d=document.getElementById("c7Det"); return {shown:!!d&&!d.hidden, t:d?d.innerText.replace(/\\s+/g," "):"", li:d?d.querySelectorAll("ul li").length:0, lock:!!document.querySelector("#card .acLock")};})()');
       const desc = PC ? String(PC.description_ar).replace(/\{\{fact:[^}]+\}\}/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ') : '?';
       ok(pc.shown && !pc.lock && pc.t.includes('الوصف') && pc.t.includes(desc) && pc.li >= PC.inspection_ar.length, `${T}: the propeller's detailed card shows its description («${desc}…») and ${pc.li} list items`);
+      // the card's lesson link opens that lesson in the Lessons tab, with its text (inline in this copy)
+      const pl = PC.lessons[0]; await pg.evaluate('uiCardToggle(true)'); await pg.waitForTimeout(300); await pg.click(`#c7Det button[data-c7lesson="${pl}"]`);
+      await pg.waitForFunction('S.tab==="learn"&&!!document.querySelector("#lArt .c7l .lbody")', null, { timeout: 15000 }).catch(() => {});
+      const pk = await pg.evaluate((id) => ({ at: LRN.book + ':' + LRN.i, want: (C7L.at[id] || []).join(':'), body: ((document.querySelector('#lArt .c7l .lbody') || {}).innerText || '').length }), pl);
+      ok(pk.at === pk.want && pk.body > 300, `${T}: the propeller card's lesson link ${pl} opens that lesson in the Lessons tab with its text ${JSON.stringify(pk)}`);
       // the cockpit's checklist mode: its steps come from the payload
       await pg.evaluate('setTab("ckpt")'); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(600);
       await pg.evaluate('CK7.m&&CK7.m.setMode("check")'); await pg.waitForTimeout(900);

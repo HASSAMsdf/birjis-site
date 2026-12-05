@@ -299,9 +299,11 @@ function c7CardHTML(p,F,state){
   if(p.pilot_notes_ar&&p.pilot_notes_ar.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(p.pilot_notes_ar)}</ul>`);
   const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
   if(rel.length) h+=`<h3>${T("rel")}</h3><div class="c7chips">${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
+  /* the lessons that show this part: each opens in the Lessons tab (c7OpenLesson, 186l), in its own state there; on the website the link
+     keeps the lesson page's address for a new tab */
   const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
   if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
-    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x}/">${t}</a>`:`<span class="uiBadge" data-c7lesson="${x}">${t}</span>`; }).join("")}</div>`;
+    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
   if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
   return h;
 }
@@ -370,3 +372,26 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   };
   document.addEventListener("il-lang",()=>{ try{ if(S.sel&&acC7Part(S.sel)&&!document.getElementById("card").hidden) showCard(S.sel); }catch(e){} });
 })();
+/* the Cessna's parts on the model, from anywhere (a lesson's «اعرض على الطائرة», 186l): the Cessna picked (its model built first when
+   it is not yet), the Parts tab, the first part selected with its card open, and all of them framed together. mode as on the /c172/
+   viewer: xray and system turn the X-ray view on (so does cutaway, which this viewer does not have), explode spreads the parts, focus
+   only frames them. ids: catalog ids or c7_ ids, "a,b" or an array; anything that is not a Cessna part is dropped. Returns false when
+   none is left (the caller then follows the link's own address). */
+function c7ShowParts(ids,mode){
+  const want=[];
+  (Array.isArray(ids)?ids:String(ids||"").split(",")).forEach(s=>{ const k="c7_"+String(s).trim().replace(/^c7_/,"");
+    if(/^c7_[a-z0-9_]{1,60}$/.test(k)&&PARTS[k]&&PARTS[k].only==="c172"&&want.indexOf(k)<0) want.push(k); });
+  if(!want.length) return false;
+  const md=String(mode||"");
+  const go=()=>{
+    if(S.tab!=="parts") setTab("parts");
+    select(want[0]);
+    if(md==="xray"||md==="system"||md==="cutaway"){ S.xray=true; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }
+    if(md==="explode"&&S.exT<0.5){ const b=document.getElementById("bExplode"); if(b) b.click(); }
+    if(GLOK&&want.length>1){ let all=[]; want.forEach(k=>{ all=all.concat(partGrp(k)||[k]); }); GL.focus(all,null); GL.kick(); }
+    const v=document.getElementById("view"); if(v&&v.scrollIntoView) try{ v.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
+  };
+  if(S.tab!=="parts") setTab("parts");   /* the Parts tab first: the aircraft switch then draws it once, for the Cessna */
+  if(S.ac!=="c172") setAcSoft("c172",go); else go();
+  return true;
+}

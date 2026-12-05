@@ -286,6 +286,14 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
           if (ans === 200 && ent && ent[1]) ok(!c.lock && c.text.includes(PCARD.location_ar.slice(0, 30)) && c.text.includes('الوصف') && c.ins === PCARD.inspection_ar.length + PCARD.pilot_notes_ar.length + (PCARD.needs_review || []).length && c.rel === PCARD.related.length && c.les.length === PCARD.lessons.length && c.les.every((h) => /^\/c172\/lessons\/(engineer|pilot)\/[EP]\d{3}\/$/.test(h)) && asked.join() === '/api/part/1/propeller',
             `${T}: the detailed card comes from /api/part/1/propeller and is shown (${c.ins} list items, ${c.rel} related parts, ${c.les.length} lesson links) ${asked.join(' ')}`);
           if (ans === 404) ok(!c.lock && !c.retry && /قيد المراجعة/.test(c.text) && asked.join() === '/api/part/1/propeller', `${T}: a 404 says «قيد المراجعة», no retry ${JSON.stringify(c.text.slice(0, 80))}`);
+          // C6: the card's lesson link opens that lesson in the Lessons tab, in its own state: this deploy publishes no Cessna lesson
+          // (its birjis-c7l meta is empty), so «الدرس قيد المراجعة», and nothing is asked of the server
+          if (ans === 200 && ent && ent[1]) {
+            const want = PCARD.lessons[0]; await pg.evaluate('uiCardToggle(true)'); await pg.waitForTimeout(300);   // the phone's card shows its details once opened in full
+            await pg.click(`#c7Det a[data-c7lesson="${want}"]`); await pg.waitForFunction('S.tab==="learn"&&!!document.querySelector("#lArt .lhd")', null, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(400);
+            const o = await pg.evaluate((id) => { const at = C7L.at[id] || [], a = document.getElementById('lArt'); return { tab: S.tab, at: LRN.book + ':' + LRN.i, want: at.join(':'), h3: (a.querySelector('.lhd h3') || {}).textContent, title: at.length ? LESSONS[at[0]][at[1]].ar : '', t: a.innerText.replace(/\s+/g, ' ').slice(0, 200), path: location.pathname + location.search + location.hash }; }, want);
+            ok(o.tab === 'learn' && o.at === o.want && o.h3 === o.title && /الدرس قيد المراجعة/.test(o.t) && o.path === '/' && asked.join() === '/api/part/1/propeller', `${T}: the card's lesson link ${want} opens that lesson in the Lessons tab, «قيد المراجعة» here, nothing asked ${JSON.stringify(o)} ${asked.join(' ')}`);
+          }
           if (ans === 0) { ok(c.retry && /تعذّر/.test(c.text), `${T}: a failed request offers «أعد المحاولة» ${JSON.stringify(c.text.slice(0, 80))}`);
             down = false; await pg.evaluate('document.querySelector("#c7Det [data-c7retry]").click()'); await pg.waitForTimeout(900); ok(await pg.evaluate('document.getElementById("c7Det").innerText.includes("الوصف")'), `${T}: «أعد المحاولة» loads the card`); }
           // an id this deploy does not publish is never asked for: «قيد المراجعة» for everyone, the owner included
@@ -390,6 +398,25 @@ const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: fal
             } else if (who === 'section 1') {
               const x = await open(1); ok(body(x, 'E002') && asked.join() === 'E002', `${T}: E002 comes from /api/lesson/1/E002 and is shown (${x.body} chars) ${asked.join(' ')}`);
               await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
+              // C6: the lesson's links act inside the app (186l c7lLinks + the one click listener): E001's «اعرض على الطائرة» (engine and
+              // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»
+              // opens the Cessna's Cockpit tab with the airspeed tape lit on the NXi panel. The links keep the site's own pages for a new tab.
+              await open(0);
+              const L0 = await pg.evaluate(() => [...document.querySelectorAll('#lArt .c7l a.cta')].map((a) => ({ k: a.classList.contains('show3d') ? 's' : 'c', parts: a.dataset.c7parts, mode: a.dataset.c7mode, hl: a.dataset.c7hl, panel: a.dataset.c7panel, href: a.getAttribute('href') })));
+              const s3 = L0.find((a) => a.k === 's'), ck = L0.find((a) => a.k === 'c');
+              ok(!!s3 && s3.parts === 'engine_io360,propeller' && s3.mode === 'focus' && s3.href === '/c172/?parts=engine_io360,propeller&mode=focus#viewer' && !!ck && ck.hl === 'airspeed_tape' && ck.panel === 'nxi' && ck.href === '/c172/cockpit/?hl=airspeed_tape&panel=nxi',
+                `${T}: E001's links name the parts and the hotspot for the app and keep the site's pages as their address ${JSON.stringify(L0)}`);
+              const ac0 = await pg.evaluate('S.ac'); await pg.click('#lArt .c7l a.show3d');
+              await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"&&S.sel==="c7_engine_io360"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(500);
+              const sp = await pg.evaluate(() => ({ ac: S.ac, tab: S.tab, sel: S.sel, card: !document.getElementById('card').hidden, path: location.pathname + location.search + location.hash }));
+              ok(ac0 !== 'c172' && sp.ac === 'c172' && sp.tab === 'parts' && sp.sel === 'c7_engine_io360' && sp.card && sp.path === '/', `${T}: «اعرض على الطائرة» from the ${ac0} picks the Cessna, opens Parts and selects the engine with its card, inside the app ${JSON.stringify(sp)}`);
+              await pg.evaluate('setTab("learn")'); await settle('LRN.book==="c7e"&&LRN.i===0&&!!document.querySelector("#lArt .c7l a.cockpit")');
+              await pg.click('#lArt .c7l a.cockpit');
+              await pg.waitForFunction('S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(900);
+              const cp = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="airspeed_tape"]'), sel = (q) => sr && (sr.querySelector(`[data-p="${q}"]`) || {}).getAttribute?.('aria-selected');
+                return { ac: S.ac, tab: S.tab, path: location.pathname + location.search + location.hash, lit: !!(k && k.classList.contains('hl')), first: !!(k && k.classList.contains('sel')), nxi: sel('nxi') }; });
+              ok(cp.ac === 'c172' && cp.tab === 'ckpt' && cp.lit && cp.first && cp.nxi === 'true' && cp.path === '/', `${T}: «اعرض في القمرة» opens the Cessna's Cockpit tab on the NXi panel with the airspeed tape lit and selected, inside the app ${JSON.stringify(cp)}`);
+              await pg.evaluate('setTab("learn")'); await settle();
             } else if (who === 'owner, drafts not served') {
               const x = await open(0); ok(/الدرس قيد المراجعة/.test(x.t) && !x.retry && !x.buy && !x.lock && x.h3 === x.want && asked.join() === 'E001', `${T}: a 404 shows «الدرس قيد المراجعة», never «أعد المحاولة» or a buy button ${JSON.stringify(x.t.slice(0, 90))}`);
               await open(1); const y = await open(0); ok(/الدرس قيد المراجعة/.test(y.t) && asked.join() === 'E001,E002', `${T}: the 404 is kept for the session (no second request) ${asked.join(' ')}`);

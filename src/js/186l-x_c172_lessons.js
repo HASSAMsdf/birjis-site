@@ -11,7 +11,9 @@
      "absent"  the Claude copies: the title and the lock box («على موقع بيرجس»), for everyone, the owner too (the text is not in this copy).
    The state comes first and the lock second (acLocked "lesson", 186c: the first lesson of each module is free, the rest section 1).
    Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build keeps «274 درساً
-   من 14 كتاباً» (AMENDMENTS B5, PLAN D17). */
+   من 14 كتاباً» (AMENDMENTS B5, PLAN D17).
+   Links: a lesson's «اعرض على الطائرة» and «اعرض في القمرة» act inside the app (c7lLinks, c7ShowParts 186j, c7Cockpit 186k), and
+   c7OpenLesson(id) opens a lesson from a part card or anywhere else. */
 const C7L={at:{}, pick:null};   /* at: lesson id → [book, index] */
 const C7L_BOOK={engineer:"c7e",pilot:"c7p"};
 const C7L_TXT={
@@ -118,6 +120,45 @@ function c7lParts(D,cx){
       terms:"",quiz:"",review:"",sources:`<section class="sources"><ul>${(D.sources||[]).map(s=>`<li><bdi>${esc(((cx.sources||{})[s.id]||{}).title||s.id)}</bdi></li>`).join("")}</ul></section>`,
       disclaimer:`<p class="disclaimer" role="note">${esc(C7R.DISCLAIMER)}</p>`}; }
 }
+/* ---- links inside a lesson: render.mjs writes the /c172/ site addresses (show3d: /c172/?parts=a,b&mode=m#viewer; cockpit:
+   /c172/cockpit/?hl=a,b&panel=p). In the app they act here: data-c7parts (+ data-c7mode) → c7ShowParts (186j: the Cessna, the Parts tab,
+   the part selected), data-c7hl (+ data-c7panel) → c7Cockpit (186k: the Cessna's Cockpit tab, those hotspots lit). The address that
+   stays on the link is this copy's own page for a new tab: the website keeps /c172/…; a Claude copy with Cessna pages (window.BIRJIS_C172,
+   c7Where 191) gets its viewer, <hub>#parts=…, and no cockpit page (it has none); the plain copy has no page, so href="#". */
+function c7lLinks(h){
+  const w=typeof c7Where==="function"?c7Where():null, site=!!(w&&w.hub==="/c172/"), hub=w&&w.hub&&!site?String(w.hub):"";
+  return String(h||"").replace(/<a class="cta (show3d|cockpit)" href="([^"]*)"/g,(m,k,href)=>{
+    let q; try{ q=new URLSearchParams((href.replace(/&amp;/g,"&").split("?")[1]||"").split("#")[0]); }catch(e){ return m; }
+    const ids=String(q.get(k==="show3d"?"parts":"hl")||"").split(",").map(x=>x.trim()).filter(x=>/^[a-z0-9_]{1,60}$/.test(x));
+    if(!ids.length) return m;
+    if(k==="show3d"){ const md=/^[a-z]{1,12}$/.test(q.get("mode")||"")?q.get("mode"):"";
+      const to=site?href:hub?esc(hub)+"#parts="+ids.join(",")+(md?"&amp;mode="+md:""):"#";
+      return `<a class="cta show3d" data-c7parts="${ids.join(",")}"${md?` data-c7mode="${md}"`:""} href="${to}"`; }
+    const pn=q.get("panel")==="classic"?"classic":"nxi";
+    return `<a class="cta cockpit" data-c7hl="${ids.join(",")}" data-c7panel="${pn}" href="${site?href:"#"}"`; });
+}
+/* a Cessna lesson by its id (E001…P100) in the Lessons tab: a part card's lesson link (186j), a lesson link anywhere. It opens in its
+   own state in this copy (its text, the lock, «قيد المراجعة», the title only), as a click in the index would. false: no such lesson */
+function c7OpenLesson(id){
+  const at=C7L.at[String(id||"").trim().toUpperCase()]; if(!at) return false; const b=at[0], i=at[1];
+  if(S.tab==="learn"&&LRN.el){ lrnOpen(b,i,true); return true; }
+  try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
+  LRN.book=b; LRN.i=i; setTab("learn");   /* lrnMount opens the last lesson: this one */
+  if(LRN.el&&(LRN.book!==b||LRN.i!==i)) lrnOpen(b,i,false);
+  const a=LRN.el&&LRN.el.querySelector("#lArt"); if(a&&a.scrollIntoView) try{ a.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
+  return true;
+}
+/* one listener for the three kinds of Cessna link, wherever they are drawn (the lesson article, the part card). A link with a real
+   address opened in a new tab or window (Ctrl, ⌘, Shift, Alt) goes to that page; a hook that cannot act lets the address work */
+document.addEventListener("click",e=>{
+  const a=e.target&&e.target.closest&&e.target.closest("[data-c7parts],[data-c7hl],[data-c7lesson]"); if(!a) return;
+  const h=a.tagName==="A"?a.getAttribute("href")||"":"", real=!!h&&h!=="#";
+  if(real&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)) return;
+  const d=a.dataset; let done=false;
+  try{ if(d.c7parts!=null) done=c7ShowParts(d.c7parts,d.c7mode); else if(d.c7hl!=null){ c7Cockpit(d.c7hl,d.c7panel); done=true; } else done=c7OpenLesson(d.c7lesson); }
+  catch(err){ console.error(err); done=false; }
+  if(done||!real) e.preventDefault();
+});
 /* the article: the library lesson's header, star and navigation, the module, level and minutes, a draft badge, render.mjs's pieces
    but its quiz (Arabic only: data-il-skip), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a
    wrong answer for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
@@ -129,7 +170,7 @@ function c7lArt(){
     ${l._draft?`<p class="c7lbadge"><span class="uiBadge c7draft">${C7C_TXT.draft[0]}</span></p>`:""}
     ${IL.lang==="en"?`<p class="status c7lar" data-il-skip>This is available in Arabic only for now.</p>`:""}
     <div class="c7l" data-il-skip>${D.summary_ar?`<p class="lintro">${l.intro[0]}</p>`:""}${P.objectives}
-${P.body}
+${c7lLinks(P.body)}
 ${P.terms}
 ${P.review}</div>
     ${q?`<section class="lquiz"><h4>اختبر نفسك</h4>${q}</section>`:""}
