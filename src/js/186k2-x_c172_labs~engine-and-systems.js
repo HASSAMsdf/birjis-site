@@ -3261,13 +3261,14 @@ LAB.radio=function(P){
       g.save(); K.rr(g,sx,sy,gw,gh,7); g.fillStyle=done?K.alpha(C.accent,cur?0.2:0.1):K.surf(C,0.07); g.fill(); g.lineWidth=cur?1.8:1; g.strokeStyle=done?C.accent:C.line; if(!done) g.setLineDash([4,3]); g.stroke(); g.restore();
       g.save(); g.fillStyle=done?C.accent:K.mix(C.panel,C.ink,0.35); g.beginPath(); g.arc(sx+gw-12,sy+gh*0.3,7,0,PI2); g.fill(); g.restore(); K.tx(g,String(k+1),sx+gw-12,sy+gh*0.3+0.5,{s:8.5,c:C.panel,w:700});
       K.tx(g,RD.B[k+1],sx+gw-24,sy+gh*0.3,{s:8.5,c:done?C.accent:C.muted,a:"right",w:600,mw:gw-34});
-      if(done) K.tx(g,L[k],sx+gw/2,sy+gh*0.68,{s:sz,c:C.ink,mw:gw-12,al:sl}); }
+      if(done) K.tx(g,L[k],sx+gw/2,sy+gh*0.68,{s:sz,c:C.ink,mw:gw-12,al:sl});
+      else line(g,[[sx+14,sy+gh*0.72],[sx+gw-14,sy+gh*0.72]],K.mix(C.panel,C.ink,0.25),1,[2,4]); }   /* a blank to fill, not an empty box */
     /* ATC instruction and the readback as bubbles: ATC on the left, the pilot on the right */
     var by=y0+2*(gh+6)+4, bh=Math.min(30,(H-M.pad-by-4)/3), items=[];
     if(i>=5) items.push([5,L[4],0]); if(i>=6) items.push([6,st.err?L[6]:L[5],1]); if(i>=7) items.push([7,L[7],0]);
     if(i===0&&by+bh<H-M.pad){ var ow=Math.min(wd*0.4,150); g.save(); g.fillStyle=K.alpha(C.ctrl,0.14); K.rr(g,x0,by,ow,bh-2,8); g.fill(); g.strokeStyle=C.ctrl; g.stroke(); g.restore();
       for(k=0;k<3;k++){ var ph=md(t*2-k*0.25,1); dot(g,x0+ow/2-14+k*14,by+bh*0.5-2*Math.sin(ph*PI),3,C.ctrl,0.4+0.6*Math.sin(ph*PI)); }
-      if(!M.ph) K.tx(g,RD.other,x0+ow+8,by+bh*0.5,{s:8.5,c:C.muted,a:"left"}); ear(g,x1-24,by+bh*0.5,Math.min(14,bh*0.45),t,C,C.accent);
+      if(!M.ph) K.tx(g,RD.other,x0+ow+8,by+bh*0.5,{s:8.5,c:C.muted,a:"left"}); else K.tx(g,RD.other,x0+ow/2,by+bh+M.sm*0.5+2,{s:8.5,c:C.muted,mw:ow}); ear(g,x1-24,by+bh*0.5,Math.min(14,bh*0.45),t,C,C.accent);
       K.tx(g,RD.listen,x1-48,by+bh*0.5,{s:M.sm,c:C.muted,a:"right",mw:wd*0.4}); }
     else if(!items.length&&by+bh<H-M.pad) K.tx(g,RD.sample,x0+wd/2,by+bh*0.6,{s:M.sm,c:C.muted,mw:wd});
     for(k=0;k<items.length;k++){ var it=items[k], yy=by+k*(bh+3), mine=it[2]===1, newest=k===items.length-1, s2=newest?sm(0,1,st.bt*2.5):1, txt=it[1], bad=it[0]===6&&st.err;
