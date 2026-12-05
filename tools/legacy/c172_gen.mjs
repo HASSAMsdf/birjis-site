@@ -15,7 +15,7 @@
 //          /c172/ pages use, for the lesson bodies and part cards the app gets per copy (website: /api/lesson/1 and /api/part/1; the
 //          private review copy: review_book.mjs; the public link: never). Built from content/catalog/*.json, content/c172/parts/*.json
 //          (function_ar, camera, explode only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
-//          three r128 for the 2D views) and site/v2/render.mjs. C7D fields (arrays keep the page small):
+//          three r128 for the 2D views), site/v2/viewer/tours.js and site/v2/render.mjs. C7D fields (arrays keep the page small):
 //            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode],
 //                     catalog order; function_ar with every {{fact:key}} written out as render.mjs factText does (verified facts only)
 //            groups   {A: group_title_ar, …}      modules {E1: module_title_ar, …}
@@ -32,6 +32,10 @@
 //                     400×400 / 400×176 frames as the airliners' planView/sideView. r = [id, "ext"|"int", "x,y x,y …", …] per part
 //            hotspots {id: name_ar}: the cockpit hotspots' names (content/c172/cockpit.json, public: the cockpit bundle has them too), so
 //                     a lesson's «اعرض في القمرة» link names the instruments it lights (render.mjs ctx.hotspotName), not their ids
+//            tours    the /c172/ viewer's guided tours (site/v2/viewer/tours.js, unchanged) for the app's viewer (186p-x_c172_3dx.js):
+//                     [id, lesson, title_ar, title_en, "flow"|"lab"|"", [[mode, [part ids], text_ar, text_en], …]], the English of
+//                     TOUR_EN below; every part and lesson must be in the catalog, a mode normal, lab or system:<one of model.js SYS>,
+//                     and no step text may hold a digit (numbers live in the lessons as {{fact:}})
 //                     (its whole subtree), parts biggest first: one outline per piece (shapes(): the two tanks, the three fairings and each
 //                     cable run apart, a bent run cut into straighter lengths, overlapping solids joined), largest first
 //          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
@@ -117,6 +121,62 @@ export const SPEC_ROWS = [
   ["load.normal_pos_flaps_up", "معامل الحمل الموجب الأقصى، الفئة العادية (القلّابات مرفوعة)", "Positive load limit, normal category (flaps up)"],
   ["load.normal_neg_flaps_up", "معامل الحمل السالب الأقصى، الفئة العادية (القلّابات مرفوعة)", "Negative load limit, normal category (flaps up)"],
   ["flaps.settings", "درجات القلّابات", "Flap settings"], ["elec.system", "النظام الكهربائي", "Electrical system"]];
+// the guided tours' English (C7D.tours), in our own words, step by step as site/v2/viewer/tours.js writes the Arabic
+export const TOUR_EN = {
+  walkaround: { title: "Pre-flight walkaround", steps: [
+    "Start at the pilot's door: check the documents and the keys, and that the master switch is off before you walk around the aircraft.",
+    "The left wing from behind: check the flaps, the aileron and their hinges, and move the aileron to see that it moves freely.",
+    "Check the fuel quantity by eye and close the cap firmly, then take a sample from every drain point and check its colour, water and dirt.",
+    "The pitot tube under the left wing must be clean with no cover on it, and the stall warning inlet on the leading edge undamaged.",
+    "The tail: check both stabilizers, the elevator, the rudder and the trim tab, and look for cracks or missing fasteners.",
+    "The nose: the propeller free of nicks and cracks, the spinner secure and the air inlets clear, then check the oil with the dipstick.",
+    "The wheels: the tyres' pressure and condition, the nose gear strut's extension, and no leak from the brakes."] },
+  fuel: { title: "The fuel's journey from the tank to the nozzle", steps: [
+    "The fuel is kept in two tanks inside the wings, and the vent line lets air in to take the place of the fuel used.",
+    "The fuel flows down by gravity to the tank selector (left, right or both), then to a small reservoir tank under the floor.",
+    "The shutoff valve opens and closes the whole flow, and the strainer at the firewall catches water and dirt before the pumps.",
+    "The auxiliary electric pump helps at start, and the mechanical pump the engine drives feeds it while it runs.",
+    "The control unit meters the fuel by the air, the throttle and the mixture, and the manifold shares it evenly, one nozzle per cylinder."] },
+  cables: { title: "From the control wheel to the surface: the control cables", steps: [
+    "It all starts at the pilot's hands and feet: the control wheel for the ailerons and the elevator, the pedals for the rudder.",
+    "Steel cables carry the movement over pulleys that change its direction, and turnbuckles set their tension.",
+    "In the wing, the bellcrank turns the cable's pull into the aileron's movement: one goes up and the other down.",
+    "In the tail, the cables move the elevator and the rudder, and the trim tab takes the load off the pilot's hand."] },
+  electrical: { title: "The electrical system", steps: [
+    "The battery is the source of power before the engine starts, the master switch connects it to the system, and the avionics switch protects the sensitive equipment.",
+    "Once the engine runs, the alternator makes the power and charges the battery, and its control unit regulates the voltage.",
+    "The distribution unit connects the sources to the buses and the circuit breakers, and the external power receptacle lets the systems run on the ground.",
+    "The buses feed the displays, the radio, the lights and the pitot heat, and every load is protected by a circuit breaker."] },
+  engine: { title: "Inside the IO-360 engine", steps: [
+    "Four horizontally opposed cylinders around the crankcase: each opposite pair balances the other.",
+    "The piston slides in the cylinder, and the connecting rod turns its straight motion into the turning of the crankshaft, which turns the propeller.",
+    "The camshaft turns at half the crankshaft's speed and opens the intake and exhaust valves at their time.",
+    "Two independent magnetos send the spark through the harness to two spark plugs in each cylinder: doubled for safety.",
+    "The pump draws the oil from the sump through the screen, and it passes the filter to reach the bearings and the cylinder walls, then returns."] },
+};
+// site/v2/viewer/tours.js (an ES module in a package without "type": "module") read as data: esbuild turns it into CommonJS
+export async function loadTours() {
+  const src = fs.readFileSync(path.join(ROOT, "site/v2/viewer/tours.js"), "utf8"), m = { exports: {} };
+  vm.runInNewContext((await esbuild.transform(src, { loader: "js", format: "cjs" })).code, { module: m, exports: m.exports });
+  return JSON.parse(JSON.stringify(m.exports.TOURS));
+}
+const TOUR_SYS = ["structure", "cabin", "tail", "controls", "gear", "engine", "oil", "fuel", "induction", "ignition", "prop", "electrical", "instruments"];   // model.js SYS
+async function toursData(PC, CAT) {
+  const T = await loadTours(), pid = new Set(PC.map((c) => c.id)), lid = new Set(CAT.map((c) => c.id)), bad = [];
+  const extra = Object.keys(TOUR_EN).filter((k) => !T.some((t) => t.id === k)); if (extra.length) bad.push(`TOUR_EN has no tour ${extra.join(", ")}`);
+  const rows = T.map((t) => { const E = TOUR_EN[t.id];
+    if (!E || !E.title || !Array.isArray(E.steps) || E.steps.length !== t.steps.length) { bad.push(`tour ${t.id}: TOUR_EN needs a title and ${t.steps.length} steps`); return null; }
+    if (!lid.has(t.lesson)) bad.push(`tour ${t.id}: lesson ${t.lesson} is not in the catalog`);
+    return [t.id, t.lesson, t.title, E.title, t.flow ? "flow" : t.lab ? "lab" : "", t.steps.map((st, i) => {
+      const m = /^system:(.+)$/.exec(st.mode); if (st.mode !== "normal" && st.mode !== "lab" && !(m && TOUR_SYS.includes(m[1]))) bad.push(`tour ${t.id} step ${i + 1}: mode ${st.mode}`);
+      st.parts.filter((p) => !pid.has(p)).forEach((p) => bad.push(`tour ${t.id} step ${i + 1}: part ${p} is not in the catalog`));
+      if (!st.parts.length) bad.push(`tour ${t.id} step ${i + 1}: no part`);
+      if (/\d/.test(st.text + E.steps[i])) bad.push(`tour ${t.id} step ${i + 1}: a digit in the step text`);
+      if (!E.steps[i] || /[\u0600-\u06FF]/.test(E.steps[i] + E.title)) bad.push(`tour ${t.id} step ${i + 1}: the English is empty or holds Arabic`);
+      return [st.mode, st.parts, st.text, E.steps[i]]; })]; });
+  if (bad.length) throw new Error(`data: ${bad.join("; ")}`);
+  return rows;
+}
 // the model, built here on three r128 by the very C7M code the app runs: every part's vertices in world space (its whole subtree)
 async function modelPoints() {
   const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
@@ -202,10 +262,10 @@ async function dataCode() {
   const C7D = { parts, groups: Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar])), lessons: CAT.map((c) => [c.id, c.track, c.module, c.title_ar, c.title_en, free.has(c.id)]),
     modules: Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar])), sources: SOURCES, facts: FACTS, specs,
     diagrams: fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort() : [],
-    views: views(geo, PC), hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])) };
+    views: views(geo, PC), hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])), tours: await toursData(PC, CAT) };
   // JSON is a JS literal once U+2028/2029 are escaped (an ES2018 string may not hold them); "<" too, so no markup can form in the page
   const json = JSON.stringify(C7D).replace(/[\u2028\u2029<]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-  return header("data", "content/catalog, content/c172/parts (function, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
+  return header("data", "content/catalog, content/c172/parts (function, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js, site/v2/viewer/tours.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
     + `var C7D=${json};\n` + await iife("C7R", 'export * from "./site/v2/render.mjs";');
 }
 

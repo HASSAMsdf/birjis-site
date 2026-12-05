@@ -13,7 +13,8 @@
 //     box and explode equal content/c172/model-nodes.json (measured by check:3d in the /c172/ viewer on three r187)
 //  7. C7D (the public data, --target data) holds only what it may: its fields, no paid field name anywhere; the catalog, source and
 //     group texts exactly as in content/; every number that is not geometry (camera, explode, the 2D views) is a facts-map entry
-//     (a spec value or a written-out {{fact:key}} in a part's function, both from VERIFIED facts); the free lessons = the server's
+//     (a spec value or a written-out {{fact:key}} in a part's function, both from VERIFIED facts); the tours = tours.js with their
+//     English; the free lessons = the server's
 //  8. C7R (the same file) renders exactly as the ESM site/v2/render.mjs: lessonBody, inline and factText give the same HTML for three
 //     lessons; with the Claude copies' context (no diagram files) a lesson has no <img>
 //  9. the cockpit (--target cockpit, BIRJIS_CK172): makes no request (no fetch(, no /api/), holds none of the paid mode sentences of
@@ -25,7 +26,7 @@
 //     the tables, the display rule and the physics with the real files); on a copy of the files it reads, each broken input (a deleted
 //     or downgraded fact, a fact without its D1 record) makes the generator throw with its reason (B1: no silent fallback)
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath, pathToFileURL } from "node:url"; import { createRequire } from "node:module";
-import { TARGETS, generate, SPEC_ROWS, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
+import { TARGETS, generate, SPEC_ROWS, TOUR_EN, loadTours, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
 import { lessonBody, inline, factText } from "../site/v2/render.mjs";
 import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
 import LEAK from "./lib/leak.cjs";
@@ -100,7 +101,7 @@ if (DATA) {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], SRC = rd("content/sources.json");
   const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), free = freeLessonIds();
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
-  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots"], json = JSON.stringify(D);
+  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
   const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
   const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
@@ -117,7 +118,7 @@ if (DATA) {
   ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]))), `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, status, source)`);
   // every number that is not geometry is a facts-map entry: a JSON number only in the geometry or the facts map; a digit in a text only
   // in the catalog/source texts above, or written out from a verified fact (spec values, {{fact:key}} in a function)
-  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots)(\.|$)/;
+  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots|tours\.\d+\.([1-3]|5\.\d+\.1))(\.|$)/;   /* a tour's lesson id, titles («IO-360») and catalog part ids */
   const walk = (v, p) => { if (GEOM.test(p)) return; if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p ? `${p}.${i}` : String(i))); if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
     if (typeof v === "number") stray.push(`${p}=${v}`); else if (typeof v === "string" && /\d/.test(v) && !VERBATIM.test(p) && !/^parts\.\d+\.7$|^specs\.\d+\.1$/.test(p)) stray.push(`${p}=«${v.slice(0, 40)}»`); };
   walk(D, ""); ok(!stray.length, `C7D: no number outside the geometry, the facts map and the catalog texts ${stray.slice(0, 4).join(" | ")}`);
@@ -132,6 +133,12 @@ if (DATA) {
   // the 2D views: every part once in each, on its layer, inside the frame
   for (const v of ["plan", "side"]) { const V = D.views[v], ids = V.r.map((r) => r[0]), inF = V.r.every((r) => r.slice(2).every((s) => s.split(" ").length >= 3 && s.split(" ").every((q) => { const [x, y] = q.split(",").map(Number); return x >= 0 && x <= V.w && y >= 0 && y <= V.h; })));
     ok(ids.length === 100 && new Set(ids).size === 100 && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the 100 parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
+  // the guided tours: site/v2/viewer/tours.js as it is, each with its English (TOUR_EN), its parts and lesson in the catalog, a known
+  // mode, no digit in a step text and no Arabic in the English
+  { const T = await loadTours(), pid = new Set(PC.map((c) => c.id)), lid = new Set(CAT.map((c) => c.id)), AR = /[\u0600-\u06FF]/;
+    const want = T.map((t) => [t.id, t.lesson, t.title, TOUR_EN[t.id].title, t.flow ? "flow" : t.lab ? "lab" : "", t.steps.map((st, i) => [st.mode, st.parts, st.text, TOUR_EN[t.id].steps[i]])]);
+    const tBad = D.tours.filter((t) => !lid.has(t[1]) || !t[3] || AR.test(t[3]) || !t[5].length || t[5].some((st) => !/^(normal|lab|system:[a-z]+)$/.test(st[0]) || !st[1].length || st[1].some((p) => !pid.has(p)) || /\d/.test(st[2] + st[3]) || !st[3] || AR.test(st[3]))).map((t) => t[0]);
+    ok(same(D.tours, want) && D.tours.length === 5 && !tBad.length, `C7D.tours = site/v2/viewer/tours.js with TOUR_EN (${D.tours.length} tours, ${D.tours.reduce((a, t) => a + t[5].length, 0)} steps): catalog parts and lessons, known modes, English for every text, no digit in a step ${tBad.join(", ")}`); }
   // 8: C7R = render.mjs
   const PCN = Object.fromEntries(PC.map((p) => [p.id, p.name_ar])), GL = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
   const ctxOf = (diagrams, asset) => ({ facts: FM, glossary: GL, sources: D.sources, diagrams, asset, partName: (p) => PCN[p] });
