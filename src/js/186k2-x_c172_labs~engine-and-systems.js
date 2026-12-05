@@ -436,7 +436,11 @@ LAB.cyl_inspect=function(P){
     function slot(c,tb,r){ return r%2?[PART[c],1-tb]:[c,tb]; }
     for(c=0;c<n;c++){ for(var tb=0;tb<2;tb++){ /* plug that started at cylinder c, position tb (0 top, 1 bottom) */
       var en=slot(c,tb,rN), st0=rN>0?slot(c,tb,rN-1):en;
-      var ax=tx0+cw*(st0[0]+0.5)-cw*0.08, ay=st0[1]?rowB:rowT, bx2=tx0+cw*(en[0]+0.5)-cw*0.08, by=en[1]?rowB:rowT, qx=ax+(bx2-ax)*an, qy=ay+(by-ay)*an-Math.sin(an*PI)*th*0.12;
+      /* every crossing of two plugs falls half-way (x at column 2), so each kind of move (pair, left/right, up/down) bows by its own
+         amount there: the eight badges pass 0.12 of the tray height apart instead of on one spot */
+      var ax=tx0+cw*(st0[0]+0.5)-cw*0.08, ay=st0[1]?rowB:rowT, bx2=tx0+cw*(en[0]+0.5)-cw*0.08, by=en[1]?rowB:rowT,
+        bw=[[-0.42,-0.30],[-0.18,-0.06],[0.42,0.30],[0.18,0.06]][(bx2<ax?2:0)+(st0[0]===0||st0[0]===3?0:1)][by>ay?0:1],
+        qx=ax+(bx2-ax)*an, qy=ay+(by-ay)*an+Math.sin(an*PI)*th*bw;
       g.save(); g.fillStyle=tb?K.mix(C.panel,C.accent,0.55):K.mix(C.panel,C.ctrl,0.5); K.rr(g,qx-cw*0.13,qy-6,cw*0.26,12,5); g.fill(); g.strokeStyle=K.mix(C.panel,C.ink,0.5); g.lineWidth=1; g.stroke(); g.restore();
       K.tx(g,String(c*2+tb+1),qx,qy+0.5,{s:8.5,c:C.ink,m:true}); } }
     K.tx(g,CI.rule,tx0+tw/2,Math.min(y1-M.sm*0.6,ty+th+M.sm+4),{s:M.sm,c:C.accent,w:600,mw:tw});
