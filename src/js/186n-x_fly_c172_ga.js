@@ -223,7 +223,7 @@ function c7GaDraw(g,W,H,info,ts){
     if(!fdEnsure()) return false; if(FD.hide){ fdHidden(W,H); return true; }
     const s=FLY.s, d=Math.min(2,FLY.dpr||1), L=c7GaLay(W,H), il=fphIls(s), ils=(s.ap.appr||(!s.ground&&il.valid&&s.scn==="approach"))?il:null; FD.root.hidden=false; FD.ils=ils; FD.ilsOn=!!ils;
     const bk=L.key+"|"+d; if(FD.bgKey!==bk||!FD.bg){ FD.bg=c7GaBg(L,d); FD.bgKey=bk; }
-    const low=FLY.opts.q==="low"||(FLY.W&&FLY.W.tier===0), per={pfd:low?80:42,mfd:low?330:125}; let map=null;
+    const low=FLY.opts.q==="low"||(FLY.W&&FLY.W.tier===0), per={pfd:low?80:42,mfd:low?330:125};
     ["pfd","mfd"].forEach(id=>{ const r=L.enlR&&L.enlR.id===id?L.enlR:L.d[id], pw=Math.max(64,Math.round(r.w*d)), ph=Math.round(pw*r.h/r.w), o=fdSurf("c7"+id,pw,ph), hh=100*r.h/r.w;
       if(ts-o.t>=per[id]){ o.t=ts; o.g.setTransform(pw/100,0,0,pw/100,0,0); FD.mu=6/(r.w/100); if(id==="pfd") c7GaPfd(o.g,hh,info,s,ils,ts); else o.map=c7GaMfd(o.g,hh,s); } });
     g.drawImage(FD.bg,0,L.pt,W,H-L.pt);
