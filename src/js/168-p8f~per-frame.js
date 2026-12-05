@@ -62,6 +62,7 @@ function flyAircraft(info){
   set("flaps",s.flaps/(A.flaps.length-1)); set("slats",s.flaps>0.2?1:0); set("spoilers",s.spoil);
   ["gear_nose","gear_main","wheels"].forEach(id=>set(id,1-s.gear));
   set("eng_fan",0.12+0.88*nm); set("eng_tr",rev?Math.min(1,Math.max(0,-s.lever)*1.2):0);
+  if(B.c7) c7FlyAnim(s,set);   /* (c7) the Cessna's own surfaces and propeller (186m) */
   GL.pose();
 }
 function flyCamera(dt,info){
@@ -80,7 +81,7 @@ function flyCamera(dt,info){
     const dir=new V3(-Math.sin(yaw)*Math.cos(pit),Math.sin(pit),Math.cos(yaw)*Math.cos(pit));   /* from the aircraft towards the camera, behind it */
     const want=p.clone().add(dir.multiplyScalar(r)), fl=Math.max(3.5,p.y*0.5); if(want.y<fl) want.y=fl;   /* floor relative to the aircraft height: not a flat 2 m that hugs the pavement */ cam.position.copy(want); cam.fov=v==="chase"?55:50; cam.up.set(0,1,0); cam.lookAt(p.clone().add(new V3(0,-L*(v==="chase"?0.1:0.04),0)));
   } else if(v==="wing"){
-    cam.position.copy(body(c.span/2*0.46,2.4+(FLY.key==="a380"?1.2:FLY.key==="b747"?0.6:0),L*0.05)); cam.fov=62/Math.max(0.6,Math.min(1.6,lk.zoom)); cam.up.copy(new V3(0,1,0).applyQuaternion(q)); cam.lookAt(body(0,A.hm*0.35,-L*0.34)); cam.rotateY(lk.yaw*0.4); cam.rotateX(lk.pitch*0.4);
+    cam.position.copy(body(c.span/2*0.46,FLY.B&&FLY.B.c7?A.eye[1]-A.hm+FLY_SINK:2.4+(FLY.key==="a380"?1.2:FLY.key==="b747"?0.6:0),L*0.05));   /* (c7) the high-wing Cessna: at its eye height, under the wing */ cam.fov=62/Math.max(0.6,Math.min(1.6,lk.zoom)); cam.up.copy(new V3(0,1,0).applyQuaternion(q)); cam.lookAt(body(0,A.hm*0.35,-L*0.34)); cam.rotateY(lk.yaw*0.4); cam.rotateX(lk.pitch*0.4);
   } else { /* spotter: stands beside the runway and follows the aircraft; the lens narrows with distance */
     const Lw=FLY.W&&FLY.W.L, sg=Lw&&Lw.sg?Lw.sg:1, sx=-sg*170, sz=Math.max(-3300,Math.min(600,p.z)), pos=new V3(sx,6,sz); { const dd=Math.hypot(pos.x-p.x,pos.z-p.z), mn=c.span/2+30; if(dd<mn&&dd>0.01){ pos.x=p.x+(pos.x-p.x)/dd*mn; pos.z=p.z+(pos.z-p.z)/dd*mn; } } cam.position.copy(pos); cam.up.set(0,1,0); cam.lookAt(p);
     const d=Math.max(30,pos.distanceTo(p)); cam.fov=Math.max(5,Math.min(60,2*Math.atan(55*lk.zoom/d)*180/Math.PI));
