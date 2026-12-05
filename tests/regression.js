@@ -377,7 +377,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           return { at: LRN.book + ':' + LRN.i, h3: (a.querySelector('.lhd h3') || {}).textContent, want: L.ar, st: c7State('lesson', L.id), t: a.innerText.replace(/\s+/g, ' '), body: ((a.querySelector('.c7l .lbody') || {}).innerText || '').length,
             q: a.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, badge: !!a.querySelector('.c7draft'), terms: a.querySelectorAll('.c7l .terms dt').length, src: a.querySelectorAll('.c7lsrc .sources li').length, fx,
             lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, buy: !!a.querySelector("a[href*='buy=']"), retry: !!a.querySelector('[data-c7lretry]'),
-            signin: !!a.querySelector('.c7lst [data-acopen]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null, rev: !!a.querySelector('.c7l .review') }; };
+            signin: !!a.querySelector('.c7lst [data-c7signin]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null, rev: !!a.querySelector('.c7l .review') }; };
         for (const [who, user, A] of PERS) {
           const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = []; let me = 0;
           pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 401/402/404 or failed request itself is expected here
@@ -451,6 +451,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
               const y = await open(1); ok(!!y.lock && asked.join() === 'E002,E002' && me === m0 + 1, `${T}: the second 402 is kept: no third request, no new account reload ${asked.join(' ')}`);
             } else {
               const x = await open(1); ok(x.signin && /سجّل دخولك لقراءة هذا الدرس/.test(x.t) && !x.buy && !x.retry && asked.join() === 'E002', `${T}: a 401 asks to sign in ${JSON.stringify(x.t.slice(0, 90))}`);
+              // its button opens the sign-in form itself (the server has no session: the page forgets the account it still held), not the account panel
+              await pg.click('#lArt .c7lst [data-c7signin]'); await pg.waitForTimeout(500);
+              const si = await pg.evaluate(() => { const d = document.getElementById('acDlg'), g = document.getElementById('acGate'); return { user: !!ACCT.user, dlg: !!(d && d.open && d.querySelector('form[data-acf="login"] input[name="email"]')), gate: !!(g && !g.hidden && g.querySelector('input[name="email"]')), t: d && d.open ? d.textContent.replace(/\s+/g, ' ').slice(0, 80) : '' }; });
+              ok(!si.user && (si.dlg || si.gate) && !/غير مشترك|بالشهر/.test(si.t), `${T}: «تسجيل الدخول» after a 401 opens the sign-in form, not the account panel ${JSON.stringify(si)}`);
+              await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
             }
             ok(asked.every((id) => id === 'E001' || id === 'E002'), `${T}: only ids in the birjis-c7l meta were asked for ${asked.join(' ')}`);
           } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }

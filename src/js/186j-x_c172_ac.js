@@ -349,9 +349,18 @@ function c7Show(id,c){
   if(c.st===200) box.innerHTML=c7CardHTML(c.j.part,c.j.facts,"fetch");
   else if(c.st===404) box.innerHTML=c7Note("rev");
   else if(c.st===402) box.innerHTML=acLockHTML("part",1);
-  else if(c.st===401) box.innerHTML=c7Note("in",` <button type="button" class="btn pri" data-acopen="1">${C7C_TXT.inB[0]}</button>`);
+  else if(c.st===401) box.innerHTML=c7Note("in",` <button type="button" class="btn pri" data-c7signin="1">${C7C_TXT.inB[0]}</button>`);
   else box.innerHTML=c7Note("err",` <button type="button" class="btn" data-c7retry="${esc(id)}">${C7C_TXT.retry[0]}</button>`);
 }
+/* a 401 from /api/part/1 or /api/lesson/1 (186l): the server has no session for this browser, whatever the page still holds (ACCT.user
+   from the cache or an earlier /api/auth/me). The sign-in button forgets that account and opens the sign-in form itself, not the
+   account panel; where the site asks for a sign-in first (the gate), the gate is that form */
+function c7SignIn(){
+  try{ if(ACCT.user){ ACCT.user=null; acRefresh(); } }catch(e){}
+  try{ if(typeof acGateNeeded==="function"&&acGateNeeded()) return; }catch(e){}
+  acOpen("login");
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7signin]"); if(!b) return; e.preventDefault(); c7SignIn(); });
 async function c7Fetch(id,src){
   let st=0, j={}; C7P[src]=1;
   try{ const r=await fetch("/api/part/1/"+encodeURIComponent(src),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>({})); }catch(e){ st=0; }

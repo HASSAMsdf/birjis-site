@@ -248,7 +248,7 @@ function c7lWho(){ const u=ACCT.user; return u?[u.email||"",u.active?1:0,u.admin
 function c7lAns(st){ const T=k=>C7L_TXT[k][0];
   if(st===404) return c7lNote("rev");
   if(st===402) return c7lLock();
-  if(st===401) return `<p class="status c7lst" role="note">${T("in")} <button type="button" class="btn pri" data-acopen="1">${T("inB")}</button></p>`;
+  if(st===401) return `<p class="status c7lst" role="note">${T("in")} <button type="button" class="btn pri" data-c7signin="1">${T("inB")}</button></p>`;   /* c7SignIn, 186j */
   return `<p class="status c7lst" role="alert">${T("err")}</p><p class="c7lst"><button type="button" class="btn" data-c7lretry="1">${T("retry")}</button></p>`; }
 function c7lGet(b,i,scroll){
   const l=LESSONS[b][i], id=l.id; let c=C7L_NET.res[id];
