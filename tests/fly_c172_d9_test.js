@@ -82,7 +82,7 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
     // climb out: brakes off, full throttle, rotate, hold a climb
     await pg.evaluate(() => { const s = FLY.s; s.parkBrake = false; fphSetLever(s, 1); for (let k = 0; k < 60 * 40; k++) { const i = fphInfo(s); FLY.stick.y = s.ground ? (fphKias(s, i.ias) > 55 ? 0.5 : 0) : Math.max(-1, Math.min(1, (700 - i.vs) / 900)); flyStepFor(1 / 60); } FLY.stick.y = 0; FLY.paused = true; });
     const fr = await pg.evaluate(FRAME), num = await pg.evaluate(() => { const s = FLY.s, i = fphInfo(s), M = c7GaMarks(), F = k => { const f = C7D.facts[k]; return f && f.status === 'verified' ? String(f.value).split(/[–-]/).map(Number) : null; };
-      return { kias: Math.round(fphKias(s, i.ias)), rpm: String(Math.round(s.rpm[0] / 10) * 10), fuel: `L ${Math.round(s.tank[0] / s.A.galKg)}   R ${Math.round(s.tank[2] / s.A.galKg)}`, ground: s.ground,
+      return { kias: Math.round(fphKias(s, i.ias)), rpm: String(Math.round(s.rpm[0] / 10) * 10), fuel: `L ${(s.tank[0] / s.A.galKg).toFixed(1)}   R ${(s.tank[2] / s.A.galKg).toFixed(1)}`, ground: s.ground,
         marks: JSON.stringify([M.white, M.green, M.yellow, M.vne, M.rpmRed, M.rpmTop, M.tank]) === JSON.stringify([F('speed.arc_white'), F('speed.arc_green'), F('speed.arc_yellow'), F('speed.vne')[0], F('engine.tach_redline')[0], F('engine.tach_flash_above')[0], F('fuel.per_tank')]) }; });
     ok(!num.ground && fr.t.includes(String(num.kias)) && fr.t.includes('KIAS') && fr.t.includes(num.rpm) && fr.t.includes(num.fuel),
       `${L} in the climb the PFD reads ${num.kias} KIAS, the engine strip ${num.rpm} RPM and "${num.fuel}" US gallons`);

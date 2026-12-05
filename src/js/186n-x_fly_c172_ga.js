@@ -207,7 +207,7 @@ function c7GaEis(g,x,y,w,h,s){
   if(M.opMax&&M.opMin&&M.opNorm){ const t=M.opMax[0], sp=[[0,M.opMin[0],C7GC.red],[M.opNorm[0],M.opNorm[M.opNorm.length-1],"#2bd24f"],[t-t*0.012,t,C7GC.red]];
     bar(y+h*0.48,"OIL PRES",t,sp,on&&rpm>0?(M.opNorm[0]+M.opNorm[M.opNorm.length-1])/2:0); }
   if(M.tank){ const t=M.tank[0], gk=s.A.galKg, gl=s.tank[0]/gk, gr=s.tank[2]/gk;
-    bar(y+h*0.7,"FUEL QTY GAL",t,[],gl,[gr]); fdTx(g,"L "+Math.round(gl)+"   R "+Math.round(gr),cx,y+h*0.84,fs*0.95,"#fff"); }
+    bar(y+h*0.7,"FUEL QTY GAL",t,[],gl,[gr]); fdTx(g,"L "+gl.toFixed(1)+"   R "+gr.toFixed(1),cx,y+h*0.84,fs*0.95,"#fff",undefined,undefined,w*0.92);   /* a tenth of a gallon: two rounded tanks would not add up to the total */ }
 }
 function c7GaMfd(g,h,s){
   g.fillStyle="#000"; g.fillRect(0,0,100,h); const wide=h<=90, ew=wide?27:100;
