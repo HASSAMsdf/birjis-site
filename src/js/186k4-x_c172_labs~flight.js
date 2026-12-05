@@ -2252,7 +2252,7 @@ LAB.abnormal_flight=function(P){
     if(sw){ var sb={x:b.x,y:b.y,w:sw,h:b.h*0.5}, gy=sb.y+sb.h-6, Lg=Math.max(24,sw*0.16); skyBg(g,sb.x,sb.y,sb.w,sb.h,C,st,{gnd:6});
       var hx=sb.x+sb.w-Lg*0.7, hy=sb.y+Lg*0.5+6, tdx=sb.x+8, slope=(gy-hy)/(hx-tdx), u=md(st.t*0.1,1), px=lerp(hx,tdx,u), py=lerp(hy,gy-K.iconGround(Lg)*0.6,u);
       ln(g,[[hx,hy],[tdx,gy]],K.alpha(C.hyd,0.8),1.6,[5,4]); if(st.pl){ ln(g,[[hx,hy],[lerp(hx,tdx,e.LDe/st.ld*0.98),gy]],K.alpha(C.fuel,0.9),1.6); }
-      K.icon(g,px,py,Lg,-Math.atan(slope)/DEG*0.6,C,{fill:C.accent}); K.tx(g,"1 : "+nf(e.LDe,1),sb.x+sb.w/2,sb.y+sb.h*0.62,{c:C.hyd,s:M.sm,m:true});
+      K.icon(g,px,py,Lg,-Math.atan(slope)/DEG*0.6,C,{fill:C.accent}); K.tx(g,AB.ld,sb.x+sb.w/2,sb.y+sb.h*0.62-M.sm-4,{c:C.muted,s:8.5,mw:sw-8}); K.tx(g,"1 : "+nf(e.LDe,1),sb.x+sb.w/2,sb.y+sb.h*0.62,{c:C.hyd,s:M.sm,m:true});   /* the ratio has its name above it */
       var ry=sb.y+sb.h+M.sm+8, rows=[[AB.speedFly,VBG?K.ft("speed.best_glide"):G.poh],[AB.range,nf(e.R,1)+" NM"],[AB.time,nf(e.T,1)+" min"]];
       rows.forEach(function(r2,ri){ var yy=ry+ri*(M.sm*2+12); K.tx(g,r2[0],sb.x+sb.w-4,yy,{c:C.muted,s:M.sm,a:"right",mw:sw-8}); K.tx(g,r2[1],sb.x+sb.w-4,yy+M.sm+4,{c:ri===0?C.accent:C.ink,s:M.sm+1,w:600,a:"right",mw:sw-8}); }); }
     if(M.ph) chipRow(g,[{t:AB.range+" · "+nf(e.R,1)+" NM",on:true}],W/2,H-M.pad-8,C,M);
