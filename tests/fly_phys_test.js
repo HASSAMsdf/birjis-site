@@ -211,6 +211,13 @@ if (H.manifest().includes(C7F)) {
   { const s = Q.fphNew("c172", { pos: [0, 600, 0], ias: 90, n1: 0.6 }); Object.assign(s.ap, { on: true, athr: true, spd: 120, alt: 2000, vert: "ALT", lat: "HDG", hdg: 0 }); tick(s, 5);
     const lv = s.lever; s.ap.on = false; s.protect = true; tick(s, 12, (s) => { s.inp.p = 1; Q.fphSetLever(s, 0); });
     ok(lv === 0.6 && s.lever === 0 && !s.ev.floor, `athr:false: the autopilot leaves the throttle alone with A/THR on (lever ${lv}); alphaFloor:false: full back stick at idle neither sets ALPHA FLOOR nor moves the throttle`); }
+  // athr:false and the autopilot's climb (D7, 161 fphAutopilot vsCap): nothing holds the speed, so the climb rate it asks for is limited by
+  // the airspeed (in full at sp.v2 = Vy and above, none at sp.vr, a descent below it). Asked for 3000 ft more at the cruise throttle, or
+  // 2000 ft more on the approach at its low throttle, the c172 never stalls and stays above its 1 g stall (it used to zoom to a stall).
+  // The airliners' snapshots above are unchanged (vsCap = Infinity with auto-thrust)
+  { const ap = (scn, dAlt) => { const s = Q.fphScenario("c172", scn); s.ap.alt += dAlt; let st = 0, low = 1e9; tick(s, 180, (s) => { if (s.ev.stall) st++; const sp = Q.fphSpeeds(s); low = Math.min(low, Q.fphInfo(s).ias / sp.vs1g); }); return { st, low, alt: Q.fphInfo(s).alt }; };
+    const c = ap("cruise", 3000), a = ap("approach", 2000);
+    ok(!c.st && !a.st && c.low > 1.1 && a.low > 1.1 && c.alt > Q.FPH_AC.c172.scn.cruise.alt + 1000, `c172 autopilot climbs without auto-thrust: cruise +3000 ft reaches ${c.alt.toFixed(0)} ft, approach +2000 ft at its throttle trades height for speed; stall ticks ${c.st} / ${a.st}, lowest IAS ${c.low.toFixed(2)} / ${a.low.toFixed(2)} × the 1 g stall`); }
   // a stopped engine: no power, no fuel, the propeller windmills (RPM from the airspeed) and gives no thrust: the glide polar holds its drag
   { const s = Q.fphNew("c172", { pos: [0, 900, 0], ias: 68, n1: 0.5 }); s.eng[0] = false; tick(s, 3);
     ok(s.pw[0] === 0 && s.ff[0] === 0 && s.pT[0] === 0 && s.rpm[0] > 0 && s.n1[0] < 0.5, `a stopped engine: shaft power 0, fuel flow 0, thrust 0 (the windmilling drag is in CD0), windmilling RPM ${s.rpm[0].toFixed(0)}`); }

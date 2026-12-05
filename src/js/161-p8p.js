@@ -145,12 +145,15 @@ function fphAutopilot(s,dt){
   else dh=fphAng(ap.hdg-info.hdg);
   const bl=ap.lat==="LOC"?20:25, bankT=fphClamp(dh*1.1,-bl,bl);
   roll=fphClamp((bankT-info.bank)*0.045,-A.pmax*0.6,A.pmax*0.6);
-  /* vertical: target flight-path angle */
+  /* vertical: target flight-path angle. (c7) Without auto-thrust (A.athr false: the c172) nothing holds the speed in a climb, so the
+     climb rate the autopilot asks for is limited by the airspeed: in full at sp.v2 (Vy for the c172) and above, nothing at sp.vr, a
+     descent below it; an aircraft with auto-thrust gets Infinity (no limit: the airliners as before) */
+  const vsCap=A.athr===false?2400*FPH_FT/60*fphClamp((info.ias-fphSpeeds(s).vr)/Math.max(1,fphSpeeds(s).v2-fphSpeeds(s).vr),-1,1):Infinity;
   let gT;
   if(ap.vert==="GS"){ gT=-FPH_RWY.gs*FPH_D-fphClamp(ils.gs*2.2,-2.0,2.0)*FPH_D;
     if(ap.flare&&A.autoland!==false&&info.aglm<15) gT=Math.asin(-fphClamp(info.aglm/3.5,0.9,4.2)/V); }
-  else if(ap.vert==="VS") gT=Math.asin(fphClamp(ap.vs*FPH_FT/60/V,-0.3,0.3));
-  else { const e=ap.alt*FPH_FT-s.p.y; let vs=fphClamp(e*0.12,-2400*FPH_FT/60,2400*FPH_FT/60); if(Math.abs(e)<35) vs*=Math.abs(e)/35; gT=Math.asin(fphClamp(vs/V,-0.3,0.3)); }
+  else if(ap.vert==="VS") gT=Math.asin(fphClamp(Math.min(ap.vs*FPH_FT/60,vsCap)/V,-0.3,0.3));
+  else { const e=ap.alt*FPH_FT-s.p.y; let vs=fphClamp(e*0.12,-2400*FPH_FT/60,2400*FPH_FT/60); if(Math.abs(e)<35) vs*=Math.abs(e)/35; vs=Math.min(vs,vsCap); gT=Math.asin(fphClamp(vs/V,-0.3,0.3)); }
   nz=fphClamp((gT-s.last.gamma)*0.55*V/FPH_G,-0.7,1.0);
   if(ap.athr&&A.athr!==false){ let tgt=ap.spd; if(ap.vert==="GS") tgt=Math.min(tgt,fphSpeeds(s).vref+5);
     const acc=dt>0?(info.ias-s.prevIas)/dt:0; s.lever=fphClamp(s.lever+(0.016*(tgt-info.ias)-0.05*acc)*dt,0,1);
