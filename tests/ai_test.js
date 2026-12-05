@@ -89,13 +89,14 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   await S.pg.evaluate('tutFree("ما معنى هذا الدرس؟")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
   ok((await S.pg.evaluate('(TUT.h[tutKey()]||[]).slice(-1)[0].text')).length > 15, '6 tutor free question');
   ok(await S.pg.evaluate('document.querySelector("#lTut [data-aimode]").dataset.tier==="c"'), '6 tutor mode line = offline'); await done(S, '6');
-  // 6b. Meyslon in a Cessna lesson (186l): no sliders there, so no «اشرح القراءات الآن» / «اقترح تجربة» chip; «مثال من الواقع» asks for an
-  // example from the Cessna 172 (not the A380, 747 or 737) and every question says the lesson is the Cessna's; offline answers stay useful
+  // 6b. Meyslon in a Cessna lesson (186l): its lab (186k1-186k5) has sliders, so «اقترح تجربة» suggests an experiment with them; no
+  // «اشرح القراءات الآن» chip for now; «مثال من الواقع» asks for an example from the Cessna 172 (not the A380, 747 or 737) and every
+  // question says the lesson is the Cessna's; offline answers stay useful
   S = await open('ok', '404', { allow404: true, c7: ['E001'] }); await S.pg.evaluate('setTab("learn")'); await S.pg.waitForTimeout(500);
   await S.pg.evaluate('lrnOpen("c7e",0,false)'); await S.pg.waitForTimeout(700);
   const chips = () => S.pg.evaluate('[...document.querySelectorAll("#lTut [data-tut]")].map((b)=>b.dataset.tut).join()');
   ok(await S.pg.evaluate('LRN.book==="c7e"&&!!document.querySelector("#lArt .c7l .lbody")&&!document.getElementById("lTut").hidden'), '6b the Cessna lesson E001 shows its text and the tutor');
-  let ch = await chips(); ok(ch === 'simple,example,quiz,pitfalls', '6b the Cessna lesson has no slider chips: ' + ch);
+  let ch = await chips(); ok(ch === 'simple,example,experiment,quiz,pitfalls', '6b the Cessna lesson has «اقترح تجربة» for its lab, no «اشرح القراءات الآن»: ' + ch);
   const tutTx = () => S.pg.evaluate('[(document.querySelector("#lTut .tuth small")||{}).textContent||"",(document.querySelector("#tMsgs > p.status")||{}).textContent||""]');
   let tx = await tutTx(); ok(/يعرف هذا الدرس/.test(tx[0]) && !/تضبطها|منزلق/.test(tx[0]) && /أي درس أنت فيه\.$/.test(tx[1].trim()) && !/ضبطتها/.test(tx[1]), '6b the tutor box of a Cessna lesson speaks of no values the student sets: ' + tx.join(' | '));
   await S.pg.evaluate('window.__aLast=""; tutAsk("example")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
@@ -104,8 +105,12 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   ok(/وتُختم بسؤال قصير\. /.test(pr) && !/بالمنزلقات/.test(pr), '6b the prompt of a Cessna lesson does not ask Meyslon to end with a slider experiment');
   await S.pg.evaluate('window.__aLast=""; tutAsk("simple")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
   ok(/سيسنا 172/.test((await S.pg.evaluate('window.__aLast||""')).split('المطلوب الآن:')[1] || ''), '6b every question to the tutor says the lesson is the Cessna 172\'s');
-  const n0 = await S.pg.evaluate('(TUT.h[tutKey()]||[]).length'); await S.pg.evaluate('tutAsk("reading"); tutAsk("experiment")'); await S.pg.waitForTimeout(300);
-  ok((await S.pg.evaluate('(TUT.h[tutKey()]||[]).length')) === n0, '6b the slider tasks do nothing in a Cessna lesson');
+  const n0 = await S.pg.evaluate('(TUT.h[tutKey()]||[]).length'); await S.pg.evaluate('tutAsk("reading")'); await S.pg.waitForTimeout(300);
+  ok((await S.pg.evaluate('(TUT.h[tutKey()]||[]).length')) === n0, '6b «اشرح القراءات الآن» does nothing in a Cessna lesson');
+  const ex = await S.pg.evaluate(() => { const l = lrnCur(), a = aiTutorLocal('experiment') || {}; return { n: (l.ctl || []).length, c0: ((l.ctl || [])[0] || {}).ar || '', t: a.text || '' }; });
+  ok(ex.n > 0 && ex.t.includes(ex.c0) && !/ليس فيه منزلقات/.test(ex.t), '6b offline «اقترح تجربة» in a Cessna lesson names the lab\'s own slider: ' + ex.t.slice(0, 90));
+  await S.pg.evaluate('window.__aLast=""; tutAsk("experiment")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
+  { const p = await S.pg.evaluate('window.__aLast||""'); ok(p.includes('عناصر التحكم الآن: ' + ex.c0) && /سيسنا 172/.test(p.split('المطلوب الآن:')[1] || ''), '6b «اقترح تجربة» sends the lab\'s sliders and says the lesson is the Cessna\'s: ' + (p.split('عناصر التحكم الآن:')[1] || '').slice(0, 60)); }
   const off = await S.pg.evaluate(() => ['simple', 'example', 'quiz', 'pitfalls'].map((k) => [k, (aiTutorLocal(k) || {}).text || '']));
   off.forEach(([k, t]) => ok(t.length > 15 && !/منزلق/.test(t), `6b offline tutor "${k}" in a Cessna lesson: ${t.slice(0, 70)}`));
   await S.pg.evaluate('lrnOpen("itf",0,false)'); await S.pg.waitForTimeout(500); ch = await chips();

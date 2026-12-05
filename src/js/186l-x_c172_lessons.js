@@ -12,6 +12,8 @@
    The state comes first and the lock second (acLocked "lesson", 186c: the first lesson of each module is free, the rest section 1).
    Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build keeps «274 درساً
    من 14 كتاباً» (AMENDMENTS B5, PLAN D17).
+   Labs: each lesson has one of the 40 Cessna labs (186k1-186k5: a canvas, sliders, buttons and readouts, as in the library), drawn
+   only where the lesson's text is (c7lLab, c7lArt).
    Links: a lesson's «اعرض على الطائرة» and «اعرض في القمرة» act inside the app (c7lLinks, c7ShowParts 186j, c7Cockpit 186k), and
    c7OpenLesson(id) opens a lesson from a part card or anywhere else. Meyslon, the lesson of the day, the daily plan and the journey know
    the Cessna lessons (they skip the ones this copy does not show), and on the website a finished lesson joins the /c172/ pages' progress. */
@@ -43,18 +45,39 @@ const C7L_MOD_EN={E1:"Systems, documents and records",E2:"Inspections and time l
 function c7lModT(m){ const t=String((typeof C7D!=="undefined"&&C7D.modules&&C7D.modules[m])||""); return t.replace(/،\s*\d+\s*(دروس|درساً|درسا|درس)\s*$/,"").trim(); }
 function c7lModEn(m){ const a=/\((ATA [^)]*)\)/.exec(c7lModT(m)), t=C7L_MOD_EN[m]; return "Module "+m+(t?": "+t:"")+(a?" ("+a[1]+")":""); }
 const c7lBook=b=>!!(LBOOK[b]&&LBOOK[b].ac==="c172");
+/* ---- a lesson's lab (186k1-186k5, docs/C172-LABS.md): C7LAB_MAP[id] names one of the 40 labs, its params and its canvas alt texts.
+   The lab's own keys (sliders, toggles, presets, action, formulas, init/calc/step/draw/ro) join the stub; the params are copied per
+   lesson (a lab may keep them). It is drawn only where the lesson's text is (c7lArt: "inline", or "fetch" after a 200): the labs are
+   generated and not yet reviewed, so the «قيد المراجعة», title-only and lock frames (c7lFrame) keep no canvas, like a locked library
+   lesson. alt is the canvas's aria-label in the language on screen (c7lAlt, again on every language change); _q («id module title»)
+   is what alt used to hold, for the search (057) and Meyslon's offline index (186b) ---- */
+const C7L_LABK=["ctl","tog","pre","act","onSet","init","calc","step","draw","ro","eq"];
+function c7lLab(s){
+  const m=typeof C7LAB_MAP!=="undefined"&&C7LAB_MAP?C7LAB_MAP[s.id]:null, f=m&&typeof C7LAB!=="undefined"&&C7LAB?C7LAB[m.lab]:null; if(typeof f!=="function") return;
+  try{ const o=f(JSON.parse(JSON.stringify(m.params||{}))); if(!o||typeof o!=="object") return; const k={};
+    C7L_LABK.forEach(x=>{ if(o[x]!==undefined) k[x]=o[x]; }); Object.assign(s,k); s._lab=m; }catch(e){ console.error(e); }
+}
+function c7lAlt(){ const en=typeof IL!=="undefined"&&IL.lang==="en";
+  ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach(l=>{ const m=l._lab; if(m) l.alt=esc(String((en?m.alt_en:m.alt_ar)||"")); })); }
 (function(){
   const rows=(typeof C7D!=="undefined"&&C7D.lessons)||[];
   ["c7e","c7p"].forEach(b=>{ LBOOK[b]={ar:C7L_TXT[b][0],en:C7L_TXT[b][1],au:"",grp:"c172",c7:b==="c7e"?"engineer":"pilot",ac:"c172"}; LESSONS[b]=[]; });
   rows.forEach(r=>{ const b=C7L_BOOK[r[1]]; if(!b) return; const L=LESSONS[b], mt=c7lModT(r[2]);
     C7L.at[r[0]]=[b,L.length];
     /* a stub: every field another module reads (search, tutor, journey, spaced review, placement) has a safe empty value; ar/en go into
-       innerHTML raw in the library code, so they are escaped once here */
-    L.push({id:r[0],ar:esc(r[3]),en:esc(r[4]),mod:r[2],modT:esc(mt),free:!!r[5],alt:r[0]+" "+r[2]+" "+mt,
-      intro:[],note:[],eq:[],quiz:[],ref:"",ctl:[],tog:[],pre:[],ro:()=>[],draw(){},_c7:1}); });
+       innerHTML raw in the library code, so they are escaped once here. Then its lab */
+    const s={id:r[0],ar:esc(r[3]),en:esc(r[4]),mod:r[2],modT:esc(mt),free:!!r[5],alt:"",_q:r[0]+" "+r[2]+" "+mt,
+      intro:[],note:[],eq:[],quiz:[],ref:"",ctl:[],tog:[],pre:[],ro:()=>[],draw(){},_c7:1};
+    c7lLab(s); L.push(s); });
+  c7lAlt();
   dlSetGroups({c172:C7L_TXT.grp[0]});
   c7Extra(Object.keys(C7L_TXT).map(k=>C7L_TXT[k]));
   c7Extra(rows.map(r=>[r[3],r[4]]),true);   /* the titles: in English whatever the aircraft on screen (C7_ALW, 186j) */
+  /* the labs' English (C7LAB_EN, filled by the kit and by each lab as its factory runs, so after the stubs): the soft merge, never
+     ilExtra (whose last writer wins on every aircraft). A text an earlier Cessna pair (a part, a title, the cockpit) already gives
+     keeps that English */
+  { const had=new Set(C7_EN.map(p=>ilC(p[0]))), E=window.C7LAB_EN||{};
+    c7Extra(Object.keys(E).filter(k=>!had.has(ilC(k))).map(k=>[k,E[k]])); }
 })();
 /* a book of 100 lessons reads «100 درس» (lrnN, 057: Arabic counts 100–102 take the singular noun); in English that is plural, while the
    dictionary's number + word rule would give «100 lesson». Every such count gets its own pair (ilExtra: the same on every aircraft) */
@@ -71,12 +94,14 @@ function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forE
   totalDone=function(){ return oD()-c7lHidden().filter(([b,i])=>LDONE.has(b+":"+i)).length; };
 })();
 /* ---- the companions: Meyslon in a Cessna lesson, and the lists that pick lessons by themselves ----
-   Meyslon (074): a Cessna lesson has no sliders or readouts, so no «اشرح القراءات الآن» or «اقترح تجربة»; its «مثال من الواقع» asks for
-   an example from the Cessna 172 (not the A380, 747 or 737), and every question to him says the lesson is about the Cessna. */
-const C7L_TUT={skip:{reading:1,experiment:1},
+   Meyslon (074): the tutor shows with the lesson's text, so with its lab: «اقترح تجربة» suggests an experiment with the lab's own
+   sliders and buttons (tutSnap reads them); «اشرح القراءات الآن» stays off for now. His box and every prompt keep the lines below,
+   which speak of no values set with sliders; «مثال من الواقع» asks for an example from the Cessna 172 (not the A380, 747 or 737), and
+   every question to him says the lesson is about the Cessna. */
+const C7L_TUT={skip:{reading:1},
   example:"أعطني مثالاً حقيقياً من تشغيل طائرة سيسنا 172 أو صيانتها يوضّح فكرة هذا الدرس.",
   ctx:"(هذا الدرس من دروس طائرة سيسنا 172: اجعل أمثلتك منها، لا من طائرات الركاب.)",
-  /* the tutor's own lines that speak of the lesson's sliders, and what a Cessna lesson says instead (it has none) */
+  /* the tutor's own lines that speak of the values the student sets, and what a Cessna lesson's box and prompt say instead */
   intro:["يرى القيم التي تضبطها الآن ويشرح لك على قدّ مستواك، وتسمعه بصوته إن أحببت","يعرف هذا الدرس ويشرح لك على قدّ مستواك، وتسمعه بصوته إن أحببت","He knows this lesson and explains it at your level, and you can hear him speak if you like"],
   empty:["اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه، وما القيم التي ضبطتها الآن.","اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه.","Press one of the buttons, or type your question. The tutor knows which lesson you are in."],
   end:["وتُختم بسؤال قصير أو بتجربة بسيطة يجرّبها الطالب بالمنزلقات.","وتُختم بسؤال قصير."]};
@@ -145,7 +170,8 @@ function c7lMeta(l){ const en=IL.lang==="en", T=k=>esc(ilTA(C7L_TXT[k][0],C7L_TX
   if(D&&C7L_TXT[D.level]) a.push(`${T("lv")}: ${T(D.level)}`);
   if(D&&D.duration_min>0) a.push(`<bdi>${new Intl.NumberFormat("en-US").format(D.duration_min)}</bdi> ${T("min")}`);
   return `<p class="status c7lmeta" data-il-skip>${a.join(" · ")}</p>`; }
-/* the lesson's frame without its text (a lock, «قيد المراجعة»): what lrnOpen does for a locked lesson, with the Cessna's own box */
+/* the lesson's frame without its text (a lock, «قيد المراجعة», the title only, an error): what lrnOpen does for a locked lesson, with
+   the Cessna's own box. No lab either (LRN.cv=null: lrnLoop draws nothing): a lab shows only with its lesson's text (c7lArt) */
 function c7lFrame(b,i,html,scroll){
   LRN.book=b; LRN.i=i; LRN.qok={}; lrnInit();
   const el=LRN.el; if(!el) return;
@@ -237,16 +263,20 @@ document.addEventListener("click",e=>{
   catch(err){ console.error(err); done=false; }
   if(done||!real) e.preventDefault();
 });
-/* the article: the library lesson's header, star and navigation, the module, level and minutes, a draft badge, render.mjs's pieces
-   but its quiz (Arabic only: data-il-skip; its «قيد التحقق» list of reviewer notes only in the owner's private review copy, never
-   for a student: AMENDMENTS B1), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a
-   wrong answer for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
-   learning-only notice. No canvas (lrnLoop returns at once without one). */
+/* the article: the library lesson's header, star and navigation, the module, level and minutes, a draft badge, then the lesson's
+   lab exactly as a library lesson draws it (lrnLabHTML / lrnEqHTML, 057: the canvas lrnLoop draws, the sliders, buttons and readouts
+   that lrnClick / lrnInput / lrnSync drive; outside data-il-skip, so its labels are English in English), render.mjs's pieces but its
+   quiz (Arabic only: data-il-skip; its «قيد التحقق» list of reviewer notes only in the owner's private review copy, never for a
+   student: AMENDMENTS B1), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a wrong answer
+   for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
+   learning-only notice. The library's lrnOpen (wrapped below) then points LRN.cv at the canvas and fills the readouts. */
 function c7lArt(){
   const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, cx=l._ctx, P=c7lParts(D,cx), T=k=>C7L_TXT[k][0], rev=c7State("lesson",l.id)==="inline";
   const q=l.quiz.map((q,qi)=>`<div class="lq"><p data-il-skip>${q.q}</p><div class="lqo" data-il-skip>${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite" data-il-skip></p></div>`).join("");
   return `${c7lHead(b,i,true)}
     ${l._draft?`<p class="c7lbadge"><span class="uiBadge c7draft">${C7C_TXT.draft[0]}</span></p>`:""}
+    ${l._lab?lrnLabHTML(l):""}
+    ${l._lab&&(l.eq||[]).length?lrnEqHTML(l):""}
     ${IL.lang==="en"?`<p class="status c7lar" data-il-skip>This is available in Arabic only for now.</p>`:""}
     <div class="c7l" data-il-skip>${D.summary_ar?`<p class="lintro">${l.intro[0]}</p>`:""}${P.objectives}
 ${c7lLinks(P.body)}
@@ -346,5 +376,6 @@ function c7lReveal(){ const a=LRN.el&&LRN.el.querySelector("#lArt"); if(!a||!a.g
   try{ window.scrollTo({top:Math.max(0,y-off),behavior:reduced()?"auto":"smooth"}); }catch(e){ try{ a.scrollIntoView(); }catch(e2){} } }
 /* (capture: the library's own click handler draws the index again, so the pill is gone from the page once it has run) */
 document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#lIdx [data-li]"); if(!x||!LRN.el||!LRN.el.contains(x)||!c7lBook(LRN.book)) return; setTimeout(c7lReveal,0); },true);
-/* the module line, picker and separators are written per language: draw the open Cessna lesson again when the language changes */
-document.addEventListener("il-lang",()=>{ try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });
+/* the module line, picker and separators are written per language, and so is the canvas's alt text: draw the open Cessna lesson
+   again when the language changes */
+document.addEventListener("il-lang",()=>{ try{ c7lAlt(); }catch(e){} try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });

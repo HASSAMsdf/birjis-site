@@ -382,7 +382,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(a.star, `${W}px: the star of the lesson (atlas-fav key l:c7e:0)`);
       ok(/الوحدة\s*E1/.test(a.meta) && /المستوى: (مبتدئ|متوسط|متقدم)/.test(a.meta) && /\d+\s*دقيقة/.test(a.meta), `${W}px: module, level and minutes under the title: ` + a.meta);
       ok(a.badge === 'مسودة قيد المراجعة', `${W}px: the draft badge: ` + a.badge);
-      ok(a.obj && a.blocks >= 3 && a.skip && !a.v2quiz && !a.canvas, `${W}px: render.mjs's objectives and body inside .c7l[data-il-skip], without its own quiz or a canvas ` + JSON.stringify([a.obj, a.blocks, a.skip, a.v2quiz, a.canvas]));
+      ok(a.obj && a.blocks >= 3 && a.skip && !a.v2quiz && a.canvas, `${W}px: render.mjs's objectives and body inside .c7l[data-il-skip], without its own quiz; the lesson's lab canvas above them ` + JSON.stringify([a.obj, a.blocks, a.skip, a.v2quiz, a.canvas]));
       ok(a.nrev > 0 && a.rev === a.nrev, `${W}px review copy: the «قيد التحقق» list of reviewer notes is there for the owner (${a.rev} of ${a.nrev}); the website never shows it to a student (regression)`);
       ok(a.lq === a.nq && a.nq >= 3 && a.why, `${W}px: the library quiz holds the lesson's ${a.nq} questions, each explanation plain text (${a.lq})`);
       ok(a.inOrder, `${W}px: body, quiz, tutor, note, sources, notice, navigation in that order`);
