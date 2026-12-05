@@ -195,7 +195,7 @@ function c7GaEis(g,x,y,w,h,s){
   if(M.rpmTop){ const r=Math.min(w*0.34,h*0.13), dy=y+h*0.2, a0=Math.PI*0.75, sw=Math.PI*1.5, A=v=>a0+sw*fdC(v/M.rpmTop,0,1);
     g.strokeStyle="#cfd6dc"; g.lineWidth=fs*0.18; g.beginPath(); g.arc(cx,dy,r,a0,M.rpmRed?A(M.rpmRed):a0+sw); g.stroke();
     if(M.rpmRed){ g.strokeStyle=C7GC.red; g.lineWidth=fs*0.36; g.beginPath(); g.arc(cx,dy,r,A(M.rpmRed),a0+sw); g.stroke(); }
-    const a=A(rpm), red=M.rpmRed&&rpm>M.rpmRed; g.strokeStyle=red?C7GC.red:"#fff"; g.lineWidth=fs*0.22; g.beginPath(); g.moveTo(cx,dy); g.lineTo(cx+Math.cos(a)*r*1.02,dy+Math.sin(a)*r*1.02); g.stroke();
+    const a=A(rpm), red=M.rpmRed&&Math.round(rpm/10)*10>M.rpmRed;   /* red from the reading (to 10 RPM, as the digits): the red line itself reads white */ g.strokeStyle=red?C7GC.red:"#fff"; g.lineWidth=fs*0.22; g.beginPath(); g.moveTo(cx,dy); g.lineTo(cx+Math.cos(a)*r*1.02,dy+Math.sin(a)*r*1.02); g.stroke();
     fdTx(g,on?String(Math.round(rpm/10)*10):"0",cx,dy+r*0.62,fs*1.15,red?C7GC.red:"#fff"); fdTx(g,"RPM",cx,dy+r*1.08,fs*0.85,C7GC.gry); }
   /* a bar with its markings: [lo, hi] spans of the scale (0 … top), a pointer at f (0 … top), no number */
   const bar=(by,lab,top,spans,f,ptr2)=>{ const bx=x+w*0.1, bw=w*0.8, bh=Math.max(1.2,fs*0.42), X=v=>bx+bw*fdC(v/top,0,1);

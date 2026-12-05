@@ -230,7 +230,7 @@ function c7FlyStrip(g,x,y,sz,s,info,rows){
   const A=s.A, red=(A.eng&&A.eng.redline)||(A.prop&&A.prop.rpm)||1, rpm=s.rpm?s.rpm[0]:0, on=!!s.eng[0], bw=sz*0.42, bh=sz*2.2, wB=sz*2.6, bx=(wB-sz*0.8-bw)/2;
   g.save(); g.translate(x,y); fhRound(g,-sz*0.4,-sz*0.8,wB,bh+sz*2.6,6); g.fillStyle=FH.panel; g.fill();
   fhText(g,"RPM",bx+bw/2,-sz*0.35,sz*0.62,"#9fb0c0");
-  const f=Math.max(0.02,Math.min(1.04,rpm/red)), c=!on?FH.red:rpm>red?FH.red:FH.grn;
+  const f=Math.max(0.02,Math.min(1.04,rpm/red)), c=!on?FH.red:Math.round(rpm/10)*10>red?FH.red:FH.grn;   /* red from the reading (to 10 RPM): at the red line it is green */
   g.strokeStyle="#586673"; g.lineWidth=1.5; g.strokeRect(bx,0,bw,bh); g.fillStyle=c; g.fillRect(bx,bh*(1-Math.min(1,f)),bw,bh*Math.min(1,f));
   g.fillStyle=FH.red; g.fillRect(bx-3,-1,bw+6,2.5);   /* the red line */
   fhText(g,on?String(Math.round(rpm/10)*10):"X",bx+bw/2,bh+sz*0.6,sz*0.6,c);
