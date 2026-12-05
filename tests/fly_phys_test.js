@@ -16,7 +16,7 @@
 //     the airliner entries are the same with and without it; FPH_AC.c172 is complete; no 737 fallback (fuel, ceiling); every number of
 //     the c172 entries is a v of FPH_PROV.c172 and every v is in its table; the values the HUD, coach or spec rows may DISPLAY trace to
 //     verified facts only (B1); kinds and inputs are well formed; shared values equal the airliner values they name; the solved CLmax
-//     gives the stall table's KCAS in fphSpeeds; the c172 is still refused by flyStart (until D7).
+//     gives the stall table's KCAS in fphSpeeds; the D7 display gates exist (186m) and flyStart no longer refuses the c172 (186j).
 //  4. the propeller branch and the flags (D4), set by FPH_AC.c172 only: static full-throttle RPM inside the verified engine.static_rpm band
 //     (a consistency check of the engine law),
 //     fuel flow = bsfc × shaft power from both wing tanks, no reverse, fixed gear, no auto-thrust, no alpha floor, a stopped engine windmills.
@@ -98,7 +98,7 @@ if (S) { const want = Object.fromEntries(Object.entries(S.runs).map(([id, rows])
   ok(!miss.length, `each coverage run reaches its paths: the rollouts touch down and use reverse thrust, spoilers and brakes; the dives pass Mmo and set the overspeed warning; the slow flights hold the alpha floor, then stall unprotected; 40 kg of fuel flames out; the gate taxis ${miss.join(" | ")}`); }
 
 // ---- 3. the Cessna 172 data (tools/legacy/c172_gen.mjs --target flight → src/js/161b-x_fly_c172.gen.js), once it is in the manifest.
-// It only ADDS entries (the c172 stays behind the flyStart refusal until D7): the airliner snapshots above already run with it loaded.
+// It only ADDS entries (the c172 flies through its own gated branches, D6/D7): the airliner snapshots above already run with it loaded.
 const C7F = "js/161b-x_fly_c172.gen.js";
 if (H.manifest().includes(C7F)) {
   const TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"], AIR = ["a380", "b737", "b747"];
@@ -197,8 +197,9 @@ if (H.manifest().includes(C7F)) {
     const miss = need.filter((f) => !new RegExp(`\\n\\s*${f}=function\\(`).test(m)), drop = (m.match(/const C7F_DROP=\[([^\]]*)\]/) || [, ""])[1];
     ok(!miss.length && /FD\.ok=false/.test(m) && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
       `the c172's display gates (186m): ${need.join(", ")} wrapped, the airliner deck off in its flight, the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }
-  // still refused: the fly tab does not start the c172 until D7 (A6 refusal in 186j)
-  ok(/flyStart=function\(\)\{ if\(FLY\.opts&&FLY\.opts\.ac==="c172"\)\{ refuse\(\); return; \}/.test(fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8")), "the c172 stays behind the flyStart refusal (186j, until D7 makes it flyable)");
+  // flyable since D7: the A6 refusal is gone from 186j (no flyStart / flyStartSoft wrapper there refuses the c172; its texts stay, unused)
+  { const j = fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8");
+    ok(!/\bflyStart(Soft)?=function/.test(j) && !/refuse\(\)/.test(j) && /flyN:\[/.test(j) && /flyX:\[/.test(j), "the c172 is no longer refused by flyStart (186j: no refusal wrapper; the A6 texts flyN / flyX kept with their English)"); }
 
   // ---- 4. the propeller branch and the flags (D4): set only by FPH_AC.c172, so the airliners above stay bit-identical
   const FLAGS = ["prop", "noReverse", "fixedGear", "athr", "autoland", "alphaFloor"], Q = H.load(), C = Q.FPH_AC.c172, fv = (k) => facts.get(k).value;

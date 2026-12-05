@@ -178,9 +178,11 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('S.tab==="parts"&&S.sel==="c7_g1000_displays_gi275"&&!document.querySelector(".ck7host")&&CK7.m===null'), 'the button under the cockpit opens the displays on the model (the cockpit is unmounted)');
     await pg.evaluate('setTab("ctl")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")&&!document.querySelector("#tp .mcLsk")'), 'MCDU tab: the Cessna note');
     await pg.evaluate('setTab("amm")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'AMM tab: the airliner-tasks note');
-    await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector("#tp .c7note")'), 'fly tab: the Cessna note');
-    await pg.evaluate('FLY.opts.ac="c172"; document.getElementById("flyGo").click()'); await pg.waitForTimeout(500);
-    ok(await pg.evaluate('!FLY.on&&/السيسنا 172/.test(document.getElementById("flySt").textContent)&&S.ac==="c172"&&GLOK'), 'a saved c172 flight is refused with a sentence');
+    // flyable since D7 (186m): the setup has a Cessna chip, and a saved {ac:"c172",scn:"gate"} (no gate for it) starts a takeoff
+    await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300); ok(await pg.evaluate('!!document.querySelector(\'#tp [data-fo="ac"][data-fv="c172"]\')&&!document.querySelector("#tp .c7note")'), 'fly tab: the Cessna chip, no «not yet» note');
+    await pg.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="gate"; FLY.opts.hints=false; document.getElementById("flyGo").click()'); await pg.waitForTimeout(2500);
+    ok(await pg.evaluate('FLY.on&&FLY.key==="c172"&&FLY.s.scn==="takeoff"&&GLOK'), 'a saved c172 gate choice starts a Cessna takeoff');
+    await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
     await pg.evaluate('FLY.opts.ac="a380"; setTab("parts")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('document.getElementById("bFlow").disabled'), 'the airflow button is off on the Cessna');
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);

@@ -248,12 +248,8 @@ c7Extra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
   /* AMM tab: the training tasks are the airliners' */
   const oA=ammHTML;
   ammHTML=function(){ const h=oA(); return S.ac==="c172"?h.replace('<p class="ammnote">',`<p class="ammnote c7note" role="note">${C7A_TXT.amm[0]}</p><p class="ammnote">`):h; };
-  /* fly tab: the Cessna flight comes later (D7); until then the form says so and a saved c172 choice is refused */
-  const oF=flyHTML, oS=flyStart, oSS=flyStartSoft;
-  const refuse=()=>{ const st=document.getElementById("flySt"); if(st) st.textContent=ilTA(C7A_TXT.flyX[0],C7A_TXT.flyX[1]); };
-  flyHTML=function(){ const h=oF(); return S.ac==="c172"?h.replace('<div class="flysetup">',`<div class="flysetup"><p class="status c7note" role="note">${C7A_TXT.flyN[0]}</p>`):h; };
-  flyStart=function(){ if(FLY.opts&&FLY.opts.ac==="c172"){ refuse(); return; } return oS.apply(this,arguments); };
-  flyStartSoft=function(){ if(FLY.opts&&FLY.opts.ac==="c172"){ refuse(); return; } return oSS.apply(this,arguments); };
+  /* fly tab: the Cessna flies since D7 (186m: its setup, panels, HUD and coach), so the A6 note and the refusal of a saved c172
+     choice are gone; flyN and flyX stay in C7A_TXT with their English (no translation is deleted), unused */
 })();
 
 /* ---- the Cessna part card's detail block (A7). The free part (name, English name, ATA, group, function) is in the card for everyone;
