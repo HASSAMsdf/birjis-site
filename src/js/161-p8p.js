@@ -280,7 +280,8 @@ function fphStep(s,dt){
   if(A.alphaFloor!==false){ if(s.protect&&!s.ground&&alpha>as-0.07){ s.ev.floor=true; s.lever=Math.max(s.lever,0.98); } else if(s.ev.floor&&alpha<as-0.12){ s.ev.floor=false; } }
   s.last.alpha=alpha; s.last.nz=Lm/(s.mass*FPH_G); s.last.agl=Math.max(0,s.p.y-A.hm); s.last.beta=beta;
   if(A.lim) s.ev.overG=!s.ground&&(s.last.nz>(s.flaps>0?A.lim.nzPosFlaps:A.lim.nzPos)||s.last.nz<A.lim.nzNeg);   /* over the limit load (flaps up / any flaps) */
-  s.ev.overspeed=ias/FPH_KT>A.Vmo||mach>A.Mmo; s.ev.gearWarn=!gearDown&&s.last.agl<150*FPH_FT&&s.v.y<0&&!s.ground; s.ev.flapWarn=ias/FPH_KT>fphLerpArr(A.vfe,s.flaps)+5; if(s.ev.tail&&!s.ground&&s.last.agl>15) s.ev.tail=false;   /* the tail-strike flag was never cleared: the red warning and Maysaloon's «lower the nose» repeated for the whole flight */
+  const kias=A.cal?fphKias(s,ias/FPH_KT):ias/FPH_KT;   /* the limits are indicated airspeeds: an aircraft with an indication table (A.cal) reads its KCAS as KIAS first */
+  s.ev.overspeed=kias>A.Vmo||mach>A.Mmo; s.ev.gearWarn=!gearDown&&s.last.agl<150*FPH_FT&&s.v.y<0&&!s.ground; s.ev.flapWarn=kias>fphLerpArr(A.vfe,s.flaps)+5; if(s.ev.tail&&!s.ground&&s.last.agl>15) s.ev.tail=false;   /* the tail-strike flag was never cleared: the red warning and Maysaloon's «lower the nose» repeated for the whole flight */
   fphBurn(s,dt);   /* fuel flow = thrust x sfc (a propeller engine: bsfc x shaft power), drawn from the tanks; empty tanks flame the engines out */
   const cm=fphCeilFt(s)*FPH_FT, hc=cm+500*FPH_FT; s.ev.ceiling=s.p.y>=cm+250*FPH_FT;     /* zoom climbs are damped above ceiling + 250 ft; hard safety clamp at ceiling + 500 ft */
   if(s.ev.ceiling&&s.v.y>0) s.v.y-=s.v.y*Math.min(1,dt*2.5*Math.min(1,(s.p.y-cm-250*FPH_FT)/(250*FPH_FT)));

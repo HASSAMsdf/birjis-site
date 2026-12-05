@@ -217,7 +217,11 @@ if (H.manifest().includes(C7F)) {
       for (let v = 0.25; v <= top; v += 0.25) { const k = R.fphKias(s, v, f), c = R.fphCas(s, v, f);
         if (!(k > pk && c > pc && k > 0 && c > 0)) { bad.push(`flaps ${f}: not increasing or not positive at ${v} kt`); break; } pk = k; pc = c; rt = Math.max(rt, Math.abs(R.fphCas(s, k, f) - v)); }
       if (tab.includes(f) ? rt > 1e-9 : rt > 0.5) bad.push(`flaps ${f}: fphCas(fphKias(x)) is off by ${rt.toFixed(3)} kt`); if (!tab.includes(f)) rtMix = Math.max(rtMix, rt); }
-    ok(!bad.length && tab.length === 3, `c172 indication (fphKias / fphCas, A.cal): 0 KCAS reads 0 KIAS at every detent and half detent, never negative, strictly increasing to ${top} kt; exact inverses at the tables' angles (${tab.map((i) => RC.flaps[i]).join(", ")}), within ${rtMix.toFixed(2)} kt between them ${bad.slice(0, 3).join(" | ")}`); }
+    // the speed warnings compare indicated airspeed with the KIAS limits (Vne in the Vmo role, the flap limit + 5 kt as for the airliners)
+    const warn = (kias, f) => { const t = R.fphNew("c172", { pos: [0, 1500, 0], ias: R.fphCas(t0, kias, f), flaps: f, n1: 0.6 }); R.fphUpdate(t, 1 / 60); return t.ev; }, t0 = R.fphNew("c172", {});
+    const lim = [[RC.Vmo, 0, "overspeed"], ...[1, 2, 3].map((f) => [RC.vfe[f] + 5, f, "flapWarn"])];
+    for (const [v, f, ev] of lim) if (warn(v - 0.5, f)[ev] || !warn(v + 0.5, f)[ev]) bad.push(`${ev} at flaps ${RC.flaps[f]} does not come on between ${v - 0.5} and ${v + 0.5} KIAS`);
+    ok(!bad.length && tab.length === 3, `c172 indication (fphKias / fphCas, A.cal): 0 KCAS reads 0 KIAS at every detent and half detent, never negative, strictly increasing to ${top} kt; exact inverses at the tables' angles (${tab.map((i) => RC.flaps[i]).join(", ")}), within ${rtMix.toFixed(2)} kt between them; the overspeed and flap-limit warnings come on at the KIAS limits (Vne ${RC.Vmo}, flap limit + 5 kt), not at those KCAS ${bad.slice(0, 3).join(" | ")}`); }
   // the limit load factors (verified load facts): the stick's load-factor command is bounded by them (flaps up / any flaps / negative),
   // and the over-g warning is set exactly when the load factor in the air is beyond them. With the real limits the shared pitch law
   // does not reach them by stick (info), so fresh vms lower them to show the bound (a full pull peaks lower than with the real limits,
