@@ -99,7 +99,9 @@ const writes = new Set(); let LABS = {}, MAP = {};
     await pg.addInitScript(() => {
       // what is really drawn on a lesson canvas: the app's English layer (ilCanvasOn) wraps fillText later and calls this one with its English
       const P = CanvasRenderingContext2D.prototype, f = P.fillText, s = P.strokeText; window.__cvTx = []; window.__cvOn = false;
-      P.fillText = function (t, x, y, w) { if (window.__cvOn) window.__cvTx.push(String(t)); return f.call(this, t, x, y, w); };
+      const px = (c, t) => { const m = /(\d+(?:\.\d+)?)px/.exec(c.font); if (m && +m[1] < 8.45 && String(t).trim()) window.__cvSmall.add(String(t).slice(0, 30) + ' ' + m[1] + ' px'); };
+      window.__cvSmall = new Set();
+      P.fillText = function (t, x, y, w) { if (window.__cvOn) { window.__cvTx.push(String(t)); px(this, t); } return f.call(this, t, x, y, w); };
       P.strokeText = function (t, x, y, w) { if (window.__cvOn) window.__cvTx.push(String(t)); return s.call(this, t, x, y, w); };
     });
     await pg.goto(pathToFileURL(APP).href, { waitUntil: 'load' });
@@ -115,7 +117,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
       const rgb = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return Array.from(x.getImageData(0, 0, 1, 1).data.slice(0, 3)); };
       // one lesson: open it as a student would (c7OpenLesson: lrnInit, c7lArt, lrnSync), check its lab, draw frames by hand (timed)
       window.__lab = async (id, en) => {
-        const r = { id, e: [] }, m = C7LAB_MAP[id]; window.__cvTx = []; window.__labOn = true;
+        const r = { id, e: [] }, m = C7LAB_MAP[id]; window.__cvTx = []; window.__cvSmall.clear(); window.__labOn = true;
         try {
           c7OpenLesson(id); const l = lrnCur(), cv = document.getElementById('lCv');
           r.st = c7State('lesson', id); r.at = l.id; r.lab = m.lab;
@@ -151,6 +153,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
           if (en) { const left = [...new Set(drawn.filter((s) => AR.test(s)))]; if (left.length) r.e.push('Arabic drawn on the English canvas: ' + left.slice(0, 4).join(' | ')); }
           else drawn.forEach(keep);
           r.n = drawn.length; if (!r.n) r.e.push('no text drawn (every lab names what it shows)');
+          if (window.__cvSmall.size) r.e.push('text under 8.5 px: ' + [...window.__cvSmall].slice(0, 4).join(' | ')); window.__cvSmall.clear();
           // the real loop: it advances the lesson while it plays
           LRN.cv = cv; const t1 = st.t; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
           if (!(st.t > t1) || !LRN.run) r.e.push(`lrnLoop did not advance it while playing (t ${t1} -> ${st.t}, run ${LRN.run})`);

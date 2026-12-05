@@ -44,14 +44,15 @@ K.m=function(W,H){ var mn=Math.min(W,H); return {ph:W<460||H<250, fs:K.cl(Math.m
    (a cut Arabic string has no English pair). Returns the drawn width. ---- */
 function fam(m){ return m?(typeof LM!=="undefined"?LM:"monospace"):(typeof LF!=="undefined"?LF:"sans-serif"); }
 K.tw=function(g,s,sz,w,mono){ g.save(); g.font=(w||400)+" "+sz+"px "+fam(mono); var v=g.measureText(String(s)).width; g.restore(); return v; };
-K.tx=function(g,s,x,y,o){ o=o||{}; s=String(s); var ar=AR.test(s), sz=o.s||11, w=o.w||400, mono=!!o.m&&!ar, tw=-1;
+K.tx=function(g,s,x,y,o){ o=o||{}; s=String(s); var ar=AR.test(s), sz=Math.max(8.5,o.s||11),   /* 8.5 px is the floor of every label */
+  w=o.w||400, mono=!!o.m&&!ar, tw=-1;
   if(o.mw>0){ tw=K.tw(g,s,sz,w,mono); while(tw>o.mw&&sz>8.5){ sz-=0.5; tw=K.tw(g,s,sz,w,mono); } }
   ltx(g,s,x,y,{c:o.c,s:sz,w:w,a:o.a,b:o.b,al:o.al,m:mono,rtl:ar||!!o.rtl});
   return tw>=0?tw:K.tw(g,s,sz,w,mono); };
 K.rr=function(g,x,y,w,h,r){ r=Math.max(0,Math.min(r,w/2,h/2)); g.beginPath(); g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.arcTo(x+w,y,x+w,y+r,r); g.lineTo(x+w,y+h-r);
   g.arcTo(x+w,y+h,x+w-r,y+h,r); g.lineTo(x+r,y+h); g.arcTo(x,y+h,x,y+h-r,r); g.lineTo(x,y+r); g.arcTo(x,y,x+r,y,r); g.closePath(); };
 /* a label on a rounded plate. o: s size, w weight, c text colour, line border colour, bg, a "left"|"right"|"center" anchor, box [x0,x1] to stay inside */
-K.plate=function(g,s,x,y,C,o){ o=o||{}; s=String(s); var sz=o.s||10.5, w=o.w||500, mono=!!o.m&&!AR.test(s), tw=K.tw(g,s,sz,w,mono);
+K.plate=function(g,s,x,y,C,o){ o=o||{}; s=String(s); var sz=Math.max(8.5,o.s||10.5), w=o.w||500, mono=!!o.m&&!AR.test(s), tw=K.tw(g,s,sz,w,mono);
   if(o.mw>0) while(tw+12>o.mw&&sz>8.5){ sz-=0.5; tw=K.tw(g,s,sz,w,mono); }
   var pw=tw+12, ph=sz+8, a=o.a||"center", x0=a==="left"?x:a==="right"?x-pw:x-pw/2;
   if(o.box) x0=K.cl(x0,o.box[0],o.box[1]-pw);
