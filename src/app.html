@@ -700,6 +700,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 @media (prefers-reduced-motion: reduce){ .lbk{transition:none} }
 /* ===== flight deck ===== */
 .ck{--ckbg:#06080a;--ckpanel:#1f262d;--ckline:#36414b;--cklbl:#EFE6CD;--ckpb:#0d1115;--ckknob:#2a3138;display:grid;gap:12px;min-width:0}
+/* one column as wide as the page: the mode bar's buttons (one row that scrolls on a phone) never widen the cockpit past the screen */
+.ck{grid-template-columns:minmax(0,1fr)}
 .ck.boeing{--ckpanel:#232527;--ckline:#3d4145}
 .ck.day{--ckbg:#b8c0c6;--ckpanel:#5d6a75;--ckline:#8593a0;--cklbl:#ffffff;--ckpb:#262b30;--ckknob:#3a4249}
 .ck.boeing.day{--ckpanel:#686c70;--ckline:#8b9095}
