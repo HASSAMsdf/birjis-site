@@ -157,8 +157,8 @@ function c7Pax(fn,self,args){ const o=FLY.opts, l=o.load; if(l!=="cargo"||!c7Key
 
 /* the in-flight panels: the takeoff / landing hub has no gear lever (fixed gear), speedbrake or reverse tile for the Cessna, and the
    autopilot panel no A/THR button or SPD window (no auto-thrust); a key or button for them says why instead. The autopilot's ALT and
-   HDG windows follow the aircraft while the autopilot is off, so the first press starts from where it flies; ALT steps 100 ft (Shift:
-   500 ft, the V/S step). The airliners' panels are rebuilt as they were on their next start. */
+   HDG windows follow the aircraft while the autopilot is off, so the first press starts from where it flies; ALT steps 100 ft (the
+   buttons only: Shift is the throttle key, 166 flyKey). The airliners' panels are rebuilt as they were on their next start. */
 const C7F_ACT={
   gear:["عجلات السيسنا ثابتة: لا ترتفع ولا تنزل.","The Cessna's landing gear is fixed: it does not retract."],
   spoil:["السيسنا ليس فيها سبويلر.","The Cessna has no spoilers."],
@@ -177,7 +177,7 @@ function c7FlyPanels(){
     if(a==="help"){ FLY.help=!FLY.help; const h=document.getElementById("fHelp"); if(h){ h.hidden=!FLY.help; h.innerHTML=FLY.help?c7FlyHelpHTML():""; } return; }
     const t=C7F_ACT[a==="spd+"||a==="spd-"?"athr":a]; if(t){ flyMsg(c7T(t),2.5); return; }
     const m=/^alt([+-])$/.exec(a); if(m){ const ap=s.ap, b=c7AltHid(s)?Math.round(fphInfo(s).alt/100)*100:ap.alt;   /* a hidden scenario altitude: the first press starts from where it flies */
-      s.c7altHide=false; ap.on=true; ap.alt=fphApAlt(s,b+(m[1]==="+"?1:-1)*(FLY.keys.Shift?500:100)).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
+      s.c7altHide=false; ap.on=true; ap.alt=fphApAlt(s,b+(m[1]==="+"?1:-1)*100).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
     return oA.apply(this,arguments); };
   flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.c7altHide=false; s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
 })();
