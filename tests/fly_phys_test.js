@@ -252,6 +252,15 @@ if (H.manifest().includes(C7F)) {
   // the flaps of the 3D model: the flap fraction is the detent over the last detent (4 detents for the c172, 5 for the airliners: /4 as before)
   ok(/set\("flaps",s\.flaps\/\(A\.flaps\.length-1\)\)/.test(fs.readFileSync(path.join(H.ROOT, "src/js/168-p8f~per-frame.js"), "utf8")) && AIR.every((k) => R.FPH_AC[k].flaps.length === 5) && RC.flaps.length === 4,
     "the 3D flaps follow the detent over the last detent (168 flyAircraft): full flaps = 1 for the c172's 4 detents, the airliners' 5 unchanged (/4)");
+  // the coach's full-flaps line (103 bobFlightCands "ffull") asks for the aircraft's last detent (A.flaps.length − 1 − 0.1; the airliners'
+  // 4 − 0.1 is the same double as their old 3.9), so the c172 at 30° (index 3) is not told to lower full flaps for the whole approach.
+  // Reviewed and kept, index ≥ 2 = 20° or 30° on the c172 (a landing flap): 161 fphFlare (s.flaps < 2: no flare assist), 103 "flare"
+  // (s.flaps >= 2), 163 the REF bug and the FIFTY/TWENTY/TEN callouts (s.flaps >= 2); 103 "f2"/"f3" (< 1.9, [1.9, 2.9)) say "the second
+  // detent" / "another step", true for the c172 too (its approach starts at full flaps)
+  { const B = H.load({ files: [...H.physFiles(), "src/js/103-p9q~bobby-in-the-flight-simulator.js"] });
+    const ff = (key, fl) => { const s = B.fphScenario(key, "approach"); s.flaps = fl; s.p.z = 5000; s.gear = 1; return B.bobFlightCands(s, B.fphInfo(s)).some((c) => c.k === "ffull"); };
+    ok(!ff("c172", 3) && ff("c172", 2) && AIR.every((k) => !ff(k, 4) && !ff(k, 3.9) && ff(k, 3.89) && B.FPH_AC[k].flaps.length - 1 - 0.1 === 3.9),
+      "the coach's full-flaps line asks for the aircraft's last detent: not at the c172's 30° (index 3), yes at 20°; the airliners as before (none at 4 or 3.9, yes at 3.89)"); }
 
   // ---- 6. calibration (D11): what the c172 flies against the facts, enforced for every target fact that exists (verified, or needs_review
   // read on its source: a calibration target, not a displayed number)
