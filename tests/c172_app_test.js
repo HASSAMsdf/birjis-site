@@ -362,7 +362,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const seq = ['.c7l .lbody', '.lquiz', '#lTut', '.lnotebox', '.c7lsrc .sources', '.c7ldisc', '.lnav'].map(q), inOrder = seq.every(Boolean) && seq.every((e, i) => !i || (seq[i - 1].compareDocumentPosition(e) & 4));
         return { st: c7State('lesson', 'E001'), at: [LRN.book, LRN.i], h3: (q('.lhd h3') || {}).textContent, star: !!q('.lhd [data-star="l:c7e:0"]'), meta: (q('.c7lmeta') || {}).textContent || '',
           badge: (q('.uiBadge.c7draft') || {}).textContent || '', obj: !!q('.c7l .objectives li'), blocks: art.querySelectorAll('.c7l .lbody > *').length, skip: !!q('.c7l[data-il-skip]'),
-          v2quiz: !!q('.c7l .quiz, .c7l fieldset, .c7l input[type=radio]'), lq: art.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, why: L.quiz.every((x) => typeof x.why === 'string' && !/[<>]/.test(x.why) && x.why.length > 10),
+          v2quiz: !!q('.c7l .quiz, .c7l fieldset, .c7l input[type=radio]'), rev: art.querySelectorAll('.c7l .review li').length, nrev: (L._doc.needs_review || []).length, lq: art.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, why: L.quiz.every((x) => typeof x.why === 'string' && !/[<>]/.test(x.why) && x.why.length > 10),
           inOrder, disc: (q('.c7ldisc') || {}).textContent || '', src: art.querySelectorAll('.c7lsrc .sources li').length, nav: art.querySelectorAll('.lnav [data-nav]').length,
           sep: document.querySelectorAll('#lIdx .c7mh').length, mods: new Set(C7D.lessons.filter((r) => r[1] === 'engineer').map((r) => r[2])).size, pick: document.querySelectorAll('#c7Pick select option').length,
           pickShown: (() => { const s = document.querySelector('#c7Pick select'); return !!s && s.getBoundingClientRect().width > 0; })(), canvas: !!q('#lCv') }; });
@@ -372,6 +372,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(/الوحدة\s*E1/.test(a.meta) && /المستوى: (مبتدئ|متوسط|متقدم)/.test(a.meta) && /\d+\s*دقيقة/.test(a.meta), `${W}px: module, level and minutes under the title: ` + a.meta);
       ok(a.badge === 'مسودة قيد المراجعة', `${W}px: the draft badge: ` + a.badge);
       ok(a.obj && a.blocks >= 3 && a.skip && !a.v2quiz && !a.canvas, `${W}px: render.mjs's objectives and body inside .c7l[data-il-skip], without its own quiz or a canvas ` + JSON.stringify([a.obj, a.blocks, a.skip, a.v2quiz, a.canvas]));
+      ok(a.nrev > 0 && a.rev === a.nrev, `${W}px review copy: the «قيد التحقق» list of reviewer notes is there for the owner (${a.rev} of ${a.nrev}); the website never shows it to a student (regression)`);
       ok(a.lq === a.nq && a.nq >= 3 && a.why, `${W}px: the library quiz holds the lesson's ${a.nq} questions, each explanation plain text (${a.lq})`);
       ok(a.inOrder, `${W}px: body, quiz, tutor, note, sources, notice, navigation in that order`);
       ok(a.disc === 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة' && a.src >= 1 && a.nav === 2, `${W}px: the sources, the learning-only notice and the two navigation buttons ` + JSON.stringify([a.disc, a.src, a.nav]));

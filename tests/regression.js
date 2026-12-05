@@ -377,7 +377,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           return { at: LRN.book + ':' + LRN.i, h3: (a.querySelector('.lhd h3') || {}).textContent, want: L.ar, st: c7State('lesson', L.id), t: a.innerText.replace(/\s+/g, ' '), body: ((a.querySelector('.c7l .lbody') || {}).innerText || '').length,
             q: a.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, badge: !!a.querySelector('.c7draft'), terms: a.querySelectorAll('.c7l .terms dt').length, src: a.querySelectorAll('.c7lsrc .sources li').length, fx,
             lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, buy: !!a.querySelector("a[href*='buy=']"), retry: !!a.querySelector('[data-c7lretry]'),
-            signin: !!a.querySelector('.c7lst [data-acopen]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null }; };
+            signin: !!a.querySelector('.c7lst [data-acopen]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null, rev: !!a.querySelector('.c7l .review') }; };
         for (const [who, user, A] of PERS) {
           const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = []; let me = 0;
           pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 401/402/404 or failed request itself is expected here
@@ -391,7 +391,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           // settled: no request on the way and no loading skeleton (the answers are mocked, but the page can be slow under load)
           const settle = async (also = 'true') => { await pg.waitForTimeout(250); await pg.waitForFunction(`!Object.keys(C7L_NET.busy).length&&!document.querySelector("#lArt .c7skel")&&(${also})`, null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(250); };
           const T = `c7 lessons ${who}`, open = async (i, also) => { await pg.evaluate((k) => lrnOpen('c7e', k, false), i); await settle(also); return pg.evaluate(read, i); };
-          const body = (x, id) => x.st === 'fetch' && x.h3 === x.want && x.body > 300 && x.q === x.nq && x.nq >= 3 && x.badge && !x.lock && !x.retry && x.terms === Object.keys(ans(id).glossary).length && x.src === Object.keys(ans(id).sources).length && x.src > 0 && x.fx.ver > 0 && !x.fx.bad.length;
+          const body = (x, id) => x.st === 'fetch' && x.h3 === x.want && x.body > 300 && x.q === x.nq && x.nq >= 3 && x.badge && !x.lock && !x.retry && x.terms === Object.keys(ans(id).glossary).length && x.src === Object.keys(ans(id).sources).length && x.src > 0 && x.fx.ver > 0 && !x.fx.bad.length && !x.rev;   // (no «قيد التحقق» list of reviewer notes for a student: review copy only)
           try {
             await pg.goto(URL); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
             await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600);

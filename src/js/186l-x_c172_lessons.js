@@ -209,11 +209,12 @@ document.addEventListener("click",e=>{
   if(done||!real) e.preventDefault();
 });
 /* the article: the library lesson's header, star and navigation, the module, level and minutes, a draft badge, render.mjs's pieces
-   but its quiz (Arabic only: data-il-skip), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a
+   but its quiz (Arabic only: data-il-skip; its «قيد التحقق» list of reviewer notes only in the owner's private review copy, never
+   for a student: AMENDMENTS B1), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a
    wrong answer for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
    learning-only notice. No canvas (lrnLoop returns at once without one). */
 function c7lArt(){
-  const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, cx=l._ctx, P=c7lParts(D,cx), T=k=>C7L_TXT[k][0];
+  const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, cx=l._ctx, P=c7lParts(D,cx), T=k=>C7L_TXT[k][0], rev=c7State("lesson",l.id)==="inline";
   const q=l.quiz.map((q,qi)=>`<div class="lq"><p data-il-skip>${q.q}</p><div class="lqo" data-il-skip>${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite" data-il-skip></p></div>`).join("");
   return `${c7lHead(b,i,true)}
     ${l._draft?`<p class="c7lbadge"><span class="uiBadge c7draft">${C7C_TXT.draft[0]}</span></p>`:""}
@@ -221,7 +222,7 @@ function c7lArt(){
     <div class="c7l" data-il-skip>${D.summary_ar?`<p class="lintro">${l.intro[0]}</p>`:""}${P.objectives}
 ${c7lLinks(P.body)}
 ${P.terms}
-${P.review}</div>
+${rev?P.review:""}</div>
     ${q?`<section class="lquiz c7lq"><h4>اختبر نفسك</h4>${q}</section>`:""}
     ${tutHTML()}
     ${noteBox(lessonKey(b,i))}
