@@ -93,7 +93,15 @@ const C7F_SD={
 const C7F_HELP={
   none:["السيسنا: العجلات ثابتة، ولا سبويلر ولا عكس دفع ولا دفع آلي، فاضبط الدفع بيدك.","The Cessna: fixed landing gear, no spoilers, no reverse thrust and no autothrottle, so set the throttle by hand."],
   keys:["F وV قلابات · B فرامل · A طيار آلي · 1 إلى 5 كاميرات · P إيقاف · Esc خروج.","F and V flaps · B brakes · A autopilot · 1 to 5 cameras · P pause · Esc exit."]};
-c7Extra(Object.keys(C7F_SD).map(k=>C7F_SD[k]).concat(Object.keys(C7F_HELP).map(k=>C7F_HELP[k])));
+/* the setup page's «أزرار التحكم» list: its rudder line (an engine failure to balance), its throttle line (R, reverse after landing) and
+   its keys line (G gear, X spoilers) are an airliner's; while the Cessna is chosen they give way to these, whose keys all act on the
+   Cessna (166 flyKey; G, X and R only answer with C7F_ACT's message) */
+const C7F_HK={
+  rud:[["الدفّة:","Rudder:"],["المنزلق السفلي، أو Q و E. تُستخدم لتوجيه الطائرة على المدرج ولإبقاء الأنف مستقيماً في الإقلاع.","the bottom slider, or Q and E. It steers the aircraft on the runway and keeps the nose straight on the takeoff."]],
+  thr:[["الدفع:","Throttle:"],["المنزلق الأيمن. بالكيبورد: Shift للزيادة وCtrl للنقصان.","the right-hand slider. On the keyboard: Shift to add and Ctrl to reduce."]],
+  keys:[["القلابات F وV، الفرامل B (اضغط مطوّلاً)، الطيار الآلي A، الكاميرا 1 إلى 5، إيقاف مؤقت P.","Flaps F and V, brakes B (press and hold), autopilot A, camera 1 to 5, pause P."]]};
+c7Extra(Object.keys(C7F_SD).map(k=>C7F_SD[k]).concat(Object.keys(C7F_HELP).map(k=>C7F_HELP[k]),[].concat.apply([],Object.keys(C7F_HK).map(k=>C7F_HK[k]))));
+const c7FlyHelpLi=p=>`<li data-c7o hidden>${p.length>1?`<b>${esc(p[0][0])}</b> ${esc(p[1][0])}`:`<b>${esc(p[0][0])}</b>`}</li>`;
 /* the in-flight «?» panel of a Cessna flight: the airliners' lines (166 flyAction "help") without the gear, spoiler, reverse and gate-start keys */
 const c7FlyHelpHTML=()=>`<b>الطيران</b><ul><li>العصا: اسحب للأسفل لرفع الأنف.</li><li>الدفع: المنزلق الأيمن.</li><li>الدفّة: المنزلق السفلي أو Q وE.</li><li>${esc(C7F_HELP.keys[0])}</li><li>${esc(C7F_HELP.none[0])}</li><li>اسحب على المشهد للتلفّت أو للدوران حول الطائرة.</li></ul>`;
 /* tags the airliner-only parts of the form once, then shows the parts of the chosen aircraft */
@@ -102,7 +110,9 @@ function c7FlySetup(el){
     const q=s=>el.querySelector(s), sec=s=>{ const e=q(s); return e&&e.closest(".fsec"); }, tag=e=>{ if(e) e.setAttribute("data-c7x",""); };
     tag(q('[data-fo="scn"][data-fv="gate"]'));
     el.querySelectorAll('[data-fo="scn"]').forEach(b=>{ const t=C7F_SD[b.dataset.fv], sm=b.querySelector("small"); if(!t||!sm) return; tag(sm); sm.insertAdjacentHTML("afterend",`<small data-c7o hidden>${esc(t[0])}</small>`); });
-    const hl=q(".fhelpd ul"); if(hl){ Array.prototype.forEach.call(hl.children,li=>{ if(/BCN/.test(li.textContent)) tag(li); }); hl.insertAdjacentHTML("beforeend",`<li data-c7o hidden>${esc(C7F_HELP.none[0])}</li>`); }
+    const hl=q(".fhelpd ul"); if(hl){ Array.prototype.slice.call(hl.children).forEach(li=>{ const t=li.textContent, k=/BCN/.test(t)?"":/\bR\b/.test(t)?"thr":/\bG\b/.test(t)&&/\bX\b/.test(t)?"keys":/Q\s*و\s*E/.test(t)?"rud":null;
+        if(k===null) return; tag(li); if(k) li.insertAdjacentHTML("afterend",c7FlyHelpLi(C7F_HK[k])); });
+      hl.insertAdjacentHTML("beforeend",`<li data-c7o hidden>${esc(C7F_HELP.none[0])}</li>`); }
     const ds=sec('[data-fo="dest"]'); if(ds) Array.prototype.forEach.call(ds.children,c=>{ if(!c.querySelector('[data-ft="atc"]')) tag(c); });   /* the controller switch stays */
     tag(sec('[data-fo="load"]'));
     const fs=sec('[data-fo="fuel"]'); if(fs){ tag(fs); fs.insertAdjacentHTML("afterend",c7FlyFuelHTML()); }
