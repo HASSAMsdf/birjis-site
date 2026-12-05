@@ -1852,7 +1852,8 @@ LAB.takeoff=function(P){
   else { ctl.push({k:"p",ar:TK.ph,min:0,max:5,step:1,v:2,f:function(v){ return (v+1)+". "+PH[md2][v|0][0]; }}); act={ar:G.next,fn:function(st){ st.p=(st.p+1)%6; st.t0=st.t; }}; eq=[TK.lt]; }
 
   /* ================= density altitude ================= */
-  function drawDA(g,W,H,st,C,M){ var r=daC(st), y0=head(g,W,C,M,TK.capD,(r.s<0.9?TK.thin:TK.thick)+" · DA "+nf(Math.round(r.da/100)*100)+" ft",{line:r.s<0.85?C.power:r.s<0.95?C.fuel:C.hyd});
+  /* DA and PA are written to the nearest 10 ft everywhere: headline, column labels and readouts */
+  function drawDA(g,W,H,st,C,M){ var r=daC(st), y0=head(g,W,C,M,TK.capD,(r.s<0.9?TK.thin:TK.thick)+" · DA "+nf(Math.round(r.da/10)*10)+" ft",{line:r.s<0.85?C.power:r.s<0.95?C.fuel:C.hyd});
     var b={x:M.pad,y:y0,w:W-2*M.pad,h:H-y0-M.pad}, cw=M.ph?b.w*0.36:b.w*0.3, col={x:b.x+b.w-cw,y:b.y,w:cw,h:b.h};
     /* altitude column (RTL: right) */ var lo=Math.min(0,st.elev,r.pa,r.da)-500, hi=Math.max(st.elev,r.pa,r.da)+1200, Y=function(h){ return col.y+col.h-M.sm-(col.h-M.sm*2)*(h-lo)/(hi-lo); }, ax=col.x+col.w*0.62;
     ln(g,[[ax,Y(lo)],[ax,Y(hi)]],K.alpha(C.ink,0.35),1.2); g.save(); g.fillStyle=K.surf(C,0.12); g.fillRect(col.x,Y(st.elev),col.w,col.y+col.h-Y(st.elev)); g.restore(); ln(g,[[col.x,Y(st.elev)],[col.x+col.w,Y(st.elev)]],K.alpha(C.ink,0.55),1.5);
