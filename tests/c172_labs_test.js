@@ -150,6 +150,20 @@ const writes = new Set(); let LABS = {}, MAP = {};
           // the real loop: it advances the lesson while it plays
           LRN.cv = cv; const t1 = st.t; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
           if (!(st.t > t1) || !LRN.run) r.e.push(`lrnLoop did not advance it while playing (t ${t1} -> ${st.t}, run ${LRN.run})`);
+          // paused: a slider or toggle that changes what the page shows also changes the canvas (the lab settles without play)
+          const pic = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = C.panel; x.fillRect(0, 0, W, H); l.draw(x, W, H, st, C); const d = x.getImageData(0, 0, W, H).data; let h = 0; for (let i = 0; i < d.length; i += 8) h = (h * 31 + d[i]) | 0; return h; };
+          const still = []; LRN.play = false;
+          try { ctl.forEach((c) => { const inp = document.querySelector(`#lArt input[data-k="${c.k}"]`); if (!inp) return; const p0 = pic(), s0 = shown(); inp.value = +inp.value >= c.max ? c.min : c.max; lrnInput({ target: inp }); if (shown() !== s0 && pic() === p0) still.push('slider ' + c.k); });
+            tog.forEach((t) => { const btn = document.querySelector(`#lArt [data-tg="${t.k}"]`); if (!btn) return; const p0 = pic(), s0 = shown(); btn.click(); if (shown() !== s0 && pic() === p0) still.push('toggle ' + t.k); btn.click(); });
+          } finally { LRN.play = true; }
+          // inputs whose picture belongs to another step or moment of the lesson (the readouts name them at once)
+          const QUIET = { E094: ['slider rate'],   // the suction rate shows while suction is applied (steps 2 and 4), not at step 1
+            P033: ['slider tgt'],   // the Direct-To target counts only with Direct-To on
+            P064: ['slider stn', 'toggle err'],   // both restart the call at its first, still empty step
+            P066: ['toggle cl'],   // the clearance shows at the crossing step
+            P100: ['slider bk'] };   // the turn starts 2 s into the cycle: before it the picture is level at any bank
+          const loud = still.filter((x) => !(QUIET[id] || []).includes(x));
+          if (loud.length) r.e.push('paused, an input changed the readouts but not the canvas: ' + loud.join(', '));
           if (en) { await new Promise((ok) => setTimeout(ok, 30));   // the English layer translates the page after a mutation
             const t = ['.lctl', '.presets', '#lRo', '.leq'].map((s) => (document.querySelector('#lArt ' + s) || {}).innerText || '').join(' | ');
             const ar = [...new Set((t.replace(/\s+/g, ' ').match(/[^|]{0,24}[ء-ي][^|]{0,24}/g) || []))];

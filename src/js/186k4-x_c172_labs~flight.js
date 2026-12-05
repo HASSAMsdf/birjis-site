@@ -2632,6 +2632,7 @@ LAB.vision=function(P){
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, eq:eq,
     init:function(st){ st.t0=0; st.ix=0; },
+    onSet:function(st,k){ if(tp==="scan"&&k==="k") st.au=false; },   /* choosing a sector means scanning by hand: the slider then shows on the canvas */
     draw:function(g,W,H,st,C){ var M=K.m(W,H); if(tp==="scan") drawScan(g,W,H,st,C,M); else if(tp==="night") drawNight(g,W,H,st,C,M); else drawVest(g,W,H,st,C,M); },
     ro:function(st){
       if(tp==="scan"){ var fs=focusSec(st); return [[VI.method,st.m?VI.meth:VI.meth0],[VI.sec,st.au?VI.auto:nf(fs+1)+" / 9"],   /* the automatic scan moves with time; the panel refreshes only after an input */[VI.bear,VI.none],[G.mean,VI.coll],[G.act,VI.act]]; }

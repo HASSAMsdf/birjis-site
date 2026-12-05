@@ -55,7 +55,16 @@ const C7L_LABK=["ctl","tog","pre","act","onSet","init","calc","step","draw","ro"
 function c7lLab(s){
   const m=typeof C7LAB_MAP!=="undefined"&&C7LAB_MAP?C7LAB_MAP[s.id]:null, f=m&&typeof C7LAB!=="undefined"&&C7LAB?C7LAB[m.lab]:null; if(typeof f!=="function") return;
   try{ const o=f(JSON.parse(JSON.stringify(m.params||{}))); if(!o||typeof o!=="object") return; const k={};
-    C7L_LABK.forEach(x=>{ if(o[x]!==undefined) k[x]=o[x]; }); Object.assign(s,k); s._lab=m; }catch(e){ console.error(e); }
+    C7L_LABK.forEach(x=>{ if(o[x]!==undefined) k[x]=o[x]; });
+    const calc=k.calc, step=k.step; if(typeof step==="function") k.calc=function(st){ if(calc) calc(st); try{ c7lSettle(st,step); }catch(e){ console.error(e); } };
+    Object.assign(s,k); s._lab=m; }catch(e){ console.error(e); }
+}
+/* paused (the play button off), an input still shows on the canvas. The framework runs step only while playing, and many labs ease
+   their drawn values toward the input in step, so after each calc (every slider, toggle, preset and act runs one) a paused lab gets
+   1.5 s of steps at once and its clock is put back. step never changes a readout (the labs contract), so only the picture moves */
+function c7lSettle(st,step){
+  if(typeof LRN==="undefined"||LRN.play||!st) return; const cv=LRN.cv, W=cv&&cv.clientWidth||640, H=cv&&cv.clientHeight||360, t=st.t;
+  for(let i=0;i<30;i++){ st.t=(+st.t||0)+0.05; step(st,0.05,W,H); } st.t=t;
 }
 /* a formula line that starts in Arabic (a rule in words: «الوقود = ff × t») reads right to left, and each Latin run in it with a space
    («56 gal − 3 gal = 53 gal», «ff × t») goes in a <bdi>, so it stays left to right (the RTL rule: Latin, numbers and units in bdi).
