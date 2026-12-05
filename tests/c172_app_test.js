@@ -222,7 +222,20 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="takeoff"; document.getElementById("flyGo").click()'); await pg.waitForTimeout(1500); await pg.evaluate('flyStop()'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('window.__glN') === gl0, `a second Cessna flight reuses the flight's renderer (${gl0} -> ${await pg.evaluate('window.__glN')})`);
     await pg.evaluate('FLY.opts.ac="a380"; setTab("parts")'); await pg.waitForTimeout(400);
-    ok(await pg.evaluate('document.getElementById("bFlow").disabled'), 'the airflow button is off on the Cessna');
+    // E4: the Cessna's own airflow: the dock's button is on, the lanes come from the model and move, 3D stays on, hidden in the engine lab
+    { ok(await pg.evaluate('!document.getElementById("bFlow").disabled&&!S.flow'), 'E4: the airflow button is on for the Cessna');
+      await pg.evaluate('document.getElementById("bFlow").click()'); await pg.waitForTimeout(1200);
+      const rd = () => pg.evaluate(() => { const fo = GL.dbg().root.parent.getObjectByName('c7xFlow'); if (!fo) return null; const p = fo.userData.prof, a = Array.from(fo.children[1].geometry.attributes.position.array), L = GEO.c172.L;
+        let out = 0; for (let i = 0; i < a.length; i += 3) if (Math.abs(a[i]) > p.W.a1 + 1.5 || a[i + 1] < -0.5 || a[i + 1] > GEO.c172.H + 1.5 || Math.abs(a[i + 2]) > L) out++;
+        return { GLOK, on: S.flow, vis: fo.visible && fo.children.every(c => c.visible), n: fo.userData.n, a: a.slice(0, 30), fin: a.every(Number.isFinite), out, span: [p.W.a0, p.W.a1], prop: p.pr > 0 }; });
+      const f0 = await rd(); await pg.waitForTimeout(900); const f1 = await rd();
+      ok(f0 && f0.GLOK && f0.on && f0.vis && f0.n > 500 && f0.fin && f0.prop, 'E4: the Cessna\'s airflow is drawn from its own meshes with 3D on ' + JSON.stringify(f0 && { n: f0.n, span: f0.span, GLOK: f0.GLOK }));
+      ok(f1 && f1.a.some((v, i) => Math.abs(v - f0.a[i]) > 1e-4), 'E4: the airflow lanes move');
+      ok(f0 && f0.out === 0, 'E4: every lane head stays around the Cessna (' + (f0 && f0.out) + ' outside)');
+      const lab = await pg.evaluate(async () => { c7xLab(true); await new Promise(r => setTimeout(r, 900)); const fo = GL.dbg().root.parent.getObjectByName('c7xFlow'), v = fo.children.some(c => c.visible); c7xLab(false); await new Promise(r => setTimeout(r, 900)); return { lab: v, back: fo.children.every(c => c.visible), GLOK }; });
+      ok(!lab.lab && lab.back && lab.GLOK, 'E4: the airflow hides in the engine lab and comes back after it ' + JSON.stringify(lab));
+      await pg.evaluate('document.getElementById("bFlow").click()'); await pg.waitForTimeout(400);
+      ok(await pg.evaluate('!S.flow&&GLOK&&!GL.dbg().root.parent.getObjectByName("c7xFlow").visible'), 'E4: a second press turns the Cessna\'s airflow off'); }
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
       ok(await pg.evaluate('GLOK'), `dock ${id} on the Cessna: 3D still on`); }
     for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {

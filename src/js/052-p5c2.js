@@ -235,10 +235,9 @@ const GL = !HAS3D ? null : (()=>{
 
   function setFlow(on){
     flowOn=!!on;
-    if(B&&B.key==="c172"){ if(flowObj) flowObj.visible=false; dirty=true; shDirty=true; return; }   /* (c7) no airflow model for the Cessna yet (its #bFlow is off); flowOn is kept, so an airliner gets the flow back */
     if(flowOn&&B&&(!flowObj||flowKey!==B.key)){
       if(flowObj) scene.remove(flowObj);
-      flowObj=makeFlow(B.c); flowKey=B.key; scene.add(flowObj);
+      flowObj=B.mkFlow?B.mkFlow({bg:css("--bg"),col:FLOWCOL,trk:TRK,tds:TDS}):makeFlow(B.c); flowKey=B.key; if(flowObj) scene.add(flowObj);   /* (c7, E4) the Cessna lays out its own lanes from its meshes (186p c7xFlow) and moves them itself (userData.step) */
     }
     if(flowObj) flowObj.visible=flowOn;
     dirty=true; shDirty=true;
@@ -468,7 +467,7 @@ const GL = !HAS3D ? null : (()=>{
     lastMv=moveParts(performance.now()); if(lastMv){ ch=true; shDirty=true; } else if(ambientOn) ch=true;
     if(mk&&mk.visible&&!lent){ const t=performance.now()/1000, w=(Math.sin(t*3.4)+1)/2, k=Math.max(0.12,sph.r*0.018), u=mk.userData;
       u.core.scale.setScalar(k); u.halo.scale.setScalar(k*(1.9+1.7*w)); u.halo.material.opacity=0.42-0.3*w; ch=true; }
-    if(flowOn&&flowObj){ flowStep(1/60); ch=true; }
+    if(flowOn&&flowObj){ if(flowObj.userData.step) flowObj.userData.step(1/60); else flowStep(1/60); ch=true; }
     if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } ren.render(scene,cam); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
   }
   function setPR(v){ prCur=v; ren.setPixelRatio(v); resize(); }

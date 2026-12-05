@@ -2,7 +2,7 @@
 function syncDock(){
   $("#bXray").setAttribute("aria-pressed", S.xray);
   $("#bExplode").setAttribute("aria-pressed", S.exT>0.5);
-  $("#bFlow").setAttribute("aria-pressed", S.flow); $("#bFlow").disabled=!GLOK||S.ac==="c172";   /* (c7) no airflow model for the Cessna yet; back on for the airliners */
+  $("#bFlow").setAttribute("aria-pressed", S.flow); $("#bFlow").disabled=!GLOK;   /* (c7, E4) the Cessna has its own airflow lanes (186p c7xFlow) */
   $("#bPlayAll").setAttribute("aria-pressed", S.playAll);
   $("#bPlayAll .bl").textContent = S.playAll ? "إيقاف كل الحركات" : "تشغيل كل الحركات"; $("#bPlayAll").title=$("#bPlayAll .bl").textContent;
   $("#bLivery").value = S.livery;

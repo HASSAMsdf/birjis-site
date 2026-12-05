@@ -6,7 +6,8 @@
         cut faces tinted, the inside shown and pickable through the cut (052 hitId), with a slider for where it cuts;
      E3 the guided tours of site/v2/viewer/tours.js (C7D.tours, written by tools/legacy/c172_gen.mjs with their English): step by step,
         the step's parts lit and framed, a system step with the tour's parts of that system solid and the rest faded, an engine step in
-        the lab, and a link to the tour's lesson in the Cessna books (186l c7OpenLesson).
+        the lab, and a link to the tour's lesson in the Cessna books (186l c7OpenLesson);
+     E4 the airflow of the dock's own button (#bFlow): lanes laid out from the Cessna's meshes (c7xFlow, below).
    Its controls are a row of «المزيد» (#uiMore, the dock's own menu), drawn only while the Cessna is on screen with 3D: the dock of the
    A380, 747 and 737 is the same markup as before. A box over the view (#c7xBox) says what is on and closes it. Every mode ends when
    the aircraft changes, when the flight borrows the model (GL.lend) and on «إعادة الضبط». */
@@ -163,6 +164,82 @@ function c7xTourEnd(){
   if(C7X.lab) c7xLab(false); else if(GLOK&&c7xOn()){ GL.sync(); GL.reset(); GL.kick(); }
   const sel=document.getElementById("c7xTour"); if(sel) sel.value="";
   c7xUI();
+}
+/* E4 the airflow (#bFlow, 052 setFlow asks B.mkFlow): the airliners' idea (052 makeFlow) with lanes laid out from the Cessna's own
+   meshes at rest, in the app's axes (the nose toward -z): a ring around the fuselage that hugs the spinner, cowling, cabin and tail
+   cone; lanes over and under the high wing and the tailplane at their own chord and thickness; lanes on both sides of the fin; the
+   propeller's slipstream turning as it goes back; a vortex from each wingtip. A head and a short fading trail per lane, in the
+   airliners' colours. Schematic, not a CFD solution: it shows where the air goes around each part. Hidden in the engine lab (the
+   airframe is faded there). */
+const C7X_FLOW={n:{fuse:220,wing:260,tail:90,fin:60,prop:140,vort:50},bins:{fuse:40,wing:12,tail:8,fin:8}};
+/* the outline of some parts along one axis, in bins: per bin the widest |x|, the lowest and highest y and z (an empty bin takes its
+   nearest neighbour's); .at(t) reads it at t in 0..1 between bin centres */
+function c7xProf(each,ids,ax,n){
+  let a0=Infinity, a1=-Infinity; each(ids,(x,y,z)=>{ const v=ax(x,y,z); if(v<a0) a0=v; if(v>a1) a1=v; });
+  const b=[]; for(let i=0;i<n;i++) b.push({w:0,y0:Infinity,y1:-Infinity,z0:Infinity,z1:-Infinity,n:0});
+  each(ids,(x,y,z)=>{ const q=b[Math.min(n-1,Math.max(0,Math.floor((ax(x,y,z)-a0)/((a1-a0)||1)*n)))]; q.n++;
+    q.w=Math.max(q.w,Math.abs(x)); q.y0=Math.min(q.y0,y); q.y1=Math.max(q.y1,y); q.z0=Math.min(q.z0,z); q.z1=Math.max(q.z1,z); });
+  const full=b.map((q,i)=>q.n?i:-1).filter(i=>i>=0); if(!full.length) return null;
+  const src=b.map(q=>Object.assign({},q)); b.forEach((q,i)=>{ if(!q.n) Object.assign(q,src[full.reduce((p,k)=>Math.abs(k-i)<Math.abs(p-i)?k:p,full[0])]); });
+  const K=["w","y0","y1","z0","z1"];
+  return {a0,a1,at:t=>{ const f=Math.min(n-1,Math.max(0,t*n-0.5)), i=Math.floor(f), j=Math.min(n-1,i+1), r=f-i, o={}; K.forEach(k=>o[k]=b[i][k]+(b[j][k]-b[i][k])*r); return o; }};
+}
+function c7xFlow(B,o){
+  const T=THREE, N=C7X_FLOW.n, NB=C7X_FLOW.bins, L=B.c.L, TRK=o.trk, TDS=o.tds, col=o.col;
+  /* every vertex of some parts at rest (a hinged part's mesh keeps its pivot in u.P; a rider is left out) */
+  const each=(ids,fn)=>ids.forEach(id=>(B.byId[id]||[]).forEach(m=>{ const u=m.userData; if(!u||u.child||!m.geometry) return; const P=u.P||[0,0,0], a=m.geometry.attributes.position.array;
+    for(let i=0;i<a.length;i+=3) fn(a[i]+P[0],a[i+1]+P[1],a[i+2]+P[2]); }));
+  const F=c7xProf(each,["c7_spinner","c7_cowling_baffling","c7_fuselage"],(x,y,z)=>z,NB.fuse),
+        W=c7xProf(each,["c7_wing_skin"],(x)=>Math.abs(x),NB.wing),
+        H=c7xProf(each,["c7_horizontal_stabilizer","c7_elevator"],(x)=>Math.abs(x),NB.tail),
+        V=c7xProf(each,["c7_vertical_stabilizer","c7_rudder"],(x,y)=>y,NB.fin);
+  if(!F||!W||!H||!V) return null;
+  let pc=null, pr=0; { const pm=(B.byId.c7_propeller||[]).find(m=>!m.userData.child); if(pm){ const u=pm.userData; pc=u.P||u.piv||[0,0,0];
+    each(["c7_propeller"],(x,y)=>{ pr=Math.max(pr,Math.hypot(x-pc[0],y-pc[1])); }); } }
+  let fw=0; for(let i=0;i<=20;i++) fw=Math.max(fw,F.at(i/20).w);
+  const wr=W.at(0), wt=W.at(1), hr=H.at(0), Dw=(wr.z1-wr.z0)*0.2, Dt=(hr.z1-hr.z0)*0.2, vr=V.at(0.5), Df=(vr.z1-vr.z0)*0.25, rmin=fw*0.12;
+  const cl=v=>Math.min(1,Math.max(0,v)), near=f=>{ const e=Math.max(0,-f,f-1), g=1-Math.min(1,e/0.5); return g*g*(3-2*g); };
+  /* one lane's place at progress s (0..1 from ahead of the nose to behind the tail) */
+  const lane=(d,s,out,k)=>{ let z=-L*0.9+s*L*1.8, x=0, y=0;
+    if(d.f===0){ const P=F.at(cl((z-F.a0)/(F.a1-F.a0))), hw=Math.max(P.w,rmin), hh=Math.max((P.y1-P.y0)/2,rmin), yc=(P.y0+P.y1)/2;
+      const th=d.th+0.25*Math.sin(s*7+d.th), off=d.k*fw*0.45; x=(hw+off)*Math.cos(th); y=yc+(hh+off*0.7)*Math.sin(th); }
+    else if(d.f===1||d.f===2){ const Q=d.f===1?W:H, P=Q.at(d.u), ch=P.z1-P.z0, f=(z-P.z0)/ch, w=near(f);
+      const skin=0.5*(P.y1-P.y0)*sh(cl(f))+0.012, clr=(d.f===1?Dw:Dt)*d.d*(0.25+0.75*(1-w));
+      x=d.side*(Q.a0+d.u*(Q.a1-Q.a0)); y=(P.y0+P.y1)/2+d.up*(skin*w+clr); }
+    else if(d.f===3){ const P=V.at(d.u), f=(z-P.z0)/(P.z1-P.z0), w=near(f);
+      x=d.up*((P.w*sh(cl(f))+0.012)*w+Df*d.d*(0.25+0.75*(1-w))); y=V.a0+d.u*(V.a1-V.a0); }
+    else if(d.f===4){ const z0=pc[2]-pr*0.6, dz=s*(L*0.9-z0); z=z0+dz;
+      const r=d.rr*pr*(dz<pr*0.6?1:0.88), ph=d.th+dz*2*Math.PI/(0.45*L); x=pc[0]+r*Math.cos(ph); y=pc[1]+r*Math.sin(ph); }
+    else { const z0=wt.z1, dz=s*(L*0.9-z0); z=z0+dz;
+      const R0=(wt.z1-wt.z0)*0.45, r=d.rr*R0*(0.25+0.75*Math.min(1,dz/(0.15*L))), ph=d.th+dz*2*Math.PI/(0.22*L);
+      x=d.side*(W.a1+r*Math.cos(ph)); y=(wt.y0+wt.y1)/2-0.03*dz+r*Math.sin(ph); }
+    out[k]=x; out[k+1]=y; out[k+2]=z; };
+  const seeds=[], add=q=>{ q.s=Math.random(); q.sp=0.7+Math.random()*0.6; seeds.push(q); }, sd=()=>Math.random()<0.5?-1:1, rnd=()=>0.05+0.95*Math.random();
+  for(let i=0;i<N.fuse;i++) add({f:0,th:Math.random()*Math.PI*2,k:0.35+Math.random()*0.9,c:col.fuse});
+  for(let i=0;i<N.wing;i++) add({f:1,side:sd(),up:sd(),u:Math.random(),d:rnd(),c:col.wing});
+  for(let i=0;i<N.tail;i++) add({f:2,side:sd(),up:sd(),u:Math.random(),d:rnd(),c:col.tail});
+  for(let i=0;i<N.fin;i++) add({f:3,up:sd(),u:Math.random(),d:rnd(),c:col.tail});
+  if(pc&&pr>0) for(let i=0;i<N.prop;i++) add({f:4,th:Math.random()*Math.PI*2,rr:0.6+0.45*Math.random(),c:col.eng});
+  [-1,1].forEach(v=>{ for(let i=0;i<N.vort;i++) add({f:5,side:v,th:Math.random()*Math.PI*2,rr:0.3+0.7*Math.random(),c:col.vort}); });
+  const n=seeds.length, pos=new Float32Array(n*3), hcol=new Float32Array(n*3), lpos=new Float32Array(n*TRK*6), lcol=new Float32Array(n*TRK*6), tmp=new Float32Array((TRK+1)*3);
+  const pg=new T.BufferGeometry(); pg.setAttribute("position",new T.BufferAttribute(pos,3)); pg.setAttribute("color",new T.BufferAttribute(hcol,3));
+  const lg=new T.BufferGeometry(); lg.setAttribute("position",new T.BufferAttribute(lpos,3)); lg.setAttribute("color",new T.BufferAttribute(lcol,3));
+  const a=new T.Color(), b=new T.Color(), base=new T.Color();
+  seeds.forEach((d,i)=>{ hcol.set(d.c,i*3); base.setRGB(d.c[0],d.c[1],d.c[2]);
+    for(let j=0;j<TRK;j++){ a.copy(base).lerp(o.bg,0.85*j/TRK); b.copy(base).lerp(o.bg,0.85*(j+1)/TRK); lcol.set([a.r,a.g,a.b,b.r,b.g,b.b],(i*TRK+j)*6); } });
+  const pts=new T.Points(pg,new T.PointsMaterial({size:fw*0.2,vertexColors:true,sizeAttenuation:true,transparent:true,opacity:0.9,depthWrite:false}));
+  const lines=new T.LineSegments(lg,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.7,depthWrite:false}));
+  pts.frustumCulled=false; lines.frustumCulled=false;
+  const grp=new T.Group(); grp.add(lines); grp.add(pts); grp.name="c7xFlow";
+  const step=dt=>{ const lab=C7X.lab&&C7X.B===B; lines.visible=pts.visible=!lab; if(lab) return;
+    for(let i=0;i<n;i++){ const d=seeds[i]; d.s+=dt*0.09*d.sp; if(d.s>1) d.s-=1;
+      for(let k=0;k<=TRK;k++) lane(d,Math.max(0,d.s-k*TDS),tmp,k*3);
+      pos[i*3]=tmp[0]; pos[i*3+1]=tmp[1]; pos[i*3+2]=tmp[2];
+      for(let k=0;k<TRK;k++){ const q=(i*TRK+k)*6; for(let j=0;j<6;j++) lpos[q+j]=tmp[k*3+j]; } }
+    pg.attributes.position.needsUpdate=true; lg.attributes.position.needsUpdate=true; };
+  grp.userData={step,n,prof:{F,W,H,V,pc,pr,fw}};
+  step(0);
+  return grp;
 }
 /* every mode off (the aircraft changed, the flight borrows the model, «إعادة الضبط») */
 function c7xOff(){ if(C7X.tour) c7xTourEnd(); if(C7X.lab) c7xLab(false); if(C7X.cut) c7xCut(false); }

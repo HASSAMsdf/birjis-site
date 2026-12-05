@@ -108,6 +108,7 @@ function c7BuildAircraft(opt){
   const c=GEO.c172={L:bb.max.x-bb.min.x,span:bb.max.z-bb.min.z,H:bb.max.y-bb.min.y};   /* internal only: never displayed */
   if(M.parts.wing_skin){ const w=new T.Box3().setFromObject(M.parts.wing_skin); c.rc=w.max.x-w.min.x; }
   const B={key:"c172",c,root:new T.Group(),mats:[],cache:{},byId:{},ed:2,vwInt:true,c7:true};   /* ed/vwInt: no airliner detail or cabin transplant */
+  B.mkFlow=o=>c7xFlow(B,o);   /* (E4) 052 setFlow: the airflow's lanes come from this model (186p) */
   /* (E5) the /c172/ viewer's look (site/v2/viewer/model.js): each material is the model's own, a plain MeshStandardMaterial with its
      colour, roughness, metalness and glow. Both faces are drawn, as before: the model's stripes, windshield and door windows face into
      the cabin (on /c172/, which draws front faces only, they vanish from outside), and the glass stays opaque in the model's tint, so
