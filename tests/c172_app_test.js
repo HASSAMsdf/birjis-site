@@ -341,6 +341,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'English airliner card: no Cessna «Arabic only» note');
     await pg.evaluate('setAc("a380"); setTab("parts"); select("eng_fan")'); await pg.waitForTimeout(800);
     const fan = await pg.evaluate('(document.getElementById("aLbl")||{}).textContent||""'); ok(/Fan rotation/.test(fan), 'A380 eng_fan animation label in English: ' + fan);
+    // production (every Cessna lesson a draft): the index pills' «قيد المراجعة» tooltip in English too
+    await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500); await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(500);
+    const rvt = await pg.evaluate(() => { const p = [...document.querySelectorAll('#lIdx [data-rv]')]; return { n: p.length, t: [...new Set(p.map((b) => b.getAttribute('title')))] }; });
+    ok(rvt.n === 100 && rvt.t.join() === 'Under review', 'English: the 100 pills of lessons under review carry the tooltip «Under review» ' + JSON.stringify(rvt));
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
 
   // 4. the Cessna lessons in the Lessons tab as the owner's private review copy shows them (C3). The test makes the website build a

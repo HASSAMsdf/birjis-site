@@ -22,6 +22,7 @@ const C7L_TXT={
   c7e:["سيسنا 172: مسار المهندس","Cessna 172: engineer track"],
   c7p:["سيسنا 172: مسار الطيار","Cessna 172: pilot track"],
   rev:["الدرس قيد المراجعة: يُنشر نصّه بعد أن يراجعه مهندس أو طيار مؤهل.","This lesson is under review: its text is published once a qualified engineer or pilot has checked it."],
+  rvT:["قيد المراجعة","Under review"],   /* the title (tooltip) of an index pill whose lesson this deploy does not publish yet */
   allrev:["دروس هذا الكتاب قيد المراجعة: عناوينها هنا، ونصوصها تُنشر بعد أن يراجعها مهندس أو طيار مؤهل.","This book's lessons are under review: their titles are here, and their texts are published once a qualified engineer or pilot has checked them."],
   site:["نصوص دروس سيسنا 172 على موقع بيرجس لمشتركي قسمها، وهذه النسخة فيها العناوين فقط.","The Cessna 172 lessons' texts are on the Birjis website for its section's subscribers; this copy has their titles only."],
   pick:["الوحدة","Module"],
@@ -305,7 +306,7 @@ function c7lModLabel(l){ return IL.lang==="en"?esc(c7lModEn(l.mod)):`<bdi>${esc(
   lrnIdx=function(){ const b=LRN.book; if(!c7lBook(b)) return o();
     let m=""; return LESSONS[b].map((l,i)=>{ const dn=LDONE.has(b+":"+i), rv=c7State("lesson",l.id)==="review", lk=!rv&&acLocked("lesson",b,i);
       let h=""; if(l.mod!==m){ m=l.mod; h=`<p class="c7mh" data-il-skip>${c7lModLabel(l)}</p>`; }
-      return h+`<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':rv?' data-rv="1" title="قيد المراجعة"':""}${lk?' data-lock="1"':""}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); };
+      return h+`<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':rv?` data-rv="1" title="${C7L_TXT.rvT[0]}"`:""}${lk?' data-lock="1"':""}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); };
   const oH=lrnHTML;
   lrnHTML=function(){ return oH().replace('<nav class="lidx" id="lIdx"','<div class="c7pickw" id="c7Pick" hidden></div>\n    <nav class="lidx" id="lIdx"'); };
 })();
