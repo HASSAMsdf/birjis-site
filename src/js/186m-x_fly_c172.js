@@ -286,10 +286,16 @@ const C7F_XW=f=>[`الرياح الجانبية أكثر من الحد المُ�
     const F=fphFuelCfg(s.key), fs=FEF.s===s&&FEF.ffS>=0?FEF.ffS:st.flow, base=s.ground?F.flow:Math.max(fs,0.6*F.flow), endur=s.fuel/Math.max(1e-6,base)*60;
     st.endurMin=endur; st.low=endur<45&&s.fuel<F.max*0.6; st.crit=endur<20&&s.fuel<F.max*0.6; return st; };
   /* the landing card's touchdown speed: KIAS, as the Cessna's airspeed indicator reads; its touchdown-zone stars (below): 168's own
-     rule run with the touchdown at the aim point gives the sink-rate and centre-line stars, then the Cessna's band */
+     rule run with the touchdown at the aim point gives the sink-rate and centre-line stars, then the Cessna's band. A bounce: 168
+     grades every touch on its own, so a hard first touch followed by a soft one scored the soft one (the light Cessna bounces
+     easily). Touches less than C7F_BOUNCE s apart, before the card shows, are one landing: the first touch's point, centre line
+     and speed, the worst sink rate and the fewest stars */
+  const C7F_BOUNCE=10;
   flyScoreTouch=function(t){ if(!c7Fly()||!t) return oST.apply(this,arguments);
-    const r=oST.call(this,Object.assign({},t,{z:FPH_RWY.tdz}));
-    try{ const sc=FLY.score; if(sc){ sc.td=-t.z; sc.st=Math.max(0,sc.st-c7FlyTdzMiss(sc.td)); sc.ias=fphKias(FLY.s,t.ias); } }catch(e){} return r; };
+    const p=FLY.score, r=oST.call(this,Object.assign({},t,{z:FPH_RWY.tdz}));
+    try{ const sc=FLY.score; if(sc){ sc.td=-t.z; sc.st=Math.max(0,sc.st-c7FlyTdzMiss(sc.td)); sc.ias=fphKias(FLY.s,t.ias); sc.c7t=t.t;
+      if(p&&p!==sc&&!FLY.scoreShown&&typeof p.c7t==="number"&&t.t>=p.c7t&&t.t-p.c7t<C7F_BOUNCE)
+        FLY.score=Object.assign({},p,{sink:Math.max(p.sink,sc.sink),st:Math.min(p.st,sc.st),c7t:t.t,c7b:(p.c7b||0)+1}); } }catch(e){} return r; };
 })();
 /* the landing card's touchdown zone for the Cessna: 168's band (a star off before 150 m or past 1000 m, «المثالي بين 150 و900» on the
    card) is an airliner's long flare, with numbers from no fact, and took a star off a normal light-aircraft touchdown. The Cessna's

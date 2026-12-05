@@ -8,6 +8,8 @@
 //   AP speed   below its airspeed the autopilot cannot hold the altitude (161 vsCap): the FMA's vertical mode amber, the coach asks for power
 //   app speed  «slow» / «fast» on the approach against the verified range speed.approach_flaps30 (KIAS), not the airliners' KCAS rule
 //   card       the landing card's touchdown zone for the Cessna (from the glide path's aim point, the ideal in words: no 150 / 900 m)
+//   bounce     a Cessna bounce is one landing: the first touch's point, the worst sink rate, the fewest stars; a touch later is a new
+//              landing; the 737 keeps 168's rule (every touch on its own)
 //   sound      a piston voice that follows s.rpm[0] (engine-cycle and firing frequencies), the stall horn from c7FlyHorn; none for the 737
 // usage: node tests/fly_c172_d8_test.js     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -163,13 +165,23 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     // ---- 5d. the landing card: the touchdown-zone stars from the glide path's aim point (no star off for a light aircraft's short touchdown), the ideal in words with no number; the 737's as before ----
     const card = async ac => { await fly(pg, ac, 'approach');
       const r = await pg.evaluate(() => { FLY.paused = true; const st = {}, T = -FPH_RWY.tdz;
-        for (const td of [-20, 60, 141, 2 * T, 2 * T + 100]) { flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -td, t: 1, hdg: 0, onRwy: td >= 0 }); st[td] = FLY.score.st; }
-        flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -141, t: 1, hdg: 0, onRwy: true }); flyScore(FLY.score, false); return { st, T }; });
+        for (const td of [-20, 60, 141, 2 * T, 2 * T + 100]) { FLY.score = null; flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -td, t: 1, hdg: 0, onRwy: td >= 0 }); st[td] = FLY.score.st; }
+        FLY.score = null; flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -141, t: 1, hdg: 0, onRwy: true }); flyScore(FLY.score, false); return { st, T }; });
       await pg.waitForTimeout(500); r.li = (await vis(pg, '#fScore li'))[2] || ''; await pg.evaluate('FLY.paused=false'); await stop(pg); return r; };
     const c7c = await card('c172'), b7c = await card('b737'), T = c7c.T;
     ok(c7c.st[60] === 3 && c7c.st[141] === 3 && c7c.st[2 * T] === 3 && c7c.st[2 * T + 100] === 2 && c7c.st[-20] === 1 && /141/.test(c7c.li) && !/150|900/.test(c7c.li) && (lang === 'ar' ? /نقطة التصويب/.test(c7c.li) : /aiming point/.test(c7c.li) && !AR.test(c7c.li)),
       `${L} landing card: the Cessna's touchdown zone (stars ${JSON.stringify(c7c.st)}; «${c7c.li}»)`);
     ok(b7c.st[60] === 2 && b7c.st[141] === 2 && /150/.test(b7c.li) && /900/.test(b7c.li), `${L} landing card: the 737's as it was (stars ${JSON.stringify(b7c.st)}; «${b7c.li}»)`);
+
+    // ---- 5e. a bounce (a hard touch, then a soft one 0.7 s later, as flown in the app): one landing for the Cessna, every touch on its own for the 737 ----
+    const bounce = async ac => { await fly(pg, ac, 'approach');
+      const r = await pg.evaluate(() => { FLY.paused = true; FLY.score = null; const T = (sink, td, t) => { flyScoreTouch({ sink, pitch: 3, bank: 0, ias: 50, x: 0, z: -td, t, hdg: 0, onRwy: true }); const sc = FLY.score; return { sink: Math.round(sc.sink), td: Math.round(sc.td), st: sc.st }; };
+        const a = T(539, 141, 100), b = T(57, 160, 100.7), c = T(120, 150, 140); FLY.paused = false; return { a, b, c }; });
+      await stop(pg); return r; };
+    const c7b = await bounce('c172'), b7b = await bounce('b737');
+    ok(c7b.a.sink === 539 && c7b.b.sink === 539 && c7b.b.td === 141 && c7b.b.st === c7b.a.st && c7b.a.st < 3 && c7b.c.sink === 120 && c7b.c.td === 150,
+      `${L} bounce: the Cessna's card keeps the first touch's point and the worst sink rate, a touch 40 s later is a new landing (${JSON.stringify(c7b)})`);
+    ok(b7b.b.sink === 57 && b7b.b.td === 160 && b7b.c.sink === 120, `${L} bounce: the 737 grades every touch on its own, as before (${JSON.stringify(b7b)})`);
 
     // ---- 6. sound (Arabic page only: language-independent): the piston voice follows the RPM, the horn the stall-warning margin ----
     if (lang === 'ar') {
