@@ -7,6 +7,7 @@
 //   over-G     161 s.ev.overG: OVER G and a red G row on the HUD, the coach's line with the verified limit in its caption, evLog once
 //   AP speed   below its airspeed the autopilot cannot hold the altitude (161 vsCap): the FMA's vertical mode amber, the coach asks for power
 //   app speed  «slow» / «fast» on the approach against the verified range speed.approach_flaps30 (KIAS), not the airliners' KCAS rule
+//   card       the landing card's touchdown zone for the Cessna (from the glide path's aim point, the ideal in words: no 150 / 900 m)
 //   sound      a piston voice that follows s.rpm[0] (engine-cycle and firing frequencies), the stall horn from c7FlyHorn; none for the 737
 // usage: node tests/fly_c172_d8_test.js     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -158,6 +159,17 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     ok(as.R.length === 2 && as.lo1.length === 1 && as.lo1[0][0] === 'slow' && as.lo1[0][1].includes(as.f) && !as.lo.length && !as.mid.length && !as.hi.length && as.hi1.length === 1 && as.hi1[0][0] === 'fast' && as.hi1[0][1].includes(as.f),
       `${L} approach speed: «slow» below ${as.f}, «fast» above it, neither inside (${JSON.stringify([as.lo1, as.lo, as.mid, as.hi, as.hi1].map(x => x.map(y => y[0]).join()))})`);
     if (lang === 'en') ok(as.tr.every(t => t && !AR.test(t)), `${L} approach speed: the coach's lines in English (${as.tr[2]})`);
+
+    // ---- 5d. the landing card: the touchdown-zone stars from the glide path's aim point (no star off for a light aircraft's short touchdown), the ideal in words with no number; the 737's as before ----
+    const card = async ac => { await fly(pg, ac, 'approach');
+      const r = await pg.evaluate(() => { FLY.paused = true; const st = {}, T = -FPH_RWY.tdz;
+        for (const td of [-20, 60, 141, 2 * T, 2 * T + 100]) { flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -td, t: 1, hdg: 0, onRwy: td >= 0 }); st[td] = FLY.score.st; }
+        flyScoreTouch({ sink: 137, pitch: 3, bank: 0, ias: 60, x: 0.5, z: -141, t: 1, hdg: 0, onRwy: true }); flyScore(FLY.score, false); return { st, T }; });
+      await pg.waitForTimeout(500); r.li = (await vis(pg, '#fScore li'))[2] || ''; await pg.evaluate('FLY.paused=false'); await stop(pg); return r; };
+    const c7c = await card('c172'), b7c = await card('b737'), T = c7c.T;
+    ok(c7c.st[60] === 3 && c7c.st[141] === 3 && c7c.st[2 * T] === 3 && c7c.st[2 * T + 100] === 2 && c7c.st[-20] === 1 && /141/.test(c7c.li) && !/150|900/.test(c7c.li) && (lang === 'ar' ? /نقطة التصويب/.test(c7c.li) : /aiming point/.test(c7c.li) && !AR.test(c7c.li)),
+      `${L} landing card: the Cessna's touchdown zone (stars ${JSON.stringify(c7c.st)}; «${c7c.li}»)`);
+    ok(b7c.st[60] === 2 && b7c.st[141] === 2 && /150/.test(b7c.li) && /900/.test(b7c.li), `${L} landing card: the 737's as it was (stars ${JSON.stringify(b7c.st)}; «${b7c.li}»)`);
 
     // ---- 6. sound (Arabic page only: language-independent): the piston voice follows the RPM, the horn the stall-warning margin ----
     if (lang === 'ar') {

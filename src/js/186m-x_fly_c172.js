@@ -285,8 +285,29 @@ const C7F_XW=f=>[`الرياح الجانبية أكثر من الحد المُ�
   feFuelState=function(){ const st=oF.apply(this,arguments), s=FLY.s; if(!st||!s||!c7Key(s.key)) return st;
     const F=fphFuelCfg(s.key), fs=FEF.s===s&&FEF.ffS>=0?FEF.ffS:st.flow, base=s.ground?F.flow:Math.max(fs,0.6*F.flow), endur=s.fuel/Math.max(1e-6,base)*60;
     st.endurMin=endur; st.low=endur<45&&s.fuel<F.max*0.6; st.crit=endur<20&&s.fuel<F.max*0.6; return st; };
-  /* the landing card's touchdown speed: KIAS, as the Cessna's airspeed indicator reads */
-  flyScoreTouch=function(t){ const r=oST.apply(this,arguments); try{ if(c7Fly()&&FLY.score&&t) FLY.score.ias=fphKias(FLY.s,t.ias); }catch(e){} return r; };
+  /* the landing card's touchdown speed: KIAS, as the Cessna's airspeed indicator reads; its touchdown-zone stars (below): 168's own
+     rule run with the touchdown at the aim point gives the sink-rate and centre-line stars, then the Cessna's band */
+  flyScoreTouch=function(t){ if(!c7Fly()||!t) return oST.apply(this,arguments);
+    const r=oST.call(this,Object.assign({},t,{z:FPH_RWY.tdz}));
+    try{ const sc=FLY.score; if(sc){ sc.td=-t.z; sc.st=Math.max(0,sc.st-c7FlyTdzMiss(sc.td)); sc.ias=fphKias(FLY.s,t.ias); } }catch(e){} return r; };
+})();
+/* the landing card's touchdown zone for the Cessna: 168's band (a star off before 150 m or past 1000 m, «المثالي بين 150 و900» on the
+   card) is an airliner's long flare, with numbers from no fact, and took a star off a normal light-aircraft touchdown. The Cessna's
+   comes from the glide path's aim point (FPH_RWY.tdz, the runway the airliners share): a star off before the threshold or more than the
+   aim point's distance past it, a second one before the threshold or past half the runway; the card says where the ideal is in words,
+   with no number (AMENDMENTS B1), and the coach's comment on the touchdown point (103 bobFlightScore, below) follows the same band */
+const c7FlyTdzOk=td=>td>=0&&td<=-2*FPH_RWY.tdz;
+const c7FlyTdzMiss=td=>(c7FlyTdzOk(td)?0:1)+(td<0||td>FPH_RWY.len/2?1:0);
+/* the card's line «مكان اللمس بعد بداية المدرج: <b>…</b> (المثالي بين …)» is translated as one sentence; with the words in their own
+   span, the label, the distance and the words are three pieces with their own English */
+const C7F_TDZ=["(المثالي: قرب نقطة التصويب على مسار الهبوط)","(ideal: near the glide path's aiming point)"], C7F_TDL=["مكان اللمس بعد بداية المدرج:","Touchdown point past the runway start:"];
+c7Extra([C7F_TDZ,C7F_TDL]);
+(function(){
+  const o=flyScore;
+  flyScore=function(t,crash){ const r=o.apply(this,arguments);
+    try{ const el=document.getElementById("fScore"); if(!crash&&c7Fly()&&el) el.querySelectorAll("li").forEach(li=>{ const n=li.lastChild; if(!n||n.nodeType!==3||!/المثالي بين/.test(n.nodeValue)) return;
+      const sp=document.createElement("span"); sp.textContent=C7F_TDZ[0]; li.replaceChild(document.createTextNode(" "),n); li.appendChild(sp); }); }catch(e){ console.error(e); }
+    return r; };
 })();
 
 /* ---------- the coach (103 Bobby) in a Cessna flight ----------
@@ -343,7 +364,10 @@ c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7
   bobFlightBrief=function(){ const s=FLY.s; if(!s||!c7Key(s.key)||typeof bobSay!=="function") return oB.apply(this,arguments);
     BOBF.seen={}; BOBF.once={}; BOBF.lastHint=performance.now(); BOBF.hold=performance.now()+3500; BOBF.key="";
     const T=C7F_BR[s.scn]; try{ bobStop(); }catch(e){} if(T&&FLY.opts.hints) bobSay(T[0],{priority:"high",group:"brief",mood:"idle"}); bobFlightSync(); };
-  bobFlightScore=function(sc,crash){ if(!(crash&&FLY.crashSeen==="overrun"&&c7Fly())||typeof bobSay!=="function") return oSc.apply(this,arguments);
+  /* the comment on a Cessna landing: inside its touchdown zone (186m c7FlyTdzOk) none on the touchdown point (103 is given the aim point);
+     past it, 103's «far from the start of the runway» (103 is given the runway's length, past its own band); before the threshold, 103's own */
+  bobFlightScore=function(sc,crash){ if(!crash&&sc&&c7Fly()&&sc.td>=0) return oSc.call(this,Object.assign({},sc,{td:c7FlyTdzOk(sc.td)?-FPH_RWY.tdz:Math.max(sc.td,FPH_RWY.len)}),crash);
+    if(!(crash&&FLY.crashSeen==="overrun"&&c7Fly())||typeof bobSay!=="function") return oSc.apply(this,arguments);
     try{ bobStop(); }catch(e){} bobSay(C7F_B.overrun[0],{priority:"high",mood:"idle",key:"fscore",keyMs:2500}); };
   /* the simulator's message at the scenario's failure (168 flyInputs → flyEngFailMsg: hold the heading with the rudder, an airliner's
      asymmetric thrust): the Cessna's single engine has its own, from the first frame */
