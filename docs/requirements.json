@@ -96,7 +96,8 @@
   "category": "security",
   "description": "المحتوى المدفوع غير موجود في مجلد النشر dist/site",
   "verify_steps": "test:security يبحث عن نص مميز من درس مدفوع داخل dist",
-  "passes": false
+  "passes": true,
+  "evidence": "2026-12-05: npm run build → legacy split: 260 hand-written lessons and 193 sub-parts moved to the server (2073 edits), 2618 + 309 English translations with them; page 5039 KB → 4537 KB. npm run test:security → SECURITY OK: 271 checks: no paid airliner-library text in the site page (40 probes); no airliner sub-part detail in dist/site (243 probes; the longest description, dorsal_fin, named) and no English of it in the page's dictionary (40 probes, 193 sub-parts); the Claude copy keeps the sub-part detail; the longest cockpit-mode sentence is in no dist/site file, the app page included; no Cessna lesson, part or cockpit-mode text in any dist/site file; /api/legacy/part/<aircraft>/<id>: 401 signed out, 402 without the aircraft's section (737 = 2, A380 and 747 = 3), 200 for that section or an admin, 404 for an unknown id, private, no-store. node tests/regression.js → REGRESSION OK: 233 checks (a section-2 subscriber reads a 737 sub-part from the server, with the loading, error and retry states and its English, and sees the section-3 lock on the A380; a section-1-only subscriber gets the section-2 lock and nothing is asked). The airliners' cockpits have no paid modes; the four paid modes are the Cessna's, their texts served by /api/cockpit/1 (docs/OWNER-QUESTIONS.md §13)."
  },
  {
   "id": "R015",
