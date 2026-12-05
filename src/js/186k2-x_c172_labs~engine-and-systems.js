@@ -3058,13 +3058,19 @@ LAB.avionics_net=function(P){
     var by=y0+dh+10; line(g,[[x0+dw*0.5,y0+dh],[x0+dw*0.5,by]],K.mix(C.panel,C.ctrl,0.7),2); line(g,[[mx+dw*0.5,y0+dh],[mx+dw*0.5,by]],K.mix(C.panel,C.ctrl,0.7),2); line(g,[[ax+aw2/2,y0+dh],[ax+aw2/2,by]],K.mix(C.panel,C.ctrl,0.7),2);
     line(g,[[x0+6,by],[x1-6,by]],K.mix(C.panel,C.ctrl,0.7),2.4);
     /* units in two rows */
-    var rows=[[0,1,2],[3,4,5,6]], bh=Math.max(20,Math.min(36,(H-M.pad-by-18)/2-6)), gap=6;
-    for(var r=0;r<2;r++){ var n=rows[r].length, bw=(wd-gap*(n-1))/n, yy=by+12+r*(bh+gap+(r?0:2));
-      for(var i=0;i<n;i++){ var u=rows[r][i], xx=x0+i*(bw+gap), dead=f===u+1, cxu=xx+bw/2;
-        var lk=[[cxu,yy],[cxu,by]]; if(r===1){ lk=[[cxu,yy],[cxu,yy-gap/2-1],[xx+bw+gap/2,yy-gap/2-1],[xx+bw+gap/2,by]]; }
-        if(u===2){ lk=[[xx,yy+bh/2],[xx-gap/2,yy+bh/2]]; }
-        line(g,lk,dead?K.mix(C.panel,C.ink,0.2):K.mix(C.panel,C.ctrl,0.6),1.6); if(!dead) tokens(g,lk,t+i*0.3,2,2,C.ctrl,u===2?10:-28);
-        box(g,xx,yy,bw,bh,C,dead?C.power:C.sys,{on:dead,t:AV.U[u],s:8.5}); if(dead){ redX(g,xx,yy,bw,bh,C); K.ping(g,cxu,yy+bh/2,bh*0.6,t,C.power); } } }
+    /* units in two rows. Each box is as wide as its label (the canvas English layer measures the English) plus an equal share of the
+       spare width; a lower-row unit climbs to the bus through the nearest gap of the upper row. Links first, boxes over them */
+    var rows=[[0,1,2],[3,4,5,6]], bh=Math.max(20,Math.min(36,(H-M.pad-by-18)/2-6)), gap=6, lay=rows.map(function(us,r){
+      var n=us.length, tw=us.map(function(u){ return K.tw(g,AV.U[u],8.5,500,false)+12; }), tot=tw.reduce(function(a,b){ return a+b; },0)+gap*(n-1),
+        ws=tot<=wd?tw.map(function(w){ return w+(wd-tot)/n; }):us.map(function(){ return (wd-gap*(n-1))/n; }), xs=[], x=x0;
+      ws.forEach(function(w){ xs.push(x); x+=w+gap; }); return {us:us,xs:xs,ws:ws,yy:by+12+r*(bh+gap+(r?0:2))}; });
+    var gaps=lay[0].xs.slice(1).map(function(x){ return x-gap/2; });
+    lay.forEach(function(L,r){ L.us.forEach(function(u,i){ var xx=L.xs[i], bw=L.ws[i], yy=L.yy, dead=f===u+1, cxu=xx+bw/2, lk=[[cxu,yy],[cxu,by]];
+      if(r===1){ var gx=gaps.reduce(function(a,b){ return Math.abs(b-cxu)<Math.abs(a-cxu)?b:a; }), ch=yy-gap/2-1; lk=[[cxu,yy],[cxu,ch],[gx,ch],[gx,by]]; }
+      if(u===2) lk=[[xx,yy+bh/2],[xx-gap/2,yy+bh/2]];
+      line(g,lk,dead?K.mix(C.panel,C.ink,0.2):K.mix(C.panel,C.ctrl,0.6),1.6); if(!dead) tokens(g,lk,t+i*0.3,2,2,C.ctrl,u===2?10:-28); }); });
+    lay.forEach(function(L){ L.us.forEach(function(u,i){ var xx=L.xs[i], bw=L.ws[i], yy=L.yy, dead=f===u+1;
+      box(g,xx,yy,bw,bh,C,dead?C.power:C.sys,{on:dead,t:AV.U[u],s:8.5}); if(dead){ redX(g,xx,yy,bw,bh,C); K.ping(g,xx+bw/2,yy+bh/2,bh*0.6,t,C.power); } }); });
     if(!f) tokens(g,[[x0+6,by],[x1-6,by]],t,8,2,C.ctrl,40); else tokens(g,[[x0+6,by],[x1-6,by]],t,5,2,C.ctrl,40); }
 
   /* ---------------- hazard ---------------- */
