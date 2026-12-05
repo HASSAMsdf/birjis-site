@@ -192,6 +192,7 @@ js/186c-x_acct.js
 js/186d-x_acct~plans.js
 js/186e-x_sections.js
 js/186f-x_legacy_paid.js
+js/186f1-x_legacy_paid~sub-parts.js
 js/186g-x_c172_model.gen.js
 js/186h-x_c172_data.gen.js
 js/186i-x_c172_ck.gen.js

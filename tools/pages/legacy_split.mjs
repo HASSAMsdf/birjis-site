@@ -1,11 +1,18 @@
 #!/usr/bin/env node
-// Takes the PAID text of the airliner library (274 lessons, sections 2 and 3) out of the website's page (dist/site/index.html)
-// and puts it in build/paid/legacy.json, which only the content function serves to entitled users. The first lesson of every
-// book stays free in the page. The Claude copy (dist/aircraft-atlas.html) is not touched.
+// Takes the PAID text of the airliner library (274 lessons, sections 2 and 3) and of the airliners' sub-parts (193 detailed parts)
+// out of the website's page (dist/site/index.html) and puts it in build/paid/legacy.json, which only the content function serves to
+// entitled users. The first lesson of every book stays free in the page. The Claude copies (dist/aircraft-atlas.html, and dist/app and
+// dist/review made from it) are not touched; build/site-unsplit/index.html keeps the page as it was before this step.
 //   hand-written lessons: the values of intro / note / quiz / eq / ref become null in the page (found with acorn, matched by title);
 //   data books (dlRegisterBook): the deflated lessons array keeps only lesson 0; the full array goes to the paid file.
-//   English: the translations of those lessons leave the page's compressed dictionary (ILDATA) and are served with the lesson.
-// The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/... when an entitled user opens a lesson).
+//   sub-parts (PARTS with a parent): the values of sum / comps / fast / insp become null / [] / [] / [] in the page, in every place that
+//     defines them (a subParts() record or an ED .meta record [id, ar, en, ata, sys, parent, loc, sum, comps, fast, insp, extra], a
+//     JD_DATA object, a PARTS.<id>.<field>= override). Name, ATA, system, parent and marker stay free. The text served is
+//     content/legacy/parts.json (extracted from the running page by tools/pages/legacy_extract.mjs); the page's own literals must give
+//     exactly that text, or this step fails (src/js changed: extract again).
+//   English: the translations of those lessons and sub-parts leave the page's compressed dictionary (ILDATA) and are served with them.
+// The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/lesson/... when an entitled user opens a lesson) and
+// src/js/186f1-x_legacy_paid~sub-parts.js (fetches /api/legacy/part/<aircraft>/<id> when an entitled user opens a sub-part).
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as acorn from "acorn"; import { c7KeysIn, isC7Book } from "./legacy_c7.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = path.join(ROOT, "dist/site"), PAGE = path.join(SITE, "index.html");
@@ -16,6 +23,10 @@ if (html.includes('<head>\n<meta name="birjis-legacy" content="split">')) { cons
 const RT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8")); RT.books = {};
 // the Cessna 172 books (c7e/c7p) are section 1, never the airliner library: a c7 key here means an older extractor wrote the file
 const c7 = c7KeysIn(RT); if (c7.length) { console.error(`legacy split FAILED: content/legacy/lessons.json holds Cessna 172 books (${c7.join(", ")}); run npm run legacy:extract again`); process.exit(1); }
+// 1b) the sub-parts' detail, extracted the same way (content/legacy/parts.json); the Cessna's parts (c7_*, section 1) are never in it
+const PJ = path.join(ROOT, "content/legacy/parts.json"); if (!fs.existsSync(PJ)) { console.error("legacy split FAILED: content/legacy/parts.json missing; run npm run legacy:extract"); process.exit(1); }
+const PT = JSON.parse(fs.readFileSync(PJ, "utf8")).parts || {}, PIDS = new Set(Object.keys(PT));
+if (!PIDS.size || [...PIDS].some((id) => /^c7_/.test(id) || PT[id].only === "c172")) { console.error("legacy split FAILED: content/legacy/parts.json is empty or holds a Cessna 172 part; run npm run legacy:extract again"); process.exit(1); }
 // 2) find the literals in the page's script and blank the paid values
 const sStart = html.lastIndexOf("<script>") + "<script>".length, sEnd = html.indexOf("</script>", sStart), code = html.slice(sStart, sEnd);
 const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", allowHashBang: true });
@@ -23,11 +34,36 @@ const str = (n) => (n && n.type === "Literal" && typeof n.value === "string" ? n
 const prop = (o, k) => o.properties.find((p) => p.type === "Property" && !p.computed && ((p.key.type === "Identifier" && p.key.name === k) || (p.key.type === "Literal" && p.key.value === k)));
 const byTitle = new Map(RT.hand.map((h) => [h.ar + "|" + h.en, h]));
 const edits = [], seen = new Set(), books = {};
+// a literal's value (strings, numbers, booleans, null, arrays and objects of them); anything else -> undefined
+const lit = (n) => { if (!n) return undefined; if (n.type === "Literal") return n.value; if (n.type === "TemplateLiteral") return n.expressions.length ? undefined : n.quasis[0].value.cooked;
+  if (n.type === "UnaryExpression" && n.operator === "-" && n.argument.type === "Literal" && typeof n.argument.value === "number") return -n.argument.value;
+  if (n.type === "ArrayExpression") { const a = n.elements.map(lit); return a.includes(undefined) ? undefined : a; }
+  if (n.type === "ObjectExpression") { const o = {}; for (const p of n.properties) { if (p.type !== "Property" || p.computed) return undefined; const v = lit(p.value); if (v === undefined) return undefined; o[p.key.type === "Identifier" ? p.key.name : p.key.value] = v; } return o; }
+  return undefined; };
+const PF = ["sum", "comps", "fast", "insp"], BLANK = { sum: "null", comps: "[]", fast: "[]", insp: "[]" };
+const pdefs = {}, povr = {};   // id -> [{sum, comps, fast, insp}] found in records / objects; id -> {field: value} from PARTS.<id>.<field>= assignments
+const memName = (m) => (m.computed ? str(m.property) : m.property.type === "Identifier" ? m.property.name : null);
 (function walk(n) {
   if (!n || typeof n.type !== "string") return;
   if (n.type === "ObjectExpression" && prop(n, "ar") && prop(n, "intro")) {
     const h = byTitle.get(str(prop(n, "ar").value) + "|" + str(prop(n, "en")?.value));
     if (h && h.i > 0 && !seen.has(h.b + ":" + h.i)) { seen.add(h.b + ":" + h.i); for (const k of ["intro", "note", "quiz", "eq", "ref"]) { const p = prop(n, k); if (p) edits.push([p.value.start, p.value.end, "null"]); } }
+  }
+  // a sub-part record: [id, ar, en, ata, sys, parent, loc, sum, comps, fast, insp(, extra)] (subParts() and the ED .meta arrays)
+  if (n.type === "ArrayExpression" && (n.elements.length === 11 || n.elements.length === 12) && PIDS.has(str(n.elements[0])) && str(n.elements[5]) != null
+    && typeof str(n.elements[7]) === "string" && [8, 9, 10].every((k) => n.elements[k]?.type === "ArrayExpression")) {
+    const id = str(n.elements[0]); (pdefs[id] = pdefs[id] || []).push({ sum: str(n.elements[7]), comps: lit(n.elements[8]), fast: lit(n.elements[9]), insp: lit(n.elements[10]) });
+    PF.forEach((f, k) => edits.push([n.elements[7 + k].start, n.elements[7 + k].end, BLANK[f]]));
+  }
+  // a sub-part object (JD_DATA, generated by tools/jd_gen.py): {id, ar, en, ata, sys, parent, loc, sum, comps, fast, insp, mat, only}
+  if (n.type === "ObjectExpression" && prop(n, "id") && PIDS.has(str(prop(n, "id").value)) && prop(n, "sum") && prop(n, "parent")) {
+    const id = str(prop(n, "id").value), v = {}; for (const f of PF) { const p = prop(n, f); if (p) { v[f] = lit(p.value); edits.push([p.value.start, p.value.end, BLANK[f]]); } }
+    (pdefs[id] = pdefs[id] || []).push(v);
+  }
+  // an override of a sub-part's field: PARTS.<id>.<field> = <literal> (or PARTS["<id>"].<field>)
+  if (n.type === "AssignmentExpression" && n.operator === "=" && n.left.type === "MemberExpression" && PF.includes(memName(n.left)) && n.left.object.type === "MemberExpression"
+    && n.left.object.object.type === "Identifier" && n.left.object.object.name === "PARTS" && PIDS.has(memName(n.left.object))) {
+    const id = memName(n.left.object), f = memName(n.left); (povr[id] = povr[id] || {})[f] = lit(n.right); edits.push([n.right.start, n.right.end, BLANK[f]]);
   }
   if (n.type === "CallExpression" && n.callee.type === "Identifier" && n.callee.name === "dlRegisterBook" && n.arguments[0]?.type === "ObjectExpression") {
     const o = n.arguments[0], id = str(prop(o, "id")?.value), rt = RT.books[id];
@@ -41,7 +77,15 @@ const edits = [], seen = new Set(), books = {};
 const paidHand = RT.hand.filter((h) => h.i > 0), missing = paidHand.filter((h) => !seen.has(h.b + ":" + h.i));
 const missingBooks = Object.keys(RT.books).filter((k) => !books[k]);
 if (missing.length || missingBooks.length) { console.error(`legacy split FAILED: ${missing.length} hand-written lessons not found as literals (${missing.slice(0, 5).map((h) => h.b + ":" + h.i).join(", ")}), books not found: ${missingBooks.join(", ")}`); process.exit(1); }
-edits.sort((a, c) => c[0] - a[0]); let out = code; for (const [s, e, r] of edits) out = out.slice(0, s) + r + out.slice(e);
+// every sub-part of content/legacy/parts.json is defined in the page, and what the page builds is that text: the override if there is
+// one, else one of its definitions (all of them are blanked)
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const pbad = [...PIDS].filter((id) => !pdefs[id] || !PF.every((f) => (povr[id] && f in povr[id] ? same(povr[id][f], PT[id][f]) : pdefs[id].some((d) => same(d[f], PT[id][f])))));
+if (pbad.length) { console.error(`legacy split FAILED: ${pbad.length} sub-parts are not defined in the page as content/legacy/parts.json says (${pbad.slice(0, 5).join(", ")}); the sub-part text in src/js changed: run npm run legacy:extract`); process.exit(1); }
+edits.sort((a, c) => c[0] - a[0]); for (let k = 1; k < edits.length; k++) if (edits[k][1] > edits[k - 1][0]) { console.error("legacy split FAILED: overlapping edits at " + edits[k][0]); process.exit(1); }
+let out = code; for (const [s, e, r] of edits) out = out.slice(0, s) + r + out.slice(e);
+const pleft = [...PIDS].filter((id) => out.includes(PT[id].sum));
+if (pleft.length) { console.error(`legacy split FAILED: the detail of ${pleft.length} sub-parts is still in the page (${pleft.slice(0, 5).join(", ")})`); process.exit(1); }
 // 2b) the English layer: the translations of the paid lessons leave the page's compressed dictionary (const ILDATA, keyed by the
 //     hash of the canonical Arabic text) and are served with the lesson. Only strings of 25+ characters that no longer occur
 //     anywhere in the page move, so the English of the free lessons and of the rest of the app is untouched.
@@ -56,8 +100,16 @@ for (const h of paidHand) { const m = {};
   for (const s of strsOf(h.f)) for (const c of new Set([ilC(s, false), ilC(s, true), ...s.split(/<[^>]+>/).map((x) => ilC(x, false))]))
     if (c.length >= 25 && /[ء-ي]/.test(c) && !out.includes(c)) { const id = ilH(c); if (DICT.d[id] != null) m[id] = DICT.d[id]; }
   if (Object.keys(m).length) en[h.b + ":" + h.i] = m; }
-let enMoved = 0; for (const m of Object.values(en)) for (const id of Object.keys(m)) if (id in DICT.d) { delete DICT.d[id]; enMoved++; }
+// the sub-parts' English: their summary, the Arabic of each component, each fastener note and inspection point
+const pen = {};
+for (const id of PIDS) { const P = PT[id], m = {};
+  for (const s of [P.sum, ...P.comps.flat(), ...P.fast.map((x) => x[1]), ...P.insp]) if (typeof s === "string") for (const c of new Set([ilC(s, false), ilC(s, true)]))
+    if (c.length >= 25 && /[ء-ي]/.test(c) && !out.includes(c)) { const k = ilH(c); if (DICT.d[k] != null) m[k] = DICT.d[k]; }
+  if (Object.keys(m).length) pen[id] = m; }
+let enMoved = 0, penMoved = 0; for (const m of Object.values(en)) for (const id of Object.keys(m)) if (id in DICT.d) { delete DICT.d[id]; enMoved++; }
+for (const m of Object.values(pen)) for (const k of Object.keys(m)) if (k in DICT.d) { delete DICT.d[k]; penMoved++; }
 const kept = new Set(Object.values(DICT.d)), enProbes = [...new Set(Object.values(en).flatMap((m) => Object.values(m)))].filter((s) => s.length > 60 && !kept.has(s)).slice(0, 40);
+const penProbes = [...new Set(Object.values(pen).flatMap((m) => Object.values(m)))].filter((s) => s.length > 60 && !kept.has(s)).slice(0, 40);
 const dj = JSON.stringify(DICT), dz = zlib.deflateRawSync(Buffer.from(dj, "utf8"), { level: 9 }).toString("base64");
 out = out.replace(IM[0], () => `const ILDATA={n:${Buffer.byteLength(dj)},z:"${dz}"}`);
 acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" });   // still valid JavaScript
@@ -69,7 +121,13 @@ fs.writeFileSync(PAGE, html);
 // 3) the paid file (bundled into the content function by tools/pages/paid.mjs)
 const hand = Object.fromEntries(paidHand.map((h) => [h.b + ":" + h.i, h.f]));
 fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
-fs.writeFileSync(path.join(ROOT, "build/paid/legacy.json"), JSON.stringify({ sections: [2, 3], hand, books, en, en_probes: enProbes, probes: paidHand.slice(0, 40).map((h) => (Array.isArray(h.f.intro) ? h.f.intro.find((x) => typeof x === "string" && x.length > 60) : null)).filter(Boolean).map((s) => s.replace(/<[^>]+>/g, "").slice(10, 70)) }));
+// parts: {id: {sum, comps, fast, insp, only}} (only: the aircraft that show it, null = every airliner; the section is the aircraft's)
+const parts = Object.fromEntries([...PIDS].sort().map((id) => [id, { sum: PT[id].sum, comps: PT[id].comps, fast: PT[id].fast, insp: PT[id].insp, only: PT[id].only || null }]));
+fs.writeFileSync(path.join(ROOT, "build/paid/legacy.json"), JSON.stringify({ sections: [2, 3], hand, books, en, en_probes: enProbes, probes: paidHand.slice(0, 40).map((h) => (Array.isArray(h.f.intro) ? h.f.intro.find((x) => typeof x === "string" && x.length > 60) : null)).filter(Boolean).map((s) => s.replace(/<[^>]+>/g, "").slice(10, 70)),
+  parts, parts_en: pen, parts_en_probes: penProbes,
+  // leak probes for tests/security_test.mjs: a stretch of every summary, and every other line of 30+ characters that no longer occurs in the page
+  parts_probes: [...new Set([...Object.values(parts).map((p) => p.sum).filter((s) => s.length > 50).map((s) => s.slice(5, 65)),
+    ...Object.values(parts).flatMap((p) => [...p.comps.map((x) => x[1]), ...p.fast.map((x) => x[1]), ...p.insp]).filter((s) => s.length >= 30 && !out.includes(s))])] }));
 const bookLessons = Object.values(RT.books).reduce((a, x) => a + x.n - 1, 0);
-console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons moved to the server (${edits.length} edits), ${enMoved} English translations with them; ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
+console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them; ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
 function LESSONS_COUNT(rt) { const o = {}; rt.hand.forEach((h) => (o[h.b] = 1)); Object.keys(rt.books).forEach((k) => (o[k] = 1)); return o; }

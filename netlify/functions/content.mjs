@@ -2,6 +2,9 @@
 //   GET /api/lesson/:section/:id     a lesson body (+ the facts, glossary terms and sources it uses). Free lessons (first of each unit) need no entitlement.
 //   GET /api/part/:section/:id       a detailed part card
 //   GET /api/legacy/lesson/:book/:i   the text of an airliner-library lesson (sections 2 and 3 share the library; tools/pages/legacy_split.mjs)
+//   GET /api/legacy/part/:ac/:id     the detail of an airliner sub-part (description, components, fasteners, inspection points; legacy_split.mjs):
+//                                    the section of that aircraft (b737 → 2, a380 / b747 → 3, content/sections.json), on an aircraft the
+//                                    part shows on (its `only`), for an entitled user or an admin
 //   GET /api/cockpit/1               the texts of the Cessna cockpit's subscriber modes (checklist steps, simulation and failure explanations,
 //                                    content/c172/cockpit-modes.json): section 1 or an admin, no free variant
 // The data comes from build/paid/content.json, bundled INTO this function at build time (tools/pages/paid.mjs), never published as a file.
@@ -11,6 +14,10 @@ import BUNDLE from "../../build/paid/content.json" with { type: "json" };
 export const config = { path: ["/api/lesson/*", "/api/part/*", "/api/legacy/*", "/api/cockpit/*"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 const json = (s, o) => j0(s, o, { "cache-control": "private, no-store" });
 const paid = () => globalThis.__BIRJIS_TEST_PAID || BUNDLE;
+// the section that sells each airliner (= content/sections.json "aircraft", the page's AC_SEC); a sub-part is read on one aircraft
+const LP_SEC = { b737: 2, a380: 3, b747: 3 };
+const onlyHas = (o, ac) => !o || (Array.isArray(o) ? o.includes(ac) : o === ac);   // = jbOnlyHas in the page (src/js/002-p2g.js)
+const own = (o, k) => !!o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
 // the sources a lesson cites ({title, url, license} by id, the public content/sources.json): only the ids in its own sources list
 function sourcesOf(L, P) { const S = P.sources || {}, out = {}; for (const s of Array.isArray(L.sources) ? L.sources : []) { const id = s && s.id; if (typeof id === "string" && Object.prototype.hasOwnProperty.call(S, id)) out[id] = S[id]; } return out; }
 function factsOf(doc, P) { const out = {}; for (const m of JSON.stringify(doc).matchAll(/\{\{fact:([^}]+)\}\}/g)) if (P.facts[m[1]]) out[m[1]] = P.facts[m[1]]; return out; }
@@ -28,6 +35,11 @@ export default async (req, context) => {
     if (lg) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), L = P.legacy?.hand?.[`${lg[1]}:${lg[2]}`]; if (!L) return json(404, { error: "not_found" });
       if (!(await anyOf(req, P.legacy.sections || [2, 3]))) { const u = await currentUser(req); return json(u ? 402 : 401, { error: u ? "subscribers_only" : "signin", sections: P.legacy.sections || [2, 3] }); }
       return json(200, { lesson: L, en: P.legacy.en?.[`${lg[1]}:${lg[2]}`] || {} }); }   // en: the lesson's English translations (left the page's dictionary)
+    const lq = new URL(req.url).pathname.match(/^\/api\/legacy\/part\/(b737|a380|b747)\/([a-z0-9_]{1,60})$/);
+    if (lq) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), [, ac, id] = lq, D = own(P.legacy?.parts, id) ? P.legacy.parts[id] : null;
+      if (!D || !onlyHas(D.only, ac)) return json(404, { error: "not_found" });
+      const a = await allowed(req, LP_SEC[ac]); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: LP_SEC[ac] });
+      return json(200, { part: { sum: D.sum, comps: D.comps, fast: D.fast, insp: D.insp }, en: own(P.legacy.parts_en, id) ? P.legacy.parts_en[id] : {} }); }
     const ck = new URL(req.url).pathname.match(/^\/api\/cockpit\/(\d)$/);
     if (ck) { if (req.method !== "GET") return json(405, { error: "method" }); const M = ck[1] === "1" ? paid().cockpit_modes : null; if (!M) return json(404, { error: "not_found" });
       const a = await allowed(req, 1); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: 1 });

@@ -6,11 +6,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
-const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex"), CK_SECRET = "خطوة-سرية-من-قائمة-الفحص-" + crypto.randomBytes(4).toString("hex");
+const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex"), CK_SECRET = "خطوة-سرية-من-قائمة-الفحص-" + crypto.randomBytes(4).toString("hex"), SUB_SECRET = "تفاصيل-قطعة-فرعية-مدفوعة-" + crypto.randomBytes(4).toString("hex");
 globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [], sources: [{ id: "PHAK", loc: "Ch 1" }, { id: "NOT_A_SOURCE" }, { id: "__proto__" }, { id: "PHAK", loc: "Ch 2" }] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [], sources: [{ id: "AFH", loc: "" }] } },
   sources: { PHAK: { title: "FAA-H-8083-25C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, AFH: { title: "FAA-H-8083-3C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, IM: { title: "IM", url: "", license: "facts-only" } },
   parts: { wing: { id: "wing", description_ar: "x" } },
-  cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } } }, facts: {}, glossary: {} };
+  cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } },
+    parts: { pitot_probe: { sum: SUB_SECRET, comps: [["Probe head", "رأس المسبار"]], fast: [["boltnut", "مسامير"]], insp: ["فحص"], only: null }, jb_winglet: { sum: SUB_SECRET + "-747", comps: [], fast: [], insp: [], only: "b747" } },
+    parts_en: { pitot_probe: { SbPt1234: "Paid sub-part English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
 const SITE = "https://birjis3.netlify.app";
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
@@ -71,6 +73,36 @@ r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: ADM }); o
   k = await call(fns.content, "/api/cockpit/2", undefined, { cookie: ADM }); const k0 = await call(fns.content, "/api/cockpit/0");
   ok(k.st === 404 && !has(k) && k0.st === 404 && !has(k0), "cockpit mode texts: no other variant (/api/cockpit/2, /api/cockpit/0 -> 404)");
   k = await call(fns.content, CK, {}, { cookie: ADM }); ok(k.st === 405 && !has(k), "cockpit mode texts: POST -> 405"); }
+// the detail of the airliners' sub-parts (GET /api/legacy/part/<aircraft>/<id>; tools/pages/legacy_split.mjs took it out of the site page): the
+// section of the aircraft it is read on (737 → 2, A380 / 747 → 3) or an admin, on an aircraft the part shows on (its `only`), private and
+// no-store; a 401 / 402 / 404 carries none of it
+{ const U = "/api/legacy/part/", has = (x, t = SUB_SECRET) => JSON.stringify(x.j || {}).includes(t) || JSON.stringify(x.j || {}).includes("Paid sub-part English"), pv = (x) => x.cc === "private, no-store";
+  let q = await call(fns.content, U + "b737/pitot_probe"); ok(q.st === 401 && q.j.error === "signin" && !has(q) && pv(q), "sub-part detail without sign-in -> 401 (private, no-store)");
+  q = await call(fns.content, U + "b737/pitot_probe", undefined, { cookie: B }); ok(q.st === 402 && q.j.error === "subscribers_only" && q.j.section === 2 && !has(q) && pv(q), "sub-part detail signed in without a section -> 402 naming section 2 on the 737 (private, no-store)");
+  const S1 = await signup("sub-s1@example.com"); await C.grant(await uid("sub-s1@example.com"), 1, 365, "admin", null);
+  q = await call(fns.content, U + "b737/pitot_probe", undefined, { cookie: S1 }); ok(q.st === 402 && !has(q) && pv(q), "sub-part detail: section 1 alone does not open a 737 sub-part -> 402");
+  const S2 = await signup("sub-s2@example.com"), u2 = await uid("sub-s2@example.com"); await C.grant(u2, 2, 365, "admin", null);
+  q = await call(fns.content, U + "b737/pitot_probe", undefined, { cookie: S2 });
+  ok(q.st === 200 && q.j.part.sum === SUB_SECRET && q.j.part.comps[0][1] === "رأس المسبار" && q.j.part.insp[0] === "فحص" && q.j.en.SbPt1234 === "Paid sub-part English" && !("only" in q.j.part) && pv(q), "sub-part detail: section 2 -> 200 on the 737, with its English (private, no-store)");
+  q = await call(fns.content, U + "a380/pitot_probe", undefined, { cookie: S2 }); ok(q.st === 402 && q.j.section === 3 && !has(q) && pv(q), "sub-part detail: section 2 does not open it on the A380 -> 402 naming section 3");
+  q = await call(fns.content, U + "b747/jb_winglet", undefined, { cookie: S2 }); ok(q.st === 402 && q.j.section === 3 && !has(q, SUB_SECRET + "-747"), "sub-part detail: section 2 does not open a 747 sub-part -> 402");
+  const S3 = await signup("sub-s3@example.com"); await C.grant(await uid("sub-s3@example.com"), 3, 365, "admin", null);
+  q = await call(fns.content, U + "a380/pitot_probe", undefined, { cookie: S3 }); ok(q.st === 200 && q.j.part.sum === SUB_SECRET && pv(q), "sub-part detail: section 3 -> 200 on the A380");
+  q = await call(fns.content, U + "b747/jb_winglet", undefined, { cookie: S3 }); ok(q.st === 200 && q.j.part.sum === SUB_SECRET + "-747" && pv(q), "sub-part detail: section 3 -> 200 for a 747 sub-part on the 747");
+  q = await call(fns.content, U + "b737/pitot_probe", undefined, { cookie: S3 }); ok(q.st === 402 && q.j.section === 2 && !has(q), "sub-part detail: section 3 does not open it on the 737 -> 402 naming section 2");
+  q = await call(fns.content, U + "b737/jb_winglet", undefined, { cookie: ADM }); const q2 = await call(fns.content, U + "a380/jb_winglet", undefined, { cookie: S3 });
+  ok(q.st === 404 && q2.st === 404 && !has(q, SUB_SECRET + "-747") && !has(q2, SUB_SECRET + "-747") && pv(q), "sub-part detail: a 747-only sub-part is not read on the 737 or the A380 (404), even by an admin");
+  await C.setExpiry(u2, 2, Date.now() - 1000, "admin", "test expired"); q = await call(fns.content, U + "b737/pitot_probe", undefined, { cookie: S2 }); ok(q.st === 402 && !has(q), "sub-part detail: an expired section 2 -> 402");
+  q = await call(fns.content, U + "b747/pitot_probe", undefined, { cookie: ADM }); ok(q.st === 200 && q.j.part.sum === SUB_SECRET && pv(q), "sub-part detail: an admin -> 200 (private, no-store)");
+  let nf = 0; for (const x of ["b737/nope", "b737/__proto__", "b737/constructor", "b737/hasownproperty", "c172/pitot_probe", "B737/pitot_probe", "b737/pitot_probe/x", "b737/pitot-probe"]) { const y = await call(fns.content, U + x, undefined, { cookie: ADM }); if (y.st === 404 && !has(y) && pv(y)) nf++; else console.log("sub-part path", x, y.st); }
+  ok(nf === 8, "sub-part detail: an unknown id, an inherited name (__proto__, constructor), the Cessna or a malformed path -> 404 (private, no-store)");
+  q = await call(fns.content, U + "b737/pitot_probe", {}, { cookie: ADM }); ok(q.st === 405 && !has(q), "sub-part detail: POST -> 405"); }
+// the page takes the answer's detail only in the shapes it draws (186f1 lqPut): text, [en, ar] / [fastener, note] pairs, a list of lines
+{ const vm = await import("node:vm"), src = fs.readFileSync(path.join(ROOT, "src/js/186f1-x_legacy_paid~sub-parts.js"), "utf8"), fn = src.slice(src.indexOf("function lqPut("), src.indexOf("\n}\n", src.indexOf("function lqPut(")) + 3);
+  const got = [], ctx = vm.createContext({ PARTS: { x: { sum: null, comps: [], fast: [], insp: [] } }, AIL: { docs: [1] }, lpEn: (m) => got.push(m) }); vm.runInContext(fn + "; this.lqPut = lqPut;", ctx);
+  const bad = [{}, { part: { sum: 1, comps: [], fast: [], insp: [] } }, { part: { sum: "s", comps: [["a"]], fast: [], insp: [] } }, { part: { sum: "s", comps: [], fast: [["a", 2]], insp: [] } }, { part: { sum: "s", comps: [], fast: [], insp: [{}] } }, { part: { sum: "s", comps: "x", fast: [], insp: [] } }];
+  const rej = bad.filter((j) => !ctx.lqPut("x", j)).length, okp = ctx.lqPut("x", { part: { sum: "S", comps: [["E", "ع"]], fast: [["rivet", "ن"]], insp: ["ف"] }, en: { AbCd1234: "E" } });
+  ok(rej === bad.length && ctx.PARTS.x.sum === "S" && ctx.PARTS.x.comps[0][1] === "ع" && okp && got.length === 1 && ctx.AIL.docs === null, `186f1 lqPut: ${rej}/${bad.length} malformed answers refused; a good one fills the part, passes its English to lpEn and rebuilds Meyslon's index`); }
 
 // ---- the browser cannot write entitlements: no route takes one, and progress ignores foreign fields
 const before = (await cm.list("ent/")).length;
@@ -800,7 +832,10 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
   const pl = path.join(ROOT, "build/paid/legacy.json"), PJ = fs.existsSync(pl) ? JSON.parse(fs.readFileSync(pl, "utf8")) : null, bad = [...c7KeysIn(LJ), ...c7KeysIn(PJ)];
   ok(c7KeysIn({ titles: { c7e: {} }, hand: [{ b: "c7p" }, { b: "itf" }], books: ["c7x"] }).length === 3 && c7KeysIn({ hand: { "c7e:2": {} }, en: { "c7p:1": {} }, books: { b737: "" } }).length === 2,
     "B4 self-test: c7KeysIn finds Cessna books in both legacy file shapes");
-  ok(LJ.hand.length >= 260 && Object.keys(LJ.titles).length >= 14 && !bad.length, `B4: content/legacy/lessons.json${PJ ? " and build/paid/legacy.json" : ""} hold no Cessna 172 book (${LJ.hand.length} library lessons) ${bad.join(" ")}`); }
+  ok(LJ.hand.length >= 260 && Object.keys(LJ.titles).length >= 14 && !bad.length, `B4: content/legacy/lessons.json${PJ ? " and build/paid/legacy.json" : ""} hold no Cessna 172 book (${LJ.hand.length} library lessons) ${bad.join(" ")}`);
+  // the same for the sub-parts: the airliners' detail only (sections 2 and 3), never a Cessna part (section 1, /api/part/1)
+  const LP = JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/parts.json"), "utf8")).parts || {}, c7p = [...Object.keys(LP), ...Object.keys(PJ?.parts || {})].filter((id) => /^c7_/.test(id) || LP[id]?.only === "c172" || PJ?.parts?.[id]?.only === "c172");
+  ok(Object.keys(LP).length >= 190 && Object.values(LP).every((p) => p.parent && typeof p.sum === "string" && p.sum) && !c7p.length, `B4: content/legacy/parts.json${PJ ? " and build/paid/legacy.json" : ""} hold the airliners' sub-parts only (${Object.keys(LP).length}), no Cessna part ${c7p.join(" ")}`); }
 
 // ---- paid content is not in the publish folder, nor in the Claude copies (PLAN 0.1: leak tripwires before any Cessna code enters the page)
 // Each file is searched as tests/lib/leak.cjs expands it: its text, its \u escapes decoded, and every {z,n} raw-deflate payload opened
@@ -847,6 +882,17 @@ if (fs.existsSync(site)) {
   const lp = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")).probes || [] : [];
   const page = fs.readFileSync(path.join(site, "index.html"), "utf8"), pageX = pages[files.indexOf(path.join(site, "index.html"))]; let lleaks = 0; for (const pr of lp) if (pageX.includes(pr)) { lleaks++; console.log("LEAK legacy:", pr.slice(0, 40)); }
   ok(lp.length > 10 && lleaks === 0, `no paid airliner-library text in the site page (${lp.length} probes)`);
+  // the airliners' sub-part detail (description, components, fasteners, inspection: legacy_split.mjs) is in no published file either; the
+  // longest description is named, a distinctive sentence that the Claude copy still shows
+  { const L2 = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {}, pp = L2.parts_probes || [];
+    const top = Object.entries(L2.parts || {}).map(([id, p]) => [id, p.sum]).sort((a, c) => c[1].length - a[1].length)[0] || ["", ""];
+    let sl = 0; for (const pr of [...pp, top[1]]) pages.forEach((txt, i) => { if (pr && txt.includes(pr)) { sl++; console.log("LEAK sub-part detail in", path.relative(ROOT, files[i]) + ":", pr.slice(0, 40)); } });
+    ok(pp.length >= 190 && top[1].length > 100 && sl === 0, `no airliner sub-part detail in dist/site (${pp.length} probes; the longest description, ${top[0]}: «${top[1].slice(0, 40)}…»)`);
+    const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";
+    let el = 0; for (const pr of L2.parts_en_probes || []) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { el++; console.log("LEAK sub-part English:", pr.slice(0, 40)); }
+    ok(!!im && (L2.parts_en_probes || []).length >= 20 && el === 0, `no English of the airliner sub-part detail in the site page's dictionary (${(L2.parts_en_probes || []).length} probes, ${Object.keys(L2.parts_en || {}).length} sub-parts)`);
+    const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
+    if (fs.existsSync(atlas)) ok(fs.readFileSync(atlas, "utf8").includes(top[1]), `the Claude copy (dist/aircraft-atlas.html) keeps the sub-part detail as before (${top[0]})`); }
   // the English of those lessons left the page's compressed dictionary (const ILDATA) too: decode it and look for the moved sentences
   const LJ = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {};
   if (LJ.en_probes) { const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";

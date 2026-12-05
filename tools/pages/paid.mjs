@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Bundles the PAID content (lesson bodies, detailed part cards, the cockpit modes' texts) into build/paid/content.json. That file is imported by
+// Bundles the PAID content (lesson bodies, detailed part cards, the cockpit modes' texts, and the airliner library's lessons and sub-part
+// details that tools/pages/legacy_split.mjs took out of the site page) into build/paid/content.json. That file is imported by
 // netlify/functions/content.mjs, so it travels inside the function bundle and NEVER inside the publish folder (dist/site).
 // Drafts are included only when PUBLISH_DRAFTS=true or in a deploy preview / branch deploy (CONTEXT), so production serves only
 // reviewed and published lessons (BRIEF: workstream_lessons, publishing policy).
@@ -24,13 +25,13 @@ export function build(e = process.env) {
   for (const P of loadParts()) if (visible(P, drafts) || drafts) parts[P.id] = P;
   const legacy = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? rd("build/paid/legacy.json") : { sections: [2, 3], hand: {} };
   const ck = loadCockpitModes(), cockpit_modes = ck ? { checklist: ck.checklist, sim_intro_ar: ck.sim_intro_ar, sim_realign_ar: ck.sim_realign_ar, fail_intro_ar: ck.fail_intro_ar, failures: ck.failures, facts_used: ck.facts_used || [] } : null;
-  const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {} },
+  const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {}, parts: legacy.parts || {}, parts_en: legacy.parts_en || {} },
     facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),
     sources: Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])) };   // public (C7D, site-data.js); /api/lesson/1 sends the lesson's own
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "build/paid/content.json"), JSON.stringify(out));
   fs.writeFileSync(path.join(ROOT, "build/paid/ready.json"), JSON.stringify(summarize(out)));   // counts only, read by checkout and /api/sections (R080)
-  return { lessons: Object.keys(lessons).length, parts: Object.keys(parts).length, cockpit_steps: ck ? ck.checklist.length : 0, legacy: Object.keys(out.legacy.hand || {}).length, drafts };
+  return { lessons: Object.keys(lessons).length, parts: Object.keys(parts).length, cockpit_steps: ck ? ck.checklist.length : 0, legacy: Object.keys(out.legacy.hand || {}).length, legacy_parts: Object.keys(out.legacy.parts).length, drafts };
 }
 if (import.meta.url === `file://${process.argv[1]}`) console.log("paid content:", JSON.stringify(build()));

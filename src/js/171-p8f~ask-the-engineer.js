@@ -33,7 +33,7 @@ function askHTML(){
 function suggestFor(id){ const p=PARTS[id]; return [`ما وظيفة ${p.ar}؟`,`ماذا يحدث إذا تعطّل ${p.ar}؟`,`ما أهم نقاط الفحص في ${p.ar}؟`,`كيف ترتبط ${p.ar} بباقي الطائرة؟`]; }
 function chatPrompt(q){
   const p=S.sel?PARTS[S.sel]:null;
-  const ctx=p?`الجزء المعروض حالياً: ${p.ar} (${p.en})، ${p.ata}${p.parent?"، وهو قطعة فرعية من "+PARTS[p.parent].ar:""}. ملخص الصفحة عنه: ${p.sum}`:"لا يوجد جزء محدد حالياً، والسؤال عام.";
+  const ctx=p?`الجزء المعروض حالياً: ${p.ar} (${p.en})، ${p.ata}${p.parent?"، وهو قطعة فرعية من "+PARTS[p.parent].ar:""}.${p.sum!=null?" ملخص الصفحة عنه: "+p.sum:""}`:"لا يوجد جزء محدد حالياً، والسؤال عام.";
   const hist=CHAT.msgs.slice(-6).filter(m=>m.text).map(m=>(m.role==="user"?"المستخدم: ":"المساعد: ")+m.text).join("\n");
   return `${typeof myUserCtx==="function"?myUserCtx()+"\n":""}أنت «ميسلون»، مهندس طيران وصيانة ودود ومعلّم، شخصية كرتونية لطيفة تتحدث مع طالب عربي يحب الطيران. أسلوبك مرح ومشجّع وجملك قصيرة، وتجيب بالعربية الفصحى المبسّطة، وتكتب المصطلحات الإنجليزية بين قوسين عند الحاجة فقط.
 الطائرة المعروضة: ${AC[S.ac].name}. ${ctx}

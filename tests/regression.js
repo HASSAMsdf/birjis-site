@@ -227,6 +227,50 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
       errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
     }
+    // the airliners' sub-parts (legacy_split.mjs): their detail left the page. A section-2 subscriber who opens a 737 sub-part gets it from
+    // /api/legacy/part/b737/<id> (a failed request says so and «أعد المحاولة» asks again, «جارٍ تحميل…» while it comes, then the card, also
+    // in English with the translations that came with it) and sees the lock on the A380 (section 3); a section-1-only subscriber gets the
+    // lock of section 2 and nothing is asked
+    if (LEG.parts) for (const [who, ent] of [['section 2', SUB], ['section 1 only', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }]]) {
+      const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = [], asked = [], T = `v2 sub-part ${who}`;
+      pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the failed request itself is expected here
+      await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent }, config: {} }) }));
+      // the first request fails (network); the next ones wait until the test has seen «جارٍ تحميل…» (open()), so a slow machine cannot skip it
+      let down = true, open; const gate = new Promise((o) => (open = o));
+      await pg.route('**/api/legacy/part/**', async (r) => { const u = r.request().url().replace(/^[a-z]+:\/\/[^/]+/, ''); asked.push(u); if (down) { down = false; return r.abort('failed'); }
+        await gate; const m = u.match(/^\/api\/legacy\/part\/(b737|a380|b747)\/([a-z0-9_]+)$/), D = m && LEG.parts[m[2]];
+        r.fulfill({ status: D ? 200 : 404, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(D ? { part: { sum: D.sum, comps: D.comps, fast: D.fast, insp: D.insp }, en: (LEG.parts_en || {})[m[2]] || {} } : { error: 'not_found' }) }); });
+      try {
+        await pg.goto(URL); await pg.waitForFunction('typeof select==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+        await pg.evaluate(() => { setAc('b737'); setTab('parts'); }); await pg.waitForTimeout(1500);
+        const id = await pg.evaluate('Object.keys(PARTS).filter((k)=>PARTS[k].parent&&partVisible(k)&&PARTS[k].only==="b737").sort()[0]||""'), D = LEG.parts[id], sq = (t) => String(t).replace(/\s+/g, ' ').trim();
+        const card = () => pg.evaluate((k) => ({ sum: document.getElementById('cSum').innerText.replace(/\s+/g, ' ').trim(), comps: document.querySelectorAll('#cComp dt').length, fx: document.querySelectorAll('#cFx .fxrow').length, ins: document.querySelectorAll('#cIns li').length,
+          lock: (document.querySelector('#cSum .acLock a') || { getAttribute: () => '' }).getAttribute('href'), retry: !!document.querySelector('#cSum [data-lqretry]'), inPage: PARTS[k].sum }), id);
+        ok(!!D && (await pg.evaluate((k) => PARTS[k].sum === null && !PARTS[k].comps.length && !PARTS[k].insp.length, id)), `${T}: the 737 sub-part ${id}'s detail is not in the page (sum null, no components, no inspection points)`);
+        const sumIs = (re) => pg.waitForFunction((src) => new RegExp(src).test(document.getElementById('cSum').innerText), re.source, { timeout: 15000 }).catch(() => {});
+        await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(600); if (ent === SUB) await sumIs(/تعذّر/);
+        let c = await card();
+        if (ent === SUB) {
+          ok(c.retry && /تعذّر/.test(c.sum) && !c.lock && asked.length === 1, `${T}: a failed request says so and offers «أعد المحاولة» «${c.sum.slice(0, 80)}»`);
+          await pg.click('#cSum [data-lqretry]'); await sumIs(/جارٍ تحميل/); c = await card();
+          ok(/جارٍ تحميل تفاصيل القطعة/.test(c.sum) && !c.retry && !c.lock, `${T}: «أعد المحاولة» asks again and the card says it is loading «${c.sum}»`);
+          open(); await pg.waitForFunction((k) => PARTS[k].sum !== null && !/جارٍ تحميل/.test(document.getElementById('cSum').innerText), id, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); c = await card();
+          ok(c.sum === sq(D.sum) && c.comps === D.comps.length && c.ins === D.insp.length && c.fx <= D.fast.length && !c.lock && asked.join() === `/api/legacy/part/b737/${id},/api/legacy/part/b737/${id}`,
+            `${T}: the detail comes from /api/legacy/part/b737/${id} and is shown (${c.comps} components, ${c.fx} fasteners, ${c.ins} inspection points) ${asked.join(' ')}`);
+          await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1200); await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(900);
+          const en = await pg.evaluate((k) => { const h = ilH(ilC(PARTS[k].sum)); return { h, d: IL.d && IL.d[h], shown: document.getElementById('cSum').innerText.replace(/\s+/g, ' ').trim() }; }, id), want = ((LEG.parts_en || {})[id] || {})[en.h];
+          ok(!want || (en.d === want && en.shown === sq(want)), `${T}: in English the summary is the translation that came with the detail «${en.shown.slice(0, 60)}»${want ? '' : ' (no moved translation for this one)'}`);
+          await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
+          // the A380 is section 3: a shared sub-part shows its lock there and is not asked
+          const sh = await pg.evaluate('Object.keys(PARTS).filter((k)=>PARTS[k].parent&&!PARTS[k].only).sort()[0]');
+          await pg.evaluate(() => { setAc('a380'); setTab('parts'); }); await pg.waitForTimeout(1500); await pg.evaluate((k) => select(k), sh); await pg.waitForTimeout(900);
+          const a = await pg.evaluate(() => ({ lock: (document.querySelector('#cSum .acLock a') || { getAttribute: () => '' }).getAttribute('href'), ins: document.querySelectorAll('#cIns li').length }));
+          ok(a.lock === '/account/?buy=3' && !a.ins && asked.length === 2, `${T}: on the A380 a sub-part (${sh}) is locked to section 3 and not asked ${JSON.stringify(a)}`);
+        } else ok(c.lock === '/account/?buy=2' && !c.comps && !c.ins && c.inPage === null && !asked.length, `${T}: the 737 sub-part is locked to section 2, its detail absent, nothing asked ${JSON.stringify(c)} ${asked.join(' ')}`);
+      } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/desktop-09-subpart-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+    }
     // one section map (186c AC_SEC, 186e SEC_V2): the page's map = content/sections.json and its prices = config/pricing.json; a free user's
     // sub-part lock names the section of the aircraft on screen only (737 → section 2, A380 → section 3) and buys it; a library lesson's
     // lock names both airliner sections, as before
