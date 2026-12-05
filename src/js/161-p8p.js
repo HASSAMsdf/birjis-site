@@ -258,10 +258,16 @@ function fphStep(s,dt){
     /* pitch: stick (or autopilot) adds to the load factor that holds the present flight path; alpha is limited below the stall (protection) */
     const nzBase=Math.cos(gam)/Math.max(0.35,Math.cos(Math.min(Math.abs(ph),1.2))), fl=(!apOn||s.ap.vert!=="GS")?fphFlare(s,dt):null;
     let pit=apOn?cmd.apNz:(inp.p*(inp.p>0?1.0:0.8)+(fl===null?0:fl)); if(!apOn&&fl!==null&&inp.p>0.05) pit=Math.max(pit,inp.p);
-    let nzCmd=A.lim?fphClamp(nzBase+pit,A.lim.nzNeg,s.flaps>0?A.lim.nzPosFlaps:A.lim.nzPos):fphClamp(nzBase+pit,-0.6,2.4);   /* A.lim: the aircraft's limit load factors */
+    /* A.freePull (the c172): with the protection off the elevator has a light aircraft's authority. A pull adds the shared +1 g per stick
+       and, growing with the square of the stick, the rest of the way to the load factor of the alpha the clamp below allows, so a full
+       pull reaches the stall line (V/Vs)²; the limit loads then warn (ev.overG) instead of stopping the stick. Protected: as before */
+    const fp=A.freePull&&!s.protect;
+    if(fp&&!apOn&&inp.p>0) pit+=inp.p*inp.p*Math.max(0,(CL0+A.CLa*(as+0.12)+0.10*ge*(1-0.5*s.spoil))*Math.max(1,qd*A.S)/(s.mass*FPH_G)-nzBase-1);
+    let nzCmd=A.lim?fphClamp(nzBase+pit,A.lim.nzNeg,fp?Infinity:s.flaps>0?A.lim.nzPosFlaps:A.lim.nzPos):fphClamp(nzBase+pit,-0.6,2.4);   /* A.lim: the aircraft's limit load factors */
     if(s.protect){ if(th>0.45) nzCmd=Math.min(nzCmd,nzBase-(th-0.45)*3.5); if(th<-0.26) nzCmd=Math.max(nzCmd,nzBase+(-0.26-th)*3.5); }      /* pitch attitude protection: about +26 and -15 deg */
     let aReq=(nzCmd*s.mass*FPH_G/Math.max(1,qd*A.S)-CL0-0.10*ge*(1-0.5*s.spoil))/A.CLa; aReq=fphClamp(aReq,-0.12,s.protect?as-0.035:as+0.12);
     wx=fphClamp(1.5*(aReq-alpha),-A.qmax*1.3,A.qmax*1.3);
+    if(fp) wx+=Math.max(0,(CL0+A.CLa*Math.min(aReq,as)+0.10*ge*(1-0.5*s.spoil))*Math.max(1,qd*A.S)/(s.mass*FPH_G)-nzBase)*FPH_G/V;   /* freePull: plus the pitch rate of the path change that load makes (up to the stall line), so alpha keeps up with a hard pull */
     if(stalled&&!s.protect) wx-=0.5*(alpha-as);
     /* roll: rate demand; with no input the wings return to level below 33 degrees (assist) */
     const pmax=A.pmax*(0.45+0.55*fphClamp(ias/60,0,1)); let pr;

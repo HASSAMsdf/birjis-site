@@ -343,9 +343,10 @@ async function flightCode() {
   const AC = "FPH_AC.c172.", B737 = A.AC.b737;
 
   // the strings and flags (no number): the name, the flight-deck family D9 draws ("ga"), and the flags D4/D5 read (fixed gear, no
-  // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust)
+  // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust); freePull (F9): with the
+  // protection off a full pull reaches the stall line and the limit loads warn instead of stopping the stick (161 fphStep)
   const FIXED = { "FPH_AC.c172.name": "Cessna 172S", "FD_FAMILY.c172": "ga", "FPH_AC.c172.fixedGear": true, "FPH_AC.c172.noReverse": true, "FPH_AC.c172.athr": false, "FPH_AC.c172.autoland": false,
-    "FPH_AC.c172.alphaFloor": false, "FPH_AC.c172.scn.approach.athr": false };
+    "FPH_AC.c172.alphaFloor": false, "FPH_AC.c172.scn.approach.athr": false, "FPH_AC.c172.freePull": true };
 
   // ---- weight, wing
   const Wlb = num("weight.max_takeoff_landing", "verified"), WL = num("loading.wing", "verified"), PWR = num("engine.power", "verified");

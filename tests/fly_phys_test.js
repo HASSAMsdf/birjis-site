@@ -24,7 +24,9 @@
 //     tests/fly_phys_c172.json: the takeoff starts on the runway (the gate is sanitised to it: no pushback, no taxi, no cargo) and lifts off
 //     inside the runway and climbs; the engine-out stops engine 0 in the air at its height; the approach starts on the localizer and the
 //     glide path, couples, and never has auto-thrust; the cruise turns and climbs; the speeds come from the verified V-speeds through the
-//     indication table; the limit load factors bound the command and set the over-g warning.
+//     indication table; with the protection on the limit load factors bound the command and set the over-g warning; with it off
+//     (F9, FPH_AC.c172.freePull) a full pull reaches the stall line (V/Vs)², so the limit load is passed, and over-g warns, above the
+//     verified manoeuvring speed (at speed.vno) and not at 1.5·Vs or at speed.va_2550.
 //  6. calibration (D11), flown in a fresh vm: the 1 g stall (level deceleration at idle, protection off) per detent in KIAS (fphKias)
 //     within ±3 kt of the verified arc lows (green: flaps up, white: full flaps); full-throttle static RPM inside the verified band (a
 //     consistency check: prop.rpmS is the band's middle by construction); the
@@ -299,19 +301,32 @@ if (H.manifest().includes(C7F)) {
     const lim = [[RC.Vmo, 0, "overspeed"], ...[1, 2, 3].map((f) => [RC.vfe[f] + 5, f, "flapWarn"])];
     for (const [v, f, ev] of lim) if (warn(v - 0.5, f)[ev] || !warn(v + 0.5, f)[ev]) bad.push(`${ev} at flaps ${RC.flaps[f]} does not come on between ${v - 0.5} and ${v + 0.5} KIAS`);
     ok(!bad.length && tab.length === 3, `c172 indication (fphKias / fphCas, A.cal): 0 KCAS reads 0 KIAS at every detent and half detent, never negative, strictly increasing to ${top} kt; exact inverses at the tables' angles (${tab.map((i) => RC.flaps[i]).join(", ")}), within ${rtMix.toFixed(2)} kt between them; the overspeed and flap-limit warnings come on at the KIAS limits (Vne ${RC.Vmo}, flap limit + 5 kt), not at those KCAS ${bad.slice(0, 3).join(" | ")}`); }
-  // the limit load factors (verified load facts): the stick's load-factor command is bounded by them (flaps up / any flaps / negative),
-  // and the over-g warning is set exactly when the load factor in the air is beyond them. With the real limits the shared pitch law
+  // the limit load factors (verified load facts): with the protection on, the stick's load-factor command is bounded by them (flaps up /
+  // any flaps / negative), and the over-g warning is set exactly when the load factor in the air is beyond them. The protected law
   // does not reach them by stick (info), so fresh vms lower them to show the bound (a full pull peaks lower than with the real limits,
   // under the test limit) and the warning (a limit under 1 g: on in level flight)
-  { const pull = (Rx, ias, flaps) => { const s = Rx.fphNew("c172", { pos: [0, 1500, 0], ias, n1: 1, flaps }); s.protect = false; let mx = -9, og = 0, bad = 0; const L = Rx.FPH_AC.c172.lim;
-      for (let k = 0; k < 360; k++) { s.inp.p = k < 240 ? 1 : 0; Rx.fphUpdate(s, 1 / 60); mx = Math.max(mx, s.last.nz); if (s.ev.overG) og++; if (!!s.ev.overG !== (!s.ground && (s.last.nz > (s.flaps > 0 ? L.nzPosFlaps : L.nzPos) || s.last.nz < L.nzNeg))) bad++; } return { mx, og, bad }; };
-    const real = pull(R, 100, 0), realF = pull(R, 85, RC.apprFlaps), Rl = H.load(), Ll = Rl.FPH_AC.c172.lim; Ll.nzPos = 1.15; Ll.nzPosFlaps = 1.1; const lo = pull(Rl, 100, 0), loF = pull(Rl, 85, RC.apprFlaps);
-    const Rw = H.load(); Object.assign(Rw.FPH_AC.c172.lim, { nzPos: 0.95, nzPosFlaps: 0.95 }); const w = pull(Rw, 100, 0);
+  const pull = (Rx, ias, flaps, prot, tick) => { const s = Rx.fphNew("c172", { pos: [0, 1500, 0], ias, n1: 1, flaps }); s.protect = prot; let mx = -9, og = 0, bad = 0; const L = Rx.FPH_AC.c172.lim;
+    for (let k = 0; k < 360; k++) { s.inp.p = k < 240 ? 1 : 0; Rx.fphUpdate(s, 1 / 60); mx = Math.max(mx, s.last.nz); if (s.ev.overG) og++; if (!!s.ev.overG !== (!s.ground && (s.last.nz > (s.flaps > 0 ? L.nzPosFlaps : L.nzPos) || s.last.nz < L.nzNeg))) bad++; if (tick) tick(s); } return { mx, og, bad }; };
+  { const real = pull(R, 100, 0, true), realF = pull(R, 85, RC.apprFlaps, true), Rl = H.load(), Ll = Rl.FPH_AC.c172.lim; Ll.nzPos = 1.15; Ll.nzPosFlaps = 1.1; const lo = pull(Rl, 100, 0, true), loF = pull(Rl, 85, RC.apprFlaps, true);
+    const Rw = H.load(); Object.assign(Rw.FPH_AC.c172.lim, { nzPos: 0.95, nzPosFlaps: 0.95 }); const w = pull(Rw, 100, 0, true);
     const src = fs.readFileSync(path.join(H.ROOT, "src/js/161-p8p.js"), "utf8");
     ok(["nzPos", "nzNeg", "nzPosFlaps"].every((k) => PR["FPH_AC.c172.lim." + k].show && PR["FPH_AC.c172.lim." + k].in.every((i) => facts.get(i.slice(5)).status === "verified"))
-      && /nzCmd=A\.lim\?fphClamp\(nzBase\+pit,A\.lim\.nzNeg,s\.flaps>0\?A\.lim\.nzPosFlaps:A\.lim\.nzPos\)/.test(src) && ![real, realF, lo, loF, w].some((r) => r.bad) && lo.mx <= 1.15 && loF.mx <= 1.1 && lo.mx < real.mx - 0.2 && loF.mx < realF.mx - 0.2 && !real.og && w.og > 0,
-      `c172 limit loads from verified facts (${RC.lim.nzPos} / ${RC.lim.nzPosFlaps} with flaps / ${RC.lim.nzNeg} g) bound the stick's command (test limits 1.15 / 1.10 g: a full pull peaks at ${lo.mx.toFixed(2)} / ${loF.mx.toFixed(2)} g instead of ${real.mx.toFixed(2)} / ${realF.mx.toFixed(2)}); ev.overG = beyond them in the air, every tick (a 0.95 g test limit: on for ${w.og} ticks)`);
-    console.log(`info c172 full pull at 100 KCAS with the real limits: ${real.mx.toFixed(2)} g, over-g ${real.og ? "on" : "never"} (the shared pitch law: stick adds up to 1 g to the path-holding load factor, alpha lags by the path rate / 1.5)`); }
+      && /nzCmd=A\.lim\?fphClamp\(nzBase\+pit,A\.lim\.nzNeg,fp\?Infinity:s\.flaps>0\?A\.lim\.nzPosFlaps:A\.lim\.nzPos\)/.test(src) && ![real, realF, lo, loF, w].some((r) => r.bad) && lo.mx <= 1.15 && loF.mx <= 1.1 && lo.mx < real.mx - 0.2 && loF.mx < realF.mx - 0.2 && !real.og && w.og > 0,
+      `c172 limit loads from verified facts (${RC.lim.nzPos} / ${RC.lim.nzPosFlaps} with flaps / ${RC.lim.nzNeg} g) bound the stick's command with the protection on (test limits 1.15 / 1.10 g: a full pull peaks at ${lo.mx.toFixed(2)} / ${loF.mx.toFixed(2)} g instead of ${real.mx.toFixed(2)} / ${realF.mx.toFixed(2)}); ev.overG = beyond them in the air, every tick (a 0.95 g test limit: on for ${w.og} ticks)`);
+    console.log(`info c172 full pull at 100 KCAS, protection on, real limits: ${real.mx.toFixed(2)} g, over-g ${real.og ? "on" : "never"} (the shared pitch law: stick adds up to 1 g to the path-holding load factor, alpha lags by the path rate / 1.5)`); }
+  // F9, the c172's pitch authority with the protection off (FPH_AC.c172.freePull, a flag no airliner has; 161 fphStep: the pull grows
+  // to the load factor of the clamp's alpha, the commanded path rate is fed forward, the limit loads are not a stop). A full pull from
+  // level flight (4 s) reaches the stall line (V/Vs)², the aerodynamic most, to within 12 %, so the verified limit load is reachable
+  // exactly where the V-n diagram puts it: at 1.5·Vs the wing's most is (1.5)² = 2.25 g, under the 3.8 g limit (no over-g); at the
+  // verified manoeuvring speed (speed.va_2550, KIAS → KCAS) a full pull stays within the limit, its meaning; at the verified top of
+  // the green arc (speed.vno) the pull passes lim.nzPos and sets ev.overG. Protected, the same pull at speed.vno never passes the limit.
+  { const vs = R.fphSpeeds(R.fphNew("c172", {}), 0).vs1g, kc = (k) => R.fphCas(R.fphNew("c172", {}), Number(fv(k)), 0), va = kc("speed.va_2550"), vno = kc("speed.vno");
+    const p15 = pull(R, 1.5 * vs, 0, false), pva = pull(R, va, 0, false), pno = pull(R, vno, 0, false), pnoP = pull(R, vno, 0, true), L = RC.lim, line = (v) => (v / vs) * (v / vs);
+    const vsts = [["speed.va_2550", va], ["speed.vno", vno]].every(([k]) => facts.get(k).status === "verified");
+    ok(vsts && RC.freePull === true && AIR.every((k) => R.FPH_AC[k].freePull === undefined) && ![p15, pva, pno, pnoP].some((r) => r.bad)
+      && p15.mx >= 0.88 * line(1.5 * vs) && p15.mx <= line(1.5 * vs) * 1.02 && !p15.og && pva.mx <= L.nzPos && pva.mx >= 0.88 * Math.min(L.nzPos, line(va)) && !pva.og
+      && pno.mx > L.nzPos && pno.og > 0 && pnoP.mx <= L.nzPos && !pnoP.og,
+      `F9 c172 full pull, protection off (freePull; the airliners have none): at 1.5·Vs (${(1.5 * vs).toFixed(1)} KCAS) ${p15.mx.toFixed(2)} g of the stall line ${line(1.5 * vs).toFixed(2)}, no over-g; at speed.va_2550 (${va.toFixed(1)} KCAS) ${pva.mx.toFixed(2)} g, within the ${L.nzPos} g limit; at speed.vno (${vno.toFixed(1)} KCAS) ${pno.mx.toFixed(2)} g, over-g on for ${pno.og} ticks; protected at speed.vno ${pnoP.mx.toFixed(2)} g, no over-g`); }
   // the flaps of the 3D model: the flap fraction is the detent over the last detent (4 detents for the c172, 5 for the airliners: /4 as before)
   ok(/set\("flaps",s\.flaps\/\(A\.flaps\.length-1\)\)/.test(fs.readFileSync(path.join(H.ROOT, "src/js/168-p8f~per-frame.js"), "utf8")) && AIR.every((k) => R.FPH_AC[k].flaps.length === 5) && RC.flaps.length === 4,
     "the 3D flaps follow the detent over the last detent (168 flyAircraft): full flaps = 1 for the c172's 4 detents, the airliners' 5 unchanged (/4)");
