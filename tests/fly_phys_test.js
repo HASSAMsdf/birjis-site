@@ -20,6 +20,11 @@
 //     inside the runway and climbs; the engine-out stops engine 0 in the air at its height; the approach starts on the localizer and the
 //     glide path, couples, and never has auto-thrust; the cruise turns and climbs; the speeds come from the verified V-speeds through the
 //     indication table; the limit load factors bound the command and set the over-g warning.
+//  6. calibration (D11), flown in a fresh vm: the 1 g stall (level deceleration at idle, protection off) per detent in KIAS (fphKias)
+//     within ±3 kt of the verified arc lows (green: flaps up, white: full flaps); full-throttle static RPM inside the verified band; the
+//     best glide (engine stopped, a 2 kt sweep) at the verified speed.best_glide; Vy climb ±10 % of perf.roc_sl, cruise ±10 % of the
+//     8000 ft row's KTAS and ground roll ±15 % of perf.to_ground_roll only once those facts are verified: until then each prints
+//     "skipped: fact needs_review" with today's deviation, for information.
 // --update rewrites the airliner snapshots from today's code: only for an intended airliner change, said so in the commit message.
 // --update-c172 rewrites the c172 snapshots: for an intended c172 physics or scenario change, said so in the commit message.
 'use strict';
@@ -219,6 +224,46 @@ if (H.manifest().includes(C7F)) {
   // the flaps of the 3D model: the flap fraction is the detent over the last detent (4 detents for the c172, 5 for the airliners: /4 as before)
   ok(/set\("flaps",s\.flaps\/\(A\.flaps\.length-1\)\)/.test(fs.readFileSync(path.join(H.ROOT, "src/js/168-p8f~per-frame.js"), "utf8")) && AIR.every((k) => R.FPH_AC[k].flaps.length === 5) && RC.flaps.length === 4,
     "the 3D flaps follow the detent over the last detent (168 flyAircraft): full flaps = 1 for the c172's 4 detents, the airliners' 5 unchanged (/4)");
+
+  // ---- 6. calibration (D11): what the c172 flies against the facts. A target that is still needs_review is reported, not enforced
+  { const K = H.load(), KC = K.FPH_AC.c172, KI = (s) => K.fphInfo(s), FT = K.FPH_FT, lo = (k) => Number(String(fv(k)).split(/[–-]/)[0]);
+    const dev = (got, want) => `${got >= want ? "+" : ""}${(100 * (got - want) / want).toFixed(1)} %`;
+    const target = (key, got, tol, what) => { const f = facts.get(key), want = Number(f.value);
+      if (f.status === "verified") ok(Math.abs(got - want) <= tol * want, `calibration: ${what} ${got.toFixed(1)} within ±${tol * 100} % of ${key} ${want} ${f.unit} (${dev(got, want)})`);
+      else console.log(`info calibration: ${what}: skipped: fact needs_review (${key} ${want} ${f.unit}); today ${got.toFixed(1)}, ${dev(got, want)}`); };
+    const speedHold = (s, tgt, st) => { const i = KI(s), d = (i.ias - st.prev) * 60; st.prev = i.ias; s.inp.p = Math.max(-0.5, Math.min(0.5, 0.04 * (i.ias - tgt) + 0.15 * d)); };
+    // the 1 g stall per detent: level at 1.35 × the stall speed, idle, altitude held by pitch, until alpha passes the stall alpha
+    const stall = (f) => { const vs = K.fphSpeeds(K.fphNew("c172", {}), f).vs1g, s = K.fphNew("c172", { pos: [0, 3000 * FT, 0], ias: vs * 1.35, flaps: f, n1: 0 }); s.protect = false; K.fphSetLever(s, 0);
+      const y0 = s.p.y, as = (K.fphLerpArr(KC.CLmax, f) - K.fphLerpArr(KC.CL0, f)) / KC.CLa;
+      for (let k = 0; k < 60 * 90; k++) { s.inp.p = Math.max(-1, Math.min(1, -s.v.y * 0.25 - (s.p.y - y0) * 0.02)); K.fphUpdate(s, 1 / 60); if (s.last.alpha > as) return { kias: K.fphKias(s, KI(s).ias, f), nz: s.last.nz, dh: (s.p.y - y0) / FT }; } return null; };
+    const st = [0, 1, 2, 3].map(stall), arcs = [["speed.arc_green", 0], ["speed.arc_white", KC.flaps.length - 1]];
+    ok(arcs.every(([k, f]) => st[f] && Math.abs(st[f].kias - lo(k)) <= 3 && Math.abs(st[f].nz - 1) < 0.02 && Math.abs(st[f].dh) < 20),
+      `calibration: the 1 g stall flown (level deceleration at idle) is ${arcs.map(([k, f]) => `${st[f] ? st[f].kias.toFixed(1) : "-"} KIAS at flaps ${KC.flaps[f]} (${k} low ${lo(k)})`).join(", ")}: within ±3 kt, at ${st.map((r) => r ? r.nz.toFixed(3) : "-").join(" / ")} g`);
+    console.log(`info calibration: the 1 g stall at flaps 10 / 20 is ${st[1].kias.toFixed(1)} / ${st[2].kias.toFixed(1)} KIAS (speed.vs_kias_flaps10 ${fv("speed.vs_kias_flaps10")}, ${facts.get("speed.vs_kias_flaps10").status}; no figure for 20)`);
+    // static RPM: parking brake, full throttle for 30 s
+    { const s = K.fphScenario("c172", "takeoff"); for (let k = 0; k < 60 * 30; k++) { K.fphSetLever(s, 1); H.appTick(K, s); K.fphUpdate(s, 1 / 60); } const band = String(fv("engine.static_rpm")).split(/[–-]/).map(Number);
+      ok(s.rpm[0] >= band[0] && s.rpm[0] <= band[1], `calibration: full-throttle static RPM ${s.rpm[0].toFixed(1)} inside the verified engine.static_rpm ${band.join("–")}`); }
+    // best glide: engine stopped, flaps up, a KIAS held by pitch; the glide ratio after 45 s, over 45 s, for every 2 kt around speed.best_glide
+    { const vbg = Number(fv("speed.best_glide")), sweep = [];
+      for (let kt = vbg - 10; kt <= vbg + 10; kt += 2) { const s = K.fphNew("c172", { pos: [0, 6000 * FT, 0], ias: K.fphCas(K.fphNew("c172", {}), kt, 0), flaps: 0, n1: 0 }), tgt = K.fphCas(s, kt, 0), h = { prev: KI(s).ias }; let a = null;
+        s.eng[0] = false; s.protect = false; K.fphSetLever(s, 0);
+        for (let k = 0; k < 60 * 90; k++) { speedHold(s, tgt, h); K.fphUpdate(s, 1 / 60); if (k === 60 * 45 - 1) a = { x: s.p.x, z: s.p.z, y: s.p.y }; }
+        sweep.push([kt, Math.hypot(s.p.x - a.x, s.p.z - a.z) / (a.y - s.p.y)]); }
+      const best = sweep.reduce((a, b) => (b[1] > a[1] ? b : a));
+      ok(Math.abs(best[0] - vbg) <= 2 && sweep[0][1] < best[1] && sweep[sweep.length - 1][1] < best[1], `calibration: the best glide (engine stopped, flaps up, a 2 kt sweep ${sweep[0][0]}–${sweep[sweep.length - 1][0]} KIAS) is at ${best[0]} KIAS, glide ratio ${best[1].toFixed(2)}: the verified speed.best_glide ${vbg} KIAS ±2 kt`);
+      target("glide.nm_per_1000ft", best[1] * 1000 * FT / 1852, 0.10, "best glide distance, NM per 1000 ft"); }
+    // Vy climb: flaps up, full throttle, Vy (A.vcas.vy) held by pitch from 200 ft; the climb rate over 30 s after 20 s
+    { const s = K.fphNew("c172", { pos: [0, KC.hm + 200 * FT, 0], ias: KC.vcas.vy, flaps: 0, n1: 1 }), h = { prev: KI(s).ias }; let y1 = 0; K.fphSetLever(s, 1);
+      for (let k = 0; k < 60 * 50; k++) { speedHold(s, KC.vcas.vy, h); K.fphUpdate(s, 1 / 60); if (k === 60 * 20 - 1) y1 = s.p.y; }
+      target("perf.roc_sl", (s.p.y - y1) / FT * 2, 0.10, `Vy climb (${KC.spd.vy} KIAS, full throttle, ${Math.round(y1 / FT)}–${Math.round(s.p.y / FT)} ft), ft/min`); }
+    // cruise: the cruise scenario (the 8000 ft row's throttle) on autopilot for 150 s; KTAS over the last 30 s
+    { const s = K.fphScenario("c172", "cruise"); let tas = 0, n = 0; for (let k = 0; k < 60 * 150; k++) { H.appTick(K, s); K.fphUpdate(s, 1 / 60); if (k >= 60 * 120) { tas += KI(s).tas; n++; } }
+      target("perf.cruise_8000_2700_ktas", tas / n, 0.10, `cruise at ${KC.scn.cruise.alt} ft with the row's throttle (${s.rpm[0].toFixed(0)} RPM, ${(s.ff[0] * 3600 / KC.galKg).toFixed(1)} gal/h), KTAS`); }
+    // ground roll: the takeoff scenario and its pilot (rotation at fphSpeeds' vr = 1.2 × the 1 g stall speed)
+    { const s = K.fphScenario("c172", "takeoff"), z0 = s.p.z, pilot = H.KEY_PILOTS.c172.takeoff(); let roll = NaN;
+      for (let k = 1; k <= 60 * 40 && Number.isNaN(roll); k++) { pilot(K, s, (k - 1) / 60); H.appTick(K, s); const g = s.ground; K.fphUpdate(s, 1 / 60); if (g && !s.ground && k > 60) roll = (z0 - s.p.z) / FT; }
+      target("perf.to_ground_roll", roll, 0.15, "takeoff ground roll (brakes off at 1 s, full throttle, takeoff flaps, rotation at 1.2 vs), ft"); }
+  }
 }
 
 console.log(fails ? `FLY PHYS FAILED: ${fails} of ${n}` : `FLY PHYS OK: ${n} checks (${((Date.now() - t0) / 1000).toFixed(1)} s)`); process.exit(fails ? 1 : 0);
