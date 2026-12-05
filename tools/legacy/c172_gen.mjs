@@ -59,8 +59,8 @@
 //                     table's entries at its detents of the c172's own flap angles, or the value a piece of shared code gives
 //          in lists the inputs: fact:<key>, prov:<entry>, shared:<airliner table path>, code:<what in 161-p8p.js>,
 //          model:<part id> (content/c172/model-nodes.json), unit:<name>. show:true marks a value the HUD, the coach or a spec row may
-//          DISPLAY: it must be a formula of VERIFIED facts only (no needs_review, shared, model or code input, at any depth), else this
-//          generator fails. A missing fact, a fact of the wrong status, or an input that disagrees with another (stall-table KIAS vs
+//          DISPLAY: it must be a formula of VERIFIED facts only (no needs_review, shared, model or code input, at any depth) and every
+//          number in it must be written in one of those facts as it is (no unit conversion or midpoint), else this generator fails. A missing fact, a fact of the wrong status, or an input that disagrees with another (stall-table KIAS vs
 //          the arc lows, the power-loading cross-check, the tanks) also fails it, with the reason. The file's own code holds no number:
 //          it copies each v into its table (tests/c172_gen_test.mjs proves every numeric literal sits in a v of FPH_PROV).
 //          The airliner values it reads (shared, and the simulator's own constants) come from the real 161-p8p.js and
@@ -319,7 +319,7 @@ async function flightCode() {
   // ---- weight, wing
   const Wlb = num("weight.max_takeoff_landing", "verified"), WL = num("loading.wing", "verified"), PWR = num("engine.power", "verified");
   if (Math.abs(Wlb / PWR - num("loading.power", "verified")) / num("loading.power", "verified") > 0.01) throw new Error("flight: weight / power disagrees with loading.power by more than 1 %");
-  const mass = put(AC + "mass", "formula", [F("weight.max_takeoff_landing"), "unit:LB"], "maximum takeoff and landing weight, lb × 0.45359237 (kg)", Wlb * UNIT.LB, { show: true });
+  const mass = put(AC + "mass", "formula", [F("weight.max_takeoff_landing"), "unit:LB"], "maximum takeoff and landing weight, lb × 0.45359237 (kg); not shown: a display writes the fact itself (weight.max_takeoff_landing, factText)", Wlb * UNIT.LB);
   const S = put(AC + "S", "formula", [F("weight.max_takeoff_landing"), F("loading.wing"), "code:FPH_FT"], "wing area = weight / wing loading (sq ft) × FPH_FT² (m²); cross-checked: weight / power = loading.power within 1 %", Wlb / WL * FT * FT);
   const b = put(AC + "b", "sourced", [F("dim.wingspan"), "unit:IN"], "wing span, feet-inches → inches × 0.0254 (m)", ftin("dim.wingspan", "review") * UNIT.IN);
   const AR = put("@AR", "sourced", [R(AC + "b"), R(AC + "S")], "aspect ratio = span² / area", b * b / S);
@@ -475,7 +475,7 @@ async function flightCode() {
   const RNG = { app: "speed.approach_flaps30", appNoFlap: "speed.approach_noflap", climb: "speed.climb_normal", arcWhite: "speed.arc_white", arcGreen: "speed.arc_green", arcYellow: "speed.arc_yellow" };
   for (const [n, k2] of Object.entries(RNG)) { const v = range(k2, "verified"); put(AC + "spd." + n, "formula", [F(k2)], k2 + ", KIAS [low, high]", v, { show: true }); }
   const app = range("speed.approach_flaps30", "verified");
-  put(AC + "spd.vref", "formula", [F("speed.approach_flaps30")], "approach reference: the middle of the flaps-30 approach speeds, KIAS", (app[0] + app[1]) / 2, { show: true });
+  put(AC + "spd.vref", "formula", [F("speed.approach_flaps30")], "approach reference: the middle of the flaps-30 approach speeds, KIAS (an internal target, not shown: no fact states it; a display shows the range spd.app)", (app[0] + app[1]) / 2);
   // the same speeds in the simulator's airspeed (KCAS through the indication table; never displayed: a display shows the KIAS above):
   // fphSpeeds gives v2 = Vy (the climb speed to hold after takeoff) and vref = the approach reference, plus vy, vx and glide; efUp / efDn =
   // the engine-failure-after-takeoff glide speeds of the IM, flaps up (the flaps-up table) and flaps down (at the takeoff flaps, the
@@ -507,7 +507,7 @@ async function flightCode() {
   put(AC + "scn.takeoff.flaps", "sourced", [R(AC + "takeoffFlaps")], "takeoff detent", at(AC + "takeoffFlaps"));
   put(AC + "scn.approach.alt", "sourced", [R("@pattern_ft")], "approach start height: the pattern height (ft)", pat);
   put(AC + "scn.approach.z", "sourced", [R("@pattern_ft"), SH("FPH_RWY.gs"), SH("FPH_RWY.tdz")], "start on the glide path: z = height / tan(glide slope) + touchdown point (m south of the threshold)", pat * FT / Math.tan(A.RWY.gs * Math.PI / 180) + A.RWY.tdz);
-  put(AC + "scn.approach.ias", "formula", [R(AC + "spd.vref")], "approach speed, KIAS", at(AC + "spd.vref"), { show: true });
+  put(AC + "scn.approach.ias", "formula", [R(AC + "spd.vref")], "approach speed, KIAS (internal, not shown: the coach shows the range spd.app)", at(AC + "spd.vref"));
   put(AC + "scn.approach.flaps", "formula", [R(AC + "apprFlaps")], "approach detent", at(AC + "apprFlaps"));
   put(AC + "scn.cruise.alt", "sourced", [F("perf.cruise_8000_2700_gph")], "cruise altitude: the IM cruise row the fuel flow comes from (ft, in the key and the note)", calt);
   put(AC + "scn.cruise.ktas", "sourced", [F("perf.cruise_8000_2700_ktas")], "that row's true airspeed (a calibration target, not shown)", ktas);
@@ -532,6 +532,8 @@ async function flightCode() {
   put(AC + "scn.engineout.agl", "sourced", [R(AC + "b"), "code:fphStep ground effect exp(−h/(0.25·b))"], "the engine fails when the aircraft, airborne after the takeoff, climbs through one wingspan above the runway (m): out of ground effect (fphStep's ground-effect term is under 2 % there), in the initial climb", b);
 
   // ---- checks: kinds, display rule (verified facts only, at any depth), every table has its entry
+  const nums = (x) => (typeof x === "number" ? [x] : Array.isArray(x) ? x.flatMap(nums) : x && typeof x === "object" ? Object.values(x).flatMap(nums) : []);
+  const factNums = (v) => (typeof v === "number" ? [v] : (String(v).match(/-?\d+(?:\.\d+)?/g) || []).map(Number));
   const KINDS = new Set(["formula", "solve", "sourced", "shared"]), leaves = (key, seen = new Set()) => { if (seen.has(key)) return []; seen.add(key);
     return P[key].in.flatMap((i) => (i.startsWith("prov:") ? [...(P[i.slice(5)].kind === "formula" ? [] : [`${i} (${P[i.slice(5)].kind})`]), ...leaves(i.slice(5), seen)] : [i])); };
   // B1's kinds, enforced on every entry:
@@ -559,8 +561,11 @@ async function flightCode() {
       if (bad.length) throw new Error(`flight: ${key} is a formula but rests on ${bad.map((i) => (i.startsWith("prov:") ? `${i} (${P[i.slice(5)].kind})` : i.startsWith("fact:") ? `${i} (${FM[i.slice(5)].status})` : i)).join(", ")} (B1 formula: verified facts and math/unit constants only)`); }
     if (e.kind === "sourced" && !reviewed(key)) throw new Error(`flight: ${key} is sourced but rests on no needs_review fact (B1 sourced)`);
     if (e.kind === "shared" && !sharedOk(e)) throw new Error(`flight: ${key} is shared but its value is not the named airliner value (B1 shared: name the value it copies)`);
-    if (e.show) { const bad = leaves(key).filter((i) => !(i.startsWith("fact:") && FM[i.slice(5)].status === "verified") && !i.startsWith("unit:"));
-      if (e.kind !== "formula" || bad.length) throw new Error(`flight: ${key} is shown but rests on ${e.kind !== "formula" ? e.kind : bad.join(", ")} (B1: shown numbers come from verified facts only)`); } }
+    if (e.show) { const L = leaves(key), bad = L.filter((i) => !(i.startsWith("fact:") && FM[i.slice(5)].status === "verified") && !i.startsWith("unit:"));
+      if (e.kind !== "formula" || bad.length) throw new Error(`flight: ${key} is shown but rests on ${e.kind !== "formula" ? e.kind : bad.join(", ")} (B1: shown numbers come from verified facts only)`);
+      // and each number it holds is written in one of those facts as it is: no conversion, midpoint or other derived number is shown
+      const stated = new Set(L.filter((i) => i.startsWith("fact:")).flatMap((i) => factNums(FM[i.slice(5)].value))), not = nums(e.v).filter((x) => !stated.has(x));
+      if (not.length) throw new Error(`flight: ${key} is shown but ${not.join(", ")} is not a number its facts state (B1: a shown number is a verified fact's own value)`); } }
   // the strings and flags (no number): the name, the flight-deck family D9 draws ("ga"), and the flags D4/D5 read (fixed gear, no
   // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust)
   const FIXED = { "FPH_AC.c172.name": "Cessna 172S", "FD_FAMILY.c172": "ga", "FPH_AC.c172.fixedGear": true, "FPH_AC.c172.noReverse": true, "FPH_AC.c172.athr": false, "FPH_AC.c172.autoland": false,
