@@ -46,7 +46,9 @@ function ck7Loader(){
     return p; };
 }
 /* the mode box when its texts are not in this copy (the Claude copies; the review copy before its payload has them) */
-const ck7NoTexts=()=>`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع على موقع بيرجس للمشتركين</strong>خطوات قائمة الفحص وشرح المحاكاة والأعطال تصل من خادم موقع بيرجس لمشتركي قسم سيسنا 172، وليست في هذه النسخة.</div>`;
+const ck7NoTexts=()=>c7OwnerAbsent()
+  ?`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع في نسختك الخاصة</strong>أنت صاحب هذا الرابط: خطوات قائمة الفحص وشرح المحاكاة والأعطال في نسختك الخاصة الكاملة من بيرجس، وليست في هذا الرابط العام.</div>`
+  :`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع على موقع بيرجس للمشتركين</strong>خطوات قائمة الفحص وشرح المحاكاة والأعطال تصل من خادم موقع بيرجس لمشتركي قسم سيسنا 172، وليست في هذه النسخة.</div>`;
 /* the light-DOM lock box, slotted into the cockpit's mode box */
 function ck7Lock(){ const l=document.getElementById("ck7Lock"); if(l) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); return '<slot name="lock"></slot>'; }
 /* English: the cockpit stays Arabic, and says so once, above it */

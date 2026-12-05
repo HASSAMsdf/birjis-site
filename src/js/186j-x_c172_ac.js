@@ -278,9 +278,14 @@ function c7State(kind,id){
   if(ACCT.v2) return c7Visible(kind,id)?"fetch":"review";
   return "absent";
 }
+/* the owner of a Claude link (Claude says so: ACCT.owner, or an owner account) reading a copy without the Cessna's texts: they are in
+   his private full copy, so a box says that instead of «للمشتركين» or «على الموقع» only */
+function c7LinkOwner(){ return !!(ACCT.owner||(ACCT.user&&ACCT.user.owner)); }
+function c7OwnerAbsent(){ return c7LinkOwner()&&c7State("lesson","E001")==="absent"; }
 const C7C_TXT={
   rev:["البطاقة التفصيلية قيد المراجعة: تُنشر بعد أن يراجعها مهندس أو طيار مؤهل.","The detailed card is under review: it is published once a qualified engineer or pilot has checked it."],
   site:["البطاقة الكاملة على موقع بيرجس: الوصف ومكان القطعة ونقاط الفحص وملاحظات الطيار.","The full card is on the Birjis website: the description, where the part is, the inspection points and the pilot notes."],
+  own:["أنت صاحب هذا الرابط: البطاقة الكاملة لهذه القطعة (الوصف ومكانها ونقاط الفحص وملاحظات الطيار) في نسختك الخاصة الكاملة من بيرجس. هذا الرابط العام فيه اسمها ووظيفتها فقط.","You own this link: this part's full card (the description, where it is, the inspection points and the pilot notes) is in your private full copy of Birjis. This public link has its name and function only."],
   load:["جارٍ تحميل البطاقة التفصيلية…","Loading the detailed card…"],
   err:["تعذّر تحميل البطاقة التفصيلية. تأكد من الاتصال.","The detailed card could not be loaded. Check the connection."],
   retry:["أعد المحاولة","Try again"],
@@ -344,7 +349,7 @@ function c7Card(id){
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
   c7ArNote(IL.lang==="en"&&!!p.sum);   /* the free function line is Arabic only: say so in English (PLAN 3.7) */
   if(card) card.classList.remove("acLocked"); box.hidden=false;
-  if(st==="absent"){ box.innerHTML=c7Note("site"); return; }
+  if(st==="absent"){ box.innerHTML=c7Note(c7LinkOwner()?"own":"site"); return; }
   if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
   if(st==="inline"){ const d=c7PartInline(src); box.innerHTML=d?c7CardHTML(d.part,d.facts,st):c7Note("rev"); return; }
   if(acLocked("part",id)){ if(card) card.classList.add("acLocked"); box.innerHTML=acLockHTML("part",1); return; }

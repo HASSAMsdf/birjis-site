@@ -73,7 +73,11 @@ fs.mkdirSync(OUT, { recursive: true });
       for (const m of ['quiz', 'check']) { const x = await mode(m); ok(/على موقع بيرجس/.test(x.lock) && /سيسنا 172/.test(x.lock) && !x.btn && !/\$|شهر/.test(x.lock) && !x.wide, `${tag}: ${m} is locked for a visitor, «على موقع بيرجس», no plans button and no price ${JSON.stringify(x.lock.slice(0, 90))}`); }
       await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300);
       const oc = await mode('check'), oq = await mode('quiz');
-      ok(!oc.lock && /نصوص هذا الوضع على موقع بيرجس للمشتركين/.test(oc.box) && !oq.lock && /أين:/.test(oq.box), `${tag}: the owner opens the modes; the checklist says its texts are on the website ${JSON.stringify(oc.box.slice(0, 60))}`);
+      ok(!oc.lock && /نصوص هذا الوضع في نسختك الخاصة/.test(oc.box) && !/للمشتركين/.test(oc.box) && !oq.lock && /أين:/.test(oq.box), `${tag}: the owner opens the modes; the checklist says its texts are in his private copy, not «for subscribers» ${JSON.stringify(oc.box.slice(0, 60))}`);
+      // the owner's part card in this copy: the full card is in his private copy (the visitor's «على موقع بيرجس» is checked above)
+      await pg.evaluate('setTab("parts"); select("c7_propeller")'); await pg.waitForTimeout(500);
+      const od = await pg.evaluate('document.getElementById("c7Det").innerText');
+      ok(/أنت صاحب هذا الرابط/.test(od) && /نسختك الخاصة الكاملة/.test(od) && !/للمشتركين/.test(od), `${tag}: the owner's propeller card says the full card is in his private copy ${JSON.stringify(od.slice(0, 70))}`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh(); setTab("parts")'); await pg.waitForTimeout(300);
       ok(await pg.evaluate('!document.querySelector(".ck7host")&&CK7.m===null'), `${tag}: leaving the Cockpit tab removes the cockpit`);
       await pick(pg, 'a380');
@@ -104,8 +108,10 @@ fs.mkdirSync(OUT, { recursive: true });
         for (const [b, i] of [['c7e', 0], ['c7p', 47]]) { const a = await art(b, i);
           ok(a.h === a.want[0] && a.en === a.want[1] && /الوحدة/.test(a.mod) && /على موقع بيرجس/.test(a.lock) && /سيسنا 172/.test(a.lock) && !a.btn && !a.body && a.n < 400,
             `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`);
-          // E001 is free on the website (the first lesson of its module): its box says so; P048 is for the section's subscribers
-          ok(i === 0 ? /مجاني/.test(a.lock) && !/للمشتركين/.test(a.lock) : /للمشتركين/.test(a.lock) && !/مجاني/.test(a.lock), `lessons ${who}: ${b}:${i} ${i === 0 ? 'is free on the website' : 'is for subscribers'}: ${a.lock.slice(0, 80)}`); }
+          // a visitor: E001 is free on the website (the first lesson of its module), its box says so; P048 is for the section's
+          // subscribers. The link's owner is told the text is in his private full copy, never «للمشتركين» (the owner's complaint)
+          if (who === 'owner') ok(/نسختك الخاصة الكاملة/.test(a.lock) && /أنت صاحب هذا الرابط/.test(a.lock) && !/للمشتركين/.test(a.lock), `lessons owner: ${b}:${i} says its text is in the owner's private full copy, not «for subscribers»: ${a.lock.slice(0, 90)}`);
+          else ok(i === 0 ? /مجاني/.test(a.lock) && !/للمشتركين/.test(a.lock) : /للمشتركين/.test(a.lock) && !/مجاني/.test(a.lock), `lessons ${who}: ${b}:${i} ${i === 0 ? 'is free on the website' : 'is for subscribers'}: ${a.lock.slice(0, 80)}`); }
       }
       L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');

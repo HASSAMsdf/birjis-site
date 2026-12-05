@@ -185,8 +185,12 @@ function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }
 /* a Cessna lesson in a copy without its text (the Claude copies): the lock box says it is on the Birjis website; a lesson the website
    gives free (the first of each module) says it is free there, not that it is for subscribers */
-const C7L_FREE=[["هذا الدرس مجاني.","This lesson is free."],["نصّه كاملاً على موقع بيرجس، وهذه النسخة فيها عناوين دروس سيسنا 172 فقط.","Its full text is on the Birjis website; this copy has the Cessna 172 lessons' titles only."]];
-function c7lAbsent(l){ if(!l||!l.free) return c7lLock(); const T=k=>esc(ilTA(C7L_FREE[k][0],C7L_FREE[k][1]));
+const C7L_FREE=[["هذا الدرس مجاني.","This lesson is free."],["نصّه كاملاً على موقع بيرجس، وهذه النسخة فيها عناوين دروس سيسنا 172 فقط.","Its full text is on the Birjis website; this copy has the Cessna 172 lessons' titles only."],
+  ["أنت صاحب هذا الرابط.","You own this link."],["نص دروس سيسنا 172 ومختبراتها في نسختك الخاصة الكاملة من بيرجس. هذا الرابط العام فيه العناوين فقط، والنص كاملاً على موقع بيرجس.","The Cessna 172 lessons' text and labs are in your private full copy of Birjis. This public link has the titles only; the full text is on the Birjis website."]];
+/* the link's owner (c7LinkOwner, 186j) is told where his texts are, never that the lesson is for subscribers */
+function c7lAbsent(l){ const T=k=>esc(ilTA(C7L_FREE[k][0],C7L_FREE[k][1]));
+  if(c7LinkOwner()) return `<div class="acLockBox"><span class="acLock c7lfree c7lown" role="note" dir="auto"><b>${T(2)}</b> <span>${T(3)}</span></span></div>`;
+  if(!l||!l.free) return c7lLock();
   return `<div class="acLockBox"><span class="acLock c7lfree" role="note" dir="auto"><b>${T(0)}</b> <span>${T(1)}</span></span></div>`; }
 function c7lHead(b,i,full){ const L=LESSONS[b], l=L[i];
   return `<header class="lhd"><span class="status">الدرس ${i+1} من ${L.length} · ${LBOOK[b].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${full?starBtn(lessonKey(b,i)):""}</div><span class="len">${l.en}</span>${c7lMeta(l)}</header>`; }
