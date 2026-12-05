@@ -28,11 +28,12 @@ function lrnHTML(){
   </div>`;
 }
 function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ const dn=LDONE.has(LRN.book+":"+i); const lk=typeof acLocked==="function"&&acLocked("lesson",LRN.book,i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}${lk?' data-lock="1"':''}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); }
-function lrnArt(){
-  const L=LESSONS[LRN.book], l=L[LRN.i], st=LRN.st;
-  return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
-    ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
-    <div class="lcvw"><canvas class="lcv" id="lCv" role="img" aria-label="${l.alt||l.ar}"></canvas></div>
+/* a lesson's lab: the canvas (#lCv: lrnLoop draws it), the sliders, the toggles, presets, action and play buttons, the readouts (#lRo:
+   lrnSync fills it); and its formulas. lrnArt below and the Cessna lessons' article (c7lArt, 186l) both use them, so the markup the
+   handlers (lrnClick, lrnInput, lrnSync) read is the same in every lesson */
+function lrnLabHTML(l){
+  const st=LRN.st;
+  return `<div class="lcvw"><canvas class="lcv" id="lCv" role="img" aria-label="${l.alt||l.ar}"></canvas></div>
     ${(l.ctl||[]).length?`<div class="lctl">${l.ctl.map(c=>`<label class="lrow"><span>${c.ar}</span><b id="lv_${c.k}"></b><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${st[c.k]}"></label>`).join("")}</div>`:""}
     <div class="presets">
       ${(l.tog||[]).map(t=>`<button class="btn tg" type="button" data-tg="${t.k}" aria-pressed="${!!st[t.k]}">${t.ar}</button>`).join("")}
@@ -40,9 +41,16 @@ function lrnArt(){
       ${l.act?`<button class="btn" type="button" data-act="1">${l.act.ar}</button>`:""}
       <button class="btn" type="button" id="lPlay" aria-pressed="${!LRN.play}">${LRN.play?"إيقاف الحركة":"تشغيل الحركة"}</button>
     </div>
-    <div class="labro" id="lRo"></div>
+    <div class="labro" id="lRo"></div>`;
+}
+function lrnEqHTML(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>`; }
+function lrnArt(){
+  const L=LESSONS[LRN.book], l=L[LRN.i];
+  return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
+    ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
+    ${lrnLabHTML(l)}
     <div class="lgrid">
-      <section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>
+      ${lrnEqHTML(l)}
       <section class="lnote"><h4>لاحظ</h4><ul>${l.note.map(n=>`<li>${n}</li>`).join("")}</ul></section>
     </div>
     ${tutHTML()}
