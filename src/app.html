@@ -491,6 +491,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 #lArt .c7lmeta,#lArt .c7lst{margin:0}
 #lArt .c7lbadge{margin:0}#lArt .c7draft{color:var(--fuel);border-color:color-mix(in srgb,var(--fuel) 50%,var(--line));background:color-mix(in srgb,var(--fuel) 10%,var(--panel))}
 #lArt .c7lar{margin:0;color:var(--fuel)}
+/* a Cessna quiz choice holds text and <bdi> runs (render.mjs's inline): as flex items their spaces would drop («منFAAعن»), so the button lays its text out inline */
+#lArt .c7lq .lqo .btn{display:inline-block;text-align:start;line-height:1.6}
 .lidx .c7mh{flex:0 0 auto;align-self:center;margin:0;padding-inline:8px 2px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .lidx .c7mh:not(:first-child){border-inline-start:1px solid var(--line);padding-inline-start:10px}
 .lidx button[data-rv]{color:var(--muted)}.lidx button[data-rv][aria-current="true"]{color:var(--accent)}

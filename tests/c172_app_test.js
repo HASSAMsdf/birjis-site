@@ -381,6 +381,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const fx = await pg.evaluate(() => { const F = C7D.facts, out = { ver: 0, held: 0, bad: [] }; document.querySelectorAll('#lArt .fact[data-k]').forEach((e) => { const f = F[e.dataset.k], t = e.textContent.trim();
         if (f && f.status === 'verified') { out.ver++; if (t !== C7R.factText(f)) out.bad.push(e.dataset.k + '=' + t); } else { out.held++; if (t !== 'قيد التحقق') out.bad.push(e.dataset.k + '=' + t); } }); return out; });
       ok(fx.ver > 0 && !fx.bad.length, `${W}px E023: verified facts show their value, the rest «قيد التحقق» (${fx.ver} verified, ${fx.held} held) ${fx.bad.join(' ')}`);
+      // a quiz choice keeps the spaces around a Latin run (render.mjs's <bdi>): the Cessna quiz buttons lay their text out inline, not as
+      // flex items, which would drop them («منFAAعن»)
+      await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(300);
+      const qc = await pg.evaluate(() => { const bs = [...document.querySelectorAll('#lArt .c7lq .lqo .btn')], wb = bs.filter((b) => / <bdi/.test(b.innerHTML));
+        return { n: bs.length, flex: bs.filter((b) => /flex/.test(getComputedStyle(b).display)).length, wb: wb.length, glued: wb.filter((b) => [...b.querySelectorAll('bdi')].some((x) => / $/.test((x.previousSibling || {}).data || '') && !b.innerText.includes(' ' + x.textContent))).map((b) => b.innerText) }; });
+      ok(qc.n > 0 && !qc.flex && qc.wb > 0 && !qc.glued.length, `${W}px E002: the quiz choices keep their spaces around Latin words (${qc.wb} with a <bdi>, ${qc.flex} flex) ${qc.glued.join(' | ')}`);
       // the module picker opens the first lesson of the chosen module
       const m3 = await pg.evaluate(() => { const s = document.querySelector('#c7Pick select'), o = s.options[2]; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return +o.value; }); await pg.waitForTimeout(400);
       ok(await pg.evaluate('LRN.book+":"+LRN.i') === 'c7e:' + m3 && await pg.evaluate(`LESSONS.c7e[${m3}].mod`) === 'E3', `${W}px: the module picker opens module E3's first lesson (c7e:${m3})`);

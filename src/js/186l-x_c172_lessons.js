@@ -222,7 +222,7 @@ function c7lArt(){
 ${c7lLinks(P.body)}
 ${P.terms}
 ${P.review}</div>
-    ${q?`<section class="lquiz"><h4>اختبر نفسك</h4>${q}</section>`:""}
+    ${q?`<section class="lquiz c7lq"><h4>اختبر نفسك</h4>${q}</section>`:""}
     ${tutHTML()}
     ${noteBox(lessonKey(b,i))}
     <div class="c7l c7lsrc" data-il-skip>${P.sources}${P.disclaimer}</div>
