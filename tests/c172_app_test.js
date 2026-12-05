@@ -400,7 +400,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const hq = await pg.evaluate((L) => { const F = C7D.facts, held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !F[m[1]] || F[m[1]].status !== 'verified');
         return { all: L.quiz.length, keep: L.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held)).length, shown: document.querySelectorAll('#lArt .lquiz .lq').length, nr: [...document.querySelectorAll('#lArt .lquiz .lq')].filter((e) => /قيد التحقق/.test(e.textContent)).length }; }, FIX.lessons.P008);
       ok(hq.all === 5 && hq.keep >= 1 && hq.keep < hq.all && hq.shown === hq.keep && !hq.nr, `${W}px P008: the quiz leaves out the questions built on facts under review (${hq.shown} of ${hq.all} shown, ${hq.nr} with «قيد التحقق»)`);
-      // the module picker opens the first lesson of the chosen module
+      // the module picker opens the first lesson of the chosen module (back in the engineer's book, which P008 above left)
+      await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(300);
       const m3 = await pg.evaluate(() => { const s = document.querySelector('#c7Pick select'), o = s.options[2]; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return +o.value; }); await pg.waitForTimeout(400);
       ok(await pg.evaluate('LRN.book+":"+LRN.i') === 'c7e:' + m3 && await pg.evaluate(`LESSONS.c7e[${m3}].mod`) === 'E3', `${W}px: the module picker opens module E3's first lesson (c7e:${m3})`);
       // the library quiz: a wrong answer is recorded for spaced review; all right marks the lesson done
