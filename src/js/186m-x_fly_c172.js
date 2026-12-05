@@ -149,3 +149,96 @@ function c7FlyPanels(){
     return oA.apply(this,arguments); };
   flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
 })();
+
+/* ---------- the Cessna's compact HUD (until the GA panel of D9 the cockpit view shows it too: the airliner deck is off for the Cessna) ----------
+   As 169 flyHud and 163 fhPFD / fhStrip / fhWarn, with what the Cessna has: the airspeed in KIAS (fphKias; the simulator's IAS is
+   KCAS) with the airspeed indicator's arcs and red line from the verified speed facts, no Mach and no radio altitude, an FMA without a
+   thrust mode, RPM with its red line in place of N1, no gear or spoiler row, the fuel in US gallons (no flow or endurance figure:
+   those facts are not verified), a stall horn cue, a crosswind caution above the demonstrated crosswind (wind.max_demo_xwind), and no
+   ALPHA FLOOR, TAIL STRIKE, GEAR or FIFTY / TEN call-outs. Every number drawn is the simulation's state or a verified fact. */
+const c7FlyAStall=s=>{ const A=s.A; return (fphLerpArr(A.CLmax,s.flaps)-fphLerpArr(A.CL0,s.flaps))/A.CLa/FPH_D; };   /* the stall angle of attack at these flaps, degrees */
+const c7FlyHorn=(s,info)=>!s.ground&&(s.ev.stall||info.aoa>c7FlyAStall(s)-3);   /* the horn: within 3° of the stall angle (the strip's red AOA margin) */
+const c7FlyXwKt=s=>Math.abs(s.wind.x)/FPH_KT;   /* the runway is 36 (heading 000): the crosswind is the east-west wind */
+const c7FlyXwind=s=>{ const L=s.A.lim; return !!(L&&L.xwind)&&c7FlyXwKt(s)>L.xwind; };
+function c7FlyPFD(g,W,H,k,info,s,ils,bm){
+  const R=Math.max(52,Math.min(118,k)), cx=W/2, cy=H-R-(bm===undefined?Math.max(14,R*0.18):bm), tw=R*0.46, th=R*1.9, A=s.A, ap=s.ap, sp=A.spd||{};
+  fhAttitude(g,cx,cy,R,info,ils,true);
+  const kias=fphKias(s,info.ias), vne=sp.vne||A.Vmo, tx=cx-R-tw-R*0.1, fmt=v=>v>=20?String(Math.round(v)):"";
+  fhTape(g,tx,cy,tw,th,kias,10,80,fmt,null,"L",kias>vne?FH.red:FH.ink);
+  fhTape(g,cx+R+R*0.1,cy,tw,th,info.alt,100,800,v=>String(Math.round(v)),ap.on?ap.alt:null,"R",FH.ink);
+  /* the airspeed indicator's markings on the tape's inner edge, outside the value box: white = flap operating range, green = normal
+     operating range, yellow = caution range, red line = never exceed (speed.arc_white / arc_green / arc_yellow / vne, KIAS) */
+  { const pp=th/80, x1=tx+tw, bh=Math.max(20,tw*0.34), y=v=>cy-(v-kias)*pp, bar=(a,c,w,o)=>{ if(!a) return; const y0=y(a[0]), y1=y(a[1]); g.fillStyle=c; g.fillRect(x1-(o||0)-w,y1,w,y0-y1); };
+    g.save(); g.beginPath(); g.rect(tx,cy-th/2,tw,th/2-bh/2); g.rect(tx,cy+bh/2,tw,th/2-bh/2); g.clip();
+    bar(sp.arcGreen,"#2fbf5a",tw*0.11); bar(sp.arcYellow,"#f2c230",tw*0.11); bar(sp.arcWhite,"#e8eef3",tw*0.06,tw*0.11);
+    if(vne){ g.fillStyle=FH.red; g.fillRect(x1-tw*0.32,y(vne)-2,tw*0.32,4); }
+    g.restore(); }
+  fhText(g,"KIAS",tx+tw*0.5,cy+th/2+12,Math.max(10,R*0.12),"#aeb9c4");
+  fhText(g,"GS "+Math.round(info.gs),tx+tw*0.5,cy+th/2+12+Math.max(13,R*0.16),Math.max(10,R*0.12),"#aeb9c4");
+  const vsC=Math.abs(info.vs)>2000?FH.amb:FH.grn; fhText(g,(info.vs>=0?"+":"")+Math.round(info.vs/50)*50,cx+R+tw+R*0.2,cy,Math.max(11,R*0.14),vsC,"left");
+  fhHeading(g,cx,cy-R-Math.max(34,R*0.46),R*1.6,info,ap.on||ap.lat?ap.hdg:null);
+  /* flight mode annunciator: lateral, vertical, autopilot (no thrust mode: the throttle is the pilot's) */
+  const fma=[ap.on?(ap.lat==="LOC"?"LOC":"HDG"):"—",ap.on?(ap.vert==="GS"?"G/S":ap.vert==="VS"?"V/S":"ALT"):"—",ap.on?"AP":"AP OFF"];
+  const fw=R*0.6, fy=cy-R-Math.max(34,R*0.46)-Math.max(20,R*0.2);
+  fma.forEach((t,i)=>fhText(g,t,cx+(i-1)*fw,fy,Math.max(10,R*0.13),(i===2&&!ap.on)?FH.amb:FH.grn));
+}
+/* RPM (the engine's tachometer: green to the red line, red above it; X when the engine is stopped), then flaps, brakes, angle of attack, g */
+function c7FlyStrip(g,x,y,sz,s,info,rows){
+  const A=s.A, red=(A.eng&&A.eng.redline)||(A.prop&&A.prop.rpm)||1, rpm=s.rpm?s.rpm[0]:0, on=!!s.eng[0], bw=sz*0.42, bh=sz*2.2, wB=sz*2.6, bx=(wB-sz*0.8-bw)/2;
+  g.save(); g.translate(x,y); fhRound(g,-sz*0.4,-sz*0.8,wB,bh+sz*2.6,6); g.fillStyle=FH.panel; g.fill();
+  fhText(g,"RPM",bx+bw/2,-sz*0.35,sz*0.62,"#9fb0c0");
+  const f=Math.max(0.02,Math.min(1.04,rpm/red)), c=!on?FH.red:rpm>red?FH.red:FH.grn;
+  g.strokeStyle="#586673"; g.lineWidth=1.5; g.strokeRect(bx,0,bw,bh); g.fillStyle=c; g.fillRect(bx,bh*(1-Math.min(1,f)),bw,bh*Math.min(1,f));
+  g.fillStyle=FH.red; g.fillRect(bx-3,-1,bw+6,2.5);   /* the red line */
+  fhText(g,on?String(Math.round(rpm/10)*10):"X",bx+bw/2,bh+sz*0.6,sz*0.6,c);
+  g.restore();
+  const rx=x+wB+sz*0.3; g.save(); g.translate(rx,y);
+  fhRound(g,-sz*0.3,-sz*0.8,sz*5.6,Math.min(bh+sz*2.6,sz*(rows*0.95+0.9)),6); g.fillStyle=FH.panel; g.fill();
+  const row=(lab,val,col,i)=>{ fhText(g,lab,0,i*sz*0.95,sz*0.62,"#9fb0c0","left"); fhText(g,val,sz*5.2,i*sz*0.95,sz*0.72,col,"right"); };
+  row("FLAPS",A.flaps[Math.round(s.flaps)]+"°"+(Math.abs(s.flaps-Math.round(s.flaps))>0.05?"~":""),FH.grn,0);
+  row("BRAKE",s.brake>0.05?"ON":"OFF",s.brake>0.05?FH.amb:FH.ink,1);
+  if(rows>2) row("AOA",info.aoa.toFixed(1)+"°",info.aoa>c7FlyAStall(s)-3?FH.red:FH.ink,2); if(rows>3) row("G",info.nz.toFixed(2),FH.ink,3);
+  g.restore();
+}
+/* the fuel on board in US gallons (the tanks' kg over the fuel's weight per gallon, galKg), coloured by the shared low / critical rule */
+function c7FlyFuel(g,x,y,sz,s){
+  const st=feFuelState(), gal=s.fuel/s.A.galKg, c=st&&(st.empty||st.crit)?FH.red:st&&st.low?FH.amb:FH.grn, w=sz*7.6, h=sz*1.9;
+  g.save(); fhRound(g,x-sz*0.4,y-sz*0.2,w,h,6); g.fillStyle=FH.panel; g.fill(); fhText(g,"FUEL",x,y+sz*0.7,sz*0.62,"#9fb0c0","left"); fhText(g,Math.round(gal)+" GAL",x+sz*6.8,y+sz*0.7,sz*0.7,c,"right"); g.restore();
+}
+function c7FlyWarn(g,W,H,s,info,t){
+  const w=[], ev=s.ev, gnd=s.ground;
+  if(c7FlyHorn(s,info)) w.push(["STALL",FH.red]); if(ev.overspeed) w.push(["OVERSPEED",FH.red]); if(ev.flapWarn) w.push(["FLAPS OVERSPEED",FH.amb]);
+  if(info.agl<1000&&info.vs<-1800&&!gnd) w.push(["SINK RATE",FH.amb]); if(info.agl<300&&info.vs<-2500&&!gnd) w.push(["PULL UP",FH.red]);
+  try{ feFuelWarns(w,FH); }catch(e){}
+  if(c7FlyXwind(s)&&(gnd||info.agl<1000)) w.push(["CROSSWIND",FH.amb]);
+  w.slice(0,3).forEach(([txt,c],i)=>{ if(c===FH.red&&Math.floor(t*3)%2===0) return; fhText(g,txt,W/2,H*0.3+i*34,Math.max(18,Math.min(30,W*0.04)),c,"center",800); });
+}
+function c7FlyHud(info,ts){
+  const ov=document.getElementById("fly"), cv=ov.querySelector("#flyHud"), g=cv.getContext("2d"), d=FLY.dpr||1, W=cv.width/d, H=cv.height/d, s=FLY.s;
+  g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,W,H);
+  const ils=fphIls(s), k=Math.min(W,H)*0.17, port=H>W*1.05;
+  if(FLY.view==="cockpit") fgCockpitDraw(g,W,H,FLY.dtF||0.016,s,info);
+  c7FlyPFD(g,W,H,k,info,s,(s.ap.appr||(!s.ground&&ils.valid&&s.scn==="approach"))?ils:null,port?Math.min(215,H*0.26):undefined);
+  const sz=Math.max(10,Math.min(14,W*0.016)), y=Math.max(70,H*0.13); c7FlyStrip(g,12,y,sz,s,info,H<460?3:4); c7FlyFuel(g,12,y+sz*4.3,sz,s);
+  const ms=Math.max(96,Math.min(150,W*0.15)); fhMap(g,W-ms-10,Math.max(62,H*0.11),ms,s,info,FLY.range);
+  c7FlyWarn(g,W,H,s,info,ts/1000);
+}
+/* the crosswind caution at the start (AMENDMENTS 18): above the demonstrated crosswind, with the fact's own text */
+const C7F_XW=f=>[`الرياح الجانبية أكثر من الحد المُثبت للسيسنا (${f}).`,`The crosswind is above the Cessna's demonstrated limit (${f}).`];
+{ const f=c7Fact("wind.max_demo_xwind"); if(f) c7Extra([C7F_XW(f)]); }
+(function(){
+  const oH=flyHud, oS=flyStart, oT=flyStop, oR=flyReset, oF=feFuelState, oST=flyScoreTouch;
+  flyHud=function(info,ts){ if(!c7Fly()) return oH.apply(this,arguments); c7FlyHud(info,ts); };
+  /* the airliner flight deck (115-122: an airliner PFD, ND, ECAM, fuel page in kg) stays off during a Cessna flight; back as it was after */
+  flyStart=function(){ if(c7Key(FLY.opts&&FLY.opts.ac)&&C7F.fd===undefined){ C7F.fd=FD.ok; FD.ok=false; }
+    let r; try{ r=oS.apply(this,arguments); } finally{ if(!FLY.on&&C7F.fd!==undefined){ FD.ok=C7F.fd; C7F.fd=undefined; } } return r; };
+  flyStop=function(){ const r=oT.apply(this,arguments); if(C7F.fd!==undefined){ FD.ok=C7F.fd; C7F.fd=undefined; } return r; };
+  flyReset=function(){ const r=oR.apply(this,arguments);
+    try{ const s=FLY.s, f=c7Fact("wind.max_demo_xwind"); if(s&&c7Fly()&&f&&c7FlyXwind(s)) flyMsg(c7T(C7F_XW(f)),6); }catch(e){ console.error(e); } return r; };
+  /* the fuel warnings: the airliners' endurance has a 500 kg/h floor (the Cessna burns a few dozen): its own flow, the same 45 / 20 minute rule */
+  feFuelState=function(){ const st=oF.apply(this,arguments), s=FLY.s; if(!st||!s||!c7Key(s.key)) return st;
+    const F=fphFuelCfg(s.key), fs=FEF.s===s&&FEF.ffS>=0?FEF.ffS:st.flow, base=s.ground?F.flow:Math.max(fs,0.6*F.flow), endur=s.fuel/Math.max(1e-6,base)*60;
+    st.endurMin=endur; st.low=endur<45&&s.fuel<F.max*0.6; st.crit=endur<20&&s.fuel<F.max*0.6; return st; };
+  /* the landing card's touchdown speed: KIAS, as the Cessna's airspeed indicator reads */
+  flyScoreTouch=function(t){ const r=oST.apply(this,arguments); try{ if(c7Fly()&&FLY.score&&t) FLY.score.ias=fphKias(FLY.s,t.ias); }catch(e){} return r; };
+})();
