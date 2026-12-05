@@ -394,3 +394,49 @@ const C7F_ATC={
     if(!d.td&&s.ev.touch&&s.eng[0]!==false) faAtcSay(faLn("td"),"td");   /* a powered landing: «vacate the runway when able» (not after a forced landing) */
   };
 })();
+
+/* ---------- D8: the Cessna's sound (134 ffSndBuild / ffSndUpdate / ffSndStopGraph; 134 itself is untouched) ----------
+   A piston engine on a direct-drive propeller instead of turbofans: one harmonic voice at the engine-cycle frequency (RPM / 120: every
+   cylinder fires once in two turns), strongest at the firing order (engine.cylinders, verified: cylinders / 2 per turn) and at the blade
+   pass (A.prop.blades per turn), with a little of every half order for the uneven cylinders; an exhaust bark (noise pulsed at the firing
+   rate); the propeller's swish. They follow s.rpm[0] (also windmilling after a failure, without the firing) and the shaft power
+   (s.pw[0] / A.prop.P). The stall warning is a steady horn on the alert bus, driven by the HUD's own stall-warning margin (c7FlyHorn:
+   within 3° of the stall angle), with the configuration horn's measured timbre and pitch (FFS_WAVE.horn, 202.3 Hz, as 134's gear horn).
+   The turbofan whine and roar, the core roar, the stick shaker and the overspeed clacker (an airliner's) are disconnected for the
+   Cessna. Procedural WebAudio only, no files; about 14 more nodes. Timbre levels are design values. The airliners' graph is unchanged
+   (ffS.p7 stays null). */
+function c7SndBuild(){
+  const ctx=ffS.ctx, A=FPH_AC.c172, G=ffS.g, bl=(A.prop&&A.prop.blades)||0, fc=C7D.facts&&C7D.facts["engine.cylinders"], cyl=fc&&fc.status==="verified"?+fc.value:0;
+  ffS.eng.forEach(e=>{ try{ e.ng.disconnect(); e.wg.disconnect(); }catch(x){} }); ["core","stall","clack"].forEach(k=>{ try{ G[k].g.disconnect(); }catch(x){} });
+  const N=()=>{ const s=ctx.createBufferSource(); s.buffer=ffS.buf; s.loop=true; ffS.src.push(s); s.start(0,Math.random()*1.5); ffS.nodes++; return s; },
+    O=()=>{ const o=ctx.createOscillator(); ffS.src.push(o); ffS.nodes++; return o; }, Gn=v=>{ const g=ctx.createGain(); g.gain.value=v; ffS.nodes++; return g; },
+    F=(t,f,q)=>{ const b=ctx.createBiquadFilter(); b.type=t; b.frequency.value=f; b.Q.value=q; ffS.nodes++; return b; };
+  /* the harmonic voice: index m = order × 2 */
+  const K=40, re=new Float32Array(K+1), im=new Float32Array(K+1);
+  for(let m=1;m<=K;m++){ let a=0.05/m; if(cyl&&m%cyl===0) a+=1/Math.sqrt(m/cyl); if(bl&&m%(2*bl)===0) a+=0.45/(m/(2*bl)); im[m]=a; }
+  const o=O(); try{ o.setPeriodicWave(ctx.createPeriodicWave(re,im)); }catch(x){ o.type="sawtooth"; } o.frequency.value=1;
+  const lp=F("lowpass",1400,0.6), hg=Gn(0); o.connect(lp); lp.connect(hg); hg.connect(ffS.bus); o.start();
+  /* exhaust: noise pulsed at the firing rate (the pulse adds to the gain's own level) */
+  const ns=N(), bp=F("bandpass",320,0.9), ng=Gn(0), mo=O(), mg=Gn(0); mo.type="square"; mo.frequency.value=1; ns.connect(bp); bp.connect(ng); ng.connect(ffS.bus); mo.connect(mg); mg.connect(ng.gain); mo.start();
+  /* the propeller's swish */
+  const ps=N(), pb=F("bandpass",500,0.7), pg=Gn(0); ps.playbackRate.value=0.9; ps.connect(pb); pb.connect(pg); pg.connect(ffS.bus);
+  /* the stall horn (alert bus) */
+  const ho=O(), hw=ffSndWave("horn",202.3), hn=Gn(0); if(hw&&ho.setPeriodicWave) ho.setPeriodicWave(hw); else ho.type="sawtooth"; ho.frequency.value=202.3; ho.connect(hn); hn.connect(ffS.abus); ho.start();
+  ffS.p7={o,hg,lp,bp,ng,mo,mg,pb,pg,ho,hn,cyl,bl};
+}
+function c7SndUpdate(info,s){
+  const P=ffS.p7, ctx=ffS.ctx, A=s.A, t=ctx.currentTime, T=(p,v,k)=>p.setTargetAtTime(v,t,k||0.1);
+  const rpm=Math.max(0,s.rpm?s.rpm[0]:0), on=s.eng[0]!==false, x=Math.min(1.1,rpm/A.prop.rpm), ld=on?Math.max(0,Math.min(1,s.pw[0]/A.prop.P)):0,
+    cyc=Math.max(1,rpm/120), fire=Math.max(1,rpm/60*(P.cyl?P.cyl/2:(P.bl||1)));   /* no cylinder fact: the blade pass */
+  T(P.o.frequency,cyc,0.06); T(P.hg.gain,on&&rpm>200?0.06+0.22*ld:0,0.1); T(P.lp.frequency,700+1500*ld,0.15);
+  T(P.mo.frequency,fire,0.06); T(P.bp.frequency,180+3*fire,0.12); const ex=on&&rpm>200?0.05+0.2*ld:0; T(P.ng.gain,ex,0.1); T(P.mg.gain,ex*0.8,0.1);
+  T(P.pg.gain,0.16*x*x,0.15); T(P.pb.frequency,300+900*Math.min(1,x),0.2);
+  T(P.hn.gain,c7FlyHorn(s,info)?0.22:0,0.02);   /* paused, muted or crashed: 134 already silences the alert bus */
+}
+(function(){
+  const oB=ffSndBuild, oU=ffSndUpdate, oG=ffSndStopGraph;
+  ffSndBuild=function(n){ ffS.p7=null; const ok=oB.apply(this,arguments); if(ok&&c7Key(ffS.key)) try{ c7SndBuild(); }catch(e){ ffS.p7=null; } return ok; };
+  /* 134 updates at about 25 Hz and zeroes ffS.acc when it does: the Cessna's voices follow on the same ticks */
+  ffSndUpdate=function(info,s,dt){ const r=oU.apply(this,arguments); if(ffS.p7&&ffS.ctx&&ffS.acc===0&&s&&c7Key(s.key)) try{ c7SndUpdate(info,s); }catch(e){} return r; };
+  ffSndStopGraph=function(){ ffS.p7=null; return oG.apply(this,arguments); };
+})();
