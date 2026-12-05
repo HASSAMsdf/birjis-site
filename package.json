@@ -25,6 +25,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "build:pages": "node tools/pages/paid.mjs && node tools/pages/c7_site.mjs && node tools/pages/build.mjs",
     "check:3d": "node scripts/check-3d.mjs",
+    "test:fly": "node tests/fly_phys_test.js",
     "legacy:extract": "./build.sh && python3 tools/mksite.py && node tools/pages/legacy_extract.mjs",
     "check:links": "python3 tools/check_links.py",
     "test:e2e": "node tests/smoke.js --quick && node tests/regression.js && node tests/v2_ui_test.js && node tests/acct_page_test.js && node tests/no3d_test.js && node tests/c172_test.js && node tests/c172_app_test.js && node tests/ai_test.js",
