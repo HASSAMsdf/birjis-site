@@ -502,11 +502,13 @@ const C7F_ATC={
    cylinder fires once in two turns), strongest at the firing order (engine.cylinders, verified: cylinders / 2 per turn) and at the blade
    pass (A.prop.blades per turn), with a little of every half order for the uneven cylinders; an exhaust bark (noise pulsed at the firing
    rate); the propeller's swish. They follow s.rpm[0] (also windmilling after a failure, without the firing) and the shaft power
-   (s.pw[0] / A.prop.P). The stall warning is a steady horn on the alert bus, driven by the HUD's own stall-warning margin (c7FlyHorn:
-   within 3° of the stall angle), with the configuration horn's measured timbre and pitch (FFS_WAVE.horn, 202.3 Hz, as 134's gear horn).
+   (s.pw[0] / A.prop.P). The stall warning is a horn on the alert bus, driven by the HUD's own stall-warning margin (c7FlyHorn: within
+   3° of the stall angle), with a voice of its own (C7_HORN, c7SndBuild below), not the airliners' configuration horn.
    The turbofan whine and roar, the core roar, the stick shaker and the overspeed clacker (an airliner's) are disconnected for the
-   Cessna. Procedural WebAudio only, no files; about 14 more nodes. Timbre levels are design values. The airliners' graph is unchanged
+   Cessna. Procedural WebAudio only, no files; about 20 more nodes. Timbre levels are design values. The airliners' graph is unchanged
    (ffS.p7 stays null). */
+/* the stall horn's sound-design values: the reed's pitch (Hz), the flutter's rate (Hz) and depth (a fraction of the pitch), the breath's level */
+const C7_HORN={f:440,lfo:5.5,fl:0.012,br:0.6};
 function c7SndBuild(){
   const ctx=ffS.ctx, A=FPH_AC.c172, G=ffS.g, bl=(A.prop&&A.prop.blades)||0, fc=C7D.facts&&C7D.facts["engine.cylinders"], cyl=fc&&fc.status==="verified"?+fc.value:0;
   ffS.eng.forEach(e=>{ try{ e.ng.disconnect(); e.wg.disconnect(); }catch(x){} }); ["core","stall","clack"].forEach(k=>{ try{ G[k].g.disconnect(); }catch(x){} });
@@ -522,9 +524,18 @@ function c7SndBuild(){
   const ns=N(), bp=F("bandpass",320,0.9), ng=Gn(0), mo=O(), mg=Gn(0); mo.type="square"; mo.frequency.value=1; ns.connect(bp); bp.connect(ng); ng.connect(ffS.bus); mo.connect(mg); mg.connect(ng.gain); mo.start();
   /* the propeller's swish */
   const ps=N(), pb=F("bandpass",500,0.7), pg=Gn(0); ps.playbackRate.value=0.9; ps.connect(pb); pb.connect(pg); pg.connect(ffS.bus);
-  /* the stall horn (alert bus) */
-  const ho=O(), hw=ffSndWave("horn",202.3), hn=Gn(0); if(hw&&ho.setPeriodicWave) ho.setPeriodicWave(hw); else ho.type="sawtooth"; ho.frequency.value=202.3; ho.connect(hn); hn.connect(ffS.abus); ho.start();
-  ffS.p7={o,hg,lp,bp,ng,mo,mg,pb,pg,ho,hn,cyl,bl};
+  /* the stall horn (alert bus): a light aircraft's warning is a reed blown by the air the wing draws in near the stall, a reedy wail
+     rather than an electric tone. A reed's tone (every harmonic, the even ones softer, rolling off with the order) through a soft
+     resonance, a slow flutter of its pitch, and the breath of the air through it (noise through a narrow band). Pitch, flutter, mix and
+     resonance are sound-design values, not a measurement of any horn; the pitch rises a little as the wing goes deeper into the
+     warning (c7SndUpdate). */
+  const HK=24, hr=new Float32Array(HK+1), hi=new Float32Array(HK+1); for(let m=1;m<=HK;m++) hi[m]=(m%2?1:0.5)/Math.pow(m,1.1);
+  const ho=O(), hres=F("peaking",C7_HORN.f*3,2), hn=Gn(0); try{ ho.setPeriodicWave(ctx.createPeriodicWave(hr,hi)); }catch(x){ ho.type="sawtooth"; } ho.frequency.value=C7_HORN.f;
+  hres.gain.value=6; ho.connect(hres); hres.connect(hn);
+  const hl=O(), hd=Gn(C7_HORN.f*C7_HORN.fl); hl.frequency.value=C7_HORN.lfo; hl.connect(hd); hd.connect(ho.frequency);
+  const hb=N(), hbf=F("bandpass",C7_HORN.f*2,4), hbg=Gn(C7_HORN.br); hb.connect(hbf); hbf.connect(hbg); hbg.connect(hn);
+  hn.connect(ffS.abus); ho.start(); hl.start();
+  ffS.p7={o,hg,lp,bp,ng,mo,mg,pb,pg,ho,hn,hl,cyl,bl};
 }
 function c7SndUpdate(info,s){
   const P=ffS.p7, ctx=ffS.ctx, A=s.A, t=ctx.currentTime, T=(p,v,k)=>p.setTargetAtTime(v,t,k||0.1);
@@ -533,7 +544,8 @@ function c7SndUpdate(info,s){
   T(P.o.frequency,cyc,0.06); T(P.hg.gain,on&&rpm>200?0.06+0.22*ld:0,0.1); T(P.lp.frequency,700+1500*ld,0.15);
   T(P.mo.frequency,fire,0.06); T(P.bp.frequency,180+3*fire,0.12); const ex=on&&rpm>200?0.05+0.2*ld:0; T(P.ng.gain,ex,0.1); T(P.mg.gain,ex*0.8,0.1);
   T(P.pg.gain,0.16*x*x,0.15); T(P.pb.frequency,300+900*Math.min(1,x),0.2);
-  T(P.hn.gain,c7FlyHorn(s,info)?0.22:0,0.02);   /* paused, muted or crashed: 134 already silences the alert bus */
+  const hz=c7FlyHorn(s,info), dp=hz&&isFinite(info.aoa)?Math.max(0,Math.min(1,(info.aoa-(c7FlyAStall(s)-3))/3)):0;   /* 0 at the warning's onset, 1 at the stall angle */
+  T(P.hn.gain,hz?0.22:0,0.02); T(P.ho.frequency,C7_HORN.f*(1+0.05*dp),0.08);   /* paused, muted or crashed: 134 already silences the alert bus */
 }
 (function(){
   const oB=ffSndBuild, oU=ffSndUpdate, oG=ffSndStopGraph;

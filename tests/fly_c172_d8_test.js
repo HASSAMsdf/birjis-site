@@ -197,7 +197,7 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
       await pg.evaluate('ffSndToggle(true)'); await fly(pg, 'c172', 'cruise');
       const step = (sec, fn) => pg.evaluate(([sec, fn]) => { const s = FLY.s; FLY.paused = true; if (fn) (new Function('s', fn))(s); if (sec) flyStepFor(sec); ffS.acc = 0.05; ffSndUpdate(fphInfo(s), s, 0.05); }, [sec, fn]);
       const rd = () => pg.evaluate(() => { const P = ffS.p7, s = FLY.s; if (!P) return null; const v = a => a.value;
-        return { state: ffS.ctx.state, rpm: s.rpm[0], cyl: P.cyl, bl: P.bl, o: v(P.o.frequency), mo: v(P.mo.frequency), hg: v(P.hg.gain), ng: v(P.ng.gain), pg: v(P.pg.gain), hn: v(P.hn.gain), horn: c7FlyHorn(s, fphInfo(s)) }; });
+        return { state: ffS.ctx.state, rpm: s.rpm[0], cyl: P.cyl, bl: P.bl, o: v(P.o.frequency), mo: v(P.mo.frequency), hg: v(P.hg.gain), ng: v(P.ng.gain), pg: v(P.pg.gain), hn: v(P.hn.gain), hz: v(P.ho.frequency), lfo: P.hl ? v(P.hl.frequency) : 0, H: C7_HORN, horn: c7FlyHorn(s, fphInfo(s)) }; });
       await step(2, 'fphSetLever(s,1)'); await pg.waitForTimeout(600); const full = await rd();
       await step(8, 'fphSetLever(s,0.25)'); await pg.waitForTimeout(600); const low = await rd();
       await step(0, 's.ev.stall=true'); await pg.waitForTimeout(400); const horn = await rd();
@@ -209,6 +209,8 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
       ok(full && low && near(full.o, full.rpm / 120) && near(low.o, low.rpm / 120) && near(full.mo, full.rpm / 60 * full.cyl / 2) && near(low.mo, low.rpm / 60 * low.cyl / 2) && low.rpm < full.rpm - 300 && low.hg < full.hg,
         `sound: the engine-cycle and firing frequencies follow the RPM (${full && Math.round(full.rpm)} rpm → ${full && full.o.toFixed(2)} / ${full && full.mo.toFixed(2)} Hz; ${low && Math.round(low.rpm)} rpm → ${low && low.o.toFixed(2)} / ${low && low.mo.toFixed(2)} Hz)`);
       ok(horn && horn.horn && horn.hn > 0.1 && hornOff && !hornOff.horn && hornOff.hn < 0.01, `sound: the stall horn follows c7FlyHorn (${horn && horn.hn.toFixed(2)} → ${hornOff && hornOff.hn.toFixed(2)})`);
+      ok(horn && horn.hz >= horn.H.f - 1 && horn.hz <= horn.H.f * 1.05 + 1 && Math.abs(horn.hz - 202.3) > 50 && horn.lfo === horn.H.lfo,
+        `sound: the stall horn has its own reed voice, not the airliners' configuration horn (${horn && horn.hz.toFixed(1)} Hz, flutter ${horn && horn.lfo} Hz)`);
       ok(off && off.hg < 0.01 && off.ng < 0.01, `sound: the firing stops with the engine (${off && off.hg.toFixed(3)} / ${off && off.ng.toFixed(3)}; windmilling ${off && Math.round(off.rpm)} rpm, swish ${off && off.pg.toFixed(3)})`);
       await fly(pg, 'b737', 'cruise'); const a = await pg.evaluate(() => ({ p7: ffS.p7, ctx: !!ffS.ctx, nodes: ffS.nodes })); await stop(pg);
       ok(a.ctx && a.p7 === null, `sound: none of it for the 737 (p7 ${a.p7}, ${a.nodes} nodes)`);
