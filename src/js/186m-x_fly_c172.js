@@ -90,6 +90,13 @@ const C7F_SD={
   approach:["على الاقتراب النهائي من ارتفاع الدورة المعتاد، والقلابات كاملة، ووضع الاقتراب (APPR) يتبع مسار الهبوط. ثبّت سرعة الاقتراب بالدفع بيدك (لا دفع آلي)، ثم افصل الطيار الآلي وهبّط يدوياً.","On final from the usual pattern altitude, with full flaps and the approach mode (APPR) following the glide path. Hold the approach speed with the throttle by hand (no autothrottle), then disconnect the autopilot and land by hand."],
   cruise:["طيران حر على ارتفاع الرحلة، والطيار الآلي يثبّت الارتفاع والاتجاه. اضبط الدفع بيدك، فالسيسنا بلا دفع آلي.","A free flight at cruising altitude, with the autopilot holding the altitude and heading. Set the throttle by hand: the Cessna has no autothrottle."],
   engineout:["سيتوقف المحرك الوحيد بعد الإقلاع بقليل. أنزل الأنف فوراً للحفاظ على السرعة، واهبط أمامك مباشرة.","The only engine will stop shortly after liftoff. Lower the nose at once to keep your airspeed, and land straight ahead."]};
+/* the scenario names: «اقتراب وهبوط ILS» and «فشل محرك أثناء الإقلاع» (one engine of several) are an airliner's; the Cessna's approach is
+   a final from the traffic pattern (above), and its only engine stops after liftoff. Shown on the setup cards, in the start bar and the
+   flight's title (c7FlyScn below), and given to the AI. The takeoff and cruise names are the airliners' own. */
+const C7F_SN={
+  approach:["الاقتراب النهائي والهبوط","Final approach and landing"],
+  engineout:["توقف المحرك بعد الإقلاع","Engine failure after takeoff"]};
+const c7ScnAr=k=>C7F_SN[k]?C7F_SN[k][0]:(FPH_SCN[k]&&FPH_SCN[k].ar);
 const C7F_HELP={
   none:["السيسنا: العجلات ثابتة، ولا سبويلر ولا عكس دفع ولا دفع آلي، فاضبط الدفع بيدك.","The Cessna: fixed landing gear, no spoilers, no reverse thrust and no autothrottle, so set the throttle by hand."],
   keys:["F وV قلابات · B فرامل · A طيار آلي · 1 إلى 5 كاميرات · P إيقاف · Esc خروج.","F and V flaps · B brakes · A autopilot · 1 to 5 cameras · P pause · Esc exit."]};
@@ -100,7 +107,7 @@ const C7F_HK={
   rud:[["الدفّة:","Rudder:"],["المنزلق السفلي، أو Q و E. تُستخدم لتوجيه الطائرة على المدرج ولإبقاء الأنف مستقيماً في الإقلاع.","the bottom slider, or Q and E. It steers the aircraft on the runway and keeps the nose straight on the takeoff."]],
   thr:[["الدفع:","Throttle:"],["المنزلق الأيمن. بالكيبورد: Shift للزيادة وCtrl للنقصان.","the right-hand slider. On the keyboard: Shift to add and Ctrl to reduce."]],
   keys:[["القلابات F وV، الفرامل B (اضغط مطوّلاً)، الطيار الآلي A، الكاميرا 1 إلى 5، إيقاف مؤقت P.","Flaps F and V, brakes B (press and hold), autopilot A, camera 1 to 5, pause P."]]};
-c7Extra(Object.keys(C7F_SD).map(k=>C7F_SD[k]).concat(Object.keys(C7F_HELP).map(k=>C7F_HELP[k]),[].concat.apply([],Object.keys(C7F_HK).map(k=>C7F_HK[k]))));
+c7Extra(Object.keys(C7F_SD).map(k=>C7F_SD[k]).concat(Object.keys(C7F_SN).map(k=>C7F_SN[k]),Object.keys(C7F_HELP).map(k=>C7F_HELP[k]),[].concat.apply([],Object.keys(C7F_HK).map(k=>C7F_HK[k]))));
 const c7FlyHelpLi=p=>`<li data-c7o hidden>${p.length>1?`<b>${esc(p[0][0])}</b> ${esc(p[1][0])}`:`<b>${esc(p[0][0])}</b>`}</li>`;
 /* the in-flight «?» panel of a Cessna flight: the airliners' lines (166 flyAction "help") without the gear, spoiler, reverse and gate-start keys */
 const c7FlyHelpHTML=()=>`<b>الطيران</b><ul><li>العصا: اسحب للأسفل لرفع الأنف.</li><li>الدفع: المنزلق الأيمن.</li><li>الدفّة: المنزلق السفلي أو Q وE.</li><li>${esc(C7F_HELP.keys[0])}</li><li>${esc(C7F_HELP.none[0])}</li><li>اسحب على المشهد للتلفّت أو للدوران حول الطائرة.</li></ul>`;
@@ -109,7 +116,9 @@ function c7FlySetup(el){
   if(!el.dataset.c7f){ el.dataset.c7f="1";
     const q=s=>el.querySelector(s), sec=s=>{ const e=q(s); return e&&e.closest(".fsec"); }, tag=e=>{ if(e) e.setAttribute("data-c7x",""); };
     tag(q('[data-fo="scn"][data-fv="gate"]'));
-    el.querySelectorAll('[data-fo="scn"]').forEach(b=>{ const t=C7F_SD[b.dataset.fv], sm=b.querySelector("small"); if(!t||!sm) return; tag(sm); sm.insertAdjacentHTML("afterend",`<small data-c7o hidden>${esc(t[0])}</small>`); });
+    el.querySelectorAll('[data-fo="scn"]').forEach(b=>{ const t=C7F_SD[b.dataset.fv], sm=b.querySelector("small"), n=C7F_SN[b.dataset.fv], nb=b.querySelector("b");
+      if(n&&nb){ tag(nb); nb.insertAdjacentHTML("afterend",`<b data-c7o hidden>${esc(n[0])}</b>`); }
+      if(!t||!sm) return; tag(sm); sm.insertAdjacentHTML("afterend",`<small data-c7o hidden>${esc(t[0])}</small>`); });
     const hl=q(".fhelpd ul"); if(hl){ Array.prototype.slice.call(hl.children).forEach(li=>{ const t=li.textContent, k=/BCN/.test(t)?"":/\bR\b/.test(t)?"thr":/\bG\b/.test(t)&&/\bX\b/.test(t)?"keys":/Q\s*و\s*E/.test(t)?"rud":null;
         if(k===null) return; tag(li); if(k) li.insertAdjacentHTML("afterend",c7FlyHelpLi(C7F_HK[k])); });
       hl.insertAdjacentHTML("beforeend",`<li data-c7o hidden>${esc(C7F_HELP.none[0])}</li>`); }
@@ -126,6 +135,13 @@ function c7FlySetup(el){
       el.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest('[data-fo="ac"]'); if(!b) return;
         setTimeout(()=>{ try{ if(c7FlySanitize(FLY.opts)){ flySaveOpts(); el.querySelectorAll('[data-fo="scn"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.fv===FLY.opts.scn)); } c7FlySetup(el); flySumUpdate(el); }catch(x){ console.error(x); } },0); });
     }catch(e){ console.error(e); } };
+})();
+/* the start bar's scenario (165 flySumHTML) and the flight's title (167 flyStart: «name · aircraft · airport») carry the Cessna's name */
+(function(){
+  const oH=flySumHTML, oS=flyStart;
+  flySumHTML=function(){ const r=oH.apply(this,arguments); try{ const o=FLY.opts, a=FPH_SCN[o.scn], n=C7F_SN[o.scn]; if(c7Key(o.ac)&&a&&n) return r.split(">"+esc(a.ar)+"<").join(">"+esc(n[0])+"<"); }catch(e){} return r; };
+  flyStart=function(){ const r=oS.apply(this,arguments); try{ const o=FLY.opts, a=FPH_SCN[o.scn], n=C7F_SN[o.scn], t=document.getElementById("fTtl");
+    if(FLY.on&&c7Key(FLY.key)&&a&&n&&t&&t.textContent.indexOf(a.ar)===0) t.textContent=n[0]+t.textContent.slice(a.ar.length); }catch(e){ console.error(e); } return r; };
 })();
 /* the Cessna's scenarios load its own fuel choice (anything but full tanks is the reduced load: the airliners' "auto" would give the
    approach three quarters of an hour of fuel) and no freight; the airliner calls go through untouched.
@@ -418,7 +434,7 @@ c7Extra([C7F_B.apslow]);
     const ils=fphIls(s), w=FLY_WIND[FLY.opts.wind]||FLY_WIND.calm, F=c7Fact, on=s.eng[0]!==false, rpm=s.rpm?Math.round(s.rpm[0]/10)*10:0;
     const ref=[["أفضل معدل صعود","speed.vy_sl"],["الاقتراب بالقلابات الكاملة","speed.approach_flaps30"],["أفضل انزلاق بلا محرك","speed.best_glide"],["بعد توقف المحرك في الإقلاع بلا قلابات","speed.engine_fail_after_to_noflap"],["ومع القلابات","speed.engine_fail_after_to_flaps"],["لا تتجاوزها أبداً","speed.vne"]]
       .map(([t,k])=>F(k)?t+" "+F(k):"").filter(Boolean).join("، ");
-    return `${typeof myUserCtx==="function"?myUserCtx()+"\n":""}أنت «ميسلون»، مهندس طيران ودود ومدرّب طيران على محاكٍ تعليمي مبسّط (وليس أداة تدريب حقيقية). الطائرة: ${FPH_AC[FLY.key].name}، طائرة تدريب خفيفة بمحرك مكبسي واحد ومروحة، عجلاتها ثابتة، وليس فيها دفع آلي ولا سبويلر ولا عكس دفع. مرحلة الطيران: ${FPH_SCN[s.scn].ar}.
+    return `${typeof myUserCtx==="function"?myUserCtx()+"\n":""}أنت «ميسلون»، مهندس طيران ودود ومدرّب طيران على محاكٍ تعليمي مبسّط (وليس أداة تدريب حقيقية). الطائرة: ${FPH_AC[FLY.key].name}، طائرة تدريب خفيفة بمحرك مكبسي واحد ومروحة، عجلاتها ثابتة، وليس فيها دفع آلي ولا سبويلر ولا عكس دفع. مرحلة الطيران: ${c7ScnAr(s.scn)}.
 الحالة الآن: الارتفاع ${Math.round(info.alt)} قدم (عن الأرض ${Math.round(info.agl)})، السرعة المؤشرة ${Math.round(fphKias(s,info.ias))} عقدة، معدل الصعود ${Math.round(info.vs)} قدم في الدقيقة، ميلان الأنف ${info.pitch.toFixed(0)} درجة، الميلان الجانبي ${info.bank.toFixed(0)} درجة، الاتجاه ${Math.round(info.hdg)} درجة، القلابات ${s.A.flaps[Math.round(s.flaps)]} درجة، الدفع ${Math.round(Math.max(0,s.lever)*100)}%، المحرك ${on?`يعمل (${rpm} دورة في الدقيقة)`:"متوقف"}، الطيار الآلي ${s.ap.on?"مفعّل":"مفصول"}، على الأرض: ${s.ground?"نعم":"لا"}، الرياح: ${w.ar}${ils.valid&&!s.ground?`، انحراف الموجّه ${ils.loc.toFixed(1)} درجة وانحراف مسار الهبوط ${ils.gs.toFixed(1)} درجة`:""}.
 سرعات هذه الطائرة من دليلها (سرعة مؤشرة): ${ref||"لا شيء"}.
 أحداث حديثة: ${FLY.evLog.slice(-4).join("، ")||"لا شيء"}.

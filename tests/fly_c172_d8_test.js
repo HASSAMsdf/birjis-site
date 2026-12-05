@@ -58,11 +58,16 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     // ---- 2. the setup form and the help (the Cessna chip, then back to the 737) ----
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(500);
     await pg.evaluate('FLY.opts.ac="b737"; flySaveOpts(); setTab("fly")'); await pg.waitForTimeout(700); await pg.evaluate('document.querySelector(".fhelpd").open=true'); await pg.waitForTimeout(150);
-    const airScn = await vis(pg, '.flysetup [data-fo="scn"] small'), airHelp = await vis(pg, '.flysetup .fhelpd li');
+    const airScn = await vis(pg, '.flysetup [data-fo="scn"] small'), airHelp = await vis(pg, '.flysetup .fhelpd li'), airNm = await vis(pg, '.flysetup [data-fo="scn"] b'), airSum = await vis(pg, '#flySum span');
     await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="c172"]\').click()'); await pg.waitForTimeout(500);
-    const c7Scn = await vis(pg, '.flysetup [data-fo="scn"] small'), c7Help = await vis(pg, '.flysetup .fhelpd li');
+    const c7Scn = await vis(pg, '.flysetup [data-fo="scn"] small'), c7Help = await vis(pg, '.flysetup .fhelpd li'), c7Nm = await vis(pg, '.flysetup [data-fo="scn"] b'), c7Sum = await pg.evaluate(() => { const e = document.querySelector('#flySum'); return e ? e.textContent : ''; }), c7Opt = await pg.evaluate('FLY.opts.scn');
     await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="b737"]\').click()'); await pg.waitForTimeout(500);
-    const backScn = await vis(pg, '.flysetup [data-fo="scn"] small'), backHelp = await vis(pg, '.flysetup .fhelpd li');
+    const backScn = await vis(pg, '.flysetup [data-fo="scn"] small'), backHelp = await vis(pg, '.flysetup .fhelpd li'), backNm = await vis(pg, '.flysetup [data-fo="scn"] b'), backSum = await vis(pg, '#flySum span');
+    const SN = await pg.evaluate(i => [C7F_SN.approach[i], C7F_SN.engineout[i]], lang === 'ar' ? 0 : 1);
+    ok(SN.every(n => c7Nm.includes(n)) && !c7Nm.some(t => /ILS/.test(t)) && JSON.stringify(backNm) === JSON.stringify(airNm) && !airNm.some(t => SN.includes(t)) && !backSum.some(t => SN.includes(t)),
+      `${L} setup: the Cessna's scenario names are its own (${c7Nm.join(' | ')}); the 737's names are as they were (${airNm.join(' | ')})`);
+    { const P0 = await pg.evaluate(() => { const o = FLY.opts.scn; FLY.opts.scn = 'approach'; FLY.opts.ac = 'c172'; const c = flySumHTML(); FLY.opts.ac = 'b737'; const a = flySumHTML(); FLY.opts.scn = o; return { c, a }; });
+      ok(P0.c.includes('>' + (await pg.evaluate('C7F_SN.approach[0]')) + '<') && P0.a.includes('>' + (await pg.evaluate('esc(FPH_SCN.approach.ar)')) + '<'), `${L} setup: the start bar names the Cessna's approach, the 737's its own (${c7Opt}; ${c7Sum.slice(0, 80)})`); }
     ok(c7Scn.length >= 4 && JSON.stringify(c7Scn) !== JSON.stringify(airScn) && !c7Scn.some(t => /spoiler|reverse|عكس الدفع|السبويلر|ارفع العجلات|retract the gear/i.test(t)), `${L} setup: the Cessna's scenario cards are its own (${c7Scn.slice(0, 2).join(' | ')})`);
     ok(c7Help.some(t => /fixed landing gear|العجلات ثابتة/.test(t)) && JSON.stringify(c7Help) !== JSON.stringify(airHelp), `${L} setup: the help names what the Cessna has not`);
     ok(JSON.stringify(backScn) === JSON.stringify(airScn) && JSON.stringify(backHelp) === JSON.stringify(airHelp), `${L} setup: back on the 737, its cards and help are as they were`);
@@ -71,6 +76,8 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     // ---- 3. the in-flight «?» panel and the engine-failure message ----
     await pg.evaluate('document.querySelector(\'[data-fo="ac"][data-fv="c172"]\').click()'); await pg.waitForTimeout(300);
     await fly(pg, 'c172', 'engineout', 'FLY.opts.atc=true;');
+    const ttl7 = await pg.evaluate('document.getElementById("fTtl").textContent');
+    ok(ttl7.indexOf(SN[1]) === 0 && (lang === 'ar' || !AR.test(ttl7)), `${L} in flight: the title names the Cessna's scenario («${ttl7}»)`);
     await pg.evaluate('flyAction("help")'); await pg.waitForTimeout(400); const c7Fly = await vis(pg, '#fHelp li'); await pg.evaluate('flyAction("help")'); await pg.waitForTimeout(150);
     const H = await pg.evaluate(i => [C7F_HELP.none[i], C7F_HELP.keys[i]], lang === 'ar' ? 0 : 1);
     ok(c7Fly.includes(H[0]) && c7Fly.includes(H[1]) && !c7Fly.some(t => /(^|[\s·])[GXR]\s/.test(t)) && (lang === 'ar' || !c7Fly.some(t => AR.test(t))), `${L} in flight: the «?» panel is the Cessna's (its keys without G, X, R)${lang === 'en' ? ', in English' : ''} (${c7Fly.slice(-3).join(' | ')})`);
@@ -83,6 +90,8 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     ok(ef.log.some(l => l[0] === 'Birjis one, roger engine failure. Land at your discretion.') && ef.done.includes('c7ef'), `${L} ATC: the controller answers the engine stop`);
     await pg.evaluate('FLY.paused=false'); await stop(pg);
     await fly(pg, 'b737', 'engineout', 'FLY.opts.atc=true;');
+    const ttlA = await pg.evaluate('document.getElementById("fTtl").textContent'), ttlA0 = await pg.evaluate(en => en ? ilT(FPH_SCN.engineout.ar) : FPH_SCN.engineout.ar, lang === 'en');
+    ok(ttlA.indexOf(ttlA0) === 0 && ttlA.indexOf(SN[1]) < 0, `${L} in flight: the 737's title is as it was («${ttlA}»)`);
     const efA = await pg.evaluate(() => { const s = FLY.s; FLY.paused = true; s.parkBrake = false; FLY.brake = false; fphSetLever(s, 1); const sp = fphSpeeds(s); let t = 0;
       while (t < 150 && !s.failDone) { FLY.stick.y = fphInfo(s).ias > sp.vr ? 0.6 : 0; flyStepFor(1 / 30); t += 1 / 30; } return { failDone: !!s.failDone, msg: FLY.msg, eo: FAC.log.map(x => x.en) }; });
     ok(efA.failDone && efA.msg === 'فشل محرك! ثبّت الاتجاه بالدفّة' && efA.eo.includes('Birjis one, engine failure. Say your intentions.'), `${L} engine-out: the 737's message and controller are as they were («${efA.msg}»)`);
