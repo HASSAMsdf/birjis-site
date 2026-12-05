@@ -208,6 +208,16 @@ if (H.manifest().includes(C7F)) {
     const b = H.load().fphNew("b737", {});
     ok(!bad.length && d(0) === 0 && R.fphKias(b, 150, 2) === 150 && R.fphCas(b, 150, 2) === 150 && sp.vr === sp.vs1g * 1.2,
       `c172 speeds from the verified V-speeds: ${pairs.map(([v, k, f]) => `${v} ${RC.vcas[v]} KCAS = ${RC.spd[k]} KIAS (flaps ${RC.flaps[f]})`).join(", ")}; airliners have no indication table ${bad.map((x) => x[0]).join(", ")}`); }
+  // the indication a display shows (fphKias) and its reverse (fphCas), at every detent and half-way between: 0 reads 0 (standing still the
+  // ASI shows nothing), never negative, strictly increasing from 0 to past Vne; at a table's own angle (up, 10°, 30°) fphCas inverts fphKias
+  // exactly, between two angles' tables (the mix of two readings is not the mix of their inverses) within half a knot
+  { const s = R.fphNew("c172", {}), top = RC.Vmo + 10, bad = [], tab = RC.flaps.map(Number).map((a, i) => (RC.cal[String(a)] ? i : -1)).filter((i) => i >= 0); let rtMix = 0;
+    for (let f = 0; f <= RC.flaps.length - 1; f += 0.5) { let pk = -1, pc = -1, rt = 0;
+      if (R.fphKias(s, 0, f) !== 0 || R.fphCas(s, 0, f) !== 0) bad.push(`flaps ${f}: 0 reads ${R.fphKias(s, 0, f)} KIAS / ${R.fphCas(s, 0, f)} KCAS`);
+      for (let v = 0.25; v <= top; v += 0.25) { const k = R.fphKias(s, v, f), c = R.fphCas(s, v, f);
+        if (!(k > pk && c > pc && k > 0 && c > 0)) { bad.push(`flaps ${f}: not increasing or not positive at ${v} kt`); break; } pk = k; pc = c; rt = Math.max(rt, Math.abs(R.fphCas(s, k, f) - v)); }
+      if (tab.includes(f) ? rt > 1e-9 : rt > 0.5) bad.push(`flaps ${f}: fphCas(fphKias(x)) is off by ${rt.toFixed(3)} kt`); if (!tab.includes(f)) rtMix = Math.max(rtMix, rt); }
+    ok(!bad.length && tab.length === 3, `c172 indication (fphKias / fphCas, A.cal): 0 KCAS reads 0 KIAS at every detent and half detent, never negative, strictly increasing to ${top} kt; exact inverses at the tables' angles (${tab.map((i) => RC.flaps[i]).join(", ")}), within ${rtMix.toFixed(2)} kt between them ${bad.slice(0, 3).join(" | ")}`); }
   // the limit load factors (verified load facts): the stick's load-factor command is bounded by them (flaps up / any flaps / negative),
   // and the over-g warning is set exactly when the load factor in the air is beyond them. With the real limits the shared pitch law
   // does not reach them by stick (info), so fresh vms lower them to show the bound (a full pull peaks lower than with the real limits,

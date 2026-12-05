@@ -345,14 +345,15 @@ async function flightCode() {
   // ---- the airspeed indication: per flap angle, the calibration rows with the stall table's (KIAS, KCAS) pair in front. The pair
   // replaces any calibration row at or below its KIAS: the IM gives the stall speed in both, and its calibration figure starts above
   // the stall (flaps up, 10°) or, at 30°, gives another KCAS for 40 KIAS than the stall table does. fphKias / fphCas (161-p8p.js)
-  // interpolate it, mixing two angles' tables by the flap angle; the simulator flies in KCAS, a display shows KIAS
+  // interpolate it, mixing two angles' tables by the flap angle (below the stall pair the reading runs straight to 0, as lin does here);
+  // the simulator flies in KCAS, a display shows KIAS
   const cal = {};
   for (const a of ["0", "10", "30"]) { const vk = num(`speed.vs_kias_flaps${a}`, "review"), vc = num(`speed.vs_kcas_flaps${a}`, "review");
     cal[a] = [[vk, vc], ...asi[a].filter((r) => r[0] > vk)];
     if (cal[a].some((r, i) => i && !(r[0] > cal[a][i - 1][0] && r[1] > cal[a][i - 1][1]))) throw new Error(`flight: the flaps ${a} indication table (calibration + stall pair) is not increasing`); }
   put(AC + "cal", "sourced", [R(AC + "asi"), ...["0", "10", "30"].flatMap((a) => [F(`speed.vs_kias_flaps${a}`), F(`speed.vs_kcas_flaps${a}`)])],
     "indication table per flap angle: [KIAS, KCAS] rows = the stall table's pair, then the calibration rows above its KIAS (normal static source)", cal);
-  const lin = (T, x, i, j) => { let n = 0; while (n < T.length - 2 && x > T[n + 1][i]) n++; const p = T[n], q = T[n + 1]; return p[j] + (q[j] - p[j]) * (x - p[i]) / (q[i] - p[i]); };
+  const lin = (T, x, i, j) => { if (x < T[0][i]) return x > 0 ? T[0][j] * x / T[0][i] : 0; let n = 0; while (n < T.length - 2 && x > T[n + 1][i]) n++; const p = T[n], q = T[n + 1]; return p[j] + (q[j] - p[j]) * (x - p[i]) / (q[i] - p[i]); };
   const kcasOf = (kias, a) => { if (!cal[a]) throw new Error(`flight: no indication table for flaps ${a}`); return lin(cal[a], kias, 0, 1); };
 
   // ---- drag: the engine-off polar of the IM glide (best-glide speed and glide ratio) in fphStep's form CD0 + k·(CL − c)²

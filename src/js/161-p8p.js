@@ -102,8 +102,10 @@ function fphSpeeds(s,flaps){
 }
 /* airspeed indication (A.cal: per flap angle, [KIAS, KCAS] rows, both increasing). The simulator flies in calibrated airspeed (its ias is the equivalent
    airspeed, which is the calibrated one down low); fphKias gives the indicated airspeed a display shows, fphCas the reverse. Between two angles' tables the
-   result is mixed by the flap angle (A.flaps labels in degrees); beyond a table's ends its end segment is extended. Without A.cal both return their input. */
-const fphCalLin=(T,x,a,b)=>{ let i=0; while(i<T.length-2&&x>T[i+1][a]) i++; const p=T[i], q=T[i+1]; return p[b]+(q[b]-p[b])*(x-p[a])/(q[a]-p[a]); };
+   result is mixed by the flap angle (A.flaps labels in degrees). Below a table's first row (the stall pair) the reading runs straight to zero (0 KCAS reads
+   0 KIAS: standing still the ASI shows nothing, never a negative speed); above its last row its end segment is extended. Without A.cal both return their input. */
+const fphCalLin=(T,x,a,b)=>{ if(x<T[0][a]) return x>0?T[0][b]*x/T[0][a]:0;
+  let i=0; while(i<T.length-2&&x>T[i+1][a]) i++; const p=T[i], q=T[i+1]; return p[b]+(q[b]-p[b])*(x-p[a])/(q[a]-p[a]); };
 function fphCalAt(s,v,flaps,a,b){
   const A=s.A; if(!A.cal) return v; const deg=fphLerpArr(A.flaps.map(Number),flaps===undefined?s.flaps:flaps), ks=Object.keys(A.cal).map(Number).sort((x,y)=>x-y);
   if(ks.length<2) return fphCalLin(A.cal[ks[0]],v,a,b);
