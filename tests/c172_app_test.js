@@ -50,7 +50,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(300);
       ok(await pg.evaluate(`Object.keys(PARTS).filter(partVisible).length`) === AIRLINER_VISIBLE[ac], `${ac}: visible parts unchanged (${AIRLINER_VISIBLE[ac]})`); }
     ok(await pg.evaluate('uiPartsCount()===Object.keys(PARTS).length-100'), 'Home part count leaves the Cessna parts out');
-    const gl0 = await pg.evaluate('window.__glN');
+    let gl0 = await pg.evaluate('window.__glN');
     await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(1500);
     const s = await pg.evaluate(() => { const B = GL.dbg(), ids = Object.keys(PARTS).filter(k => k.startsWith('c7_'));
       return { key: B.key, n: ids.length, byId: ids.filter(k => (B.byId[k] || []).length > 0).length, vis: Object.keys(PARTS).filter(partVisible), gl: GLOK,
@@ -183,6 +183,11 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="gate"; FLY.opts.hints=false; document.getElementById("flyGo").click()'); await pg.waitForTimeout(2500);
     ok(await pg.evaluate('FLY.on&&FLY.key==="c172"&&FLY.s.scn==="takeoff"&&GLOK'), 'a saved c172 gate choice starts a Cessna takeoff');
     await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
+    // the flight draws on its own canvas: one WebGL renderer (FLY.ren, 167), made at the first flight and kept for the next ones. That
+    // one is expected; the switch checks below count from here
+    const glF = await pg.evaluate('window.__glN'); ok(glF === gl0 + 1 && await pg.evaluate('!!FLY.ren'), `the Cessna flight adds the flight's one renderer (${gl0} -> ${glF})`); gl0 = glF;
+    await pg.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="takeoff"; document.getElementById("flyGo").click()'); await pg.waitForTimeout(1500); await pg.evaluate('flyStop()'); await pg.waitForTimeout(400);
+    ok(await pg.evaluate('window.__glN') === gl0, `a second Cessna flight reuses the flight's renderer (${gl0} -> ${await pg.evaluate('window.__glN')})`);
     await pg.evaluate('FLY.opts.ac="a380"; setTab("parts")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('document.getElementById("bFlow").disabled'), 'the airflow button is off on the Cessna');
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
