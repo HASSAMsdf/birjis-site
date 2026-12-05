@@ -171,16 +171,30 @@ function c7BuildAircraft(opt){
    part and a tap just beside a small one opens it rather than the larger part under it. The first, largest outline of a part is its
    one keyboard stop; the others are only for the pointer. */
 const C7V={}, C7_HIT="fill:none;stroke:transparent;stroke-width:12px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:stroke";
-const c7Thin=q=>{ const n=q.split(/[ ,]/).map(Number); let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
-  for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } return Math.min(x1-x0,y1-y0)<14; };
+const c7Box=q=>{ const n=q.split(/[ ,]/).map(Number); let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
+  for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } return [x0,y0,x1,y1]; };
+const c7Thin=q=>{ const b=c7Box(q); return Math.min(b[2]-b[0],b[3]-b[1])<14; };
+/* two crowded nose parts of the plan stay where the model puts them, but get a tap pad: the propeller (seen edge-on from above, a
+   sliver whose middle lies under the spinner) and the nose-gear fork (between the strut, the tyre and the fairing). A pad is an
+   invisible polygon on top of the layer at an end of the part's long side ("both" ends, or the "start": the low x / y end): it reaches
+   1/5 of the part's length in from that end and 10 units out (about 7 px on a phone), and 3 units beyond its two long edges, so a tap
+   beside the spinner opens the propeller and a tap just beside the nose wheel, at the fork's height, opens the fork. The pads cover
+   only empty ground or the cowling's large outline, are not drawn (inline style, so .sel never paints them) and are no keyboard stop. */
+const C7V_PAD={plan:{propeller:"both",nose_gear_fork:"start"}}, C7_PAD="fill:transparent;stroke:none;pointer-events:all";
+function c7Pads(q,how){
+  const [x0,y0,x1,y1]=c7Box(q), hz=x1-x0>=y1-y0, a0=hz?x0:y0, a1=hz?x1:y1, c0=(hz?y0:x0)-3, c1=(hz?y1:x1)+3, len=a1-a0, out=[], r=v=>Math.round(v*10)/10;
+  const pad=(s,e)=>out.push((hz?[[s,c0],[e,c0],[e,c1],[s,c1]]:[[c0,s],[c1,s],[c1,e],[c0,e]]).map(p=>r(p[0])+","+r(p[1])).join(" "));
+  pad(a0-10,a0+len/5); if(how==="both") pad(a1-len/5,a1+10); return out;
+}
 function c7View(k){
   if(C7V[k]) return C7V[k];
-  const V=C7D.views[k], reg=[], rows=[], L={ext:["","",""],int:["","",""]}; let tx="";
+  const V=C7D.views[k], reg=[], rows=[], L={ext:["","","",""],int:["","","",""]}, PAD=C7V_PAD[k]||{}; let tx="";
   V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
     const pts=r.slice(2), b=L[r[1]==="int"?"int":"ext"];
     pts.forEach((q,i)=>{ const t=c7Thin(q);
       b[t?2:0]+=`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" ${i?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${esc(p.ar)}"`} points="${q}"/>`;
-      if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`; });
+      if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`;
+      if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]]).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
     reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
   const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
