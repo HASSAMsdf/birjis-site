@@ -172,7 +172,8 @@ function c7FlyPanels(){
    As 169 flyHud and 163 fhPFD / fhStrip / fhWarn, with what the Cessna has: the airspeed in KIAS (fphKias; the simulator's IAS is
    KCAS) with the airspeed indicator's arcs and red line from the verified speed facts, no Mach and no radio altitude, an FMA without a
    thrust mode, RPM with its red line in place of N1, no gear or spoiler row, the fuel in US gallons (no flow or endurance figure:
-   those facts are not verified), a stall horn cue, a crosswind caution above the demonstrated crosswind (wind.max_demo_xwind), and no
+   those facts are not verified), a stall horn cue, OVER G (and a red G row) beyond the limit load (161 s.ev.overG, the verified load
+   factors), a crosswind caution above the demonstrated crosswind (wind.max_demo_xwind), and no
    ALPHA FLOOR, TAIL STRIKE, GEAR or FIFTY / TEN call-outs. Every number drawn is the simulation's state or a verified fact. */
 const c7FlyAStall=s=>{ const A=s.A; return (fphLerpArr(A.CLmax,s.flaps)-fphLerpArr(A.CL0,s.flaps))/A.CLa/FPH_D; };   /* the stall angle of attack at these flaps, degrees */
 const c7FlyHorn=(s,info)=>!s.ground&&(s.ev.stall||info.aoa>c7FlyAStall(s)-3);   /* the horn: within 3° of the stall angle (the strip's red AOA margin) */
@@ -215,7 +216,7 @@ function c7FlyStrip(g,x,y,sz,s,info,rows){
   const row=(lab,val,col,i)=>{ fhText(g,lab,0,i*sz*0.95,sz*0.62,"#9fb0c0","left"); fhText(g,val,sz*5.2,i*sz*0.95,sz*0.72,col,"right"); };
   row("FLAPS",A.flaps[Math.round(s.flaps)]+"°"+(Math.abs(s.flaps-Math.round(s.flaps))>0.05?"~":""),FH.grn,0);
   row("BRAKE",s.brake>0.05?"ON":"OFF",s.brake>0.05?FH.amb:FH.ink,1);
-  if(rows>2) row("AOA",info.aoa.toFixed(1)+"°",info.aoa>c7FlyAStall(s)-3?FH.red:FH.ink,2); if(rows>3) row("G",info.nz.toFixed(2),FH.ink,3);
+  if(rows>2) row("AOA",info.aoa.toFixed(1)+"°",info.aoa>c7FlyAStall(s)-3?FH.red:FH.ink,2); if(rows>3) row("G",info.nz.toFixed(2),s.ev.overG?FH.red:FH.ink,3);
   g.restore();
 }
 /* the fuel on board in US gallons (the tanks' kg over the fuel's weight per gallon, galKg), coloured by the shared low / critical rule */
@@ -225,7 +226,7 @@ function c7FlyFuel(g,x,y,sz,s){
 }
 function c7FlyWarn(g,W,H,s,info,t){
   const w=[], ev=s.ev, gnd=s.ground;
-  if(c7FlyHorn(s,info)) w.push(["STALL",FH.red]); if(ev.overspeed) w.push(["OVERSPEED",FH.red]); if(ev.flapWarn) w.push(["FLAPS OVERSPEED",FH.amb]);
+  if(c7FlyHorn(s,info)) w.push(["STALL",FH.red]); if(ev.overG) w.push(["OVER G",FH.red]); if(ev.overspeed) w.push(["OVERSPEED",FH.red]); if(ev.flapWarn) w.push(["FLAPS OVERSPEED",FH.amb]);
   if(info.agl<1000&&info.vs<-1800&&!gnd) w.push(["SINK RATE",FH.amb]); if(info.agl<300&&info.vs<-2500&&!gnd) w.push(["PULL UP",FH.red]);
   try{ feFuelWarns(w,FH); }catch(e){}
   if(c7FlyXwind(s)&&(gnd||info.agl<1000)) w.push(["CROSSWIND",FH.amb]);
@@ -336,4 +337,22 @@ const c7FlyGlide=s=>!s.ground&&s.eng[0]===false&&!(s.failDone&&s.failAt);   /* t
 سرعات هذه الطائرة من دليلها (سرعة مؤشرة): ${ref||"لا شيء"}.
 أحداث حديثة: ${FLY.evLog.slice(-4).join("، ")||"لا شيء"}.
 ${FLY.score?`نتيجة الهبوط: معدل النزول ${Math.round(FLY.score.sink)} قدم في الدقيقة، انحراف ${FLY.score.off.toFixed(1)} متر، اللمس بعد ${Math.round(FLY.score.td)} متر.\n`:""}قواعد: لا تخترع أرقاماً، ولا تذكر سرعة غير سرعات هذه الطائرة المذكورة. لا تتكلم عن رفع العجلات أو السبويلر أو عكس الدفع، فليست في هذه الطائرة. أجب بجملتين قصيرتين على الأكثر، بصيغة أمر مباشر وواضحة، بالعربية الفصحى المبسّطة، بلا رموز ولا اختصارات إنجليزية ولا أرقام طويلة، لأن الجواب سيُقال بصوتك. ${q?"سؤال الطالب: "+q:"ماذا يجب أن أفعل الآن؟"}`; };
+})();
+
+/* ---------- D8: beyond the limit load (161 s.ev.overG: the load factor past load.normal_pos_flaps_up, load.normal_pos_flaps_down with
+   any flaps, or load.normal_neg_flaps_up) ----------
+   The HUD shows OVER G and a red G row (c7FlyWarn, c7FlyStrip above); the coach says to ease the stick, with the limit that applies in
+   the caption (none for a negative load with flaps down: the negative limit fact is the flaps-up one); the AI's recent events get it
+   (FLY.evLog, once per excursion). */
+C7F_B.overg=["تجاوزت حد الحمل على هيكل الطائرة! خفّف حركة العصا بلطف.","Over the airframe's load limit! Ease off the stick gently."];
+{ const L={up:c7Fact("load.normal_pos_flaps_up"),dn:c7Fact("load.normal_pos_flaps_down"),neg:c7Fact("load.normal_neg_flaps_up")};
+  Object.keys(L).forEach(k=>{ if(L[k]) C7F_B["overg_"+k]=[`تجاوزت حد الحمل (${L[k]})! خفّف حركة العصا بلطف.`,`Over the load limit (${L[k]})! Ease off the stick gently.`]; }); }
+c7Extra(["overg","overg_up","overg_dn","overg_neg"].filter(k=>C7F_B[k]).map(k=>C7F_B[k]));
+(function(){
+  const oC=bobFlightCands, oE=flyEvents;
+  bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)||!s.ev.overG) return c;
+    const nz=s.last&&s.last.nz, cap=C7F_B[nz<0?(s.flaps>0?"":"overg_neg"):(s.flaps>0?"overg_dn":"overg_up")];
+    c.push({k:"overg",t:C7F_B.overg[0],p:3,cd:8000,c:cap?cap[0]:undefined}); return c; };
+  /* per frame, beside the touchdown and the crash (168 flyEvents): once per excursion past the limit */
+  flyEvents=function(){ const s=FLY.s; if(s&&c7Key(s.key)){ const o=!!s.ev.overG; if(o&&!s.c7og) FLY.evLog.push("over-g"); s.c7og=o; } return oE.apply(this,arguments); };
 })();
