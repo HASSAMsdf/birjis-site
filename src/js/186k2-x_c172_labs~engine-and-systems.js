@@ -1252,8 +1252,10 @@ LAB.heat_fire=function(P){
   /* ---- fueling ---- */
   function dFuel(g,W,H,st,C,M){
     var i=st.i|0, n=HF.F.length, bad=st.nob&&i>=3&&i<=5, hd=head(g,W,C,M,HF.c1,bad?HF.spark:HF.F[i],{line:bad?C.power:C.accent});
-    var x0=M.pad, x1=W-M.pad, wd=x1-x0, y0=hd.y0+2, y1=H-M.pad, ht=y1-y0, lw=M.ph?wd*0.44:wd*0.36, ax1=x1-lw-10;
-    var T=K.acFit("side",{x:x0,y:y0+6,w:(ax1-x0)*0.78,h:ht-20},{ax:0.2,ay:0.7}); if(!T) return;
+    /* a phone: three rows of the list across the top, the aircraft and the truck under them (side by side, the lines ran over both) */
+    var x0=M.pad, x1=W-M.pad, wd=x1-x0, y0=hd.y0+2, y1=H-M.pad, ht=y1-y0, rhP=Math.min(19,(ht-12)*0.3), aT=M.ph?y0+2+rhP*3+6:y0+6,
+      lw=M.ph?wd:wd*0.36, ax1=M.ph?x1:x1-lw-10;
+    var T=K.acFit("side",{x:x0,y:aT,w:(ax1-x0)*(M.ph?0.68:0.78),h:M.ph?y1-aT-12:ht-20},{ax:0.2,ay:0.7}); if(!T) return;
     var c=T.g, gy=T.Y(c.gy), pr=K.pc(T,"propeller"), pb=K.pb(T,"propeller"), cap=K.pc(T,"fuel_filler_cap"), mg=K.pc(T,"main_wheel_tire");
     /* propeller arc: keep out */
     if(pr){ g.save(); g.fillStyle=K.alpha(C.power,0.1); g.beginPath(); g.ellipse(pr[0]-2,pr[1],Math.max(10,pb[3]*0.32),pb[3]*0.6,0,PI*0.5,PI*1.5); g.fill(); g.strokeStyle=K.alpha(C.power,0.5); g.setLineDash([3,3]); g.stroke(); g.restore();
@@ -1272,7 +1274,7 @@ LAB.heat_fire=function(P){
     if(cap&&i>=4&&i<=5){ smoke(g,cap[0],cap[1]-4,24,st.fl,C,0.35,4); if(!M.ph) K.tx(g,HF.vap,cap[0]-10,cap[1]-30,{s:8.5,c:C.muted,a:"right"}); }
     if(bad&&cap){ var fl=0.5+0.5*Math.sin(st.fl*9); spark(g,cap[0]+3,cap[1]-6,12,C,fl); K.ping(g,cap[0]+3,cap[1]-6,12,st.fl,C.power); }
     if(i===0&&pr){ K.ping(g,pr[0],pr[1],10,st.fl,C.hyd); }
-    var rows=M.ph?5:n, rh=Math.min(22,(ht-12)/rows); steps(g,HF.F,i,x1-lw,x1,y0+2,rh,C,M,{max:rows}); K.dots(g,n,i,x1-lw/2,y1-3,C,{gap:Math.min(11,lw/n)});
+    var rows=M.ph?3:n, rh=M.ph?rhP:Math.min(22,(ht-12)/rows); steps(g,HF.F,i,x1-lw,x1,y0+2,rh,C,M,{max:rows}); K.dots(g,n,i,x1-lw/2,y1-3,C,{gap:Math.min(11,lw/n)});
   }
 
   /* ---- exhaust: muffler inside the shroud; a crack leaks gas into the heating air ---- */
@@ -1416,7 +1418,7 @@ LAB.heat_fire=function(P){
       else if(topic==="co") st.cv=ez(st.cv,coLvl(st),dt,0.9); },
     draw:function(g,W,H,st,C){ var M=K.m(W,H); if(topic==="exhaust") dExh(g,W,H,st,C,M); else if(topic==="cabinheat") dCab(g,W,H,st,C,M); else if(topic==="firewall") dFire(g,W,H,st,C,M); else if(topic==="co") dCO(g,W,H,st,C,M); else if(topic==="fire") dFires(g,W,H,st,C,M); else dFuel(g,W,H,st,C,M); },
     ro:function(st){
-      if(topic==="fueling"){ var i=st.i|0, bad=st.nob&&i>=3&&i<=5; return [[HF.rN,(i+1)+" / "+HF.F.length],[HF.rIt,HF.F[i]],[HF.rHz,bad?HF.spark:HF.hzNone]]; }
+      if(topic==="fueling"){ var i=st.i|0, bad=st.nob&&i>=3&&i<=5; return [[HF.rN,(i+1)+" / "+HF.F.length],[HF.rHz,bad?HF.spark:HF.hzNone]]; }   /* the item itself is the plate and the lit row */
       if(topic==="exhaust"){ var lv=exLvl(st); return [[HF.rCr,st.cr<=0?HF.noneC:nf(st.cr)+" % · "+G.rel],[HF.rPath,st.heat?HF.toCab:HF.ovb],[HF.rCO,lv>0.5?G.high:lv>0.15?MG.aMd:lv>0?G.low:G.none],[HF.rIns,HF.insT]]; }
       if(topic==="cabinheat"){ var kh=st.kh/100, ka=st.ka/100, t=kh/(kh+ka+0.15); return [[HF.rTemp,t>0.6?HF.warm:t>0.3?HF.mixed:HF.coolT],[HF.rDef,kh>0.02?G.on:G.off],[HF.rValve,kh>0.02?G.open:HF.sealed]]; }
       if(topic==="firewall") return [[HF.rFire,st.fo?HF.dying:HF.grow],[HF.rSm,(!st.ho||st.hole)?HF.smoke:HF.noSmoke],[HF.rFw,st.hole?HF.hole:HF.okS],[HF.rK,["A","B","C"][st.cls|0]+" · "+HF.K[st.cls|0]],[G.meaning,HF.kT]];
