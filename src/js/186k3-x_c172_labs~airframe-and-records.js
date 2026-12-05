@@ -1963,8 +1963,9 @@ var wbCalc=(function(){
     SLDG=T("الهبوط بعد استهلاك الوقود","Landing after the fuel burns"), STOW=T("الوزن الكلي","Total weight"), STOM=T("العزم الكلي (مثال)","Total moment (example)"), SENV=T("الغلاف (مثال)","Envelope (example)"),
     SIN=T("داخل الغلاف","Inside the envelope"), SOUT=T("خارج الغلاف","Outside the envelope"), SBOV=T("الأمتعة فوق الحد","Baggage over the limit"), SFUEL=T("وقود (مثال)","Fuel (example)"),
     SPIL=T("طيار وراكب","Pilot and passenger"), SFOUR=T("أربعة ركاب","Four people"), SHEAVY=T("أمتعة ثقيلة","Heavy baggage"), STO=T("الإقلاع","Take-off"), SLD=T("الهبوط","Landing"),
-    SOVW=T("الوزن فوق الحد","Weight over the limit"), SXAX=T("مركز الثقل ←","Centre of gravity →"), SUTZ=T("فئة المنفعة","Utility category");
+    SOVW=T("الوزن فوق الحد","Weight over the limit"), SXAX=T("→ مركز الثقل","Centre of gravity →"), SUTZ=T("فئة المنفعة","Utility category");
   return function(){ var wn=K.num("weight.max_takeoff_landing"), wu=K.num("weight.utility_takeoff"), bmax=K.num("bag.area1_max"), btot=K.num("bag.total_max"), r1=bagR("bag.area1_stations");
+    /* the chart is not mirrored (CG grows to the right): the axis arrow points right in both languages, at the right end of the Arabic label */
     var bArm=r1?(r1[0]+r1[1])/2:WBARM.bag, bLim=bmax!=null?Math.min(bmax,btot==null?bmax:btot):null, FUEL=240, BURN=150, wTop=wn;
     /* a generic round envelope in (CG in, W lb), not the aircraft's: the forward limit moves aft above a knee, the aft limit is constant.
        It hangs on the verified maximum weight: without it there is no envelope and no verdict */
