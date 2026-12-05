@@ -118,10 +118,18 @@ function c7FlySetup(el){
     }catch(e){ console.error(e); } };
 })();
 /* the Cessna's scenarios load its own fuel choice (anything but full tanks is the reduced load: the airliners' "auto" would give the
-   approach three quarters of an hour of fuel) and no freight; the airliner calls go through untouched */
+   approach three quarters of an hour of fuel) and no freight; the airliner calls go through untouched.
+   The autopilot's selected altitude at the start of the approach (the pattern altitude) and of the cruise (the cruise table's row) is a
+   fact that waits for review: s.c7altHide keeps it off every readout (the autopilot panel's ALT window, the selected-altitude box and
+   bug of the panel and of the compact HUD) until FPH_PROV marks the scenario's altitude show-safe (AMENDMENTS B1). The autopilot still
+   holds it; the flag goes once the selected altitude is the student's (an ALT press) or follows the aircraft (autopilot off, flyDom). */
+const c7AltSourced=n=>{ const A=FPH_AC.c172, R=A&&A.scn&&A.scn[n]; if(!R||R.alt===undefined) return false; let p=null; try{ p=FPH_PROV.c172["FPH_AC.c172.scn."+n+".alt"]; }catch(e){} return !(p&&p.show===true); };
+const c7AltHid=s=>!!(s&&s.c7altHide);
 (function(){
   const o=fphScenario;
-  fphScenario=function(key,name,op){ if(c7Key(key)){ op=Object.assign({},op||{}); op.fuel=op.fuel==="full"?"full":"std"; op.payload=0; } return o.call(this,key,name,op); };
+  fphScenario=function(key,name,op){ if(!c7Key(key)) return o.apply(this,arguments);
+    op=Object.assign({},op||{}); op.fuel=op.fuel==="full"?"full":"std"; op.payload=0; const s=o.call(this,key,name,op);
+    if(s&&s.ap&&c7AltSourced(s.scn)) s.c7altHide=true; return s; };
 })();
 /* no trip for the Cessna (the destinations assume an airliner's cruise): a local flight from the chosen airport */
 (function(){
@@ -163,9 +171,15 @@ function c7FlyPanels(){
   flyAction=function(a){ const s=FLY.s; if(!s||!c7Fly()) return oA.apply(this,arguments);
     if(a==="help"){ FLY.help=!FLY.help; const h=document.getElementById("fHelp"); if(h){ h.hidden=!FLY.help; h.innerHTML=FLY.help?c7FlyHelpHTML():""; } return; }
     const t=C7F_ACT[a==="spd+"||a==="spd-"?"athr":a]; if(t){ flyMsg(c7T(t),2.5); return; }
-    const m=/^alt([+-])$/.exec(a); if(m){ const ap=s.ap; ap.on=true; ap.alt=fphApAlt(s,ap.alt+(m[1]==="+"?1:-1)*(FLY.keys.Shift?500:100)).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
+    const m=/^alt([+-])$/.exec(a); if(m){ const ap=s.ap, b=c7AltHid(s)?Math.round(fphInfo(s).alt/100)*100:ap.alt;   /* a hidden scenario altitude: the first press starts from where it flies */
+      s.c7altHide=false; ap.on=true; ap.alt=fphApAlt(s,b+(m[1]==="+"?1:-1)*(FLY.keys.Shift?500:100)).v; ap.vert="ALT"; ap.appr=false; flyApRefresh(); return; }
     return oA.apply(this,arguments); };
-  flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
+  flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.c7altHide=false; s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
+})();
+/* the autopilot panel's ALT window: a dash while the selected altitude is the scenario's fact that waits for review (above) */
+(function(){
+  const o=flyApRefresh;
+  flyApRefresh=function(){ const r=o.apply(this,arguments); const s=FLY.s, e=document.getElementById("fa_alt"); if(e&&c7Fly()&&c7AltHid(s)) e.textContent="—"; return r; };
 })();
 
 /* ---------- the Cessna's compact HUD (the outside and chase views; the cockpit view draws the Cessna's own panel, 186n, and falls back to this HUD if that panel is hidden by an error) ----------
@@ -184,7 +198,7 @@ function c7FlyPFD(g,W,H,k,info,s,ils,bm){
   fhAttitude(g,cx,cy,R,info,ils,true);
   const kias=fphKias(s,info.ias), vne=sp.vne||A.Vmo, tx=cx-R-tw-R*0.1, fmt=v=>v>=20?String(Math.round(v)):"";
   fhTape(g,tx,cy,tw,th,kias,10,80,fmt,null,"L",kias>vne?FH.red:FH.ink);
-  fhTape(g,cx+R+R*0.1,cy,tw,th,info.alt,100,800,v=>String(Math.round(v)),ap.on?ap.alt:null,"R",FH.ink);
+  fhTape(g,cx+R+R*0.1,cy,tw,th,info.alt,100,800,v=>String(Math.round(v)),ap.on&&!c7AltHid(s)?ap.alt:null,"R",FH.ink);
   /* the airspeed indicator's markings on the tape's inner edge, outside the value box: white = flap operating range, green = normal
      operating range, yellow = caution range, red line = never exceed (speed.arc_white / arc_green / arc_yellow / vne, KIAS) */
   { const pp=th/80, x1=tx+tw, bh=Math.max(20,tw*0.34), y=v=>cy-(v-kias)*pp, bar=(a,c,w,o)=>{ if(!a) return; const y0=y(a[0]), y1=y(a[1]); g.fillStyle=c; g.fillRect(x1-(o||0)-w,y1,w,y0-y1); };

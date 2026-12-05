@@ -151,9 +151,10 @@ function c7GaPfd(g,h,info,s,ils,ts){
   g.save(); g.beginPath(); g.rect(ax,ty,aw,th); g.clip(); g.strokeStyle="#fff"; g.lineWidth=0.5; g.beginPath();
   for(let v=Math.floor((alt-320)/20)*20;v<=alt+320;v+=20){ const y=YA(v), l=v%100===0?2.2:1.1; g.moveTo(ax,y); g.lineTo(ax+l,y); } g.stroke();
   for(let v=Math.floor((alt-320)/100)*100;v<=alt+320;v+=100){ if(v<0) continue; fdTx(g,String(v),ax+aw-0.8,YA(v),3.5,"#fff","right",600,aw-3.4); }
-  { const y=fdC(YA(ap.alt),ty+1.2,ty+th-1.2); g.fillStyle=C.cy; g.fillRect(ax,y-1.6,1.2,3.2); }
+  const hid=c7AltHid(s);   /* the scenario's selected altitude is a fact that waits for review (186m): no bug, dashes in the box */
+  if(!hid){ const y=fdC(YA(ap.alt),ty+1.2,ty+th-1.2); g.fillStyle=C.cy; g.fillRect(ax,y-1.6,1.2,3.2); }
   g.restore();
-  g.fillStyle="#000"; g.fillRect(ax,ty-5.4,aw,4.8); g.strokeStyle="#59616a"; g.lineWidth=0.4; g.strokeRect(ax,ty-5.4,aw,4.8); fdTx(g,String(ap.alt),ax+aw/2,ty-3,3.8,C.cy);
+  g.fillStyle="#000"; g.fillRect(ax,ty-5.4,aw,4.8); g.strokeStyle="#59616a"; g.lineWidth=0.4; g.strokeRect(ax,ty-5.4,aw,4.8); fdTx(g,hid?"----":String(ap.alt),ax+aw/2,ty-3,3.8,C.cy);
   g.fillStyle="#000"; g.beginPath(); g.moveTo(ax-1.8,cy); g.lineTo(ax+0.4,cy-1.6); g.lineTo(ax+0.4,cy-3.6); g.lineTo(ax+aw+0.4,cy-3.6); g.lineTo(ax+aw+0.4,cy+3.6); g.lineTo(ax+0.4,cy+3.6); g.lineTo(ax+0.4,cy+1.6); g.closePath(); g.fill(); g.strokeStyle="#cfd6dc"; g.lineWidth=0.4; g.stroke();
   { const a=Math.max(0,Math.round(alt/20)*20), hun=Math.floor(a/100), ten=a%100; fdTx(g,String(hun),ax+aw*0.66,cy,4.8,"#fff","right",600,aw*0.62); fdTx(g,String(ten).padStart(2,"0"),ax+aw*0.68,cy,3.4,"#fff","left"); }
   fdTx(g,"FT",ax+aw/2,ty+th+2.6,2.9,C.gry);

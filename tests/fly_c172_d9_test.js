@@ -112,6 +112,11 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       // an approach: the localizer and glide slope on the PFD, the autopilot's modes
       await fly(pg, 'c172', 'approach'); await pg.evaluate('FLY.paused=true'); const ap = await pg.evaluate(FRAME), apS = await pg.evaluate(() => ({ ils: !!FD.ils, ap: FLY.s.ap.on }));
       ok(apS.ils && apS.ap && ['HDG', 'AP', 'ALT'].every(t => ap.t.includes(t)), `${L} on the approach the PFD shows the ILS deviation and the autopilot's modes (${ap.t.filter(t => /^[A-Z]{2,3}$/.test(t)).join(' ')})`);
+      // AMENDMENTS B1: the scenario's selected altitude (the pattern altitude, a fact that waits for review) is on no readout; an ALT press makes it the student's
+      const sel = await pg.evaluate(fr0 => { const f = new Function('return (' + fr0 + ')')(), s = FLY.s, e = () => document.getElementById('fa_alt').textContent;
+        const a = { hide: !!s.c7altHide, sourced: c7AltSourced('approach') && c7AltSourced('cruise'), fa: e(), box: f().t.includes('----') };
+        flyAction('alt+'); const t2 = f().t; return Object.assign(a, { fa2: e(), ap2: String(s.ap.alt), box2: t2.includes(String(s.ap.alt)) && !t2.includes('----') }); }, FRAME.toString());
+      ok(sel.hide && sel.sourced && sel.fa === '—' && sel.box && sel.fa2 === sel.ap2 && sel.box2, `${L} the approach's selected altitude (a needs_review fact) shows as dashes in the ALT window and the PFD box, and as the student's value after an ALT press (${JSON.stringify(sel)})`);
       await pg.evaluate('FLY.paused=false'); await draw(pg); await shot(pg, `d9_${lang}_${w}x${h}_approach`); await stop(pg);
       // D10: the seat view (the takeoff scenario on the runway, then looking left, the lowest tier, the chase view)
       await fly(pg, 'c172', 'takeoff'); await pg.evaluate('flyCockpitHide()');
