@@ -55,6 +55,28 @@ for (const [f, src] of Object.entries(SRC)) {
     for (const k of Object.keys(nd)) { const v = nd[k]; if (Array.isArray(v)) v.forEach((x) => walk(x, dd, nd)); else if (v && typeof v.type === 'string') walk(v, dd, nd); } })(ast, 0, null);
   ok(!late.length, `${f}: registers its English pairs at load, none from inside a readout, a frame or their helpers ${late.slice(0, 5).join(' | ')}`);
 }
+// the labs ship in the public page: no run of 5 Arabic words in a lab text (a label, a readout, a formula line, a description) is a run
+// of the paid Cessna text (lesson bodies, objectives, quizzes, the detailed part cards, the cockpit's subscriber modes), unless the
+// same run is public anyway (the catalog, cockpit.json, the glossary, the app's other sources)
+{ const NG = 5, rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+  const norm = (t) => String(t || '').replace(/\{\{[^}]*\}\}/g, ' | ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const grams = (t) => { const o = []; for (const seg of norm(t).split(/[^ء-ي\s]+/)) { const w = seg.split(/\s+/).filter(Boolean); for (let i = 0; i + NG <= w.length; i++) o.push(w.slice(i, i + NG).join(' ')); } return o; };
+  const walk = (o, f) => { if (typeof o === 'string') f(o); else if (Array.isArray(o)) o.forEach((x) => walk(x, f)); else if (o && typeof o === 'object') Object.values(o).forEach((x) => walk(x, f)); };
+  const paid = new Map(), pub = new Set(), add = (t, lab) => { for (const g of grams(t)) if (!paid.has(g)) paid.set(g, lab); };
+  for (const tr of ['engineer', 'pilot']) for (const f of fs.readdirSync(ROOT + '/content/c172/lessons/' + tr)) { if (!f.endsWith('.json')) continue; const L = rd(`content/c172/lessons/${tr}/${f}`);
+    walk({ o: L.objectives_ar, s: L.summary_ar, b: L.body, q: L.quiz, n: L.needs_review }, (t) => add(t, L.id)); }
+  for (const f of fs.readdirSync(ROOT + '/content/c172/parts')) { if (!f.endsWith('.json')) continue; const P = rd('content/c172/parts/' + f);
+    for (const k of ['description_ar', 'location_ar', 'inspection_ar', 'pilot_notes_ar', 'inspection_points_ar']) walk(P[k], (t) => add(t, P.id)); }
+  walk(rd('content/c172/cockpit-modes.json'), (t) => add(t, 'cockpit modes'));
+  const js = (d) => fs.readdirSync(ROOT + '/' + d).filter((f) => f.endsWith('.json')).map((f) => d + '/' + f);
+  for (const f of [...js('content/catalog'), 'content/c172/cockpit.json', 'content/glossary.json', ...(fs.existsSync(ROOT + '/content/glossary.d') ? js('content/glossary.d') : [])]) walk(rd(f), (t) => grams(t).forEach((g) => pub.add(g)));
+  for (const f of fs.readdirSync(ROOT + '/src/js')) if (f.endsWith('.js') && !/^186k\d-/.test(f)) grams(fs.readFileSync(ROOT + '/src/js/' + f, 'utf8')).forEach((g) => pub.add(g));
+  const hits = [];
+  for (const [f, src] of Object.entries(SRC)) { let ast; try { ast = acorn.parse(src, { ecmaVersion: 2018 }); } catch (e) { continue; }
+    (function each(nd) { if (!nd || typeof nd.type !== 'string') return; const t = nd.type === 'Literal' && typeof nd.value === 'string' ? nd.value : nd.type === 'TemplateElement' ? nd.value.cooked || '' : null;
+      if (t) for (const g of grams(t)) if (paid.has(g) && !pub.has(g)) hits.push(`${f.replace(/^js\//, '').slice(0, 6)} ${paid.get(g)} «${g}»`);
+      for (const k of Object.keys(nd)) { const v = nd[k]; if (Array.isArray(v)) v.forEach(each); else if (v && typeof v.type === 'string') each(v); } })(ast); }
+  ok(paid.size > 50000 && !hits.length, `no run of ${NG} words in a lab text is a run of the paid Cessna text (${paid.size} runs) ${hits.slice(0, 6).join(' | ')}`); }
 
 // ---- 2. in a vm with nothing but a window
 const writes = new Set(); let LABS = {}, MAP = {};

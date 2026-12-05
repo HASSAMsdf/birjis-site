@@ -294,9 +294,9 @@ var CI={c1:a("اختبار الانضغاط التفاضلي","Differential comp
  probe:a("المنظار","Probe"),view:a("ما يراه المنظار","What the probe sees"),
  kind:a("نوع الترسب","Deposit type"),K:[a("طبيعي","Normal"),a("اتساخ بالكربون","Carbon fouling"),a("اتساخ بالزيت","Oil fouling"),a("اتساخ بالرصاص","Lead fouling"),a("أقطاب متآكلة","Worn electrodes")],
  Kd:[a("بني أو رمادي خفيف","Light tan or grey"),a("سخام أسود جاف","Dry black soot"),a("أسود مبتل لزج","Wet sticky black"),a("رمادي أو مصفرّ صلب","Hard grey or yellowish"),a("فجوة متسعة","Gap grown wide")],
- Kc:[a("احتراق سليم","Healthy combustion"),a("خليط غني أو خمول طويل","Rich mixture or long idling"),a("زيت يتجاوز الحلقات أو الأدلة","Oil past rings or guides"),a("رصاص الوقود مع تشغيل بارد غني","Fuel lead with cold rich running"),a("شمعة قديمة","Old plug")],
+ Kc:[a("احتراق سليم","Healthy combustion"),a("خمول طويل أو خليط غني","Rich mixture or long idling"),a("زيت يتجاوز الحلقات أو الأدلة","Oil past rings or guides"),a("رصاص الوقود مع تشغيل بارد غني","Fuel lead with cold rich running"),a("شمعة قديمة","Old plug")],
  Kw:[a("—","—"),a("كل الشمعات","All plugs"),a("الشمعات السفلية أكثر","Mostly the bottom plugs"),a("الشمعات السفلية أكثر","Mostly the bottom plugs"),a("كل الشمعات","All plugs")],
- rot:a("دوّر الشمعات","Rotate the plugs"),top:a("علوي","Top"),bot:a("سفلي","Bottom"),rule:a("من الأعلى إلى الأسفل ومن قطبية إلى أخرى","Top to bottom and to the other polarity"),
+ rot:a("دوّر الشمعات","Rotate the plugs"),top:a("علوي","Top"),bot:a("سفلي","Bottom"),rule:a("الأعلى ينزل إلى الأسفل، والقطبية تتبدّل","Top to bottom and to the other polarity"),
  rK:a("الترسب","Deposit"),rLo:a("السبب","Cause"),rWhere:a("أين يكثر","Where it is common"),rRu:a("قاعدة التدوير","Rotation rule"),rN:a("مرات التدوير","Rotations"),
  gap:a("الفجوة","Gap"),ins:a("العازل","Insulator"),ce:a("القطب الأوسط","Centre electrode"),ge:a("قطب الأرضي","Ground electrode"),shunt:a("الشرارة تهرب عبر الترسب","Spark escapes through the deposit"),
  rk:a("حامل مرقّم","Numbered tray")};
@@ -468,7 +468,7 @@ var MG={c1:a("مغناطيسان وشمعتان لكل أسطوانة","Two magn
  c3:a("الإشعال الإلكتروني","Electronic ignition"),c4:a("شجرة تشخيص التشغيل","Run-up troubleshooting tree"),c5:a("فحص ما قبل الإقلاع","Before-takeoff check"),
  key:a("موضع المفتاح","Switch position"),plead:a("سلك أرضي مقطوع (الأيمن)","Broken ground lead (right)"),ml:a("المغناطيس الأيسر","Left magneto"),mr:a("المغناطيس الأيمن","Right magneto"),
  gnd:a("مؤرَّض","Grounded"),hot:a("غير مؤرَّض: المروحة حيّة","Not grounded: the propeller is live"),pl:a("السلك الأرضي","Ground lead"),sw:a("مفتاح الإشعال","Ignition switch"),
- both:a("الاثنان","Both"),left:a("الأيسر","Left"),right:a("الأيمن","Right"),fire2:a("شمعتان في كل أسطوانة","Two plugs in every cylinder"),fire1:a("شمعة واحدة في كل أسطوانة","One plug in every cylinder"),
+ both:a("الاثنان","Both"),left:a("الأيسر","Left"),right:a("الأيمن","Right"),fire2:a("شمعتان في كل أسطوانة","Two plugs in every cylinder"),fire1:a("كل أسطوانة بشمعة واحدة","One plug in every cylinder"),
  fire0:a("لا شرارة","No spark"),rMag:a("المغناطيس العامل","Magneto firing"),rPl:a("الشمعات التي تشتعل","Plugs firing"),rCnt:a("المغناطيسان · الشمعات لكل أسطوانة","Magnetos · plugs per cylinder"),
  spring:a("نابض يعيده إلى BOTH","Spring returns it to BOTH"),start:a("بادئ التشغيل","Starter"),
  f0:a("طبيعي","Normal"),f1:a("لا هبوط على R","No drop on R"),f2:a("هبوط كبير وخشونة على L","Big drop and roughness on L"),
@@ -701,7 +701,7 @@ var IN={c1:a("المكربن في 172N/P الأقدم","The carburettor on the o
  thr:a("الخانق","Throttle"),mix:a("الخليط","Mixture"),heat:a("تسخين المكربن","Carburettor heat"),
  ven:a("الاختناق","Venturi"),noz:a("فوهة الوقود","Fuel nozzle"),bowl:a("حجرة العوامة","Float chamber"),flt:a("العوامة","Float"),
  tv:a("صمام الخانق","Throttle valve"),toCyl:a("إلى الأسطوانات","To the cylinders"),grav:a("من الخزانين بالجاذبية","From the tanks by gravity"),
- cold:a("هواء مُرشَّح","Filtered air"),hot:a("هواء ساخن من حول العادم","Hot air from around the exhaust"),
+ cold:a("هواء مُرشَّح","Filtered air"),hot:a("هواء يسخن حول العادم","Hot air from around the exhaust"),
  rSuc:a("انخفاض الضغط في الاختناق","Pressure drop in the venturi"),rFuel:a("تدفق الوقود","Fuel flow"),rAir:a("مصدر الهواء","Air source"),rMix:a("الخليط","Mixture"),
  rich:a("غني","Rich"),lean:a("فقير","Lean"),cut:a("قطع الوقود","Fuel cut-off"),best:a("قريب من أفضل قدرة","Near best power"),
  hotLoss:a("هواء أقل كثافة: قدرة أقل قليلاً","Less dense air: a little less power"),
@@ -1194,16 +1194,16 @@ LAB.oil_system=function(P){
    this lab). Checklist lines are short paraphrases of the logic; the reference is always the aircraft's own POH.
    ===================================================================================================================== */
 var HF={c1:a("التزود بالوقود بأمان","Fueling safely"),c2:a("العادم وغلاف التسخين","The exhaust and the heater shroud"),c3:a("التدفئة والتهوية وإزالة الضباب","Heating, ventilation and defrost"),
- c4:a("الجدار الناري ومثلث الحريق","The firewall and the fire triangle"),c5:a("أول أكسيد الكربون في المقصورة","Carbon monoxide in the cabin"),c6:a("الحرائق: المنطق خطوة خطوة","Fires: the logic step by step"),
+ c4:a("الجدار الناري ومثلث الحريق","The firewall and the fire triangle"),c5:a("أول أكسيد الكربون داخل المقصورة","Carbon monoxide in the cabin"),c6:a("الحرائق: المنطق خطوة خطوة","Fires: the logic step by step"),
  F:[a("المحرك والمفاتيح مطفأة، لا ركاب","Engine and switches off, no passengers"),a("المطفأة جاهزة، لا لهب","Extinguisher ready, no flame"),a("المركبة تستطيع الابتعاد فوراً","The truck can drive away at once"),
-    a("سلك الربط من المركبة إلى الطائرة","Bonding wire from the truck to the aircraft"),a("ربط الفوهة قبل فتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
+    a("سلك الربط من المركبة إلى الطائرة","Bonding wire from the truck to the aircraft"),a("اربط الفوهة ثم افتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
     a("أغلق الغطاء ثم افصل الربط بالعكس","Close the cap, then unbond in reverse order")],
  nob:a("بلا سلك ربط","No bonding wire"),spark:a("شرارة ساكنة فوق أبخرة الوقود","Static spark over fuel vapour"),arc:a("قوس المروحة","Propeller arc"),ext:a("مطفأة","Extinguisher"),
  truck:a("مركبة الوقود","Fuel truck"),bond:a("سلك الربط","Bonding wire"),vap:a("أبخرة","Vapour"),rHz:a("الخطر","Hazard"),hzNone:a("مضبوط","Controlled"),rN:a("الخطوة","Step"),rIt:a("البند","Item"),
  /* exhaust */
  riser:a("الأنابيب الصاعدة","Risers"),muf:a("الكاتم","Muffler"),shr:a("غلاف التسخين","Heater shroud"),tail:a("أنبوب العادم","Tailpipe"),crack:a("شق في الكاتم","Muffler crack"),
  heat:a("التدفئة","Cabin heat"),toCab:a("إلى المقصورة","To the cabin"),ovb:a("إلى الخارج","Overboard"),fresh:a("هواء خارجي","Outside air"),gas:a("غاز العادم","Exhaust gas"),
- rCr:a("الشق","Crack"),rCO:a("أول أكسيد الكربون إلى المقصورة","Carbon monoxide to the cabin"),rPath:a("مسار هواء الغلاف","Shroud air path"),rIns:a("الفحص","Inspection"),
+ rCr:a("الشق","Crack"),rCO:a("أول أكسيد الكربون يصل المقصورة","Carbon monoxide to the cabin"),rPath:a("مسار هواء الغلاف","Shroud air path"),rIns:a("الفحص","Inspection"),
  insT:a("انزع الغلاف: الشق لا يُرى من الخارج","Remove the shroud: the crack is hidden"),soot:a("ترسبات رمادية أو سخام = تسرب","Grey deposits or soot = leak"),noneC:a("لا شق","No crack"),
  /* cabin heat */
  kH:a("مقبض التدفئة","Cabin heat knob"),kA:a("مقبض الهواء","Cabin air knob"),inl:a("مدخل الغطاء","Cowling inlet"),fwv:a("صمام الجدار الناري","Firewall valve"),
@@ -1224,7 +1224,7 @@ var HF={c1:a("التزود بالوقود بأمان","Fueling safely"),c2:a("ا
  /* fire */
  kind:a("الحريق","The fire"),FK:[a("حريق عند التشغيل","Fire during start"),a("حريق المحرك في الجو","Engine fire in flight"),a("حريق كهربائي","Electrical fire")],
  FS:[[a("استمر بالتدوير ببادئ التشغيل","Keep cranking with the starter"),a("إن اشتغل: لحظات ثم أطفئه وافحص","If it starts: briefly, then shut down and inspect"),a("إن لم يشتغل: اقطع الوقود والكهرباء","If not: cut off fuel and electricity"),a("أخلِ الطائرة واستعمل المطفأة","Evacuate and use the extinguisher")],
-     [a("الخليط إلى القطع","Mixture to cut-off"),a("صمام الوقود مغلق والمضخة مطفأة","Fuel valve off, pump off"),a("المفتاح الرئيسي كما تطلب القائمة","Master switch as the checklist says"),a("التدفئة والهواء مغلقة","Heat and air closed"),a("انزلق ونفّذ هبوطاً اضطرارياً","Glide and make a forced landing")],
+     [a("الخليط إلى القطع","Mixture to cut-off"),a("صمام الوقود مغلق والمضخة مطفأة","Fuel valve off, pump off"),a("المفتاح الرئيسي حسب القائمة","Master switch as the checklist says"),a("التدفئة والهواء مغلقة","Heat and air closed"),a("انزلق ونفّذ هبوطاً اضطرارياً","Glide and make a forced landing")],
      [a("الرئيسي والبطارية الاحتياطية: إطفاء","Master and standby battery off"),a("فتحات الهواء والتدفئة مغلقة","Vents and heat closed"),a("المطفأة إن بقيت النار","Extinguisher if the fire remains"),a("بعد الإطفاء: هوِّ المقصورة","After it is out: ventilate"),a("اهبط في أقرب وقت","Land as soon as possible")]],
  logic:a("اقطع ما يغذيها، امنع الدخان، اهبط","Cut what feeds it, keep smoke out, land"),rK2:a("نوع الحريق","Fire type"),rLog:a("المنطق","The logic"),poh:a("المرجع: قائمة POH","Reference: the POH checklist")};
 
@@ -1601,7 +1601,7 @@ LAB.prop_vib=function(P){
    tanks → selector → reservoir → aux pump → shutoff → strainer (firewall) → engine pump → fuel/air unit → distribution valve → nozzles.
    ===================================================================================================================== */
 var FB="#4A8FE0", FJ="#D8C98C", FW="#CFE3EE", FSED="#7A5C3A";   /* avgas blue, jet fuel straw, water, sediment (physical colours) */
-var FS={capL:a("مسار الوقود من الخزانين إلى الفوهات","Fuel path from the tanks to the nozzles"),capS:a("عينة الوقود في الكأس","Fuel sample in the cup"),
+var FS={capL:a("طريق الوقود من الخزانين حتى الفوهات","Fuel path from the tanks to the nozzles"),capS:a("عينة الوقود في الكأس","Fuel sample in the cup"),
  capG:a("الكمية المقيسة والمحسوبة","Measured and computed quantity"),capP:a("الوقود للطيار","Fuel for the pilot"),capC:a("فحص الوقود قبل الطيران","Preflight fuel check"),
  tL:a("الخزان الأيسر","Left tank"),tR:a("الخزان الأيمن","Right tank"),vent:a("التهوية","Vent"),sel:a("المنتقي","Selector"),res:a("الخزان الاحتياطي","Reservoir"),
  aux:a("المضخة الإضافية","Aux pump"),shut:a("صمام القطع","Shutoff valve"),str:a("المصفاة","Strainer"),edp:a("مضخة المحرك","Engine pump"),fcu:a("وحدة الوقود والهواء","Fuel/air unit"),
@@ -1619,7 +1619,7 @@ var FS={capL:a("مسار الوقود من الخزانين إلى الفوها�
  wL:a("طبقة ماء في القاع","Water layer at the bottom"),wD:a("قطرات في القاع","Droplets at the bottom"),wN:a("لا ماء","No water"),col:a("اللون","Colour"),
  blue:a("أزرق","Blue"),clear:a("شفاف أو مائل للصفرة","Clear or straw"),dec:a("القرار","Decision"),rep:a("كرر من النقطة نفسها","Repeat from the same point"),
  clean:a("نظيفة: النقطة التالية","Clean: next point"),nogo:a("لا تطير حتى يُحسم","No flight until resolved"),smell:a("شمّ الرائحة أيضاً","Smell it too"),
- when:a("قبل كل رحلة وبعد كل تزود","Before every flight and after every refuelling"),pts:a("نقاط التصريف حسب طائرتك","Drain points per your aircraft"),
+ when:a("قبل الرحلات كلها وبعد أي تزوّد","Before every flight and after every refuelling"),pts:a("نقاط التصريف حسب طائرتك","Drain points per your aircraft"),
  /* gauge */
  sender:a("مرسل العوامة","Float sender"),float:a("العوامة","Float"),wiper:a("مقاومة متغيرة","Variable resistor"),disp:a("شاشة العرض","Display"),meas:a("مقيس","Measured"),
  comp:a("محسوب","Computed"),act:a("الفعلي","Actual"),totz:a("مجمّع الوقود","Fuel totalizer"),start:a("رقم البداية","Start figure"),actN:a("الفعلي الآن","Actual now"),
@@ -1633,8 +1633,8 @@ var FS={capL:a("مسار الوقود من الخزانين إلى الفوها�
  stop:a("المحرك يتوقف","Engine stops"),mark:a("علامة التعبئة المخفضة","Reduced-fill mark"),preset:a("ضبط المجمّع","Totalizer preset"),eng2:a("المحرك","Engine"),
  cap28:a("السعة","Capacity"),now:a("القابل للاستعمال الآن","Usable now"),
  /* checks */
- C:[a("الكمية بالعين والمسطرة","Quantity by eye and dipstick"),a("الغطاء ومانعه محكمان","Cap and seal secure"),a("عينات من كل نقاط التصريف","Samples from every drain"),
-    a("فتحة التهوية مفتوحة","Vent opening clear"),a("اضبط المجمّع على الكمية الفعلية","Set the totalizer to the actual fuel")],
+ C:[a("الكمية بالعين والمسطرة","Quantity by eye and dipstick"),a("الغطاء ومانعه محكمان","Cap and seal secure"),a("عيّنة من كل نقطة تصريف","Samples from every drain"),
+    a("فتحة التهوية مفتوحة","Vent opening clear"),a("اضبط المجمّع على الكمية الموجودة","Set the totalizer to the actual fuel")],
  tCap:a("الغطاء مرتخٍ","Cap loose"),capW:a("الغطاء المرتخي يُدخل ماء المطر","A loose cap lets rain in"),dip:a("مسطرة القياس","Dipstick"),
  rCap:a("الغطاء","Cap"),secure:a("محكم","Secure"),loose:a("مرتخٍ","Loose"),rVent:a("التهوية","Vent"),clr:a("مفتوحة","Clear"),blk:a("مسدودة","Blocked"),
  airIn:a("الهواء يدخل مكان الوقود","Air replaces the fuel"),full:a("تعبئة كاملة","Full tanks"),rStep:a("الخطوة","Step"),rChk:a("الفحص","Check")};
@@ -2804,7 +2804,7 @@ var PF={capP:a("شاشة الطيران الرئيسية","Primary flight displa
  /* esp */
  tAp:a("الطيار الآلي","Autopilot"),tEsp:a("نظام الحماية","Stability protection"),pSlow:a("يدوي وبطيء","Hand flying, slow"),pAp:a("الطيار الآلي يعمل","Autopilot on"),
  act:a("الحماية تدفع المقدمة للأسفل بلطف","Protection nudges the nose down gently"),idle:a("الحماية تراقب","Protection is watching"),apOn:a("الطيار الآلي يطير: الحماية لا تتدخل","Autopilot flying: protection stays out"),
- off:a("الحماية مطفأة","Protection off"),light:a("قوة خفيفة يمكن التغلب عليها","A light force you can overpower"),prot:a("الحماية تعمل؟","Protection active?"),lim:a("حد السرعة المنخفضة","Low-speed value"),
+ off:a("الحماية مطفأة","Protection off"),light:a("قوة خفيفة تتغلب عليها بيدك","A light force you can overpower"),prot:a("الحماية تعمل؟","Protection active?"),lim:a("حد السرعة المنخفضة","Low-speed value"),
  modes:a("شريط الأنماط","Mode strip"),push:a("دفع خفيف","Light push"),
  /* unusual */
  cB0:a("الميل في البداية","Bank at the start"),pNH:a("أنف مرتفع","Nose high"),pNL:a("أنف منخفض","Nose low"),rec:a("استعِد","Recover"),
@@ -3002,7 +3002,7 @@ var AV={capL:a("الشاشتان والوحدات البعيدة","The two displ
  LOST:[a("السرعة والارتفاع والسرعة العمودية","Airspeed, altitude and vertical speed"),a("الموقف والاتجاه","Attitude and heading"),a("الاتجاه","Heading"),a("شريط المحرك","Engine strip"),
     a("الاتصال والملاحة","Radios and navigation"),a("رد المرسل للرادار","Transponder reply to radar"),a("توزيع الصوت","Audio routing")],
  lost:a("المفقود","Lost"),still:a("ما زال يعمل","Still working"),rest:a("بقية العرض","The rest of the display"),allOk:a("كل البيانات تصل","All data arriving"),
- xMsg:a("X حمراء: المعلومة لا الطائرة","Red X: the data, not the aircraft"),src:a("ابدأ من المصدر لا من الشاشة","Start from the source, not the display"),disp:a("حجم الشاشة","Display size"),
+ xMsg:a("X حمراء: المعلومة لا الطائرة","Red X: the data, not the aircraft"),src:a("ابدأ بالمصدر قبل الشاشة","Start from the source, not the display"),disp:a("حجم الشاشة","Display size"),
  /* hazard */
  cAlt:a("ارتفاعك","Your altitude"),tTrf:a("الحركة الجوية","Traffic"),tTer:a("التضاريس","Terrain"),tWx:a("الطقس عبر وصلة البيانات","Datalink weather"),
  lFar:a("حركة بعيدة","Distant traffic"),lNear:a("حركة قريبة","Nearby traffic"),lTA:a("تنبيه حركة","Traffic advisory"),lRed:a("أحمر: عند ارتفاعك أو أعلى","Red: at or above you"),

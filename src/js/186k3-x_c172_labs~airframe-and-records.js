@@ -869,7 +869,7 @@ var rkCheck=(function(){
     ctl:[{k:"n",ar:SITEM,min:0,max:IT.length-1,step:1,v:2,f:function(v){ return NL[v|0]; }}],
     tog:[{k:"rd",ar:SRD,v:true},{k:"intr",ar:SIN,v:false}],
     pre:[{ar:SDV,set:{rd:false,n:IT.length-1}},{ar:SBACK,set:{intr:true,n:5}}],
-    eq:[T("اقرأ ثم نفّذ: اقرأ البند ونفّذه ثم انتقل إلى التالي","Read-do: read an item, do it, then the next"),T("نفّذ ثم تحقق: نفّذ التسلسل من الذاكرة ثم اقرأ القائمة لتأكيد كل بند","Do-verify: do the flow from memory, then read the list to confirm each item")],
+    eq:[T("اقرأ ثم نفّذ: بند يُقرأ ويُنفّذ، وبعده البند التالي","Read-do: read an item, do it, then the next"),T("نفّذ ثم تحقق: نفّذ التسلسل من الذاكرة ثم اقرأ القائمة لتأكيد كل بند","Do-verify: do the flow from memory, then read the list to confirm each item")],
     init:function(st){ st.ph=0; st.py=-1; },
     calc:function(st){ st.back=st.intr&&st.n>=4; st.ptr=st.back?3:st.n; },
     step:function(st,dt){ st.ph+=dt; },
@@ -1149,7 +1149,7 @@ var hwHose=(function(){
     ctl:[{k:"tw",ar:STW,min:0,max:360,step:30,v:180,f:function(v){ return K.nf(v,0)+"°"; }}],
     tog:[{k:"bnd",ar:SBND,v:false},{k:"ovt",ar:SOVT,v:false}],
     pre:[{ar:SOK,set:{tw:0,bnd:false,ovt:false}}],
-    eq:[T("خط العلامة المستقيم يعني أن الخرطوم غير ملتوٍ","A straight lay line means no twist"),T("اترك ارتخاءً: الخرطوم يقصر قليلاً تحت الضغط","Leave slack: a hose shortens a little under pressure")],
+    eq:[T("خط العلامة المستقيم يعني أن الخرطوم غير ملتوٍ","A straight lay line means no twist"),T("اترك ارتخاءً: تحت الضغط يقصر الخرطوم قليلاً","Leave slack: a hose shortens a little under pressure")],
     init:function(st){ st.ph=0; st.twv=0; st.bv=0; },
     calc:function(st){ st.v=st.ovt?SCRK:st.bnd?SKINK:st.tw>=30?STWIST:SOK; },
     step:function(st,dt){ st.ph+=dt; st.twv=ez(st.twv,st.tw,dt,3); st.bv=ez(st.bv,st.bnd?1:0,dt,3); },
@@ -1365,7 +1365,7 @@ var smBend=(function(){
 
 /* --- composite: tap test along a panel; a delamination sounds dull --- */
 var smComp=(function(){
-  var CAP=T("فحص النقر على قطعة مركبة","Tap test on a composite part"), SX=T("موضع النقر","Tap position"), SDEL=T("انفصال بين الطبقات","Delamination"),
+  var CAP=T("فحص النقر لقطعة مركّبة","Tap test on a composite part"), SX=T("موضع النقر","Tap position"), SDEL=T("انفصال بين الطبقات","Delamination"),
     SCLR=T("صوت حاد صافٍ","Clear, sharp sound"), SDULL=T("صوت مكتوم: انفصال محتمل","Dull sound: likely delamination"), SSND=T("الصوت","Sound"), SFND=T("ما وجدته","Finding"),
     SOK=T("طبقات ملتصقة","Layers bonded"), SMARK=T("علّم المنطقة وافحص بطريقة أدق","Mark the area and use a finer method"), SPLY=T("طبقات الألياف","Fibre plies");
   return function(){ return {
@@ -1888,7 +1888,7 @@ var wbEquip=(function(){
   return function(){ var mtw=K.num("weight.max_takeoff_landing"); return {
     ctl:[{k:"w",ar:SW,min:1,max:40,step:1,v:12,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"a",ar:SA,min:-20,max:230,step:1,v:150,f:function(v){ return K.nf(v,0)+" in · "+WB.ex; }}],
     tog:[{k:"old",ar:SOLD,v:true}], act:{ar:SADD,fn:function(st){ st.adds=(st.adds||[]).concat([{w:st.w,a:st.a}]); if(st.adds.length>3) st.adds=st.adds.slice(1); st.drop=1; }},
-    eq:["new CG = (W0 × CG0 ± w × a) / (W0 ± w)",T("نقل وزن إلى الخلف ينقل مركز الثقل إلى الخلف","Moving weight aft moves the CG aft")],
+    eq:["new CG = (W0 × CG0 ± w × a) / (W0 ± w)",T("وزن يُنقل إلى الخلف يأخذ مركز الثقل معه إلى الخلف","Moving weight aft moves the CG aft")],
     init:function(st){ st.ph=0; st.adds=[]; st.drop=0; st.cgv=null; },
     calc:function(st){ var W=WBW0, Mm=WBW0*WBCG0, ow=8; if(!st.old){ W-=ow; Mm-=ow*WBARM.old; } (st.adds||[]).forEach(function(d){ W+=d.w; Mm+=d.w*d.a; });
       st.W1=W; st.cg1=Mm/W; st.dcg=st.cg1-WBCG0; st.ul=mtw!=null?mtw-W:null; },
@@ -2405,7 +2405,7 @@ var ctBal=(function(){
   return function(){ return {
     ctl:[{k:"paint",ar:SPAINT,min:0,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" % · "+CT.rel; }},{k:"pos",ar:SPOS,min:10,max:100,step:5,v:70,f:function(v){ return K.nf(v,0)+" % · "+CT.rel; }}],
     tog:[{k:"reb",ar:SREB,v:false}],
-    eq:[T("عزم المفصل = الوزن × المسافة خلف المفصل (نسبي)","Hinge moment = weight × distance behind the hinge (relative)"),T("افحص الاتزان الساكن بعد أي طلاء أو إصلاح لسطح تحكم","Check static balance after any paint or repair on a control surface")],
+    eq:[T("عزم المفصل = الوزن × المسافة خلف المفصل (نسبي)","Hinge moment = weight × distance behind the hinge (relative)"),T("افحص الاتزان الساكن لسطح التحكم بعد طلائه أو إصلاحه","Check static balance after any paint or repair on a control surface")],
     init:function(st){ st.ph=0; st.av=0; st.aw=0; },
     calc:function(st){ st.m=st.paint*st.pos/100*(st.reb?0:1); st.over=st.m>15; },
     step:function(st,dt){ st.ph+=dt; var tg=cl(st.m*0.25,0,14), a=(tg-st.av)*30-st.aw*4; st.aw+=a*dt; st.av+=st.aw*dt; },
@@ -2442,7 +2442,7 @@ var ctBal=(function(){
 /* --- yoke: rotation → ailerons, push/pull → elevator; the internal lock holds both, not the rudder --- */
 var ctYoke=(function(){
   var CAP=T("عمود التحكم وقفل التحكم","Control column and lock"), SROT=T("تدوير العجلة","Wheel rotation"), SPP=T("سحب ودفع","Pull and push"), SNOTL=T("غير مقفلة بالقفل الداخلي","Not held by the internal lock"),
-    SFLAG=T("العلم: أزل القفل قبل التشغيل","Flag: remove before engine start"), SLOCKM=T("القفل يمسك الجنيحين ودفة الارتفاع فقط","The lock holds the ailerons and elevator only"),
+    SFLAG=T("العلم: أزل القفل قبل التشغيل","Flag: remove before engine start"), SLOCKM=T("القفل للجنيحين ودفة الارتفاع فقط","The lock holds the ailerons and elevator only"),
     SFREE=T("افحص الحرية والاتجاه الصحيح","Check freedom and correct direction"), SPANEL=T("لوحة العدادات","Instrument panel");
   return function(){ return {
     ctl:[{k:"roll",ar:SROT,min:-100,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"pitch",ar:SPP,min:-100,max:100,step:5,v:-30,f:function(v){ return K.nf(v,0)+" %"; }}],
@@ -2535,7 +2535,7 @@ var cbInspect=(function(){
   return function(){ return {
     ctl:[{k:"pos",ar:SPOS,min:0,max:100,step:1,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"eng",ar:SENG,min:0,max:100,step:5,v:80,f:function(v){ return K.nf(v,0)+" % · "+S.rel; }}],
     tog:[{k:"fault",ar:SFAULT,v:true},{k:"clip",ar:SCLIP,v:true}],
-    eq:[T("مرّر قطعة قماش على الكابل: الأسلاك المقطوعة تعلق بها","Run a cloth along the cable: broken wires snag it"),T("يجب أن تتجاوز الأطراف المسننة ثقب الفحص، ثم أمّن الجلبة","The threaded ends must reach past the inspection hole, then safety the barrel")],
+    eq:[T("مرّر قماشة على طول الكابل: الأسلاك المقطوعة تعلق بها","Run a cloth along the cable: broken wires snag it"),T("يجب أن تتجاوز الأطراف المسننة ثقب الفحص، ثم أمّن الجلبة","The threaded ends must reach past the inspection hole, then safety the barrel")],
     init:function(st){ st.ph=0; },
     calc:function(st){ st.snag=st.fault&&Math.abs(st.pos-62)<7; st.low=st.eng<50; },
     step:function(st,dt){ st.ph+=dt; },
