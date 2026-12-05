@@ -1,0 +1,9 @@
+[
+ {"id": "private_pilot_certificate", "en": "Private pilot certificate", "ar": "شهادة الطيار الخاص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P001؛ تقابلها في ICAO «إجازة الطيار الخاص» (PPL)"},
+ {"id": "pilot_in_command", "en": "Pilot in command (PIC)", "ar": "قائد الطائرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صاحب السلطة النهائية والمسؤولية المباشرة عن تشغيل الطائرة"},
+ {"id": "category_class_rating", "en": "Category and class rating", "ar": "تأهيل الفئة والصنف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مثلاً: الفئة طائرة، والصنف أحادية المحرك برية"},
+ {"id": "endorsement", "en": "Endorsement (logbook)", "ar": "التظهير", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ توقيع مدرب مخوّل في دفتر الطيار يثبت تدريباً أو أهلية"},
+ {"id": "complex_airplane", "en": "Complex airplane", "ar": "الطائرة المعقدة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "high_performance_airplane", "en": "High-performance airplane", "ar": "الطائرة عالية الأداء", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "compensation_or_hire", "en": "Compensation or hire", "ar": "التعويض أو الأجر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

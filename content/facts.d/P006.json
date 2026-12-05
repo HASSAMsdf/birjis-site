@@ -1,0 +1,9 @@
+[
+ {"key": "airspace.class_a_floor", "value": 18000, "unit": "ft MSL", "source_id": "AIM", "loc": "3-2-2", "status": "needs_review", "note": "الحد الأدنى للفئة A في نموذج FAA؛ من الذاكرة: تحقق في AIM و14 CFR 71"},
+ {"key": "airspace.class_a_ceiling", "value": "FL600", "unit": "", "source_id": "AIM", "loc": "3-2-2", "status": "needs_review", "note": "الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)؛ من الذاكرة: تحقق في AIM"},
+ {"key": "airspace.class_b_ceiling_typical", "value": 10000, "unit": "ft MSL", "source_id": "AIM", "loc": "3-2-3", "status": "needs_review", "note": "الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM"},
+ {"key": "airspace.class_c_ceiling_typical", "value": 4000, "unit": "ft above airport elevation", "source_id": "AIM", "loc": "3-2-4", "status": "needs_review", "note": "الحد الأعلى المعتاد للفئة C، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM"},
+ {"key": "airspace.class_d_ceiling_typical", "value": 2500, "unit": "ft above airport elevation", "source_id": "AIM", "loc": "3-2-5", "status": "needs_review", "note": "الحد الأعلى المعتاد للفئة D، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM"},
+ {"key": "airspace.class_e_floor_common", "value": "700 / 1,200", "unit": "ft AGL", "source_id": "AIM", "loc": "3-2-6", "status": "needs_review", "note": "الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح؛ من الذاكرة: تحقق في AIM"},
+ {"key": "airspace.mode_c_veil", "value": 30, "unit": "NM", "source_id": "AIM", "loc": "3-2-3; 14 CFR 91.215", "status": "needs_review", "note": "نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع؛ من الذاكرة: تحقق في AIM وeCFR"}
+]

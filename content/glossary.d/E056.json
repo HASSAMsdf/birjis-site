@@ -1,0 +1,5 @@
+[
+ {"id": "metering_pin", "en": "Metering pin (orifice)", "ar": "إبرة المعايرة", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "strut_extension", "en": "Strut extension (exposed piston length)", "ar": "امتداد الدعامة", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "torque_link", "en": "Torque link (scissors)", "ar": "ذراع منع الدوران (المقص)", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

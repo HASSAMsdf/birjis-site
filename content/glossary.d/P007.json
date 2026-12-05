@@ -1,0 +1,10 @@
+[
+ {"id": "special_use_airspace", "en": "Special use airspace (SUA)", "ar": "المجال الجوي للاستخدام الخاص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "prohibited_area", "en": "Prohibited area", "ar": "المنطقة المحظورة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "restricted_area", "en": "Restricted area", "ar": "المنطقة المقيّدة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "warning_area", "en": "Warning area", "ar": "منطقة التحذير", "status": "needs_review", "note": "اقتراح؛ تسمية FAA، وتقابلها في ICAO غالباً منطقة الخطر"},
+ {"id": "moa", "en": "Military Operations Area (MOA)", "ar": "منطقة العمليات العسكرية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "alert_area", "en": "Alert area", "ar": "منطقة التنبيه", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tfr", "en": "Temporary Flight Restriction (TFR)", "ar": "قيد الطيران المؤقت", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "notam", "en": "NOTAM (Notice to Air Missions)", "ar": "النوتام", "status": "needs_review", "note": "اقتراح؛ الكلمة معرّبة شائعة الاستعمال"}
+]

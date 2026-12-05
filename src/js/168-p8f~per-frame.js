@@ -10,8 +10,10 @@ function flyInputs(dt){
   s.brake=(FLY.brake||s.parkBrake)?1:0;
   if(s.ap.on&&(Math.abs(s.inp.p)>0.35||Math.abs(s.inp.r)>0.4)){ s.ap.on=false; s.ap.appr=false; flyMsg("تم فصل الطيار الآلي",2); flyApRefresh(); }
   if(s.ground&&FLY.rev&&s.lever>-0.3) FLY.rev=false; if(!s.ground) FLY.rev=false;
-  if(s.failAt&&!s.failDone&&fphInfo(s).ias>=s.failAt.ias){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg("فشل محرك! ثبّت الاتجاه بالدفّة",5); FLY.evLog.push("engine failure"); }
+  if(s.failAt&&!s.failDone&&(s.failAt.agl!==undefined?!s.ground&&s.last.agl>=s.failAt.agl:fphInfo(s).ias>=s.failAt.ias)){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg(flyEngFailMsg(s),5); FLY.evLog.push("engine failure"); }
 }
+/* the message at the scenario's engine failure: an airliner keeps flying on the others (hold the heading against the asymmetric thrust); (c7) 186m gives the Cessna's single engine its own */
+function flyEngFailMsg(s){ return "فشل محرك! ثبّت الاتجاه بالدفّة"; }
 function flyEvents(){
   const s=FLY.s;
   if(s.ev.touch&&FLY.touchSeen!==s.ev.touch){ FLY.touchSeen=s.ev.touch; flyScoreTouch(s.ev.touch); FLY.evLog.push("touchdown "+Math.round(s.ev.touch.sink)+" fpm"); }
@@ -26,7 +28,7 @@ function flyScoreTouch(t){
 }
 function flyScore(t,crash){
   const el=document.getElementById("fScore"); if(!el) return; const s=FLY.s, sc=FLY.score;
-  if(!crash&&sc&&!sc.lvDone){ sc.lvDone=1; try{ const t=Date.now(); lvMark("landac:"+FLY.key); if(FLY.opts.load==="cargo"&&(typeof fplKg!=="function"||fplKg()>0)) lvMark("cargo:"+t);   /* a cargo flight with no cargo does not count */ if(sc.sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sc.sink<300?10:sc.sink<700?5:0)); }catch(e){} }   /* flying level: a landing scores more when it is smooth */
+  if(!crash&&sc&&!sc.lvDone){ sc.lvDone=1; try{ const t=Date.now(); lvMark((typeof c7Fly==="function"&&c7Fly()?"c7land:":"landac:")+FLY.key);   /* (c7) a Cessna landing fills its own mission (140 c7land), not the airliners' «الثلاث» */ if(FLY.opts.load==="cargo"&&(typeof fplKg!=="function"||fplKg()>0)) lvMark("cargo:"+t);   /* a cargo flight with no cargo does not count */ if(sc.sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sc.sink<300?10:sc.sink<700?5:0)); }catch(e){} }   /* flying level: a landing scores more when it is smooth */
   let html;
   if(crash){ const why=FLY.crashSeen==="hard"?"هبوط عنيف جداً تجاوز تحمّل جهاز الهبوط.":FLY.crashSeen==="belly"?"لمست الطائرة المدرج وعجلاتها غير منزلة.":FLY.crashSeen==="overrun"?"خرجت الطائرة من نهاية المدرج.":"حدث تحطّم.";
     html=`<h3>تحطّمت الطائرة</h3><p>${why}</p><div class="fsbtn"><button type="button" class="btn pri" data-fs="again">أعد المحاولة</button><button type="button" class="btn" data-fs="exit">رجوع</button></div>`; }
@@ -59,9 +61,10 @@ function flyAircraft(info){
   const set=(id,v)=>GL.setAnim(id,cl(v,0,1),false);
   set("aileron",0.5-0.5*cl(stk.r+(s.ap.on&&s.cmd.hasRoll?s.cmd.apRoll/A.pmax:0),-1,1));
   set("elevator",(-cl(stk.p+(s.ap.on?s.cmd.apNz:0),-1,1)*20+25)/45); set("fin",0.5+0.5*cl(stk.y,-1,1));
-  set("flaps",s.flaps/4); set("slats",s.flaps>0.2?1:0); set("spoilers",s.spoil);
+  set("flaps",s.flaps/(A.flaps.length-1)); set("slats",s.flaps>0.2?1:0); set("spoilers",s.spoil);
   ["gear_nose","gear_main","wheels"].forEach(id=>set(id,1-s.gear));
   set("eng_fan",0.12+0.88*nm); set("eng_tr",rev?Math.min(1,Math.max(0,-s.lever)*1.2):0);
+  if(B.c7) c7FlyAnim(s,set);   /* (c7) the Cessna's own surfaces and propeller (186m) */
   GL.pose();
 }
 function flyCamera(dt,info){
@@ -80,7 +83,7 @@ function flyCamera(dt,info){
     const dir=new V3(-Math.sin(yaw)*Math.cos(pit),Math.sin(pit),Math.cos(yaw)*Math.cos(pit));   /* from the aircraft towards the camera, behind it */
     const want=p.clone().add(dir.multiplyScalar(r)), fl=Math.max(3.5,p.y*0.5); if(want.y<fl) want.y=fl;   /* floor relative to the aircraft height: not a flat 2 m that hugs the pavement */ cam.position.copy(want); cam.fov=v==="chase"?55:50; cam.up.set(0,1,0); cam.lookAt(p.clone().add(new V3(0,-L*(v==="chase"?0.1:0.04),0)));
   } else if(v==="wing"){
-    cam.position.copy(body(c.span/2*0.46,2.4+(FLY.key==="a380"?1.2:FLY.key==="b747"?0.6:0),L*0.05)); cam.fov=62/Math.max(0.6,Math.min(1.6,lk.zoom)); cam.up.copy(new V3(0,1,0).applyQuaternion(q)); cam.lookAt(body(0,A.hm*0.35,-L*0.34)); cam.rotateY(lk.yaw*0.4); cam.rotateX(lk.pitch*0.4);
+    cam.position.copy(body(c.span/2*0.46,FLY.B&&FLY.B.c7?A.eye[1]-A.hm+FLY_SINK:2.4+(FLY.key==="a380"?1.2:FLY.key==="b747"?0.6:0),L*0.05));   /* (c7) the high-wing Cessna: at its eye height, under the wing */ cam.fov=62/Math.max(0.6,Math.min(1.6,lk.zoom)); cam.up.copy(new V3(0,1,0).applyQuaternion(q)); cam.lookAt(body(0,A.hm*0.35,-L*0.34)); cam.rotateY(lk.yaw*0.4); cam.rotateX(lk.pitch*0.4);
   } else { /* spotter: stands beside the runway and follows the aircraft; the lens narrows with distance */
     const Lw=FLY.W&&FLY.W.L, sg=Lw&&Lw.sg?Lw.sg:1, sx=-sg*170, sz=Math.max(-3300,Math.min(600,p.z)), pos=new V3(sx,6,sz); { const dd=Math.hypot(pos.x-p.x,pos.z-p.z), mn=c.span/2+30; if(dd<mn&&dd>0.01){ pos.x=p.x+(pos.x-p.x)/dd*mn; pos.z=p.z+(pos.z-p.z)/dd*mn; } } cam.position.copy(pos); cam.up.set(0,1,0); cam.lookAt(p);
     const d=Math.max(30,pos.distanceTo(p)); cam.fov=Math.max(5,Math.min(60,2*Math.atan(55*lk.zoom/d)*180/Math.PI));

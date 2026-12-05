@@ -1,0 +1,10 @@
+[
+ {"id": "fuse", "en": "Fuse", "ar": "المصهر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "trip_free_circuit_breaker", "en": "Trip-free circuit breaker", "ar": "القاطع حر الفصل", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wire_bundle", "en": "Wire bundle (wire harness)", "ar": "حزمة الأسلاك", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wire_chafing", "en": "Wire chafing", "ar": "احتكاك الأسلاك", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cushion_clamp", "en": "Cushion clamp (cushioned support clamp)", "ar": "المشبك المبطن", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "drip_loop", "en": "Drip loop", "ar": "حلقة التقطير", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crimp_terminal", "en": "Crimped terminal lug", "ar": "الطرف المكبوس", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "electrical_load_analysis", "en": "Electrical load analysis", "ar": "تحليل الأحمال الكهربائية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

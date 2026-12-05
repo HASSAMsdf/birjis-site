@@ -1,0 +1,9 @@
+[
+ {"id": "thunderstorm", "en": "Thunderstorm", "ar": "العاصفة الرعدية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "squall_line", "en": "Squall line", "ar": "خط العواصف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صف من العواصف الرعدية يتقدم الجبهة الباردة غالباً"},
+ {"id": "microburst", "en": "Microburst", "ar": "التيار الهابط الانفجاري", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "turbulence", "en": "Turbulence", "ar": "الاضطراب", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "mechanical_turbulence", "en": "Mechanical turbulence", "ar": "الاضطراب الميكانيكي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "mountain_wave", "en": "Mountain wave", "ar": "الموجة الجبلية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "clear_air_turbulence", "en": "Clear air turbulence (CAT)", "ar": "الاضطراب في الهواء الصافي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

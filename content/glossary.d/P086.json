@@ -1,0 +1,5 @@
+[
+ {"id": "attitude_flying", "en": "Attitude flying", "ar": "الطيران بالوضع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التحكم في أداء الطائرة بوضعها بالنسبة إلى الأفق مع القدرة، ثم تثبيته بالموازنة"},
+ {"id": "overbanking_tendency", "en": "Overbanking tendency", "ar": "الميل إلى زيادة الميلان", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل الطائرة في الانعطاف الحاد إلى زيادة ميلانها لأن الجناح الخارجي أسرع"},
+ {"id": "standard_rate_turn", "en": "Standard-rate turn", "ar": "الانعطاف بالمعدل القياسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انعطاف بمعدل phak.standard_rate يُستعمل في الطيران بالأجهزة"}
+]

@@ -24,7 +24,7 @@ function askHTML(){
     <p class="status" id="chCtx"></p>
     <div class="chips" role="group" aria-label="أسئلة مقترحة">${sug.map(q=>`<button class="chip" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
     <div class="msgs" id="chMsgs" aria-live="polite"></div>
-    <form class="chform" id="chForm"><label class="sr" for="chIn">اكتب سؤالك</label><textarea id="chIn" rows="2" maxlength="600" placeholder="اكتب سؤالك للمهندس الافتراضي..."></textarea><button class="btn pri" type="submit" id="chSend">أرسل</button></form>
+    <form class="chform" id="chForm"><label class="sr" for="chIn">اكتب سؤالك</label><textarea dir="auto" id="chIn" rows="2" maxlength="600" placeholder="اكتب سؤالك للمهندس الافتراضي..."></textarea><button class="btn pri" type="submit" id="chSend">أرسل</button></form>
     <p class="status" id="chSt"></p>
     ${aiModeHTML()}
     <p class="status">الإجابات تعليمية. لأي إجراء فعلي على طائرة، ارجع إلى دليل الصيانة المعتمد (AMM) وإلى تعليمات مؤسسة الصيانة المرخّصة.</p>

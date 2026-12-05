@@ -1,0 +1,4 @@
+[
+ {"key": "speed.rotate_normal", "value": 55, "unit": "KIAS", "source_id": "IM", "loc": "Section 4 (Normal takeoff checklist) (verify)", "status": "needs_review", "note": "سرعة رفع العجلة الأمامية في الإقلاع العادي (قلابات من صفر حتى 10°)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط"},
+ {"key": "speed.takeoff_climb", "value": "70–80", "unit": "KIAS", "source_id": "IM", "loc": "Section 4 (Normal takeoff checklist) (verify)", "status": "needs_review", "note": "سرعة الصعود بعد الإقلاع العادي حتى ارتفاع آمن (غير سرعة الصعود في الطريق speed.climb_normal)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط"}
+]

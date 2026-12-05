@@ -1,0 +1,56 @@
+[
+ {
+  "key": "aeromed.hypoxia_significant_alt",
+  "value": 12000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)",
+  "status": "needs_review",
+  "note": "ارتفاع ضغط المقصورة الذي لا تظهر تحته عادة آثار مهمة لنقص الأكسجين غير الرؤية الليلية عند الطيار السليم؛ من الذاكرة: تحقق في AIM"
+ },
+ {
+  "key": "aeromed.o2_recommend_day_alt",
+  "value": 10000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)",
+  "status": "needs_review",
+  "note": "الارتفاع الذي يشجع AIM فوقه على استعمال الأكسجين الإضافي نهاراً لأفضل حماية (وليلاً فوق aeromed.night_vision_hypoxia_alt)؛ من الذاكرة: تحقق في AIM"
+ },
+ {
+  "key": "reg.o2_lower_alt",
+  "value": 12500,
+  "unit": "ft MSL",
+  "source_id": "CFR91",
+  "loc": "91.211(a)(1) (verify paragraph numbers in eCFR)",
+  "status": "needs_review",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه، حتى reg.o2_upper_alt، يجب على طاقم القيادة المطلوب استعمال الأكسجين في ما زاد على reg.o2_lower_minutes من الطيران؛ من الذاكرة: تحقق في eCFR"
+ },
+ {
+  "key": "reg.o2_lower_minutes",
+  "value": 30,
+  "unit": "min",
+  "source_id": "CFR91",
+  "loc": "91.211(a)(1) (verify paragraph numbers in eCFR)",
+  "status": "needs_review",
+  "note": "مدة الطيران بين reg.o2_lower_alt وreg.o2_upper_alt التي يجب بعدها على طاقم القيادة المطلوب استعمال الأكسجين؛ من الذاكرة: تحقق في eCFR"
+ },
+ {
+  "key": "reg.o2_upper_alt",
+  "value": 14000,
+  "unit": "ft MSL",
+  "source_id": "CFR91",
+  "loc": "91.211(a)(1)–(2) (verify paragraph numbers in eCFR)",
+  "status": "needs_review",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه يجب على طاقم القيادة المطلوب استعمال الأكسجين طوال الوقت؛ من الذاكرة: تحقق في eCFR"
+ },
+ {
+  "key": "reg.o2_pax_alt",
+  "value": 15000,
+  "unit": "ft MSL",
+  "source_id": "CFR91",
+  "loc": "91.211(a)(3) (verify paragraph numbers in eCFR)",
+  "status": "needs_review",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه يجب تزويد كل راكب بالأكسجين (لا إلزامه باستعماله)؛ من الذاكرة: تحقق في eCFR"
+ }
+]

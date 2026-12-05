@@ -1,0 +1,3 @@
+[
+ {"key": "tow.nose_turn_limit", "value": 30, "unit": "°", "source_id": "IM", "loc": "Section 8", "status": "needs_review", "note": "أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي؛ من الذاكرة: تحقق في IM Section 8 (Ground Handling)"}
+]

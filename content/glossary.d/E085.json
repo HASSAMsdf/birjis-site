@@ -1,0 +1,6 @@
+[
+ {"id": "afm_supplement", "en": "Airplane Flight Manual Supplement (AFMS)", "ar": "ملحق دليل طيران الطائرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "variable_ignition_timing", "en": "Variable ignition timing", "ar": "توقيت الإشعال المتغير", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crank_position_sensor", "en": "Crankshaft position (trigger) sensor", "ar": "حساس موضع عمود المرفق", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ignition_coil", "en": "Ignition coil", "ar": "ملف الإشعال", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

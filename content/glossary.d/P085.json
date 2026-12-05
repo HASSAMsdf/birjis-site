@@ -1,0 +1,6 @@
+[
+ {"id": "energy_management", "en": "Energy management", "ar": "إدارة الطاقة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التحكم في مجموع طاقة الطائرة (السرعة والارتفاع) بالخانق، وفي توزيعها بدفة الارتفاع، وفي سحبها بالمقاومة"},
+ {"id": "kinetic_energy", "en": "Kinetic energy", "ar": "الطاقة الحركية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تظهر في الطيران كسرعة"},
+ {"id": "potential_energy", "en": "Potential energy", "ar": "الطاقة الكامنة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تظهر في الطيران كارتفاع"},
+ {"id": "region_of_reversed_command", "en": "Region of reversed command (back side of the power curve)", "ar": "منطقة الأمر المعكوس", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مدى السرعات المنخفضة الذي يحتاج فيه الطيران الأبطأ قدرة أكبر"}
+]

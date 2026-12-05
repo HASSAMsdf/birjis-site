@@ -22,6 +22,7 @@ if AI:   # Meyslon's server tier: the meta tag carries ai_endpoint and the funct
 refs += [m for m in re.findall(r"url\((/[^)'\"]+)\)", markup)]   # fonts named by the inline @font-face rules
 for m in re.finditer(r'<(script|link)\b[^>]*\s(src|href)="(https?:)?//([^/"]+)', markup):
     if not ('rel="canonical"' in m.group(0) or m.group(4) == URL.split("/")[2]): bad.append(f"third-party host in the site page: {m.group(0)[:120]}")
+served = lambda f: os.path.isfile(SITE + "/" + f) or os.path.isfile(SITE + "/" + f.rstrip("/") + "/index.html")   # "/about/" is served from about/index.html
 ids = set(re.findall(r'\sid="([^"]+)"', s))
 for r in sorted(set(refs)):
     if r.startswith("#"):
@@ -29,12 +30,12 @@ for r in sorted(set(refs)):
     elif r.startswith(("data:", "mailto:", "tel:", "javascript:")): pass
     elif r.startswith(URL):
         f = r[len(URL):].split("?")[0].split("#")[0]
-        if f and not os.path.isfile(SITE + "/" + f): bad.append(f"points at {r} but dist/site/{f} is not in the package")
+        if f and not served(f): bad.append(f"points at {r} but dist/site/{f} is not in the package")
     elif re.match(r"https?://", r): pass
     elif r.startswith("//"): bad.append("protocol-relative URL: " + r)
     else:
         f = r.split("?")[0].split("#")[0].lstrip("/")
-        if f and not os.path.isfile(SITE + "/" + f): bad.append("local file missing: " + r)
+        if f and not served(f): bad.append("local file missing: " + r)
 for tag, pat in (("canonical", r'<link rel="canonical" href="([^"]+)"'), ("og:url", r'property="og:url" content="([^"]+)"')):
     m = re.search(pat, s)
     if not m or m.group(1) != URL: bad.append(f"{tag} is {m.group(1) if m else None}, site_url is {URL}")

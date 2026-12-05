@@ -4,7 +4,12 @@
    (no signs, no text, no logos). The shell is drawn from the inside only (BackSide), so from outside or above the walls and roof vanish and the aircraft stays in view.
    buildHangar(c) returns the same shape of object the old airport did: {group, boxes, update(camPos), setNight(on)}; the aircraft stands on y=0, nose towards -z. ---------- */
 function buildHangar(c){
-  const G=new THREE.Group(), PI=Math.PI, L=c.L, Hw=c.span*0.8+16, wH=c.H*1.45+4, arch=Math.max(7,c.H*0.6), zB=L/2+40, zF=-L/2-36, Ld=zB-zF, zc=(zB+zF)/2, lin=apLin;   /* (v24) a much bigger hangar */
+  /* (c7) the shell is never smaller than the smallest airliner's: a small aircraft (the Cessna 172, 2.7 m high) would get a 7.9 m hangar
+     whose crane bridge (6.7 m) hangs between its camera (about 7.6 m up) and the aircraft. The airliners are all bigger, so theirs is
+     unchanged; the floor outline and the door still follow the aircraft itself. */
+  const AL=["a380","b737","b747"].map(k=>GEO[k]).filter(g=>g&&g.H>0&&g.span>0), least=(f,own)=>AL.length?Math.max(own,Math.min.apply(null,AL.map(f))):own;
+  const sH=least(g=>g.H,c.H), sSp=least(g=>g.span,c.span);
+  const G=new THREE.Group(), PI=Math.PI, L=c.L, Hw=sSp*0.8+16, wH=sH*1.45+4, arch=Math.max(7,sH*0.6), zB=L/2+40, zF=-L/2-36, Ld=zB-zF, zc=(zB+zF)/2, lin=apLin;   /* (v24) a much bigger hangar */
   const boxes=[], parts={}, night=[], hi={};   /* hi: the overhead parts (ribs, crane, lights), drawn only while the camera is under the roof */
   const MS=(col,r,m,o)=>new THREE.MeshStandardMaterial(Object.assign({color:lin(col),roughness:r===undefined?0.7:r,metalness:m||0},o));
   const MB=(col)=>new THREE.MeshBasicMaterial({color:lin(col),fog:true});
@@ -60,7 +65,7 @@ function buildHangar(c){
       const len=Math.hypot(x1-x0,y1-y0), g=new THREE.BoxGeometry(len+0.05,0.5,0.55); g.rotateZ(Math.atan2(y1-y0,x1-x0)); P(steel,g.translate((x0+x1)/2,(y0+y1)/2-0.22,z)); }
     [-Hw+0.35,Hw-0.35].forEach(x=>box(steel,0.5,wH,0.5,x,wH/2,z)); }                                                                        /* columns */
   [-1,1].forEach(sx=>box(steel,0.5,0.6,Ld-1,sx*(Hw-1.2),wH-0.6,zc));                                                                           /* crane rails */
-  const bz=zc-Ld*0.12; box(yellow,2*(Hw-1.2),0.8,1.0,0,wH-1.2,bz); box(darkM,1.8,0.7,1.5,-c.span*0.12,wH-2.1,bz); cyl(darkM,0.07,Math.max(4,wH-6),"y",-c.span*0.12,wH-2.4-Math.max(4,wH-6)/2,bz,8); box(redM,0.5,0.7,0.5,-c.span*0.12,6.0,bz);   /* bridge, trolley, hoist rope and hook */
+  const bz=zc-Ld*0.12; box(yellow,2*(Hw-1.2),0.8,1.0,0,wH-1.2,bz); box(darkM,1.8,0.7,1.5,-sSp*0.12,wH-2.1,bz); cyl(darkM,0.07,Math.max(4,wH-6),"y",-sSp*0.12,wH-2.4-Math.max(4,wH-6)/2,bz,8); box(redM,0.5,0.7,0.5,-sSp*0.12,6.0,bz);   /* bridge, trolley, hoist rope and hook */
   [-1,1].forEach(sx=>box(darkM,1.2,0.9,1.6,sx*(Hw-1.2),wH-1.2,bz));
   const lampM=MB("#fff6e0"); night.push([lampM,"#ffffff","#ffd9a0"]);
   for(let r=0;r<NR*2;r++){ const z=zF+3+(Ld-6)*r/(NR*2-1); [-0.62,0,0.62].forEach(k=>{ const x=Hw*k; P(lampM,new THREE.BoxGeometry(2.0,0.14,0.45).translate(x,arcY(x)-0.9,z)); P(darkM,new THREE.BoxGeometry(2.1,0.1,0.55).translate(x,arcY(x)-0.78,z)); }); }

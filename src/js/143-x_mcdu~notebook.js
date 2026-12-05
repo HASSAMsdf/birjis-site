@@ -1,5 +1,5 @@
 /* ---------- notebook (v36, prefix nb): a separate tab for notes: freehand drawing, text boxes, and audio / video recordings, all kept on this device.
-   Drawing is stored as strokes (normalised points), not pixels: it scales to any screen, undo / redo is exact, and a page is a few kilobytes. Text boxes are real <textarea>s (they are the accessible way to write).
+   Drawing is stored as strokes (normalised points), not pixels: it scales to any screen, undo / redo is exact, and a page is a few kilobytes. Text boxes are real <textarea dir="auto">s (they are the accessible way to write).
    Pages and recordings live in IndexedDB ("birjis-notes"); with no IndexedDB the notebook still works for the session and says so. Recording uses getUserMedia + MediaRecorder; when the browser or the
    embedding page blocks the camera / microphone, a file picker (the phone's own recorder) takes its place. Nothing leaves the device. Tab "notes" in the "learn" group (p1s.html, p4s.js renderTab). ---------- */
 const NB={murl:{},db:null,mem:{pages:new Map(),media:new Map()},pages:[],cur:null,tool:"pen",color:"#FAFAFA",size:6,strokes:[],redo:[],texts:[],media:[],urls:[],rec:null,drawing:null,saveT:0,root:null,cv:null,dpr:1,facing:"user",msg:""};
@@ -165,7 +165,7 @@ function nbAddText(pt){
 function nbRenderTexts(focusId){
   const b=document.getElementById("nbBoard"); if(!b) return; b.querySelectorAll(".nbT").forEach(e=>e.remove()); const hf=nbHf(), top=t=>t.y/hf*100+"%";   /* y is in base heights */
   NB.texts.forEach(t=>{ const d=document.createElement("div"); d.className="nbT"; d.dataset.id=t.id; d.style.cssText=`left:${t.x*100}%;top:${top(t)};width:${t.w*100}%;--c:${t.c};--fz:${t.s}cqw`;
-    d.innerHTML=`<button type="button" class="h" aria-label="تحريك النص: اسحبه، أو استعمل الأسهم" title="تحريك">⠿</button><button type="button" class="x" aria-label="حذف هذا النص" title="حذف">×</button><textarea rows="1" aria-label="نص الملاحظة" placeholder="اكتب هنا"></textarea>`;
+    d.innerHTML=`<button type="button" class="h" aria-label="تحريك النص: اسحبه، أو استعمل الأسهم" title="تحريك">⠿</button><button type="button" class="x" aria-label="حذف هذا النص" title="حذف">×</button><textarea dir="auto" rows="1" aria-label="نص الملاحظة" placeholder="اكتب هنا"></textarea>`;
     const ta=d.querySelector("textarea"); ta.value=t.v; const fit=()=>{ ta.style.height="auto"; ta.style.height=ta.scrollHeight+"px"; };
     ta.addEventListener("input",()=>{ t.v=ta.value; fit(); nbDirty(); }); b.appendChild(d); fit();
     d.querySelector(".x").addEventListener("click",()=>{ NB.texts=NB.texts.filter(q=>q!==t); d.remove(); nbDirty(); });
@@ -275,7 +275,7 @@ async function nbFromView(){
   if(typeof GL==="undefined"||!GL||typeof GL.snap!=="function") return; let c=null; try{ c=GL.snap(1600); }catch(e){ c=null; }
   if(!c){ try{ alert("تعذّر التقاط صورة المجسّم."); }catch(e){} return; }
   const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)); if(!blob) return;
-  const en=document.documentElement.lang==="en", an=S.ac==="a380"?"Airbus A380-800":S.ac==="b747"?"Boeing 747-400":"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
+  const en=document.documentElement.lang==="en", an=(AC[S.ac]&&AC[S.ac].name)||"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
   try{ if(NB.root&&NB.cur) await nbSave(); }catch(e){}
   await nbPageFromImage(blob,pn?pn+" · "+an:an,c.width/c.height,"لقطة من المجسّم الثلاثي الأبعاد"); setTab("notes");
 }

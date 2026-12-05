@@ -1,0 +1,8 @@
+[
+ {"id": "runway_incursion", "en": "Runway incursion", "ar": "التوغل على المدرج", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وجود غير صحيح لطائرة أو مركبة أو شخص في المنطقة المحمية لسطح مخصص للإقلاع والهبوط"},
+ {"id": "hot_spot", "en": "Airport hot spot", "ar": "النقطة الساخنة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موضع في المطار له تاريخ أو خطر تصادم أو توغل، يحتاج انتباهاً أكبر"},
+ {"id": "airport_diagram", "en": "Airport diagram", "ar": "مخطط المطار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "progressive_taxi", "en": "Progressive taxi instructions", "ar": "التوجيه التدريجي على الأرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تعليمات خطوة بخطوة يطلبها الطيار غير المتأكد من طريقه"},
+ {"id": "line_up_and_wait", "en": "Line up and wait (LUAW)", "ar": "ادخل المدرج وانتظر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دخول المدرج والاصطفاف عليه دون تصريح بالإقلاع"},
+ {"id": "sterile_cockpit", "en": "Sterile flight deck (sterile cockpit)", "ar": "حجرة القيادة المعقمة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا حديث ولا عمل غير ضروري في المراحل الحرجة من الرحلة"}
+]

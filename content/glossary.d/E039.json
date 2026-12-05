@@ -1,0 +1,10 @@
+[
+ {"id": "spar_cap", "en": "Spar cap (flange)", "ar": "شفة العارضة", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "spar_web", "en": "Spar web", "ar": "جسد العارضة", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cantilever_wing", "en": "Cantilever wing", "ar": "الجناح الكابولي", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "strut_braced_wing", "en": "Strut-braced (semicantilever) wing", "ar": "الجناح المدعوم", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "torque_box", "en": "Torque box", "ar": "صندوق الالتواء", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "leading_edge", "en": "Leading edge", "ar": "الحافة الأمامية", "ata": "57", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "integral_fuel_tank", "en": "Integral fuel tank (wet wing)", "ar": "خزان الوقود المدمج", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "lightening_hole", "en": "Lightening hole", "ar": "فتحة التخفيف", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

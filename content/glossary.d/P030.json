@@ -1,0 +1,17 @@
+[
+ {"id": "pfd", "en": "Primary Flight Display (PFD)", "ar": "شاشة الطيران الرئيسية", "ata": "31/34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P030 في الكتالوج"},
+ {"id": "mfd", "en": "Multi-Function Display (MFD)", "ar": "الشاشة متعددة الوظائف", "ata": "31/34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P031 في الكتالوج"},
+ {"id": "adc", "en": "Air Data Computer (ADC)", "ar": "حاسوب بيانات الهواء", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ahrs", "en": "Attitude and Heading Reference System (AHRS)", "ar": "نظام مرجع الموقف والاتجاه", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "attitude_indicator", "en": "Attitude indicator", "ar": "مؤشر الموقف", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "airspeed_indicator", "en": "Airspeed indicator", "ar": "مؤشر السرعة الجوية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "altimeter", "en": "Altimeter", "ar": "مقياس الارتفاع", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vsi", "en": "Vertical Speed Indicator (VSI)", "ar": "مؤشر السرعة العمودية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hsi", "en": "Horizontal Situation Indicator (HSI)", "ar": "مؤشر الوضع الأفقي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cdi", "en": "Course Deviation Indicator (CDI)", "ar": "مؤشر انحراف المسار", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "trend_vector", "en": "Trend vector", "ar": "سهم الاتجاه", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من الملحق D في docs/BRIEF.md؛ يدل على اتجاه تغيّر القيمة لا على اتجاه الطيران"},
+ {"id": "heading_bug", "en": "Heading bug", "ar": "علامة الاتجاه", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من الملحق D في docs/BRIEF.md"},
+ {"id": "slip_skid_indicator", "en": "Slip/skid indicator", "ar": "مؤشر الانزلاق", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "reversionary_mode", "en": "Reversionary mode", "ar": "الوضع الاحتياطي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من docs/BRIEF.md (زر DISPLAY BACKUP)"},
+ {"id": "softkey", "en": "Softkey", "ar": "المفتاح الوظيفي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -5,8 +5,17 @@
 set -e
 cd "$(dirname "$0")"
 { [ -d node_modules/html-validate ] && [ -d node_modules/@anthropic-ai/sdk ]; } || npm ci
+node tools/legacy/c172_gen.mjs --check   # the Cessna files of the legacy app (src/js/*.gen.js) are fresh: else run node tools/legacy/c172_gen.mjs
 ./build.sh
 python3 tools/mksite.py
+node tools/pages/legacy_split.mjs     # v2: the airliner library's paid text leaves the site page (build/paid/legacy.json)
+node tools/pages/paid.mjs             # v2: paid content bundled into the content function, never into dist/site
+node tools/pages/c7_site.mjs          # the Cessna lesson and part ids this deploy publishes, as two metas of the site page (the app never asks for another)
+node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
+node tests/c172_gen_test.mjs          # those files: classic ES2018 (and the page's script), no forbidden strings, run without three.js, the model on r128
+node tests/fly_phys_test.js           # the flight physics headless (vm + three r128): A380/737/747 bit-identical to tests/fly_phys_snapshots.json and fly_phys_cover.json; the c172 data, its scenarios (tests/fly_phys_c172.json) and its calibration
+node scripts/validate-content.mjs ${VALIDATE_FLAGS:-}
+node scripts/check-secrets.mjs
 npx html-validate dist/site/index.html dist/old-site/index.html && echo "HTML OK"
 python3 tools/check_links.py
 node tests/smoke.js "$@"
@@ -15,5 +24,14 @@ node tests/ai_function_test.mjs
 node tests/account_test.mjs
 node tests/acct_page_test.js
 node tests/c172_test.js
+node tests/c172_app_test.js         # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
+node tools/pages/review_book.mjs    # the owner's private review copy (local only, never deployed): the labs test opens its app
+node tests/c172_labs_test.js        # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 node tests/ai_test.js
+node tests/fly_c172_d8_test.js      # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en
+node tests/fly_c172_d9_test.js      # the Cessna's panel in the cockpit view (the "ga" family, never the airliner deck): KIAS tape from the verified facts, RPM, gallons, flap switch, ar and en, landscape and portrait; the seat view (D10: the second pass within the draw-call budget, the Cessna's window frame)
+node tests/regression.js
+node tests/security_test.mjs
+node tests/v2_ui_test.js
+node scripts/check-3d.mjs
 echo "ALL CHECKS PASSED"

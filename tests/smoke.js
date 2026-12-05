@@ -44,6 +44,20 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
         await pg.evaluate('setTab("fly"); FLY.opts.scn="takeoff"; FLY.opts.hints=false; document.querySelector("#flyGo").click()'); await pg.waitForTimeout(3000);
         if (!(await pg.evaluate('FLY.on===true&&!!FLY.s'))) fails.push(`${tag}: the flight did not start`);
         await pg.evaluate('flySetView("chase")'); await pg.waitForTimeout(700); await pg.evaluate('flyStop()'); await pg.waitForTimeout(500); flush('flight');
+        // the Cessna 172 (D7): the same start, look and stop; in English no Arabic shows in its flight overlay
+        // (D8) nor in its setup form's scenario cards and help, its «?» panel and its controller strip (the overlay scan below covers them)
+        if (lang === 'en') { await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(500);
+          await pg.evaluate('(document.querySelector(\'[data-fo="ac"][data-fv="c172"]\')||{click(){}}).click(); const d=document.querySelector(".fhelpd"); if(d) d.open=true'); await pg.waitForTimeout(500);
+          const leak = await pg.evaluate(`[...document.querySelectorAll('.flysetup [data-fo="scn"] small, .flysetup .fhelpd li')].filter(e=>e.offsetParent&&/[\\u0600-\\u06FF]/.test(e.textContent)).map(e=>e.textContent.trim().slice(0,50)).slice(0,6)`);
+          if (leak.length) fails.push(`${tag}: Arabic in the English Cessna setup: ${leak.join(' | ')}`); }
+        await pg.evaluate('setTab("fly"); FLY.opts.ac="c172"; FLY.opts.scn="takeoff"; FLY.opts.hints=false; document.querySelector("#flyGo").click()'); await pg.waitForTimeout(3000);
+        if (!(await pg.evaluate('FLY.on===true&&FLY.key==="c172"&&!!FLY.s'))) fails.push(`${tag}: the Cessna flight did not start`);
+        if (lang === 'en') { await pg.evaluate('flyAction("help")'); await pg.waitForTimeout(500);
+          const leak = await pg.evaluate(`(()=>{ const o=document.getElementById("fly"), out=[]; if(!o) return out; const tw=document.createTreeWalker(o,NodeFilter.SHOW_TEXT); let n;
+            while((n=tw.nextNode())){ const e=n.parentElement; if(e&&(e.offsetParent||getComputedStyle(e).position==="fixed")&&/[\\u0600-\\u06FF]/.test(n.nodeValue)) out.push(n.nodeValue.trim().slice(0,50)); } return out.slice(0,6); })()`);
+          await pg.evaluate('flyAction("help")');
+          if (leak.length) fails.push(`${tag}: Arabic in the English Cessna flight: ${leak.join(' | ')}`); }
+        await pg.evaluate('flySetView("chase")'); await pg.waitForTimeout(700); await pg.evaluate('flyStop()'); await pg.waitForTimeout(500); flush('c172 flight');
       }
     } catch (e) { fails.push(`${tag}: ${String(e).slice(0, 200)}`); }
     if (SELFHOSTED && ext.length) fails.push(`${tag}: requests to other hosts: ${[...new Set(ext.map(u => u.split('/').slice(0, 3).join('/')))].join(' ')}`);

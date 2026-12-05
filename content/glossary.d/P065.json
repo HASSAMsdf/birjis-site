@@ -1,0 +1,4 @@
+[
+ {"id": "atc_light_signals", "en": "ATC light gun signals", "ar": "إشارات المصباح الضوئي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أضواء ملونة ثابتة أو وامضة يوجهها البرج إلى طائرة بلا اتصال لاسلكي"},
+ {"id": "as_soon_as_practicable", "en": "Land as soon as practicable", "ar": "الهبوط حين يكون ذلك عملياً", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ليس الهبوط فوراً ولا في أقرب مطار بالضرورة، بل في مطار مناسب دون إطالة الرحلة بلا داعٍ"}
+]

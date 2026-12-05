@@ -1,0 +1,1235 @@
+[
+ {
+  "key": "engine.model",
+  "value": "IO-360-L2A",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 1/7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "engine.cylinders",
+  "value": 4,
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 1/7",
+  "status": "verified",
+  "note": "أربع أسطوانات متقابلة أفقياً"
+ },
+ {
+  "key": "engine.displacement",
+  "value": 360,
+  "unit": "cu in",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "engine.power",
+  "value": 180,
+  "unit": "BHP",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "engine.power_rpm",
+  "value": 2700,
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "engine.static_rpm",
+  "value": "2300–2400",
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 2/7",
+  "status": "verified",
+  "note": "بكامل الخانق"
+ },
+ {
+  "key": "engine.tcds",
+  "value": "1E10",
+  "unit": "",
+  "source_id": "TAR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "شهادة نوع المحرك"
+ },
+ {
+  "key": "airframe.tcds",
+  "value": "3A12",
+  "unit": "",
+  "source_id": "TAR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "طرازات 172 حتى 172S"
+ },
+ {
+  "key": "engine.tbo",
+  "value": 2600,
+  "unit": "hr",
+  "source_id": "SI1009",
+  "loc": "",
+  "status": "needs_review",
+  "note": "ذكره بحث سابق كخيار للمحركات الجديدة؛ لم يُتحقق منه"
+ },
+ {
+  "key": "prop.model",
+  "value": "1A170E/JHA7660",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "prop.blades",
+  "value": 2,
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "prop.diameter",
+  "value": 76,
+  "unit": "in",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.total",
+  "value": 56.0,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.usable",
+  "value": 53.0,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.per_tank",
+  "value": 28.0,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.usable_per_tank",
+  "value": 26.5,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.unusable",
+  "value": 3.0,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.reduced_usable_per_tank",
+  "value": 17.5,
+  "unit": "gal",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": "التعبئة المخفضة"
+ },
+ {
+  "key": "fuel.totalizer_preset_full",
+  "value": 53,
+  "unit": "gal",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "fuel.totalizer_preset_reduced",
+  "value": 35,
+  "unit": "gal",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.sump",
+  "value": 8,
+  "unit": "qt",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.total",
+  "value": 9,
+  "unit": "qt",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.min_operate",
+  "value": 5,
+  "unit": "qt",
+  "source_id": "IM",
+  "loc": "Section 1/2",
+  "status": "verified",
+  "note": "لا تشغيل تحت هذه الكمية"
+ },
+ {
+  "key": "oil.temp_max_f",
+  "value": 245,
+  "unit": "°F",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.temp_max_c",
+  "value": 118,
+  "unit": "°C",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.press_min",
+  "value": 20,
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.press_max",
+  "value": 115,
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "oil.press_normal",
+  "value": "50–90",
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "tire.nose_size",
+  "value": "5.00-5",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": "6-ply"
+ },
+ {
+  "key": "tire.nose_pressure",
+  "value": 45.0,
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "tire.main_size",
+  "value": "6.00-6",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": "6-ply"
+ },
+ {
+  "key": "tire.main_pressure",
+  "value": 38.0,
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "strut.nose_pressure",
+  "value": 45.0,
+  "unit": "psi",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": "دون حمل"
+ },
+ {
+  "key": "fluid.hydraulic",
+  "value": "MIL-H-5606",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": "الفرامل ودعامة الأنف"
+ },
+ {
+  "key": "filter.induction_max",
+  "value": 500,
+  "unit": "hr",
+  "source_id": "IM",
+  "loc": "Section 8",
+  "status": "verified",
+  "note": "يُستبدل حسب الحالة دون تجاوز هذه المدة"
+ },
+ {
+  "key": "elec.system",
+  "value": 28,
+  "unit": "V DC",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "elec.alternator",
+  "value": 60,
+  "unit": "A",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "elec.battery",
+  "value": 24,
+  "unit": "V",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "elec.low_volts",
+  "value": 24.5,
+  "unit": "V",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "تنبيه الجهد المنخفض"
+ },
+ {
+  "key": "cb.pitot_heat",
+  "value": 5,
+  "unit": "A",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "cb.flaps",
+  "value": 10,
+  "unit": "A",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "elec.stby_batt_min",
+  "value": 30,
+  "unit": "min",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "البطارية الاحتياطية تغذي الناقل الأساسي فقط، على الأقل"
+ },
+ {
+  "key": "elec.gi275_batt_min",
+  "value": 60,
+  "unit": "min",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "بطارية GI 275، على الأقل"
+ },
+ {
+  "key": "vac.low_annunciation",
+  "value": 3.0,
+  "unit": "inHg",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "النسخ التناظرية فقط"
+ },
+ {
+  "key": "vac.normal",
+  "value": "4.5–5.5",
+  "unit": "inHg",
+  "source_id": "PHAK8",
+  "loc": "Chapter 8",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "bag.area1_stations",
+  "value": "82–108",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 6",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "bag.area1_max",
+  "value": 120,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 6",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "bag.area2_stations",
+  "value": "108–142",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 6",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "bag.area2_max",
+  "value": 50,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 6",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "bag.total_max",
+  "value": 120,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 6",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "steer.bungee_deg",
+  "value": 10,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "نحو، لكل جهة"
+ },
+ {
+  "key": "steer.diff_brake_deg",
+  "value": 30,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "حتى، بالفرملة التفاضلية"
+ },
+ {
+  "key": "flaps.settings",
+  "value": "10° / 20° / 30°",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "flaps.max",
+  "value": 30,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "flaps.setting_10",
+  "value": 10,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
+  "key": "flaps.setting_20",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
+  "key": "flaps.setting_30",
+  "value": 30,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "موقع من مواقع القلابات"
+ },
+ {
+  "key": "speed.vne",
+  "value": 163,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vno",
+  "value": 129,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.va_2550",
+  "value": 105,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "عند 2550 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.va_2200",
+  "value": 98,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "عند 2200 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.va_1900",
+  "value": 90,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "عند 1900 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vfe_10",
+  "value": 110,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "قلابات 10°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vfe_10_30",
+  "value": 85,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "قلابات 10°–30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.windows_open_max",
+  "value": 163,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.arc_white",
+  "value": "40–85",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.arc_green",
+  "value": "48–129",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.arc_yellow",
+  "value": "129–163",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.redline",
+  "value": 163,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vx_sl",
+  "value": 62,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vx_10000",
+  "value": 67,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vy_sl",
+  "value": 74,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.vy_10000",
+  "value": 72,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.climb_normal",
+  "value": "75–85",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.short_takeoff_50ft",
+  "value": 56,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "قلابات 10°، عند 50 ft، عند الوزن الأقصى (جداول الأوزان الأخف بسرعات أدنى)؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.approach_noflap",
+  "value": "65–75",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.approach_flaps30",
+  "value": "60–70",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.short_approach",
+  "value": 61,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "قلابات 30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.balked_landing",
+  "value": 60,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "أقصى قدرة، قلابات 20°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.engine_fail_after_to_noflap",
+  "value": 70,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.engine_fail_after_to_flaps",
+  "value": 65,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.best_glide",
+  "value": 68,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "speed.precautionary",
+  "value": 65,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 2/4",
+  "status": "verified",
+  "note": "هبوط احترازي بقدرة؛ للتدريب فقط؛ تحقق من POH لطائرات NXi"
+ },
+ {
+  "key": "wind.max_demo_xwind",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "IM",
+  "loc": "Section 4",
+  "status": "verified",
+  "note": "أقصى رياح مستعرضة مُثبتة"
+ },
+ {
+  "key": "weight.ramp",
+  "value": 2558,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "weight.max_takeoff_landing",
+  "value": 2550,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": "الفئة العادية"
+ },
+ {
+  "key": "weight.utility_takeoff",
+  "value": 2200,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": "فئة utility بأمتعة فارغة ومقعد خلفي خالٍ"
+ },
+ {
+  "key": "weight.utility_ramp",
+  "value": 2208,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.normal_pos_flaps_up",
+  "value": 3.8,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.normal_neg_flaps_up",
+  "value": -1.52,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.normal_pos_flaps_down",
+  "value": 3.0,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.utility_pos_flaps_up",
+  "value": 4.4,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.utility_neg_flaps_up",
+  "value": -1.76,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "load.utility_pos_flaps_down",
+  "value": 3.0,
+  "unit": "g",
+  "source_id": "IM",
+  "loc": "Section 2",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "loading.wing",
+  "value": 14.7,
+  "unit": "lb/sq ft",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "loading.power",
+  "value": 14.2,
+  "unit": "lb/hp",
+  "source_id": "IM",
+  "loc": "Section 1",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "ignition.positions",
+  "value": "OFF / R / L / BOTH / START",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "ignition.magnetos",
+  "value": 2,
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "ignition.plugs_per_cylinder",
+  "value": 2,
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "induction.alt_air_power_loss",
+  "value": 10,
+  "unit": "%",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "نحو، باب الهواء البديل مفتوح عند كامل الخانق"
+ },
+ {
+  "key": "cockpit.display_size",
+  "value": 10.4,
+  "unit": "in",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "cockpit.display_resolution",
+  "value": "1024×768",
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "cockpit.pfd_unit",
+  "value": "GDU 1050",
+  "unit": "",
+  "source_id": "CRG",
+  "loc": "",
+  "status": "needs_review",
+  "note": "التوزيع الدقيق PFD/MFD قيد التحقق"
+ },
+ {
+  "key": "cockpit.mfd_unit",
+  "value": "GDU 1054 / 1054B",
+  "unit": "",
+  "source_id": "CRG",
+  "loc": "",
+  "status": "needs_review",
+  "note": "التوزيع الدقيق PFD/MFD قيد التحقق"
+ },
+ {
+  "key": "cockpit.audio_panel",
+  "value": "GMA 1347",
+  "unit": "",
+  "source_id": "NXI-PG",
+  "loc": "",
+  "status": "verified",
+  "note": "حسب NXi Pilot's Guide Rev A وSMM 2022؛ GMA 1360 في الطائرات الأحدث needs_review"
+ },
+ {
+  "key": "cockpit.aoa_since",
+  "value": 2016,
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "مؤشر AoA قياسي منذ هذه السنة، استشاري"
+ },
+ {
+  "key": "cockpit.gi275_after",
+  "value": 2022,
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "في الطائرات المسلَّمة بعد هذه السنة، بلا نظام فاكيوم"
+ },
+ {
+  "key": "engine.tach_redline",
+  "value": 2700,
+  "unit": "RPM",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "engine.tach_flash_above",
+  "value": 2780,
+  "unit": "RPM",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "يومض بالأحمر فوقها"
+ },
+ {
+  "key": "cockpit.light_switch_since",
+  "value": 2011,
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "مفتاح LAND/RECOG-TAXI/OFF"
+ },
+ {
+  "key": "esp.low_speed_protection",
+  "value": 55,
+  "unit": "KIAS",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "حماية السرعة المنخفضة تعمل تحتها"
+ },
+ {
+  "key": "esp.introduced",
+  "value": "2019 أو 2020",
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "needs_review",
+  "note": ""
+ },
+ {
+  "key": "nxi.since",
+  "value": 2017,
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "audio.newer_style_approx",
+  "value": 2018,
+  "unit": "",
+  "source_id": "CAP172S",
+  "loc": "",
+  "status": "verified",
+  "note": "نحو"
+ },
+ {
+  "key": "eis.standard_year",
+  "value": 2026,
+  "unit": "",
+  "source_id": "AVWEB-EIS",
+  "loc": "",
+  "status": "prior_research",
+  "note": "إشعال إلكتروني مزدوج قياسي في طائرات Cessna المكبسية الجديدة"
+ },
+ {
+  "key": "txt.current_power",
+  "value": 180,
+  "unit": "hp",
+  "source_id": "TXT",
+  "loc": "",
+  "status": "verified",
+  "note": "Skyhawk الحالية"
+ },
+ {
+  "key": "reg.annual_months",
+  "value": 12,
+  "unit": "calendar months",
+  "source_id": "91.409",
+  "loc": "(a)",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "reg.hundred_hour",
+  "value": 100,
+  "unit": "hr",
+  "source_id": "91.409",
+  "loc": "(b)",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "reg.hundred_hour_overfly",
+  "value": 10,
+  "unit": "hr",
+  "source_id": "91.409",
+  "loc": "(b)",
+  "status": "verified",
+  "note": "حد أقصى للوصول إلى مكان الفحص، تُحسب من الـ100 التالية"
+ },
+ {
+  "key": "reg.progressive_cycle_months",
+  "value": 12,
+  "unit": "calendar months",
+  "source_id": "91.409",
+  "loc": "(d)",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "phak.standard_rate",
+  "value": 3,
+  "unit": "°/s",
+  "source_id": "PHAK8",
+  "loc": "Chapter 8",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "phak.vsi_lag",
+  "value": "6–9",
+  "unit": "s",
+  "source_id": "PHAK8",
+  "loc": "Chapter 8",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "key": "phak.hi_realign",
+  "value": 15,
+  "unit": "min",
+  "source_id": "PHAK8",
+  "loc": "Chapter 8",
+  "status": "verified",
+  "note": "نحو، مقابل البوصلة"
+ },
+ {
+  "key": "elt.freqs_im",
+  "value": "121.5 / 243.0",
+  "unit": "MHz",
+  "source_id": "IM",
+  "loc": "Section 7",
+  "status": "verified",
+  "note": "حسب IM 2004؛ 406 MHz في الطائرات الحالية needs_review"
+ },
+ {
+  "key": "elt.freq_406",
+  "value": 406,
+  "unit": "MHz",
+  "source_id": "IM",
+  "loc": "",
+  "status": "needs_review",
+  "note": "نوع ELT في 172S الحالية غير مؤكد"
+ },
+ {
+  "key": "dim.c172_span",
+  "value": 11,
+  "unit": "m",
+  "source_id": "W172",
+  "loc": "",
+  "status": "needs_review",
+  "note": "نحو؛ أبعاد الطائرات لضبط المقياس"
+ },
+ {
+  "key": "dim.b737_800_span",
+  "value": 35.8,
+  "unit": "m",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "needs_review",
+  "note": "نحو"
+ },
+ {
+  "key": "dim.a380_span",
+  "value": 79.8,
+  "unit": "m",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "needs_review",
+  "note": "نحو"
+ },
+ {
+  "key": "dim.b747_400_span",
+  "value": 64.4,
+  "unit": "m",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "needs_review",
+  "note": "نحو"
+ },
+ {
+  "key": "ck.b737max_displays",
+  "value": 4,
+  "unit": "",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "أربع شاشات LCD في 737 MAX"
+ },
+ {
+  "key": "ck.b737max_display_size",
+  "value": 15.1,
+  "unit": "in",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "قياس كل شاشة في 737 MAX"
+ },
+ {
+  "key": "ck.a380_displays",
+  "value": 8,
+  "unit": "",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "ثماني شاشات تفاعلية"
+ },
+ {
+  "key": "ck.a380_display_size",
+  "value": "150×200",
+  "unit": "mm",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": ""
+ },
+ {
+  "key": "ck.b747_400_crts",
+  "value": 6,
+  "unit": "",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "ست شاشات CRT"
+ },
+ {
+  "key": "ck.b747_400_crt_size",
+  "value": "8×8",
+  "unit": "in",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": ""
+ },
+ {
+  "key": "ck.b747_300_items",
+  "value": 971,
+  "unit": "",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "الأضواء والعدادات والمفاتيح في 747-300"
+ },
+ {
+  "key": "ck.b747_400_items",
+  "value": 365,
+  "unit": "",
+  "source_id": "PRIOR",
+  "loc": "",
+  "status": "prior_research",
+  "note": "في 747-400"
+ }
+]

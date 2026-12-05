@@ -1,0 +1,3 @@
+[
+ {"key": "compression.test_pressure", "value": 80, "unit": "psi", "source_id": "PP", "loc": "Chapter 10 (cylinder compression tests, differential pressure tester) (verify)", "status": "needs_review", "note": "ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي؛ من الذاكرة: تحقق في PP الفصل 10 وAC 43.13-1B الفصل 8 وتعليمات صانع المحرك"}
+]

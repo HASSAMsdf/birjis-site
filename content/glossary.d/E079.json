@@ -1,0 +1,8 @@
+[
+ {"id": "induction_system", "en": "Induction system", "ar": "نظام السحب", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "induction_air_filter", "en": "Induction air filter", "ar": "مرشح هواء السحب", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "air_box", "en": "Air box (induction airbox)", "ar": "صندوق الهواء", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "alternate_air_door", "en": "Alternate air door", "ar": "باب الهواء البديل", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "impact_ice", "en": "Impact ice (induction)", "ar": "جليد الارتطام", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "abrasive_wear", "en": "Abrasive wear (dust ingestion)", "ar": "البلى الكاشط", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "balance_weight", "en": "Balance weight (mass balance)", "ar": "ثقل الموازنة", "ata": "55", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flutter", "en": "Flutter (control surface)", "ar": "الرفرفة", "ata": "55", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "free_play", "en": "Free play (control surface)", "ar": "الارتخاء", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "faying_surface", "en": "Faying surface", "ar": "السطح المتلامس", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

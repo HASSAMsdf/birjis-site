@@ -1,0 +1,13 @@
+[
+ {"id": "pilotage", "en": "Pilotage", "ar": "الملاحة بالمعالم", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الملاحة بالنظر إلى معالم أرضية معروفة على الخريطة"},
+ {"id": "dead_reckoning", "en": "Dead reckoning", "ar": "الحساب الميت", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حساب الموقع من الاتجاه والسرعة الأرضية والزمن والريح"},
+ {"id": "checkpoint", "en": "Checkpoint (visual navigation)", "ar": "نقطة المراجعة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "navigation_log", "en": "Navigation log", "ar": "سجل الملاحة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "groundspeed", "en": "Groundspeed (GS)", "ar": "السرعة الأرضية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سرعة الطائرة بالنسبة إلى الأرض"},
+ {"id": "true_course", "en": "True course (TC)", "ar": "المسار الحقيقي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يقاس على الخريطة من الشمال الحقيقي"},
+ {"id": "wind_correction_angle", "en": "Wind correction angle (WCA)", "ar": "زاوية تصحيح الريح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "true_heading", "en": "True heading (TH)", "ar": "الاتجاه الحقيقي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ اتجاه المقدمة بالنسبة إلى الشمال الحقيقي"},
+ {"id": "magnetic_heading", "en": "Magnetic heading (MH)", "ar": "الاتجاه المغناطيسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "compass_heading", "en": "Compass heading (CH)", "ar": "اتجاه البوصلة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magnetic_course", "en": "Magnetic course (MC)", "ar": "المسار المغناطيسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسار الحقيقي بعد تطبيق الاختلاف المغناطيسي"}
+]

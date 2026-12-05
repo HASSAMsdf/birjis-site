@@ -1,0 +1,23 @@
+[
+ {
+  "id": "unusual_attitude",
+  "en": "Unusual attitude (airplane upset)",
+  "ar": "الوضع غير الطبيعي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميلان أو وضع مقدمة لا يحتاجهما الطيران العادي، بمقدمة مرتفعة وسرعة تتناقص أو مقدمة منخفضة وسرعة تتزايد"
+ },
+ {
+  "id": "instrument_cross_check",
+  "en": "Instrument cross-check (scan)",
+  "ar": "المسح المتقاطع للأجهزة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقل النظر باستمرار بين مؤشر الموقف وأجهزة الأداء لتأكيد كل قراءة بغيرها"
+ },
+ {
+  "id": "inadvertent_imc",
+  "en": "Inadvertent VFR flight into IMC",
+  "ar": "الدخول غير المقصود في ظروف الطيران بالأجهزة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دخول طيار يطير بالرؤية في غيم أو غبار أو ظلام يُفقده المرجع البصري دون أن يقصد"
+ }
+]

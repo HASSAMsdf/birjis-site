@@ -1,0 +1,5 @@
+[
+ {"id": "rotation", "en": "Rotation", "ar": "رفع الأنف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رفع العجلة الأمامية عن المدرج بسحب المقود عند السرعة المحددة في POH"},
+ {"id": "rejected_takeoff", "en": "Rejected (aborted) takeoff", "ar": "إلغاء الإقلاع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إيقاف الإقلاع على المدرج قبل مغادرة الأرض"},
+ {"id": "cruise_climb", "en": "Cruise (en route) climb", "ar": "الصعود في الطريق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صعود بسرعة أعلى من VY لرؤية أفضل فوق المقدمة وتبريد أفضل للمحرك"}
+]

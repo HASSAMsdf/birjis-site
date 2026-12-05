@@ -1,0 +1,7 @@
+[
+ {"id": "primer", "en": "Primer", "ar": "الطلاء الأساسي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "topcoat", "en": "Topcoat (finish coat)", "ar": "الطلاء النهائي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "paint_stripping", "en": "Paint stripping (paint removal)", "ar": "إزالة الطلاء", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "static_balance", "en": "Static balance (control surface)", "ar": "الموازنة الساكنة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hinge_line", "en": "Hinge line", "ar": "خط المفصلة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

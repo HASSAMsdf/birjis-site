@@ -1,0 +1,7 @@
+[
+ {"id": "shock_strut", "en": "Shock strut (oleo strut)", "ar": "الدعامة الممتصة للصدمات", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دعامة تمتص الصدمة بالهواء والزيت"},
+ {"id": "steering_bungee", "en": "Steering bungee", "ar": "نابض التوجيه", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"},
+ {"id": "shimmy_damper", "en": "Shimmy damper", "ar": "مخمد الاهتزاز", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"},
+ {"id": "disc_brake", "en": "Disc brake", "ar": "المكبح القرصي", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wheel_bearing", "en": "Wheel bearing", "ar": "محمل العجلة", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

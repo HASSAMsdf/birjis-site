@@ -1,0 +1,7 @@
+[
+ {"id": "static_electricity", "en": "Static electricity", "ar": "الكهرباء الساكنة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "grounding", "en": "Grounding (earthing)", "ar": "التأريض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وصل جسم بالأرض كهربائياً، ويختلف عن الربط الكهربائي (bonding) بين جسمين"},
+ {"id": "misfueling", "en": "Misfueling", "ar": "التزود بوقود خاطئ", "ata": "12", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fod", "en": "Foreign object debris / damage (FOD)", "ar": "الأجسام الغريبة الضارة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fire_extinguisher", "en": "Fire extinguisher", "ar": "مطفأة الحريق", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

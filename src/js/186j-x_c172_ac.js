@@ -1,0 +1,416 @@
+/* ---------- Cessna 172: the fourth aircraft of the app (prefix c7) ----------
+   Its 100 parts join PARTS as c7_<id> (only:"c172"), its 3D model is the v2 model (C7M, 186g) rebuilt as the app's B by
+   c7BuildAircraft (buildAircraft hands "c172" over to it), and every aircraft-keyed site gets the Cessna case: specs, materials,
+   2D drawing and thumbnails, HUD, MCDU tab, AMM note, the flight refusal, the library groups (its cockpit tab: 186k).
+   Numbers shown to the student come only from verified C7D facts. GEO.c172 (the model's box) is internal: camera, explode scale
+   and hangar size, never printed. The model's axes: v2 +X forward, +Y up, +Z right; the app's: nose at -z, +x right, wheels on y=0. */
+const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel"};
+const C7_IDS=[];   /* c7_<id> in catalog order */
+/* the catalog groups' titles in English (the catalog has group_title_ar only; the library and the card name the group in English) */
+const C7_GRP_EN={A:"Airframe",B:"Doors, windows and cabin",C:"Empennage (tail group)",D:"Flight controls",E:"Landing gear and brakes",F:"Engine",
+  G:"Lubrication system",H:"Fuel and injection system",I:"Induction, exhaust and cooling",J:"Ignition and starting",K:"Propeller",L:"Electrical system",
+  M:"Instruments, avionics and safety"};
+/* a verified fact as text ("180 BHP"), or "" (a fact that waits for review is never shown) */
+function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
+/* parts of the Home tiles and the cinematic Home: the airliner library's count (the Cessna's parts are not added to it; AMENDMENTS B5) */
+function uiPartsCount(){ return Object.keys(PARTS).filter(id=>PARTS[id].only!=="c172").length; }
+/* the Cessna's English (c7Extra in place of ilExtra): a Cessna text whose Arabic the dictionary already translates otherwise (the
+   airliners' «مخروط المروحة» is "Fan spinner", «دوران المروحة» "Fan rotation") keeps that English, and the Cessna's applies only while the
+   Cessna is on screen (C7_ALT); every other Cessna pair joins the dictionary. So the A380, 747 and 737 read in English exactly as before.
+   Each merge first takes out the entries the Cessna added (C7_SET), then compares with the translation the app gives without them. */
+const C7_EN=[], C7_ALT=new Map(), C7_SET={}, C7_ALW=new Map(), C7_ALWK=new Set();
+let c7ilT=null;
+/* always: whole texts that are the Cessna's alone, such as its lesson titles (the Lessons tab, Home, search and the journey show them
+   whatever aircraft is on screen): when the airliner dictionary would give such a title a half translation (a part of it is a phrase
+   it knows), the Cessna's English wins on every aircraft (C7_ALW). Only a text the dictionary has no entry for as a whole goes there:
+   a title it already knows whole (such as «الجنيحات», which an airliner text also says) keeps the airliner's English on an airliner
+   and the Cessna's while the Cessna is on screen (C7_ALT), so no airliner text changes. Any other Cessna text the dictionary has no
+   entry for as a whole and can only half translate (Arabic letters left in its English, such as a lab's «انهيار: الهواء منفصل», where it knows
+   «انهيار» alone) gets the Cessna's English on every aircraft too: no airliner had a whole English for it. tests/c172_labs_test.js
+   checks that no text in C7_ALW is also an airliner text in src/js (a whole string literal or a « · » piece). */
+function c7Extra(pairs,always){ (pairs||[]).forEach(p=>{ if(p&&p[0]&&p[1]!=null){ C7_EN.push([p[0],p[1]]); if(always) C7_ALWK.add(ilC(p[0])); } }); if(IL.d) c7Merge(); }
+function c7Merge(){
+  if(!IL.d||!c7ilT) return;
+  Object.keys(C7_SET).forEach(h=>{ if(IL.d[h]===C7_SET[h]) delete IL.d[h]; delete C7_SET[h]; });
+  IL.cache.clear(); C7_ALT.clear(); C7_ALW.clear();
+  const add=[];
+  C7_EN.forEach(([ar,en])=>{ const k=ilC(ar), was=c7ilT(k,false,0); if(was==null) add.push([ilH(k),en]); else if(was!==en) (!(ilH(k) in IL.d)&&(C7_ALWK.has(k)||IL_ARL.test(was))?C7_ALW:C7_ALT).set(k,en); });
+  add.forEach(([h,en])=>{ IL.d[h]=en; C7_SET[h]=en; });
+  IL.cache.clear();
+}
+(function(){
+  const oM=ilExtraMerge, oT=ilTrans; let fam=null; c7ilT=oT;
+  ilExtraMerge=function(){ oM(); c7Merge(); };
+  ilTrans=function(k,html,lv){ const f=typeof S!=="undefined"&&S.ac==="c172";
+    if(f!==fam){ fam=f; if(IL.cache) IL.cache.clear(); }   /* a composite text cached for the other family is worked out again */
+    if(C7_ALW.size){ const v=C7_ALW.get(k); if(v!==undefined) return v; }
+    if(f&&C7_ALT.size){ const v=C7_ALT.get(k); if(v!==undefined) return v; }
+    return oT(k,html,lv); };
+})();
+
+/* the 100 parts: name, English name, ATA, system colour from the catalog group, function; group parts get `kids` when the model is built */
+(function(){
+  if(typeof C7D==="undefined"||!C7D.parts) return;
+  C7D.parts.forEach(r=>{
+    const id=r[0], k="c7_"+id, internal=!!r[5], cam=r[8];
+    /* the system colour and filter: flight controls for every ATA 27 part (the elevator, rudder and trim tab sit in the tail group C,
+       the control lock in the cabin group B), otherwise from the catalog group; the library still groups by the catalog letter */
+    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
+    C7_IDS.push(k);
+    /* the part's camera (v2 axes) as the app's [azimuth, elevation] */
+    if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
+      MAIN_ANG[k]=[Math.atan2(dx,dz),Math.acos(Math.max(-1,Math.min(1,dy/n)))]; }
+  });
+  Object.keys(C7D.groups||{}).sort().forEach(L=>UI_GRP7.push({id:"c7"+L,ar:String(C7D.groups[L]).replace(/،[^،]*$/,"").trim(),en:C7_GRP_EN[L]||"",ata:[],c:C7_SYS[L]||"struct",bk:[],lt:L}));
+  /* the library in English: the 13 group titles and the browse line under «تصفّح كل القطع» (150 writes it with this count) */
+  c7Extra(UI_GRP7.filter(g=>g.en).map(g=>[g.ar,g.en]).concat([[`مرتبة في ${UI_GRP7.length} مجموعة بحسب أنظمة الطائرة`,`Sorted into ${UI_GRP7.length} groups by aircraft system`]]));
+  AC.c172={name:"Cessna 172S"};
+  SPECS.c172=(C7D.specs||[]).map(r=>[r[0],r[1],r[2]]);   /* label, value (verified fact), source */
+  MATS.c172={};
+  try{ c7Extra(C7D.parts.map(r=>[r[1],r[2]]).concat((C7D.specs||[]).map(r=>[r[0],r[4]]))); }catch(e){}
+})();
+
+/* motions: the hinge ranges and the propeller speed are the airliners' own values (copied, not new numbers); the flaps stop at the
+   verified flaps.max */
+(function(){
+  const fm=(typeof C7D!=="undefined"&&C7D.facts&&C7D.facts["flaps.max"])||null, fmax=fm&&fm.status==="verified"&&typeof fm.value==="number"?fm.value:ANIM.flaps.a[1];
+  ANIM.c7_aileron={t:"rot",ax:"x",pv:"build",a:ANIM.aileron.a.slice(),diff:true,v0:ANIM.aileron.v0,lbl:"الجنيحان يميلان",d:"يتحرك الجنيحان عكس بعضهما: يرتفع واحد وينزل الآخر، فيختلف الرفع بين الجناحين وتميل الطائرة حول محورها الطولي."};
+  ANIM.c7_elevator={t:"rot",ax:"x",pv:"build",a:ANIM.elevator.a.slice(),v0:ANIM.elevator.v0,lbl:"دفة الارتفاع ترفع الأنف أو تخفضه",d:"سحب عجلة التحكم يرفع الحافة الخلفية لدفة الارتفاع فيرتفع الأنف، ودفعها يخفضه. لسان الموازنة يتحرك معها."};
+  ANIM.c7_rudder={t:"rot",ax:"y",pv:"build",a:ANIM.fin.a.slice(),v0:ANIM.fin.v0,lbl:"دفة الاتجاه تتحرك يميناً ويساراً",d:"دواستا القدمين تحركان دفة الاتجاه فيدور أنف الطائرة يميناً أو يساراً حول محورها الرأسي."};
+  ANIM.c7_wing_flaps={t:"rot",ax:"x",pv:"build",a:[ANIM.flaps.a[0],fmax],v0:0,lbl:"القلّابات تنزل",d:"تنزل القلّابات على مراحل فيزيد الرفع والمقاومة، فتقلع الطائرة وتهبط بسرعة أقل."};
+  ANIM.c7_propeller={t:"spin",ax:"z",pv:"build",spd:ANIM.eng_fan.spd,v0:ANIM.eng_fan.v0,lbl:"دوران المروحة",d:"المحرك يدير المروحة مباشرة فتسحب الهواء وتعطي قوة الدفع. السرعة هنا تتبع المنزلق."};
+  /* each label and description in English: [label, description] */
+  const EN={c7_aileron:["The ailerons roll the aircraft","The ailerons move opposite each other: one goes up and the other down, so the two wings make different lift and the aircraft rolls about its longitudinal axis."],
+    c7_elevator:["The elevator raises or lowers the nose","Pulling the control wheel raises the elevator's trailing edge and the nose comes up; pushing it lowers the nose. The trim tab moves with it."],
+    c7_rudder:["The rudder moves left and right","The rudder pedals move the rudder, and the nose turns left or right about the vertical axis."],
+    c7_wing_flaps:["The flaps go down","The flaps go down in stages, adding lift and drag, so the aircraft takes off and lands at a lower speed."],
+    c7_propeller:["Propeller turning","The engine turns the propeller directly; it pulls the air back and gives the thrust. The speed here follows the slider."]};
+  c7Extra([].concat.apply([],Object.keys(EN).map(k=>[[ANIM[k].lbl,EN[k][0]],[ANIM[k].d,EN[k][1]]])));
+})();
+
+/* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
+   resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
+function c7BuildAircraft(opt){
+  const T=THREE, M=C7M.buildC172(); M.root.updateMatrixWorld(true);
+  const bb=new T.Box3().setFromObject(M.root), cx=(bb.min.x+bb.max.x)/2;
+  const ROT=new T.Matrix4().makeRotationY(Math.PI/2), A=new T.Matrix4().makeTranslation(0,-bb.min.y,cx).multiply(ROT);
+  const c=GEO.c172={L:bb.max.x-bb.min.x,span:bb.max.z-bb.min.z,H:bb.max.y-bb.min.y};   /* internal only: never displayed */
+  if(M.parts.wing_skin){ const w=new T.Box3().setFromObject(M.parts.wing_skin); c.rc=w.max.x-w.min.x; }
+  const B={key:"c172",c,root:new T.Group(),mats:[],cache:{},byId:{},ed:2,vwInt:true,c7:true};   /* ed/vwInt: no airliner detail or cabin transplant */
+  B.mat=(id,mk,layer)=>{   /* the same materials as buildAircraft (014) */
+    const k=id+"|"+mk;
+    if(!B.cache[k]){
+      const sp=SPEC[mk]||SPEC.skin, glossy=AL_GLOSS.indexOf(mk)>=0;
+      const m=glossy
+        ? new T.MeshPhysicalMaterial({color:sp.c,roughness:sp.r,metalness:sp.m,clearcoat:0.55,clearcoatRoughness:0.22,side:T.DoubleSide})
+        : new T.MeshStandardMaterial({color:sp.c,roughness:sp.r,metalness:sp.m,side:T.DoubleSide});
+      if(sp.e){ m.emissive=new T.Color(sp.e); m.emissiveIntensity=0.9; }
+      m.userData={id,mk,layer:layer||"ext",base:sp.c};
+      B.cache[k]=m; B.mats.push(m);
+    }
+    return B.cache[k];
+  };
+  /* paint follows the livery (body or wing colour), the two stripes take the livery's cheat-line and accent; every other model
+     colour keeps its own value as a c7<name> entry of SPEC (taken from the model, not typed here) */
+  const WING={wing:1,wing_skin:1,wingtip:1,aileron:1,wing_flaps:1,horizontal_stabilizer:1,elevator:1,elevator_trim_tab:1};
+  const mkOf=(pid,mat)=>{ const n=mat.name||"";
+    if(n==="paint") return WING[pid]?"wing":"skin";
+    if(n==="stripe2") return "stripe"; if(n==="stripe") return "acc"; if(n==="glass") return "glass";
+    const k="c7"+n; if(!SPEC[k]){ SPEC[k]={c:"#"+mat.color.getHexString(),r:mat.roughness,m:mat.metalness}; if(mat.emissive&&mat.emissive.getHex()) SPEC[k].e="#"+mat.emissive.getHexString(); }
+    return k; };
+  const pOf=o=>{ for(let q=o;q;q=q.parent) if(q.userData&&q.userData.part_id) return q; return null; };       /* the part group that holds an object */
+  const pivOf=o=>{ for(let q=o;q&&q!==M.root;q=q.parent) if(q.userData&&q.userData.hinge) return q; return null; };   /* its nearest hinge */
+  /* group parts: every part inside a part's group (wing, engine, elevator, propeller) is highlighted and framed with it */
+  const kids={};
+  Object.keys(M.parts).forEach(id=>{ for(let q=M.parts[id].parent;q;q=q.parent){ const p=q.userData&&q.userData.part_id; if(p) (kids[p]=kids[p]||[]).push("c7_"+id); } });
+  Object.keys(kids).forEach(id=>{ if(PARTS["c7_"+id]) PARTS["c7_"+id].kids=kids[id]; });
+  /* explode: the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length */
+  const exOf=g=>{ const e=new T.Vector3(); for(let q=g;q;q=q.parent){ const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],x[2])); } return e.applyMatrix4(ROT).divideScalar(c.L); };
+  /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
+     the airliners' default pull length, 052 PULLD [0,0.35,0]), so pulling the wing or the engine moves every mesh in it the same way */
+  const PL=0.35, pgC={};
+  const pgDir=q=>{ const k=q.userData.part_id; if(!pgC[k]){ const e=exOf(q); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
+  const pgOf=(o,pid)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
+  const W=new T.Matrix4(), riders=[];
+  M.root.traverse(o=>{
+    if(!o.isMesh) return;
+    let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
+    const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
+    const lay=P.int?"int":"ext", g=o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld)), m=new T.Mesh(g,B.mat(id,mkOf(pid,o.material),lay));
+    const d=exOf(pOf(o)||M.parts[pid]), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg:pgOf(o,pid)};
+    const pv=pivOf(o), own=pv&&pOf(pv);
+    m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
+    if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
+    if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
+      if(pv.userData.side===-1){ ax.negate(); u.mirror=true; u.dir[0]=-u.dir[0]; }   /* the left surface follows the airliners' mirror rule: a diff surface (aileron) deflects the other way, a flap the same way */
+      u.piv=[w.x,w.y,w.z]; u.hinge=[[w.x,w.y,w.z],[w.x+ax.x,w.y+ax.y,w.z+ax.z]]; }
+    else if(ANIM[id]&&ANIM[id].pv==="build"){ const w=new T.Vector3().setFromMatrixPosition(M.parts[pid].matrixWorld).applyMatrix4(A); u.piv=[w.x,w.y,w.z]; }   /* the propeller turns about its hub */
+    B.root.add(m);
+  });
+  prepAnim(B);
+  const rid=[];
+  riders.forEach(([m,hid])=>{ const host=(B.byId[hid]||[]).find(h=>h.parent===B.root); if(!host){ B.root.add(m); return; }
+    const p=host.userData.P||[0,0,0]; m.geometry.translate(-p[0],-p[1],-p[2]); m.userData.child=true; m.userData.cf=true; host.add(m); rid.push(m); });
+  /* a rider pulled by itself (the trim tab) comes off its host; pulled with its host's group it simply rides along (052 calls this
+     each frame with the pulled values and the pull length) */
+  const hq=new T.Quaternion(), rv=new T.Vector3();
+  B.c7Pull=(pulled,k)=>rid.forEach(m=>{ const u=m.userData, hp=m.parent.userData.pg||[]; let nv=0, g=null;
+    (u.pg||[]).forEach(q=>{ if(hp.some(z=>z[0]===q[0])) return; const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } });
+    if(!g){ m.position.set(0,0,0); return; }
+    rv.set(g[1],g[2],g[3]).multiplyScalar(nv*k).applyQuaternion(hq.copy(m.parent.quaternion).conjugate()); m.position.copy(rv); });
+  /* a group part without meshes of its own (the engine) answers for its parts' meshes */
+  Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
+  return B;
+}
+
+/* 2D drawing (no 3D) and thumbnails from the generated outlines (C7D.views: plan nose up, side nose left; largest first; a row holds
+   one outline per piece of the part, so the two tanks or the cable runs are drawn apart, never as one hull across the cabin) */
+/* small outlines (under 14 units on a side, about 12 px on a phone: the propeller, trim tab, strut, wheels…) take a tap a few px
+   around them: each layer is drawn as [the other outlines][an invisible wide copy of each small outline (a transparent stroke of
+   about 20 screen px; inline style, so .sel never paints it)][the small outlines], so a tap on any outline still opens that outline's
+   part and a tap just beside a small one opens it rather than the larger part under it. The first, largest outline of a part is its
+   one keyboard stop; the others are only for the pointer. */
+const C7V={}, C7_HIT="fill:none;stroke:transparent;stroke-width:12px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:stroke";
+const c7Thin=q=>{ const n=q.split(/[ ,]/).map(Number); let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
+  for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } return Math.min(x1-x0,y1-y0)<14; };
+function c7View(k){
+  if(C7V[k]) return C7V[k];
+  const V=C7D.views[k], reg=[], rows=[], L={ext:["","",""],int:["","",""]}; let tx="";
+  V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
+    const pts=r.slice(2), b=L[r[1]==="int"?"int":"ext"];
+    pts.forEach((q,i)=>{ const t=c7Thin(q);
+      b[t?2:0]+=`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" ${i?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${esc(p.ar)}"`} points="${q}"/>`;
+      if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`; });
+    reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
+  const ext=L.ext.join(""), int=L.int.join("");
+  const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
+  /* the drawing's viewBox is the aircraft plus a margin (the frame's empty band is not drawn), so the parts come out larger */
+  let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0; rows.forEach(r=>r.slice(2).forEach(q=>{ const n=q.split(/[ ,]/).map(Number);
+    for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } }));
+  if(gl) y1=Math.max(y1,V.gy);
+  const vb=x1>x0&&y1>y0?[Math.max(0,x0-8),Math.max(0,y0-8),Math.min(V.w,x1+8)-Math.max(0,x0-8),Math.min(V.h,y1+8)-Math.max(0,y0-8)].map(v=>Math.round(v*10)/10).join(" "):`0 0 ${V.w} ${V.h}`;
+  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
+}
+(function(){
+  const oViews=views, oThumb=partThumb, oBest=bestView;
+  views=function(ac){ if(ac!=="c172") return oViews(ac); return CACHE.c172||(CACHE.c172={plan:c7View("plan"),side:c7View("side")}); };
+  /* the view where the part's outline covers more of the drawing */
+  const area=(k,id)=>{ const r=c7View(k).rows.find(q=>"c7_"+q[0]===id); if(!r) return 0; const n=r.slice(2).join(" ").split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);
+    return (Math.max.apply(null,xs)-Math.min.apply(null,xs)+1)*(Math.max.apply(null,ys)-Math.min.apply(null,ys)+1)/(c7View(k).w*c7View(k).h); };
+  bestView=function(ac,id){ if(ac!=="c172") return oBest(ac,id); return area("side",id)>area("plan",id)?"side":"plan"; };
+  /* a light thumbnail: the outer outlines and the part itself (an inner part is drawn on top) */
+  partThumb=function(ac,id,view){
+    if(ac!=="c172") return oThumb(ac,id,view);
+    const key="c172|"+id+"|"+view; if(THUMBS[key]!==undefined) return THUMBS[key];
+    const V=c7View(view==="side"?"side":"plan"), r=V.rows.find(q=>"c7_"+q[0]===id);
+    if(!r) return (THUMBS[key]="");
+    const hl=r[1]==="int"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
+    /* a part too small to see at thumbnail size (every outline under 24 units across: the trim tab, the drains, a cap) gets a ring
+       around each of its outlines */
+    const bx=r.slice(2).map(q=>{ const n=q.split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);
+      return [Math.min.apply(null,xs),Math.min.apply(null,ys),Math.max.apply(null,xs),Math.max.apply(null,ys)]; });
+    const mk=bx.every(b=>Math.max(b[2]-b[0],b[3]-b[1])<24)?bx.map(b=>`<circle class="mk" cx="${Math.round((b[0]+b[2])*5)/10}" cy="${Math.round((b[1]+b[3])*5)/10}" r="22"/>`).join(""):"";
+    const css=`<style>${THUMB_BASE}.hs{opacity:.2}.hs[data-id="${id}"]{fill:#F08A4B;stroke:#B83A08;stroke-width:2;opacity:1}.mk{fill:none;stroke:#B83A08;stroke-width:5}</style>`;
+    return (THUMBS[key]=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${V.w} ${V.h}">${css}${V.gl}${V.thumbExt}${hl}${mk}</svg>`));
+  };
+})();
+
+/* HUD: the name and verified facts only (never the model's box) */
+(function(){
+  const o=hudUpdate;
+  hudUpdate=function(){ if(S.ac!=="c172") return o(); const h=$("#hud"); if(!h) return;
+    const pw=c7Fact("engine.power"), mt=c7Fact("weight.max_takeoff_landing");
+    h.innerHTML=`<span><b>CESSNA 172S</b></span>${pw?`<span>${esc(pw)}</span>`:""}${mt?`<span>MTOW ${esc(mt)}</span>`:""}`; };
+})();
+
+/* the Cessna's notes in the tabs it has no airliner content for. Its cockpit is 186k (the v2 cockpit in the Cockpit tab): ckT and ckB
+   serve its one-line fallback and its «show the displays on the model» button there; ckP was the note shown before it came, kept with
+   its English (no translation is deleted) */
+const C7A_TXT={
+  ckT:["قمرة سيسنا 172","Cessna 172 cockpit"],
+  ckP:["القمرة التفاعلية للسيسنا 172 لم تُضف إلى هذا القسم بعد. شاشات القمرة وعجلة التحكم ودواسات القدمين موجودة الآن كقطع على المجسّم.","The interactive Cessna 172 cockpit is not in this section yet. The cockpit displays, control wheel and rudder pedals are parts on the model now."],
+  ckB:["اعرض شاشات القمرة على المجسّم","Show the cockpit displays on the model"],
+  mcP:["حاسوب إدارة الطيران (MCDU) في هذا القسم للطائرات الكبيرة. السيسنا 172 ليس فيها وحدة MCDU منفصلة، وأجهزتها كلها في لوحة القمرة.","The flight management computer (MCDU) in this section is for the airliners. The Cessna 172 has no separate MCDU; its instruments are on the cockpit panel."],
+  mcB:["افتح القمرة","Open the cockpit"],
+  amm:["مهام AMM هنا مكتوبة للطائرات الكبيرة في الموقع، وليست للسيسنا 172.","The AMM tasks here are written for the site's airliners, not for the Cessna 172."],
+  flyN:["الطيران بالسيسنا 172 لم يُضف بعد. اختر طائرة أدناه، وعند البدء ينتقل العرض إليها.","Flying the Cessna 172 is not available yet. Pick an aircraft below; the view switches to it when the flight starts."],
+  flyX:["الطيران بالسيسنا 172 لم يُضف بعد. اختر طائرة أخرى ثم ابدأ.","Flying the Cessna 172 is not available yet. Pick another aircraft, then start."],
+  mat:["لا توجد بيانات مواد لهذه الطائرة بعد","No materials data for this aircraft yet"],
+  eff:["الطائرات الكبيرة في الموقع","The site's airliners"]};
+c7Extra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
+(function(){
+  /* MCDU tab: the 172 has none */
+  const oMH=mcHTML, oMM=mcMount;
+  mcHTML=function(){ if(S.ac!=="c172") return oMH();
+    return `<div class="uiEmpty c7note" role="note"><p>${C7A_TXT.mcP[0]}</p><button type="button" class="btn" data-c7tab="ckpt">${C7A_TXT.mcB[0]}</button></div>`; };
+  mcMount=function(root){ if(S.ac!=="c172") return oMM(root);
+    root.onclick=e=>{ const b=e.target.closest&&e.target.closest("[data-c7tab]"); if(b) setTab(b.dataset.c7tab); }; };
+  /* AMM tab: the training tasks are the airliners' */
+  const oA=ammHTML;
+  ammHTML=function(){ const h=oA(); return S.ac==="c172"?h.replace('<p class="ammnote">',`<p class="ammnote c7note" role="note">${C7A_TXT.amm[0]}</p><p class="ammnote">`):h; };
+  /* fly tab: the Cessna flies since D7 (186m: its setup, panels, HUD and coach), so the A6 note and the refusal of a saved c172
+     choice are gone; flyN and flyX stay in C7A_TXT with their English (no translation is deleted), unused */
+})();
+
+/* ---- the Cessna part card's detail block (A7). The free part (name, English name, ATA, group, function) is in the card for everyone;
+   the detailed card (description, where it is, inspection points, pilot notes, related parts, lessons) is section 1 and lives in one
+   place per copy, given by c7State:
+     "inline"  the owner's private review copy (BIRJIS_C172.full): its own data in C7_INLINE (filled by that copy only);
+     "fetch"   the website, for an item listed in this deploy's visibility meta (tools/pages/c7_site.mjs): /api/part/1/<id>;
+     "review"  the website, for an item this deploy does not publish yet (drafts in production): «قيد المراجعة», no request;
+     "absent"  the Claude copies: «البطاقة الكاملة على موقع بيرجس».
+   The state comes first and the lock second, and an id that is not in the meta is never fetched (AMENDMENTS B6). */
+const C7_INLINE={parts:null,lessons:null};
+let C7_VIS=null;
+function c7Visible(kind,id){
+  if(!C7_VIS){ C7_VIS={};
+    [["lesson","birjis-c7l"],["part","birjis-c7p"]].forEach(([k,n])=>{ let c=""; try{ const m=document.querySelector(`meta[name="${n}"]`); c=m&&m.getAttribute("content")||""; }catch(e){}
+      C7_VIS[k]=new Set(c.split(",").map(s=>s.trim()).filter(Boolean)); }); }
+  return !!(C7_VIS[kind]&&C7_VIS[kind].has(id));
+}
+function c7State(kind,id){
+  id=String(id||"").replace(/^c7_/,"");
+  if(acC7Full()) return "inline";
+  if(ACCT.v2) return c7Visible(kind,id)?"fetch":"review";
+  return "absent";
+}
+/* the owner of a Claude link (Claude says so: ACCT.owner, or an owner account) reading a copy without the Cessna's texts: they are in
+   his private full copy, so a box says that instead of «للمشتركين» or «على الموقع» only */
+function c7LinkOwner(){ return !!(ACCT.owner||(ACCT.user&&ACCT.user.owner)); }
+function c7OwnerAbsent(){ return c7LinkOwner()&&c7State("lesson","E001")==="absent"; }
+const C7C_TXT={
+  rev:["البطاقة التفصيلية قيد المراجعة: تُنشر بعد أن يراجعها مهندس أو طيار مؤهل.","The detailed card is under review: it is published once a qualified engineer or pilot has checked it."],
+  site:["البطاقة الكاملة على موقع بيرجس: الوصف ومكان القطعة ونقاط الفحص وملاحظات الطيار.","The full card is on the Birjis website: the description, where the part is, the inspection points and the pilot notes."],
+  own:["أنت صاحب هذا الرابط: البطاقة الكاملة لهذه القطعة (الوصف ومكانها ونقاط الفحص وملاحظات الطيار) في نسختك الخاصة الكاملة من بيرجس. هذا الرابط العام فيه اسمها ووظيفتها فقط.","You own this link: this part's full card (the description, where it is, the inspection points and the pilot notes) is in your private full copy of Birjis. This public link has its name and function only."],
+  load:["جارٍ تحميل البطاقة التفصيلية…","Loading the detailed card…"],
+  err:["تعذّر تحميل البطاقة التفصيلية. تأكد من الاتصال.","The detailed card could not be loaded. Check the connection."],
+  retry:["أعد المحاولة","Try again"],
+  in:["سجّل دخولك لرؤية البطاقة التفصيلية.","Sign in to see the detailed card."],
+  inB:["تسجيل الدخول","Sign in"],
+  desc:["الوصف","Description"], loc:["مكانها","Where it is"], insp:["نقاط الفحص (للمهندس)","Inspection points (for the engineer)"],
+  pil:["ملاحظات الطيار","Pilot notes"], rel:["قطع ذات صلة","Related parts"], les:["اعرضها في الدروس","In the lessons"],
+  nr:["قيد التحقق","Being checked"], draft:["مسودة قيد المراجعة","Draft under review"], grp:["المجموعة","Group"]};
+c7Extra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
+/* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
+   the same text with the facts written in, still escaped */
+function c7Inline(t,F){ try{ return C7R.inline(t,F||{}); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }
+/* AMENDMENTS B1 in the app: a number shown to the student comes from a VERIFIED fact. The card's text (from /api/part/1, or the
+   review copy's inline data) may cite a fact still under review; its value is never written out: that spot reads «قيد التحقق» */
+function c7Shown(F){ const o={}; Object.keys(F||{}).forEach(k=>{ const f=F[k]; o[k]=f&&f.status==="verified"?f:{value:"قيد التحقق",unit:"",status:"withheld",source_id:f&&f.source_id||""}; }); return o; }
+function c7CardHTML(p,F,state){
+  const FV=c7Shown(F), T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,FV), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
+  let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
+  /* said once per card: under the function line (c7ArNote, placed before this block is drawn) or else here */
+  if(IL.lang==="en"&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
+  const d=String(p.description_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x)}</p>`).join(""));
+  if(p.location_ar) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(p.location_ar)}</p>`);
+  if(p.inspection_ar&&p.inspection_ar.length) h+=`<h3>${T("insp")}</h3>`+sk(`<ul>${li(p.inspection_ar)}</ul>`);
+  if(p.pilot_notes_ar&&p.pilot_notes_ar.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(p.pilot_notes_ar)}</ul>`);
+  const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
+  if(rel.length) h+=`<h3>${T("rel")}</h3><div class="c7chips">${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
+  /* the lessons that show this part: each opens in the Lessons tab (c7OpenLesson, 186l), in its own state there; on the website the link
+     keeps the lesson page's address for a new tab */
+  const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
+  if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
+    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
+  if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
+  return h;
+}
+/* the review copy's detailed cards: C7_INLINE.parts, written by tools/pages/review_book.mjs alone, opened once (again if it is replaced).
+   Accepted forms: {parts:{<id>:<card>}, facts} (shared facts), the same as JSON text or a {z,n} raw-deflate payload (dlrUnz, 107), or one
+   entry per id ({<id>:<card>} or {<id>:{part, facts}}, like the /api/part/1/<id> answer). The facts the card cites come on top of the
+   page's own (C7D, public); c7CardHTML shows a fact only when it is verified. */
+let C7_PIN=null;
+function c7PartInline(src){
+  try{ const raw=typeof C7_INLINE!=="undefined"&&C7_INLINE.parts; if(!raw) return null;
+    if(!C7_PIN||C7_PIN.raw!==raw){ let d=raw; if(typeof d==="string") d=JSON.parse(d); else if(typeof d.z==="string"&&d.n&&!d.parts) d=JSON.parse(dlrUnz(d.z,d.n)); C7_PIN={raw,d}; }
+    const d=C7_PIN.d, C=typeof C7D!=="undefined"&&C7D.facts||{}, e=d.parts?d.parts[src]:d[src]; if(!e||typeof e!=="object") return null;
+    const p=d.parts?e:e.part||e; return p&&typeof p==="object"?{part:p,facts:Object.assign({},C,d.parts?d.facts:e.facts)}:null;
+  }catch(e){ return null; }
+}
+const C7C={}, C7P={};   /* this session's answers of /api/part/1/<id>: {st, j} (200, 404 and a second 402 are kept); C7P: requests on the way */
+function c7ArNote(on){ const sm=document.getElementById("cSum"), n=document.getElementById("c7ArNote");
+  if(on&&sm&&!n) sm.insertAdjacentHTML("afterend",`<p class="status" id="c7ArNote" data-il-skip>This is available in Arabic only for now.</p>`); else if(!on&&n) n.remove(); }
+function c7Note(k,btn){ return `<p class="status c7st" role="note">${C7C_TXT[k][0]}${btn||""}</p>`; }
+function c7Card(id){
+  const box=document.getElementById("c7Det"), p=PARTS[id], card=document.getElementById("card"); if(!box||!p) return;
+  const src=p.src, st=c7State("part",src);
+  /* the free part: the catalog group next to the level and ATA badges */
+  try{ const m=document.getElementById("uiCardMeta"), g=p.c7g, gt=typeof C7D!=="undefined"&&C7D.groups&&C7D.groups[g];
+    /* one inner span: the badge is a flex box, so loose text and the <bdi> would be separate items (the space lost, their order
+       flipped in English); dir="auto" gives the line its own direction in each language */
+    const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
+    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
+  ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
+  c7ArNote(IL.lang==="en"&&!!p.sum);   /* the free function line is Arabic only: say so in English (PLAN 3.7) */
+  if(card) card.classList.remove("acLocked"); box.hidden=false;
+  if(st==="absent"){ box.innerHTML=c7Note(c7LinkOwner()?"own":"site"); return; }
+  if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
+  if(st==="inline"){ const d=c7PartInline(src); box.innerHTML=d?c7CardHTML(d.part,d.facts,st):c7Note("rev"); return; }
+  if(acLocked("part",id)){ if(card) card.classList.add("acLocked"); box.innerHTML=acLockHTML("part",1); return; }
+  const c=C7C[src];
+  if(c) return c7Show(id,c);
+  box.innerHTML=`<p class="status" role="status">${C7C_TXT.load[0]}</p><div class="c7skel"></div><div class="c7skel" style="width:70%"></div>`;
+  if(!C7P[src]) c7Fetch(id,src);
+}
+function c7Show(id,c){
+  const box=document.getElementById("c7Det"); if(!box||S.sel!==id) return;
+  if(c.st===200) box.innerHTML=c7CardHTML(c.j.part,c.j.facts,"fetch");
+  else if(c.st===404) box.innerHTML=c7Note("rev");
+  else if(c.st===402) box.innerHTML=acLockHTML("part",1);
+  else if(c.st===401) box.innerHTML=c7Note("in",` <button type="button" class="btn pri" data-c7signin="1">${C7C_TXT.inB[0]}</button>`);
+  else box.innerHTML=c7Note("err",` <button type="button" class="btn" data-c7retry="${esc(id)}">${C7C_TXT.retry[0]}</button>`);
+}
+/* a 401 from /api/part/1 or /api/lesson/1 (186l): the server has no session for this browser, whatever the page still holds (ACCT.user
+   from the cache or an earlier /api/auth/me). The sign-in button forgets that account and opens the sign-in form itself, not the
+   account panel; where the site asks for a sign-in first (the gate), the gate is that form */
+function c7SignIn(){
+  try{ if(ACCT.user){ ACCT.user=null; acRefresh(); } }catch(e){}
+  try{ if(typeof acGateNeeded==="function"&&acGateNeeded()) return; }catch(e){}
+  acOpen("login");
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7signin]"); if(!b) return; e.preventDefault(); c7SignIn(); });
+async function c7Fetch(id,src){
+  let st=0, j={}; C7P[src]=1;
+  try{ const r=await fetch("/api/part/1/"+encodeURIComponent(src),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>({})); }catch(e){ st=0; }
+  delete C7P[src]; const c={st,j};
+  if(st===200&&!(j&&j.part)) c.st=0;   /* an answer without the card is a failure: retry */
+  if(c.st===200||c.st===404) C7C[src]=c;   /* a 404 ({} or not_found) is «قيد المراجعة», never «retry» */
+  else if(c.st===402){ if(C7C._re) C7C[src]=c; else { C7C._re=1; try{ acLoad(); }catch(e){} } }   /* the account changed on the server: reload it once, then the lock */
+  c7Show(id,c);
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7retry]"); if(!b) return; const id=b.dataset.c7retry; if(PARTS[id]){ delete C7C[PARTS[id].src]; c7Card(id); } });
+/* the card of every part goes through acCardLock (showCard, 180): a Cessna part gets its detail block, an airliner part the card as before */
+(function(){
+  const o=acCardLock;
+  acCardLock=function(id){
+    const box=document.getElementById("c7Det");
+    if(!acC7Part(id)){ c7ArNote(false); if(box){ box.hidden=true; box.innerHTML=""; } ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=false; }); return o(id); }
+    c7Card(id);
+  };
+  document.addEventListener("il-lang",()=>{ try{ if(S.sel&&acC7Part(S.sel)&&!document.getElementById("card").hidden) showCard(S.sel); }catch(e){} });
+})();
+/* the Cessna's parts on the model, from anywhere (a lesson's «اعرض على الطائرة», 186l): the Cessna picked (its model built first when
+   it is not yet), the Parts tab, the first part selected with its card open, and all of them framed together. mode as on the /c172/
+   viewer: xray and system turn the X-ray view on (so does cutaway, which this viewer does not have), explode spreads the parts, focus
+   only frames them. ids: catalog ids or c7_ ids, "a,b" or an array; anything that is not a Cessna part is dropped. Returns false when
+   none is left (the caller then follows the link's own address). */
+function c7ShowParts(ids,mode){
+  const want=[];
+  (Array.isArray(ids)?ids:String(ids||"").split(",")).forEach(s=>{ const k="c7_"+String(s).trim().replace(/^c7_/,"");
+    if(/^c7_[a-z0-9_]{1,60}$/.test(k)&&PARTS[k]&&PARTS[k].only==="c172"&&want.indexOf(k)<0) want.push(k); });
+  if(!want.length) return false;
+  const md=String(mode||"");
+  const go=()=>{
+    if(S.tab!=="parts") setTab("parts");
+    select(want[0]);
+    if(md==="xray"||md==="system"||md==="cutaway"){ S.xray=true; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }
+    if(md==="explode"&&S.exT<0.5){ const b=document.getElementById("bExplode"); if(b) b.click(); }
+    if(GLOK&&want.length>1){ let all=[]; want.forEach(k=>{ all=all.concat(partGrp(k)||[k]); }); GL.focus(all,null); GL.kick(); }
+    const v=document.getElementById("view"); if(v&&v.scrollIntoView) try{ v.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
+  };
+  if(S.tab!=="parts") setTab("parts");   /* the Parts tab first: the aircraft switch then draws it once, for the Cessna */
+  if(S.ac!=="c172") setAcSoft("c172",go); else go();
+  return true;
+}

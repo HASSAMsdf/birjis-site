@@ -1,0 +1,6 @@
+[
+ {"id": "wind_triangle", "en": "Wind triangle", "ar": "مثلث الرياح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ متجهات الهواء والريح والأرض"},
+ {"id": "ground_track", "en": "Ground track (TRK)", "ar": "المسار الأرضي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الخط الذي ترسمه الطائرة فعلاً فوق الأرض"},
+ {"id": "drift_angle", "en": "Drift angle", "ar": "زاوية الانجراف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الزاوية بين اتجاه المقدمة والمسار الأرضي"},
+ {"id": "winds_aloft_forecast", "en": "Winds and temperatures aloft forecast (FB)", "ar": "تنبؤ الرياح في الأعلى", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

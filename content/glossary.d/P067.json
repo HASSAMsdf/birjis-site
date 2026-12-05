@@ -1,0 +1,6 @@
+[
+ {"id": "wake_turbulence", "en": "Wake turbulence", "ar": "الاضطراب الناتج عن الأجنحة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يُعرف أيضاً باضطراب الأعقاب، وأخطر جزء منه دوامات أطراف الجناح"},
+ {"id": "induced_roll", "en": "Vortex-induced roll", "ar": "الدوران المستحث بالدوامة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميلان تفرضه الدوامة على الطائرة التي تدخلها، وقد يفوق قدرة الجنيحين على المقاومة"},
+ {"id": "rotation_point", "en": "Rotation point (takeoff)", "ar": "نقطة رفع الأنف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ النقطة على المدرج التي ترفع عندها الطائرة أنفها للإقلاع، ومنها تبدأ دواماتها"},
+ {"id": "jet_blast", "en": "Jet blast and propeller wash", "ar": "نفث المحركات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تيار الهواء القوي خلف محرك نفاث أو مروحة يعمل على الأرض"}
+]

@@ -1,0 +1,3 @@
+[
+ {"key": "speed.flap_retract_short_to", "value": 60, "unit": "KIAS", "source_id": "IM", "loc": "Section 4 (Short field takeoff checklist) (verify)", "status": "needs_review", "note": "السرعة التي تُسحب بعدها القلابات ببطء في الإقلاع من مدرج قصير، بعد تجاوز العوائق؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط"}
+]

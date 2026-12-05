@@ -36,6 +36,9 @@ const LV_MS=[
   {id:"land3",ic:"p",xp:30,goal:3,pre:"land:",ar:"اهبط 3 مرات",en:"Land 3 times"},
   {id:"trip1",ic:"t",xp:40,goal:1,pre:"trip:",ar:"أول رحلة من مطار لمطار",en:"Your first trip between airports"},
   {id:"allac",ic:"p",xp:50,goal:3,pre:"landac:",ar:"اهبط بالطيارات الثلاث",en:"Land all three aircraft"},
+  /* (c7) the Cessna's own landing mission: its landings mark c7land: (168 flyScore), never landac:, so «الثلاث» above keeps the
+     airliners' progress exactly as it was */
+  {id:"c7land",ic:"p",xp:30,goal:1,pre:"c7land:",ar:"اهبط بالسيسنا",en:"Land the Cessna"},
   {id:"les15",ic:"b",xp:60,goal:15,pre:"lesson:",ar:"خلّص 15 درس",en:"Finish 15 lessons"},
   {id:"trip3",ic:"t",xp:60,goal:3,pre:"trip:",ar:"3 رحلات بين المطارات",en:"3 trips between airports"},
   {id:"les40",ic:"b",xp:120,goal:40,pre:"lesson:",ar:"خلّص 40 درس",en:"Finish 40 lessons"}

@@ -1,0 +1,9 @@
+[
+ {"id": "human_factors", "en": "Human factors", "ar": "العوامل البشرية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pear_model", "en": "PEAR model (People, Environment, Actions, Resources)", "ar": "نموذج PEAR", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الناس والبيئة والأفعال والموارد"},
+ {"id": "dirty_dozen", "en": "Dirty Dozen (maintenance human factors)", "ar": "العوامل الاثنا عشر", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قائمة الشروط المسببة لأخطاء الصيانة"},
+ {"id": "complacency", "en": "Complacency", "ar": "التراخي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fatigue", "en": "Fatigue (human)", "ar": "الإرهاق", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يختلف عن التعب المعدني metal_fatigue"},
+ {"id": "shift_turnover", "en": "Shift turnover (handover)", "ar": "تسليم المناوبة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "safety_culture", "en": "Safety culture", "ar": "ثقافة السلامة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

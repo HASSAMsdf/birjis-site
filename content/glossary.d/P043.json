@@ -1,0 +1,5 @@
+[
+ {"id": "endurance", "en": "Endurance", "ar": "التحمّل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أطول زمن تبقى فيه الطائرة في الجو بالوقود المتاح"},
+ {"id": "flight_range", "en": "Range", "ar": "المدى", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أطول مسافة تقطعها الطائرة بالوقود المتاح"},
+ {"id": "fuel_reserve", "en": "Fuel reserve", "ar": "احتياطي الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -2,7 +2,7 @@
 const GL_Q={q:"",cat:"all"};
 function glossHTML(){
   const cats=[["all","الكل"]].concat(GLOSS_CATS);
-  return `<div class="gloss"><div class="lsrch" role="search"><label for="gQ">ابحث بالقاموس</label><input id="gQ" type="search" autocomplete="off" placeholder="مثلاً: Lift، رفع، stall" value="${esc(GL_Q.q)}"></div>
+  return `<div class="gloss"><div class="lsrch" role="search"><label for="gQ">ابحث بالقاموس</label><input id="gQ" type="search" dir="auto" autocomplete="off" placeholder="مثلاً: Lift، رفع، stall" value="${esc(GL_Q.q)}"></div>
     <div class="chips" role="group" aria-label="التصنيف">${cats.map(([k,t])=>`<button type="button" class="chip" data-gcat="${k}" aria-pressed="${GL_Q.cat===k}">${t}</button>`).join("")}</div>
     <p class="status" id="gCount"></p><div class="gl" id="gList"></div></div>`;
 }

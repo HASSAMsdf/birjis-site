@@ -9,8 +9,10 @@ function lrnBookEm(b){ const d=lrnDoneN(b), n=LESSONS[b].length; return d?`${lrn
 /* search across every lesson in every book (Arabic letters normalised so أ/ا, ة/ه, ى/ي match) */
 const arNorm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
 let LIDXC=null;
+/* a Cessna lesson this copy does not show (c7lShown, 186l) is found by its title, id and module only: its lab's description (alt) is
+   text the visitor never sees there */
 function lrnSearch(q){ const w=arNorm(q).trim().split(/\s+/).filter(x=>x.length>1); if(!w.length) return null;
-  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l.alt||"")+" "+(l.ref||""))}))); }
+  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)?"":(l.alt||""))+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
   const out=[]; LIDXC.forEach(e=>{ let sc=0; for(const k of w){ if(e.t.includes(k)) sc+=3; else if(e.x.includes(k)) sc+=1; else return; } out.push([sc,e]); });
   return out.sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]); }
 function lrnRes(q){ const box=LRN.el&&LRN.el.querySelector("#lRes"); if(!box) return; const r=lrnSearch(q);
@@ -21,18 +23,19 @@ function lrnIdxScroll(){ const nav=LRN.el&&LRN.el.querySelector("#lIdx"), cur=na
 function lrnHTML(){
   return `<div class="lrn">
     ${dlrGroups().map(([g,t])=>`<h4 class="lgh">${t}</h4><div class="lbooks" role="group" aria-label="${t}">${Object.keys(LBOOK).map((b,i)=>(LBOOK[b].grp||"ref")!==g?"":`<button type="button" class="lbk" data-book="${b}" aria-pressed="${LRN.book===b}"><span class="lbn">${i+1}</span><b>${LBOOK[b].ar}</b><small>${LBOOK[b].en}</small><em>${lrnBookEm(b)}</em></button>`).join("")}</div>`).join("")}
-    <div class="lsrch" role="search"><label for="lQ">ابحث في كل الدروس</label><input id="lQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="مثلاً: الرفع، المدار، Mach، القلاب"><div class="lres" id="lRes" hidden></div></div>
+    <div class="lsrch" role="search"><label for="lQ">ابحث في كل الدروس</label><input id="lQ" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="مثلاً: الرفع، المدار، Mach، القلاب"><div class="lres" id="lRes" hidden></div></div>
     <nav class="lidx" id="lIdx" aria-label="قائمة الدروس"></nav>
     <article class="lesson" id="lArt"></article>
     <p class="status">الشرح والرسوم هنا مكتوبة من جديد وتغطّي المواضيع الأساسية للكتاب أو المسار، وليست نقلاً لنصّ أي كتاب. للتعمّق ارجع إلى المرجع المذكور في كل درس.</p>
   </div>`;
 }
 function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ const dn=LDONE.has(LRN.book+":"+i); const lk=typeof acLocked==="function"&&acLocked("lesson",LRN.book,i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}${lk?' data-lock="1"':''}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); }
-function lrnArt(){
-  const L=LESSONS[LRN.book], l=L[LRN.i], st=LRN.st;
-  return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
-    ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
-    <div class="lcvw"><canvas class="lcv" id="lCv" role="img" aria-label="${l.alt||l.ar}"></canvas></div>
+/* a lesson's lab: the canvas (#lCv: lrnLoop draws it), the sliders, the toggles, presets, action and play buttons, the readouts (#lRo:
+   lrnSync fills it); and its formulas. lrnArt below and the Cessna lessons' article (c7lArt, 186l) both use them, so the markup the
+   handlers (lrnClick, lrnInput, lrnSync) read is the same in every lesson */
+function lrnLabHTML(l){
+  const st=LRN.st;
+  return `<div class="lcvw"><canvas class="lcv" id="lCv" role="img" aria-label="${l.alt||l.ar}"></canvas></div>
     ${(l.ctl||[]).length?`<div class="lctl">${l.ctl.map(c=>`<label class="lrow"><span>${c.ar}</span><b id="lv_${c.k}"></b><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${st[c.k]}"></label>`).join("")}</div>`:""}
     <div class="presets">
       ${(l.tog||[]).map(t=>`<button class="btn tg" type="button" data-tg="${t.k}" aria-pressed="${!!st[t.k]}">${t.ar}</button>`).join("")}
@@ -40,9 +43,16 @@ function lrnArt(){
       ${l.act?`<button class="btn" type="button" data-act="1">${l.act.ar}</button>`:""}
       <button class="btn" type="button" id="lPlay" aria-pressed="${!LRN.play}">${LRN.play?"إيقاف الحركة":"تشغيل الحركة"}</button>
     </div>
-    <div class="labro" id="lRo"></div>
+    <div class="labro" id="lRo"></div>`;
+}
+function lrnEqHTML(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>`; }
+function lrnArt(){
+  const L=LESSONS[LRN.book], l=L[LRN.i];
+  return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
+    ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
+    ${lrnLabHTML(l)}
     <div class="lgrid">
-      <section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>
+      ${lrnEqHTML(l)}
       <section class="lnote"><h4>لاحظ</h4><ul>${l.note.map(n=>`<li>${n}</li>`).join("")}</ul></section>
     </div>
     ${tutHTML()}

@@ -1,0 +1,5 @@
+[
+ {"id": "vibration_isolator", "en": "Vibration isolator (engine shock mount)", "ar": "عازل الاهتزاز", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO). عنوان الدرس E069 يسميه «مخمد الاهتزاز» كما في ترجمة Part 43 Appendix D (flexible vibration dampeners)؛ لا يُخلط بمخمد اهتزاز العجلة الأمامية shimmy_damper"},
+ {"id": "dynafocal_mount", "en": "Dynafocal engine mount", "ar": "القاعدة ديناميكية البؤرة", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ground_strap", "en": "Ground strap (engine bonding jumper)", "ar": "شريط التأريض", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

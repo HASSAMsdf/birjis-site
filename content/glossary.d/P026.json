@@ -1,0 +1,6 @@
+[
+ {"id": "tricycle_gear", "en": "Tricycle landing gear", "ar": "جهاز الهبوط الثلاثي", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عجلتان رئيسيتان وعجلة أمامية"},
+ {"id": "differential_braking", "en": "Differential braking", "ar": "الفرملة التفاضلية", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "toe_brakes", "en": "Toe brakes", "ar": "مكابح أطراف الدواسات", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "parking_brake", "en": "Parking brake", "ar": "فرامل الوقوف", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من ملف القمرة"}
+]

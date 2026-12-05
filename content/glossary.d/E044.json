@@ -1,0 +1,9 @@
+[
+ {"id": "cleco_fastener", "en": "Cleco (temporary sheet fastener)", "ar": "المثبت المؤقت (كليكو)", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bucking_bar", "en": "Bucking bar", "ar": "سندان البرشمة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "deburring", "en": "Deburring", "ar": "إزالة النتوءات", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "countersinking", "en": "Countersinking", "ar": "التخويش", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قطع مخروطي في حافة الثقب لرأس غاطس"},
+ {"id": "dimpling", "en": "Dimpling", "ar": "التنقير", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تشكيل الصفيحة الرقيقة لاستقبال رأس غاطس"},
+ {"id": "bend_allowance", "en": "Bend allowance", "ar": "سماح الثني", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "minimum_bend_radius", "en": "Minimum bend radius", "ar": "أصغر نصف قطر للثني", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "video_borescope", "en": "Video borescope (articulating tip)", "ar": "المنظار المرئي ذو الرأس المفصلي", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "burned_valve", "en": "Burned (eroded) exhaust valve", "ar": "الصمام المحترق", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cylinder_scoring", "en": "Cylinder wall scoring", "ar": "خدوش جدار الأسطوانة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crosshatch_pattern", "en": "Crosshatch (hone) pattern", "ar": "نمط التخشين المتقاطع", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

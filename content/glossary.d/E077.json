@@ -1,0 +1,8 @@
+[
+ {"id": "fuel_air_control_unit", "en": "Fuel-air control unit (fuel injector servo)", "ar": "وحدة التحكم بالوقود والهواء", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_distribution_valve", "en": "Fuel distribution valve (flow divider, fuel manifold)", "ar": "صمام توزيع الوقود (المشعب)", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_injection_nozzle", "en": "Fuel injection nozzle", "ar": "فوهة حقن الوقود", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "continuous_flow_injection", "en": "Continuous-flow fuel injection", "ar": "الحقن مستمر التدفق", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "venturi", "en": "Venturi", "ar": "الفنتوري (الاختناق)", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "idle_cutoff", "en": "Idle cutoff (mixture)", "ar": "قطع الخمول", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

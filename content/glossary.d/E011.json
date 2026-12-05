@@ -1,0 +1,4 @@
+[
+ {"id": "access_panel", "en": "Inspection plate / access panel", "ar": "لوح الوصول", "ata": "06", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ غطاء يُفك لرؤية ما تحت القشرة أثناء الفحص"},
+ {"id": "working_rivet", "en": "Working rivet (smoking rivet)", "ar": "البرشامة المتحركة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ برشامة ترتخي تحت الحمل فيظهر حولها أثر داكن كالمسحوق"}
+]

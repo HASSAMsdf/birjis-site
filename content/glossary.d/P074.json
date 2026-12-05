@@ -1,0 +1,5 @@
+[
+ {"id": "before_takeoff_check", "en": "Before-takeoff check", "ar": "فحص ما قبل الإقلاع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قائمة الفحص قبل دخول المدرج، ومنها التشغيل الأرضي للمحرك"},
+ {"id": "run_up_area", "en": "Run-up area", "ar": "منطقة التشغيل الأرضي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مكان قرب طرف المدرج يُجرى فيه فحص ما قبل الإقلاع"},
+ {"id": "takeoff_briefing", "en": "Takeoff briefing", "ar": "إحاطة الإقلاع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مراجعة الطيار بصوت عالٍ لخطة الإقلاع ومعايير الإلغاء وخطة العطل"}
+]

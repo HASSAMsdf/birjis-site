@@ -1,0 +1,8 @@
+[
+ {"id": "aluminum_alloy", "en": "Aluminum alloy", "ar": "سبيكة الألومنيوم", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "temper_designation", "en": "Temper designation", "ar": "رمز حالة المعالجة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الرمز بعد الشرطة في تسمية السبيكة"},
+ {"id": "alclad", "en": "Alclad (clad aluminum)", "ar": "الألومنيوم المكسو", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "heat_treatment", "en": "Heat treatment", "ar": "المعالجة الحرارية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hardness_test", "en": "Hardness test", "ar": "اختبار الصلادة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "composite_material", "en": "Composite material", "ar": "المادة المركبة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -240,7 +240,7 @@ function ckHTML(){
       <div class="seg ckseg" role="group" aria-label="جزء القمرة">${areas.map(([k,t])=>`<button type="button" data-cka="${k}" aria-pressed="${CKS.area===k}">${t}</button>`).join("")}</div>
       <div class="ckpre" role="group" aria-label="حالة الطائرة"><span class="status">حالة الطائرة:</span>
         <button type="button" class="btn sm" data-ckp="cold">باردة ومطفأة</button><button type="button" class="btn sm" data-ckp="start">قبل تشغيل المحركات</button><button type="button" class="btn sm" data-ckp="flight">في الطيران</button></div>
-      <div class="ckopt"><input type="search" id="ckQ" placeholder="ابحث عن زر: FUEL، APU، مضخة…" value="${esc2(CKS.q)}" aria-label="ابحث عن زر">
+      <div class="ckopt"><input type="search" dir="auto" id="ckQ" placeholder="ابحث عن زر: FUEL، APU، مضخة…" value="${esc2(CKS.q)}" aria-label="ابحث عن زر">
         <button type="button" class="btn sm" data-cko="act" aria-pressed="${CKS.act}">الضغط يحرّك الزر</button>
         <button type="button" class="btn sm" data-cko="test" aria-pressed="${CKS.test}">فحص المصابيح</button>
         <button type="button" class="btn sm" data-cko="day" aria-pressed="${CKS.day}">إضاءة نهارية</button>

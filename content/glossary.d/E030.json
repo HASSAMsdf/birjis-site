@@ -1,0 +1,6 @@
+[
+ {"id": "double_twist_method", "en": "Double-twist safety wiring", "ar": "طريقة الجدل المزدوج", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "single_wire_method", "en": "Single-wire safety wiring", "ar": "طريقة السلك المفرد", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "shear_wire", "en": "Shear (breakaway) wire", "ar": "سلك القص", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سلك رفيع ينكسر باليد على أدوات الطوارئ"},
+ {"id": "pigtail", "en": "Pigtail (safety wire end)", "ar": "الذيل المجدول", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نهاية سلك الأمان المجدولة والمثنية"}
+]

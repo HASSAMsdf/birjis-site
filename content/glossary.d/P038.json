@@ -1,0 +1,6 @@
+[
+ {"id": "moment_index", "en": "Moment index (reduced moment)", "ar": "العزم المختصر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ العزم مقسوماً على رقم ثابت لتبسيط الحساب"},
+ {"id": "loading_graph", "en": "Loading graph", "ar": "مخطط التحميل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cg_moment_envelope", "en": "Center of gravity moment envelope", "ar": "غلاف عزم مركز الثقل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cg_limits", "en": "Center of gravity limits (CG range)", "ar": "حدود مركز الثقل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الحدان الأمامي والخلفي المعتمدان"}
+]

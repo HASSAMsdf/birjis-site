@@ -1,0 +1,12 @@
+[
+ {"id": "pressure_gradient", "en": "Pressure gradient force", "ar": "قوة فرق الضغط", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "coriolis_force", "en": "Coriolis force", "ar": "قوة كوريوليس", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "sea_breeze", "en": "Sea breeze", "ar": "نسيم البحر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wind_shear", "en": "Wind shear", "ar": "قص الرياح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تغير مفاجئ في سرعة الريح أو اتجاهها على مسافة قصيرة"},
+ {"id": "air_mass", "en": "Air mass", "ar": "الكتلة الهوائية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "weather_front", "en": "Front (weather)", "ar": "الجبهة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الحد بين كتلتين هوائيتين"},
+ {"id": "cold_front", "en": "Cold front", "ar": "الجبهة الباردة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "warm_front", "en": "Warm front", "ar": "الجبهة الدافئة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "stationary_front", "en": "Stationary front", "ar": "الجبهة الثابتة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "occluded_front", "en": "Occluded front", "ar": "الجبهة المسدودة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

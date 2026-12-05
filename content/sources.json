@@ -1,0 +1,458 @@
+[
+ {
+  "id": "PHAK",
+  "title": "FAA-H-8083-25C",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "PHAK8",
+  "title": "PHAK الفصل 8",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "AFH",
+  "title": "FAA-H-8083-3C",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "ACS",
+  "title": "FAA-S-ACS-6C",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "GEN",
+  "title": "FAA-H-8083-30B",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "AF",
+  "title": "FAA-H-8083-31B",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "PP",
+  "title": "FAA-H-8083-32B",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "AC43.13",
+  "title": "AC 43.13-1B Chg 1",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_w-chg1.pdf",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "P43D",
+  "title": "14 CFR Part 43 Appendix D",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/appendix-Appendix%20D%20to%20Part%2043",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "91.409",
+  "title": "14 CFR 91.409",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-E/section-91.409",
+  "license": "us-gov-public-domain",
+  "notes": ""
+ },
+ {
+  "id": "IFH",
+  "title": "FAA-H-8083-15B",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AWH",
+  "title": "FAA-H-8083-28",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28-aviation-weather-handbook",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "RMH",
+  "title": "FAA-H-8083-2A",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AIM",
+  "title": "AIM",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/index.html",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CUG",
+  "title": "Chart User's Guide",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC43-12A",
+  "title": "AC43-12A",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-12A.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC43-9D",
+  "title": "AC43-9D",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-9D.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC39-7D",
+  "title": "AC39-7D",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2039-7D.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC43.9-1G",
+  "title": "AC43.9-1G",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.9-1G.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC20-62E",
+  "title": "AC20-62E",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2020-62E.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC43-4B",
+  "title": "AC43-4B",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-4B.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC20-105C",
+  "title": "AC20-105C",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-105C_FAA.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "AC91-67A",
+  "title": "AC91-67A",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-67A.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "TCDS-3A12",
+  "title": "FAA DRS",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://drs.faa.gov/browse/TCDSModel/doctypeDetails?modelName=172",
+  "license": "us-gov-public-domain",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "IM",
+  "title": "Cessna 172S Information Manual Rev 5 (2004)",
+  "publisher": "Cessna Aircraft Company",
+  "url": "https://longislandaviators.com/wp-content/uploads/2017/10/Cessna-Information-Manual-C172S-Skyhawk-Searchable.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "نسخة أخرى للأقسام 7: https://www.befa.org/wp-content/uploads/2019/12/POH-Cessna-172S.pdf"
+ },
+ {
+  "id": "NAV3-IM",
+  "title": "172S NAV III IM (2005/2006)، Figure 7-2",
+  "publisher": "Cessna Aircraft Company",
+  "url": "https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "IPC",
+  "title": "Lycoming PC-IO-360-L2A (2025)",
+  "publisher": "Lycoming",
+  "url": "https://www.lycoming.com/sites/default/files/file/2025-06/PC-IO-360-L2A.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "CRG",
+  "title": "Garmin 190-02178-03 Rev A",
+  "publisher": "Garmin",
+  "url": "https://static.garmin.com/pumac/190-02178-03_a.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "NXI-PG",
+  "title": "Garmin 190-02177-00",
+  "publisher": "Garmin",
+  "url": "https://www.dbq.edu/media/Academics/VPAcademicAffairs/AcademicDepartments/Aviation/Forms/G1000-NXi-Pilot's-Guide-Sections-1---5.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "GMM",
+  "title": "Garmin 190-02765-04 Rev 3",
+  "publisher": "Garmin",
+  "url": "https://static.garmin.com/pumac/190-02765-04_03.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CAP172S",
+  "title": "CAWGP 70-1-8 (2024)",
+  "publisher": "Civil Air Patrol",
+  "url": "https://cawg.cap.gov/media/documents/CAWGP_7018_4837163D75CED.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "CAPCL",
+  "title": "CAP TX-435 C172S checklist",
+  "publisher": "Civil Air Patrol",
+  "url": "https://tx435.cap.gov/media/cms/C172S_G1000_GFC700_AOA_ESP_GI275_NP_3EC5582BD6410.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "TXT",
+  "title": "Textron Cessna Skyhawk",
+  "publisher": "Textron Aviation",
+  "url": "https://cessna.txtav.com/en/piston/cessna-skyhawk",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "AVWEB-EIS",
+  "title": "AVWEB-EIS",
+  "publisher": "AVweb",
+  "url": "https://avweb.com/aviation-news/company-news/avionics-ignition-upgrades-cessna-piston/",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "TXT26",
+  "title": "TXT26",
+  "publisher": "Textron Aviation",
+  "url": "https://media.txtav.com/263840-cessna-piston-fleet-capabilities-strengthened-through-new-flight-deck-and-system-upgrades/",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "TXTEIS",
+  "title": "TXTEIS",
+  "publisher": "Textron Aviation",
+  "url": "https://media.txtav.com/252138-cessna-skyhawk-soars-with-enhanced-efficiency-solid-state-dual-electronic-ignition-system-introduced-to-the-industry-leading-piston/",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "SI1009",
+  "title": "SI1009",
+  "publisher": "Lycoming",
+  "url": "https://www.lycoming.com/sites/default/files/file/2026-07/SI1009BF_%20TBO_Schedule.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "SI1569",
+  "title": "SI1569",
+  "publisher": "Lycoming",
+  "url": "https://www.lycoming.com/sites/default/files/attachments/SI1569B-Installation_Operation_and_Maintenance_of_Lycoming_EIS.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "SL114",
+  "title": "SL114",
+  "publisher": "Lycoming",
+  "url": "https://www.lycoming.com/sites/default/files/file/2024-02/SL114BK_Reciprocating_Engine_and_Accessory_Maintenance_Publications.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "TAR",
+  "title": "NZ TAR 96/15",
+  "publisher": "NZ CAA",
+  "url": "https://avsec.govt.nz/assets/aircraft/type-acceptance-reports/cessna-172-series.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-57",
+  "title": "CASA-57",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/sites/default/files/2021-09/airworthiness-bulletin-57-007-carry-through-spar-corrosion-on-cessna-172-aircraft.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-53",
+  "title": "CASA-53",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/sites/default/files/2021-09/airworthiness-bulletin-53-006-issue1-cessna-172-elevator-corrosion.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-51",
+  "title": "CASA-51",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/sites/default/files/2021-09/airworthiness-bulletin-51-006-corrosion-and-cracking-of-main-landing-gear-assemblies-on-cessna-aircraft.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-NLG",
+  "title": "CASA-NLG",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/index.php/aircraft/airworthiness/airworthiness-bulletins/cessna-single-engine-nose-landing-gear-forks",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-YOKE",
+  "title": "CASA-YOKE",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/index.php/aircraft/airworthiness/airworthiness-bulletins/cessna-172-180-and-185-primary-flight-control-yoke-inspection",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-SEAT",
+  "title": "CASA-SEAT",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/index.php/aircraft/airworthiness/airworthiness-bulletins/cessna-pilot-seat-track-locking-pre-flight-check-maintenance-and-mod-status",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "CASA-SID",
+  "title": "CASA-SID",
+  "publisher": "CASA Australia",
+  "url": "https://www.casa.gov.au/sites/default/files/2022-05/airworthiness-bulletin-02-048-compliance-with-cessna-supplemental-inspection-documents-sids.pdf_0.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "TC-STEER",
+  "title": "TC-STEER",
+  "publisher": "Transport Canada",
+  "url": "https://tc.canada.ca/en/aviation/reference-centre/civil-aviation-safety-alerts/service-difficulty-advisories/cessna-150-172-175-steering-tube-pn-0543022-xx-service-difficulty-advisory",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "SSL28",
+  "title": "SSL28",
+  "publisher": "UK CAA",
+  "url": "https://www.caa.co.uk/media/cjcpus1g/caa-26-0170-ssl28-fuel-handling-v7.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "SSL14",
+  "title": "SSL14",
+  "publisher": "UK CAA",
+  "url": "https://www.caa.co.uk/media/j5omfigm/ssl-14_piston-engine-icing.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "DPE-NXi",
+  "title": "DPE-NXi",
+  "publisher": "FAA / Garmin",
+  "url": "https://www.faa.gov/sites/faa.gov/files/Garmin-DPE-and-CFI-Avionics-Guide-G1000NXi.pdf",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "ATA",
+  "title": "ATA",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/ATA_100",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "W172",
+  "title": "W172",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Cessna_172",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: verify the link is live"
+ },
+ {
+  "id": "ALECSO",
+  "title": "المعجم الموحد لمصطلحات الطيران المدني",
+  "publisher": "ALECSO / ACAO",
+  "url": "https://www.alecso.org/nsite/en/newscat/2665-مكتب-تنسيق-التعريب-بالرباط-يصدر-المعجم-الموحد-لمصطلحات-الطيران-المدني-عربي،-فرنسي،-إنجليزي-2",
+  "license": "copyrighted-facts-only",
+  "notes": ""
+ },
+ {
+  "id": "PRIOR",
+  "title": "بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور",
+  "publisher": "Birjis owner brief",
+  "url": "",
+  "license": "copyrighted-facts-only",
+  "notes": "prior_research: كل حقيقة بهذا المصدر تحتاج مرجعاً منشوراً قبل اعتمادها"
+ },
+ {
+  "id": "CFR61",
+  "title": "14 CFR Part 61 — Certification: Pilots, Flight Instructors, and Ground Instructors",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61",
+  "license": "us-gov-public-domain",
+  "notes": "cite the paragraph (e.g. 61.23(d)); verify in eCFR"
+ },
+ {
+  "id": "CFR91",
+  "title": "14 CFR Part 91 — General Operating and Flight Rules",
+  "publisher": "FAA / eCFR (U.S. Government)",
+  "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91",
+  "license": "us-gov-public-domain",
+  "notes": "cite the paragraph (e.g. 91.155(c)); verify in eCFR"
+ }
+]

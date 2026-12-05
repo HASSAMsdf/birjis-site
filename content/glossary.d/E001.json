@@ -1,0 +1,37 @@
+[
+ {
+  "id": "tcds",
+  "en": "Type Certificate Data Sheet (TCDS)",
+  "ar": "صحيفة بيانات شهادة النوع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "type_design",
+  "en": "Type design",
+  "ar": "تصميم النوع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "airworthiness_certificate",
+  "en": "Airworthiness certificate",
+  "ar": "شهادة صلاحية الطيران",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "stc",
+  "en": "Supplemental Type Certificate (STC)",
+  "ar": "شهادة النوع الإضافية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "datum",
+  "en": "Datum (reference datum)",
+  "ar": "نقطة الإسناد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من docs/BRIEF.md"
+ }
+]

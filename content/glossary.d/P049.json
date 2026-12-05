@@ -1,0 +1,10 @@
+[
+ {"id": "structural_icing", "en": "Structural icing", "ar": "الجليد على الهيكل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rime_ice", "en": "Rime ice", "ar": "الجليد الخشن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "clear_ice", "en": "Clear ice", "ar": "الجليد الشفاف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "freezing_rain", "en": "Freezing rain", "ar": "المطر المتجمد", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "frost", "en": "Frost", "ar": "الصقيع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "induction_icing", "en": "Induction (system) icing", "ar": "جليد السحب", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جليد في مسار هواء السحب إلى المحرك"},
+ {"id": "carburetor_icing", "en": "Carburetor icing", "ar": "جليد المكربن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يخص المحركات ذات المكربن مثل طرازات 172N/P"},
+ {"id": "carburetor_heat", "en": "Carburetor heat", "ar": "تسخين المكربن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يوجد في 172S بمحرك الحقن"}
+]

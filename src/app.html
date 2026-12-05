@@ -116,6 +116,18 @@ p{margin:0}
 .acLock .acLk{width:18px;height:18px;margin:0;opacity:1;color:var(--accent)}
 .acLock .btn{min-height:44px}
 .acLockBox{padding:12px 0}
+/* a Cessna 172 part's detail block (186j c7Card): the card from /api/part/1, the lock, or where the card is */
+.c7det{display:grid;gap:6px;margin:2px 0 10px}
+.c7det h3{margin:8px 0 0;font-size:15px}
+.c7det p,.c7det li{margin:0;line-height:1.75;font-size:14px}
+.c7det ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.c7det .fact{font-weight:600;white-space:nowrap}
+.c7det .nr{display:inline-block;margin-inline-start:4px;padding:0 6px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.c7det .c7chips{display:flex;flex-wrap:wrap;gap:6px}
+.c7det .c7chips a,.c7det .c7chips button[data-c7lesson]{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:inherit;background:none;font:inherit;text-decoration:none;font-size:13px;cursor:pointer}
+.c7det .c7skel,#lArt .c7skel{height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,var(--panel))}
+#lArt .c7skel{margin-block:10px;max-width:75ch}
+.c7det .c7st{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 [data-lock] span{opacity:.75}
 /* sign-in screen first (x_acct~plans.js) */
 .acGate{position:fixed;inset:0;z-index:100001;display:grid;overflow:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(80% 55% at 50% -5%,rgb(244 177 62 / .26),transparent 62%),radial-gradient(70% 50% at 50% 108%,rgb(43 108 184 / .2),transparent 70%),linear-gradient(180deg,var(--sky1,var(--bg)),var(--bg) 62%,var(--sky2,var(--bg)))}
@@ -184,20 +196,7 @@ html.acGateOn,html.acGateOn body{overflow:hidden}
 .acBan{display:flex;align-items:center;gap:10px;margin:8px auto;max-width:900px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-size:14px}
 .acBan span{flex:1;line-height:1.5}.acBan .btn{min-height:40px}
 .acBan .x{min-width:40px;min-height:40px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
-/* Cessna 172 viewer (x_c172.js) */
-.c7{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:12px;background:rgba(0,0,0,.6)}
-.c7Box{display:grid;grid-template-rows:auto 1fr auto;width:min(980px,100%);height:min(720px,calc(100dvh - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}
-.c7Box header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 14px 8px}
-.c7Box h2{margin:0;font-size:18px}
-.c7Box header .status{margin:4px 0 0;font-size:13px;line-height:1.5}
-.c7Box .x{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:26px;cursor:pointer}
-.c7View{position:relative;min-height:0}
-.c7View canvas{display:block;width:100%;height:100%;cursor:grab}
-.c7Hint{position:absolute;inset-inline:0;bottom:8px;margin:0;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
-.c7Fail{margin:16px;line-height:1.6}
-.c7Bar{display:flex;gap:8px;padding:8px 14px 12px}
-.c7Bar .btn{min-height:44px}
-/* phones: with the Cessna 172 button and the account button the header has seven items; keep the logo mark whole and drop the
+/* phones: with the four aircraft (A380, 747, 737, 172) and the account button the header has seven items; keep the logo mark whole and drop the
    clipped word mark (the name is in the welcome card and the page title), tighten the aircraft buttons a little */
 @media (max-width:480px){html body .top .brand{flex:0 0 auto;width:auto;margin-inline-end:auto}html body .top .brand>div{display:none}}
 @media (max-width:400px){html body .top .seg button{padding:0 6px}html body .top{gap:6px}}
@@ -451,6 +450,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .leq,.lnote,.lquiz{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;display:grid;gap:8px;align-content:start;min-width:0}
 .leq h4,.lnote h4,.lquiz h4{margin:0;font-size:14px;font-weight:600}
 .eq{font-family:var(--font-mono);font-size:13px;direction:ltr;text-align:left;background:var(--bg);border-radius:8px;padding:6px 10px;overflow-x:auto;white-space:nowrap}
+.c7leq .eq[dir=rtl]{direction:rtl;text-align:start;font-family:inherit}
+.c7leq .eq{white-space:normal;overflow-wrap:anywhere}
 .lnote ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:14px;line-height:1.75}
 .lq{display:grid;gap:6px}
 .lq+.lq{border-top:1px solid var(--line);padding-top:10px}
@@ -460,6 +461,50 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .lqo .btn.ok{border-color:var(--hyd);color:var(--hyd);background:color-mix(in srgb,var(--hyd) 12%,var(--panel))}
 .lqo .btn.no{border-color:var(--power);color:var(--power);background:color-mix(in srgb,var(--power) 10%,var(--panel))}
 .lqa{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+/* Cessna 172 lessons in the Lessons tab (186l): render.mjs's pieces on the app's own colours (both themes), logical sides only */
+#lArt .c7l{display:grid;gap:12px;min-width:0;max-width:75ch;line-height:1.85;overflow-wrap:anywhere}
+#lArt .c7l h2{margin:.6em 0 0;font-size:17px;font-weight:600}
+#lArt .c7l p{margin:0}#lArt .c7l ul,#lArt .c7l ol{margin:0;padding-inline-start:22px}
+#lArt .c7l .objectives,#lArt .c7l .terms dl div,#lArt .c7l details.check,#lArt .c7l .diagram{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#lArt .c7l .objectives{padding:4px 16px 10px}#lArt .c7l .objectives h2{margin-top:.5em}
+#lArt .c7l .lbody{display:grid;gap:10px}
+#lArt .c7l .fact{font-family:var(--font-mono);font-size:.94em;background:color-mix(in srgb,var(--fuel) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--fuel) 30%,var(--line));border-radius:6px;padding:0 5px;white-space:nowrap}
+#lArt .c7l .fact.unverified{border-style:dashed}
+#lArt .c7l .nr{font-size:11px;color:var(--fuel);border:1px solid color-mix(in srgb,var(--fuel) 50%,var(--line));border-radius:999px;padding:0 6px;margin-inline-start:4px}
+#lArt .c7l .callout{border:1px solid var(--line);border-inline-start:4px solid var(--ctrl);background:var(--panel);border-radius:12px;padding:10px 14px}
+#lArt .c7l .callout .ct{display:block;color:var(--ctrl);font-size:14px}
+#lArt .c7l .callout.tip{border-inline-start-color:var(--hyd)}#lArt .c7l .callout.tip .ct{color:var(--hyd)}
+#lArt .c7l .callout.warn{border-inline-start-color:var(--fuel)}#lArt .c7l .callout.warn .ct{color:var(--fuel)}
+#lArt .c7l .callout.safety{border-inline-start-color:var(--power);background:color-mix(in srgb,var(--power) 6%,var(--panel))}#lArt .c7l .callout.safety .ct{color:var(--power)}
+#lArt .c7l .steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px}
+#lArt .c7l .steps li{counter-increment:s;position:relative;padding-inline-start:40px}
+#lArt .c7l .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+#lArt .c7l .diagram{margin:0;padding:12px}#lArt .c7l .diagram img{display:block;width:100%;height:auto;border-radius:8px}
+#lArt .c7l .diagram figcaption{color:var(--muted);font-size:13.5px;margin-top:6px}
+#lArt .c7l .dg-soon{aspect-ratio:16/7;display:grid;place-items:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+#lArt .c7l .cta{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+#lArt .c7l .cta .ic{font-size:22px;color:var(--accent)}#lArt .c7l .cta small{display:block;color:var(--muted)}
+#lArt .c7l details.check{padding:10px 14px}#lArt .c7l details.check summary{cursor:pointer;font-weight:600;min-height:32px}
+#lArt .c7l .terms dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin:0}
+#lArt .c7l .terms dl div{padding:8px 12px}#lArt .c7l .terms dt{font-weight:600}#lArt .c7l .terms dd{margin:0;color:var(--muted)}
+#lArt .c7l .review{border:1px dashed color-mix(in srgb,var(--fuel) 50%,var(--line));border-radius:14px;padding:4px 16px 10px}#lArt .c7l .review h2{color:var(--fuel)}
+#lArt .c7l .sources li{margin:.3em 0}
+#lArt .c7l .disclaimer{padding:10px 14px;border-radius:12px;background:var(--panel2);color:var(--muted);font-size:13.5px}
+#lArt .c7lmeta,#lArt .c7lst{margin:0}
+#lArt .c7lbadge{margin:0}#lArt .c7draft{color:var(--fuel);border-color:color-mix(in srgb,var(--fuel) 50%,var(--line));background:color-mix(in srgb,var(--fuel) 10%,var(--panel))}
+#lArt .c7lar{margin:0;color:var(--fuel)}
+/* a Cessna quiz choice holds text and <bdi> runs (render.mjs's inline): as flex items their spaces would drop («منFAAعن»), so the button lays its text out inline */
+#lArt .c7lq .lqo .btn{display:inline-block;text-align:start;line-height:1.6}
+.lidx .c7mh{flex:0 0 auto;align-self:center;margin:0;padding-inline:8px 2px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lidx .c7mh:not(:first-child){border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.lidx button[data-rv]{color:var(--muted)}.lidx button[data-rv][aria-current="true"]{color:var(--accent)}
+.c7pickw{display:grid;gap:8px;min-width:0}.c7pickw .status{margin:0}
+.c7pk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.c7pk select{flex:1 1 200px;width:0;min-width:0;max-width:100%;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:6px 12px;font:inherit;font-size:14px}
+@media (min-width:900px){
+  .lidx .c7mh{grid-column:1/-1;padding-inline:2px;margin-top:6px;white-space:normal}.lidx .c7mh:not(:first-child){border-inline-start:0;padding-inline-start:2px;border-top:1px solid var(--line);padding-top:8px}
+  .c7pk{display:none}
+}
 .lqa:empty{display:none}
 .ltutor{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel));padding:12px 14px;display:grid;gap:10px;min-width:0}
 .ltutor[hidden]{display:none}
@@ -595,6 +640,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .dock{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 .dock::-webkit-scrollbar{display:none}
 .dock>*{flex:0 0 auto}
+/* the Cessna's 2D drawing (no 3D; its viewBox is cropped to the aircraft) ends above the floating toolbar, so the tail is never under it */
+.flat:has(> svg.c7v){padding-block-end:84px}
 @media (max-width:1240px){
   .dock button,.dock select{padding-inline:9px;font-size:13px}
   #bReset .bl,#bFull .bl,#bNote .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -679,6 +726,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .cklegend{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13px}
 .cklegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid #0003}
 .ckfoot{font-size:12px}
+.ck7{display:grid;gap:12px;min-width:0}.ck7host{display:block;min-width:0}.ck7foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}.ck7foot .ckfoot{margin:0;flex:1 1 260px}
 .cksvg .pf{fill:var(--ckpanel);stroke:var(--ckline);stroke-width:1}
 .cksvg .pt{fill:var(--cklbl);font:700 9px var(--font-mono);letter-spacing:.06em}
 .cksvg .cl{fill:var(--cklbl);font:600 7px var(--font-mono);letter-spacing:.02em}
@@ -1019,6 +1067,14 @@ footer{margin-top:var(--s4)}
 .mcNav{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}.mcNm{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2cqw}
 .mcAl{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw}
 .mcCap{margin:0;max-width:62ch}
+/* v2 sections strip (186e-x_sections.js) */
+.secv2{margin:4px 0 18px}.secv2h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.secv2h h2{margin:0;font-size:20px}.secv2h small{color:var(--muted)}
+.secv2g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-top:10px}
+.secv2c{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.secv2c h3{margin:0 0 4px;font-size:17px}.secv2c p{margin:4px 0;color:var(--muted);font-size:14px;line-height:1.6}
+.secv2p b{color:var(--ink);font-size:20px;font-family:'IBM Plex Mono',monospace}.secv2ok{color:#52C28A!important}
+.secv2f{margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}.secv2f nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}.secv2f a{color:var(--muted)}.secv2f a:hover{color:var(--ink)}.secv2f p{margin:0}
+.secv2b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.secv2b .btn{min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
 </style>
 
 <div class="uiSky" aria-hidden="true"><i class="uiCl uiCl1"></i><i class="uiCl uiCl2"></i><i class="uiCl uiCl3"></i><i class="uiSt"></i></div>
@@ -1029,8 +1085,9 @@ footer{margin-top:var(--s4)}
       <button type="button" data-ac="a380" aria-pressed="true"><span class="uiLg">Airbus </span>A380</button>
       <button type="button" data-ac="b747" aria-pressed="false"><span class="uiLg">Boeing </span>747</button>
       <button type="button" data-ac="b737" aria-pressed="false"><span class="uiLg">Boeing </span>737</button>
+      <button type="button" data-ac="c172" aria-pressed="false"><span class="uiLg">Cessna </span>172</button>
     </div>
-    <input id="q" type="search" placeholder="ابحث عن قطعة" aria-label="ابحث عن قطعة">
+    <input id="q" type="search" dir="auto" placeholder="ابحث عن قطعة" aria-label="ابحث عن قطعة">
     <button type="button" class="uiTheme" id="uiTheme" aria-label="التبديل إلى الوضع الداكن"></button>
   </header>
 
@@ -1085,6 +1142,7 @@ footer{margin-top:var(--s4)}
       </section>
       <div class="cfig" id="cFig"></div>
       <p id="cSum"></p>
+      <div class="c7det" id="c7Det" hidden></div>
       <p class="status" id="cMat"></p>
       <div class="cact">
         <button class="btn" type="button" id="cPull" aria-pressed="false">فكّ القطعة</button>
@@ -1103,7 +1161,7 @@ footer{margin-top:var(--s4)}
       <details><summary>نقاط الفحص</summary><ul id="cIns"></ul></details>
       <details id="uiCardRel" hidden><summary>قطع ذات صلة</summary><div></div></details>
       <details id="uiCardRef" hidden><summary>مراجع للتوسّع</summary><div></div></details>
-      <details class="lnotebox" id="cNoteBox"><summary>ملاحظتي</summary><textarea id="cNote" data-note="" aria-label="ملاحظتي" rows="3" placeholder="اكتب ملاحظتك هنا، تُحفظ تلقائياً في متصفحك." maxlength="2000"></textarea></details>
+      <details class="lnotebox" id="cNoteBox"><summary>ملاحظتي</summary><textarea dir="auto" id="cNote" data-note="" aria-label="ملاحظتي" rows="3" placeholder="اكتب ملاحظتك هنا، تُحفظ تلقائياً في متصفحك." maxlength="2000"></textarea></details>
     </aside>
   </div>
 

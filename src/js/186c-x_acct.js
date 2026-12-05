@@ -19,24 +19,68 @@ const acPaid=()=>{ if(!ACCT.on) return false; if(ACCT.off) return true; if(ACCT.
   if(!ACCT.loaded||ACCT.net){ const c=acCache(); return !!(c&&c.u>Date.now()); } return false; };
 /* lesson number in book order (the books in the order the site lists them) */
 let AC_IDX=null;
-function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }
+function acLessonNo(b,i){ if(!AC_IDX){ AC_IDX={}; let n=0; Object.keys(LESSONS).forEach(k=>{ if(acC7Book(k)) return; AC_IDX[k]=n; n+=LESSONS[k].length; }); } return (AC_IDX[b]||0)+i; }   /* the Cessna books (186l) are not numbered: they have their own rule */
+/* v2 (site package with <meta name="birjis-legacy" content="split">): three yearly sections. The airliner library is shared by sections 2 and 3,
+   the first lesson of every book is free, and the detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
+ACCT.v2=!!document.querySelector('meta[name="birjis-legacy"]');
+const acSecLive=n=>!!(ACCT.user&&ACCT.user.ent&&ACCT.user.ent[n]&&ACCT.user.ent[n].live);
+/* one section map: which section sells each aircraft (= content/sections.json "aircraft"; tests/regression.js compares them). The section
+   of an item comes from the item: a Cessna book or part (LBOOK[b].ac / PARTS[id].only "c172") is section 1 whatever is on screen; the
+   airliner library is shared by sections 2 and 3 ([2,3]); an airliner sub-part belongs to the section of the airliner on screen. */
+const AC_SEC={c172:1,b737:2,a380:3,b747:3};
+const acC7Book=b=>!!(typeof LBOOK!=="undefined"&&LBOOK[b]&&LBOOK[b].ac==="c172");
+const acC7Part=id=>!!(typeof PARTS!=="undefined"&&PARTS[id]&&PARTS[id].only==="c172");
+function acSecOf(kind,a){
+  if(kind==="lesson") return acC7Book(a)?1:[2,3];
+  if(kind==="part"){ if(acC7Part(a)) return 1; const s=AC_SEC[typeof S!=="undefined"&&S.ac]; return s>1?s:3; }
+  if(kind==="cockpit") return AC_SEC.c172;   /* only the Cessna's cockpit has subscriber modes (186k); the airliners' stay free */
+  return AC_SEC[a]||0;   /* any other kind: a = the aircraft */
+}
+/* the owner's private review copy carries the Cessna's text itself (BIRJIS_C172.full, written by tools/pages/review_book.mjs only) */
+const acC7Full=()=>!!(window.BIRJIS_C172&&window.BIRJIS_C172.full);
 function acLocked(kind,a,b){
+  /* a Cessna lesson (186l), b = its index. The review copy has them all. The Claude copies have the titles only, for everyone, the owner
+     too (the text is not in this copy, so nothing here can open it). The website: the first lesson of each module is free (the build's
+     free flag, the same rule as paid.mjs and content.mjs), the rest is section 1; an admin or an old monthly subscriber passes and the
+     server decides (a 402 then shows this lock). Whether the lesson is published in this deploy at all is c7State, asked first. */
+  if(kind==="lesson"&&acC7Book(a)){ if(acC7Full()) return false; if(!ACCT.v2) return true; if(acPaid()) return false;
+    const l=LESSONS[a]&&LESSONS[a][b]; return !(l&&l.free)&&!acSecLive(AC_SEC.c172); }
   if(acPaid()) return false;
+  /* a Cessna part: its name, ATA, group and function are free; the detailed card (186j c7Card) is section 1, in every copy */
+  if(kind==="part"&&acC7Part(a)) return !acC7Full()&&!acSecLive(1);
+  /* the Cessna cockpit (186k), a = its mode: explore is free; the quiz, checklist, simulation and failures are section 1, in every copy */
+  if(kind==="cockpit") return a!=="explore"&&!acC7Full()&&!acSecLive(AC_SEC.c172);
+  if(ACCT.v2){ if(kind==="lesson") return b>0&&!acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
   if(kind==="lesson") return acLessonNo(a,b)>=AC_FREE_LESSONS;
   if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
   return false;
 }
 const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
-function acLockHTML(kind){
-  const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
+/* the lock box. v2 (the website): the section that opens it, named with its yearly price from SEC_V2 (186e, = config/pricing.json; tests/
+   regression.js compares them), and «الاشتراك» buys that section. sec = 1, 2 or 3 names that one section; [2,3] (the airliner library,
+   the default for a lesson) names both airliner sections, as before, and buys the one on screen. Without sec: acSecOf(kind) of what is on
+   screen. The Claude copies (no server) keep the demo text. dir="auto": the box takes the direction of its own text, so an English lock
+   reads left to right inside the card, which stays RTL. */
+function acLockHTML(kind,sec){
+  const what=kind==="lesson"?ilTA("هذا الدرس للمشتركين.","This lesson is for subscribers."):kind==="cockpit"?ilTA("الاختبار وقائمة الفحص والمحاكاة والأعطال للمشتركين.","The quiz, checklist, simulation and failures are for subscribers.")
+    :ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
+  if(ACCT.v2){ const s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, sv=n=>SEC_V2.find(x=>x.id===n)||{id:n,ar:"",en:"",usd:""};
+    let how, buy;
+    if(Array.isArray(s)){ const a=sv(2), c=sv(3); how=ilTA(`ضمن اشتراك قسم بوينغ 737 (${a.usd}$ سنوياً) أو قسم A380 و747 (${c.usd}$ سنوياً).`,`Included in the Boeing 737 section ($${a.usd} a year) or the A380 + 747 section ($${c.usd} a year).`); buy=typeof S!=="undefined"&&S.ac==="b737"?2:3; }
+    else { const x=sv(s); how=ilTA(`ضمن اشتراك قسم ${x.ar} (${x.usd}$ سنوياً).`,`Included in the ${x.en} section ($${x.usd} a year).`); buy=s; }
+    return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <a class="btn pri" href="/account/?buy=${buy}">${esc(ilTA("الاشتراك","Subscribe"))}</a></span>`; }
+  /* the Cessna (section 1: its cockpit modes, its detailed part cards) in a Claude copy: that section is sold on the website alone. This
+     copy's own plans (one monthly price, the cockpit free) are not its plans, so the box says where it is and has no button to them. */
+  if(sec===AC_SEC.c172) return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(ilTA("ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website."))}</span></span>`;
   const how=!ACCT.on?ilTA("هذه نسخة تجريبية. الاشتراك والمحتوى الكامل على موقع بيرجس.","This is a demo copy. The subscription and the full content are on the Birjis website.")
     :ilTA(`الاشتراك ${AC_PRICE_USD}$ بالشهر ويفتح كل الدروس وكل القطع.`,`The subscription is $${AC_PRICE_USD} a month and opens every lesson and every part.`);
-  return `<span class="acLock" role="note">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
+  return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${esc(what)}</b> <span>${esc(how)}</span> <button type="button" class="btn pri" ${ACCT.on?'data-acplans="1"':'data-acopen="1"'}>${esc(ACCT.on?ilTA("شوف الاشتراك","See the subscription"):ilTA("عن الاشتراك","About the subscription"))}</button></span>`;
 }
-/* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked */
+/* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked.
+   A Cessna part has its own detail block (186j c7Card wraps this function). */
 function acCardLock(id){
   const lock=acLocked("part",id), card=document.getElementById("card"); if(card) card.classList.toggle("acLocked",lock); if(!lock) return;
-  const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part");
+  const s=document.getElementById("cSum"); if(s) s.innerHTML=acLockHTML("part",acSecOf("part",id));
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k); if(e) e.innerHTML=""; });
 }
 /* after sign-in, a payment or sign-out: redraw what depends on it */
@@ -132,9 +176,12 @@ function acRender(msg){
       <p class="acSw">${acMode==="new"?`${L("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acm="login">${L("سجّل دخولك","Sign in")}</button>`:`${L("ما عندك حساب؟","No account?")} <button type="button" class="lnk" data-acm="new">${L("أنشئ حساباً","Create one")}</button>`}</p>
       <p class="status">${L("يبقى دخولك محفوظاً على هذا الجهاز سنة. نحفظ بريدك فقط لحسابك واشتراكك، وكلمة السر تُحفظ مشفّرة. تقدّمك بالدروس يبقى على جهازك.","You stay signed in on this device for a year. We keep your email only for your account and subscription; the password is stored hashed. Your lesson progress stays on your device.")}</p>`;
   } else {
-    const st=acPaid()?(u.admin&&!u.active?L("مدير الموقع","Site admin"):L("مشترك حتى ","Subscribed until ")+esc(acDate(u.paidUntil))):(u.paidUntil?L("انتهى اشتراكك في ","Your subscription ended on ")+esc(acDate(u.paidUntil)):L("غير مشترك","Not subscribed"));
+    const st=u.owner?L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions"):acPaid()?(u.admin&&!u.active?L("مدير الموقع","Site admin"):L("مشترك حتى ","Subscribed until ")+esc(acDate(u.paidUntil))):(u.paidUntil?L("انتهى اشتراكك في ","Your subscription ended on ")+esc(acDate(u.paidUntil)):L("غير مشترك","Not subscribed"));
     const pay=`<button type="button" class="btn pri" data-acplans="1">${acPaid()?L("الاشتراك والفواتير","Subscription and payments"):L(`اشترك (${AC_PRICE_USD}$ بالشهر)`,`Subscribe ($${AC_PRICE_USD} a month)`)}</button>`;
-    if(u.owner){ body=`<p class="acState" data-paid="true">${L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions")}</p><p>${L("Claude يتعرّف عليك تلقائياً لأنك صاحب هذا الرابط، فكل الدروس والقطع مفتوحة لك بدون كلمة سر. الزوار الآخرون يشوفون نسخة المعاينة.","Claude recognises you automatically as the owner of this link, so every lesson and part is open to you with no password. Other visitors see the preview copy.")}</p>${pay}`; d.innerHTML=head+note+`<div class="acBody">${body}</div>`; acDir(d); return; }
+    /* the Claude copy's owner (acOwnerCheck: no server, no account). The site's owner (the owner code, the server sets user.owner) gets the
+       normal account view below: e-mail, password, sign-out and the admin tools */
+    if(u.owner&&u.preview){ const c7a=typeof c7OwnerAbsent==="function"&&c7OwnerAbsent();
+      body=`<p class="acState" data-paid="true">${L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions")}</p><p>${c7a?L("Claude يتعرّف عليك تلقائياً لأنك صاحب هذا الرابط، فدروس المكتبة والقطع مفتوحة لك بدون كلمة سر. نص دروس سيسنا 172 وبطاقات قطعها ونصوص قمرتها مو بهذا الرابط العام (عناوينها فقط): هي في نسختك الخاصة الكاملة. الزوار الآخرون يشوفون نسخة المعاينة.","Claude recognises you automatically as the owner of this link, so the library lessons and the parts are open to you with no password. The Cessna 172 lessons' text, part cards and cockpit texts are not in this public link (titles only): they are in your private full copy. Other visitors see the preview copy."):L("Claude يتعرّف عليك تلقائياً لأنك صاحب هذا الرابط، فكل الدروس والقطع مفتوحة لك بدون كلمة سر. الزوار الآخرون يشوفون نسخة المعاينة.","Claude recognises you automatically as the owner of this link, so every lesson and part is open to you with no password. Other visitors see the preview copy.")}</p>${pay}`; d.innerHTML=head+note+`<div class="acBody">${body}</div>`; acDir(d); return; }
     body=`<p class="acWho"><b dir="ltr">${esc(u.email)}</b>${u.name?` · ${esc(u.name)}`:""}</p><p class="acState" data-paid="${acPaid()}">${st}</p>${pay}
       <details class="acMore"><summary>${L("كلمة السر والخروج","Password and signing out")}</summary>
         <form class="acForm" data-acf="pw">${u.password?`<label>${L("كلمة السر الحالية","Current password")}<input name="old" type="password" autocomplete="current-password" required dir="ltr"></label>`:""}<label>${L("كلمة سر جديدة","New password")}<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200" dir="ltr"></label><button type="submit" class="btn">${L("غيّر كلمة السر","Change the password")}</button></form>
@@ -145,9 +192,10 @@ function acRender(msg){
   if(ACCT.on&&!ACCT.user&&ACCT.cfg.google) acGoogle(d.querySelector("#acG"));
 }
 function acAdminHTML(){
+  /* with v2 sections on sale the months are gone from here (the server answers 410); sections are granted in /admin/ */
   const L=(a,e)=>esc(ilTA(a,e));
   return `<details class="acAdmin" open><summary>${L("صفحة الإدارة","Admin")}</summary><form class="acForm" data-acf="admin"><label>${L("بريد الطالب","Student email")}<input name="email" type="email" required dir="ltr"></label>
-    <div class="acRow"><button type="submit" class="btn" name="do" value="find">${L("ابحث","Find")}</button><button type="submit" class="btn pri" name="do" value="1">${L("+ شهر","+1 month")}</button><button type="submit" class="btn" name="do" value="3">${L("+ 3 أشهر","+3 months")}</button><button type="submit" class="btn" name="do" value="12">${L("+ سنة","+1 year")}</button><button type="submit" class="btn" name="do" value="-1">${L("− شهر","−1 month")}</button><button type="submit" class="btn" name="do" value="reset">${L("كلمة سر مؤقتة","Temporary password")}</button></div></form>
+    <div class="acRow"><button type="submit" class="btn" name="do" value="find">${L("ابحث","Find")}</button>${ACCT.v2&&ACCT.cfg.v2sales?"":`<button type="submit" class="btn pri" name="do" value="1">${L("+ شهر","+1 month")}</button><button type="submit" class="btn" name="do" value="3">${L("+ 3 أشهر","+3 months")}</button><button type="submit" class="btn" name="do" value="12">${L("+ سنة","+1 year")}</button><button type="submit" class="btn" name="do" value="-1">${L("− شهر","−1 month")}</button>`}<button type="submit" class="btn" name="do" value="reset">${L("كلمة سر مؤقتة","Temporary password")}</button></div></form>
     <div id="acAdminOut" class="status" aria-live="polite"></div><button type="button" class="btn" data-acusers="1">${L("قائمة المشتركين","List of accounts")}</button></details>`;
 }
 async function acSubmit(e){
@@ -189,4 +237,5 @@ function acPaidReturn(){
   (ACCT.ready||Promise.resolve()).then(()=>acPlansOpen(q==="1"?ilTA("تم الدفع، شكراً! اشتراكك فعّال الآن.","Paid, thank you! Your subscription is active now."):q==="0"?ilTA("لم يكتمل الدفع. ما انسحب منك شي، وتكدر تحاول مرة ثانية.","The payment did not go through. Nothing was charged; you can try again."):ilTA("تعذّر التحقق من الدفع. إذا انسحب المبلغ تواصل مع الموقع.","The payment could not be verified. If you were charged, contact the site.")));
 }
 document.addEventListener("il-lang",()=>{ acBtnSync(); const d=document.getElementById("acDlg"); if(d&&d.open) acRender(); });
-ilExtra([["هذا الدرس للمشتركين.","This lesson is for subscribers."],["تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers."]]);
+ilExtra([["هذا الدرس للمشتركين.","This lesson is for subscribers."],["تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers."],
+  ["الاختبار وقائمة الفحص والمحاكاة والأعطال للمشتركين.","The quiz, checklist, simulation and failures are for subscribers."],["ضمن اشتراك قسم سيسنا 172 على موقع بيرجس.","Part of the Cessna 172 section's subscription on the Birjis website."]]);

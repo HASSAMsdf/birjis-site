@@ -1,0 +1,11 @@
+[
+ {"id": "audio_panel", "en": "Audio panel", "ar": "لوحة الصوت", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من نقطة القمرة audio_panel"},
+ {"id": "intercom", "en": "Intercom", "ar": "الاتصال الداخلي", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "active_frequency", "en": "Active frequency", "ar": "التردد النشط", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "standby_frequency", "en": "Standby frequency", "ar": "التردد الاحتياطي", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "squelch", "en": "Squelch", "ar": "كاتم الضجيج", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "push_to_talk", "en": "Push-to-talk (PTT) switch", "ar": "مفتاح الإرسال", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من نقطة القمرة mic_switch"},
+ {"id": "squawk_code", "en": "Transponder (squawk) code", "ar": "رمز المرسل المجيب", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ident", "en": "IDENT (transponder identification)", "ar": "التعريف (IDENT)", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "lost_communications", "en": "Two-way radio communications failure", "ar": "فقد الاتصال اللاسلكي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

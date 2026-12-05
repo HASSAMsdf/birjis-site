@@ -1,0 +1,275 @@
+[
+ {
+  "id": "aileron",
+  "en": "Aileron",
+  "ar": "جُنيح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "elevator",
+  "en": "Elevator",
+  "ar": "دفة الارتفاع (الرافع)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "rudder",
+  "en": "Rudder",
+  "ar": "دفة الاتجاه",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "flaps",
+  "en": "Flaps",
+  "ar": "القلّابات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "trim_tab",
+  "en": "Trim tab",
+  "ar": "لسان الموازنة (التريم)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "horizontal_stabilizer",
+  "en": "Horizontal stabilizer",
+  "ar": "المثبت الأفقي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "vertical_stabilizer",
+  "en": "Vertical stabilizer",
+  "ar": "المثبت العمودي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "spar",
+  "en": "Spar",
+  "ar": "العارضة الرئيسية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "rib",
+  "en": "Rib",
+  "ar": "الضلع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "stringer",
+  "en": "Stringer",
+  "ar": "المقوّي الطولي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bulkhead",
+  "en": "Bulkhead",
+  "ar": "الحاجز",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "firewall",
+  "en": "Firewall",
+  "ar": "الجدار الناري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "fuselage",
+  "en": "Fuselage",
+  "ar": "جسم الطائرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "landing_gear",
+  "en": "Landing gear",
+  "ar": "جهاز الهبوط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "propeller",
+  "en": "Propeller",
+  "ar": "المروحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "spinner",
+  "en": "Spinner",
+  "ar": "مخروط المروحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "crankshaft",
+  "en": "Crankshaft",
+  "ar": "عمود المرفق (الكرنك)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "camshaft",
+  "en": "Camshaft",
+  "ar": "عمود الكامات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "piston",
+  "en": "Piston",
+  "ar": "المكبس (البستن)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "cylinder",
+  "en": "Cylinder",
+  "ar": "الأسطوانة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "magneto",
+  "en": "Magneto",
+  "ar": "المغناطيس (الماغنيتو)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "spark_plug",
+  "en": "Spark plug",
+  "ar": "شمعة الإشعال (البوجي)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "alternator",
+  "en": "Alternator",
+  "ar": "المولد المتناوب (الدينمو)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "starter",
+  "en": "Starter",
+  "ar": "بادئ التشغيل (السلف)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "circuit_breaker",
+  "en": "Circuit breaker",
+  "ar": "قاطع الدائرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "pitot_tube",
+  "en": "Pitot tube",
+  "ar": "أنبوب بيتو",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "static_port",
+  "en": "Static port",
+  "ar": "فتحة الضغط الساكن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "stall",
+  "en": "Stall",
+  "ar": "الانهيار الهوائي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "angle_of_attack",
+  "en": "Angle of attack",
+  "ar": "زاوية الهجوم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "center_of_gravity",
+  "en": "Center of gravity",
+  "ar": "مركز الثقل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "weight_and_balance",
+  "en": "Weight and balance",
+  "ar": "الوزن والاتزان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "airworthiness",
+  "en": "Airworthiness",
+  "ar": "صلاحية الطيران",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "airworthiness_directive",
+  "en": "Airworthiness Directive",
+  "ar": "توجيه صلاحية الطيران",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "type_certificate",
+  "en": "Type Certificate",
+  "ar": "شهادة النوع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "annual_inspection",
+  "en": "Annual inspection",
+  "ar": "الفحص السنوي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "overhaul_tbo",
+  "en": "Overhaul / TBO",
+  "ar": "العَمرة / المدة بين العَمرات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "go_around",
+  "en": "Go-around",
+  "ar": "إعادة المحاولة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "traffic_pattern",
+  "en": "Traffic pattern",
+  "ar": "دائرة المطار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "density_altitude",
+  "en": "Density altitude",
+  "ar": "الارتفاع الكثافي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

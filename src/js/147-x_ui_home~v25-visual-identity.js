@@ -193,7 +193,8 @@ footer{border-top:1px solid var(--line);padding-top:var(--s4);font-size:12.5px}
   const SEL=".pitem,.matcard,.fxcard,.book,.lbk,.dcard,.dsec,.gt,.uiRowC,.uiQ,.uiDay,.myCd,.leq,.lnote,.lquiz,.fsc";
   try{ if(matchMedia("(hover:hover)").matches) document.addEventListener("pointermove",e=>{ const c=e.target&&e.target.closest&&e.target.closest(SEL); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left).toFixed(0)+"px"); c.style.setProperty("--my",(e.clientY-r.top).toFixed(0)+"px"); },{passive:true}); }catch(e){}
   document.addEventListener("keydown",e=>{
-    const t=e.target, typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+    /* the element that really has the key: inside a shadow root (the Cessna cockpit, 186k) e.target is only its host */
+    const t=(e.composedPath&&e.composedPath()[0])||e.target, typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
     const hit=((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K"))||(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey);
     if(!hit||(typeof BW!=="undefined"&&BW.open)) return;
     const q=document.getElementById("q"); e.preventDefault();

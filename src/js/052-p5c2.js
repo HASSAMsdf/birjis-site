@@ -233,6 +233,7 @@ const GL = !HAS3D ? null : (()=>{
 
   function setFlow(on){
     flowOn=!!on;
+    if(B&&B.key==="c172"){ if(flowObj) flowObj.visible=false; dirty=true; shDirty=true; return; }   /* (c7) no airflow model for the Cessna yet (its #bFlow is off); flowOn is kept, so an airliner gets the flow back */
     if(flowOn&&B&&(!flowObj||flowKey!==B.key)){
       if(flowObj) scene.remove(flowObj);
       flowObj=makeFlow(B.c); flowKey=B.key; scene.add(flowObj);
@@ -356,15 +357,24 @@ const GL = !HAS3D ? null : (()=>{
     for(const id in animPlay){ if(animPlay[id]){ animV[id]=0.5+0.5*Math.sin(sec*1.6); moving=true; } }
     ambientOn=false;
     for(const id in ANIM){ const an=ANIM[id]; if((an.t==="glow"||an.t==="blink"||an.t==="breathe"||an.t==="spin")&&getV(id)>0.001){ ambientOn=true; break; } }   /* (v31) ambient only: drawn at a low rate, no shadow redraw */
+    if(B.c7) new Set(Object.keys(pulled).concat(Object.keys(pulledTgt))).forEach(k=>{ const cur=pulled[k]||0, tg=pulledTgt[k]||0; let nv=cur+(tg-cur)*0.14; if(Math.abs(tg-nv)<0.002) nv=tg; if(nv!==cur){ moving=true; pulled[k]=nv; } });   /* (c7) each pulled Cessna part (a group too, with no mesh of its own) moves once a frame */
+    if(B.c7Pull) B.c7Pull(pulled,PULLK*L);   /* (c7) the riders (the trim tab on the elevator) */
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||u.child) return;
       if(u.gearDep){ const gv=Math.max(getV("gear_main"),getV("wheels"),getV("gear_nose")); if(gv>0.02){ m.visible=false; u.gdHid=true; return; } else if(u.gdHid){ u.gdHid=false; m.visible=u.layer==="ext"||getState().layer==="int"; } }   /* (ed) gear details leave with the gear */
-      const id=u.id, cur=pulled[id]||0, tg=pulledTgt[id]||0;
+      const id=u.id; let ox, oy, oz;
+      if(u.pg){   /* (c7) a Cessna mesh: explode along its own offset, pull along the pulled part that holds it (itself, or a group such as the wing or the engine, which then comes out whole); u.pg = [[id, x, y, z], …] from 186j, the ids animated once a frame above */
+        let nv=0, g=null; for(const q of u.pg){ const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } }
+        let d=u.dir; if(!d||(!d[0]&&!d[1]&&!d[2])) d=PULLD[id]||[0,0.35,0];
+        const e=ex*L, k=nv*PULLK*L;
+        ox=(u.mirror?-1:1)*d[0]*e+(g?g[1]*k:0); oy=d[1]*e+(g?g[2]*k:0); oz=d[2]*e+(g?g[3]*k:0);
+      } else {
+      const cur=pulled[id]||0, tg=pulledTgt[id]||0;
       let nv=cur+(tg-cur)*0.14; if(Math.abs(tg-nv)<0.002) nv=tg;
       if(nv!==cur) moving=true; pulled[id]=nv;
       let d=u.dir; if(!d||(!d[0]&&!d[1]&&!d[2])) d=PULLD[id]||[0,0.35,0];
       const total=ex*L+nv*PULLK*L;
-      let ox=(u.mirror?-1:1)*d[0]*total, oy=d[1]*total, oz=d[2]*total;
+      ox=(u.mirror?-1:1)*d[0]*total; oy=d[1]*total; oz=d[2]*total; }
       if(envMode==="hangar"&&ex>0){ const m0=expMin(); oy-=m0.y*ex*L; oz-=m0.z*ex*L; }   /* v19 airport: the exploded set is lifted and moved back, so the wheels stay on the apron and the nose stays clear of the terminal */
       let rx=0,ry=0,rz=0,mx=0,my=0,mz=0,sc=1,useQ=false;
       const an=ANIM[id];
@@ -427,7 +437,7 @@ const GL = !HAS3D ? null : (()=>{
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */
     const intSel=list.some(id=>PARTS[id]&&PARTS[id].int);   /* an X-ray part is framed before the sync that makes its layer visible */
     B.root.traverse(m=>{
-      const u=m.userData; if(!u||!u.id||u.child||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+      const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;   /* u.cf: a part that rides on another part's mesh (the Cessna trim tab) is still framed */
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const mb=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
       if(xr&&!both){ const cx=(mb.min.x+mb.max.x)/2; if(cx<xr[0]||cx>xr[1]) return; }
@@ -472,7 +482,7 @@ const GL = !HAS3D ? null : (()=>{
   function project(ids){
     if(!B||!ready) return null; const list=[].concat(ids);
     const box=new THREE.Box3(); let n=0; const hasR=symR(list);
-    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||u.child||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); n++; });
     if(!n) return null;

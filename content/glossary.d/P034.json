@@ -1,0 +1,10 @@
+[
+ {"id": "afcs", "en": "Automatic Flight Control System (AFCS)", "ar": "نظام التحكم الآلي بالطيران", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "autopilot", "en": "Autopilot", "ar": "الطيار الآلي", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flight_director", "en": "Flight director (FD)", "ar": "مرشد الطيران", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من نقطة القمرة afcs_keys"},
+ {"id": "flight_mode_annunciation", "en": "AFCS mode annunciation (status bar)", "ar": "شريط أنماط الطيار الآلي", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cws", "en": "Control Wheel Steering (CWS)", "ar": "التوجيه بعجلة التحكم", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "electric_trim", "en": "Electric pitch trim", "ar": "الموازنة الكهربائية", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "esp", "en": "Electronic Stability and Protection (ESP)", "ar": "نظام الاستقرار والحماية الإلكتروني", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "automation_management", "en": "Automation management", "ar": "إدارة الأتمتة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

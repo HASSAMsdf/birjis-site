@@ -1,0 +1,6 @@
+[
+ {"id": "engine_indication_system", "en": "Engine Indication System (EIS)", "ar": "نظام عرض بيانات المحرك", "ata": "77", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شريط مؤشرات المحرك على الشاشة متعددة الوظائف"},
+ {"id": "moving_map", "en": "Moving map", "ar": "الخريطة المتحركة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_flow", "en": "Fuel flow", "ar": "تدفق الوقود", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cylinder_head_temperature", "en": "Cylinder head temperature (CHT)", "ar": "حرارة رأس الأسطوانة", "ata": "77", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

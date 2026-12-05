@@ -1,0 +1,10 @@
+[
+ {"id": "indicated_airspeed", "en": "Indicated airspeed (IAS)", "ar": "السرعة الجوية المبينة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يقرؤه الطيار مباشرة على مؤشر السرعة"},
+ {"id": "calibrated_airspeed", "en": "Calibrated airspeed (CAS)", "ar": "السرعة الجوية المعايرة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المبينة بعد تصحيح أخطاء الجهاز وموضع التركيب"},
+ {"id": "true_airspeed", "en": "True airspeed (TAS)", "ar": "السرعة الجوية الحقيقية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سرعة الطائرة الفعلية في الهواء"},
+ {"id": "never_exceed_speed", "en": "Never-exceed speed (VNE)", "ar": "السرعة التي لا تُتجاوز", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الخط الأحمر على مؤشر السرعة"},
+ {"id": "pressure_altitude", "en": "Pressure altitude", "ar": "الارتفاع الضغطي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قراءة المقياس عند ضبطه على الضغط القياسي"},
+ {"id": "true_altitude", "en": "True altitude", "ar": "الارتفاع الحقيقي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البعد الفعلي فوق متوسط مستوى سطح البحر"},
+ {"id": "absolute_altitude", "en": "Absolute altitude", "ar": "الارتفاع المطلق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البعد فوق سطح الأرض تحت الطائرة"},
+ {"id": "altimeter_setting", "en": "Altimeter setting", "ar": "ضغط ضبط مقياس الارتفاع", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يُضبط في نافذة Kollsman أو خانة BARO"}
+]

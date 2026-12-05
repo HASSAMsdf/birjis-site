@@ -1,5 +1,6 @@
 /* ---------------- Book 5: Aircraft Structures ---------------- */
-function wingLoads(st){ let k="a380"; try{ k=S.ac; }catch(e){} const ac=LAC[k]||LAC.a380, g=(typeof GEO!=="undefined"&&GEO[k])?GEO[k]:null;
+function wingLoads(st){ let k="a380"; try{ k=S.ac; }catch(e){} if(!LAC[k]) k="a380";   /* (c7) no airliner load data for the Cessna: the lesson computes on the A380 it names */
+  const ac=LAC[k]||LAC.a380, g=(typeof GEO!=="undefined"&&GEO[k])?GEO[k]:null;
   const s=ac.b/2, N=200, dy=s/N, Wt=ac.mtow*G0, L=st.n*Wt/2, me=(k==="a380"?6300:k==="b747"?5800:2400)*G0, engY=g&&g.eng?g.eng:[s*0.35];
   const lam=0.25, cr=2*ac.S/(ac.b*(1+lam)), ch=y=>cr*(1-(1-lam)*y/s), cw=st.fuel?0.33:0.1, wsum=(cr+cr*lam)/2*s;
   const wl=y=>4*L/(Math.PI*s)*Math.sqrt(Math.max(0,1-(y/s)**2)), ww=y=>st.n*cw*Wt/2*ch(y)/wsum;

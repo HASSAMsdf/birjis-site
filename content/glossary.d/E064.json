@@ -1,0 +1,8 @@
+[
+ {"id": "exploded_view", "en": "Exploded view", "ar": "المنظر المفكك", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "index_number", "en": "Index number (figure item number)", "ar": "رقم الفهرس", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "part_number", "en": "Part number", "ar": "رقم القطعة", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "next_higher_assembly", "en": "Next higher assembly (NHA)", "ar": "التجميع الأعلى التالي", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "supersession", "en": "Supersession (part number replacement)", "ar": "الإحلال", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "authorized_release_certificate", "en": "Authorized Release Certificate (FAA Form 8130-3)", "ar": "بطاقة الإفراج المعتمدة", "ata": "00", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

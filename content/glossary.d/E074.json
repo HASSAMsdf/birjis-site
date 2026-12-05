@@ -1,0 +1,8 @@
+[
+ {"id": "fuel_selector_valve", "en": "Fuel selector valve", "ar": "صمام انتقاء خزان الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_shutoff_valve", "en": "Fuel shutoff valve", "ar": "صمام قطع الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_reservoir_tank", "en": "Fuel reservoir tank", "ar": "الخزان الاحتياطي الصغير", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_strainer", "en": "Fuel strainer (gascolator)", "ar": "مصفاة الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_vent", "en": "Fuel tank vent", "ar": "تهوية خزان الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_quantity_transmitter", "en": "Fuel quantity transmitter (sender)", "ar": "مرسل كمية الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

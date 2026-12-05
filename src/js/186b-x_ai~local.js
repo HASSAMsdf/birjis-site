@@ -24,14 +24,18 @@ const ailPlain=h=>String(h==null?"":h).replace(/<[^>]*>/g," ").replace(/&[a-z]+;
 const ailArr=x=>Array.isArray(x)?x:(x?[x]:[]);
 function ailCount(toks){ const m=new Map(); toks.forEach(t=>m.set(t,(m.get(t)||0)+1)); return m; }
 function ailBuild(){
-  if(AIL.docs) return; const D=[];
+  const fam=S.ac==="c172"?"c172":"air";   /* (c7) one index per family: the Cessna's parts on the Cessna, the airliner parts on the airliners */
+  if(AIL.docs&&AIL.fam===fam) return; const D=[]; AIL.fam=fam;
   /* names: the title outside and inside its brackets, each normalised; a question that contains one of them is about this entry */
   const names=t=>{ const n=arNorm(t), a=[n.replace(/\(.*?\)/g," ")]; n.replace(/\(([^)]*)\)/g,(x,y)=>{ a.push(y); return x; }); return a.map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x.length>3); };
   const add=(k,id,go,title,body,en)=>{ const ta=ailTok(title), te=en?ailTok(en):[]; D.push({k,id,go,ti:ailCount(ta.concat(te)),bo:ailCount(ailTok(body)),nm:names(title).concat(en&&en.length>3?[en.toLowerCase()]:[]),tA:new Set(ta),tE:new Set(te)}); };
-  try{ Object.keys(PARTS).forEach(id=>{ const p=PARTS[id]; add("part",id,"part:"+id,p.ar,[p.sum,p.ata,(p.comps||[]).map(c=>c.join(" ")).join(" "),(p.insp||[]).join(" "),(p.fast||[]).map(c=>c.join(" ")).join(" ")].join(" "),p.en); }); }catch(e){}
-  try{ Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{
+  try{ Object.keys(PARTS).forEach(id=>{ const p=PARTS[id]; if((p.only==="c172")!==(fam==="c172")) return; add("part",id,"part:"+id,p.ar,[p.sum,p.ata,(p.comps||[]).map(c=>c.join(" ")).join(" "),(p.insp||[]).join(" "),(p.fast||[]).map(c=>c.join(" ")).join(" ")].join(" "),p.en); }); }catch(e){}
+  /* the Cessna books (186l) join the Cessna's index only: the airliners' index stays as it was. A Cessna lesson this copy does not show
+     (c7lShown: neither its text here nor published in this deploy) is never cited or linked */
+  try{ Object.keys(LESSONS).filter(b=>fam==="c172"||!(LBOOK[b]&&LBOOK[b].ac==="c172")).forEach(b=>LESSONS[b].forEach((l,i)=>{
+    if(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)) return;
     if(l._dl){ let e=null; try{ e=dlIdxEntry(b,i); }catch(er){} add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,e?e.x:"",l.en); return; }
-    add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),l.alt||"",l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}
+    add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),(l.alt||"")+(l._q?" "+l._q:""),l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}
   try{ GLOSS.forEach((g,i)=>add("gloss",i,"gloss:"+g.en,g.ar,g.d,g.en)); }catch(e){}
   try{ AMM_TASKS.forEach(t=>add("amm",t.id,"amm:"+t.id,t.ar,[t.reason,t.zone,(t.warn||[]).join(" "),(t.caut||[]).join(" ")].join(" "),t.en)); }catch(e){}
   const df=new Map(), pre=new Map();
@@ -91,7 +95,14 @@ function ailLessonText(b,i,it){
   else if(eq.length) L.push(ailL("في الدرس معادلة تقدر تجربها بالمنزلقات.","The lesson has an equation you can try with its sliders."));
   return L.join("\n");
 }
+/* where a Cessna part's detailed card is, in the words its card uses (186j c7State): the Claude copies «on the Birjis website», a deploy
+   that does not publish it yet «under review», the website for a reader without section 1 the section-1 lock line, else nothing */
+function ailC7Where(id){ try{ const st=c7State("part",id), T=k=>ilTA(C7C_TXT[k][0],C7C_TXT[k][1]);
+  if(st==="absent") return "\n"+T("site"); if(st==="review") return "\n"+T("rev");
+  if(st==="fetch"&&acLocked("part",id)) return "\n"+ilTA("البطاقة التفصيلية للمشتركين في قسم سيسنا 172.","The detailed card is for Cessna 172 section subscribers.");
+  }catch(e){} return ""; }
 function ailDocText(d,it){
+  if(d.k==="part"&&typeof acC7Part==="function"&&acC7Part(d.id)) return ailPartText(d.id,it)+ailC7Where(d.id);   /* a Cessna part's name, ATA and function are free (its PARTS entry holds nothing else) */
   if(d.k==="part"&&typeof acLocked==="function"&&acLocked("part",d.id)) return `${ailName(PARTS[d.id].ar,PARTS[d.id].en)} · ${PARTS[d.id].ata}\n`+ilTA("تفاصيل هذه القطعة للمشتركين.","The details of this part are for subscribers.");
   if(d.k==="lesson"){ const q=d.id.split(":"); if(typeof acLocked==="function"&&acLocked("lesson",q[0],+q[1])) return ilTA("درس «","The lesson «")+ailT(LESSONS[q[0]][+q[1]].ar)+"» "+ilTA("للمشتركين.","is for subscribers."); }
   if(d.k==="part") return ailPartText(d.id,it);
@@ -119,7 +130,7 @@ function aiLocalAnswer(q,o){
   return {text,links};
 }
 /* the camera without tiers a and b: the student names the part, the page explains it */
-function aiPartAnswer(id){ if(typeof acLocked==="function"&&acLocked("part",id)) return {text:ailDocText({k:"part",id},{}),links:[]}; return {text:ailPartText(id,{comp:true,insp:true}),links:[]}; }
+function aiPartAnswer(id){ if(typeof acLocked==="function"&&acLocked("part",id)&&!(typeof acC7Part==="function"&&acC7Part(id))) return {text:ailDocText({k:"part",id},{}),links:[]}; return {text:ailPartText(id,{comp:true,insp:true}),links:[]}; }
 
 /* ---- the lesson tutor offline: built from the open lesson (its introduction, live readouts, controls, notes and quiz) ---- */
 function aiTutorLocal(kind,q){
@@ -127,7 +138,9 @@ function aiTutorLocal(kind,q){
   const intro=ailArr(l.intro).map(x=>ailT(ailPlain(x))).join(" "), notes=ailArr(l.note).map(x=>ailT(ailPlain(x))).filter(Boolean);
   const ctl=(l.ctl||[]).map(c=>ailT(c.ar)), ro=(()=>{ try{ return l.ro(LRN.st||{}).map(([a])=>ailT(ailPlain(a))); }catch(e){ return []; } })();
   const lk=[{go:"lesson:"+LRN.book+":"+LRN.i,k:ailL("الدرس","Lesson"),t:ailT(l.ar)}];
-  if(kind==="simple") return {text:(intro?ailSent(intro,420):ailT(l.ar))+"\n"+ailL("حرّك منزلقات الدرس ولاحظ كيف تتغيّر القراءات؛ هذا أسرع طريق للفهم.","Move the lesson's sliders and watch the readouts change; that is the quickest way to understand it.")};
+  if(kind==="simple") return {text:(intro?ailSent(intro,420):ailT(l.ar))+"\n"+(l._c7   /* (c7) a Cessna lesson (186l): its sections, its links to the aircraft and the cockpit, its questions */
+    ?ailL("اقرأ أقسام الدرس، وجرّب روابطه التي تعرض القطع على الطائرة وفي القمرة، ثم اختبر نفسك بأسئلته.","Read the lesson's sections, try its links that show the parts on the aircraft and in the cockpit, then test yourself with its questions.")
+    :ailL("حرّك منزلقات الدرس ولاحظ كيف تتغيّر القراءات؛ هذا أسرع طريق للفهم.","Move the lesson's sliders and watch the readouts change; that is the quickest way to understand it."))};
   if(kind==="reading") return {text:s.ro?ailL("القراءات الآن: ","Readouts now: ")+ailT(s.ro)+(s.ctl?"\n"+ailL("بالقيم التي ضبطتها: ","With the values you set: ")+ailT(s.ctl):""):ailL("هذا الدرس لا يعرض قراءات رقمية.","This lesson shows no numeric readouts.")};
   if(kind==="example") return {text:notes.length?notes.slice(0,2).join("\n"):(intro?ailSent(intro,300):""),links:lk};
   if(kind==="experiment"){ if(!ctl.length) return {text:ailL("هذا الدرس ليس فيه منزلقات. جرّب الأزرار في الرسم ولاحظ ما يتغيّر.","This lesson has no sliders. Try the buttons in the drawing and watch what changes.")};

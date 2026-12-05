@@ -1,0 +1,7 @@
+[
+ {"id": "pitot_static_system", "en": "Pitot-static system", "ar": "نظام البيتو والضغط الساكن", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "static_leak_test", "en": "Static system leak test", "ar": "اختبار تسرب نظام الضغط الساكن", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pitot_static_tester", "en": "Pitot-static test set (air data test set)", "ar": "جهاز اختبار البيتو والضغط الساكن", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "altitude_reporting", "en": "Automatic pressure altitude reporting system", "ar": "نظام الإبلاغ التلقائي عن الارتفاع الضغطي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "data_correspondence_test", "en": "Data correspondence test (altimeter and transponder altitude)", "ar": "اختبار تطابق بيانات الارتفاع", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

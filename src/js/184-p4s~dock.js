@@ -2,7 +2,7 @@
 function syncDock(){
   $("#bXray").setAttribute("aria-pressed", S.xray);
   $("#bExplode").setAttribute("aria-pressed", S.exT>0.5);
-  $("#bFlow").setAttribute("aria-pressed", S.flow);
+  $("#bFlow").setAttribute("aria-pressed", S.flow); $("#bFlow").disabled=!GLOK||S.ac==="c172";   /* (c7) no airflow model for the Cessna yet; back on for the airliners */
   $("#bPlayAll").setAttribute("aria-pressed", S.playAll);
   $("#bPlayAll .bl").textContent = S.playAll ? "إيقاف كل الحركات" : "تشغيل كل الحركات"; $("#bPlayAll").title=$("#bPlayAll .bl").textContent;
   $("#bLivery").value = S.livery;
@@ -30,7 +30,7 @@ $("#bPlayAll").addEventListener("click",()=>{
 });
 $("#bView").addEventListener("change",e=>{
   if(!GLOK) return;
-  if(e.target.value==="engine") GL.focus(ENG, engXR()); else GL.setView(e.target.value);
+  if(e.target.value==="engine") GL.focus(engIds(), engXR()); else GL.setView(e.target.value);
   GL.kick();
 });
 function fsOn(){ return $view.classList.contains("fsx"); }

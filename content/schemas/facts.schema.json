@@ -1,0 +1,49 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "key",
+   "value",
+   "unit",
+   "source_id",
+   "loc",
+   "status",
+   "note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "key": {
+    "type": "string",
+    "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+   },
+   "value": {
+    "type": [
+     "number",
+     "string"
+    ]
+   },
+   "unit": {
+    "type": "string"
+   },
+   "source_id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "loc": {
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "verified",
+     "prior_research",
+     "needs_review"
+    ]
+   },
+   "note": {
+    "type": "string"
+   }
+  }
+ }
+}
