@@ -88,6 +88,23 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const moved = Object.keys(p0).filter(k => Math.hypot(p1[k][0] - p0[k][0], p1[k][1] - p0[k][1], p1[k][2] - p0[k][2]) > 0.2);
     ok(moved.length === 4, 'explode moves the propeller, the engine, the wing and the wheels: ' + moved.join(' '));
     await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForTimeout(1200);
+    // (R057, 186j) the explode is composed, not a push from the centre. In the studio (no hangar lift): the fuselage keeps its place, each
+    // wing half goes out to its own side, the engine forward with the propeller further ahead, the wheels down, the tail back
+    { const cx = () => pg.evaluate(() => { const B = GL.dbg(), o = {}; B.root.updateMatrixWorld(true); const at = (m) => new THREE.Vector3().setFromMatrixPosition(m.matrixWorld).toArray();
+        B.byId.c7_wing_skin.forEach(m => { m.geometry.computeBoundingBox(); o[m.geometry.boundingBox.min.x + m.geometry.boundingBox.max.x > 0 ? 'wingR' : 'wingL'] = at(m); });
+        ['c7_fuselage', 'c7_crankcase', 'c7_propeller', 'c7_main_wheel_tire', 'c7_nose_wheel_tire', 'c7_horizontal_stabilizer'].forEach(k => { o[k] = at(B.byId[k][0]); }); return o; });
+      await pg.evaluate('GL.setEnv("studio")'); await pg.waitForTimeout(300); const a = await cx();
+      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await pg.waitForTimeout(300); const z = await cx();
+      const d = {}; Object.keys(a).forEach(k => { d[k] = z[k].map((v, i) => v - a[k][i]); }); const big = (v, i) => Math.abs(v[i]) > 3 * Math.max(...v.filter((_, j) => j !== i).map(Math.abs));
+      const r = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.map(x => +x.toFixed(2))]));
+      ok(Math.hypot(...d.c7_fuselage) < 1e-6, 'R057: the fuselage keeps its place in the explode');
+      ok(d.wingR[0] > 1 && d.wingL[0] < -1 && big(d.wingR, 0) && big(d.wingL, 0), 'R057: each wing half goes out to its own side ' + JSON.stringify([r.wingR, r.wingL]));
+      ok(d.c7_crankcase[2] < -0.8 && big(d.c7_crankcase, 2) && d.c7_propeller[2] < d.c7_crankcase[2] - 0.5, 'R057: the engine goes forward, the propeller further ahead ' + JSON.stringify([r.c7_crankcase, r.c7_propeller]));
+      ok(d.c7_main_wheel_tire[1] < -0.5 && big(d.c7_main_wheel_tire, 1) && d.c7_nose_wheel_tire[1] < -0.5, 'R057: the wheels go down ' + JSON.stringify([r.c7_main_wheel_tire, r.c7_nose_wheel_tire]));
+      ok(d.c7_horizontal_stabilizer[2] > 0.3 && big(d.c7_horizontal_stabilizer, 2), 'R057: the tail goes back ' + JSON.stringify(r.c7_horizontal_stabilizer));
+      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await pg.waitForTimeout(400); const b = await cx();
+      ok(Object.keys(a).every(k => a[k].every((v, i) => Math.abs(v - b[k][i]) < 1e-6)), 'R057: closing the explode puts every piece back');
+      await pg.evaluate('GL.setEnv("hangar")'); await pg.waitForTimeout(300); }
     // «فكّ القطعة» moves what it names: every Cessna part offering it has meshes that answer for it (a group answers through its
     // parts), and pulling the wing, the engine, the trim tab and a crankcase moves a visible mesh of it by more than 0.1 m
     const pullable = await pg.evaluate(() => { const B = GL.dbg(); return C7_IDS.filter(id => !PARTS[id].parent && !(B.byId[id] || []).some(m => (m.userData.pg || []).some(q => q[0] === id && Math.hypot(q[1], q[2], q[3]) > 0))); });

@@ -88,6 +88,15 @@ function c7Merge(){
   c7Extra([].concat.apply([],Object.keys(EN).map(k=>[[ANIM[k].lbl,EN[k][0]],[ANIM[k].d,EN[k][1]]])));
 })();
 
+/* (R057) the composed explode's layout (model axes: +X forward, +Y up, +Z right; metres at full explode; a sideways value is outward
+   on the right and mirrored on the left): these groups' offsets replace the model's, every other part keeps its own. The wing goes
+   out to its side (not up), the struts half as far; the engine forward and the propeller further ahead of it; the cowling lifts clear
+   of the engine; the wheels go down below their struts and fairings */
+const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],propeller:[2.1,0,0],spinner:[0.35,0,0],cowling_baffling:[0.3,0.95,0],
+  main_gear_strut:[0,-0.45,0],main_wheel_tire:[0,-0.75,0],wheel_fairing:[0,-0.35,0],nose_gear_strut:[0.2,-0.45,0],nose_gear_fork:[0.2,-0.6,0],nose_wheel_tire:[0.2,-0.8,0]};
+const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
+const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
+const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
 function c7BuildAircraft(opt){
@@ -124,8 +133,35 @@ function c7BuildAircraft(opt){
   const kids={};
   Object.keys(M.parts).forEach(id=>{ for(let q=M.parts[id].parent;q;q=q.parent){ const p=q.userData&&q.userData.part_id; if(p) (kids[p]=kids[p]||[]).push("c7_"+id); } });
   Object.keys(kids).forEach(id=>{ if(PARTS["c7_"+id]) PARTS["c7_"+id].kids=kids[id]; });
-  /* explode: the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length */
+  /* the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length (the pull's ways out) */
   const exOf=g=>{ const e=new T.Vector3(); for(let q=g;q;q=q.parent){ const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],x[2])); } return e.applyMatrix4(ROT).divideScalar(c.L); };
+  /* (R057) the explode is composed, not a push from the centre: each half of the wing goes out to its own side, the engine forward
+     with the propeller ahead of it, the wheels down, the tail back, the fuselage stays. A mesh the model draws on both sides (the
+     spars, ribs, wingtips, tanks, struts, door windows) is cut into its left and right halves here; a part that runs from the
+     fuselage out into the wing (the pitot, the cables, the drains, the fuel lines) is cut where the wing starts, and its pieces out
+     in the wing go with that half. Offsets: model axes and metres (C7_EXP replaces the model's offset of a group, the others keep
+     theirs), a sideways value outward on the right and mirrored on the left */
+  const fhw=M.parts.fuselage?new T.Box3().setFromObject(M.parts.fuselage).max.z+0.05:0.6;   /* the wing starts just outside the fuselage's side */
+  const inChain=(o,k)=>{ for(let q=o;q;q=q.parent) if(q.userData&&q.userData.part_id===k) return true; return false; };
+  const exC=(o,pid,s,ride,mir)=>{ const e=new T.Vector3(), w=C7_EXP.wing;
+    for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(!k) continue; const x=C7_EXP[k]||q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],mir&&s<0?-x[2]:x[2])); }
+    if(ride&&s) e.add(new T.Vector3(w[0],w[1],w[2]*s));
+    return e.applyMatrix4(ROT).divideScalar(c.L); };
+  /* the pieces of one mesh (app axes: +x is the model's right): [geometry, side (1 right, -1 left, 0 the centre)] */
+  const cut=(g,cls)=>{ const src=g.index?g.toNonIndexed():g, P=src.attributes.position, n=P.count/3, key=new Array(n), cnt=new Map();
+    for(let t=0;t<n;t++){ const i=t*3; key[t]=cls((P.getX(i)+P.getX(i+1)+P.getX(i+2))/3); cnt.set(key[t],(cnt.get(key[t])||0)+1); }
+    if(cnt.size<2) return [[g,n?key[0]:0]];
+    return [...cnt.keys()].sort().map(k=>{ const ng=new T.BufferGeometry();
+      Object.keys(src.attributes).forEach(a=>{ const A=src.attributes[a], z=A.itemSize, arr=new A.array.constructor(cnt.get(k)*3*z); let w=0;
+        for(let t=0;t<n;t++) if(key[t]===k) for(let j=0;j<3*z;j++) arr[w++]=A.array[t*3*z+j];
+        ng.setAttribute(a,new T.BufferAttribute(arr,z,A.normalized)); });
+      return [ng,k]; }); };
+  const side=x=>x>=0?1:-1, sideOf=g=>{ g.computeBoundingBox(); const x=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return Math.abs(x)<1e-3?0:side(x); };
+  const pieces=(o,pid,g)=>{
+    const wing=inChain(o,"wing"), reg=C7_EXR.has(pid)||C7_EXR.has(o.name), sd=!reg&&(wing||C7_EXW.has(pid)||C7_EXS.has(pid));
+    const list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?cut(g,side):[[g,null]];
+    return list.map(([pg,s])=>{ if(s===null) s=sideOf(pg);
+      return [pg,exC(o,pid,s,reg||(sd&&!wing&&C7_EXW.has(pid)),sd)]; }); };
   /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
      the airliners' default pull length, 052 PULLD [0,0.35,0]), so pulling the wing or the engine moves every mesh in it the same way */
   const PL=0.35, pgC={};
@@ -136,16 +172,17 @@ function c7BuildAircraft(opt){
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
     const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
-    const lay=P.int?"int":"ext", g=o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld)), m=new T.Mesh(g,B.mat(id,mkOf(pid,o.material),lay));
-    const d=exOf(pOf(o)||M.parts[pid]), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg:pgOf(o,pid)};
-    const pv=pivOf(o), own=pv&&pOf(pv);
-    m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
-    if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
-    if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
-      if(pv.userData.side===-1){ ax.negate(); u.mirror=true; u.dir[0]=-u.dir[0]; }   /* the left surface follows the airliners' mirror rule: a diff surface (aileron) deflects the other way, a flap the same way */
-      u.piv=[w.x,w.y,w.z]; u.hinge=[[w.x,w.y,w.z],[w.x+ax.x,w.y+ax.y,w.z+ax.z]]; }
-    else if(ANIM[id]&&ANIM[id].pv==="build"){ const w=new T.Vector3().setFromMatrixPosition(M.parts[pid].matrixWorld).applyMatrix4(A); u.piv=[w.x,w.y,w.z]; }   /* the propeller turns about its hub */
-    B.root.add(m);
+    const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
+    pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
+      const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
+      m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
+      if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
+      if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
+        if(pv.userData.side===-1){ ax.negate(); u.mirror=true; u.dir[0]=-u.dir[0]; }   /* the left surface follows the airliners' mirror rule: a diff surface (aileron) deflects the other way, a flap the same way; moveParts mirrors dir[0] back */
+        u.piv=[w.x,w.y,w.z]; u.hinge=[[w.x,w.y,w.z],[w.x+ax.x,w.y+ax.y,w.z+ax.z]]; }
+      else if(ANIM[id]&&ANIM[id].pv==="build"){ const w=new T.Vector3().setFromMatrixPosition(M.parts[pid].matrixWorld).applyMatrix4(A); u.piv=[w.x,w.y,w.z]; }   /* the propeller turns about its hub */
+      B.root.add(m);
+    });
   });
   prepAnim(B);
   const rid=[];

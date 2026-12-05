@@ -367,7 +367,7 @@ const GL = !HAS3D ? null : (()=>{
       const id=u.id; let ox, oy, oz;
       if(u.pg){   /* (c7) a Cessna mesh: explode along its own offset, pull along the pulled part that holds it (itself, or a group such as the wing or the engine, which then comes out whole); u.pg = [[id, x, y, z], …] from 186j, the ids animated once a frame above */
         let nv=0, g=null; for(const q of u.pg){ const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } }
-        let d=u.dir; if(!d||(!d[0]&&!d[1]&&!d[2])) d=PULLD[id]||[0,0.35,0];
+        const d=u.dir||[0,0,0];   /* (R057) the Cessna's composed explode (186j): a part with no offset (the fuselage) stays where it is */
         const e=ex*L, k=nv*PULLK*L;
         ox=(u.mirror?-1:1)*d[0]*e+(g?g[1]*k:0); oy=d[1]*e+(g?g[2]*k:0); oz=d[2]*e+(g?g[3]*k:0);
       } else {
