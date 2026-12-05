@@ -2233,7 +2233,10 @@ LAB.abnormal_flight=function(P){
   var FLD=[{n:AB.fA,x:-1.3,y:1.5,w:0.6,h:0.4,q:1},{n:AB.fB,x:2.2,y:-3.0,w:1.6,h:1.0,q:3},{n:AB.fC,x:-4.8,y:-3.6,w:2.8,h:0.22,q:2}];
   function glM(st){ var V=VBG!=null?VBG:66, LD=st.ld, core=function(xr){ var LDe=LD*2/(xr*xr+1/(xr*xr)), sink=V*xr*101.3/LDe, T=st.h/sink; return {LDe:LDe,R:st.h*LDe/6076,T:T,dr:st.w*T/60}; }, c0=core(1), c1=st.pl?core(0.8):c0, LDe=c1.LDe, R=c1.R, T=c1.T, dr=c1.dr;
     var best=null; FLD.forEach(function(f){ var dx=f.x, dy=f.y+dr, ok=Math.hypot(dx,dy)<=R; f.ok=ok; if(ok&&(!best||f.q>best.q)) best=f; }); return {R:R,T:T,dr:dr,best:best,LDe:LDe,R0:c0.R,dr0:c0.dr}; }
-  function drawGL(g,W,H,st,C,M){ var e=glM(st), y0=head(g,W,C,M,AB.capL,(e.best?AB.pick+" · "+e.best.n:AB.none)+(st.pl?" · "+AB.shorter:""),{line:e.best?C.hyd:C.power}), b={x:M.pad,y:y0,w:W-2*M.pad,h:H-y0-M.pad-(M.ph?22:0)};
+  /* the plate: the chosen field, and after a pull-back why the glide got shorter; too long for one line on a phone, the second part alone
+     (the field stays lit on the map and in the readouts) */
+  function drawGL(g,W,H,st,C,M){ var e=glM(st), f1=e.best?AB.pick+" · "+e.best.n:AB.none, foc=st.pl?(K.tw(g,f1+" · "+AB.shorter,8.5,600,false)+12>W-2*M.pad-8?AB.shorter:f1+" · "+AB.shorter):f1,
+    y0=head(g,W,C,M,AB.capL,foc,{line:e.best?C.hyd:C.power}), b={x:M.pad,y:y0,w:W-2*M.pad,h:H-y0-M.pad-(M.ph?22:0)};
     var sw=M.ph?0:Math.min(b.w*0.34,220), mb={x:b.x+sw+(sw?10:0),y:b.y,w:b.w-sw-(sw?10:0),h:b.h}, cx=mb.x+mb.w/2, cy=mb.y+mb.h/2, sc=Math.min(mb.w,mb.h)*0.45/6;
     g.save(); g.beginPath(); K.rr(g,mb.x,mb.y,mb.w,mb.h,8); g.fillStyle=K.mix(C.panel,C.hyd,0.07); g.fill(); g.clip();
     g.strokeStyle=K.alpha(C.ink,0.07); g.lineWidth=1; for(var gi=-8;gi<=8;gi++){ g.beginPath(); g.moveTo(cx+gi*sc,mb.y); g.lineTo(cx+gi*sc,mb.y+mb.h); g.moveTo(mb.x,cy+gi*sc); g.lineTo(mb.x+mb.w,cy+gi*sc); g.stroke(); }
