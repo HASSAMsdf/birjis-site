@@ -1935,9 +1935,10 @@ var wbLimits=(function(){
     draw:function(g,W,H,st,C){
       var M=K.m(W,H), top=cap(g,W,M,C,CAP), fy=top+(M.fs+12)/2, by=top+M.fs+22, bh=H-M.pad-by, i, c=cats(st);
       /* weight bar with zones */
-      var x0=M.pad+8, x1=W-M.pad-8, bw=x1-x0, yb=by+bh*0.3, hb=10; function X(v){ return x1-bw*(v-wlo)/(whi-wlo); }
+      /* the weight scale runs left to right in both languages, like every lab chart (the canvas is never mirrored) */
+      var x0=M.pad+8, x1=W-M.pad-8, bw=x1-x0, yb=by+bh*0.3, hb=10; function X(v){ return x0+bw*(v-wlo)/(whi-wlo); }
       var icL=Math.min(bh*0.5,W*0.2,110), icy=yb-K.iconGround(icL)-2+Math.sin(st.ph*3)*(st.n-1)*0.8, icx=cl(X(st.wv),x0+icL*0.45,x1-icL*0.45);
-      if(ok){ box(g,X(c[1].w),yb,X(wlo)-X(c[1].w),hb,0,K.mix(C.panel,C.hyd,0.55),null); box(g,X(c[0].w),yb,X(c[1].w)-X(c[0].w),hb,0,K.mix(C.panel,C.accent,0.5),null); box(g,x0,yb,X(c[0].w)-x0,hb,0,K.mix(C.panel,C.power,0.5),null);
+      if(ok){ box(g,x0,yb,X(c[1].w)-x0,hb,0,K.mix(C.panel,C.hyd,0.55),null); box(g,X(c[1].w),yb,X(c[0].w)-X(c[1].w),hb,0,K.mix(C.panel,C.accent,0.5),null); box(g,X(c[0].w),yb,x1-X(c[0].w),hb,0,K.mix(C.panel,C.power,0.5),null);
         [[c[0],0],[c[1],1]].forEach(function(q){ var xx=X(q[0].w); seg(g,xx,yb-4,xx,yb+hb+4,C.ink,2); K.tx(g,K.ft(q[0].kw),xx,yb+hb+M.sm*0.95,{c:C.ink,s:M.sm*0.95,m:true}); }); }
       box(g,x0,yb,bw,hb,2,null,C.line,1);
       K.icon(g,icx,icy,icL,0,C,{});
