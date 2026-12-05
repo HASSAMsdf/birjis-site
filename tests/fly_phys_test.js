@@ -131,7 +131,7 @@ if (H.manifest().includes(C7F)) {
   // only, in KIAS, through c7Fact/factText where a fact states the number). 103:73 the coach's "hold above sp.v2" (KCAS) → 186m
   // bobFlightAdvice wrapper (the speed.vy_sl / speed.approach_flaps30 facts); 103:24 "engfail" (an engine side, "continue the takeoff")
   // and 103:65 "roll" (spoilers and reverse) → 186m bobFlightCands wrapper (the c172's own lines; gup/fdl/fdr/tail/gearw/gdn dropped),
-  // and 168 flyInputs' failure message → 186m flyDom wrapper; 103 briefings and the overrun comment → 186m bobFlightBrief /
+  // and 168 flyInputs' failure message (flyEngFailMsg) → 186m flyEngFailMsg wrapper; 103 briefings and the overrun comment → 186m bobFlightBrief /
   // bobFlightScore wrappers; 163:63 the R / REF bugs and the compact HUD → 186m flyHud wrapper (c7FlyHud: KIAS tape with the arc facts,
   // no R / REF bug, RPM, gallons); 118:21 / 119:20 the PFD tapes, 124:25/45/66-67 the fuel page and plan, 116:10 boe → the airliner deck
   // is off in a c172 flight (186m sets FD.ok false at flyStart and restores it at flyStop) until D9 draws the GA panel. The static RPM
@@ -193,7 +193,7 @@ if (H.manifest().includes(C7F)) {
     ok(Math.abs(s.mass - AC.mass) < 1e-9 && s.fuel === Math.min(P.FPH_FUEL.c172.std, 0.25 * s.mass) && want.every((v, i) => v === null || Math.abs(got[i] - v) < 1e-9),
       `fphNew("c172"): ${s.mass.toFixed(1)} kg with the c172's standard fuel; 1 g stall (fphSpeeds) = the stall table's KCAS: ${got.map((v) => v.toFixed(2)).join(" / ")} kt`); }
   // the D7 display gates are in place (186m): every checklist site above has its c172 wrapper, and the airliner deck is off in a c172 flight
-  { const m = fs.readFileSync(path.join(H.ROOT, "src/js/186m-x_fly_c172.js"), "utf8"), need = ["bobFlightCands", "bobFlightAdvice", "bobFlightBrief", "bobFlightScore", "flyHud", "flyDom", "feFuelState"];
+  { const m = fs.readFileSync(path.join(H.ROOT, "src/js/186m-x_fly_c172.js"), "utf8"), need = ["bobFlightCands", "bobFlightAdvice", "bobFlightBrief", "bobFlightScore", "flyHud", "flyDom", "feFuelState", "flyEngFailMsg"];
     const miss = need.filter((f) => !new RegExp(`\\n\\s*${f}=function\\(`).test(m)), drop = (m.match(/const C7F_DROP=\[([^\]]*)\]/) || [, ""])[1];
     ok(!miss.length && /FD\.ok=false/.test(m) && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
       `the c172's display gates (186m): ${need.join(", ")} wrapped, the airliner deck off in its flight, the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }

@@ -10,8 +10,10 @@ function flyInputs(dt){
   s.brake=(FLY.brake||s.parkBrake)?1:0;
   if(s.ap.on&&(Math.abs(s.inp.p)>0.35||Math.abs(s.inp.r)>0.4)){ s.ap.on=false; s.ap.appr=false; flyMsg("تم فصل الطيار الآلي",2); flyApRefresh(); }
   if(s.ground&&FLY.rev&&s.lever>-0.3) FLY.rev=false; if(!s.ground) FLY.rev=false;
-  if(s.failAt&&!s.failDone&&(s.failAt.agl!==undefined?!s.ground&&s.last.agl>=s.failAt.agl:fphInfo(s).ias>=s.failAt.ias)){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg("فشل محرك! ثبّت الاتجاه بالدفّة",5); FLY.evLog.push("engine failure"); }
+  if(s.failAt&&!s.failDone&&(s.failAt.agl!==undefined?!s.ground&&s.last.agl>=s.failAt.agl:fphInfo(s).ias>=s.failAt.ias)){ s.eng[s.failAt.eng]=false; s.failDone=true; flyMsg(flyEngFailMsg(s),5); FLY.evLog.push("engine failure"); }
 }
+/* the message at the scenario's engine failure: an airliner keeps flying on the others (hold the heading against the asymmetric thrust); (c7) 186m gives the Cessna's single engine its own */
+function flyEngFailMsg(s){ return "فشل محرك! ثبّت الاتجاه بالدفّة"; }
 function flyEvents(){
   const s=FLY.s;
   if(s.ev.touch&&FLY.touchSeen!==s.ev.touch){ FLY.touchSeen=s.ev.touch; flyScoreTouch(s.ev.touch); FLY.evLog.push("touchdown "+Math.round(s.ev.touch.sink)+" fpm"); }

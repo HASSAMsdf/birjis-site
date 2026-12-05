@@ -270,7 +270,7 @@ const C7F_BR={
   if(ap) C7F_B.app=[`حافظ على سرعة الاقتراب، ${ap}، وراقب المدرج.`,`Hold the approach speed, ${ap}, and watch the runway.`]; }
 c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7F_BR[k])));
 (function(){
-  const oC=bobFlightCands, oAd=bobFlightAdvice, oB=bobFlightBrief, oSc=bobFlightScore, oD=flyDom;
+  const oC=bobFlightCands, oAd=bobFlightAdvice, oB=bobFlightBrief, oSc=bobFlightScore, oE=flyEngFailMsg;
   bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)) return c;
     return c.filter(x=>C7F_DROP.indexOf(x.k)<0).map(x=>{
       if(x.k==="engfail") return Object.assign({},x,{t:C7F_B.engfail[0],c:C7F_B.engfailC?C7F_B.engfailC[0]:undefined});
@@ -284,7 +284,7 @@ c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7
     const T=C7F_BR[s.scn]; try{ bobStop(); }catch(e){} if(T&&FLY.opts.hints) bobSay(T[0],{priority:"high",group:"brief",mood:"idle"}); bobFlightSync(); };
   bobFlightScore=function(sc,crash){ if(!(crash&&FLY.crashSeen==="overrun"&&c7Fly())||typeof bobSay!=="function") return oSc.apply(this,arguments);
     try{ bobStop(); }catch(e){} bobSay(C7F_B.overrun[0],{priority:"high",mood:"idle",key:"fscore",keyMs:2500}); };
-  /* the simulator's own message at the failure (168 flyInputs: hold the heading with the rudder, an airliner's asymmetric thrust) gives
-     way to the Cessna's within one DOM tick */
-  flyDom=function(info){ const s=FLY.s; if(s&&s.failDone&&!s.c7ef&&c7Fly()){ s.c7ef=true; flyMsg(c7T(C7F_B.efMsg),5); } return oD.apply(this,arguments); };
+  /* the simulator's message at the scenario's failure (168 flyInputs → flyEngFailMsg: hold the heading with the rudder, an airliner's
+     asymmetric thrust): the Cessna's single engine has its own, from the first frame */
+  flyEngFailMsg=function(s){ return s&&c7Key(s.key)?c7T(C7F_B.efMsg):oE.apply(this,arguments); };
 })();
