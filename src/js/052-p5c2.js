@@ -337,7 +337,7 @@ const GL = !HAS3D ? null : (()=>{
     pick=[];
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||!m.material) return;
-      if(u.layer==="int") m.visible=(lay==="int");
+      if(u.layer==="int") m.visible=(lay==="int"||!!s.intOn);   /* (c7) the Cessna's engine lab (186p) shows its internal parts without the X-ray ghosting (s.intOn) */
       if(u.edSel) m.visible=(s.sel===u.id);   /* (ed) exaggerated or coloured detail models show only while their part is selected */
       if(m.visible&&m.material.opacity>=0.5) pick.push(m);
     });
@@ -427,6 +427,7 @@ const GL = !HAS3D ? null : (()=>{
         else { m.position.set(P[0],P[1],P[2]); m.rotation.set(0,0,sg*1.9*ez(dv)); }   /* hatch hinged on its top edge */
       });
     }
+    if(B.c7Post&&B.c7Post(sec,dt)) moving=true;   /* (c7) the Cessna's engine lab moves its engine once every part is placed (186p) */
     return moving;
   }
 

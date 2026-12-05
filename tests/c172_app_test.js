@@ -195,6 +195,33 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {
       for (const v of vals) { await pg.evaluate(`(()=>{ const e=document.getElementById(${JSON.stringify(sel)}); e.value=${JSON.stringify(v)}; e.dispatchEvent(new Event("change",{bubbles:true})); })()`); await pg.waitForTimeout(350);
         ok(await pg.evaluate('GLOK'), `dock ${sel}=${v} on the Cessna: 3D still on`); } }
+    // E1 (186p): the engine lab, a button in «المزيد» on the Cessna only. Clicked: the engine alone and enlarged, the crankshaft turned
+    // by the lab's angle, the camshaft by half of it, the pistons sliding (the two of a pair out and in together), «المزيد» closed and
+    // the box over the view open; its close button gives the whole aircraft back
+    await pg.evaluate('GL.reset()'); await pg.waitForTimeout(400);
+    ok(await pg.evaluate('!!document.querySelector("#uiMore #c7xRow #bLab")&&document.getElementById("uiMore").classList.contains("c7x")'), 'E1: the engine lab button is a row of «المزيد» on the Cessna');
+    const extHid0 = await pg.evaluate('GL.dbg().root.children.filter(m=>m.userData&&m.userData.id&&!m.visible).length');
+    await pg.click('#uiMoreBtn'); await pg.waitForTimeout(300); await pg.click('#bLab'); await pg.waitForTimeout(1200);
+    const lab = () => pg.evaluate(() => { const B = GL.dbg(), L = B.c7Lab, own = id => (B.byId[id] || []).filter(m => m.parent === B.root), ax = new THREE.Vector3(0, 0, -1), q = new THREE.Quaternion();
+      const vis = B.root.children.filter(m => m.visible && m.userData && m.userData.id).map(m => m.userData.id);
+      return { on: C7X.lab, gl: GLOK, pressed: document.getElementById('bLab').getAttribute('aria-pressed'), box: !document.getElementById('c7xBox').hidden, more: document.getElementById('uiMore').hidden,
+        crank: own('c7_crankshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a)), cam: own('c7_camshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a / 2)),
+        pis: own('c7_piston_rings').map(m => m.position.x), rods: own('c7_connecting_rod').length, mv: L ? L.mv.size : 0, sc: own('c7_crankcase')[0].scale.x,
+        other: vis.filter(id => !L || !L.set.has(id)).length, eng: new Set(vis).size, a: C7X.a }; });
+    const l1 = await lab(); await pg.waitForTimeout(350); const l2 = await lab();
+    ok(l1.on && l1.gl && l1.pressed === 'true' && l1.box && l1.more, 'E1: the lab is on, its button pressed, «المزيد» closed, the box open, 3D on ' + JSON.stringify([l1.on, l1.gl, l1.pressed, l1.box, l1.more]));
+    ok(l2.a > l1.a && l1.crank < 1e-3 && l2.crank < 1e-3, `E1: the crankshaft turns by the lab's angle (${l1.a.toFixed(2)} -> ${l2.a.toFixed(2)} rad)`);
+    ok(l1.cam < 1e-3 && l2.cam < 1e-3, 'E1: the camshaft turns at half the crank\'s angle');
+    ok(l1.pis.length === 4 && l1.rods === 4 && l1.mv === 10 && l1.pis.some((x, i) => Math.abs(x - l2.pis[i]) > 0.005), 'E1: four pistons and four rods move, the pistons slide: ' + JSON.stringify([l1.pis, l2.pis].map(a => a.map(x => +x.toFixed(3)))));
+    ok(Math.abs(l2.pis[0] + l2.pis[1]) < 2e-3 && Math.abs(l2.pis[2] + l2.pis[3]) < 2e-3, 'E1: the two pistons of a pair move out and in together');
+    ok(l2.other === 0 && l2.eng > 20 && l2.sc > 3, `E1: only the engine shows (${l2.eng} parts), enlarged (${l2.sc})`);
+    await pg.click('[data-c7x="labx"]'); await pg.waitForTimeout(900);
+    const l3 = await pg.evaluate(() => { const B = GL.dbg(); return { on: C7X.lab, gl: GLOK, box: document.getElementById('c7xBox').hidden, hid: B.root.children.filter(m => m.userData && m.userData.c7hid).length,
+      off: B.root.children.filter(m => m.userData && m.userData.id && !m.visible).length, sc: B.byId.c7_crankcase[0].scale.x, pressed: document.getElementById('bLab').getAttribute('aria-pressed') }; });
+    ok(!l3.on && l3.gl && l3.box && l3.hid === 0 && l3.off === extHid0 && l3.sc === 1 && l3.pressed === 'false', 'E1: «أغلق المختبر» gives the whole aircraft back ' + JSON.stringify(l3));
+    await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(300); await pg.evaluate('setAc("b737")'); await pg.waitForTimeout(400);
+    ok(await pg.evaluate('!C7X.lab&&!document.getElementById("c7xRow")&&!document.getElementById("c7xBox")&&!document.getElementById("uiMore").classList.contains("c7x")&&GLOK'), 'E1: the lab ends with the aircraft, and an airliner\'s «المزيد» has no Cessna row');
+    await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(800);
     // the AI link to a Cessna part from an airliner switches the aircraft first, and back
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('!document.getElementById("bFlow").disabled'), 'the airflow button is back on the A380');
@@ -342,6 +369,11 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
     ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
     await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
+    // E1 in English: the lab's button and box
+    await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(500);
+    { const t = await pg.evaluate('[document.getElementById("bLab").textContent,document.getElementById("c7xBox").innerText,getComputedStyle(document.getElementById("c7xBox")).direction]');
+      ok(t[0] === 'Engine lab' && t[1] && !AR.test(t[1]) && t[2] === 'ltr', 'English: the engine lab button and box are English, left to right: ' + JSON.stringify(t)); }
+    await pg.evaluate('c7xLab(false)'); await pg.waitForTimeout(300);
     // the five Cessna part animations: label and description in English
     for (const id of ['c7_aileron', 'c7_elevator', 'c7_rudder', 'c7_wing_flaps', 'c7_propeller']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');

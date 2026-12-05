@@ -965,6 +965,17 @@ footer{margin-top:var(--s4)}
 .uiMsel select{min-height:44px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);padding:0 10px;color:var(--ink);width:100%}
 @media (prefers-reduced-motion:no-preference){.uiMore:not([hidden]){animation:uiPop var(--dur2) var(--ease) both}}
 @keyframes uiPop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+/* (c7) the Cessna's 3D extras (186p): its row first in «المزيد», which scrolls when the short phone view cannot hold it, and the box over the view */
+.uiMore.c7x{max-height:calc(100% - 88px);overflow-y:auto}
+.c7xBox{position:absolute;z-index:5;top:52px;inset-inline:12px;margin-inline:auto;width:min(420px,calc(100% - 24px));display:grid;gap:10px;padding:10px 12px;border-radius:var(--r-xl);background:color-mix(in srgb,var(--panel) 93%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--glass-line);box-shadow:var(--sh3);direction:rtl;text-align:start;font-size:13.5px;line-height:1.7;color:var(--ink)}
+:root[lang="en"] .c7xBox{direction:ltr}
+.c7xBox[hidden]{display:none}
+.c7xBox p{margin:0}
+.c7xBox>div{display:grid;gap:8px}
+.c7xBox .c7xAct{display:flex;flex-wrap:wrap;gap:6px}
+.c7xBox .btn{min-height:40px}
+body .view.uiStage .c7xBox{display:none}
+@media (max-width:520px){.c7xBox{top:46px;gap:6px;padding:8px 10px;font-size:12.5px;line-height:1.6}}
 /* selected-part card: floating panel on wide screens, bottom sheet on phones */
 .uiGrab{display:none}
 @media (max-width:640px){
