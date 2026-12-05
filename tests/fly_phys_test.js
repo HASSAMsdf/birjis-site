@@ -105,12 +105,12 @@ const C7F = "js/161b-x_fly_c172.gen.js";
 if (H.manifest().includes(C7F)) {
   const TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"], AIR = ["a380", "b737", "b747"];
   // every `{a380:` object of the flight code (Bobby 103, ATC 111, decks/gate/trips 115-140, simulator 161-169, the Cessna's flight
-  // scene and fly-tab gates 186m): a table that gets a c172
+  // scene and fly-tab gates 186m, its panel 186n): a table that gets a c172
   // entry here, or a site a later commit of phase D handles. A new aircraft-keyed table makes this fail until it is listed.
   const SITES = { "115:FD_FAMILY": "table", "123:FE_FAM": "partial: a380 only, the family fallback after FD_FAMILY (which has c172)", "123:FE_PAR": "table",
     "124:P": "inline: fuel-truck spot of the gate refuelling (gate hidden for the c172 in phase 1, D7)", "126:hwF": "inline: jet bridge (gate, D7)", "126:hw": "inline: jet bridge / tug (gate, D7)",
     "161:FPH_AC": "table", "161:FPH_FUEL": "table", "161:FPH_M0": "table", "161:FPH_CEIL": "table", "165:n": "inline: setup summary names (fly tab): the c172 has its entry (D7)" };
-  const FLIGHT_SRC = H.manifest().filter((f) => /^js\/(103|111|11[5-9]|12\d|13\d|140|16[1-9]|186m)[a-z]?-/.test(f)), found = {};
+  const FLIGHT_SRC = H.manifest().filter((f) => /^js\/(103|111|11[5-9]|12\d|13\d|140|16[1-9]|186[mn])[a-z]?-/.test(f)), found = {};
   for (const f of FLIGHT_SRC) { const src = fs.readFileSync(path.join(H.ROOT, "src", f), "utf8"), num = f.slice(3, 6);
     for (const m of src.matchAll(/([A-Za-z_$][\w$]*)?\s*=?\s*\{\s*a380\s*:/g)) found[`${num}:${m[1] || "?"}`] = true; }
   const unknown = Object.keys(found).filter((k) => !SITES[k]), gone = Object.keys(SITES).filter((k) => !found[k]);
@@ -136,8 +136,10 @@ if (H.manifest().includes(C7F)) {
   // and 168 flyInputs' failure message (flyEngFailMsg) → 186m flyEngFailMsg wrapper; 103 briefings and the overrun comment → 186m bobFlightBrief /
   // bobFlightScore wrappers; 163:63 the R / REF bugs and the compact HUD → 186m flyHud wrapper (c7FlyHud: KIAS tape with the arc facts,
   // no R / REF bug, RPM, gallons); 118:21 / 119:20 the PFD tapes, 124:25/45/66-67 the fuel page and plan, 116:10 boe → the airliner deck
-  // is off in a c172 flight (186m sets FD.ok false at flyStart and restores it at flyStop) until D9 draws the GA panel. The static RPM
-  // and the coach's full-flaps line are tested above; the gates' presence below.
+  // never draws in a c172 flight: FD_FAMILY.c172 = "ga" and 186n hands that family's fdDraw / fdLay to the Cessna's own panel (D9: KIAS
+  // tape with the verified arc facts, RPM, gallons; boe false), c7FlyHud calls fdDraw in the cockpit view, and 186m puts FD.ok back after
+  // the flight (a Cessna panel that switched itself off on an error leaves the airliners' deck as it was). The static RPM and the
+  // coach's full-flaps line are tested above; the gates' presence below.
 
   // the table files in manifest order (115, 123, 161, 161b), with and without the generated file
   const TF = /^js\/(115-x_fly_deck|123-x_fly_deck~fe|161-p8p|161b-x_fly_c172\.gen)\.js$/, stubs = { localStorage: { getItem: () => null, setItem() {} } };
@@ -194,11 +196,15 @@ if (H.manifest().includes(C7F)) {
   { const s = P.fphNew("c172", {}), want = ["0", "10", null, "30"].map((a) => (a === null ? null : facts.get(`speed.vs_kcas_flaps${a}`).value)), got = [0, 1, 2, 3].map((i) => P.fphSpeeds(s, i).vs1g);
     ok(Math.abs(s.mass - AC.mass) < 1e-9 && s.fuel === Math.min(P.FPH_FUEL.c172.std, 0.25 * s.mass) && want.every((v, i) => v === null || Math.abs(got[i] - v) < 1e-9),
       `fphNew("c172"): ${s.mass.toFixed(1)} kg with the c172's standard fuel; 1 g stall (fphSpeeds) = the stall table's KCAS: ${got.map((v) => v.toFixed(2)).join(" / ")} kt`); }
-  // the D7 display gates are in place (186m): every checklist site above has its c172 wrapper, and the airliner deck is off in a c172 flight
-  { const m = fs.readFileSync(path.join(H.ROOT, "src/js/186m-x_fly_c172.js"), "utf8"), need = ["bobFlightCands", "bobFlightAdvice", "bobFlightBrief", "bobFlightScore", "flyHud", "flyDom", "feFuelState", "flyEngFailMsg"];
+  // the D7 display gates are in place (186m): every checklist site above has its c172 wrapper, and the airliner deck never draws in a
+  // c172 flight (D9: the "ga" family goes to 186n's panel; 186m saves FD.ok at flyStart and restores it at flyStop)
+  { const m = fs.readFileSync(path.join(H.ROOT, "src/js/186m-x_fly_c172.js"), "utf8"), ga = fs.readFileSync(path.join(H.ROOT, "src/js/186n-x_fly_c172_ga.js"), "utf8"), need = ["bobFlightCands", "bobFlightAdvice", "bobFlightBrief", "bobFlightScore", "flyHud", "flyDom", "feFuelState", "flyEngFailMsg"];
     const miss = need.filter((f) => !new RegExp(`\\n\\s*${f}=function\\(`).test(m)), drop = (m.match(/const C7F_DROP=\[([^\]]*)\]/) || [, ""])[1];
-    ok(!miss.length && /FD\.ok=false/.test(m) && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
-      `the c172's display gates (186m): ${need.join(", ")} wrapped, the airliner deck off in its flight, the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }
+    const deck = /C7F\.fd=FD\.ok;\s*FD\.ok=true;/.test(m) && /FD\.ok=C7F\.fd;/.test(m) && /fdDraw\(g,W,H,info,ts\)\)\{\s*c7FlyWarn\(/.test(m)
+      && /\bfdDraw=function\(g,W,H,info,ts\)\{\s*return fdFam\(\)==="ga"\?c7GaDraw\(/.test(ga) && /\bfdLay=function\(W,H\)\{\s*return fdFam\(\)==="ga"\?c7GaLay\(/.test(ga)
+      && !/\b(fdPfd[AB]|fdNd|fdEwd|fdSd|fdRenderAll|fdMakeBg|fdPlaceDom|fdThrust|fdLevDyn|fdStripDyn)\(/.test(ga) && /boe:false/.test(ga) && P.FD_FAMILY.c172 === "ga";
+    ok(!miss.length && deck && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
+      `the c172's display gates (186m, 186n): ${need.join(", ")} wrapped, the "ga" family's deck is the Cessna's panel (no airliner display, boe false, FD.ok restored after the flight), the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }
   // flyable since D7: the A6 refusal is gone from 186j (no flyStart / flyStartSoft wrapper there refuses the c172; its texts stay, unused)
   { const j = fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8");
     ok(!/\bflyStart(Soft)?=function/.test(j) && !/refuse\(\)/.test(j) && /flyN:\[/.test(j) && /flyX:\[/.test(j), "the c172 is no longer refused by flyStart (186j: no refusal wrapper; the A6 texts flyN / flyX kept with their English)"); }

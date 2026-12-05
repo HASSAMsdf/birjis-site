@@ -168,7 +168,7 @@ function c7FlyPanels(){
   flyDom=function(info){ const s=FLY.s; if(s&&info&&!s.ap.on&&c7Fly()){ s.ap.alt=fphApAlt(s,Math.round(info.alt/100)*100).v; s.ap.hdg=(Math.round(info.hdg)+360)%360; } return oD.apply(this,arguments); };
 })();
 
-/* ---------- the Cessna's compact HUD (until the GA panel of D9 the cockpit view shows it too: the airliner deck is off for the Cessna) ----------
+/* ---------- the Cessna's compact HUD (the outside and chase views; the cockpit view draws the Cessna's own panel, 186n, and falls back to this HUD if that panel is hidden by an error) ----------
    As 169 flyHud and 163 fhPFD / fhStrip / fhWarn, with what the Cessna has: the airspeed in KIAS (fphKias; the simulator's IAS is
    KCAS) with the airspeed indicator's arcs and red line from the verified speed facts, no Mach and no radio altitude, an FMA without a
    thrust mode, RPM with its red line in place of N1, no gear or spoiler row, the fuel in US gallons (no flow or endurance figure:
@@ -237,6 +237,7 @@ function c7FlyHud(info,ts){
   g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,W,H);
   const ils=fphIls(s), k=Math.min(W,H)*0.17, port=H>W*1.05;
   if(FLY.view==="cockpit") fgCockpitDraw(g,W,H,FLY.dtF||0.016,s,info);
+  if(FLY.view==="cockpit"&&typeof fdDraw==="function"&&fdDraw(g,W,H,info,ts)){ c7FlyWarn(g,W,H,s,info,ts/1000); return; }   /* the Cessna's panel (186n, the "ga" family) replaces the compact HUD */
   c7FlyPFD(g,W,H,k,info,s,(s.ap.appr||(!s.ground&&ils.valid&&s.scn==="approach"))?ils:null,port?Math.min(215,H*0.26):undefined);
   const sz=Math.max(10,Math.min(14,W*0.016)), y=Math.max(70,H*0.13); c7FlyStrip(g,12,y,sz,s,info,H<460?3:4); c7FlyFuel(g,12,y+sz*4.3,sz,s);
   const ms=Math.max(96,Math.min(150,W*0.15)); fhMap(g,W-ms-10,Math.max(62,H*0.11),ms,s,info,FLY.range);
@@ -248,8 +249,10 @@ const C7F_XW=f=>[`الرياح الجانبية أكثر من الحد المُ�
 (function(){
   const oH=flyHud, oS=flyStart, oT=flyStop, oR=flyReset, oF=feFuelState, oST=flyScoreTouch;
   flyHud=function(info,ts){ if(!c7Fly()) return oH.apply(this,arguments); c7FlyHud(info,ts); };
-  /* the airliner flight deck (115-122: an airliner PFD, ND, ECAM, fuel page in kg) stays off during a Cessna flight; back as it was after */
-  flyStart=function(){ if(c7Key(FLY.opts&&FLY.opts.ac)&&C7F.fd===undefined){ C7F.fd=FD.ok; FD.ok=false; }
+  /* the flight deck during a Cessna flight is the Cessna's own panel (186n: FD_FAMILY.c172 = "ga"; the airliner PFD, ND, ECAM and fuel
+     page in kg never draw for it); it starts on, and its state is put back after the flight, so a Cessna panel that switched itself off
+     on an error (fdDraw's catch sets FD.ok = false) does not leave the airliners' deck off */
+  flyStart=function(){ if(c7Key(FLY.opts&&FLY.opts.ac)&&C7F.fd===undefined){ C7F.fd=FD.ok; FD.ok=true; }
     let r; try{ r=oS.apply(this,arguments); } finally{ if(!FLY.on&&C7F.fd!==undefined){ FD.ok=C7F.fd; C7F.fd=undefined; } } return r; };
   flyStop=function(){ const r=oT.apply(this,arguments); if(C7F.fd!==undefined){ FD.ok=C7F.fd; C7F.fd=undefined; } return r; };
   flyReset=function(){ const r=oR.apply(this,arguments);

@@ -29,6 +29,7 @@ node tools/pages/review_book.mjs    # the owner's private review copy (local onl
 node tests/c172_labs_test.js        # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 node tests/ai_test.js
 node tests/fly_c172_d8_test.js      # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en
+node tests/fly_c172_d9_test.js      # the Cessna's panel in the cockpit view (the "ga" family, never the airliner deck): KIAS tape from the verified facts, RPM, gallons, flap switch, ar and en, landscape and portrait
 node tests/regression.js
 node tests/security_test.mjs
 node tests/v2_ui_test.js
