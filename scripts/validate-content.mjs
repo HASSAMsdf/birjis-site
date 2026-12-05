@@ -60,7 +60,8 @@ if (fs.existsSync(nodesFile)) NODES = new Set(rd("content/c172/model-nodes.json"
 const TITLES = [...CAT.engineer, ...CAT.pilot].flatMap((l) => [l.title_ar, l.title_en]).sort((a, b) => b.length - a.length);
 const UNIT = String.raw`(?:KIAS|KCAS|KTAS|kts?|knots?|mph|psi|PSI|gal(?:lons?)?|qts?|quarts?|lbs?|pounds?|RPM|rpm|°\s?[FC]|°|V\b|volts?|A\b|amps?|amperes?|BHP|hp|HP|inHg|in\b|inch(?:es)?|ft|feet|MHz|kHz|GHz|g\b|%|NM|nm\b|km|cm|mm|m\b|cu ?in|sq ?ft|hr|hours?|min\b|minutes?|sec\b|seconds?|عقدة|عقد\b|رطلاً|رطل|أرطال|باوند|غالوناً|غالون|غالونات|جالون|كوارت|قدماً|قدم|أقدام|فولت|أمبير|درجة|درجات|ميلاً|ميل|أميال|متراً|متر|أمتار|سم\b|ملم|كيلومتر|ثانية|ثوانٍ|ثوان|دقيقة|دقائق|ساعة|ساعات|حصاناً|حصان|دورة|إنش|بوصة|بوصات|بالمئة|في المئة|٪|ميغاهرتز|كيلوهرتز|ضعف الجاذبية)`;
 const NUMUNIT = new RegExp(String.raw`(?<![\w.\-/])[-+±]?\d[\d,٬]*(?:[.,٫]\d+)?(?:\s?[–\-]\s?\d[\d,]*(?:[.,]\d+)?)?\s?(?:${UNIT})`, "u");
-const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\bATA\s?\d{2}(?:[\-–]\d{2})?/g, /\b(?:Part|Form|FAR|CFR|AC|SI|SL|Chapter|Section|ch|الفصل|الفقرة|القسم)\s?[\d.\-A-Z]+/g, /\b[EP]\d{3}\b/g, /§\s?[\d.]+/g, /\b\d+(?:\.\d+)+\b/g];
+const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\bATA\s?\d{2}(?:[\-–]\d{2})?/g, /\b(?:Part|Form|FAR|CFR|AC|SI|SL|Chapter|Section|ch|الفصل|الفقرة|القسم)\s?[\d.\-A-Z]+/g, /\b[EP]\d{3}\b/g, /§\s?[\d.]+/g, /\b\d+(?:\.\d+)+\b/g,
+  /(?:سيسنا|Cessna|طرازات|طراز|الطرازات|الطراز)\s+(?:سيسنا\s+)?1\d\d[A-Z]{0,2}(?:\s*(?:،|,|و|and)\s*1\d\d[A-Z]{0,2})*(?![\d.])/g];   // Cessna model names («طرازات 150 و172 و175»)
 const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
 const PN = /\bP\/N\b|\b\d{7}-\d{1,3}\b|\b0\d{6}\b/;
 function texts(o, out = [], key = "") {
@@ -86,17 +87,18 @@ function common(doc, where) {
 // a needs_review claim is shown to the student as written (the cockpit card's «قيد التحقق:» chip, the review list of a lesson or a part):
 // it names what is being checked, never the number under review (AMENDMENTS B1): no value of a fact that is not verified (each part of a
 // value such as "GDU 1054 / 1054B" with a digit and 3+ characters, unless a verified fact has that same part: 121.5 is verified in
-// elt.freqs_im), no number with a unit, no year. Errors for content/c172/cockpit.json; warnings (--warn) for the lessons and part cards,
-// which are drafts until their human review.
+// elt.freqs_im; a value ending a sentence, «… هي 1E10.», counts too), no number with a unit, no year. A fact's value is an error
+// everywhere (the cockpit, the lessons, the part cards). A number with a unit or a year is an error for content/c172/cockpit.json and a
+// warning (--warn) for the lessons and part cards, where such a year is mostly an edition or a designation («IM 2004», «2024-T3»).
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x));
 const VERPARTS = new Set(FACTS.filter((f) => f.status === "verified").flatMap(valParts));
 const NVRE = FACTS.filter((f) => f.status !== "verified").map((f) => [f.key, valParts(f).filter((x) => !VERPARTS.has(x))])
-  .filter(([, p]) => p.length).map(([k, p]) => [k, new RegExp(p.map((x) => `(?<![\\w.])${reEsc(x)}(?![\\w.])`).join("|"))]);
-function claimRules(doc, where, report) {
+  .filter(([, p]) => p.length).map(([k, p]) => [k, new RegExp(p.map((x) => `(?<![\\w]|\\d\\.)${reEsc(x)}(?![\\w]|\\.\\d)`).join("|"))]);
+function claimRules(doc, where, report, reportVal = report) {
   for (const n of doc.needs_review || []) { const t = String(n.claim_ar || ""), p = plain(t), q = `«${t.slice(0, 70)}»`;
     const u = p.match(NUMUNIT); if (u) report(where, `needs_review claim shows a number with a unit «${u[0].trim()}»: name what is checked, not the value ${q}`);
     const y = p.match(/(?<!\d)(?:1[89]|20)\d\d(?!\d)/); if (y) report(where, `needs_review claim shows a year (${y[0]}) that no verified fact gives ${q}`);
-    for (const [k, re] of NVRE) if (re.test(p)) report(where, `needs_review claim shows the value of ${k}, a fact that is not verified ${q}`); }
+    for (const [k, re] of NVRE) if (re.test(p)) reportVal(where, `needs_review claim shows the value of ${k}, a fact that is not verified ${q}`); }
 }
 if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cockpit.json").hotspots) claimRules(h, `c172/cockpit.json ${h.id}`, err);
 
@@ -113,7 +115,7 @@ for (const track of ["engineer", "pilot"]) {
     counts[track]++; ids.add(L.id); check(vl, L, where);
     if (L.id !== c.id || L.track !== track || L.module !== c.module || L.order !== c.order || L.title_ar !== c.title_ar || L.title_en !== c.title_en) err(where, "id/track/module/order/titles must equal the catalog");
     if (track === "engineer" && !(L.ata || []).length) err(where, "engineer lessons need ata[]"); if (track === "pilot" && !("acs" in L)) err(where, "pilot lessons need acs[]");
-    common(L, where); claimRules(L, where, warn);
+    common(L, where); claimRules(L, where, warn, err);
     if (!(L.sources || []).some((s) => SID.get(s.id)?.license === "us-gov-public-domain")) err(where, "needs at least one U.S.-government public source");
     const bodyWords = words(texts(L.body).map((x) => x[1]).join(" ")); if (bodyWords < 500 || bodyWords > 1000) err(where, `body has ${bodyWords} words (500–1000)`);
     for (const t of L.key_terms || []) if (!GID.has(t)) err(where, `key_terms: unknown glossary term ${t}`);
@@ -144,7 +146,7 @@ for (const c of PCAT) {
   if (NODES) for (const n of P.mesh_nodes || []) if (!NODES.has(n)) err(where, `mesh node ${n} is not in the model`);
   if (c.verify && P.status !== "needs_review" && P.status !== "reviewed") err(where, "parts marked verify in appendix C start as needs_review");
   const w = words(P.description_ar); if (w < 80 || w > 200) err(where, `description_ar has ${w} words (80–200)`);
-  common(P, where); claimRules(P, where, warn);
+  common(P, where); claimRules(P, where, warn, err);
   for (const r of P.related) if (!PID.has(r)) err(where, `related: unknown part ${r}`);
   for (const l of P.lessons) if (!LIDS.has(l)) err(where, `lessons: unknown lesson ${l}`);
 }

@@ -284,7 +284,7 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "وحدة شاشة الطيران الرئيسية من طراز GDU 1050.",
+   "claim_ar": "طراز وحدة شاشة الطيران الرئيسية.",
    "reason": "الحقيقة cockpit.pfd_unit بحالة needs_review: التوزيع الدقيق لوحدات PFD/MFD قيد التحقق في CRG."
   },
   {

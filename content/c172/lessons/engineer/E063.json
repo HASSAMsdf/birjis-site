@@ -238,7 +238,7 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "صحيفة بيانات شهادة نوع المحرك 1E10.",
+   "claim_ar": "رقم صحيفة بيانات شهادة نوع المحرك.",
    "reason": "Fact engine.tcds is prior_research (from NZ TAR); confirm on FAA DRS."
   },
   {
@@ -246,7 +246,7 @@
    "reason": "Fact engine.tbo is needs_review (prior research from SI 1009); check the current revision of SI 1009 and its conditions."
   },
   {
-   "claim_ar": "الإشعال الإلكتروني المزدوج قياسي في طائرات Skyhawk الجديدة منذ 2025.",
+   "claim_ar": "متى صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة.",
    "reason": "اقترح تقرير التدقيق parts-05 (بالبحث) أن إعلان الصانع TXTEIS في 2025 جعل الإشعال الإلكتروني المزدوج قياسياً في Skyhawk، وأن خبر AVWEB-EIS في 2026 وسّعه لبقية الطائرات المكبسية؛ الحقيقتان needs_review/prior_research حتى يُفتح الإعلانان وPOH طائرة مسلَّمة."
   },
   {

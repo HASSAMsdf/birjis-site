@@ -237,7 +237,7 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "نظام ESP متاح في 172S منذ 2019 أو 2020.",
+   "claim_ar": "منذ أي سنة صار نظام ESP متاحاً في 172S.",
    "reason": "الحقيقة esp.introduced بحالة needs_review في CAP172S؛ السنة الدقيقة وهل هو قياسي أم اختياري لم يُتحقق منهما."
   },
   {
