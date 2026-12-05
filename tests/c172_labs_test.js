@@ -73,6 +73,14 @@ const writes = new Set(); let LABS = {}, MAP = {};
   ok(!bad.length, `every map entry names a defined lab, has params and both alt texts (Arabic / English, no HTML characters) ${bad.join(' ')}`);
   const used = new Set(ids.map((id) => MAP[id].lab)), labs = Object.keys(LABS);
   ok(labs.length === 40 && labs.every((l) => used.has(l)), `40 labs, each used by at least one lesson (${labs.length} labs, ${used.size} used)`); }
+// the formulas under the canvas (eq) in Arabic: a line is a formula (symbols, short variable names: «L = ½·ρ·V²·S·CL») or an Arabic line
+// with its English pair; English prose (three or more ordinary English words) would show untranslated in the Arabic lesson
+{ const ctx = vm.createContext({}); ctx.window = ctx; const FN = new Set(['sin', 'cos', 'tan', 'asin', 'atan', 'atan2', 'sqrt', 'max', 'min', 'abs', 'log', 'exp']), prose = [];
+  try { vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), ctx); for (const f of FILES) vm.runInContext(SRC[f], ctx, { filename: f }); } catch (e) { prose.push('load: ' + String(e).slice(0, 120)); }
+  const M2 = ctx.C7LAB_MAP || {}, L2 = ctx.C7LAB || {};
+  for (const id of Object.keys(M2)) { let l = null; try { l = L2[M2[id].lab](JSON.parse(JSON.stringify(M2[id].params || {}))); } catch (e) { prose.push(id + ' factory: ' + String(e).slice(0, 80)); continue; }
+    (l && l.eq || []).forEach((e) => { if (!/[ء-ي]/.test(e) && (String(e).match(/\b[a-z][a-z]{2,}\b/g) || []).filter((w) => !FN.has(w)).length >= 3) prose.push(id + ' «' + e + '»'); }); }
+  ok(!prose.length, `every formula line is a formula or Arabic with its English pair (no English prose under an Arabic canvas) ${prose.slice(0, 6).join(' | ')}`); }
 
 // ---- 3. the review copy's app
 (async () => {

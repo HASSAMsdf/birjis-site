@@ -9,7 +9,7 @@
 var WIN=window, K=WIN.C7LK, LAB=WIN.C7LAB, PI=Math.PI, PI2=Math.PI*2, DEG=Math.PI/180;
 if(!K||!LAB) return;
 var Z={};                                   /* every Arabic string of this file with its English pair (registered at load) */
-function a(ar,en){ Z[ar]=en; return ar; }
+function a(ar,en){ Z[ar]=en; var o={}; o[ar]=en; K.en(o); return ar; }   /* also when a factory runs (its formulas): the books merge C7LAB_EN after the stubs */
 function cl(v,x,y){ return v<x?x:v>y?y:v; }
 function ez(c,t,dt,k){ return c+(t-c)*Math.min(1,dt*(k||6)); }
 function nf(v,d){ return K.nf(v,d||0); }
@@ -259,7 +259,7 @@ LAB.engine4=function(P){
     ctl:[{k:"rpm",ar:E4.spd,min:0,max:100,step:5,v:30,f:function(v){ return v>0?nf(v)+" %":E4.stop; }}],
     tog:view==="valves"?[{k:"names",ar:E4.names,v:true},{k:"wear",ar:E4.wear,v:false}]:[{k:"names",ar:E4.names,v:true}],
     act:{ar:E4.one,fn:function(st){ var cur=st.rpm>0?st.ang:st.pos; st.pos=md((Math.floor(cur/180+1e-6)+1)*180,720); st.rpm=0; }},
-    eq:["θcam = θcrank ÷ 2","N power / turn = N cyl ÷ 2"],
+    eq:["θcam = θcrank ÷ 2",a("أشواط القدرة في الدورة = عدد الأسطوانات ÷ 2","N power / turn = N cyl ÷ 2")],
     init:function(st){ st.pos=0; st.ang=view==="valves"?300:20; st.fl=0; },
     calc:function(st){ st.pos=md(Math.round(st.pos/180)*180,720); },
     step:function(st,dt){ st.fl+=dt;
@@ -1947,8 +1947,8 @@ LAB.fuel_system=function(P){
 
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, onSet:onSet,
-    eq:view==="layout"||view==="pilot"?["usable = total − unusable"+(USA!=null&&K.ft("fuel.total")&&K.ft("fuel.unusable")?" = "+K.ft("fuel.total")+" − "+K.ft("fuel.unusable")+" = "+K.ft("fuel.usable"):""),"fuel left = level % × usable per tank"]
-      :view==="gauge"?["totalizer = start figure − fuel used (flow sensor)","actual = start × (1 − used %)"]:view==="sample"?["water left ≈ water × 0.35ⁿ (each sample drains some)"]:[],
+    eq:view==="layout"||view==="pilot"?[(function(){ var x=USA!=null&&K.ft("fuel.total")&&K.ft("fuel.unusable")?" = "+K.ft("fuel.total")+" − "+K.ft("fuel.unusable")+" = "+K.ft("fuel.usable"):""; return a("القابل للاستعمال = الكلي − غير القابل للاستعمال"+x,"Usable = total − unusable"+x); })(),a("الوقود المتبقي = نسبة المستوى × القابل للاستعمال في الخزان","Fuel left = level % × usable per tank")]
+      :view==="gauge"?[a("العدّاد = رقم البداية − الوقود المستهلك (حسّاس التدفق)","Totalizer = start figure − fuel used (flow sensor)"),a("الفعلي = البداية × (1 − نسبة المستهلك)","Actual = start × (1 − used %)")]:view==="sample"?[a("الماء المتبقي ≈ الماء × 0.35ⁿ (كل عينة تسحب جزءاً)","Water left ≈ water × 0.35ⁿ (each sample drains some)")]:[],
     init:function(st){ st.n=1; st.ts=0; st.wf=0; st.sf=0; st.gL=0.5; st.gR=0.5; st.i=0; st.pi=0; st.wk=0; },
     calc:function(st){ if(view==="sample"){ var w0=[0.6,0.9,0.5,0.45][st.pt|0], n=Math.max(1,st.n|0); st.wf=st.wat?w0*Math.pow(0.35,n-1):0; st.sf=st.wat?0.7*Math.pow(0.3,n-1):0; } },
     step:function(st,dt){ st.ts+=dt; st.wk=Math.min(2,st.wk+dt*0.8);
@@ -2198,7 +2198,7 @@ LAB.injection=function(P){
 
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, onSet:onSet,
-    eq:view==="servo"?["fuel flow ∝ air flow × mixture opening"]:view==="nozzle"?["EGT peaks near the chemically correct mixture","less fuel in one cylinder → leaner → EGT moves away from the others"]:[],
+    eq:view==="servo"?[a("تدفق الوقود ∝ تدفق الهواء × فتحة الخليط","Fuel flow ∝ air flow × mixture opening")]:view==="nozzle"?[a("حرارة العادم EGT في ذروتها قرب الخليط الصحيح كيميائياً","EGT peaks near the chemically correct mixture"),a("وقود أقل في أسطوانة ← خليط أفقر ← تبتعد EGT عن بقية الأسطوانات","Less fuel in one cylinder → leaner → EGT moves away from the others")]:[],
     init:function(st){ st.pp=0; st.pf=0; st.wt=0; st.eg=[0.7,0.7,0.7,0.7,0.7,0.7]; st.kd=st.kd|0; st.i=st.i|0; st.ph=0; st.pa=0; st.wv=0; st.thv=0.1; st.mxv=0; st.oil=0; },
     calc:function(st){},
     step:function(st,dt){
@@ -2480,7 +2480,7 @@ LAB.electrical=function(P){
 
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, onSet:onSet,
-    eq:view==="bus"||view==="pilot"?["I_batt = I_alt − I_load","P = V · I"]:view==="fail"?["endurance (h) = capacity (Ah, example) ÷ load (A)"]:view==="cb"?["heat in the wire ∝ I² · R · t"]:view==="diagram"?["V = I · R"]:[],
+    eq:view==="bus"||view==="pilot"?["I_batt = I_alt − I_load","P = V · I"]:view==="fail"?[a("زمن التشغيل (h) = السعة (Ah، مثال) ÷ الحمل (A)","Endurance (h) = capacity (Ah, example) ÷ load (A)")]:view==="cb"?[a("الحرارة في السلك ∝ I² · R · t","Heat in the wire ∝ I² · R · t")]:view==="diagram"?["V = I · R"]:[],
     init:function(st){ st.ht=0; st.pop=0; st.rs=0; st.i=st.i|0; st.sh=0; st.pin=0; st.pa=0; st.ga=0; },
     calc:function(st){},
     step:function(st,dt){
@@ -2753,7 +2753,7 @@ LAB.instruments=function(P){
 
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, onSet:onSet,
-    eq:inst==="alt"?["T = 15 − 1.98 · h ÷ 1000 °C","p = p₀ · (1 − 6.8756e-6 · h)^5.2559 inHg","indicated ≈ true · T_ISA ÷ T_actual + (setting − actual) · 1000 ft"]:inst==="press"?["VSI: first-order lag, τ chosen inside the PHAK range"]:inst==="asi"?["arcs: white = flaps, green = normal, yellow = caution, red = never exceed"]:[],
+    eq:inst==="alt"?["T = 15 − 1.98 · h ÷ 1000 °C","p = p₀ · (1 − 6.8756e-6 · h)^5.2559 inHg",a("المؤشَّر ≈ الحقيقي · T_ISA ÷ T_actual + (الضبط − الفعلي) · 1000 ft","Indicated ≈ true · T_ISA ÷ T_actual + (setting − actual) · 1000 ft")]:inst==="press"?[a("مؤشر السرعة العمودية: تأخر من الرتبة الأولى، وτ ضمن مدى PHAK","VSI: first-order lag, τ chosen inside the PHAK range")]:inst==="asi"?[a("الأقواس: الأبيض = القلابات، الأخضر = التشغيل العادي، الأصفر = الحذر، الأحمر = لا تتجاوز","Arcs: white = flaps, green = normal, yellow = caution, red = never exceed")]:[],
     init:function(st){ st.sv=0; st.av=st.h||1500; st.vv=0; st.i=st.i|0; st.ph=0; st.tr=[]; for(var k=0;k<40;k++) st.tr.push(0.15); st.hd=40; st.lv=0.15; st.acc=0; st.jv=0; st.tilt=0; st.rot=0; st.drv=0; st.rv=0; st.al=0; st.ph2=0; st.alt0=4500; },
     calc:function(st){},
     step:function(st,dt){ var t=st.t;
@@ -2963,7 +2963,7 @@ LAB.pfd=function(P){
 
   return {
     ctl:ctl, tog:tog, pre:pre, act:act, onSet:onSet,
-    eq:page==="pfd"?["rate of turn = g · tan(bank) ÷ V","VS ≈ V · sin(pitch)"]:[],
+    eq:page==="pfd"?[a("معدل الانعطاف = g × ظل زاوية الميلان ÷ V","Rate of turn = g · tan(bank) ÷ V"),"VS ≈ V · sin(pitch)"]:[],
     init:function(st){ st.sv=st.spd||100; st.pv=0; st.bv=0; st.hd=60; st.alt=4500; st.vsv=0; st.rv=st.rpm||2300; st.ov=st.op||65; st.tv=st.ot||180; st.cs=st.cs|0; st.i=st.i|0;
       if(page==="unusual") uInit(st); },
     calc:function(st){},

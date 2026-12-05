@@ -57,6 +57,19 @@ function c7lLab(s){
   try{ const o=f(JSON.parse(JSON.stringify(m.params||{}))); if(!o||typeof o!=="object") return; const k={};
     C7L_LABK.forEach(x=>{ if(o[x]!==undefined) k[x]=o[x]; }); Object.assign(s,k); s._lab=m; }catch(e){ console.error(e); }
 }
+/* a formula line that starts in Arabic (a rule in words: «الوقود = ff × t») reads right to left, and each Latin run in it with a space
+   («56 gal − 3 gal = 53 gal», «ff × t») goes in a <bdi>, so it stays left to right (the RTL rule: Latin, numbers and units in bdi).
+   The English layer translates such a line as one unit, by its HTML form: the books register that form with the line's English */
+const C7L_EQAR=/^[^A-Za-z\u0600-\u06FF]*[\u0600-\u06FF]/;
+function c7lEqBdi(e){
+  const n=(t,c)=>t.split(c).length-1;
+  return String(e).replace(/[^\u0600-\u06FF]+/g,m=>{ let a=m.search(/[A-Za-z0-9\u0370-\u03FF√½∞]/), b=m.length; if(a<0) return m;
+    while(b>a&&!/[A-Za-z0-9\u0370-\u03FF²³ⁿ%°∞)]/.test(m[b-1])) b--;
+    while(n(m.slice(a,b),")")>n(m.slice(a,b),"(")&&b>a&&m[b-1]===")") b--;   /* a closing bracket of an Arabic group stays outside */
+    while(n(m.slice(a,b),"(")>n(m.slice(a,b),")")&&m.indexOf(")",b)>=0) b=m.indexOf(")",b)+1;
+    while(n(m.slice(a,b),")")>n(m.slice(a,b),"(")&&m.lastIndexOf("(",a-1)>=0&&a>0) a=m.lastIndexOf("(",a-1);
+    const r=m.slice(a,b); return /\s/.test(r)&&n(r,"(")===n(r,")")?m.slice(0,a)+"<bdi>"+r+"</bdi>"+m.slice(b):m; });
+}
 function c7lAlt(){ const en=typeof IL!=="undefined"&&IL.lang==="en";
   ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach(l=>{ const m=l._lab; if(m) l.alt=esc(String((en?m.alt_en:m.alt_ar)||"")); })); }
 (function(){
@@ -77,7 +90,11 @@ function c7lAlt(){ const en=typeof IL!=="undefined"&&IL.lang==="en";
      ilExtra (whose last writer wins on every aircraft). A text an earlier Cessna pair (a part, a title, the cockpit) already gives
      keeps that English */
   { const had=new Set(C7_EN.map(p=>ilC(p[0]))), E=window.C7LAB_EN||{};
-    c7Extra(Object.keys(E).filter(k=>!had.has(ilC(k))).map(k=>[k,E[k]])); }
+    c7Extra(Object.keys(E).filter(k=>!had.has(ilC(k))).map(k=>[k,E[k]]));
+    /* and the HTML form of each Arabic formula line whose Latin runs c7lEqHTML puts in <bdi> */
+    const seen=new Set(), q=[]; rows.forEach(r=>{ const at=C7L.at[r[0]], l=at&&LESSONS[at[0]][at[1]];
+      (l&&l._lab&&l.eq||[]).forEach(e=>{ if(seen.has(e)||!C7L_EQAR.test(e)) return; seen.add(e); const w=c7lEqBdi(e); if(w!==e&&E[e]!=null) q.push([w,E[e]]); }); });
+    c7Extra(q); }
 })();
 /* a book of 100 lessons reads «100 درس» (lrnN, 057: Arabic counts 100–102 take the singular noun); in English that is plural, while the
    dictionary's number + word rule would give «100 lesson». Every such count gets its own pair (ilExtra: the same on every aircraft) */
@@ -270,13 +287,16 @@ document.addEventListener("click",e=>{
    student: AMENDMENTS B1), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a wrong answer
    for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
    learning-only notice. The library's lrnOpen (wrapped below) then points LRN.cv at the canvas and fills the readouts. */
+/* the lab's formulas (lrnEqHTML, 057, c7lEqBdi above): a line that starts in Arabic reads right to left (dir="rtl", app.html .c7leq;
+   the English layer turns it to ltr with its English pair), a formula line stays left to right */
+function c7lEqHTML(l){ return lrnEqHTML(l).replace('<section class="leq">','<section class="leq c7leq">').replace(/<div class="eq">([^<]*)<\/div>/g,(m,e)=>C7L_EQAR.test(e)?`<div class="eq" dir="rtl">${c7lEqBdi(e)}</div>`:m); }
 function c7lArt(){
   const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, cx=l._ctx, P=c7lParts(D,cx), T=k=>C7L_TXT[k][0], rev=c7State("lesson",l.id)==="inline";
   const q=l.quiz.map((q,qi)=>`<div class="lq"><p data-il-skip>${q.q}</p><div class="lqo" data-il-skip>${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite" data-il-skip></p></div>`).join("");
   return `${c7lHead(b,i,true)}
     ${l._draft?`<p class="c7lbadge"><span class="uiBadge c7draft">${C7C_TXT.draft[0]}</span></p>`:""}
     ${l._lab?lrnLabHTML(l):""}
-    ${l._lab&&(l.eq||[]).length?lrnEqHTML(l):""}
+    ${l._lab&&(l.eq||[]).length?c7lEqHTML(l):""}
     ${IL.lang==="en"?`<p class="status c7lar" data-il-skip>This is available in Arabic only for now.</p>`:""}
     <div class="c7l" data-il-skip>${D.summary_ar?`<p class="lintro">${l.intro[0]}</p>`:""}${P.objectives}
 ${c7lLinks(P.body)}

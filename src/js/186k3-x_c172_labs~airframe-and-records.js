@@ -426,7 +426,7 @@ var privLab=(function(){
     SEND=T("172S: لا تظهير إضافي","172S: no extra endorsement"), SFX=T("مروحة ثابتة الخطوة","Fixed-pitch propeller"), SFG=T("عجلات ثابتة","Fixed landing gear"), SCOSTS=T("النفقات","Expenses"), TFX=T("✓ مروحة ثابتة الخطوة","✓ Fixed-pitch propeller"), TFG=T("✓ عجلات ثابتة","✓ Fixed landing gear");
   return function(){ return {
     ctl:[{k:"pax",ar:SPX,min:1,max:3,step:1,v:2,f:function(v){ return K.nf(v,0); }},{k:"sh",ar:SSH,min:0,max:100,step:1,v:20,f:function(v){ return K.nf(v,0)+" %"; }}],
-    tog:[{k:"cp",ar:SCP,v:true}], eq:["equal share = 100 % / (passengers + 1)","pilot share ≥ equal share"],
+    tog:[{k:"cp",ar:SCP,v:true}], eq:[T("الحصة المتساوية = 100 % ÷ (عدد الركاب + 1)","Equal share = 100 % / (passengers + 1)"),T("حصة الطيار ≥ الحصة المتساوية","Pilot share ≥ equal share")],
     pre:[{ar:T("الطيار يدفع حصته","The pilot pays a full share"),set:{sh:34,pax:2}},{ar:T("الركاب يدفعون كل شيء","The passengers pay everything"),set:{sh:0}}],
     init:function(st){ st.ph=0; st.tilt=0; }, calc:function(st){ st.eq=100/(st.pax+1); st.ok=st.sh>=st.eq-0.5&&st.cp; },
     step:function(st,dt){ st.ph+=dt; var tg=cl((st.sh-st.eq)/40,-1,1)*0.32; st.tilt=ez(st.tilt,tg,dt,3); },
@@ -586,7 +586,7 @@ var ickA=(function(){
     var hh=K.num("reg.hundred_hour"), ov=K.num("reg.hundred_hour_overfly"), am=K.num("reg.annual_months"), U=K.unit("reg.hundred_hour")||"", UO=K.unit("reg.hundred_hour_overfly")||"";
     var ctl=[{k:"hpm",ar:SHPM,min:5,max:40,step:5,v:15,f:function(v){ return K.nf(v,0)+" "+UHPM; }}];
     if(hh!=null&&ov!=null) ctl.push({k:"ovf",ar:SOVF,min:0,max:ov,step:1,v:Math.round(ov/2),f:function(v){ return K.nf(v,0)+" "+UO; }});
-    var eq=hh!=null?["months to the 100-hour = "+K.nf(hh,0)+" / (hours per month)","next due = previous due + "+K.nf(hh,0)+" (overfly hours count inside the next interval)"]:[];
+    var eq=hh!=null?[T("الأشهر حتى الفحص التالي = "+K.nf(hh,0)+" ÷ ساعات الطيران في الشهر","Months to the next inspection = "+K.nf(hh,0)+" ÷ flight hours per month"),T("الموعد التالي = الموعد السابق + "+K.nf(hh,0)+" (ساعات التأخير تُحسب من الفترة التالية)","Next due = previous due + "+K.nf(hh,0)+" (late hours count inside the next interval)")]:[];
     function nextDue(st){ var h=st.h, o=st.ovf||0; if(h<hh) return [hh,0]; if(h<hh+o) return [hh,1]; return [(Math.floor(h/hh)+1)*hh,2]; }
     return {
       ctl:ctl, tog:[{k:"hire",ar:SHIRE,v:true}], eq:eq,
@@ -649,7 +649,7 @@ var ickP=(function(){
     function grp(st,p){ var r=[]; for(var j=0;j<GR.length;j++) if(j%st.np===p) r.push(j); return r; }
     return {
       ctl:[{k:"np",ar:SNP,min:2,max:6,step:1,v:4,f:function(v){ return K.nf(v,0)+" "+UNP; }}], tog:[{k:"cmp",ar:SCMP,v:true}],
-      eq:["phase interval = cycle / number of phases (equal phases, for illustration)"],
+      eq:[T("فترة المرحلة = طول الدورة ÷ عدد المراحل (مراحل متساوية للتوضيح)","Phase interval = cycle / number of phases (equal phases, for illustration)")],
       act:{ar:ICK_ACT,fn:function(st){ st.mo=(st.mo+1)%12; }},
       init:function(st){ st.mo=1; st.mh=1; st.ph=0; },
       calc:function(st){ st.cur=Math.min(st.np-1,Math.floor(st.mo/(12/st.np))); },
@@ -698,7 +698,7 @@ var ickL=(function(){
     var ctl=[{k:"eng",ar:SENG,min:0,max:130,step:5,v:70,f:function(v){ return K.nf(v,0)+" %"; }},{k:"cal",ar:SCAL,min:0,max:130,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }}];
     if(FI!=null) ctl.push({k:"fil",ar:SFIL,min:0,max:Math.round(FI*1.2),step:Math.max(1,Math.round(FI/20)),v:Math.round(FI*0.6),f:function(v){ return K.nf(v,0)+" "+UF; }});
     return {
-      ctl:ctl, tog:[{k:"bind",ar:SBIND,v:false},{k:"bad",ar:SBAD,v:false}], eq:["share used = time since overhaul / recommended interval","engine: hours or years, whichever comes first"],
+      ctl:ctl, tog:[{k:"bind",ar:SBIND,v:false},{k:"bad",ar:SBAD,v:false}], eq:[T("النسبة المستهلكة = الوقت منذ العَمرة ÷ الفترة الموصى بها","Share used = time since overhaul / recommended interval"),T("المحرك: الساعات أو السنوات، أيهما يأتي أولاً","Engine: hours or years, whichever comes first")],
       init:function(st){ st.ph=0; st.ue=0; st.uc=0; st.uf=0; st.nd=0; if(st.fil==null) st.fil=0; },
       calc:function(st){ st.used=Math.max(st.eng,st.cal); st.byY=st.cal>st.eng;
         st.sx=st.used>=100?(st.bind?SSTOP:SOVR):st.bad?SEARLY:st.used>=85?SNEAR:SOK; st.frep=FI!=null&&st.fil>=FI; },
@@ -766,7 +766,7 @@ var rkSwiss=(function(){
         {k:"comm",ar:SC,min:0,max:100,step:5,v:45,f:function(v){ return K.nf(v,0)+" %"; }}],
       tog:[{k:"tool",ar:STL,v:false},{k:"hand",ar:SHO,v:false}],
       pre:[{ar:PRE1,set:{fat:85,press:85,comm:75,tool:false,hand:false}},{ar:PRE2,set:{fat:20,press:20,comm:15,tool:true,hand:true}}],
-      act:{ar:RK.act,fn:function(st){ st.ev++; st.ax=0; }}, eq:["hole size grows with each factor (illustration)","an error reaches the aircraft only through holes in every layer"],
+      act:{ar:RK.act,fn:function(st){ st.ev++; st.ax=0; }}, eq:[T("حجم الثغرة يكبر مع كل عامل (توضيح)","Hole size grows with each factor (illustration)"),T("لا يصل الخطأ إلى الطائرة إلا عبر ثغرة في كل طبقة","An error reaches the aircraft only through holes in every layer")],
       init:function(st){ st.ev=3; st.ph=0; st.ax=0; },
       calc:function(st){ var H0=holes(st,0), ay=cl(H0[0][0]+(prn(st.ev*97+5)-0.5)*0.1,0.08,0.92), br=0;
         st.H=[H0,holes(st,1),holes(st,2),holes(st,3)]; st.ay=ay;
@@ -819,7 +819,7 @@ var rkPave=(function(){
       {k:"ext",ar:SE,min:0,max:100,step:5,v:35,f:function(v){ return K.nf(v,0)+" %"; }}],
     tog:[{k:"sq",ar:SAQ,v:false},{k:"wr",ar:SWR,v:true}],
     pre:[{ar:PRE1,set:{pil:70,env:55,ext:65,wr:false}},{ar:PRE2,set:{pil:15,env:15,ext:10,sq:false,wr:true}}],
-    eq:["risk levels are generic (0–100 %), limits are personal, not regulatory","no-go if any gauge is far past its limit; mitigate if any passes it or three are high"],
+    eq:[T("مستويات الخطر عامة (من 0 إلى 100 %)، والحدود شخصية لا تنظيمية","Risk levels are generic (0–100 %), limits are personal, not regulatory"),T("لا تطر إذا تجاوز أي مؤشر حدّه كثيراً؛ وخفّف الخطر إذا تجاوزه أي مؤشر أو ارتفعت ثلاثة منها","No-go if any gauge is far past its limit; mitigate if any passes it or three are high")],
     init:function(st){ st.ph=0; st.nv=[0,0,0,0]; },
     calc:function(st){ st.lv=[st.pil,st.sq?65:15,st.env,st.ext]; st.thr=st.wr?60:Math.min(92,60+st.ext*0.35);
       var over=0, far=false, hiN=0; st.lv.forEach(function(v){ if(v>=st.thr) over++; if(v>=st.thr+20) far=true; if(v>=45) hiN++; });
@@ -869,7 +869,7 @@ var rkCheck=(function(){
     ctl:[{k:"n",ar:SITEM,min:0,max:IT.length-1,step:1,v:2,f:function(v){ return NL[v|0]; }}],
     tog:[{k:"rd",ar:SRD,v:true},{k:"intr",ar:SIN,v:false}],
     pre:[{ar:SDV,set:{rd:false,n:IT.length-1}},{ar:SBACK,set:{intr:true,n:5}}],
-    eq:["read-do: read an item, do it, then the next","do-verify: do the flow from memory, then read the list to confirm each item"],
+    eq:[T("اقرأ ثم نفّذ: اقرأ البند ونفّذه ثم انتقل إلى التالي","Read-do: read an item, do it, then the next"),T("نفّذ ثم تحقق: نفّذ التسلسل من الذاكرة ثم اقرأ القائمة لتأكيد كل بند","Do-verify: do the flow from memory, then read the list to confirm each item")],
     init:function(st){ st.ph=0; st.py=-1; },
     calc:function(st){ st.back=st.intr&&st.n>=4; st.ptr=st.back?3:st.n; },
     step:function(st,dt){ st.ph+=dt; },
@@ -917,7 +917,7 @@ var rkDecide=(function(){
   return function(){ return {
     ctl:[{k:"s",ar:SSTEP,min:0,max:5,step:1,v:0,f:function(v){ return SL[v|0]; }}], tog:[{k:"att",ar:SATT,v:false}],
     act:{ar:RK.act,fn:function(st){ st.ev=(st.ev+1)%EV.length; st.s=0; }},
-    eq:["3P: perceive the hazard, process the risk, perform the action","DECIDE: detect, estimate, choose, identify, do, evaluate"],
+    eq:[T("أدرك الخطر، قدّر المخاطرة، نفّذ الإجراء (3P)","Perceive the hazard, process the risk, perform the action (3P)"),T("اكتشف، قدّر، اختر، حدّد، نفّذ، قيّم (DECIDE)","Detect, estimate, choose, identify, do, evaluate (DECIDE)")],
     init:function(st){ st.ev=0; st.ph=0; st.ra=0; },
     calc:function(st){ st.p=MAP[st.s]; },
     step:function(st,dt){ st.ph+=dt; var tg=st.s/6*PI2; while(tg<st.ra-Math.PI) tg+=PI2; st.ra=ez(st.ra,tg,dt,5); },
@@ -976,7 +976,7 @@ var hwBolt=(function(){
     ctl:[{k:"stk",ar:SSTK,min:4,max:14,step:1,v:8,f:function(v){ return K.nf(v,0)+" "+HW.gu; }},{k:"grp",ar:SGRP,min:4,max:16,step:1,v:6,f:function(v){ return K.nf(v,0)+" "+HW.gu; }}],
     tog:[{k:"cas",ar:SCAS,v:false},{k:"hot",ar:SHOT,v:false}],
     pre:[{ar:T("قبضة مطابقة","Matching grip"),set:{stk:8,grp:9}},{ar:SBEAR,set:{stk:10,grp:6}}],
-    eq:["grip length ≈ stack thickness (smooth shank in the hole, threads outside)","a small extra grip is taken up by washers"],
+    eq:[T("طول الجزء الأملس ≈ سماكة القطع المجمّعة (الأملس داخل الثقب والسنّ خارجه)","Grip length ≈ stack thickness (smooth shank in the hole, threads outside)"),T("الزيادة القليلة في الطول تأخذها الحلقات","A small extra grip is taken up by washers")],
     onSet:function(st){ st.an=0; },
     init:function(st){ st.ph=0; st.an=0; },
     calc:function(st){ var d=st.grp-st.stk; st.bear=d<0; st.nw=d>0?Math.min(3,Math.ceil(d/1.2)):0; st.long=d>3.6; st.nyl=st.hot&&!st.cas;
@@ -1033,7 +1033,7 @@ var hwSafe=(function(){
   CPS.forEach(function(c){ TT([c]); }); var CPL=CPS.map(function(c,i){ return JP([(i+1)+" / 4",(i+1)+" / 4"],c)[0]; });
   return function(){ return {
     ctl:[{k:"vib",ar:SVIB,min:0,max:100,step:10,v:60,f:function(v){ return K.nf(v,0)+" %"; }},{k:"cp",ar:SCP,min:0,max:3,step:1,v:1,f:function(v){ return CPL[v|0]; }}],
-    tog:[{k:"dir",ar:SDIR,v:true}], eq:["the wire must pull each fastener in its tightening direction","torque first, then wire; never back off to line up a hole"],
+    tog:[{k:"dir",ar:SDIR,v:true}], eq:[T("يجب أن يشدّ السلك كل مثبّت في اتجاه ربطه","The wire must pull each fastener in its tightening direction"),T("اربط أولاً ثم ضع السلك، ولا تُرخِ المثبّت أبداً لتطابق الثقب","Torque first, then wire; never back off to line up a hole")],
     onSet:function(st,k){ if(k==="dir") st.la=0; },
     init:function(st){ st.ph=0; st.la=0; st.cpe=st.cp; },
     calc:function(st){},
@@ -1093,7 +1093,7 @@ var hwTorque=(function(){
     ctl:[{k:"L",ar:SL,min:8,max:20,step:1,v:12,f:function(v){ return K.nf(v,0)+" "+HW.gu; }},{k:"E",ar:SE,min:0,max:8,step:1,v:3,f:function(v){ return K.nf(v,0)+" "+HW.gu; }},
       {k:"T",ar:STQ,min:50,max:300,step:10,v:200,f:function(v){ return K.nf(v,0)+" "+UT; }}],
     tog:[{k:"perp",ar:SPERP,v:false}], act:{ar:SNEW,fn:function(st){ st.mi=(st.mi+1)%MIC.length; }},
-    eq:["setting = T × L / (L + E)  (extension in line with the wrench)","micrometer = sleeve + thimble × 0.001 in (example tool)"],
+    eq:[T("قراءة المفتاح = T × L ÷ (L + E) (الوصلة على استقامة المفتاح)","Setting = T × L / (L + E)  (extension in line with the wrench)"),T("قراءة الميكرومتر = تدريج الغلاف + تدريج الكشتبان × 0.001 in (أداة مثال)","Micrometer = sleeve + thimble × 0.001 in (example tool)")],
     init:function(st){ st.ph=0; st.mi=0; st.th=MIC[0][1]; st.sv=MIC[0][0]; },
     calc:function(st){ var e=st.perp?0:st.E; st.set=st.T*st.L/(st.L+e); st.rat=st.L/(st.L+e); st.mr=MIC[st.mi][0]+MIC[st.mi][1]*0.001; },
     step:function(st,dt){ st.ph+=dt; st.th=ez(st.th,MIC[st.mi][1],dt,3); st.sv=ez(st.sv,MIC[st.mi][0],dt,3); },
@@ -1149,7 +1149,7 @@ var hwHose=(function(){
     ctl:[{k:"tw",ar:STW,min:0,max:360,step:30,v:180,f:function(v){ return K.nf(v,0)+"°"; }}],
     tog:[{k:"bnd",ar:SBND,v:false},{k:"ovt",ar:SOVT,v:false}],
     pre:[{ar:SOK,set:{tw:0,bnd:false,ovt:false}}],
-    eq:["a straight lay line means no twist","leave slack: a hose shortens a little under pressure"],
+    eq:[T("خط العلامة المستقيم يعني أن الخرطوم غير ملتوٍ","A straight lay line means no twist"),T("اترك ارتخاءً: الخرطوم يقصر قليلاً تحت الضغط","Leave slack: a hose shortens a little under pressure")],
     init:function(st){ st.ph=0; st.twv=0; st.bv=0; },
     calc:function(st){ st.v=st.ovt?SCRK:st.bnd?SKINK:st.tw>=30?STWIST:SOK; },
     step:function(st,dt){ st.ph+=dt; st.twv=ez(st.twv,st.tw,dt,3); st.bv=ez(st.bv,st.bnd?1:0,dt,3); },
@@ -1210,7 +1210,7 @@ var smRivet=(function(){
   var SEDV=JP(["× D","× D"],[SFROM,"Values from AC 43.13"])[0];
   return function(){ return {
     ctl:[{k:"d",ar:SD,min:3,max:6,step:1,v:4,f:function(v){ return K.nf(v,0)+"/32 in"; }},{k:"drv",ar:SDRV,min:0,max:100,step:10,v:60,f:function(v){ return K.nf(v,0)+" %"; }}],
-    tog:[{k:"ice",ar:SICE,v:false}], eq:["shop head ≈ 1.5 D wide × 0.5 D high (rule of thumb)","edge distance and pitch are multiples of D taken from AC 43.13"],
+    tog:[{k:"ice",ar:SICE,v:false}], eq:[T("الرأس المشكَّل ≈ عرض 1.5 D × ارتفاع 0.5 D (قاعدة تقريبية)","Shop head ≈ 1.5 D wide × 0.5 D high (rule of thumb)"),T("مسافة الحافة والخطوة مضاعفات للقطر D من AC 43.13","Edge distance and pitch are multiples of D taken from AC 43.13")],
     init:function(st){ st.ph=0; st.dv=st.drv; },
     calc:function(st){ st.f=st.drv/100; st.v=st.ice&&st.f>0.5?SCRK:st.f>=1?SDONE:SFORM; },
     step:function(st,dt){ st.ph+=dt; st.dv=ez(st.dv,st.drv,dt,4); },
@@ -1263,7 +1263,7 @@ var smMat=(function(){
   var ML=MT.map(function(m,i){ return JP([(i+1)+" / 5",(i+1)+" / 5"],[m[0],m[1]])[0]; });
   return function(){ return {
     ctl:[{k:"m",ar:SSEL,min:0,max:4,step:1,v:0,f:function(v){ return ML[v|0]; }}], tog:[{k:"ht",ar:SHT,v:false}],
-    eq:["bars are qualitative comparisons, not material values","heat treatment: solution heat, quench, age (alloys that respond to it)"],
+    eq:[T("الأعمدة مقارنة نوعية، لا قيم مواد","Bars are qualitative comparisons, not material values"),T("المعالجة الحرارية: تسخين محلولي ثم تبريد سريع ثم تعتيق (للسبائك التي تستجيب لها)","Heat treatment: solution heat, quench, age (alloys that respond to it)")],
     init:function(st){ st.ph=0; st.bv=[0,0,0,0]; },
     calc:function(st){ var r=MT[st.m][2].slice(); if(st.ht&&(st.m===0||st.m===2)) r[0]=Math.min(5,r[0]+0.8); st.r=r; },
     step:function(st,dt){ st.ph+=dt; for(var i=0;i<4;i++) st.bv[i]=ez(st.bv[i],st.r[i],dt,4); },
@@ -1295,7 +1295,7 @@ var smCrack=(function(){
     SREP=T("في مجال الرؤية: استبدال","In the field of view: replace"), SSRC=T("يبدأ من ثقب المسمار","Starts at a screw hole"), SLEN=T("طول الشق","Crack length"), SRES=T("الحكم","Verdict");
   return function(){ return {
     ctl:[{k:"s",ar:SSTR,min:10,max:100,step:10,v:60,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"stop",ar:SSTOP,v:false},{k:"view",ar:SVIEW,v:false}],
-    eq:["a sharp crack tip concentrates stress; a round hole spreads it","stop drilling is a limited fix; follow the approved data"],
+    eq:[T("رأس الشق الحاد يركّز الإجهاد، والثقب المستدير يوزّعه","A sharp crack tip concentrates stress; a round hole spreads it"),T("ثقب إيقاف الشق إصلاح محدود: اتبع البيانات المعتمدة","Stop drilling is a limited fix; follow the approved data")],
     onSet:function(st,k){ if(k==="stop"&&!st.stop) st.cl=0.08; },
     init:function(st){ st.ph=0; st.cl=0.08; },
     calc:function(st){ st.v=st.view?SREP:st.stop?SHALT:SGROW; },
@@ -1370,7 +1370,7 @@ var smComp=(function(){
     SOK=T("طبقات ملتصقة","Layers bonded"), SMARK=T("علّم المنطقة وافحص بطريقة أدق","Mark the area and use a finer method"), SPLY=T("طبقات الألياف","Fibre plies");
   return function(){ return {
     ctl:[{k:"x",ar:SX,min:0,max:100,step:5,v:65,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"del",ar:SDEL,v:true}],
-    eq:["bonded plies ring clear; a void under the surface sounds dull","the tap test is a simple screen; finer NDI confirms (E034)"],
+    eq:[T("الطبقات الملتصقة ترنّ بصوت صافٍ، والفراغ تحت السطح صوته مكتوم","Bonded plies ring clear; a void under the surface sounds dull"),T("اختبار النقر فرز أولي بسيط، والفحص غير الإتلافي الأدق يؤكد (E034)","The tap test is a simple screen; finer NDI confirms (E034)")],
     init:function(st){ st.ph=0; st.hx=st.x; },
     calc:function(st){ st.dull=st.del&&st.x>=50&&st.x<=78; },
     step:function(st,dt){ st.ph+=dt; st.hx=ez(st.hx,st.x,dt,5); },
@@ -1417,7 +1417,7 @@ var cnTypes=(function(){
   return function(){ return {
     ctl:[{k:"pr",ar:SPAIR,min:0,max:3,step:1,v:0,f:function(v){ return PR[v|0][0]; }},{k:"ty",ar:STYPE,min:0,max:5,step:1,v:1,f:function(v){ return TL[v|0]; }}],
     tog:[{k:"wat",ar:SWAT,v:true},{k:"bar",ar:SBAR,v:false}],
-    eq:["a cell needs: anode, cathode, electrolyte and a metal path","the more active metal (anode) is consumed; rates here are relative"],
+    eq:[T("الخلية تحتاج: أنوداً وكاثوداً وإلكتروليتاً ومساراً معدنياً","A cell needs: anode, cathode, electrolyte and a metal path"),T("المعدن الأنشط (الأنود) هو الذي يتآكل، والمعدلات هنا نسبية","The more active metal (anode) is consumed; rates here are relative")],
     init:function(st){ st.ph=0; st.pit=0; },
     calc:function(st){ st.rate=(st.wat&&!st.bar)?PR[st.pr][6]:0; },
     step:function(st,dt){ st.ph+=dt; st.pit=st.rate>0?Math.min(1,st.pit+dt*st.rate*0.04):ez(st.pit,st.pit,dt,1); },
@@ -1465,7 +1465,7 @@ var cnNdi=(function(){
   STP.forEach(function(s){ TT([s]); }); var SL=STP.map(function(s,i){ return JP([(i+1)+" / 6",(i+1)+" / 6"],s)[0]; });
   return function(){ return {
     ctl:[{k:"s",ar:SSTEP,min:0,max:5,step:1,v:5,f:function(v){ return SL[v|0]; }},{k:"x",ar:SX,min:0,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }}],
-    tog:[{k:"crk",ar:SCRK,v:true}], eq:["penetrant: only cracks open to the surface","eddy current: conductive metals, surface and near-surface cracks"],
+    tog:[{k:"crk",ar:SCRK,v:true}], eq:[T("السائل النافذ: الشقوق المفتوحة على السطح فقط","Penetrant: only cracks open to the surface"),T("التيار الدوّامي: المعادن الموصلة، وشقوق السطح وما تحته مباشرة","Eddy current: conductive metals, surface and near-surface cracks")],
     init:function(st){ st.ph=0; st.xv=st.x; st.sv=st.s; },
     calc:function(st){ st.hit=st.crk&&Math.abs(st.x-62)<=8; st.pind=st.crk&&st.s>=4; },
     step:function(st,dt){ st.ph+=dt; st.xv=ez(st.xv,st.x,dt,4); st.sv=ez(st.sv,st.s,dt,3); },
@@ -1514,7 +1514,7 @@ var cnFork=(function(){
   SP.forEach(function(p){ TT([[p[0],p[1]],[p[2],p[3]]]); }); var SL=SP.map(function(p,i){ return JP([(i+1)+" / 4",(i+1)+" / 4"],[p[0],p[1]])[0]; });
   return function(){ return {
     ctl:[{k:"sp",ar:SSPOT,min:0,max:3,step:1,v:0,f:function(v){ return SL[v|0]; }}], tog:[{k:"crk",ar:SCRK,v:true},{k:"pen",ar:SPEN,v:false}],
-    eq:["repeated loads grow fatigue cracks from stress concentrations","no inspection intervals or crack limits are shown here"],
+    eq:[T("الأحمال المتكررة تنمّي شقوق الكلال من مواضع تركّز الإجهاد","Repeated loads grow fatigue cracks from stress concentrations"),T("لا تُعرض هنا فترات فحص ولا حدود للشقوق","No inspection intervals or crack limits are shown here")],
     init:function(st){ st.ph=0; st.lx=0; st.ly=0; },
     calc:function(st){ st.found=st.crk&&st.sp===0; st.f=!st.found?SNONE:st.pen?SIND:SLINE; },
     step:function(st,dt){ st.ph+=dt; },
@@ -1581,7 +1581,7 @@ var stMono=(function(){
     SENG=T("وزن المحرك","Engine weight"), STL=T("حمل الذيل","Tail load"), SWL=T("الجناح يحمل الجسم","The wing carries the fuselage");
   return function(){ var L=nLim(); return {
     ctl:[nCtl(L),{k:"tor",ar:STOR,min:-100,max:100,step:10,v:0,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"cat",ar:STR.cat,v:false},{k:"stg",ar:SSTR,v:true}],
-    eq:["positive load factor: the fuselage hangs on the wing, upper skin in tension, lower in compression","limits: verified load factors of the category (flaps up)"],
+    eq:[T("معامل حمل موجب: الجسم معلّق بالجناح، فجلده العلوي في شدّ والسفلي في انضغاط","Positive load factor: the fuselage hangs on the wing, upper skin in tension, lower in compression"),T("الحدود: معاملات الحمل المؤكدة للفئة (القلابات مرفوعة)","Limits: verified load factors of the category (flaps up)")],
     init:function(st){ st.ph=0; st.nv=st.n; st.tv=0; },
     calc:function(st){ nState(st,L); st.buck=!st.stg&&Math.abs(st.n)>1.5; },
     step:function(st,dt){ st.ph+=dt; st.nv=ez(st.nv,st.n,dt,4); st.tv=ez(st.tv,st.tor,dt,4); },
@@ -1633,7 +1633,7 @@ var stWing=(function(){
   function mom(q,sp){ return q<sp?q/sp:Math.pow((1-q)/(1-sp),2); }
   return function(){ var L=nLim(); return {
     ctl:[nCtl(L)], tog:[{k:"fuel",ar:SFUEL,v:true},{k:"shr",ar:SSH,v:false},{k:"cat",ar:STR.cat,v:false}],
-    eq:["the strut turns the wing into a beam on two supports: bending peaks at the strut point","M = w × L² / 2 for the outboard part (relative)"],
+    eq:[T("الدعامة تجعل الجناح عارضة على مسندين: أقصى انحناء عند نقطة الدعامة","The strut turns the wing into a beam on two supports: bending peaks at the strut point"),T("عزم الجزء الخارجي: M = w × L² ÷ 2 (نسبي)","Outboard part: M = w × L² ÷ 2 (relative)")],
     init:function(st){ st.ph=0; st.nv=st.n; },
     calc:function(st){ nState(st,L); st.bm=Math.abs(st.n)*(st.fuel?0.82:1); },
     step:function(st,dt){ st.ph+=dt; st.nv=ez(st.nv,st.n,dt,4); },
@@ -1683,7 +1683,7 @@ var stStrut=(function(){
     SFL=T("في الجو","In flight"), SWW=T("وزن الجناح يتدلّى والدعامة تدفعه","The wing hangs and the strut pushes it up"), SFIT=T("نقطة التثبيت","Attach fitting");
   return function(){ var L=nLim(); return {
     ctl:[nCtl(L)], tog:[{k:"gnd",ar:SGND,v:false},{k:"cat",ar:STR.cat,v:false}],
-    eq:["strut force ∝ n × W (relative)","flight: lift pulls the wing up, the strut is in tension; ground: the wing hangs, the strut pushes"],
+    eq:[T("قوة الدعامة ∝ n × W (نسبي)","Strut force ∝ n × W (relative)"),T("في الطيران يسحب الرفع الجناح إلى الأعلى والدعامة في شدّ؛ وعلى الأرض الجناح معلّق والدعامة تدفع","Flight: lift pulls the wing up, the strut is in tension; ground: the wing hangs, the strut pushes")],
     init:function(st){ st.ph=0; st.nv=st.n; st.gv=0; },
     calc:function(st){ nState(st,L); if(st.gnd) st.over=false; st.ten=!st.gnd&&st.n>0; st.f=st.gnd?-0.12:st.n; },
     step:function(st,dt){ st.ph+=dt; st.nv=ez(st.nv,st.gnd?-0.6:st.n,dt,4); st.gv=ez(st.gv,st.gnd?1:0,dt,3); },
@@ -1753,7 +1753,7 @@ var wbStations=(function(){
     return {
     ctl:[{k:"s",ar:SPOS,min:-40,max:240,step:1,v:Math.round(m1),f:function(v){ return K.nf(v,0)+" in"; }}], tog:[{k:"xr",ar:SXR,v:true},{k:"bag",ar:SBAG,v:true}],
     pre:[{ar:SFW,set:{s:0}},{ar:P0,set:{s:Math.round(m1)}},{ar:P1,set:{s:Math.round(m2)}}],
-    eq:["arm = distance from the datum (station 0)","moment = weight × arm"],
+    eq:[T("الذراع = المسافة من نقطة الإسناد (المحطة 0)","Arm = distance from the datum (station 0)"),T("العزم = الوزن × الذراع","Moment = weight × arm")],
     init:function(st){ st.ph=0; st.sv=st.s; },
     calc:function(st){ var s=st.s; st.zone=r1&&s>=r1[0]&&s<=r1[1]?1:r2&&s>r2[0]&&s<=r2[1]?2:0; },
     step:function(st,dt){ st.ph+=dt; st.sv=ez(st.sv,st.s,dt,5); },
@@ -1792,7 +1792,7 @@ var wbJack=(function(){
   var MX=164, NX=58.5, TX=352, TY=110, GY=152, CGY=100;
   return function(){ return {
     ctl:[{k:"aft",ar:SAFT,min:0,max:100,step:5,v:30,f:function(v){ return K.nf(v,0)+" % · "+WB.rel; }}], tog:[{k:"eng",ar:SENG,v:false},{k:"stand",ar:SSTAND,v:false}],
-    eq:["the aircraft pivots on the main wheels: CG forward of them = nose wheel carries load","CG aft of the main wheels = it tips onto the tail"],
+    eq:[T("الطائرة ترتكز على العجلتين الرئيسيتين: مركز الثقل أمامهما = عجلة المقدمة تحمل وزناً","The aircraft pivots on the main wheels: CG forward of them = nose wheel carries load"),T("مركز الثقل خلف العجلتين الرئيسيتين = تنقلب على ذيلها","CG aft of the main wheels = it tips onto the tail")],
     init:function(st){ st.ph=0; st.tv=0; st.tw=0; st.cgv=null; },
     calc:function(st){ var x=146+st.aft*0.14+(st.eng?24:0); st.xcg=x; st.tip=x>MX; st.ang=Math.atan2(GY-TY,TX-MX)/DEG;
       if(!st.tip){ st.fn=(MX-x)/(MX-NX); st.ft=0; } else { st.fn=0; st.ft=st.stand?(x-MX)/(TX-MX):0; } },
@@ -1839,7 +1839,7 @@ var wbWeigh=(function(){
   return function(){ return {
     ctl:[{k:"blk",ar:SBLK,min:0,max:30,step:1,v:12,f:function(v){ return K.nf(v,0)+" lb · "+WB.ex; }}], tog:[{k:"lvl",ar:SLVL,v:true},{k:"tare",ar:STARE,v:true}],
     act:{ar:SRE,fn:function(st){ st.kick=1; }},
-    eq:["net = scale reading − tare","W = Σ net; CG = Σ(net × arm) / W"],
+    eq:[T("الصافي = قراءة الميزان − التارة","Net = scale reading − tare"),T("الوزن = Σ الصافي؛ مركز الثقل = Σ(الصافي × الذراع) ÷ الوزن","W = Σ net; CG = Σ(net × arm) / W")],
     init:function(st){ st.ph=0; st.kick=1; st.nd=[0,0,0]; st.nv=[0,0,0]; st.pv=0; },
     calc:function(st){ var R=WBR.slice(), tot=R[0]+R[1]+R[2], d=st.lvl?0:tot*0.03; var gr=[R[0]-d+st.blk,R[1]+d/2+st.blk,R[2]+d/2+st.blk];
       st.gross=gr; st.net=gr.map(function(v){ return v-(st.tare?st.blk:0); }); st.W=st.net[0]+st.net[1]+st.net[2];
@@ -1884,7 +1884,7 @@ var wbEquip=(function(){
   return function(){ var mtw=K.num("weight.max_takeoff_landing"); return {
     ctl:[{k:"w",ar:SW,min:1,max:40,step:1,v:12,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"a",ar:SA,min:-20,max:230,step:1,v:150,f:function(v){ return K.nf(v,0)+" in · "+WB.ex; }}],
     tog:[{k:"old",ar:SOLD,v:true}], act:{ar:SADD,fn:function(st){ st.adds=(st.adds||[]).concat([{w:st.w,a:st.a}]); if(st.adds.length>3) st.adds=st.adds.slice(1); st.drop=1; }},
-    eq:["new CG = (W0 × CG0 ± w × a) / (W0 ± w)","moving weight aft moves the CG aft"],
+    eq:["new CG = (W0 × CG0 ± w × a) / (W0 ± w)",T("نقل وزن إلى الخلف ينقل مركز الثقل إلى الخلف","Moving weight aft moves the CG aft")],
     init:function(st){ st.ph=0; st.adds=[]; st.drop=0; st.cgv=null; },
     calc:function(st){ var W=WBW0, Mm=WBW0*WBCG0, ow=8; if(!st.old){ W-=ow; Mm-=ow*WBARM.old; } (st.adds||[]).forEach(function(d){ W+=d.w; Mm+=d.w*d.a; });
       st.W1=W; st.cg1=Mm/W; st.dcg=st.cg1-WBCG0; st.ul=mtw!=null?mtw-W:null; },
@@ -1923,7 +1923,7 @@ var wbLimits=(function(){
     return {
     ctl:[{k:"w",ar:SW,min:wlo,max:whi,step:10,v:ok?Math.round((wu-100)/10)*10:2000,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"n",ar:SN,min:1,max:nhi,step:0.1,v:2,f:function(v){ return K.nf(v,1)+" g"; }}],
     tog:[{k:"ramp",ar:SRAMP,v:false}],
-    eq:["structure load ∝ n × W","utility: lower weight, higher load factor"],
+    eq:[T("الحمل على الهيكل ∝ n × W","Structure load ∝ n × W"),T("فئة المنفعة: وزن أقل ومعامل حمل أعلى","Utility: lower weight, higher load factor")],
     init:function(st){ st.ph=0; st.wv=st.w; },
     calc:function(st){ var c=cats(st); st.okc=c.map(function(q){ return ok&&st.w<=q.w+1e-9&&st.n<=q.n+1e-9; }); st.wok=c.map(function(q){ return ok&&st.w<=q.w+1e-9; }); st.nok=c.map(function(q){ return ok&&st.n<=q.n+1e-9; });
       st.ld=c.map(function(q){ return ok?st.n*st.w/(q.n*q.w):0; }); },
@@ -1970,7 +1970,7 @@ var wbCalc=(function(){
     ctl:[{k:"f",ar:SF,min:0,max:400,step:10,v:340,f:function(v){ return K.nf(v,0)+" lb"; }},{k:"r",ar:SR,min:0,max:400,step:10,v:0,f:function(v){ return K.nf(v,0)+" lb"; }},
       {k:"b",ar:SB,min:0,max:(bLim||120)+40,step:5,v:20,f:function(v){ return K.nf(v,0)+" lb"; }}],
     tog:[{k:"ldg",ar:SLDG,v:false}], pre:[{ar:SPIL,set:{f:340,r:0,b:20}},{ar:SFOUR,set:{f:340,r:340,b:40}},{ar:SHEAVY,set:{f:170,r:0,b:(bLim||120)}}],
-    eq:["moment = weight × arm; CG = Σ moment / Σ weight","arms, empty weight, fuel and envelope are illustrative (example)"],
+    eq:[T("العزم = الوزن × الذراع؛ مركز الثقل = Σ العزوم ÷ Σ الأوزان","Moment = weight × arm; CG = Σ moment / Σ weight"),T("الأذرع والوزن الفارغ والوقود والغلاف للتوضيح (مثال)","Arms, empty weight, fuel and envelope are illustrative (example)")],
     init:function(st){ st.ph=0; st.pv=null; },
     calc:function(st){ st.to=sumUp(st,false); st.ld=sumUp(st,true); var p=st.ldg?st.ld:st.to; st.cur=p; st.inN=inEnv(p.cg,p.W,false); st.bov=bLim!=null&&st.b>bLim; st.wov=wn!=null&&st.to.W>wn; },
     step:function(st,dt){ st.ph+=dt; var p=st.ldg?st.ld:st.to; if(!st.pv) st.pv={cg:p.cg,W:p.W}; st.pv.cg=ez(st.pv.cg,p.cg,dt,4); st.pv.W=ez(st.pv.W,p.W,dt,4); },
@@ -2036,7 +2036,7 @@ var ghTow=(function(){
     SNOW=T("بلا مراقبين: خطر اصطدام الجناح","No walkers: risk of a wingtip strike"), SPATH=T("المسار المتوقع","Expected path"), SBAR=T("قضيب السحب","Tow bar");
   return function(){ var b1=K.num("steer.bungee_deg"), b2=K.num("steer.diff_brake_deg"); return {
     ctl:[{k:"ang",ar:SANG,min:-45,max:45,step:1,v:18,f:function(v){ return K.nf(v,0)+"°"; }}], tog:[{k:"walk",ar:SWALK,v:true}],
-    eq:["the tow bar can turn the wheel further than the steering spring","turn radius ∝ wheelbase / tan(angle)"],
+    eq:[T("قضيب السحب يدير العجلة أبعد مما يسمح به نابض التوجيه","The tow bar can turn the wheel further than the steering spring"),T("نصف قطر الدوران ∝ المسافة بين العجلات ÷ ظل الزاوية","Turn radius ∝ wheelbase / tan(angle)")],
     init:function(st){ st.ph=0; st.av=st.ang; st.d=0; },
     calc:function(st){ var a=Math.abs(st.ang); st.zone=b1!=null&&a<=b1?1:b2!=null&&a<=b2?2:3; },
     step:function(st,dt){ st.ph+=dt; st.av=ez(st.av,st.ang,dt,4); st.d+=dt; },
@@ -2083,7 +2083,7 @@ var ghTie=(function(){
   return function(){ return {
     ctl:[{k:"wd",ar:GH.wd,min:0,max:350,step:10,v:60,f:function(v){ return K.nf(v,0)+"°"; }},{k:"ws",ar:GH.ws,min:0,max:40,step:1,v:22,f:function(v){ return K.nf(v,0)+" kt · "+GH.gen; }}],
     tog:[{k:"lock",ar:SLOCK,v:true},{k:"chk",ar:SCHK,v:true}],
-    eq:["wind from one side lifts the windward wing: its rope carries the load","rope load ∝ wind speed² (relative)"],
+    eq:[T("الريح من جانب ترفع الجناح المواجه لها، فيحمل حبله الحمل","Wind from one side lifts the windward wing: its rope carries the load"),T("حمل الحبل ∝ مربع سرعة الريح (نسبي)","Rope load ∝ wind speed² (relative)")],
     init:function(st){ st.ph=0; st.wv=st.wd; },
     calc:function(st){ var a=st.wd*DEG, q=st.ws*st.ws/1600, c=Math.cos(a), s=Math.sin(a);
       st.L=[q*(0.5*Math.max(0,c)+Math.max(0,-s)),q*(0.5*Math.max(0,c)+Math.max(0,s)),q*Math.max(0,-c)*0.8]; var m=0; for(var i=1;i<3;i++) if(st.L[i]>st.L[m]) m=i; st.mi=st.ws<3?-1:m;
@@ -2124,7 +2124,7 @@ var ghTaxi=(function(){
     SYIN=T("المقود نحو الريح","Wheel into the wind"), SYAW=T("المقود بعيداً عن الريح","Wheel away from the wind"), SYN=T("المقود محايد","Wheel neutral"), SLEFT=T("يسار","Left"), SRIGHT=T("يمين","Right"), SUP=T("أعلى","Up"), SDN=T("أسفل","Down");
   return function(){ var demo=K.num("wind.max_demo_xwind"); return {
     ctl:[{k:"wd",ar:GH.wd,min:0,max:350,step:10,v:310,f:function(v){ return K.nf(v,0)+"°"; }},{k:"ws",ar:GH.ws,min:0,max:30,step:1,v:12,f:function(v){ return K.nf(v,0)+" kt · "+GH.gen; }}],
-    eq:["headwind quarter: wheel into the wind, elevator neutral","tailwind quarter: wheel away from the wind, elevator down (wheel forward)","crosswind = V × sin θ; headwind = V × cos θ"],
+    eq:[T("ريح من الأمام: المقود نحو الريح والرافع محايد","Headwind quarter: wheel into the wind, elevator neutral"),T("ريح من الخلف: المقود بعيداً عن الريح والرافع إلى الأسفل (المقود إلى الأمام)","Tailwind quarter: wheel away from the wind, elevator down (wheel forward)"),T("الريح العرضية = V × sin θ؛ الريح الأمامية = V × cos θ","Crosswind = V × sin θ; headwind = V × cos θ")],
     init:function(st){ st.ph=0; st.rv=0; st.ev=0; st.wv=st.wd; },
     calc:function(st){ var a=st.wd*DEG, s=Math.sin(a), c=Math.cos(a); st.cw=st.ws*s; st.hw=st.ws*c; st.roll=st.ws<1?0:cl((c>=-0.02?1:-1)*s*1.3,-1,1); st.el=st.ws<1||c>=-0.02?0:cl(-c*1.4,0,1);
       st.q=st.ws<1?-1:Math.abs(s)<0.2?(c>0?0:1):Math.abs(c)<0.2?2:(c>0?3:4); },
@@ -2172,7 +2172,7 @@ var ghSecure=(function(){
   function pAt(u){ var i=Math.min(PATH.length-2,Math.floor(u)), f=cl(u-i,0,1); return [lerp(PATH[i][0],PATH[i+1][0],f),lerp(PATH[i][1],PATH[i+1][1],f),Math.atan2(PATH[i+1][1]-PATH[i][1],PATH[i+1][0]-PATH[i][0])]; }
   return function(){ return {
     ctl:[{k:"i",ar:S.step,min:0,max:N-1,step:1,v:0,f:function(v){ return LB[v|0]; }}], act:{ar:SNEXT,fn:function(st){ st.i=(st.i+1)%N; }},
-    eq:["clear the runway first, then the checklist","the propeller must be stopped before anyone leaves"],
+    eq:[T("أخلِ المدرج أولاً ثم القائمة","Clear the runway first, then the checklist"),T("يجب أن تتوقف المروحة قبل أن ينزل أحد","The propeller must be stopped before anyone leaves")],
     init:function(st){ st.ph=0; st.u=0; st.prop=1; },
     calc:function(st){ st.i=Math.round(cl(st.i,0,N-1)); },
     step:function(st,dt){ st.ph+=dt; var tg=STOPAT[st.i]; if(st.i===0&&st.u>=tg-0.01) st.u=0; st.u=st.u<tg?Math.min(tg,st.u+dt*0.9):Math.max(tg,st.u-dt*3); st.prop=ez(st.prop,st.i>=3?0:1,dt,2); },
@@ -2240,7 +2240,7 @@ var ctAxes=(function(){
   return function(){ return {
     ctl:[{k:"roll",ar:CT.roll,min:-100,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"pitch",ar:CT.pitch,min:-100,max:100,step:5,v:30,f:function(v){ return K.nf(v,0)+" %"; }},
       {k:"yaw",ar:CT.yaw,min:-100,max:100,step:5,v:0,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"flap",ar:SFLAP,v:false}],
-    eq:["ailerons → roll about the longitudinal axis","elevator → pitch about the lateral axis","rudder → yaw about the vertical axis"],
+    eq:[T("الجنيحات ← دوران حول المحور الطولي","Ailerons → roll about the longitudinal axis"),T("الرافع ← انحدار حول المحور العرضي","Elevator → pitch about the lateral axis"),T("الدفة ← انعراج حول المحور العمودي","Rudder → yaw about the vertical axis")],
     init:function(st){ st.ph=0; st.bv=0; st.pv=0; st.yv=0; st.fv=0; },
     step:function(st,dt){ st.ph+=dt; st.bv=ez(st.bv,st.roll*0.3,dt,2.5); st.pv=ez(st.pv,st.pitch*0.12,dt,2.5); st.yv=ez(st.yv,st.yaw*0.15,dt,2.5); st.fv=ez(st.fv,st.flap?1:0,dt,3); },
     draw:function(g,W,H,st,C){
@@ -2273,7 +2273,7 @@ var ctAil=(function(){
     SNOSE=T("الأنف ينعرج عكس الانعطاف","The nose yaws against the turn"), SOK=T("انعطاف متناسق","Coordinated turn"), SRED=T("الانعراج المعاكس أقل","Less adverse yaw"), SNOR=T("لا دوران","No roll");
   return function(){ return {
     ctl:[{k:"roll",ar:CT.wheel,min:-100,max:100,step:5,v:60,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"des",ar:SDES,v:false},{k:"co",ar:SCO,v:false}],
-    eq:["down aileron: more lift and more induced drag","adverse yaw: the nose swings toward the rising wing","rudder in the direction of the turn cancels it"],
+    eq:[T("الجنيح النازل: رفع أكثر ومقاومة مستحثة أكثر","Down aileron: more lift and more induced drag"),T("الانعراج المعاكس: تنحرف المقدمة نحو الجناح الصاعد","Adverse yaw: the nose swings toward the rising wing"),T("الدفة في اتجاه الانعطاف تلغيه","Rudder in the direction of the turn cancels it")],
     init:function(st){ st.ph=0; st.av=0; st.yv=0; },
     calc:function(st){ st.adv=st.roll/100*(st.des?0.35:1)*(st.co?0:1); },
     step:function(st,dt){ st.ph+=dt; st.av=ez(st.av,st.roll/100,dt,4); st.yv=ez(st.yv,-st.adv*14+(st.co?st.roll/100*4:0),dt,2.5); },
@@ -2308,7 +2308,7 @@ var ctElev=(function(){
   return function(){ return {
     ctl:[{k:"pitch",ar:SPUSH,min:-100,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"trim",ar:STRIM,min:-100,max:100,step:5,v:0,f:function(v){ return K.nf(v,0)+" %"; }}],
     tog:[{k:"lock",ar:CT.lock,v:false}],
-    eq:["to hold the elevator trailing edge up, the tab moves down","trim removes the hand force; it does not add elevator power"],
+    eq:[T("لتبقى الحافة الخلفية للرافع مرفوعة يتحرك اللسان إلى الأسفل","To hold the elevator trailing edge up, the tab moves down"),T("الموازنة تزيل قوة اليد ولا تزيد فاعلية الرافع","Trim removes the hand force; it does not add elevator power")],
     init:function(st){ st.ph=0; st.ev=0; st.tv=0; st.pv=0; },
     calc:function(st){ st.el=st.lock?0:st.pitch/100; st.tab=st.lock?0:-st.trim/100; st.force=st.lock?0:(st.pitch-st.trim)/100; },
     step:function(st,dt){ st.ph+=dt; st.ev=ez(st.ev,st.el+(st.lock&&st.pitch?Math.sin(st.ph*30)*0.01:0),dt,4); st.tv=ez(st.tv,st.tab,dt,4); st.pv=ez(st.pv,st.el*8,dt,1.5); },
@@ -2348,7 +2348,7 @@ var ctRud=(function(){
     SGT=T("الدواسة توجه العجلة عبر النابض","The pedal steers the wheel through the spring"), SBT=T("الفرملة تزيد زاوية الانعطاف","Braking tightens the turn");
   return function(){ var b1=K.num("steer.bungee_deg"), b2=K.num("steer.diff_brake_deg"); return {
     ctl:[{k:"yaw",ar:CT.ped,min:-100,max:100,step:5,v:60,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"gnd",ar:SGND,v:true},{k:"brk",ar:SBRK,v:false}],
-    eq:["pedal → cables → rudder; pedal → bungee springs → nosewheel","the spring lets the wheel lag; the strut centres it when extended"],
+    eq:[T("الدواسة ← الكابلات ← الدفة؛ الدواسة ← النوابض المرنة ← عجلة المقدمة","Pedal → cables → rudder; pedal → bungee springs → nosewheel"),T("النابض يسمح للعجلة بالتأخر، والدعامة تعيدها إلى المنتصف حين تمتد","The spring lets the wheel lag; the strut centres it when extended")],
     init:function(st){ st.ph=0; st.nv=0; st.rv=0; st.hd=0; },
     calc:function(st){ var mx=st.brk?b2:b1; st.nw=!st.gnd||mx==null?0:st.yaw/100*mx; },
     step:function(st,dt){ st.ph+=dt; st.nv=ez(st.nv,st.nw,dt,3); st.rv=ez(st.rv,st.yaw/100,dt,4); st.hd=(st.hd+(st.gnd?st.nv*dt*0.8:st.rv*dt*4))%360; },
@@ -2398,7 +2398,7 @@ var ctBal=(function(){
   return function(){ return {
     ctl:[{k:"paint",ar:SPAINT,min:0,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" % · "+CT.rel; }},{k:"pos",ar:SPOS,min:10,max:100,step:5,v:70,f:function(v){ return K.nf(v,0)+" % · "+CT.rel; }}],
     tog:[{k:"reb",ar:SREB,v:false}],
-    eq:["hinge moment = weight × distance behind the hinge (relative)","check static balance after any paint or repair on a control surface"],
+    eq:[T("عزم المفصل = الوزن × المسافة خلف المفصل (نسبي)","Hinge moment = weight × distance behind the hinge (relative)"),T("افحص الاتزان الساكن بعد أي طلاء أو إصلاح لسطح تحكم","Check static balance after any paint or repair on a control surface")],
     init:function(st){ st.ph=0; st.av=0; st.aw=0; },
     calc:function(st){ st.m=st.paint*st.pos/100*(st.reb?0:1); st.over=st.m>15; },
     step:function(st,dt){ st.ph+=dt; var tg=cl(st.m*0.25,0,14), a=(tg-st.av)*30-st.aw*4; st.aw+=a*dt; st.av+=st.aw*dt; },
@@ -2440,7 +2440,7 @@ var ctYoke=(function(){
   return function(){ return {
     ctl:[{k:"roll",ar:SROT,min:-100,max:100,step:5,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"pitch",ar:SPP,min:-100,max:100,step:5,v:-30,f:function(v){ return K.nf(v,0)+" %"; }}],
     tog:[{k:"lock",ar:CT.lock,v:false}],
-    eq:["wheel rotation → ailerons; column push and pull → elevator","the internal lock holds both; the rudder needs an external gust lock"],
+    eq:[T("تدوير المقود ← الجنيحات؛ دفع العمود وسحبه ← الرافع","Wheel rotation → ailerons; column push and pull → elevator"),T("القفل الداخلي يثبّت الاثنين، والدفة تحتاج قفل رياح خارجياً","The internal lock holds both; the rudder needs an external gust lock")],
     init:function(st){ st.ph=0; st.rv=0; st.pv=0; },
     calc:function(st){ st.r=st.lock?0:st.roll/100; st.p=st.lock?0:st.pitch/100; },
     step:function(st,dt){ st.ph+=dt; var sh=st.lock&&(st.roll||st.pitch)?Math.sin(st.ph*28)*0.015:0; st.rv=ez(st.rv,st.r+sh,dt,4); st.pv=ez(st.pv,st.p,dt,4); },
@@ -2484,7 +2484,7 @@ var cbRoute=(function(){
     SIDLE=T("العجلة في الوسط","Wheel centred");
   return function(){ return {
     ctl:[{k:"wheel",ar:CB.wheel,min:-100,max:100,step:5,v:50,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"bal",ar:SBALT,v:true}],
-    eq:["wheel → cables → pulleys → bellcrank → push rod → aileron","one aileron up, the other down"],
+    eq:[T("المقود ← الكابلات ← البكرات ← الذراع الزاوية ← قضيب الدفع ← الجنيح","Wheel → cables → pulleys → bellcrank → push rod → aileron"),T("جنيح يرتفع والآخر ينخفض","One aileron up, the other down")],
     init:function(st){ st.ph=0; st.wv=0; st.off=0; },
     step:function(st,dt){ st.ph+=dt; var p=st.wv; st.wv=ez(st.wv,st.wheel/100,dt,3); st.off+=(st.wv-p)*300; },
     draw:function(g,W,H,st,C){
@@ -2528,7 +2528,7 @@ var cbInspect=(function(){
   return function(){ return {
     ctl:[{k:"pos",ar:SPOS,min:0,max:100,step:1,v:40,f:function(v){ return K.nf(v,0)+" %"; }},{k:"eng",ar:SENG,min:0,max:100,step:5,v:80,f:function(v){ return K.nf(v,0)+" % · "+S.rel; }}],
     tog:[{k:"fault",ar:SFAULT,v:true},{k:"clip",ar:SCLIP,v:true}],
-    eq:["run a cloth along the cable: broken wires snag it","the threaded ends must reach past the inspection hole, then safety the barrel"],
+    eq:[T("مرّر قطعة قماش على الكابل: الأسلاك المقطوعة تعلق بها","Run a cloth along the cable: broken wires snag it"),T("يجب أن تتجاوز الأطراف المسننة ثقب الفحص، ثم أمّن الجلبة","The threaded ends must reach past the inspection hole, then safety the barrel")],
     init:function(st){ st.ph=0; },
     calc:function(st){ st.snag=st.fault&&Math.abs(st.pos-62)<7; st.low=st.eng<50; },
     step:function(st,dt){ st.ph+=dt; },
@@ -2567,7 +2567,7 @@ var cbRig=(function(){
   var STOP=25;
   return function(){ return {
     ctl:[{k:"ang",ar:SANG,min:-30,max:30,step:1,v:15,f:function(v){ return K.nf(v,0)+"° · "+CB.gen; }}], tog:[{k:"zero",ar:SZERO,v:true},{k:"pin",ar:SPIN,v:false}],
-    eq:["zero the inclinometer on the surface at neutral, then measure each direction","compare with the approved values; check the stops contact"],
+    eq:[T("صفّر مقياس الميل على السطح وهو محايد، ثم قس كل اتجاه","Zero the inclinometer on the surface at neutral, then measure each direction"),T("قارن بالقيم المعتمدة وتأكد من تلامس المصدّات","Compare with the approved values; check the stops contact")],
     init:function(st){ st.ph=0; st.av=0; },
     calc:function(st){ st.real=st.pin?0:cl(st.ang,-STOP,STOP); st.read=st.real+(st.zero?0:-4); st.stop=Math.abs(st.ang)>=STOP&&!st.pin; },
     step:function(st,dt){ st.ph+=dt; st.av=ez(st.av,st.real+(st.pin&&st.ang?Math.sin(st.ph*25)*0.4:0),dt,4); },
@@ -2624,7 +2624,7 @@ var grSpring=(function(){
     SCOUT=T("الحافة العليا إلى الخارج","Top edge outward"), SCIN=T("الحافة العليا إلى الداخل","Top edge inward");
   return function(){ return {
     ctl:[{k:"load",ar:GR.load,min:0,max:300,step:10,v:100,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }}], tog:[{k:"hard",ar:SHARD,v:false}],
-    eq:["deflection ∝ load (spring)","more load: the track widens and the top of the wheel tilts inward, so tire wear follows the load"],
+    eq:[T("الانثناء ∝ الحمل (نابض)","Deflection ∝ load (spring)"),T("حمل أكبر: تتسع المسافة بين العجلتين ويميل أعلى العجلة إلى الداخل، فيتبع تآكل الإطار الحمل","More load: the track widens and the top of the wheel tilts inward, so tire wear follows the load")],
     init:function(st){ st.ph=0; st.x=st.load/100; st.v=0; st.kick=0; },
     calc:function(st){ st.def=st.load/100; },
     step:function(st,dt){ st.ph+=dt; var tgt=st.load/100+bump(st.ph)*0.25;
@@ -2660,7 +2660,7 @@ var grOleo=(function(){
     SGOOD=T("الدعامة تعمل: الهواء نابض والزيت مخمد","Working: the air springs, the oil damps"), SPN=T("ضغط الهواء الآن","Air pressure now"), SMARK=T("القيمة المعتمدة","Approved value");
   return function(){ var pv=K.num("strut.nose_pressure"); return {
     ctl:[{k:"load",ar:GR.load,min:20,max:200,step:10,v:100,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }},{k:"press",ar:SPR,min:10,max:80,step:1,v:pv!=null?pv:45,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen+(pv!=null&&v===pv?" · "+SMARK:""); }}],
-    eq:["Boyle: p1 · V1 = p2 · V2","the air is the spring, the oil through the orifice is the damper"],
+    eq:["Boyle: p1 · V1 = p2 · V2",T("الهواء هو النابض، والزيت المارّ عبر الفتحة هو المخمّد","The air is the spring, the oil through the orifice is the damper")],
     init:function(st){ st.ph=0; st.ev=0.6; st.vv=0; },
     calc:function(st){ var F=st.load/100*75, A=1, p0=st.press, V0=1; var V=p0*V0/Math.max(F/A,0.1); st.ext=cl(V,0.05,1); st.pnow=p0*V0/Math.max(st.ext,0.05); st.bot=st.ext<0.2; st.stiff=st.ext>=0.98; },
     step:function(st,dt){ st.ph+=dt; var tgt=st.ext-bump(st.ph)*0.12; var a=(tgt-st.ev)*60-st.vv*8; st.vv+=a*dt; st.ev=cl(st.ev+st.vv*dt,0.03,1); },
@@ -2698,7 +2698,7 @@ var grShimmy=(function(){
   return function(){ return {
     ctl:[{k:"spd",ar:SSPD,min:0,max:100,step:5,v:60,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }},{k:"wear",ar:SWEAR,min:0,max:100,step:5,v:30,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }}],
     tog:[{k:"dmp",ar:SDMP,v:true}],
-    eq:["θ(t) = A · e^(−ζωt) · cos(ωt)","the damper raises ζ; play and speed feed the wobble"],
+    eq:["θ(t) = A · e^(−ζωt) · cos(ωt)",T("المخمّد يرفع ζ، والخلوص والسرعة يغذّيان الاهتزاز","The damper raises ζ; play and speed feed the wobble")],
     init:function(st){ st.ph=0; st.th=0; st.w=0; st.hist=[]; st.hk=0; },
     calc:function(st){ st.z=st.dmp?0.35:Math.max(-0.02,0.05-st.wear/100*0.07); st.amp=st.spd/100*(st.dmp?0.25:0.6+st.wear/100*0.6); },
     step:function(st,dt){ st.ph+=dt; var om=6+st.spd/100*10, a=-om*om*st.th-2*st.z*om*st.w; if(bump(st.ph*1.3)>0.5) a+=st.spd*1.2*(0.3+st.wear/100); st.w+=a*dt; st.th+=st.w*dt; st.th=cl(st.th,-1.2,1.2);
@@ -2734,7 +2734,7 @@ var grBearing=(function(){
   return function(){ return {
     ctl:[{k:"exp",ar:SEXP,min:0,max:100,step:5,v:60,f:function(v){ return K.nf(v,0)+" %"; }},{k:"spd",ar:SSPD,min:0,max:100,step:5,v:50,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }}],
     tog:[{k:"dam",ar:SDAM,v:false}],
-    eq:["tapered rollers carry radial and side loads","damage shows as rough running, noise and heat"],
+    eq:[T("البكرات المخروطية تحمل الأحمال القطرية والجانبية","Tapered rollers carry radial and side loads"),T("يظهر التلف خشونةً في الدوران وصوتاً وحرارة","Damage shows as rough running, noise and heat")],
     init:function(st){ st.ph=0; st.ev=0; st.rot=0; },
     step:function(st,dt){ st.ph+=dt; st.ev=ez(st.ev,st.exp/100,dt,3); st.rot+=dt*st.spd/100*6; },
     draw:function(g,W,H,st,C){
@@ -2775,7 +2775,7 @@ var grTire=(function(){
     SSH=T("الكتفان","Shoulders"), SCEN=T("الوسط","Centre"), SEVEN=T("متساوٍ","Even"), SAPP=T("الضغط المعتمد","Approved pressure"), SSZ=T("المقاس","Size");
   return function(){ var pm=K.num("tire.main_pressure"), pn=K.num("tire.nose_pressure"); return {
     ctl:[{k:"press",ar:SPR,min:10,max:70,step:1,v:pm!=null?pm:40,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen; }}], tog:[{k:"nose",ar:SNOSE,v:false}],
-    eq:["contact patch ≈ load / pressure","read the wear: shoulders = low pressure, centre = high pressure"],
+    eq:[T("مساحة التلامس ≈ الحمل ÷ الضغط","Contact patch ≈ load / pressure"),T("اقرأ التآكل: الحافتان = ضغط منخفض، الوسط = ضغط مرتفع","Read the wear: shoulders = low pressure, centre = high pressure")],
     init:function(st){ st.ph=0; st.pv=st.press; },
     calc:function(st){ var ap=st.nose?pn:pm; st.ap=ap; st.d=ap!=null?(st.press-ap)/ap:0; st.state=st.d<-0.12?1:st.d>0.15?2:0; },
     step:function(st,dt){ st.ph+=dt; st.pv=ez(st.pv,st.press,dt,4); },
@@ -2817,7 +2817,7 @@ var grBrake=(function(){
   return function(){ return {
     ctl:[{k:"f1",ar:SPED,min:0,max:100,step:5,v:60,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }},{k:"ratio",ar:SRAT,min:1,max:8,step:0.5,v:4,f:function(v){ return "× "+K.nf(v,1)+" · "+GR.gen; }}],
     tog:[{k:"air",ar:SAIR,v:false}],
-    eq:["p = F1 / A1 (same pressure everywhere in the fluid)","F2 = p × A2 = F1 × A2 / A1"],
+    eq:[T("الضغط واحد في كل السائل: p = F1 ÷ A1","Same pressure everywhere in the fluid: p = F1 ÷ A1"),"F2 = p × A2 = F1 × A2 / A1"],
     init:function(st){ st.ph=0; st.pv=0; },
     calc:function(st){ st.f2=st.f1*st.ratio*(st.air?0.45:1); },
     step:function(st,dt){ st.ph+=dt; st.pv=ez(st.pv,st.f1/100*(st.air?0.45:1),dt,st.air?1.5:5); },
@@ -2858,7 +2858,7 @@ var grPark=(function(){
   return function(){ return {
     ctl:[{k:"dt",ar:STEMP,min:-40,max:40,step:5,v:-20,f:function(v){ return (v>0?"+":"")+K.nf(v,0)+" °C · "+GR.gen; }},{k:"hrs",ar:SHRS,min:0,max:24,step:1,v:4,f:function(v){ return K.nf(v,0)+" h · "+GR.gen; }}],
     tog:[{k:"set",ar:SSET,v:true},{k:"leak",ar:SLEAK,v:false}],
-    eq:["trapped fluid: pressure rises when it warms and falls when it cools (relative)","for long parking use chocks and tie-downs, not the parking brake"],
+    eq:[T("السائل المحبوس: يرتفع ضغطه حين يسخن وينخفض حين يبرد (نسبي)","Trapped fluid: pressure rises when it warms and falls when it cools (relative)"),T("للوقوف الطويل استعمل الحواجز والربط، لا فرامل الوقوف","For long parking use chocks and tie-downs, not the parking brake")],
     init:function(st){ st.ph=0; st.pv=0; },
     calc:function(st){ st.p=st.set?cl((1+st.dt*0.012)*(st.leak?Math.exp(-st.hrs/6):1),0,1.6):0; st.weak=st.set&&st.p<0.7; },
     step:function(st,dt){ st.ph+=dt; st.pv=ez(st.pv,st.p,dt,2); },
@@ -2891,7 +2891,7 @@ var grSteer=(function(){
     SRAD=T("نصف قطر الدوران","Turn radius"), SWIDE=T("دوران واسع بالدواسات","Wide turn on the pedals"), STIGHT=T("دوران أضيق مع الفرملة التفاضلية","Tighter turn with differential braking"), SSTR=T("سير مستقيم","Straight ahead");
   return function(){ var b1=K.num("steer.bungee_deg"), b2=K.num("steer.diff_brake_deg"); return {
     ctl:[{k:"ped",ar:SPED,min:-100,max:100,step:5,v:70,f:function(v){ return K.nf(v,0)+" %"; }}], tog:[{k:"brk",ar:SBRK,v:false}],
-    eq:["radius ≈ wheelbase / tan(nosewheel angle)","differential braking turns the aircraft past the pedal steering range"],
+    eq:[T("نصف القطر ≈ المسافة بين العجلات ÷ ظل زاوية عجلة المقدمة","Radius ≈ wheelbase / tan(nosewheel angle)"),T("الفرملة التفاضلية تدير الطائرة أبعد من مدى التوجيه بالدواسات","Differential braking turns the aircraft past the pedal steering range")],
     init:function(st){ st.ph=0; st.av=0; st.hd=0; },
     calc:function(st){ var mx=st.brk?b2:b1; st.ang=mx==null?0:st.ped/100*mx; },
     step:function(st,dt){ st.ph+=dt; st.av=ez(st.av,st.ang,dt,3); },

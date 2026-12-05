@@ -8,7 +8,7 @@
 var WIN=window, K=WIN.C7LK, LAB=WIN.C7LAB, PI=Math.PI, PI2=Math.PI*2, DEG=Math.PI/180;
 if(!K||!LAB) return;
 var Z={};                                     /* every Arabic string of this file with its English pair (registered at load) */
-function a(ar,en){ Z[ar]=en; return ar; }
+function a(ar,en){ Z[ar]=en; var o={}; o[ar]=en; K.en(o); return ar; }   /* also when a factory runs (its formulas): the books merge C7LAB_EN after the stubs */
 function cl(v,x,y){ return v<x?x:v>y?y:v; }
 function ez(c,t,dt,k){ return c+(t-c)*Math.min(1,dt*(k||6)); }
 function md(v,m){ return ((v%m)+m)%m; }
@@ -1089,11 +1089,11 @@ LAB.wind_triangle=function(P){
   else if(md2==="pilotage"){ ctl.push({k:"gs",ar:WT.gsx,min:60,max:140,step:5,v:100,f:kt},{k:"wca",ar:WT.wcaS,min:-15,max:15,step:1,v:6,f:function(v){ return (v>0?"+":v<0?"−":"")+nf(Math.abs(v))+"°"; }},
       {k:"vr",ar:WT.vr,min:-15,max:15,step:1,v:4,f:function(v){ return v===0?"0°":nf(Math.abs(v))+"° "+(v>0?"E":"W"); }}); eq=["d = GS · t","TH = TC ± WCA","MH = TH − E (+ W)"]; }
   else if(md2==="plan"){ ctl.push({k:"ws",ar:WT.ws,min:0,max:40,step:1,v:15,f:kt},{k:"tas",ar:WT.tas,min:80,max:130,step:5,v:110,f:kt},{k:"ff",ar:WT.ff,min:5,max:14,step:0.5,v:9,f:function(v){ return nf(v,1)+" gal/hr"; }});
-    pre.push({ar:WT.wW,set:{wd:270}},{ar:WT.wN,set:{wd:360}},{ar:WT.wSE,set:{wd:135}}); eq=["ETE = d ÷ GS","fuel = ff × ETE",WT.noTable]; }
+    pre.push({ar:WT.wW,set:{wd:270}},{ar:WT.wN,set:{wd:360}},{ar:WT.wSE,set:{wd:135}}); eq=["ETE = d ÷ GS",a("الوقود = ff × ETE","Fuel = ff × ETE"),WT.noTable]; }
   else if(md2==="divert"){ ctl.push({k:"alt",ar:WT.alt,min:1,max:2,step:1,v:1,f:function(v){ return "ALT"+(v|0); }},{k:"gs",ar:WT.gsx,min:60,max:140,step:5,v:100,f:kt},{k:"ff",ar:WT.ff,min:5,max:14,step:0.5,v:9,f:function(v){ return nf(v,1)+" gal/hr"; }});
-    act={ar:WT.dv,fn:function(st){ st.dv=!st.dv; }}; eq=["t = d ÷ GS","fuel = ff × t",WT.turnNow]; }
+    act={ar:WT.dv,fn:function(st){ st.dv=!st.dv; }}; eq=["t = d ÷ GS",a("الوقود = ff × t","Fuel = ff × t"),WT.turnNow]; }
   else { ctl.push({k:"ff",ar:WT.ff,min:5,max:14,step:0.5,v:9,f:function(v){ return nf(v,1)+" gal/hr"; }},{k:"tm",ar:WT.time,min:0.5,max:6,step:0.25,v:3,f:function(v){ return nf(v,2)+" hr"; }},
-      {k:"res",ar:WT.res,min:0,max:60,step:5,v:30,f:function(v){ return nf(v)+" min"; }}); eq=["fuel = ff × (t + reserve)","endurance = usable ÷ ff",WT.rangeW]; }
+      {k:"res",ar:WT.res,min:0,max:60,step:5,v:30,f:function(v){ return nf(v)+" min"; }}); eq=[a("الوقود = ff × (t + الاحتياطي)","Fuel = ff × (t + reserve)"),a("التحمّل = القابل للاستعمال ÷ ff","Endurance = usable ÷ ff"),WT.rangeW]; }
 
   function tri(crs,wd,ws,tas){ var rel=(wd-crs)*DEG, x=ws*Math.sin(rel)/tas; if(Math.abs(x)>1) return null; var wca=Math.asin(x)/DEG, gs=tas*Math.cos(wca*DEG)-ws*Math.cos(rel); return {wca:wca,gs:gs,th:md(crs+wca,360)}; }
   function sgn2(v){ return (v>0.05?"+":v<-0.05?"−":"")+nf(Math.abs(v))+"°"; }
@@ -1259,7 +1259,7 @@ LAB.crosswind=function(P){
     eq=["XW = V·sin θ","HW = V·cos θ"]; }
   else if(md2==="landing"){ ctl.push({k:"xw",ar:XW.xwS,min:-20,max:20,step:1,v:10,f:function(v){ return v===0?"0 kt":(v>0?"R ":"L ")+nf(Math.abs(v))+" kt"; }});
     tog.push({k:"wl",ar:XW.wl,v:true},{k:"nc",ar:XW.noCor,v:false}); pre.push({ar:XW.crab,set:{wl:false,nc:false}},{ar:XW.wl,set:{wl:true,nc:false}},{ar:XW.noCor,set:{nc:true}});
-    eq=["crab = asin(XW ÷ V app)",XW.upFirst]; }
+    eq=[a("زاوية التصحيح = asin(XW ÷ V app)","Crab = asin(XW ÷ V app)"),XW.upFirst]; }
   else { ctl.push({k:"ws",ar:XW.wsx,min:0,max:25,step:1,v:12,f:kt},{k:"tas",ar:XW.tas,min:70,max:110,step:5,v:90,f:kt}); tog.push({k:"st",ar:XW.sturn,v:false});
     pre.push({ar:XW.x3,set:{ws:0}},{ar:XW.x4,set:{ws:22}}); eq=["tan φ = GS² ÷ (g·r)","r = TAS² ÷ (g·tan 30°) · "+G.ex]; }
 
@@ -2147,10 +2147,10 @@ LAB.abnormal_flight=function(P){
     act={ar:G.next,fn:function(st){ st.p=(st.p+1)%5; st.t0=st.t; }}; eq=[AB.pac,AB.fly]; }
   else if(md2==="efato"){ ctl.push({k:"h",ar:AB.h,min:200,max:1500,step:50,v:600,f:function(v){ return nf(v)+" ft"; }},{k:"ld",ar:AB.ld,min:6,max:12,step:0.5,v:9,f:function(v){ return "1:"+nf(v,1); }});
     tog.push({k:"bk",ar:AB.back,v:false},{k:"dl",ar:AB.late,v:false}); act={ar:AB.fail,fn:function(st){ st.t0=st.t-0.8; }};
-    eq=["Δh ≈ (arc ÷ L/D) × n^1.5 + (back ÷ L/D)","n = 1 ÷ cos 45° ≈ 1.41 · climb 1:10 · example",AB.brief]; }
+    eq=["Δh ≈ (arc ÷ L/D) × n^1.5 + (back ÷ L/D)",a("n = 1 ÷ cos 45° ≈ 1.41 · صعود 1:10 · مثال","n = 1 ÷ cos 45° ≈ 1.41 · climb 1:10 · example"),AB.brief]; }
   else if(md2==="glide"){ ctl.push({k:"h",ar:AB.h,min:500,max:6000,step:100,v:3000,f:function(v){ return nf(v)+" ft"; }},{k:"ld",ar:AB.ld,min:6,max:12,step:0.5,v:9,f:function(v){ return "1:"+nf(v,1); }},
       {k:"w",ar:AB.wind,min:0,max:30,step:1,v:10,f:function(v){ return nf(v)+" kt"; }}); tog.push({k:"pl",ar:AB.pull,v:false});
-    eq=["range ≈ h × L/D · drift ≈ wind × time",AB.key]; }
+    eq=[a("المدى ≈ h × L/D · الانجراف ≈ الريح × الزمن","Range ≈ h × L/D · drift ≈ wind × time"),AB.key]; }
   else { ctl.push({k:"v",ar:AB.v,min:60,max:175,step:1,v:100,f:function(v){ return nf(v)+" KIAS"; }},{k:"cd",ar:AB.cond,min:0,max:2,step:1,v:0,f:function(v){ return CONDS[v|0]; }},
       {k:"fl",ar:AB.fl,min:0,max:2,step:1,v:0,f:function(v){ return v===0?AB.up0:v===1?(F10?nf(F10)+"°":"1"):(F30?nf(F30)+"°":"2"); }}); tog.push({k:"kt",ar:AB.kit,v:false}); eq=[AB.posG,AB.dLevel]; }
 
