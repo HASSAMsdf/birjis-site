@@ -22,8 +22,9 @@
 // 10. the flight data (--target flight, 161b-x_fly_c172.gen.js, AMENDMENTS B1): every numeric literal of the file sits inside a v of
 //     FPH_PROV.c172 (the installer code holds none); each entry is formula / solve / sourced / shared with inputs and formula text; with
 //     161-p8p.js run first (no three.js) the installer puts the c172 entries in place, each equal to its v (tests/fly_phys_test.js checks
-//     the tables, the display rule and the physics with the real files)
-import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
+//     the tables, the display rule and the physics with the real files); on a copy of the files it reads, each broken input (a deleted
+//     or downgraded fact, a fact without its D1 record) makes the generator throw with its reason (B1: no silent fallback)
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath, pathToFileURL } from "node:url"; import { createRequire } from "node:module";
 import { TARGETS, generate, SPEC_ROWS, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
 import { lessonBody, inline, factText } from "../site/v2/render.mjs";
 import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
@@ -181,6 +182,31 @@ if (FLF) {
   const val = (p) => { const [t, , ...rest] = p.split("."); return rest.reduce((o, k) => (o == null ? undefined : o[k]), T[t]); };
   const wrong = Object.keys(R.P).filter((p) => /^FPH_(AC|FUEL|M0)\.c172\.|^FPH_CEIL\.c172$/.test(p)).filter((p) => JSON.stringify(p === "FPH_CEIL.c172" ? R.CE : val(p)) !== JSON.stringify(R.P[p].v));
   ok(R.three === "undefined" && R.AC.name && R.AC.flaps.length === 4 && !wrong.length, `${FLF}: after 161-p8p.js, without three.js, the installer puts FPH_AC/FPH_FUEL/FPH_M0/FPH_CEIL.c172 in place, each value its v ${wrong.slice(0, 4).join(", ")}`);
+
+  // B1: a missing or wrong input makes the generator FAIL (no silent fallback). A copy of exactly the files --target flight reads, in a
+  // temporary directory, changed one way at a time; each change must throw with its reason, and the unchanged copy builds the same file
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c7gen-")), READS = ["tools/legacy/c172_gen.mjs", "tools/pages/paid.mjs", "netlify/lib/paid_summary.mjs", "site/v2/render.mjs",
+    "content/facts", "content/facts.d", "content/sources.json", "content/c172/model-nodes.json", "docs/factcheck/flight-facts.md", "src/manifest.txt", "src/js/161-p8p.js", "src/js/123-x_fly_deck~fe.js"];
+  try {
+    for (const f of READS) fs.cpSync(path.join(ROOT, f), path.join(TMP, f), { recursive: true });
+    fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(TMP, "node_modules"));
+    const G = await import(pathToFileURL(path.join(TMP, "tools/legacy/c172_gen.mjs")).href), J = (f) => JSON.parse(fs.readFileSync(path.join(TMP, f), "utf8"));
+    const same = (await G.generate("flight")) === code[FLF];
+    // [what, file, change of its text, the reason the error must give]
+    const json = (f, fn) => [f, () => { const a = J(f); fn(a); return JSON.stringify(a, null, 1); }];
+    const MUT = [
+      ["a calibration row deleted (asi.kcas_flaps10_40)", ...json("content/facts.d/flight.json", (a) => a.splice(a.findIndex((x) => x.key === "asi.kcas_flaps10_40"), 1)), /asi\.kcas_flaps10_40: listed in docs\/factcheck\/flight-facts\.md .*no longer a fact/],
+      ["a sourced input deleted (dim.wingspan)", ...json("content/facts.d/flight.json", (a) => a.splice(a.findIndex((x) => x.key === "dim.wingspan"), 1)), /dim\.wingspan: listed in .*no longer a fact/],
+      ["a verified input deleted (speed.best_glide)", ...json("content/facts/c172s.json", (a) => a.splice(a.findIndex((x) => x.key === "speed.best_glide"), 1)), /fact speed\.best_glide is missing/],
+      ["a verified input downgraded (speed.vne → needs_review)", ...json("content/facts/c172s.json", (a) => { a.find((x) => x.key === "speed.vne").status = "needs_review"; }), /speed\.vne is needs_review; this value needs a verified fact/],
+      ["a flight fact without its D1 record (perf.roc_sl's row removed from the report)", "docs/factcheck/flight-facts.md", () => fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8").replace(/^\| `perf\.roc_sl` \|.*\n/m, ""), /perf\.roc_sl: in content\/facts\.d\/flight\.json but not in the D1 record/],
+    ];
+    const res = [];
+    for (const [what, f, change, why] of MUT) { const keep = fs.readFileSync(path.join(TMP, f), "utf8"); fs.writeFileSync(path.join(TMP, f), change());
+      let err = null; try { await G.generate("flight"); } catch (e) { err = e.message; } fs.writeFileSync(path.join(TMP, f), keep);
+      if (!err || !why.test(err)) res.push(`${what}: ${err ? "wrong reason: " + err.slice(0, 120) : "no error (silent change)"}`); }
+    ok(same && !res.length, `${FLF}: the generator fails with its reason on each of ${MUT.length} broken inputs (${MUT.map((m) => m[0]).join("; ")}); the unchanged copy builds the committed file ${same ? "" : "(the copy built a different file)"} ${res.join(" | ")}`);
+  } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 }
 
 console.log(fails ? `C172 GEN FAILED: ${fails} of ${n}` : `C172 GEN OK: ${n} checks`); process.exit(fails ? 1 : 0);

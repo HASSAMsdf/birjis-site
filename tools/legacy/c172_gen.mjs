@@ -275,6 +275,15 @@ async function flightCode() {
   const SRC = new Set(rd("content/sources.json").map((s) => s.id)), REPORT = fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8");
   const A = appShared(), FT = A.FT, KT = A.KT, G0 = A.G, RHO0 = A.rho0, HP_W = 550 * FT * UNIT.LB * G0;   // 1 hp = 550 ft·lbf/s
   const P = {}, fx = (k) => { const f = FM[k]; if (!f) throw new Error(`flight: fact ${k} is missing (B1: the generator fails, the c172 stays behind the flyStart refusal)`); return f; };
+  // the D1 record (docs/factcheck/flight-facts.md, its "## New keys" table) lists every flight fact read on its source page. Each must
+  // still be a fact, every key of content/facts.d/flight.json must be in it, and the airspeed calibration rows used are exactly the
+  // listed ones: a deleted row would otherwise change the indication table, the solves and the throttles without a word
+  const D1 = /\n## New keys[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1KEYS = D1 ? [...D1[1].matchAll(/^\| `([a-z0-9_.]+)` \|/gm)].map((m) => m[1]) : [];
+  if (!D1KEYS.length) throw new Error("flight: docs/factcheck/flight-facts.md has no \"## New keys\" table of keys");
+  { const gone = D1KEYS.filter((k) => !FM[k]), unlisted = [...FLIGHT].filter((k) => !D1KEYS.includes(k)), asiF = FL.filter((f) => /^asi\.kcas_flaps/.test(f.key)).map((f) => f.key), asiR = D1KEYS.filter((k) => /^asi\.kcas_flaps/.test(k));
+    if (gone.length) throw new Error(`flight: ${gone.join(", ")}: listed in docs/factcheck/flight-facts.md (read on the source page in D1) but no longer a fact`);
+    if (unlisted.length) throw new Error(`flight: ${unlisted.join(", ")}: in content/facts.d/flight.json but not in the D1 record (docs/factcheck/flight-facts.md, "## New keys")`);
+    if (asiF.length !== asiR.length || asiF.some((k) => !asiR.includes(k))) throw new Error(`flight: the airspeed calibration rows (asi.kcas_flaps*) are not exactly the ${asiR.length} the D1 record lists`); }
   // a fact as an input: "verified" (a displayed value may use it), "review" (needs_review, read on its source: sourced input or solve
   // target; a fact verified since is fine too)
   const fact = (k, use) => { const f = fx(k);
