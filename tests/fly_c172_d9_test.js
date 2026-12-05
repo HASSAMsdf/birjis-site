@@ -110,8 +110,8 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       ok(!hd.fdk && JSON.stringify(hd.vis) === JSON.stringify(['hide']) && sh.fdk && JSON.stringify(sh.vis) === JSON.stringify(GA), `${L} hide / show the panel`);
       await stop(pg);
       // an approach: the localizer and glide slope on the PFD, the autopilot's modes
-      await fly(pg, 'c172', 'approach'); await pg.evaluate('FLY.paused=true'); const ap = await pg.evaluate(FRAME), apS = await pg.evaluate(() => ({ ils: !!FD.ils, ap: FLY.s.ap.on }));
-      ok(apS.ils && apS.ap && ['HDG', 'AP', 'ALT'].every(t => ap.t.includes(t)), `${L} on the approach the PFD shows the ILS deviation and the autopilot's modes (${ap.t.filter(t => /^[A-Z]{2,3}$/.test(t)).join(' ')})`);
+      await fly(pg, 'c172', 'approach'); await pg.evaluate('FLY.paused=true'); const ap = await pg.evaluate(FRAME), apS = await pg.evaluate(() => ({ ils: !!FD.ils, ap: FLY.s.ap.on, appr: FLY.s.ap.appr, lat: FLY.s.ap.lat, vert: FLY.s.ap.vert }));
+      ok(apS.ils && apS.ap && apS.appr && apS.lat === 'LOC' && apS.vert === 'GS' && ['LOC', 'AP', 'GS'].every(t => ap.t.includes(t)), `${L} on the approach the PFD shows the ILS deviation and the autopilot's modes: the approach mode is armed at the start and follows the glide path (${ap.t.filter(t => /^[A-Z]{2,3}$/.test(t)).join(' ')})`);
       // AMENDMENTS B1: the scenario's selected altitude (the pattern altitude, a fact that waits for review) is on no readout; an ALT press makes it the student's
       const sel = await pg.evaluate(fr0 => { const f = new Function('return (' + fr0 + ')')(), s = FLY.s, e = () => document.getElementById('fa_alt').textContent;
         const a = { hide: !!s.c7altHide, sourced: c7AltSourced('approach') && c7AltSourced('cruise'), fa: e(), box: f().t.includes('----') };

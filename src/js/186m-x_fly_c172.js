@@ -87,7 +87,7 @@ function c7FlyFuelHTML(){
    spoilers, reverse or autothrottle (the setup page's list and the in-flight «?» panel, whose other lines stay the airliners' own). */
 const C7F_SD={
   takeoff:["أنت على بداية المدرج 36. ادفع الدفع إلى الأقصى وحرّر الفرامل، وعند سرعة الرفع اسحب العصا بلطف، ثم اصعد بسرعة أفضل معدل صعود. العجلات ثابتة، فلا شيء يُرفع.","You are at the start of runway 36. Push the throttle to full and release the brakes; at rotation speed pull the stick gently, then climb at the best rate-of-climb speed. The gear is fixed, so there is nothing to raise."],
-  approach:["على الاقتراب النهائي من ارتفاع الدورة المعتاد، والقلابات كاملة. ثبّت سرعة الاقتراب بالدفع بيدك (لا دفع آلي)، وفعّل وضع الاقتراب (APPR) أو هبّط يدوياً.","On final from the usual pattern altitude, with full flaps. Hold the approach speed with the throttle by hand (no autothrottle), and arm the approach mode (APPR) or land by hand."],
+  approach:["على الاقتراب النهائي من ارتفاع الدورة المعتاد، والقلابات كاملة، ووضع الاقتراب (APPR) يتبع مسار الهبوط. ثبّت سرعة الاقتراب بالدفع بيدك (لا دفع آلي)، ثم افصل الطيار الآلي وهبّط يدوياً.","On final from the usual pattern altitude, with full flaps and the approach mode (APPR) following the glide path. Hold the approach speed with the throttle by hand (no autothrottle), then disconnect the autopilot and land by hand."],
   cruise:["طيران حر على ارتفاع الرحلة، والطيار الآلي يثبّت الارتفاع والاتجاه. اضبط الدفع بيدك، فالسيسنا بلا دفع آلي.","A free flight at cruising altitude, with the autopilot holding the altitude and heading. Set the throttle by hand: the Cessna has no autothrottle."],
   engineout:["سيتوقف المحرك الوحيد بعد الإقلاع بقليل. أنزل الأنف فوراً للحفاظ على السرعة، واهبط أمامك مباشرة.","The only engine will stop shortly after liftoff. Lower the nose at once to keep your airspeed, and land straight ahead."]};
 const C7F_HELP={
@@ -122,14 +122,19 @@ function c7FlySetup(el){
    The autopilot's selected altitude at the start of the approach (the pattern altitude) and of the cruise (the cruise table's row) is a
    fact that waits for review: s.c7altHide keeps it off every readout (the autopilot panel's ALT window, the selected-altitude box and
    bug of the panel and of the compact HUD) until FPH_PROV marks the scenario's altitude show-safe (AMENDMENTS B1). The autopilot still
-   holds it; the flag goes once the selected altitude is the student's (an ALT press) or follows the aircraft (autopilot off, flyDom). */
+   holds it; the flag goes once the selected altitude is the student's (an ALT press) or follows the aircraft (autopilot off, flyDom).
+   The approach starts with the approach mode armed: the start is on the localizer and the glide path at the throttle FPH_PROV solves
+   for a steady descent on it (scn.approach.n1), so the autopilot couples at once and follows the glide path at the approach speed; in
+   ALT hold at that throttle, without auto-thrust, the speed would bleed off and 161's speed limit on the climb would let it sink with
+   ALT still showing. The student holds the speed with the throttle and lands by hand (FPT's c172 approach pilot arms APPR at its
+   first tick, the same flight). */
 const c7AltSourced=n=>{ const A=FPH_AC.c172, R=A&&A.scn&&A.scn[n]; if(!R||R.alt===undefined) return false; let p=null; try{ p=FPH_PROV.c172["FPH_AC.c172.scn."+n+".alt"]; }catch(e){} return !(p&&p.show===true); };
 const c7AltHid=s=>!!(s&&s.c7altHide);
 (function(){
   const o=fphScenario;
   fphScenario=function(key,name,op){ if(!c7Key(key)) return o.apply(this,arguments);
     op=Object.assign({},op||{}); op.fuel=op.fuel==="full"?"full":"std"; op.payload=0; const s=o.call(this,key,name,op);
-    if(s&&s.ap&&c7AltSourced(s.scn)) s.c7altHide=true; return s; };
+    if(s&&s.ap&&c7AltSourced(s.scn)) s.c7altHide=true; if(s&&s.ap&&s.scn==="approach") s.ap.appr=true; return s; };
 })();
 /* no trip for the Cessna (the destinations assume an airliner's cruise): a local flight from the chosen airport */
 (function(){
@@ -296,7 +301,7 @@ const C7F_B={
   overrun:["خرجت الطائرة من نهاية المدرج. خفّف الدفع إلى الأدنى واضغط الفرامل مبكراً.","The aircraft ran off the end of the runway. Close the throttle and brake earlier."]};
 const C7F_BR={
   takeoff:["أهلاً، أنا ميسلون مساعدك في الإقلاع. ادفع الدفع إلى الأقصى وحرّر الفرامل، وعند سرعة الرفع اسحب العصا بلطف، ثم اصعد بسرعة أفضل معدل صعود.","Hi, I'm Maysaloon, your takeoff assistant. Push the throttle to full and release the brakes; at rotation speed pull the stick gently, then climb at the best rate-of-climb speed."],
-  approach:["أنت على مسار الهبوط والقلابات كاملة. ثبّت سرعة الاقتراب بالدفع، وفعّل وضع الاقتراب أو هبّط يدوياً.","You are on the glide path with full flaps. Hold the approach speed with the throttle, and arm the approach mode or land by hand."],
+  approach:["أنت على مسار الهبوط والقلابات كاملة، والطيار الآلي يتبعه. ثبّت سرعة الاقتراب بالدفع، ثم افصل الطيار الآلي قرب الأرض وهبّط يدوياً.","You are on the glide path with full flaps, and the autopilot is following it. Hold the approach speed with the throttle, then disconnect the autopilot near the ground and land by hand."],
   cruise:["رحلة حرة. جرّب الطيار الآلي والكاميرات، والسيسنا بلا دفع آلي، فاضبط الدفع بيدك.","A free flight. Try the autopilot and the cameras; the Cessna has no autothrottle, so set the throttle by hand."],
   engineout:["في هذا الإقلاع سيتوقف المحرك بعد الإقلاع بقليل. أنزل الأنف فوراً للحفاظ على السرعة، واهبط أمامك مباشرة.","In this takeoff the engine will stop shortly after liftoff. Lower the nose at once to keep your airspeed, and land straight ahead."]};
 /* the lines with a verified fact in them (built once: the fact's text is fixed) */
@@ -391,7 +396,7 @@ const C7F_ATC={
     ex:{ar:"اصعد إلى ارتفاع الدورة المعتاد، ثم دُر يساراً في دورة المطار حول المدرج 36.",en:"Climb to the usual pattern altitude, then fly a left-hand traffic pattern around runway 36."},
     expect:{ar:"اصعد بسرعة أفضل معدل صعود.",en:"Climb at the best rate-of-climb speed."}},
   app:{en:"Birjis one, runway three six, cleared to land.",
-    ex:{ar:"مصرّح بالهبوط على المدرج 36. أنت على الاقتراب النهائي من ارتفاع الدورة المعتاد: ثبّت سرعة الاقتراب بالدفع، وفعّل APPR أو هبّط يدوياً.",en:"Cleared to land runway 36. You are on final from the usual pattern altitude: hold the approach speed with the throttle, and arm APPR or land by hand."},
+    ex:{ar:"مصرّح بالهبوط على المدرج 36. أنت على الاقتراب النهائي من ارتفاع الدورة المعتاد: ثبّت سرعة الاقتراب بالدفع، ثم هبّط يدوياً.",en:"Cleared to land runway 36. You are on final from the usual pattern altitude: hold the approach speed with the throttle, then land by hand."},
     expect:{ar:"ثبّت سرعة الاقتراب بالدفع.",en:"Hold the approach speed with the throttle."}},
   cru:{en:"Birjis one, radar contact. Maintain VFR.",
     ex:{ar:"مراقبة الرادار مفعّلة. واصل الطيران بالرؤية (VFR) على ارتفاعك الحالي.",en:"Radar contact. Keep flying by sight (VFR) at your present altitude."},
