@@ -1278,12 +1278,13 @@ LAB.crosswind=function(P){
     streaks(g,b,wdir,st.ws,st.t,C); rwyTop(g,cx,ry0,ry1,rw,C,M,"27");
     /* windsock */ var sx=cx+rw*1.8, sy=b.y+b.h*0.25; ln(g,[[sx,sy],[sx,sy+b.h*0.18]],C.muted,2); var sl=Math.min(30,8+st.ws*1.2), wob=Math.sin(st.t*6)*0.06;
     g.save(); g.translate(sx,sy); g.rotate(wdir-PI/2+wob); g.fillStyle=C.fuel; g.beginPath(); g.moveTo(0,-5); g.lineTo(sl,-3); g.lineTo(sl,3); g.lineTo(0,5); g.closePath(); g.fill(); g.restore();
+    /* the aircraft first, so the wind vectors and their value plates stay on top of it */ K.top(g,cx,ry1-rw*2.2,rw*1.3,0,C,{fill:C.accent});
     /* the wind vector at the touchdown zone and its components */ var ox=cx, oy=b.y+b.h*0.62, Lk=Math.min(b.w*0.5,b.h*0.42)/35, vx=-Math.sin(wdir)*st.ws*Lk, vy=Math.cos(wdir)*st.ws*Lk;
     if(st.ws>0){ vec(g,ox+vx,oy+vy,-vx,-vy,C.ctrl,C,M,null,{}); ln(g,[[ox+vx,oy+vy],[ox+vx,oy]],K.alpha(C.power,0.4),1,[3,3]);
       if(Math.abs(c.x)>0.5) vec(g,ox+vx,oy,-vx,0,C.power,C,M,null,{}); if(Math.abs(c.h)>0.5) vec(g,ox,oy+vy,0,-vy,c.h>=0?C.hyd:C.fuel,C,M,null,{});
-      K.plate(g,"XW "+nf(Math.abs(c.x))+" kt",ox+vx/2,oy-M.fs*1.1*(vy<0?1:-1),C,{s:M.sm,m:true,c:C.power,line:C.power,box:[b.x,b.x+b.w]});
-      K.plate(g,(c.h>=0?"HW ":"TW ")+nf(Math.abs(c.h))+" kt",ox+(vx>0?-1:1)*M.fs*3.4,oy+vy/2,C,{s:M.sm,m:true,c:c.h>=0?C.hyd:C.fuel,line:c.h>=0?C.hyd:C.fuel,box:[b.x,b.x+b.w]}); }
-    K.top(g,cx,ry1-rw*2.2,rw*1.3,0,C,{fill:C.accent});
+      /* on a phone the two values are in the chip row under the runway; the plates would sit on the aircraft */
+      if(!M.ph){ K.plate(g,"XW "+nf(Math.abs(c.x))+" kt",ox+vx/2,oy-M.fs*1.1*(vy<0?1:-1),C,{s:M.sm,m:true,c:C.power,line:C.power,box:[b.x,b.x+b.w]});
+        K.plate(g,(c.h>=0?"HW ":"TW ")+nf(Math.abs(c.h))+" kt",ox+(vx>0?-1:1)*M.fs*3.4,oy+vy/2,C,{s:M.sm,m:true,c:c.h>=0?C.hyd:C.fuel,line:c.h>=0?C.hyd:C.fuel,box:[b.x,b.x+b.w]}); } }
     if(cw){ var cb={x:W-M.pad-cw,y:y0+M.sm+6,w:cw,h:H-y0-M.pad-M.sm*3-12}, R=Math.min(cb.w*0.92,cb.h*0.95), px=cb.x+cb.w*0.04, py=cb.y+cb.h*0.97, k=R/35;
       /* quarter chart: crosswind along x, headwind up */ for(var s=10;s<=30;s+=10){ g.save(); g.strokeStyle=K.alpha(C.ink,0.2); g.lineWidth=1; g.beginPath(); g.arc(px,py,s*k,-PI/2,0); g.stroke(); g.restore(); K.tx(g,nf(s),px+s*k+2,py+M.sm*0.7,{c:C.muted,s:M.sm,m:true,a:"left"}); }
       for(var an=0;an<=90;an+=30){ var aa=-PI/2+an*DEG; ln(g,[[px,py],[px+Math.cos(aa)*R,py+Math.sin(aa)*R]],K.alpha(C.ink,0.15),1); }
