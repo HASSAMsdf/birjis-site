@@ -251,10 +251,12 @@ const cockpitCheck = (code) => { const s = cockpitModeSentences().filter((x) => 
 // ---------- flight: the Cessna 172 entries of the simulator's aircraft-keyed tables, every number with its provenance (B1)
 // the aircraft-keyed tables of the flight code that get a c172 entry (tests/fly_phys_test.js checks this list against the code)
 export const FLIGHT_TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"];
-// needs_review facts outside content/facts.d/flight.json whose value the D1 research read on the source page; the report must name them
+// needs_review facts outside content/facts.d/flight.json whose value the D1 research read on the source page. Each is accepted only with a
+// row in the D1 record's "## Proposals that already exist" table (docs/factcheck/flight-facts.md: where it was read) and with its own
+// loc and note no longer marking it unread ("verify", «من الذاكرة»); a mention elsewhere in the report is not enough
 const SOURCED_ELSEWHERE = {
-  "pattern.altitude_typical": "docs/factcheck/flight-facts.md: confirmed on AIM 4-3-3 (propeller-driven aircraft)",
-  "glide.nm_per_1000ft": "docs/factcheck/flight-facts.md: agrees with IM Fig. 3-1 Maximum Glide (a graph only)" };
+  "pattern.altitude_typical": "AIM 4-3-3 Traffic Patterns (propeller-driven aircraft): content/facts.d/P063.json",
+  "glide.nm_per_1000ft": "IM Figure 3-1 Maximum Glide, p. 3-14 (a graph, read off it): content/facts.d/P095.json" };
 // unit definitions (exact, by definition; none is an aircraft number): international pound and inch, US gallon, mechanical horsepower
 const UNIT = { LB: 0.45359237, IN: 0.0254, GAL_L: 3.785411784, NM: 1852 };
 // what the flight code itself uses, read from the real files in a vm: the airliner entries (shared values), the simulator's constants,
@@ -278,7 +280,7 @@ async function flightCode() {
   // the D1 record (docs/factcheck/flight-facts.md, its "## New keys" table) lists every flight fact read on its source page. Each must
   // still be a fact, every key of content/facts.d/flight.json must be in it, and the airspeed calibration rows used are exactly the
   // listed ones: a deleted row would otherwise change the indication table, the solves and the throttles without a word
-  const D1 = /\n## New keys[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1KEYS = D1 ? [...D1[1].matchAll(/^\| `([a-z0-9_.]+)` \|/gm)].map((m) => m[1]) : [];
+  const EXIST = /\n## Proposals that already exist[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1 = /\n## New keys[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1KEYS = D1 ? [...D1[1].matchAll(/^\| `([a-z0-9_.]+)` \|/gm)].map((m) => m[1]) : [];
   if (!D1KEYS.length) throw new Error("flight: docs/factcheck/flight-facts.md has no \"## New keys\" table of keys");
   { const gone = D1KEYS.filter((k) => !FM[k]), unlisted = [...FLIGHT].filter((k) => !D1KEYS.includes(k)), asiF = FL.filter((f) => /^asi\.kcas_flaps/.test(f.key)).map((f) => f.key), asiR = D1KEYS.filter((k) => /^asi\.kcas_flaps/.test(k));
     if (gone.length) throw new Error(`flight: ${gone.join(", ")}: listed in docs/factcheck/flight-facts.md (read on the source page in D1) but no longer a fact`);
@@ -291,7 +293,10 @@ async function flightCode() {
     if (use === "review" && f.status !== "verified") {
       if (f.status !== "needs_review") throw new Error(`flight: ${k} is ${f.status}`);
       if (!SRC.has(f.source_id)) throw new Error(`flight: ${k}: source ${f.source_id} is not in content/sources.json`);
-      if (!FLIGHT.has(k) && !(SOURCED_ELSEWHERE[k] && REPORT.includes("`" + k + "`"))) throw new Error(`flight: ${k} is needs_review outside content/facts.d/flight.json and no source read for it is on record (B1 sourced)`); }
+      if (!FLIGHT.has(k)) {
+        if (!SOURCED_ELSEWHERE[k]) throw new Error(`flight: ${k} is needs_review outside content/facts.d/flight.json and not in SOURCED_ELSEWHERE (B1 sourced: no source read for it is on record)`);
+        if (!EXIST || !new RegExp("^\\| `" + k.replace(/\./g, "\\.") + "` \\|[^|\n]*\\|[^|\n]*\\|\\s*[^|\\s][^|\n]*\\|", "m").test(EXIST[1])) throw new Error(`flight: ${k} has no row (with the page read) in the "Proposals that already exist" table of docs/factcheck/flight-facts.md (B1 sourced)`);
+        if (/verify/i.test(f.loc || "") || /من الذاكرة/.test(f.note || "")) throw new Error(`flight: ${k}: its own loc or note still marks it unread ("verify" / «من الذاكرة»); correct the record to the page read (B1 sourced)`); } }
     return f.value; };
   const num = (k, use) => { const v = fact(k, use); if (typeof v !== "number") throw new Error(`flight: ${k} must be a number, it is ${JSON.stringify(v)}`); return v; };
   const range = (k, use) => { const m = /^\s*(-?[0-9.]+)\s*[–-]\s*(-?[0-9.]+)\s*$/.exec(String(fact(k, use))); if (!m) throw new Error(`flight: ${k} must be a range a–b`); return [+m[1], +m[2]]; };

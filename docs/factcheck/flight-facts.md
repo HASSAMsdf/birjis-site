@@ -107,7 +107,8 @@ The research confirmed these values on the page named below. The existing entrie
 | `isa.sl_press_hpa` | `content/facts.d/P045.json` (needs_review) | 1013.2 hPa | PHAK 25C p. 4-3 (Fig. 4-3) and p. 11-2 | PHAK prints millibars (mb), the same as hPa; the existing unit stays |
 | `isa.temp_lapse` | `content/facts.d/P045.json` (needs_review) | 2 °C per 1,000 ft | PHAK 25C p. 4-3 (Fig. 4-3) and p. 11-2 | PHAK says «approximately», up to 36,000 ft |
 | `isa.press_lapse` | `content/facts.d/P045.json` (needs_review) | 1 inHg per 1,000 ft | PHAK 25C p. 4-3 (Fig. 4-3) and p. 11-2 | PHAK says «approximately», up to 10,000 ft |
-| `pattern.altitude_typical` | `content/facts.d/P063.json` (needs_review) | 1000 ft AGL | AIM 4-3-3 Traffic Patterns (propeller-driven aircraft) | AIM itself states it, so the AC 90-66 caveat in the existing loc is not needed |
+| `pattern.altitude_typical` | `content/facts.d/P063.json` (needs_review) | 1000 ft AGL | AIM 4-3-3 Traffic Patterns (propeller-driven aircraft) | AIM itself states it, so the AC 90-66 caveat in the existing loc is not needed (loc and note corrected later, see the last section) |
+| `glide.nm_per_1000ft` | `content/facts.d/P095.json` (needs_review) | 1.5 NM per 1,000 ft AGL | IM Section 3, Figure 3-1 Maximum Glide, p. 3-14 (PDF 67) | a graph only (68 KIAS, propeller windmilling, flaps up, zero wind): its line reaches 12,000 ft at about 18 NM, so the value is a reading of the graph; no ratio is printed (see «Not found»). Row added by the D2–D5 fixer from the D1 research notes, see the last section |
 | `pattern.crosswind_turn_within` | `content/facts.d/P063.json` (needs_review) | 300 ft | AIM 4-3-3, key to the single-runway pattern figure, 5th item | the July 2026 AIM HTML numbers its figures inconsistently; cite the figure by title |
 | `pattern.exit_angle` | `content/facts.d/P063.json` (needs_review) | 45 ° | AIM 4-3-3, key to the single-runway pattern figure, 6th item | same figure-number caveat |
 
@@ -139,3 +140,12 @@ An independent checker re-read all 71 keys against IM pages it rendered itself f
 3. **Near-verbatim Cessna phrases in this table** (`stall_warning.margin`, `dim.height`, `flaps.takeoff_max`). Confirmed against IM pp. 4-30, 1-3 Note 6 and 4-25. Reworded in our own words; the definition phrase in the `weight.empty_standard` row was reworded too. The remaining overlaps with the IM text are figure titles and condition labels (for example "Airspeed Calibration, normal static source"), kept as names.
 
 Unchanged: values, units, statuses, source ids and the generated app data (`C7D.facts` carries no notes or locs). After the fixes: `node scripts/validate-content.mjs` → `warnings=85`, `engineer=100 pilot=100 parts=100 errors=0`; `node tools/legacy/c172_gen.mjs --check` → OK.
+
+## Records corrected (D2–D5 fixer, 2026-12-05)
+
+The flight generator (`tools/legacy/c172_gen.mjs --target flight`) uses two needs_review keys that live outside `flight.json`: `glide.nm_per_1000ft` (the engine-off drag polar) and `pattern.altitude_typical` (the start of the approach scenario). Their own entries still said they were typed from memory, so their records were brought in line with what the D1 research read (values, units, sources and statuses unchanged):
+
+- `pattern.altitude_typical` (`content/facts.d/P063.json`): `loc` now names AIM 4-3-3 and the edition read; the note no longer says «من الذاكرة». The D1 research notes quote the AIM line for propeller-driven aircraft (1,000 ft AGL), and the fixer found the same line in the AIM HTML page the research downloaded.
+- `glide.nm_per_1000ft` (`content/facts.d/P095.json`): `loc` now names IM Figure 3-1, p. 3-14, and says it is a graph with no printed ratio; the note says the value is a reading of that graph. The D1 research notes read the line at about 18 NM for 12,000 ft; the fixer looked at the same rendered page and reads the same. It is listed in the table above for that reason; «Not found» still records that no ratio is printed.
+
+The generator now accepts a needs_review key outside `flight.json` only when it has a row in the «Proposals that already exist» table above, and its own `loc` and note no longer mark it unread («verify», «من الذاكرة»). Both stay needs_review until a reviewer confirms them.

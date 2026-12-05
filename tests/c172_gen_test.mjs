@@ -199,6 +199,8 @@ if (FLF) {
       ["a sourced input deleted (dim.wingspan)", ...json("content/facts.d/flight.json", (a) => a.splice(a.findIndex((x) => x.key === "dim.wingspan"), 1)), /dim\.wingspan: listed in .*no longer a fact/],
       ["a verified input deleted (speed.best_glide)", ...json("content/facts/c172s.json", (a) => a.splice(a.findIndex((x) => x.key === "speed.best_glide"), 1)), /fact speed\.best_glide is missing/],
       ["a verified input downgraded (speed.vne → needs_review)", ...json("content/facts/c172s.json", (a) => { a.find((x) => x.key === "speed.vne").status = "needs_review"; }), /speed\.vne is needs_review; this value needs a verified fact/],
+      ["an outside sourced key whose own note says it was typed from memory again (glide.nm_per_1000ft)", ...json("content/facts.d/P095.json", (a) => { const e = a.find((x) => x.key === "glide.nm_per_1000ft"); e.note += "؛ من الذاكرة"; }), /glide\.nm_per_1000ft: its own loc or note still marks it unread/],
+      ["an outside sourced key without its row in the D1 «already exist» table (pattern.altitude_typical)", "docs/factcheck/flight-facts.md", () => fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8").replace(/^\| `pattern\.altitude_typical` \|.*\n/m, ""), /pattern\.altitude_typical has no row \(with the page read\)/],
       ["a flight fact without its D1 record (perf.roc_sl's row removed from the report)", "docs/factcheck/flight-facts.md", () => fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8").replace(/^\| `perf\.roc_sl` \|.*\n/m, ""), /perf\.roc_sl: in content\/facts\.d\/flight\.json but not in the D1 record/],
     ];
     const res = [];
