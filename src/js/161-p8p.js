@@ -179,13 +179,14 @@ function fphThrust(s,i,fall,rev,ias){
    The throttle (n1) sets the manifold fraction m = m0 + (1-m0)*throttle (0 when the engine is stopped). The propeller turns where it absorbs what the
    engine gives (engine power proportional to RPM, propeller power coefficient falling as 1-(J/Jz)^2): RPM^2 = rpmS^2*m*sigma^(lapse-1) + (60*V/(D*Jz))^2,
    so a stopped engine leaves the windmilling RPM. Shaft power = P*RPM/rpm*sigma^lapse*m. Thrust: the actuator disc with the profile efficiency etaP
-   (etaP*power = T*w, T = 2*rho*Ad*(w-V)*w; w in closed form). The glide polar (CD0) holds the windmilling propeller's drag, so shaft power takes
+   (etaP*power = T*w, T = 2*rho*Ad*(w-V)*w; w in closed form); below the advance ratio Jb (J = V/(n*D)) the profile efficiency falls linearly to
+   etaS*etaP standing still (a fixed-pitch blade works far from its design angle there). The glide polar (CD0) holds the windmilling propeller's drag, so shaft power takes
    dCDwm*q*S of it back off (all of it once the power is at least that drag times V). The shared ceiling taper applies. */
 function fphProp(s,at,V,qd){
   const A=s.A, P=A.prop, wm=P.dCDwm*qd*A.S, tp=fphTaper(s.p.y/FPH_FT,fphCeilFt(s)), nw=60*V/(P.D*P.Jz);
   for(let i=0;i<A.n;i++){
     const m=s.eng[i]?P.m0+(1-P.m0)*fphClamp(s.n1[i],0,1):0, rpm=Math.sqrt(P.rpmS*P.rpmS*m*Math.pow(at.dens,P.lapse-1)+nw*nw), pw=P.P*rpm/P.rpm*Math.pow(at.dens,P.lapse)*m;
-    let T=0; if(pw>0){ const pe=P.etaP*pw, K=pe/(2*at.rho*P.Ad), b=V*V*V/27, a=b+K/2, r=Math.sqrt(K*(K/4+b)); T=pe/(V/3+Math.cbrt(a+r)+Math.cbrt(b*b/(a+r))); }
+    let T=0; if(pw>0){ const J=60*V/(rpm*P.D), pe=P.etaP*(P.etaS!==undefined&&J<P.Jb?P.etaS+(1-P.etaS)*J/P.Jb:1)*pw, K=pe/(2*at.rho*P.Ad), b=V*V*V/27, a=b+K/2, r=Math.sqrt(K*(K/4+b)); T=pe/(V/3+Math.cbrt(a+r)+Math.cbrt(b*b/(a+r))); }
     s.rpm[i]=rpm; s.pw[i]=pw; s.pT[i]=(T+(pw>=wm*V?1:pw/(wm*V))*wm)*tp;
   }
 }

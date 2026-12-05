@@ -260,6 +260,32 @@ export const FLIGHT_TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FA
 const SOURCED_ELSEWHERE = {
   "pattern.altitude_typical": "AIM 4-3-3 Traffic Patterns (propeller-driven aircraft): content/facts.d/P063.json",
   "glide.nm_per_1000ft": "IM Figure 3-1 Maximum Glide, p. 3-14 (a graph, read off it): content/facts.d/P095.json" };
+// the number-free installer of the flight file: copies each FPH_PROV.c172 value, then FIXED, into its table when the table exists
+const installCode = (FIXED) => `(function(P,FIXED){
+  var out={};
+  function put(p,v){ var k=p.split("."), last=k.pop(), o=out; k.forEach(function(n){ o=o[n]=o[n]||{}; }); o[last]=v; }
+  Object.keys(P).forEach(function(p){ if(!p.startsWith("@")) put(p,JSON.parse(JSON.stringify(P[p].v))); });
+  Object.keys(FIXED).forEach(function(p){ put(p,FIXED[p]); });
+  ${FLIGHT_TABLES.map((t) => `if(typeof ${t}!=="undefined") ${t}.c172=out.${t}.c172;`).join("\n  ")}
+})(FPH_PROV.c172,${JSON.stringify(FIXED)});`;
+// the simulator with the c172 entries made so far: three.js (the page's r128), 161-p8p.js and the installer in a vm. roll(etaS, u) flies the
+// takeoff scenario with that static efficiency and the IM short-field technique (full throttle against the brakes until the throttle is
+// at 0.999, brakes off, rudder on the centre line, a full pull from u KIAS) and gives [ground roll ft, liftoff KIAS], or null
+function flightSim(P, FIXED) {
+  const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "src/js/161-p8p.js"), "utf8"), ctx, { filename: "161-p8p.js" });
+  ctx.FPH_PROV = { c172: P };
+  vm.runInContext(`${installCode(FIXED)}
+function c7roll(eS,u){ FPH_AC.c172.prop.etaS=eS; const s=fphScenario("c172","takeoff"); let z0=null;
+  for(let k=1;k<=60*120;k++){ const i=fphInfo(s); fphSetLever(s,1);
+    if(s.parkBrake){ s.brake=1; if(s.n1[0]>=0.999){ s.parkBrake=false; s.brake=0; z0=s.p.z; } }
+    s.inp.p=s.ground&&z0!==null&&fphKias(s,i.ias)>=u?1:0; s.inp.r=0; s.inp.y=Math.max(-1,Math.min(1,-fphAng(i.hdg)*0.5-s.p.x*0.02));
+    const g=s.ground; fphUpdate(s,1/60); if(g&&!s.ground&&z0!==null) return [(z0-s.p.z)/FPH_FT,fphKias(s,fphInfo(s).ias)]; }
+  return null; }`, ctx);
+  const roll = vm.runInContext("c7roll", ctx);
+  return { roll: (eS, u) => roll(eS, u) };
+}
 // unit definitions (exact, by definition; none is an aircraft number): international pound and inch, US gallon, mechanical horsepower
 const UNIT = { LB: 0.45359237, IN: 0.0254, GAL_L: 3.785411784, NM: 1852 };
 // what the flight code itself uses, read from the real files in a vm: the airliner entries (shared values), the simulator's constants,
@@ -315,6 +341,11 @@ async function flightCode() {
   const at = (k) => P[k].v;
   const lerp = (xs, ys, x) => { let i = 0; while (i < xs.length - 2 && x > xs[i + 1]) i++; const t = (x - xs[i]) / (xs[i + 1] - xs[i]); return ys[i] + (ys[i + 1] - ys[i]) * t; };
   const AC = "FPH_AC.c172.", B737 = A.AC.b737;
+
+  // the strings and flags (no number): the name, the flight-deck family D9 draws ("ga"), and the flags D4/D5 read (fixed gear, no
+  // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust)
+  const FIXED = { "FPH_AC.c172.name": "Cessna 172S", "FD_FAMILY.c172": "ga", "FPH_AC.c172.fixedGear": true, "FPH_AC.c172.noReverse": true, "FPH_AC.c172.athr": false, "FPH_AC.c172.autoland": false,
+    "FPH_AC.c172.alphaFloor": false, "FPH_AC.c172.scn.approach.athr": false };
 
   // ---- weight, wing
   const Wlb = num("weight.max_takeoff_landing", "verified"), WL = num("loading.wing", "verified"), PWR = num("engine.power", "verified");
@@ -451,6 +482,11 @@ async function flightCode() {
   const SOLVE_TO = "level flight at the cruise row's TAS and power, and perf.roc_sl at Vy (KIAS → KCAS, sea level, full throttle, flaps up, 2550 lb); the propeller's T·V/power then lies inside phak.prop_efficiency_range at both";
   put(AC + "prop.etaP", "solve", SOLVE_IN, "actuator-disc profile efficiency: the root in (0, 1) of the climb balance once dCDwm is taken from the cruise balance", etaP, { to: SOLVE_TO });
   put(AC + "prop.dCDwm", "solve", [...SOLVE_IN, R(AC + "prop.etaP")], "drag coefficient of the windmilling propeller inside CD0: (cruise drag − cruise thrust) / (q·S) at the row", dCDwm, { to: SOLVE_TO });
+  // below the advance ratio of the Vy climb point the profile efficiency falls linearly to etaS·etaP standing still (fphProp): a fixed-pitch
+  // blade works far from its design angle at low speed. From that point up the factor is 1, so the climb and cruise balances above hold
+  const Jb = put(AC + "prop.Jb", "solve", [F("speed.vy_sl"), R(AC + "asi"), R(AC + "prop.rpmS"), R(AC + "prop.Jz"), R(AC + "prop.D")],
+    "advance ratio J = 60·V/(RPM·D) at the Vy climb point (sea level, full throttle, flaps up; RPM by the engine law): the static blend of fphProp ends there",
+    60 * VY / (Math.sqrt(rpmS * rpmS + (60 * VY / (D * Jz)) ** 2) * D), { to: "perf.roc_sl at Vy as the etaP solve has it (the blend factor is 1 from the climb point up)" });
 
   // ---- geometry: the drawn model (content/c172/model-nodes.json, the C7M boxes) placed as 186j places it, and the CG range
   const GEO = rd("content/c172/model-nodes.json").geometry, box = (id) => { const g = GEO[id]; if (!g) throw new Error(`flight: model part ${id} missing from content/c172/model-nodes.json`); return g; };
@@ -521,15 +557,38 @@ async function flightCode() {
   // in ground effect)
   put(AC + "scn.approach.cas", "sourced", [R(AC + "vcas")], "approach start airspeed: the approach reference in KCAS", vc.vref);
   put(AC + "scn.approach.x", "formula", [], "start on the extended centre line (no lateral offset, m): on the localizer and the glide path", 0);
-  { const ap = at(AC + "apprFlaps"), sgA = A.dens(pat * FT), rhoA = A.rho(pat * FT), VA = vc.vref * KT / Math.sqrt(sgA), gs = A.RWY.gs * Math.PI / 180, qA = 0.5 * rhoA * VA * VA;
-    const DA = qA * S * (CD0v + k * (Wn * Math.cos(gs) / (qA * S) - c) ** 2 + at(AC + "dCDf")[ap]) - Wn * Math.sin(gs), wmA = dCDwm * qA * S;
-    const thr = (m) => { const pw = Pw * Math.sqrt(rpmS * rpmS * m * sgA ** (lapse - 1) + (60 * VA / (D * Jz)) ** 2) / rpmR * sgA ** lapse * m; return momT(etaP * pw, VA, rhoA) + (pw >= wmA * VA ? 1 : pw / (wmA * VA)) * wmA; };
-    if (!(thr(m0) < DA && thr(1) > DA)) throw new Error("flight: the approach glide path needs a throttle outside idle..full");
-    let a = m0, b2 = 1; for (let i = 0; i < 100; i++) { const mid = (a + b2) / 2; if (thr(mid) > DA) b2 = mid; else a = mid; }
-    put(AC + "scn.approach.n1", "solve", [R(AC + "scn.approach.cas"), R("@pattern_ft"), SH("FPH_RWY.gs"), R(AC + "dCDf"), R(AC + "apprFlaps"), R(AC + "CD0"), R(AC + "k"), R(AC + "prop.etaP"), R(AC + "prop.dCDwm"), R(AC + "prop.Jz"), R(AC + "prop.m0"), R(AC + "mass"), R(AC + "S"), "code:fphProp, fphStep drag, fphAtm"],
-      "approach throttle: thrust = drag − W·sin(glide slope) at the start airspeed, height and flaps (bisection on the manifold fraction m, then (m − m0)/(1 − m0))", ((a + b2) / 2 - m0) / (1 - m0), { to: "a steady descent on the glide slope at the approach reference, flaps 30, from the pattern height" }); }
   put(AC + "scn.cruise.n1", "solve", [R("@cruise_m"), R(AC + "prop.m0")], "cruise throttle: the cruise row's manifold fraction as (m − m0)/(1 − m0)", (mC - m0) / (1 - m0), { to: "the cruise row's power and RPM at its altitude and true airspeed (level flight, by the propeller solve)" });
   put(AC + "scn.engineout.agl", "sourced", [R(AC + "b"), "code:fphStep ground effect exp(−h/(0.25·b))"], "the engine fails when the aircraft, airborne after the takeoff, climbs through one wingspan above the runway (m): out of ground effect (fphStep's ground-effect term is under 2 % there), in the initial climb", b);
+
+  // ---- the static efficiency etaS, flown in the simulator itself (161-p8p.js with the entries so far, in a vm): the takeoff scenario (its
+  //  flaps are the IM short-field flaps) with the IM short-field technique: full throttle against the brakes until the engine is at full
+  //  power, brakes off, then a full pull at the airspeed that makes the liftoff speed.short_liftoff_2550 (regula falsi on that airspeed,
+  //  around the last one found when that brackets it); etaS so that the ground roll is perf.to_ground_roll (regula falsi on etaS), kept to
+  //  3 decimals
+  const LOK = num("speed.short_liftoff_2550", "review"), ROLL = num("perf.to_ground_roll", "review"), simA = flightSim(P, FIXED);
+  if (at(AC + "flaps")[at(AC + "scn.takeoff.flaps")] !== "10" || !/قلابات 10°/.test(String(fx("speed.short_liftoff_2550").note || ""))) throw new Error("flight: the takeoff scenario's flaps are not the short-field flaps of speed.short_liftoff_2550 (10°)");
+  const falsi = (f, a, b, tol, what, fa = f(a), fb = f(b)) => { let side = 0;
+    if (!(fa.e < 0 && fb.e > 0)) throw new Error(`flight: ${what}: no root between ${a} and ${b}`);
+    for (let i = 0; i < 40; i++) { const m = (a * fb.e - b * fa.e) / (fb.e - fa.e), fm = f(m); if (Math.abs(fm.e) <= tol) return { x: m, ...fm };
+      if (fm.e < 0) { a = m; fa = fm; if (side === -1) fb = { ...fb, e: fb.e / 2 }; side = -1; } else { b = m; fb = fm; if (side === 1) fa = { ...fa, e: fa.e / 2 }; side = 1; } }
+    throw new Error(`flight: ${what}: did not converge`); };
+  let uLast = null;
+  const rollAt = (eS) => { const g = (u) => { const r = simA.roll(eS, u); if (!r) throw new Error("flight: the short-field takeoff did not lift off"); return { e: r[1] - LOK, roll: r[0] }; }, what = `the pull airspeed for a liftoff at ${LOK} KIAS`;
+    let r = null; if (uLast !== null) { const a = uLast - 1.5, b = uLast + 1.5, fa = g(a), fb = fa.e < 0 ? g(b) : null; if (fb && fb.e > 0) r = falsi(g, a, b, 0.1, what, fa, fb); }
+    if (!r) r = falsi(g, LOK - 20, LOK, 0.1, what); uLast = r.x; return r.roll; };
+  const eS0 = falsi((eS) => ({ e: rollAt(eS) - ROLL }), 1, 0.2, 1, "the static efficiency for perf.to_ground_roll").x;
+  const etaS = put(AC + "prop.etaS", "solve", [F("perf.to_ground_roll"), F("speed.short_liftoff_2550"), R(AC + "prop.Jb"), R(AC + "prop.etaP"), R(AC + "scn.takeoff.flaps"), R(AC + "cal"), "code:161-p8p.js (fphScenario takeoff, fphUpdate, fphKias) flown in a vm"],
+    "profile efficiency standing still, as a fraction of etaP (fphProp blends it to 1 at Jb): the root of ground roll(etaS) = perf.to_ground_roll, flown with the IM short-field technique, to 3 decimals", Math.round(eS0 * 1000) / 1000,
+    { to: "perf.to_ground_roll with the IM short-field technique (flaps 10°, full throttle before brake release, liftoff at speed.short_liftoff_2550)" });
+  if (!(etaS > 0 && etaS < 1)) throw new Error(`flight: the static efficiency ${etaS} is not inside (0, 1)`);
+  const effOf = (V, rpm) => { const J = 60 * V / (rpm * D); return etaP * (J < Jb ? etaS + (1 - etaS) * J / Jb : 1); };
+  { const ap = at(AC + "apprFlaps"), sgA = A.dens(pat * FT), rhoA = A.rho(pat * FT), VA = vc.vref * KT / Math.sqrt(sgA), gs = A.RWY.gs * Math.PI / 180, qA = 0.5 * rhoA * VA * VA;
+    const DA = qA * S * (CD0v + k * (Wn * Math.cos(gs) / (qA * S) - c) ** 2 + at(AC + "dCDf")[ap]) - Wn * Math.sin(gs), wmA = dCDwm * qA * S;
+    const thr = (m) => { const rpm = Math.sqrt(rpmS * rpmS * m * sgA ** (lapse - 1) + (60 * VA / (D * Jz)) ** 2), pw = Pw * rpm / rpmR * sgA ** lapse * m; return momT(effOf(VA, rpm) * pw, VA, rhoA) + (pw >= wmA * VA ? 1 : pw / (wmA * VA)) * wmA; };
+    if (!(thr(m0) < DA && thr(1) > DA)) throw new Error("flight: the approach glide path needs a throttle outside idle..full");
+    let a = m0, b2 = 1; for (let i = 0; i < 100; i++) { const mid = (a + b2) / 2; if (thr(mid) > DA) b2 = mid; else a = mid; }
+    put(AC + "scn.approach.n1", "solve", [R(AC + "scn.approach.cas"), R("@pattern_ft"), SH("FPH_RWY.gs"), R(AC + "dCDf"), R(AC + "apprFlaps"), R(AC + "CD0"), R(AC + "k"), R(AC + "prop.etaP"), R(AC + "prop.Jb"), R(AC + "prop.etaS"), R(AC + "prop.dCDwm"), R(AC + "prop.Jz"), R(AC + "prop.m0"), R(AC + "mass"), R(AC + "S"), "code:fphProp, fphStep drag, fphAtm"],
+      "approach throttle: thrust = drag − W·sin(glide slope) at the start airspeed, height and flaps (bisection on the manifold fraction m, then (m − m0)/(1 − m0))", ((a + b2) / 2 - m0) / (1 - m0), { to: "a steady descent on the glide slope at the approach reference, flaps 30, from the pattern height" }); }
 
   // ---- checks: kinds, display rule (verified facts only, at any depth), every table has its entry
   const nums = (x) => (typeof x === "number" ? [x] : Array.isArray(x) ? x.flatMap(nums) : x && typeof x === "object" ? Object.values(x).flatMap(nums) : []);
@@ -566,22 +625,11 @@ async function flightCode() {
       // and each number it holds is written in one of those facts as it is: no conversion, midpoint or other derived number is shown
       const stated = new Set(L.filter((i) => i.startsWith("fact:")).flatMap((i) => factNums(FM[i.slice(5)].value))), not = nums(e.v).filter((x) => !stated.has(x));
       if (not.length) throw new Error(`flight: ${key} is shown but ${not.join(", ")} is not a number its facts state (B1: a shown number is a verified fact's own value)`); } }
-  // the strings and flags (no number): the name, the flight-deck family D9 draws ("ga"), and the flags D4/D5 read (fixed gear, no
-  // reverse, no auto-thrust, no autoland flare, no alpha floor; the approach scenario without auto-thrust)
-  const FIXED = { "FPH_AC.c172.name": "Cessna 172S", "FD_FAMILY.c172": "ga", "FPH_AC.c172.fixedGear": true, "FPH_AC.c172.noReverse": true, "FPH_AC.c172.athr": false, "FPH_AC.c172.autoland": false,
-    "FPH_AC.c172.alphaFloor": false, "FPH_AC.c172.scn.approach.athr": false };
   for (const t of FLIGHT_TABLES) if (![...Object.keys(P), ...Object.keys(FIXED)].some((k) => k === t + ".c172" || k.startsWith(t + ".c172."))) throw new Error(`flight: no entry for ${t}.c172`);
 
   // the file: FPH_PROV (all numbers) + a number-free installer (copies each v, then FIXED, into its table)
   const json = JSON.stringify({ c172: P }).replace(/[\u2028\u2029<]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
-  const install = `(function(P,FIXED){
-  var out={};
-  function put(p,v){ var k=p.split("."), last=k.pop(), o=out; k.forEach(function(n){ o=o[n]=o[n]||{}; }); o[last]=v; }
-  Object.keys(P).forEach(function(p){ if(!p.startsWith("@")) put(p,JSON.parse(JSON.stringify(P[p].v))); });
-  Object.keys(FIXED).forEach(function(p){ put(p,FIXED[p]); });
-  ${FLIGHT_TABLES.map((t) => `if(typeof ${t}!=="undefined") ${t}.c172=out.${t}.c172;`).join("\n  ")}
-})(FPH_PROV.c172,${JSON.stringify(FIXED)});`;
-  const inst = (await esbuild.transform(install, { loader: "js", target: ["es2018"], charset: "utf8", minifyWhitespace: true, legalComments: "none" })).code.trim();
+  const inst = (await esbuild.transform(installCode(FIXED), { loader: "js", target: ["es2018"], charset: "utf8", minifyWhitespace: true, legalComments: "none" })).code.trim();
   return header("flight", "content/facts + facts.d (verified facts; needs_review ones only as sourced inputs or solve targets), content/c172/model-nodes.json, and the airliner values of 161-p8p.js / 123-x_fly_deck~fe.js", "the c172 entries of the flight simulator's aircraft-keyed tables, with FPH_PROV")
     + "/* Numbers live ONLY in FPH_PROV.c172 (kind formula / solve / sourced / shared, inputs, formula text, value v; show:true = may be displayed: verified facts only).\n   The installer copies each v into its table when the table exists (161-p8p.js and the fly-deck files load before this one). */\n"
     + `var FPH_PROV=${json};\n${inst}\n`;

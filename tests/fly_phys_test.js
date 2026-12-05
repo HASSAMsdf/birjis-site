@@ -22,9 +22,11 @@
 //     indication table; the limit load factors bound the command and set the over-g warning.
 //  6. calibration (D11), flown in a fresh vm: the 1 g stall (level deceleration at idle, protection off) per detent in KIAS (fphKias)
 //     within ±3 kt of the verified arc lows (green: flaps up, white: full flaps); full-throttle static RPM inside the verified band; the
-//     best glide (engine stopped, a 2 kt sweep) at the verified speed.best_glide; Vy climb ±10 % of perf.roc_sl, cruise ±10 % of the
-//     8000 ft row's KTAS and ground roll ±15 % of perf.to_ground_roll only once those facts are verified: until then each prints
-//     "skipped: fact needs_review" with today's deviation, for information.
+//     best glide (engine stopped, a 2 kt sweep) at the verified speed.best_glide and its glide ratio ±10 % of glide.nm_per_1000ft; Vy
+//     climb ±10 % of perf.roc_sl; cruise ±10 % of the 8000 ft row's KTAS; the ground roll ±15 % of perf.to_ground_roll flown with the IM
+//     short-field technique (flaps 10°, full throttle before brake release, a full pull at the airspeed found by bisection that lifts off at
+//     speed.short_liftoff_2550). These targets are enforced whatever the fact's status: a needs_review fact read on its source is a
+//     calibration target (B1), never a displayed number.
 // --update rewrites the airliner snapshots from today's code: only for an intended airliner change, said so in the commit message.
 // --update-c172 rewrites the c172 snapshots: for an intended c172 physics or scenario change, said so in the commit message.
 'use strict';
@@ -251,12 +253,12 @@ if (H.manifest().includes(C7F)) {
   ok(/set\("flaps",s\.flaps\/\(A\.flaps\.length-1\)\)/.test(fs.readFileSync(path.join(H.ROOT, "src/js/168-p8f~per-frame.js"), "utf8")) && AIR.every((k) => R.FPH_AC[k].flaps.length === 5) && RC.flaps.length === 4,
     "the 3D flaps follow the detent over the last detent (168 flyAircraft): full flaps = 1 for the c172's 4 detents, the airliners' 5 unchanged (/4)");
 
-  // ---- 6. calibration (D11): what the c172 flies against the facts. A target that is still needs_review is reported, not enforced
+  // ---- 6. calibration (D11): what the c172 flies against the facts, enforced for every target fact that exists (verified, or needs_review
+  // read on its source: a calibration target, not a displayed number)
   { const K = H.load(), KC = K.FPH_AC.c172, KI = (s) => K.fphInfo(s), FT = K.FPH_FT, lo = (k) => Number(String(fv(k)).split(/[–-]/)[0]);
     const dev = (got, want) => `${got >= want ? "+" : ""}${(100 * (got - want) / want).toFixed(1)} %`;
-    const target = (key, got, tol, what) => { const f = facts.get(key), want = Number(f.value);
-      if (f.status === "verified") ok(Math.abs(got - want) <= tol * want, `calibration: ${what} ${got.toFixed(1)} within ±${tol * 100} % of ${key} ${want} ${f.unit} (${dev(got, want)})`);
-      else console.log(`info calibration: ${what}: skipped: fact needs_review (${key} ${want} ${f.unit}); today ${got.toFixed(1)}, ${dev(got, want)}`); };
+    const target = (key, got, tol, what) => { const f = facts.get(key), want = f ? Number(f.value) : NaN;
+      ok(f && Number.isFinite(got) && Math.abs(got - want) <= tol * want, `calibration: ${what} ${Number.isFinite(got) ? got.toFixed(1) : got} within ±${tol * 100} % of ${key} ${want} ${f ? f.unit + ", " + f.status : "(no such fact)"} (${dev(got, want)})`); };
     const speedHold = (s, tgt, st) => { const i = KI(s), d = (i.ias - st.prev) * 60; st.prev = i.ias; s.inp.p = Math.max(-0.5, Math.min(0.5, 0.04 * (i.ias - tgt) + 0.15 * d)); };
     // the 1 g stall per detent: level at 1.35 × the stall speed, idle, altitude held by pitch, until alpha passes the stall alpha
     const stall = (f) => { const vs = K.fphSpeeds(K.fphNew("c172", {}), f).vs1g, s = K.fphNew("c172", { pos: [0, 3000 * FT, 0], ias: vs * 1.35, flaps: f, n1: 0 }); s.protect = false; K.fphSetLever(s, 0);
@@ -285,10 +287,22 @@ if (H.manifest().includes(C7F)) {
     // cruise: the cruise scenario (the 8000 ft row's throttle) on autopilot for 150 s; KTAS over the last 30 s
     { const s = K.fphScenario("c172", "cruise"); let tas = 0, n = 0; for (let k = 0; k < 60 * 150; k++) { H.appTick(K, s); K.fphUpdate(s, 1 / 60); if (k >= 60 * 120) { tas += KI(s).tas; n++; } }
       target("perf.cruise_8000_2700_ktas", tas / n, 0.10, `cruise at ${KC.scn.cruise.alt} ft with the row's throttle (${s.rpm[0].toFixed(0)} RPM, ${(s.ff[0] * 3600 / KC.galKg).toFixed(1)} gal/h), KTAS`); }
-    // ground roll: the takeoff scenario and its pilot (rotation at fphSpeeds' vr = 1.2 × the 1 g stall speed)
+    // ground roll, the IM short-field technique: the takeoff scenario (its flaps are the short-field 10°), full throttle against the brakes
+    // until the throttle is at 0.999, brakes off, rudder on the centre line, a full pull from u KIAS; u by bisection so the liftoff is
+    // speed.short_liftoff_2550 (a later pull lifts off faster)
+    { const LOK = Number(fv("speed.short_liftoff_2550")), fly = (u) => { const s = K.fphScenario("c172", "takeoff"); let z0 = null;
+        for (let k = 1; k <= 60 * 120; k++) { const i = KI(s); K.fphSetLever(s, 1);
+          if (s.parkBrake && s.n1[0] >= 0.999) { s.parkBrake = false; s.brake = 0; z0 = s.p.z; }
+          s.inp.p = s.ground && z0 !== null && K.fphKias(s, i.ias) >= u ? 1 : 0; s.inp.r = 0; s.inp.y = Math.max(-1, Math.min(1, -K.fphAng(i.hdg) * 0.5 - s.p.x * 0.02));
+          H.appTick(K, s); const g = s.ground; K.fphUpdate(s, 1 / 60); if (g && !s.ground && z0 !== null) return { roll: (z0 - s.p.z) / FT, lo: K.fphKias(s, KI(s).ias), u }; }
+        return { roll: NaN, lo: NaN, u }; };
+      let a = LOK - 20, b = LOK, r = null; for (let i = 0; i < 10; i++) { const m = (a + b) / 2; r = fly(m); if (r.lo > LOK) b = m; else a = m; }
+      ok(KC.flaps[KC.scn.takeoff.flaps] === "10" && Math.abs(r.lo - LOK) <= 0.5, `calibration: the short-field takeoff (flaps ${KC.flaps[KC.scn.takeoff.flaps]}°, a full pull from ${r.u.toFixed(2)} KIAS) lifts off at ${r.lo.toFixed(2)} KIAS: speed.short_liftoff_2550 ${LOK} ±0.5 kt`);
+      target("perf.to_ground_roll", r.roll, 0.15, "short-field ground roll (IM technique, liftoff at speed.short_liftoff_2550), ft"); }
+    // for information: the takeoff scenario's own pilot (brakes off at 1 s, rotation at fphSpeeds' vr = 1.2 × the 1 g stall speed)
     { const s = K.fphScenario("c172", "takeoff"), z0 = s.p.z, pilot = H.KEY_PILOTS.c172.takeoff(); let roll = NaN;
       for (let k = 1; k <= 60 * 40 && Number.isNaN(roll); k++) { pilot(K, s, (k - 1) / 60); H.appTick(K, s); const g = s.ground; K.fphUpdate(s, 1 / 60); if (g && !s.ground && k > 60) roll = (z0 - s.p.z) / FT; }
-      target("perf.to_ground_roll", roll, 0.15, "takeoff ground roll (brakes off at 1 s, full throttle, takeoff flaps, rotation at 1.2 vs), ft"); }
+      console.log(`info calibration: the takeoff scenario's pilot (brakes off and full throttle at 1 s, rotation at 1.2 vs) rolls ${roll.toFixed(0)} ft (${dev(roll, Number(fv("perf.to_ground_roll")))} of perf.to_ground_roll; not the IM technique)`); }
   }
 }
 
