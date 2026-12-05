@@ -94,10 +94,15 @@ function c7lTutOn(){ try{ const l=lrnCur(); return !!(l&&l._c7); }catch(e){ retu
 /* the daily plan (my journey, and Home's «continue» once the last lesson is done) and the lesson of the day never land on a Cessna
    lesson this copy does not show (c7lShown: its text is here or this deploy publishes it). A copy that shows none of them (production
    while they are drafts, the Claude copies) picks exactly what it picked before the Cessna books were added: the same walk over the 14
-   library books, the same day hash. The journey's per-book list counts the shown lessons only (c7lBookN, 175). */
+   library books, the same day hash. The journey's per-book list counts the shown lessons only (c7lBookN, 175). Home's «continue»
+   card (uiLastLesson, 146) does not offer the last lesson opened when it is a Cessna lesson this copy does not show (only its title
+   and «on the Birjis website» or «under review»): it offers the daily plan's next lesson, as it does once the last one is done. */
 (function(){
-  const oN=nextLessons;
+  const oN=nextLessons, oL=uiLastLesson;
   nextLessons=function(n){ const h=c7lHidden().length; return h?oN(n+h).filter(([b,i])=>c7lShown(b,i)).slice(0,n):oN(n); };
+  uiLastLesson=function(){ let l=null; try{ l=JSON.parse(localStorage.getItem("atlas-lrn")||"null"); }catch(e){}
+    if(l&&LESSONS[l.b]&&LESSONS[l.b][l.i]&&!c7lShown(l.b,l.i)){ const n=nextLessons(1)[0]; return n?{b:n[0],i:n[1],cont:true}:null; }
+    return oL(); };
   uiLessonOfDay=function(){ const P=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(c7lShown(b,i)) P.push([b,i]); }));
     if(!P.length) return null; const p=P[uiHash(P.length,7)]; return {b:p[0],i:p[1]}; };
 })();

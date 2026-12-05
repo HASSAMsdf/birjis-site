@@ -109,6 +109,13 @@ fs.mkdirSync(OUT, { recursive: true });
       }
       L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');
+      // the last lesson opened was a Cessna lesson (titles only here): Home's «continue» card offers a library lesson, not that title
+      const last = await pg.evaluate(() => { lrnOpen('c7p', 47, false); const u = uiLastLesson(); return { a: JSON.parse(localStorage.getItem('atlas-lrn') || 'null'), u, lib: !!(u && LESSONS[u.b] && LESSONS[u.b][u.i] && !LBOOK[u.b].ac) }; });
+      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
+      last.card = await pg.evaluate(() => [...document.querySelectorAll('[data-uih^="lesson:"]')].filter((x) => x.offsetParent).map((x) => x.dataset.uih));
+      ok(last.a && last.a.b === 'c7p' && last.u && !/^c7/.test(last.u.b) && last.lib && last.u.cont && last.card.includes(`lesson:${last.u.b}:${last.u.i}`) && !last.card.some((k) => /^lesson:c7/.test(k)),
+        `lessons: after a Cessna lesson (titles only), Home's «continue» offers the library lesson ${JSON.stringify(last)}`);
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(300);
     } catch (e) { ok(false, `lessons: ${String(e).slice(0, 300)}`); }
     await done(S, 'lessons'); }
   // English: the button, the card and its note in English
