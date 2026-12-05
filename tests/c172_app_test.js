@@ -258,6 +258,37 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(500);
     ok(await pg.evaluate('!C7X.cut&&!GL.clipOn()&&GL.dbg().mats.every(m=>!m.clippingPlanes)&&window.__c7B.mats.every(m=>!m.clippingPlanes)&&!document.getElementById("bCut")&&GLOK'), 'E2: on the A380 no clipping, no plane on its materials or the Cessna\'s, no cut button');
     await pg.evaluate('delete window.__c7B; setAc("c172")'); await pg.waitForTimeout(800);
+    // E3 (186p, C7D.tours from site/v2/viewer/tours.js): the guided tours, a menu in «المزيد». The engine tour: step 1/5 in the lab, its
+    // parts lit, next / previous, its lesson link opens the Cessna book at that lesson and ends the tour; a system step keeps the tour's
+    // parts of that system solid; the last step's button finishes; the tour ends with the aircraft
+    ok(await pg.evaluate('(()=>{ const s=document.querySelector("#uiMore #c7xRow select#c7xTour"); return !!s&&s.options.length===C7D.tours.length+1&&C7D.tours.length===5; })()'), 'E3: the tour menu in «المزيد» lists the five tours');
+    await pg.click('#uiMoreBtn'); await pg.waitForTimeout(300); await pg.selectOption('#c7xTour', 'engine'); await pg.waitForTimeout(1200);
+    const tst = () => pg.evaluate(() => { const b = document.getElementById('c7xBox'), st = b && b.querySelector('.c7xStep'), g = glState();
+      return { tour: C7X.tour, lab: C7X.lab, gl: GLOK, step: st ? st.textContent : '', box: !!b && !b.hidden, more: document.getElementById('uiMore').hidden, grp: g.grp, iso: g.isolate ? [...g.isolate] : null,
+        prev: !!(b && b.querySelector('[data-c7x="tprev"]:disabled')), next: (b && b.querySelector('[data-c7x="tnext"]') || {}).textContent, les: (b && b.querySelector('[data-c7lesson]') || { dataset: {} }).dataset.c7lesson,
+        txt: (b && b.querySelector('.c7xTour > p') || {}).textContent, lit: g.grp ? g.grp.every(id => (GL.dbg().byId[id] || []).some(m => m.visible)) : false }; });
+    const ENG = await pg.evaluate('C7D.tours.find(t=>t[0]==="engine")');
+    let t1 = await tst();
+    ok(t1.tour && t1.step === '1/5' && t1.lab && t1.gl && t1.box && t1.more && t1.prev && t1.txt === ENG[5][0][2] && t1.les === 'E063', 'E3: the engine tour opens at step 1/5 in the lab, its text and its lesson link shown, «المزيد» closed ' + JSON.stringify([t1.step, t1.lab, t1.les]));
+    ok(JSON.stringify(t1.grp) === JSON.stringify(ENG[5][0][1].map(p => 'c7_' + p)) && t1.lit, 'E3: the step\'s parts are lit and shown: ' + JSON.stringify(t1.grp));
+    await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(700); let t2 = await tst();
+    ok(t2.step === '2/5' && !t2.prev && JSON.stringify(t2.grp) === JSON.stringify(ENG[5][1][1].map(p => 'c7_' + p)) && t2.lab, 'E3: «التالي» goes to step 2/5 and lights its parts');
+    await pg.click('[data-c7x="tprev"]'); await pg.waitForTimeout(500); ok((await tst()).step === '1/5', 'E3: «السابق» goes back to step 1/5');
+    // a system step: the fuel tour, out of the lab, the tour's fuel parts solid and everything else faded
+    await pg.evaluate('c7xTour("fuel")'); await pg.waitForTimeout(900); const tf = await tst();
+    const FUEL = await pg.evaluate('[...new Set(C7D.tours.find(t=>t[0]==="fuel")[5].flatMap(s=>s[1]).map(p=>"c7_"+p))].sort()');
+    ok(tf.tour && !tf.lab && tf.step === '1/5' && JSON.stringify((tf.iso || []).sort()) === JSON.stringify(FUEL) && tf.lit && tf.gl, 'E3: a system step (fuel) leaves the lab and keeps the tour\'s fuel parts solid ' + JSON.stringify([tf.step, (tf.iso || []).length]));
+    for (let i = 1; i < 5; i++) { await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(250); }
+    ok((await tst()).next === 'إنهاء', 'E3: the last step\'s button says «إنهاء»'); await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('!C7X.tour&&document.getElementById("c7xBox").hidden&&document.getElementById("c7xTour").value===""&&GLOK'), 'E3: «إنهاء» ends the tour and empties the menu');
+    // the lesson link: the Lessons tab at the tour's lesson (the Cessna book; a title-only frame where this copy has no text)
+    await pg.evaluate('c7xTour("engine")'); await pg.waitForTimeout(700); await pg.click('#c7xBox [data-c7lesson]'); await pg.waitForTimeout(1500);
+    { const r = await pg.evaluate(() => ({ tab: S.tab, cur: typeof lrnCur === 'function' && lrnCur() ? lrnCur().id : null, tour: C7X.tour, lab: C7X.lab, book: typeof lrnCur === 'function' && lrnCur() ? String(LRN.book) : '' }));
+      ok(r.tab === 'learn' && r.cur === 'E063' && !r.tour && !r.lab, 'E3: the engine tour\'s lesson link opens lesson E063 in the Cessna book and ends the tour ' + JSON.stringify(r)); }
+    await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(600);
+    await pg.evaluate('c7xTour("walkaround")'); await pg.waitForTimeout(400); await pg.evaluate('setAc("b747")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('!C7X.tour&&!C7X.lab&&!document.getElementById("c7xBox")&&!document.getElementById("c7xTour")&&GLOK'), 'E3: the tour ends with the aircraft, and an airliner has no tour menu');
+    await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(800);
     // the AI link to a Cessna part from an airliner switches the aircraft first, and back
     await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(400);
     ok(await pg.evaluate('!document.getElementById("bFlow").disabled'), 'the airflow button is back on the A380');
@@ -414,6 +445,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     { const t = await pg.evaluate('[document.getElementById("bCut").textContent,document.getElementById("c7xBox").innerText,document.querySelector("#c7xBox .c7xRng").textContent]');
       ok(t[0] === 'Cutaway' && t[1] && !AR.test(t[1]) && t[2] === 'Cut position', 'English: the cutaway button, box and slider name are English: ' + JSON.stringify(t)); }
     await pg.evaluate('c7xCut(false)'); await pg.waitForTimeout(300);
+    await pg.evaluate('c7xTour("engine")'); await pg.waitForTimeout(700);
+    { const t = await pg.evaluate('[document.getElementById("c7xBox").innerText,getComputedStyle(document.getElementById("c7xBox")).direction,document.querySelector("#c7xTour option[value=\\"engine\\"]").textContent,(document.querySelector("#c7xBox [data-c7lesson]")||{}).textContent]');
+      ok(t[0] && !AR.test(t[0]) && /1\/5/.test(t[0]) && t[1] === 'ltr' && t[2] === 'Inside the IO-360 engine' && /^Lesson: /.test(t[3] || ''), 'English: the tour box, its menu entry and its lesson link are English, left to right: ' + JSON.stringify(t)); }
+    await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('/[\\u0600-\\u06FF]/.test(document.querySelector("#c7xBox .c7xTour p").textContent)'), 'the tour box speaks Arabic again after the switch back');
+    await pg.evaluate('ilSetLang("en"); c7xTourEnd()'); await pg.waitForTimeout(400);
     // the five Cessna part animations: label and description in English
     for (const id of ['c7_aileron', 'c7_elevator', 'c7_rudder', 'c7_wing_flaps', 'c7_propeller']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');

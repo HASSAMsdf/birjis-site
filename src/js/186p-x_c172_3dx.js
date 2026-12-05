@@ -4,10 +4,13 @@
         the pistons and rods driven from the model's cylinders (C7M.CYL);
      E2 the cutaway: one upright clipping plane along the fuselage cuts the shell (paint, stripes, glass) away on the camera's side, the
         cut faces tinted, the inside shown and pickable through the cut (052 hitId), with a slider for where it cuts;
+     E3 the guided tours of site/v2/viewer/tours.js (C7D.tours, written by tools/legacy/c172_gen.mjs with their English): step by step,
+        the step's parts lit and framed, a system step with the tour's parts of that system solid and the rest faded, an engine step in
+        the lab, and a link to the tour's lesson in the Cessna books (186l c7OpenLesson).
    Its controls are a row of «المزيد» (#uiMore, the dock's own menu), drawn only while the Cessna is on screen with 3D: the dock of the
    A380, 747 and 737 is the same markup as before. A box over the view (#c7xBox) says what is on and closes it. Every mode ends when
    the aircraft changes, when the flight borrows the model (GL.lend) and on «إعادة الضبط». */
-const C7X={lab:false,a:0,B:null,cut:false,cutV:50,side:1,plane:null,cutM:null};
+const C7X={lab:false,a:0,B:null,cut:false,cutV:50,side:1,plane:null,cutM:null,tour:null,ts:null};
 const C7X_TXT={
   row:["أدوات سيسنا ثلاثية الأبعاد","Cessna 3D tools"],
   lab:["مختبر المحرك","Engine lab"],
@@ -16,8 +19,16 @@ const C7X_TXT={
   cut:["مقطع","Cutaway"],
   cutN:["مقطع: نصف قشرة الطائرة القريب منك مقطوع لترى ما بداخلها، ووجه القطع ملوَّن. اضغط على أي قطعة داخلها لتفتح بطاقتها.","Cutaway: the half of the aircraft's skin nearest you is cut away to show what is inside, and the cut face is coloured. Tap any part inside to open its card."],
   cutR:["موضع المقطع","Cut position"],
-  cutX:["أغلق المقطع","Close the cutaway"]};
-c7Extra(Object.keys(C7X_TXT).map(k=>C7X_TXT[k]));
+  cutX:["أغلق المقطع","Close the cutaway"],
+  tour:["جولة موجّهة","Guided tour"],
+  tourPick:["اختر جولة","Choose a tour"],
+  prev:["السابق","Previous"],
+  next:["التالي","Next"],
+  fin:["إنهاء","Finish"],
+  exit:["خروج","Exit"],
+  lesson:["الدرس","Lesson"]};
+c7Extra(Object.keys(C7X_TXT).map(k=>C7X_TXT[k]).concat(((typeof C7D!=="undefined"&&C7D.tours)||[]).map(t=>[t[2],t[3]])));   /* the tour titles, for the menu's options */
+const c7xEsc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 /* the lab as the /c172/ viewer shows it: the engine scaled 3.2 times, its origin (the crank's axis) raised from y 1.05 to 1.2, the
    crank at 3 rad/s (0.6 with reduced motion), the casing parts see-through. The moving parts follow the drawn crank itself: each
    cylinder's crank throw is read from the crankshaft mesh (C7M.CYL gives the cylinder's place and side), its piston slides with the
@@ -84,13 +95,18 @@ function c7xLab(on){
   c7xUI();
 }
 /* the page state the viewer draws (179 glState): in the lab the engine's internal parts show without X-ray, the rest of the aircraft
-   fades out (the frame step then hides it), the casing is see-through; in the cutaway every internal part shows */
+   fades out (the frame step then hides it), the casing is see-through; in the cutaway every internal part shows; in a tour the step's
+   parts are lit (c7xTourGo works out the rest) */
 (function(){
   const o=glState;
   glState=function(){ const s=o(); if(S.ac!=="c172") return s;
     if(C7X.cut) s.intOn=true;   /* the cutaway: the inside shows through the cut */
-    if(!C7X.lab) return s;
-    const L=C7X.B&&C7X.B.c7Lab; if(L){ s.intOn=true; s.isolate=L.iso; s.ghost=L.ghost; } return s; };
+    const L=C7X.lab&&C7X.B&&C7X.B.c7Lab; if(L){ s.intOn=true; s.isolate=L.iso; s.ghost=L.ghost; }
+    const T=C7X.tour&&C7X.ts; if(T){ s.grp=T.ids;   /* the step's parts lit as a picked group is */
+      if(T.ghost&&L) s.ghost=T.ghost;
+      else if(T.iso){ s.intOn=true; s.isolate=T.iso; s.ghost={}; }
+      else if(T.int) s.layer="int"; }
+    return s; };
 })();
 /* E2 the cutaway, as the /c172/ viewer cuts: the shell materials (the paint, both stripes and the glass) clipped by one upright plane
    along the fuselage, their back faces (the inside of the cut) drawn in one flat colour, the internal parts shown and pickable. The
@@ -103,7 +119,7 @@ function c7xCutTint(sh){ sh.fragmentShader=sh.fragmentShader.replace("#include <
 function c7xCut(on){
   on=!!on&&c7xOn();
   if(on===C7X.cut) return;
-  if(on){ if(C7X.lab) c7xLab(false);
+  if(on){ if(C7X.tour) c7xTourEnd(); if(C7X.lab) c7xLab(false);
     const B=GL.dbg(), cs=GL.camState(), s=Math.sin(cs.theta)>=0?1:-1;   /* the camera's side: x = r sin φ sin θ from the target */
     const pl=C7X.plane||(C7X.plane=new THREE.Plane(new THREE.Vector3(-1,0,0),0));
     C7X.side=s; pl.normal.set(-s,0,0); pl.constant=c7xCutK();   /* kept: s·x ≤ k */
@@ -115,8 +131,41 @@ function c7xCut(on){
     C7X.cutM=null; if(GL){ GL.setClip(false); if(GLOK){ GL.sync(); GL.kick(); } } }
   c7xUI();
 }
+/* E3 the guided tours (C7D.tours rows: [id, lesson, title_ar, title_en, flag, [[mode, [part ids], text_ar, text_en], …]]), as the
+   /c172/ viewer runs them: each step lights its parts and frames them; a «lab» step runs in the engine lab (the step's casing parts
+   less see-through), a «system:…» step keeps every part of that system in the tour solid (the rest of the aircraft faded, the
+   internal parts shown), a «normal» step only lights its parts, in X-ray when one of them is internal. The fuel tour's flowing fuel
+   line of /c172/ is not drawn here */
+function c7xTour(id){
+  const t=(C7D.tours||[]).findIndex(r=>r[0]===id);
+  if(t<0||!c7xOn()){ c7xTourEnd(); return; }
+  if(C7X.cut) c7xCut(false);
+  if(S.sel) clearSel();
+  C7X.tour={t,i:0}; c7xTourGo(0);
+}
+function c7xTourGo(i){
+  if(!C7X.tour||!c7xOn()) return;
+  const T=C7D.tours[C7X.tour.t], N=T[5].length; i=Math.max(0,Math.min(N-1,i)); C7X.tour.i=i;
+  const st=T[5][i], md=st[0], ids=st[1].map(p=>"c7_"+p).filter(id=>PARTS[id]);
+  const ts={ids,mode:md};
+  if(md==="lab"){ if(!C7X.lab) c7xLab(true); const L=C7X.B&&C7X.B.c7Lab;
+    if(L){ ts.ghost=Object.assign({},L.ghost); ids.forEach(id=>{ if(ts.ghost[id]!=null) ts.ghost[id]=0.45; }); } }   /* a lit casing part: still under one half, so it is not picked and hides nothing */
+  else { if(C7X.lab) c7xLab(false);
+    if(md.indexOf("system:")===0){ ts.iso=new Set(); T[5].forEach(x=>{ if(x[0]===md) x[1].forEach(p=>ts.iso.add("c7_"+p)); }); }
+    else ts.int=ids.some(id=>PARTS[id].int); }
+  C7X.ts=ts;
+  GL.sync(); GL.focus(ids,null,true,null,true); GL.kick();   /* both: a mirrored part (the left wing's aileron) is framed with its pair */
+  c7xUI();
+}
+function c7xTourEnd(){
+  if(!C7X.tour) return;
+  C7X.tour=null; C7X.ts=null;
+  if(C7X.lab) c7xLab(false); else if(GLOK&&c7xOn()){ GL.sync(); GL.reset(); GL.kick(); }
+  const sel=document.getElementById("c7xTour"); if(sel) sel.value="";
+  c7xUI();
+}
 /* every mode off (the aircraft changed, the flight borrows the model, «إعادة الضبط») */
-function c7xOff(){ if(C7X.lab) c7xLab(false); if(C7X.cut) c7xCut(false); }
+function c7xOff(){ if(C7X.tour) c7xTourEnd(); if(C7X.lab) c7xLab(false); if(C7X.cut) c7xCut(false); }
 /* the row in «المزيد» and the box over the view, drawn for the Cessna with 3D only */
 const C7X_IC={lab:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
   cut:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/><path d="M14.5 8h3M14.5 12h3M14.5 16h3" stroke-width="1.5"/></svg>'};
@@ -124,14 +173,25 @@ function c7xUI(){
   const more=document.getElementById("uiMore"), view=document.getElementById("view"); if(!more||!view) return;
   let row=document.getElementById("c7xRow"), box=document.getElementById("c7xBox");
   if(!c7xOn()){ if(row) row.remove(); if(box) box.remove(); more.classList.remove("c7x"); return; }
-  if(!row){ more.insertAdjacentHTML("afterbegin",`<div class="uiMrow c7xRow" id="c7xRow" role="group" aria-label="${C7X_TXT.row[0]}">`
+  if(!row){ more.insertAdjacentHTML("afterbegin",`<div class="c7xRow" id="c7xRow" role="group" aria-label="${C7X_TXT.row[0]}"><div class="uiMrow">`
       +`<button type="button" id="bLab" aria-pressed="false" title="${C7X_TXT.lab[0]}">${C7X_IC.lab}<span class="bl">${C7X_TXT.lab[0]}</span></button>`
-      +`<button type="button" id="bCut" aria-pressed="false" title="${C7X_TXT.cut[0]}">${C7X_IC.cut}<span class="bl">${C7X_TXT.cut[0]}</span></button></div>`);
+      +`<button type="button" id="bCut" aria-pressed="false" title="${C7X_TXT.cut[0]}">${C7X_IC.cut}<span class="bl">${C7X_TXT.cut[0]}</span></button></div>`
+      +`<label class="uiMsel"><span>${C7X_TXT.tour[0]}</span><select id="c7xTour" aria-label="${C7X_TXT.tour[0]}"><option value="">${C7X_TXT.tourPick[0]}</option>`
+      +(C7D.tours||[]).map(t=>`<option value="${c7xEsc(t[0])}">${c7xEsc(t[2])}</option>`).join("")+`</select></label></div>`);
     row=document.getElementById("c7xRow"); more.classList.add("c7x"); }
   if(!box){ view.insertAdjacentHTML("beforeend",`<div class="c7xBox" id="c7xBox" role="status" aria-live="polite" hidden></div>`); box=document.getElementById("c7xBox"); }
+  const ts=document.getElementById("c7xTour"); if(ts){ const v=C7X.tour?C7D.tours[C7X.tour.t][0]:""; if(ts.value!==v) ts.value=v; }
   [["bLab",C7X.lab],["bCut",C7X.cut]].forEach(([id,v])=>{ const b=document.getElementById(id); if(b) b.setAttribute("aria-pressed",String(v)); });
   let h="";
-  if(C7X.lab) h+=`<div class="c7xLab"><p>${C7X_TXT.labN[0]}</p><div class="c7xAct"><button type="button" class="btn" data-c7x="labx">${C7X_TXT.labX[0]}</button></div></div>`;
+  if(C7X.lab&&!C7X.tour) h+=`<div class="c7xLab"><p>${C7X_TXT.labN[0]}</p><div class="c7xAct"><button type="button" class="btn" data-c7x="labx">${C7X_TXT.labX[0]}</button></div></div>`;
+  if(C7X.tour){ const T=C7D.tours[C7X.tour.t], i=C7X.tour.i, N=T[5].length, st=T[5][i], L=C7D.lessons.find(r=>r[0]===T[1]);
+    const nm=p=>{ const r=C7D.parts.find(x=>x[0]===p); return r?ilTA(r[1],r[2]):p; }, tx=k=>c7xEsc(ilTA(C7X_TXT[k][0],C7X_TXT[k][1]));
+    h+=`<div class="c7xTour" data-il-skip><div class="c7xTh"><b>${c7xEsc(ilTA(T[2],T[3]))}</b><span class="c7xStep"><bdi>${i+1}/${N}</bdi></span></div>`   /* data-il-skip: written in the page's language here, again on "il-lang" */
+      +`<p>${c7xEsc(ilTA(st[2],st[3]))}</p><p class="c7xParts">${st[1].map(p=>c7xEsc(nm(p))).join(ilTA("، ",", "))}</p>`
+      +`<div class="c7xAct"><button type="button" class="btn" data-c7x="tprev"${i?"":" disabled"}>${tx("prev")}</button>`
+      +`<button type="button" class="btn pri" data-c7x="tnext">${tx(i<N-1?"next":"fin")}</button>`
+      +(L?`<button type="button" class="btn" data-c7lesson="${c7xEsc(T[1])}">${tx("lesson")}<span class="c7xLt">: ${c7xEsc(ilTA(L[3],L[4]))}</span></button>`:"")
+      +`<button type="button" class="btn" data-c7x="tx">${tx("exit")}</button></div></div>`; }
   if(C7X.cut) h+=`<div class="c7xCut"><p>${C7X_TXT.cutN[0]}</p><div class="c7xAct"><label class="c7xRng"><span>${C7X_TXT.cutR[0]}</span><input type="range" id="c7xCutR" min="0" max="100" step="1" value="${C7X.cutV}" dir="auto"></label>`
     +`<button type="button" class="btn" data-c7x="cutx">${C7X_TXT.cutX[0]}</button></div></div>`;
   if(box.getAttribute("data-h")!==h){ box.setAttribute("data-h",h); box.innerHTML=h; }
@@ -140,11 +200,20 @@ function c7xUI(){
 const c7xMoreClose=()=>{ const m=document.getElementById("uiMore"), b=document.getElementById("uiMoreBtn"); if(m) m.hidden=true; if(b) b.setAttribute("aria-expanded","false"); };   /* a mode turned on is seen at once */
 document.addEventListener("click",e=>{
   const t=e.target&&e.target.closest&&e.target.closest("#bLab,#bCut,[data-c7x]"); if(!t) return;
-  if(t.id==="bLab"){ const on=!C7X.lab; c7xLab(on); if(on&&C7X.lab) c7xMoreClose(); return; }
+  if(t.id==="bLab"){ if(C7X.tour) c7xTourEnd(); const on=!C7X.lab; c7xLab(on); if(on&&C7X.lab) c7xMoreClose(); return; }
   if(t.id==="bCut"){ const on=!C7X.cut; c7xCut(on); if(on&&C7X.cut) c7xMoreClose(); return; }
-  if(t.dataset.c7x==="labx") c7xLab(false);
-  else if(t.dataset.c7x==="cutx") c7xCut(false);
+  const k=t.dataset.c7x;
+  if(k==="labx") c7xLab(false);
+  else if(k==="cutx") c7xCut(false);
+  else if(k==="tprev"&&C7X.tour) c7xTourGo(C7X.tour.i-1);
+  else if(k==="tnext"&&C7X.tour){ if(C7X.tour.i<C7D.tours[C7X.tour.t][5].length-1) c7xTourGo(C7X.tour.i+1); else c7xTourEnd(); }
+  else if(k==="tx") c7xTourEnd();
 });
+/* the tour's lesson link opens the book (186l's own listener, registered first, has done it): the tour ends */
+document.addEventListener("click",e=>{ const a=e.target&&e.target.closest&&e.target.closest("#c7xBox [data-c7lesson]"); if(a&&C7X.tour) c7xTourEnd(); });
+/* the menu starts a tour (and closes, so the tour is seen at once); the box speaks the page's language */
+document.addEventListener("change",e=>{ const t=e.target; if(!t||t.id!=="c7xTour") return; if(t.value){ c7xTour(t.value); if(C7X.tour) c7xMoreClose(); } else c7xTourEnd(); });
+document.addEventListener("il-lang",()=>{ try{ if(C7X.tour) c7xUI(); }catch(e){ console.error(e); } });
 /* the slider moves the plane (the box is not drawn again while it is dragged) */
 document.addEventListener("input",e=>{
   const t=e.target; if(!t||t.id!=="c7xCutR"||!C7X.cut) return;
