@@ -75,15 +75,21 @@ function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forE
    an example from the Cessna 172 (not the A380, 747 or 737), and every question to him says the lesson is about the Cessna. */
 const C7L_TUT={skip:{reading:1,experiment:1},
   example:"أعطني مثالاً حقيقياً من تشغيل طائرة سيسنا 172 أو صيانتها يوضّح فكرة هذا الدرس.",
-  ctx:"(هذا الدرس من دروس طائرة سيسنا 172: اجعل أمثلتك منها، لا من طائرات الركاب.)"};
+  ctx:"(هذا الدرس من دروس طائرة سيسنا 172: اجعل أمثلتك منها، لا من طائرات الركاب.)",
+  /* the tutor's own lines that speak of the lesson's sliders, and what a Cessna lesson says instead (it has none) */
+  intro:["يرى القيم التي تضبطها الآن ويشرح لك على قدّ مستواك، وتسمعه بصوته إن أحببت","يعرف هذا الدرس ويشرح لك على قدّ مستواك، وتسمعه بصوته إن أحببت","He knows this lesson and explains it at your level, and you can hear him speak if you like"],
+  empty:["اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه، وما القيم التي ضبطتها الآن.","اضغط على أحد الأزرار، أو اكتب سؤالك. المدرّس يعرف أي درس أنت فيه.","Press one of the buttons, or type your question. The tutor knows which lesson you are in."],
+  end:["وتُختم بسؤال قصير أو بتجربة بسيطة يجرّبها الطالب بالمنزلقات.","وتُختم بسؤال قصير."]};
+c7Extra([C7L_TUT.intro.slice(1),C7L_TUT.empty.slice(1)]);
 function c7lTutOn(){ try{ const l=lrnCur(); return !!(l&&l._c7); }catch(e){ return false; } }
 (function(){
-  const oH=tutHTML, oA=tutAsk, oP=tutPrompt;
+  const oH=tutHTML, oA=tutAsk, oP=tutPrompt, oR=tutRender;
   tutHTML=function(){ if(!c7lTutOn()) return oH(); const all=TUT_CHIPS.slice();
-    TUT_CHIPS.splice(0,all.length,...all.filter(c=>!C7L_TUT.skip[c[0]])); try{ return oH(); }finally{ TUT_CHIPS.splice(0,TUT_CHIPS.length,...all); } };
+    TUT_CHIPS.splice(0,all.length,...all.filter(c=>!C7L_TUT.skip[c[0]])); try{ return oH().replace(C7L_TUT.intro[0],C7L_TUT.intro[1]); }finally{ TUT_CHIPS.splice(0,TUT_CHIPS.length,...all); } };
+  tutRender=function(){ oR(); if(!c7lTutOn()) return; const p=document.querySelector("#tMsgs > p.status"); if(p&&p.textContent.trim()===C7L_TUT.empty[0]) p.textContent=C7L_TUT.empty[1]; };
   tutAsk=function(k){ if(!c7lTutOn()) return oA(k); if(C7L_TUT.skip[k]) return;
     if(k==="example"){ const c=TUT_CHIPS.find(x=>x[0]===k); return tutSend(c?c[1]:k,C7L_TUT.example,()=>aiTutorLocal(k)); } return oA(k); };
-  tutPrompt=function(task){ return oP(c7lTutOn()?task+"\n"+C7L_TUT.ctx:task); };
+  tutPrompt=function(task){ if(!c7lTutOn()) return oP(task); return oP(task+"\n"+C7L_TUT.ctx).replace(C7L_TUT.end[0],C7L_TUT.end[1]); };
 })();
 /* the daily plan (my journey, and Home's «continue» once the last lesson is done) and the lesson of the day never land on a Cessna
    lesson this copy does not show (c7lShown: its text is here or this deploy publishes it). A copy that shows none of them (production

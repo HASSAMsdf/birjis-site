@@ -96,9 +96,12 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   const chips = () => S.pg.evaluate('[...document.querySelectorAll("#lTut [data-tut]")].map((b)=>b.dataset.tut).join()');
   ok(await S.pg.evaluate('LRN.book==="c7e"&&!!document.querySelector("#lArt .c7l .lbody")&&!document.getElementById("lTut").hidden'), '6b the Cessna lesson E001 shows its text and the tutor');
   let ch = await chips(); ok(ch === 'simple,example,quiz,pitfalls', '6b the Cessna lesson has no slider chips: ' + ch);
+  const tutTx = () => S.pg.evaluate('[(document.querySelector("#lTut .tuth small")||{}).textContent||"",(document.querySelector("#tMsgs > p.status")||{}).textContent||""]');
+  let tx = await tutTx(); ok(/يعرف هذا الدرس/.test(tx[0]) && !/تضبطها|منزلق/.test(tx[0]) && /أي درس أنت فيه\.$/.test(tx[1].trim()) && !/ضبطتها/.test(tx[1]), '6b the tutor box of a Cessna lesson speaks of no values the student sets: ' + tx.join(' | '));
   await S.pg.evaluate('window.__aLast=""; tutAsk("example")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
   const pr = await S.pg.evaluate('window.__aLast||""');
   ok(/سيسنا 172/.test(pr.split('المطلوب الآن:')[1] || '') && !/A380 أو 747 أو 737/.test(pr) && /طائرة سيسنا 172 أو صيانتها/.test(pr), '6b «مثال من الواقع» asks for a Cessna 172 example: ' + (pr.split('المطلوب الآن:')[1] || '').slice(0, 120));
+  ok(/وتُختم بسؤال قصير\. /.test(pr) && !/بالمنزلقات/.test(pr), '6b the prompt of a Cessna lesson does not ask Meyslon to end with a slider experiment');
   await S.pg.evaluate('window.__aLast=""; tutAsk("simple")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
   ok(/سيسنا 172/.test((await S.pg.evaluate('window.__aLast||""')).split('المطلوب الآن:')[1] || ''), '6b every question to the tutor says the lesson is the Cessna 172\'s');
   const n0 = await S.pg.evaluate('(TUT.h[tutKey()]||[]).length'); await S.pg.evaluate('tutAsk("reading"); tutAsk("experiment")'); await S.pg.waitForTimeout(300);
@@ -107,8 +110,11 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   off.forEach(([k, t]) => ok(t.length > 15 && !/منزلق/.test(t), `6b offline tutor "${k}" in a Cessna lesson: ${t.slice(0, 70)}`));
   await S.pg.evaluate('lrnOpen("itf",0,false)'); await S.pg.waitForTimeout(500); ch = await chips();
   ok(ch === 'simple,reading,example,experiment,quiz,pitfalls', '6b a library lesson keeps all six chips: ' + ch);
+  tx = await tutTx(); ok(/يرى القيم التي تضبطها الآن/.test(tx[0]), '6b a library lesson\'s tutor still sees the values the student sets: ' + tx[0]);
   await S.pg.evaluate('window.__aLast=""; tutAsk("example")'); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });
-  ok(/A380 أو 747 أو 737/.test(await S.pg.evaluate('window.__aLast||""')), '6b a library lesson keeps its airliner example'); await done(S, '6b');
+  const pl = await S.pg.evaluate('window.__aLast||""');
+  ok(/A380 أو 747 أو 737/.test(pl), '6b a library lesson keeps its airliner example');
+  ok(/بتجربة بسيطة يجرّبها الطالب بالمنزلقات/.test(pl), '6b a library lesson\'s prompt keeps its slider experiment'); await done(S, '6b');
   // 7. the camera: no tier that sees pictures -> manual picker; with the server -> the picture goes to it
   S = await open('none', '404', { allow404: true }); await S.pg.evaluate('setTab("cam")'); await S.pg.waitForTimeout(500);
   // the server may exist until it is tried: the photo is sent, the 404 hands over, the picker appears with a clear sentence
