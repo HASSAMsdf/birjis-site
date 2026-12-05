@@ -127,13 +127,15 @@ if (H.manifest().includes(C7F)) {
       for (const m of src.matchAll(/([\w$.]*\bkey|\bk|\bac)\s*[!=]==?\s*"(a380|b737|b747|c172)"|"(a380|b737|b747|c172)"\s*[!=]==?\s*([\w$.]*key)\b/g)) { const t = `${num}:${m[0].replace(/\s+/g, "")}`; got[t] = (got[t] || 0) + 1; } }
     const diff = [...new Set([...Object.keys(got), ...Object.keys(NAME_SITES)])].filter((t) => (got[t] || 0) !== (NAME_SITES[t] ? NAME_SITES[t][0] : 0)).map((t) => `${t} ×${got[t] || 0} (listed ×${NAME_SITES[t] ? NAME_SITES[t][0] : 0})`);
     ok(!diff.length, `every aircraft-name comparison of the flight code is a listed site (${Object.keys(NAME_SITES).length} kinds, ${Object.values(NAME_SITES).reduce((a, v) => a + v[0], 0)} places) ${diff.join(", ")}`); }
-  // D7/D8 display checklist (not tested here: these draw or speak numbers once the c172 is flyable, and must show verified facts only,
-  // in KIAS, through factText where a fact states the number): 103:73 the coach's "hold above sp.v2" (KCAS: show spd.vy in KIAS);
-  // 103:24 "engfail" (an engine side and "continue the takeoff": the c172 has one engine) and 103:65 "roll" (spoilers and reverse: the
-  // c172 has neither); 163:63 the R / REF bugs (sp.vr, sp.vref in KCAS; vref is an internal midpoint: show the range spd.app);
-  // 118:21 / 119:20 the PFD speed tapes and bugs (fphSpeeds, KCAS); 124:25, 124:45, 124:66-67 the fuel page and the fuel plan
-  // (FPH_FUEL.c172 max/std/flow are sourced kg values: show gallons through factText, the fuel.* facts); 116:10 boe = fam === "boeing"
-  // (FD_FAMILY.c172 "ga" draws the airbus-style deck until D9). The static RPM and the coach's full-flaps line are tested above.
+  // D7 display checklist: the sites that draw or speak numbers in a flight, and where the c172 is gated (186m, c7Key; verified facts
+  // only, in KIAS, through c7Fact/factText where a fact states the number). 103:73 the coach's "hold above sp.v2" (KCAS) → 186m
+  // bobFlightAdvice wrapper (the speed.vy_sl / speed.approach_flaps30 facts); 103:24 "engfail" (an engine side, "continue the takeoff")
+  // and 103:65 "roll" (spoilers and reverse) → 186m bobFlightCands wrapper (the c172's own lines; gup/fdl/fdr/tail/gearw/gdn dropped),
+  // and 168 flyInputs' failure message → 186m flyDom wrapper; 103 briefings and the overrun comment → 186m bobFlightBrief /
+  // bobFlightScore wrappers; 163:63 the R / REF bugs and the compact HUD → 186m flyHud wrapper (c7FlyHud: KIAS tape with the arc facts,
+  // no R / REF bug, RPM, gallons); 118:21 / 119:20 the PFD tapes, 124:25/45/66-67 the fuel page and plan, 116:10 boe → the airliner deck
+  // is off in a c172 flight (186m sets FD.ok false at flyStart and restores it at flyStop) until D9 draws the GA panel. The static RPM
+  // and the coach's full-flaps line are tested above; the gates' presence below.
 
   // the table files in manifest order (115, 123, 161, 161b), with and without the generated file
   const TF = /^js\/(115-x_fly_deck|123-x_fly_deck~fe|161-p8p|161b-x_fly_c172\.gen)\.js$/, stubs = { localStorage: { getItem: () => null, setItem() {} } };
@@ -190,6 +192,11 @@ if (H.manifest().includes(C7F)) {
   { const s = P.fphNew("c172", {}), want = ["0", "10", null, "30"].map((a) => (a === null ? null : facts.get(`speed.vs_kcas_flaps${a}`).value)), got = [0, 1, 2, 3].map((i) => P.fphSpeeds(s, i).vs1g);
     ok(Math.abs(s.mass - AC.mass) < 1e-9 && s.fuel === Math.min(P.FPH_FUEL.c172.std, 0.25 * s.mass) && want.every((v, i) => v === null || Math.abs(got[i] - v) < 1e-9),
       `fphNew("c172"): ${s.mass.toFixed(1)} kg with the c172's standard fuel; 1 g stall (fphSpeeds) = the stall table's KCAS: ${got.map((v) => v.toFixed(2)).join(" / ")} kt`); }
+  // the D7 display gates are in place (186m): every checklist site above has its c172 wrapper, and the airliner deck is off in a c172 flight
+  { const m = fs.readFileSync(path.join(H.ROOT, "src/js/186m-x_fly_c172.js"), "utf8"), need = ["bobFlightCands", "bobFlightAdvice", "bobFlightBrief", "bobFlightScore", "flyHud", "flyDom", "feFuelState"];
+    const miss = need.filter((f) => !new RegExp(`\\n\\s*${f}=function\\(`).test(m)), drop = (m.match(/const C7F_DROP=\[([^\]]*)\]/) || [, ""])[1];
+    ok(!miss.length && /FD\.ok=false/.test(m) && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
+      `the c172's display gates (186m): ${need.join(", ")} wrapped, the airliner deck off in its flight, the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }
   // still refused: the fly tab does not start the c172 until D7 (A6 refusal in 186j)
   ok(/flyStart=function\(\)\{ if\(FLY\.opts&&FLY\.opts\.ac==="c172"\)\{ refuse\(\); return; \}/.test(fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8")), "the c172 stays behind the flyStart refusal (186j, until D7 makes it flyable)");
 

@@ -242,3 +242,49 @@ const C7F_XW=f=>[`الرياح الجانبية أكثر من الحد المُ�
   /* the landing card's touchdown speed: KIAS, as the Cessna's airspeed indicator reads */
   flyScoreTouch=function(t){ const r=oST.apply(this,arguments); try{ if(c7Fly()&&FLY.score&&t) FLY.score.ias=fphKias(FLY.s,t.ias); }catch(e){} return r; };
 })();
+
+/* ---------- the coach (103 Bobby) in a Cessna flight ----------
+   Dropped: the lines that do not apply to it (raise the gear after takeoff: fixed gear; the failed engine's rudder side: one engine on
+   the centre line; tail strike; lower the gear). Its own: the engine failure just after takeoff (lower the nose, land straight ahead;
+   the verified engine-failure speeds in the caption), the landing roll (no spoilers or reverse), the advice line in KIAS (the Vy and
+   approach-speed facts, never the simulator's sp.v2 in KCAS), the briefings and the overrun comment (no reverse thrust). Spoken lines
+   carry no number (the numbers are in the captions and the advice text); every pair has its English (c7Extra: bobSay translates). */
+const C7F_DROP=["gup","fdl","fdr","tail","gearw","gdn"];
+const C7F_B={
+  engfail:["توقف المحرك! أنزل الأنف للحفاظ على السرعة، واهبط أمامك مباشرة.","Engine failure! Lower the nose to keep your airspeed and land straight ahead."],
+  efMsg:["توقف المحرك! أنزل الأنف واهبط أمامك.","Engine failure! Lower the nose and land straight ahead."],
+  roll:["خفّف الدفع إلى الأدنى، وحافظ على خط المنتصف بالدفّة، واضغط الفرامل.","Throttle to idle, keep the centre line with the rudder, and brake."],
+  rollC:["خفّف الدفع إلى الأدنى، وحافظ على خط المنتصف بالدفّة، واضغط الفرامل (B).","Throttle to idle, keep the centre line with the rudder, and brake (B)."],
+  vy0:["حافظ على سرعة أفضل معدل صعود وراقب الأفق.","Hold the best rate-of-climb speed and watch the horizon."],
+  app0:["حافظ على سرعة الاقتراب وراقب المدرج.","Hold the approach speed and watch the runway."],
+  overrun:["خرجت الطائرة من نهاية المدرج. خفّف الدفع إلى الأدنى واضغط الفرامل مبكراً.","The aircraft ran off the end of the runway. Close the throttle and brake earlier."]};
+const C7F_BR={
+  takeoff:["أهلاً، أنا ميسلون مساعدك في الإقلاع. ادفع الدفع إلى الأقصى وحرّر الفرامل، وعند سرعة الرفع اسحب العصا بلطف، ثم اصعد بسرعة أفضل معدل صعود.","Hi, I'm Maysaloon, your takeoff assistant. Push the throttle to full and release the brakes; at rotation speed pull the stick gently, then climb at the best rate-of-climb speed."],
+  approach:["أنت على مسار الهبوط والقلابات كاملة. ثبّت سرعة الاقتراب بالدفع، وفعّل وضع الاقتراب أو هبّط يدوياً.","You are on the glide path with full flaps. Hold the approach speed with the throttle, and arm the approach mode or land by hand."],
+  cruise:["رحلة حرة. جرّب الطيار الآلي والكاميرات، والسيسنا بلا دفع آلي، فاضبط الدفع بيدك.","A free flight. Try the autopilot and the cameras; the Cessna has no autothrottle, so set the throttle by hand."],
+  engineout:["في هذا الإقلاع سيتوقف المحرك بعد الإقلاع بقليل. أنزل الأنف فوراً للحفاظ على السرعة، واهبط أمامك مباشرة.","In this takeoff the engine will stop shortly after liftoff. Lower the nose at once to keep your airspeed, and land straight ahead."]};
+/* the lines with a verified fact in them (built once: the fact's text is fixed) */
+{ const F=k=>c7Fact(k), nf=F("speed.engine_fail_after_to_noflap"), wf=F("speed.engine_fail_after_to_flaps"), vy=F("speed.vy_sl"), ap=F("speed.approach_flaps30");
+  if(nf&&wf) C7F_B.engfailC=[`توقف المحرك! أنزل الأنف: ${nf} بلا قلابات، ${wf} مع القلابات. اهبط أمامك مباشرة.`,`Engine failure! Lower the nose: ${nf} flaps up, ${wf} with flaps. Land straight ahead.`];
+  if(vy) C7F_B.vy=[`حافظ على سرعة أفضل معدل صعود، ${vy}، وراقب الأفق.`,`Hold the best rate-of-climb speed, ${vy}, and watch the horizon.`];
+  if(ap) C7F_B.app=[`حافظ على سرعة الاقتراب، ${ap}، وراقب المدرج.`,`Hold the approach speed, ${ap}, and watch the runway.`]; }
+c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7F_BR[k])));
+(function(){
+  const oC=bobFlightCands, oAd=bobFlightAdvice, oB=bobFlightBrief, oSc=bobFlightScore, oD=flyDom;
+  bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)) return c;
+    return c.filter(x=>C7F_DROP.indexOf(x.k)<0).map(x=>{
+      if(x.k==="engfail") return Object.assign({},x,{t:C7F_B.engfail[0],c:C7F_B.engfailC?C7F_B.engfailC[0]:undefined});
+      if(x.k==="roll") return Object.assign({},x,{t:C7F_B.roll[0],c:C7F_B.rollC[0]});
+      return x; }); };
+  bobFlightAdvice=function(s,info){ if(!s||!c7Key(s.key)||s.ground||s.scn==="cruise") return oAd.apply(this,arguments);
+    const c=bobFlightCands(s,info).sort((a,b)=>b.p-a.p)[0]; if(c) return c.t;
+    return s.scn==="approach"?(C7F_B.app||C7F_B.app0)[0]:(C7F_B.vy||C7F_B.vy0)[0]; };
+  bobFlightBrief=function(){ const s=FLY.s; if(!s||!c7Key(s.key)||typeof bobSay!=="function") return oB.apply(this,arguments);
+    BOBF.seen={}; BOBF.once={}; BOBF.lastHint=performance.now(); BOBF.hold=performance.now()+3500; BOBF.key="";
+    const T=C7F_BR[s.scn]; try{ bobStop(); }catch(e){} if(T&&FLY.opts.hints) bobSay(T[0],{priority:"high",group:"brief",mood:"idle"}); bobFlightSync(); };
+  bobFlightScore=function(sc,crash){ if(!(crash&&FLY.crashSeen==="overrun"&&c7Fly())||typeof bobSay!=="function") return oSc.apply(this,arguments);
+    try{ bobStop(); }catch(e){} bobSay(C7F_B.overrun[0],{priority:"high",mood:"idle",key:"fscore",keyMs:2500}); };
+  /* the simulator's own message at the failure (168 flyInputs: hold the heading with the rudder, an airliner's asymmetric thrust) gives
+     way to the Cessna's within one DOM tick */
+  flyDom=function(info){ const s=FLY.s; if(s&&s.failDone&&!s.c7ef&&c7Fly()){ s.c7ef=true; flyMsg(c7T(C7F_B.efMsg),5); } return oD.apply(this,arguments); };
+})();
