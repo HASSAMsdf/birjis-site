@@ -344,7 +344,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   // review copy (BIRJIS_C172.full) and hands it a fixture built from content/ (tests/lib/c7fixture.cjs): the text itself is never in
   // src/ or a dist copy. The article: the library's header, star and navigation, module / level / minutes, the draft badge,
   // render.mjs's pieces without its own quiz, then the library quiz (done-marking, spaced review), tutor, note, sources, notice.
-  { const FIX = require('./lib/c7fixture.cjs')(['E001', 'E002', 'E023', 'P001']);
+  { const FIX = require('./lib/c7fixture.cjs')(['E001', 'E002', 'E023', 'P001', 'P008']);
     const theme = async (pg, t) => pg.evaluate((t) => { document.documentElement.dataset.theme = t; const pr = document.createElement('div'); pr.style.cssText = 'background:var(--panel);color:var(--ink)'; document.body.appendChild(pr);
       const cs = getComputedStyle(pr), want = [cs.backgroundColor, cs.color]; pr.remove();
       const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number), lum = (c) => { const v = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
@@ -388,6 +388,11 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const qc = await pg.evaluate(() => { const bs = [...document.querySelectorAll('#lArt .c7lq .lqo .btn')], wb = bs.filter((b) => / <bdi/.test(b.innerHTML));
         return { n: bs.length, flex: bs.filter((b) => /flex/.test(getComputedStyle(b).display)).length, wb: wb.length, glued: wb.filter((b) => [...b.querySelectorAll('bdi')].some((x) => / $/.test((x.previousSibling || {}).data || '') && !b.innerText.includes(' ' + x.textContent))).map((b) => b.innerText) }; });
       ok(qc.n > 0 && !qc.flex && qc.wb > 0 && !qc.glued.length, `${W}px E002: the quiz choices keep their spaces around Latin words (${qc.wb} with a <bdi>, ${qc.flex} flex) ${qc.glued.join(' | ')}`);
+      // a quiz question that cites a fact still under review in its stem or a choice is left out (every choice would read «قيد التحقق»)
+      await pg.evaluate('lrnOpen("c7p",7,false)'); await pg.waitForTimeout(300);
+      const hq = await pg.evaluate((L) => { const F = C7D.facts, held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !F[m[1]] || F[m[1]].status !== 'verified');
+        return { all: L.quiz.length, keep: L.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held)).length, shown: document.querySelectorAll('#lArt .lquiz .lq').length, nr: [...document.querySelectorAll('#lArt .lquiz .lq')].filter((e) => /قيد التحقق/.test(e.textContent)).length }; }, FIX.lessons.P008);
+      ok(hq.all === 5 && hq.keep >= 1 && hq.keep < hq.all && hq.shown === hq.keep && !hq.nr, `${W}px P008: the quiz leaves out the questions built on facts under review (${hq.shown} of ${hq.all} shown, ${hq.nr} with «قيد التحقق»)`);
       // the module picker opens the first lesson of the chosen module
       const m3 = await pg.evaluate(() => { const s = document.querySelector('#c7Pick select'), o = s.options[2]; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return +o.value; }); await pg.waitForTimeout(400);
       ok(await pg.evaluate('LRN.book+":"+LRN.i') === 'c7e:' + m3 && await pg.evaluate(`LESSONS.c7e[${m3}].mod`) === 'E3', `${W}px: the module picker opens module E3's first lesson (c7e:${m3})`);

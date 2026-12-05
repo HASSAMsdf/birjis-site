@@ -146,16 +146,19 @@ function c7lInline(id){
 }
 /* a lesson's text joins its stub: the article reads _doc and _ctx; intro/note/quiz feed the library's search, tutor, spaced review and
    done-marking. Facts: the copy's own (C7D, public) under the payload's; a fact that is not VERIFIED is never written out, its spot
-   reads «قيد التحقق» (AMENDMENTS B1, c7Shown 186j). Quiz text is HTML from render.mjs's inline (escaped); "why" is plain text (057
-   writes it with textContent). */
+   reads «قيد التحقق» (AMENDMENTS B1, c7Shown 186j). A quiz question whose stem or choices cite such a fact is left out: every choice
+   would read «قيد التحقق», so it could not be answered (it comes back once the fact is verified; the spaced review keys a question by
+   its place in the list shown). Quiz text is HTML from render.mjs's inline (escaped); "why" is plain text (057 writes it with
+   textContent). */
+function c7lHeld(t,R){ let h=false; String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>{ if(!R[k]||R[k].status!=="verified") h=true; return m; }); return h; }
 function c7lFill(l,d){
-  const D=d.lesson||{}, C=typeof C7D!=="undefined"?C7D:{}, F=c7Shown(Object.assign({},C.facts||{},d.facts||{})), I=t=>c7Inline(t,F);
+  const D=d.lesson||{}, C=typeof C7D!=="undefined"?C7D:{}, R=Object.assign({},C.facts||{},d.facts||{}), F=c7Shown(R), I=t=>c7Inline(t,F);
   const plain=t=>String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText(F[k]));
   l._doc=D; l._draft=d.draft!=null?!!d.draft:!(D.status==="published"||D.status==="reviewed");
   l._ctx={facts:F,glossary:d.glossary||{},sources:Object.assign({},C.sources||{},d.sources||{}),diagrams:new Set(),asset:d.asset||"",
     partName:p=>PARTS["c7_"+p]?PARTS["c7_"+p].ar:p};
   l.intro=D.summary_ar?[I(D.summary_ar)]:[]; l.note=(D.objectives_ar||[]).map(I);
-  l.quiz=(D.quiz||[]).map(q=>({q:I(q.q_ar),o:(q.choices_ar||[]).map(I),a:q.answer|0,why:plain(q.explain_ar)}));
+  l.quiz=(D.quiz||[]).filter(q=>![q.q_ar].concat(q.choices_ar||[]).some(t=>c7lHeld(t,R))).map(q=>({q:I(q.q_ar),o:(q.choices_ar||[]).map(I),a:q.answer|0,why:plain(q.explain_ar)}));
   try{ LIDXC=null; }catch(e){}
 }
 /* render.mjs's pieces (C7R.lessonParts); a browser without String.prototype.matchAll (before 2020) gets the same pieces as plain,
