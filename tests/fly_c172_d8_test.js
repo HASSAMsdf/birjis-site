@@ -6,6 +6,7 @@
 //              maintain VFR, the engine-stop answer), no cleared altitude, no flight level / ILS / «the autopilot flares»
 //   over-G     161 s.ev.overG: OVER G and a red G row on the HUD, the coach's line with the verified limit in its caption, evLog once
 //   AP speed   below its airspeed the autopilot cannot hold the altitude (161 vsCap): the FMA's vertical mode amber, the coach asks for power
+//   app speed  «slow» / «fast» on the approach against the verified range speed.approach_flaps30 (KIAS), not the airliners' KCAS rule
 //   sound      a piston voice that follows s.rpm[0] (engine-cycle and firing frequencies), the stall horn from c7FlyHorn; none for the 737
 // usage: node tests/fly_c172_d8_test.js     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -147,6 +148,16 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     ok(!sl.a.slow && sl.a.chase === sl.col.grn && sl.a.cockpit === sl.col.ggrn && sl.b.slow && sl.b.cand === 1 && sl.b.chase === sl.col.amb && sl.b.cockpit === sl.col.yel && !sl.c.slow && sl.c.cand === 0 && sl.c.chase === sl.col.grn,
       `${L} autopilot below its speed: ALT amber on the HUD and the panel with the coach's line, green again with power (${JSON.stringify([sl.a, sl.b, sl.c])})`);
     if (lang === 'en') ok(sl.tr && !AR.test(sl.tr), `${L} autopilot below its speed: the coach's line in English (${sl.tr})`);
+
+    // ---- 5c. the approach speed: «slow» / «fast» against the verified range (speed.approach_flaps30) in KIAS, its text in the caption; inside the range, neither ----
+    await fly(pg, 'c172', 'approach');
+    const as = await pg.evaluate(() => { FLY.paused = true; const s = FLY.s, i = fphInfo(s), R = String(C7D.facts['speed.approach_flaps30'].value).split(/[–-]/).map(Number), f = c7Fact('speed.approach_flaps30');
+      const at = k => bobFlightCands(s, Object.assign({}, i, { ias: fphCas(s, k), agl: 800 })).filter(c => c.k === 'slow' || c.k === 'fast').map(c => [c.k, c.c || '']);
+      const r = { R, f, lo1: at(R[0] - 1), lo: at(R[0]), mid: at((R[0] + R[1]) / 2), hi: at(R[1]), hi1: at(R[1] + 1), tr: ['slow', 'fast', 'slowC', 'fastC'].map(k => ilT(C7F_B[k][0])) }; FLY.paused = false; return r; });
+    await stop(pg);
+    ok(as.R.length === 2 && as.lo1.length === 1 && as.lo1[0][0] === 'slow' && as.lo1[0][1].includes(as.f) && !as.lo.length && !as.mid.length && !as.hi.length && as.hi1.length === 1 && as.hi1[0][0] === 'fast' && as.hi1[0][1].includes(as.f),
+      `${L} approach speed: «slow» below ${as.f}, «fast» above it, neither inside (${JSON.stringify([as.lo1, as.lo, as.mid, as.hi, as.hi1].map(x => x.map(y => y[0]).join()))})`);
+    if (lang === 'en') ok(as.tr.every(t => t && !AR.test(t)), `${L} approach speed: the coach's lines in English (${as.tr[2]})`);
 
     // ---- 6. sound (Arabic page only: language-independent): the piston voice follows the RPM, the horn the stall-warning margin ----
     if (lang === 'ar') {

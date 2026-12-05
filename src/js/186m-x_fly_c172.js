@@ -313,15 +313,30 @@ const C7F_BR={
 { const F=k=>c7Fact(k), nf=F("speed.engine_fail_after_to_noflap"), wf=F("speed.engine_fail_after_to_flaps"), vy=F("speed.vy_sl"), ap=F("speed.approach_flaps30");
   if(nf&&wf) C7F_B.engfailC=[`توقف المحرك! أنزل الأنف: ${nf} بلا قلابات، ${wf} مع القلابات. اهبط أمامك مباشرة.`,`Engine failure! Lower the nose: ${nf} flaps up, ${wf} with flaps. Land straight ahead.`];
   if(vy) C7F_B.vy=[`حافظ على سرعة أفضل معدل صعود، ${vy}، وراقب الأفق.`,`Hold the best rate-of-climb speed, ${vy}, and watch the horizon.`];
-  if(ap) C7F_B.app=[`حافظ على سرعة الاقتراب، ${ap}، وراقب المدرج.`,`Hold the approach speed, ${ap}, and watch the runway.`]; }
+  if(ap) C7F_B.app=[`حافظ على سرعة الاقتراب، ${ap}، وراقب المدرج.`,`Hold the approach speed, ${ap}, and watch the runway.`];
+  if(ap){ C7F_B.slowC=[`سرعتك أقل من سرعة الاقتراب (${ap}). زد الدفع قليلاً.`,`You are below the approach speed (${ap}). Add a little throttle.`]; C7F_B.fastC=[`سرعتك أعلى من سرعة الاقتراب (${ap}). خفّف الدفع قليلاً.`,`You are above the approach speed (${ap}). Ease the throttle back a little.`]; } }
+/* the approach speed against the verified range (speed.approach_flaps30, KIAS) as the airspeed indicator reads it: the airliners'
+   «slow» and «fast» (103) compare the simulator's KCAS with vref − 2 and vref + 22, which called the lower part of the range slow.
+   Below the range «slow», above it «fast», under 103's own conditions for them (above 350 ft on the glide path's last 9 km, 103's
+   values); without the verified range, neither */
+C7F_B.slow=["سرعتك أقل من سرعة الاقتراب. زد الدفع قليلاً.","You are below the approach speed. Add a little throttle."];
+C7F_B.fast=["سرعتك أعلى من سرعة الاقتراب. خفّف الدفع قليلاً.","You are above the approach speed. Ease the throttle back a little."];
+const c7FlyNum=k=>{ try{ const f=C7D.facts[k]; if(!f||f.status!=="verified") return null; const v=String(f.value).split(/[–-]/).map(Number); return v.length&&v.every(x=>Number.isFinite(x))?v:null; }catch(e){ return null; } };   /* a verified fact as numbers ([v] or [lo, hi]), as 186n c7GaNum */
+const C7F_APP=c7FlyNum("speed.approach_flaps30");
+function c7FlyAppSpd(s,info){
+  const R=C7F_APP; if(!R||R.length<2||s.scn!=="approach"||s.ground||!info||!(info.agl>350)||!(s.p.z<9000)||!fphIls(s).valid) return null;
+  const k=Math.round(fphKias(s,info.ias)), o=(id,p,cd)=>({k:id,t:C7F_B[id][0],p,cd,c:C7F_B[id+"C"]?C7F_B[id+"C"][0]:undefined});
+  return k>R[1]?o("fast",2,15000):k<R[0]?o("slow",3,10000):null;
+}
 c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7F_BR[k])));
 (function(){
   const oC=bobFlightCands, oAd=bobFlightAdvice, oB=bobFlightBrief, oSc=bobFlightScore, oE=flyEngFailMsg;
   bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)) return c;
-    return c.filter(x=>C7F_DROP.indexOf(x.k)<0).map(x=>{
+    const out=c.filter(x=>C7F_DROP.indexOf(x.k)<0&&x.k!=="slow"&&x.k!=="fast").map(x=>{
       if(x.k==="engfail") return Object.assign({},x,{t:C7F_B.engfail[0],c:C7F_B.engfailC?C7F_B.engfailC[0]:undefined});
       if(x.k==="roll") return Object.assign({},x,{t:C7F_B.roll[0],c:C7F_B.rollC[0]});
-      return x; }); };
+      return x; });
+    const v=c7FlyAppSpd(s,info); if(v) out.push(v); return out; };
   bobFlightAdvice=function(s,info){ if(!s||!c7Key(s.key)||s.ground||s.scn==="cruise") return oAd.apply(this,arguments);
     const c=bobFlightCands(s,info).sort((a,b)=>b.p-a.p)[0]; if(c) return c.t;
     return s.scn==="approach"?(C7F_B.app||C7F_B.app0)[0]:(C7F_B.vy||C7F_B.vy0)[0]; };
