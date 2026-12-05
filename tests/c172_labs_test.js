@@ -73,6 +73,59 @@ const writes = new Set(); let LABS = {}, MAP = {};
   ok(!bad.length, `every map entry names a defined lab, has params and both alt texts (Arabic / English, no HTML characters) ${bad.join(' ')}`);
   const used = new Set(ids.map((id) => MAP[id].lab)), labs = Object.keys(LABS);
   ok(labs.length === 40 && labs.every((l) => used.has(l)), `40 labs, each used by at least one lesson (${labs.length} labs, ${used.size} used)`); }
+// facts that fall away: a lab must never fall back to the aircraft's own number (C172-LABS.md §3).
+// (a) in the code, no kit read (K.num/rng/fact/ft, fv, or a variable set straight from one) falls back, through || or ?:, to a literal
+//     equal to a verified fact value (5 or more; 100 is the relative scale)
+// (b) run with every fact unverified and again with every fact changed: a fact's value with its unit that is drawn only in the first
+//     run comes from a literal fallback
+{ const ctx0 = vm.createContext({}); ctx0.window = ctx0; vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), ctx0);
+  const FACTS = ctx0.C7D.facts, FV = new Set(), vals = (f) => (typeof f.value === 'number' ? [f.value] : String(f.value).match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  for (const f of Object.values(FACTS)) if (f.status === 'verified') vals(f).forEach((v) => FV.add(v));
+  const ACC = /^(K\.(num|rng|fact|ft|unit)|fv|bagR)$/, bad = [];
+  const nm = (n) => n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' && !n.computed ? nm(n.object) + '.' + n.property.name : '';
+  const kids = (x, fn) => { for (const k in x) { if (k === 'loc') continue; const v = x[k]; if (Array.isArray(v)) v.forEach(fn); else if (v && typeof v.type === 'string') fn(v); } };
+  for (const f of FILES) { const src = SRC[f]; let ast; try { ast = acorn.parse(src, { ecmaVersion: 2018 }); } catch (e) { continue; }
+    const isAcc = (n) => n && n.type === 'CallExpression' && ACC.test(nm(n.callee)), fvar = new Set();
+    (function w(x) { if (!x || typeof x.type !== 'string') return; if (x.type === 'VariableDeclarator' && x.id.type === 'Identifier' && x.init && (isAcc(x.init) || (x.init.type === 'ConditionalExpression' && (isAcc(x.init.consequent) || isAcc(x.init.test))))) fvar.add(x.id.name); kids(x, w); })(ast);
+    const num = (n) => n && n.type === 'Literal' && typeof n.value === 'number' ? n.value : null;
+    (function w(x, sh) { if (!x || typeof x.type !== 'string') return;
+      if (/Function/.test(x.type)) sh = new Set([...sh, ...x.params.filter((q) => q.type === 'Identifier').map((q) => q.name)]);
+      const isF = (n) => isAcc(n) || (n.type === 'Identifier' && fvar.has(n.name) && !sh.has(n.name)) || (n.type === 'MemberExpression' && n.object.type === 'Identifier' && fvar.has(n.object.name) && !sh.has(n.object.name));
+      const tv = (t) => t && (isF(t) || ((t.type === 'BinaryExpression' || t.type === 'LogicalExpression') && (tv(t.left) || tv(t.right))));
+      let n = null; if (x.type === 'LogicalExpression' && x.operator === '||' && isF(x.left)) n = num(x.right); if (x.type === 'ConditionalExpression' && tv(x.test)) n = num(x.alternate);
+      if (n != null && n >= 5 && n !== 100 && FV.has(n)) bad.push(`${f.slice(7, 12)} «${src.slice(x.start, x.end).slice(0, 50)}»`);
+      kids(x, (c) => w(c, sh)); })(ast, new Set()); }
+  ok(!bad.length, `no lab falls back to a literal that is a verified fact value when a fact read comes back empty ${bad.slice(0, 6).join(' | ')}`);
+  // (b) the two runs, with a recording canvas
+  const run = (mode) => { const out = {}, rec = []; const g = new Proxy({ measureText: (t) => ({ width: String(t).length * 6 }), fillText: (t) => rec.push(String(t)), strokeText: (t) => rec.push(String(t)), getLineDash: () => [],
+      createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), createConicGradient: () => ({ addColorStop() {} }), createPattern: () => null, isPointInPath: () => false, getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) },
+      { get: (t, k) => (k in t ? t[k] : typeof k === 'string' ? () => {} : undefined), set: (t, k, v) => { t[k] = v; return true; } });
+    const sb = { Math, Object, Number, String, Array, JSON, isFinite, parseInt, parseFloat, RegExp, Error, Map, Set, Symbol, console, Infinity, NaN, undefined, Path2D: class { moveTo() {} lineTo() {} arc() {} closePath() {} rect() {} bezierCurveTo() {} quadraticCurveTo() {} ellipse() {} arcTo() {} } };
+    sb.window = sb; vm.createContext(sb);
+    vm.runInContext('function nf(v,d){ if(!isFinite(v)) return "—"; return v.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); } var LF="sans", LM="mono"; function ltx(g,s){ g.fillText(String(s)); }', sb);
+    vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), sb);
+    for (const f of Object.values(sb.C7D.facts)) { if (mode === 'unver') f.status = 'needs_review'; else if (typeof f.value === 'number') f.value = +(f.value * 1.37 + 0.3).toFixed(2); else if (typeof f.value === 'string') f.value = f.value.replace(/\d+(\.\d+)?/g, (m) => String(+(+m * 1.37 + 0.3).toFixed(2))); }
+    for (const f of FILES) vm.runInContext(SRC[f], sb, { filename: f });
+    const C = { bg: '#fff', panel: '#f4f4f4', ink: '#111', muted: '#666', line: '#ccc', accent: '#06c', power: '#c00', fuel: '#0a0', hyd: '#09a', ctrl: '#a0a', gear: '#aa0', sys: '#555', struct: '#777' };
+    for (const id of Object.keys(sb.C7LAB_MAP)) { const m = sb.C7LAB_MAP[id], seen = new Set(), add = (x) => { if (x != null && x !== '') seen.add(String(x).replace(/<\/?bdi>/g, '')); };
+      try { const l = sb.C7LAB[m.lab](JSON.parse(JSON.stringify(m.params || {})));
+        const fresh = () => { const st = { t: 0 }; (l.ctl || []).forEach((c) => { st[c.k] = c.v; }); (l.tog || []).forEach((t) => { st[t.k] = !!t.v; }); if (l.init) l.init(st); if (l.calc) l.calc(st); return st; };
+        const snap = (st) => { (l.ctl || []).forEach((c) => add(c.f ? c.f(st[c.k], st) : '')); (l.ro(st) || []).forEach((r) => { add(r[0]); add(r[1]); });
+          for (const [W, H] of [[866, 420], [360, 270]]) { rec.length = 0; for (let i = 0; i < 20; i++) { st.t += 0.05; if (l.step) l.step(st, 0.05, W, H); } l.draw(g, W, H, st, C); rec.forEach(add); } };
+        snap(fresh()); (l.ctl || []).forEach((c) => [c.min, c.max].forEach((v) => { const st = fresh(); st[c.k] = v; if (l.onSet) l.onSet(st, c.k); if (l.calc) l.calc(st); snap(st); }));
+        (l.tog || []).forEach((t) => { const st = fresh(); st[t.k] = !st[t.k]; if (l.onSet) l.onSet(st, t.k); if (l.calc) l.calc(st); snap(st); });
+        (l.pre || []).forEach((p) => { const st = fresh(); Object.assign(st, p.set); if (l.onSet) l.onSet(st, 'pre'); if (l.calc) l.calc(st); snap(st); });
+        if (l.act) { const st = fresh(); for (let k = 0; k < 6; k++) { l.act.fn(st); if (l.calc) l.calc(st); snap(st); } }
+      } catch (e) { seen.add('ERROR ' + String(e).slice(0, 80)); }
+      out[id] = seen; } return out; };
+  const U = run('unver'), Pt = run('perturb'), toks = [];
+  for (const k of Object.keys(FACTS)) { const f = FACTS[k]; if (f.status !== 'verified' || !f.unit || f.unit === '%') continue;   /* a percentage is the labs' relative scale */ const u = f.unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    vals(f).forEach((v) => { if (v) toks.push({ k, re: new RegExp('(^|[^\\d.,])(' + v.toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/[.,]/g, '\\$&') + '|' + String(v).replace('.', '\\.') + ')\\s*' + u + '(?![A-Za-z])') }); }); }
+  const leak = [], err = [];
+  for (const id of Object.keys(U)) { const pt = [...Pt[id]]; for (const x of U[id]) { if (x.startsWith('ERROR')) { err.push(id + ' ' + x); continue; }
+    for (const t of toks) if (t.re.test(x) && !pt.some((y) => t.re.test(y))) leak.push(`${id} «${x.slice(0, 40)}» (${t.k})`); } }
+  ok(!err.length, `the 200 labs run with every fact unverified and with every fact changed ${err.slice(0, 3).join(' | ')}`);
+  ok(!leak.length, `with every fact unverified no lab draws an aircraft value from a literal ${[...new Set(leak)].slice(0, 6).join(' | ')}`); }
 // the formulas under the canvas (eq) in Arabic: a line is a formula (symbols, short variable names: «L = ½·ρ·V²·S·CL») or an Arabic line
 // with its English pair; English prose (three or more ordinary English words) would show untranslated in the Arabic lesson
 { const ctx = vm.createContext({}); ctx.window = ctx; const FN = new Set(['sin', 'cos', 'tan', 'asin', 'atan', 'atan2', 'sqrt', 'max', 'min', 'abs', 'log', 'exp']), prose = [];

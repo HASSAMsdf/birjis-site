@@ -595,7 +595,7 @@ var ickA=(function(){
       init:function(st){ st.mo=4; st.mh=4; st.ph=0; st.ym=0; if(st.ovf==null) st.ovf=0; },
       calc:function(st){ st.h=st.hpm*st.mo; var d=hh!=null&&st.hire?nextDue(st):null; st.nx=d?d[0]:null; st.phase=d?d[1]:-1;
         st.first=(!st.hire||hh==null)?0:(am!=null&&hh/st.hpm>=am)?0:1; },
-      step:function(st,dt){ st.ph+=dt; st.mh=ez(st.mh,st.mo,dt,4); var tg=Math.max(st.hpm*12*1.06,hh!=null?hh*1.35:60); st.ym=st.ym?ez(st.ym,tg,dt,4):tg; },
+      step:function(st,dt){ st.ph+=dt; st.mh=ez(st.mh,st.mo,dt,4); var tg=Math.max(st.hpm*12*1.06,hh!=null?hh*1.35:52); st.ym=st.ym?ez(st.ym,tg,dt,4):tg; },
       draw:function(g,W,H,st,C){
         var M=K.m(W,H), top=cap(g,W,M,C,CAP), fy=top+(M.fs+12)/2, by=top+M.fs+20, bh=H-M.pad-by, i, o=st.ovf||0;
         var R=Math.max(26,Math.min(bh/2-4,W*0.16)), rcx=W-M.pad-R-2, rcy=by+bh/2;
@@ -2260,7 +2260,7 @@ var ctAxes=(function(){
       /* 2: side view, pitch */
       var p2=W-M.pad-pw*1.5-gap, ln=pw*0.86, e0=icPt(p2,cy,ln,st.pv,365,103), el=st.pitch/100*22*DEG; K.icon(g,p2,cy,ln,st.pv,C,{});
       var ea=st.pv*DEG-el, e1=[e0[0]+Math.cos(ea)*ln*0.045,e0[1]+Math.sin(ea)*ln*0.045]; seg(g,e0[0],e0[1],e1[0],e1[1],C.ctrl,3);
-      if(st.fv>0.02){ var fl=K.num("flaps.max"), fa=st.pv*DEG+(fl!=null?fl:30)*st.fv*DEG, f0=icPt(p2,cy,ln,st.pv,166,66); seg(g,f0[0],f0[1],f0[0]+Math.cos(fa)*ln*0.05,f0[1]+Math.sin(fa)*ln*0.05,C.accent,3); }
+      if(st.fv>0.02){ var fl=K.num("flaps.max"), fa=st.pv*DEG+(fl!=null?fl:32)*st.fv*DEG, f0=icPt(p2,cy,ln,st.pv,166,66); seg(g,f0[0],f0[1],f0[0]+Math.cos(fa)*ln*0.05,f0[1]+Math.sin(fa)*ln*0.05,C.accent,3); }
       dot(g,icPt(p2,cy,ln,st.pv,150,95)[0],icPt(p2,cy,ln,st.pv,150,95)[1],3,C.accent); var cg=icPt(p2,cy,ln,st.pv,150,95); rotArc(g,cg[0],cg[1],Math.min(pw*0.36,bh*0.34),-st.pitch/100,st.ph,C.accent);
       /* 3: top view, yaw */
       var p3=W-M.pad-pw*2.5-gap*2, tl=Math.min(bh*0.6,pw*0.72), tc=by+bh*0.52; K.top(g,p3,tc,tl,st.yv,C,{});
@@ -2666,7 +2666,7 @@ var grOleo=(function(){
     SORF=T("الفتحة","Orifice"), SLOW=T("ضغط قليل: الدعامة منخفضة وقد ترتطم","Low pressure: the strut sits low and may bottom"), SHIGH=T("ضغط عالٍ: الدعامة ممتدة وقاسية","High pressure: the strut is extended and stiff"),
     SGOOD=T("الدعامة تعمل: الهواء نابض والزيت مخمد","Working: the air springs, the oil damps"), SPN=T("ضغط الهواء الآن","Air pressure now"), SMARK=T("القيمة المعتمدة","Approved value");
   return function(){ var pv=K.num("strut.nose_pressure"); return {
-    ctl:[{k:"load",ar:GR.load,min:20,max:200,step:10,v:100,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }},{k:"press",ar:SPR,min:10,max:80,step:1,v:pv!=null?pv:45,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen+(pv!=null&&v===pv?" · "+SMARK:""); }}],
+    ctl:[{k:"load",ar:GR.load,min:20,max:200,step:10,v:100,f:function(v){ return K.nf(v,0)+" % · "+GR.rel; }},{k:"press",ar:SPR,min:10,max:80,step:1,v:pv!=null?pv:32,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen+(pv!=null&&v===pv?" · "+SMARK:""); }}],
     eq:["Boyle: p1 · V1 = p2 · V2",T("الهواء هو النابض، والزيت المارّ عبر الفتحة هو المخمّد","The air is the spring, the oil through the orifice is the damper")],
     init:function(st){ st.ph=0; st.ev=0.6; st.vv=0; },
     calc:function(st){ var F=st.load/100*75, A=1, p0=st.press, V0=1; var V=p0*V0/Math.max(F/A,0.1); st.ext=cl(V,0.05,1); st.pnow=p0*V0/Math.max(st.ext,0.05); st.bot=st.ext<0.2; st.stiff=st.ext>=0.98; },
@@ -2781,7 +2781,7 @@ var grTire=(function(){
     SOVR=T("نفخ زائد: الوسط يهترئ","Over-inflated: the centre wears"), SOKP=T("قريب من الضغط المعتمد","Near the approved pressure"), SCOLD=T("قِس والإطار بارد","Measure with the tire cold"), SWEAR=T("نمط الاهتراء","Wear pattern"),
     SSH=T("الكتفان","Shoulders"), SCEN=T("الوسط","Centre"), SEVEN=T("متساوٍ","Even"), SAPP=T("الضغط المعتمد","Approved pressure"), SSZ=T("المقاس","Size");
   return function(){ var pm=K.num("tire.main_pressure"), pn=K.num("tire.nose_pressure"); return {
-    ctl:[{k:"press",ar:SPR,min:10,max:70,step:1,v:pm!=null?pm:40,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen; }}], tog:[{k:"nose",ar:SNOSE,v:false}],
+    ctl:[{k:"press",ar:SPR,min:10,max:70,step:1,v:pm!=null?pm:32,f:function(v){ return K.nf(v,0)+" psi · "+GR.gen; }}], tog:[{k:"nose",ar:SNOSE,v:false}],
     eq:[T("مساحة التلامس ≈ الحمل ÷ الضغط","Contact patch ≈ load / pressure"),T("اقرأ التآكل: الحافتان = ضغط منخفض، الوسط = ضغط مرتفع","Read the wear: shoulders = low pressure, centre = high pressure")],
     init:function(st){ st.ph=0; st.pv=st.press; },
     calc:function(st){ var ap=st.nose?pn:pm; st.ap=ap; st.d=ap!=null?(st.press-ap)/ap:0; st.state=st.d<-0.12?1:st.d>0.15?2:0; },

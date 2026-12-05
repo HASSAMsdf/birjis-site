@@ -999,15 +999,16 @@ var OL={c1:a("دائرة الزيت: حوض رطب","The oil circuit: wet sump")
 LAB.oil_system=function(P){
   P=P||{}; var view=["circuit","analysis","limits","cooling"].indexOf(P.view)>=0?P.view:"circuit";
   var pMin=K.num("oil.press_min"), pMax=K.num("oil.press_max"), pN=K.rng("oil.press_normal"), tMax=K.num("oil.temp_max_f"), qS=K.num("oil.sump"), qMin=K.num("oil.min_operate");
-  var PMX=(pMax||115)*1.12, TLO=40, TMX=(tMax||245)*1.1;
+  /* without the verified limits the gauges read a relative 0-100 % scale (no psi, no °F, no limit arcs) */
+  var PF=pMax!=null, TF=tMax!=null, PMX=PF?pMax*1.12:100, TLO=TF?40:0, TMX=TF?tMax*1.1:100, TM=TF?tMax:90, PU=PF?"psi":"%", TU=TF?"°F":"%";
   var ctl=[], tog=[], pre=[], onSet=null;
   if(view==="circuit"){ ctl=[{k:"rpm",ar:OL.rpm,min:0,max:100,step:5,v:65,f:function(v){ return v<=0?OL.stopped:nf(v)+" %"; }},{k:"qty",ar:OL.qty,min:20,max:100,step:5,v:90,f:function(v){ return qS?nf(qS*v/100,1)+" "+(K.unit("oil.sump")||""):nf(v)+" %"; }}];
     tog=[{k:"cold",ar:OL.coldT,v:false},{k:"clog",ar:OL.clogT,v:false}]; }
   else if(view==="analysis"){ ctl=[{k:"n",ar:OL.samp,min:2,max:8,step:1,v:6}]; tog=[{k:"mag",ar:OL.mag,v:false}]; pre=[{ar:OL.pN,set:{tr:0}},{ar:OL.pR,set:{tr:1}},{ar:OL.pJ,set:{tr:2}}]; }
-  else if(view==="limits"){ ctl=[{k:"pf",ar:OL.rdP,min:0,max:Math.round(PMX),step:1,v:pN?Math.round((pN[0]+pN[1])/2):60,f:function(v){ return nf(v)+" psi"; }},
-      {k:"tf",ar:OL.rdT,min:TLO,max:Math.round(TMX),step:1,v:Math.round((tMax||245)*0.74),f:function(v){ return nf(v)+" °F"; }}];
+  else if(view==="limits"){ ctl=[{k:"pf",ar:OL.rdP,min:0,max:Math.round(PMX),step:1,v:pN?Math.round((pN[0]+pN[1])/2):Math.round(PMX*0.5),f:function(v){ return nf(v)+" "+PU; }},
+      {k:"tf",ar:OL.rdT,min:TLO,max:Math.round(TMX),step:1,v:Math.round(TM*0.74),f:function(v){ return nf(v)+" "+TU; }}];
     pre=[{ar:OL.qN,set:{q:0}},{ar:OL.qClimb,set:{q:1}},{ar:OL.qLow,set:{q:2}},{ar:OL.qCold,set:{q:3}}];
-    onSet=function(st,k){ if(k!=="pre") return; var mid=pN?(pN[0]+pN[1])/2:60, lo=pMin||20, hi=pMax||115, tm=tMax||245;
+    onSet=function(st,k){ if(k!=="pre") return; var mid=pN?(pN[0]+pN[1])/2:PMX*0.5, lo=pMin!=null?pMin:PMX*0.15, hi=PF?pMax:PMX*0.9, tm=TM;
       if(st.q===0){ st.pf=Math.round(mid); st.tf=Math.round(tm*0.74); } else if(st.q===1){ st.pf=Math.round(mid-6); st.tf=Math.round(tm*0.97); }
       else if(st.q===2){ st.pf=Math.round(lo*0.8); st.tf=Math.round(tm*1.03); } else { st.pf=Math.round(hi*1.04); st.tf=Math.round(TLO+10); }
       st.pf=cl(st.pf,0,Math.round(PMX)); st.tf=cl(st.tf,TLO,Math.round(TMX)); }; }
@@ -1106,14 +1107,14 @@ LAB.oil_system=function(P){
 
   /* ---- limits: two gauges marked only with the verified limits, the dipstick, and what the pair of readings means ---- */
   function meaning(st){ var lowP=pMin!=null&&st.pf<pMin, hiT=tMax!=null&&st.tf>tMax, hiP=pMax!=null&&st.pf>pMax, nearT=tMax!=null&&st.tf>tMax*0.93;
-    if(hiP&&st.tf<(tMax||245)*0.5) return [OL.mCold,C0(1)]; if(lowP&&(hiT||nearT)) return [OL.mLoss,C0(2)]; if(lowP) return [OL.mInd,C0(2)]; if(hiT||nearT) return [OL.mHot,C0(1)]; return [OL.mOk,C0(0)]; }
+    if(hiP&&st.tf<TM*0.5) return [OL.mCold,C0(1)]; if(lowP&&(hiT||nearT)) return [OL.mLoss,C0(2)]; if(lowP) return [OL.mInd,C0(2)]; if(hiT||nearT) return [OL.mHot,C0(1)]; return [OL.mOk,C0(0)]; }
   function C0(i){ return i; }
   function dLimits(g,W,H,st,C,M){
     var mn=meaning(st), lv=mn[1], hd=head(g,W,C,M,OL.c3,mn[0],{line:lv===2?C.power:lv===1?C.fuel:C.hyd});
     var x0=M.pad, x1=W-M.pad, wd=x1-x0, y0=hd.y0+4, y1=H-M.pad, ht=y1-y0, dipW=M.ph?0:Math.min(70,wd*0.12);
     var R=Math.max(20,Math.min((wd-dipW)*(M.ph?0.21:0.15),ht*(M.ph?0.4:0.34))), g1=x1-dipW-R-(M.ph?8:20), g2=g1-2*R-(M.ph?22:40), gy=y0+R+6;
-    K.dial(g,g1,gy,R,C,{min:0,max:PMX,v:st.pn,arcs:pArcs(C),title:OL.press,unit:"psi"});
-    var tA=[]; if(tMax!=null) tA.push([tMax,TMX,C.power]); K.dial(g,g2,gy,R,C,{min:TLO,max:TMX,v:st.tn,arcs:tA,red:tMax,title:OL.temp,unit:"°F"});
+    K.dial(g,g1,gy,R,C,{min:0,max:PMX,v:st.pn,arcs:pArcs(C),title:OL.press,unit:PU});
+    var tA=[]; if(tMax!=null) tA.push([tMax,TMX,C.power]); K.dial(g,g2,gy,R,C,{min:TLO,max:TMX,v:st.tn,arcs:tA,red:tMax,title:OL.temp,unit:TU});
     /* the verified limits written once under each gauge */
     var lp=[]; if(K.ft("oil.press_min")) lp.push(K.ft("oil.press_min")); if(K.ft("oil.press_normal")) lp.push(K.ft("oil.press_normal")); if(K.ft("oil.press_max")) lp.push(K.ft("oil.press_max"));
     var ly=gy+R+M.sm*1.1; K.tx(g,lp.join(" · "),g1,ly,{s:8.5,c:C.muted,m:true,mw:2*R+20});
@@ -1182,7 +1183,7 @@ LAB.oil_system=function(P){
         r.push([OL.rCool,st.cold?OL.byp:OL.thru]); r.push([OL.rFilt,st.clog?OL.fBy:OL.fOk]); if(m.relief) r.push([OL.rel,OL.relOpen]); else if(m.starved&&st.rpm>0) r.push([G.warn,OL.air]);
         var tt=K.ft("oil.total"); if(tt) r.push([OL.rTot,tt]); return r.slice(0,6); }
       if(view==="analysis"){ var tr=st.tr|0, nF=tr===0?3:tr===1?4:7; return [[OL.rTr,[OL.stable,OL.rising,OL.jump][tr]],[OL.rFe,st.mag?(nF>4?OL.many:OL.few):"—"],[OL.samp,nf(st.n)],[OL.rDec,[OL.dN,OL.dR,OL.dJ][tr]],[G.meaning,OL.spec]]; }
-      if(view==="limits"){ var mn=meaning(st); return [[OL.rZp,nf(st.pf)+" psi · "+pZone(st.pf)],[OL.rZt,nf(st.tf)+" °F · "+tZone(st.tf)],[G.meaning,mn[0]],[G.state,G.poh]]; }
+      if(view==="limits"){ var mn=meaning(st); return [[OL.rZp,nf(st.pf)+" "+PU+" · "+pZone(st.pf)],[OL.rZt,nf(st.tf)+" "+TU+" · "+tZone(st.tf)],[G.meaning,mn[0]],[G.state,G.poh]]; }
       var sp=st.spd/100; return [[OL.rDp,nf(sp*sp*100)+" % · "+G.rel],[OL.rHot,st.dmg?OL.cyl3:OL.all],[OL.rOilT,sp<0.35||st.dmg?G.high:G.ok],[G.meaning,st.dmg?OL.leak:OL.noFlap]];
     }
   };
@@ -1454,12 +1455,13 @@ var PV={c1:a("قاعدة المحرك وعوازل الاهتزاز","The engine
 
 LAB.prop_vib=function(P){
   P=P||{}; var topic=["mount","inspect","balance"].indexOf(P.topic)>=0?P.topic:"mount";
-  var rMax=K.num("engine.power_rpm")||2700, blades=K.num("prop.blades"), dia=K.num("prop.diameter"), dUnit=K.unit("prop.diameter");
+  /* without the verified rated RPM: a plain 3,000 RPM range marked «مثال» (never the aircraft's own number) */
+  var rF=K.num("engine.power_rpm"), rMax=rF!=null?rF:3000, rEx=rF!=null?"":" · "+G.ex, blades=K.num("prop.blades"), dia=K.num("prop.diameter"), dUnit=K.unit("prop.diameter");
   var Dm=dia!=null?(dUnit==="in"?dia*0.0254:dUnit==="m"?dia:null):null, nb=blades||2;
   var ctl=[], tog=[], pre=[];
-  if(topic==="mount"){ ctl=[{k:"rpm",ar:PV.rpm,min:600,max:rMax,step:100,v:Math.min(rMax,2400),f:function(v){ return nf(v)+" RPM"; }}];
+  if(topic==="mount"){ ctl=[{k:"rpm",ar:PV.rpm,min:600,max:rMax,step:100,v:rF!=null?Math.round(rMax*0.9/100)*100:2500,f:function(v){ return nf(v)+" RPM"+rEx; }}];
     tog=[{k:"iso",ar:PV.iso,v:true},{k:"sag",ar:PV.sag,v:false},{k:"strap",ar:PV.strap,v:false}]; }
-  else if(topic==="inspect"){ ctl=[{k:"rpm",ar:PV.rpm,min:0,max:rMax,step:100,v:0,f:function(v){ return v<=0?PV.stopped:nf(v)+" RPM"; }},{k:"def",ar:PV.def,min:0,max:4,step:1,v:1,f:function(v){ return PV.D[v|0]; }}];
+  else if(topic==="inspect"){ ctl=[{k:"rpm",ar:PV.rpm,min:0,max:rMax,step:100,v:0,f:function(v){ return v<=0?PV.stopped:nf(v)+" RPM"+rEx; }},{k:"def",ar:PV.def,min:0,max:4,step:1,v:1,f:function(v){ return PV.D[v|0]; }}];
     tog=[{k:"strike",ar:PV.strike,v:false}]; }
   else { ctl=[{k:"ang",ar:PV.ang,min:0,max:350,step:10,v:90,f:function(v){ return nf(v)+"°"; }},{k:"mass",ar:PV.mass,min:0,max:100,step:5,v:40,f:function(v){ return nf(v)+" %"; }}];
     tog=[{k:"track",ar:PV.track,v:false}]; }
@@ -2654,7 +2656,7 @@ LAB.instruments=function(P){
     gy2(aix,INS.ai,false); gy2(hix,INS.hi,true);
     /* suction gauge with the verified band and low mark */
     var sx=x0+half*0.78, sy=py, sr=Math.min(hA*0.17,half*0.11);
-    K.dial(g,sx,sy,sr,C,{min:0,max:VN?Math.ceil(VN[1]+1.5):10,v:st.sv,a0:150,a1:390,arcs:VN?[[VN[0],VN[1],C.hyd]]:[],red:VL,major:0,minor:0,face:"#15181C",nc:"#EDEDED"});
+    K.dial(g,sx,sy,sr,C,{min:0,max:VN?Math.ceil(VN[1]+1.5):7,v:st.sv,a0:150,a1:390,arcs:VN?[[VN[0],VN[1],C.hyd]]:[],red:VL,major:0,minor:0,face:"#15181C",nc:"#EDEDED"});
     K.tx(g,INS.suct,sx+sr+6,sy,{s:M.sm,c:m.low?C.power:C.muted,a:"left",mw:half*0.25}); if(m.low) K.ping(g,sx,sy,sr*1.2,t,C.power);
     /* AHRS side */
     var bx=x0+half+wd*0.06, bw=x1-bx, cxA=bx+bw/2, cyA=y0+hA*0.42, rA=Math.min(hA*0.24,bw*0.32);
@@ -2868,7 +2870,7 @@ LAB.pfd=function(P){
   else if(page==="eis"){ ctl=[{k:"rpm",ar:PF.cRpm,min:500,max:2900,step:10,v:2300,f:function(v){ return nf(v)+" RPM"; }},{k:"op",ar:PF.cOp,min:0,max:130,step:1,v:65,f:function(v){ return nf(v)+" psi"; }},
       {k:"ot",ar:PF.cOt,min:60,max:270,step:1,v:180,f:function(v){ return nf(v)+" °F"; }}]; tog=[{k:"fx",ar:PF.tX,v:false}]; }
   else if(page==="esp"){ ctl=[{k:"spd",ar:PF.cSpd,min:40,max:120,step:1,v:70,f:kt}]; tog=[{k:"ap",ar:PF.tAp,v:false},{k:"esp",ar:PF.tEsp,v:true}];
-    pre=[{ar:PF.pSlow,set:{spd:LSP!=null?LSP-6:50,ap:false,esp:true}},{ar:PF.pAp,set:{spd:95,ap:true}}]; }
+    pre=[{ar:PF.pSlow,set:{spd:LSP!=null?LSP-6:52,ap:false,esp:true}},{ar:PF.pAp,set:{spd:95,ap:true}}]; }
   else { ctl=[{k:"b0",ar:PF.cB0,min:0,max:60,step:5,v:30,f:dg}]; pre=[{ar:PF.pNH,set:{cs:0,i:0}},{ar:PF.pNL,set:{cs:1,i:0}}];
     act={ar:PF.rec,fn:function(st){ var n=(st.cs?PF.NL:PF.NH).length; st.i=(st.i|0)>=n?0:(st.i|0)+1; if(st.i===0) uInit(st); }};
     onSet=function(st,k){ if(k==="pre"||k==="b0"){ st.i=0; uInit(st); } }; }

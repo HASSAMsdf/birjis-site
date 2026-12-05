@@ -449,7 +449,7 @@ LAB.aoa_stall=function(P){
   /* main wing (cut at 74 % chord) and a single-slot flap running aft and down on its track; f = 0..1 of full travel */
   function flapWing(g,cx,cy,c,al,f,C,o){ o=o||{};
     var tr0=fP(0.72,0.0136,cx,cy,c,al), tr1=fP(0.86,-0.07,cx,cy,c,al);
-    var hx=lerp(tr0[0],tr1[0],f), hy=lerp(tr0[1],tr1[1],f), fd=f*(fmax||30);
+    var hx=lerp(tr0[0],tr1[0],f), hy=lerp(tr0[1],tr1[1],f), fd=f*(fmax!=null?fmax:32);
     g.save(); g.translate(hx,hy); g.rotate((al+fd)*DEG); g.beginPath(); g.moveTo(0,-c*0.031); g.quadraticCurveTo(c*0.1,-c*0.036,c*0.28,c*0.0136); g.quadraticCurveTo(c*0.1,c*0.034,0,c*0.031);
     g.quadraticCurveTo(-c*0.03,0,0,-c*0.031); g.closePath();
     g.fillStyle=K.mix(C.panel,f>0.02?C.accent:C.struct,f>0.02?0.45:0.45); g.fill(); g.strokeStyle=f>0.02?C.accent:K.mix(C.panel,C.ink,0.6); g.lineWidth=1.4; g.stroke(); g.restore();
@@ -549,12 +549,12 @@ LAB.aoa_stall=function(P){
       if(i<n-1){ var ax2=x-2, ay2=cyb; if(st.cbo&&i>=1) ln(g,[[ax2,ay2],[ax2-8,ay2]],K.alpha(C.muted,0.4),2,[2,2]); else K.flow(g,[[ax2,ay2],[ax2-8,ay2]],st.t,i<2?C.sys:C.gear,2,{v:run||i===0?20:0}); } }
     if(!M.ph) K.tx(g,AO.cables,M.pad+4,y1+h1-M.sm*0.4,{c:C.muted,s:M.sm,a:"left",mw:W*0.4});
   }
-  function preqF(v,fl){ var vs=fl?(wr?wr[0]:40):(gr?gr[0]:48), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
+  function preqF(v,fl){ var vs=fl?(wr?wr[0]:36):(gr?gr[0]:52), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
   function drawSlow(g,W,H,st,C,M){
     var vs=st.fl?(wr?wr[0]:0):(gr?gr[0]:0), vm=vs*1.3, sp=st.sd, back=st.spd<vm, hn=st.spd<vs*1.09;
     var y0=head(g,W,C,M,AO.capSl,back?AO.back:AO.fSl1,{line:back?C.fuel:C.accent,tag:G.rel});
     var cw=M.ph?W-2*M.pad:W*0.56, cb={x:M.pad+M.fs*1.2,y:y0+M.sm+6,w:cw-M.fs*1.6,h:H-y0-M.pad-M.sm*2-22};
-    var lo=Math.round(wr?wr[0]*0.95:30), hi=Math.round(v10||120), X=chart(g,cb,C,M,[lo,hi],[0.3,1.25],{xl:AO.spd+" · KIAS",yl:AO.preq});
+    var lo=Math.round(wr?wr[0]*0.95:25), hi=Math.round(v10!=null?v10:125), X=chart(g,cb,C,M,[lo,hi],[0.3,1.25],{xl:AO.spd+" · KIAS",yl:AO.preq});
     g.save(); g.beginPath(); g.rect(cb.x,cb.y,cb.w,cb.h); g.clip();
     g.save(); g.fillStyle=K.alpha(C.fuel,0.1); g.fillRect(X.X(Math.max(lo,vs)),cb.y,X.X(vm)-X.X(Math.max(lo,vs)),cb.h); g.restore();
     curve(g,function(v){ return [X.X(v),X.Y(Math.min(1.25,preqF(v,st.fl)))]; },Math.max(lo,vs),hi,40,C.ink,2);
@@ -1893,7 +1893,7 @@ LAB.takeoff=function(P){
   }
 
   /* ================= takeoff profiles ================= */
-  function sv(c){ return c>=0?c*90:c===-1?(VY||70):c===-2?(CN?(CN[0]+CN[1])/2:80):(V50||55); }
+  function sv(c){ return c>=0?c*90:c===-1?(VY!=null?VY:66):c===-2?(CN?(CN[0]+CN[1])/2:80):(V50!=null?V50:58); }
   function kfAt(p){ var A=KF[md2], k=Math.min(5,Math.floor(p)), f=Math.min(1,p-k), a=A[k], c=A[k+1];
     return [lerp(a[0],c[0],f),lerp(a[1],c[1],f),lerp(a[2],c[2],f),lerp(sv(a[3]),sv(c[3]),f)]; }
   function drawProf(g,W,H,st,C,M){ var ph=st.p|0, A=PH[md2], cap=md2==="normal"?TK.capN:md2==="soft"?TK.capS:TK.capH, y0=head(g,W,C,M,cap,(ph+1)+". "+A[ph][0]+" · "+A[ph][1],{line:C.accent});
@@ -1982,7 +1982,7 @@ LAB.approach=function(P){
   var ctl=[], tog=[], pre=[], act=null, eq=[];
   function sig(da){ return Math.pow(Math.max(0.05,1-6.8756e-6*da),4.2559); }
   function landC(st){ var w=Wmax?st.W/Wmax:st.W/100, s=sig(st.da), h=st.hw/100, e=st.fs?0.1:0, fw=w*w, fd=1/s, fh=(1-h)*(1-h), fe=(1+e)*(1+e); return {fw:fw,fd:fd,fh:fh,fe:fe,r:fw*fd*fh*fe}; }
-  var VT=A30?(A30[0]+A30[1])/2:(AN?(AN[0]+AN[1])/2:65);
+  var VT=A30?(A30[0]+A30[1])/2:(AN?(AN[0]+AN[1])/2:64);
   var PH={normal:[[AP.n0,AP.nd0],[AP.n1,AP.nd1],[AP.n2,AP.nd2],[AP.n3,AP.nd3],[AP.n4,AP.nd4]],softland:[[AP.s0,AP.sd0],[AP.s1,AP.sd1],[AP.s2,AP.sd2],[AP.s3,AP.sd3],[AP.s4,AP.sd4]],
     shortland:[[AP.h0,AP.hd0],[AP.h1,AP.hd1],[AP.h2,AP.hd2],[AP.h3,AP.hd3],[AP.h4,AP.hd4]]};
   /* key frames [x 0..1 from the right, height 0..1, pitch°, speed (≥0: ×90 kt on the tape; −1 approach; −3 short approach)] */
@@ -2141,7 +2141,7 @@ LAB.abnormal_flight=function(P){
   var VBL=fv("speed.balked_landing"), F10=fv("flaps.setting_10"), F20=fv("flaps.setting_20"), F30=fv("flaps.setting_30"), VY=fv("speed.vy_sl"), E70=fv("speed.engine_fail_after_to_noflap"), E65=fv("speed.engine_fail_after_to_flaps"),
     VBG=fv("speed.best_glide"), VNE=fv("speed.vne"), VA=fv("speed.va_2550"), VF1=fv("speed.vfe_10"), VF2=fv("speed.vfe_10_30"), A30=K.rng("speed.approach_flaps30"), GRN=K.rng("speed.arc_green"), YEL=K.rng("speed.arc_yellow"), WHT=K.rng("speed.arc_white");
   var ctl=[], tog=[], pre=[], act=null, eq=[];
-  var VT=A30?(A30[0]+A30[1])/2:65, CONDS=[AB.c0,AB.c1,AB.c2];
+  var VT=A30?(A30[0]+A30[1])/2:64, CONDS=[AB.c0,AB.c1,AB.c2];
   var GP=[[AB.g0,AB.gd0],[AB.g1,AB.gd1],[AB.g2,AB.gd2],[AB.g3,AB.gd3],[AB.g4,AB.gd4]];
   /* go-around key frames: [x 0..1 from the right, height 0..1, pitch°, flap stage (3 full, 2 first, 1 obstacle stage, 0 up), speed code (-1 approach, -2 balked, -3 Vy)] */
   var GK=[[0,0.42,-3,3,-1],[0.3,0.12,-3,3,-1],[0.4,0.09,3,3,-1],[0.5,0.13,6,2,-2],[0.72,0.3,7,1,-2],[0.98,0.55,8,0,-3]];
@@ -2156,10 +2156,10 @@ LAB.abnormal_flight=function(P){
   else { ctl.push({k:"v",ar:AB.v,min:60,max:175,step:1,v:100,f:function(v){ return nf(v)+" KIAS"; }},{k:"cd",ar:AB.cond,min:0,max:2,step:1,v:0,f:function(v){ return CONDS[v|0]; }},
       {k:"fl",ar:AB.fl,min:0,max:2,step:1,v:0,f:function(v){ return v===0?AB.up0:v===1?(F10?nf(F10)+"°":"1"):(F30?nf(F30)+"°":"2"); }}); tog.push({k:"kt",ar:AB.kit,v:false}); eq=[AB.posG,AB.dLevel]; }
 
-  function flapDeg(stage){ return stage>=3?(F30||30):stage>=2?(F20||20):stage>=1?(F10||10):0; }
+  function flapDeg(stage){ return stage>=3?(F30!=null?F30:36):stage>=2?(F20!=null?F20:25):stage>=1?(F10!=null?F10:13):0; }
   function flapC(s){ return s<=1?s*flapDeg(1):s<=2?lerp(flapDeg(1),flapDeg(2),s-1):lerp(flapDeg(2),flapDeg(3),Math.min(1,s-2)); }
   function flapTxt(stage){ var d=stage>=3?F30:stage>=2?F20:stage>=1?F10:0; return stage===0?AB.up0:d?nf(d)+"°":G.poh; }
-  function gsv(c){ return c===-2?(VBL||60):c===-3?(VY||74):VT; }
+  function gsv(c){ return c===-2?(VBL!=null?VBL:63):c===-3?(VY!=null?VY:66):VT; }
   function gkAt(p){ var k=Math.min(4,Math.floor(p)), f=Math.min(1,p-k), a1=GK[k], c1=GK[k+1]; return [lerp(a1[0],c1[0],f),lerp(a1[1],c1[1],f),lerp(a1[2],c1[2],f),lerp(a1[3],c1[3],f),lerp(gsv(a1[4]),gsv(c1[4]),f)]; }
   /* an airfoil with its flap at d degrees; x,y leading edge, c chord */
   function airfoil(g,x,y,c,d,C){ g.save(); g.translate(x,y); g.fillStyle=K.mix(C.panel,C.struct,0.45); g.strokeStyle=K.mix(C.panel,C.ink,0.6); g.lineWidth=1.2;
@@ -2220,7 +2220,7 @@ LAB.abnormal_flight=function(P){
     /* side panel: attitude, airspeed and the height comparison */
     if(pw){ var sx=b.x, aR=Math.min(pw*0.2,b.h*0.15), aX=sx+aR+6, aY=b.y+aR+6, late=st.dl, ff=fl?Math.min(1,(cyc-3)/(late?3.2:0.8)):0;
       var pit=!fl?8:late?lerp(8,10,ff):lerp(8,-3,ff); adi(g,aX,aY,aR,pit,0,C);
-      var Vc=!fl?(VY||74):late?lerp(VY||74,GRN?GRN[0]:48,ff):lerp(VY||74,E70||70,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
+      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:63,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
       tape(g,tX+14,aY-aR,tW,tH,C,M,{lo:30,hi:95,v:Vc,marks:mk,arcs:GRN?[[GRN[0],Math.min(GRN[1],95),K.alpha(C.hyd,0.8),5]]:[],vc:late&&fl?C.power:C.accent});
       var msg=!fl?AB.climb:late?AB.stall:AB.lower; K.plate(g,msg,sx+pw/2,aY+aR+M.sm+8,C,{s:M.sm,c:late&&fl?C.power:C.ink,line:late&&fl?C.power:C.line,box:[sx,sx+pw],mw:pw-6});
       /* bars */ var by=aY+aR+M.sm*2+26, bw=pw-12, hmax=Math.max(st.h,e.need)*1.1;
@@ -2231,7 +2231,7 @@ LAB.abnormal_flight=function(P){
 
   /* ================= best glide and field choice ================= */
   var FLD=[{n:AB.fA,x:-1.3,y:1.5,w:0.6,h:0.4,q:1},{n:AB.fB,x:2.2,y:-3.0,w:1.6,h:1.0,q:3},{n:AB.fC,x:-4.8,y:-3.6,w:2.8,h:0.22,q:2}];
-  function glM(st){ var V=VBG||68, LD=st.ld, core=function(xr){ var LDe=LD*2/(xr*xr+1/(xr*xr)), sink=V*xr*101.3/LDe, T=st.h/sink; return {LDe:LDe,R:st.h*LDe/6076,T:T,dr:st.w*T/60}; }, c0=core(1), c1=st.pl?core(0.8):c0, LDe=c1.LDe, R=c1.R, T=c1.T, dr=c1.dr;
+  function glM(st){ var V=VBG!=null?VBG:66, LD=st.ld, core=function(xr){ var LDe=LD*2/(xr*xr+1/(xr*xr)), sink=V*xr*101.3/LDe, T=st.h/sink; return {LDe:LDe,R:st.h*LDe/6076,T:T,dr:st.w*T/60}; }, c0=core(1), c1=st.pl?core(0.8):c0, LDe=c1.LDe, R=c1.R, T=c1.T, dr=c1.dr;
     var best=null; FLD.forEach(function(f){ var dx=f.x, dy=f.y+dr, ok=Math.hypot(dx,dy)<=R; f.ok=ok; if(ok&&(!best||f.q>best.q)) best=f; }); return {R:R,T:T,dr:dr,best:best,LDe:LDe,R0:c0.R,dr0:c0.dr}; }
   function drawGL(g,W,H,st,C,M){ var e=glM(st), y0=head(g,W,C,M,AB.capL,(e.best?AB.pick+" · "+e.best.n:AB.none)+(st.pl?" · "+AB.shorter:""),{line:e.best?C.hyd:C.power}), b={x:M.pad,y:y0,w:W-2*M.pad,h:H-y0-M.pad-(M.ph?22:0)};
     var sw=M.ph?0:Math.min(b.w*0.34,220), mb={x:b.x+sw+(sw?10:0),y:b.y,w:b.w-sw-(sw?10:0),h:b.h}, cx=mb.x+mb.w/2, cy=mb.y+mb.h/2, sc=Math.min(mb.w,mb.h)*0.45/6;
@@ -2262,7 +2262,7 @@ LAB.abnormal_flight=function(P){
   function dLim(st){ var cd=st.cd|0, lim=cd===0?VNE:VA, why=cd===0?AB.margin:cd===1?AB.lighter:AB.slower; if(st.fl===1&&VF1&&(!lim||VF1<lim)) lim=VF1; if(st.fl===2&&VF2&&(!lim||VF2<lim)) lim=VF2; return {lim:lim,why:why,over:lim!=null&&st.v>lim}; }
   function drawDS(g,W,H,st,C,M){ if(st.kt) return drawKit(g,W,H,st,C,M); var d=dLim(st), y0=head(g,W,C,M,AB.capD,CONDS[st.cd|0]+" · "+(d.over?AB.over:AB.inLim),{line:d.over?C.power:C.hyd,c:d.over?C.power:C.ink});
     var tw2=Math.min(80,(W-2*M.pad)*0.16), b={x:M.pad,y:y0,w:W-2*M.pad-tw2-10,h:H-y0-M.pad-(M.ph?22:0)};
-    skyBg(g,b.x,b.y,b.w,b.h,C,st,{gnd:M.fs*1.4}); var gy=b.y+b.h-M.fs*1.4, cx=b.x+b.w*0.55, rx=Math.min(b.w*0.26,140), ry=rx*0.22, top=b.y+M.fs, rate=cl((st.v-50)/(VNE||163),0.2,1)*(st.fl?0.85:1), pitchY=(gy-top)*0.18*(0.6+rate);
+    skyBg(g,b.x,b.y,b.w,b.h,C,st,{gnd:M.fs*1.4}); var gy=b.y+b.h-M.fs*1.4, cx=b.x+b.w*0.55, rx=Math.min(b.w*0.26,140), ry=rx*0.22, top=b.y+M.fs, rate=cl((st.v-50)/(VNE!=null?VNE:160),0.2,1)*(st.fl?0.85:1), pitchY=(gy-top)*0.18*(0.6+rate);
     /* the helix */ var turns=(gy-top-ry*2)/pitchY, ph0=st.t*1.3, pts=[], k; for(k=0;k<=Math.floor(turns*40);k++){ var th=k/40*PI2; pts.push([cx+rx*Math.cos(th+ph0*0),top+ry+th/PI2*pitchY+ry*Math.sin(th)]); }
     ln(g,pts,K.alpha(C.accent,0.35),1.6,[4,4]);
     var thA=md(st.t*1.1,turns*PI2), ax=cx+rx*Math.cos(thA), ay=top+ry+thA/PI2*pitchY+ry*Math.sin(thA), back=Math.sin(thA)<0, Lh=Math.max(26,Math.min(b.w*0.12,56));
