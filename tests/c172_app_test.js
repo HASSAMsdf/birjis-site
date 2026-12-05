@@ -126,6 +126,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
     ok(xr === s.int && s.int === 69, `X-ray shows the ${s.int} internal parts (${xr})`);
     await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
+    // the pieces move in the viewer's own frame: once the explode (S.ex, eased per page frame) reaches its end, wait for two drawn frames (a slow frame, e.g. while
+    // shaders recompile, can take longer than a fixed wait)
+    const settle = () => pg.evaluate(() => new Promise((ok) => { GL.kick(); const f0 = GL.info().frame, t0 = performance.now();
+      const w = () => (GL.info().frame >= f0 + 2 || performance.now() - t0 > 30000 ? ok() : setTimeout(w, 50)); w(); }));
     // explode moves the parts (the engine parts too)
     const pos = () => pg.evaluate(() => { const B = GL.dbg(), o = {}; ['c7_propeller', 'c7_crankcase', 'c7_wing_skin', 'c7_main_wheel_tire'].forEach(k => { const m = B.byId[k][0]; m.updateMatrixWorld(true); const v = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld); o[k] = [v.x, v.y, v.z]; }); return o; });
     const p0 = await pos(); await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForTimeout(1800); const p1 = await pos();
@@ -137,8 +141,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     { const cx = () => pg.evaluate(() => { const B = GL.dbg(), o = {}; B.root.updateMatrixWorld(true); const at = (m) => new THREE.Vector3().setFromMatrixPosition(m.matrixWorld).toArray();
         B.byId.c7_wing_skin.forEach(m => { m.geometry.computeBoundingBox(); o[m.geometry.boundingBox.min.x + m.geometry.boundingBox.max.x > 0 ? 'wingR' : 'wingL'] = at(m); });
         ['c7_fuselage', 'c7_crankcase', 'c7_propeller', 'c7_main_wheel_tire', 'c7_nose_wheel_tire', 'c7_horizontal_stabilizer'].forEach(k => { o[k] = at(B.byId[k][0]); }); return o; });
-      await pg.evaluate('GL.setEnv("studio")'); await pg.waitForTimeout(300); const a = await cx();
-      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await pg.waitForTimeout(300); const z = await cx();
+      await pg.evaluate('GL.setEnv("studio")'); await pg.waitForFunction('S.exT===0&&S.ex===0', null, { timeout: 90000 }); await settle(); const a = await cx();   // the explode above closed all the way first
+      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await settle(); const z = await cx();
       const d = {}; Object.keys(a).forEach(k => { d[k] = z[k].map((v, i) => v - a[k][i]); }); const big = (v, i) => Math.abs(v[i]) > 3 * Math.max(...v.filter((_, j) => j !== i).map(Math.abs));
       const r = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.map(x => +x.toFixed(2))]));
       ok(Math.hypot(...d.c7_fuselage) < 1e-6, 'R057: the fuselage keeps its place in the explode');
@@ -146,7 +150,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(d.c7_crankcase[2] < -0.8 && big(d.c7_crankcase, 2) && d.c7_propeller[2] < d.c7_crankcase[2] - 0.5, 'R057: the engine goes forward, the propeller further ahead ' + JSON.stringify([r.c7_crankcase, r.c7_propeller]));
       ok(d.c7_main_wheel_tire[1] < -0.5 && big(d.c7_main_wheel_tire, 1) && d.c7_nose_wheel_tire[1] < -0.5, 'R057: the wheels go down ' + JSON.stringify([r.c7_main_wheel_tire, r.c7_nose_wheel_tire]));
       ok(d.c7_horizontal_stabilizer[2] > 0.3 && big(d.c7_horizontal_stabilizer, 2), 'R057: the tail goes back ' + JSON.stringify(r.c7_horizontal_stabilizer));
-      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await pg.waitForTimeout(400); const b = await cx();
+      await pg.evaluate('document.getElementById("bExplode").click()'); await pg.waitForFunction('S.ex===S.exT', null, { timeout: 90000 }); await settle(); const b = await cx();
       ok(Object.keys(a).every(k => a[k].every((v, i) => Math.abs(v - b[k][i]) < 1e-6)), 'R057: closing the explode puts every piece back');
       await pg.evaluate('GL.setEnv("hangar")'); await pg.waitForTimeout(300); }
     // «فكّ القطعة» moves what it names: every Cessna part offering it has meshes that answer for it (a group answers through its
@@ -256,11 +260,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const rd = () => pg.evaluate(() => { const fo = GL.dbg().root.parent.getObjectByName('c7xFlow'); if (!fo) return null; const p = fo.userData.prof, a = Array.from(fo.children[1].geometry.attributes.position.array), L = GEO.c172.L;
         let out = 0; for (let i = 0; i < a.length; i += 3) if (Math.abs(a[i]) > p.W.a1 + 1.5 || a[i + 1] < -0.5 || a[i + 1] > GEO.c172.H + 1.5 || Math.abs(a[i + 2]) > L) out++;
         return { GLOK, on: S.flow, vis: fo.visible && fo.children.every(c => c.visible), n: fo.userData.n, a: a.slice(0, 30), fin: a.every(Number.isFinite), out, span: [p.W.a0, p.W.a1], prop: p.pr > 0 }; });
-      const f0 = await rd(); await pg.waitForTimeout(900); const f1 = await rd();
+      const frames = (n) => pg.evaluate((n) => new Promise((ok) => { GL.kick(); const f0 = GL.info().frame, t0 = performance.now(); const w = () => (GL.info().frame >= f0 + n || performance.now() - t0 > 30000 ? ok() : setTimeout(w, 50)); w(); }), n);
+      const f0 = await rd(); await frames(3); const f1 = await rd();
       ok(f0 && f0.GLOK && f0.on && f0.vis && f0.n > 500 && f0.fin && f0.prop, 'E4: the Cessna\'s airflow is drawn from its own meshes with 3D on ' + JSON.stringify(f0 && { n: f0.n, span: f0.span, GLOK: f0.GLOK }));
       ok(f1 && f1.a.some((v, i) => Math.abs(v - f0.a[i]) > 1e-4), 'E4: the airflow lanes move');
       ok(f0 && f0.out === 0, 'E4: every lane head stays around the Cessna (' + (f0 && f0.out) + ' outside)');
-      const lab = await pg.evaluate(async () => { c7xLab(true); await new Promise(r => setTimeout(r, 900)); const fo = GL.dbg().root.parent.getObjectByName('c7xFlow'), v = fo.children.some(c => c.visible); c7xLab(false); await new Promise(r => setTimeout(r, 900)); return { lab: v, back: fo.children.every(c => c.visible), GLOK }; });
+      const lab = await pg.evaluate(async () => { const fr = (n) => new Promise((ok) => { GL.kick(); const f0 = GL.info().frame, t0 = performance.now(); const w = () => (GL.info().frame >= f0 + n || performance.now() - t0 > 30000 ? ok() : setTimeout(w, 50)); w(); });
+        c7xLab(true); await fr(2); const fo = GL.dbg().root.parent.getObjectByName('c7xFlow'), v = fo.children.some(c => c.visible); c7xLab(false); await fr(2); return { lab: v, back: fo.children.every(c => c.visible), GLOK }; });
       ok(!lab.lab && lab.back && lab.GLOK, 'E4: the airflow hides in the engine lab and comes back after it ' + JSON.stringify(lab));
       await pg.evaluate('document.getElementById("bFlow").click()'); await pg.waitForTimeout(400);
       ok(await pg.evaluate('!S.flow&&GLOK&&!GL.dbg().root.parent.getObjectByName("c7xFlow").visible'), 'E4: a second press turns the Cessna\'s airflow off'); }
