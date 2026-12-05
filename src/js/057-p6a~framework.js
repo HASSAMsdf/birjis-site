@@ -9,8 +9,10 @@ function lrnBookEm(b){ const d=lrnDoneN(b), n=LESSONS[b].length; return d?`${lrn
 /* search across every lesson in every book (Arabic letters normalised so أ/ا, ة/ه, ى/ي match) */
 const arNorm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
 let LIDXC=null;
+/* a Cessna lesson this copy does not show (c7lShown, 186l) is found by its title, id and module only: its lab's description (alt) is
+   text the visitor never sees there */
 function lrnSearch(q){ const w=arNorm(q).trim().split(/\s+/).filter(x=>x.length>1); if(!w.length) return null;
-  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l.alt||"")+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
+  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)?"":(l.alt||""))+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
   const out=[]; LIDXC.forEach(e=>{ let sc=0; for(const k of w){ if(e.t.includes(k)) sc+=3; else if(e.x.includes(k)) sc+=1; else return; } out.push([sc,e]); });
   return out.sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]); }
 function lrnRes(q){ const box=LRN.el&&LRN.el.querySelector("#lRes"); if(!box) return; const r=lrnSearch(q);

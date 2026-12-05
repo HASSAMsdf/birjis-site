@@ -407,4 +407,4 @@ function c7lReveal(){ const a=LRN.el&&LRN.el.querySelector("#lArt"); if(!a||!a.g
 document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#lIdx [data-li]"); if(!x||!LRN.el||!LRN.el.contains(x)||!c7lBook(LRN.book)) return; setTimeout(c7lReveal,0); },true);
 /* the module line, picker and separators are written per language, and so is the canvas's alt text: draw the open Cessna lesson
    again when the language changes */
-document.addEventListener("il-lang",()=>{ try{ c7lAlt(); }catch(e){} try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });
+document.addEventListener("il-lang",()=>{ try{ c7lAlt(); LIDXC=null; }catch(e){} try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });

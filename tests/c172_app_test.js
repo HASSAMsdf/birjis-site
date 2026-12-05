@@ -565,6 +565,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const rv = await pg.evaluate(async () => { const o = {}; for (const b of ['c7e', 'c7p']) { lrnOpen(b, 0, false); await new Promise((ok) => setTimeout(ok, 200)); o[b] = { st: c7State('lesson', LESSONS[b][0].id), canvas: !!document.getElementById('lCv'), cv: LRN.cv, rev: /قيد المراجعة/.test(document.getElementById('lArt').textContent) }; }
         lrnOpen('itf', 0, false); await new Promise((ok) => setTimeout(ok, 200)); o.itf = { canvas: !!document.getElementById('lCv'), cv: !!LRN.cv }; return o; });
       ok(['c7e', 'c7p'].every((b) => rv[b].st === 'review' && !rv[b].canvas && rv[b].cv === null && rv[b].rev) && rv.itf.canvas && rv.itf.cv, 'the website: the Cessna lessons read «قيد المراجعة» with no lab canvas; the library lesson itf:0 keeps its lab ' + JSON.stringify(rv));
+      // search: a lesson this copy does not show is found by its title, id and module, never by its lab's description; a language switch
+      // rebuilds the index (the description changes language)
+      const sr = await pg.evaluate(() => { lrnSearch('محرك'); const c7 = LIDXC.filter((e) => LESSONS[e.b][e.i]._c7);
+        const withAlt = c7.filter((e) => { const a = arNorm(LESSONS[e.b][e.i].alt || ''); return a.length > 12 && e.x.includes(a); }).map((e) => LESSONS[e.b][e.i].id);
+        const byId = (lrnSearch('E001') || []).some((e) => LESSONS[e.b][e.i].id === 'E001');
+        ilSetLang('en', { save: false }); const reset = LIDXC === null; ilSetLang('ar', { save: false });
+        return { n: c7.length, alts: c7.filter((e) => (LESSONS[e.b][e.i].alt || '').length > 12).length, withAlt: withAlt.slice(0, 5), byId, reset }; });
+      ok(sr.n === 200 && sr.alts === 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the 200 Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
       errs.forEach((e) => ok(false, 'website lessons: ' + e)); await ctx.close(); }
     // a lesson this deploy publishes, for a free account: the lock, no canvas, no request for its text
     { const api = []; const { pg, ctx, errs } = await page(async (pg) => {

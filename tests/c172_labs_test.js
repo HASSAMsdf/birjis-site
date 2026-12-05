@@ -159,6 +159,14 @@ const writes = new Set(); let LABS = {}, MAP = {};
     });
     await pg.goto(pathToFileURL(APP).href, { waitUntil: 'load' });
     await pg.waitForFunction('typeof setTab==="function"&&typeof c7OpenLesson==="function"&&typeof C7LAB_MAP==="object"', null, { timeout: 60000 }); await pg.waitForTimeout(1000);
+    // search, in this copy that shows every lesson: a lab's description finds its lesson, in Arabic and, after a language switch (the index
+    // is rebuilt), in English. The website, which shows none of them, leaves the description out (tests/c172_app_test.js)
+    { const sr = await pg.evaluate(async () => { setTab('learn'); const o = {}, ids = ['E001', 'P050', 'E100'];
+        const hit = (q, id) => (lrnSearch(q) || []).some((e) => LESSONS[e.b][e.i].id === id);
+        o.ar = ids.filter((id) => hit(C7LAB_MAP[id].alt_ar, id));
+        ilSetLang('en', { save: false }); await new Promise((ok) => setTimeout(ok, 300)); o.en = ids.filter((id) => hit(C7LAB_MAP[id].alt_en, id));
+        ilSetLang('ar', { save: false }); await new Promise((ok) => setTimeout(ok, 300)); return o; });
+      ok(sr.ar.length === 3 && sr.en.length === 3, 'search finds a shown lesson by its lab description, in Arabic and in English after a language switch ' + JSON.stringify(sr)); }
     await pg.evaluate(() => { setTab('learn'); window.__en0 = new Set(Object.keys(window.C7LAB_EN || {}));   // the pairs the factories registered at load
       // the fact audit: reading .value or .unit of a fact that is not verified while a lab runs (window.__labOn) is recorded
       window.__viol = new Set(); window.__labOn = false; const F = C7D.facts;
