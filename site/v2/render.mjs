@@ -52,7 +52,7 @@ export function lessonParts(L, ctx) {
     body: `<div class="lbody">${L.body.map((b) => block(b, ctx)).join("\n")}</div>`,
     terms: terms.length ? `<section class="terms"><h2>مصطلحات الدرس</h2><dl>${terms.map((g) => `<div><dt>${esc(g.ar)}</dt><dd><bdi>${esc(g.en)}</bdi>${g.status !== "approved" ? ' <small class="muted">(مقترح)</small>' : ""}</dd></div>`).join("")}</dl></section>` : "",
     quiz: `<section class="quiz"><h2>اختبر نفسك</h2><form class="quizf">${quiz}<button type="submit" class="btn">صحّح إجاباتي</button><output class="score" aria-live="polite"></output></form></section>`,
-    review: (L.needs_review || []).length ? `<section class="review"><h2>قيد التحقق <small>(${L.needs_review.length})</small></h2><p class="muted">هذه النقاط تنتظر مراجعة مهندس أو طيار مؤهل قبل اعتمادها:</p><ul>${L.needs_review.map((n) => `<li>${inline(n.claim_ar, F)} <small class="muted">— ${inline(n.reason, F)}</small></li>`).join("")}</ul></section>` : "",
+    review: (L.needs_review || []).length ? `<section class="review"><h2>قيد التحقق <small>(${L.needs_review.length})</small></h2><p class="muted">هذه النقاط تنتظر مراجعة مهندس أو طيار مؤهل قبل اعتمادها:</p><ul>${L.needs_review.map((n) => `<li>${inline(n.claim_ar, F)} <small class="muted">— <bdi>${inline(n.reason, F)}</bdi></small></li>`).join("")}</ul></section>` : "",
     sources: `<section class="sources"><h2>المصادر</h2><ul>${src}</ul></section>`,
     disclaimer: `<p class="disclaimer" role="note">${esc(DISCLAIMER)}</p>`,
   };
