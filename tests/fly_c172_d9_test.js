@@ -6,6 +6,14 @@
 //   MFD        the engine strip: RPM = s.rpm[0] (to 10), the fuel in each wing tank in US gallons; the map
 //   controls   the flap switch's halves move one detent; tapping a screen enlarges it, the back tap closes it; bigger panel, hide / show
 //   after      an error in the panel switches it off (the compact HUD comes back) for that flight; the 737's deck is the airliner deck again
+// D10: the view from the Cessna's seat (186o), 1280×800 and 360×800:
+//   layers     in the cockpit view the main camera still draws none of the aircraft (layer 0 only); the seat parts are on their own
+//              layers (2: wing, strut, cowling…; 3: the gear…; 4: the propeller), the fuselage shell, windshield and doors stay on layer 1
+//   pass       the second pass (near plane C7S_NEAR) draws pixels over the world: the cowling ahead, the wing and strut through the door
+//              window when looking left; FLY.ren.info counts both passes and stays within the phone draw-call budget of
+//              docs/requirements.json; on the governor's lowest tier only layer 2 draws
+//   frame      the Cessna's window frame (no centre post) and back to 125's airliner frame for the 737; the chase view puts every
+//              drawable back on layer 0 and runs no seat pass
 // usage: node tests/fly_c172_d9_test.js [shots-dir]     (after ./build.sh && python3 tools/mksite.py && node tools/pages/legacy_split.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', SHOTS = process.argv[2] || '';
@@ -23,6 +31,17 @@ const FRAME = () => { const t = [], f0 = CanvasRenderingContext2D.prototype.fill
   const o = FD.cv.c7pfd; let px = null; if (o) { const k = o.c.width / 100, g = o.c.getContext('2d'), d = g.getImageData(Math.floor(15 * k), 0, Math.ceil(3 * k), o.c.height).data; px = { gr: 0, ye: 0, wh: 0, rd: 0 };
     for (let i = 0; i < d.length; i += 4) { const r = d[i], G = d[i + 1], b = d[i + 2]; if (G > 180 && r < 90 && b < 120) px.gr++; else if (r > 230 && G > 190 && b < 60) px.ye++; else if (r > 230 && G < 90 && b < 80) px.rd++; else if (r > 235 && G > 235 && b > 235) px.wh++; } }
   return { t: [...new Set(t)], px }; };
+// one frame by hand (D10): the world pass, then flyHud with the seat pass; the GL pixels that the seat pass changed, the draw calls
+const SEAT = (q) => { const s = FLY.s, info = fphInfo(s), ren = FLY.ren, gl = ren.getContext(); if (q) { FLY.look.yaw = q.yaw; FLY.look.pitch = q.pitch; FLY.look.snap = false; }
+  flyCamera(0.016, info); ren.render(FLY.scene, FLY.cam); const c1 = ren.info.render.calls, W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+  const rd = () => { const a = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; }, a = rd();
+  flyHud(info, performance.now()); const b = rd(); let diff = 0, all = 0, left = 0;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const i = (y * W + x) * 4; all++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) { diff++; if (x < W / 2) left++; } }
+  const hc = document.getElementById('flyHud'), hg = hc.getContext('2d'), al = (fx, fy) => hg.getImageData(Math.floor(hc.width * fx), Math.floor(hc.height * fy), 1, 1).data[3];
+  return { pass1: c1, total: ren.info.render.calls, seat: C7S.n, diff: diff / all, left: left / all, cam: FLY.cam.layers.mask, seatCam: C7S.cam ? C7S.cam.layers.mask : 0, post: al(0.5, 0.19), c7frame: !!(FLY.cockpitFx && FLY.cockpitFx.c7) }; };
+const LAYERS = () => { const by = {}; FLY.B.root.traverse(o => { if (!o.isMesh) return; const id = (o.userData.id || '').replace(/^c7_/, ''); (by[id] = by[id] || new Set()).add(o.layers.mask); });
+  const out = {}; for (const k in by) out[k] = [...by[k]].join('/'); return out; };
+const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').match(/draw calls ≤ (\d+)/) || [])[1] || 0);
 (async () => {
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
     if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
@@ -94,6 +113,23 @@ const FRAME = () => { const t = [], f0 = CanvasRenderingContext2D.prototype.fill
       await fly(pg, 'c172', 'approach'); await pg.evaluate('FLY.paused=true'); const ap = await pg.evaluate(FRAME), apS = await pg.evaluate(() => ({ ils: !!FD.ils, ap: FLY.s.ap.on }));
       ok(apS.ils && apS.ap && ['HDG', 'AP', 'ALT'].every(t => ap.t.includes(t)), `${L} on the approach the PFD shows the ILS deviation and the autopilot's modes (${ap.t.filter(t => /^[A-Z]{2,3}$/.test(t)).join(' ')})`);
       await pg.evaluate('FLY.paused=false'); await draw(pg); await shot(pg, `d9_${lang}_${w}x${h}_approach`); await stop(pg);
+      // D10: the seat view (the takeoff scenario on the runway, then looking left, the lowest tier, the chase view)
+      await fly(pg, 'c172', 'takeoff'); await pg.evaluate('flyCockpitHide()');
+      const ly = await pg.evaluate(LAYERS), fw = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d10_${lang}_${w}x${h}_forward`);
+      const want = { cowling_baffling: '4', wing_strut: '4', wing: '4', wing_skin: '4', aileron: '4', wing_flaps: '4', spinner: '4', main_wheel_tire: '8', wheel_fairing: '8', propeller: '16', fuselage: '2', windshield: '2', cabin_door: '2' };
+      const bad = Object.keys(want).filter(k => ly[k] !== want[k]);
+      ok(!bad.length && fw.cam === 1, `${L} seat layers: the main camera draws layer 0 only (mask ${fw.cam}); wing / strut / cowling on 2, gear on 3, propeller on 4, fuselage / windshield / doors stay on 1 ${bad.map(k => `${k}:${ly[k]}`).join(', ')}`);
+      ok(fw.seat && fw.seat.calls > 0 && fw.total === fw.pass1 + fw.seat.calls && fw.diff > 0.01, `${L} the seat pass draws the cowling over the world (${fw.seat && fw.seat.calls} draw calls, ${(fw.diff * 100).toFixed(1)} % of the pixels)`);
+      ok(BUDGET > 0 && fw.total <= BUDGET, `${L} FLY.ren.info counts both passes, within the phone budget of docs/requirements.json (${fw.pass1} + ${fw.seat && fw.seat.calls} = ${fw.total} ≤ ${BUDGET})`);
+      ok(fw.c7frame && fw.post < 40, `${L} the Cessna's window frame: one-piece windshield, no centre post (alpha ${fw.post} at the airliners' post)`);
+      const lf = await pg.evaluate(SEAT, { yaw: 1.25, pitch: 0.12 }); await shot(pg, `d10_${lang}_${w}x${h}_left`);
+      ok(lf.seat && lf.seat.calls > 0 && lf.left > 0.01 && lf.total <= BUDGET, `${L} looking left the seat pass draws the wing and the strut in the door window (${(lf.left * 100).toFixed(1)} % of the pixels on the left half, ${lf.total} draw calls)`);
+      const tz = await pg.evaluate(fn => { const f = new Function('return (' + fn + ')')(), q = FLY.q.tier; FLY.q.tier = 0; try { return f({ yaw: 0, pitch: 0 }); } finally { FLY.q.tier = q; } }, SEAT.toString());
+      ok(tz.seat && tz.seat.tier === 0 && tz.seatCam === 4 && tz.seat.calls < fw.seat.calls, `${L} on the governor's lowest tier only layer 2 draws (mask ${tz.seatCam}, ${tz.seat && tz.seat.calls} calls < ${fw.seat.calls})`);
+      await pg.evaluate('FLY.look.yaw=0; FLY.look.pitch=0; flySetView("chase")'); await pg.waitForTimeout(200);
+      const ch = await pg.evaluate(() => { flyHud(fphInfo(FLY.s), performance.now()); let n = 0, l0 = 0; FLY.B.root.traverse(o => { if (o.isMesh) { n++; if (o.layers.mask === 1) l0++; } }); return { n, l0, seat: C7S.n }; });
+      ok(ch.n > 0 && ch.l0 === ch.n && ch.seat === null, `${L} the chase view: every drawable back on layer 0 (${ch.l0}/${ch.n}), no seat pass`);
+      await stop(pg);
       // an error in the panel: off for this flight (the compact HUD), FD.ok back after it; the 737's deck is the airliner deck
       await fly(pg, 'c172', 'takeoff');
       const er = await pg.evaluate(() => { const o = c7GaPfd, ce = console.error; c7GaPfd = () => { throw new Error('test'); }; console.error = () => {};
@@ -102,9 +138,17 @@ const FRAME = () => { const t = [], f0 = CanvasRenderingContext2D.prototype.fill
         try { flyHud(fphInfo(FLY.s), performance.now() + 3e5); } finally { CanvasRenderingContext2D.prototype.fillText = f0; } r.hud = t.includes('KIAS') && !t.includes('ENGINE'); return r; });
       await stop(pg); const after = await pg.evaluate('FD.ok');
       ok(er.ok === false && !er.fdk && er.hud && after === true, `${L} an error in the panel turns it off for that flight (the compact HUD draws), and FD.ok is back after it (${JSON.stringify(er)}, after ${after})`);
-      await fly(pg, 'b737', 'takeoff'); const a = await pg.evaluate(STATE); await shot(pg, `d9_${lang}_${w}x${h}_b737`); await stop(pg);
+      await fly(pg, 'b737', 'takeoff'); const a = await pg.evaluate(STATE), a10 = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d9_${lang}_${w}x${h}_b737`); await stop(pg);
+      ok(a10.seat === null && a10.diff === 0 && a10.total === a10.pass1 && !a10.c7frame && a10.post > 200, `${L} the 737 after the Cessna: one pass (${a10.total} calls), the airliners' frame with its centre post (alpha ${a10.post})`);
       ok(a.ok && a.fam === 'boeing' && a.lfam === 'boeing' && a.boe === true && a.fdboe && a.vis.includes('a:gear') && a.vis.includes('d:nd'), `${L} after the Cessna the 737's deck is the Boeing-style airliner deck (${a.vis.length} zones)`);
-    } else await stop(pg);
+    } else {
+      if (h > w) {   // D10 in portrait: the seat pass and the budget
+        await stop(pg); await fly(pg, 'c172', 'takeoff'); await pg.evaluate('flyCockpitHide()'); const pf = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d10_${lang}_${w}x${h}_forward`);
+        const pl = await pg.evaluate(SEAT, { yaw: 1.25, pitch: 0.12 }); await shot(pg, `d10_${lang}_${w}x${h}_left`); await pg.evaluate('FLY.look.yaw=0; FLY.look.pitch=0;');
+        ok(pf.seat && pf.seat.calls > 0 && pf.diff > 0.01 && pf.total <= BUDGET && pl.total <= BUDGET && pf.c7frame && pf.post < 40, `${L} the seat pass and the Cessna's frame in portrait (${pf.total} draw calls ahead, ${pl.total} looking left (the narrow screen limits the head turn), ≤ ${BUDGET}; ${(pf.diff * 100).toFixed(1)} % of the pixels)`);
+      }
+      await stop(pg);
+    }
     ok(!P.errs.length, `${L} no page errors (${P.errs.join(' | ')})`); await P.close();
   }
   await b.close(); srv.close();

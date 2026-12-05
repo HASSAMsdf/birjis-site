@@ -205,6 +205,7 @@ js/186k5-x_c172_labs~map.js
 js/186l-x_c172_lessons.js
 js/186m-x_fly_c172.js
 js/186n-x_fly_c172_ga.js
+js/186o-x_fly_c172_seat.js
 js/187-p4s~aircraft-and-search.js
 js/188-p4s~tabs.js
 js/189-p4s~section.js

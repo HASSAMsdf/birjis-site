@@ -105,12 +105,12 @@ const C7F = "js/161b-x_fly_c172.gen.js";
 if (H.manifest().includes(C7F)) {
   const TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"], AIR = ["a380", "b737", "b747"];
   // every `{a380:` object of the flight code (Bobby 103, ATC 111, decks/gate/trips 115-140, simulator 161-169, the Cessna's flight
-  // scene and fly-tab gates 186m, its panel 186n): a table that gets a c172
+  // scene and fly-tab gates 186m, its panel 186n, its seat view 186o): a table that gets a c172
   // entry here, or a site a later commit of phase D handles. A new aircraft-keyed table makes this fail until it is listed.
   const SITES = { "115:FD_FAMILY": "table", "123:FE_FAM": "partial: a380 only, the family fallback after FD_FAMILY (which has c172)", "123:FE_PAR": "table",
     "124:P": "inline: fuel-truck spot of the gate refuelling (gate hidden for the c172 in phase 1, D7)", "126:hwF": "inline: jet bridge (gate, D7)", "126:hw": "inline: jet bridge / tug (gate, D7)",
     "161:FPH_AC": "table", "161:FPH_FUEL": "table", "161:FPH_M0": "table", "161:FPH_CEIL": "table", "165:n": "inline: setup summary names (fly tab): the c172 has its entry (D7)" };
-  const FLIGHT_SRC = H.manifest().filter((f) => /^js\/(103|111|11[5-9]|12\d|13\d|140|16[1-9]|186[mn])[a-z]?-/.test(f)), found = {};
+  const FLIGHT_SRC = H.manifest().filter((f) => /^js\/(103|111|11[5-9]|12\d|13\d|140|16[1-9]|186[m-o])[a-z]?-/.test(f)), found = {};
   for (const f of FLIGHT_SRC) { const src = fs.readFileSync(path.join(H.ROOT, "src", f), "utf8"), num = f.slice(3, 6);
     for (const m of src.matchAll(/([A-Za-z_$][\w$]*)?\s*=?\s*\{\s*a380\s*:/g)) found[`${num}:${m[1] || "?"}`] = true; }
   const unknown = Object.keys(found).filter((k) => !SITES[k]), gone = Object.keys(SITES).filter((k) => !found[k]);
@@ -118,7 +118,7 @@ if (H.manifest().includes(C7F)) {
   ok(JSON.stringify(Object.entries(SITES).filter(([, v]) => v === "table").map(([k]) => k.split(":")[1]).sort()) === JSON.stringify(TABLES.slice().sort()), `the tables are the generator's FLIGHT_TABLES (${TABLES.join(", ")})`);
   // and every comparison of the aircraft name in the same files (key === "a380" ternaries pick an airliner value without a table):
   // file:expression → count, each with what the c172 gets there. A new one, or another count, fails until it is classified here
-  const NAME_SITES = { '125:fl.key==="a380"': [1, "rain on the A380's cockpit glass: the c172 gets the other airliners' glass (D8/D9 cockpit view)"],
+  const NAME_SITES = { '125:fl.key==="a380"': [1, "the A380's wider window frame and rain on its glass: the c172 never reaches the frame drawing (186o: its own frame and side wall, fgCockpitFrame / fgCockpitSide wrapped for c7Fly(), D10), its rain is the other airliners'"],
     '126:key==="b737"': [2, "tug size and nose-wheel radius at the gate: the c172 would get the large tug (gate, D7: the c172 gate starts on the runway)"],
     '126:key!=="b737"': [1, "jet-bridge cargo door 'big' flag (gate, D7)"], '134:ffS.key==="b747"': [1, "the 747's autopilot chime: none for the c172 (sound family, D8/D9)"],
     '161:key==="a380"': [6, "the airliners' scenario starts (gate, approach, cruise, takeoff masses and speeds): fphScenario's airliner branch, never the c172's (A.scn → fphScenarioOwn)"],
@@ -205,6 +205,12 @@ if (H.manifest().includes(C7F)) {
       && !/\b(fdPfd[AB]|fdNd|fdEwd|fdSd|fdRenderAll|fdMakeBg|fdPlaceDom|fdThrust|fdLevDyn|fdStripDyn)\(/.test(ga) && /boe:false/.test(ga) && P.FD_FAMILY.c172 === "ga";
     ok(!miss.length && deck && ["gup", "fdl", "fdr", "tail", "gearw", "gdn"].every((k) => drop.includes(`"${k}"`)),
       `the c172's display gates (186m, 186n): ${need.join(", ")} wrapped, the "ga" family's deck is the Cessna's panel (no airliner display, boe false, FD.ok restored after the flight), the coach's gear / engine-side / tail lines dropped ${miss.join(", ")}`); }
+  // D10, the seat view (186o): the second pass and the Cessna's window frame are gated on c7Fly() (and the pass on the cockpit view); the
+  // airliners keep 125's frame and their single pass
+  { const so = fs.readFileSync(path.join(H.ROOT, "src/js/186o-x_fly_c172_seat.js"), "utf8");
+    ok(/if\(C7S\.off\|\|!c7Fly\(\)\|\|FLY\.view!=="cockpit"/.test(so) && /\bflyHud=function\(info,ts\)\{ if\(c7Fly\(\)\)/.test(so) && /\bflyCockpitHide=function\(\)\{[^}]*if\(c7Fly\(\)\)/.test(so)
+      && /\bfgCockpitFrame=function\(W,H,port,a380,hid\)\{ return c7Fly\(\)\?/.test(so) && /\bfgCockpitSide=function\(W,H,port,a380,hid\)\{ return c7Fly\(\)\?/.test(so) && /cc\.c7!==c7/.test(so),
+      "the c172's seat view (186o): the second pass, the seat layers and the window frame and side wall are gated on c7Fly(); the frame cache follows the aircraft"); }
   // flyable since D7: the A6 refusal is gone from 186j (no flyStart / flyStartSoft wrapper there refuses the c172; its texts stay, unused)
   { const j = fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8");
     ok(!/\bflyStart(Soft)?=function/.test(j) && !/refuse\(\)/.test(j) && /flyN:\[/.test(j) && /flyX:\[/.test(j), "the c172 is no longer refused by flyStart (186j: no refusal wrapper; the A6 texts flyN / flyX kept with their English)"); }
