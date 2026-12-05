@@ -63,6 +63,22 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const hudNums = (s.hud.match(/[\d.,]+/g) || []).map(t => t.replace(/,/g, '')).filter(t => /\d/.test(t) && t !== '172');
     ok(hudNums.every(t => !geoNums.includes(t)) && !/SPAN|LENGTH/.test(s.hud), 'HUD prints no model-box number: ' + JSON.stringify(hudNums));
     ok(await pg.evaluate('(()=>{ const t=document.getElementById("hud").textContent; return [c7Fact("engine.power"),c7Fact("weight.max_takeoff_landing")].every(f=>f&&t.includes(f)); })()'), 'HUD numbers are verified facts');
+    // E5: the /c172/ viewer's look: the model's own materials (colour, roughness, metalness, glow), both faces, the glass opaque in its tint, the thin laid-on pieces with a polygon offset
+    { const lk = await pg.evaluate(() => { const B = GL.dbg(), M = C7M.buildC172().materials, toLin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        const near = (m, h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b].every((v, i) => Math.abs(toLin(v) - m.color.toArray()[i]) < 2e-3); };
+        const one = (id, mk) => B.mats.find(m => m.userData.id === id && m.userData.mk === mk), same = (m, q) => !!m && near(m, q.color.getHex()) && Math.abs(m.roughness - q.roughness) < 1e-6 && Math.abs(m.metalness - q.metalness) < 1e-6;
+        const pairs = [['c7_fuselage', 'skin', 'paint'], ['c7_wing_skin', 'wing', 'paint'], ['c7_fuselage', 'stripe', 'stripe2'], ['c7_fuselage', 'acc', 'stripe'], ['c7_windshield', 'glass', 'glass'], ['c7_crankcase', 'c7metal', 'metal'], ['c7_main_wheel_tire', 'c7rubber', 'rubber']];
+        const col = pairs.map(([id, mk, n]) => same(one(id, mk), M[n]));
+        const S0 = S.livery; S.livery = 'gold'; GL.sync(); const gold = near(one('c7_fuselage', 'skin'), LIVERY.gold.skin) && near(one('c7_fuselage', 'stripe'), LIVERY.gold.stripe) && near(one('c7_fuselage', 'acc'), LIVERY.gold.acc);
+        S.livery = S0; GL.sync(); const back = same(one('c7_fuselage', 'skin'), M.paint);
+        return { col, gold, back, std: B.mats.every(m => m.type === 'MeshStandardMaterial'), side: B.mats.every(m => m.side === THREE.DoubleSide), glass: B.mats.filter(m => m.userData.mk === 'glass').every(m => m.opacity === 1 && !m.transparent),
+          decal: B.mats.filter(m => m.polygonOffset).map(m => m.userData.id + '|' + m.userData.mk).sort().join(' '), off: B.mats.filter(m => m.polygonOffset).every(m => m.polygonOffsetFactor < 0 && m.polygonOffsetUnits < 0),
+          glow: B.mats.filter(m => m.emissive.getHex()).map(m => m.userData.id).join(' ') }; });
+      ok(lk.col.every(Boolean) && lk.std, 'E5: on the default livery the Cessna wears the /c172/ model\'s own paint, stripes, glass, metal and rubber (plain standard materials) ' + JSON.stringify(lk.col));
+      ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
+      ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
+      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
+      ok(lk.glow === 'c7_g1000_displays_gi275', 'E5: the displays glow, as on /c172/: ' + lk.glow); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
     ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');

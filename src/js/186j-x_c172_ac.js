@@ -96,6 +96,8 @@ const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],p
   main_gear_strut:[0,-0.45,0],main_wheel_tire:[0,-0.75,0],wheel_fairing:[0,-0.35,0],nose_gear_strut:[0.2,-0.45,0],nose_gear_fork:[0.2,-0.6,0],nose_wheel_tire:[0.2,-0.8,0]};
 const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
 const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
+/* (E5) the model's thin pieces laid on another surface (mesh names): drawn with a polygon offset */
+const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|rudder_stripe|air_inlets)$/;
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
@@ -106,26 +108,33 @@ function c7BuildAircraft(opt){
   const c=GEO.c172={L:bb.max.x-bb.min.x,span:bb.max.z-bb.min.z,H:bb.max.y-bb.min.y};   /* internal only: never displayed */
   if(M.parts.wing_skin){ const w=new T.Box3().setFromObject(M.parts.wing_skin); c.rc=w.max.x-w.min.x; }
   const B={key:"c172",c,root:new T.Group(),mats:[],cache:{},byId:{},ed:2,vwInt:true,c7:true};   /* ed/vwInt: no airliner detail or cabin transplant */
-  B.mat=(id,mk,layer)=>{   /* the same materials as buildAircraft (014) */
-    const k=id+"|"+mk;
+  /* (E5) the /c172/ viewer's look (site/v2/viewer/model.js): each material is the model's own, a plain MeshStandardMaterial with its
+     colour, roughness, metalness and glow. Both faces are drawn, as before: the model's stripes, windshield and door windows face into
+     the cabin (on /c172/, which draws front faces only, they vanish from outside), and the glass stays opaque in the model's tint, so
+     the white inside walls never show through it. The paint and the stripes keep their mk (skin/wing, stripe, acc), so a livery other
+     than the default one still paints them (052 syncI: on the default livery the Cessna wears the model's own white, navy and amber).
+     The thin pieces laid on another surface (the stripes, the windshield and door windows, the door seams, the rudder stripe, the air
+     inlets) are drawn with a polygon offset, so they never flicker into the skin under them */
+  const MSRC={};   /* mk -> the model's material it was made from */
+  B.mat=(id,mk,layer,dc)=>{
+    const k=id+"|"+mk+(dc?"|d":"");
     if(!B.cache[k]){
-      const sp=SPEC[mk]||SPEC.skin, glossy=AL_GLOSS.indexOf(mk)>=0;
-      const m=glossy
-        ? new T.MeshPhysicalMaterial({color:sp.c,roughness:sp.r,metalness:sp.m,clearcoat:0.55,clearcoatRoughness:0.22,side:T.DoubleSide})
-        : new T.MeshStandardMaterial({color:sp.c,roughness:sp.r,metalness:sp.m,side:T.DoubleSide});
-      if(sp.e){ m.emissive=new T.Color(sp.e); m.emissiveIntensity=0.9; }
-      m.userData={id,mk,layer:layer||"ext",base:sp.c};
+      const q=MSRC[mk], sp=SPEC[mk]||SPEC.skin;
+      const m=new T.MeshStandardMaterial({color:q?q.color.getHex():sp.c,roughness:q?q.roughness:sp.r,metalness:q?q.metalness:sp.m,side:T.DoubleSide});
+      const em=q&&q.emissive&&q.emissive.getHex()?"#"+q.emissive.getHexString():undefined; if(em) m.emissiveIntensity=q.emissiveIntensity;
+      if(dc){ m.polygonOffset=true; m.polygonOffsetFactor=-1; m.polygonOffsetUnits=-4; }
+      m.userData={id,mk,layer:layer||"ext",base:q?"#"+q.color.getHexString():sp.c,em};
       B.cache[k]=m; B.mats.push(m);
     }
     return B.cache[k];
   };
-  /* paint follows the livery (body or wing colour), the two stripes take the livery's cheat-line and accent; every other model
-     colour keeps its own value as a c7<name> entry of SPEC (taken from the model, not typed here) */
+  /* paint follows a livery (body or wing colour), the two stripes its cheat-line and accent; every other model colour keeps its own
+     value as a c7<name> entry of SPEC (taken from the model, not typed here) */
   const WING={wing:1,wing_skin:1,wingtip:1,aileron:1,wing_flaps:1,horizontal_stabilizer:1,elevator:1,elevator_trim_tab:1};
-  const mkOf=(pid,mat)=>{ const n=mat.name||"";
-    if(n==="paint") return WING[pid]?"wing":"skin";
-    if(n==="stripe2") return "stripe"; if(n==="stripe") return "acc"; if(n==="glass") return "glass";
-    const k="c7"+n; if(!SPEC[k]){ SPEC[k]={c:"#"+mat.color.getHexString(),r:mat.roughness,m:mat.metalness}; if(mat.emissive&&mat.emissive.getHex()) SPEC[k].e="#"+mat.emissive.getHexString(); }
+  const mkOf=(pid,mat)=>{ const n=mat.name||""; let k;
+    if(n==="paint") k=WING[pid]?"wing":"skin"; else if(n==="stripe2") k="stripe"; else if(n==="stripe") k="acc"; else if(n==="glass") k="glass";
+    else { k="c7"+n; if(!SPEC[k]){ SPEC[k]={c:"#"+mat.color.getHexString(),r:mat.roughness,m:mat.metalness}; if(mat.emissive&&mat.emissive.getHex()) SPEC[k].e="#"+mat.emissive.getHexString(); } }
+    if(!MSRC[k]) MSRC[k]=mat;
     return k; };
   const pOf=o=>{ for(let q=o;q;q=q.parent) if(q.userData&&q.userData.part_id) return q; return null; };       /* the part group that holds an object */
   const pivOf=o=>{ for(let q=o;q&&q!==M.root;q=q.parent) if(q.userData&&q.userData.hinge) return q; return null; };   /* its nearest hinge */
@@ -172,7 +181,7 @@ function c7BuildAircraft(opt){
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
     const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
-    const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
+    const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
     pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
       const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
       m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);

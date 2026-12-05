@@ -296,11 +296,11 @@ const GL = !HAS3D ? null : (()=>{
       if(!isInt&&!/^(nav|beacon)/.test(u.mk)){
         const mt=MATS[B.key]&&MATS[B.key][id];
         if(s.matView&&mt&&MATCOL[mt[0]]) base=MATCOL[mt[0]];
-        else if(LIVERY[s.livery]&&LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk]) base=LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk];
+        else if(!(B.c7&&s.livery==="classic")&&LIVERY[s.livery]&&LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk]) base=LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk];
       }
       const col=linCol(base);
       const grp=!!(s.grp&&s.grp.indexOf(id)>=0), pick=(id===s.sel||grp);
-      if(isInt) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours */
+      if(isInt&&!(B.c7&&lay!=="int")) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours; (c7, E5) the Cessna's inside keeps the model's colours outside the X-ray view (engine lab, cutaway, a tour's system step), as /c172/ shows it */
       else if(flt!=="all"&&sys===flt) col.lerp(css("--"+sys),0.5);
       /* (v30) an added glow cannot tint white paint (a white surface is already saturated), so the picked part takes the accent colour itself and the rest of the aircraft steps back */
       if(!isInt&&lay!=="int"&&!/^ed/.test(u.mk)){ if(pick) col.lerp(acc,0.9).multiplyScalar(0.72); else if(s.sel) col.multiplyScalar(0.52);   /* a little darker than the accent: the light would wash a bright amber out to cream */ }
@@ -319,6 +319,7 @@ const GL = !HAS3D ? null : (()=>{
       else if(u.mk==="navL") m.emissive.set("#FF2A2A").multiplyScalar(0.9);
       else if(u.mk==="navR") m.emissive.set("#22FF66").multiplyScalar(0.9);
       else if(u.mk==="beacon") m.emissive.set("#FF2020").multiplyScalar(0.9);
+      else if(u.em) m.emissive.copy(linCol(u.em));   /* (c7, E5) the Cessna's own glow (the displays), at the model's intensity */
       if(pick) m.emissive.copy(acc).multiplyScalar(0.32);
       else if(id===hoverId) m.emissive.copy(acc).multiplyScalar(0.2);
       u.em0=m.emissive.clone();
