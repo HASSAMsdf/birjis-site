@@ -488,7 +488,7 @@ var MG={c1:a("مغناطيسان وشمعتان لكل أسطوانة","Two magn
     a("الوقود والخليط والموازنة","Fuel, mixture and trim"),a("رفع الدورات وفحص المغانيط","Run-up and magneto check"),a("الزيت والمولد والتنبيهات","Oil, alternator and alerts"),
     a("الخمول سلس","Smooth idle"),a("الراديو والقلابات والطيار الآلي","Radios, flaps and autopilot"),a("إحاطة الإقلاع","Takeoff briefing")],
  wind:a("الريح","Wind"),wash:a("تيار المروحة خلفك","Propeller blast behind you"),abort:a("متى تلغي الإقلاع؟","When will you abort?"),smallEven:a("هبوط صغير متقارب = طبيعي","Small, even drop = normal"),
- rS:a("البند","Item"),self:a("المغناطيس يولّد طاقته بنفسه","A magneto makes its own power"),live:a("عامل المروحة على أنها حية","Treat the propeller as live"),rN:a("الخطوة","Step"),gauges:a("في الأخضر","In the green")};
+ rS:a("البند","Item"),self:a("المغناطيس يولّد طاقته بنفسه","A magneto makes its own power"),live:a("عامل المروحة على أنها حية","Treat the propeller as live"),rN:a("الخطوة","Step"),gauges:a("في الأخضر","In the green"),gaugesOk:a("✓ في الأخضر","✓ In the green")};
 var MGSY=[{s:a("خشونة على مغناطيس واحد","Rough on one magneto"),d:a("أي مغناطيس؟ أي أسطوانة؟","Which magneto? Which cylinder?"),sys:[0],c:[a("شمعة متسخة","Fouled plug"),a("سلك إشعال تالف","Damaged ignition lead"),a("المغناطيس نفسه","The magneto itself")]},
  {s:a("لا هبوط عند اختيار مغناطيس","No drop on one magneto"),d:a("على R أم L أم كليهما؟","On R, on L, or both?"),sys:[0],c:[a("سلك أرضي مقطوع","Broken ground lead"),a("عطل في المفتاح","Switch fault"),a("التوقيت","Timing")]},
  {s:a("دورات ثابتة منخفضة","Low static RPM"),d:a("قارنها بالقيمة المعتمدة","Compare with the approved value"),sys:[2,0,3],c:[a("مرشح الهواء أو الباب البديل","Air filter or alternate door"),a("المغناطيسان","The magnetos"),a("انضغاط الأسطوانات","Cylinder compression")]},
@@ -665,7 +665,7 @@ LAB.mag_runup=function(P){
       if(i===1){ var mw=K.pc(T,"main_wheel_tire"); if(mw) K.ping(g,mw[0],mw[1],9,st.fl,C.accent); }
       if(i===2){ var el=K.pc(T,"elevator"); if(el) K.ping(g,el[0],el[1],8,st.fl,C.accent); }
       if(i===4&&pr){ var seq=SEQ[Math.floor(st.fl/1.2)%5]; K.plate(g,seq,pr[0]+30,y0+14,C,{s:M.sm,m:true,line:C.accent,c:C.accent}); K.tx(g,MG.smallEven,(x0+ax1)/2,Math.min(y1-4,gy+M.sm),{s:M.sm,c:C.hyd,mw:ax1-x0}); }
-      if(i===5) K.tx(g,"✓ "+MG.gauges,(x0+ax1)/2,Math.min(y1-4,gy+M.sm),{s:M.sm,c:C.hyd});
+      if(i===5) K.tx(g,MG.gaugesOk,(x0+ax1)/2,Math.min(y1-4,gy+M.sm),{s:M.sm,c:C.hyd});
       if(i===8){ K.arrow(g,T.X(c.bb[0])-4,gy+6,x0+2,gy+6,C.accent,2,8); K.tx(g,MG.abort,(x0+ax1)/2,y0+10,{s:M.sm,c:C.power,w:600,mw:ax1-x0}); } }
     var n=MG.S.length, rows=M.ph?5:n, rh=Math.min(22,(ht-4)/rows); steps(g,MG.S,i,x1-lw,x1,y0+2,rh,C,M,{max:rows});
     K.dots(g,n,i,x1-lw/2,y1-3,C,{gap:Math.min(11,lw/n)});
@@ -993,7 +993,7 @@ var OL={c1:a("دائرة الزيت: حوض رطب","The oil circuit: wet sump")
  baf:a("الحواجز وموانع التسرب","Baffles and seals"),exit:a("الخروج أسفل الغطاء","Exit under the cowling"),fins:a("الزعانف","Fins"),
  spd:a("سرعة الطيران","Airspeed"),dmg:a("مانع تسرب منثنٍ","Bent seal"),cht:a("حرارة رؤوس الأسطوانات (نسبي)","Cylinder head temperature (relative)"),
  leak:a("الهواء يهرب من الفجوة دون أن يبرّد","Air escapes through the gap without cooling"),noFlap:a("لا بوابات غطاء: الخروج ثابت","No cowl flaps: the exit is fixed"),
- rDp:a("فرق الضغط (نسبي)","Pressure difference (relative)"),rHot:a("الأسطوانة الأسخن","Hottest cylinder"),rOilT:a("حرارة الزيت","Oil temperature"),all:a("متقاربة","Even"),cyl:a("الأسطوانة","Cylinder"),
+ rDp:a("فرق الضغط (نسبي)","Pressure difference (relative)"),rHot:a("الأسطوانة الأسخن","Hottest cylinder"),rOilT:a("حرارة الزيت","Oil temperature"),all:a("متقاربة","Even"),cyl:a("الأسطوانة","Cylinder"),cyl3:a("الأسطوانة 3","Cylinder 3"),
  slow:a("سرعة منخفضة: تبريد أقل","Low speed: less cooling"),stopped:a("متوقف","Stopped")};
 
 LAB.oil_system=function(P){
@@ -1183,7 +1183,7 @@ LAB.oil_system=function(P){
         var tt=K.ft("oil.total"); if(tt) r.push([OL.rTot,tt]); return r.slice(0,6); }
       if(view==="analysis"){ var tr=st.tr|0, nF=tr===0?3:tr===1?4:7; return [[OL.rTr,[OL.stable,OL.rising,OL.jump][tr]],[OL.rFe,st.mag?(nF>4?OL.many:OL.few):"—"],[OL.samp,nf(st.n)],[OL.rDec,[OL.dN,OL.dR,OL.dJ][tr]],[G.meaning,OL.spec]]; }
       if(view==="limits"){ var mn=meaning(st); return [[OL.rZp,nf(st.pf)+" psi · "+pZone(st.pf)],[OL.rZt,nf(st.tf)+" °F · "+tZone(st.tf)],[G.meaning,mn[0]],[G.state,G.poh]]; }
-      var sp=st.spd/100; return [[OL.rDp,nf(sp*sp*100)+" % · "+G.rel],[OL.rHot,st.dmg?OL.cyl+" 3":OL.all],[OL.rOilT,sp<0.35||st.dmg?G.high:G.ok],[G.meaning,st.dmg?OL.leak:OL.noFlap]];
+      var sp=st.spd/100; return [[OL.rDp,nf(sp*sp*100)+" % · "+G.rel],[OL.rHot,st.dmg?OL.cyl3:OL.all],[OL.rOilT,sp<0.35||st.dmg?G.high:G.ok],[G.meaning,st.dmg?OL.leak:OL.noFlap]];
     }
   };
 };

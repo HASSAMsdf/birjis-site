@@ -1775,7 +1775,7 @@ var wbStations=(function(){
       if(!M.ph) K.tx(g,WB.approx,W-M.pad,by+M.sm*0.4,{c:C.muted,s:M.sm*0.9,a:"right"});
       var nm=st.zone===1?WB.a1:st.zone===2?WB.a2:id?K.pn(id):(st.s<0?SFWD:"");
       K.plate(g,K.nf(st.s,0)+" in",px,ry-M.sm*1.6,C,{s:M.sm,m:true,line:C.accent,a:"center"});
-      focus(g,nm?nm:WB.st+" "+K.nf(st.s,0),W/2,fy,W,M,C,st.zone?(st.zone===1?C.accent:C.fuel):C.accent);
+      focus(g,nm?nm:WB.st+" · "+K.nf(st.s,0),W/2,fy,W,M,C,st.zone?(st.zone===1?C.accent:C.fuel):C.accent);
     },
     ro:function(st){ var r=[[WB.st,K.nf(st.s,0)+" in"],[WB.arm,K.nf(st.s,0)+" in"]];
       if(r1) r.push([WB.a1,K.ft("bag.area1_stations")+(K.ft("bag.area1_max")?" · "+K.ft("bag.area1_max"):"")]);

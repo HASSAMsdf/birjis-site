@@ -164,6 +164,19 @@ const writes = new Set(); let LABS = {}, MAP = {};
             P100: ['slider bk'] };   // the turn starts 2 s into the cycle: before it the picture is level at any bank
           const loud = still.filter((x) => !(QUIET[id] || []).includes(x));
           if (loud.length) r.e.push('paused, an input changed the readouts but not the canvas: ' + loud.join(', '));
+          if (en) {   // English sweep: each toggle (they add up), the act up to 11 times, every slider end and preset, with 2/3 s of play after each: nothing Arabic on the canvas or in the controls and readouts
+            const left = new Set(), look = async () => { for (let k = 0; k < 20; k++) { st.t += 1 / 30; if (l.step) l.step(st, 1 / 30, W, H);
+                if (k % 10 === 9) { window.__cvTx = []; window.__cvOn = true; const c = document.createElement('canvas'); c.width = W; c.height = H; l.draw(c.getContext('2d'), W, H, st, C); window.__cvOn = false; window.__cvTx.forEach((x) => { x = x.replace(ISO, ''); if (AR.test(x)) left.add('canvas: ' + x); }); } }
+              lrnSync(); await new Promise((ok) => setTimeout(ok, 20)); ['.lctl', '#lRo'].forEach((q) => { const e = document.querySelector('#lArt ' + q); ((e && e.innerText) || '').split('\n').forEach((x) => { if (AR.test(x)) left.add('page: ' + x.trim()); }); }); };
+            const tap = (q) => { const e = document.querySelector('#lArt ' + q); if (e) e.click(); return !!e; };
+            LRN.cv = null;
+            try { for (const t of tog) { if (tap(`[data-tg="${t.k}"]`)) await look(); }
+              if (l.act) for (let k = 0; k < 11; k++) { tap('[data-act]'); await look(); }
+              for (const c of ctl) { const inp = document.querySelector(`#lArt input[data-k="${c.k}"]`); if (!inp) continue; for (const v of [c.min, c.max]) { inp.value = v; lrnInput({ target: inp }); await look(); } }
+              for (let k = 0; k < pre.length; k++) { tap(`[data-pre="${k}"]`); await look(); }
+              for (const t of tog) { if (tap(`[data-tg="${t.k}"]`)) await look(); }
+            } finally { LRN.cv = cv; window.__cvOn = false; }
+            if (left.size) r.e.push('English sweep: Arabic left ' + [...left].slice(0, 4).join(' | ')); }
           if (en) { await new Promise((ok) => setTimeout(ok, 30));   // the English layer translates the page after a mutation
             const t = ['.lctl', '.presets', '#lRo', '.leq'].map((s) => (document.querySelector('#lArt ' + s) || {}).innerText || '').join(' | ');
             const ar = [...new Set((t.replace(/\s+/g, ' ').match(/[^|]{0,24}[ء-ي][^|]{0,24}/g) || []))];

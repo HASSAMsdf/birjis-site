@@ -2120,7 +2120,7 @@ var AB={capG:a("إعادة المحاولة والهبوط المرفوض","Go-a
  tend:a("ميل الأنف والانعراج","Pitch-up and yaw tendencies"),occ:a("طائرة على المدرج","Aircraft on the runway"),noseUp:a("الأنف يرتفع","The nose rises"),fwdP:a("ضغط أمامي ثم الموازنة","Forward pressure, then trim"),yawL:a("انعراج لليسار","Yaw to the left"),rRud:a("دواسة يمنى","Right rudder"),
  sideStep:a("ابتعد إلى جانب المدرج لترى الطائرة","Move to the side of the runway to see the traffic"),power:a("القدرة","Power"),full:a("كاملة","Full"),idle:a("خمول","Idle"),appr:a("الاقتراب","Approach"),flaps:a("القلابات","Flaps"),spd:a("السرعة","Speed"),
  h:a("الارتفاع فوق الأرض","Height above ground"),ld:a("نسبة الانزلاق · مثال","Glide ratio · example"),back:a("حاول الرجوع إلى المدرج","Try turning back to the runway"),late:a("تأخّر خفض المقدمة","Late lowering of the nose"),fail:a("عطل","Failure"),
- climb:a("صعود بعد الإقلاع","Climb after takeoff"),failed:a("توقف المحرك","Engine stopped"),ahead:a("الهبوط أمامك","Land ahead"),turnB:a("الرجوع للمدرج","Turning back"),noReach:a("لا يكفي الارتفاع · مثال","Not enough height · example"),
+ climb:a("صعود بعد الإقلاع","Climb after takeoff"),failed:a("توقف المحرك","Engine stopped"),ahead:a("الهبوط أمامك","Land ahead"),turnB:a("الرجوع للمدرج","Turning back"),noReach:a("لا يكفي الارتفاع","Not enough height")+" · "+G.ex,
  maybe:a("ممكن نظرياً · مثال، والقرار من إحاطتك","Possible in theory · example, the decision comes from your briefing"),lower:a("خفّض المقدمة فوراً","Lower the nose at once"),stall:a("السرعة تنهار: خطر انهيار","Speed decaying: stall danger"),field:a("حقل","Field"),
  reach:a("المنطقة الممكنة أمامك","The reachable area ahead"),have:a("المتاح","Available"),need:a("اللازم للرجوع · مثال","Needed to return · example"),turnLoss:a("خسارة الانعطاف · مثال","Turn loss · example"),small:a("تغييرات صغيرة في الاتجاه","Small changes of heading"),
  rw:a("المدرج","Runway"),speedFly:a("السرعة المطلوبة","Speed to fly"),result:a("النتيجة","Result"),brief:a("حدّد خطتك في إحاطة ما قبل الإقلاع","Set your plan in the pre-takeoff briefing"),
@@ -2333,7 +2333,7 @@ var AI={capM:a("علامات المطار ولوحاته وإنارته","Airpor
  id0:a("مخطط المطار والنقاط الساخنة والنوتام","Airport diagram, hot spots and NOTAMs"),id1:a("قف قبل الخطين المتصلين، ولا يتجاوزهما أي جزء","Stop before the solid lines, no part of the aircraft past them"),id2:a("التصريح لطائرتك ولهذا المدرج، وانظر إلى الاقتراب","The clearance is for you and this runway, and look at the approach"),
  id3:a("طابق الاتجاه مع رقم المدرج","Match the heading with the runway number"),id4:a("لا تتوقف حتى تتجاوز الخطين المتقطعين","Do not stop until past the dashed lines"),hot:a("نقطة ساخنة","Hot spot"),clr:a("تصريح العبور","Crossing clearance"),err:a("خطأ: تجاوز الخط","Error: past the line"),
  inc:a("توغل: طائرة على النهائي","Incursion: aircraft on final"),hold:a("انتظر قبل الخط","Hold short"),cross:a("اعبر دون توقف","Cross without stopping"),lost:a("إن تهت فتوقف واسأل","If lost, stop and ask"),final:a("طائرة على النهائي","Aircraft on final"),you:a("طائرتك","Your aircraft"),
- hdgOk:a("الاتجاه يطابق رقم المدرج","The heading matches the runway number"),clear:a("خارج المدرج","Clear of the runway"),notClr:a("ما زلت داخل منطقة المدرج","Still inside the runway area")};
+ hdgOk:a("الاتجاه يطابق رقم المدرج","The heading matches the runway number"),hdg27:a("الاتجاه يطابق رقم المدرج 27","The heading matches runway 27"),clear:a("خارج المدرج","Clear of the runway"),notClr:a("ما زلت داخل منطقة المدرج","Still inside the runway area")};
 
 LAB.airport=function(P){
   P=P||{}; var md2=P.mode||"markings", ctl=[], tog=[], pre=[], act=null, eq=[];
@@ -2477,7 +2477,7 @@ LAB.airport=function(P){
     K.top(g,ox,oy,La,oh,C,{fill:er?C.power:C.accent}); g.restore();
     var conflict=er&&(i===1||i===2)&&lx<b.x+b.w&&lx>tx-rwW; if(conflict){ K.ping(g,ox,yc,10,st.t+1,C.power); K.plate(g,AI.inc,b.x+b.w/2,b.y+M.sm+8,C,{s:M.fs,w:700,c:C.power,line:C.power,box:[b.x+4,b.x+b.w-4]}); }
     var ssz=M.ph?8.5:Math.max(9,Math.min(11,rwW*0.24)); sign(g,tx-tw/2-30,hy+M.sm+6,"m","27-09",ssz); if(!M.ph) sign(g,tx+tw/2+18,hy+M.sm+6,"l","A",ssz);
-    if(i===3&&!M.ph) K.plate(g,AI.hdgOk+" 27",b.x+b.w*0.75,yc+rwW/2+M.sm+12,C,{s:M.sm,c:C.hyd,line:C.hyd,box:[b.x+4,b.x+b.w-4]});
+    if(i===3&&!M.ph) K.plate(g,AI.hdg27,b.x+b.w*0.75,yc+rwW/2+M.sm+12,C,{s:M.sm,c:C.hyd,line:C.hyd,box:[b.x+4,b.x+b.w-4]});
     if(i===4&&!M.ph){ var outS=u>0.85; K.plate(g,outS?AI.clear:AI.notClr,b.x+b.w*0.75,hy+M.sm+12,C,{s:M.sm,c:outS?C.hyd:C.fuel,line:outS?C.hyd:C.fuel,box:[b.x+4,b.x+b.w-4]}); }
     if(!M.ph&&!conflict) chipRow(g,[{t:AI.final,c:C.struct},{t:AI.you,c:C.accent},{t:(i===2&&cl2)?AI.cross:AI.hold,on:true}],b.x+b.w/2,b.y+b.h-M.sm*0.5-6-(b.h*0.0),C,M,{box:[b.x+4,b.x+b.w-4]});
     if(M.ph) chipRow(g,[{t:conflict?AI.inc:IS[i][1],on:!conflict,c:conflict?C.power:null}],W/2,H-M.pad-8,C,M);
