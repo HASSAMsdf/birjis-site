@@ -46,7 +46,8 @@
 //          No fetch( and no /api/ in it: the texts of check, sim and fail (paid, content/c172/cockpit-modes.json) come through
 //          opts.loadModes, which the glue gives per copy; none of their sentences may be in this file (checked here and in the test).
 //   flight src/js/161b-x_fly_c172.gen.js  (right after 161-p8p.js) the Cessna 172 entry of every aircraft-keyed table of the flight
-//          simulator: FPH_AC.c172 (with prop, spd, lim, gal, eng, asi and scn for the later phase-D commits), FPH_FUEL.c172,
+//          simulator: FPH_AC.c172 (prop: the piston engine and fixed-pitch propeller of fphProp, calibrated on the IM cruise row and
+//          the sea-level climb; spd, lim, gal, eng, asi and scn for the later phase-D commits), FPH_FUEL.c172,
 //          FPH_M0.c172, FPH_CEIL.c172, FD_FAMILY.c172 and FE_PAR.c172, plus FPH_PROV.c172, where EVERY number of the file lives:
 //          {"<table path>" | "@<intermediate>": {kind, in, f, v, to?, show?}} (AMENDMENTS B1). kind is one of
 //            formula  a written formula of facts and math/unit constants (see flightCode)
@@ -267,7 +268,7 @@ function appShared() {
   const step = vm.runInContext("fphStep.toString()", ctx), m = /A\.k\*\(1-([0-9.]+)\*ge\)\*Math\.pow\(CL-([0-9.]+),2\)/.exec(step);
   if (!m) throw new Error("flight: the induced-drag term of fphStep (161-p8p.js) changed: CD0/k must be solved again for its new form");
   return { AC: J("FPH_AC"), FE: J("FE_PAR"), G: J("FPH_G"), KT: J("FPH_KT"), FT: J("FPH_FT"), RWY: J("FPH_RWY"), ceil0: J('fphCeilFt({A:{},key:"-"})'),
-    dens: (h) => J(`fphAtm(${JSON.stringify(h)}).dens`), rho0: J("fphAtm(0).rho"), cl0ffs: +m[2] };
+    dens: (h) => J(`fphAtm(${JSON.stringify(h)}).dens`), rho: (h) => J(`fphAtm(${JSON.stringify(h)}).rho`), rho0: J("fphAtm(0).rho"), cl0ffs: +m[2] };
 }
 async function flightCode() {
   const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), FLIGHT = new Set(rd("content/facts.d/flight.json").map((f) => f.key));
@@ -352,7 +353,8 @@ async function flightCode() {
   put(AC + "dCDg", "formula", [], "no gear drag term: the gear is fixed, its drag is inside CD0", 0);
   put(AC + "dCDs", "formula", [], "no spoilers", 0);
 
-  // ---- engine and propeller (FPH_AC.c172.prop is for the propeller branch of D4; Tmax/sfc keep the jet code consistent until then)
+  // ---- engine and propeller: FPH_AC.c172.prop drives the propeller branch of fphStep (fphProp in 161-p8p.js); Tmax/sfc stay for the
+  // shared code that reads them (the ground-yaw normaliser, the fly-deck engine page)
   const Pw = put(AC + "prop.P", "formula", [F("engine.power"), "unit:hp"], "rated power, BHP × 550 ft·lbf/s (W)", PWR * HP_W);
   put(AC + "prop.rpm", "formula", [F("engine.power_rpm")], "RPM at rated power", num("engine.power_rpm", "verified"));
   const D = put(AC + "prop.D", "formula", [F("prop.diameter"), "unit:IN"], "propeller diameter, in × 0.0254 (m)", num("prop.diameter", "verified") * UNIT.IN);
@@ -363,18 +365,58 @@ async function flightCode() {
   put(AC + "prop.lapse", "formula", [], "full-throttle power = P × σ^lapse, σ = fphAtm density ratio: power in proportion to air density (normally aspirated)", 1);
   const Tst = put(AC + "prop.Tstatic", "formula", [R(AC + "prop.P"), R(AC + "prop.D"), "code:fphAtm(0).rho"], "ideal static thrust (momentum theory, figure of merit 1): (2·ρ0·πD²/4·P²)^(1/3), an upper bound", Math.cbrt(2 * RHO0 * Math.PI * D * D / 4 * Pw * Pw));
   const avg = put("@avgas", "sourced", [F("fuel.avgas_lb_per_gal"), "unit:LB"], "avgas, lb per US gallon × 0.45359237 (kg/gal)", num("fuel.avgas_lb_per_gal", "review") * UNIT.LB);
-  const gph = num("perf.cruise_8000_2700_gph", "review"), pct = num("perf.cruise_8000_2700_pct_bhp", "review") / 100;
-  const bsfc = put(AC + "prop.bsfc", "solve", [F("perf.cruise_8000_2700_gph"), F("perf.cruise_8000_2700_pct_bhp"), R("@avgas"), R(AC + "prop.P")], "fuel per energy (kg/J) = the cruise row's fuel flow (gal/h × kg/gal / 3600) ÷ its power (% × P)", gph * avg / 3600 / (pct * Pw), { to: "the IM cruise table's fuel flow at its power" });
-  put(AC + "Tmax", "formula", [R(AC + "prop.Tstatic")], "the jet code's maximum thrust: the static-thrust bound (until the propeller branch replaces it)", Tst);
-  put(AC + "sfc", "solve", [R(AC + "prop.bsfc"), R(AC + "prop.P"), R(AC + "Tmax")], "the jet code's fuel per thrust (kg/N/s) = bsfc × P / Tmax: full thrust burns the full-power flow", bsfc * Pw / Tst, { to: "the piston fuel flow at full power" });
+  // the IM cruise row the fuel flow and the propeller are calibrated on: its altitude and RPM are in its key (checked against its note)
+  const CR = "perf.cruise_8000_2700_", crm = /^perf\.cruise_(\d+)_(\d+)_$/.exec(CR), calt = +crm[1], crpm = +crm[2], cnote = String(fx(CR + "gph").note || "");
+  if (!cnote.includes(calt + " ft") || !cnote.includes(crpm + " RPM")) throw new Error("flight: the cruise row's altitude or RPM is not in its fact's note");
+  const gph = num(CR + "gph", "review"), pct = num(CR + "pct_bhp", "review") / 100, ktas = num(CR + "ktas", "review");
+  const bsfc = put(AC + "prop.bsfc", "solve", [F("perf.cruise_8000_2700_gph"), F("perf.cruise_8000_2700_pct_bhp"), R("@avgas"), R(AC + "prop.P")], "fuel per energy (kg/J) = the cruise row's fuel flow (gal/h × kg/gal / 3600) ÷ its power (% × P); the propeller branch burns bsfc × shaft power", gph * avg / 3600 / (pct * Pw), { to: "the IM cruise table's fuel flow at its power" });
+  put(AC + "galKg", "sourced", [F("fuel.avgas_lb_per_gal"), "unit:LB"], "kg per US gallon of avgas, for the HUD's fuel quantity in gallons (kg ÷ galKg; a quantity, never a flow figure)", avg);
+  put(AC + "Tmax", "formula", [R(AC + "prop.Tstatic")], "the jet law's maximum thrust: the static-thrust bound. The propeller branch does not use it; shared code reads it (the ground-yaw normaliser, which a centre-line engine leaves at zero; the fly-deck engine page)", Tst);
+  put(AC + "sfc", "solve", [R(AC + "prop.bsfc"), R(AC + "prop.P"), R(AC + "Tmax")], "the jet law's fuel per thrust (kg/N/s) = bsfc × P / Tmax (the propeller branch burns bsfc × shaft power instead; kept for shared code that reads sfc)", bsfc * Pw / Tst, { to: "the piston fuel flow at full power" });
   fact("engine.model", "verified");
   put(AC + "n", "formula", [F("engine.model")], "one engine (engine.model names one)", 1);
-  put(AC + "ey", "formula", [R(AC + "n")], "the one engine on the centre line (no lateral offset)", [0]);
+  put(AC + "ey", "formula", [R(AC + "n")], "the one engine on the centre line (no lateral offset: no asymmetric yaw, both wing tanks feed it)", [0]);
   put(AC + "eng.bhp", "formula", [F("engine.power")], "rated power, BHP", PWR, { show: true });
   put(AC + "eng.rpm", "formula", [F("engine.power_rpm")], "RPM at rated power", num("engine.power_rpm", "verified"), { show: true });
   put(AC + "eng.redline", "formula", [F("engine.tach_redline")], "tachometer red line, RPM", num("engine.tach_redline", "verified"), { show: true });
   put(AC + "eng.flash", "formula", [F("engine.tach_flash_above")], "the RPM readout flashes above this", num("engine.tach_flash_above", "verified"), { show: true });
   put(AC + "eng.rpmStatic", "formula", [F("engine.static_rpm")], "static full-throttle RPM band", range("engine.static_rpm", "verified"), { show: true });
+
+  // ---- the propeller branch (fphProp): a normally aspirated engine on a fixed-pitch propeller
+  //  m = m0 + (1 − m0)·throttle, the manifold fraction (0 when the engine is stopped). The propeller absorbs Cp0·(1 − (J/Jz)²)·ρ·n³·D⁵
+  //  (J = V/(n·D)) and the engine gives power ∝ RPM, so RPM² = rpmS²·m·σ^(lapse−1) + (60·V/(D·Jz))²; shaft power = P·RPM/rpm·σ^lapse·m.
+  //  Thrust: the actuator disc with the profile efficiency etaP (etaP·power = T·w, T = 2ρ·Ad·(w − V)·w, w solved in closed form). The
+  //  glide polar (CD0, k) holds the windmilling propeller, so shaft power takes dCDwm·q·S of drag back off (all of it once the power is at
+  //  least that drag × V; none with the engine stopped, which keeps the IM glide). The fuel flow is bsfc × shaft power.
+  const lapse = at(AC + "prop.lapse"), rpmR = at(AC + "prop.rpm"), sr = at(AC + "prop.rpmStatic"), CD0v = at(AC + "CD0"), Wn = mass * G0;
+  const rpmS = put(AC + "prop.rpmS", "formula", [R(AC + "prop.rpmStatic")], "full-throttle RPM standing still: the middle of the static RPM band", (sr[0] + sr[1]) / 2);
+  put(AC + "prop.m0", "solve", [R(AC + "prop.rpmIdle"), R(AC + "prop.rpmS")], "manifold fraction at idle throttle = (idle RPM / static RPM)²: standing still, the propeller then turns at the idle RPM", (at(AC + "prop.rpmIdle") / rpmS) ** 2, { to: "the idle RPM standing still (engine.idle_rpm)" });
+  const Ad = put(AC + "prop.Ad", "formula", [R(AC + "prop.D")], "propeller disc area πD²/4 (m²)", Math.PI * D * D / 4);
+  const sgC = A.dens(calt * FT), rhoC = A.rho(calt * FT), VC = ktas * KT, pwC = pct * Pw;
+  const mC = put("@cruise_m", "solve", [F(CR + "pct_bhp"), F(CR + "gph"), R(AC + "prop.P"), R(AC + "prop.rpm"), R(AC + "prop.lapse"), "code:fphAtm density ratio"],
+    "manifold fraction of the cruise row: its power ÷ (P × its RPM / rpm × σ^lapse at its altitude); altitude and RPM from the row's key", pct / ((crpm / rpmR) * sgC ** lapse), { to: "the cruise row's power at its RPM and altitude" });
+  const nwC2 = crpm * crpm - rpmS * rpmS * mC * sgC ** (lapse - 1);
+  if (!(mC > 0 && mC <= 1 && nwC2 > 0)) throw new Error(`flight: the cruise row needs a manifold fraction of ${mC} and leaves ${nwC2} for the windmilling RPM²: the engine law cannot reproduce it`);
+  const Jz = put(AC + "prop.Jz", "solve", [F(CR + "ktas"), F(CR + "gph"), R("@cruise_m"), R(AC + "prop.rpmS"), R(AC + "prop.D"), "code:fphAtm density ratio"],
+    "advance ratio where the propeller absorbs no power: from RPM² = rpmS²·m·σ^(lapse−1) + (60·V/(D·Jz))² at the cruise row (its RPM, true airspeed, altitude and manifold fraction)", 60 * VC / (D * Math.sqrt(nwC2)), { to: "the cruise row's RPM at its true airspeed and power" });
+  const momT = (pe, V, rho) => { if (!(pe > 0)) return 0; const K = pe / (2 * rho * Ad), bb = V * V * V / 27, a = bb + K / 2, r = Math.sqrt(K * (K / 4 + bb)); return pe / (V / 3 + Math.cbrt(a + r) + Math.cbrt(bb * bb / (a + r))); };
+  const polar = (q, CL) => q * S * (CD0v + k * (CL - c) ** 2);
+  // two conditions, two unknowns (etaP, dCDwm): level flight at the cruise row (its TAS and power), and the sea-level rate of climb at Vy
+  // (full throttle, flaps up, the maximum weight); the windmilling drag is all off at both powers (checked below)
+  const qC = 0.5 * rhoC * VC * VC, DC = polar(qC, Wn / (qC * S));
+  const VY = cas(num("speed.vy_sl", "verified"), "0") * KT, sgY = num("perf.roc_sl", "review") * FT / 60 / VY, qY = 0.5 * RHO0 * VY * VY;
+  const DY = polar(qY, Wn * Math.sqrt(1 - sgY * sgY) / (qY * S)) + Wn * sgY, pwY = Pw * Math.sqrt(rpmS * rpmS + (60 * VY / (D * Jz)) ** 2) / rpmR;
+  const wmOf = (e) => (DC - momT(e * pwC, VC, rhoC)) / (qC * S), res = (e) => momT(e * pwY, VY, RHO0) + wmOf(e) * qY * S - DY;
+  let lo = 0, hi = 1; if (!(res(lo) < 0 && res(hi) > 0)) throw new Error("flight: no propeller profile efficiency in (0, 1) gives both the cruise row and perf.roc_sl");
+  for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (res(mid) > 0) hi = mid; else lo = mid; }
+  const etaP = (lo + hi) / 2, dCDwm = wmOf(etaP), eR = at(AC + "prop.eta"), effC = momT(etaP * pwC, VC, rhoC) * VC / pwC, effY = momT(etaP * pwY, VY, RHO0) * VY / pwY;
+  if (!(dCDwm > 0 && dCDwm < CD0v)) throw new Error(`flight: the solved windmilling drag ${dCDwm} is not inside (0, CD0)`);
+  if ([effC, effY].some((e) => !(e >= eR[0] && e <= eR[1]))) throw new Error(`flight: the solved propeller efficiency (cruise ${effC}, climb ${effY}) is outside phak.prop_efficiency_range`);
+  if (pwC < dCDwm * qC * S * VC || pwY < dCDwm * qY * S * VY) throw new Error("flight: the windmilling drag is not all off at the cruise and climb powers (the solve assumes it)");
+  const SOLVE_IN = [F(CR + "ktas"), F(CR + "pct_bhp"), F("perf.roc_sl"), F("speed.vy_sl"), R(AC + "asi"), R(AC + "prop.Jz"), R(AC + "prop.Ad"), R(AC + "CD0"), R(AC + "k"), R(AC + "mass"), R(AC + "S"), F("phak.prop_efficiency_range"), "code:fphAtm", "code:fphStep drag CD0 + k·(CL−c)²"];
+  const SOLVE_TO = "level flight at the cruise row's TAS and power, and perf.roc_sl at Vy (KIAS → KCAS, sea level, full throttle, flaps up, 2550 lb); the propeller's T·V/power then lies inside phak.prop_efficiency_range at both";
+  put(AC + "prop.etaP", "solve", SOLVE_IN, "actuator-disc profile efficiency: the root in (0, 1) of the climb balance once dCDwm is taken from the cruise balance", etaP, { to: SOLVE_TO });
+  put(AC + "prop.dCDwm", "solve", [...SOLVE_IN, R(AC + "prop.etaP")], "drag coefficient of the windmilling propeller inside CD0: (cruise drag − cruise thrust) / (q·S) at the row", dCDwm, { to: SOLVE_TO });
 
   // ---- geometry: the drawn model (content/c172/model-nodes.json, the C7M boxes) placed as 186j places it, and the CG range
   const GEO = rd("content/c172/model-nodes.json").geometry, box = (id) => { const g = GEO[id]; if (!g) throw new Error(`flight: model part ${id} missing from content/c172/model-nodes.json`); return g; };
@@ -425,9 +467,6 @@ async function flightCode() {
   put(AC + "scn.approach.z", "formula", [R("@pattern_ft"), SH("FPH_RWY.gs"), SH("FPH_RWY.tdz")], "start on the glide path: z = height / tan(glide slope) + touchdown point (m south of the threshold)", pat * FT / Math.tan(A.RWY.gs * Math.PI / 180) + A.RWY.tdz);
   put(AC + "scn.approach.ias", "formula", [R(AC + "spd.vref")], "approach speed, KIAS", at(AC + "spd.vref"), { show: true });
   put(AC + "scn.approach.flaps", "formula", [R(AC + "apprFlaps")], "approach detent", at(AC + "apprFlaps"));
-  const calt = +/^perf\.cruise_(\d+)_/.exec("perf.cruise_8000_2700_gph")[1];   // the row's altitude is in its key (and its note, checked)
-  if (!String(FM["perf.cruise_8000_2700_gph"].note || "").includes(calt + " ft")) throw new Error("flight: the cruise row's altitude is not in its fact's note");
-  const ktas = num("perf.cruise_8000_2700_ktas", "review");
   put(AC + "scn.cruise.alt", "sourced", [F("perf.cruise_8000_2700_gph")], "cruise altitude: the IM cruise row the fuel flow comes from (ft, in the key and the note)", calt);
   put(AC + "scn.cruise.ktas", "sourced", [F("perf.cruise_8000_2700_ktas")], "that row's true airspeed (a calibration target, not shown)", ktas);
   put(AC + "scn.cruise.pct", "sourced", [F("perf.cruise_8000_2700_pct_bhp")], "that row's power, fraction of the rated power", pct);

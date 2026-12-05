@@ -13,6 +13,8 @@
 //     the c172 entries is a v of FPH_PROV.c172 and every v is in its table; the values the HUD, coach or spec rows may DISPLAY trace to
 //     verified facts only (B1); kinds and inputs are well formed; shared values equal the airliner values they name; the solved CLmax
 //     gives the stall table's KCAS in fphSpeeds; the c172 is still refused by flyStart (until D7).
+//  4. the propeller branch and the flags (D4), set by FPH_AC.c172 only: static full-throttle RPM inside the verified engine.static_rpm band,
+//     fuel flow = bsfc × shaft power from both wing tanks, no reverse, fixed gear, no auto-thrust, no alpha floor, a stopped engine windmills.
 // --update rewrites the snapshots from today's code: only for an intended airliner change, said so in the commit message.
 'use strict';
 const fs = require("fs"), path = require("path");
@@ -117,6 +119,31 @@ if (H.manifest().includes(C7F)) {
       `fphNew("c172"): ${s.mass.toFixed(1)} kg with the c172's standard fuel; 1 g stall (fphSpeeds) = the stall table's KCAS: ${got.map((v) => v.toFixed(2)).join(" / ")} kt`); }
   // still refused: the fly tab does not start the c172 until D7 (A6 refusal in 186j)
   ok(/flyStart=function\(\)\{ if\(FLY\.opts&&FLY\.opts\.ac==="c172"\)\{ refuse\(\); return; \}/.test(fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8")), "the c172 stays behind the flyStart refusal (186j, until D7 makes it flyable)");
+
+  // ---- 4. the propeller branch and the flags (D4): set only by FPH_AC.c172, so the airliners above stay bit-identical
+  const FLAGS = ["prop", "noReverse", "fixedGear", "athr", "autoland", "alphaFloor"], Q = H.load(), C = Q.FPH_AC.c172, fv = (k) => facts.get(k).value;
+  ok(AIR.every((k) => FLAGS.every((f) => Q.FPH_AC[k][f] === undefined)) && C.prop && C.noReverse === true && C.fixedGear === true && C.athr === false && C.autoland === false && C.alphaFloor === false,
+    `the physics flags (${FLAGS.join(", ")}) are set by the c172 entry only; no airliner entry has one`);
+  const rwy = () => { const s = Q.fphNew("c172", { pos: [0, C.hm - 0.12, 40], hdg: 0, flaps: C.takeoffFlaps }); s.parkBrake = true; return s; };
+  const tick = (s, sec, pilot) => { for (let k = 0, N = Math.round(sec * 60); k < N; k++) { if (pilot) pilot(s, k / 60); H.appTick(Q, s); Q.fphUpdate(s, 1 / 60); } return s; };
+  // static full-throttle RPM: parking brake set, throttle full for 30 s (the throttle spools as the jets' n1 does)
+  { const s = tick(rwy(), 30, (s) => Q.fphSetLever(s, 1)), band = String(fv("engine.static_rpm")).split(/[–-]/).map(Number), r = s.rpm[0];
+    ok(r >= band[0] && r <= band[1] && s.pw[0] > 0 && Math.abs(s.ff[0] - s.pw[0] * C.prop.bsfc) < 1e-15 && s.ground && Math.abs(s.p.z - 40) < 2,
+      `static full-throttle RPM ${r.toFixed(1)} is inside the verified engine.static_rpm ${band.join("–")} (parking brake set); shaft power ${(s.pw[0] / 1000).toFixed(1)} kW, thrust ${s.pT[0].toFixed(0)} N, fuel flow = bsfc × power`);
+    tick(s, 20, (s) => Q.fphSetLever(s, 0));
+    console.log(`info idle RPM standing still ${s.rpm[0].toFixed(1)} (engine.idle_rpm ${fv("engine.idle_rpm")}, ${facts.get("engine.idle_rpm").status}: the m0 solve target)`); }
+  // the flags at work
+  { const s = rwy(); Q.fphSetLever(s, -1); const lev = s.lever; Q.fphSetGear(s, false); const g = Q.fphNew("c172", { pos: [0, 300, 0], ias: 90, gear: 0 });
+    ok(lev === 0 && s.gearT === 1 && g.gear === 1 && g.gearT === 1, "noReverse: the lever stops at 0 on the ground (no reverse); fixedGear: gear up does nothing and a start with gear 0 has the gear down"); }
+  { const s = Q.fphNew("c172", { pos: [0, 600, 0], ias: 90, n1: 0.6 }); Object.assign(s.ap, { on: true, athr: true, spd: 120, alt: 2000, vert: "ALT", lat: "HDG", hdg: 0 }); tick(s, 5);
+    const lv = s.lever; s.ap.on = false; s.protect = true; tick(s, 12, (s) => { s.inp.p = 1; Q.fphSetLever(s, 0); });
+    ok(lv === 0.6 && s.lever === 0 && !s.ev.floor, `athr:false: the autopilot leaves the throttle alone with A/THR on (lever ${lv}); alphaFloor:false: full back stick at idle neither sets ALPHA FLOOR nor moves the throttle`); }
+  // a stopped engine: no power, no fuel, the propeller windmills (RPM from the airspeed) and gives no thrust: the glide polar holds its drag
+  { const s = Q.fphNew("c172", { pos: [0, 900, 0], ias: 68, n1: 0.5 }); s.eng[0] = false; tick(s, 3);
+    ok(s.pw[0] === 0 && s.ff[0] === 0 && s.pT[0] === 0 && s.rpm[0] > 0 && s.n1[0] < 0.5, `a stopped engine: shaft power 0, fuel flow 0, thrust 0 (the windmilling drag is in CD0), windmilling RPM ${s.rpm[0].toFixed(0)}`); }
+  // fuel: the centre-line engine draws from both wing tanks alike; fphInfo gives the RPM (for the c172 only)
+  { const s = tick(rwy(), 20, (s) => Q.fphSetLever(s, 1)), b = H.load().fphNew("b737", {});
+    ok(s.fuelUsed > 0 && s.tank[0] === s.tank[2] && s.tank[1] === 0 && Q.fphInfo(s).rpm.length === 1 && !("rpm" in Q.fphInfo(b)), `the one engine on the centre line burns ${(s.fuelUsed * 1000).toFixed(0)} g from both wing tanks alike (no centre tank); fphInfo(s).rpm for the c172, none for an airliner`); }
 }
 
 console.log(fails ? `FLY PHYS FAILED: ${fails} of ${n}` : `FLY PHYS OK: ${n} checks (${((Date.now() - t0) / 1000).toFixed(1)} s)`); process.exit(fails ? 1 : 0);

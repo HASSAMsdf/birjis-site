@@ -1,11 +1,15 @@
 /* ---------- flight physics (educational, simplified) ----------
-   Pure functions on a state object; only THREE.Vector3/Quaternion are used, so the file also runs under node (tests/fly_phys.js).
+   Pure functions on a state object; only THREE.Vector3/Quaternion are used, so the file also runs under node (tests/fly_phys_test.js, tests/lib/fly_phys.cjs).
    World: x east, y up, z south (north = -z). Runway 36 runs north along -z from the threshold at the origin.
    Body: x right wing, y up, nose along -z; the quaternion q takes body vectors to world vectors. s.p is the centre of gravity.
    Model: point mass with lift, drag, thrust and weight; a fly-by-wire style attitude law (pitch stick = load-factor demand around the
    flight-path-holding 1 g, roll stick = roll-rate demand, alpha protection, optional wings-level assist); a simple stall; ground handling with
    wheel springs, braking, reverse thrust and nose steering; an autopilot with altitude/vertical-speed/heading hold, ILS capture and an exponential flare.
-   The numbers are typical values chosen so speeds, distances and climb rates look like the real aircraft. This is not a training device. */
+   The numbers are typical values chosen so speeds, distances and climb rates look like the real aircraft. This is not a training device.
+   Flags an aircraft entry may set (the airliners set none, so their flight is unchanged bit for bit; tests/fly_phys_snapshots.json):
+   prop (a piston engine on a fixed-pitch propeller: fphProp gives thrust, RPM and fuel flow), noReverse, fixedGear, athr:false (no auto-thrust),
+   autoland:false (no autopilot flare), alphaFloor:false. Without Mmo there are no Mach terms. The Cessna 172 entry and its numbers are generated
+   (161b-x_fly_c172.gen.js, FPH_PROV: every constant with its source). */
 const FPH_G=9.80665, FPH_KT=0.514444, FPH_FT=0.3048, FPH_D=Math.PI/180;
 const FPH_AC={
   a380:{ name:"A380-800", S:845, b:79.8, mass:350000, n:4, Tmax:275000, ey:[-25.4,-15,15,25.4], fin:21000, CLa:4.6, CL0:[0.20,0.32,0.45,0.60,0.90], CLmax:[1.45,1.65,1.80,1.90,2.00],
@@ -21,7 +25,8 @@ FPH_AC.b747={ name:"747-400", S:525, b:64.4, mass:310000, n:4, Tmax:245000, ey:[
          qmax:0.08, pmax:0.20, rmax:0.09, vfe:[365,280,250,230,180], flaps:["0","1","10","20","30"], sfc:1.6e-5, eye:[0,8.95,-28.3], takeoffFlaps:2, apprFlaps:4, ceil:45000 };
 const fphClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* fuel (kg) per type: tank capacity, Standard load (about 5 h), cruise burn (kg/h), planning limit for the takeoff mass (a heavier fuel plan reduces the payload; chosen so that the takeoff fits the 3.6 km runway) and the centre tank's share of the capacity.
-   Tanks: s.tank=[left, centre, right]; the centre tank feeds first. s.ff[i] is the fuel flow of engine i in kg/s (thrust x sfc). */
+   Tanks: s.tank=[left, centre, right]; the centre tank feeds first. s.ff[i] is the fuel flow of engine i in kg/s (thrust x sfc; a propeller
+   engine: bsfc x shaft power). An engine on the centre line (ey 0) draws from both wing tanks alike. */
 const FPH_FUEL={a380:{max:254000,std:52000,flow:10300,mtow:540000,cen:0},b737:{max:16300,std:9800,flow:1950,mtow:79000,cen:0.3},b747:{max:190000,std:47500,flow:9450,mtow:430000,cen:0.12}};
 const fphFuelCfg=key=>FPH_FUEL[key]||FPH_FUEL.b737;
 /* set the total fuel (kg): wing tanks first (equal), the rest in the centre tank; returns the kg actually loaded */
@@ -41,7 +46,9 @@ function fphTake(tk,k,r){ const t=r<tk[k]?r:tk[k]; tk[k]-=t; return r-t; }
 function fphBurn(s,dt){
   const n=s.A.n, tk=s.tank; let used=0;
   for(let i=0;i<n;i++){ const need=s.ff[i]*dt; if(!(need>0)) continue; const own=i<n/2?0:2, opp=2-own; let r=need;
-    if(tk[1]>0) r=fphTake(tk,1,r); if(r>1e-9) r=fphTake(tk,own,r); if(r>1e-9) r=fphTake(tk,opp,r);
+    if(tk[1]>0) r=fphTake(tk,1,r);
+    if(s.A.ey[i]===0){ if(r>1e-9) r=fphTake(tk,0,r/2)+fphTake(tk,2,r/2); if(r>1e-9) r=fphTake(tk,0,r); if(r>1e-9) r=fphTake(tk,2,r); }
+    else { if(r>1e-9) r=fphTake(tk,own,r); if(r>1e-9) r=fphTake(tk,opp,r); }
     used+=need-r; if(r>1e-9&&s.eng[i]){ s.eng[i]=false; s.flame[i]=s.t||1e-3; s.ev.flameout=true; } }
   s.fuel=tk[0]+tk[1]+tk[2]; s.mass-=used; s.fuelUsed+=used;
 }
@@ -73,11 +80,12 @@ function fphNew(key,o){
     protect:true,assist:true,flareAssist:true,parkBrake:false,
     ev:{touch:null,crash:null,tail:false,stall:false,overspeed:false,gearWarn:false,flapWarn:false,thrust:0},
     last:{alpha:0,gamma:0,nz:1,agl:0,beta:0},prevIas:0};
+  if(A.prop){ s.rpm=new Array(A.n).fill(0); s.pw=new Array(A.n).fill(0); s.pT=new Array(A.n).fill(0); }   /* propeller: RPM, shaft power (W), thrust (N) per engine */
   { const F=fphFuelCfg(key); fphFuelSet(s,o.fuel!==undefined?o.fuel:Math.min(F.std,0.25*s.mass)); s.fuelTarget=s.fuel; s.zfm=s.mass-s.fuel; }   /* zero-fuel mass = total - fuel */
   s.q.copy(fphQuat(o.hdg||0,o.pitch||0,o.bank||0));
   if(o.pos) s.p.set(o.pos[0],o.pos[1],o.pos[2]);
   s.p.y=Math.min(s.p.y,(fphCeilFt(s)-1000)*FPH_FT);                                           /* every start altitude is below the ceiling */
-  s.flaps=s.flapsT=o.flaps||0; s.gear=s.gearT=o.gear===undefined?1:o.gear;
+  s.flaps=s.flapsT=o.flaps||0; s.gear=s.gearT=A.fixedGear?1:o.gear===undefined?1:o.gear;
   if(o.ias){ const at=fphAtm(s.p.y), f=new THREE.Vector3(0,0,-1).applyQuaternion(s.q); s.v.copy(f).multiplyScalar(o.ias*FPH_KT/Math.sqrt(at.dens)); s.ground=false; s.mains=false; }
   if(o.n1!==undefined){ s.n1.fill(o.n1); s.lever=o.n1; }
   if(o.wind) s.wind.set(o.wind[0],0,o.wind[1]); s.turb=o.turb||0;
@@ -90,8 +98,10 @@ function fphSpeeds(s,flaps){
 }
 function fphInfo(s){
   const at=fphAtm(s.p.y), e=fphEuler(s.q), V=s.v.clone().sub(s.wind).length(), ias=V*Math.sqrt(at.dens)/FPH_KT;
-  return {ias,tas:V/FPH_KT,gs:Math.hypot(s.v.x,s.v.z)/FPH_KT,mach:V/at.a,alt:s.p.y/FPH_FT,vs:s.v.y/FPH_FT*60,hdg:e.hdg,pitch:e.pitch,bank:e.bank,aoa:s.last.alpha/FPH_D,
+  const o={ias,tas:V/FPH_KT,gs:Math.hypot(s.v.x,s.v.z)/FPH_KT,mach:V/at.a,alt:s.p.y/FPH_FT,vs:s.v.y/FPH_FT*60,hdg:e.hdg,pitch:e.pitch,bank:e.bank,aoa:s.last.alpha/FPH_D,
     gamma:s.last.gamma/FPH_D,nz:s.last.nz,agl:s.last.agl/FPH_FT,aglm:s.last.agl,track:(Math.atan2(s.v.x,-s.v.z)/FPH_D+360)%360,n1:s.n1.slice(),weight:s.mass};
+  if(s.rpm) o.rpm=s.rpm.slice();   /* propeller aircraft: RPM per engine */
+  return o;
 }
 /* instrument landing system for runway 36: localizer on the extended centre line, glide path 3 degrees to a point 300 m past the threshold.
    Deviations in degrees: loc > 0 means the aircraft is right of the centre line, gs > 0 means it is above the glide path. */
@@ -100,9 +110,9 @@ function fphIls(s){
   const loc=Math.atan2(s.p.x,Math.max(50,s.p.z-FPH_RWY.locZ))/FPH_D, dGs=s.p.z-FPH_RWY.tdz, gsA=Math.atan2(Math.max(0.1,s.p.y-s.A.hm+3),Math.max(50,dGs))/FPH_D;
   return {loc,gs:gsA-FPH_RWY.gs,dist:s.p.z,valid:s.p.z>-200&&dGs>40};
 }
-const fphSetLever=(s,v)=>{ s.lever=fphClamp(v,s.ground?-1:0,1); };
+const fphSetLever=(s,v)=>{ s.lever=fphClamp(v,s.ground&&!s.A.noReverse?-1:0,1); };     /* negative = reverse thrust (on the ground, if the aircraft has it) */
 const fphSetFlaps=(s,i)=>{ s.flapsT=fphClamp(Math.round(i),0,s.A.flaps.length-1); };
-const fphSetGear=(s,down)=>{ s.gearT=down?1:0; };
+const fphSetGear=(s,down)=>{ s.gearT=down||s.A.fixedGear?1:0; };                       /* a fixed gear stays down */
 
 /* ---- autopilot: writes s.cmd (load-factor offset and roll rate) and the thrust lever when auto-thrust is on ---- */
 function fphAutopilot(s,dt){
@@ -121,11 +131,11 @@ function fphAutopilot(s,dt){
   /* vertical: target flight-path angle */
   let gT;
   if(ap.vert==="GS"){ gT=-FPH_RWY.gs*FPH_D-fphClamp(ils.gs*2.2,-2.0,2.0)*FPH_D;
-    if(ap.flare&&info.aglm<15) gT=Math.asin(-fphClamp(info.aglm/3.5,0.9,4.2)/V); }
+    if(ap.flare&&A.autoland!==false&&info.aglm<15) gT=Math.asin(-fphClamp(info.aglm/3.5,0.9,4.2)/V); }
   else if(ap.vert==="VS") gT=Math.asin(fphClamp(ap.vs*FPH_FT/60/V,-0.3,0.3));
   else { const e=ap.alt*FPH_FT-s.p.y; let vs=fphClamp(e*0.12,-2400*FPH_FT/60,2400*FPH_FT/60); if(Math.abs(e)<35) vs*=Math.abs(e)/35; gT=Math.asin(fphClamp(vs/V,-0.3,0.3)); }
   nz=fphClamp((gT-s.last.gamma)*0.55*V/FPH_G,-0.7,1.0);
-  if(ap.athr){ let tgt=ap.spd; if(ap.vert==="GS") tgt=Math.min(tgt,fphSpeeds(s).vref+5);
+  if(ap.athr&&A.athr!==false){ let tgt=ap.spd; if(ap.vert==="GS") tgt=Math.min(tgt,fphSpeeds(s).vref+5);
     const acc=dt>0?(info.ias-s.prevIas)/dt:0; s.lever=fphClamp(s.lever+(0.016*(tgt-info.ias)-0.05*acc)*dt,0,1);
     if(ap.vert==="GS"&&info.aglm<9) s.lever=Math.max(0,s.lever-0.6*dt); }
   s.prevIas=info.ias; s.cmd.hasPit=s.cmd.hasRoll=true; s.cmd.apNz=nz; s.cmd.apRoll=roll;
@@ -140,6 +150,28 @@ function fphFlare(s,dt){
   return fphClamp((gT-s.last.gamma)*0.55*V/FPH_G,-0.5,1.0);
 }
 
+/* thrust of engine i (N). Jet: the lever-spooled n1 times the static thrust, falling with altitude and Mach (fall); reverse thrust on the ground;
+   a failed engine windmills and drags. A propeller aircraft (A.prop): the thrust fphProp worked out for this step. */
+function fphThrust(s,i,fall,rev,ias){
+  const A=s.A; if(A.prop) return s.pT[i];
+  let T=A.Tmax*(0.05+0.95*Math.max(0,s.n1[i]))*fall;
+  if(rev&&s.n1[i]>0.05) T=-A.Tmax*0.55*(s.n1[i]/0.75)*Math.min(1,ias/25); if(!s.eng[i]){ T=-A.Tmax*0.012*Math.min(1,ias/60); if(s.flame[i]) T+=A.Tmax*0.95*Math.max(0,s.n1[i])*fall; }
+  return T;
+}
+/* a normally aspirated piston engine on a fixed-pitch propeller (A.prop; every constant is in FPH_PROV with its source, tools/legacy/c172_gen.mjs).
+   The throttle (n1) sets the manifold fraction m = m0 + (1-m0)*throttle (0 when the engine is stopped). The propeller turns where it absorbs what the
+   engine gives (engine power proportional to RPM, propeller power coefficient falling as 1-(J/Jz)^2): RPM^2 = rpmS^2*m*sigma^(lapse-1) + (60*V/(D*Jz))^2,
+   so a stopped engine leaves the windmilling RPM. Shaft power = P*RPM/rpm*sigma^lapse*m. Thrust: the actuator disc with the profile efficiency etaP
+   (etaP*power = T*w, T = 2*rho*Ad*(w-V)*w; w in closed form). The glide polar (CD0) holds the windmilling propeller's drag, so shaft power takes
+   dCDwm*q*S of it back off (all of it once the power is at least that drag times V). The shared ceiling taper applies. */
+function fphProp(s,at,V,qd){
+  const A=s.A, P=A.prop, wm=P.dCDwm*qd*A.S, tp=fphTaper(s.p.y/FPH_FT,fphCeilFt(s)), nw=60*V/(P.D*P.Jz);
+  for(let i=0;i<A.n;i++){
+    const m=s.eng[i]?P.m0+(1-P.m0)*fphClamp(s.n1[i],0,1):0, rpm=Math.sqrt(P.rpmS*P.rpmS*m*Math.pow(at.dens,P.lapse-1)+nw*nw), pw=P.P*rpm/P.rpm*Math.pow(at.dens,P.lapse)*m;
+    let T=0; if(pw>0){ const pe=P.etaP*pw, K=pe/(2*at.rho*P.Ad), b=V*V*V/27, a=b+K/2, r=Math.sqrt(K*(K/4+b)); T=pe/(V/3+Math.cbrt(a+r)+Math.cbrt(b*b/(a+r))); }
+    s.rpm[i]=rpm; s.pw[i]=pw; s.pT[i]=(T+(pw>=wm*V?1:pw/(wm*V))*wm)*tp;
+  }
+}
 /* ---- one integration step ---- */
 function fphStep(s,dt){
   const A=s.A, V3=THREE.Vector3; s.t+=dt;
@@ -150,8 +182,8 @@ function fphStep(s,dt){
   /* surfaces move at limited rates */
   const mv=(a,t,r)=>a<t?Math.min(t,a+r*dt):Math.max(t,a-r*dt);
   s.flaps=mv(s.flaps,s.flapsT,0.18); s.gear=mv(s.gear,s.gearT,0.09); s.spoil=mv(s.spoil,s.spoilT,0.6);
-  /* engines spool towards the lever; negative lever is reverse thrust and works only on the ground */
-  const rev=s.lever<0&&s.ground;
+  /* engines spool towards the lever; negative lever is reverse thrust and works only on the ground (a propeller engine: n1 is the throttle) */
+  const rev=s.lever<0&&s.ground&&!A.noReverse;
   for(let i=0;i<A.n;i++){ const tgt=!s.eng[i]?0:(rev?Math.min(0.75,-s.lever*0.75):Math.max(0,s.lever)); s.n1[i]+=(tgt-s.n1[i])*Math.min(1,(tgt>s.n1[i]?0.45:(s.flame[i]?0.25:0.9))*dt*(tgt>s.n1[i]?1:1.5)); }
   /* air data */
   const iq=s.q.clone().invert(), vr=s.v.clone().sub(wind), V=Math.max(0.5,vr.length()), vb=vr.clone().applyQuaternion(iq);
@@ -165,16 +197,16 @@ function fphStep(s,dt){
   CL+=0.10*ge*(1-0.5*s.spoil);
   const stalled=alpha>as; s.ev.stall=alpha>as-0.03;
   let CD=A.CD0+A.k*(1-0.45*ge)*Math.pow(CL-0.1,2)+fphLerpArr(A.dCDf,s.flaps)+A.dCDg*s.gear+A.dCDs*s.spoil+(stalled?0.9*(alpha-as):0);
-  if(mach>0.84) CD+=2*Math.pow(mach-0.84,2); if(mach>A.Mmo) CD+=6*Math.pow(mach-A.Mmo,2);
+  if(A.Mmo&&mach>0.84) CD+=2*Math.pow(mach-0.84,2); if(mach>A.Mmo) CD+=6*Math.pow(mach-A.Mmo,2);
   const vh=vr.clone().multiplyScalar(1/V), upb=new V3(0,1,0).applyQuaternion(s.q), lift=upb.clone().sub(vh.clone().multiplyScalar(upb.dot(vh)));
   if(lift.lengthSq()<1e-6) lift.set(0,1,0); lift.normalize();
   const Lm=qd*A.S*CL*(1-0.35*s.spoil), Dm=qd*A.S*(CD);
   const F=new V3(0,-s.mass*FPH_G,0).add(lift.multiplyScalar(Lm)).add(vh.clone().multiplyScalar(-Dm));
-  /* thrust: falls with altitude and Mach; a failed engine windmills and drags */
+  /* thrust (fphThrust): a jet falls with altitude and Mach, a failed one windmills and drags; a propeller engine (fphProp) */
   let Tsum=0, Tl=0, Tr=0; const fwd=new V3(0,0,-1).applyQuaternion(s.q), fall=Math.max(0.05,Math.pow(at.dens,0.7)*(1-0.62*mach))*fphTaper(s.p.y/FPH_FT,fphCeilFt(s));
-  for(let i=0;i<A.n;i++){ let T=A.Tmax*(0.05+0.95*Math.max(0,s.n1[i]))*fall;
-    if(rev&&s.n1[i]>0.05) T=-A.Tmax*0.55*(s.n1[i]/0.75)*Math.min(1,ias/25); if(!s.eng[i]){ T=-A.Tmax*0.012*Math.min(1,ias/60); if(s.flame[i]) T+=A.Tmax*0.95*Math.max(0,s.n1[i])*fall; }
-    s.ff[i]=s.eng[i]?Math.max(0,T)*A.sfc:0; Tsum+=T; if(i<A.n/2) Tl+=T; else Tr+=T; }
+  if(A.prop) fphProp(s,at,V,qd);
+  for(let i=0;i<A.n;i++){ const T=fphThrust(s,i,fall,rev,ias);
+    s.ff[i]=A.prop?(s.eng[i]?s.pw[i]*A.prop.bsfc:0):(s.eng[i]?Math.max(0,T)*A.sfc:0); Tsum+=T; if(A.ey[i]===0){ Tl+=T/2; Tr+=T/2; } else if(i<A.n/2) Tl+=T; else Tr+=T; }
   F.add(fwd.clone().multiplyScalar(Tsum)); s.ev.thrust=Tsum;
   /* wheels: springs under the main gear, rolling friction and brakes along the heading, tyres kill sideways motion */
   const gearDown=s.gear>0.85, wm=s.p.y-(A.hm*cs+A.dm*sn), wasGround=s.ground; let N=0, onMain=false;
@@ -216,7 +248,7 @@ function fphStep(s,dt){
     if(Math.abs(e.bank)>66&&pr*Math.sign(ph)>0) pr=0; if(s.protect&&Math.abs(e.bank)>45&&pr*Math.sign(ph)>0) pr*=0.3;
     wz=-pr;
     /* yaw: weathervane to zero sideslip, rudder, asymmetric thrust */
-    const nb=Math.max(1,qd*A.fin); let Mas=0; for(let i=0;i<A.n;i++){ let T=A.Tmax*(0.05+0.95*Math.max(0,s.n1[i]))*fall; if(!s.eng[i]){ T=-A.Tmax*0.012*Math.min(1,ias/60); if(s.flame[i]) T+=A.Tmax*0.95*Math.max(0,s.n1[i])*fall; } Mas+=T*A.ey[i]; }
+    const nb=Math.max(1,qd*A.fin); let Mas=0; for(let i=0;i<A.n;i++) Mas+=fphThrust(s,i,fall,false,ias)*A.ey[i];
     wy=1.6*(fphClamp(Mas/nb-inp.y*0.25,-0.6,0.6)-fphClamp(beta,-0.7,0.7));
     if(stalled&&!s.protect) wz+=0.12*Math.sin(s.t*1.9);
     if(s.turb>0){ wx+=(Math.random()-0.5)*0.03*s.turb; wz+=(Math.random()-0.5)*0.04*s.turb; }
@@ -228,10 +260,10 @@ function fphStep(s,dt){
     const sv=Math.hypot(s.v.x,s.v.z); wy=-(inp.y*(0.4*Math.min(1,sv/12)*fphClamp(1-(sv-25)/25,0,1)+A.rmax*fphClamp(Math.pow(ias/70,2),0,1.2))+((Tl-Tr)/(A.Tmax*A.n))*0.25*(sv>5?1:0));
   }
   const ax=new V3(wx,wy,wz), w=ax.length(); if(w>1e-7){ ax.multiplyScalar(1/w); s.q.multiply(new THREE.Quaternion().setFromAxisAngle(ax,w*dt)).normalize(); }
-  if(s.protect&&!s.ground&&alpha>as-0.07){ s.ev.floor=true; s.lever=Math.max(s.lever,0.98); } else if(s.ev.floor&&alpha<as-0.12){ s.ev.floor=false; }
+  if(A.alphaFloor!==false){ if(s.protect&&!s.ground&&alpha>as-0.07){ s.ev.floor=true; s.lever=Math.max(s.lever,0.98); } else if(s.ev.floor&&alpha<as-0.12){ s.ev.floor=false; } }
   s.last.alpha=alpha; s.last.nz=Lm/(s.mass*FPH_G); s.last.agl=Math.max(0,s.p.y-A.hm); s.last.beta=beta;
   s.ev.overspeed=ias/FPH_KT>A.Vmo||mach>A.Mmo; s.ev.gearWarn=!gearDown&&s.last.agl<150*FPH_FT&&s.v.y<0&&!s.ground; s.ev.flapWarn=ias/FPH_KT>fphLerpArr(A.vfe,s.flaps)+5; if(s.ev.tail&&!s.ground&&s.last.agl>15) s.ev.tail=false;   /* the tail-strike flag was never cleared: the red warning and Maysaloon's «lower the nose» repeated for the whole flight */
-  fphBurn(s,dt);   /* fuel flow = thrust x sfc, drawn from the tanks; empty tanks flame the engines out */
+  fphBurn(s,dt);   /* fuel flow = thrust x sfc (a propeller engine: bsfc x shaft power), drawn from the tanks; empty tanks flame the engines out */
   const cm=fphCeilFt(s)*FPH_FT, hc=cm+500*FPH_FT; s.ev.ceiling=s.p.y>=cm+250*FPH_FT;     /* zoom climbs are damped above ceiling + 250 ft; hard safety clamp at ceiling + 500 ft */
   if(s.ev.ceiling&&s.v.y>0) s.v.y-=s.v.y*Math.min(1,dt*2.5*Math.min(1,(s.p.y-cm-250*FPH_FT)/(250*FPH_FT)));
   if(s.p.y>hc){ s.p.y=hc; if(s.v.y>0) s.v.y=0; }
