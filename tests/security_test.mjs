@@ -893,6 +893,10 @@ if (fs.existsSync(site)) {
     ok(!!im && (L2.parts_en_probes || []).length >= 20 && el === 0, `no English of the airliner sub-part detail in the site page's dictionary (${(L2.parts_en_probes || []).length} probes, ${Object.keys(L2.parts_en || {}).length} sub-parts)`);
     const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
     if (fs.existsSync(atlas)) ok(fs.readFileSync(atlas, "utf8").includes(top[1]), `the Claude copy (dist/aircraft-atlas.html) keeps the sub-part detail as before (${top[0]})`); }
+  // the paid cockpit modes' texts (quiz from free names; checklist, simulation and failure texts from /api/cockpit/1): a distinctive sentence
+  // of them is named, in the app page (its Cockpit tab, 186k) and in every published file
+  { const ck = [...ckProbes].sort((a, c) => c.length - a.length)[0] || "";
+    ok(ck.length > 30 && !pageX.includes(ck) && !pages.some((t) => t.includes(ck)), `the longest cockpit-mode sentence is in no dist/site file, the app page included («${ck.slice(0, 40)}…»)`); }
   // the English of those lessons left the page's compressed dictionary (const ILDATA) too: decode it and look for the moved sentences
   const LJ = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {};
   if (LJ.en_probes) { const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";
