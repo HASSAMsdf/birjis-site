@@ -366,7 +366,7 @@ var AO={capA:a("زاوية الهجوم والرفع","Angle of attack and lift"
  inlet:a("فتحة المنبّه","Warning inlet"),lwing:a("الحافة الأمامية للجناح الأيسر","Left wing leading edge"),reed:a("صفّارة القصبة","Reed horn"),tube:a("الأنبوب","Tube"),cabin:a("المقصورة","Cabin"),
  stag:a("نقطة الركود","Stagnation point"),pIn:a("الضغط عند الفتحة","Pressure at the inlet"),pPos:a("موجب: لا جريان","Positive: no flow"),pNeg:a("شفط: الهواء يخرج عبر القصبة","Suction: air drawn out through the reed"),
  noElec:a("الكهرباء مقطوعة","Electrical power off"),stillW:a("يعمل بلا كهرباء","Works without electricity"),fS1:a("زاوية صغيرة: نقطة الركود عند الفتحة","Small angle: stagnation point at the inlet"),
- fS2:a("زاوية كبيرة: الهواء يلتف فوق الفتحة فيشفط","High angle: air curls over the inlet and sucks"),aoaInd:a("مؤشر زاوية الهجوم الاستشاري","Advisory angle-of-attack indicator"),
+ fS2:a("زاوية كبيرة: الهواء يلتف فوق الفتحة فيشفط","High angle: air curls over the inlet and sucks"),aoaInd:a("مؤشر زاوية الهجوم الاستشاري","Advisory angle-of-attack indicator"),aoaStd:a("مؤشر زاوية الهجوم الاستشاري قياسي منذ","Advisory angle-of-attack indicator standard since"),
  lever:a("ذراع القلابات","Flap lever"),cb:a("قاطع الدائرة","Circuit breaker"),motor:a("المحرك الكهربائي","Electric motor"),actr:a("المشغّل اللولبي","Screw actuator"),
  bell:a("الذراع الزاوي","Bellcrank"),rod:a("قضيب دفع وسحب","Push-pull rod"),cables:a("كابلات إلى الجناح الآخر","Cables to the other wing"),slot:a("فتحة القلاب","Flap slot"),track:a("السكة والبكرات","Track and rollers"),
  cbOut:a("القاطع مسحوب","Breaker pulled"),stops:a("المحرك يتوقف عند الموضع","The motor stops at the setting"),noPow:a("لا كهرباء: القلابات لا تتحرك","No power: the flaps do not move"),
@@ -617,7 +617,7 @@ LAB.aoa_stall=function(P){
       else if(tp==="flaps") drawFlaps(g,W,H,st,C,M); else if(tp==="slow") drawSlow(g,W,H,st,C,M); else drawSeq(g,W,H,st,C,M); },
     ro:function(st){
       if(tp==="aoa") return [[AO.aoa,nf(st.aoa)+"° · "+G.ex],[AO.cl,nf(CLf(st.aoa),2)],[G.state,aoaTxt(st)],[AO.horn,st.aoa>=13?AO.hornOn:AO.hornOff],[AO.crit,"16° · "+G.ex]];
-      if(tp==="system") return [[AO.aoa,nf(st.aoa)+"° · "+G.ex],[AO.pIn,st.cp<-0.05?AO.pNeg:AO.pPos],[AO.horn,st.cp<-0.05?AO.hornOn:AO.hornOff],[AO.noElec,st.pw?AO.stillW:"—"],[AO.aoaInd,K.ft("cockpit.aoa_since")||"—"]];
+      if(tp==="system") return [[AO.aoa,nf(st.aoa)+"° · "+G.ex],[AO.pIn,st.cp<-0.05?AO.pNeg:AO.pPos],[AO.horn,st.cp<-0.05?AO.hornOn:AO.hornOff],[AO.noElec,st.pw?AO.stillW:"—"],[AO.aoaStd,K.ft("cockpit.aoa_since")||"—"]];
       if(tp==="warning"){ var fl=FL[st.fi|0]||0, r=[[AO.flap,fl?nf(fl)+"°":AO.up]]; if(wr&&gr) r.push([AO.vsRef,fl===0?"<bdi>"+nf(gr[0])+" KIAS</bdi>":fl===fmax?"<bdi>"+nf(wr[0])+" KIAS</bdi>":AO.vsMid]);
         if(st.spd!=null) r.push([AO.spd,"<bdi>"+nf(st.spd)+" KIAS</bdi>"]); r.push([AO.horn,st.spd<st.vs*1.09?AO.hornOn:AO.hornOff]); if(fl&&st.vfe) r.push([AO.vfe,"<bdi>"+nf(st.vfe)+" KIAS</bdi>"]); return r; }
       if(tp==="flaps"){ var f2=FL[st.fi|0]||0, r2=[[AO.selPos,f2?nf(f2)+"°":AO.up],[AO.rating,K.ft("cb.flaps")||"—"],[G.state,st.cbo?AO.noPow:AO.stops]];

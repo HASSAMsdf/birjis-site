@@ -80,7 +80,11 @@ const writes = new Set(); let LABS = {}, MAP = {};
   const M2 = ctx.C7LAB_MAP || {}, L2 = ctx.C7LAB || {};
   for (const id of Object.keys(M2)) { let l = null; try { l = L2[M2[id].lab](JSON.parse(JSON.stringify(M2[id].params || {}))); } catch (e) { prose.push(id + ' factory: ' + String(e).slice(0, 80)); continue; }
     (l && l.eq || []).forEach((e) => { if (!/[ء-ي]/.test(e) && (String(e).match(/\b[a-z][a-z]{2,}\b/g) || []).filter((w) => !FN.has(w)).length >= 3) prose.push(id + ' «' + e + '»'); }); }
-  ok(!prose.length, `every formula line is a formula or Arabic with its English pair (no English prose under an Arabic canvas) ${prose.slice(0, 6).join(' | ')}`); }
+  ok(!prose.length, `every formula line is a formula or Arabic with its English pair (no English prose under an Arabic canvas) ${prose.slice(0, 6).join(' | ')}`);
+  // a year fact (verified, no unit, a whole number from 1900 to 2100) reads as a year, with no thousands comma
+  const FX = (ctx.C7D && ctx.C7D.facts) || {}, yrs = Object.keys(FX).filter((k) => { const f = FX[k]; return f && f.status === 'verified' && !f.unit && Number.isInteger(f.value) && f.value >= 1900 && f.value <= 2100; });
+  const badY = yrs.filter((k) => ctx.C7LK.ft(k) !== String(FX[k].value));
+  ok(yrs.length > 0 && !badY.length, `the kit writes the ${yrs.length} year facts as years (no thousands comma) ${badY.map((k) => k + ' ' + ctx.C7LK.ft(k)).join(' ')}`); }
 
 // ---- 3. the review copy's app
 (async () => {

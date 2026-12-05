@@ -23,7 +23,8 @@ K.fact=fx;
 K.num=function(key){ var f=fx(key); if(!f) return null; var v=f.value; return typeof v==="number"&&isFinite(v)?v:null; };
 K.rng=function(key){ var f=fx(key); if(!f) return null; var v=f.value; if(typeof v==="number") return [v,v];
   var m=String(v).match(/^\s*(-?[\d.]+)\s*[–—-]\s*(-?[\d.]+)\s*$/); return m?[+m[1],+m[2]]:null; };
-K.ft=function(key,d){ var f=fx(key); if(!f) return null; var v=f.value, s=typeof v==="number"?K.nf(v,d==null?(v%1?1:0):d):String(v); return f.unit?s+" "+f.unit:s; };
+K.ft=function(key,d){ var f=fx(key); if(!f) return null; var v=f.value, yr=typeof v==="number"&&!f.unit&&v%1===0&&v>=1900&&v<=2100,   /* a year has no thousands comma */
+  s=typeof v==="number"?(yr?String(v):K.nf(v,d==null?(v%1?1:0):d)):String(v); return f.unit?s+" "+f.unit:s; };
 K.unit=function(key){ var f=fx(key); return f?String(f.unit||""):null; };
 
 /* ---- colours: only the theme keys of C (lrnColors): bg panel ink muted line accent power fuel hyd ctrl gear sys struct ---- */
