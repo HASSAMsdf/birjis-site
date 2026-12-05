@@ -5,6 +5,9 @@
 //              verified is not drawn), the altitude, the vertical speed, the heading; no airliner term (Mach, N1, EGT, kg, gear)
 //   MFD        the engine strip: RPM = s.rpm[0] (to 10), the fuel in each wing tank in US gallons; the map
 //   controls   the flap switch's halves move one detent; tapping a screen enlarges it, the back tap closes it; bigger panel, hide / show
+//   D7 panels  the takeoff / landing hub shows only the brakes and the parking brake (no gear, speedbrake or reverse tile) and the
+//              autopilot panel has no A/THR button and no SPD window, both inside the screen and in the page's language; the 737
+//              after the Cessna has them all again
 //   after      an error in the panel switches it off (the compact HUD comes back) for that flight; the 737's deck is the airliner deck again
 // D10: the view from the Cessna's seat (186o), 1280×800 and 360×800:
 //   layers     in the cockpit view the main camera still draws none of the aircraft (layer 0 only); the seat parts are on their own
@@ -39,6 +42,13 @@ const SEAT = (q) => { const s = FLY.s, info = fphInfo(s), ren = FLY.ren, gl = re
   for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const i = (y * W + x) * 4; all++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) { diff++; if (x < W / 2) left++; } }
   const hc = document.getElementById('flyHud'), hg = hc.getContext('2d'), al = (fx, fy) => hg.getImageData(Math.floor(hc.width * fx), Math.floor(hc.height * fy), 1, 1).data[3];
   return { pass1: c1, total: ren.info.render.calls, seat: C7S.n, diff: diff / all, left: left / all, cam: FLY.cam.layers.mask, seatCam: C7S.cam ? C7S.cam.layers.mask : 0, post: al(0.5, 0.19), c7frame: !!(FLY.cockpitFx && FLY.cockpitFx.c7) }; };
+// D7: the takeoff / landing hub and the autopilot panel, opened and closed again: the visible tiles and buttons, inside the overlay, their text
+const HUB = () => { const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return !e.closest('[hidden]') && r.width > 0 && r.height > 0; };
+  const o = document.getElementById('fly').getBoundingClientRect(), inV = e => { const r = e.getBoundingClientRect(); return r.left >= o.left - 1 && r.right <= o.right + 1 && r.top >= o.top - 1 && r.bottom <= o.bottom + 1; };
+  flyHub(true); const h = document.getElementById('fHub'), tiles = [...h.querySelectorAll('.fhubTile')].filter(vis).map(e => e.id).sort(), hubIn = vis(h) && inV(h), hubT = h.innerText; flyHub(false);
+  flyAction('ap'); const p = document.getElementById('fAp'), apIn = vis(p) && inV(p), apT = p.innerText, V = id => vis(document.getElementById(id));
+  const ap = { on: V('fApOn'), athr: V('fAthr'), appr: V('fAppr'), spd: V('fa_spd'), alt: V('fa_alt'), hdg: V('fa_hdg') }; flyAction('ap');
+  return { hubB: V('fHubB'), tiles, hubIn, apIn, ap, text: hubT + ' ' + apT, closed: h.hidden && p.hidden }; };
 const LAYERS = () => { const by = {}; FLY.B.root.traverse(o => { if (!o.isMesh) return; const id = (o.userData.id || '').replace(/^c7_/, ''); (by[id] = by[id] || new Set()).add(o.layers.mask); });
   const out = {}; for (const k in by) out[k] = [...by[k]].join('/'); return out; };
 const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').match(/draw calls ≤ (\d+)/) || [])[1] || 0);
@@ -79,6 +89,10 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       `${L} only the panel's hit zones (${st.vis.join(', ')}) and surfaces (${st.cv.join(', ')}): no airliner display, FCU / MCP, gear or speedbrake`);
     ok(lang !== 'en' || st.labels.every(t => t && !AR.test(t)), `${L} the panel's buttons speak the page's language (${st.labels.join(' | ')})`);
     await shot(pg, `d9_${lang}_${w}x${h}_ground`);
+    const hb = await pg.evaluate(HUB);
+    ok(hb.hubB && JSON.stringify(hb.tiles) === '["fBrake","fPark"]' && hb.hubIn, `${L} the takeoff / landing hub shows only the brakes and the parking brake, inside the screen (${hb.tiles.join(', ')}; inside ${hb.hubIn})`);
+    ok(hb.apIn && hb.ap.on && hb.ap.appr && hb.ap.alt && hb.ap.hdg && !hb.ap.athr && !hb.ap.spd && hb.closed, `${L} the autopilot panel has AP, APPR, ALT and HDG but no A/THR button and no SPD window, inside the screen (${JSON.stringify(hb.ap)})`);
+    ok(lang !== 'en' || !AR.test(hb.text), `${L} the hub and the autopilot panel speak the page's language (${(hb.text.match(/[؀-ۿ][؀-ۿ\s]*/g) || []).join(' | ')})`);
     // climb out: brakes off, full throttle, rotate, hold a climb
     await pg.evaluate(() => { const s = FLY.s; s.parkBrake = false; fphSetLever(s, 1); for (let k = 0; k < 60 * 40; k++) { const i = fphInfo(s); FLY.stick.y = s.ground ? (fphKias(s, i.ias) > 55 ? 0.5 : 0) : Math.max(-1, Math.min(1, (700 - i.vs) / 900)); flyStepFor(1 / 60); } FLY.stick.y = 0; FLY.paused = true; });
     const fr = await pg.evaluate(FRAME), num = await pg.evaluate(() => { const s = FLY.s, i = fphInfo(s), M = c7GaMarks(), F = k => { const f = C7D.facts[k]; return f && f.status === 'verified' ? String(f.value).split(/[–-]/).map(Number) : null; };
@@ -143,7 +157,8 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
         try { flyHud(fphInfo(FLY.s), performance.now() + 3e5); } finally { CanvasRenderingContext2D.prototype.fillText = f0; } r.hud = t.includes('KIAS') && !t.includes('ENGINE'); return r; });
       await stop(pg); const after = await pg.evaluate('FD.ok');
       ok(er.ok === false && !er.fdk && er.hud && after === true, `${L} an error in the panel turns it off for that flight (the compact HUD draws), and FD.ok is back after it (${JSON.stringify(er)}, after ${after})`);
-      await fly(pg, 'b737', 'takeoff'); const a = await pg.evaluate(STATE), a10 = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d9_${lang}_${w}x${h}_b737`); await stop(pg);
+      await fly(pg, 'b737', 'takeoff'); const a = await pg.evaluate(STATE), a10 = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }), ah = await pg.evaluate(HUB); await shot(pg, `d9_${lang}_${w}x${h}_b737`); await stop(pg);
+      ok(JSON.stringify(ah.tiles) === '["fBrake","fGear","fPark","fRev","fSpoil"]' && ah.ap.athr && ah.ap.spd, `${L} the 737 after the Cessna: the hub has its gear, speedbrake and reverse tiles again and the autopilot panel its A/THR button and SPD window (${ah.tiles.join(', ')}; ${JSON.stringify(ah.ap)})`);
       ok(a10.seat === null && a10.diff === 0 && a10.total === a10.pass1 && !a10.c7frame && a10.post > 200, `${L} the 737 after the Cessna: one pass (${a10.total} calls), the airliners' frame with its centre post (alpha ${a10.post})`);
       ok(a.ok && a.fam === 'boeing' && a.lfam === 'boeing' && a.boe === true && a.fdboe && a.vis.includes('a:gear') && a.vis.includes('d:nd'), `${L} after the Cessna the 737's deck is the Boeing-style airliner deck (${a.vis.length} zones)`);
     } else {
