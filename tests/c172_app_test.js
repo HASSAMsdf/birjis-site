@@ -418,6 +418,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const wd = await pg.evaluate(() => { const s = document.querySelector('#c7Pick .c7pk'), h = document.querySelector('#lIdx .c7mh:nth-of-type(2)'), g = document.getElementById('lIdx');
           return { pk: s ? getComputedStyle(s).display : '?', grid: getComputedStyle(g).display, full: h ? Math.abs(h.getBoundingClientRect().width - g.getBoundingClientRect().width) < 4 : false }; });
         ok(wd.pk === 'none' && wd.grid === 'grid' && wd.full, '1280px: the index grid with full-width module separators, no picker ' + JSON.stringify(wd));
+        // the index is far taller than the screen there: a pill near its top brings its lesson (far below) into view, under the sticky tab bar
+        await pg.evaluate(() => document.querySelector('#lIdx [data-li="2"]').scrollIntoView({ block: 'center' })); await pg.waitForTimeout(300);
+        const rv0 = await pg.evaluate(() => Math.round(document.getElementById('lArt').getBoundingClientRect().top));
+        await pg.click('#lIdx [data-li="2"]'); await pg.waitForTimeout(1500);
+        const rv = await pg.evaluate(() => ({ at: LRN.i, top: Math.round(document.getElementById('lArt').getBoundingClientRect().top), tabs: Math.round(document.querySelector('.tabs').getBoundingClientRect().bottom), ih: innerHeight }));
+        ok(rv0 > rv.ih && rv.at === 2 && rv.top >= rv.tabs - 1 && rv.top <= rv.ih * 0.6, `1280px: a click on pill 3 of the long index brings its lesson into view, below the tab bar (article top ${rv0} before) ` + JSON.stringify(rv));
+        await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.setViewportSize(vp); await pg.waitForTimeout(200);
         // English: titles in English, the module line in English, and one «Arabic only for now» line above the Arabic text
         await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900);
