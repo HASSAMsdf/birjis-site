@@ -247,6 +247,9 @@ var LBL={cabin:["المقصورة","Cabin"],tail:["الذيل","Tail"],rte:["ا�
  strut:["ضغط الدعامة الأمامية","Nose strut pressure"],hyd:["سائل المكابح والدعامة","Brake and strut fluid"],bag1:["المنطقة 1: أقصى حمل","Area 1: maximum load"],bag2:["المنطقة 2: أقصى حمل","Area 2: maximum load"],
  bagt:["الحجرة كلها: أقصى حمل","Whole compartment: maximum load"],win:["أقصى سرعة والنافذة مفتوحة","Maximum speed with a window open"],batt:["جهد البطارية","Battery voltage"],
  plugs:["شمعتان لكل أسطوانة","Two plugs per cylinder"],belts:["الأحزمة وأحزمة الكتف","Belts and shoulder harnesses"]};
+/* a value chip's short name (the chip row under the aircraft names each value, so two equal readings are not a riddle) */
+var CHIPL={tire_n:["إطار أمامي","Nose tire"],tire_m:["إطار رئيسي","Main tire"],strut:["دعامة","Strut"],oil:["زيت","Oil"],fuel:["خزان","Tank"],hyd:["سائل","Fluid"],
+ bag1:["منطقة 1","Area 1"],bagt:["الحجرة","Compartment"],win:["نافذة مفتوحة","Window open"]};
 var WHY={wet:["رطوبة محبوسة","Trapped moisture"],galv:["معدنان مختلفان يتلامسان","Dissimilar metals in contact"],exh:["حرارة العادم ورواسبه","Exhaust heat and deposits"],
  cyc:["حمل متكرر: شقوق التعب","Repeated load: fatigue cracks"],batt:["أبخرة البطارية","Battery fumes"],floor:["تحت الأرضية: ماء وأوساخ","Under the floor: water and dirt"],
  hinge:["المفصلات ونقاط التثبيت","Hinges and attach points"],strut:["وصلة الدعامة بالجناح والجسم","Strut attach fittings"],skin:["القشرة فوق الأضلاع","Skin over the ribs"]};
@@ -261,7 +264,7 @@ var WALK=[{k:"cabin",p:["cabin_door","seats_rails","control_lock"],s:"L",at:[164
 var ATAC=[["57","الأجنحة","Wings"],["53","جسم الطائرة","Fuselage"],["55","المثبتات","Stabilizers"],["52","الأبواب","Doors"],["27","أدوات التحكم بالطيران","Flight controls"],["32","جهاز الهبوط","Landing gear"],
  ["28","الوقود","Fuel"],["61","المراوح","Propellers"],["72","المحرك","Engine"],["74","الإشعال","Ignition"],["79","الزيت","Oil"],["24","الطاقة الكهربائية","Electrical power"],["34","الملاحة","Navigation"]];
 var ATACOL={"5":"struct","2":"ctrl","3":"gear","7":"power","6":"power","8":"power"};
-(function(){ var o={}, k, i; for(k in CAP) if(own(CAP,k)) o[CAP[k][0]]=CAP[k][1]; for(k in LBL) if(own(LBL,k)) o[LBL[k][0]]=LBL[k][1]; for(k in WHY) if(own(WHY,k)) o[WHY[k][0]]=WHY[k][1];
+(function(){ var o={}, k, i; for(k in CAP) if(own(CAP,k)) o[CAP[k][0]]=CAP[k][1]; for(k in LBL) if(own(LBL,k)) o[LBL[k][0]]=LBL[k][1]; for(k in WHY) if(own(WHY,k)) o[WHY[k][0]]=WHY[k][1]; for(k in CHIPL) if(own(CHIPL,k)) o[CHIPL[k][0]]=CHIPL[k][1];
   for(i=0;i<ATAC.length;i++) o[ATAC[i][1]]=ATAC[i][2];
   K.en(o); K.en({"المحطة":"Stop","المحطة التالية":"Next stop","أظهر الداخل":"Show inside","المنظر العلوي":"Top view","القطعة":"Part","فصل ATA":"ATA chapter","المجموعة":"Group",
     "موضعها":"Where it is","خارجية: تُرى في الدورة":"Outside: seen on the walk-around","داخلية: خلف غطاء أو لوح":"Inside: behind a cowl or panel","تمّ":"Done","الفصل":"Chapter",
@@ -277,7 +280,7 @@ LAB.airframe_map=function(P){
   /* stops: {ids:[..], s:"L"|"R"|"", lab:[ar,en], fk, why, at:[x,y] (plan stand point), via} */
   var S=[];
   function mk(o){ if(typeof o==="string") o={p:o}; var ids=Array.isArray(o.p)?o.p.slice():[o.p], lab=o.k&&LBL[o.k]?LBL[o.k]:PN[ids[0]]||[ids[0],ids[0]];
-    return {ids:ids,s:o.s||"",lab:lab,fk:o.fk||"",why:o.why&&WHY[o.why]?WHY[o.why]:null,at:o.at||null,via:o.via||null,ch:o.ch||""}; }
+    return {ids:ids,s:o.s||"",lab:lab,fk:o.fk||"",sh:o.k&&CHIPL[o.k]?CHIPL[o.k][0]:"",why:o.why&&WHY[o.why]?WHY[o.why]:null,at:o.at||null,via:o.via||null,ch:o.ch||""}; }
   if(mode==="walk") WALK.forEach(function(w){ S.push(mk(w)); });
   else if(mode==="ata") (P.chapters||ATAC.map(function(a){ return a[0]; })).forEach(function(ch){ var a=null; ATAC.forEach(function(x){ if(x[0]===ch) a=x; }); if(!a) return;
     var ids=Object.keys(PN).filter(function(id){ var t=K.ata(id); return t.slice(0,2)===ch||t.split("/").some(function(z){ return z.slice(0,2)===ch; }); });
@@ -380,7 +383,10 @@ LAB.airframe_map=function(P){
           K.personTop(g,wx,wy,Math.max(5,T.s*9),Math.atan2(py-wy,px-wx)+Math.PI/2,C,{}); } }
       g.restore();
       /* verified values: a chip row under the ground line, each with a leader to its part */
-      if(chipH){ var items=chips.map(function(j){ var qq=stopCentre(v,S[j]); return {t:K.ft(S[j].fk),x:T.X(qq[0]),ay:T.Y(qq[1]),on:j===st.i}; });
+      if(chipH){ var items=chips.map(function(j){ var qq=stopCentre(v,S[j]); return {t:K.ft(S[j].fk),sh:S[j].sh,x:T.X(qq[0]),ay:T.Y(qq[1]),on:j===st.i}; }), wl=0;
+        /* each chip carries its short name when the named row fits at the smallest size (else values only, as a phone needs for six) */
+        items.forEach(function(it){ wl+=K.tw(g,it.sh?it.sh+" · "+it.t:it.t,8.5,500,false)+17; });
+        if(wl<=W-2*M.pad) items.forEach(function(it){ if(it.sh) it.t=it.sh+" · "+it.t; });
         K.chips(g,items,box.y+box.h+6+chipH/2,C,{s:M.sm,box:[M.pad,W-M.pad]}); }
       /* the label of the current stop (with its value), and the reason, in their own band; a dashed leader down to the part */
       var val=cur.fk?K.ft(cur.fk):null, lab=mode==="ata"?"ATA "+cur.ch+" · "+cur.lab[0]:cur.lab[0]+(val!=null&&cur.lab[0]!==K.pn(cur.ids[0])?" · "+val:"");
