@@ -306,3 +306,34 @@ c7Extra(Object.keys(C7F_B).map(k=>C7F_B[k]).concat(Object.keys(C7F_BR).map(k=>C7
      asymmetric thrust): the Cessna's single engine has its own, from the first frame */
   flyEngFailMsg=function(s){ return s&&c7Key(s.key)?c7T(C7F_B.efMsg):oE.apply(this,arguments); };
 })();
+
+/* ---------- D8: the coach when the Cessna's one engine stops, and the AI's picture of a Cessna flight ----------
+   The takeoff scenario's failure (s.failAt, one wingspan up) keeps the D7 line above: lower the nose and land straight ahead, with the
+   engine-failure-after-takeoff speeds in the caption. Any other stop in the air (the tanks run dry: 161 sets s.eng[0] false) is a glide:
+   hold the best glide speed (speed.best_glide in the caption) and pick a field ahead to land in, then a reminder every half minute. With
+   the engine stopped the stall alert asks only for the nose (there is no power to add). The question to the AI (bobFlightPrompt, 170
+   flyCoach) describes the Cessna as it is: one piston engine and a propeller, fixed gear, no autothrottle, spoilers or reverse; its
+   airspeed in KIAS (fphKias), and as reference speeds only the verified facts (never the simulator's KCAS rotation and approach
+   references), so an answer has no number but the aircraft's own. */
+C7F_B.glide=["توقف المحرك! ثبّت سرعة أفضل انزلاق، واختر حقلاً مناسباً للهبوط أمامك.","Engine failure! Hold the best glide speed and pick a suitable field ahead to land in."];
+C7F_B.glide2=["حافظ على سرعة أفضل انزلاق، وتوجّه إلى الحقل الذي اخترته.","Keep the best glide speed and head for the field you picked."];
+C7F_B.stall0=["الطائرة ستفقد الرفع! أنزل الأنف للحفاظ على السرعة.","The aircraft is about to stall! Lower the nose to keep your airspeed."];
+{ const bg=c7Fact("speed.best_glide"); if(bg) C7F_B.glideC=[`توقف المحرك! ثبّت سرعة أفضل انزلاق، ${bg}، واختر حقلاً مناسباً للهبوط أمامك.`,`Engine failure! Hold the best glide speed, ${bg}, and pick a suitable field ahead to land in.`]; }
+c7Extra(["glide","glide2","stall0","glideC"].filter(k=>C7F_B[k]).map(k=>C7F_B[k]));
+const c7FlyGlide=s=>!s.ground&&s.eng[0]===false&&!(s.failDone&&s.failAt);   /* the engine stopped in the air, not by the takeoff scenario's failure */
+(function(){
+  const oC=bobFlightCands, oP=bobFlightPrompt;
+  bobFlightCands=function(s,info){ const c=oC.apply(this,arguments); if(!s||!c7Key(s.key)) return c;
+    const out=c.map(x=>x.k==="stall"&&s.eng[0]===false?Object.assign({},x,{t:C7F_B.stall0[0]}):x);
+    if(c7FlyGlide(s)) out.push({k:"glide",t:C7F_B.glide[0],p:3,cd:1e9,c:C7F_B.glideC?C7F_B.glideC[0]:undefined},{k:"glide2",t:C7F_B.glide2[0],p:2,cd:30000});
+    return out; };
+  bobFlightPrompt=function(s,info,q){ if(!s||!c7Key(s.key)) return oP.apply(this,arguments);
+    const ils=fphIls(s), w=FLY_WIND[FLY.opts.wind]||FLY_WIND.calm, F=c7Fact, on=s.eng[0]!==false, rpm=s.rpm?Math.round(s.rpm[0]/10)*10:0;
+    const ref=[["أفضل معدل صعود","speed.vy_sl"],["الاقتراب بالقلابات الكاملة","speed.approach_flaps30"],["أفضل انزلاق بلا محرك","speed.best_glide"],["بعد توقف المحرك في الإقلاع بلا قلابات","speed.engine_fail_after_to_noflap"],["ومع القلابات","speed.engine_fail_after_to_flaps"],["لا تتجاوزها أبداً","speed.vne"]]
+      .map(([t,k])=>F(k)?t+" "+F(k):"").filter(Boolean).join("، ");
+    return `${typeof myUserCtx==="function"?myUserCtx()+"\n":""}أنت «ميسلون»، مهندس طيران ودود ومدرّب طيران على محاكٍ تعليمي مبسّط (وليس أداة تدريب حقيقية). الطائرة: ${FPH_AC[FLY.key].name}، طائرة تدريب خفيفة بمحرك مكبسي واحد ومروحة، عجلاتها ثابتة، وليس فيها دفع آلي ولا سبويلر ولا عكس دفع. مرحلة الطيران: ${FPH_SCN[s.scn].ar}.
+الحالة الآن: الارتفاع ${Math.round(info.alt)} قدم (عن الأرض ${Math.round(info.agl)})، السرعة المؤشرة ${Math.round(fphKias(s,info.ias))} عقدة، معدل الصعود ${Math.round(info.vs)} قدم في الدقيقة، ميلان الأنف ${info.pitch.toFixed(0)} درجة، الميلان الجانبي ${info.bank.toFixed(0)} درجة، الاتجاه ${Math.round(info.hdg)} درجة، القلابات ${s.A.flaps[Math.round(s.flaps)]} درجة، الدفع ${Math.round(Math.max(0,s.lever)*100)}%، المحرك ${on?`يعمل (${rpm} دورة في الدقيقة)`:"متوقف"}، الطيار الآلي ${s.ap.on?"مفعّل":"مفصول"}، على الأرض: ${s.ground?"نعم":"لا"}، الرياح: ${w.ar}${ils.valid&&!s.ground?`، انحراف الموجّه ${ils.loc.toFixed(1)} درجة وانحراف مسار الهبوط ${ils.gs.toFixed(1)} درجة`:""}.
+سرعات هذه الطائرة من دليلها (سرعة مؤشرة): ${ref||"لا شيء"}.
+أحداث حديثة: ${FLY.evLog.slice(-4).join("، ")||"لا شيء"}.
+${FLY.score?`نتيجة الهبوط: معدل النزول ${Math.round(FLY.score.sink)} قدم في الدقيقة، انحراف ${FLY.score.off.toFixed(1)} متر، اللمس بعد ${Math.round(FLY.score.td)} متر.\n`:""}قواعد: لا تخترع أرقاماً، ولا تذكر سرعة غير سرعات هذه الطائرة المذكورة. لا تتكلم عن رفع العجلات أو السبويلر أو عكس الدفع، فليست في هذه الطائرة. أجب بجملتين قصيرتين على الأكثر، بصيغة أمر مباشر وواضحة، بالعربية الفصحى المبسّطة، بلا رموز ولا اختصارات إنجليزية ولا أرقام طويلة، لأن الجواب سيُقال بصوتك. ${q?"سؤال الطالب: "+q:"ماذا يجب أن أفعل الآن؟"}`; };
+})();

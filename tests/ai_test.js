@@ -142,6 +142,54 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   // 9. the Claude artifact copy (no meta tag): the server tier is never tried
   S = await open('none', 'ok'); await S.pg.evaluate('document.querySelector(\'meta[name="birjis-ai"]\').remove()'); r = await ask(S.pg, 'ما وظيفة الجناح؟');
   ok(S.hits.length === 0 && r.mode === 'c', '9 no meta tag -> no server call'); await done(S, '9');
+  // 10. Meyslon in a Cessna flight (186m), offline: the coach's lines for the c172 talk of no gear, spoilers, reverse, V2 or an engine
+  // side; the single engine's failure after takeoff says to land straight ahead (the engine-failure speeds), a stop in the air says to
+  // hold the best glide speed and pick a field; every number in a line is a number a verified fact states; the question to the AI
+  // describes the Cessna in KIAS with its verified speeds; in English every line is English (as in a Cessna flight, S.ac = c172);
+  // the 737's lines are unchanged
+  S = await open('none', '404', { allow404: true });
+  await S.pg.evaluate('setAc("c172")'); await S.pg.waitForTimeout(1500);
+  const BF = await S.pg.evaluate(() => {
+    const keep = { key: FLY.key, s: FLY.s }, F = C7D.facts, nums = new Set(), fact = (k) => c7Fact(k);
+    Object.keys(F).forEach((k) => { if (F[k].status === 'verified') (String(F[k].value).match(/\d+(?:\.\d+)?/g) || []).forEach((n) => nums.add(n)); });
+    const at = (key, scn, set) => { const s = fphScenario(key, scn); FLY.key = key; FLY.s = s; if (set) set(s); const info = fphInfo(s); return { s, info, c: bobFlightCands(s, info), adv: bobFlightAdvice(s, info) }; };
+    const st = {
+      ground: at('c172', 'takeoff'),
+      climb: at('c172', 'cruise', (s) => { s.scn = 'takeoff'; }),
+      efTo: at('c172', 'engineout', (s) => { s.failDone = true; s.eng[0] = false; }),
+      glide: at('c172', 'cruise', (s) => { s.eng[0] = false; }),
+      stall0: at('c172', 'cruise', (s) => { s.eng[0] = false; s.ev.stall = true; }),
+      roll: at('c172', 'approach', (s) => { s.ground = true; s.ev.touch = { sink: 100 }; }),
+      app: at('c172', 'approach'),
+    };
+    const all = [].concat(...Object.values(st).map((r) => r.c.map((x) => [x.k, x.t, x.c || '']).concat([['adv', r.adv, '']])));
+    const pr = (key, scn) => { const s = fphScenario(key, scn); FLY.key = key; FLY.s = s; return bobFlightPrompt(s, fphInfo(s), ''); };
+    const p7 = pr('c172', 'approach'), p737 = pr('b737', 'approach');
+    const b737 = at('b737', 'engineout', (s) => { s.failDone = true; s.eng[s.failAt.eng] = false; }).c.find((x) => x.k === 'engfail');
+    FLY.key = keep.key; FLY.s = keep.s;
+    const k = (r, n) => r.c.find((x) => x.k === n) || {};
+    return { all, nums: [...nums], keys: Object.fromEntries(Object.entries(st).map(([n, r]) => [n, r.c.map((x) => x.k)])),
+      efTo: k(st.efTo, 'engfail'), glide: k(st.glide, 'glide'), glide2: k(st.glide, 'glide2'), stall0: k(st.stall0, 'stall'), roll: k(st.roll, 'roll'), climbAdv: st.climb.adv,
+      f: { nf: fact('speed.engine_fail_after_to_noflap'), wf: fact('speed.engine_fail_after_to_flaps'), bg: fact('speed.best_glide'), vy: fact('speed.vy_sl'), ap: fact('speed.approach_flaps30') },
+      p7, p737, b737: b737 && b737.t };
+  });
+  const bad = BF.all.filter((x) => /العجلات|السبويلر|عكس الدفع|V2|سرعة الأمان|الأيسر|الأيمن|ارفع العجلات/.test(x[1] + ' ' + x[2]));
+  ok(BF.all.length > 8 && !bad.length, `10 the c172 coach talks of no gear, spoilers, reverse, V2 or engine side (${BF.all.length} lines) ${bad.map((x) => x[0]).join(' ')}`);
+  const strayN = BF.all.map((x) => [x[0], ((x[1] + ' ' + x[2]).match(/\d+(?:\.\d+)?/g) || []).filter((n) => !BF.nums.includes(n))]).filter((x) => x[1].length);
+  ok(!strayN.length, '10 every number in a c172 coach line is one a verified fact states ' + JSON.stringify(strayN));
+  ok(/اهبط أمامك/.test(BF.efTo.t || '') && BF.f.nf && BF.f.wf && (BF.efTo.c || '').includes(BF.f.nf) && (BF.efTo.c || '').includes(BF.f.wf), '10 the engine failure after takeoff: land straight ahead, the engine-failure speeds in the caption: ' + BF.efTo.c);
+  ok(/أفضل انزلاق/.test(BF.glide.t || '') && /حقلاً/.test(BF.glide.t || '') && BF.f.bg && (BF.glide.c || '').includes(BF.f.bg) && BF.glide.p === 3 && BF.glide2.p === 2 && !BF.keys.glide.includes('engfail'), '10 the engine stopped in the air: best glide and a field, speed.best_glide in the caption, a reminder after: ' + BF.glide.c);
+  ok(BF.stall0.t && !/زد الدفع/.test(BF.stall0.t) && /أنزل الأنف/.test(BF.stall0.t), '10 with the engine stopped the stall alert asks for the nose only: ' + BF.stall0.t);
+  ok(BF.roll.t && !/السبويلر|عكس/.test(BF.roll.t + (BF.roll.c || '')), '10 the landing roll: no spoilers or reverse: ' + BF.roll.t);
+  ok(BF.f.vy && BF.climbAdv.includes(BF.f.vy), '10 the climb advice gives speed.vy_sl in KIAS: ' + BF.climbAdv);
+  ok(BF.keys.ground.length > 0 && !BF.keys.ground.some((x) => ['gup', 'gdn', 'gearw', 'fdl', 'fdr', 'tail'].includes(x)), '10 the dropped airliner lines stay dropped: ' + BF.keys.ground.join(' '));
+  ok(BF.p7.includes(BF.f.vy) && BF.p7.includes(BF.f.ap) && BF.p7.includes(BF.f.bg) && /عجلاتها ثابتة/.test(BF.p7) && /السرعة المؤشرة \d+ عقدة/.test(BF.p7) && !/سرعة الرفع|سرعة الاقتراب المرجعية|العجلات (منزلة|مرفوعة)/.test(BF.p7), '10 the AI question of a Cessna flight: its verified speeds, KIAS, fixed gear, no KCAS references');
+  ok(/سرعة الرفع/.test(BF.p737) && /العجلات (منزلة|مرفوعة)/.test(BF.p737) && !/عجلاتها ثابتة/.test(BF.p737), '10 the 737\'s AI question is unchanged');
+  ok(/^فشل المحرك (الأيسر|الأيمن)! ثبّت الاتجاه بالدفّة وأكمل الإقلاع\.$/.test(BF.b737 || ''), '10 the 737\'s engine-failure line is unchanged: ' + BF.b737);
+  await S.pg.evaluate('ilSetLang("en")'); await S.pg.waitForTimeout(700);
+  const leakEn = await S.pg.evaluate((all) => { const u = new Set(); all.forEach((x) => { [x[1], x[2]].forEach((t) => { if (t && /[ء-ي]/.test(ilT(t))) u.add(t.slice(0, 40)); }); }); return [...u]; }, BF.all);
+  ok(!leakEn.length, '10 in English every c172 coach line and caption is English ' + leakEn.join(' | '));
+  await done(S, '10');
 
   await b.close(); srv.close();
   console.log(fails.length ? `AI TIERS FAILED: ${fails.length} of ${n}` : `AI TIERS OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
