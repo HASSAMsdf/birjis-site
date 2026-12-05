@@ -21,6 +21,7 @@
     "brand": "node tools/mkbrand.js",
     "validate:content": "node scripts/validate-content.mjs",
     "test:security": "node tools/pages/paid.mjs && node tests/security_test.mjs",
+    "test:labs": "node tools/pages/review_book.mjs && node tests/c172_labs_test.js",
     "check:secrets": "node scripts/check-secrets.mjs",
     "build:pages": "node tools/pages/paid.mjs && node tools/pages/c7_site.mjs && node tools/pages/build.mjs",
     "check:3d": "node scripts/check-3d.mjs",

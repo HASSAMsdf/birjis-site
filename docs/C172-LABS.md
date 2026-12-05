@@ -270,9 +270,13 @@ npm run test:labs        # node tests/c172_labs_test.js, after npm run build && 
 `tests/c172_labs_test.js` (in `check.sh`):
 - a static audit of the five files: classic ES2018 (acorn), no `fetch`, `XMLHttpRequest`, `document.`, timers, `requestAnimationFrame`,
   storage, `</script`, `<!--`; the only globals written are `window.C7LK`, `C7LAB`, `C7LAB_EN` and `C7LAB_MAP`;
+- no English pair registered from inside `ro`, `draw`, `step` or their helpers (the books merge `C7LAB_EN` once, at load);
 - every map entry names a defined lab and carries both alt texts;
-- the private review copy `dist/review/atlas.html` in one browser: each of the 200 lessons opens with its lab (canvas drawn, the
-  framework's sliders, buttons and readouts), plays for a few frames, no console or page error, the worst frame time reported.
+- the private review copy `dist/review/atlas.html` in one browser: each of the 200 lessons opens with its lab (canvas drawn at its size
+  and at 360x203, the framework's sliders, buttons and readouts within the limits of section 2), plays 40 frames without changing a
+  readout or a slider label, the real `lrnLoop` advances it, no lab reads a fact that is not verified, no console or page error, the
+  worst frame time reported; then in English: no Arabic drawn or left in the controls and readouts, and nothing joins `IL.miss`.
+- `LABS_IDS=E030,P018 node tests/c172_labs_test.js` runs the browser part for those lessons only (while fixing a lab).
 
 `tests/c172_app_test.js` drives eight lessons by hand (sliders, presets, act, play, English canvas, 390 and 1280 px) and checks that
 the review, absent and lock frames carry no canvas.

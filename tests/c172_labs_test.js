@@ -1,0 +1,175 @@
+// The labs of the 200 Cessna 172 lessons (src/js/186k1-186k5, docs/C172-LABS.md; 186l gives every lesson stub its lab):
+//  1. the files: listed in src/manifest.txt after the Cessna data (186h) and cockpit (186k), before the Cessna books (186l); each a
+//     classic ES2018 script (acorn) whose top level only runs expressions (no global declaration); no fetch, XMLHttpRequest, document,
+//     timers, requestAnimationFrame, storage, events, innerHTML, eval or new Function anywhere; no <script, </script, <!--, import(, review
+//     markers, the review payload's name or a paid field key (tests/lib/leak.cjs); no brand name and no product-designator fact
+//     (engine.model, prop.model, cockpit.audio_panel); no direct C7D.facts read outside the kit
+//  2. run in a vm with nothing but a window: they load without the app (nothing runs at load but tables), and the only globals they
+//     write are window.C7LK, C7LAB, C7LAB_EN and C7LAB_MAP; the map holds the 200 catalog ids, each naming a lab with both alt texts,
+//     and every lab is used
+//  3. the owner's private review copy's app (dist/review/atlas.html, every Cessna lesson "inline"), one browser: each of the 200 lessons
+//     opens with its lab (the canvas, LRN.cv on it, its aria-label the Arabic alt, one slider per ctl, readouts as the lab gives them,
+//     only lab keys, labels without HTML characters, the contract's control counts, playing never changes what an input refreshes), draws 40 frames at its own size and at a phone size
+//     (non-blank both, the worst frame time reported and capped), the real lrnLoop advances it while it plays, no lab reads a fact that is
+//     not verified, then in English: no Arabic letter drawn on its canvas or left in its controls and readouts, and nothing the labs
+//     show joins IL.miss. No console or page error. The review copy is local only (never deployed): tools/pages/review_book.mjs builds it.
+// usage: node tests/c172_labs_test.js   (after npm run build && node tools/pages/review_book.mjs; npm run test:labs does both of the last)
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), vm = require('vm'), { pathToFileURL } = require('url');
+const acorn = require('acorn'), LEAK = require('./lib/leak.cjs');
+const ROOT = path.dirname(__dirname), APP = ROOT + '/dist/review/atlas.html';
+const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
+const t0 = Date.now();
+const MAX_MEAN_MS = 16, MAX_FRAME_MS = 120;   // a lesson's mean step+draw at its own size, and its worst single frame (the labs were built for < 2 ms)
+
+// ---- 1. the files
+const man = fs.readFileSync(ROOT + '/src/manifest.txt', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const FILES = man.filter((l) => /^js\/186k\d-x_c172_labs/.test(l));
+{ const at = (f) => man.indexOf(f), first = at(FILES[0]);
+  ok(FILES.length === 5 && FILES.every((f, i) => at(f) === first + i) && at('js/186h-x_c172_data.gen.js') < first && at('js/186k-x_c172_cockpit.js') === first - 1 && at('js/186l-x_c172_lessons.js') === first + 5,
+    'the five lab files are listed together after 186h and 186k, right before 186l ' + JSON.stringify(FILES)); }
+const SRC = Object.fromEntries(FILES.map((f) => [f, fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')]));
+const BAD_NAMES = new Set(['fetch', 'XMLHttpRequest', 'document', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'localStorage', 'sessionStorage',
+  'indexedDB', 'addEventListener', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'eval', 'importScripts', 'Worker', 'WebSocket', 'navigator', 'location']);
+const FORBID = [[/<script/i, '<script'], [/<\/script/i, '</script'], [/<!--/, '<!--'], [/^\s*-->/m, 'a line starting -->'], [/\bimport\s*\(/, 'import('],
+  [/نسخة المراجعة/, '«نسخة المراجعة»'], [/href="atlas\.html"/, 'href="atlas.html"'], [/index\.html#E/, 'index.html#E'], [/#part-/, '#part-'],
+  [/Cessna|Textron|Lycoming|Garmin|McCauley|Boeing|Airbus|Bendix|Continental|لايكومنغ|غارمن|بوينغ|إيرباص|تكسترون/, 'a brand name'],
+  [/["'](engine\.model|prop\.model|cockpit\.audio_panel)["']/, 'a product-designator fact']];
+for (const [f, src] of Object.entries(SRC)) {
+  let ast = null, perr = ''; try { ast = acorn.parse(src, { ecmaVersion: 2018, sourceType: 'script' }); } catch (e) { perr = e.message; }
+  ok(!!ast, `${f}: parses as a classic ES2018 script ${perr}`); if (!ast) continue;
+  ok(ast.body.every((s) => s.type === 'ExpressionStatement'), `${f}: its top level only runs expressions (no var, let, const, function or class there: nothing joins the page's globals by itself)`);
+  const names = new Set(), newFn = []; (function walk(nd) { if (!nd || typeof nd.type !== 'string') return;
+    if (nd.type === 'Identifier' && BAD_NAMES.has(nd.name)) names.add(nd.name);
+    if (nd.type === 'NewExpression' && nd.callee.type === 'Identifier' && nd.callee.name === 'Function') newFn.push(nd.start);
+    for (const k of Object.keys(nd)) { const v = nd[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v); } })(ast);
+  ok(!names.size && !newFn.length, `${f}: no DOM, network, timer, storage, event or eval name in its code ${[...names].join(' ')}${newFn.length ? ' new Function' : ''}`);
+  const bad = FORBID.filter(([re]) => re.test(src)).map(([, w]) => w), trips = LEAK.tripHits(src);
+  ok(!bad.length && !trips.length, `${f}: no forbidden string (</script <script <!-- --> import( review markers, review payload, paid field, brand, product designator) ${[...bad, ...trips].join(' | ')}`);
+  if (!/186k1-/.test(f)) ok(!/\bC7D\s*\.\s*facts\b/.test(src), `${f}: reads facts through the kit only (no C7D.facts)`);
+  // English pairs are registered at load (the books merge window.C7LAB_EN once): a pair helper with an Arabic literal two functions deep
+  // (a factory or a file-level sub-factory is one deep, IIFE wrappers not counted; its ro, draw, step and their helpers are two) runs too late
+  const late = []; (function walk(nd, d, up) { if (!nd || typeof nd.type !== 'string') return;
+    const dd = /Function/.test(nd.type) && !(up && up.type === 'CallExpression' && up.callee === nd) ? d + 1 : d;
+    if (nd.type === 'CallExpression' && dd >= 2) { const c = nd.callee, nm = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? '.' + c.property.name : '';
+      if (/^(T|TT|JP|J|a|\.en)$/.test(nm) && /[ء-ي]/.test(src.slice(nd.start, nd.end))) late.push(src.slice(0, nd.start).split('\n').length + ' ' + src.slice(nd.start, nd.start + 30)); }
+    for (const k of Object.keys(nd)) { const v = nd[k]; if (Array.isArray(v)) v.forEach((x) => walk(x, dd, nd)); else if (v && typeof v.type === 'string') walk(v, dd, nd); } })(ast, 0, null);
+  ok(!late.length, `${f}: registers its English pairs at load, none from inside a readout, a frame or their helpers ${late.slice(0, 5).join(' | ')}`);
+}
+
+// ---- 2. in a vm with nothing but a window
+const writes = new Set(); let LABS = {}, MAP = {};
+{ const ctx = vm.createContext({}); const win = new Proxy(ctx, { set(t, k, v) { writes.add(String(k)); t[k] = v; return true; }, defineProperty(t, k, d) { writes.add(String(k)); return Reflect.defineProperty(t, k, d); } });
+  ctx.window = win; const before = new Set(Object.getOwnPropertyNames(ctx)); let err = '';
+  try { for (const f of FILES) vm.runInContext(SRC[f], ctx, { filename: f }); } catch (e) { err = String(e).slice(0, 200); }
+  const added = Object.getOwnPropertyNames(ctx).filter((k) => !before.has(k));
+  ok(!err, `the lab files load in a vm without the app (nothing runs at load but tables) ${err}`);
+  ok([...writes].every((k) => ['C7LK', 'C7LAB', 'C7LAB_EN', 'C7LAB_MAP'].includes(k)) && added.every((k) => ['C7LK', 'C7LAB', 'C7LAB_EN', 'C7LAB_MAP'].includes(k)) && writes.size === 4,
+    `the only globals they write are window.C7LK, C7LAB, C7LAB_EN and C7LAB_MAP ${JSON.stringify([...writes, ...added])}`);
+  LABS = ctx.C7LAB || {}; MAP = ctx.C7LAB_MAP || {}; }
+{ const CAT = ['engineer', 'pilot'].flatMap((t) => JSON.parse(fs.readFileSync(`${ROOT}/content/catalog/${t}.json`, 'utf8')).map((c) => c.id));
+  const ids = Object.keys(MAP), AR = /[ء-ي]/;
+  ok(ids.length === 200 && JSON.stringify(ids) === JSON.stringify(CAT), `the map holds the 200 catalog lessons in catalog order (${ids.length})`);
+  const bad = ids.filter((id) => { const m = MAP[id]; return !m || typeof LABS[m.lab] !== 'function' || !m.params || typeof m.params !== 'object' || !AR.test(m.alt_ar || '') || AR.test(m.alt_en || 'ا') || !/[A-Za-z]/.test(m.alt_en) || /[<>&"]/.test(m.alt_ar + m.alt_en); });
+  ok(!bad.length, `every map entry names a defined lab, has params and both alt texts (Arabic / English, no HTML characters) ${bad.join(' ')}`);
+  const used = new Set(ids.map((id) => MAP[id].lab)), labs = Object.keys(LABS);
+  ok(labs.length === 40 && labs.every((l) => used.has(l)), `40 labs, each used by at least one lesson (${labs.length} labs, ${used.size} used)`); }
+
+// ---- 3. the review copy's app
+(async () => {
+  if (!fs.existsSync(APP)) { ok(false, 'dist/review/atlas.html is missing: run node tools/pages/review_book.mjs (npm run test:labs does)'); return finish(); }
+  const fresh = fs.statSync(APP).mtimeMs >= fs.statSync(ROOT + '/dist/aircraft-atlas.html').mtimeMs - 1000;
+  ok(fresh, 'dist/review/atlas.html is newer than dist/aircraft-atlas.html (else run node tools/pages/review_book.mjs)');
+  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1000, height: 800 } }), pg = await ctx.newPage(), errs = [];
+  try {
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e.stack || e).slice(0, 400)));
+    pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 300)); });
+    await pg.route(/^https?:/, (r) => /fonts\.(googleapis|gstatic)\.com/.test(r.request().url()) ? r.fulfill({ status: 200, contentType: 'text/css', body: '' }) : r.abort());   // no 3D here: the Lessons tab needs none
+    await pg.addInitScript(() => {
+      // what is really drawn on a lesson canvas: the app's English layer (ilCanvasOn) wraps fillText later and calls this one with its English
+      const P = CanvasRenderingContext2D.prototype, f = P.fillText, s = P.strokeText; window.__cvTx = []; window.__cvOn = false;
+      P.fillText = function (t, x, y, w) { if (window.__cvOn) window.__cvTx.push(String(t)); return f.call(this, t, x, y, w); };
+      P.strokeText = function (t, x, y, w) { if (window.__cvOn) window.__cvTx.push(String(t)); return s.call(this, t, x, y, w); };
+    });
+    await pg.goto(pathToFileURL(APP).href, { waitUntil: 'load' });
+    await pg.waitForFunction('typeof setTab==="function"&&typeof c7OpenLesson==="function"&&typeof C7LAB_MAP==="object"', null, { timeout: 60000 }); await pg.waitForTimeout(1000);
+    await pg.evaluate(() => { setTab('learn'); window.__en0 = new Set(Object.keys(window.C7LAB_EN || {}));   // the pairs the factories registered at load
+      // the fact audit: reading .value or .unit of a fact that is not verified while a lab runs (window.__labOn) is recorded
+      window.__viol = new Set(); window.__labOn = false; const F = C7D.facts;
+      Object.keys(F).forEach((k) => { const e = F[k]; F[k] = new Proxy(e, { get(t, p) { if ((p === 'value' || p === 'unit') && t.status !== 'verified' && window.__labOn) window.__viol.add(k); return t[p]; } }); });
+      const AR = /[ء-ي]/, ISO = /[⁦-⁩‎‏‪-‮]/g, ALLOWED = ['ctl', 'tog', 'pre', 'act', 'onSet', 'init', 'calc', 'step', 'draw', 'ro', 'eq'];
+      window.__labAr = new Set();   // every Arabic text the labs showed (canvas, controls, readouts), in the dictionary's key form
+      const keep = (s) => { s = String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(ISO, '').replace(/\s+/g, ' ').trim(); if (s && AR.test(s)) window.__labAr.add(ilC(s)); };
+      const sample = (g, W, H, bg) => { const d = g.getImageData(0, 0, W, H).data; let n = 0, t = 0; for (let i = 0; i < d.length; i += 64) { t++; if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 36) n++; } return n / t; };
+      const rgb = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return Array.from(x.getImageData(0, 0, 1, 1).data.slice(0, 3)); };
+      // one lesson: open it as a student would (c7OpenLesson: lrnInit, c7lArt, lrnSync), check its lab, draw frames by hand (timed)
+      window.__lab = async (id, en) => {
+        const r = { id, e: [] }, m = C7LAB_MAP[id]; window.__cvTx = []; window.__labOn = true;
+        try {
+          c7OpenLesson(id); const l = lrnCur(), cv = document.getElementById('lCv');
+          r.st = c7State('lesson', id); r.at = l.id; r.lab = m.lab;
+          if (!cv) { r.e.push('no canvas'); return r; }
+          if (LRN.cv !== cv) r.e.push('LRN.cv is not the canvas');
+          if (cv.getAttribute('aria-label') !== (en ? m.alt_en : m.alt_ar)) r.e.push('aria-label is not the ' + (en ? 'English' : 'Arabic') + ' alt');
+          const o = C7LAB[m.lab](JSON.parse(JSON.stringify(m.params || {}))), extra = Object.keys(o).filter((k) => !ALLOWED.includes(k)); if (extra.length) r.e.push('keys outside the contract: ' + extra);
+          const ctl = l.ctl || [], tog = l.tog || [], pre = l.pre || [];
+          if (ctl.length > 3 || tog.length > 3 || pre.length > 4 || !(ctl.length + tog.length + pre.length + (l.act ? 1 : 0))) r.e.push(`controls outside the contract: ${ctl.length} ctl, ${tog.length} tog, ${pre.length} pre`);
+          if (document.querySelectorAll('#lArt .lctl input[type=range]').length !== ctl.length) r.e.push('slider count is not the ctl count');
+          if (document.querySelectorAll('#lArt [data-tg]').length !== tog.length || document.querySelectorAll('#lArt [data-pre]').length !== pre.length || document.querySelectorAll('#lArt [data-act]').length !== (l.act ? 1 : 0) || !document.getElementById('lPlay')) r.e.push('buttons are not the lab\'s');
+          const labels = ctl.map((c) => c.ar).concat(tog.map((t) => t.ar), pre.map((p) => p.ar), l.act ? [l.act.ar] : [], l.eq || []); if (labels.some((x) => typeof x !== 'string' || /[<>&"]/.test(x))) r.e.push('a label or formula with an HTML character');
+          const ro = l.ro(LRN.st), roBad = !Array.isArray(ro) ? ['not a list'] : (ro.length < 2 || ro.length > 7 ? [ro.length + ' rows'] : []).concat(ro.filter((p) => !Array.isArray(p) || p.length !== 2 || p.some((v) => typeof v !== 'string' || /NaN|undefined|Infinity|null|\[object|[<>&]/.test(v.replace(/<\/?bdi>/g, '')))).map((p) => JSON.stringify(p)));
+          if (roBad.length) r.e.push('readouts outside the contract (2-7 rows of plain strings): ' + roBad.join(', ').slice(0, 200));
+          if (document.querySelectorAll('#lRo > div').length !== (ro || []).length) r.e.push('the readout panel is not the lab\'s readouts');
+          if (!en) { labels.forEach(keep); (ro || []).forEach((p) => p.forEach(keep)); ctl.forEach((c) => { if (c.f) keep(c.f(LRN.st[c.k], LRN.st)); });
+            // and each text node of the controls and readouts as the English layer sees it ("<bdi>16 nm</bdi> · مثال" is two nodes)
+            ['.lctl', '.presets', '#lRo', '.leq'].forEach((q) => { const e = document.querySelector('#lArt ' + q), w = e && document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let x;
+              while (w && (x = w.nextNode())) { const t = ilC(x.data); if (t && AR.test(t)) window.__labAr.add(t); } }); }
+          // frames by hand: what lrnLoop does per frame (step while playing, clear, draw), at the canvas's size and at a phone's
+          const C = lrnColors(), bg = rgb(C.panel), dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight, g = cv.getContext('2d'), st = LRN.st;
+          const shown = () => JSON.stringify([l.ro(st), ctl.map((c) => c.f ? c.f(st[c.k], st) : '')]), shown0 = shown();   // what the page shows (refreshed only after an input)
+          LRN.cv = null;   // the real loop rests while the frames are drawn by hand
+          const ms = []; window.__cvOn = true;
+          for (let k = 0; k < 40; k++) { const a = performance.now(); st.t += 1 / 30; if (l.step) l.step(st, 1 / 30, W, H); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = C.panel; g.fillRect(0, 0, W, H); l.draw(g, W, H, st, C); ms.push(performance.now() - a); }
+          r.mean = ms.reduce((a, b) => a + b, 0) / ms.length; r.worst = Math.max(...ms);
+          if (shown() !== shown0) r.e.push('playing changed a readout or a slider label (the page refreshes them only after an input): ' + shown0.slice(0, 80) + ' -> ' + shown().slice(0, 80));
+          if (sample(g, Math.round(W * dpr), Math.round(H * dpr), bg) < 0.02) r.e.push(`blank canvas at ${W}x${H}`);
+          const ph = document.createElement('canvas'); ph.width = 360; ph.height = 203; const gp = ph.getContext('2d'); gp.fillStyle = C.panel; gp.fillRect(0, 0, 360, 203); l.draw(gp, 360, 203, st, C);
+          if (sample(gp, 360, 203, bg) < 0.02) r.e.push('blank canvas at 360x203');
+          window.__cvOn = false;
+          const drawn = window.__cvTx.map((s) => s.replace(ISO, ''));
+          if (en) { const left = [...new Set(drawn.filter((s) => AR.test(s)))]; if (left.length) r.e.push('Arabic drawn on the English canvas: ' + left.slice(0, 4).join(' | ')); }
+          else drawn.forEach(keep);
+          r.n = drawn.length; if (!r.n) r.e.push('no text drawn (every lab names what it shows)');
+          // the real loop: it advances the lesson while it plays
+          LRN.cv = cv; const t1 = st.t; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
+          if (!(st.t > t1) || !LRN.run) r.e.push(`lrnLoop did not advance it while playing (t ${t1} -> ${st.t}, run ${LRN.run})`);
+          if (en) { await new Promise((ok) => setTimeout(ok, 30));   // the English layer translates the page after a mutation
+            const t = ['.lctl', '.presets', '#lRo', '.leq'].map((s) => (document.querySelector('#lArt ' + s) || {}).innerText || '').join(' | ');
+            const ar = [...new Set((t.replace(/\s+/g, ' ').match(/[^|]{0,24}[ء-ي][^|]{0,24}/g) || []))];
+            if (ar.length) r.e.push('Arabic left in the English controls or readouts: ' + ar.slice(0, 4).join(' / ')); }
+        } catch (err) { r.e.push('error: ' + String(err && err.stack || err).slice(0, 300)); } finally { window.__labOn = false; window.__cvOn = false; }
+        return r;
+      };
+    });
+    const ONLY = (process.env.LABS_IDS || '').split(',').filter(Boolean);   // LABS_IDS=E030,P018: only these lessons (while fixing a lab)
+    const ids = (await pg.evaluate('Object.keys(C7LAB_MAP)')).filter((id) => !ONLY.length || ONLY.includes(id)), res = { ar: [], en: [] };
+    for (const id of ids) res.ar.push(await pg.evaluate((id) => window.__lab(id, false), id));
+    await pg.evaluate('ilSetLang("en",{save:false}); ilMissStart()'); await pg.waitForTimeout(600);
+    for (const id of ids) res.en.push(await pg.evaluate((id) => window.__lab(id, true), id));
+    const late = await pg.evaluate('Object.keys(window.C7LAB_EN||{}).filter((k)=>!window.__en0.has(k))');
+    ok(!late.length, `every English pair of the labs is registered when the factories run (the books merge them once, at load), none from a frame or a readout later ${late.slice(0, 8).join(' | ')}`);
+    const miss = await pg.evaluate('ilMissGet().filter((k)=>window.__labAr.has(k))'), viol = await pg.evaluate('[...window.__viol]'), labAr = await pg.evaluate('window.__labAr.size');
+    await pg.evaluate('ilSetLang("ar",{save:false})');
+    for (const L of ['ar', 'en']) {
+      const bad = res[L].filter((r) => r.e.length || r.st !== 'inline' || r.at !== r.id);
+      ok(res[L].length === (ONLY.length ? ids.length : 200) && !bad.length, `${L === 'ar' ? 'Arabic' : 'English'}: the 200 lessons open with their labs in the review copy (inline), canvas drawn at their size and at 360x203, controls and readouts as the lab gives them, lrnLoop advancing them${L === 'en' ? ', nothing Arabic on the canvas or in the controls' : ''} (${res[L].length - bad.length} of ${res[L].length})` + bad.slice(0, 12).map((r) => `\n   ${r.id} (${r.lab}, ${r.st}): ${r.e.join('; ')}`).join('') + (bad.length > 12 ? `\n   and ${bad.slice(12).map((r) => r.id).join(' ')}` : ''));
+    }
+    ok(!viol.length, `no lab reads the value or unit of a fact that is not verified ${viol.join(' ')}`);
+    ok((ONLY.length || labAr > 500) && !miss.length, `English: none of the ${labAr} Arabic texts the labs show is missing from the dictionary (IL.miss) ${miss.slice(0, 8).join(' | ')}`);
+    const all = res.ar.concat(res.en).filter((r) => r.mean != null), worst = all.reduce((a, r) => (r.worst > a.worst ? r : a), { worst: 0 }), mean = all.reduce((a, r) => (r.mean > a.mean ? r : a), { mean: 0 });
+    const slow = all.filter((r) => r.mean > MAX_MEAN_MS || r.worst > MAX_FRAME_MS);
+    console.log(`frame cost (step + draw at about ${await pg.evaluate('(document.getElementById("lCv")||{}).clientWidth||0')} px wide): worst lesson mean ${mean.mean.toFixed(2)} ms (${mean.id}), worst single frame ${worst.worst.toFixed(2)} ms (${worst.id}); text drawn per frame up to ${Math.max(...all.map((r) => r.n / 40)).toFixed(0)} strings`);
+    ok(!slow.length, `every lab's mean frame is under ${MAX_MEAN_MS} ms and no frame over ${MAX_FRAME_MS} ms ${slow.slice(0, 5).map((r) => `${r.id} ${r.mean.toFixed(1)}/${r.worst.toFixed(1)} ms`).join(' ')}`);
+  } catch (e) { ok(false, 'review copy: ' + String(e.stack || e).slice(0, 400)); }
+  errs.forEach((e) => ok(false, 'review copy: ' + e)); await b.close(); finish();
+})().catch((e) => { console.error(e); process.exit(1); });
+function finish() { console.log(fails.length ? `C172 LABS FAILED: ${fails.length} of ${n}` : `C172 LABS OK: ${n} checks (${Math.round((Date.now() - t0) / 1000)} s)`); process.exit(fails.length ? 1 : 0); }

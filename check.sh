@@ -24,6 +24,8 @@ node tests/account_test.mjs
 node tests/acct_page_test.js
 node tests/c172_test.js
 node tests/c172_app_test.js         # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
+node tools/pages/review_book.mjs    # the owner's private review copy (local only, never deployed): the labs test opens its app
+node tests/c172_labs_test.js        # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 node tests/ai_test.js
 node tests/regression.js
 node tests/security_test.mjs
