@@ -261,7 +261,7 @@ var WALK=[{k:"cabin",p:["cabin_door","seats_rails","control_lock"],s:"L",at:[164
  {k:"rte",p:["aileron","wing_flaps"],s:"R",at:[300,206],via:[[232,262]]},{k:"rwing",p:["wingtip","wing_strut","fuel_filler_cap","fuel_sampler_drain"],s:"R",at:[342,116],via:[[396,160]]},
  {k:"rgear",p:["main_wheel_tire","wheel_fairing"],s:"R",at:[266,186]},{k:"nose",p:["propeller","spinner","cowling_baffling","oil_filler_dipstick","nose_wheel_tire","induction_air_filter"],at:[150,40],via:[[248,82]]},
  {k:"lwing",p:["pitot_static","fuel_vent_line","wingtip","wing_strut","fuel_filler_cap"],s:"L",at:[66,116]},{k:"lte",p:["aileron","wing_flaps","main_wheel_tire"],s:"L",at:[104,206],via:[[4,160]]}];
-var ATAC=[["57","الأجنحة","Wings"],["53","جسم الطائرة","Fuselage"],["55","المثبتات","Stabilizers"],["52","الأبواب","Doors"],["27","أدوات التحكم بالطيران","Flight controls"],["32","جهاز الهبوط","Landing gear"],
+var ATAC=[["57","الأجنحة","Wings"],["53","جسم الطائرة","Fuselage"],["55","مثبّتات الذيل","Stabilizers"],["52","الأبواب","Doors"],["27","أدوات التحكم بالطيران","Flight controls"],["32","جهاز الهبوط","Landing gear"],
  ["28","الوقود","Fuel"],["61","المراوح","Propellers"],["72","المحرك","Engine"],["74","الإشعال","Ignition"],["79","الزيت","Oil"],["24","الطاقة الكهربائية","Electrical power"],["34","الملاحة","Navigation"]];
 var ATACOL={"5":"struct","2":"ctrl","3":"gear","7":"power","6":"power","8":"power"};
 (function(){ var o={}, k, i; for(k in CAP) if(own(CAP,k)) o[CAP[k][0]]=CAP[k][1]; for(k in LBL) if(own(LBL,k)) o[LBL[k][0]]=LBL[k][1]; for(k in WHY) if(own(WHY,k)) o[WHY[k][0]]=WHY[k][1]; for(k in CHIPL) if(own(CHIPL,k)) o[CHIPL[k][0]]=CHIPL[k][1];

@@ -516,6 +516,15 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   // 3. English: the Cessna's English never changes an airliner's, and the Cessna's own texts are English
   { const { pg, ctx, errs } = await page();
     await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(800);
+    // the app's own markup (its tabs, the dock, the menus) reads the same with the Cessna on screen: no text of src/app.html is a Cessna
+    // text that takes its own English there (C7_ALT, 186j); the labs' ATA 55 chapter «المثبتات» once made the Fasteners tab «Stabilizers»
+    { const app = fs.readFileSync(ROOT + '/src/app.html', 'utf8'), chrome = new Set(), ac0 = await pg.evaluate('S.ac');
+      for (const m of app.matchAll(/>([^<>]*[\u0621-\u064A][^<>]*)</g)) chrome.add(m[1].replace(/\s+/g, ' ').trim());
+      for (const m of app.matchAll(/(?:aria-label|title|placeholder)="([^"]*[\u0621-\u064A][^"]*)"/g)) chrome.add(m[1].trim());
+      await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(1200); await pg.evaluate('ilSetLang("ar"); ilSetLang("en")'); await pg.waitForTimeout(900);
+      const hit = await pg.evaluate((c) => c.filter((t) => C7_ALT.has(ilC(t))), [...chrome]), fx = await pg.evaluate('document.getElementById("t-fx").textContent.trim()');
+      ok(chrome.size > 80 && !hit.length && fx === 'Fasteners', `the app's own markup keeps its English with the Cessna on screen (${chrome.size} texts; the Fasteners tab reads «${fx}») ${hit.join(' | ')}`);
+      await pg.evaluate(`setAc(${JSON.stringify(ac0)})`); await pg.waitForTimeout(600); }
     // the dictionary replayed with every registered pair: no pair may replace an existing translation, except two older ones
     // (both from before the Cessna joined the app)
     const OLD = ['المجسّم ثلاثي الأبعاد', 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.'];
