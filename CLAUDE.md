@@ -17,11 +17,12 @@
 | الأمر | ماذا يفعل |
 |---|---|
 | `npm run build` | `build.sh` (التطبيق) ← `mksite.py` (حزمة `dist/site`) ← `legacy_split.mjs` (نصوص مكتبة الطائرات المدفوعة وتفاصيل قطعها الفرعية تخرج من الصفحة) ← `paid.mjs` (المحتوى المدفوع إلى `build/paid/content.json` داخل دالة المحتوى فقط) ← `c7_site.mjs` (أرقام دروس وقطع سيسنا التي ينشرها هذا النشر: meta في صفحة الموقع) ← `tools/pages/build.mjs` (صفحات v2) |
-| `./check.sh` | بالترتيب: `c172_gen --check` ← البناء ← c172_gen_test + fly_phys_test ← validate:content ← الأسرار ← html-validate ← الروابط ← smoke ← no3d ← ai_function ← account ← acct_page ← c172 ← c172_app ← `review_book.mjs` + c172_labs ← ai ← fly_c172_d8 ← fly_c172_d9 ← regression ← security ← v2_ui ← check:3d. اختبارات الإطارات حساسة للمعالج: لا تشغّل اختبارين بـPlaywright في الوقت نفسه |
+| `./check.sh` | بالترتيب: `c172_gen --check` ← البناء ← c172_gen_test + fly_phys_test ← validate:content ← الأسرار ← html-validate ← الروابط ← smoke ← no3d ← ai_function ← account ← acct_page ← c172 ← c172_app ← `review_book.mjs` + c172_labs ← ai ← fly_c172_d8 ← fly_c172_d9 ← regression ← security ← zaincash_v2 ← v2_ui ← check:3d. اختبارات الإطارات حساسة للمعالج: لا تشغّل اختبارين بـPlaywright في الوقت نفسه |
 | `npm run test:fly` | فيزياء الطيران بلا متصفح: الطائرات الكبيرة مطابقة بالبت للّقطات، ومعايرة السيسنا. `--update`/`--update-cover` لتغيير مقصود في الطائرات الكبيرة فقط، و`--update-c172` للسيسنا |
 | `npm run review:book` | نسخة المراجعة الخاصة `dist/review` (فيها نص سيسنا المدفوع؛ لا تُنشر إلا خاصة) والنسخة العامة `dist/app`، ثم `review_book_test` (لا شيء مدفوع في `dist/app`). `npm run test:labs` = هي + مختبرات الدروس الـ200 |
 | `npm run validate:content` | المخطط، 100/100/100، المراجع، لا أرقام حرة، مصدر حكومي لكل درس. `--partial` أثناء العمل، `--only=E001,P030`، `--warn` |
 | `npm run test:security` | 401/402، عزل الأقسام، انتهاء الصلاحية، webhook مزوّر/مكرر، الأكواد، التسرب إلى `dist/site` |
+| `npm run test:zaincash` | محوّل زين كاش v2 مقابل بوابة وهمية محلية (OAuth2، init، inquiry، reverse، JWT العودة، webhook). الحقول `FIELDS` غير مؤكدة بعد مقابل وثائقهم |
 | `npm run check:3d` | مثلثات/draw calls للعارض + يكتب `content/c172/model-nodes.json` |
 | `npm run check:secrets` | قبل كل commit |
 | `PUBLISH_DRAFTS=true node tools/pages/build.mjs` | يُظهر المسودات (مثل deploy preview) |
