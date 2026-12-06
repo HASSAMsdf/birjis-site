@@ -901,7 +901,13 @@ if (fs.existsSync(site)) {
   const LJ = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/legacy.json"), "utf8")) : {};
   if (LJ.en_probes) { const im = page.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/), dict = im ? zlib.inflateRawSync(Buffer.from(im[2], "base64")).toString("utf8") : "";
     let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
-    ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`); }
+    ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`);
+    // every moved translation, of any length, under ANY key: an older dictionary key (the hash of an earlier wording of the Arabic) kept
+    // copies of 156 of them until 2026-12-06. free_en lists a value the split kept because free text of the page still asks for it.
+    const vals = new Set(im ? Object.values(JSON.parse(dict).d || {}) : []), free = new Set(LJ.free_en || []);
+    const moved = [...new Set([...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})].flatMap((m) => Object.values(m)))];
+    const stale = moved.filter((v) => vals.has(v) && !free.has(v)); stale.slice(0, 5).forEach((v) => console.log("LEAK moved English under another key:", v.slice(0, 50)));
+    ok(vals.size > 5000 && moved.length > 2500 && stale.length === 0, `no moved English (${moved.length} lesson and sub-part translations) under any other key of the site page's dictionary (${free.size} kept as free text)`); }
   // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }

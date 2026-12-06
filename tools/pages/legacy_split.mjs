@@ -10,7 +10,8 @@
 //     JD_DATA object, a PARTS.<id>.<field>= override). Name, ATA, system, parent and marker stay free. The text served is
 //     content/legacy/parts.json (extracted from the running page by tools/pages/legacy_extract.mjs); the page's own literals must give
 //     exactly that text, or this step fails (src/js changed: extract again).
-//   English: the translations of those lessons and sub-parts leave the page's compressed dictionary (ILDATA) and are served with them.
+//   English: the translations of those lessons and sub-parts leave the page's compressed dictionary (ILDATA) and are served with them;
+//     a copy of the same English under an older key that no text of the page looks up leaves too.
 // The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/lesson/... when an entitled user opens a lesson) and
 // src/js/186f1-x_legacy_paid~sub-parts.js (fetches /api/legacy/part/<aircraft>/<id> when an entitled user opens a sub-part).
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
@@ -108,8 +109,27 @@ for (const id of PIDS) { const P = PT[id], m = {};
   if (Object.keys(m).length) pen[id] = m; }
 let enMoved = 0, penMoved = 0; for (const m of Object.values(en)) for (const id of Object.keys(m)) if (id in DICT.d) { delete DICT.d[id]; enMoved++; }
 for (const m of Object.values(pen)) for (const k of Object.keys(m)) if (k in DICT.d) { delete DICT.d[k]; penMoved++; }
-const kept = new Set(Object.values(DICT.d)), enProbes = [...new Set(Object.values(en).flatMap((m) => Object.values(m)))].filter((s) => s.length > 60 && !kept.has(s)).slice(0, 40);
-const penProbes = [...new Set(Object.values(pen).flatMap((m) => Object.values(m)))].filter((s) => s.length > 60 && !kept.has(s)).slice(0, 40);
+// 2c) the same English can also sit under an older key of the dictionary: the hash of an earlier wording of the Arabic, which no text
+//     of the page looks up any more. Those copies leave too. A key stays when the page can still ask for it: the hash of any Arabic
+//     text the split page holds (script literals and template pieces, the markup's text and attributes) or of a piece ilTrans() cuts
+//     it into (tag parts, sentences, the IL_LV separators, a leading separator or trailing punctuation).
+const live = new Set(), AR = /[ء-ي]/, LV = [/( · | — | \| |\n)/, /( \/ | – | - | \+ | ← | → )/, /(، |, |؛ )/, /(: )/];
+const liveAdd = (c, d) => { if (!c || !AR.test(c)) return; const k = ilH(c); if (live.has(k) && d > 0) return; live.add(k); if (d > 4) return;
+  for (const s of c.split(/(?<=[.!?؟])\s+/)) if (s !== c) liveAdd(s, d + 1);
+  for (const L of LV) { const p = c.split(L); if (p.length >= 3) p.forEach((x, i) => { if (!(i % 2)) liveAdd(x.trim(), d + 1); }); }
+  let m = /^(.*?)([:؟?!.…،؛]+)$/.exec(c); if (m && m[1]) liveAdd(m[1], d + 1);
+  m = /^([،؛,;·•]\s*)([\s\S]+)$/.exec(c); if (m) liveAdd(m[2], d + 1); };
+const liveText = (s) => { if (typeof s === "string" && AR.test(s)) for (const part of new Set([s, ...s.split(/<[^>]+>/)])) for (const h of [false, true]) liveAdd(ilC(part, h), 0); };
+(function walkL(n) { if (!n || typeof n.type !== "string") return; if (n.type === "Literal") liveText(n.value); else if (n.type === "TemplateElement") liveText(n.value.cooked);
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walkL); else if (v && typeof v === "object" && typeof v.type === "string") walkL(v); } })(acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" }));
+{ const rest = html.slice(0, sStart) + html.slice(sEnd); for (const m of rest.matchAll(/>([^<>]+)</g)) liveText(m[1]); for (const m of rest.matchAll(/="([^"]*)"|'([^'\n]*)'/g)) liveText(m[1] ?? m[2]); }
+const movedVals = new Set([...Object.values(en), ...Object.values(pen)].flatMap((m) => Object.values(m)));
+let staleMoved = 0; for (const k of Object.keys(DICT.d)) if (movedVals.has(DICT.d[k]) && !live.has(k)) { delete DICT.d[k]; staleMoved++; }
+// what the page may still say in English: a moved value that remains under a live key (free text that reads the same); none today
+const freeVals = new Set(Object.values(DICT.d).filter((v) => movedVals.has(v)));
+// leak probes for tests/security_test.mjs: every moved translation longer than 40 characters (not a sample)
+const enProbes = [...new Set(Object.values(en).flatMap((m) => Object.values(m)))].filter((s) => s.length > 40 && !freeVals.has(s));
+const penProbes = [...new Set(Object.values(pen).flatMap((m) => Object.values(m)))].filter((s) => s.length > 40 && !freeVals.has(s));
 const dj = JSON.stringify(DICT), dz = zlib.deflateRawSync(Buffer.from(dj, "utf8"), { level: 9 }).toString("base64");
 out = out.replace(IM[0], () => `const ILDATA={n:${Buffer.byteLength(dj)},z:"${dz}"}`);
 acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" });   // still valid JavaScript
@@ -124,10 +144,10 @@ fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
 // parts: {id: {sum, comps, fast, insp, only}} (only: the aircraft that show it, null = every airliner; the section is the aircraft's)
 const parts = Object.fromEntries([...PIDS].sort().map((id) => [id, { sum: PT[id].sum, comps: PT[id].comps, fast: PT[id].fast, insp: PT[id].insp, only: PT[id].only || null }]));
 fs.writeFileSync(path.join(ROOT, "build/paid/legacy.json"), JSON.stringify({ sections: [2, 3], hand, books, en, en_probes: enProbes, probes: paidHand.slice(0, 40).map((h) => (Array.isArray(h.f.intro) ? h.f.intro.find((x) => typeof x === "string" && x.length > 60) : null)).filter(Boolean).map((s) => s.replace(/<[^>]+>/g, "").slice(10, 70)),
-  parts, parts_en: pen, parts_en_probes: penProbes,
+  parts, parts_en: pen, parts_en_probes: penProbes, free_en: [...freeVals],
   // leak probes for tests/security_test.mjs: a stretch of every summary, and every other line of 30+ characters that no longer occurs in the page
   parts_probes: [...new Set([...Object.values(parts).map((p) => p.sum).filter((s) => s.length > 50).map((s) => s.slice(5, 65)),
     ...Object.values(parts).flatMap((p) => [...p.comps.map((x) => x[1]), ...p.fast.map((x) => x[1]), ...p.insp]).filter((s) => s.length >= 30 && !out.includes(s))])] }));
 const bookLessons = Object.values(RT.books).reduce((a, x) => a + x.n - 1, 0);
-console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them; ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
+console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them (+ ${staleMoved} older dictionary copies of them removed${freeVals.size ? `, ${freeVals.size} kept under live keys` : ""}); ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
 function LESSONS_COUNT(rt) { const o = {}; rt.hand.forEach((h) => (o[h.b] = 1)); Object.keys(rt.books).forEach((k) => (o[k] = 1)); return o; }
