@@ -9,7 +9,9 @@ import fs from "node:fs"; import path from "node:path"; import crypto from "node
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/site");
+// PAGES_OUT (tests only: security_test builds the pages with drafts into a temporary folder) replaces dist/site; it must hold an index.html and
+// a _headers file, and the assets are bundled in a folder next to it instead of build/v2
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.env.PAGES_OUT ? path.resolve(process.env.PAGES_OUT) : path.join(ROOT, "dist/site");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const CFG = rd("site.config.json"), URL0 = CFG.site_url.replace(/\/?$/, "/"), DRAFTS = publishDrafts();
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
@@ -26,7 +28,7 @@ const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
 const DIAGRAMS = fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)) : [];
 
 // ---------- assets: /v2/<hash>/ (bundled with esbuild: three.js 0.187 + the viewer + the cockpit, minified)
-const SRC = path.join(ROOT, "site/v2"); const tmp = path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+const SRC = path.join(ROOT, "site/v2"); const tmp = process.env.PAGES_OUT ? OUT + "-v2" : path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
 const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
 // "birjis:facts": the facts the cockpit shows, content/facts + facts.d merged by the same rule as paid.mjs (loadFacts), as {key:{value,unit,status}}
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
@@ -154,7 +156,7 @@ for (const t of ["engineer", "pilot"]) CAT[t].forEach((c, i) => {
   add(url, page({ title: `${c.title_ar} (${c.id})`, desc: L.summary_ar, p: url, ogType: "article",
     crumbs: [["/c172/", "سيسنا 172"], ["/c172/lessons/", "الدروس"], [`/c172/lessons/#${t}`, TRACK[t]], [url, c.id]],
     jsonld: { "@context": "https://schema.org", "@type": "LearningResource", name: c.title_ar, alternateName: c.title_en, description: L.summary_ar, inLanguage: "ar", learningResourceType: "Lesson",
-      educationalLevel: L.level, timeRequired: `PT${L.duration_min}M`, isAccessibleForFree: free, teaches: L.objectives_ar,
+      educationalLevel: L.level, timeRequired: `PT${L.duration_min}M`, isAccessibleForFree: free, ...(free ? { teaches: L.objectives_ar } : {}),   /* the objectives are part of the paid lesson (PAID_FIELDS): a free lesson's only */
       isPartOf: { "@type": "Course", name: "سيسنا 172 — بيرجس", url: URL0 + "c172/" }, provider: { "@type": "Organization", name: "بيرجس", url: URL0 } },
     body: `<article class="lesson" data-lesson="${c.id}" data-section="1" data-free="${free ? 1 : 0}">
 <h1>${esc(c.title_ar)}</h1><p class="en"><bdi>${esc(c.title_en)}</bdi> · <bdi>${c.id}</bdi></p>

@@ -928,6 +928,24 @@ if (fs.existsSync(site)) {
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
   ok(seedHs.length >= 5 && seedPlain.length === 5 && sleaks === 0 && !walk(site).some((f) => /seed/i.test(path.basename(f))), `no seed code, seed hash or seed module in dist/site (${seedHs.length} hashes, ${files.length} files)`);
+  // the lesson pages as production builds them (netlify.toml: PUBLISH_DRAFTS=true; a local build hides the drafts, so it makes no lesson
+  // page): tools/pages/build.mjs again, into a temporary folder. A paid lesson's page names none of its objectives (objectives_ar is a paid
+  // field: until 2026-12-06 its JSON-LD "teaches" listed them all); a free lesson's page keeps them in "teaches"
+  { const { spawnSync } = await import("node:child_process"), os = await import("node:os"), tdir = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-pages-")), out = path.join(tdir, "site");
+    try { fs.mkdirSync(out); for (const f of ["index.html", "_headers"]) fs.copyFileSync(path.join(site, f), path.join(out, f));
+      const r = spawnSync(process.execPath, [path.join(ROOT, "tools/pages/build.mjs")], { cwd: ROOT, encoding: "utf8", env: { ...process.env, PUBLISH_DRAFTS: "true", PAGES_OUT: out } });
+      const LS = lessonFiles.map((lf) => JSON.parse(fs.readFileSync(lf, "utf8"))), pageOf = (id) => path.join(out, "c172/lessons", id[0] === "E" ? "engineer" : "pilot", id, "index.html");
+      const forms = (t) => [t, JSON.stringify(t).slice(1, -1), t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")];
+      const probes = LS.filter((L) => !free.has(L.id)).flatMap((L) => (L.objectives_ar || []).filter((o) => o.length >= 20 && !publicText.includes(o)).map((o) => [L.id, o]));
+      const built = walk(out).filter((f) => /\.(html|js|json|txt|xml|css|webmanifest)$/.test(f)), texts = built.map((f) => fs.readFileSync(f, "utf8"));
+      const paidPages = LS.filter((L) => !free.has(L.id) && fs.existsSync(pageOf(L.id))).length; let ol = 0;
+      for (const [id, o] of probes) texts.forEach((t, i) => { if (forms(o).some((x) => t.includes(x))) { ol++; if (ol <= 5) console.log("LEAK objective of", id, "in", path.relative(out, built[i]) + ":", o.slice(0, 50)); } });
+      const ld = (id) => { const m = fs.existsSync(pageOf(id)) ? fs.readFileSync(pageOf(id), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/s) : null; return m ? JSON.parse(m[1]) : null; };
+      const freeLd = LS.filter((L) => free.has(L.id)).map((L) => [L, ld(L.id)]), paidLd = LS.filter((L) => !free.has(L.id)).map((L) => ld(L.id)).filter(Boolean);
+      ok(r.status === 0 && /drafts shown/.test(r.stdout) && paidPages >= 150 && probes.length >= 500 && ol === 0, `no paid lesson page (PUBLISH_DRAFTS=true build: ${paidPages} paid lesson pages, ${built.length} files) holds any objective of a paid lesson (${probes.length} objectives)${r.status ? " BUILD FAILED: " + String(r.stderr).slice(-300) : ""}`);
+      ok(paidLd.length === paidPages && paidLd.every((j) => j["@type"] === "LearningResource" && j.isAccessibleForFree === false && !("teaches" in j)) && freeLd.length >= 10 && freeLd.every(([L, j]) => j && j.isAccessibleForFree === true && JSON.stringify(j.teaches) === JSON.stringify(L.objectives_ar)),
+        `JSON-LD: "teaches" only on the ${freeLd.length} free lessons (their objectives, as before), on none of the ${paidLd.length} paid ones`); }
+    finally { fs.rmSync(tdir, { recursive: true, force: true }); } }
 }
 // the Claude copies: the plain one (build.sh) and the public link (dist/app, from tools/pages/review_book.mjs when it has run). They keep the
 // airliner library by design, so only the Cessna probes and the tripwire apply. dist/review is the private review copy and is not searched.
