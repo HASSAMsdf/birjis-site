@@ -9,7 +9,8 @@
         the lab, and a link to the tour's lesson in the Cessna books (186l c7OpenLesson);
      E4 the airflow of the dock's own button (#bFlow): lanes laid out from the Cessna's meshes (c7xFlow, below).
    Its controls are a row of «المزيد» (#uiMore, the dock's own menu), drawn only while the Cessna is on screen with 3D: the dock of the
-   A380, 747 and 737 is the same markup as before. A box over the view (#c7xBox) says what is on and closes it. Every mode ends when
+   A380, 747 and 737 is the same markup as before. A box over the view (#c7xBox) says what is on and closes it: at the top on a wide
+   screen, low above the dock on a phone with the model drawn above it (c7xShift). Every mode ends when
    the aircraft changes, when the flight borrows the model (GL.lend) and on «إعادة الضبط». */
 const C7X={lab:false,a:0,B:null,cut:false,cutV:50,side:1,plane:null,cutM:null,tour:null,ts:null};
 const C7X_TXT={
@@ -255,7 +256,7 @@ const C7X_IC={lab:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curre
 function c7xUI(){
   const more=document.getElementById("uiMore"), view=document.getElementById("view"); if(!more||!view) return;
   let row=document.getElementById("c7xRow"), box=document.getElementById("c7xBox");
-  if(!c7xOn()){ if(row) row.remove(); if(box) box.remove(); const lv=document.getElementById("c7xLive"); if(lv) lv.remove(); more.classList.remove("c7x"); return; }
+  if(!c7xOn()){ if(row) row.remove(); if(box) box.remove(); const lv=document.getElementById("c7xLive"); if(lv) lv.remove(); more.classList.remove("c7x"); c7xShiftSoon(); return; }
   if(!row){ more.insertAdjacentHTML("afterbegin",`<div class="c7xRow" id="c7xRow" role="group" aria-label="${C7X_TXT.row[0]}"><div class="uiMrow">`
       +`<button type="button" id="bLab" aria-pressed="false" title="${C7X_TXT.lab[0]}">${C7X_IC.lab}<span class="bl">${C7X_TXT.lab[0]}</span></button>`
       +`<button type="button" id="bCut" aria-pressed="false" title="${C7X_TXT.cut[0]}">${C7X_IC.cut}<span class="bl">${C7X_TXT.cut[0]}</span></button></div>`
@@ -264,7 +265,7 @@ function c7xUI(){
     row=document.getElementById("c7xRow"); more.classList.add("c7x"); }
   /* the box holds buttons and the slider, so it is no live region: a hidden line beside it (#c7xLive) says each step or mode once, in
      the page's language */
-  if(!box){ view.insertAdjacentHTML("beforeend",`<div class="c7xBox" id="c7xBox" hidden></div>`); box=document.getElementById("c7xBox"); }
+  if(!box){ view.insertAdjacentHTML("beforeend",`<div class="c7xBox" id="c7xBox" hidden></div>`); box=document.getElementById("c7xBox"); c7xObs(box); }
   let live=document.getElementById("c7xLive"); if(!live){ view.insertAdjacentHTML("beforeend",`<p class="sr" id="c7xLive" role="status" aria-live="polite" data-il-skip></p>`); live=document.getElementById("c7xLive"); }
   const ts=document.getElementById("c7xTour"); if(ts){ const v=C7X.tour?C7D.tours[C7X.tour.t][0]:""; if(ts.value!==v) ts.value=v; }
   [["bLab",C7X.lab],["bCut",C7X.cut]].forEach(([id,v])=>{ const b=document.getElementById(id); if(b) b.setAttribute("aria-pressed",String(v)); });
@@ -285,7 +286,25 @@ function c7xUI(){
   const say=C7X.tour?(()=>{ const T=C7D.tours[C7X.tour.t], st=T[5][C7X.tour.i]; return ilTA(T[2],T[3])+" · "+(C7X.tour.i+1)+"/"+T[5].length+" · "+ilTA(st[2],st[3]); })()
     :[C7X.lab?ilTA(C7X_TXT.labN[0],C7X_TXT.labN[1]):"",C7X.cut?ilTA(C7X_TXT.cutN[0],C7X_TXT.cutN[1]):""].filter(Boolean).join(" ");
   if(live.textContent!==say) live.textContent=say;
+  c7xShiftSoon();
 }
+/* a phone's short view: the box sits low, just above the dock (app.html), and the model is drawn higher, centred in the part of the view
+   above the box. GL.setShift keeps what layoutShift or the home stage asked for and adds this only while nothing else moves the model up
+   or down (a card over the full-screen view does, and the box waits under it). */
+const C7X_SH={x:0,y:0,dy:0};
+function c7xDy(){
+  const box=document.getElementById("c7xBox"), view=document.getElementById("view");
+  if(!box||box.hidden||!view||view.classList.contains("uiStage")||!matchMedia("(max-width:640px)").matches) return 0;
+  const vb=view.getBoundingClientRect(), bb=box.getBoundingClientRect(), H=vb.height; if(!bb.height||!H) return 0;
+  return Math.round(Math.max(0,Math.min(0.5,(vb.bottom-bb.top)/(2*H)))*1000)/1000;   /* the share of the view the model goes up */
+}
+function c7xShift(){ const dy=c7xDy(); if(dy===C7X_SH.dy) return; C7X_SH.dy=dy; if(GLOK){ GL.setShift(C7X_SH.x,C7X_SH.y); GL.kick(); } }
+/* measured in the next frame, once the page's English (written after the box) is in it */
+let c7xShQ=0;
+function c7xShiftSoon(){ if(!c7xShQ) c7xShQ=requestAnimationFrame(()=>{ c7xShQ=0; try{ c7xShift(); }catch(e){ console.error(e); } }); }
+/* the box's height changes with the step's text and the language, the view's with the screen and the full-screen view */
+const C7X_RO=typeof ResizeObserver==="function"?new ResizeObserver(()=>c7xShiftSoon()):null;
+function c7xObs(el){ if(C7X_RO&&el) C7X_RO.observe(el); }
 const c7xMoreClose=()=>{ const m=document.getElementById("uiMore"), b=document.getElementById("uiMoreBtn"); if(m) m.hidden=true; if(b) b.setAttribute("aria-expanded","false"); };   /* a mode turned on is seen at once */
 document.addEventListener("click",e=>{
   const t=e.target&&e.target.closest&&e.target.closest("#bLab,#bCut,[data-c7x]"); if(!t) return;
@@ -313,6 +332,9 @@ document.addEventListener("input",e=>{
   const oD=syncDock;
   syncDock=function(){ oD(); try{ if(!c7xOn()) c7xOff(); c7xUI(); }catch(e){ console.error(e); } };
   if(typeof GL!=="undefined"&&GL&&GL.lend){ const oL=GL.lend; GL.lend=function(){ try{ c7xOff(); }catch(e){ console.error(e); } return oL.apply(GL,arguments); }; }
+  if(typeof GL!=="undefined"&&GL&&GL.setShift){ const oSh=GL.setShift; GL.setShift=function(x,y){ C7X_SH.x=x||0; C7X_SH.y=y||0;
+    const v=document.getElementById("view"), dy=(C7X_SH.y||(v&&v.classList.contains("uiStage")))?0:C7X_SH.dy; return oSh.call(GL,C7X_SH.x,C7X_SH.y+dy); }; }
+  c7xObs(document.getElementById("view"));
   const r=document.getElementById("bReset"); if(r) r.addEventListener("click",()=>{ try{ c7xOff(); }catch(e){ console.error(e); } });
   /* a pick through the cut: no automatic X-ray (c7xXray) */
   const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; oS.apply(this,arguments);

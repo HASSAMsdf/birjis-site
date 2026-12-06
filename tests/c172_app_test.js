@@ -380,6 +380,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('c7xTour("fuel")'); await pg.waitForTimeout(900); const tf = await tst();
     const FUEL = await pg.evaluate('[...new Set(C7D.tours.find(t=>t[0]==="fuel")[5].flatMap(s=>s[1]).map(p=>"c7_"+p))].sort()');
     ok(tf.tour && !tf.lab && tf.step === '1/5' && JSON.stringify((tf.iso || []).sort()) === JSON.stringify(FUEL) && tf.lit && tf.gl, 'E3: a system step (fuel) leaves the lab and keeps the tour\'s fuel parts solid ' + JSON.stringify([tf.step, (tf.iso || []).length]));
+    { const d = await pg.evaluate('(()=>{ const v=document.getElementById("view").getBoundingClientRect(), b=document.getElementById("c7xBox").getBoundingClientRect(); return [innerWidth,Math.round(b.top-v.top),C7X_SH.dy]; })()');
+      ok(d[0] > 640 && d[1] < 60 && d[2] === 0, 'E3 on a wide screen: the box stays at the top of the view and the model is not moved for it ' + JSON.stringify(d)); }
     for (let i = 1; i < 5; i++) { await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(250); }
     ok((await tst()).next === 'إنهاء', 'E3: the last step\'s button says «إنهاء»'); await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(500);
     ok(await pg.evaluate('!C7X.tour&&document.getElementById("c7xBox").hidden&&document.getElementById("c7xTour").value===""&&GLOK'), 'E3: «إنهاء» ends the tour and empties the menu');
@@ -862,6 +864,33 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(ac0 !== 'c172' && qc.level === 'low' && qc.map === 512 && qc.prMax <= 1 && qa.level === 'medium' && qa.map === 1024,
       'R031: on a phone reporting 2 GB the Cessna starts at low, an airliner at medium as before ' + JSON.stringify({ ac0, qc, qa }));
     errs.forEach((e) => ok(false, 'phone quality: ' + e)); await ctx.close(); }
+
+  // E1–E3 on a phone (390×844, a 358×338 view): the tour, cutaway and lab box sits low, above the dock, clear of «إخفاء المجسّم» and the
+  // readout, and the model is drawn above it: the tour's lit parts land above the box. The full-screen view with a card: the box waits
+  { const { pg, ctx, errs } = await page(null, { width: 390, height: 844 });
+    const frames = (n) => pg.evaluate((n) => new Promise((ok) => { let i = 0; const f = () => (++i >= n ? ok() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+    await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(1500);
+    const geo = () => pg.evaluate(() => { const v = document.getElementById('view').getBoundingClientRect(), R = (e) => { if (!e || e.hidden || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width ? [r.left - v.left, r.top - v.top, r.width, r.height] : null; };
+      const ids = C7X.ts && C7X.ts.ids; const lit = ids && ids.length ? GL.project(ids) : null;
+      return { h: v.height, box: R(document.getElementById('c7xBox')), hide: R(document.getElementById('uiHideView')), hud: R(document.getElementById('hud')), dock: R(document.querySelector('.view .dock')), lit: lit && [Math.round(lit.x), Math.round(lit.y)], dy: C7X_SH.dy }; });
+    const ov = (a, b) => !!(a && b && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]);
+    for (const [tag, js] of [['tour', 'c7xTour("engine")'], ['walkaround tour', 'c7xTourEnd(); c7xTour("walkaround")'], ['cutaway', 'c7xTourEnd(); c7xCut(true)'], ['lab', 'c7xCut(false); c7xLab(true)']]) {
+      await pg.evaluate(js); await frames(60); const g = await geo();
+      ok(g.box && g.hide && g.hud && g.dock && !ov(g.box, g.hide) && !ov(g.box, g.hud) && g.box[1] + g.box[3] <= g.dock[1] && g.box[1] > g.h / 3 && g.dy > 0.2,
+        `phone ${tag}: the box sits above the dock, clear of «إخفاء المجسّم» and the readout, the model moved up ` + JSON.stringify(g));
+      if (tag.includes('tour')) ok(g.lit && g.lit[1] < g.box[1], `phone ${tag}: the lit parts are drawn above the box ` + JSON.stringify([g.lit, g.box && g.box[1]])); }
+    ok(await pg.evaluate('getComputedStyle(document.querySelector("#c7xBox .c7xLab p")).display!=="none"'), 'phone lab: its note shows');
+    await pg.evaluate('c7xLab(false); c7xTour("fuel")'); await frames(30);
+    ok(await pg.evaluate('(()=>{ const b=document.querySelector("#c7xBox .c7xTh b"), s=document.querySelector("#c7xBox .c7xStep"); return getComputedStyle(b).position==="absolute"&&b.textContent.length>3&&/1\\/5/.test(s.textContent)&&s.getBoundingClientRect().width>0; })()'),
+      'phone tour: the tour\'s name stays for screen readers only, its step number shows');
+    await pg.evaluate('c7xTourEnd(); c7xCut(true); document.getElementById("bFull").click()'); await frames(40);
+    const fs = await geo();
+    await pg.evaluate('select("c7_front_spar")'); await frames(40); const fc = await geo();
+    await pg.evaluate('clearSel()'); await frames(40); const fb = await geo();
+    ok(fs.box && fs.dy > 0 && !fc.box && fc.dy === 0 && fb.box && fb.dy === fs.dy, 'phone full-screen cutaway: the box waits under a card and comes back with the model moved ' + JSON.stringify([fs.dy, fc.dy, fb.dy]));
+    await pg.evaluate('c7xCut(false)'); await frames(30);
+    ok(await pg.evaluate('C7X_SH.dy===0&&!document.getElementById("c7xBox").getBoundingClientRect().height'), 'phone: every mode off, the model is no longer moved');
+    errs.forEach((e) => ok(false, 'phone box: ' + e)); await ctx.close(); }
 
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
