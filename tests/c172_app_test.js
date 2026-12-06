@@ -106,6 +106,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
           if (++n < 160 && q.level !== 'low') requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
         const q = GL.quality(); GL.quality('auto'); return { seen, n, q, back: GL.quality() }; });
       ok(slow.seen.join() === 'high,medium,low' && slow.q.mode === 'auto' && slow.q.pr <= 0.8 + 1e-9 && slow.back.level === 'high', 'R031: on a slow device «تلقائي» goes down to 0.8, then to medium and low ' + JSON.stringify(slow));
+      // the A380, 747 and 737 keep the old «تلقائي»: on the same slow device only the pixel ratio goes down (to 0.8), their level, soft
+      // shadows and 2048 map never change by themselves; back on the Cessna, auto is at its own level again
+      const slowA = await pg.evaluate(async () => { const w = (ms) => new Promise((ok) => setTimeout(ok, ms)); setAc('b737'); await w(800); const q0 = GL.quality(), seen = [q0.level]; let n = 0;
+        await new Promise((ok) => { const f = () => { const t = performance.now(); while (performance.now() - t < 60); GL.kick(); const q = GL.quality(); if (seen[seen.length - 1] !== q.level) seen.push(q.level);
+          if (++n < 70) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
+        const q = GL.quality(); setAc('c172'); await w(1200); const c = GL.quality(); GL.quality('auto'); return { q0, seen, n, q, c }; });
+      ok(slowA.q0.level === 'high' && slowA.seen.join() === 'high' && slowA.q.pr <= 0.8 + 1e-9 && slowA.q.map === 2048 && slowA.q.soft && slowA.c.level === 'high' && slowA.c.mode === 'auto',
+        'R031: an airliner on the same slow device keeps the old «تلقائي»: only the pixel ratio goes down; its level, soft shadows and 2048 map stay ' + JSON.stringify(slowA));
       await pg.evaluate('GL.reset()'); await pg.waitForTimeout(600); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
@@ -835,11 +843,16 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       errs.forEach((e) => ok(false, 'Claude copy: ' + e)); await ctx.close(); }
   }
 
-  // R031 on a phone-sized view: «تلقائي» starts at the medium level (pixel ratio up to 1.5, a 1024 shadow map)
-  { const { pg, ctx, errs } = await page(null, { width: 390, height: 844 });
-    const q = await pg.evaluate('GL.quality()');
+  // R031 on a phone-sized view: «تلقائي» starts at the medium level (pixel ratio up to 1.5, a 1024 shadow map), as the viewer always did,
+  // even on a phone that reports 2 GB of memory; there the Cessna alone starts at low (pixel ratio up to 1, a 512 map)
+  { const { pg, ctx, errs } = await page((pg) => pg.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 2, configurable: true }); } catch (e) {} }), { width: 390, height: 844 });
+    const q = await pg.evaluate('GL.quality()'), ac0 = await pg.evaluate('S.ac');
     ok(await pg.evaluate('GLOK'), 'phone view: 3D on');
     ok(q.mode === 'auto' && q.auto === 'medium' && q.prMax <= 1.5 && (q.level !== 'medium' || q.map === 1024), 'R031: on a phone «تلقائي» starts at the medium level ' + JSON.stringify(q));
+    await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(1500); const qc = await pg.evaluate('GL.quality()');
+    await pg.evaluate(`setAc(${JSON.stringify(ac0)})`); await pg.waitForTimeout(800); const qa = await pg.evaluate('GL.quality()');
+    ok(ac0 !== 'c172' && qc.level === 'low' && qc.map === 512 && qc.prMax <= 1 && qa.level === 'medium' && qa.map === 1024,
+      'R031: on a phone reporting 2 GB the Cessna starts at low, an airliner at medium as before ' + JSON.stringify({ ac0, qc, qa }));
     errs.forEach((e) => ok(false, 'phone quality: ' + e)); await ctx.close(); }
 
   await b.close(); srv.close();

@@ -88,12 +88,15 @@ const GL = !HAS3D ? null : (()=>{
   const PHONE=(()=>{ try{ return matchMedia("(max-width:700px)").matches||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700); }catch(e){ return false; } })();
   /* (R031) three quality levels: high is the desktop tier above (pixel ratio up to 2, soft shadows, 2048 map), medium the phone tier
      (1.5, plain filtered shadows, 1024), low a weak device's (1, 512). «تلقائي» (auto, the default) starts where this viewer always
-     started (high on a desktop, medium on a phone; low only on a phone that reports 2 GB of memory or less), lowers the pixel ratio
-     on a device that cannot keep up (as before), and once it is down to 0.8 and still slow it steps down a level. A level picked by
-     hand (#bQual in «المزيد») stays as picked, with no stepping, and is kept in "atlas-q3d". Nothing is drawn while nothing moves:
-     step() renders only when the view, a part, the turn-table, an animation, the marker or the airflow changed */
+     started (high on a desktop, medium on a phone) and lowers the pixel ratio on a device that cannot keep up (as before). For the
+     Cessna only, auto also starts at low on a phone that reports 2 GB of memory or less, and once the ratio is down to 0.8 and still
+     slow it steps down a level; the A380, 747 and 737 keep the old auto (their shadows never change by themselves), and auto
+     follows the aircraft on screen (qSync). A level picked by hand (#bQual in «المزيد») is for every aircraft, stays as picked,
+     with no stepping, and is kept in "atlas-q3d". Nothing is drawn while nothing moves: step() renders only when the view, a part,
+     the turn-table, an animation, the marker or the airflow changed */
   const QL={high:{pr:2,soft:true,map:2048},medium:{pr:1.5,soft:false,map:1024},low:{pr:1,soft:false,map:512}}, QORD=["high","medium","low"];
-  const qAuto=()=>{ try{ if(PHONE&&navigator.deviceMemory&&navigator.deviceMemory<=2) return "low"; }catch(e){} return PHONE?"medium":"high"; };
+  const qC7=()=>!!(B&&B.key==="c172");
+  const qAuto=()=>{ try{ if(qC7()&&PHONE&&navigator.deviceMemory&&navigator.deviceMemory<=2) return "low"; }catch(e){} return PHONE?"medium":"high"; };
   let qMode=(()=>{ try{ const v=localStorage.getItem("atlas-q3d"); return QORD.indexOf(v)>=0?v:"auto"; }catch(e){ return "auto"; } })(), qLv=qMode==="auto"?qAuto():qMode;
   function applyQ(first,fresh){
     const q=QL[qLv], st=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
@@ -107,6 +110,7 @@ const GL = !HAS3D ? null : (()=>{
     ren.shadowMap.type=st; key.shadow.mapSize.set(q.map,q.map);
     if(!first){ slowN=0; resize(); dirty=true; shDirty=true; }
   }
+  function qSync(){ if(qMode!=="auto"||!ren) return; const w=qAuto(); if(w!==qLv){ qLv=w; applyQ(false); } }   /* the aircraft changed: auto starts at its level (a pixel ratio stepped down stays) */
   function setQ(m){
     qMode=QORD.indexOf(m)>=0?m:"auto"; try{ if(qMode==="auto") localStorage.removeItem("atlas-q3d"); else localStorage.setItem("atlas-q3d",qMode); }catch(e){}
     qLv=qMode==="auto"?qAuto():qMode; if(ren) applyQ(false,true);
@@ -282,6 +286,7 @@ const GL = !HAS3D ? null : (()=>{
     if(flowObj){ scene.remove(flowObj); flowObj=null; flowKey=null; }
     for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; for(const q in spinA) delete spinA[q]; lastDoor=-1;
     B=builds[k]||(builds[k]=buildAircraft(k));
+    qSync();
     scene.add(B.root);
     const c=B.c; R0=Math.max(c.span,c.L)*1.5;
     B.root.traverse(m=>{ if(m.material){ m.castShadow=true; m.receiveShadow=true; } });
@@ -504,7 +509,7 @@ const GL = !HAS3D ? null : (()=>{
     const busy=dirty||goal.on||vgoal||drag||pinch||lastMv||hoverPend;                         /* the viewer is being used: full rate */
     if(!busy){ const gap=(spin&&!touched)?(PHONE?44:30):95; if(t-lastStepT<gap) return; }                  /* idle: spin ~30 fps, ambient light animation ~10 fps */
     else if(renderedLast&&lastStepT&&qMode==="auto"){                                           /* adaptive resolution: only while rendering back to back, on «تلقائي» */
-      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(qLv!=="low"){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) down to 0.8 and still slow: one level down */
+      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(qLv!=="low"&&qC7()){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) the Cessna, down to 0.8 and still slow: one level down */
     }
     lastStepT=t;
     try{ step(); }catch(e){ running=false; console.error(e); H.fail(e); }
