@@ -571,6 +571,14 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         await pg.evaluate('window.__dlMode="declined"; nbStatus("")'); await pg.click('#nbList a[data-nbm]'); await pg.waitForTimeout(300);
         const st2 = await pg.evaluate('document.getElementById("nbSt").textContent');
         ok(/طلب حفظ آخر مفتوح/.test(st) && st2 === '', `${T}: a busy save says so, a declined one says nothing ` + JSON.stringify({ st, st2 }));
+        // an attachment's file name ends in its type's extension (an iPhone video is .mov, not .quicktime), and a type the page cannot
+        // hand over (rejected_extension: .ogg, .heic; not_signed: a .mov it did not sign) says so
+        const ext = await pg.evaluate('["video/quicktime","audio/mpeg","audio/mp4;codecs=mp4a.40.2","image/svg+xml","audio/ogg;codecs=opus","video/webm;codecs=vp9","image/jpeg","image/png"].map(nbExt).join()');
+        await pg.evaluate(async () => { await nbPutMedia({ id: nbId(), page: NB.cur.id, kind: 'video', mime: 'video/quicktime', blob: new Blob([new Uint8Array(16)], { type: 'video/quicktime' }), dur: 0, t: Date.now() }); await nbLoadMedia(); });
+        const mov = await pg.evaluate('(document.querySelector("#nbList a[data-nbm][download$=\\".mov\\"]")||{getAttribute:()=>null}).getAttribute("download")');
+        await pg.evaluate('window.__dlMode="rejected_extension"; nbStatus("")'); if (mov) await pg.click('#nbList a[data-nbm][download$=".mov"]'); await pg.waitForTimeout(300);
+        const st3 = await pg.evaluate('document.getElementById("nbSt").textContent'), last = await pg.evaluate('window.__saves[window.__saves.length-1].filename');
+        ok(ext === 'mov,mp3,m4a,svg,ogg,webm,jpeg,png' && /^birjis-video-\d+\.mov$/.test(mov || '') && last === mov && /لا يُحفظ داخل هذه الصفحة/.test(st3), `${T}: an attachment is named by its type's extension, and a type the page cannot hand over says so ` + JSON.stringify({ ext, mov, last, st3 }));
       }
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }

@@ -196,13 +196,19 @@ function nbExport(){
    line, and a refusal that means the capability is gone hands later clicks back to the plain links. */
 const NBDL={dl:null};
 try{ if(window.claude&&typeof window.claude.use==="function") Promise.resolve(window.claude.use("downloads")).then(d=>{ NBDL.dl=d||null; },()=>{ NBDL.dl=null; }); }catch(e){}
-const NB_DLMSG={busy:"طلب حفظ آخر مفتوح الآن. أكمله ثم أعد المحاولة.",fail:"تعذّر حفظ الملف هنا."};
-ilExtra([[NB_DLMSG.busy,"Another save is open. Finish it, then try again."],[NB_DLMSG.fail,"The file could not be saved here."]]);
+const NB_DLMSG={busy:"طلب حفظ آخر مفتوح الآن. أكمله ثم أعد المحاولة.",fail:"تعذّر حفظ الملف هنا.",type:"هذا النوع من الملفات لا يُحفظ داخل هذه الصفحة."};
+ilExtra([[NB_DLMSG.busy,"Another save is open. Finish it, then try again."],[NB_DLMSG.fail,"The file could not be saved here."],[NB_DLMSG.type,"This kind of file cannot be saved from this page."]]);
+/* an attachment's file name ends in the extension of its type (video/quicktime is .mov, audio/mpeg .mp3, audio/mp4 .m4a), not in the
+   type's second half (".quicktime", ".mpeg"), so the downloads capability's allow-list and the phone's player both know it */
+const NB_EXT={"video/webm":"webm","video/mp4":"mp4","video/quicktime":"mov","video/x-matroska":"mkv","audio/webm":"webm","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/m4a":"m4a",
+  "audio/aac":"aac","audio/mpeg":"mp3","audio/mp3":"mp3","audio/ogg":"ogg","audio/wav":"wav","audio/x-wav":"wav","audio/wave":"wav","image/jpeg":"jpeg","image/png":"png","image/webp":"webp",
+  "image/gif":"gif","image/heic":"heic","image/heif":"heif","image/svg+xml":"svg"};
+function nbExt(mime){ const t=String(mime||"").split(";")[0].trim().toLowerCase(); return NB_EXT[t]||((t.split("/")[1]||"").replace(/^x-/,"").replace(/[^a-z0-9]/g,"").slice(0,5))||"webm"; }
 /* true when the click was taken over (the link's own download is prevented); say(text) shows a refusal where the link is */
 function nbDlSave(e,filename,blob,say){
   const dl=NBDL.dl; if(!dl||typeof dl.save!=="function"||!blob) return false; e.preventDefault();
   const no=er=>{ const c=er&&er.code; if(c==="declined") return; if(/^(unavailable|not_granted|capability_disabled|capability_removed|host_unavailable)$/.test(c||"")) NBDL.dl=null;
-    try{ say(c==="rate_limited"?NB_DLMSG.busy:NB_DLMSG.fail); }catch(x){} };
+    try{ say(c==="rate_limited"?NB_DLMSG.busy:/^(rejected_extension|extension_not_enabled|not_signed)$/.test(c||"")?NB_DLMSG.type:NB_DLMSG.fail); }catch(x){} };   /* a type this page cannot hand over (.ogg, .heic; a .mov it did not sign) */
   try{ Promise.resolve(dl.save({filename,data:blob})).catch(no); }catch(er){ no(er); }
   return true;
 }
@@ -256,7 +262,7 @@ async function nbLoadMedia(){
   NB.urls.forEach(u=>URL.revokeObjectURL(u)); NB.urls=[]; const ul=document.getElementById("nbList"); if(!ul||!NB.cur) return; const ms=await nbMediaOf(NB.cur.id); if(!nbSelf()) return; NB.media=ms;
   const f=new Intl.DateTimeFormat(document.documentElement.lang==="en"?"en":"ar",{hour:"2-digit",minute:"2-digit"});
   ul.innerHTML=""; NB.murl={}; if(!ms.length){ ul.innerHTML=`<li class="nbNote">لا توجد مرفقات بهذه الصفحة بعد.</li>`; nbRenderImgs(); return; }
-  ms.forEach((m,i)=>{ const url=URL.createObjectURL(m.blob); NB.urls.push(url); NB.murl[m.id]=url; const li=document.createElement("li"), ext=(m.mime.split(";")[0].split("/")[1]||"webm").replace("x-",""), wd=m.kind==="video"?"فيديو":m.kind==="image"?"صورة":"صوت", nm=wd+" "+(i+1);
+  ms.forEach((m,i)=>{ const url=URL.createObjectURL(m.blob); NB.urls.push(url); NB.murl[m.id]=url; const li=document.createElement("li"), ext=nbExt(m.mime), wd=m.kind==="video"?"فيديو":m.kind==="image"?"صورة":"صوت", nm=wd+" "+(i+1);
     li.innerHTML=`<div class="m"><span><span>${wd}</span> ${i+1} · ${f.format(new Date(m.t))}${m.dur?" · "+nbFmt(m.dur):""}</span><span><a class="btn" download="birjis-${m.kind}-${i+1}.${ext}" href="${url}" data-nbm="${m.id}">تنزيل</a> <button type="button" class="btn" data-nbdel="${m.id}">حذف</button></span></div>${m.kind==="video"?`<video controls playsinline preload="metadata" src="${url}" aria-label="${nm}"></video>`:m.kind==="image"?`<img class="nbTh" src="${url}" alt="${nm}">`:`<audio controls preload="metadata" src="${url}" aria-label="${nm}"></audio>`}`; ul.appendChild(li); });
   nbRenderImgs();
 }
