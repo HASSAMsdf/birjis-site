@@ -42,6 +42,13 @@ fs.mkdirSync(OUT, { recursive: true });
   let S = await open(null); let G = await gate(S.pg);
   ok(G.on && G.inert && /سجّل دخولك لتبدأ/.test(G.text) && /للاستخدام التعليمي فقط/.test(G.text), '1 sign-in screen first, app inert ' + JSON.stringify({ on: G.on, inert: G.inert }));
   ok(await S.pg.evaluate('!document.getElementById("bwW")&&BW_INTRO===false'), '1 no welcome intro');
+  // 1b. the policy pages from the screen's footer, next to the notice: Arabic, reached by Tab from the language switch (focus stays in the
+  // screen: the app behind is inert), and by a tap on a phone
+  const PL = ['/privacy/', '/terms/', '/refund/'], links = () => S.pg.evaluate('[...document.querySelectorAll("#acGate .acGateFt nav.acGateLinks a")].map(a=>[a.getAttribute("href"),a.textContent.trim(),Math.round(a.getBoundingClientRect().height)])');
+  let LK = await links(); ok(LK.map((x) => x[0]).join() === PL.join() && LK.map((x) => x[1]).join() === 'الخصوصية,الشروط,سياسة الاسترجاع' && LK.every((x) => x[2] >= 44), '1b the sign-in screen links privacy, terms and refund in Arabic, 44 px tall ' + JSON.stringify(LK));
+  await S.pg.focus('#acGate [data-acglang=en]'); const tabs = [];
+  for (let i = 0; i < 3; i++) { await S.pg.keyboard.press('Tab'); tabs.push(await S.pg.evaluate('(a=>[a.getAttribute("href")||a.tagName, !!a.closest("#acGate")])(document.activeElement)')); }
+  ok(tabs.map((x) => x[0]).join() === PL.join() && tabs.every((x) => x[1]) && (await gate(S.pg)).inert, '1b Tab after the language switch goes to the three links, inside the screen, the app still inert ' + JSON.stringify(tabs));
   await S.pg.screenshot({ path: `${OUT}/gate-400.png` });
   await S.pg.click('#acGate [data-acgm=new]'); ok(/أنشئ حسابك/.test((await gate(S.pg)).text), '1 switch to «create an account»');
   await S.pg.click('#acGate [data-acgm=login]');
@@ -117,6 +124,16 @@ fs.mkdirSync(OUT, { recursive: true });
   S = await open(null, { w: 360 }); const gb = await S.pg.evaluate('(r=>[r.left,r.right])(document.querySelector(".acGateC").getBoundingClientRect())'); ok(gb[0] >= 0 && gb[1] <= 360, '9 sign-in screen fits 360 px ' + gb); await done(S, '9');
   S = await open(U({ active: false, paidUntil: 0 }), { w: 360 }); await S.pg.evaluate('acPlansOpen()'); await S.pg.waitForSelector('#acPlans[open]');
   const pb = await S.pg.evaluate('(r=>[r.left,r.right,document.getElementById("acPlans").scrollWidth<=document.getElementById("acPlans").clientWidth+1])(document.getElementById("acPlans").getBoundingClientRect())'); ok(pb[0] >= 0 && pb[1] <= 360 && pb[2], '9 subscription page fits 360 px ' + pb); await done(S, '9b');
+  // 1c. the policy links open their pages: Enter on a focused link, and a tap on a phone (390 px, touch); the Claude copy has no such pages,
+  // so its sign-in screen shows no links; in English they read Privacy, Terms, Refund policy
+  for (const [how, href] of [['Enter', '/terms/'], ['tap', '/refund/'], ['tap', '/privacy/']]) {
+    const ctx = how === 'tap' ? await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }) : null; S = await open(null, ctx ? { ctx } : {});
+    if (how === 'Enter') { await S.pg.focus(`#acGate a[href="${href}"]`); await S.pg.keyboard.press('Enter'); } else await S.pg.tap(`#acGate a[href="${href}"]`);
+    await S.pg.waitForURL((u) => u.pathname === href, { timeout: 8000 }).catch(() => {}); const at = S.pg.url().replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0];   // URL is the server's address here
+    ok(at === href, `1c ${how} on «${href}» in the sign-in screen opens it (at ${at})`); S.errs = S.errs.filter((e) => !/Failed to load resource/.test(e)); await done(S, '1c ' + how); }
+  S = await open(null, { demo: true, owner: false }); await S.pg.waitForTimeout(400); ok((await gate(S.pg)).on && await S.pg.evaluate('!document.querySelector("#acGate .acGateLinks")&&!document.querySelector("#acGate a[href^=\'/\']")'), '1c the Claude copy: the sign-in screen links no site page'); await done(S, '1c demo');
+  S = await open(null, { en: true }); const LE = await S.pg.evaluate('[...document.querySelectorAll("#acGate .acGateLinks a")].map(a=>a.getAttribute("href")+" "+a.textContent.trim())');
+  ok(LE.join() === '/privacy/ Privacy,/terms/ Terms,/refund/ Refund policy' && await S.pg.evaluate('document.querySelector("#acGate .acGateLinks").getAttribute("aria-label")') === 'Policies', '1c English: ' + JSON.stringify(LE)); await done(S, '1c en');
   await b.close(); srv.close();
   console.log(fails.length ? `ACCOUNT PAGE FAILED: ${fails.length} of ${n}` : `ACCOUNT PAGE OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
