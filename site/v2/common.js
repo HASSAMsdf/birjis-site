@@ -120,7 +120,9 @@ async function accountPage() {
   if (!m.user) return signinForm(root);
   const r = await api("/api/account"); if (r.st !== 200) { root.innerHTML = '<p class="err">تعذّر تحميل الحساب.</p>'; return; }
   const A = r.j, q = new URLSearchParams(location.search), provs = A.providers || [];
-  const row = (s) => { const e = A.ent[s.id], ok = e?.live; return `<div class="card sec" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${esc(s.summary_ar)}</p>
+  // a model name such as «G1000 NXi-style» or «737-800» must not break at its hyphen (U+2011 is the non-breaking hyphen)
+  const nbHyphen = (t) => t.replace(/(\w)-(\w)/g, "$1\u2011$2");
+  const row = (s) => { const e = A.ent[s.id], ok = e?.live; return `<div class="card sec" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
     <div class="price"><b>$${s.price_usd}</b><span>سنوياً${s.price_iqd ? ` · يُدفع <bdi>${NF.format(s.price_iqd)} IQD</bdi>` : ""}</span></div>
     <p>${ok ? `<span class="chip ok">✓ مفعّل حتى ${esc(fmtDate(e.expires_at))}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">غير مفعّل</span>'}</p>
     ${s.ready === false ? '<p class="muted">قريباً: محتوى هذا القسم قيد المراجعة، والاشتراك يفتح أول ما يُنشر.</p>' : s.sales_enabled && provs.length ? `<div class="toolbar">${provs.map((p) => `<button class="btn${p === "mock" ? " ghost" : ""}" data-buy="${s.id}" data-prov="${esc(p)}">${ok ? "جدّد سنة" : "اشترك"} · ${esc({ zaincash: "زين كاش", qicard: "كي كارد", mock: "دفع تجريبي" }[p] || p)}</button>`).join("")}</div>` : `<p class="muted">${s.sales_enabled ? "الدفع الإلكتروني غير مفعّل بعد." : "البيع غير مفتوح لهذا القسم بعد."} يمكنك التفعيل بكود.</p>`}</div>`; };
