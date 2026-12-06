@@ -831,6 +831,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         ilSetLang('en', { save: false }); const reset = LIDXC === null; ilSetLang('ar', { save: false });
         return { n: c7.length, alts: c7.filter((e) => (LESSONS[e.b][e.i].alt || '').length > 12).length, withAlt: withAlt.slice(0, 5), byId, reset }; });
       ok(sr.n === 200 && sr.alts === 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the 200 Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
+      // the top search (dir=auto): empty, its Arabic placeholder reads rtl (src/app.html :dir(rtl)>input[dir=auto]:placeholder-shown); English mode ltr; Latin typed ltr
+      const ph = await pg.evaluate(() => { const q = document.getElementById('q'), d = () => getComputedStyle(q).direction; const ar = d(); ilSetLang('en', { save: false }); const en = d(); ilSetLang('ar', { save: false });
+        const back = d(); q.value = 'abc'; const typed = d(); q.value = ''; return { ar, en, back, typed, empty: d() }; });
+      ok(ph.ar === 'rtl' && ph.en === 'ltr' && ph.back === 'rtl' && ph.typed === 'ltr' && ph.empty === 'rtl', 'the top search: empty reads rtl in Arabic and ltr in English, Latin typed ltr ' + JSON.stringify(ph));
       errs.forEach((e) => ok(false, 'website lessons: ' + e)); await ctx.close(); }
     // a lesson this deploy publishes, for a free account: the lock, no canvas, no request for its text
     { const api = []; const { pg, ctx, errs } = await page(async (pg) => {
