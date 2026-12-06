@@ -94,7 +94,7 @@ async function partPage(el) {
 ${p.inspection_ar?.length ? `<h2>نقاط الفحص (للمهندس)</h2><ul>${li(p.inspection_ar)}</ul>` : ""}${p.pilot_notes_ar?.length ? `<h2>ملاحظات الطيار</h2><ul>${li(p.pilot_notes_ar)}</ul>` : ""}
 ${p.materials_ar?.length ? `<h2>المواد</h2><ul>${li(p.materials_ar)}</ul>` : ""}${p.fasteners_ar?.length ? `<h2>المثبتات</h2><ul>${li(p.fasteners_ar)}</ul>` : ""}
 ${p.related?.length ? `<h2>قطع ذات صلة</h2><p class="chips">${p.related.map((x) => `<a class="chip" href="/c172/parts/${esc(x)}/">${esc(names[x] || x)}</a>`).join("")}</p>` : ""}
-${p.lessons?.length ? `<h2>اعرضها في الدروس</h2><p class="chips">${p.lessons.map((x) => `<a class="chip" href="/c172/lessons/${x[0] === "E" ? "engineer" : "pilot"}/${esc(x)}/"><bdi>${esc(x)}</bdi></a>`).join("")}</p>` : ""}
+${p.lessons?.length ? `<h2>اعرضها في الدروس</h2><p class="chips">${p.lessons.map((x) => `<a class="chip" href="/c172/lessons/${x[0] === "E" ? "engineer" : "pilot"}/${esc(x.toLowerCase())}/"><bdi>${esc(x)}</bdi></a>`).join("")}</p>` : ""}
 ${p.needs_review?.length ? `<section class="review"><h2>قيد التحقق</h2><ul>${p.needs_review.map((n) => `<li>${inline(n.claim_ar, F)}</li>`).join("")}</ul></section>` : ""}`;
 }
 

@@ -379,7 +379,7 @@ function c7CardHTML(p,F,state){
      keeps the lesson page's address for a new tab */
   const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
   if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
-    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
+    return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x.toLowerCase()}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
   if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
   return h;
 }

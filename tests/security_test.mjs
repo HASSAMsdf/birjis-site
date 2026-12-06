@@ -824,7 +824,7 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
 { const next = (q) => new URLSearchParams(q).get("next"), go = (q) => (typeof R.safeNext === "function" ? R.safeNext(next(q), SITE) : "(none)");
   const bad = ["next=/%5Cevil.example/", "next=/%09/evil.example/", "next=//evil.example", "next=https://evil.example/", "next=javascript:alert(1)", "next=/%0A/evil.example", ""].map(go);
   ok(bad.every((x) => x === "/account/"), "L1: an off-site ?next= (backslash, tab, //, scheme) goes to /account/ " + JSON.stringify(bad));
-  ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/E002/?a=1#q")) === "/c172/lessons/engineer/E002/?a=1#q", "L1: a path on this site is kept"); }
+  ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/e002/?a=1#q")) === "/c172/lessons/engineer/e002/?a=1#q", "L1: a path on this site is kept"); }
 
 // ---- B4: the Cessna 172 books (c7e/c7p, section 1) never enter the airliner library's files (sections 2 and 3, served by /api/legacy):
 // tools/pages/legacy_extract.mjs and legacy_split.mjs skip them and fail on a c7 key
@@ -934,7 +934,7 @@ if (fs.existsSync(site)) {
   { const { spawnSync } = await import("node:child_process"), os = await import("node:os"), tdir = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-pages-")), out = path.join(tdir, "site");
     try { fs.mkdirSync(out); for (const f of ["index.html", "_headers"]) fs.copyFileSync(path.join(site, f), path.join(out, f));
       const r = spawnSync(process.execPath, [path.join(ROOT, "tools/pages/build.mjs")], { cwd: ROOT, encoding: "utf8", env: { ...process.env, PUBLISH_DRAFTS: "true", PAGES_OUT: out } });
-      const LS = lessonFiles.map((lf) => JSON.parse(fs.readFileSync(lf, "utf8"))), pageOf = (id) => path.join(out, "c172/lessons", id[0] === "E" ? "engineer" : "pilot", id, "index.html");
+      const LS = lessonFiles.map((lf) => JSON.parse(fs.readFileSync(lf, "utf8"))), pageOf = (id) => path.join(out, "c172/lessons", id[0] === "E" ? "engineer" : "pilot", id.toLowerCase(), "index.html");
       const forms = (t) => [t, JSON.stringify(t).slice(1, -1), t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")];
       const probes = LS.filter((L) => !free.has(L.id)).flatMap((L) => (L.objectives_ar || []).filter((o) => o.length >= 20 && !publicText.includes(o)).map((o) => [L.id, o]));
       const built = walk(out).filter((f) => /\.(html|js|json|txt|xml|css|webmanifest)$/.test(f)), texts = built.map((f) => fs.readFileSync(f, "utf8"));
@@ -944,7 +944,18 @@ if (fs.existsSync(site)) {
       const freeLd = LS.filter((L) => free.has(L.id)).map((L) => [L, ld(L.id)]), paidLd = LS.filter((L) => !free.has(L.id)).map((L) => ld(L.id)).filter(Boolean);
       ok(r.status === 0 && /drafts shown/.test(r.stdout) && paidPages >= 150 && probes.length >= 500 && ol === 0, `no paid lesson page (PUBLISH_DRAFTS=true build: ${paidPages} paid lesson pages, ${built.length} files) holds any objective of a paid lesson (${probes.length} objectives)${r.status ? " BUILD FAILED: " + String(r.stderr).slice(-300) : ""}`);
       ok(paidLd.length === paidPages && paidLd.every((j) => j["@type"] === "LearningResource" && j.isAccessibleForFree === false && !("teaches" in j)) && freeLd.length >= 10 && freeLd.every(([L, j]) => j && j.isAccessibleForFree === true && JSON.stringify(j.teaches) === JSON.stringify(L.objectives_ar)),
-        `JSON-LD: "teaches" only on the ${freeLd.length} free lessons (their objectives, as before), on none of the ${paidLd.length} paid ones`); }
+        `JSON-LD: "teaches" only on the ${freeLd.length} free lessons (their objectives, as before), on none of the ${paidLd.length} paid ones`);
+      // the same build: lesson pages at lowercase paths (Netlify answers /c172/lessons/engineer/E001/ with a 301 to .../e001/), and every
+      // link, canonical, og:url and sitemap entry of a lesson uses the lowercase path of a page that exists
+      const site0 = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")).site_url.replace(/\/?$/, "/"), lp = /\/c172\/lessons\/(?:engineer|pilot)\/([^/"'#?\s<]+)\//g;
+      const dirs = ["engineer", "pilot"].flatMap((t) => fs.existsSync(path.join(out, "c172/lessons", t)) ? fs.readdirSync(path.join(out, "c172/lessons", t)).map((d) => t + "/" + d) : []);
+      const refs = texts.flatMap((t, i) => [...t.matchAll(lp)].map((m) => [path.relative(out, built[i]), m[0], m[1]])), badRef = refs.filter(([, u, id]) => id !== id.toLowerCase() || !fs.existsSync(path.join(out, u, "index.html")));
+      const heads = LS.map((L) => { const f = pageOf(L.id), t = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "", want = site0 + path.relative(out, path.dirname(f)) + "/";
+        return [L.id, (t.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] === want && (t.match(/property="og:url" content="([^"]+)"/) || [])[1] === want && want === want.toLowerCase()]; }).filter(([, good]) => !good);
+      const sm = fs.existsSync(path.join(out, "sitemap.xml")) ? [...fs.readFileSync(path.join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]*\/c172\/lessons\/(?:engineer|pilot)\/[^<]+)<\/loc>/g)].map((m) => m[1]) : [];
+      badRef.slice(0, 5).forEach((x) => console.log("BAD lesson link", x.join(" "))); heads.slice(0, 5).forEach((x) => console.log("BAD lesson canonical/og:url", x[0]));
+      ok(dirs.length === LS.length && dirs.every((d) => d === d.toLowerCase()) && refs.length >= 600 && !badRef.length && !heads.length && sm.length === LS.length && sm.every((u) => u === u.toLowerCase()),
+        `lesson URLs are lowercase: ${dirs.length} lesson folders, ${refs.length} links (none uppercase or broken), canonical and og:url of every lesson page, ${sm.length} sitemap entries`); }
     finally { fs.rmSync(tdir, { recursive: true, force: true }); } }
 }
 // the Claude copies: the plain one (build.sh) and the public link (dist/app, from tools/pages/review_book.mjs when it has run). They keep the

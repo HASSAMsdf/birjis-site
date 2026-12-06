@@ -100,7 +100,9 @@ const PUBLIC = [];   // sitemap
 const add = (p, html, prio = "0.6") => { write(p, html); PUBLIC.push([p, prio]); };
 const priceOf = (id) => PRICING.sections[String(id)];
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
-const lessonUrl = (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`;
+// lesson pages live at lowercase paths (/c172/lessons/engineer/e001/): Netlify answers an uppercase path with a 301 to the lowercase one,
+// so the canonical, og:url, sitemap and every link use it (the JSON-LD names no lesson URL). Ids stay uppercase in the APIs, the content and data-lesson.
+const lessonUrl = (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id.toLowerCase()}/`;
 const PLANE = {   // original simple silhouettes (top view), not traced from any document
   c172: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 22c7 0 10 10 10 22v36h120c6 0 8 4 8 8v4c0 4-2 6-8 6H170v34l34 6c4 1 5 3 5 6v4H111v-4c0-3 1-5 5-6l34-6v-34H30c-6 0-8-2-8-6v-4c0-4 2-8 8-8h120V44c0-12 3-22 10-22z"/><path d="M150 14h20" stroke="#3CC4C6"/></g></svg>',
   b737: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 10c6 0 9 8 9 20v52l105 34v10l-105-18v38l26 14v8l-35-8-35 8v-8l26-14v-38L46 126v-10l105-34V30c0-12 3-20 9-20z"/><ellipse cx="108" cy="104" rx="6" ry="12" stroke="#3CC4C6"/><ellipse cx="212" cy="104" rx="6" ry="12" stroke="#3CC4C6"/></g></svg>',

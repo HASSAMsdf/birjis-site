@@ -13,7 +13,7 @@ import { TOURS } from "./tours.js";
 const host = document.getElementById("v3d");
 // where the viewer's links go: the site's pages by default. A copy without the site (the owner's review copy, tools/pages/review_book.mjs)
 // sets window.BIRJIS_VIEWER_LINKS to its own views; a link set to null is not shown (the cockpit and Meyslon need the site).
-const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`, cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
+const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id.toLowerCase()}/`, cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
 // deep links: ?parts=a,b&mode=xray (the site) or the same in the hash, #parts=a,b&mode=xray (a copy where only the hash is safe to use);
 // a hash with parts= wins, so a new hash on an open page shows its parts
 const param = (k) => new URLSearchParams(/[#&]parts=/.test(location.hash) ? location.hash.slice(1) : location.search).get(k);
