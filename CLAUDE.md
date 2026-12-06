@@ -16,25 +16,28 @@
 ## الأوامر
 | الأمر | ماذا يفعل |
 |---|---|
-| `npm run build` | `build.sh` (التطبيق) ← `mksite.py` (حزمة `dist/site`) ← `legacy_split.mjs` (نصوص مكتبة الطائرات المدفوعة تخرج من الصفحة) ← `paid.mjs` (المحتوى المدفوع إلى `build/paid/content.json` داخل دالة المحتوى فقط) ← `tools/pages/build.mjs` (صفحات v2) |
-| `./check.sh` | البناء + html-validate + الروابط + validate:content + الأسرار + smoke + no3d + ai + accounts + acct_page + c172 + regression + security + check:3d |
+| `npm run build` | `build.sh` (التطبيق) ← `mksite.py` (حزمة `dist/site`) ← `legacy_split.mjs` (نصوص مكتبة الطائرات المدفوعة وتفاصيل قطعها الفرعية تخرج من الصفحة) ← `paid.mjs` (المحتوى المدفوع إلى `build/paid/content.json` داخل دالة المحتوى فقط) ← `c7_site.mjs` (أرقام دروس وقطع سيسنا التي ينشرها هذا النشر: meta في صفحة الموقع) ← `tools/pages/build.mjs` (صفحات v2) |
+| `./check.sh` | بالترتيب: `c172_gen --check` ← البناء ← c172_gen_test + fly_phys_test ← validate:content ← الأسرار ← html-validate ← الروابط ← smoke ← no3d ← ai_function ← account ← acct_page ← c172 ← c172_app ← `review_book.mjs` + c172_labs ← ai ← fly_c172_d8 ← fly_c172_d9 ← regression ← security ← v2_ui ← check:3d. اختبارات الإطارات حساسة للمعالج: لا تشغّل اختبارين بـPlaywright في الوقت نفسه |
+| `npm run test:fly` | فيزياء الطيران بلا متصفح: الطائرات الكبيرة مطابقة بالبت للّقطات، ومعايرة السيسنا. `--update`/`--update-cover` لتغيير مقصود في الطائرات الكبيرة فقط، و`--update-c172` للسيسنا |
+| `npm run review:book` | نسخة المراجعة الخاصة `dist/review` (فيها نص سيسنا المدفوع؛ لا تُنشر إلا خاصة) والنسخة العامة `dist/app`، ثم `review_book_test` (لا شيء مدفوع في `dist/app`). `npm run test:labs` = هي + مختبرات الدروس الـ200 |
 | `npm run validate:content` | المخطط، 100/100/100، المراجع، لا أرقام حرة، مصدر حكومي لكل درس. `--partial` أثناء العمل، `--only=E001,P030`، `--warn` |
 | `npm run test:security` | 401/402، عزل الأقسام، انتهاء الصلاحية، webhook مزوّر/مكرر، الأكواد، التسرب إلى `dist/site` |
 | `npm run check:3d` | مثلثات/draw calls للعارض + يكتب `content/c172/model-nodes.json` |
 | `npm run check:secrets` | قبل كل commit |
 | `PUBLISH_DRAFTS=true node tools/pages/build.mjs` | يُظهر المسودات (مثل deploy preview) |
-| `npm run legacy:extract` | فقط إذا تغيّرت دروس المكتبة القديمة في `src/js` (يحتاج Playwright) |
+| `npm run legacy:extract` | فقط إذا تغيّرت دروس المكتبة القديمة أو تفاصيل القطع الفرعية للطائرات الكبيرة في `src/js`: يكتب `content/legacy/lessons.json` و`parts.json` (يحتاج Playwright) |
 | `node tools/content/catalog_from_brief.py --check` | الكتالوجات = ملاحق البرومبت حرفياً |
 | `python3 tools/content/author_pack.py` | يحدّث حزمة الكتّاب بعد تعديل facts/glossary |
-| `node tools/legacy/c172_gen.mjs` | بعد تعديل facts/sources/glossary/الكتالوج/القطع/`render.mjs`/`model.js`: يكتب ملفات السيسنا بالتطبيق (`src/js/*.gen.js`)؛ `--check` في check.sh |
+| `node tools/legacy/c172_gen.mjs` | يكتب ملفات السيسنا المولَّدة بالتطبيق (`186g` المجسّم، `186h` البيانات العامة، `186i` القمرة، `161b` الطيران). شغّله بعد تعديل: الكتالوج، `content/c172/parts` (الوظيفة والكاميرا والتفكيك)، `cockpit.json`، `model-nodes.json`، facts/facts.d، `sources.json`، `docs/factcheck/flight-facts.md`، `site/v2/render.mjs`، `viewer/model.js`، `viewer/tours.js`، `site/v2/cockpit/`، `base.css`، `161-p8p.js` أو `123-x_fly_deck~fe.js`؛ `--check` في check.sh وvalidate:content |
 
 ## أين الأشياء
-- **التطبيق القديم** (A380/747/737، 274 درساً، القمرة، الطيران، AMM، الدفتر، ميسلون): `src/app.html` + `src/js/*` بترتيب `src/manifest.txt` (r128). ملفات v2 فيه: `186e-x_sections.js` (بطاقات الأقسام و`?ac=`)، `186f-x_legacy_paid.js` (جلب نص الدروس المدفوعة)، و`acLocked` في `186c`.
+- **التطبيق القديم** (A380/747/737 وسيسنا 172، 274 درساً للمكتبة، القمرة، الطيران، AMM، الدفتر، ميسلون): `src/app.html` + `src/js/*` بترتيب `src/manifest.txt` (r128). ملفات v2 فيه: `186e-x_sections.js` (بطاقات الأقسام و`?ac=`)، `186f-x_legacy_paid.js` (جلب نص الدروس المدفوعة)، `186f1` (تفاصيل القطع الفرعية للطائرات الكبيرة من الخادم)، و`acLocked` في `186c`.
+- **سيسنا داخل التطبيق** (الطائرة الرابعة، البادئة `c7`): `161b` (ثوابت الطيران، مولَّد)، `186g`/`186h`/`186i` (المجسّم والبيانات العامة والقمرة، مولَّدة: لا تُعدَّل باليد)، `186j` (السيسنا كطائرة: `c7State` حسب النسخة، البطاقات)، `186k` (تبويب القمرة)، `186k1`–`186k5` (مختبرات الدروس؛ `docs/C172-LABS.md`)، `186l` (كتابا الدروس)، `186m`/`186n`/`186o` (الطيران، لوحة GA، منظر المقعد)، `186p` (إضافات 3D)، `191` (روابط صفحات القسم).
 - **صفحات v2**: `site/v2/` (`render.mjs` يهرّب كل نص؛ `common.js`؛ `base.css`؛ `viewer/` عارض سيسنا على three r187؛ `cockpit/`)، ومولّدها `tools/pages/build.mjs`.
-- **المحتوى**: `content/catalog/` (عقد ثابت)، `content/c172/lessons/{engineer,pilot}/`، `content/c172/parts/`، `content/c172/cockpit.json`، `content/facts/` + `facts.d/`، `content/glossary.json` + `glossary.d/`، `content/sources.json`، `content/sections.json`، `content/zones.json`، `content/legacy/lessons.json` (نص المكتبة المدفوع؛ لا يُنشر).
+- **المحتوى**: `content/catalog/` (عقد ثابت)، `content/c172/lessons/{engineer,pilot}/`، `content/c172/parts/`، `content/c172/cockpit.json`، `content/facts/` + `facts.d/`، `content/glossary.json` + `glossary.d/`، `content/sources.json`، `content/sections.json`، `content/zones.json`، `content/legacy/lessons.json` (نص المكتبة المدفوع؛ لا يُنشر)، `content/legacy/parts.json` (تفاصيل القطع الفرعية المدفوعة؛ لا يُنشر)، `content/c172/cockpit-modes.json` (نصوص أوضاع القمرة المدفوعة).
 - **الخادم**: `netlify/functions/` — `account.mjs` (الدخول)، `ask.mjs` (ميسلون)، `commerce.mjs` (الأقسام/الحساب/الحالة/العودة/webhooks/التقدم/mock)، `checkout.mjs`، `redeem.mjs`، `admin2.mjs`، `content.mjs` (الدروس والقطع المدفوعة)، `reminders.mjs` (يومي). `netlify/lib/commerce.mjs` (الصلاحيات بكتابة شرطية)، `netlify/lib/payments/` (mock، zaincash v2، qicard، fib/paytabs مطفأة).
 - **الأسعار**: `config/pricing.json` (أو متغيرات `PRICE_IQD_1..3` و`SALES_ENABLED`). الأسرار في Netlify فقط؛ القائمة في `.env.example`.
-- **الوثائق**: `PLAN.md`، `progress.md`، `docs/OWNER-QUESTIONS.md`، `docs/REGRESSION.md`، `docs/factcheck/`، `docs/DEPLOY.md`، `TODO-VERIFY.md`.
+- **الوثائق**: `PLAN.md`، `progress.md`، `docs/OWNER-QUESTIONS.md`، `docs/REGRESSION.md`، `docs/factcheck/`، `docs/DEPLOY.md`، `docs/C172-LABS.md`، `TODO-VERIFY.md`.
 
 ## قواعد RTL
 - `<html lang="ar" dir="rtl">` في الـmarkup. CSS بخصائص منطقية فقط (`margin-inline-*`، `inset-inline-*`، `text-align:start`).
@@ -54,4 +57,4 @@
 - المحتوى المدفوع لا يدخل `dist/site` أبداً (يُختبر بـ`test:security`). الردود المدفوعة `Cache-Control: private, no-store`.
 - webhook: تحقق ← تحميل الدفعة ← مطابقة المبلغ/العملة/المستخدم ← حدث `onlyIfNew` ← منح بالـETag ← 200. لا منح بدون استعلام حالة البوابة.
 - المعاينات تكتب في مخزن `birjis-commerce-preview` (bindDeploy): دفعة mock لا تفتح الإنتاج. الـmock مطفأ في الإنتاج.
-- معروف ومتبقٍّ: تفاصيل القطع الفرعية القديمة وأوضاع القمرة المدفوعة ما زالت داخل صفحة التطبيق (انظر `docs/OWNER-QUESTIONS.md`). ترجمات الإنجليزية لدروس المكتبة المدفوعة خرجت من القاموس المضغوط (`legacy_split.mjs`) وتأتي مع الدرس.
+- الوضع اليوم (`docs/OWNER-QUESTIONS.md` §13): نصوص دروس المكتبة وتفاصيل القطع الفرعية للطائرات الكبيرة وترجماتها الإنجليزية (`legacy_split.mjs`، `/api/legacy/`)، ونصوص دروس سيسنا وبطاقات قطعها ونصوص أوضاع قمرتها (`/api/lesson/1`، `/api/part/1`، `/api/cockpit/1`) تأتي من الخادم فقط؛ ما يبقى في الصفحة هو القفل والكود التفاعلي. نسخ Claude تبقى فيها نصوص الطائرات الكبيرة (معاينات، ليست الموقع)، ونص سيسنا المدفوع في نسخة المراجعة الخاصة فقط.
