@@ -3,6 +3,7 @@
 // offline subscribers, a deployment without the function, the Claude demo copy, the return from ZainCash, English and 360 px.
 // usage: node tests/acct_page_test.js        (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const { NLFAKE } = require('./lib/nl_badge.cjs');   // the Netlify free-plan badge, faked as Netlify adds it (1d)
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', OUT = __dirname + '/acct_out';
 // v2 splits the airliner library out of the site page (tools/pages/legacy_split.mjs) and changes the locks to the three sections (tests/regression.js
 // checks those). This test keeps checking the monthly model, which the Claude copy and an unsplit package still use: it serves the page saved before the split.
@@ -26,6 +27,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await pg.route('**/api/auth/register', r => r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ user: U({ active: false, paidUntil: 0, email: 'new@example.com' }) }) }));
     await pg.route('**/api/auth/history', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ log: [{ t: Date.now() - 10 * 864e5, m: 1, how: 'zaincash' }, { t: Date.now() - 40 * 864e5, m: 1, how: 'admin' }] }) }));
     if (o.owner !== undefined) await pg.addInitScript(own => { window.claude = { use: async n => n === 'user' ? { isOwner: async () => own } : null }; }, o.owner);   // Claude's viewer: who is looking
+    if (o.split) await pg.route(u => u.pathname === '/', r => r.fulfill({ status: 200, contentType: TYPES['.html'], body: fs.readFileSync(SITE + '/index.html', 'utf8') }));   // the website's page as published (v2, split)
     if (o.demo) await pg.route(u => u.pathname === '/', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/<meta name="birjis-acct" content="[a-z]+">/, '') }); });
     await pg.goto(URL + (o.q || ''), { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof acGateSync==="function"', null, { timeout: 30000 }); await pg.waitForTimeout(900);
     if (o.en) { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); }
@@ -134,6 +136,22 @@ fs.mkdirSync(OUT, { recursive: true });
   S = await open(null, { demo: true, owner: false }); await S.pg.waitForTimeout(400); ok((await gate(S.pg)).on && await S.pg.evaluate('!document.querySelector("#acGate .acGateLinks")&&!document.querySelector("#acGate a[href^=\'/\']")'), '1c the Claude copy: the sign-in screen links no site page'); await done(S, '1c demo');
   S = await open(null, { en: true }); const LE = await S.pg.evaluate('[...document.querySelectorAll("#acGate .acGateLinks a")].map(a=>a.getAttribute("href")+" "+a.textContent.trim())');
   ok(LE.join() === '/privacy/ Privacy,/terms/ Terms,/refund/ Refund policy' && await S.pg.evaluate('document.querySelector("#acGate .acGateLinks").getAttribute("aria-label")') === 'Policies', '1c English: ' + JSON.stringify(LE)); await done(S, '1c en');
+  // 1d. the website's page as published (dist/site) with the Netlify badge (tests/lib/nl_badge.cjs fakes it): nothing of the sign-in screen is ever under it: the screen's box ends at
+  // the badge's top edge (app.html, html.nlBadge .acGate), so on first view every link, button and field in view takes a tap at its centre,
+  // and scrolled to the end a raw tap at a policy link's centre (no auto-scroll, as a finger) opens its page. Until 2026-12-06 the links,
+  // the screen's last row, sat under the badge on first view at 390x844 in English and 375x812 in Arabic, and a tap opened the badge's card
+  for (const [w, h, en] of [[390, 844, true], [375, 812, false]]) for (const href of PL) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }); await ctx.addInitScript(NLFAKE);
+    S = await open(null, { ctx, en, split: true }); await S.pg.waitForFunction('document.documentElement.classList.contains("nlBadge")', null, { timeout: 8000 }).catch(() => {});
+    const look = () => S.pg.evaluate(() => { const g = document.getElementById('acGate'), gr = g.getBoundingClientRect(), f = document.getElementById('nl-badge-frame'), bad = [];
+      for (const e of g.querySelectorAll('a[href],button,input')) { const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; if (!r.width || y < gr.top || y >= gr.bottom) continue;
+        const hit = document.elementFromPoint(x, y); if (!(hit === e || e.contains(hit))) bad.push((e.getAttribute('href') || e.textContent.trim().slice(0, 16) || e.name) + ' -> ' + (hit ? hit.tagName + '#' + hit.id : null)); }
+      return { badge: document.documentElement.classList.contains('nlBadge'), end: Math.round(gr.bottom), fTop: f ? Math.round(f.getBoundingClientRect().top) : null, scrolls: g.scrollHeight > g.clientHeight + 1, bad }; });
+    const first = await look(); await S.pg.evaluate('(g=>{ g.scrollTop=g.scrollHeight; })(document.getElementById("acGate"))'); await S.pg.waitForTimeout(300); const last = await look();
+    const c = await S.pg.evaluate((href) => { const r = document.querySelector(`#acGate a[href="${href}"]`).getBoundingClientRect(); return [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; }, href);
+    await S.pg.touchscreen.tap(c[0], c[1]); await S.pg.waitForURL((u) => u.pathname === href, { timeout: 8000 }).catch(() => {}); const at = S.pg.url().replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0];
+    ok(first.badge && first.end === first.fTop && !first.bad.length && !last.bad.length && at === href, `1d ${w}x${h} ${en ? 'English' : 'Arabic'} with the badge: the sign-in screen ends at the badge's top (${first.end} = ${first.fTop}${first.scrolls ? ', it scrolls' : ''}), everything in view takes a tap on first view and scrolled to the end, and a finger's tap at «${href}» opens it (at ${at}) ${JSON.stringify({ first: first.bad, last: last.bad })}`);
+    S.errs = S.errs.filter((e) => !/Failed to load resource/.test(e)); await done(S, '1d ' + w + ' ' + href); }
   await b.close(); srv.close();
   console.log(fails.length ? `ACCOUNT PAGE FAILED: ${fails.length} of ${n}` : `ACCOUNT PAGE OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

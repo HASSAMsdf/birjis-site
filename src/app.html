@@ -1128,7 +1128,12 @@ html.nlBadge .view.uiPeek .dock,html.nlBadge .view.fsx .dock{inset-block-end:cal
 html.nlBadge .view.uiPeek .uiMore,html.nlBadge .view.fsx .uiMore{inset-block-end:calc(76px + var(--nl-badge-h))}
 html.nlBadge .view.uiPeek .hint,html.nlBadge .view.fsx .hint{inset-block-end:calc(78px + var(--nl-badge-h))}
 html.nlBadge .fly{border-block-end:var(--nl-badge-h) solid #000}
-html.nlBadge .acGate,html.nlBadge .bwW,html.nlBadge .myAs{padding-block-end:max(16px,env(safe-area-inset-bottom),var(--nl-badge-h))}
+/* the sign-in gate scrolls above the badge: its box ends at the badge's top edge and a strip of its own background fills the badge's
+   height, so no field, button or link of the gate is ever under the badge, on first view or scrolled (until 2026-12-06 its last row, the
+   policy links, sat under the badge on first view at 390x844 in English and 375x812 in Arabic, and a tap opened the badge's card) */
+html.nlBadge .acGate{inset-block-end:var(--nl-badge-h);padding-block-end:16px}
+html.nlBadge.acGateOn body::after{content:"";position:fixed;inset-inline:0;inset-block-end:0;block-size:var(--nl-badge-h);z-index:100001;background:var(--sky2,var(--bg));border-block-start:1px solid var(--line)}
+html.nlBadge .bwW,html.nlBadge .myAs{padding-block-end:max(16px,env(safe-area-inset-bottom),var(--nl-badge-h))}
 html.nlBadge .lvSh{padding-block-end:max(24px,env(safe-area-inset-bottom),var(--nl-badge-h))}
 </style>
 
