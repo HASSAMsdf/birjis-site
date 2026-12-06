@@ -89,6 +89,11 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
       return { card: !document.querySelector('.vcard').hidden, over: shown.filter((l) => { const r = l.getBoundingClientRect(); return r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top; }).length }; });
     ok(d.y > 0 && d.top >= d.header && (Math.abs(d.top - d.header - 8) <= 2 || d.end), `anchors ${w}px: #parts=nose_gear_strut (fonts late) puts the stage 8 px below the header ${JSON.stringify(d)}`);
     ok(lab.card && !lab.over, `anchors ${w}px: with the part card open no part label overlaps it ${JSON.stringify(lab)}`); pg._errs.forEach((e) => fails.push(`anchors ${w}px deep link: ` + e)); await pg.close(); }
+  // an empty search field (dir=auto) keeps its Arabic placeholder on the right (site/v2/base.css :dir(rtl)>input[dir=auto]:placeholder-shown); Latin typed reads ltr
+  pg = await page(); await pg.goto(U + '/c172/parts/'); await pg.waitForSelector('#q');
+  { const dir = () => pg.$eval('#q', (e) => getComputedStyle(e).direction); const d0 = await dir(); await pg.fill('#q', 'abc'); const d1 = await dir(); await pg.fill('#q', ''); const d2 = await dir();
+    ok(d0 === 'rtl' && d1 === 'ltr' && d2 === 'rtl', `parts search: empty reads rtl, Latin typed ltr, cleared rtl again (${d0}, ${d1}, ${d2})`); }
+  pg._errs.forEach((e) => fails.push('parts search: ' + e)); await pg.close();
   // deep links: ?parts= (lessons on the site) and the same in the hash (#parts=, the review copy), also a new hash on the open page
   pg = await page(); await pg.goto(U + '/c172/?parts=propeller,spinner#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(800);
   const nameOf = (id) => pg.evaluate((id) => JSON.parse(document.querySelector('#v3d').dataset.parts).find((p) => p[0] === id)[1], id), h3 = () => pg.evaluate('document.querySelector(".vcard").hidden?"":document.querySelector(".vcard h3").textContent');
@@ -199,12 +204,12 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   // ---- account page («حسابي»): entitlements, renewal, prices in USD and IQD, reminder, code box, journey, payments
   pg = await page(); await pg.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: ['mock'],
     ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z', source: 'mock' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }], progress: {}, payments: [{ ref: 'BRJ-X', section_id: 1, provider: 'mock', amount: 15000, currency: 'IQD', status: 'paid', created_at: '2026-12-01T00:00:00Z' }],
-    sections: [{ id: 1, name_ar: 'سيسنا 172', summary_ar: 'وقمرة G1000 NXi-style وكلاسيكية.', price_usd: 10, price_iqd: 15000, sales_enabled: true }, { id: 2, name_ar: 'بوينغ 737', summary_ar: 'x', price_usd: 15, price_iqd: 0, sales_enabled: false }, { id: 3, name_ar: 'إيرباص A380 وبوينغ 747', summary_ar: 'x', price_usd: 20, price_iqd: 22000, sales_enabled: true, ready: false }] }) }));
+    sections: [{ id: 1, name_ar: 'سيسنا 172', summary_ar: 'وقمرة G1000 NXi-style وكلاسيكية، وA-1-B.', price_usd: 10, price_iqd: 15000, sales_enabled: true }, { id: 2, name_ar: 'بوينغ 737', summary_ar: 'x', price_usd: 15, price_iqd: 0, sales_enabled: false }, { id: 3, name_ar: 'إيرباص A380 وبوينغ 747', summary_ar: 'x', price_usd: 20, price_iqd: 22000, sales_enabled: true, ready: false }] }) }));
   await pg.goto(U + '/account/'); await pg.waitForTimeout(1500); const acc = await pg.textContent('#account');
   ok(/مفعّل حتى/.test(acc) && /جدّد سنة/.test(acc) && /\$10/.test(acc) && /15,000 IQD/.test(acc), 'account: entitlement, renewal button, USD and IQD price');
   ok(/تذكير التجديد/.test(acc) && /كود التفعيل|BRJS/.test(await pg.innerHTML('#account')) && /رحلتي/.test(acc) && /مدفوع/.test(acc), 'account: reminder, code box, journey, payment history');
   ok(/البيع غير مفتوح/.test(acc), 'account: a section not on sale says so');
-  ok(/G1000 NXi\u2011style/.test(await pg.textContent('#account [data-sec="1"] p.muted')), 'account: a model name in a section summary does not break at its hyphen (U+2011)');
+  { const sum = await pg.textContent('#account [data-sec="1"] p.muted'); ok(/G1000 NXi\u2011style/.test(sum) && /A\u20111\u2011B/.test(sum) && !/\w-\w/.test(sum), 'account: a model name in a section summary does not break at its hyphen (U+2011, also «A-1-B»)'); }
   ok(/قريباً/.test(await pg.textContent('#account [data-sec="3"]')) && !(await pg.$('[data-buy="3"]')) && !!(await pg.$('[data-buy="1"]')), 'account: a section on sale but not ready (R080) shows «قريباً» and no buy button'); pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
   // ---- the code box (answers mocked; the server side is in test:security): the owner's line, a used or wrong code, a prepaid code, the owner code
   { const acct = async (owner) => { const p = await page(); await p.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: [], ent: {}, notices: [], payments: [], sections: [] }) }));

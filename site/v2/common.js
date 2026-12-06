@@ -121,7 +121,7 @@ async function accountPage() {
   const r = await api("/api/account"); if (r.st !== 200) { root.innerHTML = '<p class="err">تعذّر تحميل الحساب.</p>'; return; }
   const A = r.j, q = new URLSearchParams(location.search), provs = A.providers || [];
   // a model name such as «G1000 NXi-style» or «737-800» must not break at its hyphen (U+2011 is the non-breaking hyphen)
-  const nbHyphen = (t) => t.replace(/(\w)-(\w)/g, "$1\u2011$2");
+  const nbHyphen = (t) => t.replace(/(?<=\w)-(?=\w)/g, "\u2011");
   const row = (s) => { const e = A.ent[s.id], ok = e?.live; return `<div class="card sec" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
     <div class="price"><b>$${s.price_usd}</b><span>سنوياً${s.price_iqd ? ` · يُدفع <bdi>${NF.format(s.price_iqd)} IQD</bdi>` : ""}</span></div>
     <p>${ok ? `<span class="chip ok">✓ مفعّل حتى ${esc(fmtDate(e.expires_at))}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">غير مفعّل</span>'}</p>
