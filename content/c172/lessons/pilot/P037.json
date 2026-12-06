@@ -32,12 +32,12 @@
   {
    "type": "text",
    "heading": "الأوزان القصوى في 172S",
-   "text": "الوزن الأقصى على الساحة (Maximum ramp weight) {{fact:weight.ramp}}، وهو الحد للتشغيل والتدرج وفحص المحرك. والوزن الأقصى للإقلاع (Maximum takeoff weight) والوزن الأقصى للهبوط (Maximum landing weight) متساويان في الفئة العادية: {{fact:weight.max_takeoff_landing}}. الفرق الصغير بين الساحة والإقلاع وقود يُستهلك قبل أن تبدأ الإقلاع.\n\nوعند الوزن الأقصى يبلغ حمل الجناح {{fact:loading.wing}}، وحمل القدرة {{fact:loading.power}}. كلما زاد الوزن زادت هاتان القيمتان، وساء الأداء."
+   "text": "الوزن الأقصى على الساحة (Maximum ramp weight) {{fact:weight.ramp}}، وهو الحد للتشغيل والتدرج وفحص المحرك. والوزن الأقصى للإقلاع (Maximum takeoff weight) والوزن الأقصى للهبوط (Maximum landing weight) متساويان في الفئة العادية (Normal category): {{fact:weight.max_takeoff_landing}}. الفرق الصغير بين الساحة والإقلاع وقود يُستهلك قبل أن تبدأ الإقلاع.\n\nوعند الوزن الأقصى يبلغ حمل الجناح {{fact:loading.wing}}، وحمل القدرة {{fact:loading.power}}. كلما زاد الوزن زادت هاتان القيمتان، وساء الأداء."
   },
   {
    "type": "text",
    "heading": "الفئة العادية وفئة المنفعة",
-   "text": "اعتُمدت 172S في فئتين. في الفئة العادية (Normal category) معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته."
+   "text": "اعتُمدت 172S في فئتين. في الفئة العادية معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته."
   },
   {
    "type": "diagram",
