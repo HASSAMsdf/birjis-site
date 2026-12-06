@@ -448,6 +448,17 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(300); const got = await pg.evaluate('S.sel'); if (got !== want) nose.push(`${id} ${side}: ${got}`); }
     const pad = await pg.evaluate(() => { select('c7_propeller'); applyFlat(); return [...document.querySelectorAll('#flat .hs.pad')].map((e) => { const c = getComputedStyle(e); return { id: e.dataset.id, fill: c.fill, stroke: c.stroke, tab: e.hasAttribute('tabindex') }; }); });
     ok(!nose.length && pad.length === 3 && pad.every((p) => /rgba\(0, 0, 0, 0\)|transparent/.test(p.fill) && p.stroke === 'none' && !p.tab), '2D nose: real clicks open the propeller, the fork, the spinner and the nose wheel; the 3 pads are never painted ' + JSON.stringify({ nose, pad }));
+    // the pads take no tap from another small part's own outline: every point inside the nose wheel's tyre, the wheel fairings and the
+    // spinner opens what is drawn there, not a pad (the fork's pad used to cover a fifth of the tyre and part of its fairing), on this
+    // phone-size plan and at 1280 px
+    const padOwn = async () => pg.evaluate(() => { const svg = document.querySelector('#flat svg'), out = {}; document.getElementById('view').scrollIntoView({ block: 'center' });
+      for (const id of ['c7_nose_wheel_tire', 'c7_wheel_fairing', 'c7_spinner']) { let tot = 0, pad = 0; svg.querySelectorAll(`.layer-ext .hs:not(.pad):not(.hit)[data-id="${id}"]`).forEach((e) => { const bb = e.getBBox(), pt = svg.createSVGPoint(), m = e.getScreenCTM();
+        for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) { pt.x = bb.x + bb.width * i / 30; pt.y = bb.y + bb.height * j / 30; if (!e.isPointInFill(pt)) continue; tot++;
+          const t = document.elementFromPoint(m.a * pt.x + m.c * pt.y + m.e, m.b * pt.x + m.d * pt.y + m.f); if (t && t.classList.contains('pad')) pad++; } }); out[id] = [tot, pad]; }
+      return out; });
+    { await pg.evaluate('clearSel(); applyFlat()'); const p400 = await padOwn(); await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(400); await pg.evaluate('applyFlat()'); const p1280 = await padOwn();
+      await pg.setViewportSize({ width: 400, height: 820 }); await pg.waitForTimeout(400);
+      ok([p400, p1280].every((o) => Object.values(o).every((v) => v[0] > 20 && v[1] === 0)), '2D nose: no pad covers the tyre, the fairings or the spinner (points inside each [total, taken by a pad]) ' + JSON.stringify({ p400, p1280 })); }
     await pg.evaluate('clearSel(); applyFlat()'); await pg.waitForTimeout(150);
     if (tap.tab) { const at = await pg.evaluate((d) => { const r = document.querySelector('#flat .layer-ext .hs:not(.hit)[data-id="c7_elevator_trim_tab"]').getBoundingClientRect(); return [r.left + d[0], r.top + d[1]]; }, tap.tab);
       await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(400); }

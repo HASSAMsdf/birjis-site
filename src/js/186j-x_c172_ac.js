@@ -225,23 +225,28 @@ const c7Thin=q=>{ const b=c7Box(q); return Math.min(b[2]-b[0],b[3]-b[1])<14; };
    sliver whose middle lies under the spinner) and the nose-gear fork (between the strut, the tyre and the fairing). A pad is an
    invisible polygon on top of the layer at an end of the part's long side ("both" ends, or the "start": the low x / y end): it reaches
    1/5 of the part's length in from that end and 10 units out (about 7 px on a phone), and 3 units beyond its two long edges, so a tap
-   beside the spinner opens the propeller and a tap just beside the nose wheel, at the fork's height, opens the fork. The pads cover
-   only empty ground or the cowling's large outline, are not drawn (inline style, so .sel never paints them) and are no keyboard stop. */
+   beside the spinner opens the propeller and a tap just beside the nose wheel, at the fork's height, opens the fork. A pad stops at the
+   box of every other small outline it would reach or touch (the spinner, the nose wheel's tyre, its fairing: their own outlines keep their
+   taps), so it covers only empty ground, the cowling's large outline and the small parts' wider tap strokes. Pads are not drawn
+   (inline style, so .sel never paints them) and are no keyboard stop. */
 const C7V_PAD={plan:{propeller:"both",nose_gear_fork:"start"}}, C7_PAD="fill:transparent;stroke:none;pointer-events:all";
-function c7Pads(q,how){
+function c7Pads(q,how,others){
   const [x0,y0,x1,y1]=c7Box(q), hz=x1-x0>=y1-y0, a0=hz?x0:y0, a1=hz?x1:y1, c0=(hz?y0:x0)-3, c1=(hz?y1:x1)+3, len=a1-a0, out=[], r=v=>Math.round(v*10)/10;
-  const pad=(s,e)=>out.push((hz?[[s,c0],[e,c0],[e,c1],[s,c1]]:[[c0,s],[c1,s],[c1,e],[c0,e]]).map(p=>r(p[0])+","+r(p[1])).join(" "));
+  const pad=(s,e)=>{ (others||[]).forEach(b=>{ const bs=hz?b[0]:b[1], be=hz?b[2]:b[3], cs=hz?b[1]:b[0], ce=hz?b[3]:b[2];   /* another small outline in the pad's way */
+      if(ce<=c0||cs>=c1||be<=s-2||bs>=e+2) return; if((bs+be)/2>=(s+e)/2) e=Math.min(e,bs-2); else s=Math.max(s,be+2); });   /* 2 units (1.5 px on a phone) clear of its edge */
+    if(e-s>=2) out.push((hz?[[s,c0],[e,c0],[e,c1],[s,c1]]:[[c0,s],[c1,s],[c1,e],[c0,e]]).map(p=>r(p[0])+","+r(p[1])).join(" ")); };
   pad(a0-10,a0+len/5); if(how==="both") pad(a1-len/5,a1+10); return out;
 }
 function c7View(k){
   if(C7V[k]) return C7V[k];
   const V=C7D.views[k], reg=[], rows=[], L={ext:["","","",""],int:["","","",""]}, PAD=C7V_PAD[k]||{}; let tx="";
+  const small=lay=>V.r.filter(r=>PARTS["c7_"+r[0]]&&(r[1]==="int")===(lay==="int")).flatMap(r=>r.slice(2).filter(c7Thin).map(q=>[r[0],c7Box(q)]));   /* the small outlines of a layer, for the pads */
   V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
     const pts=r.slice(2), b=L[r[1]==="int"?"int":"ext"];
     pts.forEach((q,i)=>{ const t=c7Thin(q);
       b[t?2:0]+=`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" ${i?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${esc(p.ar)}"`} points="${q}"/>`;
       if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`;
-      if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]]).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
+      if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]],small(r[1]).filter(o=>o[0]!==r[0]).map(o=>o[1])).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
     reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
   const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
