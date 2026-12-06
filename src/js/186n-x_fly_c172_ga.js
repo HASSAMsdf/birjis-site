@@ -30,13 +30,27 @@ function c7GaMarks(){
 /* ---------- layout: the glare shield, the PFD and the MFD in their bezels (knobs at the sides, soft keys under the screen), a narrow
    audio-panel strip between them, and the control column (flap switch over the throttle and mixture); portrait: the PFD and the engine
    strip side by side, the controls in a row under them (the stick and the throttle slider keep the bottom of the screen) ---------- */
+/* portrait: the top of the overlay's own bottom controls (166: the throttle slider #fThr, the stick #fPad), less a gap, in the panel's
+   coordinates. The control row (and the flap switch's two tap zones in it) ends above it: on a short screen (a 360x640 phone with the
+   Netlify badge's strip under the flight screen, 191a) the throttle covered the flap switch's "+" half and a tap there moved the
+   throttle. Not laid out yet: the stylesheet's sizes (bottom 12 + slider 164 + gap 4 + label 19, and the gap) */
+function c7GaBot(H){
+  try{ const o=document.getElementById("fly"), r0=o.getBoundingClientRect(); let t=H;
+    ["fThr","fPad"].forEach(id=>{ const e=document.getElementById(id), r=e&&e.getBoundingClientRect(); if(r&&r.width) t=Math.min(t,r.top-r0.top); });
+    if(t<H) return Math.floor(t)-6; }catch(e){}
+  return H-205;
+}
 function c7GaLay(W,H){
   const key=W+"|"+H+"|"+FD.big+"|"+FD.enl+"|ga|"+(document.documentElement.lang||"");
   if(FD.lay&&FD.key===key) return FD.lay; FD.key=key;
   const port=H>W*1.05, big=FD.big, L={W,H,port,fam:"ga",big,boe:false,key,d:{},bz:{},fo:{}};
   if(port){
-    const pt=Math.round(H*(big?0.33:0.40)), gh=Math.round(Math.max(22,W*0.06)), gp=4, y=pt+gh+gp, wP=Math.round((W-3*gp)*0.64), wE=W-3*gp-wP;
-    const ds=Math.max(90,Math.min(Math.round(wP*0.78),H-196-y-50)), y2=y+ds+gp, h2=Math.max(44,Math.min(84,H-196-y2));
+    /* the screens get shorter first (down to 76; 90 was the floor) and the panel starts higher only when they and the control row (44)
+       still would not fit above the bottom controls, so it covers little more of the outside view and of Meyslon's corner (103) */
+    const bot=c7GaBot(H), gh=Math.round(Math.max(22,W*0.06)), gp=4, need=gh+gp+76+gp+44;
+    let pt=Math.round(H*(big?0.33:0.40)); if(bot-pt<need) pt=Math.max(Math.round(H*0.2),bot-need);
+    const y=pt+gh+gp, wP=Math.round((W-3*gp)*0.64), wE=W-3*gp-wP;
+    const ds=Math.max(76,Math.min(Math.round(wP*0.78),bot-y-gp-44)), y2=y+ds+gp, h2=Math.max(44,Math.min(84,bot-y2));
     L.pt=pt; L.ph=H-pt; L.gh=gh; L.ds=ds; L.d.pfd={x:gp,y,w:wP,h:ds}; L.d.mfd={x:2*gp+wP,y,w:wE,h:ds}; L.ctl={x:gp,y:y2,w:W-2*gp,h:h2,row:true};
     ["pfd","mfd"].forEach(id=>{ const r=L.d[id]; L.bz[id]={x:r.x-2,y:r.y-2,w:r.w+4,h:r.h+4,k:false}; });
   } else {

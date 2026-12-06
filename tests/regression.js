@@ -621,7 +621,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
     f.srcdoc='<!doctype html><html style="background:transparent"><head><meta name="color-scheme" content="dark"></head><body style="margin:0;background:transparent"><button style="position:absolute;left:8px;top:8px;width:175px;height:38px;border-radius:999px;border:1px solid #333;background:#142b34;color:#f4f9f9">Powered by Netlify</button></body></html>';
     f.addEventListener('load',()=>setTimeout(()=>{ f.style.width='201px'; f.style.height='64px'; f.style.clipPath='path("M3 3H188V51H3Z")'; f.dataset.nlReady='1'; },150));
     document.body.appendChild(f); }; if(document.body) add(); else document.addEventListener('DOMContentLoaded',add); })();`;
-  for (const [w, h] of [[390, 844], [360, 640]]) { const T = `Netlify badge ${w}x${h}`;
+  for (const [w, h] of [[390, 844], [360, 640], [360, 576]]) { const T = `Netlify badge ${w}x${h}`;
     const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
     const covered = (pg) => pg.evaluate(() => { const f = document.getElementById('nl-badge-frame'); if (!f) return ['no badge']; const fr = f.getBoundingClientRect(), out = [];
       for (const e of document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.fth')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
@@ -652,6 +652,18 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1500); const c1 = await covered(pg);
           await pg.evaluate('setTab("learn"); uiPeekOn()'); await pg.waitForTimeout(1200); const c2 = await covered(pg);
           await pg.evaluate('uiPeekOff(); FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pg.waitForTimeout(4500); const c3 = await covered(pg);
+          // the Cessna panel's flap switch (186n c7GaLay): both tap zones lie above the throttle slider, and a tap at their centre moves
+          // the flaps one detent, never the throttle (until 2026-12-06 the badge's strip put the throttle over the "+" half at 360x640,
+          // and a tap there set the throttle to 97%)
+          const fl = [];
+          for (const want of [-1, 1]) {
+            const z = await pg.evaluate((want) => { const e = [...document.querySelectorAll('#fdLay .fdz')].find((x) => !x.hidden && x.offsetWidth && x.dataset.k === (want < 0 ? 'a:flapup' : 'a:flapdn')); if (!e) return null;
+              const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, hit = document.elementFromPoint(x, y), t = document.getElementById('fThr').getBoundingClientRect();
+              return { x, y, self: hit === e, hit: hit ? hit.tagName + '#' + hit.id : null, clear: r.bottom <= t.top || r.right <= t.left, lever: FLY.s.lever, f: FLY.s.flapsT }; }, want);
+            if (!z) { fl.push('no zone ' + want); continue; }
+            await pg.touchscreen.tap(z.x, z.y); await pg.waitForTimeout(400); const a = await pg.evaluate('({ lever: FLY.s.lever, f: FLY.s.flapsT })');
+            fl.push({ want, self: z.self, hit: z.hit, clear: z.clear, lever: [z.lever, a.lever], f: [z.f, a.f] }); }
+          ok(fl.length === 2 && fl.every((x) => x.self && x.clear && x.lever[0] === x.lever[1] && x.f[1] === x.f[0] + x.want), `${TB}: the Cessna panel's flap switch: both tap zones sit above the throttle, and a tap at their centre moves the flaps one detent (− then +), not the throttle ${JSON.stringify(fl)}`);
           await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
           ok(!c0.length && !c1.length && !c2.length && !c3.length, `${TB}: nothing of ours under the badge on Home, the 3D view, the full-screen 3D layer or in flight ${JSON.stringify({ c0, c1, c2, c3 })}`);
           await pg.evaluate('setTab("home"); document.getElementById("nl-badge-frame").remove()'); await pg.waitForTimeout(600);
