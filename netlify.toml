@@ -15,3 +15,7 @@
   PUBLISH_DRAFTS = "true"
 [context.branch-deploy.environment]
   PUBLISH_DRAFTS = "true"
+# The owner chose on 2026-12-06 to open the 200 draft Cessna lessons on the website before a human review: they show with the badge
+# «مسودة قيد المراجعة» (OWNER-QUESTIONS §20(ب)). Delete these two lines to hide them again until they are reviewed.
+[context.production.environment]
+  PUBLISH_DRAFTS = "true"
