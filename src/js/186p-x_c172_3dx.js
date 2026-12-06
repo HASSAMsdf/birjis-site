@@ -249,14 +249,17 @@ const C7X_IC={lab:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curre
 function c7xUI(){
   const more=document.getElementById("uiMore"), view=document.getElementById("view"); if(!more||!view) return;
   let row=document.getElementById("c7xRow"), box=document.getElementById("c7xBox");
-  if(!c7xOn()){ if(row) row.remove(); if(box) box.remove(); more.classList.remove("c7x"); return; }
+  if(!c7xOn()){ if(row) row.remove(); if(box) box.remove(); const lv=document.getElementById("c7xLive"); if(lv) lv.remove(); more.classList.remove("c7x"); return; }
   if(!row){ more.insertAdjacentHTML("afterbegin",`<div class="c7xRow" id="c7xRow" role="group" aria-label="${C7X_TXT.row[0]}"><div class="uiMrow">`
       +`<button type="button" id="bLab" aria-pressed="false" title="${C7X_TXT.lab[0]}">${C7X_IC.lab}<span class="bl">${C7X_TXT.lab[0]}</span></button>`
       +`<button type="button" id="bCut" aria-pressed="false" title="${C7X_TXT.cut[0]}">${C7X_IC.cut}<span class="bl">${C7X_TXT.cut[0]}</span></button></div>`
       +`<label class="uiMsel"><span>${C7X_TXT.tour[0]}</span><select id="c7xTour" aria-label="${C7X_TXT.tour[0]}"><option value="">${C7X_TXT.tourPick[0]}</option>`
       +(C7D.tours||[]).map(t=>`<option value="${c7xEsc(t[0])}">${c7xEsc(t[2])}</option>`).join("")+`</select></label></div>`);
     row=document.getElementById("c7xRow"); more.classList.add("c7x"); }
-  if(!box){ view.insertAdjacentHTML("beforeend",`<div class="c7xBox" id="c7xBox" role="status" aria-live="polite" hidden></div>`); box=document.getElementById("c7xBox"); }
+  /* the box holds buttons and the slider, so it is no live region: a hidden line beside it (#c7xLive) says each step or mode once, in
+     the page's language */
+  if(!box){ view.insertAdjacentHTML("beforeend",`<div class="c7xBox" id="c7xBox" hidden></div>`); box=document.getElementById("c7xBox"); }
+  let live=document.getElementById("c7xLive"); if(!live){ view.insertAdjacentHTML("beforeend",`<p class="sr" id="c7xLive" role="status" aria-live="polite" data-il-skip></p>`); live=document.getElementById("c7xLive"); }
   const ts=document.getElementById("c7xTour"); if(ts){ const v=C7X.tour?C7D.tours[C7X.tour.t][0]:""; if(ts.value!==v) ts.value=v; }
   [["bLab",C7X.lab],["bCut",C7X.cut]].forEach(([id,v])=>{ const b=document.getElementById(id); if(b) b.setAttribute("aria-pressed",String(v)); });
   let h="";
@@ -273,6 +276,9 @@ function c7xUI(){
     +`<button type="button" class="btn" data-c7x="cutx">${C7X_TXT.cutX[0]}</button></div></div>`;
   if(box.getAttribute("data-h")!==h){ box.setAttribute("data-h",h); box.innerHTML=h; }
   box.hidden=!h;
+  const say=C7X.tour?(()=>{ const T=C7D.tours[C7X.tour.t], st=T[5][C7X.tour.i]; return ilTA(T[2],T[3])+" · "+(C7X.tour.i+1)+"/"+T[5].length+" · "+ilTA(st[2],st[3]); })()
+    :[C7X.lab?ilTA(C7X_TXT.labN[0],C7X_TXT.labN[1]):"",C7X.cut?ilTA(C7X_TXT.cutN[0],C7X_TXT.cutN[1]):""].filter(Boolean).join(" ");
+  if(live.textContent!==say) live.textContent=say;
 }
 const c7xMoreClose=()=>{ const m=document.getElementById("uiMore"), b=document.getElementById("uiMoreBtn"); if(m) m.hidden=true; if(b) b.setAttribute("aria-expanded","false"); };   /* a mode turned on is seen at once */
 document.addEventListener("click",e=>{
@@ -290,7 +296,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{ const a=e.target&&e.target.closest&&e.target.closest("#c7xBox [data-c7lesson]"); if(a&&C7X.tour) c7xTourEnd(); });
 /* the menu starts a tour (and closes, so the tour is seen at once); the box speaks the page's language */
 document.addEventListener("change",e=>{ const t=e.target; if(!t||t.id!=="c7xTour") return; if(t.value){ c7xTour(t.value); if(C7X.tour) c7xMoreClose(); } else c7xTourEnd(); });
-document.addEventListener("il-lang",()=>{ try{ if(C7X.tour) c7xUI(); }catch(e){ console.error(e); } });
+document.addEventListener("il-lang",()=>{ try{ if(C7X.tour||C7X.lab||C7X.cut) c7xUI(); }catch(e){ console.error(e); } });
 /* the slider moves the plane (the box is not drawn again while it is dragged) */
 document.addEventListener("input",e=>{
   const t=e.target; if(!t||t.id!=="c7xCutR"||!C7X.cut) return;

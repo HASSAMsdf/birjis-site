@@ -351,6 +351,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     let t1 = await tst();
     ok(t1.tour && t1.step === '1/5' && t1.lab && t1.gl && t1.box && t1.more && t1.prev && t1.txt === ENG[5][0][2] && t1.les === 'E063', 'E3: the engine tour opens at step 1/5 in the lab, its text and its lesson link shown, «المزيد» closed ' + JSON.stringify([t1.step, t1.lab, t1.les]));
     ok(JSON.stringify(t1.grp) === JSON.stringify(ENG[5][0][1].map(p => 'c7_' + p)) && t1.lit, 'E3: the step\'s parts are lit and shown: ' + JSON.stringify(t1.grp));
+    ok(await pg.evaluate('(()=>{ const b=document.getElementById("c7xBox"), l=document.getElementById("c7xLive"); return !b.hasAttribute("aria-live")&&!b.hasAttribute("role")&&!!l&&l.getAttribute("role")==="status"&&!l.closest("#c7xBox")&&l.textContent.indexOf(" · 1/5 · ")>0&&!l.querySelector("button,input,a"); })()'),
+      'E3: the box with the buttons and the slider is no live region; a hidden status line beside it says the step (1/5)');
     await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(700); let t2 = await tst();
     ok(t2.step === '2/5' && !t2.prev && JSON.stringify(t2.grp) === JSON.stringify(ENG[5][1][1].map(p => 'c7_' + p)) && t2.lab, 'E3: «التالي» goes to step 2/5 and lights its parts');
     await pg.click('[data-c7x="tprev"]'); await pg.waitForTimeout(500); ok((await tst()).step === '1/5', 'E3: «السابق» goes back to step 1/5');
