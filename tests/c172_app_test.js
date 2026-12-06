@@ -533,6 +533,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const hit = await pg.evaluate((c) => c.filter((t) => C7_ALT.has(ilC(t))), [...chrome]), fx = await pg.evaluate('document.getElementById("t-fx").textContent.trim()');
       ok(chrome.size > 80 && !hit.length && fx === 'Fasteners', `the app's own markup keeps its English with the Cessna on screen (${chrome.size} texts; the Fasteners tab reads «${fx}») ${hit.join(' | ')}`);
       await pg.evaluate(`setAc(${JSON.stringify(ac0)})`); await pg.waitForTimeout(600); }
+    // the dock is one row inside the view: in English at 1280 px its last two labels go (a 737 and the Cessna alike), in Arabic it
+    // keeps all six (as before)
+    { const dk = async () => pg.evaluate(async () => { const r = {}; for (const ac of ['b737', 'c172']) { setAc(ac); await new Promise((ok) => setTimeout(ok, 700)); const d = document.querySelector('.view .dock'), v = document.getElementById('view').getBoundingClientRect();
+        r[ac] = { fit: d.scrollWidth <= d.clientWidth + 1 && [...d.querySelectorAll('button')].every((b) => { const q = b.getBoundingClientRect(); return q.left >= v.left - 1 && q.right <= v.right + 1; }), cls: d.className,
+          lbl: [...d.querySelectorAll('.bl')].filter((e) => e.getBoundingClientRect().width > 2).length }; } return r; });
+      const ac0 = await pg.evaluate('S.ac'), en = await dk(); await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(700); const ar = await dk(); await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(700);
+      await pg.evaluate(`setAc(${JSON.stringify(ac0)})`); await pg.waitForTimeout(600);
+      ok(Object.values(en).every((x) => x.fit && x.lbl >= 4) && Object.values(ar).every((x) => x.fit && x.lbl === 6 && x.cls === 'dock'), 'the dock fits the view at 1280 px: English drops labels from the end, Arabic keeps all six ' + JSON.stringify({ en, ar })); }
     // the dictionary replayed with every registered pair: no pair may replace an existing translation, except two older ones
     // (both from before the Cessna joined the app)
     const OLD = ['المجسّم ثلاثي الأبعاد', 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.'];

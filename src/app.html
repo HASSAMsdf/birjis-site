@@ -955,6 +955,8 @@ footer{margin-top:var(--s4)}
 .view .dock .sep{width:1px;align-self:stretch;background:var(--line);margin:8px 4px}
 .view .dock .bl,.uiMore .bl{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
 @media (max-width:1100px){.view .dock .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.view .dock button{padding:0 10px}}
+.view .dock.tight #bFull .bl,.view .dock.tight #bNote .bl,.view .dock.tight2 .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.view .dock.tight #bFull,.view .dock.tight #bNote,.view .dock.tight2 button{padding:0 10px}   /* (184) a row too wide for the view: the labels go, the last ones first */
 .uiMore{position:absolute;z-index:6;inset-inline:0;margin-inline:auto;bottom:76px;width:min(340px,calc(100% - 24px));padding:12px;border-radius:var(--r-xl);background:color-mix(in srgb,var(--panel) 93%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--glass-line);box-shadow:var(--sh3);display:grid;gap:10px;direction:rtl}
 .uiMore[hidden]{display:none}
 .uiMrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
