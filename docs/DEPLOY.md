@@ -1,6 +1,6 @@
 # النشر على Netlify
 
-العنوان الرسمي مكتوب بمكان واحد فقط: `site_url` في `site.config.json` (الآن `https://birjis3.netlify.app/`).
+العنوان الرسمي مكتوب بمكان واحد فقط: `site_url` في `site.config.json` (الآن `https://birjis.netlify.app/`، قرار المالك 2026-12-06).
 كل الروابط (canonical، صورة المشاركة، JSON-LD، `sitemap.xml`، `robots.txt`) تُبنى منه.
 
 ## 1. كيف ينزل v2 للإنتاج (بالـGit فقط)
@@ -31,7 +31,7 @@ v2 بيه دوال خادم (الدخول، الدفع، الـwebhooks، الم
 
 ## 3. العنوان الرسمي والتحويل
 
-العنوان مكتوب بمكان واحد: `site_url` بـ`site.config.json` (الآن `https://birjis3.netlify.app/`). الـGit مربوط هسه بموقع **birjis**. عندك طريقين (قرارك، البند 9 بـ`docs/OWNER-QUESTIONS.md`):
+العنوان مكتوب بمكان واحد: `site_url` بـ`site.config.json` (الآن `https://birjis.netlify.app/`: المالك اختار الطريق الأسهل يوم 2026-12-06، وbirjis3 صار بـ`old_urls`). الـGit مربوط هسه بموقع **birjis**. عندك طريقين (قرارك، البند 9 بـ`docs/OWNER-QUESTIONS.md`):
 
 - **الأسهل: birjis هو الرسمي.** غيّر `site_url` إلى `https://birjis.netlify.app/` بـcommit، وخلّي birjis3 مثل ما هو أو احذفه. ما تحتاج تحويل.
 - **birjis3 هو الرسمي (مثل البرومبت):**
@@ -72,7 +72,7 @@ v2 بيه دوال خادم (الدخول، الدفع، الـwebhooks، الم
 
 ### تفعيل الطبقة ب (مرة وحدة)
 
-1. **المفتاح:** Netlify ← موقع birjis3 ← **Site configuration ← Environment variables ← Add a variable**:
+1. **المفتاح:** Netlify ← موقع birjis (المربوط بالـGit) ← **Site configuration ← Environment variables ← Add a variable**:
    الاسم `ANTHROPIC_API_KEY` والقيمة مفتاحك من console.anthropic.com. **لا تحط المفتاح بأي ملف أو بالكود.**
 2. **حد للمصروف:** بـconsole.anthropic.com حط حد شهري للصرف (Limits). هذا هو السقف الحقيقي للكلفة.
 3. **النشر مع الدالة:** السحب والإفلات لمجلد `dist/site` **ما ينشر الدالة**. استعمل وحدة من هذني:
