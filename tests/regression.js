@@ -610,17 +610,10 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate(() => bobHostShow('', ''));
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
-  // the Netlify free-plan badge: Netlify adds <script src="/.netlify/scripts/hud?variant=public" data-account-tier="free"> to every page;
-  // it appends iframe#nl-badge-frame to <body> (position:fixed;bottom:0;right:0;z-index:2147483645), first 216x92 clipped to nothing, then,
-  // once its page has loaded, the pill's box plus padding (201x64 here, clip-path = the pill + 5 px) and data-nl-ready. This fake does the
-  // same. With it the bottom navigation's buttons (and the flight's and the full-screen 3D view's controls) must stay tappable, without it
-  // the page must be as before, and when the badge goes away the navigation goes back down.
-  const NLFAKE = `(()=>{ if(window!==window.top) return; const add=()=>{ if(document.getElementById('nl-badge-frame')) return; const f=document.createElement('iframe');
-    const base='position:fixed;bottom:0;right:0;border:0;margin:0;padding:0;background:transparent;color-scheme:dark;z-index:2147483645;';
-    f.id='nl-badge-frame'; f.title='Powered by Netlify'; f.style.cssText=base+'width:216px;height:92px;clip-path:path("M0 0Z")';
-    f.srcdoc='<!doctype html><html style="background:transparent"><head><meta name="color-scheme" content="dark"></head><body style="margin:0;background:transparent"><button style="position:absolute;left:8px;top:8px;width:175px;height:38px;border-radius:999px;border:1px solid #333;background:#142b34;color:#f4f9f9">Powered by Netlify</button></body></html>';
-    f.addEventListener('load',()=>setTimeout(()=>{ f.style.width='201px'; f.style.height='64px'; f.style.clipPath='path("M3 3H188V51H3Z")'; f.dataset.nlReady='1'; },150));
-    document.body.appendChild(f); }; if(document.body) add(); else document.addEventListener('DOMContentLoaded',add); })();`;
+  // the Netlify free-plan badge (tests/lib/nl_badge.cjs fakes it as Netlify adds it: iframe#nl-badge-frame, fixed at the bottom right,
+  // 201x64 once loaded). With it the bottom navigation's buttons (and the flight's and the full-screen 3D view's controls) must stay
+  // tappable, without it the page must be as before, and when the badge goes away the navigation goes back down.
+  const { NLFAKE } = require('./lib/nl_badge.cjs');
   for (const [w, h] of [[390, 844], [360, 640], [360, 576]]) { const T = `Netlify badge ${w}x${h}`;
     const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
     const covered = (pg) => pg.evaluate(() => { const f = document.getElementById('nl-badge-frame'); if (!f) return ['no badge']; const fr = f.getBoundingClientRect(), out = [];
@@ -650,6 +643,16 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           ok(tapped.every(([g, d]) => g === d), `${TB}: tapping «الطائرة», «تعلّم» and «الرئيسية» switches the tab ${JSON.stringify(tapped)}`);
           const c0 = await covered(pg);
           await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1500); const c1 = await covered(pg);
+          // a part's card on a phone (the collapsed sheet; 180 cardClearDock), opened with the page at the top: every button of the 3D
+          // view's dock still takes a tap (until 2026-12-06 the badge's strip lifted the sheet over Reset, Explode, X-ray, More, Full
+          // screen and Note at 360x640)
+          await pg.evaluate('window.scrollTo(0,0); select(Object.keys(PARTS)[3])'); await pg.waitForTimeout(1500);
+          const dk = await pg.evaluate(() => { const c = document.getElementById('card'), d = document.querySelector('#view .dock'), dr = d.getBoundingClientRect();
+            return { open: !c.hidden && !c.classList.contains('uiFull'), cls: c.className, card: Math.round(c.getBoundingClientRect().top), dock: Math.round(dr.bottom), y: Math.round(scrollY),
+              out: [...d.querySelectorAll('button')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(), X = (r.left + r.right) / 2, Y = (r.top + r.bottom) / 2; if (X < dr.left || X > dr.right) return null;
+                const hit = document.elementFromPoint(X, Y); return [x.id || x.textContent.trim().slice(0, 10), hit === x || x.contains(hit)]; }).filter(Boolean) }; });
+          await pg.evaluate('clearSel()'); await pg.waitForTimeout(300);
+          ok(dk.open && dk.out.length >= 5 && dk.out.every((x) => x[1]), `${TB}: a part's card open (the collapsed sheet), every button of the 3D view's dock takes a tap at its centre ${JSON.stringify(dk)}`);
           await pg.evaluate('setTab("learn"); uiPeekOn()'); await pg.waitForTimeout(1200); const c2 = await covered(pg);
           await pg.evaluate('uiPeekOff(); FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pg.waitForTimeout(4500); const c3 = await covered(pg);
           // the Cessna panel's flap switch (186n c7GaLay): both tap zones lie above the throttle slider, and a tap at their centre moves

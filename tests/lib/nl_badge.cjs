@@ -1,4 +1,4 @@
-// A fake of the Netlify free-plan badge for the Playwright tests (not a test by itself).
+// A fake of the Netlify free-plan badge, shared by tests/regression.js and tests/acct_page_test.js (not a test by itself).
 // Netlify adds <script src="/.netlify/scripts/hud?variant=public" data-account-tier="free"> to every page; it appends iframe#nl-badge-frame
 // to <body> (position:fixed;bottom:0;right:0;z-index:2147483645), first 216x92 clipped to nothing, then, once its page has loaded, the
 // pill's box plus padding (201x64 here, clip-path = the pill + 5 px) and data-nl-ready. This fake does the same (an init script: pass it

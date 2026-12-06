@@ -34,6 +34,23 @@ function select(id){
   applyFlat();
   showCard(id);
   markList();
+  cardClearDock();
+}
+/* phones: the collapsed sheet sits below the sticky viewer and must leave the viewer's dock (reset, explode, X-ray, more, full screen,
+   note) tappable. With the page at the top the viewer sits lower than where it sticks, and on a short screen (360x640 with the Netlify
+   badge, whose strip lifts the sheet by its height) the sheet's top came over the dock: the page scrolls just enough, up to where the
+   viewer sticks; if the dock is still covered, the collapsed sheet leaves out its summary, then its level line (the full card keeps both) */
+function cardClearDock(){
+  $card.classList.remove("uiTight","uiTight2");
+  if($card.hidden||$card.classList.contains("uiFull")||!$view.classList.contains("uiStick")||!matchMedia("(max-width:640px)").matches) return;
+  const d=$view.querySelector(".dock"), dr=d&&d.getBoundingClientRect(); if(!dr||!dr.height) return;
+  const H=document.documentElement.clientHeight, b=parseFloat(getComputedStyle($card).bottom)||0, top=()=>H-b-$card.offsetHeight;
+  let db=dr.bottom+6; if(db<=top()) return;
+  const se=document.scrollingElement||document.documentElement, room=$view.getBoundingClientRect().top-(parseFloat(getComputedStyle($view).top)||0);
+  const dy=Math.floor(Math.max(0,Math.min(db-top(),room,se.scrollHeight-se.clientHeight-se.scrollTop)));
+  if(dy>0){ window.scrollBy({top:dy,behavior:reduced()?"auto":"smooth"}); db-=dy; }
+  if(db>top()) $card.classList.add("uiTight");
+  if(db>top()) $card.classList.add("uiTight2");
 }
 function clearSel(){
   if(typeof edSel==="function") edSel(null);
