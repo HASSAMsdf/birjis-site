@@ -1100,6 +1100,34 @@ body .view.uiStage .c7xBox{display:none}
 .secv2p b{color:var(--ink);font-size:20px;font-family:'IBM Plex Mono',monospace}.secv2ok{color:#52C28A!important}
 .secv2f{margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}.secv2f nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}.secv2f a{color:var(--muted)}.secv2f a:hover{color:var(--ink)}.secv2f p{margin:0}
 .secv2b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.secv2b .btn{min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+/* the Netlify free-plan badge (iframe#nl-badge-frame, fixed at the bottom-right above everything, about 201x64; it cannot be hidden on the free tier):
+   191a-x_nl_badge.js sets html.nlBadge and --nl-badge-h, and our bottom controls move above it. Without the badge none of this applies. */
+@media (max-width:999px){
+  html.nlBadge .uiNav{padding-block-end:max(env(safe-area-inset-bottom),var(--nl-badge-h))}
+  html.nlBadge{--bob-bottom:calc(var(--nav-h) + 12px + var(--nl-badge-h))}
+  html.nlBadge .app{padding-block-end:calc(var(--nav-h) + 28px + max(env(safe-area-inset-bottom),var(--nl-badge-h)))}
+  html.nlBadge body .fgo{inset-block-end:calc(var(--nav-h) + max(env(safe-area-inset-bottom),var(--nl-badge-h)) + 8px)}
+  html.nlBadge .idSkip{inset-block-end:calc(var(--nav-h) + 16px + max(env(safe-area-inset-bottom),var(--nl-badge-h)))}
+}
+@media (max-width:899px){html.nlBadge .idHero,html.nlBadge .idCh{padding-block-end:calc(var(--nav-h) + 22px + var(--nl-badge-h))}}
+@media (max-width:640px){
+  html.nlBadge .view .card{inset-block-end:calc(var(--nav-h) + max(env(safe-area-inset-bottom),var(--nl-badge-h)) + 8px)}
+  html.nlBadge .view.uiPeek .card{inset-block-end:calc(max(env(safe-area-inset-bottom),var(--nl-badge-h)) + 8px)}
+  html.nlBadge .view .card.uiFull{max-height:min(calc(76vh - var(--nl-badge-h)),calc(100dvh - 150px - var(--nl-badge-h)))}
+  html.nlBadge .view.uiPeek .c7xBox,html.nlBadge .view.fsx .c7xBox{inset-block-end:calc(76px + var(--nl-badge-h))}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:999px){html.nlBadge .view:not(.uiPeek):not(.fsx){height:calc(100vh - 70px - var(--nav-h) - var(--nl-badge-h));height:calc(100dvh - 70px - var(--nav-h) - var(--nl-badge-h))}}
+@media (min-width:1000px){
+  html.nlBadge .app{padding-block-end:calc(48px + var(--nl-badge-h))}
+  html.nlBadge body .fgo{inset-block-end:calc(12px + var(--nl-badge-h))}
+}
+/* the full-screen layers: the 3D view opened from a lesson or in full screen, the flight, and the screens that scroll inside themselves */
+html.nlBadge .view.uiPeek .dock,html.nlBadge .view.fsx .dock{inset-block-end:calc(12px + var(--nl-badge-h))}
+html.nlBadge .view.uiPeek .uiMore,html.nlBadge .view.fsx .uiMore{inset-block-end:calc(76px + var(--nl-badge-h))}
+html.nlBadge .view.uiPeek .hint,html.nlBadge .view.fsx .hint{inset-block-end:calc(78px + var(--nl-badge-h))}
+html.nlBadge .fly{border-block-end:var(--nl-badge-h) solid #000}
+html.nlBadge .acGate,html.nlBadge .bwW,html.nlBadge .myAs{padding-block-end:max(16px,env(safe-area-inset-bottom),var(--nl-badge-h))}
+html.nlBadge .lvSh{padding-block-end:max(24px,env(safe-area-inset-bottom),var(--nl-badge-h))}
 </style>
 
 <div class="uiSky" aria-hidden="true"><i class="uiCl uiCl1"></i><i class="uiCl uiCl2"></i><i class="uiCl uiCl3"></i><i class="uiSt"></i></div>

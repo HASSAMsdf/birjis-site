@@ -198,3 +198,8 @@ main{flex:1;padding-block-end:40px}
 .cockpit-app[data-theme="light"] .chip{color:var(--ink)}.cockpit-app[data-theme="light"] .ck-zoom button{background:rgba(255,255,255,.92)}
 .cockpit-app[data-theme="light"] .card:hover{border-color:var(--line)}.cockpit-app[data-theme="light"] .fact{background:rgba(163,95,0,.08);border-color:rgba(163,95,0,.3)}
 .vbar .vlink{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:19px}.vbar .vlink:hover{background:var(--panel2)}
+/* the Netlify free-plan badge (iframe#nl-badge-frame, fixed at the bottom-right above everything, about 201x64; common.js sets html.nlBadge and
+   --nl-badge-h): the end of the page and the full-screen viewer's bar, ⋯ panel and part card stay above it. Without the badge none of this applies. */
+html.nlBadge body{padding-block-end:var(--nl-badge-h)}
+html.nlBadge .vwrap.vfull{border-block-end:var(--nl-badge-h) solid #09090b}
+html.nlBadge .vwrap.vfull .vstage{height:calc(100vh - var(--nl-badge-h))}

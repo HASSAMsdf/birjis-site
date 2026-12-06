@@ -610,6 +610,57 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate(() => bobHostShow('', ''));
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
+  // the Netlify free-plan badge: Netlify adds <script src="/.netlify/scripts/hud?variant=public" data-account-tier="free"> to every page;
+  // it appends iframe#nl-badge-frame to <body> (position:fixed;bottom:0;right:0;z-index:2147483645), first 216x92 clipped to nothing, then,
+  // once its page has loaded, the pill's box plus padding (201x64 here, clip-path = the pill + 5 px) and data-nl-ready. This fake does the
+  // same. With it the bottom navigation's buttons (and the flight's and the full-screen 3D view's controls) must stay tappable, without it
+  // the page must be as before, and when the badge goes away the navigation goes back down.
+  const NLFAKE = `(()=>{ if(window!==window.top) return; const add=()=>{ if(document.getElementById('nl-badge-frame')) return; const f=document.createElement('iframe');
+    const base='position:fixed;bottom:0;right:0;border:0;margin:0;padding:0;background:transparent;color-scheme:dark;z-index:2147483645;';
+    f.id='nl-badge-frame'; f.title='Powered by Netlify'; f.style.cssText=base+'width:216px;height:92px;clip-path:path("M0 0Z")';
+    f.srcdoc='<!doctype html><html style="background:transparent"><head><meta name="color-scheme" content="dark"></head><body style="margin:0;background:transparent"><button style="position:absolute;left:8px;top:8px;width:175px;height:38px;border-radius:999px;border:1px solid #333;background:#142b34;color:#f4f9f9">Powered by Netlify</button></body></html>';
+    f.addEventListener('load',()=>setTimeout(()=>{ f.style.width='201px'; f.style.height='64px'; f.style.clipPath='path("M3 3H188V51H3Z")'; f.dataset.nlReady='1'; },150));
+    document.body.appendChild(f); }; if(document.body) add(); else document.addEventListener('DOMContentLoaded',add); })();`;
+  for (const [w, h] of [[390, 844], [360, 640]]) { const T = `Netlify badge ${w}x${h}`;
+    const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
+    const covered = (pg) => pg.evaluate(() => { const f = document.getElementById('nl-badge-frame'); if (!f) return ['no badge']; const fr = f.getBoundingClientRect(), out = [];
+      for (const e of document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.fth')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+        const l = Math.max(r.left, fr.left), t = Math.max(r.top, fr.top), rr = Math.min(r.right, fr.right), bb = Math.min(r.bottom, fr.bottom); if (rr - l < 1 || bb - t < 1) continue;
+        f.style.visibility = 'hidden'; const x = document.elementFromPoint((l + rr) / 2, (t + bb) / 2); f.style.visibility = ''; if (x && (x === e || e.contains(x))) out.push(e.tagName + (e.id ? '#' + e.id : '') + ':' + (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 20)); }
+      return out; });
+    for (const badge of [false, true]) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }), pg = await ctx.newPage(), errs = [], TB = `${T} ${badge ? 'with the badge' : 'without it'}`;
+      pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+      try {
+        await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+        await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        if (badge) await pg.addInitScript(NLFAKE);
+        await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
+        const st = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), v: document.documentElement.style.getPropertyValue('--nl-badge-h'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom,
+          f: (() => { const f = document.getElementById('nl-badge-frame'); if (!f) return null; const r = f.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })() }));
+        const nav = await navAt(pg);
+        if (!badge) { ok(!st.cls && !st.v && st.pb === '0px' && !st.f && nav.length === 5 && nav.every((n) => n.r[3] === h), `${TB}: no html.nlBadge, no --nl-badge-h, the navigation's five buttons sit on the bottom edge as before ${JSON.stringify({ st, nav })}`); }
+        else {
+          ok(st.cls && st.v === '64px' && st.pb === '64px' && JSON.stringify(st.f) === JSON.stringify([w - 201, h - 64, w, h]), `${TB}: the page measured the badge (html.nlBadge, --nl-badge-h 64px) and the navigation reserves its height ${JSON.stringify(st)}`);
+          const hits = await pg.evaluate((nav) => nav.map((n) => { const x = (n.r[0] + n.r[2]) / 2, y = (n.r[1] + n.r[3]) / 2, e = document.elementFromPoint(x, y), btn = e && e.closest('.uiNav .tg'); return btn ? btn.dataset.g : (e ? e.tagName + '#' + e.id : 'none'); }), nav);
+          ok(nav.length === 5 && hits.join() === nav.map((n) => n.g).join() && nav.every((n) => n.r[3] <= h - 64), `${TB}: the centre of every navigation button hits that button, all above the badge ${JSON.stringify({ hits, nav: nav.map((n) => n.t + ' ' + n.r.join(',')) })}`);
+          const tapped = [];
+          for (const g of ['plane', 'learn', 'home']) { const n = nav.find((x) => x.g === g); await pg.touchscreen.tap((n.r[0] + n.r[2]) / 2, (n.r[1] + n.r[3]) / 2); await pg.waitForTimeout(900); tapped.push([g, await pg.evaluate('document.body.dataset.dest')]); }
+          ok(tapped.every(([g, d]) => g === d), `${TB}: tapping «الطائرة», «تعلّم» and «الرئيسية» switches the tab ${JSON.stringify(tapped)}`);
+          const c0 = await covered(pg);
+          await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1500); const c1 = await covered(pg);
+          await pg.evaluate('setTab("learn"); uiPeekOn()'); await pg.waitForTimeout(1200); const c2 = await covered(pg);
+          await pg.evaluate('uiPeekOff(); FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pg.waitForTimeout(4500); const c3 = await covered(pg);
+          await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
+          ok(!c0.length && !c1.length && !c2.length && !c3.length, `${TB}: nothing of ours under the badge on Home, the 3D view, the full-screen 3D layer or in flight ${JSON.stringify({ c0, c1, c2, c3 })}`);
+          await pg.evaluate('setTab("home"); document.getElementById("nl-badge-frame").remove()'); await pg.waitForTimeout(600);
+          const back = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom }));
+          const nav2 = await navAt(pg);
+          ok(!back.cls && back.pb === '0px' && nav2.every((n) => n.r[3] === h), `${TB}: when the badge goes away the navigation goes back to the bottom edge ${JSON.stringify({ back, nav2: nav2.map((n) => n.r[3]) })}`);
+        }
+      } catch (e) { fails.push(`${TB}: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`${TB}: ${e}`)); await ctx.close(); } }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
