@@ -88,41 +88,54 @@ let out = code; for (const [s, e, r] of edits) out = out.slice(0, s) + r + out.s
 const pleft = [...PIDS].filter((id) => out.includes(PT[id].sum));
 if (pleft.length) { console.error(`legacy split FAILED: the detail of ${pleft.length} sub-parts is still in the page (${pleft.slice(0, 5).join(", ")})`); process.exit(1); }
 // 2b) the English layer: the translations of the paid lessons leave the page's compressed dictionary (const ILDATA, keyed by the
-//     hash of the canonical Arabic text) and are served with the lesson. Only strings of 25+ characters that no longer occur
-//     anywhere in the page move, so the English of the free lessons and of the rest of the app is untouched.
+//     hash of the canonical Arabic text) and are served with the lesson: every entry keyed by a piece of the paid text (the whole
+//     strings and every piece the page's translation layer cuts them into), unless free text of the page can ask for the same key or
+//     the Arabic piece occurs in the page, so the English of the free lessons and of the rest of the app is untouched.
 const I18N = fs.readFileSync(path.join(ROOT, "src/js/138-x_fly_gate~i18n.js"), "utf8");
 const { ilH, ilC } = new Function(I18N.match(/function ilH\(s\)\{[\s\S]*?\n\}/)[0] + "\n" + I18N.match(/function ilC\(s,html\)\{[\s\S]*?\n\}/)[0] + "\nreturn { ilH, ilC };")();   // the page's own hash, not a copy
 const IM = out.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+/=]+)"\}/);
 if (!IM) { console.error("legacy split FAILED: the English dictionary (const ILDATA) was not found in the page"); process.exit(1); }
 const DICT = JSON.parse(zlib.inflateRawSync(Buffer.from(IM[2], "base64")).toString("utf8"));
 const strsOf = (o, a = []) => { if (typeof o === "string") a.push(o); else if (Array.isArray(o)) o.forEach((x) => strsOf(x, a)); else if (o && typeof o === "object") Object.values(o).forEach((x) => strsOf(x, a)); return a; };
+// The keys the page can look up for a text: the text whole (as plain text and as HTML: ilMixed() asks for an inline run with its tags),
+// the parts between tags, and every piece ilTrans() cuts them into (sentences, the IL_LV separators, trailing punctuation, a leading
+// separator, a trailing "·", "number + word", bidi marks removed). The free text's keys (live) are exactly these and never move. A paid
+// text gives more: also its text without the tags and the pieces around Latin runs and parenthesised groups (the dictionary's extractor
+// wrote those as entries of their own, some holding the whole paid sentence's English), so all of them move with its lesson / sub-part.
+const AR = /[ء-ي]/, LV = [/( · | — | \| |\n)/, /( \/ | – | - | \+ | ← | → )/, /(، |, |؛ )/, /(: )/];
+const LATIN = [/\([^)]*\)/g, /[A-Za-z][A-Za-z0-9 _.,'’\-\/=+*^()]*[A-Za-z0-9)]/g, /[()]/g];
+const breakdown = (c, add, d, paid) => { if (!c || !AR.test(c) || !add(c, d) || d > 4) return;
+  for (const x of c.split(/(?<=[.!?؟])\s+/)) if (x !== c) breakdown(x, add, d + 1, paid);
+  for (const L of LV) { const p = c.split(L); if (p.length >= 3) p.forEach((x, i) => { if (!(i % 2)) breakdown(x.trim(), add, d + 1, paid); }); }
+  let m = /^(.*?)([:؟?!.…،؛]+)$/.exec(c); if (m && m[1]) breakdown(m[1], add, d + 1, paid);
+  m = /^([،؛,;·•]\s*)([\s\S]+)$/.exec(c); if (m) breakdown(m[2], add, d + 1, paid);
+  m = /^([\s\S]+?)(\s*[·•]\s*)$/.exec(c); if (m) breakdown(m[1], add, d + 1, paid);
+  m = /^(\d[\d.,]*)\s+([^\d].*)$/.exec(c); if (m) breakdown(m[2], add, d + 1, paid);
+  const nb = c.replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/g, ""); if (nb !== c) breakdown(ilC(nb), add, d + 1, paid);
+  if (paid) for (const R of LATIN) { const p = c.split(R); if (p.length > 1) for (const x of p) { const t = ilC(x); if (t && t !== c) breakdown(t, add, d + 1, paid); } } };
+const textKeys = (s, add, paid) => { if (typeof s === "string" && AR.test(s)) for (const part of new Set([s, ...s.split(/<[^>]+>/), ...(paid ? [s.replace(/<[^>]+>/g, " ")] : [])])) for (const h of [false, true]) breakdown(ilC(part, h), add, 0, paid); };
+// 2b') the keys free text can ask for: any Arabic text the split page holds (script literals and template pieces, the markup's text and
+//      attributes), broken down as above. Computed before anything moves.
+const live = new Set();
+const liveAdd = (c, d) => { const k = ilH(c); if (live.has(k) && d > 0) return false; live.add(k); return true; };
+(function walkL(n) { if (!n || typeof n.type !== "string") return; if (n.type === "Literal") textKeys(n.value, liveAdd); else if (n.type === "TemplateElement") textKeys(n.value.cooked, liveAdd);
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walkL); else if (v && typeof v === "object" && typeof v.type === "string") walkL(v); } })(acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" }));
+{ const rest = html.slice(0, sStart) + html.slice(sEnd); for (const m of rest.matchAll(/>([^<>]+)</g)) textKeys(m[1], liveAdd); for (const m of rest.matchAll(/="([^"]*)"|'([^'\n]*)'/g)) textKeys(m[1] ?? m[2], liveAdd); }
+// a dictionary entry moves with a paid lesson / sub-part when its key is the hash of a piece of that paid text, no free text asks for
+// that key, and the Arabic piece itself occurs nowhere in the split page
+const paidKeys = (strs) => { const m = {}, seen = new Set();
+  for (const s of strs) textKeys(s, (c, d) => { const k = ilH(c); if (seen.has(k) && d > 0) return false; seen.add(k);
+    if (DICT.d[k] != null && !live.has(k) && !out.includes(c)) m[k] = DICT.d[k]; return true; }, true);
+  return m; };
 const en = {};
-for (const h of paidHand) { const m = {};
-  for (const s of strsOf(h.f)) for (const c of new Set([ilC(s, false), ilC(s, true), ...s.split(/<[^>]+>/).map((x) => ilC(x, false))]))
-    if (c.length >= 25 && /[ء-ي]/.test(c) && !out.includes(c)) { const id = ilH(c); if (DICT.d[id] != null) m[id] = DICT.d[id]; }
-  if (Object.keys(m).length) en[h.b + ":" + h.i] = m; }
+for (const h of paidHand) { const m = paidKeys(strsOf(h.f)); if (Object.keys(m).length) en[h.b + ":" + h.i] = m; }
 // the sub-parts' English: their summary, the Arabic of each component, each fastener note and inspection point
 const pen = {};
-for (const id of PIDS) { const P = PT[id], m = {};
-  for (const s of [P.sum, ...P.comps.flat(), ...P.fast.map((x) => x[1]), ...P.insp]) if (typeof s === "string") for (const c of new Set([ilC(s, false), ilC(s, true)]))
-    if (c.length >= 25 && /[ء-ي]/.test(c) && !out.includes(c)) { const k = ilH(c); if (DICT.d[k] != null) m[k] = DICT.d[k]; }
-  if (Object.keys(m).length) pen[id] = m; }
+for (const id of PIDS) { const P = PT[id], m = paidKeys([P.sum, ...P.comps.flat(), ...P.fast.map((x) => x[1]), ...P.insp]); if (Object.keys(m).length) pen[id] = m; }
 let enMoved = 0, penMoved = 0; for (const m of Object.values(en)) for (const id of Object.keys(m)) if (id in DICT.d) { delete DICT.d[id]; enMoved++; }
 for (const m of Object.values(pen)) for (const k of Object.keys(m)) if (k in DICT.d) { delete DICT.d[k]; penMoved++; }
 // 2c) the same English can also sit under an older key of the dictionary: the hash of an earlier wording of the Arabic, which no text
-//     of the page looks up any more. Those copies leave too. A key stays when the page can still ask for it: the hash of any Arabic
-//     text the split page holds (script literals and template pieces, the markup's text and attributes) or of a piece ilTrans() cuts
-//     it into (tag parts, sentences, the IL_LV separators, a leading separator or trailing punctuation).
-const live = new Set(), AR = /[ء-ي]/, LV = [/( · | — | \| |\n)/, /( \/ | – | - | \+ | ← | → )/, /(، |, |؛ )/, /(: )/];
-const liveAdd = (c, d) => { if (!c || !AR.test(c)) return; const k = ilH(c); if (live.has(k) && d > 0) return; live.add(k); if (d > 4) return;
-  for (const s of c.split(/(?<=[.!?؟])\s+/)) if (s !== c) liveAdd(s, d + 1);
-  for (const L of LV) { const p = c.split(L); if (p.length >= 3) p.forEach((x, i) => { if (!(i % 2)) liveAdd(x.trim(), d + 1); }); }
-  let m = /^(.*?)([:؟?!.…،؛]+)$/.exec(c); if (m && m[1]) liveAdd(m[1], d + 1);
-  m = /^([،؛,;·•]\s*)([\s\S]+)$/.exec(c); if (m) liveAdd(m[2], d + 1); };
-const liveText = (s) => { if (typeof s === "string" && AR.test(s)) for (const part of new Set([s, ...s.split(/<[^>]+>/)])) for (const h of [false, true]) liveAdd(ilC(part, h), 0); };
-(function walkL(n) { if (!n || typeof n.type !== "string") return; if (n.type === "Literal") liveText(n.value); else if (n.type === "TemplateElement") liveText(n.value.cooked);
-  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walkL); else if (v && typeof v === "object" && typeof v.type === "string") walkL(v); } })(acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" }));
-{ const rest = html.slice(0, sStart) + html.slice(sEnd); for (const m of rest.matchAll(/>([^<>]+)</g)) liveText(m[1]); for (const m of rest.matchAll(/="([^"]*)"|'([^'\n]*)'/g)) liveText(m[1] ?? m[2]); }
+//     of the page looks up any more (not live). Those copies leave too.
 const movedVals = new Set([...Object.values(en), ...Object.values(pen)].flatMap((m) => Object.values(m)));
 let staleMoved = 0; for (const k of Object.keys(DICT.d)) if (movedVals.has(DICT.d[k]) && !live.has(k)) { delete DICT.d[k]; staleMoved++; }
 // what the page may still say in English: a moved value that remains under a live key (free text that reads the same); none today

@@ -907,7 +907,23 @@ if (fs.existsSync(site)) {
     const vals = new Set(im ? Object.values(JSON.parse(dict).d || {}) : []), free = new Set(LJ.free_en || []);
     const moved = [...new Set([...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})].flatMap((m) => Object.values(m)))];
     const stale = moved.filter((v) => vals.has(v) && !free.has(v)); stale.slice(0, 5).forEach((v) => console.log("LEAK moved English under another key:", v.slice(0, 50)));
-    ok(vals.size > 5000 && moved.length > 2500 && stale.length === 0, `no moved English (${moved.length} lesson and sub-part translations) under any other key of the site page's dictionary (${free.size} kept as free text)`); }
+    ok(vals.size > 5000 && moved.length > 2500 && stale.length === 0, `no moved English (${moved.length} lesson and sub-part translations) under any other key of the site page's dictionary (${free.size} kept as free text)`);
+    // not only whole sentences: ANY value of 40+ characters left in the dictionary that is a piece of the paid English (a lesson's or a
+    // sub-part's) fails, free_en or not. Until 2026-12-06 385 such pieces (cut around Latin runs, sentences, separators) stayed in the page.
+    const paidCat = moved.join("\u0001"), pieces = (d) => Object.entries(d).filter(([, v]) => typeof v === "string" && v.length >= 40 && paidCat.includes(v));
+    const pz = moved.find((v) => v.length > 90) || "", ctl = pieces({ AAAAAAAA: pz.slice(7, 60), BBBBBBBB: "A free sentence of the app that no paid lesson ever says, long enough." });
+    ok(pz && ctl.length === 1 && ctl[0][0] === "AAAAAAAA", `positive control: a 53-character piece of a paid translation is found, a free sentence is not (${JSON.stringify(ctl.map((x) => x[0]))})`);
+    const left = im ? pieces(JSON.parse(dict).d || {}) : [["", "no dictionary"]]; left.slice(0, 5).forEach(([k, v]) => console.log("LEAK piece of paid English:", k, v.slice(0, 60)));
+    ok(left.length === 0, `no piece (40+ characters) of the paid airliner English, lessons or sub-parts, anywhere in the site page's dictionary (${vals.size} values checked against ${moved.length} paid translations)`);
+    // and nothing was lost for subscribers: every entry the split took out of the dictionary (build/site-unsplit keeps the page before it)
+    // comes back with a paid lesson or sub-part under the same key with the same English, or is an older copy of English that does
+    const un = path.join(ROOT, "build/site-unsplit/index.html"), um = fs.existsSync(un) ? fs.readFileSync(un, "utf8").match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/) : null;
+    if (um && im) { const full = JSON.parse(zlib.inflateRawSync(Buffer.from(um[2], "base64")).toString("utf8")).d, now = JSON.parse(dict).d, served = {};
+      for (const m of [...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})]) for (const [k, v] of Object.entries(m)) (served[k] = served[k] || new Set()).add(v);
+      const movedSet = new Set(moved), gone = Object.keys(full).filter((k) => !(k in now)), lost = gone.filter((k) => !(served[k] && served[k].has(full[k])) && !movedSet.has(full[k]));
+      const wrong = Object.entries(served).filter(([k, s]) => [...s].some((v) => v !== full[k]));
+      lost.slice(0, 5).forEach((k) => console.log("LOST English:", k, String(full[k]).slice(0, 60)));
+      ok(gone.length > 2500 && !lost.length && !wrong.length && Object.keys(now).every((k) => now[k] === full[k]), `the split loses no English: the ${gone.length} entries that left the dictionary all come back with their lesson or sub-part (same key, same English) or are older copies of English that does; nothing else changed (${lost.length} lost, ${wrong.length} served differently)`); } }
   // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
