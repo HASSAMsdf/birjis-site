@@ -122,6 +122,8 @@ details.check{background:var(--panel);border:1px solid var(--line);border-radius
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 /* forms, tables */
 input,select,textarea{font:inherit}
+/* an empty dir=auto field resolves to LTR: keep its Arabic placeholder on the reading side until the user types */
+:dir(rtl)>input[dir=auto]:placeholder-shown,:dir(rtl)>textarea[dir=auto]:placeholder-shown{direction:rtl}
 .field{display:grid;gap:6px;margin:10px 0}.field input,.field select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:8px 10px;border-block-end:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:14px}
 .tablewrap{overflow-x:auto}
