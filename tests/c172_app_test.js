@@ -354,6 +354,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.click('[data-c7x="tnext"]'); await pg.waitForTimeout(700); let t2 = await tst();
     ok(t2.step === '2/5' && !t2.prev && JSON.stringify(t2.grp) === JSON.stringify(ENG[5][1][1].map(p => 'c7_' + p)) && t2.lab, 'E3: «التالي» goes to step 2/5 and lights its parts');
     await pg.click('[data-c7x="tprev"]'); await pg.waitForTimeout(500); ok((await tst()).step === '1/5', 'E3: «السابق» goes back to step 1/5');
+    // the engine-lab button, shown pressed during the tour's lab step, is a toggle: pressed again it turns the lab off (and the tour ends)
+    await pg.evaluate('document.getElementById("bLab").click()'); await pg.waitForTimeout(600);
+    ok(await pg.evaluate('!C7X.lab&&!C7X.tour&&document.getElementById("bLab").getAttribute("aria-pressed")==="false"&&GLOK'), 'E3: the pressed engine-lab button during the engine tour turns the lab off and ends the tour');
     // a system step: the fuel tour, out of the lab, the tour's fuel parts solid and everything else faded
     await pg.evaluate('c7xTour("fuel")'); await pg.waitForTimeout(900); const tf = await tst();
     const FUEL = await pg.evaluate('[...new Set(C7D.tours.find(t=>t[0]==="fuel")[5].flatMap(s=>s[1]).map(p=>"c7_"+p))].sort()');

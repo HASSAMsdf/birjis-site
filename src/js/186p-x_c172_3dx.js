@@ -277,8 +277,8 @@ function c7xUI(){
 const c7xMoreClose=()=>{ const m=document.getElementById("uiMore"), b=document.getElementById("uiMoreBtn"); if(m) m.hidden=true; if(b) b.setAttribute("aria-expanded","false"); };   /* a mode turned on is seen at once */
 document.addEventListener("click",e=>{
   const t=e.target&&e.target.closest&&e.target.closest("#bLab,#bCut,[data-c7x]"); if(!t) return;
-  if(t.id==="bLab"){ if(C7X.tour) c7xTourEnd(); const on=!C7X.lab; c7xLab(on); if(on&&C7X.lab) c7xMoreClose(); return; }
-  if(t.id==="bCut"){ const on=!C7X.cut; c7xCut(on); if(on&&C7X.cut) c7xMoreClose(); return; }
+  if(t.id==="bLab"){ const on=!C7X.lab; if(C7X.tour) c7xTourEnd(); c7xLab(on); if(on&&C7X.lab) c7xMoreClose(); return; }   /* read before the tour ends: ending the engine tour already closes its lab, and a pressed button turns the lab off */
+  if(t.id==="bCut"){ const on=!C7X.cut; c7xCut(on);   /* (the cut is never on during a tour: c7xTour turns it off, and turning it on ends the tour) */ if(on&&C7X.cut) c7xMoreClose(); return; }
   const k=t.dataset.c7x;
   if(k==="labx") c7xLab(false);
   else if(k==="cutx") c7xCut(false);
