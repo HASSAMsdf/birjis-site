@@ -11,8 +11,12 @@ async function api(path, opt = {}) {
   let j = null; try { j = await r.json(); } catch {}
   return { st: r.status, j };
 }
+// who is signed in: ONE GET /api/auth/me per page. The promise is kept (not only the answer), so the account chip, the progress sync, the
+// section cards and the cockpit (cockpit/main.js), which all ask at load, share the same request
 let ME = null;
-export async function me() { if (ME) return ME; try { const r = await api("/api/auth/me"); ME = r.st === 200 ? r.j : { user: null, offline: r.st === 404 }; } catch { ME = { user: null, offline: true }; } return ME; }
+export function me() {
+  return ME || (ME = api("/api/auth/me").then((r) => (r.st === 200 && r.j ? r.j : { user: null, offline: r.st === 404 }), () => ({ user: null, offline: true })));
+}
 const live = (ent, s) => !!ent?.[s]?.live;
 
 // ---- header account chip
