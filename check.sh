@@ -32,6 +32,7 @@ node tests/fly_c172_d8_test.js      # the Cessna's flight companions: missions (
 node tests/fly_c172_d9_test.js      # the Cessna's panel in the cockpit view (the "ga" family, never the airliner deck): KIAS tape from the verified facts, RPM, gallons, flap switch, ar and en, landscape and portrait; the seat view (D10: the second pass within the draw-call budget, the Cessna's window frame)
 node tests/regression.js
 node tests/security_test.mjs
+node tests/zaincash_v2_test.mjs     # R086: the ZainCash v2 adapter against a fake gateway on 127.0.0.1 (no network, dummy credentials)
 node tests/v2_ui_test.js
 node scripts/check-3d.mjs
 echo "ALL CHECKS PASSED"
