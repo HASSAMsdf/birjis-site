@@ -164,7 +164,7 @@ function acRender(msg){
   const head=`<header><h2 id="acDlgT">${!ACCT.on?L("بيرجس: الحساب والاشتراك","Birjis: account and subscription"):u?L("حسابك","Your account"):acMode==="new"?L("حساب جديد","New account"):L("تسجيل الدخول","Sign in")}</h2><button type="button" class="x" data-acx="1" aria-label="${L("إغلاق","Close")}">×</button></header>`;
   const note=msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:"";
   let body="";
-  if(!ACCT.on) body=`<p>${L("هذه نسخة تجريبية من بيرجس: بيها الـ3D والأجزاء الرئيسية وأول 25 درس، وكل الأقسام الثانية.","This is a demo copy of Birjis: the 3D models, the main parts, the first 25 lessons and every other section.")}</p><p>${L(`الحساب والاشتراك (${AC_PRICE_USD}$ بالشهر) على موقع بيرجس، ويفتحون كل الدروس وكل القطع:`,`The account and the subscription ($${AC_PRICE_USD} a month) are on the Birjis website and open every lesson and every part:`)} <b dir="ltr">birjis3.netlify.app</b></p>`;
+  if(!ACCT.on) body=`<p>${L("هذه نسخة تجريبية من بيرجس: بيها الـ3D والأجزاء الرئيسية وأول 25 درس، وكل الأقسام الثانية.","This is a demo copy of Birjis: the 3D models, the main parts, the first 25 lessons and every other section.")}</p><p>${L(`الحساب والاشتراك (${AC_PRICE_USD}$ بالشهر) على موقع بيرجس، ويفتحون كل الدروس وكل القطع:`,`The account and the subscription ($${AC_PRICE_USD} a month) are on the Birjis website and open every lesson and every part:`)} <b dir="ltr">birjis.netlify.app</b></p>`;
   else if(ACCT.off) body=`<p>${L("الحسابات غير مفعّلة بعد على هذا النشر.","Accounts are not switched on in this deployment yet.")}</p>`;
   else if(!u){
     const g=ACCT.cfg.google?`<div class="acG" id="acG"></div><p class="acOr"><span>${L("أو بالبريد","or with email")}</span></p>`:"";
