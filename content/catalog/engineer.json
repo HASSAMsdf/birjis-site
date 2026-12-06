@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "E001",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 1,
+  "title_en": "The 172 Type Certificate (TCDS 3A12) and model lineage",
+  "title_ar": "شهادة النوع 3A12 وتسلسل طرازات 172",
+  "sources_hint": "GEN 2; TAR†; TCDS-3A12†"
+ },
+ {
+  "id": "E002",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 2,
+  "title_en": "The maintenance publication hierarchy",
+  "title_ar": "تسلسل وثائق الصيانة",
+  "sources_hint": "GEN 2; AC43.13 (الغرض)"
+ },
+ {
+  "id": "E003",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 3,
+  "title_en": "Part 43: who may maintain, and who approves return to service",
+  "title_ar": "الجزء 43: من يصون ومن يعيد الطائرة للخدمة",
+  "sources_hint": "GEN 2, 13; 91.409"
+ },
+ {
+  "id": "E004",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 4,
+  "title_en": "Preventive maintenance by the pilot-owner",
+  "title_ar": "الصيانة الوقائية التي يجريها المالك الطيار",
+  "sources_hint": "GEN 2; AC43-12A†"
+ },
+ {
+  "id": "E005",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 5,
+  "title_en": "Maintenance record entries",
+  "title_ar": "قيود سجلات الصيانة",
+  "sources_hint": "GEN 2; AC43-9D†"
+ },
+ {
+  "id": "E006",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 6,
+  "title_en": "Airworthiness Directives: research and compliance",
+  "title_ar": "توجيهات صلاحية الطيران: البحث والامتثال",
+  "sources_hint": "GEN 2; AC39-7D†; ACS"
+ },
+ {
+  "id": "E007",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 7,
+  "title_en": "Major repairs and alterations, Form 337, STCs",
+  "title_ar": "الإصلاحات والتعديلات الكبرى ونموذج 337",
+  "sources_hint": "GEN 2; AC43.9-1G†; AC20-62E†"
+ },
+ {
+  "id": "E008",
+  "track": "engineer",
+  "module": "E1",
+  "module_title_ar": "الأنظمة والوثائق والسجلات (ATA 00/05)، 8 دروس",
+  "order": 8,
+  "title_en": "Mechanic privileges and limitations",
+  "title_ar": "صلاحيات وحدود فني الصيانة",
+  "sources_hint": "GEN 13"
+ },
+ {
+  "id": "E009",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 9,
+  "title_en": "Annual vs 100-hour inspection",
+  "title_ar": "الفحص السنوي مقابل فحص 100 ساعة",
+  "sources_hint": "91.409 (a)(b); GEN 10"
+ },
+ {
+  "id": "E010",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 10,
+  "title_en": "Progressive and manufacturer inspection programs",
+  "title_ar": "برامج الفحص التدريجي وبرنامج المصنّع",
+  "sources_hint": "91.409 (d)(f)"
+ },
+ {
+  "id": "E011",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 11,
+  "title_en": "Inspection preparation and fuselage group",
+  "title_ar": "التحضير للفحص ومجموعة جسم الطائرة",
+  "sources_hint": "P43D (a)(b); GEN 10"
+ },
+ {
+  "id": "E012",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 12,
+  "title_en": "Cabin and cockpit group",
+  "title_ar": "مجموعة المقصورة وحجرة القيادة",
+  "sources_hint": "P43D (c)"
+ },
+ {
+  "id": "E013",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 13,
+  "title_en": "Engine and nacelle group",
+  "title_ar": "مجموعة المحرك والكنّة",
+  "sources_hint": "P43D (d); PP 10"
+ },
+ {
+  "id": "E014",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 14,
+  "title_en": "Landing gear group",
+  "title_ar": "مجموعة جهاز الهبوط",
+  "sources_hint": "P43D (e); AF 13"
+ },
+ {
+  "id": "E015",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 15,
+  "title_en": "Wing, center section and empennage",
+  "title_ar": "الجناح والقسم الأوسط والذيل",
+  "sources_hint": "P43D (f)(g); AF 1"
+ },
+ {
+  "id": "E016",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 16,
+  "title_en": "Propeller, radio and miscellaneous groups",
+  "title_ar": "مجموعات المروحة والراديو والمتفرقات",
+  "sources_hint": "P43D (h)-(j); PP 7"
+ },
+ {
+  "id": "E017",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 17,
+  "title_en": "Engine TBO and life-limited items",
+  "title_ar": "العمر بين العَمرات والقطع محددة العمر",
+  "sources_hint": "PP 10; SI1009†"
+ },
+ {
+  "id": "E018",
+  "track": "engineer",
+  "module": "E2",
+  "module_title_ar": "الفحوصات والحدود الزمنية (ATA 05)، 10 دروس",
+  "order": 18,
+  "title_en": "Cessna supplemental inspections (SID) and CPCP",
+  "title_ar": "برامج الفحص الإضافي SID ومنع التآكل CPCP",
+  "sources_hint": "GEN 8, 10; CASA-SID†"
+ },
+ {
+  "id": "E019",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 19,
+  "title_en": "ATA iSpec 2200 chapter system",
+  "title_ar": "نظام فصول ATA iSpec 2200",
+  "sources_hint": "GEN 2; ATA; IPC"
+ },
+ {
+  "id": "E020",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 20,
+  "title_en": "Dimensions, stations and datum (ATA 06)",
+  "title_ar": "الأبعاد والمحطات ونقطة الإسناد",
+  "sources_hint": "GEN 6; IM"
+ },
+ {
+  "id": "E021",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 21,
+  "title_en": "Jacking and lifting (ATA 07)",
+  "title_ar": "الرفع والإسناد",
+  "sources_hint": "GEN 1 (نقاط الرفع في دليل مدفوع: needs_review)"
+ },
+ {
+  "id": "E022",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 22,
+  "title_en": "Leveling and weighing (ATA 08)",
+  "title_ar": "التسوية والوزن",
+  "sources_hint": "GEN 6; TCDS-3A12†"
+ },
+ {
+  "id": "E023",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 23,
+  "title_en": "Towing and ground handling (ATA 09)",
+  "title_ar": "السحب والمناولة الأرضية",
+  "sources_hint": "GEN 1; IM"
+ },
+ {
+  "id": "E024",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 24,
+  "title_en": "Parking, tie-down, storage and return to service (ATA 10)",
+  "title_ar": "الإيقاف والربط والتخزين",
+  "sources_hint": "GEN 1; SL114†"
+ },
+ {
+  "id": "E025",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 25,
+  "title_en": "Placards and markings (ATA 11)",
+  "title_ar": "اللوحات والعلامات",
+  "sources_hint": "GEN 2; IM"
+ },
+ {
+  "id": "E026",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 26,
+  "title_en": "Servicing: fuel, oil, tires, strut, brakes (ATA 12)",
+  "title_ar": "الخدمة: الوقود والزيت والإطارات والدعامة",
+  "sources_hint": "GEN 1; IM"
+ },
+ {
+  "id": "E027",
+  "track": "engineer",
+  "module": "E3",
+  "module_title_ar": "عموميات الطائرة والمناولة والخدمة (ATA 06-12)، 9 دروس",
+  "order": 27,
+  "title_en": "Ramp safety and fueling fire safety",
+  "title_ar": "سلامة الساحة والتزود بالوقود",
+  "sources_hint": "GEN 1; SSL28†"
+ },
+ {
+  "id": "E028",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 28,
+  "title_en": "Aircraft bolts, nuts and washers",
+  "title_ar": "البراغي والصواميل والحلقات",
+  "sources_hint": "AC43.13 ch 7; GEN 7"
+ },
+ {
+  "id": "E029",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 29,
+  "title_en": "Rivets and screws",
+  "title_ar": "البرشام والمسامير اللولبية",
+  "sources_hint": "AC43.13 ch 7, ch 4"
+ },
+ {
+  "id": "E030",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 30,
+  "title_en": "Safety wire and cotter pins",
+  "title_ar": "سلك الأمان والمسامير الفاصلة",
+  "sources_hint": "AC43.13 ch 7"
+ },
+ {
+  "id": "E031",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 31,
+  "title_en": "Torque and precision measuring tools",
+  "title_ar": "العزم وأدوات القياس الدقيقة",
+  "sources_hint": "GEN 11"
+ },
+ {
+  "id": "E032",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 32,
+  "title_en": "Fluid lines, hoses and fittings",
+  "title_ar": "الأنابيب والخراطيم والوصلات",
+  "sources_hint": "GEN 9; P43D (d)"
+ },
+ {
+  "id": "E033",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 33,
+  "title_en": "Corrosion identification and control",
+  "title_ar": "التعرف على التآكل ومعالجته",
+  "sources_hint": "GEN 8; AC43.13 ch 6; AC43-4B†"
+ },
+ {
+  "id": "E034",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 34,
+  "title_en": "Nondestructive inspection (NDI)",
+  "title_ar": "الفحص غير الإتلافي",
+  "sources_hint": "AC43.13 ch 5; GEN 10"
+ },
+ {
+  "id": "E035",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 35,
+  "title_en": "Reading drawings and wiring diagrams",
+  "title_ar": "قراءة المخططات ومخططات الأسلاك",
+  "sources_hint": "GEN 4"
+ },
+ {
+  "id": "E036",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 36,
+  "title_en": "Aircraft materials and hardware specs",
+  "title_ar": "مواد الطائرات ومواصفات القطع",
+  "sources_hint": "GEN 7"
+ },
+ {
+  "id": "E037",
+  "track": "engineer",
+  "module": "E4",
+  "module_title_ar": "الممارسات القياسية (ATA 20)، 10 دروس",
+  "order": 37,
+  "title_en": "Human factors in maintenance",
+  "title_ar": "العوامل البشرية في الصيانة",
+  "sources_hint": "GEN 14"
+ },
+ {
+  "id": "E038",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 38,
+  "title_en": "Semi-monocoque structure of the 172",
+  "title_ar": "الهيكل شبه الأحادي القشرة للطائرة 172",
+  "sources_hint": "AF 1; PHAK 3"
+ },
+ {
+  "id": "E039",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 39,
+  "title_en": "Wing structure: spars, ribs, skin (ATA 57)",
+  "title_ar": "هيكل الجناح: العوارض والأضلاع والقشرة",
+  "sources_hint": "AF 1"
+ },
+ {
+  "id": "E040",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 40,
+  "title_en": "Wing struts, attach fittings and carry-through spar",
+  "title_ar": "دعامات الجناح ووصلاتها والعارضة العابرة",
+  "sources_hint": "AF 1; AC43.13 ch 6; CASA-57†"
+ },
+ {
+  "id": "E041",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 41,
+  "title_en": "Fuselage, bulkheads and tailcone (ATA 53)",
+  "title_ar": "جسم الطائرة والحواجز ومخروط الذيل",
+  "sources_hint": "AF 1; IM"
+ },
+ {
+  "id": "E042",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 42,
+  "title_en": "Empennage and elevator corrosion (ATA 55)",
+  "title_ar": "الذيل وتآكل دفة الارتفاع",
+  "sources_hint": "AF 1; CASA-53†"
+ },
+ {
+  "id": "E043",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 43,
+  "title_en": "Doors, windows and windshield (ATA 52/56)",
+  "title_ar": "الأبواب والنوافذ والزجاج الأمامي",
+  "sources_hint": "P43D (c); AF 7; AC43.13 ch 3"
+ },
+ {
+  "id": "E044",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 44,
+  "title_en": "Sheet-metal repair basics",
+  "title_ar": "أساسيات إصلاح الصفائح المعدنية",
+  "sources_hint": "AF 4; AC43.13 ch 4"
+ },
+ {
+  "id": "E045",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 45,
+  "title_en": "Composite and plastic parts (fairings, tips)",
+  "title_ar": "القطع المركبة والبلاستيكية",
+  "sources_hint": "AF 7; AC43.13 ch 3"
+ },
+ {
+  "id": "E046",
+  "track": "engineer",
+  "module": "E5",
+  "module_title_ar": "الهياكل (ATA 51-57)، 9 دروس",
+  "order": 46,
+  "title_en": "Painting, finishing and control-surface balance",
+  "title_ar": "الطلاء والتشطيب وموازنة الأسطح",
+  "sources_hint": "AF 8"
+ },
+ {
+  "id": "E047",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 47,
+  "title_en": "Control-system architecture: cables, pulleys, bellcranks",
+  "title_ar": "بنية نظام التحكم: الكابلات والبكرات والأذرع",
+  "sources_hint": "AF 2"
+ },
+ {
+  "id": "E048",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 48,
+  "title_en": "Ailerons",
+  "title_ar": "الجنيحات",
+  "sources_hint": "AF 2; PHAK 6"
+ },
+ {
+  "id": "E049",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 49,
+  "title_en": "Elevator and elevator trim tab",
+  "title_ar": "دفة الارتفاع ولسان موازنتها",
+  "sources_hint": "AF 2; IM"
+ },
+ {
+  "id": "E050",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 50,
+  "title_en": "Rudder and steering bungee",
+  "title_ar": "دفة الاتجاه ونابض التوجيه",
+  "sources_hint": "AF 2, 13; IM"
+ },
+ {
+  "id": "E051",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 51,
+  "title_en": "Electric single-slot flaps",
+  "title_ar": "القلابات الكهربائية أحادية الشق",
+  "sources_hint": "AF 2; IM"
+ },
+ {
+  "id": "E052",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 52,
+  "title_en": "Control cable inspection and turnbuckles",
+  "title_ar": "فحص كابلات التحكم ووصلات الشد",
+  "sources_hint": "AC43.13 ch 7 (section 8)"
+ },
+ {
+  "id": "E053",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 53,
+  "title_en": "Rigging and travel measurement",
+  "title_ar": "ضبط الأسطح وقياس مداها",
+  "sources_hint": "AF 2; TCDS-3A12† (القيم needs_review)"
+ },
+ {
+  "id": "E054",
+  "track": "engineer",
+  "module": "E6",
+  "module_title_ar": "أنظمة التحكم بالطيران (ATA 27)، 8 دروس",
+  "order": 54,
+  "title_en": "Control yoke and control lock",
+  "title_ar": "عمود التحكم وقفل التحكم",
+  "sources_hint": "AF 2; CASA-YOKE†"
+ },
+ {
+  "id": "E055",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 55,
+  "title_en": "Spring-steel main gear",
+  "title_ar": "العجلات الرئيسية ذات النابض الفولاذي",
+  "sources_hint": "AF 13; IM; CASA-51†"
+ },
+ {
+  "id": "E056",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 56,
+  "title_en": "Air/oil nose strut servicing",
+  "title_ar": "خدمة دعامة العجلة الأمامية هواء/زيت",
+  "sources_hint": "AF 13; IM"
+ },
+ {
+  "id": "E057",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 57,
+  "title_en": "Nosewheel steering and shimmy damper",
+  "title_ar": "توجيه العجلة الأمامية ومخمد الاهتزاز",
+  "sources_hint": "AF 13; IM"
+ },
+ {
+  "id": "E058",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 58,
+  "title_en": "Wheels and bearings",
+  "title_ar": "العجلات والمحامل",
+  "sources_hint": "AF 13; P43D (e)"
+ },
+ {
+  "id": "E059",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 59,
+  "title_en": "Tires",
+  "title_ar": "الإطارات",
+  "sources_hint": "AF 13; IM"
+ },
+ {
+  "id": "E060",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 60,
+  "title_en": "Disc brakes and master cylinders",
+  "title_ar": "المكابح القرصية والأسطوانات الرئيسية",
+  "sources_hint": "AF 13; IM"
+ },
+ {
+  "id": "E061",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 61,
+  "title_en": "Parking brake",
+  "title_ar": "مكبح الإيقاف",
+  "sources_hint": "AF 13; IM"
+ },
+ {
+  "id": "E062",
+  "track": "engineer",
+  "module": "E7",
+  "module_title_ar": "جهاز الهبوط (ATA 32)، 8 دروس",
+  "order": 62,
+  "title_en": "Nose gear fork and steering tube alerts",
+  "title_ar": "تنبيهات شوكة العجلة الأمامية وأنبوب التوجيه",
+  "sources_hint": "AF 13; CASA-NLG†; TC-STEER†"
+ },
+ {
+  "id": "E063",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 63,
+  "title_en": "IO-360-L2A overview",
+  "title_ar": "نظرة عامة على محرك IO-360-L2A",
+  "sources_hint": "PP 1; IM"
+ },
+ {
+  "id": "E064",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 64,
+  "title_en": "Using the Lycoming IPC",
+  "title_ar": "استخدام كتالوج قطع Lycoming",
+  "sources_hint": "PP 1; IPC"
+ },
+ {
+  "id": "E065",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 65,
+  "title_en": "Crankcase, crankshaft and camshaft (72-20)",
+  "title_ar": "علبة المرفق وعمود المرفق وعمود الكامات",
+  "sources_hint": "PP 1; IPC 72-20"
+ },
+ {
+  "id": "E066",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 66,
+  "title_en": "Cylinders, pistons, rings and valves (72-30)",
+  "title_ar": "الأسطوانات والمكابس والحلقات والصمامات",
+  "sources_hint": "PP 1; IPC 72-30"
+ },
+ {
+  "id": "E067",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 67,
+  "title_en": "Differential compression test",
+  "title_ar": "اختبار الانضغاط التفاضلي",
+  "sources_hint": "PP 10; P43D (d)"
+ },
+ {
+  "id": "E068",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 68,
+  "title_en": "Borescope inspection",
+  "title_ar": "الفحص بالمنظار الداخلي",
+  "sources_hint": "PP 10"
+ },
+ {
+  "id": "E069",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 69,
+  "title_en": "Engine mount and vibration isolators",
+  "title_ar": "قاعدة المحرك ومخمدات الاهتزاز",
+  "sources_hint": "PP 8; P43D (d)"
+ },
+ {
+  "id": "E070",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 70,
+  "title_en": "Cooling: baffles and cowling",
+  "title_ar": "التبريد: الحواجز والغطاء",
+  "sources_hint": "PP 6; IM; IPC"
+ },
+ {
+  "id": "E071",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 71,
+  "title_en": "Engine run-up and troubleshooting",
+  "title_ar": "تشغيل المحرك وتشخيص الأعطال",
+  "sources_hint": "PP 10; IM; AC20-105C†"
+ },
+ {
+  "id": "E072",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 72,
+  "title_en": "Engine removal and installation",
+  "title_ar": "فك وتركيب المحرك",
+  "sources_hint": "PP 8"
+ },
+ {
+  "id": "E073",
+  "track": "engineer",
+  "module": "E8",
+  "module_title_ar": "المحرك (ATA 71-72)، 11 درساً",
+  "order": 73,
+  "title_en": "Older 172N/P O-320 engines",
+  "title_ar": "محركات O-320 في 172N/P",
+  "sources_hint": "PP 1-2; W172†; SL114†"
+ },
+ {
+  "id": "E074",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 74,
+  "title_en": "172S fuel system layout",
+  "title_ar": "مخطط نظام الوقود في 172S",
+  "sources_hint": "AF 14; IM"
+ },
+ {
+  "id": "E075",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 75,
+  "title_en": "Fuel sampling and contamination",
+  "title_ar": "أخذ عينات الوقود والتلوث",
+  "sources_hint": "AF 14; IM; SSL28†"
+ },
+ {
+  "id": "E076",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 76,
+  "title_en": "Fuel pumps",
+  "title_ar": "مضخات الوقود",
+  "sources_hint": "PP 2; IM; IPC 72-60"
+ },
+ {
+  "id": "E077",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 77,
+  "title_en": "Fuel injection system",
+  "title_ar": "نظام حقن الوقود",
+  "sources_hint": "PP 2; IM; IPC 73-10"
+ },
+ {
+  "id": "E078",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 78,
+  "title_en": "Injector nozzle service",
+  "title_ar": "خدمة فوهات الحقن",
+  "sources_hint": "PP 2; IPC"
+ },
+ {
+  "id": "E079",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 79,
+  "title_en": "Induction air: filter and alternate air",
+  "title_ar": "هواء السحب: المرشح والباب البديل",
+  "sources_hint": "PP 3; IM"
+ },
+ {
+  "id": "E080",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 80,
+  "title_en": "Exhaust system and carbon-monoxide risk",
+  "title_ar": "فحص العادم وخطر أول أكسيد الكربون",
+  "sources_hint": "PP 3; P43D (d)"
+ },
+ {
+  "id": "E081",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 81,
+  "title_en": "Cabin heat, ventilation and defrost (ATA 21)",
+  "title_ar": "تدفئة وتهوية المقصورة وإزالة الضباب",
+  "sources_hint": "AF 16; IM"
+ },
+ {
+  "id": "E082",
+  "track": "engineer",
+  "module": "E9",
+  "module_title_ar": "الوقود والسحب والعادم والتدفئة (ATA 21/28/73/78)، 9 دروس",
+  "order": 82,
+  "title_en": "Fuel quantity indication (ATA 28/31)",
+  "title_ar": "مؤشر كمية الوقود",
+  "sources_hint": "AF 10, 14; IM"
+ },
+ {
+  "id": "E083",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 83,
+  "title_en": "Magnetos and harness (74-20)",
+  "title_ar": "المغانيط وحزمة أسلاك الإشعال",
+  "sources_hint": "PP 4; IM; IPC 74-20"
+ },
+ {
+  "id": "E084",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 84,
+  "title_en": "Spark plug service",
+  "title_ar": "خدمة شمعات الإشعال",
+  "sources_hint": "PP 4"
+ },
+ {
+  "id": "E085",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 85,
+  "title_en": "Lycoming dual EIS (new aircraft)",
+  "title_ar": "نظام الإشعال الإلكتروني المزدوج",
+  "sources_hint": "PP 4; AVWEB-EIS; TXT26†; SI1569†"
+ },
+ {
+  "id": "E086",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 86,
+  "title_en": "Oil system (72-50/79)",
+  "title_ar": "نظام الزيت",
+  "sources_hint": "PP 6; IM"
+ },
+ {
+  "id": "E087",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 87,
+  "title_en": "Oil and filter analysis",
+  "title_ar": "تحليل الزيت والمرشح",
+  "sources_hint": "PP 6, 10; P43D (d)"
+ },
+ {
+  "id": "E088",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 88,
+  "title_en": "Starter system (80-10)",
+  "title_ar": "نظام بادئ التشغيل",
+  "sources_hint": "PP 5; IPC 80-10"
+ },
+ {
+  "id": "E089",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 89,
+  "title_en": "Fixed-pitch propeller inspection (ATA 61)",
+  "title_ar": "فحص المروحة ثابتة الخطوة",
+  "sources_hint": "PP 7; IM; P43D (h)"
+ },
+ {
+  "id": "E090",
+  "track": "engineer",
+  "module": "E10",
+  "module_title_ar": "الإشعال والتزييت والتشغيل والمروحة (ATA 61/74/79/80)، 8 دروس",
+  "order": 90,
+  "title_en": "Propeller dressing, track, balance and spinner",
+  "title_ar": "تسوية المروحة وتتبعها وموازنتها",
+  "sources_hint": "PP 7 (الحدود needs_review)"
+ },
+ {
+  "id": "E091",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 91,
+  "title_en": "28 V electrical system (ATA 24)",
+  "title_ar": "النظام الكهربائي 28 فولت",
+  "sources_hint": "AF 9; GEN 12; IM"
+ },
+ {
+  "id": "E092",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 92,
+  "title_en": "Circuit protection and wiring inspection",
+  "title_ar": "حماية الدوائر وفحص الأسلاك",
+  "sources_hint": "AF 9; P43D (e)(i)"
+ },
+ {
+  "id": "E093",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 93,
+  "title_en": "Lighting (ATA 33)",
+  "title_ar": "الإنارة",
+  "sources_hint": "AF 9; IM"
+ },
+ {
+  "id": "E094",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 94,
+  "title_en": "Pitot-static system and leak test (ATA 34)",
+  "title_ar": "نظام البيتو والضغط الساكن واختبار التسرب",
+  "sources_hint": "AF 10; IM"
+ },
+ {
+  "id": "E095",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 95,
+  "title_en": "Vacuum system (older) vs G1000 AHRS (ATA 37)",
+  "title_ar": "نظام الفاكيوم مقابل نظام AHRS",
+  "sources_hint": "AF 10; IM; CRG"
+ },
+ {
+  "id": "E096",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 96,
+  "title_en": "G1000 NXi units for maintainers (ATA 23/31/34)",
+  "title_ar": "وحدات G1000 NXi لفني الصيانة",
+  "sources_hint": "AF 10, 11; CRG; GMM†"
+ },
+ {
+  "id": "E097",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 97,
+  "title_en": "ELT (ATA 25/23)",
+  "title_ar": "جهاز إرسال الطوارئ",
+  "sources_hint": "AF 11; IM (406 MHz needs_review)"
+ },
+ {
+  "id": "E098",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 98,
+  "title_en": "Stall warning system",
+  "title_ar": "نظام التحذير من الانهيار",
+  "sources_hint": "AF 10; IM"
+ },
+ {
+  "id": "E099",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 99,
+  "title_en": "Fire protection: firewall and extinguishers (ATA 26)",
+  "title_ar": "الحماية من الحريق: الجدار الناري والمطافئ",
+  "sources_hint": "AF 17; PP 9"
+ },
+ {
+  "id": "E100",
+  "track": "engineer",
+  "module": "E11",
+  "module_title_ar": "الكهرباء والإنارة والأجهزة والإلكترونيات والوزن (ATA 23/24/25/26/31/33/34/37)، 10 دروس",
+  "order": 100,
+  "title_en": "Weight and balance after equipment changes",
+  "title_ar": "الوزن والاتزان بعد تغيير المعدات",
+  "sources_hint": "GEN 6; IM"
+ }
+]

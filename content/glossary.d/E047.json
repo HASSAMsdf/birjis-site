@@ -1,0 +1,13 @@
+[
+ {"id": "control_cable", "en": "Control cable", "ar": "كابل التحكم", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pulley", "en": "Pulley", "ar": "البكرة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bellcrank", "en": "Bellcrank", "ar": "الذراع الزاوي", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "turnbuckle", "en": "Turnbuckle", "ar": "وصلة الشد", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "push_pull_rod", "en": "Push-pull rod (control rod)", "ar": "قضيب الدفع والسحب", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fairlead", "en": "Fairlead", "ar": "دليل الكابل", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "torque_tube", "en": "Torque tube", "ar": "أنبوب الالتواء", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "control_stop", "en": "Control stop (travel stop)", "ar": "مصدّ الحركة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cable_tension", "en": "Cable tension", "ar": "شد الكابل", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tensiometer", "en": "Cable tensiometer", "ar": "مقياس شد الكابل", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rigging", "en": "Rigging (flight controls)", "ar": "ضبط أسطح التحكم", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -1,0 +1,5 @@
+[
+ {"id": "flap_actuator", "en": "Flap actuator (motor and jackscrew)", "ar": "مشغّل القلابات", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "limit_switch", "en": "Limit switch", "ar": "مفتاح الحد", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "split_flap_condition", "en": "Asymmetric (split) flap condition", "ar": "عدم تماثل القلابات", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

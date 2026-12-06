@@ -1,0 +1,7 @@
+[
+ {"id": "torque", "en": "Torque (fastener tightening torque)", "ar": "عزم الشد", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يختلف عن moment (العزم) في الوزن والاتزان"},
+ {"id": "torque_wrench", "en": "Torque wrench", "ar": "مفتاح العزم", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "micrometer", "en": "Micrometer caliper", "ar": "الميكرومتر", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "dial_indicator", "en": "Dial indicator", "ar": "مقياس الساعة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يقيس الحركة والانحراف (runout)"},
+ {"id": "calibration", "en": "Calibration (tools and test equipment)", "ar": "المعايرة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

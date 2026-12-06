@@ -1,0 +1,448 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Birjis lesson",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "track",
+  "section",
+  "module",
+  "order",
+  "title_ar",
+  "title_en",
+  "level",
+  "duration_min",
+  "objectives_ar",
+  "summary_ar",
+  "body",
+  "key_terms",
+  "facts_used",
+  "parts",
+  "cockpit",
+  "quiz",
+  "sources",
+  "disclaimer",
+  "status",
+  "needs_review",
+  "reviewed_by",
+  "updated"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[EP]\\d{3}$"
+  },
+  "track": {
+   "enum": [
+    "engineer",
+    "pilot"
+   ]
+  },
+  "section": {
+   "const": 1
+  },
+  "module": {
+   "type": "string",
+   "pattern": "^[EP]\\d{1,2}$"
+  },
+  "order": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 100
+  },
+  "title_ar": {
+   "type": "string",
+   "minLength": 1
+  },
+  "title_en": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ata": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^\\d{2}(-\\d{2})?$"
+   }
+  },
+  "acs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "level": {
+   "enum": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ]
+  },
+  "duration_min": {
+   "type": "integer",
+   "minimum": 5,
+   "maximum": 90
+  },
+  "objectives_ar": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 5,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "summary_ar": {
+   "type": "string",
+   "minLength": 40,
+   "maxLength": 300
+  },
+  "body": {
+   "type": "array",
+   "minItems": 4,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "text"
+       },
+       "heading": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "tone",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "callout"
+       },
+       "tone": {
+        "enum": [
+         "info",
+         "tip",
+         "warn",
+         "safety"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "steps"
+       },
+       "title": {
+        "type": "string"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "diagram",
+       "caption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "diagram"
+       },
+       "diagram": {
+        "enum": [
+         "four_forces",
+         "airfoil_aoa",
+         "control_surfaces",
+         "cable_pulley_bellcrank",
+         "fuel_system_172s",
+         "electrical_bus_172s",
+         "pitot_static",
+         "vacuum_system",
+         "four_stroke_cycle",
+         "engine_layout_io360",
+         "oil_system",
+         "ignition_system",
+         "landing_gear_172",
+         "traffic_pattern",
+         "airspace_classes",
+         "wind_triangle",
+         "weight_balance_cg",
+         "vsi_lag",
+         "turn_coordinator",
+         "inspection_groups",
+         "corrosion_types",
+         "safety_wire",
+         "rivet_types",
+         "semi_monocoque",
+         "load_factor",
+         "density_altitude",
+         "stall_progression",
+         "crosswind_components",
+         "maintenance_docs",
+         "airworthiness_chain"
+        ]
+       },
+       "caption": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "parts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "show3d"
+       },
+       "label": {
+        "type": "string"
+       },
+       "parts": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "mode": {
+        "enum": [
+         "focus",
+         "xray",
+         "explode",
+         "cutaway",
+         "system"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "hotspots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "cockpit"
+       },
+       "label": {
+        "type": "string"
+       },
+       "panel": {
+        "enum": [
+         "nxi",
+         "classic"
+        ]
+       },
+       "hotspots": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "q_ar",
+       "a_ar"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "check"
+       },
+       "q_ar": {
+        "type": "string",
+        "minLength": 1
+       },
+       "a_ar": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    ]
+   }
+  },
+  "key_terms": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "facts_used": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "parts": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "cockpit": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "quiz": {
+   "type": "array",
+   "minItems": 4,
+   "items": {
+    "type": "object",
+    "required": [
+     "q_ar",
+     "choices_ar",
+     "answer",
+     "explain_ar"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "q_ar": {
+      "type": "string",
+      "minLength": 1
+     },
+     "choices_ar": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "answer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "explain_ar": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "loc"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "loc": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "disclaimer": {
+   "const": true
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "reviewed",
+    "published"
+   ]
+  },
+  "needs_review": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "claim_ar",
+     "reason"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "claim_ar": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "reviewed_by": {
+   "type": [
+    "null",
+    "string"
+   ]
+  },
+  "updated": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  }
+ }
+}

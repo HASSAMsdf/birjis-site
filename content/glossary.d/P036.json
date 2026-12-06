@@ -1,0 +1,8 @@
+[
+ {"id": "warning_alert", "en": "Warning (red alert)", "ar": "التحذير", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أعلى مستويات التنبيه، يتطلب تصرفاً فورياً"},
+ {"id": "caution_alert", "en": "Caution (amber alert)", "ar": "التنبيه الاحترازي", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "advisory_alert", "en": "Advisory (message)", "ar": "الإشعار", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "alerts_window", "en": "Alerts window", "ar": "نافذة التنبيهات", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "red_x", "en": "Red X (invalid data flag)", "ar": "علامة X الحمراء", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "partial_panel", "en": "Partial-panel flight", "ar": "الطيران بأجهزة ناقصة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

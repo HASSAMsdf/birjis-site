@@ -1,0 +1,276 @@
+// Birjis Cessna 172 viewer (three.js 0.187, WebGLRenderer). Lazy: starts when #viewer is on screen (poster first) or on a tap.
+// Render on demand; quality levels low/medium/high (auto + manual); one raycaster for hover and click, climbing to the nearest
+// named part; Arabic labels with CSS2DRenderer; composed exploded view; cutaway (clipping plane, cut faces tinted); X-ray; systems;
+// camera presets with limits; isolate; paint; environments; airflow; all animations; guided tours; the IO-360 engine lab;
+// a text list and a part picker for keyboards and screen readers; prefers-reduced-motion respected.
+import * as THREE from "three";
+import { OrbitControls } from "three-v2/examples/jsm/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2DRenderer.js";
+import { RoomEnvironment } from "three-v2/examples/jsm/environments/RoomEnvironment.js";
+import { buildC172, SYS, CYL } from "./model.js";
+import { TOURS } from "./tours.js";
+
+const host = document.getElementById("v3d");
+// where the viewer's links go: the site's pages by default. A copy without the site (the owner's review copy, tools/pages/review_book.mjs)
+// sets window.BIRJIS_VIEWER_LINKS to its own views; a link set to null is not shown (the cockpit and Meyslon need the site).
+const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`, cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
+// deep links: ?parts=a,b&mode=xray (the site) or the same in the hash, #parts=a,b&mode=xray (a copy where only the hash is safe to use);
+// a hash with parts= wins, so a new hash on an open page shows its parts
+const param = (k) => new URLSearchParams(/[#&]parts=/.test(location.hash) ? location.hash.slice(1) : location.search).get(k);
+function boot() {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PHONE = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
+  let started = false; const start = () => { if (!started) { started = true; init().catch((e) => fail("init", e)); } };
+  document.getElementById("v3dStart")?.addEventListener("click", start);
+  if (param("parts") || location.hash === "#viewer" || host.hasAttribute("data-autostart")) start();
+  else if (PHONE) { /* phones: the poster stays until a tap (saves data and keeps the page fast on mid-range Android) */ }
+  else if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "120px" }); io.observe(host); }
+  addEventListener("hashchange", () => { if (location.hash === "#viewer" || param("parts")) start(); });   // the hub's «شغّل المجسّم» link: one tap, also on phones
+
+  function fail(why, e) {
+    console.warn("viewer", why, e);
+    host.innerHTML = `<div class="poster"><p class="err">تعذّر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز (${why === "webgl" ? "WebGL غير متاح" : "خطأ أثناء التحميل"}). قائمة القطع أدناه تعمل دائماً.</p><p style="text-align:center"><button class="btn" onclick="location.reload()">أعد المحاولة</button></p></div>`;
+  }
+
+  async function init() {
+    const PARTS = Object.fromEntries(JSON.parse(host.dataset.parts).map(([id, ar, en, ata, group, schematic, fn]) => [id, { id, ar, en, ata, group, schematic, fn }]));
+    let QUAL = "auto"; try { QUAL = localStorage.getItem("birjis-v3d-q") || "auto"; } catch {}   /* storage can be blocked (a sandboxed frame, a private window) */ const level = QUAL === "auto" ? (PHONE ? "low" : "high") : QUAL;
+    const canvas = document.createElement("canvas");
+    let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: level !== "low", alpha: false, powerPreference: "high-performance" }); } catch (e) { return fail("webgl", e); }
+    if (!renderer.getContext()) return fail("webgl");
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, level === "low" ? 1 : level === "medium" || PHONE ? 1.5 : 2));
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
+
+    host.innerHTML = `<div class="vwrap" id="vwrap"><div class="vstage"></div>
+<div class="vbar" role="toolbar" aria-label="أدوات المجسّم">
+ <button data-a="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟲</button><button data-a="explode" aria-pressed="false" title="تفكيك">✣</button>
+ <button data-a="xray" aria-pressed="false" title="داخل الطائرة (أشعة سينية)">◍</button><button data-a="cut" aria-pressed="false" title="مقطع">◧</button>
+ <button data-a="play" aria-pressed="false" title="تشغيل كل الحركات">▶</button><button data-a="flow" aria-pressed="false" title="تدفق الهواء">≋</button>
+ <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button>${LINK.cockpit ? `<a class="vlink" href="${escH(LINK.cockpit)}" title="داخل الطائرة: القمرة التفاعلية" aria-label="داخل الطائرة: القمرة التفاعلية">⌖</a>` : ""}<button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
+<div class="vmore" hidden>
+ <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
+ <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>
+ <label>البيئة<select data-s="env"><option value="studio">استوديو</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option></select></label>
+ <label>الطلاء<select data-s="paint">${PAINTS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select></label>
+ <label>جولة موجّهة<select data-s="tour"><option value="">—</option>${TOURS.map((t) => `<option value="${t.id}">${t.title}</option>`).join("")}</select></label>
+ <label>الجودة<select data-s="q"><option value="auto">تلقائي</option><option value="low">منخفضة</option><option value="medium">متوسطة</option><option value="high">عالية</option></select></label>
+ <label>قطعة<select data-s="pick"><option value="">اختر قطعة…</option>${Object.values(PARTS).map((p) => `<option value="${p.id}">${p.ar}</option>`).join("")}</select></label></div>
+<input class="vcut" type="range" min="0" max="100" value="50" hidden aria-label="موضع المقطع">
+<div class="vcard" hidden role="dialog" aria-live="polite"></div><div class="vtour" hidden></div>
+<p class="vhint">اسحب للتدوير · اضغط على أي جزء · <span class="vq"></span></p></div>`;
+    const wrap = host.querySelector(".vwrap"), stage = host.querySelector(".vstage"), card = host.querySelector(".vcard"), tourBox = host.querySelector(".vtour"), cutR = host.querySelector(".vcut");
+    stage.append(canvas); canvas.tabIndex = 0; canvas.setAttribute("aria-label", "مجسّم سيسنا 172 ثلاثي الأبعاد. الأسهم للتدوير، + و − للتكبير. اختر قطعة من قائمة «قطعة» في «المزيد».");
+    host.querySelector('[data-s="q"]').value = QUAL; host.querySelector(".vq").textContent = "الجودة: " + { low: "منخفضة", medium: "متوسطة", high: "عالية" }[level];
+    const labels = new CSS2DRenderer(); labels.domElement.className = "vlabels"; stage.append(labels.domElement);
+
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.03, 200);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.9;
+    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242b, 0.9)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(4, 8, 3); scene.add(sun);
+    const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
+    const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
+    camera.position.set(8.8, 4.8, -12.2);
+    // keep the base pose of every part (for explode and tours)
+    for (const g of Object.values(P)) g.userData.base = g.position.clone();
+    const internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = false));
+    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+
+    // ---- render on demand
+    let need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
+    controls.addEventListener("change", req);
+    let composer = null, outline = null;
+    if (level === "high") { try { const [{ EffectComposer }, { RenderPass }, { OutlinePass }, { OutputPass }] = await Promise.all([import("three-v2/examples/jsm/postprocessing/EffectComposer.js"), import("three-v2/examples/jsm/postprocessing/RenderPass.js"), import("three-v2/examples/jsm/postprocessing/OutlinePass.js"), import("three-v2/examples/jsm/postprocessing/OutputPass.js")]);
+      composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera)); outline = new OutlinePass(new THREE.Vector2(2, 2), scene, camera); outline.edgeStrength = 4; outline.edgeThickness = 1.2; outline.visibleEdgeColor.set(0xffb23e); outline.hiddenEdgeColor.set(0x7a4f12); composer.addPass(outline); composer.addPass(new OutputPass()); } catch (e) { composer = null; } }
+    function size() { const w = stage.clientWidth, h = stage.clientHeight || Math.round(w * 0.62); renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setSize(w, h); outline?.resolution.set(w, h); req(); }
+    new ResizeObserver(size).observe(stage); size();
+
+    // ---- environments and the contact shadow
+    const grad = (a, b) => { const c = document.createElement("canvas"); c.width = 2; c.height = 256; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 2, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const BG = { studio: grad("#1a1b20", "#09090b"), hangar: grad("#2b2e33", "#141517"), sky: grad("#5d8fc9", "#cfe3f5") };
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.95 })); floor.position.y = -0.002; scene.add(floor);
+    const hangar = new THREE.Group(); { const g = new THREE.GridHelper(28, 28, 0x3a3d44, 0x26282d); g.position.y = 0.001; hangar.add(g); const wallM = new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.9, side: THREE.BackSide });
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 9, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1), wallM); w.position.y = 4.4; hangar.add(w);
+      for (let i = -2; i <= 2; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 6), new THREE.MeshBasicMaterial({ color: 0xfff2d6 })); l.position.set(i * 3, 8.6, 0); hangar.add(l); } }
+    hangar.visible = false; scene.add(hangar);
+    const clouds = new THREE.Group(); { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+      const t = new THREE.CanvasTexture(c); for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 })); const a = (i / 26) * Math.PI * 2; s.position.set(Math.cos(a) * (18 + (i % 5) * 3), -3 + (i % 4) * 2.5, Math.sin(a) * (18 + (i % 3) * 4)); s.scale.setScalar(6 + (i % 4) * 2); clouds.add(s); } }
+    clouds.visible = false; scene.add(clouds);
+    const shadowM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.6 }); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowM); shadow.position.set(-1.4, 0.003, 0); scene.add(shadow);
+    function contactShadow() {   // top-down silhouette rendered once, blurred on the CPU (no shadow maps: cheap on phones)
+      const S = 256, rt = new THREE.WebGLRenderTarget(S, S), cam = new THREE.OrthographicCamera(-7, 7, 7, -7, 0.01, 6); cam.up.set(1, 0, 0); cam.position.set(-1.4, 4, 0); cam.lookAt(-1.4, 0, 0);
+      const keep = [floor.visible, hangar.visible, shadow.visible, clouds.visible, scene.background, scene.overrideMaterial]; floor.visible = hangar.visible = shadow.visible = clouds.visible = false; scene.background = null;
+      scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 }); renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(scene, cam); renderer.setRenderTarget(null);
+      [floor.visible, hangar.visible, shadow.visible, clouds.visible, scene.background, scene.overrideMaterial] = keep;
+      const px = new Uint8Array(S * S * 4); renderer.readRenderTargetPixels(rt, 0, 0, S, S, px); rt.dispose();
+      let a = new Float32Array(S * S); for (let i = 0; i < S * S; i++) a[i] = 1 - px[i * 4] / 255;
+      const blur = (src, r) => { const t = new Float32Array(S * S), o = new Float32Array(S * S); for (let y = 0; y < S; y++) { let s = 0; for (let x = -r; x <= r; x++) s += src[y * S + Math.min(S - 1, Math.max(0, x))]; for (let x = 0; x < S; x++) { t[y * S + x] = s / (2 * r + 1); s += src[y * S + Math.min(S - 1, x + r + 1)] - src[y * S + Math.max(0, x - r)]; } }
+        for (let x = 0; x < S; x++) { let s = 0; for (let y = -r; y <= r; y++) s += t[Math.min(S - 1, Math.max(0, y)) * S + x]; for (let y = 0; y < S; y++) { o[y * S + x] = s / (2 * r + 1); s += t[Math.min(S - 1, y + r + 1) * S + x] - t[Math.max(0, y - r) * S + x]; } } return o; };
+      a = blur(blur(blur(a, 5), 5), 3);
+      const c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d"), im = x.createImageData(S, S); for (let i = 0; i < S * S; i++) { im.data[i * 4 + 3] = Math.min(255, a[i] * 230); }
+      x.putImageData(im, 0, 0); shadowM.map?.dispose(); shadowM.map = new THREE.CanvasTexture(c); shadowM.map.flipY = false; shadowM.needsUpdate = true; req();
+    }
+    function setEnv(e) { scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky"; scene.environmentIntensity = e === "sky" ? 1.2 : 0.9; req(); }
+    setEnv("studio"); contactShadow();
+
+    // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
+    const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.6);
+    for (const m of SHELL) m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = vec3(1.0,0.62,0.2)*0.55;"); };
+
+    // ---- selection, hover, labels
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null;
+    const tag = document.createElement("div"); tag.className = "vlabel"; const labObj = new CSS2DObject(tag); labObj.visible = false; scene.add(labObj);
+    const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
+    const visibleChain = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
+    const glow = new Map();
+    function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (!glow.has(o)) glow.set(o, o.material); o.material = o.material.clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
+    function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
+      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
+      for (const h of hits) { const g = partOf(h.object); if (g) return { g, point: h.point }; } return null; }
+    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3())); labObj.visible = true; req(); }
+    function select(id, { focus = true } = {}) {
+      if (selected) tint(selected, false); selected = id ? P[id] : null; if (outline) outline.selectedObjects = selected ? [selected] : [];
+      if (!selected) { card.hidden = true; labObj.visible = false; req(); return; }
+      if (!visibleChain(selected)) { if (selected.userData.internal) setMode("xray", true); }
+      tint(selected, true); label(selected); showCard(id); if (focus) fit([selected]); window.dispatchEvent(new CustomEvent("birjis:part", { detail: id }));
+      try { const p = JSON.parse(localStorage.getItem("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.parts.includes(id)) { p.parts.push(id); localStorage.setItem("birjis-v2-progress", JSON.stringify(p)); } } catch {}
+    }
+    // the floating label never shows through the open part card, at any size and after a rotation: checked by geometry after every render
+    // (the label renderer sets display on each render, so a label that no longer touches the card shows again; desktop labels away from it stay)
+    function unclutter() { if (card.hidden || tag.style.display === "none") return; const a = tag.getBoundingClientRect(), c = card.getBoundingClientRect();
+      if (a.width && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) tag.style.display = "none"; }
+    function showCard(id) { const p = PARTS[id];
+      card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
+${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="${escH(LINK.part(id))}">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button>${LINK.ask ? `<a class="btn ghost" href="${escH(LINK.ask(id))}">اسأل ميسلون</a>` : ""}</div>`;
+      card.hidden = false; card.querySelector(".x").onclick = () => select(null); card.querySelector('[data-c="iso"]').onclick = () => isolate(mode.iso ? null : id); card.querySelector('[data-c="lift"]').onclick = () => lift(id); }
+    let down = null; canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
+    canvas.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const h = pick(e.clientX, e.clientY); if (mode.tour) return; select(h ? h.g.userData.part_id : null, { focus: false }); if (h) label(h.g, h.point); });
+    let hvT = 0; if (!PHONE) canvas.addEventListener("pointermove", (e) => { if (e.buttons || performance.now() - hvT < 60) return; hvT = performance.now(); const h = pick(e.clientX, e.clientY), g = h?.g || null;
+      if (g !== hovered) { if (hovered && hovered !== selected) tint(hovered, false); hovered = g; if (g && g !== selected) tint(g, true, 0x6fe3f5, 0.25); canvas.style.cursor = g ? "pointer" : "grab"; if (!selected && g) label(g, h.point); else if (!selected) { labObj.visible = false; } req(); } });
+
+    // ---- camera
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); const tweens = new Set();
+    function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); }
+    function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
+    function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
+      const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
+    const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.4, 14, 0.01], [-1.4, 1, 0]], inside: [[0.15, 1.42, -0.27], [1.2, 1.38, -0.2]] };
+    function view(v) { const [p, t] = VIEWS[v]; const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxDistance = inside ? 1.2 : 24; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
+      if (inside) { internals.forEach((g) => { if (["seats_rails", "control_wheel", "g1000_displays_gi275", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls"].includes(g.name)) g.visible = true; }); }
+      flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
+
+    // ---- modes
+    const mode = { xray: false, cut: false, explode: false, system: "", iso: null, tour: null, lab: false };
+    function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } }
+    function showInternals(filter) { internals.forEach((g) => (g.visible = !!filter && filter(g))); req(); }
+    function setMode(m, on) {
+      if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); showInternals(on || mode.system ? (g) => !mode.system || g.userData.system === mode.system : null); }
+      if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of SHELL) { mm.clippingPlanes = on ? [cutPlane] : null; mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } if (on) showInternals(() => true); else if (!mode.xray && !mode.system) showInternals(null); }
+      if (m === "explode") explode(on);
+      host.querySelector(`[data-a="${m}"]`)?.setAttribute("aria-pressed", String(!!on)); req();
+    }
+    function system(s) { mode.system = s; ghost(!!s || mode.xray); showInternals(s ? (g) => g.userData.system === s : mode.xray ? () => true : null);
+      for (const g of Object.values(P)) { if (g.userData.system === s && s) tint(g, true, new THREE.Color(SYS[s]).getHex(), 0.35); else if (g !== selected) tint(g, false); }
+      if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
+    function explode(on) { mode.explode = on; const from = Object.values(P).map((g) => [g, g.position.clone()]);
+      tween(700, (k) => { for (const [g, p0] of from) { const e = g.userData.explode, t = g.userData.base.clone().add(new THREE.Vector3(...e).multiplyScalar(on ? 1 : 0)); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
+    function lift(id) { const g = P[id], e = new THREE.Vector3(...g.userData.explode); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
+      tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
+    function isolate(id) { mode.iso = id; for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
+      if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut)); } showCard(selected?.userData.part_id || id); req(); }
+    cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
+
+    // ---- animations: propeller, control surfaces, airflow, fuel flow
+    const surf = (name) => { const out = []; M.root.traverse((o) => { if (o.name === name) out.push(o); }); return out; };
+    const AIL = [...surf("aileron_r"), ...surf("aileron_l")], FLP = [...surf("wing_flaps_r"), ...surf("wing_flaps_l")], ELV = P.elevator, RUD = P.rudder;
+    const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
+    flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow);
+    const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
+      const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
+    const clock = new THREE.Clock(); let T = 0;
+
+    // ---- engine lab: the engine alone, scaled, internals moving in step
+    const eng = M.groups.engine, engHome = { p: eng.position.clone(), s: eng.scale.clone(), parent: eng.parent };
+    function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
+      for (const c of M.root.children) if (c !== eng) c.visible = !on; floor.visible = !on && scene.background === BG.studio; shadow.visible = !on;
+      eng.traverse((o) => (o.visible = true));
+      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
+        if (on) { o.userData.solid = o.material; o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.22; o.material.depthWrite = false; } else if (o.userData.solid) { o.material.dispose(); o.material = o.userData.solid; } });
+      if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
+      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); eng.visible = mode.xray || mode.system === "engine"; controls.minDistance = 2.2; view("general"); }
+      req(); }
+    const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
+
+    function frame() {
+      const dt = Math.min(0.05, clock.getDelta()); T += dt; let moving = false;
+      for (const tw of [...tweens]) { const k = Math.min(1, (performance.now() - tw.t0) / tw.ms); tw.f(ease(k)); if (k >= 1) { tweens.delete(tw); tw.done?.(); } moving = true; }
+      if (anim.prop) { M.groups.prop.rotation.x += dt * (RM ? 3 : 32); moving = true; }
+      if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = 0.28 * s * a.userData.side)); ELV.rotation.z = 0.3 * Math.sin(T * 1.2); RUD.rotation.y = 0.35 * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = 0.52 * f)); moving = true; }
+      if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
+      if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
+      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
+        pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
+      controls.update();
+      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // ---- tours
+    function tour(id) { const t = TOURS.find((x) => x.id === id); mode.tour = t ? { t, i: 0 } : null; tourBox.hidden = !t; if (!t) { if (mode.lab) lab(false); system(""); setMode("xray", false); select(null); return; } step(0); }
+    function step(i) { const { t } = mode.tour; mode.tour.i = i; const s = t.steps[i];
+      if (s.mode === "lab" && !mode.lab) lab(true); if (s.mode !== "lab" && mode.lab) lab(false);
+      if (s.mode.startsWith("system:")) system(s.mode.slice(7)); else if (s.mode === "normal") { system(""); setMode("xray", false); }
+      if (selected) tint(selected, false); for (const g of Object.values(P)) if (!s.parts.includes(g.name) && !(s.mode.startsWith("system:") && g.userData.system === s.mode.slice(7))) tint(g, false);
+      s.parts.forEach((p) => { if (!P[p]) return; if (!visibleChain(P[p]) && P[p].userData.internal && s.mode === "normal") setMode("xray", true); tint(P[p], true); }); fit(s.parts.map((p) => P[p]).filter(Boolean), 1.3);
+      label(P[s.parts[0]]); anim.fuel = !!t.flow;
+      tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon" aria-hidden="true">←</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon" aria-hidden="true">→</span>' : "إنهاء"}</button><a class="btn ghost" href="${escH(LINK.lesson(t.lesson))}">الدرس <bdi>${t.lesson}</bdi></a><button class="btn ghost" data-t="x">خروج</button></div>`;
+      tourBox.querySelector('[data-t="prev"]').onclick = () => step(i - 1); tourBox.querySelector('[data-t="next"]').onclick = () => (i < t.steps.length - 1 ? step(i + 1) : tour("")); tourBox.querySelector('[data-t="x"]').onclick = () => { host.querySelector('[data-s="tour"]').value = ""; tour(""); }; req(); }
+
+    // ---- toolbar and menus
+    const more = host.querySelector(".vmore");
+    host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true";
+      if (a === "reset") { select(null); if (mode.explode) setMode("explode", false); if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); if (mode.lab) lab(false); anim.prop = anim.surfaces = anim.flow = false; flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
+      else if (a === "explode" || a === "xray" || a === "cut") setMode(a, on);
+      else if (a === "play") { anim.prop = anim.surfaces = on; b.setAttribute("aria-pressed", String(on)); if (!on) { AIL.concat(FLP).forEach((x) => (x.rotation.z = 0)); ELV.rotation.z = 0; RUD.rotation.y = 0; } req(); }
+      else if (a === "flow") { anim.flow = on; flow.visible = on; b.setAttribute("aria-pressed", String(on)); req(); }
+      else if (a === "lab") lab(on);
+      else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
+      else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
+    more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
+      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") setEnv(v); else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); req(); }
+      else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
+    canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
+      if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);
+      else if (k === "+" || k === "=") sph.radius = Math.max(controls.minDistance, sph.radius * 0.9); else if (k === "-") sph.radius = Math.min(controls.maxDistance, sph.radius * 1.1); else if (k === "Escape") { select(null); return; } else return;
+      e.preventDefault(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph)); controls.update(); req(); });
+    document.addEventListener("fullscreenchange", () => setTimeout(size, 100));
+
+    // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
+    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode");
+      if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
+      if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); land(); } return want; }
+    // the stage lands 8 px below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it.
+    // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage get shorter while
+    // the smooth scroll (html{scroll-behavior:smooth}) still runs to its old target. So once the fonts are in, measure again and, if the stage
+    // is not at header+8, land once more without animation (not if the reader has scrolled or tapped meanwhile).
+    function land() { const at = () => { const hdr = document.querySelector(".top, .rv-top"), hs = hdr && getComputedStyle(hdr);
+        const m = hs && /sticky|fixed/.test(hs.position) ? Math.ceil((parseFloat(hs.top) || 0) + hdr.getBoundingClientRect().height) + 8 : 0; host.style.scrollMarginTop = m + "px"; return m; };
+      at(); host.scrollIntoView({ block: "start" });
+      const F = document.fonts; if (!F || !F.ready || F.status !== "loading") return;   // no font pending (or an old browser without document.fonts): nothing will move
+      let user = false; const stop = () => (user = true), EV = ["wheel", "touchstart", "keydown"]; EV.forEach((e) => addEventListener(e, stop, { passive: true }));
+      F.ready.then(() => requestAnimationFrame(() => { EV.forEach((e) => removeEventListener(e, stop, { passive: true })); if (user || Math.abs(host.getBoundingClientRect().top - at()) <= 1) return;
+        try { host.scrollIntoView({ block: "start", behavior: "instant" }); } catch { const s = document.documentElement.style; s.scrollBehavior = "auto"; host.scrollIntoView({ block: "start" }); s.scrollBehavior = ""; } })); }
+    const want = deep();
+    addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
+    if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
+
+    // test / check:3d hook
+    window.__v3d = { level, three: THREE.REVISION, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+      nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
+        const b = new THREE.Box3().setFromObject(g, true); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P };
+  }
+}
+const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };
+const PAINTS = [["أبيض", "#f4f5f7"], ["كهرماني بيرجس", "#ffb23e"], ["كحلي", "#1b2433"], ["رمادي", "#9aa3ad"], ["أحمر", "#b8322c"], ["أخضر", "#2f7d57"], ["سماوي", "#5fa4ea"]];
+const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+if (host) boot();

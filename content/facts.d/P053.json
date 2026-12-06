@@ -1,0 +1,4 @@
+[
+ {"key": "chart.sectional_scale", "value": "1:500,000", "unit": "", "source_id": "CUG", "loc": "Sectional aeronautical charts (verify)", "status": "needs_review", "note": "مقياس الخريطة الجوية القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide"},
+ {"key": "chart.sectional_cycle_days", "value": 56, "unit": "days", "source_id": "CUG", "loc": "Chart update schedule (verify)", "status": "needs_review", "note": "دورة استبدال طبعات الخرائط القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide أو جدول نشر خرائط FAA"}
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "torque_reaction", "en": "Torque reaction", "ar": "رد فعل العزم", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من ميول الانعطاف لليسار"},
+ {"id": "spiraling_slipstream", "en": "Spiraling slipstream", "ar": "التيار الحلزوني", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الهواء الملتف خلف المروحة حول جسم الطائرة"},
+ {"id": "p_factor", "en": "P-factor (asymmetric propeller loading)", "ar": "الحمل غير المتماثل للمروحة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "gyroscopic_precession", "en": "Gyroscopic precession", "ar": "المبادرة الجيروسكوبية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

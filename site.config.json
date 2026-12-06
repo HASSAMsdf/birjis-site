@@ -1,7 +1,7 @@
 {
- "site_url": "https://birjis3.netlify.app/",
+ "site_url": "https://birjis.netlify.app/",
  "old_urls": [
-  "https://birjis.netlify.app/"
+  "https://birjis3.netlify.app/"
  ],
  "ai_endpoint": "/api/ask",
  "accounts": true,

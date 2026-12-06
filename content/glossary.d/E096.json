@@ -1,0 +1,8 @@
+[
+ {"id": "lru", "en": "Line Replaceable Unit (LRU)", "ar": "الوحدة القابلة للاستبدال في الخط", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "integrated_avionics_unit", "en": "Integrated avionics unit (radios, GPS and system interface)", "ar": "وحدة الإلكترونيات المتكاملة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "engine_airframe_unit", "en": "Engine/airframe interface unit (sensor input unit)", "ar": "وحدة واجهة المحرك والهيكل", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "avionics_data_bus", "en": "Avionics data bus (unit-to-unit data network)", "ar": "ناقل البيانات بين الوحدات", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "software_configuration", "en": "Software and configuration loading (avionics)", "ar": "تحميل البرمجيات والإعدادات", "ata": "31", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "electrostatic_discharge", "en": "Electrostatic discharge (ESD) sensitive devices", "ar": "التفريغ الكهروستاتيكي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

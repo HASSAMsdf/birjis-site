@@ -1,0 +1,8 @@
+[
+ {"id": "raim", "en": "Receiver Autonomous Integrity Monitoring (RAIM)", "ar": "مراقبة سلامة الإشارة ذاتياً", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "waas", "en": "Wide Area Augmentation System (WAAS)", "ar": "نظام التعزيز واسع النطاق", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نظام تعزيز بالأقمار الصناعية في أمريكا الشمالية"},
+ {"id": "cdi_scaling", "en": "CDI scaling (GPS)", "ar": "مقياس حساسية الإبرة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسافة التي يقابلها الانحراف الكامل للإبرة في كل مرحلة"},
+ {"id": "obs_mode", "en": "OBS mode (GPS waypoint sequencing suspended)", "ar": "نمط OBS", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "gnss_jamming", "en": "GNSS jamming", "ar": "التشويش على إشارات الأقمار الصناعية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إغراق الإشارة بضجيج فيفقد الجهاز الموقع"},
+ {"id": "gnss_spoofing", "en": "GNSS spoofing", "ar": "انتحال إشارات الأقمار الصناعية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بث إشارات مزيفة تعطي موقعاً خاطئاً"}
+]

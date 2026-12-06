@@ -1,0 +1,28 @@
+{
+ "_note": "حدّد السعر بالدينار (price_iqd) لكل قسم، ثم فعّل البيع (sales_enabled: true) فقط عندما يكون محتوى القسم جاهزاً. هذا الملف يُقرأ على الخادم فقط؛ المتصفح لا يرسل أي مبلغ.",
+ "currency": "IQD",
+ "duration_days": 365,
+ "sections": {
+  "1": {
+   "price_usd": 10,
+   "price_iqd": null,
+   "sales_enabled": false
+  },
+  "2": {
+   "price_usd": 15,
+   "price_iqd": null,
+   "sales_enabled": false
+  },
+  "3": {
+   "price_usd": 20,
+   "price_iqd": null,
+   "sales_enabled": false
+  }
+ },
+ "migration_sections": [
+  1,
+  2,
+  3
+ ],
+ "_migration_note": "المشتركون الحاليون (اشتراك 50$ الشهري) يأخذون هذه الأقسام حتى نهاية اشتراكهم، أو 365 يوماً من آخر دفعة إن لم تُعرف. البرومبت اقترح [1] فقط؛ انظر docs/OWNER-QUESTIONS.md §3."
+}

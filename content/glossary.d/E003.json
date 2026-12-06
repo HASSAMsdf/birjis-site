@@ -1,0 +1,10 @@
+[
+ {"id": "maintenance", "en": "Maintenance", "ar": "الصيانة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ في 14 CFR 1.1: الفحص والعَمرة والإصلاح والحفظ واستبدال القطع، دون الصيانة الوقائية"},
+ {"id": "preventive_maintenance", "en": "Preventive maintenance", "ar": "الصيانة الوقائية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E004 في الكتالوج"},
+ {"id": "return_to_service", "en": "Approval for return to service", "ar": "الإعادة إلى الخدمة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E003 في الكتالوج"},
+ {"id": "mechanic", "en": "Mechanic (A&P)", "ar": "فني الصيانة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E008 في الكتالوج"},
+ {"id": "inspection_authorization", "en": "Inspection Authorization (IA)", "ar": "تفويض الفحص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "repair_station", "en": "Repair station", "ar": "محطة الإصلاح المعتمدة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "major_repair", "en": "Major repair", "ar": "الإصلاح الكبير", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E007 في الكتالوج"},
+ {"id": "major_alteration", "en": "Major alteration", "ar": "التعديل الكبير", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مستعمل في الدرس E001"}
+]

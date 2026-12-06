@@ -1,0 +1,836 @@
+[
+ {
+  "id": "R001",
+  "category": "process",
+  "description": "العمل على الفرع upgrade/birjis-v2 فقط؛ لا عمل على main ولا دمج فيه",
+  "verify_steps": "git branch --show-current = upgrade/birjis-v2؛ git log hassam/main لا يحوي commits الفرع",
+  "passes": true
+ },
+ {
+  "id": "R002",
+  "category": "process",
+  "description": "docs/BRIEF.md نسخة حرفية من البرومبت",
+  "verify_steps": "cmp docs/BRIEF.md مع الملف الأصلي",
+  "passes": true
+ },
+ {
+  "id": "R003",
+  "category": "process",
+  "description": "PLAN.md و docs/requirements.json و progress.md و docs/OWNER-QUESTIONS.md موجودة ومحدّثة",
+  "verify_steps": "ls + قراءة",
+  "passes": true
+ },
+ {
+  "id": "R004",
+  "category": "process",
+  "description": "commit بعد كل جزء ودفعة محتوى، ودفع الفرع",
+  "verify_steps": "git log --oneline؛ git ls-remote hassam upgrade/birjis-v2",
+  "passes": true
+ },
+ {
+  "id": "R005",
+  "category": "process",
+  "description": "لا حذف هدّام: ما يُستغنى عنه يُنقل إلى legacy/ والروابط القديمة تبقى أو تُحوَّل",
+  "verify_steps": "git diff --diff-filter=D --stat main..HEAD فارغ أو كله إلى legacy/",
+  "passes": true
+ },
+ {
+  "id": "R006",
+  "category": "regression",
+  "description": "docs/REGRESSION.md يجرد كل ميزة حالية وطريقة اختبارها",
+  "verify_steps": "قراءة الملف",
+  "passes": true
+ },
+ {
+  "id": "R007",
+  "category": "regression",
+  "description": "اختبارات Playwright تغطي REGRESSION.md وتنجح",
+  "verify_steps": "npm run test:e2e",
+  "passes": true
+ },
+ {
+  "id": "R008",
+  "category": "regression",
+  "description": "لقطات «قبل» موبايل وديسكتوب في docs/screenshots/before/",
+  "verify_steps": "ls docs/screenshots/before",
+  "passes": true
+ },
+ {
+  "id": "R009",
+  "category": "regression",
+  "description": "كل الميزات القديمة تعمل (smoke 76 فتحة، الدفتر، الطيران، القمرة، AMM، ميسلون، الدخول)",
+  "verify_steps": "./check.sh ALL CHECKS PASSED",
+  "passes": true
+ },
+ {
+  "id": "R010",
+  "category": "regression",
+  "description": "دخول المستخدمين الحاليين ومشتركيهم محفوظ (نفس الكوكي ونفس المخزن)",
+  "verify_steps": "tests/account_test.mjs + اختبار الترحيل",
+  "passes": true
+ },
+ {
+  "id": "R011",
+  "category": "regression",
+  "description": "بيانات المستخدم (localStorage و IndexedDB birjis-notes) تبقى تُحمَّل",
+  "verify_steps": "اختبار e2e يزرع المفاتيح القديمة ويتأكد من قراءتها",
+  "passes": true,
+  "evidence": "2026-12-04: tests/regression.js block R011 → 12/12 ok (REGRESSION OK: 196 checks): atlas-lrn/-lrn-done/-notes/-fav/-srs/-days/-goal/-theme, birjis-profile/-xp/-lang, bw-seen/-last and a birjis-notes IndexedDB page seeded before the first load are read on load and after a reload; the notes come back in their lessons (library foa:0, Cessna c7e:0 in review mode from a test fixture)"
+ },
+ {
+  "id": "R012",
+  "category": "security",
+  "description": "لا أسرار في الواجهة ولا المستودع؛ .env في .gitignore و.env.example بقيم فارغة",
+  "verify_steps": "npm run check:secrets",
+  "passes": true
+ },
+ {
+  "id": "R013",
+  "category": "security",
+  "description": "الصلاحيات يكتبها الخادم فقط؛ لا مسار من المتصفح يكتبها",
+  "verify_steps": "npm run test:security (محاولة كتابة من العميل مرفوضة) + مراجعة أمنية",
+  "passes": true
+ },
+ {
+  "id": "R014",
+  "category": "security",
+  "description": "المحتوى المدفوع غير موجود في مجلد النشر dist/site",
+  "verify_steps": "test:security يبحث عن نص مميز من درس مدفوع داخل dist",
+  "passes": true,
+  "evidence": "2026-12-05: npm run build → legacy split: 260 hand-written lessons and 193 sub-parts moved to the server (2073 edits), 2618 + 309 English translations with them; page 5039 KB → 4537 KB. npm run test:security → SECURITY OK: 271 checks: no paid airliner-library text in the site page (40 probes); no airliner sub-part detail in dist/site (243 probes; the longest description, dorsal_fin, named) and no English of it in the page's dictionary (40 probes, 193 sub-parts); the Claude copy keeps the sub-part detail; the longest cockpit-mode sentence is in no dist/site file, the app page included; no Cessna lesson, part or cockpit-mode text in any dist/site file; /api/legacy/part/<aircraft>/<id>: 401 signed out, 402 without the aircraft's section (737 = 2, A380 and 747 = 3), 200 for that section or an admin, 404 for an unknown id, private, no-store. node tests/regression.js → REGRESSION OK: 233 checks (a section-2 subscriber reads a 737 sub-part from the server, with the loading, error and retry states and its English, and sees the section-3 lock on the A380; a section-1-only subscriber gets the section-2 lock and nothing is asked). The airliners' cockpits have no paid modes; the four paid modes are the Cessna's, their texts served by /api/cockpit/1 (docs/OWNER-QUESTIONS.md §13). 2026-12-06 (phase E fixer): the adversarial check found 151 lesson and 5 sub-part English strings still in the site page's dictionary under hashes of earlier Arabic wordings. The split now also removes every dictionary entry whose value is a moved translation and whose key no Arabic text left in the page hashes to (npm run build → «+ 156 older dictionary copies of them removed»; page 5100 KB → 4593 KB). Its probes are every moved value over 40 characters, not a sample. npm run test:security adds a check that no moved translation, of any length, is the value of any key in the site page's dictionary (it failed on the old split, «SECURITY FAILED: 1 of 272») → SECURITY OK: 272 checks. ./check.sh → ALL CHECKS PASSED (REGRESSION OK: 241 checks). 2026-12-06 (phase F evidence): re-check. npm run build → «paid content: {\"lessons\":0,\"parts\":0,\"cockpit_steps\":20,\"legacy\":260,\"legacy_parts\":193,\"drafts\":false}» and «c7 site: this deploy publishes 0 Cessna lessons and 0 part cards (drafts hidden)». npm run test:security → SECURITY OK: 272 checks (no paid lesson, part-card or cockpit-mode text and no paid field in any dist/site file). node tests/regression.js → REGRESSION OK: 241 checks. Still holds."
+ },
+ {
+  "id": "R015",
+  "category": "security",
+  "description": "/api/lesson و/api/part بلا دخول ترد 401",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R016",
+  "category": "security",
+  "description": "صلاحية القسم 1 لا تفتح القسم 2",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R017",
+  "category": "security",
+  "description": "الصلاحية المنتهية مرفوضة",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R018",
+  "category": "security",
+  "description": "webhook مزوّر أو بمبلغ مختلف مرفوض",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R019",
+  "category": "security",
+  "description": "webhook مكرر لا يغيّر شيئاً (idempotent)",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R020",
+  "category": "security",
+  "description": "كود التفعيل لا يُستخدم مرتين، ومخزن كـhash فقط",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R021",
+  "category": "security",
+  "description": "تنظيف أي HTML من المحتوى قبل العرض (منع XSS)",
+  "verify_steps": "test:security يحقن <img onerror> بدرس ويتأكد أنه لا يُنفَّذ",
+  "passes": true
+ },
+ {
+  "id": "R022",
+  "category": "security",
+  "description": "rate limit على checkout وredeem",
+  "verify_steps": "config.rateLimit في الدوال + اختبار",
+  "passes": true
+ },
+ {
+  "id": "R023",
+  "category": "security",
+  "description": "السعر من الخادم فقط؛ العميل يرسل section فقط",
+  "verify_steps": "test:security يرسل amount مزيفاً ويتأكد من تجاهله",
+  "passes": true
+ },
+ {
+  "id": "R024",
+  "category": "rtl",
+  "description": "<html lang=\"ar\" dir=\"rtl\"> في markup كل الصفحات الجديدة",
+  "verify_steps": "grep على dist/site/**/*.html",
+  "passes": true
+ },
+ {
+  "id": "R025",
+  "category": "rtl",
+  "description": "CSS الصفحات الجديدة بخصائص منطقية",
+  "verify_steps": "grep -E 'margin-left|padding-right|text-align: ?left' على site/css",
+  "passes": true
+ },
+ {
+  "id": "R026",
+  "category": "rtl",
+  "description": "المصطلحات الإنجليزية والأرقام والوحدات داخل bdi، وحقول الإدخال dir=auto",
+  "verify_steps": "فحص e2e على صفحة درس",
+  "passes": true
+ },
+ {
+  "id": "R027",
+  "category": "rtl",
+  "description": "الأيقونات الاتجاهية تنعكس، ولوحة القمرة لا تنعكس",
+  "verify_steps": "لقطة القمرة + فحص transform",
+  "passes": true
+ },
+ {
+  "id": "R028",
+  "category": "rtl",
+  "description": "خط عربي OFL مستضاف ذاتياً مع نص الترخيص وfont-display: swap",
+  "verify_steps": "check:links + وجود OFL.txt",
+  "passes": true
+ },
+ {
+  "id": "R029",
+  "category": "rtl",
+  "description": "اتفاقية أرقام غربية واحدة عبر Intl.NumberFormat بلغة صريحة",
+  "verify_steps": "grep toLocaleString/Intl في site/js",
+  "passes": true
+ },
+ {
+  "id": "R030",
+  "category": "perf",
+  "description": "عارض سيسنا: مثلثات ≤ 300k وdraw calls ≤ 200 على الهاتف",
+  "verify_steps": "npm run check:3d",
+  "passes": true
+ },
+ {
+  "id": "R031",
+  "category": "perf",
+  "description": "DPR ≤ 1.5–2 على الهاتف، رسم عند الحاجة فقط، ومستويات جودة تلقائية مع زر يدوي",
+  "verify_steps": "check:3d + قراءة الكود",
+  "passes": true,
+  "evidence": "2026-12-05, the app's 3D viewer (src/js/052 GL.quality, the «جودة العرض» menu #bQual in «المزيد», all four aircraft): three levels, high (pixel ratio ≤ 2, soft shadows, 2048 map), medium (≤ 1.5, 1024) and low (≤ 1, 512). «تلقائي» starts at high on a desktop and medium on a phone (≤ 1.5). On slow frames it lowers the pixel ratio to 0.8; for the Cessna only, it then steps down one level at a time, and on a phone reporting ≤ 2 GB the Cessna starts at low. A level picked by hand is kept in atlas-q3d. Drawing is on demand: no frame while nothing moves, and the ambient animations only at the low ambient rate. npm run check:3d → check:3d OK: «app phone: … quality auto (starts medium …, shadow map 1024)», «app desktop: … quality auto (starts high …, shadow map 2048)»; it fails if auto starts elsewhere. tests/c172_app_test.js R031 block checks the default level, idle frames, each level by hand, the stored choice, auto stepping down to medium and low with 60 ms frames, and the phone start. The airliners at the default level are unchanged: before/after shots (A380, 737, 747 at 1280×800 and 390×844) have the same draw calls and triangles, and their pixels differ only at run-to-run noise. Scope: the website's /c172/ viewer (site/v2/viewer) is not changed here; it still has two automatic levels (low on a phone, high otherwise) and its own manual menu. 2026-12-06 (phase E fixer): the first version also changed the airliners (a 2 GB phone started them at low, and slow frames stepped their level down). Now the airliners keep the viewer's old «تلقائي» (only the pixel ratio falls), the level steps and the low start on a 2 GB phone apply while the Cessna is on screen (052 qC7; qSync re-picks the automatic level when the aircraft changes), and a level picked by hand applies to every aircraft. tests/c172_app_test.js: a 737 on the same slow frames keeps high, soft shadows and the 2048 map with the pixel ratio at most 0.8; on a phone reporting 2 GB an airliner starts at medium (1024) and the Cessna at low (512) → C172 APP OK: 352 checks; npm run check:3d → check:3d OK (app phone starts medium, 1024; app desktop starts high, 2048). 2026-12-06 (phase F evidence): re-check. node tests/c172_app_test.js → C172 APP OK: 352 checks (its R031 block: «تلقائي» starts high on a desktop, no frame while nothing moves, each level by hand with its pixel ratio and shadow map, the stored choice, the slow-device step-down high,medium,low, an airliner keeping the old automatic level). npm run check:3d → «app phone: … quality auto (starts medium, now medium, pixel ratio 0.8 of at most 1, shadow map 1024)», «app desktop: … quality auto (starts high, now high, pixel ratio 0.8 of at most 1, shadow map 2048)», check:3d OK. Still holds."
+ },
+ {
+  "id": "R032",
+  "category": "perf",
+  "description": "تحميل كسول للعارض مع poster أولاً",
+  "verify_steps": "e2e: canvas لا يُنشأ قبل الظهور",
+  "passes": true
+ },
+ {
+  "id": "R033",
+  "category": "perf",
+  "description": "Lighthouse موبايل: Performance ≥ 85 لصفحة الدرس و≥ 70 للعارض؛ A11y/SEO/BP ≥ 90",
+  "verify_steps": "تقرير Lighthouse مطبوع",
+  "passes": false,
+  "evidence": "2026-12-06 (phase F evidence): Lighthouse 12.6.1 mobile (npx -y lighthouse@12.6.1, its default mobile emulation with simulated slow 4G and a mid-range CPU, Chromium headless), three runs per page, the median kept in docs/lighthouse/{lesson,viewer,home}.json and the table in docs/lighthouse/README.md (commit a9de0f0). Lesson /c172/lessons/engineer/E001/: Performance 95 (93, 96, 95); viewer /c172/: 87 (94, 87, 87); app /: 25 (25, 26, 25); Accessibility 100, Best Practices 96, SEO 100 on all three. The targets are met (lesson ≥ 85, viewer ≥ 70, A11y/SEO/BP ≥ 90), but only locally: dist/site served from here with gzip, the lesson page from the drafts build (PUBLISH_DRAFTS=true node tools/pages/build.mjs, as a preview shows it) because production publishes 0 Cessna lessons. BP 96 is the local /api/auth/me 404 (no functions on the static server). Still false for the reviewer's reason (2026-12-03): not measured on the deploy preview. The preview exists (the PR head 4c152ea has the Netlify status «Deploy Preview ready!», deploy-preview-1--birjis.netlify.app), but this sandbox cannot reach it (curl → «CONNECT tunnel failed, response 403»). Needed: the same command against deploy-preview-1--birjis.netlify.app/c172/lessons/engineer/E001/, /c172/ and /, from a machine with network."
+ },
+ {
+  "id": "R034",
+  "category": "legal",
+  "description": "لا شعارات Boeing/Airbus/Cessna/Textron/Garmin/Lycoming في أي مكان",
+  "verify_steps": "فحص الصور والخامات + grep",
+  "passes": true
+ },
+ {
+  "id": "R035",
+  "category": "legal",
+  "description": "إخلاء عدم التبعية بالنص المطلوب في التذييل وصفحة الاعتمادات",
+  "verify_steps": "grep النص في dist",
+  "passes": true
+ },
+ {
+  "id": "R036",
+  "category": "legal",
+  "description": "إخلاء «محتوى تعليمي فقط...» في كل درس",
+  "verify_steps": "validator: disclaimer:true + ظهوره بالصفحة",
+  "passes": true
+ },
+ {
+  "id": "R037",
+  "category": "legal",
+  "description": "لا أرقام قطع Cessna (P/N)",
+  "verify_steps": "validator يرفض أنماط P/N",
+  "passes": true
+ },
+ {
+  "id": "R038",
+  "category": "legal",
+  "description": "صفحة المصادر والاعتمادات وسجلات التراخيص في docs/licenses/",
+  "verify_steps": "ls docs/licenses + صفحة /credits",
+  "passes": true
+ },
+ {
+  "id": "R039",
+  "category": "legal",
+  "description": "مجسمات CC BY/CC0 فقط، بلا الممنوعات",
+  "verify_steps": "docs/licenses + CREDITS",
+  "passes": true
+ },
+ {
+  "id": "R040",
+  "category": "accuracy",
+  "description": "كل رقم تقني بوحدة يأتي من facts عبر {{fact:key}}",
+  "verify_steps": "validate:content: لا أرقام حرة",
+  "passes": true
+ },
+ {
+  "id": "R041",
+  "category": "accuracy",
+  "description": "كل مفتاح fact له مصدر، والمفاتيح needs_review تظهر بشارة «قيد التحقق»",
+  "verify_steps": "validator + e2e",
+  "passes": true
+ },
+ {
+  "id": "R042",
+  "category": "accuracy",
+  "description": "عناصر needs_review_seed لا تُعرض كحقائق مؤكدة",
+  "verify_steps": "facts.json status",
+  "passes": true
+ },
+ {
+  "id": "R043",
+  "category": "content",
+  "description": "content/catalog/{engineer,pilot,parts}.json منسوخة حرفياً من الملاحق A وB وC",
+  "verify_steps": "validator يقارن مع BRIEF.md",
+  "passes": true
+ },
+ {
+  "id": "R044",
+  "category": "content",
+  "description": "100 درس مهندس E001–E100 بالمخطط",
+  "verify_steps": "validate:content engineer=100",
+  "passes": true,
+  "evidence": "2026-12-03: validate --partial → engineer=100 errors=0 (E001–E100, all draft; fact-check in progress)"
+ },
+ {
+  "id": "R045",
+  "category": "content",
+  "description": "100 درس طيار P001–P100 بالمخطط",
+  "verify_steps": "validate:content pilot=100",
+  "passes": true,
+  "evidence": "2026-12-03: validate (strict) → pilot=100 errors=0 (P001–P100, all draft)"
+ },
+ {
+  "id": "R046",
+  "category": "content",
+  "description": "100 قطعة بالمعرفات والترتيب من الملحق C",
+  "verify_steps": "validate:content parts=100",
+  "passes": true,
+  "evidence": "2026-12-03: validate --partial → parts=100 errors=0 (100 cards, catalog ids/order checked by the validator)"
+ },
+ {
+  "id": "R047",
+  "category": "content",
+  "description": "كل درس: 500–1000 كلمة، 3–5 أهداف، ≥4 أسئلة، ≥1 مصدر حكومي عام، disclaimer، status",
+  "verify_steps": "validate:content errors=0",
+  "passes": true,
+  "evidence": "2026-12-03: npm run validate:content (strict, no --partial) → engineer=100 pilot=100 parts=100 errors=0 (word count, objectives, quiz, gov source, status checked per lesson)"
+ },
+ {
+  "id": "R048",
+  "category": "content",
+  "description": "المصطلحات من glossary بثبات، مع الإنجليزي وATA أول مرة",
+  "verify_steps": "validator يتحقق key_terms تُحل",
+  "passes": false,
+  "evidence": "2026-12-03: the validator resolves key_terms against glossary.json + glossary.d for all 200 lessons (errors=0); English term and ATA at first mention follow the style guide 2026-12-06 (phase F evidence): measured with the new tools/content/term_check.mjs (commit 4e0b941): for each lesson's key_terms, whether the glossary's Arabic form appears in the running text, whether its first mention carries the glossary English in a bracket within 30 characters, and, in an engineer lesson whose glossary entry has a chapter, the ATA chapter there too. Baseline on this branch: english_first=1528, ata_engineer=137/551. Commit f832e38 adds the glossary English (and, in engineer lessons, the ATA chapter) at the first mention where the rule was clearly missed, in 175 lesson files (status, updated and reviewed_by untouched). Now node tools/content/term_check.mjs → «TERMS: lessons=200 key_terms=2283 used=1922 english_first=1843 ata_engineer=622/636»; npm run validate:content → «engineer=100 pilot=100 parts=100 errors=0» (warnings=85). Still false: 361 of the 2283 key terms do not appear in the glossary's Arabic form in the running text (broken plurals, adjective forms, terms used only in titles or only in English, or absent), 79 used terms have no English at first mention (left where an automatic fix could change the meaning), and 14 engineer first mentions lack the ATA chapter; 6 of these are human-factors terms in E037 that glossary.d gives ATA 20, which looks like a glossary mistake. These need a writer's judgement per lesson. Needed: node tools/content/term_check.mjs --list (454 items), fix the text or re-pick the key_terms with authoring-lessons, correct the glossary.d chapters, then run the script with --strict in validate:content."
+ },
+ {
+  "id": "R049",
+  "category": "content",
+  "description": "تدقيق حقائق بـsubagent مستقل لكل دفعة",
+  "verify_steps": "progress.md يسجل نتائج كل دفعة",
+  "passes": true,
+  "evidence": "2026-12-03: 26 independent fact-check reports in docs/factcheck (batch-00..20 for E001–E100 and P001–P100, parts-01..05 for the 100 cards), every finding fixed and committed; progress.md logs each batch; strict validate engineer=100 pilot=100 parts=100 errors=0; REVIEW-QUEUE 1696 items"
+ },
+ {
+  "id": "R050",
+  "category": "content",
+  "description": "docs/REVIEW-QUEUE.md يجمع كل needs_review حسب الدرس/القطعة",
+  "verify_steps": "وجود الملف وعدّه",
+  "passes": true,
+  "evidence": "2026-12-03: npm run review:queue → docs/REVIEW-QUEUE.md, 1694 items grouped by lesson and part"
+ },
+ {
+  "id": "R051",
+  "category": "content",
+  "description": "PUBLISH_DRAFTS=false بالإنتاج؛ المسودات بشارة «مسودة قيد المراجعة» بالـpreview",
+  "verify_steps": "test:security/e2e",
+  "passes": true
+ },
+ {
+  "id": "R052",
+  "category": "content",
+  "description": "مخطط القطعة كامل (id, no, group, ata, name_ar/en, function_ar, description_ar 80–200 كلمة, camera, explode, ...)",
+  "verify_steps": "validate:content",
+  "passes": true,
+  "evidence": "2026-12-03: all 100 cards pass the part schema (function_ar, description_ar 80–200 words, camera/explode filled from the model by fill_part_geometry)"
+ },
+ {
+  "id": "R053",
+  "category": "content",
+  "description": "كل mesh_node موجود في المجسم أو schematic:true بمنشئ إجرائي؛ related وlessons تشير لموجود",
+  "verify_steps": "validate:content + check:3d",
+  "passes": true,
+  "evidence": "2026-12-03: check:3d → named part nodes 100, catalog parts missing from the model: none; validator resolves related[] and lessons[] for all 100 cards"
+ },
+ {
+  "id": "R054",
+  "category": "3d",
+  "description": "عارض سيسنا جديد على three.js الأحدث، WebGLRenderer",
+  "verify_steps": "check:3d يطبع الإصدار",
+  "passes": true
+ },
+ {
+  "id": "R055",
+  "category": "3d",
+  "description": "100 قطعة قابلة للاختيار بالـraycast مع الصعود لأقرب عقدة part",
+  "verify_steps": "e2e: نقر على قطعة يفتح بطاقتها",
+  "passes": true
+ },
+ {
+  "id": "R056",
+  "category": "3d",
+  "description": "تسميات عربية CSS2DRenderer",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R057",
+  "category": "3d",
+  "description": "تفكيك مؤلَّف (الجناحان للخارج، المحرك للأمام، العجلات للأسفل)",
+  "verify_steps": "لقطة exploded",
+  "passes": true,
+  "evidence": "2026-12-05, the Cessna in the app's 3D viewer (src/js/186j C7_EXP, 052 moveParts). The explode is composed: each wing half goes out to its own side, the engine goes forward with the propeller further ahead, the wheels go down, the tail goes back, and the fuselage stays in place. Measured in the studio: wing halves ±1.50 m, engine 1.20 m forward, propeller 2.10 m forward, main wheels 0.75 m down, nose wheel 0.80 m down, tailplane 0.40 m back, fuselage 0. tests/c172_app_test.js R057 block checks each direction, and that closing the explode puts every piece back. The exploded shots (front, top, closed) were taken at 1280×800 and 390×844 in the working scratchpad, not in the repo. Scope: the website's /c172/ viewer (site/v2/viewer, model.js explode vectors) is not changed here; its wings still go up. 2026-12-06 (phase E fixer): rerun unchanged after the fixes. ./check.sh → C172 APP OK: 352 checks (the R057 block included), check:3d OK (app desktop exploded: 89 draw calls, 41590 triangles), ALL CHECKS PASSED. 2026-12-06 (phase F evidence): re-check. node tests/c172_app_test.js → C172 APP OK: 352 checks (its R057 block: the fuselage keeps its place, each wing half goes out to its own side, the engine forward with the propeller further ahead, the wheels down, the tail back, closing puts every piece back). npm run check:3d → «app desktop: … draw calls … exploded 89; triangles … exploded 41590», check:3d OK; content/c172/model-nodes.json unchanged. The exploded shots are now in the repo: docs/screenshots/after/{mobile,desktop}-app-c172-exploded.png. Still holds."
+ },
+ {
+  "id": "R058",
+  "category": "3d",
+  "description": "مقطع (clipping) بمنزلق",
+  "verify_steps": "لقطة cutaway",
+  "passes": true
+ },
+ {
+  "id": "R059",
+  "category": "3d",
+  "description": "أشعة سينية: قشرة شفافة والأنظمة الداخلية مبرزة",
+  "verify_steps": "لقطة xray",
+  "passes": true
+ },
+ {
+  "id": "R060",
+  "category": "3d",
+  "description": "presets للكاميرا (عامة/أمام/جانب/أعلى/داخل) وانتقال سلس وحدود مسافة",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R061",
+  "category": "3d",
+  "description": "عزل قطعة/نظام وإظهار نظام كامل وزر «اعرضها في الدروس»",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R062",
+  "category": "3d",
+  "description": "القطع الداخلية الإجرائية بشارة «تخطيطي»",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R063",
+  "category": "3d",
+  "description": "مختبر محرك IO-360 تخطيطي بحركة دوران متزامنة",
+  "verify_steps": "لقطة + e2e",
+  "passes": true
+ },
+ {
+  "id": "R064",
+  "category": "3d",
+  "description": "إضاءة بيئية + ظل تلامسي + tone mapping Neutral/AgX",
+  "verify_steps": "قراءة الكود + لقطة",
+  "passes": true
+ },
+ {
+  "id": "R065",
+  "category": "3d",
+  "description": "رسالة فشل WebGL بصورة poster وقائمة نصية بالقطع",
+  "verify_steps": "e2e مع WebGL معطّل",
+  "passes": true
+ },
+ {
+  "id": "R066",
+  "category": "3d",
+  "description": "قائمة نصية بكل القطع، تحكم بلوحة المفاتيح، aria-labels، prefers-reduced-motion",
+  "verify_steps": "e2e a11y",
+  "passes": true
+ },
+ {
+  "id": "R067",
+  "category": "3d",
+  "description": "خط tools/3d/ لـGLB (inspect/optimize بأسماء محفوظة) وcheck:3d",
+  "verify_steps": "npm run check:3d",
+  "passes": true
+ },
+ {
+  "id": "R068",
+  "category": "3d",
+  "description": "الحفاظ على ميزات العارض القديم (تدفق الهواء، الحركات، البيئات، الطلاء، ملء الشاشة)",
+  "verify_steps": "smoke + REGRESSION",
+  "passes": true
+ },
+ {
+  "id": "R069",
+  "category": "cockpit",
+  "description": "لوحة SVG أصلية G1000 NXi-style بنسختين 2017–2022 و2023+ مع إشعار العلامة التجارية",
+  "verify_steps": "لقطة + e2e",
+  "passes": true
+ },
+ {
+  "id": "R070",
+  "category": "cockpit",
+  "description": "لوحة كلاسيكية six-pack (172S التناظرية) مع ملاحظات 172N/P needs_review",
+  "verify_steps": "لقطة",
+  "passes": true
+ },
+ {
+  "id": "R071",
+  "category": "cockpit",
+  "description": "كل جهاز <g role=button tabindex=0 aria-label>، وcontent/c172/cockpit.json بالحقول المطلوبة، أهداف لمس ≥24px، pinch/سحب، قائمة نصية",
+  "verify_steps": "validate:content + e2e",
+  "passes": true
+ },
+ {
+  "id": "R072",
+  "category": "cockpit",
+  "description": "وضع الاستكشاف (بطاقة عربية)",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R073",
+  "category": "cockpit",
+  "description": "وضع «أين الجهاز؟» بنقاط وتغذية راجعة",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R074",
+  "category": "cockpit",
+  "description": "وضع قائمة الفحص (قبل التشغيل/التشغيل) بكلماتنا مع تنبيه POH",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R075",
+  "category": "cockpit",
+  "description": "وضع المحاكاة: منزلقات، VSI بتأخر 6–9 ث، منسق الانعطاف 3°/ث، انحراف مؤشر الاتجاه، أقواس السرعة من facts",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R076",
+  "category": "cockpit",
+  "description": "عروض الأعطال: الساكن البديل، فشل الفاكيوم، DISPLAY BACKUP",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R077",
+  "category": "cockpit",
+  "description": "ربط القمرة بالمجسم والدروس (زر «داخل الطائرة»، إبراز نقاط من الدرس)",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R078",
+  "category": "cockpit",
+  "description": "قمرات القسمين 2 و3 على مستوى المناطق الخمس بالحقائق الموثقة",
+  "verify_steps": "لقطة + محتوى",
+  "passes": true
+ },
+ {
+  "id": "R079",
+  "category": "sections",
+  "description": "content/sections.json: 1=c172 10$، 2=b737 15$، 3=a380+b747 20$، duration 365، sales_enabled",
+  "verify_steps": "validate:content",
+  "passes": false,
+  "evidence": "2026-12-06 (phase F evidence): content/sections.json has the three sections (1 c172, 2 b737, 3 a380 + b747) with duration_days 365. The prices and the sales switch are in config/pricing.json: price_usd 10 / 15 / 20, price_iqd null, sales_enabled false for all three (or PRICE_IQD_1..3 and SALES_ENABLED in Netlify). npm run validate:content enforces 10 / 15 / 20 from there → «engineer=100 pilot=100 parts=100 errors=0». Still false: the requirement puts the prices and sales_enabled in content/sections.json; the move to config/pricing.json (so the IQD price changes without touching the content) is written down for the owner in docs/OWNER-QUESTIONS.md §17 and not yet accepted. Needed: the owner accepts config/pricing.json as the place (then this is met as it stands); a second copy of the prices in sections.json would make two price sources."
+ },
+ {
+  "id": "R080",
+  "category": "sections",
+  "description": "الرئيسية: 3 بطاقات أقسام بالسعر وحالة «مفعّل حتى…» وأقفال واضحة",
+  "verify_steps": "لقطة + e2e",
+  "passes": false,
+  "evidence": "2026-12-06 (phase F evidence): the three cards are on Home with the yearly price and «مفعّل حتى…»: docs/screenshots/after/{mobile,desktop}-home-app.png (a section-1 subscriber on the website build: «مفعّل حتى 06/12/2027» on card 1, «اشترك» on cards 2 and 3), and the lock in {mobile,desktop}-app-b737-lesson-lock.png. node tests/regression.js → REGRESSION OK: 241 checks, among them «section cards: a section-1 subscriber sees «مفعّل حتى» and no «اشترك» on card 1 right after load», «section cards: the owner sees ∞ on every card» and «section cards: after sign-out every card offers «اشترك» again». Still false for the reviewer's reason: in production «اشترك» leads nowhere yet. Section 1 publishes 0 Cessna lessons and 0 part cards until the human review (npm run build → «c7 site: this deploy publishes 0 Cessna lessons and 0 part cards (drafts hidden)»; npm run test:security checks that a section-1 checkout answers 409 section_not_ready), and config/pricing.json has sales_enabled false and no IQD price for all three sections, so /account/ shows «البيع غير مفتوح لهذا القسم بعد» (docs/screenshots/after/*-account.png). Needed: the review publishes the Cessna lessons and cards, the owner sets the IQD prices and opens sales; then those regression lines again and a mock checkout on the deploy preview."
+ },
+ {
+  "id": "R081",
+  "category": "sections",
+  "description": "صفحة «حسابي»: الصلاحيات والانتهاء والتجديد، بالدولار مع الدينار",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R082",
+  "category": "sections",
+  "description": "كل قسم صلاحية مستقلة",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R083",
+  "category": "payments",
+  "description": "entitlements: expires_at = max(expires_at, now) + 365",
+  "verify_steps": "اختبار وحدة",
+  "passes": true
+ },
+ {
+  "id": "R084",
+  "category": "payments",
+  "description": "payments/webhook_events/entitlements/vouchers/admin_audit_log/user_progress",
+  "verify_steps": "اختبار وحدة للمخزن",
+  "passes": true
+ },
+ {
+  "id": "R085",
+  "category": "payments",
+  "description": "محوّل mock يحاكي النجاح والفشل والتكرار والتلاعب",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R086",
+  "category": "payments",
+  "description": "محوّل ZainCash v2 (OAuth2، init، inquiry، reverse، JWT العودة، webhook)",
+  "verify_steps": "اختبار بخادم وهمي",
+  "passes": true,
+  "evidence": "2026-12-06 (after phase F): the probe is now tests/zaincash_v2_test.mjs (commit 6f52c88), run by check.sh right after the security test (commit 9a569ac) and by npm run test:zaincash → «ZAINCASH V2 OK: 14 checks» (the same 14 checks, no network, dummy client id/secret, a random API key per run); commit 8da6560 adds an expired return JWT, a non-HS256 header (HS512, none) and a non-https redirect (http:, javascript:), each shown to fail when the adapter's check is removed → «ZAINCASH V2 OK: 18 checks». The verify step «اختبار بخادم وهمي» is met. Still open, outside this requirement: FIELDS are unverified against docs.zaincash.iq or the UAT gateway (TODO-VERIFY.md §ZainCash v2; needs merchant credentials, OWNER-QUESTIONS §20(ج)); nothing is granted without the server-side inquiry, so a wrong field cannot open a section. 2026-12-06 (phase F evidence, superseded by the entry above; its «Still false» and «Needed» lines are history): the adapter netlify/lib/payments/zaincash.mjs was driven against a fake ZainCash gateway on localhost (a probe in the working scratchpad, not in the repo) → «ZAINCASH V2 PROBE: 14/14 ok»: OAuth2 client_credentials, form-encoded, with the scopes payment:read payment:write reverse:write, the token cached (one token request for all the calls); init with the Bearer token, amount, IQD, externalReferenceId and the success and failure URLs, returning redirectUrl and the transaction id; inquiry SUCCESS → paid with amount, currency and reference, DECLINED → failed, PENDING → pending, no transaction id → pending with no call; reverse sends the transactionId; the return JWT signed with the API key accepted and one signed with another key refused; a signed STATUS_CHANGED webhook read and a forged one refused. npm run test:security (SECURITY OK: 272 checks) covers only the JWT part (accepted, another key refused, expired refused). Still false: the probe is not a test in the repo, so check.sh cannot repeat it, and the fake answers in the shape the adapter's FIELDS assume, which are unverified (docs.zaincash.iq is blocked here; TODO-VERIFY.md). The UAT host pg-api-uat.zaincash.iq is refused by this sandbox's proxy (CONNECT tunnel failed, response 403). Needed: the fake-gateway test under tests/ and in check.sh, and FIELDS checked against the docs or the UAT gateway with merchant credentials."
+ },
+ {
+  "id": "R087",
+  "category": "payments",
+  "description": "محوّل QiCard (create، status، webhook موقّع) على sandbox",
+  "verify_steps": "اختبار بخادم وهمي",
+  "passes": false,
+  "evidence": "2026-12-06 (phase F evidence): npm run test:security → SECURITY OK: 272 checks, with the Qi Card adapter against a stubbed fetch (no network): an RSA-signed webhook accepted and a changed body refused; off in production without QICARD_PUBLIC_KEY; a reply without a payment id fails the checkout; the checkout stores Qi's payment id; a paid status without our reference is a mismatch and grants nothing; a paid status naming our reference settles and grants; one gateway transaction cannot settle a second payment; an unsigned return or webhook binds nothing. Still false: the requirement asks for the Qi sandbox. From here its host uat-sandbox-3ds-api.qi.iq is refused by the proxy (curl → «CONNECT tunnel failed, response 403»), there are no merchant credentials, and the field names (FIELDS in netlify/lib/payments/qicard.mjs) are unverified (developers-gate.qi.iq is blocked; TODO-VERIFY.md). Needed: the owner's Qi sandbox terminal id, user, password and public key in the preview context, then one create → status → signed webhook run on the deploy preview."
+ },
+ {
+  "id": "R088",
+  "category": "payments",
+  "description": "FIB وPayTabs خلف علم وغير مفعّلين",
+  "verify_steps": "قراءة الكود",
+  "passes": true
+ },
+ {
+  "id": "R089",
+  "category": "payments",
+  "description": "تدفق الشراء /api/checkout ← redirect ← صفحة عودة تستطلع /api/payments/status",
+  "verify_steps": "e2e بالـmock",
+  "passes": true
+ },
+ {
+  "id": "R090",
+  "category": "payments",
+  "description": "أكواد التفعيل: توليد دفعات وتصدير CSV واسترداد مرة واحدة",
+  "verify_steps": "test:security + e2e المشرف",
+  "passes": true
+ },
+ {
+  "id": "R091",
+  "category": "payments",
+  "description": "/admin محمي بدور admin على الخادم مع سجل تدقيق لكل فعل",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R092",
+  "category": "payments",
+  "description": "Scheduled Function يومية: تذكير 30/7/1 يوم وإعادة مطابقة pending",
+  "verify_steps": "اختبار وحدة",
+  "passes": true
+ },
+ {
+  "id": "R093",
+  "category": "payments",
+  "description": "ترحيل المشتركين الحاليين (source=migration)",
+  "verify_steps": "اختبار وحدة",
+  "passes": true
+ },
+ {
+  "id": "R094",
+  "category": "payments",
+  "description": "ميسلون: Function وسيطة مع rate limit لكل مستخدم ورسالة لطيفة عند نفاد الرصيد",
+  "verify_steps": "ai_function_test",
+  "passes": true
+ },
+ {
+  "id": "R095",
+  "category": "legacy",
+  "description": "القسمان 2 و3: صفحات الأقسام ومحتوى A380/747/737 القديم منقول ومصنف بلا حذف",
+  "verify_steps": "e2e + جرد",
+  "passes": true
+ },
+ {
+  "id": "R096",
+  "category": "legacy",
+  "description": "الدروس القديمة المدفوعة تُخدم من الخادم لا من الصفحة",
+  "verify_steps": "test:security",
+  "passes": true
+ },
+ {
+  "id": "R097",
+  "category": "wow",
+  "description": "افتتاحية سينمائية قصيرة قابلة للتخطي تحترم reduced-motion ولا تؤخر المحتوى",
+  "verify_steps": "e2e",
+  "passes": false,
+  "evidence": "2026-12-06 (phase F evidence): not built, on purpose. The owner asked to drop the opening sequence (commit b8350c6: BW_INTRO=false in src/js/106-x_brand~the-layer.js and GL_FLYIN=false in src/js/052-p5c2.js; the welcome sheet stays, reachable from the replay tile on Home and from ?welcome), recorded in docs/OWNER-QUESTIONS.md §17. There is no intro to test, so this stays false. Needed: the owner closes the requirement as dropped, or brings the intro back (then an e2e check: skippable, reduced-motion respected, content not delayed)."
+ },
+ {
+  "id": "R098",
+  "category": "wow",
+  "description": "هنجر/بيئة واقعية ووضع «في الجو»",
+  "verify_steps": "لقطة",
+  "passes": true
+ },
+ {
+  "id": "R099",
+  "category": "wow",
+  "description": "جولات موجّهة خمس (P069، E074، E047، E091، E063)",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R100",
+  "category": "wow",
+  "description": "«رحلتي»: تقدّم وشارات مع مزامنة خادم واحتياط localStorage",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R101",
+  "category": "wow",
+  "description": "أزرار «اعرض على الطائرة» و«اسأل ميسلون عن هذا» داخل الدروس",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R102",
+  "category": "wow",
+  "description": "هوية بصرية وحالات تحميل/فراغ/أخطاء عربية وmicro-interactions",
+  "verify_steps": "لقطات",
+  "passes": true
+ },
+ {
+  "id": "R103",
+  "category": "seo",
+  "description": "روابط حقيقية لكل قسم ودرس وقطعة، SPA fallback، 404 مخصصة",
+  "verify_steps": "check:links",
+  "passes": true
+ },
+ {
+  "id": "R104",
+  "category": "seo",
+  "description": "صفحات مولَّدة مسبقاً مع meta وOG وTwitter وJSON-LD (Course/LearningResource)",
+  "verify_steps": "check:links + فحص HTML",
+  "passes": true
+ },
+ {
+  "id": "R105",
+  "category": "seo",
+  "description": "sitemap.xml وrobots.txt وmanifest PWA بأيقونات",
+  "verify_steps": "check:links",
+  "passes": true
+ },
+ {
+  "id": "R106",
+  "category": "seo",
+  "description": "canonical واحد و_redirects 301 من birjis.netlify.app مع شرح الخطوة",
+  "verify_steps": "dist/old-site + DEPLOY.md",
+  "passes": true
+ },
+ {
+  "id": "R107",
+  "category": "seo",
+  "description": "تذييل: من نحن، تواصل، تواصل اجتماعي، المصادر، الخصوصية، الشروط، الاسترجاع، الإخلاء",
+  "verify_steps": "e2e",
+  "passes": true
+ },
+ {
+  "id": "R108",
+  "category": "skills",
+  "description": "skills المشروع (authoring-lessons، authoring-parts، fact-checking-content، optimizing-3d-models، checking-rtl-ui، deploying-preview) بالقواعد المطلوبة",
+  "verify_steps": "فحص frontmatter + تجربة",
+  "passes": true,
+  "evidence": "2026-12-03: 6 skills with frontmatter; authoring-parts used successfully for all 100 cards (5 agent runs), authoring-lessons for 158 lessons, fact-checking-content for 12 batches (docs/factcheck) 2026-12-06 (phase F evidence): frontmatter checked on all six SKILL.md files: YAML from line 1; name equals the folder, lowercase letters, digits and hyphens, no «claude» or «anthropic»; descriptions in the third person, 235 to 521 characters; each SKILL.md 17 to 26 lines; fact-checking-content has context: fork, deploying-preview has disable-model-invocation: true, optimizing-3d-models and checking-rtl-ui call their scripts through ${CLAUDE_SKILL_DIR}, authoring-lessons has reference/style-guide.md and reference/example-lesson.json. The two untried skills are now tried. optimizing-3d-models: the app's Cessna model (built in code, so the repo has no Cessna GLB) exported to a GLB, node tools/3d/inspect.mjs → «1.77 MB · 28214 triangles · 117 meshes · 23 materials · 224 nodes · named teaching parts 100/100»; bash .claude/skills/optimizing-3d-models/scripts/optimize.sh <in.glb> <out.glb> 0.6 → «0.17 MB · 17971 triangles · 117 meshes · 341 nodes · named teaching parts 100/100» (both files in the working scratchpad). deploying-preview is manual only; its steps have run for this branch: PR #1 upgrade/birjis-v2 → main on HASSAMsdf/birjis-site is open and not merged, and its head 4c152ea has the Netlify status «netlify/birjis/deploy-preview: success, Deploy Preview ready!» (gh api repos/HASSAMsdf/birjis-site/commits/4c152ea456544a14e68400efc006b3055a251ee1/status). checking-rtl-ui made the 26 page shots of 2026-12-01/03."
+ },
+ {
+  "id": "R109",
+  "category": "skills",
+  "description": "CLAUDE.md أقل من 200 سطر بالمحتوى المطلوب",
+  "verify_steps": "wc -l CLAUDE.md",
+  "passes": true
+ },
+ {
+  "id": "R110",
+  "category": "verify",
+  "description": "npm run validate:content يطبع engineer=100 pilot=100 parts=100 errors=0",
+  "verify_steps": "تشغيل",
+  "passes": true,
+  "evidence": "2026-12-03: node scripts/validate-content.mjs → engineer=100 pilot=100 parts=100 errors=0 (61 warnings: model names and years); check.sh now runs it strict by default"
+ },
+ {
+  "id": "R111",
+  "category": "verify",
+  "description": "npm run build يخرج 0",
+  "verify_steps": "تشغيل",
+  "passes": true
+ },
+ {
+  "id": "R112",
+  "category": "verify",
+  "description": "npm run check:secrets وcheck:links وcheck:3d تنجح",
+  "verify_steps": "تشغيل",
+  "passes": true
+ },
+ {
+  "id": "R113",
+  "category": "verify",
+  "description": "لقطات «بعد» 390×844 و1440×900 في docs/screenshots/after/ ومقارنتها",
+  "verify_steps": "ls + progress.md",
+  "passes": true,
+  "evidence": "2026-12-06 (phase F evidence): ls docs/screenshots/after/ → 72 PNGs (36 at 390×844, 36 at 1440×900): the 26 page shots of 2026-12-01/03, 46 new shots of the Cessna inside the app (3D, exploded, inside, cutaway, engine lab, a tour step, airflow, a part card, the NXi-style and classic cockpit, the lessons tab with the two Cessna books, a lesson with its lab, the flight panel and the seat view, the section lock, the account page) and the A380 twins of the before shots (home, viewer, exploded, part card, learn, cockpit, fly); the two changed shots of 2026-12-01 kept as *-home-app-2026-12-01.png and *-account-2026-12-01.png (commit 8ef9506). Every new shot was opened and checked by eye. docs/screenshots/COMPARISON.md has the dated section «2026-12-06: السيسنا داخل التطبيق» with each screen, its difference and the verdict, and two small differences found on the way (the search placeholder under dir=\"auto\", a line break in the account card). progress.md is the phase owner's file and is not changed in this lane."
+ },
+ {
+  "id": "R114",
+  "category": "verify",
+  "description": "مراجعة عدائية (متطلبات) ومراجعة أمنية بـsubagents وإصلاح ما يمس الصحة",
+  "verify_steps": "progress.md",
+  "passes": true
+ },
+ {
+  "id": "R115",
+  "category": "verify",
+  "description": "Pull Request مفتوح مع Deploy Preview؛ الإنتاج لم يُلمس",
+  "verify_steps": "رابط PR",
+  "passes": true
+ },
+ {
+  "id": "R116",
+  "category": "verify",
+  "description": "التقرير النهائي بالعربية البسيطة بالبنود الستة",
+  "verify_steps": "الرسالة الأخيرة",
+  "passes": true
+ }
+]

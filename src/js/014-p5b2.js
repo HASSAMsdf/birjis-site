@@ -41,6 +41,7 @@ function sideBand(c,X0,X1,fzA,fzB,n=36,e=0.03){
 }
 
 function buildAircraft(key,opt){
+  if(key==="c172") return c7BuildAircraft(opt);   /* the Cessna is built from the v2 model (186j), not by this airliner generator */
   const lod=(opt&&opt.lod)||0, c=GEO[key], a=c.fw/2, V=THREE.Vector3, Z=X=>X-c.L/2, a380=key!=="b737", wte=c.wle+c.rc;
   const B={key,c,root:new THREE.Group(),mats:[],cache:{},byId:{}};
   B.mat=(id,mk,layer)=>{

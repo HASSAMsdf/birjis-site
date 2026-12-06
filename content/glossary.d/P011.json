@@ -1,0 +1,7 @@
+[
+ {"id": "lift", "en": "Lift", "ar": "قوة الرفع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "chord_line", "en": "Chord line", "ar": "خط الوتر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الخط المستقيم بين الحافة الأمامية والخلفية لمقطع الجناح"},
+ {"id": "relative_wind", "en": "Relative wind", "ar": "الريح النسبية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موازية لمسار الطيران ومعاكسة له"},
+ {"id": "critical_angle_of_attack", "en": "Critical angle of attack", "ar": "زاوية الهجوم الحرجة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "accelerated_stall", "en": "Accelerated stall", "ar": "الانهيار الهوائي المتسارع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انهيار بمعامل حمل أكبر من 1 فيحدث بسرعة أعلى من سرعة الانهيار المعتادة"}
+]

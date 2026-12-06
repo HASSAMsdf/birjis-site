@@ -1,0 +1,5 @@
+[
+ {"key": "runup.rpm", "value": 1800, "unit": "RPM", "source_id": "IM", "loc": "Section 4 (Before takeoff) (verify)", "status": "needs_review", "note": "دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار؛ من الذاكرة: تحقق في IM Section 4 وفي POH الطائرة، وقيم الصيانة من دليل الصيانة"},
+ {"key": "runup.mag_drop_max", "value": 150, "unit": "RPM", "source_id": "IM", "loc": "Section 4 (Before takeoff) (verify)", "status": "needs_review", "note": "أقصى هبوط مسموح في الدورات عند التشغيل على مغناطيس واحد أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4"},
+ {"key": "runup.mag_diff_max", "value": 50, "unit": "RPM", "source_id": "IM", "loc": "Section 4 (Before takeoff) (verify)", "status": "needs_review", "note": "أقصى فرق مسموح بين هبوطي المغناطيسين أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4"}
+]

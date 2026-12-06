@@ -1,0 +1,4 @@
+[
+ {"key": "nav.vor_freq_band", "value": "108.00–117.95", "unit": "MHz", "source_id": "AIM", "loc": "Chapter 1, Section 1, 1-1-3 (verify)", "status": "needs_review", "note": "نطاق الترددات الذي تعمل فيه محطات VOR؛ من الذاكرة: تحقق في AIM"},
+ {"key": "nav.vor_cdi_full_scale", "value": 10, "unit": "°", "source_id": "PHAK", "loc": "Chapter 16, VOR navigation (verify)", "status": "needs_review", "note": "نحو؛ الانحراف عن المسار المختار الذي يقابل انحراف إبرة VOR إلى حافة المؤشر؛ بعض المراجع تذكر مدى قريباً من هذه القيمة. من الذاكرة: تحقق في PHAK وIFH"}
+]

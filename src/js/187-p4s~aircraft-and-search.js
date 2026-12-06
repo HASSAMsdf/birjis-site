@@ -18,11 +18,11 @@ function glLostUI(lost){
   if(lost){ glPoster(true,"توقّف عرض المجسّم مؤقتاً (ضغط على ذاكرة الجهاز). جارٍ الاستعادة…"); glLostT=setTimeout(()=>{ try{ if(GL.lost()&&b) b.hidden=false; }catch(e){} },4000); }
   else { if(b) b.hidden=true; glPoster(true,"جارٍ تجهيز المجسّم…"); try{ GL.kick(); }catch(e){} }
 }
-function setAcSoft(ac){
-  if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); return; }
+function setAcSoft(ac,then){   /* then: what to do once the aircraft is set (open one of its parts) */
+  if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); if(then) then(); return; }
   $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac));
   glPoster(true,"جارٍ تجهيز المجسّم…");
-  requestAnimationFrame(()=>setTimeout(()=>{ try{ setAc(ac); }catch(e){ console.error(e); glFirstFrame(); } },20));
+  requestAnimationFrame(()=>setTimeout(()=>{ try{ setAc(ac); if(then) then(); }catch(e){ console.error(e); glFirstFrame(); } },20));
 }
 $$(".seg button").forEach(b=>b.addEventListener("click",()=>setAcSoft(b.dataset.ac)));
 /* the header search box and the library's own search box share one query (x_ui_parts.js) */

@@ -1,0 +1,6 @@
+[
+ {"id": "dual_ignition", "en": "Dual ignition", "ar": "الإشعال المزدوج", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نظاما إشعال مستقلان وشمعتان لكل أسطوانة"},
+ {"id": "p_lead", "en": "P-lead (magneto ground lead)", "ar": "السلك الأرضي للمغناطيس", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magneto_check", "en": "Magneto check", "ar": "فحص المغانيط", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P022 في الكتالوج"},
+ {"id": "electronic_ignition", "en": "Electronic ignition system", "ar": "الإشعال الإلكتروني", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا تخلطه بنظام مؤشرات المحرك الذي يُختصر أيضاً EIS"}
+]

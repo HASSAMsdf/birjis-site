@@ -1,0 +1,9 @@
+[
+ {"id": "taws", "en": "Terrain Awareness and Warning System (TAWS)", "ar": "نظام التنبيه والتحذير من التضاريس", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "synthetic_vision", "en": "Synthetic vision (SVT)", "ar": "الرؤية الاصطناعية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "traffic_advisory", "en": "Traffic advisory (TA)", "ar": "تنبيه الحركة الجوية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tis_b", "en": "Traffic Information Service–Broadcast (TIS-B)", "ar": "خدمة معلومات الحركة بالبث", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خدمة أرضية في نظام FAA"},
+ {"id": "fis_b", "en": "Flight Information Service–Broadcast (FIS-B)", "ar": "خدمة معلومات الطيران بالبث", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خدمة أرضية في نظام FAA"},
+ {"id": "datalink_weather", "en": "Datalink weather", "ar": "الطقس عبر وصلة البيانات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nexrad", "en": "NEXRAD (composite weather radar imagery)", "ar": "صورة رادار الطقس المركّبة (NEXRAD)", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

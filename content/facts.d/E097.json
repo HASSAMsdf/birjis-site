@@ -1,0 +1,4 @@
+[
+ {"key": "reg.elt_battery_use_hr", "value": 1, "unit": "hr", "source_id": "CFR91", "loc": "91.207(c)(1) (verify in eCFR)", "status": "needs_review", "note": "مجموع زمن تشغيل جهاز ELT الذي إن تجاوزه وجب استبدال بطاريته (أو إعادة شحنها إن كانت قابلة للشحن)؛ من الذاكرة: تحقق في eCFR"},
+ {"key": "reg.elt_battery_life_pct", "value": 50, "unit": "%", "source_id": "CFR91", "loc": "91.207(c)(2) (verify in eCFR)", "status": "needs_review", "note": "نسبة العمر المفيد للبطارية التي يحددها صانعها، فإن انقضت وجب استبدال بطارية ELT (أو نسبة عمر الشحنة للبطارية القابلة للشحن)؛ من الذاكرة: تحقق في eCFR"}
+]

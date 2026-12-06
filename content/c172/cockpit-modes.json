@@ -1,0 +1,39 @@
+{
+ "note": "PAID: the texts of the cockpit's subscriber modes (checklist steps, simulation and failure explanations). Bundled by tools/pages/paid.mjs into the content function and served by GET /api/cockpit/1 (section 1 or admin); never in dist/site, dist/app or dist/aircraft-atlas.html. The steps are in our own words; the order follows the reference sequence of the brief's appendix D [CAPCL]. Always use the POH checklist of your aircraft.",
+ "sources": [
+  { "id": "CAPCL", "loc": "Before starting engine / Starting engine" },
+  { "id": "PHAK8", "loc": "Chapter 8" },
+  { "id": "NXI-PG", "loc": "System Overview (reversionary mode)" }
+ ],
+ "facts_used": ["phak.hi_realign"],
+ "checklist": [
+  { "panels": ["nxi", "classic"], "hotspots": {}, "phase_ar": "قبل التشغيل", "step_ar": "أكمل الفحص الخارجي، وأحِط الركاب بالسلامة، واضبط المقاعد والأحزمة." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "parking_brake", "classic": "parking_brake" }, "phase_ar": "قبل التشغيل", "step_ar": "اختبر الفرامل ثم ثبّت فرامل الوقوف." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "cb_ess_bus", "classic": "light_switches_breakers" }, "phase_ar": "قبل التشغيل", "step_ar": "تأكد أن كل قواطع الدوائر داخلة." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "electrical_switches", "classic": "light_switches_breakers" }, "phase_ar": "قبل التشغيل", "step_ar": "المعدات الكهربائية كلها مطفأة." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "avionics_switch", "classic": "radio_stack" }, "phase_ar": "قبل التشغيل", "step_ar": "مفتاح الإلكترونيات مطفأ حتى لا تتعرض الأجهزة لتذبذب جهد التشغيل." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "fuel_selector", "classic": "fuel_selector" }, "phase_ar": "قبل التشغيل", "step_ar": "منتقي الوقود على «كلاهما» (BOTH)." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "fuel_shutoff_valve", "classic": "fuel_shutoff_valve" }, "phase_ar": "قبل التشغيل", "step_ar": "صمام قطع الوقود مدفوع للداخل (الوقود يتدفق)." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "throttle", "classic": "throttle" }, "phase_ar": "التشغيل", "step_ar": "افتح الخانق قليلاً جداً." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "mixture", "classic": "mixture" }, "phase_ar": "التشغيل", "step_ar": "الخليط على القطع الكامل في البداية." },
+  { "panels": ["nxi"], "hotspots": { "nxi": "stby_batt_switch" }, "phase_ar": "التشغيل", "step_ar": "اختبر البطارية الاحتياطية: المصباح يبقى مضيئاً طوال الاختبار، ثم ضعها على وضع التسليح (ARM) وتأكد أن الشاشة الرئيسية اشتغلت." },
+  { "panels": ["nxi"], "hotspots": { "nxi": "eis_strip" }, "phase_ar": "التشغيل", "step_ar": "لا علامات X حمراء على مؤشرات المحرك، وقراءات النواقل والبطارية ضمن ما تطلبه قائمة POH." },
+  { "panels": ["nxi", "classic"], "hotspots": {}, "phase_ar": "التشغيل", "step_ar": "تأكد أن منطقة المروحة خالية تماماً من الناس والأشياء." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "master_switch", "classic": "master_switch" }, "phase_ar": "التشغيل", "step_ar": "المفتاح الرئيسي تشغيل." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "electrical_switches", "classic": "light_switches_breakers" }, "phase_ar": "التشغيل", "step_ar": "ضوء المنارة تشغيل لتحذير من حولك." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "ignition_switch", "classic": "ignition_switch" }, "phase_ar": "التشغيل", "step_ar": "أدر مفتاح الإشعال إلى البدء، وقدّم الخليط بنعومة عندما يدور المحرك، ثم اترك المفتاح يرجع إلى «كلاهما»." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "eis_strip", "classic": "oil_temp_press" }, "phase_ar": "بعد التشغيل", "step_ar": "تأكد فوراً من ارتفاع ضغط الزيت، ومن أن المولد يشحن." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "avionics_switch", "classic": "radio_stack" }, "phase_ar": "بعد التشغيل", "step_ar": "الإلكترونيات تشغيل، ثم راجع قاعدة البيانات على الشاشة متعددة الوظائف." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "crs_baro", "classic": "altimeter" }, "phase_ar": "بعد التشغيل", "step_ar": "اضبط مقياس الارتفاع (والاحتياطي) على الضغط المحلي." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "flap_lever_indicator", "classic": "flap_lever_indicator" }, "phase_ar": "بعد التشغيل", "step_ar": "القلّابات للأعلى." },
+  { "panels": ["nxi", "classic"], "hotspots": { "nxi": "parking_brake", "classic": "parking_brake" }, "phase_ar": "بعد التشغيل", "step_ar": "حرّر فرامل الوقوف عندما تكون جاهزاً للدرج." }
+ ],
+ "sim_intro_ar": "حرّك المنزلقات وراقب الأجهزة. لا فيزياء هنا: الهدف فهم ماذا يعرض كل جهاز. أقواس عداد السرعة من بيانات الطائرة.",
+ "sim_realign_ar": "ينحرف الجيروسكوب مع الوقت: أعد ضبطه نحو كل {{fact:phak.hi_realign}} (مسرَّع هنا للعرض).",
+ "fail_intro_ar": "جرّب الأعطال وراقب كيف تتغير القراءات (القيم هنا للعرض فقط).",
+ "failures": {
+  "alt_static": { "effect_ar": "مع المصدر البديل (هواء المقصورة أقل ضغطاً): مقياس الارتفاع يقرأ أعلى قليلاً، والسرعة أعلى قليلاً، والـVSI يُظهر صعوداً لحظياً ثم يستقر." },
+  "vac": { "effect_ar": "فشل الفاكيوم: مؤشر الشفط ينخفض ويظهر تنبيه الفاكيوم، ومؤشرا الموقف والاتجاه يفقدان دقتهما تدريجياً. اعتمد على منسق الانعطاف (كهربائي) والبوصلة والأجهزة الهوائية." },
+  "backup": { "effect_ar": "الوضع الاحتياطي: الشاشة المتبقية تعرض معلومات الطيران الأساسية ومعها شريط المحرك. هذا ما يحدث أيضاً عند فشل إحدى الشاشتين." }
+ }
+}

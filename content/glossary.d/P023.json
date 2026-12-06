@@ -1,0 +1,8 @@
+[
+ {"id": "bus_bar", "en": "Bus bar (electrical bus)", "ar": "الناقل الكهربائي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقطة توزيع تتفرع منها الدوائر"},
+ {"id": "essential_bus", "en": "Essential bus", "ar": "الناقل الأساسي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من ملف القمرة"},
+ {"id": "master_switch", "en": "Master switch (BAT/ALT)", "ar": "المفتاح الرئيسي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "standby_battery", "en": "Standby battery", "ar": "البطارية الاحتياطية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ammeter", "en": "Ammeter", "ar": "مقياس التيار", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "load_shedding", "en": "Load shedding (electrical)", "ar": "تخفيف الأحمال", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

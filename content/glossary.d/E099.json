@@ -1,0 +1,8 @@
+[
+ {"id": "fire_zone", "en": "Designated fire zone", "ar": "منطقة الحريق المحددة", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fireproof", "en": "Fireproof (withstands fire at least as well as steel)", "ar": "مانع للحريق", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التعريف في 14 CFR 1.1"},
+ {"id": "fire_resistant", "en": "Fire resistant (withstands fire at least as well as aluminum alloy)", "ar": "مقاوم للحريق", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التعريف في 14 CFR 1.1"},
+ {"id": "fire_sleeve", "en": "Fire sleeve (hose fire protection sleeve)", "ar": "غلاف الخرطوم المقاوم للنار", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "extinguishing_agent", "en": "Extinguishing agent", "ar": "عامل الإطفاء", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "hydrostatic_test", "en": "Hydrostatic test (pressure cylinder)", "ar": "الاختبار الهيدروستاتيكي", "ata": "26", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

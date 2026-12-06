@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "P001",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 1,
+  "title_en": "Pilot certificate privileges and limitations",
+  "title_ar": "امتيازات وحدود شهادة الطيار الخاص",
+  "sources_hint": "ACS I.A; PHAK 1"
+ },
+ {
+  "id": "P002",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 2,
+  "title_en": "Medical, currency and flight review",
+  "title_ar": "الشهادة الطبية والحداثة والمراجعة الدورية",
+  "sources_hint": "ACS I.A; PHAK 1"
+ },
+ {
+  "id": "P003",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 3,
+  "title_en": "Airworthiness requirements and documents",
+  "title_ar": "متطلبات صلاحية الطيران والوثائق",
+  "sources_hint": "ACS I.B; PHAK 9; 91.409"
+ },
+ {
+  "id": "P004",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 4,
+  "title_en": "Required and inoperative equipment",
+  "title_ar": "المعدات المطلوبة والمعطلة",
+  "sources_hint": "ACS I.B; AC91-67A†"
+ },
+ {
+  "id": "P005",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 5,
+  "title_en": "The POH/AFM and its sections",
+  "title_ar": "دليل تشغيل الطيار وأقسامه",
+  "sources_hint": "PHAK 9"
+ },
+ {
+  "id": "P006",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 6,
+  "title_en": "Airspace classes",
+  "title_ar": "فئات المجال الجوي",
+  "sources_hint": "ACS I.E; PHAK 15"
+ },
+ {
+  "id": "P007",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 7,
+  "title_en": "Special-use airspace, TFRs, NOTAMs",
+  "title_ar": "المجالات الخاصة والقيود المؤقتة والنوتام",
+  "sources_hint": "ACS I.E; PHAK 15; AIM†"
+ },
+ {
+  "id": "P008",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 8,
+  "title_en": "VFR weather minimums",
+  "title_ar": "الحدود الدنيا للطقس للطيران بالرؤية",
+  "sources_hint": "PHAK 15"
+ },
+ {
+  "id": "P009",
+  "track": "pilot",
+  "module": "P1",
+  "module_title_ar": "أنظمة الطيار والوثائق، 9 دروس",
+  "order": 9,
+  "title_en": "Right-of-way and minimum safe altitudes",
+  "title_ar": "أولوية المرور والارتفاعات الدنيا الآمنة",
+  "sources_hint": "PHAK 14; AIM†"
+ },
+ {
+  "id": "P010",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 10,
+  "title_en": "The four forces",
+  "title_ar": "القوى الأربع",
+  "sources_hint": "PHAK 4-5"
+ },
+ {
+  "id": "P011",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 11,
+  "title_en": "Angle of attack, lift and the stall",
+  "title_ar": "زاوية الهجوم والرفع والانهيار الهوائي",
+  "sources_hint": "PHAK 5"
+ },
+ {
+  "id": "P012",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 12,
+  "title_en": "Stability and center of gravity",
+  "title_ar": "الاستقرار ومركز الثقل",
+  "sources_hint": "PHAK 5, 10"
+ },
+ {
+  "id": "P013",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 13,
+  "title_en": "Flight controls and trim",
+  "title_ar": "أسطح التحكم والموازنة",
+  "sources_hint": "PHAK 6; IM"
+ },
+ {
+  "id": "P014",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 14,
+  "title_en": "Left-turning tendencies",
+  "title_ar": "ميول الانعطاف لليسار",
+  "sources_hint": "PHAK 5"
+ },
+ {
+  "id": "P015",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 15,
+  "title_en": "Load factor and maneuvering speed",
+  "title_ar": "معامل الحمل وسرعة المناورة",
+  "sources_hint": "PHAK 5; IM"
+ },
+ {
+  "id": "P016",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 16,
+  "title_en": "Ground effect",
+  "title_ar": "تأثير الأرض",
+  "sources_hint": "PHAK 5"
+ },
+ {
+  "id": "P017",
+  "track": "pilot",
+  "module": "P2",
+  "module_title_ar": "الديناميكا الهوائية، 8 دروس",
+  "order": 17,
+  "title_en": "Spin awareness",
+  "title_ar": "الوعي بالدوران اللولبي",
+  "sources_hint": "ACS VII.D; AFH 5"
+ },
+ {
+  "id": "P018",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 18,
+  "title_en": "Airframe, doors, seats and belts",
+  "title_ar": "الهيكل والأبواب والمقاعد والأحزمة",
+  "sources_hint": "ACS I.G; PHAK 3; CASA-SEAT†"
+ },
+ {
+  "id": "P019",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 19,
+  "title_en": "Engine and controls (throttle, mixture)",
+  "title_ar": "المحرك وأدوات التحكم: الخانق والخليط",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P020",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 20,
+  "title_en": "Fuel system",
+  "title_ar": "نظام الوقود",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P021",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 21,
+  "title_en": "Oil system limits",
+  "title_ar": "حدود نظام الزيت",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P022",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 22,
+  "title_en": "Ignition system and mag check",
+  "title_ar": "نظام الإشعال وفحص المغانيط",
+  "sources_hint": "PHAK 7; IM; TXTEIS†"
+ },
+ {
+  "id": "P023",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 23,
+  "title_en": "Electrical system",
+  "title_ar": "النظام الكهربائي",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P024",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 24,
+  "title_en": "Pitot-static system, pitot heat, alternate static",
+  "title_ar": "نظام البيتو والضغط الساكن",
+  "sources_hint": "PHAK 8; IM"
+ },
+ {
+  "id": "P025",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 25,
+  "title_en": "Stall warning and flaps",
+  "title_ar": "منبه الانهيار والقلابات",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P026",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 26,
+  "title_en": "Landing gear, brakes and steering",
+  "title_ar": "العجلات والمكابح والتوجيه",
+  "sources_hint": "PHAK 7; IM"
+ },
+ {
+  "id": "P027",
+  "track": "pilot",
+  "module": "P3",
+  "module_title_ar": "أنظمة 172S للطيار، 10 دروس",
+  "order": 27,
+  "title_en": "Cabin heat, cabin air and CO",
+  "title_ar": "تدفئة المقصورة وأول أكسيد الكربون",
+  "sources_hint": "PHAK 7, 17; IM"
+ },
+ {
+  "id": "P028",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 28,
+  "title_en": "Pitot-static instruments",
+  "title_ar": "أجهزة الضغط: السرعة والارتفاع والصعود",
+  "sources_hint": "PHAK 8"
+ },
+ {
+  "id": "P029",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 29,
+  "title_en": "Attitude and heading: AHRS and standby",
+  "title_ar": "الموقف والاتجاه: AHRS والجهاز الاحتياطي",
+  "sources_hint": "PHAK 8; CRG"
+ },
+ {
+  "id": "P030",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 30,
+  "title_en": "PFD tour",
+  "title_ar": "جولة في شاشة الطيران الرئيسية",
+  "sources_hint": "PHAK 8; CRG"
+ },
+ {
+  "id": "P031",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 31,
+  "title_en": "MFD and EIS engine display",
+  "title_ar": "الشاشة متعددة الوظائف وعرض المحرك",
+  "sources_hint": "CRG (أضف مصدراً حكومياً)"
+ },
+ {
+  "id": "P032",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 32,
+  "title_en": "Audio panel, COM/NAV, transponder",
+  "title_ar": "لوحة الصوت والراديو والمرسل المجيب",
+  "sources_hint": "CRG; AIM†"
+ },
+ {
+  "id": "P033",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 33,
+  "title_en": "Flight planning and Direct-To",
+  "title_ar": "تخطيط الرحلة والتوجه المباشر",
+  "sources_hint": "CRG (أضف مصدراً حكومياً)"
+ },
+ {
+  "id": "P034",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 34,
+  "title_en": "GFC 700 AFCS and ESP",
+  "title_ar": "الطيار الآلي ونظام الحماية ESP",
+  "sources_hint": "CRG (أضف مصدراً حكومياً)"
+ },
+ {
+  "id": "P035",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 35,
+  "title_en": "Hazard avoidance displays",
+  "title_ar": "عروض تجنب المخاطر",
+  "sources_hint": "CRG (أضف مصدراً حكومياً)"
+ },
+ {
+  "id": "P036",
+  "track": "pilot",
+  "module": "P4",
+  "module_title_ar": "الأجهزة ونظام G1000 NXi، 9 دروس",
+  "order": 36,
+  "title_en": "G1000 abnormal operation and annunciations",
+  "title_ar": "التشغيل غير الطبيعي والتنبيهات",
+  "sources_hint": "CRG; TXT26†; DPE-NXi†"
+ },
+ {
+  "id": "P037",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 37,
+  "title_en": "Weight limits and categories",
+  "title_ar": "حدود الوزن والفئات",
+  "sources_hint": "ACS I.F; PHAK 10; IM"
+ },
+ {
+  "id": "P038",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 38,
+  "title_en": "Weight and balance calculation",
+  "title_ar": "حساب الوزن والاتزان",
+  "sources_hint": "PHAK 10; IM"
+ },
+ {
+  "id": "P039",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 39,
+  "title_en": "CG effects",
+  "title_ar": "تأثيرات موقع مركز الثقل",
+  "sources_hint": "PHAK 10"
+ },
+ {
+  "id": "P040",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 40,
+  "title_en": "Density altitude",
+  "title_ar": "الارتفاع الكثافي",
+  "sources_hint": "PHAK 11"
+ },
+ {
+  "id": "P041",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 41,
+  "title_en": "Takeoff performance",
+  "title_ar": "أداء الإقلاع",
+  "sources_hint": "PHAK 11; IM"
+ },
+ {
+  "id": "P042",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 42,
+  "title_en": "Landing performance",
+  "title_ar": "أداء الهبوط",
+  "sources_hint": "PHAK 11; IM"
+ },
+ {
+  "id": "P043",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 43,
+  "title_en": "Climb, cruise and fuel planning",
+  "title_ar": "الصعود والطيران المستوي وتخطيط الوقود",
+  "sources_hint": "PHAK 11; IM"
+ },
+ {
+  "id": "P044",
+  "track": "pilot",
+  "module": "P5",
+  "module_title_ar": "الأداء والوزن والاتزان، 8 دروس",
+  "order": 44,
+  "title_en": "Crosswind capability",
+  "title_ar": "قدرة الرياح المستعرضة",
+  "sources_hint": "PHAK 11; AFH 9; IM"
+ },
+ {
+  "id": "P045",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 45,
+  "title_en": "Atmosphere and pressure",
+  "title_ar": "الغلاف الجوي والضغط",
+  "sources_hint": "PHAK 12"
+ },
+ {
+  "id": "P046",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 46,
+  "title_en": "Wind, air masses and fronts",
+  "title_ar": "الرياح والكتل الهوائية والجبهات",
+  "sources_hint": "PHAK 12; AWH†"
+ },
+ {
+  "id": "P047",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 47,
+  "title_en": "Clouds, fog and visibility",
+  "title_ar": "الغيوم والضباب والرؤية",
+  "sources_hint": "PHAK 12"
+ },
+ {
+  "id": "P048",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 48,
+  "title_en": "Thunderstorms and turbulence",
+  "title_ar": "العواصف الرعدية والاضطرابات",
+  "sources_hint": "PHAK 12"
+ },
+ {
+  "id": "P049",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 49,
+  "title_en": "Icing, including induction icing (older 172N/P carb ice)",
+  "title_ar": "التجمد وجليد المكربن",
+  "sources_hint": "PHAK 7, 12; SSL14†"
+ },
+ {
+  "id": "P050",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 50,
+  "title_en": "METAR and TAF",
+  "title_ar": "تقارير METAR و TAF",
+  "sources_hint": "PHAK 13; AWH†"
+ },
+ {
+  "id": "P051",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 51,
+  "title_en": "Weather products: GFA, AIRMET, SIGMET, PIREP",
+  "title_ar": "منتجات الطقس",
+  "sources_hint": "PHAK 13; ACS I.C"
+ },
+ {
+  "id": "P052",
+  "track": "pilot",
+  "module": "P6",
+  "module_title_ar": "الأرصاد الجوية، 8 دروس",
+  "order": 52,
+  "title_en": "Go/no-go decisions and personal minimums",
+  "title_ar": "قرار الإقلاع والحدود الشخصية",
+  "sources_hint": "ACS I.C; PHAK 2; RMH†"
+ },
+ {
+  "id": "P053",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 53,
+  "title_en": "Sectional chart reading",
+  "title_ar": "قراءة الخريطة الجوية القطاعية",
+  "sources_hint": "PHAK 16; CUG†"
+ },
+ {
+  "id": "P054",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 54,
+  "title_en": "Pilotage and dead reckoning",
+  "title_ar": "الملاحة بالمعالم والحساب الميت",
+  "sources_hint": "ACS VI.A; PHAK 16"
+ },
+ {
+  "id": "P055",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 55,
+  "title_en": "Wind triangle and the E6B",
+  "title_ar": "مثلث الرياح والحاسبة E6B",
+  "sources_hint": "PHAK 16"
+ },
+ {
+  "id": "P056",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 56,
+  "title_en": "VOR navigation",
+  "title_ar": "الملاحة بجهاز VOR",
+  "sources_hint": "PHAK 16"
+ },
+ {
+  "id": "P057",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 57,
+  "title_en": "GPS navigation with the G1000",
+  "title_ar": "الملاحة بـGPS على G1000",
+  "sources_hint": "PHAK 16; CRG"
+ },
+ {
+  "id": "P058",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 58,
+  "title_en": "Cross-country planning and flight plans",
+  "title_ar": "تخطيط الرحلة وتقديم خطة الطيران",
+  "sources_hint": "ACS I.D; PHAK 16"
+ },
+ {
+  "id": "P059",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 59,
+  "title_en": "Diversion",
+  "title_ar": "التحويل إلى مطار بديل",
+  "sources_hint": "ACS VI.C"
+ },
+ {
+  "id": "P060",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 60,
+  "title_en": "Lost procedures",
+  "title_ar": "إجراءات الضياع",
+  "sources_hint": "ACS VI.D"
+ },
+ {
+  "id": "P061",
+  "track": "pilot",
+  "module": "P7",
+  "module_title_ar": "الملاحة والرحلات، 9 دروس",
+  "order": 61,
+  "title_en": "Radar services and flight following",
+  "title_ar": "خدمات الرادار ومتابعة الرحلة",
+  "sources_hint": "ACS VI.B; AIM†"
+ },
+ {
+  "id": "P062",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 62,
+  "title_en": "Airport markings, signs and lighting",
+  "title_ar": "علامات المطار ولوحاته وإنارته",
+  "sources_hint": "ACS III.A; PHAK 14"
+ },
+ {
+  "id": "P063",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 63,
+  "title_en": "Traffic patterns",
+  "title_ar": "دائرة المطار",
+  "sources_hint": "ACS III.B; AFH 8; PHAK 14"
+ },
+ {
+  "id": "P064",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 64,
+  "title_en": "Radio phraseology and ATC",
+  "title_ar": "العبارات اللاسلكية والمراقبة الجوية",
+  "sources_hint": "PHAK 14; AIM†"
+ },
+ {
+  "id": "P065",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 65,
+  "title_en": "Light-gun signals and lost communications",
+  "title_ar": "إشارات المصباح الضوئي وفقدان الاتصال",
+  "sources_hint": "ACS III.A; PHAK 14; AIM†"
+ },
+ {
+  "id": "P066",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 66,
+  "title_en": "Runway incursion avoidance",
+  "title_ar": "تجنب التوغل على المدرج",
+  "sources_hint": "PHAK 14; AFH 2"
+ },
+ {
+  "id": "P067",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 67,
+  "title_en": "Wake turbulence",
+  "title_ar": "الاضطراب الناتج عن الأجنحة",
+  "sources_hint": "PHAK 14; AIM†"
+ },
+ {
+  "id": "P068",
+  "track": "pilot",
+  "module": "P8",
+  "module_title_ar": "عمليات المطار والاتصالات، 7 دروس",
+  "order": 68,
+  "title_en": "Collision avoidance and scanning",
+  "title_ar": "تجنب الاصطدام وطرق المسح البصري",
+  "sources_hint": "PHAK 14; AFH 1"
+ },
+ {
+  "id": "P069",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 69,
+  "title_en": "Preflight walk-around",
+  "title_ar": "الفحص الخارجي قبل الطيران",
+  "sources_hint": "ACS II.A; AFH 2; IM"
+ },
+ {
+  "id": "P070",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 70,
+  "title_en": "Fuel checks and sampling",
+  "title_ar": "فحص الوقود وأخذ العينات",
+  "sources_hint": "AFH 2; IM; SSL28†"
+ },
+ {
+  "id": "P071",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 71,
+  "title_en": "Flight deck management and checklists",
+  "title_ar": "إدارة حجرة القيادة وقوائم الفحص",
+  "sources_hint": "ACS II.B; AFH 2"
+ },
+ {
+  "id": "P072",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 72,
+  "title_en": "Engine starting (fuel-injected)",
+  "title_ar": "تشغيل المحرك بحقن الوقود",
+  "sources_hint": "ACS II.C; AFH 2; IM"
+ },
+ {
+  "id": "P073",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 73,
+  "title_en": "Taxiing",
+  "title_ar": "الدرج على الأرض",
+  "sources_hint": "ACS II.D; AFH 2"
+ },
+ {
+  "id": "P074",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 74,
+  "title_en": "Before-takeoff check and run-up",
+  "title_ar": "فحص ما قبل الإقلاع",
+  "sources_hint": "ACS II.F; AFH 2"
+ },
+ {
+  "id": "P075",
+  "track": "pilot",
+  "module": "P9",
+  "module_title_ar": "ما قبل الطيران والعمليات الأرضية، 7 دروس",
+  "order": 75,
+  "title_en": "After landing, parking and securing",
+  "title_ar": "ما بعد الهبوط والإيقاف والتأمين",
+  "sources_hint": "ACS XII; AFH 2; IM"
+ },
+ {
+  "id": "P076",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 76,
+  "title_en": "Normal takeoff and climb",
+  "title_ar": "الإقلاع والصعود العادي",
+  "sources_hint": "ACS IV.A; AFH 6; IM"
+ },
+ {
+  "id": "P077",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 77,
+  "title_en": "Normal approach and landing",
+  "title_ar": "الاقتراب والهبوط العادي",
+  "sources_hint": "ACS IV.B; AFH 9; IM"
+ },
+ {
+  "id": "P078",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 78,
+  "title_en": "Crosswind takeoff and landing",
+  "title_ar": "الإقلاع والهبوط مع رياح مستعرضة",
+  "sources_hint": "AFH 6, 9; IM"
+ },
+ {
+  "id": "P079",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 79,
+  "title_en": "Soft-field takeoff and climb",
+  "title_ar": "الإقلاع من أرض لينة",
+  "sources_hint": "ACS IV.C; AFH 6"
+ },
+ {
+  "id": "P080",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 80,
+  "title_en": "Soft-field approach and landing",
+  "title_ar": "الهبوط على أرض لينة",
+  "sources_hint": "ACS IV.D; AFH 9"
+ },
+ {
+  "id": "P081",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 81,
+  "title_en": "Short-field takeoff and max-performance climb",
+  "title_ar": "الإقلاع من مدرج قصير",
+  "sources_hint": "ACS IV.E; AFH 6; IM"
+ },
+ {
+  "id": "P082",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 82,
+  "title_en": "Short-field approach and landing",
+  "title_ar": "الهبوط على مدرج قصير",
+  "sources_hint": "ACS IV.F; AFH 9; IM"
+ },
+ {
+  "id": "P083",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 83,
+  "title_en": "Forward slip to a landing",
+  "title_ar": "الانزلاق الأمامي للهبوط",
+  "sources_hint": "ACS IV.M; AFH 9"
+ },
+ {
+  "id": "P084",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 84,
+  "title_en": "Go-around / rejected landing",
+  "title_ar": "إعادة المحاولة / الهبوط المرفوض",
+  "sources_hint": "ACS IV.N; AFH 9; IM"
+ },
+ {
+  "id": "P085",
+  "track": "pilot",
+  "module": "P10",
+  "module_title_ar": "الإقلاع والهبوط وإعادة المحاولة، 10 دروس",
+  "order": 85,
+  "title_en": "Stabilized approach and energy management",
+  "title_ar": "الاقتراب المستقر وإدارة الطاقة",
+  "sources_hint": "AFH 4"
+ },
+ {
+  "id": "P086",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 86,
+  "title_en": "Straight-and-level, turns, climbs, descents",
+  "title_ar": "الطيران المستقيم والانعطاف والصعود والهبوط",
+  "sources_hint": "AFH 3"
+ },
+ {
+  "id": "P087",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 87,
+  "title_en": "Steep turns",
+  "title_ar": "الانعطافات الحادة",
+  "sources_hint": "ACS V.A; AFH 10; IM"
+ },
+ {
+  "id": "P088",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 88,
+  "title_en": "Ground reference maneuvers",
+  "title_ar": "مناورات المرجع الأرضي",
+  "sources_hint": "ACS V.B; AFH 7"
+ },
+ {
+  "id": "P089",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 89,
+  "title_en": "Slow flight",
+  "title_ar": "الطيران البطيء",
+  "sources_hint": "ACS VII.A; AFH 5; IM"
+ },
+ {
+  "id": "P090",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 90,
+  "title_en": "Power-off stalls",
+  "title_ar": "الانهيار بدون قدرة",
+  "sources_hint": "ACS VII.B; AFH 5"
+ },
+ {
+  "id": "P091",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 91,
+  "title_en": "Power-on stalls",
+  "title_ar": "الانهيار مع القدرة",
+  "sources_hint": "ACS VII.C; AFH 5"
+ },
+ {
+  "id": "P092",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 92,
+  "title_en": "Basic instrument maneuvers and unusual attitudes",
+  "title_ar": "المناورات بالأجهزة واستعادة الأوضاع غير الطبيعية",
+  "sources_hint": "ACS VIII; AFH 5; IFH†; CRG"
+ },
+ {
+  "id": "P093",
+  "track": "pilot",
+  "module": "P11",
+  "module_title_ar": "المناورات، 8 دروس",
+  "order": 93,
+  "title_en": "Night operations",
+  "title_ar": "الطيران الليلي",
+  "sources_hint": "ACS XI; AFH 11; PHAK 17"
+ },
+ {
+  "id": "P094",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 94,
+  "title_en": "Engine failure after takeoff",
+  "title_ar": "عطل المحرك بعد الإقلاع",
+  "sources_hint": "AFH 18; IM"
+ },
+ {
+  "id": "P095",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 95,
+  "title_en": "Emergency approach and landing (best glide)",
+  "title_ar": "الاقتراب والهبوط الاضطراري",
+  "sources_hint": "ACS IX.B; AFH 18; IM; TXT26†"
+ },
+ {
+  "id": "P096",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 96,
+  "title_en": "Fires: engine start, in flight, electrical",
+  "title_ar": "الحرائق: عند التشغيل وفي الجو والكهربائية",
+  "sources_hint": "AFH 18 (منطق POH بكلماتك فقط)"
+ },
+ {
+  "id": "P097",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 97,
+  "title_en": "Systems malfunctions: electrical, alternator, avionics",
+  "title_ar": "أعطال الأنظمة: الكهرباء والمولد والإلكترونيات",
+  "sources_hint": "ACS IX.C; AFH 18; IM; CRG"
+ },
+ {
+  "id": "P098",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 98,
+  "title_en": "Emergency descent and survival gear",
+  "title_ar": "الهبوط الاضطراري السريع ومعدات النجاة",
+  "sources_hint": "ACS IX.A, IX.D; AFH 18; IM"
+ },
+ {
+  "id": "P099",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 99,
+  "title_en": "Aeronautical decision-making and risk management",
+  "title_ar": "اتخاذ القرار الجوي وإدارة المخاطر",
+  "sources_hint": "ACS I.H; PHAK 2; RMH†"
+ },
+ {
+  "id": "P100",
+  "track": "pilot",
+  "module": "P12",
+  "module_title_ar": "الطوارئ والعوامل البشرية، 7 دروس",
+  "order": 100,
+  "title_en": "Aeromedical factors",
+  "title_ar": "العوامل الطبية الجوية",
+  "sources_hint": "PHAK 17"
+ }
+]

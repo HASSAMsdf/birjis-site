@@ -1,0 +1,10 @@
+[
+ {"id": "standard_hardware", "en": "Standard aircraft hardware (AN/MS/NAS)", "ar": "العُدد القياسية للطائرات", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bolt", "en": "Bolt", "ar": "البرغي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nut", "en": "Nut", "ar": "الصامولة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "washer", "en": "Washer", "ar": "الحلقة (الوردة)", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "grip_length", "en": "Grip length", "ar": "طول القبضة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طول الجزء غير المسنن من ساق البرغي"},
+ {"id": "self_locking_nut", "en": "Self-locking nut", "ar": "الصامولة ذاتية القفل", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "castle_nut", "en": "Castle (castellated) nut", "ar": "الصامولة التاجية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صامولة بشقوق يمر فيها المسمار الفاصل"},
+ {"id": "lock_washer", "en": "Lock washer (split)", "ar": "حلقة القفل", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

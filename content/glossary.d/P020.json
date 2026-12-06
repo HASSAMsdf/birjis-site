@@ -1,0 +1,8 @@
+[
+ {"id": "usable_fuel", "en": "Usable fuel", "ar": "الوقود القابل للاستعمال", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "unusable_fuel", "en": "Unusable fuel", "ar": "الوقود غير القابل للاستعمال", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_totalizer", "en": "Fuel totalizer", "ar": "مجمّع الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من حزمة الكتّاب (تصفير مجمّع الوقود)؛ يحسب ولا يقيس"},
+ {"id": "fuel_starvation", "en": "Fuel starvation", "ar": "انقطاع الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وقود في الطائرة لا يصل إلى المحرك"},
+ {"id": "fuel_exhaustion", "en": "Fuel exhaustion", "ar": "نفاد الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_contamination", "en": "Fuel contamination", "ar": "تلوّث الوقود", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ماء أو رواسب في الوقود؛ فئة منفصلة عن النفاد والانقطاع وتكشفه العينات"}
+]

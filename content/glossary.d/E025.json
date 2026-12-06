@@ -1,0 +1,6 @@
+[
+ {"id": "instrument_markings", "en": "Instrument range markings", "ar": "علامات العدادات", "ata": "11", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الأقواس والخطوط الملونة على العدادات أو الأشرطة الملونة على الشاشات"},
+ {"id": "slippage_mark", "en": "Slippage mark", "ar": "علامة الانزلاق", "ata": "11", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خط بين زجاج العداد وعلبته يكشف دوران الزجاج إن كانت الأقواس مرسومة عليه"},
+ {"id": "identification_plate", "en": "Identification (data) plate", "ar": "لوحة التعريف", "ata": "11", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "registration_marks", "en": "Nationality and registration marks", "ar": "علامات الجنسية والتسجيل", "ata": "11", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مقاسها وموضعها تحددهما سلطة دولة التسجيل"}
+]

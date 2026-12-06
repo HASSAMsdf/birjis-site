@@ -1,0 +1,6 @@
+[
+ {"id": "spin", "en": "Spin", "ar": "الدوران اللولبي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P017 في الكتالوج"},
+ {"id": "autorotation", "en": "Autorotation", "ar": "الدوران الذاتي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "spiral_dive", "en": "Spiral dive", "ar": "النزول الحلزوني", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انعطاف حاد بأنف منخفض وسرعة متزايدة والجناح غير منهار"},
+ {"id": "cross_controlled_stall", "en": "Cross-controlled stall", "ar": "الانهيار متقاطع الأوامر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

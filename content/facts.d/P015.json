@@ -1,0 +1,6 @@
+[
+ {"key": "phak.bank_60", "value": 60, "unit": "°", "source_id": "PHAK", "loc": "Chapter 5", "status": "needs_review", "note": "ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل"},
+ {"key": "phak.lf_bank_60", "value": 2, "unit": "g", "source_id": "PHAK", "loc": "Chapter 5", "status": "needs_review", "note": "معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)"},
+ {"key": "weight.va_table_mid", "value": 2200, "unit": "lb", "source_id": "IM", "loc": "Section 2", "status": "needs_review", "note": "الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة"},
+ {"key": "weight.va_table_low", "value": 1900, "unit": "lb", "source_id": "IM", "loc": "Section 2", "status": "needs_review", "note": "الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة"}
+]

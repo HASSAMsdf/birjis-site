@@ -1,0 +1,4 @@
+[
+ {"key": "com.emergency_vhf", "value": 121.5, "unit": "MHz", "source_id": "AIM", "loc": "Chapter 6, Section 3 (distress and urgency communications) (verify)", "status": "needs_review", "note": "تردد الطوارئ الصوتي في نطاق VHF الذي تراقبه محطات المراقبة الجوية ومحطات خدمات الطيران؛ من الذاكرة: تحقق في AIM"},
+ {"key": "xpdr.emergency_code", "value": "7700", "unit": "", "source_id": "AIM", "loc": "Chapter 4, Section 1 (transponder operation) and Chapter 6, Section 2 (emergency operation) (verify)", "status": "needs_review", "note": "رمز المرسل المجيب للطوارئ؛ يُختار إن لم يكن الطيار على رمز مخصص من المراقبة الجوية. من الذاكرة: تحقق في AIM"}
+]

@@ -1,0 +1,4 @@
+[
+ {"key": "scan.eye_movement_max", "value": 10, "unit": "°", "source_id": "AIM", "loc": "Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)", "status": "needs_review", "note": "أقصى مقدار لكل حركة عين في المسح البصري المنظم، لتنتقل الرؤية من قطاع صغير إلى الذي يليه؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14"},
+ {"key": "scan.dwell_min", "value": 1, "unit": "s", "source_id": "AIM", "loc": "Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)", "status": "needs_review", "note": "أقل مدة يتوقف فيها النظر على كل قطاع في المسح البصري حتى تلتقط العين الأجسام الصغيرة؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14"}
+]

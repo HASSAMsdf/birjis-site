@@ -4,13 +4,16 @@
 // usage: node tests/acct_page_test.js        (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', OUT = __dirname + '/acct_out';
+// v2 splits the airliner library out of the site page (tools/pages/legacy_split.mjs) and changes the locks to the three sections (tests/regression.js
+// checks those). This test keeps checking the monthly model, which the Claude copy and an unsplit package still use: it serves the page saved before the split.
+const UNSPLIT = ROOT + '/build/site-unsplit/index.html';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.woff2': 'font/woff2' };
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
 const U = (o) => Object.assign({ email: 's@example.com', name: '', paidUntil: Date.now() + 20 * 864e5, active: true, admin: false, google: false, password: true }, o);
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
-    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = p === '/index.html' && fs.existsSync(UNSPLIT) ? UNSPLIT : path.join(SITE, p);
+    if (!(f.startsWith(SITE) || f === UNSPLIT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -94,6 +97,12 @@ fs.mkdirSync(OUT, { recursive: true });
   await S.pg.click('#acBtn'); ok(/صلاحيات كاملة/.test(await S.pg.evaluate('document.querySelector("#acDlg .acBody").textContent')), '6b owner: the account says full permissions');
   ok(await S.pg.evaluate('!/@|AB_MAIL|email===|pw===/.test(acOwnerCheck.toString())'), '6b the owner is recognised by Claude, not by an email or password written in the page'); await done(S, '6b');
   S = await open(null, { demo: true, owner: false }); await S.pg.waitForTimeout(400); ok((await gate(S.pg)).on && await S.pg.evaluate('!ACCT.owner'), '6c a visitor who is not the owner gets the preview sign-in'); await done(S, '6c');
+  // 6e. the site's owner (the one-time owner code: the server sends owner and admin): everything open, and the normal account view with
+  // sign-out and the admin tools, not the Claude copy's text
+  S = await open(U({ email: 'boss@example.com', active: false, paidUntil: 0, admin: true, owner: true })); ok(!(await gate(S.pg)).on, '6e site owner: no sign-in screen');
+  L = await lesson(S.pg, 'foa', 6); ok(L.canvas && !L.lock, '6e site owner: lesson 26 open');
+  await S.pg.click('#acBtn'); const OW = await S.pg.evaluate('(b=>({t:b.textContent, out:!!b.querySelector("[data-acout]"), adm:!!b.querySelector(".acAdmin")}))(document.querySelector("#acDlg .acBody"))');
+  ok(/صاحب الموقع: صلاحيات كاملة/.test(OW.t) && !/Claude/.test(OW.t) && OW.t.includes('boss@example.com') && OW.out && OW.adm, '6e site owner: full permissions, with sign-out and the admin tools ' + JSON.stringify({ ...OW, t: OW.t.slice(0, 90) })); await done(S, '6e');
   // 6d. the language switch on the sign-in screen shows which language is on, and Arabic is one tap away
   S = await open(null); await S.pg.click('#acGate [data-acglang=en]'); await S.pg.waitForTimeout(400);
   ok(await S.pg.evaluate('IL.lang==="en"&&document.querySelector("#acGate [data-acglang=en]").getAttribute("aria-pressed")==="true"'), '6d English selected and shown as selected');

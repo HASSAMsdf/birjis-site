@@ -1,0 +1,1553 @@
+# حزمة الكاتب (مولَّدة: python3 tools/content/author_pack.py) — لا تقرأ docs/BRIEF.md كاملاً، كل ما تحتاجه هنا
+
+## الحقائق: `{{fact:key}}` يُعرض «القيمة الوحدة». الحالة: v=verified، p=prior_research (اذكرها بحذر)، n=needs_review (أضف needs_review بالدرس)
+
+- `engine.model` = IO-360-L2A  [IM Section 1/7] v
+- `engine.cylinders` = 4  [IM Section 1/7] v — أربع أسطوانات متقابلة أفقياً
+- `engine.displacement` = 360 cu in [IM Section 1] v
+- `engine.power` = 180 BHP [IM Section 1] v
+- `engine.power_rpm` = 2700 RPM [IM Section 1] v
+- `engine.static_rpm` = 2300–2400 RPM [IM Section 2/7] v — بكامل الخانق
+- `engine.tcds` = 1E10  [TAR] p — شهادة نوع المحرك
+- `airframe.tcds` = 3A12  [TAR] p — طرازات 172 حتى 172S
+- `engine.tbo` = 2600 hr [SI1009] n — ذكره بحث سابق كخيار للمحركات الجديدة؛ لم يُتحقق منه
+- `prop.model` = 1A170E/JHA7660  [IM Section 1] v
+- `prop.blades` = 2  [IM Section 1] v
+- `prop.diameter` = 76 in [IM Section 1] v
+- `fuel.total` = 56.0 gal [IM Section 1/2] v
+- `fuel.usable` = 53.0 gal [IM Section 1/2] v
+- `fuel.per_tank` = 28.0 gal [IM Section 1/2] v
+- `fuel.usable_per_tank` = 26.5 gal [IM Section 1/2] v
+- `fuel.unusable` = 3.0 gal [IM Section 1/2] v
+- `fuel.reduced_usable_per_tank` = 17.5 gal [IM Section 1/2] v — التعبئة المخفضة
+- `fuel.totalizer_preset_full` = 53 gal [CAP172S] v
+- `fuel.totalizer_preset_reduced` = 35 gal [CAP172S] v
+- `oil.sump` = 8 qt [IM Section 1] v
+- `oil.total` = 9 qt [IM Section 1] v
+- `oil.min_operate` = 5 qt [IM Section 1/2] v — لا تشغيل تحت هذه الكمية
+- `oil.temp_max_f` = 245 °F [IM Section 2] v
+- `oil.temp_max_c` = 118 °C [IM Section 2] v
+- `oil.press_min` = 20 psi [IM Section 2] v
+- `oil.press_max` = 115 psi [IM Section 2] v
+- `oil.press_normal` = 50–90 psi [IM Section 2] v
+- `tire.nose_size` = 5.00-5  [IM Section 8] v — 6-ply
+- `tire.nose_pressure` = 45.0 psi [IM Section 8] v
+- `tire.main_size` = 6.00-6  [IM Section 8] v — 6-ply
+- `tire.main_pressure` = 38.0 psi [IM Section 8] v
+- `strut.nose_pressure` = 45.0 psi [IM Section 8] v — دون حمل
+- `fluid.hydraulic` = MIL-H-5606  [IM Section 8] v — الفرامل ودعامة الأنف
+- `filter.induction_max` = 500 hr [IM Section 8] v — يُستبدل حسب الحالة دون تجاوز هذه المدة
+- `elec.system` = 28 V DC [IM Section 7] v
+- `elec.alternator` = 60 A [IM Section 7] v
+- `elec.battery` = 24 V [IM Section 7] v
+- `elec.low_volts` = 24.5 V [IM Section 7] v — تنبيه الجهد المنخفض
+- `cb.pitot_heat` = 5 A [IM Section 7] v
+- `cb.flaps` = 10 A [IM Section 7] v
+- `elec.stby_batt_min` = 30 min [CAP172S] v — البطارية الاحتياطية تغذي الناقل الأساسي فقط، على الأقل
+- `elec.gi275_batt_min` = 60 min [CAP172S] v — بطارية GI 275، على الأقل
+- `vac.low_annunciation` = 3.0 inHg [IM Section 7] v — النسخ التناظرية فقط
+- `vac.normal` = 4.5–5.5 inHg [PHAK8 Chapter 8] v
+- `bag.area1_stations` = 82–108  [IM Section 6] v
+- `bag.area1_max` = 120 lb [IM Section 6] v
+- `bag.area2_stations` = 108–142  [IM Section 6] v
+- `bag.area2_max` = 50 lb [IM Section 6] v
+- `bag.total_max` = 120 lb [IM Section 6] v
+- `steer.bungee_deg` = 10 ° [IM Section 7] v — نحو، لكل جهة
+- `steer.diff_brake_deg` = 30 ° [IM Section 7] v — حتى، بالفرملة التفاضلية
+- `flaps.settings` = 10° / 20° / 30°  [IM Section 7] v
+- `flaps.max` = 30 ° [IM Section 7] v
+- `flaps.setting_10` = 10 ° [IM Section 7] v — موقع من مواقع القلابات
+- `flaps.setting_20` = 20 ° [IM Section 7] v — موقع من مواقع القلابات
+- `flaps.setting_30` = 30 ° [IM Section 7] v — موقع من مواقع القلابات
+- `speed.vne` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vno` = 129 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_2550` = 105 KIAS [IM Section 2/4] v — عند 2550 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_2200` = 98 KIAS [IM Section 2/4] v — عند 2200 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.va_1900` = 90 KIAS [IM Section 2/4] v — عند 1900 lb؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vfe_10` = 110 KIAS [IM Section 2/4] v — قلابات 10°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vfe_10_30` = 85 KIAS [IM Section 2/4] v — قلابات 10°–30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.windows_open_max` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_white` = 40–85 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_green` = 48–129 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.arc_yellow` = 129–163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.redline` = 163 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vx_sl` = 62 KIAS [IM Section 2/4] v — مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vx_10000` = 67 KIAS [IM Section 2/4] v — 10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vy_sl` = 74 KIAS [IM Section 2/4] v — مستوى البحر؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.vy_10000` = 72 KIAS [IM Section 2/4] v — 10,000 ft؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.climb_normal` = 75–85 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.short_takeoff_50ft` = 56 KIAS [IM Section 2/4] v — قلابات 10°، عند 50 ft، عند الوزن الأقصى (جداول الأوزان الأخف بسرعات أدنى)؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.approach_noflap` = 65–75 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.approach_flaps30` = 60–70 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.short_approach` = 61 KIAS [IM Section 2/4] v — قلابات 30°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.balked_landing` = 60 KIAS [IM Section 2/4] v — أقصى قدرة، قلابات 20°؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.engine_fail_after_to_noflap` = 70 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.engine_fail_after_to_flaps` = 65 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.best_glide` = 68 KIAS [IM Section 2/4] v — للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `speed.precautionary` = 65 KIAS [IM Section 2/4] v — هبوط احترازي بقدرة؛ للتدريب فقط؛ تحقق من POH لطائرات NXi
+- `wind.max_demo_xwind` = 15 kt [IM Section 4] v — أقصى رياح مستعرضة مُثبتة
+- `weight.ramp` = 2558 lb [IM Section 2] v
+- `weight.max_takeoff_landing` = 2550 lb [IM Section 2] v — الفئة العادية
+- `weight.utility_takeoff` = 2200 lb [IM Section 2] v — فئة utility بأمتعة فارغة ومقعد خلفي خالٍ
+- `weight.utility_ramp` = 2208 lb [IM Section 2] v
+- `load.normal_pos_flaps_up` = 3.8 g [IM Section 2] v
+- `load.normal_neg_flaps_up` = -1.52 g [IM Section 2] v
+- `load.normal_pos_flaps_down` = 3.0 g [IM Section 2] v
+- `load.utility_pos_flaps_up` = 4.4 g [IM Section 2] v
+- `load.utility_neg_flaps_up` = -1.76 g [IM Section 2] v
+- `load.utility_pos_flaps_down` = 3.0 g [IM Section 2] v
+- `loading.wing` = 14.7 lb/sq ft [IM Section 1] v
+- `loading.power` = 14.2 lb/hp [IM Section 1] v
+- `ignition.positions` = OFF / R / L / BOTH / START  [IM Section 7] v
+- `ignition.magnetos` = 2  [IM Section 7] v
+- `ignition.plugs_per_cylinder` = 2  [IM Section 7] v
+- `induction.alt_air_power_loss` = 10 % [IM Section 7] v — نحو، باب الهواء البديل مفتوح عند كامل الخانق
+- `cockpit.display_size` = 10.4 in [CAP172S] v
+- `cockpit.display_resolution` = 1024×768  [CAP172S] v
+- `cockpit.pfd_unit` = GDU 1050  [CRG] n — التوزيع الدقيق PFD/MFD قيد التحقق
+- `cockpit.mfd_unit` = GDU 1054 / 1054B  [CRG] n — التوزيع الدقيق PFD/MFD قيد التحقق
+- `cockpit.audio_panel` = GMA 1347  [NXI-PG] v — حسب NXi Pilot's Guide Rev A وSMM 2022؛ GMA 1360 في الطائرات الأحدث needs_review
+- `cockpit.aoa_since` = 2016  [CAP172S] v — مؤشر AoA قياسي منذ هذه السنة، استشاري
+- `cockpit.gi275_after` = 2022  [CAP172S] v — في الطائرات المسلَّمة بعد هذه السنة، بلا نظام فاكيوم
+- `engine.tach_redline` = 2700 RPM [CAP172S] v
+- `engine.tach_flash_above` = 2780 RPM [CAP172S] v — يومض بالأحمر فوقها
+- `cockpit.light_switch_since` = 2011  [CAP172S] v — مفتاح LAND/RECOG-TAXI/OFF
+- `esp.low_speed_protection` = 55 KIAS [CAP172S] v — حماية السرعة المنخفضة تعمل تحتها
+- `esp.introduced` = 2019 أو 2020  [CAP172S] n
+- `nxi.since` = 2017  [CAP172S] v
+- `audio.newer_style_approx` = 2018  [CAP172S] v — نحو
+- `eis.standard_year` = 2026  [AVWEB-EIS] p — إشعال إلكتروني مزدوج قياسي في طائرات Cessna المكبسية الجديدة
+- `txt.current_power` = 180 hp [TXT] v — Skyhawk الحالية
+- `reg.annual_months` = 12 calendar months [91.409 (a)] v
+- `reg.hundred_hour` = 100 hr [91.409 (b)] v
+- `reg.hundred_hour_overfly` = 10 hr [91.409 (b)] v — حد أقصى للوصول إلى مكان الفحص، تُحسب من الـ100 التالية
+- `reg.progressive_cycle_months` = 12 calendar months [91.409 (d)] v
+- `phak.standard_rate` = 3 °/s [PHAK8 Chapter 8] v
+- `phak.vsi_lag` = 6–9 s [PHAK8 Chapter 8] v
+- `phak.hi_realign` = 15 min [PHAK8 Chapter 8] v — نحو، مقابل البوصلة
+- `elt.freqs_im` = 121.5 / 243.0 MHz [IM Section 7] v — حسب IM 2004؛ 406 MHz في الطائرات الحالية needs_review
+- `elt.freq_406` = 406 MHz [IM] n — نوع ELT في 172S الحالية غير مؤكد
+- `dim.c172_span` = 11 m [W172] n — نحو؛ أبعاد الطائرات لضبط المقياس
+- `dim.b737_800_span` = 35.8 m [PRIOR] n — نحو
+- `dim.a380_span` = 79.8 m [PRIOR] n — نحو
+- `dim.b747_400_span` = 64.4 m [PRIOR] n — نحو
+- `ck.b737max_displays` = 4  [PRIOR] p — أربع شاشات LCD في 737 MAX
+- `ck.b737max_display_size` = 15.1 in [PRIOR] p — قياس كل شاشة في 737 MAX
+- `ck.a380_displays` = 8  [PRIOR] p — ثماني شاشات تفاعلية
+- `ck.a380_display_size` = 150×200 mm [PRIOR] p
+- `ck.b747_400_crts` = 6  [PRIOR] p — ست شاشات CRT
+- `ck.b747_400_crt_size` = 8×8 in [PRIOR] p
+- `ck.b747_300_items` = 971  [PRIOR] p — الأضواء والعدادات والمفاتيح في 747-300
+- `ck.b747_400_items` = 365  [PRIOR] p — في 747-400
+- `tow.nose_turn_limit` = 30 ° [IM Section 8] n — أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي؛ من الذاكرة: تحقق في IM Section 8 (Ground Handling)
+- `compression.test_pressure` = 80 psi [PP Chapter 10 (cylinder compression tests, differential pressure tester) (verify)] n — ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي؛ من الذاكرة: تحقق في PP الفصل 10 وAC 43.13-1B الفصل 8 وتعليمات صانع المحرك
+- `runup.rpm` = 1800 RPM [IM Section 4 (Before takeoff) (verify)] n — دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار؛ من الذاكرة: تحقق في IM Section 4 وفي POH الطائرة، وقيم الصيانة من دليل الصيانة
+- `runup.mag_drop_max` = 150 RPM [IM Section 4 (Before takeoff) (verify)] n — أقصى هبوط مسموح في الدورات عند التشغيل على مغناطيس واحد أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4
+- `runup.mag_diff_max` = 50 RPM [IM Section 4 (Before takeoff) (verify)] n — أقصى فرق مسموح بين هبوطي المغناطيسين أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4
+- `o320.power` = 160 hp [W172 Variants: 172N and 172P (verify)] n — القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية
+- `reg.altimeter_static_months` = 24 calendar months [CFR91 91.411(a) (verify in eCFR)] n — المدة التي يجب أن يقع فيها آخر اختبار وفحص لنظام الضغط الساكن ومقياس الارتفاع ونظام الإبلاغ التلقائي عن الارتفاع الضغطي للطيران بقواعد الطيران بالأجهزة في المجال المراقب؛ من الذاكرة: تحقق في eCFR
+- `leaktest.static_altitude_rise` = 1000 ft [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — مقدار ارتفاع قراءة مقياس الارتفاع فوق ارتفاع الطائرة لحظة الاختبار الذي يُخفض إليه ضغط نظام الضغط الساكن في اختبار التسرب لطائرة غير مضغوطة (أو فرق ضغط يقارب 1 inHg)؛ من الذاكرة لنص الملحق E من Part 43، ولا مصدر له في sources.json: تحقق في eCFR
+- `leaktest.static_hold_time` = 1 min [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — مدة المراقبة دون ضخ إضافي في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة؛ من الذاكرة لنص الملحق E من Part 43: تحقق في eCFR
+- `leaktest.static_max_loss` = 100 ft [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — أقصى نقص مسموح في الارتفاع المبين خلال مدة المراقبة في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة؛ من الذاكرة لنص الملحق E من Part 43: تحقق في eCFR
+- `reg.elt_battery_use_hr` = 1 hr [CFR91 91.207(c)(1) (verify in eCFR)] n — مجموع زمن تشغيل جهاز ELT الذي إن تجاوزه وجب استبدال بطاريته (أو إعادة شحنها إن كانت قابلة للشحن)؛ من الذاكرة: تحقق في eCFR
+- `reg.elt_battery_life_pct` = 50 % [CFR91 91.207(c)(2) (verify in eCFR)] n — نسبة العمر المفيد للبطارية التي يحددها صانعها، فإن انقضت وجب استبدال بطارية ELT (أو نسبة عمر الشحنة للبطارية القابلة للشحن)؛ من الذاكرة: تحقق في eCFR
+- `reg.medical_age_threshold` = 40  [CFR61 61.23(d)] n — سن الطيار يوم الفحص الطبي التي تتغير عندها مدة سريان الشهادة الطبية لامتيازات الطيار الخاص؛ من الذاكرة: تحقق في eCFR
+- `reg.medical_under40_months` = 60 calendar months [CFR61 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن هو دون السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
+- `reg.medical_40plus_months` = 24 calendar months [CFR61 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن بلغ السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
+- `reg.flight_review_months` = 24 calendar months [CFR61 61.56(c)] n — المدة التي يجب أن تقع فيها آخر مراجعة دورية للطيران؛ من الذاكرة: تحقق في eCFR
+- `reg.pax_currency_days` = 90 days [CFR61 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
+- `reg.pax_currency_landings` = 3  [CFR61 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
+- `reg.night_currency_offset` = 1 hr [CFR61 61.57(b)] n — الفترة الليلية لحداثة الركاب تبدأ بعد غروب الشمس بهذه المدة وتنتهي قبل شروقها بالمدة نفسها؛ من الذاكرة: تحقق في eCFR
+- `reg.alcohol_hours` = 8 hr [AIM 8-1-1; 14 CFR 91.17(a)] n — أقل مدة بين آخر مشروب كحولي وأداء مهام الطاقم؛ من الذاكرة: تحقق في AIM وeCFR
+- `reg.alcohol_bac` = 0.04 % [AIM 8-1-1; 14 CFR 91.17(a)] n — تركيز الكحول في الدم الذي يُمنع عنده أداء مهام الطاقم (يبلغه أو يزيد)؛ من الذاكرة: تحقق في AIM وeCFR
+- `reg.elt_inspection_months` = 12 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.207(d)] n — المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
+- `reg.transponder_months` = 24 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.413] n — المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
+- `airspace.class_a_floor` = 18000 ft MSL [AIM 3-2-2] n — الحد الأدنى للفئة A في نموذج FAA؛ من الذاكرة: تحقق في AIM و14 CFR 71
+- `airspace.class_a_ceiling` = FL600  [AIM 3-2-2] n — الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)؛ من الذاكرة: تحقق في AIM
+- `airspace.class_b_ceiling_typical` = 10000 ft MSL [AIM 3-2-3] n — الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_c_ceiling_typical` = 4000 ft above airport elevation [AIM 3-2-4] n — الحد الأعلى المعتاد للفئة C، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_d_ceiling_typical` = 2500 ft above airport elevation [AIM 3-2-5] n — الحد الأعلى المعتاد للفئة D، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
+- `airspace.class_e_floor_common` = 700 / 1,200 ft AGL [AIM 3-2-6] n — الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح؛ من الذاكرة: تحقق في AIM
+- `airspace.mode_c_veil` = 30 NM [AIM 3-2-3; 14 CFR 91.215] n — نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.vis_basic` = 3 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_below` = 500 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_above` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى فوق السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.cloud_horizontal` = 2000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_altitude` = 10000 ft MSL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.vis_high` = 5 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_cloud_vertical` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب وفوقها في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.high_cloud_horizontal` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.class_g_low` = 1200 ft AGL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.class_g_day_vis` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
+- `vfr.ceiling_surface_area` = 1000 ft [CFR91 91.155(c)] n — السقف الذي إن كان أدنى منه فلا يجوز أي طيران بالرؤية تحت السقف داخل المنطقة السطحية للمجال المراقب، ومنه العبور (أما شرط الإقلاع والهبوط ودخول الدائرة فهو الرؤية الأرضية في 91.155(d))؛ من الذاكرة: تحقق في eCFR
+- `vfr.special_vfr_vis` = 1 SM [AIM 4-4-6; 14 CFR 91.157] n — الرؤية الدنيا للطيران بالرؤية الخاص؛ من الذاكرة: تحقق في AIM وeCFR
+- `msa.congested_height` = 1000 ft [CFR91 91.119(b)] n — الارتفاع الأدنى فوق أعلى عائق فوق المناطق المأهولة المكتظة؛ من الذاكرة: تحقق في eCFR
+- `msa.congested_radius` = 2000 ft [CFR91 91.119(b)] n — نصف قطر الدائرة الأفقية حول الطائرة التي يُقاس فيها أعلى عائق فوق المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
+- `msa.other_height` = 500 ft [CFR91 91.119(c)] n — الارتفاع الأدنى فوق السطح خارج المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
+- `msa.sparse_distance` = 500 ft [CFR91 91.119(c)] n — أقل مسافة عن أي شخص أو سفينة أو مركبة أو منشأة فوق المياه المفتوحة والمناطق قليلة السكان؛ من الذاكرة: تحقق في eCFR
+- `phak.bank_60` = 60 ° [PHAK Chapter 5] n — ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل
+- `phak.lf_bank_60` = 2 g [PHAK Chapter 5] n — معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)
+- `weight.va_table_mid` = 2200 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة
+- `weight.va_table_low` = 1900 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة
+- `reg.vfr_reserve_day` = 30 min [CFR91 91.151(a)(1)] n — احتياطي الوقود الأدنى للطيران بالرؤية نهاراً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية بعد الوصول إلى أول نقطة هبوط مقصودة؛ من الذاكرة: تحقق في eCFR
+- `reg.vfr_reserve_night` = 45 min [CFR91 91.151(a)(2)] n — احتياطي الوقود الأدنى للطيران بالرؤية ليلاً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية؛ من الذاكرة: تحقق في eCFR
+- `isa.sl_temp_c` = 15 °C [PHAK Chapter 4 / Chapter 12 (verify)] n — حرارة الجو القياسي عند مستوى البحر؛ من الذاكرة: تحقق في PHAK
+- `isa.sl_press_inhg` = 29.92 inHg [PHAK Chapter 4 / Chapter 12 (verify)] n — ضغط الجو القياسي عند مستوى البحر بوحدة الإنش زئبق؛ من الذاكرة: تحقق في PHAK
+- `isa.sl_press_hpa` = 1013.2 hPa [PHAK Chapter 4 / Chapter 12 (verify)] n — ضغط الجو القياسي عند مستوى البحر بالهكتوباسكال (يساوي الملليبار)؛ من الذاكرة: تحقق في PHAK
+- `isa.temp_lapse` = 2 °C per 1,000 ft [PHAK Chapter 4 / Chapter 12 (verify)] n — معدل انخفاض الحرارة مع الارتفاع في الجو القياسي (تقريبي، حتى التروبوبوز)؛ من الذاكرة: تحقق في PHAK
+- `isa.press_lapse` = 1 inHg per 1,000 ft [PHAK Chapter 4 / Chapter 12 (verify)] n — معدل انخفاض الضغط مع الارتفاع في الطبقات المنخفضة (تقريبي)؛ من الذاكرة: تحقق في PHAK
+- `wx.ts_avoid_distance` = 20 NM [AIM Chapter 7, Section 1 (thunderstorm flying; verify paragraph)] n — أقل مسافة يوصى بالابتعاد بها عن عاصفة رعدية توصف بأنها شديدة أو ذات صدى راداري قوي؛ من الذاكرة: تحقق في AIM وAWH
+- `chart.sectional_scale` = 1:500,000  [CUG Sectional aeronautical charts (verify)] n — مقياس الخريطة الجوية القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide
+- `chart.sectional_cycle_days` = 56 days [CUG Chart update schedule (verify)] n — دورة استبدال طبعات الخرائط القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide أو جدول نشر خرائط FAA
+- `nav.vor_freq_band` = 108.00–117.95 MHz [AIM Chapter 1, Section 1, 1-1-3 (verify)] n — نطاق الترددات الذي تعمل فيه محطات VOR؛ من الذاكرة: تحقق في AIM
+- `nav.vor_cdi_full_scale` = 10 ° [PHAK Chapter 16, VOR navigation (verify)] n — نحو؛ الانحراف عن المسار المختار الذي يقابل انحراف إبرة VOR إلى حافة المؤشر؛ بعض المراجع تذكر مدى قريباً من هذه القيمة. من الذاكرة: تحقق في PHAK وIFH
+- `gps.min_sats_3d` = 4  [PHAK Chapter 16, GPS (verify)] n — أقل عدد من الأقمار الصناعية يحتاجه جهاز الاستقبال لتحديد الموقع في ثلاثة أبعاد مع الوقت؛ من الذاكرة: تحقق في PHAK وAIM
+- `nav.gps_cdi_enroute` = 2.0 NM [IFH Chapter 9, GPS CDI scaling (verify); CRG / NXi Pilot's Guide (CDI scaling, flight phase)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية في مرحلة الطيران بين المطارات، لأجهزة الاستقبال التي تدعم WAAS مثل G1000 NXi؛ الأجهزة الأقدم دون WAAS تستعمل مقياساً أوسع بين المطارات؛ من الذاكرة: تحقق في IFH وAIM وCRG
+- `nav.gps_cdi_terminal` = 1.0 NM [IFH Chapter 9, GPS CDI scaling (verify)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية قرب مطاري المغادرة والوصول؛ من الذاكرة: تحقق في IFH وAIM وCRG
+- `vfr.cruise_alt_min_agl` = 3000 ft AGL [CFR91 91.159] n — الارتفاع فوق السطح الذي تبدأ فوقه قاعدة ارتفاعات الطيران المستوي بالرؤية (تحت 18,000 ft MSL)؛ من الذاكرة: تحقق في eCFR
+- `vfr.cruise_alt_offset` = 500 ft [CFR91 91.159(a)(1)–(2)] n — المقدار الذي يضاف إلى الآلاف الفردية (المسار المغناطيسي في النصف الشرقي) أو الزوجية (النصف الغربي) في قاعدة ارتفاعات الطيران المستوي بالرؤية؛ من الذاكرة: تحقق في eCFR
+- `flightplan.sar_after_eta` = 30 min [AIM Chapter 5, Section 1 and Chapter 6, Section 2 (VFR flight plans; search and rescue) (verify)] n — المدة بعد الوقت المقدر للوصول التي تبدأ بعدها إجراءات البحث إن لم تُغلق خطة الطيران بالرؤية؛ من الذاكرة: تحقق في AIM
+- `com.emergency_vhf` = 121.5 MHz [AIM Chapter 6, Section 3 (distress and urgency communications) (verify)] n — تردد الطوارئ الصوتي في نطاق VHF الذي تراقبه محطات المراقبة الجوية ومحطات خدمات الطيران؛ من الذاكرة: تحقق في AIM
+- `xpdr.emergency_code` = 7700  [AIM Chapter 4, Section 1 (transponder operation) and Chapter 6, Section 2 (emergency operation) (verify)] n — رمز المرسل المجيب للطوارئ؛ يُختار إن لم يكن الطيار على رمز مخصص من المراقبة الجوية. من الذاكرة: تحقق في AIM
+- `xpdr.vfr_code` = 1200  [AIM Chapter 4, Section 1 (transponder operation: VFR code) (verify)] n — رمز المرسل المجيب للطيران بالرؤية في الولايات المتحدة حين لا يخصص المراقب رمزاً آخر؛ دول أخرى قد تستعمل رمزاً مختلفاً. من الذاكرة: تحقق في AIM
+- `pcl.clicks_high` = 7  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لتشغيل الإنارة التي يتحكم بها الطيار بأعلى شدة متاحة؛ من الذاكرة: تحقق في AIM ودليل المطار
+- `pcl.clicks_medium` = 5  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لشدة متوسطة أو أدنى؛ من الذاكرة: تحقق في AIM
+- `pcl.clicks_low` = 3  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لأدنى شدة متاحة؛ من الذاكرة: تحقق في AIM
+- `pcl.click_window` = 5 s [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — المهلة التي يجب أن تقع خلالها ضغطات مفتاح الإرسال لتشغيل الإنارة التي يتحكم بها الطيار؛ من الذاكرة: تحقق في AIM
+- `pcl.on_duration` = 15 min [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — المدة التي تبقى فيها الإنارة مضاءة بعد آخر تشغيل من الجو؛ من الذاكرة: تحقق في AIM
+- `pattern.altitude_typical` = 1000 ft AGL [AIM Chapter 4, Section 3, paragraph 4-3-3 Traffic Patterns (propeller-driven aircraft); AIM edition with the changes effective July 9, 2026] n — ارتفاع دخول دائرة المطار الموصى به للطائرات ذات المراوح ما لم يُنشر للمطار ارتفاع آخر في دليل المطارات؛ قرأه بحث D1 في AIM 4-3-3 (docs/factcheck/flight-facts.md)، وينتظر مراجعة بشرية
+- `pattern.entry_angle` = 45 ° [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — زاوية الدخول المعتادة إلى الضلع الموازي عند منتصفه وعلى ارتفاع الدائرة؛ من الذاكرة: تحقق في AIM وAFH الفصل 8
+- `pattern.exit_angle` = 45 ° [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — زاوية الانعطاف للخروج من الدائرة بعد تجاوز نهاية المدرج وبلوغ ارتفاع الدائرة، نحو جهة انعطاف الدائرة؛ من الذاكرة: تحقق في AIM
+- `pattern.crosswind_turn_within` = 300 ft [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — الفرق عن ارتفاع الدائرة الذي يبدأ عنده الانعطاف إلى الضلع المستعرض، بعد تجاوز نهاية المدرج، لمن يبقى في الدائرة؛ من الذاكرة: تحقق في AIM
+- `pattern.downwind_offset` = 0.5–1 SM [AFH Chapter 8 (Airport traffic patterns: downwind leg) (verify)] n — نحو؛ بُعد الضلع الموازي عن المدرج كما يصفه AFH (يذكر الميل دون تحديد نوعه)؛ من الذاكرة: تحقق في AFH
+- `xpdr.lost_comm_code` = 7600  [AIM Chapter 6, Section 4 (Two-way Radio Communications Failure: transponder operation) (verify)] n — رمز المرسل المجيب عند فقد الاتصال اللاسلكي الثنائي؛ من الذاكرة: تحقق في AIM وفي تعليمات السلطة المحلية
+- `wake.low_approach_interval` = 2 min [AIM Chapter 7, Section 4 (Wake Turbulence: vortex avoidance procedures) (verify section and paragraph)] n — أقل فاصل زمني يوصي به AIM قبل الإقلاع أو الهبوط بعد اقتراب منخفض أو اقتراب ضائع أو لمس وإقلاع لطائرة كبيرة على المدرج نفسه؛ من الذاكرة: تحقق في AIM
+- `scan.eye_movement_max` = 10 ° [AIM Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)] n — أقصى مقدار لكل حركة عين في المسح البصري المنظم، لتنتقل الرؤية من قطاع صغير إلى الذي يليه؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14
+- `scan.dwell_min` = 1 s [AIM Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)] n — أقل مدة يتوقف فيها النظر على كل قطاع في المسح البصري حتى تلتقط العين الأجسام الصغيرة؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14
+- `speed.rotate_normal` = 55 KIAS [IM Section 4 (Normal takeoff checklist) (verify)] n — سرعة رفع العجلة الأمامية في الإقلاع العادي (قلابات من صفر حتى 10°)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
+- `speed.takeoff_climb` = 70–80 KIAS [IM Section 4 (Normal takeoff checklist) (verify)] n — سرعة الصعود بعد الإقلاع العادي حتى ارتفاع آمن (غير سرعة الصعود في الطريق speed.climb_normal)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
+- `speed.flap_retract_short_to` = 60 KIAS [IM Section 4 (Short field takeoff checklist) (verify)] n — السرعة التي تُسحب بعدها القلابات ببطء في الإقلاع من مدرج قصير، بعد تجاوز العوائق؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
+- `acs.steep_turn_bank` = 45 ° [ACS Area V, Task A (Steep Turns), skills (verify)] n — زاوية الميلان التقريبية المطلوبة في الانعطاف الحاد (دورة كاملة) في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.steep_turn_bank_tol` = ±5 ° [ACS Area V, Task A (Steep Turns), skills (verify)] n — التفاوت المسموح حول زاوية الميلان acs.steep_turn_bank في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.altitude_tol` = ±100 ft [ACS Area V, Tasks A–B; Area VII, Task A (verify)] n — تفاوت الارتفاع المسموح في مهام الانعطاف الحاد ومناورات المرجع الأرضي والطيران البطيء في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.airspeed_tol` = ±10 kt [ACS Area V, Tasks A–B (verify)] n — تفاوت السرعة المسموح في الانعطاف الحاد ومناورات المرجع الأرضي في اختبار الطيار الخاص (للطيران البطيء تفاوت مختلف)؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.heading_tol` = ±10 ° [ACS Area V, Task A; Area VII, Tasks A–C (verify)] n — تفاوت الاتجاه المسموح عند الخروج من الانعطاف الحاد على اتجاه الدخول، وفي الطيران البطيء والانهيار في الطيران المستقيم، في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `phak.lf_bank_45` = 1.41 g [PHAK Chapter 5 (load factor chart) (verify)] n — نحو؛ معامل الحمل في انعطاف أفقي متناسق عند ميلان 45° (1 مقسوماً على جيب تمام الميلان)، أي عند الميلان acs.steep_turn_bank؛ محسوب، تحقق من الجدول في PHAK
+- `acs.ground_ref_alt_agl` = 600–1,000 ft AGL [ACS Area V, Task B (Ground Reference Maneuvers), skills: plan the maneuver (verify); see also AFH Chapter 7] n — مدى ارتفاع الدخول فوق الأرض في مناورات المرجع الأرضي (المسار المستطيل ومنعطفات S والدوران حول نقطة) في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C وAFH الفصل 7، مع الالتزام بالارتفاعات الدنيا الآمنة
+- `acs.slow_stall_min_agl` = 1500 ft AGL [ACS Area VII, Tasks A–C (Slow Flight, Power-Off Stalls, Power-On Stalls), skills: entry altitude (verify)] n — أدنى ارتفاع فوق الأرض يجب أن تكتمل عنده مهام الطيران البطيء والانهيار في اختبار الطيار الخاص لطائرة برية أحادية المحرك (أو توصية المصنّع إن كانت أعلى)؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.slow_flight_speed_tol` = +10/−0 kt [ACS Area VII, Task A (Maneuvering During Slow Flight), skills (verify)] n — تفاوت السرعة المسموح في الطيران البطيء في اختبار الطيار الخاص: زيادة محدودة ولا نقص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.slow_stall_bank_tol` = ±10 ° [ACS Area VII, Tasks A–C, skills (verify)] n — التفاوت المسموح حول الميلان الذي يحدده الفاحص في الطيران البطيء والانهيار أثناء الانعطاف في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.stall_max_bank` = 20 ° [ACS Area VII, Tasks B–C (Power-Off Stalls, Power-On Stalls), skills (verify)] n — أقصى ميلان يحدده الفاحص للانهيار أثناء الانعطاف في اختبار الطيار الخاص، مع التفاوت acs.slow_stall_bank_tol؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `acs.power_on_stall_min_power` = 65 % [ACS Area VII, Task C (Power-On Stalls), skills: set power (verify)] n — أدنى قدرة (نسبة من القدرة) يضبطها المتدرب حسب ما يحدده الفاحص في الانهيار مع القدرة في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
+- `vision.dark_adaptation_min` = 30 min [PHAK Chapter 17 (Vision in Flight: night vision, dark adaptation) (verify); see also AFH Chapter 11] n — نحو؛ المدة التي تحتاجها العين لتتكيف كاملاً مع الظلام بعد الضوء الساطع، ويضيع التكيف في ثوانٍ عند التعرض لضوء ساطع؛ من الذاكرة: تحقق في PHAK الفصل 17 وAFH الفصل 11
+- `vision.off_center_deg` = 5–10 ° [AFH Chapter 11 (Night Operations: night vision, off-center viewing) (verify); see also PHAK Chapter 17] n — نحو؛ مقدار النظر جانباً عن مركز الجسم ليلاً حتى تقع صورته على العصيّ خارج النقطة العمياء الليلية في مركز الشبكية؛ من الذاكرة: تحقق في AFH وPHAK
+- `aeromed.night_vision_hypoxia_alt` = 5000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — ارتفاع ضغط المقصورة الذي قد يبدأ عنده نقص الأكسجين في إضعاف الرؤية الليلية؛ ويشجع AIM على الأكسجين الإضافي فوقه ليلاً؛ من الذاكرة: تحقق في AIM
+- `speed.emergency_landing_noflap` = 70 KIAS [IM Section 3 (Emergency landing without engine power) (verify)] n — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات مرفوعة؛ من الذاكرة لقائمة IM (القيمة نفسها لسرعة عطل المحرك بعد الإقلاع لكنها حالة أخرى): تحقق في IM Section 3 وفي POH طائرات NXi
+- `speed.emergency_landing_flaps` = 65 KIAS [IM Section 3 (Emergency landing without engine power) (verify)] n — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات نازلة من الموضع الأول حتى الكامل؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi
+- `glide.nm_per_1000ft` = 1.5 NM per 1,000 ft AGL [IM Section 3, Figure 3-1 Maximum Glide, page 3-14 (PDF p.67): a graph with no printed ratio; its line reaches 12,000 ft at about 18 NM (68 KIAS, propeller windmilling, flaps up, zero wind)] n — نحو؛ مسافة الانزلاق في هواء ساكن لكل ألف قدم فوق الأرض بسرعة speed.best_glide والمروحة تدور حرة والقلابات مرفوعة. قراءة لرسم الانزلاق الأقصى في IM (الشكل 3-1، بلا نسبة مطبوعة)، قرأه بحث D1 (docs/factcheck/flight-facts.md)؛ ينتظر مراجعة بشرية، والرياح تغيّره كثيراً
+- `speed.engine_fire_glide` = 100 KIAS [IM Section 3 (Engine fire in flight) (verify)] n — سرعة الانزلاق في قائمة حريق المحرك في الطيران، ويجوز زيادتها ضمن حدود السرعة إن لم ينطفئ الحريق لإيجاد سرعة لا يشتعل عندها الخليط؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi
+- `afh.emergency_descent_bank` = 30–45 ° [AFH Chapter 18 (Emergency Procedures: emergency descents) (verify); see also ACS Area IX, Task A] n — نحو؛ مدى الميلان الذي يصفه AFH في النزول السريع ليبقى معامل الحمل موجباً ويزيد معدل النزول؛ من الذاكرة: تحقق في AFH وACS، واتبع POH إن كان فيه إجراء خاص
+- `aeromed.hypoxia_significant_alt` = 12000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — ارتفاع ضغط المقصورة الذي لا تظهر تحته عادة آثار مهمة لنقص الأكسجين غير الرؤية الليلية عند الطيار السليم؛ من الذاكرة: تحقق في AIM
+- `aeromed.o2_recommend_day_alt` = 10000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — الارتفاع الذي يشجع AIM فوقه على استعمال الأكسجين الإضافي نهاراً لأفضل حماية (وليلاً فوق aeromed.night_vision_hypoxia_alt)؛ من الذاكرة: تحقق في AIM
+- `reg.o2_lower_alt` = 12500 ft MSL [CFR91 91.211(a)(1) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه، حتى reg.o2_upper_alt، يجب على طاقم القيادة المطلوب استعمال الأكسجين في ما زاد على reg.o2_lower_minutes من الطيران؛ من الذاكرة: تحقق في eCFR
+- `reg.o2_lower_minutes` = 30 min [CFR91 91.211(a)(1) (verify paragraph numbers in eCFR)] n — مدة الطيران بين reg.o2_lower_alt وreg.o2_upper_alt التي يجب بعدها على طاقم القيادة المطلوب استعمال الأكسجين؛ من الذاكرة: تحقق في eCFR
+- `reg.o2_upper_alt` = 14000 ft MSL [CFR91 91.211(a)(1)–(2) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه يجب على طاقم القيادة المطلوب استعمال الأكسجين طوال الوقت؛ من الذاكرة: تحقق في eCFR
+- `reg.o2_pax_alt` = 15000 ft MSL [CFR91 91.211(a)(3) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه يجب تزويد كل راكب بالأكسجين (لا إلزامه باستعماله)؛ من الذاكرة: تحقق في eCFR
+- `perf.speed_max_sl` = 126 kt [IM Introduction, Performance – Specifications, page ii (PDF p.3); note on page iii/iv (PDF p.4)] n — أعلى سرعة بالطيران الأفقي عند سطح البحر. الصفحة تكتب «عقدة» بلا نوع، ولا شيء بالدليل يحدد نوعها (جدول الكروز بالقسم 5 يبدأ من 2000 ft). عند سطح البحر بجو قياسي السرعة الحقيقية والمعايرة متقاربتان، فالنموذج يعاملها تقريباً كـKTAS ≈ KCAS، والتحويل إلى المؤشرة من جدول معايرة السرعة (asi.kcas_flaps0_*). الشروط: 2550 lb وجو قياسي، وسرعات هذه الصفحة لطائرة عليها أغطية العجلات (تزيدها نحو 2 kt)
+- `perf.cruise_ktas` = 124 kt [IM Introduction, Performance – Specifications, page ii (PDF p.3) gives the value; Section 5, Figure 5-8 sheet 2, page 5-20 (PDF p.133) supports the KTAS reading only: it has no 8500 ft or 75% row, and the nearby standard-temperature rows (8000 ft / 2700 RPM: 77%, 124 KTAS; 10,000 ft / 2700 RPM: 72%, 123 KTAS) bracket it] n — سرعة الكروز الحقيقية عند قدرة 75% على ارتفاع 8500 ft، 2550 lb، جو قياسي، بأغطية العجلات. الدليل ينصح ألا تزيد قدرة الكروز على 75% (القسم 4، الكروز، صفحة 4-16)
+- `perf.range` = 518 NM [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المدى عند قدرة 75% على 8500 ft بالوقود الصالح 53 gal وخليط فقير موصى به، مع احتساب وقود التشغيل والدرج والإقلاع والصعود واحتياط 45 دقيقة. 2550 lb، جو قياسي، بلا ريح؛ أغطية العجلات تغيّر المدى قليلاً
+- `perf.endurance` = 4.26 hr [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مدة الطيران بنفس شروط perf.range: قدرة 75% على 8500 ft، 53 gal صالحة، احتياط 45 دقيقة
+- `perf.range_45pct` = 638 NM [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المدى عند قدرة 45% على 10,000 ft بنفس الشروط: 53 gal صالحة، خليط فقير موصى به، احتياط 45 دقيقة
+- `perf.endurance_45pct` = 6.72 hr [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مدة الطيران عند قدرة 45% على 10,000 ft بنفس شروط perf.range_45pct
+- `perf.roc_sl` = 730 ft/min [IM Introduction, Performance – Specifications, page ii (PDF p.3); Section 5, Figure 5-7 Time, Fuel and Distance to Climb, S.L. row, page 5-18 (PDF p.131)] n — معدل الصعود عند سطح البحر: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية، سرعة صعود 74 KIAS (جدول الشكل 5-7). جدول أقصى معدل صعود (الشكل 5-6، صفحة 5-17) يعطي قيماً تتغير مع الحرارة
+- `perf.service_ceiling` = 14000 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — السقف العملي عند 2550 lb وجو قياسي
+- `perf.to_ground_roll` = 960 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مسافة الدحرجة على الأرض عند الإقلاع: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الصفحة لا تذكر الطريقة ولا زاوية القلابات؛ الرقم يقع بين قيم جدول الإقلاع القصير (الشكل 5-5، قلابات 10°) عند سطح البحر بين 10 و20 °C
+- `perf.to_50ft` = 1630 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المسافة الكلية للإقلاع حتى تجاوز عائق ارتفاعه 50 ft، بنفس شروط perf.to_ground_roll
+- `perf.ldg_ground_roll` = 575 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مسافة الدحرجة بعد الهبوط: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الرقم يقع بين قيم جدول الهبوط القصير (الشكل 5-11: قلابات 30°، بلا قدرة، أقصى فرملة، 61 KIAS عند 50 ft) عند سطح البحر
+- `perf.ldg_50ft` = 1335 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المسافة الكلية للهبوط من فوق عائق ارتفاعه 50 ft، بنفس شروط perf.ldg_ground_roll
+- `weight.empty_standard` = 1663 lb [IM Section 1, Standard Airplane Weights, page 1-7 (PDF p.16); also page ii; definition page 1-11 (PDF p.20)] n — الوزن الفارغ القياسي: طائرة قياسية مع الوقود غير الصالح والسوائل التشغيلية وزيت المحرك كاملاً (تعريف القسم 1)
+- `weight.useful_load` = 895 lb [IM Section 1, Standard Airplane Weights, page 1-7 (PDF p.16); also page ii; definition page 1-11 (PDF p.20)] n — أقصى حمولة نافعة بالفئة العادية (Normal). الحمولة النافعة = وزن الساحة ناقص الوزن الفارغ الأساسي. الفئة Utility رقمها أقل (545 lb بنفس الصفحة)
+- `dim.wingspan` = 36'-1" ft-in [IM Section 1, Figure 1-1 Three View, sheet 1 (front view), page 1-2 (PDF p.11); Note 1 on sheet 2, page 1-3 (PDF p.12)] n — باع الجناحين كما يكتبه الرسم: 36 قدماً وإنش واحد (= 433 in)، مقيس مع أضواء الوميض (strobe) على طرفي الجناحين. لا يلغي dim.c172_span (W172)
+- `dim.length` = 27'-2" ft-in [IM Section 1, Figure 1-1 Three View, sheet 2 (side view), page 1-3 (PDF p.12)] n — الطول الكلي من الرسم الجانبي: 27 قدماً و2 إنش (= 326 in)، بوضع الوقوف العادي على الأرض
+- `dim.height` = 8'-11" ft-in [IM Section 1, Figure 1-1 Three View, sheet 2 (side view) and Note 6, page 1-3 (PDF p.12)] n — أقصى ارتفاع من الرسم الجانبي: 8 أقدام و11 إنش (= 107 in). وضع الوقوف العادي: يظهر من ممتص الصدمات الأمامي نحو 2 in والجناحان مستويان (ملاحظة 6). يخص سطر «الارتفاع غير معروض» بقسم سيسنا 172 في TODO-VERIFY
+- `dim.htail_span` = 11'-4" ft-in [IM Section 1, Figure 1-1 Three View, sheet 1 (top view), page 1-2 (PDF p.11)] n — باع الذيل الأفقي من المنظر العلوي: 11 قدماً و4 إنش (= 136 in)
+- `dim.wing_area` = 174 sq ft [IM Section 1, Figure 1-1 Three View, sheet 2, Note 4, page 1-3 (PDF p.12)] n — مساحة الجناح (ملاحظة 4 بالرسم). للمقارنة: الوزن الأقصى 2550 lb ÷ تحميل الجناح 14.7 lb/sq ft يعطي نحو 173.5
+- `dim.wheelbase` = 65 in [IM Section 1, Figure 1-1 Three View, sheet 2, Note 2, page 1-3 (PDF p.12)] n — قاعدة العجلات: المسافة الطولية بين العجلة الأمامية والعجلتين الرئيسيتين (ملاحظة 2). المسافة العرضية بين العجلتين الرئيسيتين لا يذكرها الرسم
+- `dim.prop_ground_clearance` = 11.25 in [IM Section 1, Figure 1-1 Three View, sheet 2, Note 3, page 1-3 (PDF p.12)] n — خلوص المروحة عن الأرض بوضع الوقوف العادي؛ الرسم يكتبه 11 وربع إنش (ملاحظة 3)
+- `cg.range_fwd_mtow` = 41 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الأمامي لمركز الثقل عند 2550 lb بالفئة العادية، مقيس خلف نقطة الإسناد cg.datum. يتغير بخط مستقيم ابتداءً من cg.range_fwd_1950
+- `cg.range_fwd_1950` = 35 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الأمامي لمركز الثقل عند 1950 lb أو أقل بالفئة العادية، ومنه يتغير بخط مستقيم حتى cg.range_fwd_mtow عند 2550 lb
+- `cg.range_aft` = 47.3 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الخلفي لمركز الثقل بالفئة العادية لكل الأوزان. الفئة Utility حدها الخلفي أقرب (صفحة 2-8)
+- `cg.datum` = أسفل الوجه الأمامي للجدار الناري (firewall)  [IM Section 2, Center of Gravity Limits, pages 2-7 and 2-8 (PDF pp.44–45)] n — نقطة الإسناد التي تُقاس منها مواضع مركز الثقل في القسم 2. القيمة مكتوبة بكلماتنا لأن المصدر وثيقة الصانع
+- `flaps.takeoff_normal` = 0–10 ° [IM Section 4, Normal Takeoff checklist, page 4-15 (PDF p.92); Wing Flap Settings, page 4-25 (PDF p.102)] n — مدى القلابات للإقلاع العادي في IM 2004. تنبيه: نسخة NAV III (2006، صفحة 4-19) تذكر المدى نفسه وتفضّل 10°؛ المراجع يحدد أي نسخة يتبعها المحاكي
+- `flaps.takeoff_max` = 10 ° [IM Section 4, Wing Flap Settings, page 4-25 (PDF p.102)] n — أكبر زاوية قلابات معتمدة للإقلاع؛ ما فوقها غير معتمد. نفس الفقرة: قلابات 10° تقلل مسافة الإقلاع بنحو 10 بالمئة
+- `engine.idle_rpm` = 600 RPM [IM Section 4, Before Takeoff – Warm Up, page 4-23 (PDF p.100)] n — دوران الخمول التقريبي كما يرد بجملة وصفية عن تسخين المحرك قبل الإقلاع، وليس حداً. للحركة على الأرض بعد إفقار الخليط ينصح الدليل بدوران أعلى (صفحة 4-21)
+- `speed.vs_kias_flaps0` = 48 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، القلابات مرفوعة: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
+- `speed.vs_kcas_flaps0` = 53 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، القلابات مرفوعة، بنفس شروط speed.vs_kias_flaps0. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
+- `speed.vs_kias_flaps10` = 43 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، قلابات 10°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. عند مركز الثقل الخلفي الجدول يعطي 42
+- `speed.vs_kcas_flaps10` = 51 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، قلابات 10°، بنفس شروط speed.vs_kias_flaps10. عند مركز الثقل الخلفي الجدول يعطي 50
+- `speed.vs_kias_flaps30` = 40 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، قلابات 30°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
+- `speed.vs_kcas_flaps30` = 48 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، قلابات 30°، بنفس شروط speed.vs_kias_flaps30. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
+- `stall.recovery_alt_loss_max` = 230 ft [IM Section 5, Figure 5-3 Stall Speeds, note 1, page 5-12 (PDF p.125)] n — أكثر ما قد تفقده الطائرة من ارتفاع أثناء الخروج من الانهيار (ملاحظة جدول الانهيار بلا قدرة عند 2550 lb)
+- `asi.kcas_flaps0_50` = 56 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_60` = 62 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_70` = 70 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_80` = 78 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_90` = 87 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 90 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_100` = 97 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 100 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_110` = 107 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 110 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_120` = 117 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 120 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_130` = 127 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 130 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_140` = 137 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 140 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_150` = 147 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 150 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_160` = 157 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 160 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_40` = 51 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_50` = 57 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_60` = 63 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_70` = 71 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_80` = 80 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_90` = 89 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 90 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_100` = 99 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 100 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_110` = 109 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 110 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
+- `asi.kcas_flaps30_40` = 50 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_50` = 56 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_60` = 63 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_70` = 72 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_80` = 81 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_85` = 86 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 85 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
+- `perf.cruise_8000_2700_pct_bhp` = 77 % [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — نسبة قدرة المحرك عند 8000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به. أعلى من 75% التي ينصح الدليل ألا تتجاوزها بالكروز؛ نسخة NAV III تقول إن ما فوق 75% للاستيفاء فقط
+- `perf.cruise_8000_2700_ktas` = 124 KTAS [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — السرعة الحقيقية بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_8000_2700_gph` = 10.4 gal/hr [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — استهلاك الوقود بالساعة بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_pct_bhp` = 72 % [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — نسبة قدرة المحرك عند 10,000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_ktas` = 123 KTAS [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — السرعة الحقيقية بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_gph` = 9.8 gal/hr [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — استهلاك الوقود بالساعة بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `speed.short_liftoff_2550` = 51 KIAS [IM Section 5, Figure 5-5 Short Field Takeoff Distance at 2550 Pounds (sheet 1), page 5-14 (PDF p.127)] n — سرعة مغادرة الأرض بالإقلاع القصير: 2550 lb، قلابات 10°، خانق كامل قبل فك الفرامل، مدرج معبّد مستوٍ جاف، بلا ريح. السرعة عند 50 ft هي speed.short_takeoff_50ft، والأوزان الأقل لها سرعات أقل (الورقتان 2 و3)
+- `stall_warning.margin` = 5–10 kt [IM Section 7, Stall Warning System, page 7-46 (PDF p.213); Section 4, Stalls, page 4-30 (PDF p.107)] n — بوق التحذير الهوائي يرن قبل سرعة الانهيار بهذا الفرق، بكل أوضاع الطيران والقلابات
+- `fuel.avgas_lb_per_gal` = 6 lb/gal [PHAK Chapter 10 Weight and Balance, Weight Changes, p. 10-2; Computational Method and Figure 10-6, p. 10-7; Chapter 11, p. 11-24] n — وزن البنزين avgas لكل غالون مثل ما يذكره PHAK ويستعمله بأمثلة الوزن والتوازن؛ رقم عام للتخطيط، مو خاص بسيسنا
+- `phak.prop_efficiency_range` = 50–87 % [PHAK Chapter 5 Aerodynamics of Flight, Basic Propeller Principles, pp. 5-29–5-30] n — كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة
+- `eis.skyhawk_standard_year` = 2025  [TXTEIS] n — سنة صار فيها الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة (إعلان الصانع، تموز 2025 حسب البحث)؛ eis.standard_year (2026) لبقية الطائرات المكبسية. تحقق من الإعلان
+
+## المصادر (id | ترخيص | عنوان). us-gov = يجوز الترجمة والتكييف؛ facts = حقائق فقط بكلماتك
+
+- `PHAK` | us-gov | FAA-H-8083-25C
+- `PHAK8` | us-gov | PHAK الفصل 8
+- `AFH` | us-gov | FAA-H-8083-3C
+- `ACS` | us-gov | FAA-S-ACS-6C
+- `GEN` | us-gov | FAA-H-8083-30B
+- `AF` | us-gov | FAA-H-8083-31B
+- `PP` | us-gov | FAA-H-8083-32B
+- `AC43.13` | us-gov | AC 43.13-1B Chg 1
+- `P43D` | us-gov | 14 CFR Part 43 Appendix D
+- `91.409` | us-gov | 14 CFR 91.409
+- `IFH` | us-gov | FAA-H-8083-15B
+- `AWH` | us-gov | FAA-H-8083-28
+- `RMH` | us-gov | FAA-H-8083-2A
+- `AIM` | us-gov | AIM
+- `CUG` | us-gov | Chart User's Guide
+- `AC43-12A` | us-gov | AC43-12A
+- `AC43-9D` | us-gov | AC43-9D
+- `AC39-7D` | us-gov | AC39-7D
+- `AC43.9-1G` | us-gov | AC43.9-1G
+- `AC20-62E` | us-gov | AC20-62E
+- `AC43-4B` | us-gov | AC43-4B
+- `AC20-105C` | us-gov | AC20-105C
+- `AC91-67A` | us-gov | AC91-67A
+- `TCDS-3A12` | us-gov | FAA DRS
+- `IM` | facts | Cessna 172S Information Manual Rev 5 (2004)
+- `NAV3-IM` | facts | 172S NAV III IM (2005/2006)، Figure 7-2
+- `IPC` | facts | Lycoming PC-IO-360-L2A (2025)
+- `CRG` | facts | Garmin 190-02178-03 Rev A
+- `NXI-PG` | facts | Garmin 190-02177-00
+- `GMM` | facts | Garmin 190-02765-04 Rev 3
+- `CAP172S` | facts | CAWGP 70-1-8 (2024)
+- `CAPCL` | facts | CAP TX-435 C172S checklist
+- `TXT` | facts | Textron Cessna Skyhawk
+- `AVWEB-EIS` | facts | AVWEB-EIS
+- `TXT26` | facts | TXT26
+- `TXTEIS` | facts | TXTEIS
+- `SI1009` | facts | SI1009
+- `SI1569` | facts | SI1569
+- `SL114` | facts | SL114
+- `TAR` | facts | NZ TAR 96/15
+- `CASA-57` | facts | CASA-57
+- `CASA-53` | facts | CASA-53
+- `CASA-51` | facts | CASA-51
+- `CASA-NLG` | facts | CASA-NLG
+- `CASA-YOKE` | facts | CASA-YOKE
+- `CASA-SEAT` | facts | CASA-SEAT
+- `CASA-SID` | facts | CASA-SID
+- `TC-STEER` | facts | TC-STEER
+- `SSL28` | facts | SSL28
+- `SSL14` | facts | SSL14
+- `DPE-NXi` | facts | DPE-NXi
+- `ATA` | facts | ATA
+- `W172` | facts | W172
+- `ALECSO` | facts | المعجم الموحد لمصطلحات الطيران المدني
+- `PRIOR` | facts | بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور
+- `CFR61` | us-gov | 14 CFR Part 61 — Certification: Pilots, Flight Instructors, and Ground Instructors
+- `CFR91` | us-gov | 14 CFR Part 91 — General Operating and Flight Rules
+
+## المصطلحات (id | عربي | English)
+
+- `aileron` | جُنيح | Aileron
+- `elevator` | دفة الارتفاع (الرافع) | Elevator
+- `rudder` | دفة الاتجاه | Rudder
+- `flaps` | القلّابات | Flaps
+- `trim_tab` | لسان الموازنة (التريم) | Trim tab
+- `horizontal_stabilizer` | المثبت الأفقي | Horizontal stabilizer
+- `vertical_stabilizer` | المثبت العمودي | Vertical stabilizer
+- `spar` | العارضة الرئيسية | Spar
+- `rib` | الضلع | Rib
+- `stringer` | المقوّي الطولي | Stringer
+- `bulkhead` | الحاجز | Bulkhead
+- `firewall` | الجدار الناري | Firewall
+- `fuselage` | جسم الطائرة | Fuselage
+- `landing_gear` | جهاز الهبوط | Landing gear
+- `propeller` | المروحة | Propeller
+- `spinner` | مخروط المروحة | Spinner
+- `crankshaft` | عمود المرفق (الكرنك) | Crankshaft
+- `camshaft` | عمود الكامات | Camshaft
+- `piston` | المكبس (البستن) | Piston
+- `cylinder` | الأسطوانة | Cylinder
+- `magneto` | المغناطيس (الماغنيتو) | Magneto
+- `spark_plug` | شمعة الإشعال (البوجي) | Spark plug
+- `alternator` | المولد المتناوب (الدينمو) | Alternator
+- `starter` | بادئ التشغيل (السلف) | Starter
+- `circuit_breaker` | قاطع الدائرة | Circuit breaker
+- `pitot_tube` | أنبوب بيتو | Pitot tube
+- `static_port` | فتحة الضغط الساكن | Static port
+- `stall` | الانهيار الهوائي | Stall
+- `angle_of_attack` | زاوية الهجوم | Angle of attack
+- `center_of_gravity` | مركز الثقل | Center of gravity
+- `weight_and_balance` | الوزن والاتزان | Weight and balance
+- `airworthiness` | صلاحية الطيران | Airworthiness
+- `airworthiness_directive` | توجيه صلاحية الطيران | Airworthiness Directive
+- `type_certificate` | شهادة النوع | Type Certificate
+- `annual_inspection` | الفحص السنوي | Annual inspection
+- `overhaul_tbo` | العَمرة / المدة بين العَمرات | Overhaul / TBO
+- `go_around` | إعادة المحاولة | Go-around
+- `traffic_pattern` | دائرة المطار | Traffic pattern
+- `density_altitude` | الارتفاع الكثافي | Density altitude
+- `tcds` | صحيفة بيانات شهادة النوع | Type Certificate Data Sheet (TCDS)
+- `type_design` | تصميم النوع | Type design
+- `airworthiness_certificate` | شهادة صلاحية الطيران | Airworthiness certificate
+- `stc` | شهادة النوع الإضافية | Supplemental Type Certificate (STC)
+- `datum` | نقطة الإسناد | Datum (reference datum)
+- `maintenance_manual` | دليل الصيانة | Maintenance Manual (MM)
+- `ipc` | كتالوج القطع المصوّر | Illustrated Parts Catalog (IPC)
+- `service_bulletin` | نشرة الخدمة | Service Bulletin (SB)
+- `ica` | تعليمات استمرار صلاحية الطيران | Instructions for Continued Airworthiness (ICA)
+- `airworthiness_limitations` | قسم حدود صلاحية الطيران | Airworthiness Limitations section (ALS)
+- `approved_data` | البيانات المعتمدة | Approved data
+- `acceptable_data` | البيانات المقبولة | Acceptable data
+- `advisory_circular` | النشرة الاستشارية | Advisory Circular (AC)
+- `maintenance` | الصيانة | Maintenance
+- `preventive_maintenance` | الصيانة الوقائية | Preventive maintenance
+- `return_to_service` | الإعادة إلى الخدمة | Approval for return to service
+- `mechanic` | فني الصيانة | Mechanic (A&P)
+- `inspection_authorization` | تفويض الفحص | Inspection Authorization (IA)
+- `repair_station` | محطة الإصلاح المعتمدة | Repair station
+- `major_repair` | الإصلاح الكبير | Major repair
+- `major_alteration` | التعديل الكبير | Major alteration
+- `safety_wire` | سلك الأمان | Safety wire (lockwire)
+- `cotter_pin` | المسمار الفاصل | Cotter pin (cotter key)
+- `maintenance_record` | سجل الصيانة | Maintenance record (logbook)
+- `discrepancy_list` | قائمة العيوب | List of discrepancies
+- `amoc` | طريقة الامتثال البديلة | Alternative Method of Compliance (AMOC)
+- `saib` | نشرة معلومات الصلاحية الخاصة | Special Airworthiness Information Bulletin (SAIB)
+- `form_337` | نموذج 337 | FAA Form 337 (Major Repair and Alteration)
+- `field_approval` | الموافقة الميدانية | Field approval
+- `pma` | موافقة تصنيع القطع | Parts Manufacturer Approval (PMA)
+- `suspected_unapproved_part` | القطعة المشتبه بعدم اعتمادها | Suspected Unapproved Part (SUP)
+- `airframe_rating` | تأهيل الهيكل | Airframe rating
+- `powerplant_rating` | تأهيل المحرك | Powerplant rating
+- `calendar_month` | الشهر التقويمي | Calendar month
+- `progressive_inspection` | الفحص التدريجي | Progressive inspection
+- `routine_inspection` | الفحص الروتيني | Routine inspection
+- `detailed_inspection` | الفحص التفصيلي | Detailed inspection
+- `inspection_program` | برنامج الفحص | Inspection program
+- `access_panel` | لوح الوصول | Inspection plate / access panel
+- `working_rivet` | البرشامة المتحركة | Working rivet (smoking rivet)
+- `seat_rail` | سكة المقعد | Seat rail (seat track)
+- `safety_belt` | حزام الأمان | Safety belt (seat belt)
+- `shoulder_harness` | حزام الكتف | Shoulder harness
+- `windshield` | الزجاج الأمامي | Windshield
+- `crazing` | التشقق الشعري | Crazing
+- `placard` | اللوحة الإرشادية | Placard
+- `control_lock` | قفل أدوات التحكم | Control lock
+- `nacelle` | الكنّة | Nacelle
+- `cowling` | غطاء المحرك | Cowling
+- `engine_mount` | قاعدة المحرك | Engine mount
+- `differential_compression_test` | اختبار الانضغاط التفاضلي | Differential compression test
+- `shock_strut` | الدعامة الممتصة للصدمات | Shock strut (oleo strut)
+- `steering_bungee` | نابض التوجيه | Steering bungee
+- `shimmy_damper` | مخمد الاهتزاز | Shimmy damper
+- `disc_brake` | المكبح القرصي | Disc brake
+- `wheel_bearing` | محمل العجلة | Wheel bearing
+- `empennage` | مجموعة الذيل | Empennage (tail assembly)
+- `center_section` | القسم الأوسط | Center section
+- `carry_through_spar` | العارضة العابرة | Carry-through spar
+- `fixed_pitch_propeller` | المروحة ثابتة الخطوة | Fixed-pitch propeller
+- `blending` | التنعيم | Blending (dressing) of propeller nicks
+- `blade_track` | تتبّع الشفرات | Blade track
+- `bonding` | الربط الكهربائي | Electrical bonding
+- `shielding` | التدريع | Shielding
+- `antenna` | الهوائي | Antenna
+- `elt` | جهاز إرسال تحديد الموقع في الطوارئ | Emergency Locator Transmitter (ELT)
+- `life_limited_part` | القطعة محددة العمر | Life-limited part
+- `oil_analysis` | تحليل الزيت | Oil analysis (spectrometric)
+- `time_in_service` | الوقت في الخدمة | Time in service
+- `sid` | وثيقة الفحص الإضافي | Supplemental Inspection Document (SID)
+- `cpcp` | برنامج منع التآكل والسيطرة عليه | Corrosion Prevention and Control Program (CPCP)
+- `corrosion` | التآكل | Corrosion
+- `metal_fatigue` | التعب المعدني | Metal fatigue
+- `galvanic_corrosion` | التآكل الغلفاني | Galvanic (dissimilar metal) corrosion
+- `ata_chapter` | فصل ATA | ATA chapter (ATA iSpec 2200 numbering)
+- `station` | المحطة | Station (fuselage station, STA)
+- `butt_line` | الخط الجانبي | Butt line (BL)
+- `water_line` | خط المنسوب | Water line (WL)
+- `jack_point` | نقطة الرفع | Jack point
+- `jack_pad` | وسادة الرفع | Jack pad (jacking adapter)
+- `tripod_jack` | الرافعة الثلاثية | Tripod jack
+- `axle_jack` | رافعة المحور | Axle jack (single-base jack)
+- `shoring` | الإسناد | Shoring
+- `tail_stand` | حامل الذيل | Tail stand
+- `leveling` | تسوية الطائرة | Leveling (aircraft)
+- `leveling_means` | وسيلة التسوية | Leveling means
+- `basic_empty_weight` | الوزن الفارغ الأساسي | Basic empty weight
+- `empty_weight_cg` | مركز ثقل الوزن الفارغ | Empty-weight center of gravity (EWCG)
+- `tare` | التارة (الوزن المطروح) | Tare
+- `useful_load` | الحمولة المفيدة | Useful load
+- `ground_handling` | المناولة الأرضية | Ground handling
+- `tow_bar` | قضيب السحب | Tow bar
+- `wing_walker` | مراقب طرف الجناح | Wing walker
+- `wheel_chock` | حاجز العجلة | Wheel chock
+- `marshalling` | التوجيه بالإشارات | Marshalling (hand signals)
+- `rudder_gust_lock` | قفل دفة الاتجاه ضد الريح | Rudder gust lock
+- `tie_down` | الربط بالأرض | Tie-down
+- `flyable_storage` | التخزين الجاهز للطيران | Flyable storage
+- `engine_preservation` | حفظ المحرك | Engine preservation (inhibiting)
+- `desiccant_plug` | سدادة التجفيف | Desiccant (dehydrator) plug
+- `instrument_markings` | علامات العدادات | Instrument range markings
+- `slippage_mark` | علامة الانزلاق | Slippage mark
+- `identification_plate` | لوحة التعريف | Identification (data) plate
+- `registration_marks` | علامات الجنسية والتسجيل | Nationality and registration marks
+- `servicing` | خدمة الطائرة | Servicing
+- `avgas` | وقود الطيران المكبسي (أفغاز) | Aviation gasoline (avgas)
+- `fuel_sampling` | أخذ عينة الوقود | Fuel sampling (sumping)
+- `ashless_dispersant_oil` | الزيت المشتت عديم الرماد | Ashless dispersant (AD) oil
+- `hydraulic_fluid` | السائل الهيدروليكي | Hydraulic fluid
+- `static_electricity` | الكهرباء الساكنة | Static electricity
+- `grounding` | التأريض | Grounding (earthing)
+- `misfueling` | التزود بوقود خاطئ | Misfueling
+- `fod` | الأجسام الغريبة الضارة | Foreign object debris / damage (FOD)
+- `fire_extinguisher` | مطفأة الحريق | Fire extinguisher
+- `standard_hardware` | العُدد القياسية للطائرات | Standard aircraft hardware (AN/MS/NAS)
+- `bolt` | البرغي | Bolt
+- `nut` | الصامولة | Nut
+- `washer` | الحلقة (الوردة) | Washer
+- `grip_length` | طول القبضة | Grip length
+- `self_locking_nut` | الصامولة ذاتية القفل | Self-locking nut
+- `castle_nut` | الصامولة التاجية | Castle (castellated) nut
+- `lock_washer` | حلقة القفل | Lock washer (split)
+- `rivet` | البرشامة | Rivet
+- `solid_rivet` | البرشامة المصمتة | Solid-shank rivet
+- `shop_head` | الرأس المشكَّل | Shop head (bucktail)
+- `blind_rivet` | البرشامة العمياء | Blind rivet
+- `edge_distance` | المسافة من الحافة | Edge distance
+- `rivet_pitch` | خطوة البرشمة | Rivet pitch
+- `nutplate` | صامولة اللوح الثابتة | Nutplate (anchor nut)
+- `self_tapping_screw` | المسمار ذاتي اللولبة | Self-tapping screw
+- `double_twist_method` | طريقة الجدل المزدوج | Double-twist safety wiring
+- `single_wire_method` | طريقة السلك المفرد | Single-wire safety wiring
+- `shear_wire` | سلك القص | Shear (breakaway) wire
+- `pigtail` | الذيل المجدول | Pigtail (safety wire end)
+- `torque` | عزم الشد | Torque (fastener tightening torque)
+- `torque_wrench` | مفتاح العزم | Torque wrench
+- `micrometer` | الميكرومتر | Micrometer caliper
+- `dial_indicator` | مقياس الساعة | Dial indicator
+- `calibration` | المعايرة | Calibration (tools and test equipment)
+- `fluid_line` | خط السوائل | Fluid line (rigid tubing)
+- `flexible_hose` | الخرطوم المرن | Flexible hose
+- `flared_fitting` | الوصلة المبوّقة | Flared tube fitting
+- `flareless_fitting` | الوصلة غير المبوّقة | Flareless tube fitting
+- `lay_line` | خط الالتواء | Lay line (hose twist stripe)
+- `pitting_corrosion` | التآكل النقري | Pitting corrosion
+- `intergranular_corrosion` | التآكل بين الحبيبي | Intergranular corrosion
+- `exfoliation_corrosion` | التآكل التقشري | Exfoliation corrosion
+- `filiform_corrosion` | التآكل الخيطي | Filiform corrosion
+- `conversion_coating` | طلاء التحويل الكيميائي | Chemical conversion coating
+- `ndi` | الفحص غير الإتلافي | Nondestructive inspection (NDI / NDT)
+- `liquid_penetrant` | الفحص بالسائل النافذ | Liquid penetrant inspection
+- `magnetic_particle` | الفحص بالجسيمات المغناطيسية | Magnetic particle inspection
+- `eddy_current` | الفحص بالتيارات الدوامية | Eddy current inspection
+- `ultrasonic_inspection` | الفحص بالموجات فوق الصوتية | Ultrasonic inspection
+- `radiographic_inspection` | الفحص بالأشعة | Radiographic (X-ray) inspection
+- `borescope` | المنظار الداخلي | Borescope
+- `title_block` | جدول العنوان | Title block (drawing)
+- `effectivity` | قابلية التطبيق | Effectivity (applicability)
+- `tolerance` | التفاوت المسموح | Tolerance (dimensional)
+- `block_diagram` | المخطط الصندوقي | Block diagram
+- `schematic_diagram` | المخطط التخطيطي | Schematic diagram
+- `wiring_diagram` | مخطط الأسلاك | Wiring diagram
+- `aluminum_alloy` | سبيكة الألومنيوم | Aluminum alloy
+- `temper_designation` | رمز حالة المعالجة | Temper designation
+- `alclad` | الألومنيوم المكسو | Alclad (clad aluminum)
+- `heat_treatment` | المعالجة الحرارية | Heat treatment
+- `hardness_test` | اختبار الصلادة | Hardness test
+- `composite_material` | المادة المركبة | Composite material
+- `human_factors` | العوامل البشرية | Human factors
+- `pear_model` | نموذج PEAR | PEAR model (People, Environment, Actions, Resources)
+- `dirty_dozen` | العوامل الاثنا عشر | Dirty Dozen (maintenance human factors)
+- `complacency` | التراخي | Complacency
+- `fatigue` | الإرهاق | Fatigue (human)
+- `shift_turnover` | تسليم المناوبة | Shift turnover (handover)
+- `safety_culture` | ثقافة السلامة | Safety culture
+- `truss_structure` | البنية الجملونية | Truss structure
+- `monocoque` | البنية الأحادية القشرة | Monocoque structure
+- `former` | الإطار المشكِّل | Former (frame)
+- `longeron` | الرافدة الطولية | Longeron
+- `stressed_skin` | القشرة الحاملة للإجهاد | Stressed skin
+- `primary_structure` | الهيكل الأساسي | Primary structure
+- `secondary_structure` | الهيكل الثانوي | Secondary structure
+- `spar_cap` | شفة العارضة | Spar cap (flange)
+- `spar_web` | جسد العارضة | Spar web
+- `cantilever_wing` | الجناح الكابولي | Cantilever wing
+- `strut_braced_wing` | الجناح المدعوم | Strut-braced (semicantilever) wing
+- `torque_box` | صندوق الالتواء | Torque box
+- `leading_edge` | الحافة الأمامية | Leading edge
+- `integral_fuel_tank` | خزان الوقود المدمج | Integral fuel tank (wet wing)
+- `lightening_hole` | فتحة التخفيف | Lightening hole
+- `wing_strut` | دعامة الجناح | Wing strut (lift strut)
+- `attach_fitting` | وصلة التثبيت | Attach fitting
+- `fretting_corrosion` | التآكل الاحتكاكي | Fretting corrosion
+- `headliner` | بطانة السقف | Headliner (cabin ceiling lining)
+- `tailcone` | مخروط الذيل | Tailcone (aft fuselage)
+- `doubler` | لوح التقوية | Doubler (reinforcing plate)
+- `oil_canning` | تموّج القشرة | Oil canning (skin)
+- `drain_hole` | فتحة التصريف | Drain hole
+- `balance_weight` | ثقل الموازنة | Balance weight (mass balance)
+- `flutter` | الرفرفة | Flutter (control surface)
+- `free_play` | الارتخاء | Free play (control surface)
+- `faying_surface` | السطح المتلامس | Faying surface
+- `transparent_plastic` | البلاستيك الشفاف | Transparent plastic (aircraft windows)
+- `acrylic` | الأكريليك | Acrylic (polymethyl methacrylate)
+- `stop_drilling` | ثقب إيقاف الشق | Stop drilling (crack)
+- `door_latch` | مزلاج الباب | Door latch
+- `door_seal` | مانع تسرب الباب | Door seal (weatherstrip)
+- `cleco_fastener` | المثبت المؤقت (كليكو) | Cleco (temporary sheet fastener)
+- `bucking_bar` | سندان البرشمة | Bucking bar
+- `deburring` | إزالة النتوءات | Deburring
+- `countersinking` | التخويش | Countersinking
+- `dimpling` | التنقير | Dimpling
+- `bend_allowance` | سماح الثني | Bend allowance
+- `minimum_bend_radius` | أصغر نصف قطر للثني | Minimum bend radius
+- `fiberglass` | الألياف الزجاجية | Fiberglass (glass fiber)
+- `resin` | الراتنج | Resin (matrix)
+- `ply` | الطبقة | Ply (laminate layer)
+- `thermoset` | اللدائن المتصلدة حرارياً | Thermoset (thermosetting plastic)
+- `thermoplastic` | اللدائن الحرارية | Thermoplastic
+- `delamination` | الانفصال بين الطبقات | Delamination
+- `tap_test` | فحص النقر | Tap test (coin tap)
+- `scarf_repair` | الإصلاح المشطوف | Scarf repair (taper-sanded)
+- `primer` | الطلاء الأساسي | Primer
+- `topcoat` | الطلاء النهائي | Topcoat (finish coat)
+- `paint_stripping` | إزالة الطلاء | Paint stripping (paint removal)
+- `static_balance` | الموازنة الساكنة | Static balance (control surface)
+- `hinge_line` | خط المفصلة | Hinge line
+- `control_cable` | كابل التحكم | Control cable
+- `pulley` | البكرة | Pulley
+- `bellcrank` | الذراع الزاوي | Bellcrank
+- `turnbuckle` | وصلة الشد | Turnbuckle
+- `push_pull_rod` | قضيب الدفع والسحب | Push-pull rod (control rod)
+- `fairlead` | دليل الكابل | Fairlead
+- `torque_tube` | أنبوب الالتواء | Torque tube
+- `control_stop` | مصدّ الحركة | Control stop (travel stop)
+- `cable_tension` | شد الكابل | Cable tension
+- `tensiometer` | مقياس شد الكابل | Cable tensiometer
+- `rigging` | ضبط أسطح التحكم | Rigging (flight controls)
+- `differential_aileron` | الجنيحات التفاضلية | Differential ailerons
+- `frise_aileron` | جنيح فرايز | Frise-type aileron
+- `balance_cable` | كابل الموازنة الرابط | Balance (interconnect) cable
+- `trim_actuator` | مشغّل لسان الموازنة | Trim tab actuator
+- `centering_cam` | حدبة توسيط العجلة الأمامية | Nose gear centering cam
+- `rudder_horn` | قرن دفة الاتجاه | Rudder horn (control arm)
+- `flap_actuator` | مشغّل القلابات | Flap actuator (motor and jackscrew)
+- `limit_switch` | مفتاح الحد | Limit switch
+- `split_flap_condition` | عدم تماثل القلابات | Asymmetric (split) flap condition
+- `swaged_terminal` | النهاية المكبوسة | Swaged cable terminal
+- `locking_clip` | مشبك قفل وصلة الشد | Turnbuckle locking clip (clip-locking)
+- `broken_wire` | سلك مقطوع في الكابل | Broken wire (control cable)
+- `rigging_pin` | دبوس الضبط | Rigging pin (neutral locking pin)
+- `travel_protractor` | منقلة قياس مدى الحركة | Control-surface travel protractor (inclinometer)
+- `control_surface_travel` | مدى حركة سطح التحكم | Control-surface travel (range of movement)
+- `control_column` | عمود التحكم | Control column (yoke assembly)
+- `free_and_correct` | فحص الحرية والاتجاه الصحيح | Free and correct control check
+- `spring_steel_gear` | جهاز الهبوط النابضي الفولاذي | Spring-steel landing gear
+- `wheel_alignment` | محاذاة العجلات | Wheel alignment (toe-in / camber)
+- `hard_landing_inspection` | فحص الهبوط العنيف | Hard (overweight) landing inspection
+- `metering_pin` | إبرة المعايرة | Metering pin (orifice)
+- `strut_extension` | امتداد الدعامة | Strut extension (exposed piston length)
+- `torque_link` | ذراع منع الدوران (المقص) | Torque link (scissors)
+- `nosewheel_shimmy` | اهتزاز العجلة الأمامية | Nosewheel shimmy
+- `steering_arm` | ذراع التوجيه | Steering arm (nose gear steering collar)
+- `split_wheel` | العجلة المنقسمة | Split (two-piece) wheel
+- `tapered_roller_bearing` | محمل البكرات المخروطية | Tapered roller bearing
+- `bearing_cup` | الحلقة الخارجية للمحمل | Bearing cup (outer race)
+- `bearing_cone` | مخروط المحمل | Bearing cone (inner race, rollers and cage)
+- `brinelling` | الانطباع (البرينلة) | Brinelling
+- `spalling` | تقشّر السطح | Spalling
+- `ply_rating` | تصنيف الطبقات | Ply rating
+- `tire_bead` | حافة الإطار | Tire bead
+- `tread` | مداس الإطار | Tread (tire)
+- `inner_tube` | الأنبوب الداخلي | Inner tube
+- `flat_spot` | البقعة المسطحة | Flat spot (tire)
+- `master_cylinder` | الأسطوانة الرئيسية للمكابح | Brake master cylinder
+- `brake_caliper` | الكالبر (ماسك المكبح) | Brake caliper
+- `brake_lining` | بطانة المكبح | Brake lining
+- `compensating_port` | فتحة التعويض | Compensating port (master cylinder)
+- `brake_bleeding` | تنفيس المكابح | Brake bleeding
+- `parking_brake_valve` | صمام فرامل الوقوف | Parking brake valve
+- `airworthiness_bulletin` | نشرة الصلاحية | Airworthiness Bulletin (AWB, foreign authority)
+- `service_difficulty_report` | تقرير صعوبات الخدمة | Service Difficulty Report (SDR)
+- `horizontally_opposed_engine` | المحرك متقابل الأسطوانات أفقياً | Horizontally opposed engine
+- `four_stroke_cycle` | الدورة رباعية الأشواط | Four-stroke cycle
+- `direct_drive_engine` | المحرك مباشر الإدارة | Direct-drive engine (no reduction gear)
+- `static_rpm` | دورات التشغيل الثابت | Static RPM (full-throttle ground run)
+- `engine_data_plate` | لوحة بيانات المحرك | Engine data plate
+- `exploded_view` | المنظر المفكك | Exploded view
+- `index_number` | رقم الفهرس | Index number (figure item number)
+- `part_number` | رقم القطعة | Part number
+- `next_higher_assembly` | التجميع الأعلى التالي | Next higher assembly (NHA)
+- `supersession` | الإحلال | Supersession (part number replacement)
+- `authorized_release_certificate` | بطاقة الإفراج المعتمدة | Authorized Release Certificate (FAA Form 8130-3)
+- `crankcase` | علبة المرفق | Crankcase
+- `main_bearing` | المحمل الرئيسي | Main bearing (crankshaft)
+- `crankpin` | المرفق (عنق ذراع التوصيل) | Crankpin (crank throw journal)
+- `counterweight` | الثقل الموازن | Counterweight (crankshaft)
+- `connecting_rod` | ذراع التوصيل | Connecting rod
+- `hydraulic_lifter` | الرافعة الهيدروليكية | Hydraulic lifter (hydraulic tappet)
+- `prop_strike` | ارتطام المروحة | Propeller strike
+- `piston_pin` | مسمار المكبس | Piston pin (wrist pin)
+- `compression_ring` | حلقة الانضغاط | Compression ring
+- `oil_control_ring` | حلقة التحكم بالزيت | Oil control ring
+- `valve_seat` | مقعد الصمام | Valve seat
+- `valve_guide` | دليل الصمام | Valve guide
+- `pushrod` | قضيب دفع الصمام | Pushrod (valve train)
+- `rocker_arm` | الذراع المتأرجحة | Rocker arm
+- `valve_overlap` | تراكب الصمامات | Valve overlap
+- `top_dead_center` | النقطة الميتة العليا | Top dead center (TDC)
+- `master_orifice` | الفتحة المعيارية | Master orifice (calibration orifice)
+- `crankcase_breather` | فتحة تهوية علبة المرفق | Crankcase breather
+- `video_borescope` | المنظار المرئي ذو الرأس المفصلي | Video borescope (articulating tip)
+- `burned_valve` | الصمام المحترق | Burned (eroded) exhaust valve
+- `cylinder_scoring` | خدوش جدار الأسطوانة | Cylinder wall scoring
+- `crosshatch_pattern` | نمط التخشين المتقاطع | Crosshatch (hone) pattern
+- `vibration_isolator` | عازل الاهتزاز | Vibration isolator (engine shock mount)
+- `dynafocal_mount` | القاعدة ديناميكية البؤرة | Dynafocal engine mount
+- `ground_strap` | شريط التأريض | Ground strap (engine bonding jumper)
+- `pressure_cooling` | التبريد بفرق الضغط | Pressure (downdraft) cooling
+- `cooling_baffle` | حاجز التبريد | Cooling baffle
+- `baffle_seal` | مانع تسرب الحاجز | Baffle seal
+- `cooling_fins` | زعانف التبريد | Cooling fins
+- `cowl_flaps` | بوابات غطاء المحرك | Cowl flaps
+- `engine_run_up` | التشغيل الأرضي للمحرك | Engine run-up (ground run)
+- `troubleshooting` | تشخيص الأعطال | Troubleshooting
+- `fouled_spark_plug` | الشمعة المتسخة | Fouled spark plug
+- `hot_magneto` | المغناطيس غير المؤرَّض | Hot (ungrounded) magneto
+- `idle_mixture_check` | فحص خليط الخمول | Idle mixture check
+- `trend_monitoring` | مراقبة اتجاه حالة المحرك | Engine trend monitoring
+- `engine_hoist` | رافعة المحرك | Engine hoist (with lifting sling)
+- `pre_oiling` | التزييت المسبق | Pre-oiling (engine pre-lubrication)
+- `engine_break_in` | التشغيل الأولي للمحرك | Engine break-in (run-in)
+- `engine_control_rigging` | ضبط أذرع تحكم المحرك | Engine control rigging (cushion / spring-back)
+- `float_carburetor` | المكربن ذو العوامة | Float-type carburetor
+- `fuel_primer` | مضخة التحضير اليدوية | Fuel primer (manual plunger)
+- `gravity_feed_system` | نظام الوقود بالجاذبية | Gravity-feed fuel system
+- `fuel_selector_valve` | صمام انتقاء خزان الوقود | Fuel selector valve
+- `fuel_shutoff_valve` | صمام قطع الوقود | Fuel shutoff valve
+- `fuel_reservoir_tank` | الخزان الاحتياطي الصغير | Fuel reservoir tank
+- `fuel_strainer` | مصفاة الوقود | Fuel strainer (gascolator)
+- `fuel_vent` | تهوية خزان الوقود | Fuel tank vent
+- `fuel_quantity_transmitter` | مرسل كمية الوقود | Fuel quantity transmitter (sender)
+- `free_water` | الماء الحر | Free water (in fuel)
+- `entrained_water` | الماء المعلّق | Entrained (suspended) water
+- `microbial_growth` | النمو الميكروبي في الوقود | Microbial growth (fuel)
+- `fuel_grade` | درجة الوقود | Fuel grade
+- `quick_drain_valve` | صمام التصريف السريع | Quick-drain (sump drain) valve
+- `auxiliary_fuel_pump` | مضخة الوقود الإضافية | Auxiliary (boost) fuel pump
+- `engine_driven_fuel_pump` | مضخة الوقود التي يديرها المحرك | Engine-driven fuel pump
+- `positive_displacement_pump` | مضخة الإزاحة الموجبة | Positive-displacement pump
+- `pressure_relief_valve` | صمام تنفيس الضغط | Pressure relief valve (fuel pump)
+- `pump_bypass_valve` | صمام تجاوز المضخة | Bypass valve (fuel pump)
+- `vapor_lock` | الانسداد البخاري | Vapor lock
+- `fuel_air_control_unit` | وحدة التحكم بالوقود والهواء | Fuel-air control unit (fuel injector servo)
+- `fuel_distribution_valve` | صمام توزيع الوقود (المشعب) | Fuel distribution valve (flow divider, fuel manifold)
+- `fuel_injection_nozzle` | فوهة حقن الوقود | Fuel injection nozzle
+- `continuous_flow_injection` | الحقن مستمر التدفق | Continuous-flow fuel injection
+- `venturi` | الفنتوري (الاختناق) | Venturi
+- `idle_cutoff` | قطع الخمول | Idle cutoff (mixture)
+- `air_bleed_nozzle` | فوهة الحقن ذات منفذ الهواء | Air-bleed injection nozzle
+- `nozzle_restrictor` | فتحة الفوهة المعايَرة | Calibrated nozzle restrictor (orifice insert)
+- `nozzle_flow_check` | فحص تدفق الفوهات | Injector nozzle flow check
+- `backup_wrench` | مفتاح الإسناد | Backup wrench (holding wrench)
+- `induction_system` | نظام السحب | Induction system
+- `induction_air_filter` | مرشح هواء السحب | Induction air filter
+- `air_box` | صندوق الهواء | Air box (induction airbox)
+- `alternate_air_door` | باب الهواء البديل | Alternate air door
+- `impact_ice` | جليد الارتطام | Impact ice (induction)
+- `abrasive_wear` | البلى الكاشط | Abrasive wear (dust ingestion)
+- `exhaust_system` | نظام العادم | Exhaust system
+- `exhaust_riser` | أنبوب العادم الصاعد | Exhaust riser (exhaust stack)
+- `slip_joint` | الوصلة المنزلقة | Slip joint (exhaust)
+- `muffler_baffle` | الحاجز الداخلي للكاتم | Muffler internal baffle (cone)
+- `exhaust_leak_test` | اختبار تسرب العادم بالضغط | Exhaust system pressure (leak) test
+- `exhaust_shroud_heater` | التدفئة بغلاف العادم | Exhaust shroud heater
+- `cabin_heat_valve` | صمام التدفئة عند الجدار الناري | Cabin heat valve (firewall shutoff valve)
+- `fresh_air_vent` | فتحة الهواء النقي القابلة للتوجيه | Fresh-air ventilator (overhead vent)
+- `defroster` | مزيل الضباب عن الزجاج الأمامي | Windshield defroster (defogger)
+- `flexible_air_duct` | أنبوب الهواء المرن | Flexible air duct (SCAT-type hose)
+- `fuel_quantity_indicator` | مؤشر كمية الوقود | Fuel quantity indicator (gauge)
+- `variable_resistor` | المقاومة المتغيرة | Variable resistor (rheostat / potentiometer)
+- `capacitance_fuel_gauge` | مقياس الوقود السعوي | Capacitance-type fuel quantity system
+- `fuel_quantity_calibration` | معايرة مؤشر كمية الوقود | Fuel quantity calibration
+- `low_fuel_annunciation` | تنبيه انخفاض الوقود | Low fuel annunciation
+- `breaker_points` | نقاط القاطع (البلاتين) | Breaker points (magneto contact points)
+- `magneto_capacitor` | مكثف المغناطيس | Magneto capacitor (condenser)
+- `distributor` | الموزّع | Distributor (magneto rotor and block)
+- `impulse_coupling` | وصلة الدفع | Impulse coupling
+- `magneto_timing` | توقيت المغناطيس على المحرك | Magneto-to-engine timing
+- `e_gap` | فجوة E (التوقيت الداخلي للمغناطيس) | E-gap (internal magneto timing)
+- `ignition_harness` | حزمة أسلاك الإشعال | Ignition harness (shielded high-tension leads)
+- `carbon_tracking` | مسار الكربون | Carbon tracking (flashover path)
+- `heat_range` | المدى الحراري للشمعة | Heat range (spark plug)
+- `massive_electrode_plug` | الشمعة ذات الأقطاب الكبيرة | Massive-electrode spark plug
+- `fine_wire_plug` | الشمعة ذات الأقطاب الدقيقة | Fine-wire spark plug
+- `lead_fouling` | الاتساخ بالرصاص | Lead fouling
+- `carbon_fouling` | الاتساخ بالكربون | Carbon fouling
+- `oil_fouling` | الاتساخ بالزيت | Oil fouling
+- `spark_plug_gap` | فجوة الشمعة | Spark plug electrode gap
+- `plug_rotation` | تدوير الشمعات | Spark plug rotation
+- `anti_seize_compound` | مركّب منع الالتصاق | Anti-seize (thread lubricant) compound
+- `afm_supplement` | ملحق دليل طيران الطائرة | Airplane Flight Manual Supplement (AFMS)
+- `variable_ignition_timing` | توقيت الإشعال المتغير | Variable ignition timing
+- `crank_position_sensor` | حساس موضع عمود المرفق | Crankshaft position (trigger) sensor
+- `ignition_coil` | ملف الإشعال | Ignition coil
+- `oil_suction_screen` | مصفاة شفط الزيت | Oil suction (sump) screen
+- `full_flow_oil_filter` | مرشح الزيت كامل التدفق | Full-flow oil filter
+- `oil_pressure_relief_valve` | صمام تنظيم ضغط الزيت | Oil pressure relief (regulating) valve
+- `thermostatic_bypass_valve` | صمام التجاوز الحراري لمبرّد الزيت | Thermostatic oil cooler bypass valve
+- `oil_filter_cutter` | أداة قطع مرشح الزيت | Oil filter can cutter
+- `wear_metals` | معادن البلى | Wear metals (in engine oil)
+- `parts_per_million` | أجزاء في المليون | Parts per million (ppm)
+- `oil_sample` | عينة الزيت | Oil sample (for laboratory analysis)
+- `ferrous_metal` | المعدن الحديدي | Ferrous metal (magnetic, steel or iron)
+- `filter_debris_analysis` | تحليل محتوى المرشح | Filter debris analysis
+- `contactor` | المرحّل الكهربائي | Contactor (heavy-duty relay, solenoid)
+- `ring_gear` | حلقة تروس البادئ | Starter ring gear
+- `overrunning_clutch` | القابض أحادي الاتجاه | Overrunning (one-way) clutch
+- `starter_duty_cycle` | دورة عمل البادئ | Starter duty cycle (cranking and cooling limits)
+- `kickback` | ارتداد المحرك عند التشغيل | Kickback (engine reverse rotation at start)
+- `voltage_drop` | هبوط الجهد | Voltage drop (across a connection or cable)
+- `crankshaft_flange` | شفة عمود المرفق | Crankshaft propeller flange
+- `blade_angle` | زاوية الشفرة | Blade angle (propeller)
+- `blade_face` | وجه الشفرة وظهرها | Blade face (flat side) and blade back (cambered side)
+- `propeller_overhaul` | عَمرة المروحة | Propeller overhaul
+- `runout` | الانحراف الدوراني | Runout (rotational wobble)
+- `propeller_static_balance` | الموازنة الساكنة للمروحة | Propeller static balance (shop balancing stand)
+- `dynamic_balance` | الموازنة الديناميكية للمروحة | Dynamic propeller balancing (on the aircraft)
+- `vibration_analyzer` | جهاز تحليل الاهتزاز | Vibration analyzer (propeller balancer)
+- `spinner_bulkhead` | حاجز مخروط المروحة | Spinner bulkhead (backplate)
+- `field_winding` | ملف المجال | Field winding (alternator rotor)
+- `rectifier` | المقوّم | Rectifier (alternator diodes)
+- `alternator_control_unit` | وحدة تحكم المولد | Alternator control unit (ACU, voltage regulator)
+- `overvoltage_protection` | الحماية من الجهد الزائد | Overvoltage protection
+- `lead_acid_battery` | بطارية الرصاص الحمضية | Lead-acid battery
+- `single_wire_system` | النظام أحادي السلك | Single-wire (airframe ground return) system
+- `ammeter` | مقياس التيار | Ammeter
+- `fuse` | المصهر | Fuse
+- `trip_free_circuit_breaker` | القاطع حر الفصل | Trip-free circuit breaker
+- `wire_bundle` | حزمة الأسلاك | Wire bundle (wire harness)
+- `wire_chafing` | احتكاك الأسلاك | Wire chafing
+- `cushion_clamp` | المشبك المبطن | Cushion clamp (cushioned support clamp)
+- `drip_loop` | حلقة التقطير | Drip loop
+- `crimp_terminal` | الطرف المكبوس | Crimped terminal lug
+- `electrical_load_analysis` | تحليل الأحمال الكهربائية | Electrical load analysis
+- `beacon_light` | المنارة الوامضة للطائرة | Beacon light (aircraft rotating or flashing beacon)
+- `strobe_light` | ضوء الوميض | Strobe light (white anticollision light)
+- `landing_light` | ضوء الهبوط | Landing light
+- `taxi_light` | ضوء التدرج | Taxi light
+- `recognition_light` | ضوء التعرف | Recognition light
+- `strobe_power_supply` | مزود طاقة الوميض | Strobe power supply (high-voltage capacitor unit)
+- `led_light` | الثنائي الباعث للضوء | Light-emitting diode (LED) light
+- `pitot_static_system` | نظام البيتو والضغط الساكن | Pitot-static system
+- `static_leak_test` | اختبار تسرب نظام الضغط الساكن | Static system leak test
+- `pitot_static_tester` | جهاز اختبار البيتو والضغط الساكن | Pitot-static test set (air data test set)
+- `altitude_reporting` | نظام الإبلاغ التلقائي عن الارتفاع الضغطي | Automatic pressure altitude reporting system
+- `data_correspondence_test` | اختبار تطابق بيانات الارتفاع | Data correspondence test (altimeter and transponder altitude)
+- `vacuum_pump` | مضخة الفاكيوم | Vacuum pump (engine-driven dry air pump)
+- `vacuum_regulator` | منظم الفاكيوم | Vacuum (suction) regulator
+- `central_air_filter` | مرشح هواء الجيروسكوبات | Central (gyro) air filter
+- `suction_gauge` | مقياس الفاكيوم | Suction (vacuum) gauge
+- `solid_state_sensor` | المستشعر ذو الحالة الصلبة | Solid-state (MEMS) inertial sensor
+- `lru` | الوحدة القابلة للاستبدال في الخط | Line Replaceable Unit (LRU)
+- `integrated_avionics_unit` | وحدة الإلكترونيات المتكاملة | Integrated avionics unit (radios, GPS and system interface)
+- `engine_airframe_unit` | وحدة واجهة المحرك والهيكل | Engine/airframe interface unit (sensor input unit)
+- `avionics_data_bus` | ناقل البيانات بين الوحدات | Avionics data bus (unit-to-unit data network)
+- `software_configuration` | تحميل البرمجيات والإعدادات | Software and configuration loading (avionics)
+- `electrostatic_discharge` | التفريغ الكهروستاتيكي | Electrostatic discharge (ESD) sensitive devices
+- `crash_sensor` | حساس الصدمة | Crash sensor (G-switch)
+- `cospas_sarsat` | نظام كوسباس-سارسات | Cospas-Sarsat (satellite search and rescue system)
+- `beacon_hex_id` | رمز تعريف الجهاز | Beacon unique identifier (hex ID)
+- `lithium_battery` | بطارية الليثيوم | Lithium battery (non-rechargeable ELT battery pack)
+- `stall_warning_inlet` | فتحة منبه الانهيار | Stall warning inlet (leading-edge opening)
+- `reed_horn` | صفّارة القصبة | Reed-type stall warning horn
+- `lift_detector` | كاشف الرفع | Lift detector (stall warning vane switch)
+- `stagnation_point` | نقطة الركود | Stagnation point (leading edge)
+- `functional_check` | الفحص الوظيفي | Functional check (operational test)
+- `fire_zone` | منطقة الحريق المحددة | Designated fire zone
+- `fireproof` | مانع للحريق | Fireproof (withstands fire at least as well as steel)
+- `fire_resistant` | مقاوم للحريق | Fire resistant (withstands fire at least as well as aluminum alloy)
+- `fire_sleeve` | غلاف الخرطوم المقاوم للنار | Fire sleeve (hose fire protection sleeve)
+- `extinguishing_agent` | عامل الإطفاء | Extinguishing agent
+- `hydrostatic_test` | الاختبار الهيدروستاتيكي | Hydrostatic test (pressure cylinder)
+- `equipment_list` | قائمة المعدات | Equipment list (weight and balance equipment list)
+- `weight_balance_record` | سجل الوزن والاتزان | Weight and balance record (current empty weight and CG report)
+- `adverse_loading_check` | فحص التحميل الأسوأ | Adverse-loading check (forward and aft CG extremes)
+- `ballast` | الصابورة | Ballast (permanent or temporary)
+- `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
+- `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
+- `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
+- `endorsement` | التظهير | Endorsement (logbook)
+- `complex_airplane` | الطائرة المعقدة | Complex airplane
+- `high_performance_airplane` | الطائرة عالية الأداء | High-performance airplane
+- `compensation_or_hire` | التعويض أو الأجر | Compensation or hire
+- `medical_certificate` | الشهادة الطبية | Medical certificate
+- `aviation_medical_examiner` | الطبيب الفاحص الجوي | Aviation Medical Examiner (AME)
+- `basicmed` | البديل الطبي الأساسي (BasicMed) | BasicMed
+- `recent_flight_experience` | الحداثة | Recent flight experience (currency)
+- `flight_review` | المراجعة الدورية للطيران | Flight review
+- `imsafe_checklist` | قائمة IMSAFE | IMSAFE checklist
+- `registration_certificate` | شهادة التسجيل | Aircraft registration certificate
+- `hundred_hour_inspection` | فحص 100 ساعة | 100-hour inspection
+- `maintenance_records` | سجلات الصيانة | Maintenance records
+- `special_flight_permit` | تصريح الطيران الخاص | Special flight permit (ferry permit)
+- `transponder` | جهاز المرسل المجيب (الترانسبوندر) | Transponder
+- `inoperative_equipment` | المعدات المعطلة | Inoperative equipment
+- `koel` | قائمة المعدات حسب نوع التشغيل | Kinds of Operations Equipment List (KOEL)
+- `mel` | قائمة الحد الأدنى من المعدات | Minimum Equipment List (MEL)
+- `anticollision_lights` | أضواء منع التصادم | Anticollision lights
+- `position_lights` | أضواء الموقع | Position (navigation) lights
+- `poh` | دليل تشغيل الطيار | Pilot's Operating Handbook (POH)
+- `afm` | دليل طيران الطائرة | Airplane Flight Manual (AFM)
+- `information_manual` | دليل المعلومات | Information Manual
+- `poh_supplement` | ملحق الدليل | POH/AFM supplement
+- `operating_limitations` | حدود التشغيل | Operating limitations
+- `checklist` | قائمة التحقق | Checklist
+- `airspace_class` | فئة المجال الجوي | Airspace class
+- `controlled_airspace` | المجال الجوي الخاضع للمراقبة | Controlled airspace
+- `uncontrolled_airspace` | المجال الجوي غير الخاضع للمراقبة | Uncontrolled airspace
+- `atc_clearance` | تصريح المراقبة الجوية | ATC clearance
+- `ads_b` | البث التلقائي المعتمد للمراقبة | Automatic Dependent Surveillance–Broadcast (ADS-B)
+- `msl` | فوق متوسط مستوى سطح البحر | Mean sea level (MSL)
+- `agl` | فوق مستوى سطح الأرض | Above ground level (AGL)
+- `special_use_airspace` | المجال الجوي للاستخدام الخاص | Special use airspace (SUA)
+- `prohibited_area` | المنطقة المحظورة | Prohibited area
+- `restricted_area` | المنطقة المقيّدة | Restricted area
+- `warning_area` | منطقة التحذير | Warning area
+- `moa` | منطقة العمليات العسكرية | Military Operations Area (MOA)
+- `alert_area` | منطقة التنبيه | Alert area
+- `tfr` | قيد الطيران المؤقت | Temporary Flight Restriction (TFR)
+- `notam` | النوتام | NOTAM (Notice to Air Missions)
+- `vfr` | قواعد الطيران بالرؤية | Visual Flight Rules (VFR)
+- `vmc` | الظروف الجوية للطيران بالرؤية | Visual meteorological conditions (VMC)
+- `flight_visibility` | الرؤية أثناء الطيران | Flight visibility
+- `cloud_clearance` | البعد عن السحب | Cloud clearance (distance from clouds)
+- `ceiling` | السقف | Ceiling
+- `special_vfr` | الطيران بالرؤية الخاص | Special VFR
+- `right_of_way` | أولوية المرور | Right-of-way
+- `see_and_avoid` | الرؤية والتجنب | See and avoid
+- `scanning` | المسح البصري | Visual scanning
+- `minimum_safe_altitude` | الارتفاع الأدنى الآمن | Minimum safe altitude
+- `congested_area` | المنطقة المأهولة المكتظة | Congested area
+- `weight` | الوزن | Weight
+- `thrust` | قوة الدفع | Thrust
+- `drag` | المقاومة | Drag
+- `parasite_drag` | المقاومة الطفيلية | Parasite drag
+- `airfoil` | المقطع الانسيابي | Airfoil
+- `lift_drag_ratio` | نسبة الرفع إلى المقاومة | Lift-to-drag ratio (L/D)
+- `lift` | قوة الرفع | Lift
+- `chord_line` | خط الوتر | Chord line
+- `relative_wind` | الريح النسبية | Relative wind
+- `critical_angle_of_attack` | زاوية الهجوم الحرجة | Critical angle of attack
+- `accelerated_stall` | الانهيار الهوائي المتسارع | Accelerated stall
+- `static_stability` | الاستقرار الساكن | Static stability
+- `dynamic_stability` | الاستقرار الديناميكي | Dynamic stability
+- `longitudinal_stability` | الاستقرار الطولي | Longitudinal stability (pitch)
+- `directional_stability` | الاستقرار الاتجاهي | Directional stability (yaw)
+- `lateral_stability` | الاستقرار الجانبي | Lateral stability (roll)
+- `dihedral` | الزاوية الزوجية للجناح | Dihedral
+- `arm` | الذراع | Arm (moment arm)
+- `moment` | العزم | Moment
+- `adverse_yaw` | الانعراج المعاكس | Adverse yaw
+- `coordinated_flight` | الطيران المتناسق | Coordinated flight
+- `induced_drag` | المقاومة المستحثة | Induced drag
+- `torque_reaction` | رد فعل العزم | Torque reaction
+- `spiraling_slipstream` | التيار الحلزوني | Spiraling slipstream
+- `p_factor` | الحمل غير المتماثل للمروحة | P-factor (asymmetric propeller loading)
+- `gyroscopic_precession` | المبادرة الجيروسكوبية | Gyroscopic precession
+- `load_factor` | معامل الحمل | Load factor
+- `limit_load_factor` | معامل الحمل الحدّي | Limit load factor
+- `maneuvering_speed` | سرعة المناورة | Maneuvering speed (VA)
+- `downwash` | التيار الهابط | Downwash
+- `wingtip_vortices` | دوامات أطراف الجناح | Wingtip vortices
+- `spin` | الدوران اللولبي | Spin
+- `autorotation` | الدوران الذاتي | Autorotation
+- `spiral_dive` | النزول الحلزوني | Spiral dive
+- `cross_controlled_stall` | الانهيار متقاطع الأوامر | Cross-controlled stall
+- `semi_monocoque` | البنية شبه الأحادية القشرة | Semi-monocoque structure
+- `reciprocating_engine` | المحرك المكبسي | Reciprocating engine
+- `fuel_injection` | حقن الوقود | Fuel injection
+- `throttle` | الخانق | Throttle
+- `mixture` | الخليط | Mixture (control)
+- `leaning` | الإفقار | Leaning (the mixture)
+- `exhaust_gas_temperature` | حرارة غازات العادم | Exhaust gas temperature (EGT)
+- `detonation` | الاحتراق الانفجاري | Detonation
+- `preignition` | الاشتعال المسبق | Preignition
+- `alternate_air` | الهواء البديل | Alternate (induction) air
+- `usable_fuel` | الوقود القابل للاستعمال | Usable fuel
+- `unusable_fuel` | الوقود غير القابل للاستعمال | Unusable fuel
+- `fuel_totalizer` | مجمّع الوقود | Fuel totalizer
+- `fuel_starvation` | انقطاع الوقود | Fuel starvation
+- `fuel_exhaustion` | نفاد الوقود | Fuel exhaustion
+- `fuel_contamination` | تلوّث الوقود | Fuel contamination
+- `wet_sump` | نظام الحوض الرطب | Wet-sump lubrication system
+- `dipstick` | مقياس مستوى الزيت | Oil dipstick (oil level gage)
+- `oil_cooler` | مبرّد الزيت | Oil cooler
+- `dual_ignition` | الإشعال المزدوج | Dual ignition
+- `p_lead` | السلك الأرضي للمغناطيس | P-lead (magneto ground lead)
+- `magneto_check` | فحص المغانيط | Magneto check
+- `electronic_ignition` | الإشعال الإلكتروني | Electronic ignition system
+- `bus_bar` | الناقل الكهربائي | Bus bar (electrical bus)
+- `essential_bus` | الناقل الأساسي | Essential bus
+- `master_switch` | المفتاح الرئيسي | Master switch (BAT/ALT)
+- `standby_battery` | البطارية الاحتياطية | Standby battery
+- `load_shedding` | تخفيف الأحمال | Load shedding (electrical)
+- `static_pressure` | الضغط الساكن | Static (ambient) pressure
+- `dynamic_pressure` | الضغط الديناميكي | Dynamic pressure
+- `pitot_heat` | تسخين أنبوب بيتو | Pitot heat
+- `alternate_static_source` | مصدر الضغط الساكن البديل | Alternate static source
+- `stall_warning` | منبه الانهيار | Stall warning (horn)
+- `aoa_indicator` | مؤشر زاوية الهجوم | Angle of attack (AoA) indicator
+- `slotted_flap` | القلابات ذات الشق | Slotted flap
+- `flap_extended_speed` | السرعة القصوى للقلابات المبسوطة | Maximum flap extended speed (VFE)
+- `tricycle_gear` | جهاز الهبوط الثلاثي | Tricycle landing gear
+- `differential_braking` | الفرملة التفاضلية | Differential braking
+- `toe_brakes` | مكابح أطراف الدواسات | Toe brakes
+- `parking_brake` | فرامل الوقوف | Parking brake
+- `carbon_monoxide` | أول أكسيد الكربون | Carbon monoxide (CO)
+- `heat_shroud` | غلاف التسخين | Heat shroud (exhaust heat exchanger)
+- `muffler` | كاتم صوت العادم | Muffler
+- `hypoxia` | نقص الأكسجين | Hypoxia
+- `hypemic_hypoxia` | نقص الأكسجين الدموي | Hypemic hypoxia
+- `co_detector` | كاشف أول أكسيد الكربون | Carbon monoxide detector
+- `indicated_airspeed` | السرعة الجوية المبينة | Indicated airspeed (IAS)
+- `calibrated_airspeed` | السرعة الجوية المعايرة | Calibrated airspeed (CAS)
+- `true_airspeed` | السرعة الجوية الحقيقية | True airspeed (TAS)
+- `never_exceed_speed` | السرعة التي لا تُتجاوز | Never-exceed speed (VNE)
+- `pressure_altitude` | الارتفاع الضغطي | Pressure altitude
+- `true_altitude` | الارتفاع الحقيقي | True altitude
+- `absolute_altitude` | الارتفاع المطلق | Absolute altitude
+- `altimeter_setting` | ضغط ضبط مقياس الارتفاع | Altimeter setting
+- `rigidity_in_space` | الصلابة في الفراغ | Rigidity in space (gyroscopic)
+- `vacuum_system` | نظام الفاكيوم | Vacuum system
+- `heading_indicator` | مؤشر الاتجاه | Heading indicator (directional gyro)
+- `turn_coordinator` | منسق الانعطاف | Turn coordinator
+- `magnetometer` | المقياس المغناطيسي | Magnetometer
+- `magnetic_compass` | البوصلة المغناطيسية | Magnetic compass
+- `compass_deviation` | انحراف البوصلة | Compass deviation
+- `standby_instruments` | الأجهزة الاحتياطية | Standby flight instruments
+- `spatial_disorientation` | التوهان المكاني | Spatial disorientation
+- `pfd` | شاشة الطيران الرئيسية | Primary Flight Display (PFD)
+- `mfd` | الشاشة متعددة الوظائف | Multi-Function Display (MFD)
+- `adc` | حاسوب بيانات الهواء | Air Data Computer (ADC)
+- `ahrs` | نظام مرجع الموقف والاتجاه | Attitude and Heading Reference System (AHRS)
+- `attitude_indicator` | مؤشر الموقف | Attitude indicator
+- `airspeed_indicator` | مؤشر السرعة الجوية | Airspeed indicator
+- `altimeter` | مقياس الارتفاع | Altimeter
+- `vsi` | مؤشر السرعة العمودية | Vertical Speed Indicator (VSI)
+- `hsi` | مؤشر الوضع الأفقي | Horizontal Situation Indicator (HSI)
+- `cdi` | مؤشر انحراف المسار | Course Deviation Indicator (CDI)
+- `trend_vector` | سهم الاتجاه | Trend vector
+- `heading_bug` | علامة الاتجاه | Heading bug
+- `slip_skid_indicator` | مؤشر الانزلاق | Slip/skid indicator
+- `reversionary_mode` | الوضع الاحتياطي | Reversionary mode
+- `softkey` | المفتاح الوظيفي | Softkey
+- `engine_indication_system` | نظام عرض بيانات المحرك | Engine Indication System (EIS)
+- `moving_map` | الخريطة المتحركة | Moving map
+- `fuel_flow` | تدفق الوقود | Fuel flow
+- `cylinder_head_temperature` | حرارة رأس الأسطوانة | Cylinder head temperature (CHT)
+- `audio_panel` | لوحة الصوت | Audio panel
+- `intercom` | الاتصال الداخلي | Intercom
+- `active_frequency` | التردد النشط | Active frequency
+- `standby_frequency` | التردد الاحتياطي | Standby frequency
+- `squelch` | كاتم الضجيج | Squelch
+- `push_to_talk` | مفتاح الإرسال | Push-to-talk (PTT) switch
+- `squawk_code` | رمز المرسل المجيب | Transponder (squawk) code
+- `ident` | التعريف (IDENT) | IDENT (transponder identification)
+- `lost_communications` | فقد الاتصال اللاسلكي | Two-way radio communications failure
+- `flight_plan` | خطة الرحلة | Flight plan
+- `waypoint` | نقطة الطريق | Waypoint
+- `direct_to` | التوجه المباشر | Direct-To
+- `gps` | النظام العالمي لتحديد المواقع | Global Positioning System (GPS)
+- `navigation_database` | قاعدة بيانات الملاحة | Navigation database
+- `desired_track` | المسار المطلوب | Desired track (DTK)
+- `active_leg` | الجزء النشط من المسار | Active leg
+- `afcs` | نظام التحكم الآلي بالطيران | Automatic Flight Control System (AFCS)
+- `autopilot` | الطيار الآلي | Autopilot
+- `flight_director` | مرشد الطيران | Flight director (FD)
+- `flight_mode_annunciation` | شريط أنماط الطيار الآلي | AFCS mode annunciation (status bar)
+- `cws` | التوجيه بعجلة التحكم | Control Wheel Steering (CWS)
+- `electric_trim` | الموازنة الكهربائية | Electric pitch trim
+- `esp` | نظام الاستقرار والحماية الإلكتروني | Electronic Stability and Protection (ESP)
+- `automation_management` | إدارة الأتمتة | Automation management
+- `taws` | نظام التنبيه والتحذير من التضاريس | Terrain Awareness and Warning System (TAWS)
+- `synthetic_vision` | الرؤية الاصطناعية | Synthetic vision (SVT)
+- `traffic_advisory` | تنبيه الحركة الجوية | Traffic advisory (TA)
+- `tis_b` | خدمة معلومات الحركة بالبث | Traffic Information Service–Broadcast (TIS-B)
+- `fis_b` | خدمة معلومات الطيران بالبث | Flight Information Service–Broadcast (FIS-B)
+- `datalink_weather` | الطقس عبر وصلة البيانات | Datalink weather
+- `nexrad` | صورة رادار الطقس المركّبة (NEXRAD) | NEXRAD (composite weather radar imagery)
+- `warning_alert` | التحذير | Warning (red alert)
+- `caution_alert` | التنبيه الاحترازي | Caution (amber alert)
+- `advisory_alert` | الإشعار | Advisory (message)
+- `alerts_window` | نافذة التنبيهات | Alerts window
+- `red_x` | علامة X الحمراء | Red X (invalid data flag)
+- `partial_panel` | الطيران بأجهزة ناقصة | Partial-panel flight
+- `max_ramp_weight` | الوزن الأقصى على الساحة | Maximum ramp weight
+- `max_takeoff_weight` | الوزن الأقصى للإقلاع | Maximum takeoff weight
+- `max_landing_weight` | الوزن الأقصى للهبوط | Maximum landing weight
+- `payload` | حمولة الركاب والأمتعة | Payload
+- `normal_category` | الفئة العادية | Normal category
+- `utility_category` | فئة المنفعة | Utility category
+- `moment_index` | العزم المختصر | Moment index (reduced moment)
+- `loading_graph` | مخطط التحميل | Loading graph
+- `cg_moment_envelope` | غلاف عزم مركز الثقل | Center of gravity moment envelope
+- `cg_limits` | حدود مركز الثقل | Center of gravity limits (CG range)
+- `tail_down_force` | قوة الذيل الهابطة | Tail-down force
+- `elevator_authority` | فاعلية دفة الارتفاع | Elevator authority (pitch control effectiveness)
+- `standard_atmosphere` | الجو القياسي | Standard atmosphere (ISA)
+- `air_density` | كثافة الهواء | Air density
+- `humidity` | الرطوبة | Humidity
+- `flight_computer` | حاسبة الطيران | Flight computer (E6B)
+- `best_angle_climb_speed` | سرعة أفضل زاوية صعود | Best angle-of-climb speed (VX)
+- `best_rate_climb_speed` | سرعة أفضل معدل صعود | Best rate-of-climb speed (VY)
+- `ground_roll` | مسافة الدرج على الأرض | Ground roll (takeoff)
+- `takeoff_distance` | مسافة الإقلاع الكلية | Total takeoff distance (to clear an obstacle)
+- `performance_chart` | جدول الأداء | Performance chart (table)
+- `interpolation` | الاستيفاء | Interpolation
+- `headwind_component` | مكوّن الرياح الأمامية | Headwind component
+- `crosswind_component` | مكوّن الرياح المستعرضة | Crosswind component
+- `max_demonstrated_crosswind` | أقصى رياح مستعرضة مُثبتة | Maximum demonstrated crosswind velocity
+- `short_field_takeoff` | الإقلاع من مدرج قصير | Short-field takeoff
+- `landing_distance` | مسافة الهبوط الكلية | Total landing distance (over an obstacle)
+- `hydroplaning` | الانزلاق المائي | Hydroplaning
+- `endurance` | التحمّل | Endurance
+- `flight_range` | المدى | Range
+- `fuel_reserve` | احتياطي الوقود | Fuel reserve
+- `crab_method` | طريقة زاوية التصحيح | Crab method (wind correction angle)
+- `sideslip` | الانزلاق الجانبي | Sideslip (wing-low method)
+- `gust_factor` | فرق الهبّات | Gust factor
+- `weathervaning` | الاتجاه نحو الريح | Weathervaning
+- `troposphere` | التروبوسفير | Troposphere
+- `tropopause` | التروبوبوز | Tropopause
+- `atmospheric_pressure` | الضغط الجوي | Atmospheric pressure
+- `station_pressure` | ضغط المحطة | Station pressure
+- `isobar` | خط الضغط المتساوي | Isobar
+- `high_pressure_system` | منطقة الضغط المرتفع | High-pressure system
+- `low_pressure_system` | منطقة الضغط المنخفض | Low-pressure system
+- `pressure_gradient` | قوة فرق الضغط | Pressure gradient force
+- `coriolis_force` | قوة كوريوليس | Coriolis force
+- `sea_breeze` | نسيم البحر | Sea breeze
+- `wind_shear` | قص الرياح | Wind shear
+- `air_mass` | الكتلة الهوائية | Air mass
+- `weather_front` | الجبهة | Front (weather)
+- `cold_front` | الجبهة الباردة | Cold front
+- `warm_front` | الجبهة الدافئة | Warm front
+- `stationary_front` | الجبهة الثابتة | Stationary front
+- `occluded_front` | الجبهة المسدودة | Occluded front
+- `dew_point` | نقطة الندى | Dew point
+- `temp_dewpoint_spread` | الفرق بين الحرارة ونقطة الندى | Temperature–dew point spread
+- `atmospheric_stability` | استقرار الهواء | Atmospheric stability
+- `cumulus_cloud` | الغيوم الركامية | Cumulus (cumuliform) cloud
+- `stratus_cloud` | الغيوم الطبقية | Stratus (stratiform) cloud
+- `cumulonimbus` | الغيمة الركامية المزنية | Cumulonimbus (CB)
+- `radiation_fog` | الضباب الإشعاعي | Radiation fog
+- `advection_fog` | ضباب الانتقال | Advection fog
+- `haze` | الضباب الدخاني | Haze
+- `thunderstorm` | العاصفة الرعدية | Thunderstorm
+- `squall_line` | خط العواصف | Squall line
+- `microburst` | التيار الهابط الانفجاري | Microburst
+- `turbulence` | الاضطراب | Turbulence
+- `mechanical_turbulence` | الاضطراب الميكانيكي | Mechanical turbulence
+- `mountain_wave` | الموجة الجبلية | Mountain wave
+- `clear_air_turbulence` | الاضطراب في الهواء الصافي | Clear air turbulence (CAT)
+- `structural_icing` | الجليد على الهيكل | Structural icing
+- `rime_ice` | الجليد الخشن | Rime ice
+- `clear_ice` | الجليد الشفاف | Clear ice
+- `freezing_rain` | المطر المتجمد | Freezing rain
+- `frost` | الصقيع | Frost
+- `induction_icing` | جليد السحب | Induction (system) icing
+- `carburetor_icing` | جليد المكربن | Carburetor icing
+- `carburetor_heat` | تسخين المكربن | Carburetor heat
+- `metar` | تقرير الرصد الجوي للمطار | METAR (aviation routine weather report)
+- `speci` | التقرير الجوي الخاص | SPECI (special weather report)
+- `taf` | نشرة التنبؤ للمطار | TAF (terminal aerodrome forecast)
+- `utc` | التوقيت العالمي المنسق | Coordinated Universal Time (UTC, Zulu)
+- `prevailing_visibility` | الرؤية السائدة | Prevailing visibility
+- `gfa` | خرائط التنبؤات الرسومية للطيران | Graphical Forecasts for Aviation (GFA)
+- `airmet` | تنبيه AIRMET | AIRMET (Airmen's Meteorological Information)
+- `sigmet` | تحذير SIGMET | SIGMET (Significant Meteorological Information)
+- `convective_sigmet` | تحذير SIGMET الحملي | Convective SIGMET
+- `pirep` | تقرير الطيار | Pilot weather report (PIREP)
+- `freezing_level` | مستوى التجمد | Freezing level
+- `aeronautical_decision_making` | اتخاذ القرار الجوي | Aeronautical decision-making (ADM)
+- `personal_minimums` | الحدود الشخصية | Personal minimums
+- `pave_checklist` | قائمة PAVE | PAVE checklist (Pilot, Aircraft, enVironment, External pressures)
+- `risk_management` | إدارة المخاطر | Risk management
+- `external_pressure` | الضغوط الخارجية | External pressures
+- `plan_continuation_bias` | الانحياز للاستمرار في الخطة | Plan continuation bias
+- `sectional_chart` | الخريطة الجوية القطاعية | Sectional aeronautical chart
+- `latitude` | خط العرض | Latitude
+- `longitude` | خط الطول | Longitude (meridian)
+- `maximum_elevation_figure` | رقم أقصى ارتفاع | Maximum Elevation Figure (MEF)
+- `ctaf` | التردد المشترك لإعلان الحركة | Common Traffic Advisory Frequency (CTAF)
+- `chart_supplement` | دليل المطارات | Chart Supplement (airport/facility directory)
+- `victor_airway` | الطريق الجوي فيكتور | Victor airway
+- `isogonic_line` | خط تساوي الاختلاف المغناطيسي | Isogonic line
+- `magnetic_variation` | الاختلاف المغناطيسي | Magnetic variation
+- `pilotage` | الملاحة بالمعالم | Pilotage
+- `dead_reckoning` | الحساب الميت | Dead reckoning
+- `checkpoint` | نقطة المراجعة | Checkpoint (visual navigation)
+- `navigation_log` | سجل الملاحة | Navigation log
+- `groundspeed` | السرعة الأرضية | Groundspeed (GS)
+- `true_course` | المسار الحقيقي | True course (TC)
+- `wind_correction_angle` | زاوية تصحيح الريح | Wind correction angle (WCA)
+- `true_heading` | الاتجاه الحقيقي | True heading (TH)
+- `magnetic_heading` | الاتجاه المغناطيسي | Magnetic heading (MH)
+- `compass_heading` | اتجاه البوصلة | Compass heading (CH)
+- `magnetic_course` | المسار المغناطيسي | Magnetic course (MC)
+- `wind_triangle` | مثلث الرياح | Wind triangle
+- `ground_track` | المسار الأرضي | Ground track (TRK)
+- `drift_angle` | زاوية الانجراف | Drift angle
+- `winds_aloft_forecast` | تنبؤ الرياح في الأعلى | Winds and temperatures aloft forecast (FB)
+- `vor` | محطة VOR | VHF Omnidirectional Range (VOR)
+- `radial` | الشعاع | Radial (VOR)
+- `obs` | محدد المسار | Omnibearing Selector (OBS)
+- `to_from_indicator` | مؤشر TO/FROM | TO/FROM indicator (ambiguity indicator)
+- `reverse_sensing` | الإحساس المعكوس | Reverse sensing
+- `cone_of_confusion` | مخروط الالتباس | Cone of confusion
+- `dme` | جهاز قياس المسافة | Distance Measuring Equipment (DME)
+- `raim` | مراقبة سلامة الإشارة ذاتياً | Receiver Autonomous Integrity Monitoring (RAIM)
+- `waas` | نظام التعزيز واسع النطاق | Wide Area Augmentation System (WAAS)
+- `cdi_scaling` | مقياس حساسية الإبرة | CDI scaling (GPS)
+- `obs_mode` | نمط OBS | OBS mode (GPS waypoint sequencing suspended)
+- `gnss_jamming` | التشويش على إشارات الأقمار الصناعية | GNSS jamming
+- `gnss_spoofing` | انتحال إشارات الأقمار الصناعية | GNSS spoofing
+- `cross_country_flight` | الرحلة الملاحية | Cross-country flight
+- `vfr_cruising_altitude` | ارتفاعات الطيران المستوي بالرؤية | VFR cruising altitudes
+- `flight_service_station` | محطة خدمات الطيران | Flight Service Station (FSS)
+- `estimated_time_of_arrival` | الوقت المقدر للوصول | Estimated time of arrival (ETA)
+- `search_and_rescue` | البحث والإنقاذ | Search and rescue (SAR)
+- `diversion` | التحويل | Diversion
+- `alternate_airport` | المطار البديل | Alternate airport
+- `nearest_airport` | صفحة المطارات الأقرب | Nearest airports (NRST) page
+- `five_cs` | قاعدة Cs الخمس | The five Cs (lost procedures: Climb, Communicate, Confess, Comply, Conserve)
+- `circle_of_uncertainty` | دائرة الشك | Circle of uncertainty
+- `line_feature` | المعلم الخطي | Line feature (catch feature)
+- `position_fix` | تحديد الموقع | Position fix (cross-radial fix)
+- `emergency_frequency` | تردد الطوارئ | Emergency frequency (VHF guard)
+- `precautionary_landing` | الهبوط الاحترازي | Precautionary landing
+- `flight_following` | متابعة الرحلة | VFR flight following (radar traffic information service)
+- `approach_control` | مراقبة الاقتراب | Approach control (TRACON)
+- `artcc` | مركز مراقبة الطرق الجوية | Air Route Traffic Control Center (ARTCC, "Center")
+- `radar_contact` | الاتصال الراداري | Radar contact
+- `radar_vector` | التوجيه الراداري | Radar vector
+- `safety_alert` | تنبيه السلامة | Safety alert (terrain/obstruction or aircraft conflict)
+- `holding_position_marking` | علامة موقع الانتظار عند المدرج | Runway holding position marking (hold-short line)
+- `mandatory_instruction_sign` | لوحة التعليمات الإلزامية | Mandatory instruction sign
+- `location_sign` | لوحة الموقع | Location sign
+- `direction_sign` | لوحة الاتجاه | Direction sign
+- `destination_sign` | لوحة الوجهة | Destination sign
+- `displaced_threshold` | العتبة المزاحة | Displaced threshold
+- `airport_beacon` | منارة المطار | Airport rotating beacon
+- `vgsi` | مؤشر الانحدار البصري | Visual glideslope indicator (VGSI: VASI, PAPI)
+- `papi` | مؤشر مسار الاقتراب الدقيق | Precision approach path indicator (PAPI)
+- `pilot_controlled_lighting` | الإنارة التي يتحكم بها الطيار | Pilot-controlled lighting (PCL)
+- `departure_leg` | ضلع المغادرة | Departure leg (traffic pattern)
+- `crosswind_leg` | الضلع المستعرض | Crosswind leg (traffic pattern)
+- `downwind_leg` | الضلع الموازي | Downwind leg (traffic pattern)
+- `base_leg` | الضلع الأساسي | Base leg (traffic pattern)
+- `upwind_leg` | الضلع العكسي | Upwind leg (traffic pattern)
+- `segmented_circle` | الدائرة المقسّمة | Segmented circle
+- `wind_sock` | كيس الريح | Wind sock (wind cone)
+- `atis` | نشرة معلومات المطار الآلية | Automatic Terminal Information Service (ATIS)
+- `phonetic_alphabet` | الأبجدية الصوتية | ICAO phonetic alphabet (Alfa, Bravo, Charlie…)
+- `readback` | إعادة القراءة | Readback
+- `control_tower` | برج المراقبة | Airport traffic control tower (Tower)
+- `ground_control` | المراقبة الأرضية | Ground control
+- `unicom` | محطة يونيكوم | UNICOM
+- `hold_short_instruction` | تعليمات الانتظار قبل المدرج | Hold short instruction
+- `atc_light_signals` | إشارات المصباح الضوئي | ATC light gun signals
+- `as_soon_as_practicable` | الهبوط حين يكون ذلك عملياً | Land as soon as practicable
+- `runway_incursion` | التوغل على المدرج | Runway incursion
+- `hot_spot` | النقطة الساخنة | Airport hot spot
+- `airport_diagram` | مخطط المطار | Airport diagram
+- `progressive_taxi` | التوجيه التدريجي على الأرض | Progressive taxi instructions
+- `line_up_and_wait` | ادخل المدرج وانتظر | Line up and wait (LUAW)
+- `sterile_cockpit` | حجرة القيادة المعقمة | Sterile flight deck (sterile cockpit)
+- `wake_turbulence` | الاضطراب الناتج عن الأجنحة | Wake turbulence
+- `induced_roll` | الدوران المستحث بالدوامة | Vortex-induced roll
+- `rotation_point` | نقطة رفع الأنف | Rotation point (takeoff)
+- `jet_blast` | نفث المحركات | Jet blast and propeller wash
+- `empty_field_myopia` | قِصر النظر في الفراغ | Empty-field myopia
+- `clearing_turn` | منعطف الاستطلاع | Clearing turn
+- `peripheral_vision` | الرؤية المحيطية | Peripheral vision
+- `preflight_inspection` | الفحص الخارجي قبل الطيران | Preflight inspection (walk-around)
+- `fuel_sampler_cup` | كأس أخذ عينة الوقود | Fuel sampler cup (fuel tester)
+- `fuel_dipstick` | مسطرة قياس الوقود | Calibrated fuel dipstick
+- `reduced_fill_indicator` | علامة التعبئة المخفضة | Reduced fuel fill indicator (filler neck tab)
+- `jet_fuel` | وقود الطائرات النفاثة | Jet fuel (Jet A, kerosene-based turbine fuel)
+- `passenger_briefing` | إحاطة الركاب | Passenger briefing
+- `positive_exchange_of_controls` | التسليم المؤكد لأدوات التحكم | Positive exchange of flight controls
+- `single_pilot_resource_management` | إدارة الموارد للطيار المنفرد | Single-pilot resource management (SRM)
+- `situational_awareness` | الوعي بالموقف | Situational awareness
+- `workload_management` | إدارة عبء العمل | Workload management
+- `memory_items` | عناصر الذاكرة | Memory items (emergency immediate-action items)
+- `priming` | التحضير | Priming (engine)
+- `flooded_engine` | المحرك المغمور بالوقود | Flooded engine
+- `hand_propping` | التشغيل بتدوير المروحة باليد | Hand propping
+- `engine_preheat` | التسخين المسبق للمحرك | Engine preheat
+- `taxiing` | الدرج على الأرض | Taxiing
+- `quartering_headwind` | الريح الأمامية الجانبية | Quartering headwind
+- `quartering_tailwind` | الريح الخلفية الجانبية | Quartering tailwind
+- `before_takeoff_check` | فحص ما قبل الإقلاع | Before-takeoff check
+- `run_up_area` | منطقة التشغيل الأرضي | Run-up area
+- `takeoff_briefing` | إحاطة الإقلاع | Takeoff briefing
+- `engine_shutdown` | إيقاف المحرك | Engine shutdown
+- `postflight_inspection` | الفحص بعد الطيران | Postflight inspection
+- `pitot_cover` | غطاء أنبوب بيتو | Pitot cover
+- `rotation` | رفع الأنف | Rotation
+- `rejected_takeoff` | إلغاء الإقلاع | Rejected (aborted) takeoff
+- `cruise_climb` | الصعود في الطريق | Cruise (en route) climb
+- `final_approach` | الاقتراب النهائي | Final approach
+- `stabilized_approach` | الاقتراب المستقر | Stabilized approach
+- `aiming_point` | نقطة التصويب | Aiming point
+- `flare` | التسوية | Round out (flare)
+- `touchdown` | الملامسة | Touchdown
+- `ground_effect` | التأثير الأرضي | Ground effect
+- `landing_roll` | الدرج بعد الهبوط | Landing roll (rollout)
+- `side_load` | الحمل الجانبي على جهاز الهبوط | Side load (on the landing gear)
+- `soft_field_takeoff` | الإقلاع من أرض لينة | Soft-field takeoff
+- `tail_strike` | ارتطام الذيل | Tail strike
+- `soft_field_landing` | الهبوط على أرض لينة | Soft-field approach and landing
+- `obstacle_clearance_speed` | سرعة تجاوز العائق | Obstacle clearance speed
+- `max_performance_climb` | الصعود بأقصى أداء | Maximum performance climb
+- `short_field_landing` | الهبوط على مدرج قصير | Short-field approach and landing
+- `forward_slip` | الانزلاق الأمامي | Forward slip
+- `balked_landing` | الهبوط المرفوض | Balked (rejected) landing
+- `energy_management` | إدارة الطاقة | Energy management
+- `kinetic_energy` | الطاقة الحركية | Kinetic energy
+- `potential_energy` | الطاقة الكامنة | Potential energy
+- `region_of_reversed_command` | منطقة الأمر المعكوس | Region of reversed command (back side of the power curve)
+- `attitude_flying` | الطيران بالوضع | Attitude flying
+- `overbanking_tendency` | الميل إلى زيادة الميلان | Overbanking tendency
+- `standard_rate_turn` | الانعطاف بالمعدل القياسي | Standard-rate turn
+- `steep_turn` | الانعطاف الحاد | Steep turn
+- `ground_reference_maneuver` | مناورات المرجع الأرضي | Ground reference maneuvers
+- `rectangular_course` | المسار المستطيل | Rectangular course
+- `s_turns` | منعطفات S | S-turns across a road
+- `turns_around_a_point` | الدوران حول نقطة | Turns around a point
+- `slow_flight` | الطيران البطيء | Slow flight (maneuvering during slow flight)
+- `power_off_stall` | الانهيار بدون قدرة | Power-off stall (approach-to-landing stall)
+- `secondary_stall` | الانهيار الثانوي | Secondary stall
+- `power_on_stall` | الانهيار مع القدرة | Power-on stall (takeoff and departure stall)
+- `unusual_attitude` | الوضع غير الطبيعي | Unusual attitude (airplane upset)
+- `instrument_cross_check` | المسح المتقاطع للأجهزة | Instrument cross-check (scan)
+- `inadvertent_imc` | الدخول غير المقصود في ظروف الطيران بالأجهزة | Inadvertent VFR flight into IMC
+- `dark_adaptation` | تكيف العين مع الظلام | Dark adaptation
+- `night_blind_spot` | النقطة العمياء الليلية | Night blind spot
+- `autokinesis` | الحركة الذاتية للضوء | Autokinesis
+- `false_horizon` | الأفق الكاذب | False horizon
+- `black_hole_approach` | خدعة الاقتراب فوق ثقب أسود | Black-hole approach illusion
+- `engine_failure_after_takeoff` | عطل المحرك بعد الإقلاع | Engine failure after takeoff
+- `impossible_turn` | الانعطاف للعودة إلى المدرج | Turnback after engine failure (the impossible turn)
+- `forced_landing` | الهبوط الاضطراري | Forced landing (emergency landing)
+- `partial_power_loss` | الفقد الجزئي للقدرة | Partial power loss
+- `best_glide_speed` | سرعة أفضل انزلاق | Best glide speed
+- `glide_range` | مدى الانزلاق | Glide range
+- `key_position` | النقطة المفتاحية | Key position (emergency landing pattern)
+- `smart_glide` | المساعد الذكي للانزلاق (Smart Glide) | Smart Glide (G1000 NXi-style emergency glide aid)
+- `engine_fire` | حريق المحرك | Engine fire
+- `electrical_fire` | الحريق الكهربائي | Electrical fire
+- `induction_fire` | حريق نظام السحب عند التشغيل | Induction system fire (engine fire during start)
+- `alternator_failure` | تعطل المولد | Alternator failure (loss of charging)
+- `stuck_microphone` | الميكروفون العالق | Stuck microphone
+- `emergency_descent` | الهبوط الاضطراري السريع | Emergency descent
+- `survival_kit` | عدة النجاة | Survival kit (survival gear)
+- `signal_mirror` | مرآة الإشارة | Signal mirror
+- `flotation_gear` | سترة النجاة | Flotation gear (life vest)
+- `hazard` | الخطر الكامن | Hazard
+- `risk_matrix` | مصفوفة تقييم المخاطر | Risk assessment matrix
+- `hazardous_attitude` | الموقف الذهني الخطر | Hazardous attitude
+- `decide_model` | نموذج DECIDE | DECIDE model
+- `three_p_model` | نموذج 3P | 3P model (Perceive, Process, Perform)
+- `hypoxic_hypoxia` | نقص الأكسجين بسبب الارتفاع | Hypoxic hypoxia
+- `stagnant_hypoxia` | نقص الأكسجين الركودي | Stagnant hypoxia
+- `histotoxic_hypoxia` | نقص الأكسجين النسيجي | Histotoxic hypoxia
+- `supplemental_oxygen` | الأكسجين الإضافي | Supplemental oxygen
+- `hyperventilation` | فرط التنفس | Hyperventilation
+- `middle_ear_block` | انسداد الأذن الوسطى والجيوب | Middle ear and sinus blockage
+- `vestibular_illusion` | خدعة الأذن الداخلية | Vestibular illusion
+- `the_leans` | خدعة الميلان | The leans
+- `graveyard_spiral` | الحلزون القاتل | Graveyard spiral
+
+## القطع (id | عربي) — من content/catalog/parts.json
+
+- `wing` الجناح العلوي المدعوم
+- `front_spar` العارضة الأمامية
+- `rear_spar` العارضة الخلفية
+- `wing_rib` ضلع الجناح
+- `wing_skin` قشرة الجناح
+- `wing_strut` دعامة الجناح
+- `wingtip` طرف الجناح
+- `fuselage` جسم الطائرة شبه الأحادي القشرة
+- `tailcone_bulkhead` الحاجز (حاجز مخروط الذيل)
+- `stringer` المقوّي الطولي
+- `firewall` الجدار الناري
+- `engine_mount` قاعدة المحرك
+- `windshield` الزجاج الأمامي
+- `cabin_door` باب المقصورة
+- `baggage_compartment` حجرة الأمتعة (المنطقتان 1 و2)
+- `seats_rails` المقاعد وسككها
+- `safety_belts` أحزمة الأمان وأحزمة الكتف
+- `control_lock` قفل أدوات التحكم
+- `cabin_heat_air_controls` أزرار تدفئة وتهوية المقصورة
+- `defroster_outlets` فتحات إزالة الضباب
+- `horizontal_stabilizer` المثبت الأفقي
+- `elevator` دفة الارتفاع (الرافع)
+- `elevator_trim_tab` لسان موازنة دفة الارتفاع
+- `vertical_stabilizer` المثبت العمودي (الزعنفة)
+- `rudder` دفة الاتجاه
+- `control_wheel` عجلة التحكم (المقود)
+- `rudder_pedals` دواسات دفة الاتجاه
+- `aileron` الجُنيح
+- `wing_flaps` القلّابات أحادية الشق
+- `flap_switch_indicator` ذراع مفتاح القلابات ومؤشر وضعها
+- `trim_wheel_indicator` عجلة الموازنة ومؤشرها
+- `control_cable` كابل التحكم
+- `pulley` البكرة
+- `bellcrank` الذراع الزاوي
+- `turnbuckle` وصلة الشد
+- `main_gear_strut` دعامة العجلة الرئيسية الفولاذية النابضية
+- `nose_gear_strut` دعامة العجلة الأمامية الممتصة للصدمات (هواء/زيت)
+- `steering_bungee` نابض التوجيه
+- `shimmy_damper` مخمد الاهتزاز
+- `nose_gear_fork` شوكة العجلة الأمامية
+- `main_wheel_tire` العجلة والإطار الرئيسي
+- `nose_wheel_tire` العجلة والإطار الأمامي
+- `wheel_fairing` غطاء العجلة الانسيابي
+- `disc_brake` مجموعة المكبح القرصي
+- `brake_master_cylinder` الأسطوانة الرئيسية للمكابح
+- `engine_io360` محرك لايكومنغ IO-360-L2A
+- `crankcase` علبة المرفق
+- `crankshaft` عمود المرفق
+- `camshaft` عمود الكامات
+- `connecting_rod` ذراع التوصيل
+- `piston_rings` المكبس والحلقات
+- `cylinder_assembly` مجموعة الأسطوانة
+- `valves` صمامات السحب والعادم
+- `rocker_box_cover` غطاء صندوق الأذرع المتأرجحة
+- `intercylinder_baffle` حاجز التبريد بين الأسطوانات
+- `intake_pipe` أنبوب السحب
+- `accessory_housing` علبة الملحقات
+- `tach_drive` محرك عداد الدورات
+- `oil_pump` مضخة الزيت
+- `oil_sump_screen` حوض الزيت ومصفاة الشفط
+- `oil_filler_dipstick` غطاء تعبئة الزيت ومقياس المستوى
+- `oil_filter` مرشح الزيت كامل التدفق
+- `oil_cooler` مبرّد الزيت
+- `oil_cooler_bypass_valve` صمام تجاوز مبرد الزيت
+- `fuel_tank` خزان الوقود المدمج في الجناح
+- `fuel_filler_cap` غطاء تعبئة الوقود المهوّى
+- `fuel_vent_line` خط تهوية الوقود مع صمام عدم الرجوع
+- `fuel_sampler_drain` كأس أخذ عينة الوقود وصمام التصريف
+- `fuel_selector_valve` صمام انتقاء خزان الوقود
+- `fuel_shutoff_valve` صمام قطع الوقود
+- `fuel_reservoir_tank` خزان الوقود الاحتياطي الصغير
+- `fuel_strainer` مصفاة الوقود
+- `aux_fuel_pump` مضخة الوقود الإضافية
+- `engine_fuel_pump` مضخة الوقود الميكانيكية
+- `fuel_air_control_unit` وحدة التحكم بالوقود والهواء (الحاقن)
+- `fuel_distribution_valve` صمام توزيع الوقود (المشعب)
+- `fuel_injection_nozzle` فوهة حقن الوقود
+- `induction_air_filter` مرشح هواء السحب
+- `air_box` صندوق الهواء
+- `alternate_air_door` باب الهواء البديل
+- `exhaust_riser` أنبوب العادم الصاعد
+- `muffler_heat_shroud` كاتم الصوت مع غلاف التسخين
+- `tailpipe` أنبوب العادم الخلفي
+- `cowling_baffling` غطاء المحرك والحواجز
+- `magnetos` المغناطيس (الماغنيتو) الأيسر والأيمن
+- `ignition_harness` حزمة أسلاك الإشعال
+- `spark_plug` شمعة الإشعال (البوجي)
+- `ignition_switch` مفتاح الإشعال
+- `starter_motor` محرك بادئ التشغيل (السلف)
+- `propeller` مروحة ماكولي ثابتة الخطوة
+- `spinner` مخروط المروحة
+- `battery` البطارية 24 فولت
+- `alternator_belt` المولد المتناوب (الدينمو) والسير
+- `alternator_control_unit` وحدة تحكم المولد
+- `power_distribution_jbox` وحدة توزيع الطاقة
+- `master_avionics_switches` المفتاح الرئيسي ومفتاح الإلكترونيات
+- `external_power_receptacle` مقبس الطاقة الخارجية
+- `pitot_static` أنبوب بيتو المسخّن وفتحة الضغط الساكن
+- `g1000_displays_gi275` شاشات G1000 NXi والجهاز الاحتياطي GI 275
+- `elt` جهاز إرسال تحديد الموقع في الطوارئ
+
+## نقاط القمرة (الملحق D، استخدم المعرفات الإنجليزية الصغيرة فقط)
+
+NXi (الشاشات والإطار): pfd (GDU 1050)، mfd (GDU 1054/1054B)، audio_panel (GMA 1347 مع display_backup الأحمر)، standby_2017_2022 (سرعة وموقف وارتفاع ميكانيكية)، standby_gi275 (2023+)، afcs_keys على إطار MFD (AP، FD، NAV، ALT، VS، FLC، HDG، APR، VNV، NOSE UP، NOSE DN؛ مواقعها needs_review)، ga_button، aoa_indicator، magnetic_compass.
+أزرار الإطار (مرقمة في دليل NXi): nav_vol_id، nav_ff_transfer، nav_knob، hdg_knob (MFD)، joystick (مدى الخريطة والتحريك)، crs_baro، com_knob، com_ff_transfer (EMERG)، com_vol_sq، direct_to، fpl، clr (DFLT MAP)، menu، proc، ent، fms_knob، alt_knob (MFD). أزرار PFD السفلية (softkeys): PFD Opt، Map/HSI، TMR/REF، CDI، OBS، XPDR، Nearest، ADF/DME.
+عناصر PFD: attitude (سلم الميل، مؤشر الانعطاف الثابت، مثلث الانزلاق)، airspeed_tape (شريط ألوان، علامات V-speeds، سهم الاتجاه)، altitude_tape (علامة الارتفاع المختار، BARO)، hsi (علامة الاتجاه، المسار المختار، CDI). شريط EIS لطائرة 172S: RPM، FFLOW GPH، OIL PSI، OIL °F، FUEL QTY GAL، EGT/CHT، BUS VOLTS M/E، BATT AMPS M/S.
+اللوحة السفلى والمنصة (المرجع Figure 7-2 في NAV3-IM مع تعديلات NXi: إزالة KAP 140 ونقل مفاتيح AFCS إلى إطار MFD، واستبدال الأجهزة الاحتياطية بـGI 275 في 2023+): master_switch (ALT/BAT)، stby_batt_switch مع مصباح الاختبار، avionics_switch (BUS 1/2)، dimming_panel، ap_trim_disconnect، mic_switch، electrical_switches (الأضواء وتسخين البيتو؛ الترتيب needs_review)، elt_remote، hour_meter، cabin_heat، cabin_air، flap_lever_indicator، mixture (زر قفل)، throttle (قفل احتكاك)، fuel_shutoff_valve، fuel_selector (BOTH/LEFT/RIGHT)، power_outlet_12v_10a، aux_audio_jack، trim_wheel_indicator، alt_static_valve، cb_ess_bus، chart_light_dimmer، cb_avn_bus1، cb_avn_bus2، parking_brake، cb_bus1، cb_bus2، cb_xfeed، ignition_switch (MAGNETOS، مع ملاحظة dual EIS في 2026+)، hand_mic، control_wheel (PTT، CWS، فصل الطيار الآلي والتريم).
+الكلاسيكية (من IM التناظري 2004): asi (نافذة TAS)، ai (فاكيوم)، altimeter (ثلاث إبر ونافذة Kollsman، والزر أسفل يسار)، turn_coordinator (كهربائي مع الكرة)، heading_indicator (فاكيوم، زر البطاقة أسفل يسار، وزر العلامة أسفل يمين)، vsi، ammeter_vacuum (أسفل يسار اللوحة)، clock_oat_voltmeter (أعلى يسار)، annunciators (VOLTS أحمر تحت 24.5 V، وL VAC/VAC R كهرماني)، tach، oil_temp_press، fuel_qty_l_r، egt، light_switches_breakers (أسفل يسار، للأعلى تشغيل)، pitot_heat، alt_static (تحت الخانق)، dimmers (GLARESHIELD وPEDESTAL وPANEL وRADIO)، cabin_heat_air، elt_remote (أعلى وسط لوحة المساعد)، radio_stack (KX-155A Nav/Com، وKT-76C transponder، وKMA-26 audio). مواضع عدادات المحرك وفروق 172N/P needs_review.
+التسلسل المرجعي لقائمة «قبل التشغيل/التشغيل» (NXi مع GI 275؛ للمرجع فقط، أعد صياغته بكلماتك) [CAPCL]: الفحص الخارجي مكتمل، وإحاطة الركاب، والمقاعد والأحزمة، واختبار الفرامل وتثبيتها، والقواطع كلها داخلة، والمعدات الكهربائية مطفأة، وAVIONICS مطفأ، ومنتقي الوقود على BOTH، وصمام القطع مدفوع للداخل. ثم: الخانق مفتوح ربع إنش، والخليط على القطع، واختبار STBY BATT لمدة 10 ثوانٍ (المصباح الأخضر يبقى مضيئاً) ثم ARM والتأكد من تشغيل PFD، ولا علامات X حمراء على مؤشرات المحرك، وE BUS 24 V أو أكثر، وM BUS 1.5 V أو أقل، وBATT S تُظهر تفريغاً، ومنطقة المروحة خالية، وMASTER تشغيل، والمنارة تشغيل. للمحرك البارد فقط: مضخة الوقود تشغيل، والخليط غني حتى يستقر تدفق الوقود ثم قطع، والمضخة إطفاء. ثم MAGNETOS على START، وتقديم الخليط عند الدوران، وفحص ضغط الزيت، والأمبير موجب، وLOW VOLTS منطفئ، وأضواء الملاحة، وAVIONICS تشغيل، وفحص قاعدة بيانات MFD ثم ENT، وESP حسب الرغبة، وتصفير مجمّع الوقود، وضبط مقياسي الارتفاع (PFD والاحتياطي) والترانسبوندر، والقلابات للأعلى، وتحرير فرامل الوقوف.
+
+## المخططات (diagram)
+
+four_forces, airfoil_aoa, control_surfaces, cable_pulley_bellcrank, fuel_system_172s, electrical_bus_172s, pitot_static, vacuum_system, four_stroke_cycle, engine_layout_io360, oil_system, ignition_system, landing_gear_172, traffic_pattern, airspace_classes, wind_triangle, weight_balance_cg, vsi_lag, turn_coordinator, inspection_groups, corrosion_types, safety_wire, rivet_types, semi_monocoque, load_factor, density_altitude, stall_progression, crosswind_components, maintenance_docs, airworthiness_chain
+
+## needs_review_seed (لا تُعرض كحقائق مؤكدة)
+
+ابدأ هذه بحالة needs_review، ولا تعرضها كحقائق مؤكدة:
+- قيم TCDS 3A12: مدى حركة الأسطح (الجنيحات والارتفاع والاتجاه والتريم)، ومدى مركز الثقل، ونقطة الإسناد، ووسيلة التسوية، وآخر مراجعة (من FAA DRS).
+- رقم TBO لمحرك IO-360-L2A (من SI 1009BF؛ ذكر بحث سابق خياراً بـ2,600 ساعة للمحركات الجديدة ولم يُعَد التحقق منه).
+- عناوين فصول AC 43.13-1B من 8 إلى 13.
+- نوع ELT وتردد 406 MHz في طائرات 172S الحالية (IM 2004 يذكر 121.5 و243.0 MHz).
+- GMA 1360 مقابل GMA 1347 في طائرات NXi الجديدة، ومواقع مفاتيح AFCS على الإطار، وترتيب وتسميات مفاتيح الأضواء وتسخين البيتو في NXi، ووظائف وحجم GI 275 في تركيب 172، وشكل مفتاح التشغيل مع dual EIS. لا دليل على استخدام GDU 1060 في 172.
+- مطابقة سرعات وحدود IM 2004 لـPOH طائرات NXi الحالية.
+- كل أرقام 172N/P: السرعات، والوقود، والقلابات، ولوحة العدادات، ومواقع عدادات المحرك، والكاربوريتر وتسخينه، والـprimer، ومنتقي الوقود بموقع OFF في طرازات ما قبل 1996.
+- اعتماد 172S للدوران اللولبي المقصود في فئة utility: لا تذكره أصلاً.
+- أرقام فقرات Part 61 وPart 91 (61.23، 61.56، 61.57، 91.103، 91.151، 91.155، 91.205، 91.213): تحقق منها في eCFR قبل الاستشهاد. وتاريخ نفاذ ACS 6C (المنشور مؤرخ November 2023).
+- أبعاد الطائرات لضبط المقياس (باع جناح 172 نحو 11 m، و737-800 نحو 35.8 m، وA380 نحو 79.8 m، و747-400 نحو 64.4 m)، ونوع مقطع جناح 172.
+- حدود تسوية المروحة، ونقاط الرفع (jack points)، وعزوم الشد، وتوترات الكابلات، وأرقام القطع: كلها في وثائق مدفوعة، فلا تنشرها.
+- القطع المعلّمة verify في الملحق C.
+- تفاصيل 737 NG و747-8، وأسماء شاشات A380 (PFD وND وEWD وSD وMFD وOIT)، وتسمية KCCU.
+- كل مصطلح عربي في glossary اقتراح إلى أن يُطابَق مع «المعجم الموحد لمصطلحات الطيران المدني» (ALECSO مع المنظمة العربية للطيران المدني ACAO، 1,950 مصطلحاً) أو وثائق ICAO العربية.
+
+## قواعد ثابتة من البرومبت
+- إخلاء كل درس يعرضه الموقع (disclaimer:true).
+- لا شعارات، لا أرقام قطع P/N، لا نسخ حرفي من Cessna/Garmin/Lycoming، لا قوائم فحص منسوخة.
+- لوائح FAA نموذج مرجعي؛ السلطة المحلية (مثل سلطة الطيران المدني العراقية) قد تختلف.
+- لا تذكر اعتماد 172S للدوران اللولبي المقصود.
+- G1000: اكتب «G1000 NXi-style» عند وصف الواجهة؛ Garmin وG1000 علامتان تجاريتان.

@@ -1,5 +1,5 @@
 /* ---------- notebook (v36, prefix nb): a separate tab for notes: freehand drawing, text boxes, and audio / video recordings, all kept on this device.
-   Drawing is stored as strokes (normalised points), not pixels: it scales to any screen, undo / redo is exact, and a page is a few kilobytes. Text boxes are real <textarea>s (they are the accessible way to write).
+   Drawing is stored as strokes (normalised points), not pixels: it scales to any screen, undo / redo is exact, and a page is a few kilobytes. Text boxes are real <textarea dir="auto">s (they are the accessible way to write).
    Pages and recordings live in IndexedDB ("birjis-notes"); with no IndexedDB the notebook still works for the session and says so. Recording uses getUserMedia + MediaRecorder; when the browser or the
    embedding page blocks the camera / microphone, a file picker (the phone's own recorder) takes its place. Nothing leaves the device. Tab "notes" in the "learn" group (p1s.html, p4s.js renderTab). ---------- */
 const NB={murl:{},db:null,mem:{pages:new Map(),media:new Map()},pages:[],cur:null,tool:"pen",color:"#FAFAFA",size:6,strokes:[],redo:[],texts:[],media:[],urls:[],rec:null,drawing:null,saveT:0,root:null,cv:null,dpr:1,facing:"user",msg:""};
@@ -165,7 +165,7 @@ function nbAddText(pt){
 function nbRenderTexts(focusId){
   const b=document.getElementById("nbBoard"); if(!b) return; b.querySelectorAll(".nbT").forEach(e=>e.remove()); const hf=nbHf(), top=t=>t.y/hf*100+"%";   /* y is in base heights */
   NB.texts.forEach(t=>{ const d=document.createElement("div"); d.className="nbT"; d.dataset.id=t.id; d.style.cssText=`left:${t.x*100}%;top:${top(t)};width:${t.w*100}%;--c:${t.c};--fz:${t.s}cqw`;
-    d.innerHTML=`<button type="button" class="h" aria-label="تحريك النص: اسحبه، أو استعمل الأسهم" title="تحريك">⠿</button><button type="button" class="x" aria-label="حذف هذا النص" title="حذف">×</button><textarea rows="1" aria-label="نص الملاحظة" placeholder="اكتب هنا"></textarea>`;
+    d.innerHTML=`<button type="button" class="h" aria-label="تحريك النص: اسحبه، أو استعمل الأسهم" title="تحريك">⠿</button><button type="button" class="x" aria-label="حذف هذا النص" title="حذف">×</button><textarea dir="auto" rows="1" aria-label="نص الملاحظة" placeholder="اكتب هنا"></textarea>`;
     const ta=d.querySelector("textarea"); ta.value=t.v; const fit=()=>{ ta.style.height="auto"; ta.style.height=ta.scrollHeight+"px"; };
     ta.addEventListener("input",()=>{ t.v=ta.value; fit(); nbDirty(); }); b.appendChild(d); fit();
     d.querySelector(".x").addEventListener("click",()=>{ NB.texts=NB.texts.filter(q=>q!==t); d.remove(); nbDirty(); });
@@ -186,16 +186,41 @@ function nbExport(){
   const ink=document.createElement("canvas"); ink.width=W; ink.height=H; const gi=ink.getContext("2d"); NB.strokes.forEach(s=>nbStroke(gi,s,W,Hb)); g.drawImage(ink,0,0);
   NB.texts.forEach(t=>{ g.fillStyle=t.c; g.font=`600 ${t.s/100*W}px sans-serif`; g.textBaseline="top"; g.direction=document.documentElement.dir==="ltr"?"ltr":"rtl"; const lh=t.s/100*W*1.35, mw=t.w*W; let y=t.y*Hb+4;
     String(t.v).split("\n").forEach(line=>{ let cur=""; line.split(" ").forEach(wd=>{ const tr=cur?cur+" "+wd:wd; if(g.measureText(tr).width>mw&&cur){ g.textAlign=g.direction==="rtl"?"right":"left"; g.fillText(cur,g.direction==="rtl"?t.x*W+mw:t.x*W,y); y+=lh; cur=wd; } else cur=tr; }); g.textAlign=g.direction==="rtl"?"right":"left"; g.fillText(cur,g.direction==="rtl"?t.x*W+mw:t.x*W,y); y+=lh; }); });
-  c.toBlob(b=>{ if(!b) return; nbShowPng(URL.createObjectURL(b)); },"image/png");
+  c.toBlob(b=>{ if(!b) return; nbShowPng(URL.createObjectURL(b),b); },"image/png");
+}
+/* ---- saving a file in a Claude copy ----
+   Inside the Claude artifact viewer a plain download link does nothing. A Claude copy (window.claude.use exists) asks once, at start,
+   for the viewer's downloads capability; when it is granted, the notebook's download links save through it (dl.save, called in the
+   click itself, with the file's own Blob). On the website (no window.claude) and wherever the capability is not granted (null), the
+   links work exactly as before. The viewer confirms each save and may decline (nothing is said then); another refusal shows one
+   line, and a refusal that means the capability is gone hands later clicks back to the plain links. */
+const NBDL={dl:null};
+try{ if(window.claude&&typeof window.claude.use==="function") Promise.resolve(window.claude.use("downloads")).then(d=>{ NBDL.dl=d||null; },()=>{ NBDL.dl=null; }); }catch(e){}
+const NB_DLMSG={busy:"طلب حفظ آخر مفتوح الآن. أكمله ثم أعد المحاولة.",fail:"تعذّر حفظ الملف هنا.",type:"هذا النوع من الملفات لا يُحفظ داخل هذه الصفحة."};
+ilExtra([[NB_DLMSG.busy,"Another save is open. Finish it, then try again."],[NB_DLMSG.fail,"The file could not be saved here."],[NB_DLMSG.type,"This kind of file cannot be saved from this page."]]);
+/* an attachment's file name ends in the extension of its type (video/quicktime is .mov, audio/mpeg .mp3, audio/mp4 .m4a), not in the
+   type's second half (".quicktime", ".mpeg"), so the downloads capability's allow-list and the phone's player both know it */
+const NB_EXT={"video/webm":"webm","video/mp4":"mp4","video/quicktime":"mov","video/x-matroska":"mkv","audio/webm":"webm","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/m4a":"m4a",
+  "audio/aac":"aac","audio/mpeg":"mp3","audio/mp3":"mp3","audio/ogg":"ogg","audio/wav":"wav","audio/x-wav":"wav","audio/wave":"wav","image/jpeg":"jpeg","image/png":"png","image/webp":"webp",
+  "image/gif":"gif","image/heic":"heic","image/heif":"heif","image/svg+xml":"svg"};
+function nbExt(mime){ const t=String(mime||"").split(";")[0].trim().toLowerCase(); return NB_EXT[t]||((t.split("/")[1]||"").replace(/^x-/,"").replace(/[^a-z0-9]/g,"").slice(0,5))||"webm"; }
+/* true when the click was taken over (the link's own download is prevented); say(text) shows a refusal where the link is */
+function nbDlSave(e,filename,blob,say){
+  const dl=NBDL.dl; if(!dl||typeof dl.save!=="function"||!blob) return false; e.preventDefault();
+  const no=er=>{ const c=er&&er.code; if(c==="declined") return; if(/^(unavailable|not_granted|capability_disabled|capability_removed|host_unavailable)$/.test(c||"")) NBDL.dl=null;
+    try{ say(c==="rate_limited"?NB_DLMSG.busy:/^(rejected_extension|extension_not_enabled|not_signed)$/.test(c||"")?NB_DLMSG.type:NB_DLMSG.fail); }catch(x){} };   /* a type this page cannot hand over (.ogg, .heic; a .mov it did not sign) */
+  try{ Promise.resolve(dl.save({filename,data:blob})).catch(no); }catch(er){ no(er); }
+  return true;
 }
 /* the exported page opens in a small dialog: a download link, and the picture itself to press-and-hold (inside the Claude artifact viewer, and in some phone browsers, a plain download does nothing) */
-function nbShowPng(url){
+function nbShowPng(url,blob){
   const old=document.getElementById("nbPngDlg"); if(old) old.remove();
   const d=document.createElement("div"); d.id="nbPngDlg"; d.className="nbPngDlg"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-label","صورة الصفحة");
   d.innerHTML=`<div class="nbPngBox"><img alt="صورة الدفتر المصدّرة" src="${url}"><p class="status">إذا ما نزل الملف (بعض الصفحات والمتصفحات لا تسمح بالتنزيل): اضغط مطوّلاً على الصورة واختر حفظ الصورة.</p><div class="nbPngAct"><a class="btn pri" id="nbPngDl" download="birjis-note.png" href="${url}">تنزيل</a><button type="button" class="btn" id="nbPngX">إغلاق</button></div></div>`;
   document.body.appendChild(d);
   const close=()=>{ d.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); try{ const b=document.getElementById("nbPng"); if(b) b.focus(); }catch(e){} };
   d.querySelector("#nbPngX").addEventListener("click",close); d.addEventListener("click",e=>{ if(e.target===d) close(); });
+  d.querySelector("#nbPngDl").addEventListener("click",e=>{ nbDlSave(e,"birjis-note.png",blob,t=>{ const p=d.querySelector(".status"); if(p) p.textContent=t; }); });
   d.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key==="Tab"){ const a=d.querySelector("#nbPngDl"), x=d.querySelector("#nbPngX"), on=document.activeElement; if(e.shiftKey&&on===a){ e.preventDefault(); x.focus(); } else if(!e.shiftKey&&on===x){ e.preventDefault(); a.focus(); } } });
   d.querySelector("#nbPngDl").focus();
 }
@@ -237,8 +262,8 @@ async function nbLoadMedia(){
   NB.urls.forEach(u=>URL.revokeObjectURL(u)); NB.urls=[]; const ul=document.getElementById("nbList"); if(!ul||!NB.cur) return; const ms=await nbMediaOf(NB.cur.id); if(!nbSelf()) return; NB.media=ms;
   const f=new Intl.DateTimeFormat(document.documentElement.lang==="en"?"en":"ar",{hour:"2-digit",minute:"2-digit"});
   ul.innerHTML=""; NB.murl={}; if(!ms.length){ ul.innerHTML=`<li class="nbNote">لا توجد مرفقات بهذه الصفحة بعد.</li>`; nbRenderImgs(); return; }
-  ms.forEach((m,i)=>{ const url=URL.createObjectURL(m.blob); NB.urls.push(url); NB.murl[m.id]=url; const li=document.createElement("li"), ext=(m.mime.split(";")[0].split("/")[1]||"webm").replace("x-",""), wd=m.kind==="video"?"فيديو":m.kind==="image"?"صورة":"صوت", nm=wd+" "+(i+1);
-    li.innerHTML=`<div class="m"><span><span>${wd}</span> ${i+1} · ${f.format(new Date(m.t))}${m.dur?" · "+nbFmt(m.dur):""}</span><span><a class="btn" download="birjis-${m.kind}-${i+1}.${ext}" href="${url}">تنزيل</a> <button type="button" class="btn" data-nbdel="${m.id}">حذف</button></span></div>${m.kind==="video"?`<video controls playsinline preload="metadata" src="${url}" aria-label="${nm}"></video>`:m.kind==="image"?`<img class="nbTh" src="${url}" alt="${nm}">`:`<audio controls preload="metadata" src="${url}" aria-label="${nm}"></audio>`}`; ul.appendChild(li); });
+  ms.forEach((m,i)=>{ const url=URL.createObjectURL(m.blob); NB.urls.push(url); NB.murl[m.id]=url; const li=document.createElement("li"), ext=nbExt(m.mime), wd=m.kind==="video"?"فيديو":m.kind==="image"?"صورة":"صوت", nm=wd+" "+(i+1);
+    li.innerHTML=`<div class="m"><span><span>${wd}</span> ${i+1} · ${f.format(new Date(m.t))}${m.dur?" · "+nbFmt(m.dur):""}</span><span><a class="btn" download="birjis-${m.kind}-${i+1}.${ext}" href="${url}" data-nbm="${m.id}">تنزيل</a> <button type="button" class="btn" data-nbdel="${m.id}">حذف</button></span></div>${m.kind==="video"?`<video controls playsinline preload="metadata" src="${url}" aria-label="${nm}"></video>`:m.kind==="image"?`<img class="nbTh" src="${url}" alt="${nm}">`:`<audio controls preload="metadata" src="${url}" aria-label="${nm}"></audio>`}`; ul.appendChild(li); });
   nbRenderImgs();
 }
 /* ---- pictures (v37) ---- */
@@ -275,7 +300,7 @@ async function nbFromView(){
   if(typeof GL==="undefined"||!GL||typeof GL.snap!=="function") return; let c=null; try{ c=GL.snap(1600); }catch(e){ c=null; }
   if(!c){ try{ alert("تعذّر التقاط صورة المجسّم."); }catch(e){} return; }
   const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)); if(!blob) return;
-  const en=document.documentElement.lang==="en", an=S.ac==="a380"?"Airbus A380-800":S.ac==="b747"?"Boeing 747-400":"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
+  const en=document.documentElement.lang==="en", an=(AC[S.ac]&&AC[S.ac].name)||"Boeing 737-800", P=S.sel&&typeof PARTS!=="undefined"&&PARTS[S.sel], pn=P?((en&&P.en)||P.short||P.ar||""):"";
   try{ if(NB.root&&NB.cur) await nbSave(); }catch(e){}
   await nbPageFromImage(blob,pn?pn+" · "+an:an,c.width/c.height,"لقطة من المجسّم الثلاثي الأبعاد"); setTab("notes");
 }
@@ -301,6 +326,7 @@ function nbBind(root){
   q("#nbTitle").addEventListener("input",e=>{ NB.cur.title=e.target.value; nbFillPick(); nbDirty(); });
   q("#nbRA").addEventListener("click",()=>nbRecStart("audio")); q("#nbRV").addEventListener("click",()=>nbRecStart("video"));
   q("#nbCam").addEventListener("click",()=>{ const R=NB.rec; if(!R||R.kind!=="video") return; NB.facing=NB.facing==="user"?"environment":"user"; nbRecStop(); setTimeout(()=>nbRecStart("video"),400); });
+  q("#nbList").addEventListener("click",e=>{ const a=e.target.closest("a[data-nbm]"); if(!a) return; const m=NB.media.find(x=>x.id===a.dataset.nbm); if(m) nbDlSave(e,a.getAttribute("download"),m.blob,nbStatus); });
   q("#nbList").addEventListener("click",async e=>{ const b=e.target.closest("[data-nbdel]"); if(!b) return; const id=b.dataset.nbdel, m=NB.media.find(x=>x.id===id); if(!confirm(m&&m.kind==="image"?"حذف هذه الصورة من الصفحة؟":"حذف هذا التسجيل؟")) return;
     await nbDelMedia(id); if(NB.cur&&NB.cur.imgs&&NB.cur.imgs.some(i=>i.id===id)){ NB.cur.imgs=NB.cur.imgs.filter(i=>i.id!==id); await nbSave(); } nbLoadMedia(); });
   nbButtons();

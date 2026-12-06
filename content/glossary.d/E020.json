@@ -1,0 +1,5 @@
+[
+ {"id": "station", "en": "Station (fuselage station, STA)", "ar": "المحطة", "ata": "06", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موقع طولي يُعبَّر عنه بالمسافة من نقطة الإسناد"},
+ {"id": "butt_line", "en": "Butt line (BL)", "ar": "الخط الجانبي", "ata": "06", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البعد يميناً أو يساراً عن خط منتصف الطائرة"},
+ {"id": "water_line", "en": "Water line (WL)", "ar": "خط المنسوب", "ata": "06", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الارتفاع عن مستوى مرجعي أفقي"}
+]

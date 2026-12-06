@@ -1,0 +1,51 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "content/c172/cockpit-modes.json: the paid texts of the cockpit modes (served by /api/cockpit/1 only)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["sources", "facts_used", "checklist", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "failures"],
+ "properties": {
+  "note": { "type": "string" },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": { "type": "object", "required": ["id", "loc"], "additionalProperties": false, "properties": { "id": { "type": "string", "minLength": 1 }, "loc": { "type": "string" } } }
+  },
+  "facts_used": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+  "checklist": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["panels", "hotspots", "phase_ar", "step_ar"],
+    "properties": {
+     "panels": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["nxi", "classic"] } },
+     "hotspots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "nxi": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "classic": { "type": "string", "pattern": "^[a-z0-9_]+$" } }
+     },
+     "phase_ar": { "type": "string", "minLength": 1 },
+     "step_ar": { "type": "string", "minLength": 1 }
+    }
+   }
+  },
+  "sim_intro_ar": { "type": "string", "minLength": 1 },
+  "sim_realign_ar": { "type": "string", "minLength": 1 },
+  "fail_intro_ar": { "type": "string", "minLength": 1 },
+  "failures": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["alt_static", "vac", "backup"],
+   "properties": {
+    "alt_static": { "$ref": "#/definitions/failure" },
+    "vac": { "$ref": "#/definitions/failure" },
+    "backup": { "$ref": "#/definitions/failure" }
+   }
+  }
+ },
+ "definitions": {
+  "failure": { "type": "object", "additionalProperties": false, "required": ["effect_ar"], "properties": { "effect_ar": { "type": "string", "minLength": 1 } } }
+ }
+}

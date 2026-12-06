@@ -1,0 +1,10 @@
+[
+ {"id": "static_stability", "en": "Static stability", "ar": "الاستقرار الساكن", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الميل الأول للطائرة بعد الاضطراب"},
+ {"id": "dynamic_stability", "en": "Dynamic stability", "ar": "الاستقرار الديناميكي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سلوك الطائرة مع الوقت بعد الاضطراب"},
+ {"id": "longitudinal_stability", "en": "Longitudinal stability (pitch)", "ar": "الاستقرار الطولي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حول المحور العرضي"},
+ {"id": "directional_stability", "en": "Directional stability (yaw)", "ar": "الاستقرار الاتجاهي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حول المحور العمودي"},
+ {"id": "lateral_stability", "en": "Lateral stability (roll)", "ar": "الاستقرار الجانبي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حول المحور الطولي"},
+ {"id": "dihedral", "en": "Dihedral", "ar": "الزاوية الزوجية للجناح", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل الجناح نحو الأعلى من الجذر إلى الطرف"},
+ {"id": "arm", "en": "Arm (moment arm)", "ar": "الذراع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البعد الأفقي عن نقطة الإسناد في حساب الوزن والاتزان"},
+ {"id": "moment", "en": "Moment", "ar": "العزم", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الوزن مضروباً في الذراع"}
+]

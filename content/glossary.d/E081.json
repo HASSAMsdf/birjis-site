@@ -1,0 +1,7 @@
+[
+ {"id": "exhaust_shroud_heater", "en": "Exhaust shroud heater", "ar": "التدفئة بغلاف العادم", "ata": "21", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cabin_heat_valve", "en": "Cabin heat valve (firewall shutoff valve)", "ar": "صمام التدفئة عند الجدار الناري", "ata": "21", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fresh_air_vent", "en": "Fresh-air ventilator (overhead vent)", "ar": "فتحة الهواء النقي القابلة للتوجيه", "ata": "21", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "defroster", "en": "Windshield defroster (defogger)", "ar": "مزيل الضباب عن الزجاج الأمامي", "ata": "21", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flexible_air_duct", "en": "Flexible air duct (SCAT-type hose)", "ar": "أنبوب الهواء المرن", "ata": "21", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

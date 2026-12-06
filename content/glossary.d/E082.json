@@ -1,0 +1,7 @@
+[
+ {"id": "fuel_quantity_indicator", "en": "Fuel quantity indicator (gauge)", "ar": "مؤشر كمية الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "variable_resistor", "en": "Variable resistor (rheostat / potentiometer)", "ar": "المقاومة المتغيرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "capacitance_fuel_gauge", "en": "Capacitance-type fuel quantity system", "ar": "مقياس الوقود السعوي", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_quantity_calibration", "en": "Fuel quantity calibration", "ar": "معايرة مؤشر كمية الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "low_fuel_annunciation", "en": "Low fuel annunciation", "ar": "تنبيه انخفاض الوقود", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

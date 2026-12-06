@@ -41,6 +41,16 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   });
   await run('no WebGL', pg => pg.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return /webgl/i.test(k) ? null : g.call(this, k, o); }; }), async pg => {
     const c = await card(pg); ok(c.shown && /WebGL/.test(c.text) && c.flat && !c.gl, 'no WebGL: card + 2D drawing ' + JSON.stringify(c));
+    // every aircraft's 2D drawing ends above the floating toolbar on a phone: no outline (the tail included) lies under it
+    await pg.click('#glFailOk');
+    for (const ac of ['a380', 'b737', 'b747', 'c172']) {
+      await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(400);
+      const u = await pg.evaluate(() => { document.getElementById('view').scrollIntoView({ block: 'center' }); const d = document.querySelector('#view .dock').getBoundingClientRect(), out = [];
+        document.querySelectorAll('#flat .layer-ext .hs:not(.hit)').forEach((e) => { const q = e.getBoundingClientRect(); if ((q.width || q.height) && q.bottom > d.top && q.top < d.bottom && q.right > d.left && q.left < d.right) out.push(e.dataset.id); });
+        return { n: document.querySelectorAll('#flat .layer-ext .hs').length, under: [...new Set(out)] }; });
+      ok(u.n > 10 && !u.under.length, `no WebGL, ${ac}: no part of the 2D drawing under the toolbar ` + JSON.stringify(u));
+    }
+    await pg.evaluate('setAc("a380")'); await pg.waitForTimeout(300);
   });
   await run('English', pg => pg.route('**/vendor/three-r128.min.js', r => r.abort('failed')), async pg => {
     await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(700);

@@ -1,0 +1,10 @@
+[
+ {"id": "breaker_points", "en": "Breaker points (magneto contact points)", "ar": "نقاط القاطع (البلاتين)", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magneto_capacitor", "en": "Magneto capacitor (condenser)", "ar": "مكثف المغناطيس", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "distributor", "en": "Distributor (magneto rotor and block)", "ar": "الموزّع", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "impulse_coupling", "en": "Impulse coupling", "ar": "وصلة الدفع", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magneto_timing", "en": "Magneto-to-engine timing", "ar": "توقيت المغناطيس على المحرك", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "e_gap", "en": "E-gap (internal magneto timing)", "ar": "فجوة E (التوقيت الداخلي للمغناطيس)", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ignition_harness", "en": "Ignition harness (shielded high-tension leads)", "ar": "حزمة أسلاك الإشعال", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "carbon_tracking", "en": "Carbon tracking (flashover path)", "ar": "مسار الكربون", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

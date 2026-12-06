@@ -2,10 +2,11 @@
 function syncDock(){
   $("#bXray").setAttribute("aria-pressed", S.xray);
   $("#bExplode").setAttribute("aria-pressed", S.exT>0.5);
-  $("#bFlow").setAttribute("aria-pressed", S.flow);
+  $("#bFlow").setAttribute("aria-pressed", S.flow); $("#bFlow").disabled=!GLOK;   /* (c7, E4) the Cessna has its own airflow lanes (186p c7xFlow) */
   $("#bPlayAll").setAttribute("aria-pressed", S.playAll);
   $("#bPlayAll .bl").textContent = S.playAll ? "إيقاف كل الحركات" : "تشغيل كل الحركات"; $("#bPlayAll").title=$("#bPlayAll .bl").textContent;
   $("#bLivery").value = S.livery;
+  if(GLOK&&GL&&GL.quality) $("#bQual").value = GL.quality().mode;   /* (R031) */
 }
 let exRunning=false;
 function exLoop(){
@@ -22,6 +23,9 @@ $("#bXray").addEventListener("click",()=>{ S.xray=!S.xray; S.xrayAuto=false; syn
 $("#bFlow").addEventListener("click",()=>{ S.flow=!S.flow; syncDock(); if(GLOK) GL.setFlow(S.flow); });
 $("#bEnv").addEventListener("change",e=>{ if(GLOK){ GL.setEnv(e.target.value); GL.kick(); } });
 $("#bLivery").addEventListener("change",e=>{ S.livery=e.target.value; if(GLOK){ GL.sync(); GL.kick(); } });
+/* (R031) the viewer's quality: «تلقائي» (auto: by the device, stepping down when it cannot keep up) or a level kept as picked (052 GL.quality) */
+$("#bQual").addEventListener("change",e=>{ if(GLOK){ GL.quality(e.target.value); GL.kick(); } });
+ilExtra([["جودة العرض","Display quality"],["تلقائي","Auto"],["عالية","High"],["متوسطة","Medium"],["منخفضة","Low"]]);
 $("#bReset").addEventListener("click",()=>{ if(GLOK) GL.reset(); $("#bView").value="three"; });
 $("#bPlayAll").addEventListener("click",()=>{
   if(!GLOK) return;
@@ -30,7 +34,7 @@ $("#bPlayAll").addEventListener("click",()=>{
 });
 $("#bView").addEventListener("change",e=>{
   if(!GLOK) return;
-  if(e.target.value==="engine") GL.focus(ENG, engXR()); else GL.setView(e.target.value);
+  if(e.target.value==="engine") GL.focus(engIds(), engXR()); else GL.setView(e.target.value);
   GL.kick();
 });
 function fsOn(){ return $view.classList.contains("fsx"); }
@@ -43,3 +47,18 @@ function fsSet(on){
 $("#bFull").addEventListener("click",()=>fsSet(!fsOn()));
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && fsOn()) fsSet(false); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && fsOn()) fsSet(false); });
+/* the dock is one row that must fit the 3D view: where its labels make it wider than the view (English at 1280 px beside the parts
+   list: «Reset view» stuck out at one end and «To notebook» was cut at the other), the labels of «ملء الشاشة» and «إلى الدفتر» go
+   first (.tight), then every label (.tight2). The buttons keep their icons, titles and screen-reader names; where the row fits
+   (Arabic at 1280, every phone), nothing changes. Measured again when the view, the language or a label changes */
+(function(){
+  const d=document.querySelector(".view .dock"); if(!d) return;
+  let raf=0;
+  const over=()=>d.scrollWidth>d.clientWidth+1;
+  const fit=()=>{ raf=0; d.classList.remove("tight","tight2"); if(!over()) return; d.classList.add("tight"); if(over()) d.classList.add("tight2"); };
+  const q=()=>{ if(!raf) raf=requestAnimationFrame(fit); };
+  window.addEventListener("resize",q); document.addEventListener("il-lang",q);
+  try{ new ResizeObserver(q).observe(d.parentElement); }catch(e){}
+  try{ new MutationObserver(q).observe(d,{subtree:true,childList:true,characterData:true}); }catch(e){}   /* the English layer rewrites the labels after "il-lang" */
+  q();
+})();

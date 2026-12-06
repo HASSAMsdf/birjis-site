@@ -1,0 +1,9 @@
+[
+ {"id": "beacon_light", "en": "Beacon light (aircraft rotating or flashing beacon)", "ar": "المنارة الوامضة للطائرة", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "strobe_light", "en": "Strobe light (white anticollision light)", "ar": "ضوء الوميض", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "landing_light", "en": "Landing light", "ar": "ضوء الهبوط", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "taxi_light", "en": "Taxi light", "ar": "ضوء التدرج", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "recognition_light", "en": "Recognition light", "ar": "ضوء التعرف", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "strobe_power_supply", "en": "Strobe power supply (high-voltage capacitor unit)", "ar": "مزود طاقة الوميض", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "led_light", "en": "Light-emitting diode (LED) light", "ar": "الثنائي الباعث للضوء", "ata": "33", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

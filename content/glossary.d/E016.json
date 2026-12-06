@@ -1,0 +1,9 @@
+[
+ {"id": "fixed_pitch_propeller", "en": "Fixed-pitch propeller", "ar": "المروحة ثابتة الخطوة", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "blending", "en": "Blending (dressing) of propeller nicks", "ar": "التنعيم", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إزالة حزّ في الشفرة بانحناء سلس ضمن حدود الصانع"},
+ {"id": "blade_track", "en": "Blade track", "ar": "تتبّع الشفرات", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bonding", "en": "Electrical bonding", "ar": "الربط الكهربائي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "shielding", "en": "Shielding", "ar": "التدريع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "antenna", "en": "Antenna", "ar": "الهوائي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "elt", "en": "Emergency Locator Transmitter (ELT)", "ar": "جهاز إرسال تحديد الموقع في الطوارئ", "ata": "25", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"}
+]

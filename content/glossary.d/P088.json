@@ -1,0 +1,6 @@
+[
+ {"id": "ground_reference_maneuver", "en": "Ground reference maneuvers", "ar": "مناورات المرجع الأرضي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مناورات يطير فيها الطيار مساراً محدداً فوق مرجع أرضي مع تصحيح انجراف الريح"},
+ {"id": "rectangular_course", "en": "Rectangular course", "ar": "المسار المستطيل", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طيران حول مساحة مستطيلة على بُعد ثابت من حدودها، يشبه دائرة المطار"},
+ {"id": "s_turns", "en": "S-turns across a road", "ar": "منعطفات S", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أنصاف دوائر متساوية على جانبي خط أرضي مستقيم عمودي على الريح"},
+ {"id": "turns_around_a_point", "en": "Turns around a point", "ar": "الدوران حول نقطة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دوائر بنصف قطر ثابت فوق الأرض حول نقطة مرجعية، يتغير فيها الميلان مع السرعة الأرضية"}
+]

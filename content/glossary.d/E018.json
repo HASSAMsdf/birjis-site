@@ -1,0 +1,7 @@
+[
+ {"id": "sid", "en": "Supplemental Inspection Document (SID)", "ar": "وثيقة الفحص الإضافي", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس E018 في الكتالوج"},
+ {"id": "cpcp", "en": "Corrosion Prevention and Control Program (CPCP)", "ar": "برنامج منع التآكل والسيطرة عليه", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "corrosion", "en": "Corrosion", "ar": "التآكل", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "metal_fatigue", "en": "Metal fatigue", "ar": "التعب المعدني", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تشقق المعدن تحت أحمال متكررة أقل من حد انهياره"},
+ {"id": "galvanic_corrosion", "en": "Galvanic (dissimilar metal) corrosion", "ar": "التآكل الغلفاني", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

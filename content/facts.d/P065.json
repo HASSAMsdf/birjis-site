@@ -1,0 +1,3 @@
+[
+ {"key": "xpdr.lost_comm_code", "value": "7600", "unit": "", "source_id": "AIM", "loc": "Chapter 6, Section 4 (Two-way Radio Communications Failure: transponder operation) (verify)", "status": "needs_review", "note": "رمز المرسل المجيب عند فقد الاتصال اللاسلكي الثنائي؛ من الذاكرة: تحقق في AIM وفي تعليمات السلطة المحلية"}
+]

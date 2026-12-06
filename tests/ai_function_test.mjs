@@ -45,6 +45,18 @@ r = await call({ prompt: "x" }, { origin: "https://evil.example" }); ok(r.st ===
 r = await call("{not json"); ok(r.st === 400 && r.j.error === "bad_json", "bad json -> 400");
 r = await call({ prompt: "   " }); ok(r.st === 400 && r.j.error === "empty", "empty -> 400");
 r = await call({ prompt: "ا".repeat(LIMITS.prompt + 1) }); ok(r.st === 413 && r.j.error === "too_long", "too long -> 413");
+// M4: the prompt limit is what the real clients send (measured 2026-12-03 on the built pages): text-only questions (v2 askBox at most
+// ~1 000 characters, the legacy tutor/chat ~9 700 with six turns of history) 12 000; with a picture (the legacy camera sends the
+// part catalogue, ~15 500) 18 000. The legacy client (src/js/186a-x_ai~tiers.js) uses the same numbers and trims old turns to fit.
+ok(LIMITS.prompt <= 12000 && LIMITS.promptImage <= 18000 && LIMITS.promptImage > LIMITS.prompt, `prompt limits lowered (${LIMITS.prompt} / ${LIMITS.promptImage} with a picture)`);
+const TIERS = (await import("node:fs")).readFileSync(new URL("../src/js/186a-x_ai~tiers.js", import.meta.url), "utf8");
+ok(+(/AI_MAXP=(\d+)/.exec(TIERS) || [])[1] === LIMITS.prompt && +(/AI_MAXP_IMG=(\d+)/.exec(TIERS) || [])[1] === LIMITS.promptImage, "the legacy client sends at most the server's limits");
+{ const src = /function aiFit\([\s\S]*?\n\}/.exec(TIERS)?.[0], fit = src ? new Function(src + "; return aiFit;")() : () => "";
+  const head = "أنت ميسلون. قائمة القطع:\n" + "wing = جناح / Wing\n".repeat(700) + "قواعد صارمة.\n", hist = "المحادثة السابقة حول هذه الصورة:\n" + "الطالب: سؤال قديم\nالمهندس: جواب طويل ".repeat(300) + "\nالطالب: آخر سؤال", p = head + hist + "\nSCN:tail";
+  const f = fit(p, LIMITS.promptImage); ok(f.length <= LIMITS.promptImage && f.startsWith(head) && f.endsWith("آخر سؤال\nSCN:tail"), "legacy client: an over-long prompt drops the oldest turns, keeps the catalogue and the latest question");
+  ok(fit("قصير", 100) === "قصير", "legacy client: a short prompt is sent as it is"); }
+r = await call({ prompt: "ا".repeat(LIMITS.prompt + 5) + " SCN:ok", image: { media_type: "image/jpeg", data: "/9j/AAAA" } }); ok(r.st === 200, "a camera-size prompt with a picture is accepted");
+r = await call({ prompt: "ا".repeat(LIMITS.promptImage + 1), image: { media_type: "image/jpeg", data: "/9j/AAAA" } }); ok(r.st === 413 && r.j.error === "too_long", "over the picture limit -> 413");
 r = await call({ prompt: "صورة", image: { media_type: "image/svg+xml", data: "AAAA" } }); ok(r.st === 400 && r.j.error === "bad_image", "svg picture refused");
 r = await call({ prompt: "صورة", image: { media_type: "image/jpeg", data: "A".repeat(LIMITS.imageB64 + 4) } }); ok(r.st === 413, "huge picture refused");
 
@@ -57,6 +69,9 @@ ok(last && last.body.output_config?.effort === "low", "effort low");
 ok(last && last.body.max_tokens === 3000, "max_tokens 3000");
 ok(last && (last.headers["x-api-key"] === "test-key-not-real" || last.headers["authorization"] === "Bearer test-key-not-real"), "key sent by the server only " + JSON.stringify({k: last.headers["x-api-key"], a: last.headers["authorization"]}));
 ok(last && typeof last.body.system === "string" && /only help with learning about aircraft/.test(last.body.system), "system prompt keeps the topic");
+{ const S = last.body.system;   // C: the prompt describes Birjis as it is now (sections), keeps the safety wording, answers in Arabic
+  ok(/Cessna 172 section/.test(S) && /Boeing 737 section/.test(S) && /A380 \+ Boeing 747 section/.test(S) && !/three aircraft|free educational/.test(S), "system prompt: the Cessna 172, 737 and A380 + 747 sections, not 'a free site about three aircraft'");
+  ok(/education only, not for operating or maintaining a real aircraft/.test(S) && /no operational or maintenance authority/.test(S) && /Never invent numbers/.test(S) && /Answer in Arabic/.test(S), "system prompt: educational only, no operational/maintenance authority, no invented numbers, Arabic answers"); }
 ok(last && !("thinking" in last.body), "thinking not set (adaptive by default)");
 
 r = await call({ prompt: "صورة SCN:ok", image: { media_type: "image/jpeg", data: "/9j/AAAA" } });

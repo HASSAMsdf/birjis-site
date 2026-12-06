@@ -1,0 +1,4 @@
+[
+ {"key": "reg.elt_inspection_months", "value": 12, "unit": "calendar months", "source_id": "PHAK", "loc": "Chapter 9 (verify); 14 CFR 91.207(d)", "status": "needs_review", "note": "المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9"},
+ {"key": "reg.transponder_months", "value": 24, "unit": "calendar months", "source_id": "PHAK", "loc": "Chapter 9 (verify); 14 CFR 91.413", "status": "needs_review", "note": "المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9"}
+]

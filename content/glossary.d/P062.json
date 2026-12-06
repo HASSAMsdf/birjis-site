@@ -1,0 +1,12 @@
+[
+ {"id": "holding_position_marking", "en": "Runway holding position marking (hold-short line)", "ar": "علامة موقع الانتظار عند المدرج", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أربعة خطوط صفراء عرضية، اثنان متصلان من جهة الممر واثنان متقطعان من جهة المدرج"},
+ {"id": "mandatory_instruction_sign", "en": "Mandatory instruction sign", "ar": "لوحة التعليمات الإلزامية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أرضية حمراء وكتابة بيضاء، لا تُتجاوز دون تصريح"},
+ {"id": "location_sign", "en": "Location sign", "ar": "لوحة الموقع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أرضية سوداء وكتابة صفراء بإطار أصفر، تبيّن الممر أو المدرج الذي أنت عليه"},
+ {"id": "direction_sign", "en": "Direction sign", "ar": "لوحة الاتجاه", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أرضية صفراء وكتابة سوداء مع أسهم نحو الممرات المتقاطعة"},
+ {"id": "destination_sign", "en": "Destination sign", "ar": "لوحة الوجهة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "displaced_threshold", "en": "Displaced threshold", "ar": "العتبة المزاحة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عتبة هبوط تبدأ بعد طرف المدرج، والجزء الذي قبلها لا يصلح للملامسة"},
+ {"id": "airport_beacon", "en": "Airport rotating beacon", "ar": "منارة المطار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vgsi", "en": "Visual glideslope indicator (VGSI: VASI, PAPI)", "ar": "مؤشر الانحدار البصري", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "papi", "en": "Precision approach path indicator (PAPI)", "ar": "مؤشر مسار الاقتراب الدقيق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صف من أضواء بيضاء وحمراء بجانب المدرج"},
+ {"id": "pilot_controlled_lighting", "en": "Pilot-controlled lighting (PCL)", "ar": "الإنارة التي يتحكم بها الطيار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تشغيل إنارة المطار من الجو بالضغط على مفتاح الإرسال على تردد منشور"}
+]

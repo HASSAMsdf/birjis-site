@@ -1,0 +1,7 @@
+[
+ {"key": "pcl.clicks_high", "value": 7, "unit": "", "source_id": "AIM", "loc": "Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)", "status": "needs_review", "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لتشغيل الإنارة التي يتحكم بها الطيار بأعلى شدة متاحة؛ من الذاكرة: تحقق في AIM ودليل المطار"},
+ {"key": "pcl.clicks_medium", "value": 5, "unit": "", "source_id": "AIM", "loc": "Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)", "status": "needs_review", "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لشدة متوسطة أو أدنى؛ من الذاكرة: تحقق في AIM"},
+ {"key": "pcl.clicks_low", "value": 3, "unit": "", "source_id": "AIM", "loc": "Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)", "status": "needs_review", "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لأدنى شدة متاحة؛ من الذاكرة: تحقق في AIM"},
+ {"key": "pcl.click_window", "value": 5, "unit": "s", "source_id": "AIM", "loc": "Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)", "status": "needs_review", "note": "المهلة التي يجب أن تقع خلالها ضغطات مفتاح الإرسال لتشغيل الإنارة التي يتحكم بها الطيار؛ من الذاكرة: تحقق في AIM"},
+ {"key": "pcl.on_duration", "value": 15, "unit": "min", "source_id": "AIM", "loc": "Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)", "status": "needs_review", "note": "المدة التي تبقى فيها الإنارة مضاءة بعد آخر تشغيل من الجو؛ من الذاكرة: تحقق في AIM"}
+]

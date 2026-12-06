@@ -1,0 +1,7 @@
+[
+ {"id": "transparent_plastic", "en": "Transparent plastic (aircraft windows)", "ar": "البلاستيك الشفاف", "ata": "56", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "acrylic", "en": "Acrylic (polymethyl methacrylate)", "ar": "الأكريليك", "ata": "56", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "stop_drilling", "en": "Stop drilling (crack)", "ar": "ثقب إيقاف الشق", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "door_latch", "en": "Door latch", "ar": "مزلاج الباب", "ata": "52", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "door_seal", "en": "Door seal (weatherstrip)", "ar": "مانع تسرب الباب", "ata": "52", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

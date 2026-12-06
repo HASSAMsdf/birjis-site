@@ -1,0 +1,623 @@
+// Regression test of the CURRENT features (docs/REGRESSION.md), run before and after every v2 change.
+// It covers what tests/smoke.js does not: the viewer toolbar, view angles, environments, paint, the part card tabs,
+// aircraft switching, a lesson and its quiz, the glossary search, saved progress written by older versions (localStorage keys),
+// the notebook database, every old storage key and a notebook page seeded before the first load and read back after a reload (R011),
+// the Cessna 172 as the fourth aircraft (the selector, the Home cards' «افتح في التطبيق», /c172/ and back,
+// ?ac=&tab=, its part card per account, its lessons per account (/api/lesson/1), its cockpit per account and the cockpit deep link) and the sign-in gate. With --shots DIR it also saves screenshots
+// (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
+// usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.dirname(__dirname), SITE = process.env.SMOKE_SITE || ROOT + '/dist/site';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
+const ME = { user: { email: 't@example.com', name: '', paidUntil: 0, active: false, admin: false, google: false, password: true }, config: {} };
+const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, the plan and the journey vs the Cessna lessons this copy shows
+(async () => {
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; let f = path.join(SITE, p);
+    if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
+  if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  for (const [w, h, dev] of [[390, 844, 'mobile'], [1440, 900, 'desktop']]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    pg.on('request', q => { if (/\/api\/lesson\//.test(q.url())) errs.push('asked for a Cessna lesson this deploy does not publish: ' + q.url().slice(-40)); });
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.route('**/api/progress', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));   // /c172/ (common.js) syncs a signed-in student's journey
+    // saved progress written by older versions: must keep loading
+    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('atlas-lrn', JSON.stringify({ b: Object.keys({}).length ? '' : 'x', i: 0 })); localStorage.setItem('atlas-lastpart', 'engine');
+      localStorage.setItem('atlas-fav', '["engine"]'); localStorage.setItem('atlas-theme', 'dark'); localStorage.setItem('atlas-days', '{"2026-11-01":1}'); } } catch (e) {} });
+    const shot = async name => { if (SHOTS) await pg.screenshot({ path: `${SHOTS}/${dev}-${name}.png` }); };
+    const T = `${dev} ${w}px`;
+    try {
+      await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(2000);
+      ok(await pg.evaluate('document.documentElement.getAttribute("data-theme")==="dark"||document.body.className.includes("dark")||localStorage.getItem("atlas-theme")==="dark"'), `${T}: saved theme key still read`);
+      // the Home parts tiles keep counting the airliner library only (the Cessna's 100 parts are counted on its own pages)
+      const pc = await pg.evaluate('[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()==="قطعة").map(b=>b.dataset.uicnt)');
+      ok(pc.length > 0 && pc.every(v => v === '234'), `${T}: Home parts tiles say 234 (${pc.join(',')})`);
+      // the lessons and books tiles keep the library's numbers on a production build: the Cessna books (186l) are drafts here, so this
+      // deploy shows none of their lessons (AMENDMENTS B5, PLAN D17)
+      const lt = await pg.evaluate('["درس","كتاباً"].map(w=>[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()===w).map(b=>b.dataset.uicnt))');
+      ok(lt[0].length > 0 && lt[0].every(v => v === '274') && lt[1].length > 0 && lt[1].every(v => v === '14'), `${T}: Home lessons and books tiles say 274 and 14 (${JSON.stringify(lt)})`);
+      // the Cessna books come after the 14 library books, so every walk of the books (the Claude copies' first 25, lesson of the day) meets the library first
+      const bk = await pg.evaluate('({k:Object.keys(LESSONS), l:Object.keys(LBOOK), n:[LESSONS.c7e.length,LESSONS.c7p.length], ac:[LBOOK.c7e.ac,LBOOK.c7p.ac], st:dlStats()})');
+      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === '100,100' && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
+        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books of 100 lessons; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
+      // lesson of the day, the daily plan and the journey: no Cessna lesson here (all drafts), and the same picks as before the Cessna books
+      const lod = await pg.evaluate(LOD_PROBE);
+      ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey never land on a Cessna lesson under review, and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);
+      await shot('01-home');
+      // aircraft switching
+      // (a model is built on the main thread on its first pick, the Cessna's too: wait for it, not a fixed time)
+      for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate(`document.querySelector('[data-ac="${ac}"]').click()`); const got = await pg.waitForFunction(`S.ac===${JSON.stringify(ac)}`, null, { timeout: 30000 }).then(() => true, () => false); await pg.waitForTimeout(800); ok(got, `${T}: aircraft ${ac} selected`); }
+      await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1200); await shot('02-viewer');
+      // toolbar
+      for (const id of ['bExplode', 'bXray', 'bFlow', 'bPlayAll']) {
+        const before = await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).getAttribute("aria-pressed")`);
+        await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(900);
+        const after = await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).getAttribute("aria-pressed")`);
+        ok(before !== after, `${T}: toolbar ${id} toggles (${before} -> ${after})`);
+        if (id === 'bExplode') await shot('03-exploded');
+        await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(500);
+      }
+      await pg.evaluate('document.getElementById("bReset").click()'); await pg.waitForTimeout(500); ok(true, `${T}: reset clicked`);
+      for (const id of ['bView', 'bEnv', 'bLivery']) { const n = await pg.evaluate(`(()=>{const b=document.getElementById(${JSON.stringify(id)}); if(!b) return -1; b.click(); return document.querySelectorAll('[role="menuitem"],[role="menuitemradio"],.menu button,.pop button').length})()`); ok(n !== -1, `${T}: ${id} present (menu items ${n})`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); }
+      // part card and its tabs
+      await pg.evaluate('select(Object.keys(PARTS).filter(id=>partVisible(id))[2])'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate('!document.getElementById("card").hidden'), `${T}: part card opens`); await shot('04-part-card');
+      const cb = await pg.evaluate('[...document.querySelectorAll("#card button")].map(b=>b.textContent.trim())');
+      for (const want of ['فكّ القطعة', 'تشغيل الحركة', 'اسأل المهندس']) ok(cb.some(t => t.includes(want)), `${T}: part card button «${want}»`);
+      ok(cb.length >= 6, `${T}: part card has its buttons and related parts (${cb.length})`);
+      await pg.evaluate('(document.querySelector("#card .uiGrab")||{click(){}}).click()'); await pg.waitForTimeout(700); await shot('04b-part-details');
+      // learn: a lesson
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(1200); await shot('05-learn');
+      ok(await pg.evaluate('(document.getElementById("tp")||document.body).innerText.length>200'), `${T}: lessons area has content`);
+      // the Cessna books: their own group after the library's; in production every Cessna lesson is a draft, so its title shows with
+      // «الدرس قيد المراجعة», no buy button and no request (never fetch an id that is not in the birjis-c7l meta: AMENDMENTS B6)
+      const lg = await pg.evaluate('({g:[...document.querySelectorAll("#tp .lgh")].map(h=>h.textContent.trim()), b:[...document.querySelectorAll("#tp .lbk")].map(x=>x.dataset.book)})');
+      ok(lg.g[lg.g.length - 1] === 'سيسنا 172' && lg.g.length === 3 && lg.b.slice(-2).join() === 'c7e,c7p' && lg.b.length === 16, `${T}: the Lessons tab lists the group «سيسنا 172» after the library's, with its two books last ${JSON.stringify(lg)}`);
+      for (const [b7, i7] of [['c7e', 0], ['c7e', 1], ['c7p', 0]]) {
+        await pg.evaluate(`lrnOpen("${b7}",${i7},false)`); await pg.waitForTimeout(300);
+        const a7 = await pg.evaluate(`({t:document.querySelector("#lArt").innerText, buy:!!document.querySelector("#lArt a[href*='buy=']"), h:(document.querySelector("#lArt h3")||{}).textContent, want:LESSONS["${b7}"][${i7}].ar, st:c7State("lesson",LESSONS["${b7}"][${i7}].id)})`);
+        ok(a7.st === 'review' && a7.h === a7.want && /الدرس قيد المراجعة/.test(a7.t) && /الوحدة/.test(a7.t) && !a7.buy, `${T}: ${b7}:${i7} (production, a draft) shows its title, its module and «الدرس قيد المراجعة», with no buy button ${JSON.stringify(a7.t.slice(0, 90))}`);
+      }
+      await pg.evaluate('lrnOpen("itf",0,false)'); await pg.waitForTimeout(300);
+      // glossary search
+      await pg.evaluate('setTab("gloss")'); await pg.waitForTimeout(800);
+      const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
+      await pg.waitForTimeout(400); await shot('06-glossary');
+      for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
+      // Cessna 172: the fourth aircraft of the app's own selector (no separate «Cessna 172» button, no jump to another page); the
+      // v2 section pages /c172/ (the new viewer with the 100 named parts, the engineer and pilot lessons) stay one link away on the
+      // section-1 Home card
+      const seg = await pg.evaluate('[...document.querySelectorAll(".top .seg button")].map(b=>b.dataset.ac)');
+      ok(JSON.stringify(seg) === '["a380","b747","b737","c172"]' && await pg.evaluate('!document.getElementById("c7Btn")'), `${T}: the selector has four aircraft, the 172 last, and no separate Cessna button ${JSON.stringify(seg)}`);
+      await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(500);
+      await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      const c7 = await pg.evaluate('({path:location.pathname, pressed:[...document.querySelectorAll(".top .seg [aria-pressed=true]")].map(b=>b.dataset.ac), vis:Object.keys(PARTS).filter(partVisible).length, other:Object.keys(PARTS).filter(partVisible).some(k=>!k.startsWith("c7_")), key:typeof GL!=="undefined"&&GL.dbg()?GL.dbg().key:null})');
+      ok(c7.path === '/' && JSON.stringify(c7.pressed) === '["c172"]' && c7.vis === 100 && !c7.other && (c7.key === null || c7.key === 'c172'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts ${JSON.stringify(c7)}`);
+      await shot('08-c172-app');
+      for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `${T}: with the Cessna picked, section ${t} opens`); }
+      await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate('S.ac==="a380"'), `${T}: back to the A380`);
+      // the Home cards: «افتح في التطبيق» first on each card picks its aircraft in the app and opens Parts (card 3 the A380); the
+      // section pages stay as a secondary link
+      {
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
+        const hc = await pg.evaluate('[...document.querySelectorAll(".secv2c")].map(c=>{const f=c.querySelector(".secv2b>*"); return [f&&f.dataset.secac, f&&f.textContent.trim(), [...c.querySelectorAll("a.btn")].map(a=>a.getAttribute("href"))[0]]})');
+        ok(JSON.stringify(hc) === JSON.stringify([['c172', 'افتح في التطبيق', '/c172/'], ['b737', 'افتح في التطبيق', '/b737/'], ['a380', 'افتح في التطبيق', '/a380-b747/']]), `${T}: each Home card opens its aircraft in the app first, then links its section pages ${JSON.stringify(hc)}`);
+        await pg.click('.secv2c [data-secac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&location.pathname==="/"'), `${T}: section-1 card «افتح في التطبيق» picks the Cessna in the app and opens Parts`);
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
+        await Promise.all([pg.waitForURL((u) => u.pathname === '/c172/', { timeout: 15000 }), pg.click('.secv2c a.btn[href="/c172/"]')]);
+        await pg.waitForSelector('#v3d'); await pg.waitForTimeout(1500);
+        const hub = await pg.evaluate(() => ({ path: location.pathname, v3d: !!document.querySelector('#viewer #v3d[data-parts]'), parts: JSON.parse(document.querySelector('#v3d').dataset.parts).length,
+          eng: !!document.querySelector('.hero a[href="/c172/lessons/#engineer"]'), pil: !!document.querySelector('.hero a[href="/c172/lessons/#pilot"]'), viewer: !!document.querySelector('.hero a[href="#viewer"]'), list: document.querySelectorAll('#viewer details .items li').length }));
+        ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the section-1 card's link lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
+        ok(hub.eng && hub.pil && hub.viewer, `${T}: /c172/ offers the engineer and pilot lessons and the 3D viewer at the top`);
+        await shot('08b-c172-hub');
+        // the hub's «افتح في التطبيق» comes back to the app with the Cessna picked; ?ac= and ?tab= together open that section of it
+        await Promise.all([pg.waitForURL((u) => u.pathname === '/' && u.search === '?ac=c172', { timeout: 15000 }), pg.click('.hero .toolbar a[href="/?ac=c172"]')]);
+        await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===100'), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
+        await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
+        // the cockpit deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's
+        // card open (the altimeter is on the classic panel only); then the same hook from an airliner, on the NXi panel
+        const CKN = Object.fromEntries(JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.map((h) => [h.id, h.name_ar]));
+        const ckLit = (ids) => pg.evaluate((ids) => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot; if (!sr) return null; const c = sr.querySelector('#ckCard'), sel = (p) => (sr.querySelector(`[data-p="${p}"]`) || {}).getAttribute?.('aria-selected');
+          return { ac: S.ac, tab: S.tab, classic: sel('classic'), nxi: sel('nxi'), lit: ids.map((i) => { const k = sr.querySelector(`.hs[data-id="${i}"]`); return k ? k.classList.contains('hl') : null; }), first: (sr.querySelector(`.hs[data-id="${ids[0]}"]`) || { classList: { contains: () => false } }).classList.contains('sel'),
+            card: c && !c.hidden ? (c.querySelector('h3') || {}).textContent : '', seen: (() => { const k = sr.querySelector(`.hs[data-id="${ids[0]}"]`), w = sr.querySelector('.ck-svgwrap'); if (!k || !w) return null;
+              const q = k.getBoundingClientRect(), r = w.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;   // the lit hotspot is inside the (zoomed) panel and the window, under no bar
+              return x > r.left && x < r.right && y > r.top && y < r.bottom && x > 0 && x < innerWidth && y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h; })() }; }, ids);
+        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        let dl = await ckLit(['altimeter', 'fuel_selector']);
+        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open, the altimeter in view ${JSON.stringify(dl)}`);
+        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        dl = await ckLit(['fuel_selector']);   // the lowest device of the panel: the phone's zoomed panel pans to it and the page scrolls to it
+        ok(!!dl && dl.lit[0] === true && dl.card === CKN.fuel_selector && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=fuel_selector lands on the fuel selector: lit, its card open, inside the panel and the window ${JSON.stringify(dl)}`);
+        await shot('08c-c172-cockpit');
+        await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(800);
+        await pg.evaluate('c7Cockpit("fuel_selector,../x","nxi")'); await pg.waitForTimeout(1200); dl = await ckLit(['fuel_selector']);
+        ok(!!dl && dl.ac === 'c172' && dl.tab === 'ckpt' && dl.nxi === 'true' && dl.lit[0] === true && dl.first && dl.card === CKN.fuel_selector && dl.seen, `${T}: c7Cockpit("fuel_selector","nxi") from the A380 opens the Cessna cockpit on the NXi panel with the fuel selector lit, open and in view ${JSON.stringify(dl)}`);
+        await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForFunction('S.ac==="a380"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+      }
+      // Meyslon offline tier answers
+      await pg.evaluate('setTab("ask")'); await pg.waitForTimeout(600);
+      // notebook database
+      ok(await pg.evaluate('new Promise(r=>{const q=indexedDB.open("birjis-notes"); q.onsuccess=()=>{r(true); q.result.close()}; q.onerror=()=>r(false)})'), `${T}: notebook database opens`);
+      ok(await pg.evaluate('localStorage.getItem("atlas-fav")==="[\\"engine\\"]"'), `${T}: old saved favourites untouched`);
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach(e => fails.push(`${T}: ${e}`)); await ctx.close();
+  }
+  // R011 (docs/requirements.json): what older versions saved keeps loading. The old keys are seeded before the first load (atlas-*,
+  // birjis-*, bw-* in localStorage, and a page in the IndexedDB notebook birjis-notes) and read back by the app, then again after a
+  // reload: progress in the lesson index, the note in its own lesson (a library lesson, and a Cessna lesson in review mode: its text is a
+  // fixture the test builds from content/, never in src/ or a dist copy), the star, spaced review, the streak and goal, the profile,
+  // the points, the language, the welcome keys and the notebook page.
+  { const FIX = require('./lib/c7fixture.cjs')(['E001']), NOTE_L = 'ملاحظة قديمة على درس المكتبة', NOTE_C = 'ملاحظة قديمة على درس سيسنا', NB_TXT = 'نص ملاحظة قديمة بالدفتر', BW_LAST = String(Date.now() - 3600e3);
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+    await pg.route('**/api/**', (r) => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.addInitScript(() => { window.BIRJIS_C172 = { full: true }; });   // review mode: the Cessna lesson's text is the fixture below
+    await pg.addInitScript(([NOTE_L, NOTE_C, NB_TXT, BW_LAST]) => { try { if (localStorage.getItem('r011-seeded')) return; localStorage.setItem('r011-seeded', '1');
+      const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), now = Date.now();
+      const S = { 'atlas-lrn-done': ['itf:0', 'c7e:0'], 'atlas-lrn': { b: 'foa', i: 0 }, 'atlas-notes': { 'l:foa:0': NOTE_L, 'l:c7e:0': NOTE_C }, 'atlas-fav': ['l:foa:0'],
+        'atlas-srs': { 'itf:0:0': { b: 0, due: now - 60e3, w: 1, t: now - 86400e3 } }, 'atlas-days': { [day]: { l: 1, r: 0 } }, 'atlas-goal': 3, 'atlas-theme': 'dark',
+        'birjis-profile': { name: 'طالبة', role: 'pilot', since: '2026-01-01' }, 'birjis-xp': { f: 0, l: 240, aw: { 'l:lesson:itf:0': 1 } } };
+      Object.keys(S).forEach((k) => localStorage.setItem(k, JSON.stringify(S[k])));
+      localStorage.setItem('birjis-lang', 'en'); localStorage.setItem('bw-seen', '1'); localStorage.setItem('bw-last', BW_LAST);
+      const q = indexedDB.open('birjis-notes', 1);
+      q.onupgradeneeded = () => { const db = q.result; if (!db.objectStoreNames.contains('pages')) db.createObjectStore('pages', { keyPath: 'id' }); if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'id' }).createIndex('page', 'page'); };
+      q.onsuccess = () => { const db = q.result, tx = db.transaction('pages', 'readwrite'); tx.objectStore('pages').put({ id: 'r011old', title: 'دفتر قديم', t: now, strokes: [], texts: [{ id: 't1', x: 0.1, y: 0.2, w: 0.6, c: '#ffffff', s: 3, v: NB_TXT }], imgs: [], hf: 1, paper: 'lined' }); tx.oncomplete = () => db.close(); };
+    } catch (e) {} }, [NOTE_L, NOTE_C, NB_TXT, BW_LAST]);
+    const load = async (url) => { await pg.goto(url, { waitUntil: 'load' }); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"&&typeof STUDY!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX); };
+    const read = async (T, lang) => {
+      const k = await pg.evaluate((lang) => ({ lang: IL.lang, html: document.documentElement.lang, done: ['itf:0', 'c7e:0'].map((x) => LDONE.has(x)), fav: STUDY.fav.has('l:foa:0'), goal: STUDY.goal,
+        srs: !!STUDY.srs['itf:0:0'], due: LESSONS.itf[0].quiz.length ? srsDue().includes('itf:0:0') : null, streak: streak(), name: (myProfile() || {}).name, xp: lvLoad().l, aw: !!lvLoad().aw['l:lesson:itf:0'],
+        bw: [bwLS('bw-seen', ''), bwLS('bw-last', '')], hi: bwText('ar') }), lang);
+      ok(k.lang === lang && k.html === lang, `R011 ${T}: birjis-lang read: the app opens in ${lang} ${JSON.stringify([k.lang, k.html])}`);
+      ok(k.done.every(Boolean) && k.fav && k.goal === 3 && k.srs && k.due !== false && k.streak >= 1, `R011 ${T}: atlas-lrn-done, atlas-fav, atlas-goal, atlas-srs and atlas-days read ${JSON.stringify(k).slice(0, 260)}`);
+      ok(k.name === 'طالبة' && k.xp >= 240 && k.aw && k.bw[0] === '1' && k.bw[1] === BW_LAST && k.hi.includes('طالبة'), `R011 ${T}: birjis-profile, birjis-xp and the bw-* keys read; the welcome greets by name ${JSON.stringify([k.name, k.xp, k.aw, k.bw, k.hi.slice(0, 80)])}`);
+      // progress shown, and each note in its own lesson
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800);
+      const lib = await pg.evaluate(() => ({ at: LRN.book + ':' + LRN.i, note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:foa:0"]') || {}).value || '', open: !!(document.querySelector('#lArt .lnotebox') || {}).open,
+        star: (document.querySelector('#lArt [data-star="l:foa:0"]') || { getAttribute: () => '' }).getAttribute('aria-pressed'), pill: (() => { lrnOpen('itf', 0, false); return (document.querySelector('#lIdx [data-li="0"]') || {}).className || ''; })() }));
+      ok(lib.at === 'foa:0' && lib.note === NOTE_L && lib.open && lib.star === 'true' && /dn/.test(lib.pill), `R011 ${T}: atlas-lrn read: the Lessons tab reopens the last lesson foa:0 with its old note and star; itf:0 shows ✓ ${JSON.stringify(lib)}`);
+      await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(400);
+      const c7 = await pg.evaluate(() => ({ st: c7State('lesson', 'E001'), body: !!document.querySelector('#lArt .c7l .lbody'), note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:c7e:0"]') || {}).value || '', pill: (document.querySelector('#lIdx [data-li="0"]') || {}).className || '' }));
+      ok(c7.st === 'inline' && c7.body && c7.note === NOTE_C && /dn/.test(c7.pill), `R011 ${T}: the Cessna lesson c7e:0 (review mode) shows ✓ and its old note ${JSON.stringify(c7)}`);
+      await pg.evaluate('lrnOpen("foa",0,false)'); await pg.waitForTimeout(200);
+      // the notebook page kept in IndexedDB birjis-notes
+      await pg.evaluate('setTab("notes")'); await pg.waitForTimeout(1500);
+      const nb = await pg.evaluate(() => ({ opts: [...document.querySelectorAll('#nbPick option')].map((o) => o.textContent), txt: [...document.querySelectorAll('#nbBoard .nbT textarea')].map((t) => t.value) }));
+      ok(nb.opts.includes('دفتر قديم') && nb.txt.includes(NB_TXT), `R011 ${T}: the old notebook page opens with its text ${JSON.stringify(nb)}`);
+    };
+    try {
+      await load(URL); await read('first load', 'en');
+      await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
+      await pg.reload({ waitUntil: 'load' }); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"&&typeof STUDY!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      await pg.evaluate((F) => { C7_INLINE.lessons = F; }, FIX);
+      await read('after reload', 'ar');
+    } catch (e) { fails.push(`R011: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`R011: ${e}`)); await ctx.close(); }
+  // v2: the airliner library's paid text comes from the server (tools/pages/legacy_split.mjs); a section-2 subscriber gets it, a free user sees the lock
+  if (fs.existsSync(ROOT + '/build/paid/legacy.json') && fs.readFileSync(SITE + '/index.html', 'utf8').includes('<meta name="birjis-legacy" content="split">')) {
+    const LEG = JSON.parse(fs.readFileSync(ROOT + '/build/paid/legacy.json', 'utf8'));
+    const SUB = { 2: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, PASSES = [['subscriber', SUB], ['free user', {}]];
+    if (Object.keys(LEG.en || {}).length) PASSES.push(['subscriber in English', SUB, 'en']);   // the lesson's English left the page's dictionary and comes with it
+    for (const [who, ent, lang] of PASSES) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent }, config: {} }) }));
+      await pg.route('**/api/legacy/lesson/**', (r) => { const m = r.request().url().match(/lesson\/([a-z0-9]+)\/(\d+)/); const L = LEG.hand[m[1] + ':' + m[2]]; r.fulfill({ status: L ? 200 : 404, contentType: 'application/json', body: JSON.stringify({ lesson: L, en: (LEG.en || {})[m[1] + ':' + m[2]] || {} }) }); });
+      await pg.goto(URL); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1500); }
+      await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1500);
+      const st = await pg.evaluate('({intro:Array.isArray(LESSONS[Object.keys(LESSONS)[0]][3].intro), lock:!!document.querySelector("#lArt .acLock"), text:document.querySelector("#lArt").innerText.length})');
+      if (ent === SUB) ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
+      if (lang === 'en') { const key = (await pg.evaluate('Object.keys(LESSONS)[0]')) + ':3', want = Object.values((LEG.en || {})[key] || {}).filter((s) => s.length > 40 && !/[<&]/.test(s));
+        const txt = await pg.evaluate('document.querySelector("#lArt").innerText.replace(/\\s+/g," ")'), shown = want.filter((s) => txt.includes(s.replace(/\s+/g, ' ').slice(0, 40)));
+        ok(want.length && shown.length >= Math.ceil(want.length / 2), `v2 ${who}: the lesson's English came from the server and is shown (${shown.length}/${want.length} long sentences)`); }
+      if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
+      errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
+    }
+    // the airliners' sub-parts (legacy_split.mjs): their detail left the page. A section-2 subscriber who opens a 737 sub-part gets it from
+    // /api/legacy/part/b737/<id> (a failed request says so and «أعد المحاولة» asks again, «جارٍ تحميل…» while it comes, then the card, also
+    // in English with the translations that came with it) and sees the lock on the A380 (section 3); a section-1-only subscriber gets the
+    // lock of section 2 and nothing is asked
+    if (LEG.parts) for (const [who, ent] of [['section 2', SUB], ['section 1 only', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }]]) {
+      const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = [], asked = [], T = `v2 sub-part ${who}`;
+      pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the failed request itself is expected here
+      await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent }, config: {} }) }));
+      // the first request fails (network); the next ones wait until the test has seen «جارٍ تحميل…» (open()), so a slow machine cannot skip it
+      let down = true, open; const gate = new Promise((o) => (open = o));
+      await pg.route('**/api/legacy/part/**', async (r) => { const u = r.request().url().replace(/^[a-z]+:\/\/[^/]+/, ''); asked.push(u); if (down) { down = false; return r.abort('failed'); }
+        await gate; const m = u.match(/^\/api\/legacy\/part\/(b737|a380|b747)\/([a-z0-9_]+)$/), D = m && LEG.parts[m[2]];
+        r.fulfill({ status: D ? 200 : 404, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(D ? { part: { sum: D.sum, comps: D.comps, fast: D.fast, insp: D.insp }, en: (LEG.parts_en || {})[m[2]] || {} } : { error: 'not_found' }) }); });
+      try {
+        await pg.goto(URL); await pg.waitForFunction('typeof select==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+        await pg.evaluate(() => { setAc('b737'); setTab('parts'); }); await pg.waitForTimeout(1500);
+        const id = await pg.evaluate('Object.keys(PARTS).filter((k)=>PARTS[k].parent&&partVisible(k)&&PARTS[k].only==="b737").sort()[0]||""'), D = LEG.parts[id], sq = (t) => String(t).replace(/\s+/g, ' ').trim();
+        const card = () => pg.evaluate((k) => ({ sum: document.getElementById('cSum').innerText.replace(/\s+/g, ' ').trim(), comps: document.querySelectorAll('#cComp dt').length, fx: document.querySelectorAll('#cFx .fxrow').length, ins: document.querySelectorAll('#cIns li').length,
+          lock: (document.querySelector('#cSum .acLock a') || { getAttribute: () => '' }).getAttribute('href'), retry: !!document.querySelector('#cSum [data-lqretry]'), inPage: PARTS[k].sum }), id);
+        ok(!!D && (await pg.evaluate((k) => PARTS[k].sum === null && !PARTS[k].comps.length && !PARTS[k].insp.length, id)), `${T}: the 737 sub-part ${id}'s detail is not in the page (sum null, no components, no inspection points)`);
+        const sumIs = (re) => pg.waitForFunction((src) => new RegExp(src).test(document.getElementById('cSum').innerText), re.source, { timeout: 15000 }).catch(() => {});
+        await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(600); if (ent === SUB) await sumIs(/تعذّر/);
+        let c = await card();
+        if (ent === SUB) {
+          ok(c.retry && /تعذّر/.test(c.sum) && !c.lock && asked.length === 1, `${T}: a failed request says so and offers «أعد المحاولة» «${c.sum.slice(0, 80)}»`);
+          await pg.click('#cSum [data-lqretry]'); await sumIs(/جارٍ تحميل/); c = await card();
+          ok(/جارٍ تحميل تفاصيل القطعة/.test(c.sum) && !c.retry && !c.lock, `${T}: «أعد المحاولة» asks again and the card says it is loading «${c.sum}»`);
+          open(); await pg.waitForFunction((k) => PARTS[k].sum !== null && !/جارٍ تحميل/.test(document.getElementById('cSum').innerText), id, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); c = await card();
+          ok(c.sum === sq(D.sum) && c.comps === D.comps.length && c.ins === D.insp.length && c.fx <= D.fast.length && !c.lock && asked.join() === `/api/legacy/part/b737/${id},/api/legacy/part/b737/${id}`,
+            `${T}: the detail comes from /api/legacy/part/b737/${id} and is shown (${c.comps} components, ${c.fx} fasteners, ${c.ins} inspection points) ${asked.join(' ')}`);
+          await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1200); await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(900);
+          const en = await pg.evaluate((k) => { const h = ilH(ilC(PARTS[k].sum)); return { h, d: IL.d && IL.d[h], shown: document.getElementById('cSum').innerText.replace(/\s+/g, ' ').trim() }; }, id), want = ((LEG.parts_en || {})[id] || {})[en.h];
+          ok(!want || (en.d === want && en.shown === sq(want)), `${T}: in English the summary is the translation that came with the detail «${en.shown.slice(0, 60)}»${want ? '' : ' (no moved translation for this one)'}`);
+          await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
+          // the A380 is section 3: a shared sub-part shows its lock there and is not asked
+          const sh = await pg.evaluate('Object.keys(PARTS).filter((k)=>PARTS[k].parent&&!PARTS[k].only).sort()[0]');
+          await pg.evaluate(() => { setAc('a380'); setTab('parts'); }); await pg.waitForTimeout(1500); await pg.evaluate((k) => select(k), sh); await pg.waitForTimeout(900);
+          const a = await pg.evaluate(() => ({ lock: (document.querySelector('#cSum .acLock a') || { getAttribute: () => '' }).getAttribute('href'), ins: document.querySelectorAll('#cIns li').length }));
+          ok(a.lock === '/account/?buy=3' && !a.ins && asked.length === 2, `${T}: on the A380 a sub-part (${sh}) is locked to section 3 and not asked ${JSON.stringify(a)}`);
+        } else ok(c.lock === '/account/?buy=2' && !c.comps && !c.ins && c.inPage === null && !asked.length, `${T}: the 737 sub-part is locked to section 2, its detail absent, nothing asked ${JSON.stringify(c)} ${asked.join(' ')}`);
+      } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/desktop-09-subpart-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+    }
+    // one section map (186c AC_SEC, 186e SEC_V2): the page's map = content/sections.json and its prices = config/pricing.json; a free user's
+    // sub-part lock names the section of the aircraft on screen only (737 → section 2, A380 → section 3) and buys it; a library lesson's
+    // lock names both airliner sections, as before
+    { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent: {} }, config: {} }) }));
+      try {
+        await pg.goto(URL); await pg.waitForFunction('typeof acLockHTML==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+        const SECS = JSON.parse(fs.readFileSync(ROOT + '/content/sections.json', 'utf8')), PRICE = JSON.parse(fs.readFileSync(ROOT + '/config/pricing.json', 'utf8')).sections;
+        const want = Object.fromEntries(SECS.flatMap((s) => s.aircraft.map((a) => [a, s.id]))), got = await pg.evaluate('({sec:AC_SEC, v2:SEC_V2.map((s)=>({id:s.id,ac:s.ac,usd:s.usd}))})');
+        const sorted = (o) => JSON.stringify(Object.entries(o).sort());
+        ok(sorted(got.sec) === sorted(want), `sections: the page's AC_SEC = content/sections.json ${sorted(got.sec)}`);
+        ok(got.v2.length === SECS.length && got.v2.every((s) => PRICE[String(s.id)] && s.usd === PRICE[String(s.id)].price_usd && want[s.ac] === s.id), `sections: the page's SEC_V2 prices = config/pricing.json ${JSON.stringify(got.v2)}`);
+        for (const [ac, sec, other] of [['b737', 2, /A380|747/], ['a380', 3, /737/]]) {
+          await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(1200);
+          const id = await pg.evaluate('Object.keys(PARTS).find((k)=>PARTS[k].parent&&partVisible(k)&&acLocked("part",k))||""');
+          if (id) { await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(800); }
+          const L = await pg.evaluate('(()=>{const l=document.querySelector("#cSum .acLock"); return l?{t:l.textContent.replace(/\\s+/g," "), href:l.querySelector("a")&&l.querySelector("a").getAttribute("href")}:null})()');
+          ok(!!id && !!L && L.href === `/account/?buy=${sec}` && L.t.includes(`(${PRICE[sec].price_usd}$ سنوياً)`) && !other.test(L.t), `sections: on the ${ac} a free user's sub-part lock (${id}) names section ${sec} only and buys it ${JSON.stringify(L)}`);
+        }
+        await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1200);
+        const LL = await pg.evaluate('(()=>{const l=document.querySelector("#lArt .acLock"); return l?l.textContent.replace(/\\s+/g," "):""})()');
+        ok(LL.includes(`737 (${PRICE[2].price_usd}$ سنوياً)`) && LL.includes(`(${PRICE[3].price_usd}$ سنوياً)`) && /A380/.test(LL), `sections: a library lesson's lock still names both airliner sections «${LL.slice(0, 120)}»`);
+        // a Cessna lesson (186l): the first lesson of each module is free (the build's free flag: 23), the others are section 1, whose lock
+        // names that section alone with its price and buys it
+        const C7 = await pg.evaluate('({free:["c7e","c7p"].reduce((a,b)=>a+LESSONS[b].filter((l,i)=>!acLocked("lesson",b,i)).length,0), f0:acLocked("lesson","c7e",0), l1:acLocked("lesson","c7e",1), h:(()=>{const d=document.createElement("div"); d.innerHTML=acLockHTML("lesson",AC_SEC.c172); const l=d.querySelector(".acLock"); return {t:l.textContent.replace(/\\s+/g," "), href:l.querySelector("a").getAttribute("href")}; })()})');
+        ok(C7.free === 23 && !C7.f0 && C7.l1 && C7.h.href === '/account/?buy=1' && C7.h.t.includes(`(${PRICE[1].price_usd}$ سنوياً)`) && !/737|A380/.test(C7.h.t), `sections: a free user opens the 23 module-first Cessna lessons; the others are locked to section 1 alone, with its price ${JSON.stringify(C7)}`);
+      } catch (e) { fails.push(`sections: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`sections: ${e}`)); await ctx.close(); }
+    // the Cessna 172 part card in the app (186j c7Card, A7): the name and function are free; the detailed card is section 1 and comes from
+    // /api/part/1/<id>, only for an id this deploy lists in its visibility meta (tools/pages/c7_site.mjs). The production build lists none,
+    // so the meta is injected here (route() on the page, AMENDMENTS B6): propeller and spinner are "published", the wing is not.
+    { const PCARD = JSON.parse(fs.readFileSync(ROOT + '/content/c172/parts/propeller.json', 'utf8')), FACTS = {};
+      for (const f of [ROOT + '/content/facts/c172s.json', ...fs.readdirSync(ROOT + '/content/facts.d').filter((x) => x.endsWith('.json')).map((x) => ROOT + '/content/facts.d/' + x)])
+        for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!FACTS[x.key]) FACTS[x.key] = { value: x.value, unit: x.unit, status: x.status, source_id: x.source_id };
+      const PAGE = fs.readFileSync(SITE + '/index.html', 'utf8'), META = '<meta name="birjis-c7p" content="">';
+      ok(PAGE.includes(META) && PAGE.includes('<meta name="birjis-c7l" content="">'), 'c7 card: the production page lists no Cessna lesson or part card in its visibility metas (drafts hidden)');
+      const INJ = PAGE.replace(META, '<meta name="birjis-c7p" content="propeller,spinner">');
+      const PER = [['anonymous', null, 200], ['free user', {}, 200], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, 200], ['owner', 'owner', 404], ['section 1, network down', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, 0]];
+      for (const [who, ent, ans] of PER) {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
+        pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 404 / failed request itself is expected here
+        await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJ }));
+        await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        const user = ent === null ? null : ent === 'owner' ? { ...ME.user, admin: true, owner: true, ent: {} } : { ...ME.user, ent };
+        await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }));
+        let down = ans === 0;
+        await pg.route('**/api/part/**', (r) => { asked.push(r.request().url().replace(/^[a-z]+:\/\/[^/]+/, '')); if (down) return r.abort('failed');
+          if (ans !== 404 && r.request().url().endsWith('/api/part/1/propeller')) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify({ part: PCARD, facts: FACTS }) });
+          r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }); });
+        const T = `c7 card ${who}`;
+        try {
+          await pg.goto(URL); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+          if (ent === null) ok(await pg.evaluate('!!document.getElementById("acGate")&&!document.getElementById("acGate").hidden'), `${T}: the sign-in screen comes first`);
+          await pg.evaluate('setTab("parts"); setAc("c172")'); await pg.waitForTimeout(1500);
+          const card = (id) => pg.evaluate((k) => { select(k); return new Promise((o) => setTimeout(() => { const d = document.getElementById('c7Det'), l = d.querySelector('.acLock'); o({ open: !document.getElementById('card').hidden, sum: document.getElementById('cSum').textContent, shown: !d.hidden, text: d.innerText.replace(/\s+/g, ' '),
+            lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, retry: !!d.querySelector('[data-c7retry]'), ins: d.querySelectorAll('ul li').length, rel: d.querySelectorAll('[data-uirel^="c7_"]').length, les: [...d.querySelectorAll('a[data-c7lesson]')].map((a) => a.getAttribute('href')),
+            grp: (document.querySelector('#uiCardMeta .c7grp') || {}).textContent || '', st: c7State('part', k) }); }, 900)); }, id);
+          const c = await card('c7_propeller'), fn = PCARD.function_ar;
+          ok(c.open && c.shown && c.sum === fn && /K/.test(c.grp) && c.st === 'fetch', `${T}: the propeller card has its free part (name, function, group ${JSON.stringify(c.grp)}) and the detail block`);
+          if (ent === null || (ent && typeof ent === 'object' && !ent[1])) ok(!!c.lock && c.lock.href === '/account/?buy=1' && /سيسنا 172/.test(c.lock.t) && !/737|A380/.test(c.lock.t) && !asked.length, `${T}: locked, section 1 named and bought, nothing asked of the server ${JSON.stringify(c.lock)} ${asked.join(' ')}`);
+          if (ans === 200 && ent && ent[1]) ok(!c.lock && c.text.includes(PCARD.location_ar.slice(0, 30)) && c.text.includes('الوصف') && c.ins === PCARD.inspection_ar.length + PCARD.pilot_notes_ar.length + (PCARD.needs_review || []).length && c.rel === PCARD.related.length && c.les.length === PCARD.lessons.length && c.les.every((h) => /^\/c172\/lessons\/(engineer|pilot)\/[EP]\d{3}\/$/.test(h)) && asked.join() === '/api/part/1/propeller',
+            `${T}: the detailed card comes from /api/part/1/propeller and is shown (${c.ins} list items, ${c.rel} related parts, ${c.les.length} lesson links) ${asked.join(' ')}`);
+          if (ans === 404) ok(!c.lock && !c.retry && /قيد المراجعة/.test(c.text) && asked.join() === '/api/part/1/propeller', `${T}: a 404 says «قيد المراجعة», no retry ${JSON.stringify(c.text.slice(0, 80))}`);
+          // C6: the card's lesson link opens that lesson in the Lessons tab, in its own state: this deploy publishes no Cessna lesson
+          // (its birjis-c7l meta is empty), so «الدرس قيد المراجعة», and nothing is asked of the server
+          if (ans === 200 && ent && ent[1]) {
+            const want = PCARD.lessons[0]; await pg.evaluate('uiCardToggle(true)'); await pg.waitForTimeout(300);   // the phone's card shows its details once opened in full
+            await pg.click(`#c7Det a[data-c7lesson="${want}"]`); await pg.waitForFunction('S.tab==="learn"&&!!document.querySelector("#lArt .lhd")', null, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(400);
+            const o = await pg.evaluate((id) => { const at = C7L.at[id] || [], a = document.getElementById('lArt'); return { tab: S.tab, at: LRN.book + ':' + LRN.i, want: at.join(':'), h3: (a.querySelector('.lhd h3') || {}).textContent, title: at.length ? LESSONS[at[0]][at[1]].ar : '', t: a.innerText.replace(/\s+/g, ' ').slice(0, 200), path: location.pathname + location.search + location.hash }; }, want);
+            ok(o.tab === 'learn' && o.at === o.want && o.h3 === o.title && /الدرس قيد المراجعة/.test(o.t) && o.path === '/' && asked.join() === '/api/part/1/propeller', `${T}: the card's lesson link ${want} opens that lesson in the Lessons tab, «قيد المراجعة» here, nothing asked ${JSON.stringify(o)} ${asked.join(' ')}`);
+          }
+          if (ans === 0) { ok(c.retry && /تعذّر/.test(c.text), `${T}: a failed request offers «أعد المحاولة» ${JSON.stringify(c.text.slice(0, 80))}`);
+            down = false; await pg.evaluate('document.querySelector("#c7Det [data-c7retry]").click()'); await pg.waitForTimeout(900); ok(await pg.evaluate('document.getElementById("c7Det").innerText.includes("الوصف")'), `${T}: «أعد المحاولة» loads the card`); }
+          // an id this deploy does not publish is never asked for: «قيد المراجعة» for everyone, the owner included
+          const n0 = asked.length, w = await card('c7_wing');
+          ok(w.st === 'review' && /قيد المراجعة/.test(w.text) && !w.lock && asked.length === n0, `${T}: the wing (not in the meta) is «قيد المراجعة» and never fetched ${JSON.stringify(w.text.slice(0, 60))}`);
+          const a = await pg.evaluate('(setAc("a380"), select("engine"), new Promise((o)=>setTimeout(()=>o({det:document.getElementById("c7Det").hidden, ins:!document.getElementById("cIns").closest("details").hidden}),600)))');
+          ok(a.det && a.ins, `${T}: an airliner part has no Cessna block and keeps its inspection list ${JSON.stringify(a)}`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+        errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-10-c7card-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+      }
+      // the Cessna cockpit in the app's Cockpit tab (186k, B5): the /c172/cockpit/ cockpit in a shadow root; explore is free, the quiz,
+      // checklist, simulation and failures are section 1 (the lock in the light DOM, slotted in); the texts of check / sim / fail come
+      // from /api/cockpit/1 only for section 1 or the owner; leaving the tab removes it and stops its loop. Same page as above (the
+      // visibility meta injected), every other /api/ answer a 404.
+      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKBODY = JSON.stringify({ modes: { checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
+      for (const [who, ent] of [['anonymous', null], ['free user', {}], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['owner', 'owner']]) {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
+        pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+        await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJ }));
+        await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        const user = ent === null ? null : ent === 'owner' ? { ...ME.user, admin: true, owner: true, ent: {} } : { ...ME.user, ent }, open = ent === 'owner' || !!(ent && ent[1]);
+        await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }));
+        let bought = false;   // the server's answer follows a payment made during the test
+        await pg.route('**/api/cockpit/**', (r) => { asked.push(r.request().url().replace(/^[a-z]+:\/\/[^/]+/, ''));
+          r.fulfill(open || bought ? { status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: CKBODY } : { status: ent === null ? 401 : 402, contentType: 'application/json', body: '{}' }); });
+        const T = `c7 cockpit ${who}`;
+        const box = () => pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, m = sr && sr.querySelector('#ckMode'), l = document.getElementById('ck7Lock'), s = sr && sr.querySelector('#ckMode slot[name="lock"]'), a = l && l.querySelector('.acLock');
+          return { mode: m ? m.innerText.replace(/\s+/g, ' ') : '', slotted: !!(s && s.assignedElements().includes(l)), lock: a ? { t: a.textContent.replace(/\s+/g, ' '), href: (a.querySelector('a') || {}).getAttribute?.('href'), h: a.getBoundingClientRect().height } : null }; });
+        try {
+          await pg.goto(URL); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+          await pg.evaluate('setAc("c172"); setTab("ckpt")'); await pg.waitForTimeout(1200);
+          const c = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, w = sr && sr.querySelector('.ck-svgwrap');
+            return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
+              foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+          ok(c.host && c.hs >= 60 && !c.airliner && c.ltr && c.app && c.m && c.sideways <= 0, `${T}: the Cockpit tab holds the Cessna cockpit in a shadow root (${c.hs} hotspots, panel ltr, no airliner panel, no sideways scroll ${c.sideways})`);
+          ok(/Garmin وG1000 علامتان تجاريتان/.test(c.foot), `${T}: the trademark line is under the cockpit`);
+          // explore: free for everybody, a tap opens the hotspot's card
+          const ex = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="fuel_selector"]') || sr.querySelector('.hs[data-id]'); k.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            const card = sr.querySelector('#ckCard'); return { id: k.dataset.id, open: !card.hidden, sel: k.classList.contains('sel'), name: (card.querySelector('h3') || {}).textContent || '' }; });
+          ok(ex.open && ex.sel && ex.name.length > 2 && !(await box()).lock, `${T}: explore is free: a tap opens the card of ${ex.id} «${ex.name}»`);
+          for (const m of ['quiz', 'check']) {
+            await pg.evaluate((k) => CK7.m.setMode(k), m); await pg.waitForTimeout(900); const x = await box();
+            if (!open) ok(!!x.lock && x.slotted && x.lock.h > 20 && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && !/737|A380/.test(x.lock.t), `${T}: ${m} is locked, the light-DOM lock box names section 1 and buys it ${JSON.stringify(x.lock)}`);
+            else if (m === 'quiz') ok(!x.lock && /أين:/.test(x.mode), `${T}: the quiz is open «${x.mode.slice(0, 50)}»`);
+            else ok(!x.lock && x.mode.includes(CKM.checklist[0].phase_ar) && /الخطوة 1 من/.test(x.mode), `${T}: the checklist shows its steps from /api/cockpit/1 «${x.mode.slice(0, 70)}»`);
+          }
+          ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
+          if (ent && !open) {   // a payment while the tab is open: the "acct" event opens the mode and asks for the texts
+            bought = true; await pg.evaluate('ACCT.user={...ACCT.user,ent:{1:{live:true,expires_at:"2027-12-01T00:00:00Z"}}}; acRefresh()'); await pg.waitForTimeout(600);
+            const y = await box(); ok(!y.slotted && /الخطوة 1 من/.test(y.mode) && asked.join() === '/api/cockpit/1', `${T}: after section 1 is bought the open checklist is drawn with its steps «${y.mode.slice(0, 50)}» ${asked.join(' ')}`);
+          }
+          // leaving the tab: the host is gone, CK7.m is cleared and the handle's loop no longer runs
+          await pg.evaluate('CK7.m.setMode("explore"); window.__ck7=CK7.m'); await pg.waitForTimeout(400);
+          const t0 = await pg.evaluate('__ck7.S.t'); await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(300);
+          const t1 = await pg.evaluate('__ck7.S.t'); await pg.waitForTimeout(600);
+          const g = await pg.evaluate('({host:!!document.querySelector(".ck7host"), m:CK7.m, t:__ck7.S.t})');
+          ok(t0 > 0 && !g.host && g.m === null && g.t === t1, `${T}: after setTab("parts") the cockpit is removed and its loop stopped ${JSON.stringify({ t0, t1, ...g })}`);
+        } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+        errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close();
+      }
+      // the Cessna lessons on the website (186l c7lGet, C4): a lesson this deploy publishes (its id in the birjis-c7l meta, injected here:
+      // E001 free, E002 not) comes from /api/lesson/1/<id> with its facts, glossary terms and sources; E003 is not in the meta, so it is
+      // «الدرس قيد المراجعة» and never asked for. 200 → the article; 402 → the account is reloaded once, then the section-1 lock (buy=1);
+      // 404 → «قيد المراجعة» (never «أعد المحاولة»); 401 → sign in; no answer → «أعد المحاولة». The answers mimic content.mjs. The lesson's lab
+      // (its canvas) shows only with the text, after a 200.
+      { const LF = require('./lib/c7fixture.cjs')(['E001', 'E002']), FREE = { E001: true, E002: false }, S1 = { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } };
+        const ans = (id) => { const L = LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
+          return { lesson: { ...L, free: FREE[id] }, facts: Object.fromEntries([...used].filter((k) => LF.facts[k]).map((k) => [k, LF.facts[k]])), glossary: Object.fromEntries((L.key_terms || []).filter((t) => LF.glossary[t]).map((t) => [t, LF.glossary[t]])),
+            sources: Object.fromEntries((L.sources || []).filter((x) => LF.sources[x.id]).map((x) => [x.id, LF.sources[x.id]])), draft: L.status === 'draft' }; };
+        const INJL = PAGE.replace('<meta name="birjis-c7l" content="">', '<meta name="birjis-c7l" content="E001,E002">');
+        // [who, the signed-in user, the server's answer per id: a status, 'ok' (200 with the lesson) or 'down' (no answer)]
+        const PERS = [['free user', { ...ME.user, ent: {} }, { E001: 'ok', E002: 402 }], ['section 1', { ...ME.user, ent: S1 }, { E001: 'ok', E002: 'ok' }],
+          ['owner, drafts not served', { ...ME.user, admin: true, owner: true, ent: {} }, { E001: 404, E002: 404 }], ['section 1, network down', { ...ME.user, ent: S1 }, { E002: 'down' }],
+          ['old monthly subscriber', { ...ME.user, active: true, paidUntil: Date.now() + 30 * 864e5, ent: {} }, { E002: 402 }], ['section 1, signed out on the server', { ...ME.user, ent: S1 }, { E002: 401 }]];
+        const read = (i) => { const a = document.getElementById('lArt'), l = a.querySelector('.acLock'), L = LESSONS.c7e[i], F = C7D.facts, fx = { ver: 0, held: 0, bad: [] };
+          a.querySelectorAll('.fact[data-k]').forEach((e) => { const f = F[e.dataset.k], t = e.textContent.trim(); if (f && f.status === 'verified') { fx.ver++; if (t !== C7R.factText(f)) fx.bad.push(e.dataset.k + '=' + t); } else { fx.held++; if (t !== 'قيد التحقق') fx.bad.push(e.dataset.k + '=' + t); } });
+          const pill = document.querySelector(`#lIdx [data-li="${i}"]`);
+          return { at: LRN.book + ':' + LRN.i, h3: (a.querySelector('.lhd h3') || {}).textContent, want: L.ar, st: c7State('lesson', L.id), t: a.innerText.replace(/\s+/g, ' '), body: ((a.querySelector('.c7l .lbody') || {}).innerText || '').length,
+            q: a.querySelectorAll('.lquiz .lq').length, nq: L.quiz.length, badge: !!a.querySelector('.c7draft'), terms: a.querySelectorAll('.c7l .terms dt').length, src: a.querySelectorAll('.c7lsrc .sources li').length, fx,
+            lock: l ? { t: l.textContent.replace(/\s+/g, ' '), href: (l.querySelector('a') || {}).getAttribute?.('href') } : null, buy: !!a.querySelector("a[href*='buy=']"), retry: !!a.querySelector('[data-c7lretry]'),
+            signin: !!a.querySelector('.c7lst [data-c7signin]'), pill: pill ? { lock: pill.dataset.lock === '1', rv: pill.dataset.rv === '1' } : null, rev: !!a.querySelector('.c7l .review'),
+            cv: !!a.querySelector('#lCv'), lcv: !!LRN.cv && LRN.cv === a.querySelector('#lCv') }; };   // the lesson's lab (186k1-186k5): only with its text
+        for (const [who, user, A] of PERS) {
+          const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = []; let me = 0;
+          pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });   // the 401/402/404 or failed request itself is expected here
+          await pg.route((u) => u.pathname === '/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: INJL }));
+          await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+          await pg.route('**/api/auth/me', (r) => { me++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }); });
+          await pg.route('**/api/lesson/**', (r) => { const id = r.request().url().split('/').pop(); asked.push(id); const a = A[id] ?? 404;
+            if (a === 'down') return r.abort('failed');
+            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id)) });
+            r.fulfill({ status: a, contentType: 'application/json', body: a === 404 ? '{"error":"not_found"}' : a === 402 ? '{"error":"subscribers_only","section":1}' : '{"error":"signin"}' }); });
+          // settled: no request on the way and no loading skeleton (the answers are mocked, but the page can be slow under load)
+          const settle = async (also = 'true') => { await pg.waitForTimeout(250); await pg.waitForFunction(`!Object.keys(C7L_NET.busy).length&&!document.querySelector("#lArt .c7skel")&&(${also})`, null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(250); };
+          const T = `c7 lessons ${who}`, open = async (i, also) => { await pg.evaluate((k) => lrnOpen('c7e', k, false), i); await settle(also); return pg.evaluate(read, i); };
+          const body = (x, id) => x.st === 'fetch' && x.h3 === x.want && x.body > 300 && x.q === x.nq && x.nq >= 3 && x.badge && !x.lock && !x.retry && x.terms === Object.keys(ans(id).glossary).length && x.src === Object.keys(ans(id).sources).length && x.src > 0 && x.fx.ver > 0 && !x.fx.bad.length && !x.rev && x.cv && x.lcv;   // (no «قيد التحقق» list of reviewer notes for a student: review copy only; the lab with the text)
+          try {
+            await pg.goto(URL); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+            await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600);
+            if (who === 'free user') {
+              // this deploy publishes E001 and E002: they may be the lesson of the day and are in the plan; no other Cessna lesson is (C7)
+              const lod = await pg.evaluate(LOD_PROBE);
+              ok(!lod.bad.length && lod.c7.every((id) => id === 'E001' || id === 'E002') && lod.planC7.join() === 'E001,E002' && !lod.planBad.length && lod.dash === 1, `${T}: lesson of the day and the plan offer only the published Cessna lessons (E001, E002), the journey lists the engineer book ${JSON.stringify(lod).slice(0, 300)}`);
+              const x = await open(0); ok(body(x, 'E001') && asked.join() === 'E001', `${T}: E001 (free) comes from /api/lesson/1/E001 and is shown: text, ${x.q} quiz questions, draft badge, ${x.terms} terms and ${x.src} sources from the answer, ${x.fx.ver} verified facts and ${x.fx.held} «قيد التحقق» ${JSON.stringify({ ...x, t: x.t.slice(0, 60) }).slice(0, 300)} ${asked.join(' ')}`);
+              const y = await open(1); ok(!!y.lock && y.lock.href === '/account/?buy=1' && /سيسنا 172/.test(y.lock.t) && !/737|A380/.test(y.lock.t) && y.h3 === y.want && y.pill && y.pill.lock && !y.cv && !y.lcv && asked.join() === 'E001', `${T}: E002 is locked to section 1 (buy=1), its title shown, no lab, nothing asked of the server ${JSON.stringify(y.lock)} ${asked.join(' ')}`);
+              const z = await open(2); ok(z.st === 'review' && /الدرس قيد المراجعة/.test(z.t) && !z.buy && !z.lock && z.pill && z.pill.rv && !z.cv && !z.lcv && asked.join() === 'E001', `${T}: E003 (not in the meta) is «قيد المراجعة», no buy button, no lab, never asked for ${asked.join(' ')}`);
+            } else if (who === 'section 1') {
+              const x = await open(1); ok(body(x, 'E002') && asked.join() === 'E002', `${T}: E002 comes from /api/lesson/1/E002 and is shown (${x.body} chars) ${asked.join(' ')}`);
+              await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
+              // C6: the lesson's links act inside the app (186l c7lLinks + the one click listener): E001's «اعرض على الطائرة» (engine and
+              // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»
+              // opens the Cessna's Cockpit tab with the airspeed tape lit on the NXi panel. The links keep the site's own pages for a new tab.
+              await open(0);
+              const L0 = await pg.evaluate(() => [...document.querySelectorAll('#lArt .c7l a.cta')].map((a) => ({ k: a.classList.contains('show3d') ? 's' : 'c', parts: a.dataset.c7parts, mode: a.dataset.c7mode, hl: a.dataset.c7hl, panel: a.dataset.c7panel, href: a.getAttribute('href'), small: (a.querySelector('small') || {}).textContent || '' })));
+              const s3 = L0.find((a) => a.k === 's'), ck = L0.find((a) => a.k === 'c'), tape = await pg.evaluate('C7D.hotspots.airspeed_tape');
+              ok(!!ck && !!tape && ck.small === tape && !/airspeed_tape/.test(ck.small), `${T}: E001's cockpit link names the instrument it lights («${tape}»), not its id: ${ck && ck.small}`);
+              ok(!!s3 && s3.parts === 'engine_io360,propeller' && s3.mode === 'focus' && s3.href === '/c172/?parts=engine_io360,propeller&mode=focus#viewer' && !!ck && ck.hl === 'airspeed_tape' && ck.panel === 'nxi' && ck.href === '/c172/cockpit/?hl=airspeed_tape&panel=nxi',
+                `${T}: E001's links name the parts and the hotspot for the app and keep the site's pages as their address ${JSON.stringify(L0)}`);
+              const ac0 = await pg.evaluate('S.ac'); await pg.click('#lArt .c7l a.show3d');
+              await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"&&S.sel==="c7_engine_io360"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(500);
+              const sp = await pg.evaluate(() => ({ ac: S.ac, tab: S.tab, sel: S.sel, card: !document.getElementById('card').hidden, path: location.pathname + location.search + location.hash }));
+              ok(ac0 !== 'c172' && sp.ac === 'c172' && sp.tab === 'parts' && sp.sel === 'c7_engine_io360' && sp.card && sp.path === '/', `${T}: «اعرض على الطائرة» from the ${ac0} picks the Cessna, opens Parts and selects the engine with its card, inside the app ${JSON.stringify(sp)}`);
+              await pg.evaluate('setTab("learn")'); await settle('LRN.book==="c7e"&&LRN.i===0&&!!document.querySelector("#lArt .c7l a.cockpit")');
+              await pg.click('#lArt .c7l a.cockpit');
+              await pg.waitForFunction('S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(900);
+              const cp = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="airspeed_tape"]'), sel = (q) => sr && (sr.querySelector(`[data-p="${q}"]`) || {}).getAttribute?.('aria-selected');
+                return { ac: S.ac, tab: S.tab, path: location.pathname + location.search + location.hash, lit: !!(k && k.classList.contains('hl')), first: !!(k && k.classList.contains('sel')), nxi: sel('nxi') }; });
+              ok(cp.ac === 'c172' && cp.tab === 'ckpt' && cp.lit && cp.first && cp.nxi === 'true' && cp.path === '/', `${T}: «اعرض في القمرة» opens the Cessna's Cockpit tab on the NXi panel with the airspeed tape lit and selected, inside the app ${JSON.stringify(cp)}`);
+              await pg.evaluate('setTab("learn")'); await settle();
+              // C8: one journey with the /c172/ pages (site/v2/common.js birjis-v2-progress, same origin): E002 finished here (every answer
+              // right) is there as done with score 100 and today's date; back the other way, a lesson finished on the v2 pages with every
+              // answer right (E001, score 100) joins the app's progress at the next load, even with atlas-lrn-done gone, but not one at 60 (P001)
+              const x2 = await open(1);
+              for (let qi = 0; qi < x2.nq; qi++) { const a = await pg.evaluate((q) => LESSONS.c7e[1].quiz[q].a, qi); await pg.click(`#lArt .lquiz [data-q="${qi}"][data-o="${a}"]`); await pg.waitForTimeout(60); }
+              const v2 = await pg.evaluate(() => ({ done: LDONE.has('c7e:1'), p: JSON.parse(localStorage.getItem('birjis-v2-progress') || 'null') })), e2 = v2.p && v2.p.lessons && v2.p.lessons.E002;
+              ok(v2.done && !!e2 && e2.done === true && e2.score === 100 && e2.at > 0 && v2.p.days.includes(new Date().toISOString().slice(0, 10)) && Array.isArray(v2.p.parts) && Array.isArray(v2.p.badges) && Object.keys(v2.p.lessons).join() === 'E002',
+                `${T}: E002 finished in the app (all ${x2.nq} answers right) is done in the website's v2 progress too ${JSON.stringify(v2.p)}`);
+              await pg.evaluate(() => { const p = JSON.parse(localStorage.getItem('birjis-v2-progress')); p.lessons.E001 = { done: true, score: 100, at: Date.now() }; p.lessons.P001 = { done: true, score: 60, at: Date.now() };
+                localStorage.setItem('birjis-v2-progress', JSON.stringify(p)); localStorage.removeItem('atlas-lrn-done'); });
+              await pg.reload(); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+              await pg.evaluate('setTab("learn")'); await settle(); await pg.evaluate('lrnOpen("c7e",0,false)'); await settle();
+              const back = await pg.evaluate(() => ({ e1: LDONE.has('c7e:0'), e2: LDONE.has('c7e:1'), p1: LDONE.has('c7p:0'), pill: [0, 1].map((i) => /dn/.test((document.querySelector(`#lIdx [data-li="${i}"]`) || {}).className || '')) }));
+              ok(back.e1 && back.e2 && !back.p1 && back.pill.every(Boolean), `${T}: after a reload the v2 progress comes back into the app: E001 and E002 done (✓ in the index), P001 at 60% not ${JSON.stringify(back)}`);
+            } else if (who === 'owner, drafts not served') {
+              const x = await open(0); ok(/الدرس قيد المراجعة/.test(x.t) && !x.retry && !x.buy && !x.lock && !x.cv && x.h3 === x.want && asked.join() === 'E001', `${T}: a 404 shows «الدرس قيد المراجعة», never «أعد المحاولة» or a buy button, no lab ${JSON.stringify(x.t.slice(0, 90))}`);
+              await open(1); const y = await open(0); ok(/الدرس قيد المراجعة/.test(y.t) && asked.join() === 'E001,E002', `${T}: the 404 is kept for the session (no second request) ${asked.join(' ')}`);
+            } else if (who === 'section 1, network down') {
+              const x = await open(1); ok(x.retry && /تعذّر تحميل الدرس/.test(x.t) && !x.lock && !x.cv && asked.join() === 'E002', `${T}: no answer offers «أعد المحاولة», no lab ${JSON.stringify(x.t.slice(0, 90))}`);
+              A.E002 = 'ok'; await pg.evaluate('document.querySelector("#lArt [data-c7lretry]").click()'); await settle();
+              const y = await pg.evaluate(read, 1); ok(body(y, 'E002') && asked.join() === 'E002,E002', `${T}: «أعد المحاولة» asks again and shows the lesson ${asked.join(' ')}`);
+            } else if (who === 'old monthly subscriber') {
+              const m0 = me, x = await open(1, 'C7L_NET.res.E002');   // the first 402 is not kept: the second, after the account reload, is
+              ok(!!x.lock && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && !x.cv && me === m0 + 1 && asked.join() === 'E002,E002', `${T}: the server's 402 reloads the account once, asks once more, then shows the section-1 lock (buy=1), no lab ${JSON.stringify({ me: me - m0, lock: x.lock })} ${asked.join(' ')}`);
+              const y = await open(1); ok(!!y.lock && asked.join() === 'E002,E002' && me === m0 + 1, `${T}: the second 402 is kept: no third request, no new account reload ${asked.join(' ')}`);
+            } else {
+              const x = await open(1); ok(x.signin && /سجّل دخولك لقراءة هذا الدرس/.test(x.t) && !x.buy && !x.retry && !x.cv && asked.join() === 'E002', `${T}: a 401 asks to sign in, no lab ${JSON.stringify(x.t.slice(0, 90))}`);
+              // its button opens the sign-in form itself (the server has no session: the page forgets the account it still held), not the account panel
+              await pg.click('#lArt .c7lst [data-c7signin]'); await pg.waitForTimeout(500);
+              const si = await pg.evaluate(() => { const d = document.getElementById('acDlg'), g = document.getElementById('acGate'); return { user: !!ACCT.user, dlg: !!(d && d.open && d.querySelector('form[data-acf="login"] input[name="email"]')), gate: !!(g && !g.hidden && g.querySelector('input[name="email"]')), t: d && d.open ? d.textContent.replace(/\s+/g, ' ').slice(0, 80) : '' }; });
+              ok(!si.user && (si.dlg || si.gate) && !/غير مشترك|بالشهر/.test(si.t), `${T}: «تسجيل الدخول» after a 401 opens the sign-in form, not the account panel ${JSON.stringify(si)}`);
+              await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+            }
+            ok(asked.every((id) => id === 'E001' || id === 'E002'), `${T}: only ids in the birjis-c7l meta were asked for ${asked.join(' ')}`);
+          } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+          errs.forEach((e) => fails.push(`${T}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-11-c7lesson-${who.replace(/\W+/g, '-')}.png` }); await ctx.close();
+        } }
+    }
+    // L4/R082: with v2 sales on (config.v2sales from /api/auth/me) the old monthly plan shows no ZainCash button and the old admin panel
+    // no month buttons; with v2 sales off both stay as they were
+    for (const on of [true, false]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+      await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, admin: true, ent: {} }, config: { pay: on ? '' : 'zaincash', priceIqd: 1000, v2sales: on } }) }));
+      await pg.route('**/api/auth/history', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"log":[]}' }));
+      await pg.goto(URL); await pg.waitForFunction('typeof acPlansOpen==="function"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+      await pg.evaluate('acPlansOpen()'); await pg.waitForSelector('#acPlans[open]');
+      const pl = await pg.evaluate('({pay:!!document.querySelector("#acPlans [data-acpay]"), acct:!!document.querySelector("#acPlans a[href=\'/account/\']")})');
+      await pg.keyboard.press('Escape'); await pg.evaluate('acOpen()'); await pg.waitForSelector('#acDlg[open] .acAdmin');
+      const ad = await pg.evaluate('({months:document.querySelectorAll("#acDlg .acAdmin button[name=do][value=\'1\'],#acDlg .acAdmin button[name=do][value=\'-1\']").length, find:!!document.querySelector("#acDlg .acAdmin button[value=find]"), reset:!!document.querySelector("#acDlg .acAdmin button[value=reset]")})');
+      if (on) ok(!pl.pay && pl.acct && !ad.months && ad.find && ad.reset, 'v2 sales on: no monthly ZainCash button (link to /account/), no admin month buttons ' + JSON.stringify([pl, ad]));
+      else ok(pl.pay && ad.months === 2 && ad.find, 'v2 sales off: the monthly plan and the admin months as before ' + JSON.stringify([pl, ad]));
+      errs.forEach((e) => fails.push(`v2 sales ${on}: ${e}`)); await ctx.close();
+    }
+  }
+  // the section cards on Home follow the account: /api/auth/me answers after Home is drawn, so a section-1 subscriber must see
+  // «مفعّل حتى» and no «اشترك» right after load (no tab round-trip), the owner ∞ on every card, and after sign-out «اشترك» again
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
+    await pg.route('**/api/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+    await pg.route('**/api/auth/me', async (r) => { await new Promise((o) => setTimeout(o, 700)); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } } }, config: {} }) }); });
+    const cards = () => pg.evaluate(() => { const c = [...document.querySelectorAll('.secv2c')]; return { strips: document.querySelectorAll('.secv2').length, tab: S.tab,
+      live: c.map((x) => (x.querySelector('.secv2ok') || {}).textContent || ''), buy: c.map((x, i) => !!x.querySelector(`a[href="/account/?buy=${i + 1}"]`)) }; });
+    try {
+      await pg.goto(URL); await pg.waitForFunction('typeof ACCT!=="undefined"&&ACCT.loaded&&!!document.querySelector(".secv2c")', null, { timeout: 30000 }); await pg.waitForTimeout(400);
+      let s = await cards();
+      ok(s.tab === 'home' && s.strips === 1 && /مفعّل حتى 01\/12\/2027/.test(s.live[0]) && !s.buy[0] && !s.live[1] && s.buy[1] && s.buy[2], 'section cards: a section-1 subscriber sees «مفعّل حتى» and no «اشترك» on card 1 right after load ' + JSON.stringify(s));
+      await pg.evaluate('ACCT.user={...ACCT.user,admin:true,owner:true}; acRefresh()'); s = await cards();
+      ok(s.strips === 1 && s.live.every((t) => /مفعّل حتى ∞/.test(t)) && !s.buy.some(Boolean), 'section cards: the owner sees ∞ on every card ' + JSON.stringify(s));
+      await pg.evaluate('ACCT.user=null; acRefresh()'); s = await cards();
+      ok(s.strips === 1 && s.live.every((t) => !t) && s.buy.every(Boolean), 'section cards: after sign-out every card offers «اشترك» again ' + JSON.stringify(s));
+    } catch (e) { fails.push(`section cards: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`section cards: ${e}`)); await ctx.close(); }
+  // the notebook's downloads (143 nbDlSave): on the website (no window.claude) the PNG dialog's «تنزيل» and an attachment's «تنزيل» are
+  // plain download links, as before; in a Claude copy granted the downloads capability (window.claude.use("downloads"), mocked here)
+  // the same clicks save through it with the file's own Blob and the browser downloads nothing; a refusal other than «declined» says so
+  for (const claude of [false, true]) { const T = claude ? 'notebook in a Claude copy' : 'notebook on the website';
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+    try {
+      await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+      if (claude) await pg.addInitScript(() => { window.__saves = []; window.__dlMode = 'ok';
+        const dl = Object.freeze({ save: (q) => { window.__saves.push({ filename: q.filename, blob: q.data instanceof Blob, type: q.data && q.data.type, size: q.data && q.data.size });
+          return window.__dlMode === 'ok' ? Promise.resolve({ status: 'saved' }) : Promise.reject({ code: window.__dlMode, message: 'refused' }); } });
+        window.claude = Object.freeze({ use: (n) => Promise.resolve(n === 'downloads' ? dl : null) }); });
+      await pg.goto(URL); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      await pg.evaluate('setTab("notes")'); await pg.waitForTimeout(1200);
+      const dlName = async (sel) => { const p = pg.waitForEvent('download', { timeout: claude ? 4000 : 15000 }).then((d) => d.suggestedFilename(), () => null); await pg.click(sel); await pg.waitForTimeout(400); return p; };
+      await pg.click('#nbPng'); await pg.waitForSelector('#nbPngDl', { timeout: 8000 }); await pg.waitForTimeout(500);   // the dialog settles (a click on a link that is being replaced downloads nothing)
+      const png = await dlName('#nbPngDl');
+      await pg.evaluate(async () => { document.getElementById('nbPngX').click(); await nbPutMedia({ id: nbId(), page: NB.cur.id, kind: 'image', mime: 'image/png', blob: new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], { type: 'image/png' }), dur: 0, t: Date.now() }); await nbLoadMedia(); });
+      const att = await dlName('#nbList a[data-nbm]');
+      if (!claude) ok(png === 'birjis-note.png' && att === 'birjis-image-1.png', `${T}: «تنزيل» downloads the page picture and the attachment as before ` + JSON.stringify({ png, att }));
+      else {
+        const sv = await pg.evaluate('window.__saves');
+        ok(png === null && att === null && sv.length === 2 && sv[0].filename === 'birjis-note.png' && sv[0].blob && sv[0].type === 'image/png' && sv[0].size > 1000 && sv[1].filename === 'birjis-image-1.png' && sv[1].blob && sv[1].size === 8,
+          `${T}: «تنزيل» saves through the downloads capability (no browser download) ` + JSON.stringify({ png, att, sv }));
+        await pg.evaluate('window.__dlMode="rate_limited"'); await pg.click('#nbList a[data-nbm]'); await pg.waitForTimeout(300);
+        const st = await pg.evaluate('document.getElementById("nbSt").textContent');
+        await pg.evaluate('window.__dlMode="declined"; nbStatus("")'); await pg.click('#nbList a[data-nbm]'); await pg.waitForTimeout(300);
+        const st2 = await pg.evaluate('document.getElementById("nbSt").textContent');
+        ok(/طلب حفظ آخر مفتوح/.test(st) && st2 === '', `${T}: a busy save says so, a declined one says nothing ` + JSON.stringify({ st, st2 }));
+        // an attachment's file name ends in its type's extension (an iPhone video is .mov, not .quicktime), and a type the page cannot
+        // hand over (rejected_extension: .ogg, .heic; not_signed: a .mov it did not sign) says so
+        const ext = await pg.evaluate('["video/quicktime","audio/mpeg","audio/mp4;codecs=mp4a.40.2","image/svg+xml","audio/ogg;codecs=opus","video/webm;codecs=vp9","image/jpeg","image/png"].map(nbExt).join()');
+        await pg.evaluate(async () => { await nbPutMedia({ id: nbId(), page: NB.cur.id, kind: 'video', mime: 'video/quicktime', blob: new Blob([new Uint8Array(16)], { type: 'video/quicktime' }), dur: 0, t: Date.now() }); await nbLoadMedia(); });
+        const mov = await pg.evaluate('(document.querySelector("#nbList a[data-nbm][download$=\\".mov\\"]")||{getAttribute:()=>null}).getAttribute("download")');
+        await pg.evaluate('window.__dlMode="rejected_extension"; nbStatus("")'); if (mov) await pg.click('#nbList a[data-nbm][download$=".mov"]'); await pg.waitForTimeout(300);
+        const st3 = await pg.evaluate('document.getElementById("nbSt").textContent'), last = await pg.evaluate('window.__saves[window.__saves.length-1].filename');
+        ok(ext === 'mov,mp3,m4a,svg,ogg,webm,jpeg,png' && /^birjis-video-\d+\.mov$/.test(mov || '') && last === mov && /لا يُحفظ داخل هذه الصفحة/.test(st3), `${T}: an attachment is named by its type's extension, and a type the page cannot hand over says so ` + JSON.stringify({ ext, mov, last, st3 }));
+      }
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
+  // Meyslon's first-visit greeting covers no control and no heading (the lessons tab: the book cards, the lesson's pills and lock box);
+  // with no free place it waits unseen, while a caption the student asked for keeps its usual place
+  for (const [w, h] of [[390, 844], [1280, 800]]) { const T = `greeting ${w}px`;
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+    try {
+      await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+      await pg.addInitScript(() => { try { localStorage.setItem('atlas-bob-seen', '1'); } catch (e) {} });   // no greeting of its own: the test shows it
+      await pg.goto(URL); await pg.waitForFunction('typeof setTab==="function"&&typeof bobHostShow==="function"&&typeof LRN!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+      const at = () => pg.evaluate(() => { const c = document.getElementById('bobCap'); if (!c || c.hidden) return { st: 'hidden' }; if (getComputedStyle(c).visibility === 'hidden') return { st: 'waiting', sy: Math.round(scrollY) };
+        const q = c.getBoundingClientRect(), under = [];
+        document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4').forEach((e) => { if (e.closest('#bobW,#bobCap,#bobTab')) return; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+          if (Math.min(r.right, q.right) - Math.max(r.left, q.left) > 0 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 0) under.push(e.tagName + ':' + (e.textContent || '').trim().slice(0, 24)); });
+        return { st: 'shown', box: [Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height)], under }; });
+      const G = await pg.evaluate('"أهلاً بك! أنا ميسلون، مهندسك. اضغط عليّ وأنا أساعدك."');
+      await pg.evaluate('setTab("learn")'); await pg.waitForFunction('LESSONS.c7e&&LESSONS.c7e.length>5', null, { timeout: 15000 }); await pg.waitForTimeout(900);
+      await pg.evaluate('scrollTo(0,0)'); await pg.waitForTimeout(300);
+      await pg.evaluate((g) => bobHostShow(g, 'greet', 0), G); await pg.waitForTimeout(400); const a1 = await at();   // the book cards
+      await pg.evaluate('lrnOpen("c7e",5,false)'); await pg.waitForTimeout(500); await pg.evaluate(() => { const e = document.getElementById('lArt'); if (e) e.scrollIntoView({ block: 'start' }); });   // a Cessna lesson: its pills, then its text
+      await pg.waitForFunction(() => { const c = document.getElementById('bobCap'); return c && !c.hidden && getComputedStyle(c).visibility !== 'hidden'; }, null, { timeout: 6000 }).catch(() => {}); const a2 = await at();
+      await pg.evaluate(() => { const e = document.querySelector('.lbk[data-book="c7e"]'); if (e) e.scrollIntoView({ block: 'end' }); }); await pg.waitForTimeout(900); const a3 = await at();
+      const all = [a1, a2, a3];
+      ok(all.every((a) => a.st !== 'hidden') && all.every((a) => a.st !== 'shown' || !a.under.length) && a2.st === 'shown', `${T}: the greeting covers no control or heading, and shows beside a lesson's text ` + JSON.stringify(all));
+      await pg.evaluate(() => bobHostShow('', '')); await pg.evaluate(() => bobHostShow('سؤالك وصلني.', 'cap', 0)); await pg.waitForTimeout(300); const c1 = await at();
+      ok(c1.st === 'shown', `${T}: a caption the student asked for is never held back ` + JSON.stringify(c1));
+      await pg.evaluate(() => bobHostShow('', ''));
+    } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
+    errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
+  // sign-in gate for a visitor (no session)
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
+    await pg.goto(URL); await pg.waitForTimeout(3000);
+    const gate = await pg.evaluate('!!document.getElementById("acGate")&&!document.getElementById("acGate").hidden');
+    const meta = await pg.evaluate('(document.querySelector("meta[name=birjis-acct]")||{}).content||""');
+    ok(meta !== 'login' || gate, `visitor: sign-in screen shows first (meta ${meta || 'none'})`); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-00-signin.png` }); await ctx.close(); }
+  await b.close(); srv.close();
+  oks.forEach(x => console.log('ok  ', x)); fails.forEach(x => console.log('FAIL', x));
+  console.log(fails.length ? `REGRESSION FAILED: ${fails.length} problem(s)` : `REGRESSION OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

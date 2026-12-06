@@ -1,0 +1,7 @@
+[
+ {"id": "ply_rating", "en": "Ply rating", "ar": "تصنيف الطبقات", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tire_bead", "en": "Tire bead", "ar": "حافة الإطار", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tread", "en": "Tread (tire)", "ar": "مداس الإطار", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "inner_tube", "en": "Inner tube", "ar": "الأنبوب الداخلي", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flat_spot", "en": "Flat spot (tire)", "ar": "البقعة المسطحة", "ata": "32", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

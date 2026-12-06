@@ -1,0 +1,8 @@
+[
+ {"id": "vfr", "en": "Visual Flight Rules (VFR)", "ar": "قواعد الطيران بالرؤية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vmc", "en": "Visual meteorological conditions (VMC)", "ar": "الظروف الجوية للطيران بالرؤية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flight_visibility", "en": "Flight visibility", "ar": "الرؤية أثناء الطيران", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cloud_clearance", "en": "Cloud clearance (distance from clouds)", "ar": "البعد عن السحب", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ceiling", "en": "Ceiling", "ar": "السقف", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ارتفاع أدنى طبقة سحب مكسورة أو ملبدة أو حاجبة فوق الأرض"},
+ {"id": "special_vfr", "en": "Special VFR", "ar": "الطيران بالرؤية الخاص", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

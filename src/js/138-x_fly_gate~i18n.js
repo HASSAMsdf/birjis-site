@@ -104,8 +104,8 @@ function ilTrans(k,html,lv){
     if(r==null&&!IL_ARL.test(k.replace(/(^|\s)و(?=\s|$)/g,"$1"))){ const t=k.replace(/(^|\s)و(?=\s)/g,"$1and").replace(/\s*،\s*/g,", ").replace(/\s*؛\s*/g,"; ").replace(/؟/g,"?"); if(t!==k) r=t; }
     /* clock times: 22:30 م / 00:15 ص */
     if(r==null&&(m=/^(\d{1,2}:\d{2}) ([مص])$/.exec(k))) { const h=+m[1].split(":")[0]; r=(h>12||h===0||/^0/.test(m[1]))?m[1]:m[1]+(m[2]==="م"?" PM":" AM"); }   /* 24-hour style times keep no suffix */
-    /* a leading separator ("، الموضوع: ...") or a trailing dot-separator ("لوحة 2 ·"): translate the rest */
-    if(r==null&&lv===0&&(m=/^([،؛,;]\s*)([\s\S]+)$/.exec(k))){ const t=ilTrans(m[2],false,0); if(t!=null) r=m[1].replace(/،/g,",").replace(/؛/g,";")+t; }
+    /* a leading separator ("، الموضوع: ...", "· مثال" after an inline <bdi>) or a trailing dot-separator ("لوحة 2 ·"): translate the rest */
+    if(r==null&&lv===0&&(m=/^([،؛,;·•]\s*)([\s\S]+)$/.exec(k))){ const t=ilTrans(m[2],false,0); if(t!=null) r=m[1].replace(/،/g,",").replace(/؛/g,";")+t; }
     if(r==null&&lv===0&&(m=/^([\s\S]+?)(\s*[·•]\s*)$/.exec(k))){ const t=ilTrans(m[1],false,0); if(t!=null) r=t+" ·"; }
     /* several sentences: translate each (all of them) */
     if(r==null&&lv===0){ const ss=k.split(/(?<=[.!?؟])\s+/); if(ss.length>1){ const ts=ss.map(s=>IL_AR.test(s)?ilTrans(s,false,0):s); if(ts.every(x=>x!=null)) r=ts.join(" "); } }
@@ -142,9 +142,12 @@ function ilTextNode(n){
 }
 /* an English sub-line that now repeats the (translated) title above it is hidden */
 function ilDup(n){
-  const p=n.parentNode; if(!p||p.nodeType!==1||!p.matches||!p.matches(".en,.len,.lbk small,.sub,.uiEn")) return;
+  const p=n.parentNode, eq=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase(); if(!p||p.nodeType!==1||!p.matches) return;
+  /* a book's name translated over a sub-line already in English (nothing in it to translate, so the check below never runs for it) */
+  if(p.matches(".lbk b")){ const nx=p.nextElementSibling; if(nx&&nx.matches("small")&&eq(nx.textContent,p.textContent)) nx.setAttribute("data-il-dup",""); return; }
+  if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")) return;
   const pv=p.previousElementSibling; if(!pv) return;
-  if(pv.textContent.trim().toLowerCase()===n.data.trim().toLowerCase()) p.setAttribute("data-il-dup","");
+  if(eq(pv.textContent,n.data)) p.setAttribute("data-il-dup","");
 }
 function ilAttrs(e){
   for(let i=0;i<IL_ATTRS.length;i++){ const a=IL_ATTRS[i]; const v=e.getAttribute(a); if(v&&IL_AR.test(v)) ilAttr(e,a,v); }

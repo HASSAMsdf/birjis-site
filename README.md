@@ -18,9 +18,8 @@ npm ci            # مرة واحدة: three.js للاختبارات + html-vali
 يحتاج Python 3 وNode 22+ وPlaywright مع Chromium. `CHECK_ONLINE=1 python3 tools/check_links.py` يجرّب الروابط الخارجية فعلياً (يحتاج نت).
 صور الشعار والمشاركة: `node tools/mkbrand.js` يرسم `tools/site_static/logo.png` و`og.png` من أشكال الشعار داخل التطبيق.
 
-## النشر (Netlify، سحب وإفلات)
-ارفع **مجلد `dist/site/` كله** على موقع birjis3، مو `index.html` لوحده: ملف `_headers` هو اللي يطبّق رؤوس الأمان، و`robots.txt` و`sitemap.xml` وصورة المشاركة ملفات مستقلة.
-وارفع `dist/old-site/` على الموقع القديم birjis حتى يحوّل كل الزوار للعنوان الجديد. الخطوات بالتفصيل: `docs/DEPLOY.md`.
+## النشر (Netlify، بالـGit)
+الموقع الرسمي birjis.netlify.app مربوط بالمستودع: Netlify يبني من `main` (الصفحات والدوال) كل ما يندمج شي. لا تسحب وتفلت `dist/site/` (بدون دوال ما يصير دخول ولا دفع). `dist/old-site/` تحويل لـbirjis3 إذا ردت تحوّله لـbirjis. الخطوات بالتفصيل: `docs/DEPLOY.md`.
 
 ## البنية
 - `src/app.html`: رأس الصفحة والـCSS وهيكل الصفحة.

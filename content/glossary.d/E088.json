@@ -1,0 +1,8 @@
+[
+ {"id": "contactor", "en": "Contactor (heavy-duty relay, solenoid)", "ar": "المرحّل الكهربائي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ring_gear", "en": "Starter ring gear", "ar": "حلقة تروس البادئ", "ata": "80", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "overrunning_clutch", "en": "Overrunning (one-way) clutch", "ar": "القابض أحادي الاتجاه", "ata": "80", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "starter_duty_cycle", "en": "Starter duty cycle (cranking and cooling limits)", "ar": "دورة عمل البادئ", "ata": "80", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "kickback", "en": "Kickback (engine reverse rotation at start)", "ar": "ارتداد المحرك عند التشغيل", "ata": "80", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "voltage_drop", "en": "Voltage drop (across a connection or cable)", "ar": "هبوط الجهد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

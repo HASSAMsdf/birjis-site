@@ -1,0 +1,11 @@
+[
+ {"id": "sectional_chart", "en": "Sectional aeronautical chart", "ar": "الخريطة الجوية القطاعية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خريطة FAA الأساسية للطيران بالرؤية"},
+ {"id": "latitude", "en": "Latitude", "ar": "خط العرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "longitude", "en": "Longitude (meridian)", "ar": "خط الطول", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "maximum_elevation_figure", "en": "Maximum Elevation Figure (MEF)", "ar": "رقم أقصى ارتفاع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رقم في كل مربع من الخريطة القطاعية"},
+ {"id": "ctaf", "en": "Common Traffic Advisory Frequency (CTAF)", "ar": "التردد المشترك لإعلان الحركة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تردد يعلن عليه الطيارون مواقعهم في مطار بلا برج عامل"},
+ {"id": "chart_supplement", "en": "Chart Supplement (airport/facility directory)", "ar": "دليل المطارات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ منشور FAA بتفاصيل المطارات والمرافق"},
+ {"id": "victor_airway", "en": "Victor airway", "ar": "الطريق الجوي فيكتور", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طريق جوي منخفض بين محطات VOR"},
+ {"id": "isogonic_line", "en": "Isogonic line", "ar": "خط تساوي الاختلاف المغناطيسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "magnetic_variation", "en": "Magnetic variation", "ar": "الاختلاف المغناطيسي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الزاوية بين الشمال الحقيقي والمغناطيسي، غير انحراف البوصلة compass_deviation"}
+]

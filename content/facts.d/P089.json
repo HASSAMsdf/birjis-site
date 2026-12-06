@@ -1,0 +1,5 @@
+[
+ {"key": "acs.slow_stall_min_agl", "value": 1500, "unit": "ft AGL", "source_id": "ACS", "loc": "Area VII, Tasks A–C (Slow Flight, Power-Off Stalls, Power-On Stalls), skills: entry altitude (verify)", "status": "needs_review", "note": "أدنى ارتفاع فوق الأرض يجب أن تكتمل عنده مهام الطيران البطيء والانهيار في اختبار الطيار الخاص لطائرة برية أحادية المحرك (أو توصية المصنّع إن كانت أعلى)؛ من الذاكرة: تحقق في FAA-S-ACS-6C"},
+ {"key": "acs.slow_flight_speed_tol", "value": "+10/−0", "unit": "kt", "source_id": "ACS", "loc": "Area VII, Task A (Maneuvering During Slow Flight), skills (verify)", "status": "needs_review", "note": "تفاوت السرعة المسموح في الطيران البطيء في اختبار الطيار الخاص: زيادة محدودة ولا نقص؛ من الذاكرة: تحقق في FAA-S-ACS-6C"},
+ {"key": "acs.slow_stall_bank_tol", "value": "±10", "unit": "°", "source_id": "ACS", "loc": "Area VII, Tasks A–C, skills (verify)", "status": "needs_review", "note": "التفاوت المسموح حول الميلان الذي يحدده الفاحص في الطيران البطيء والانهيار أثناء الانعطاف في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C"}
+]

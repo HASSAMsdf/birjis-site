@@ -1,0 +1,3 @@
+[
+ {"key": "acs.stall_max_bank", "value": 20, "unit": "°", "source_id": "ACS", "loc": "Area VII, Tasks B–C (Power-Off Stalls, Power-On Stalls), skills (verify)", "status": "needs_review", "note": "أقصى ميلان يحدده الفاحص للانهيار أثناء الانعطاف في اختبار الطيار الخاص، مع التفاوت acs.slow_stall_bank_tol؛ من الذاكرة: تحقق في FAA-S-ACS-6C"}
+]

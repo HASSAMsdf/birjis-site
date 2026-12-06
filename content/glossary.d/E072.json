@@ -1,0 +1,6 @@
+[
+ {"id": "engine_hoist", "en": "Engine hoist (with lifting sling)", "ar": "رافعة المحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pre_oiling", "en": "Pre-oiling (engine pre-lubrication)", "ar": "التزييت المسبق", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "engine_break_in", "en": "Engine break-in (run-in)", "ar": "التشغيل الأولي للمحرك", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "engine_control_rigging", "en": "Engine control rigging (cushion / spring-back)", "ar": "ضبط أذرع تحكم المحرك", "ata": "76", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

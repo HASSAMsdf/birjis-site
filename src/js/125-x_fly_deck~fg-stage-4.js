@@ -2,6 +2,7 @@
    aircraft self-shadow (high tier), cockpit frame with sun glare and rain drops, comfortable camera motion, adaptive quality governor. ---------- */
 const FG_TIER_LBL=["LO","MID","HI"];
 function fgFxAnchors(B,A){   /* light / engine / gear anchor points in pivot space (CG at the origin), taken from the real model's bounding boxes */
+  if(B.fxAnchors) return B.fxAnchors(A);   /* (c7) a model that gives its own points (the Cessna 172: its parts, 186m c7FlyAnchors); the airliners have none */
   const bx={}, tmp=new THREE.Box3(); B.root.updateMatrixWorld(true); B.root.traverse(m=>{ const u=m.userData; if(m.isMesh&&u&&u.id&&!u.child){ tmp.setFromObject(m); const b=bx[u.id]; if(!b) bx[u.id]=tmp.clone(); else b.union(tmp); } });
   const g=id=>bx[id]||bx.fuse_mid, V=(x,y,z)=>new THREE.Vector3(x,y,z), an={};
   const wt=g("wingtip"), fa=g("fuse_aft"), fm=g("fuse_mid"), wb=g("wingbox"), ng=g("eng_nozzle"), gm=bx.gear_main||bx.wheels||fm;

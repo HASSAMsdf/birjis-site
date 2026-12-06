@@ -1,0 +1,6 @@
+[
+ {"id": "static_pressure", "en": "Static (ambient) pressure", "ar": "الضغط الساكن", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضغط الجو المحيط بالطائرة"},
+ {"id": "dynamic_pressure", "en": "Dynamic pressure", "ar": "الضغط الديناميكي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الضغط الناتج عن حركة الطائرة في الهواء"},
+ {"id": "pitot_heat", "en": "Pitot heat", "ar": "تسخين أنبوب بيتو", "ata": "30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من ملف القمرة"},
+ {"id": "alternate_static_source", "en": "Alternate static source", "ar": "مصدر الضغط الساكن البديل", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من ملف القمرة"}
+]

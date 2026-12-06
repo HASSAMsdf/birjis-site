@@ -1,0 +1,5 @@
+[
+ {"id": "swaged_terminal", "en": "Swaged cable terminal", "ar": "النهاية المكبوسة", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "locking_clip", "en": "Turnbuckle locking clip (clip-locking)", "ar": "مشبك قفل وصلة الشد", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "broken_wire", "en": "Broken wire (control cable)", "ar": "سلك مقطوع في الكابل", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

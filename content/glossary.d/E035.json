@@ -1,0 +1,8 @@
+[
+ {"id": "title_block", "en": "Title block (drawing)", "ar": "جدول العنوان", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "effectivity", "en": "Effectivity (applicability)", "ar": "قابلية التطبيق", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الطرازات والأرقام التسلسلية التي تنطبق عليها الوثيقة"},
+ {"id": "tolerance", "en": "Tolerance (dimensional)", "ar": "التفاوت المسموح", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "block_diagram", "en": "Block diagram", "ar": "المخطط الصندوقي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "schematic_diagram", "en": "Schematic diagram", "ar": "المخطط التخطيطي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wiring_diagram", "en": "Wiring diagram", "ar": "مخطط الأسلاك", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

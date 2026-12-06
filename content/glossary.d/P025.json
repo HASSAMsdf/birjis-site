@@ -1,0 +1,6 @@
+[
+ {"id": "stall_warning", "en": "Stall warning (horn)", "ar": "منبه الانهيار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من عنوان الدرس P025 في الكتالوج"},
+ {"id": "aoa_indicator", "en": "Angle of attack (AoA) indicator", "ar": "مؤشر زاوية الهجوم", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من ملف القمرة"},
+ {"id": "slotted_flap", "en": "Slotted flap", "ar": "القلابات ذات الشق", "ata": "27", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "flap_extended_speed", "en": "Maximum flap extended speed (VFE)", "ar": "السرعة القصوى للقلابات المبسوطة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

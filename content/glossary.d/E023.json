@@ -1,0 +1,8 @@
+[
+ {"id": "ground_handling", "en": "Ground handling", "ar": "المناولة الأرضية", "ata": "09", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "tow_bar", "en": "Tow bar", "ar": "قضيب السحب", "ata": "09", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wing_walker", "en": "Wing walker", "ar": "مراقب طرف الجناح", "ata": "09", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "wheel_chock", "en": "Wheel chock", "ar": "حاجز العجلة", "ata": "09", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "marshalling", "en": "Marshalling (hand signals)", "ar": "التوجيه بالإشارات", "ata": "09", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rudder_gust_lock", "en": "Rudder gust lock", "ar": "قفل دفة الاتجاه ضد الريح", "ata": "10", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قفل خارجي يُركّب على الزعنفة والدفة، يختلف عن قفل أدوات التحكم داخل المقصورة"}
+]

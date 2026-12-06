@@ -1,0 +1,7 @@
+[
+ {"id": "runout", "en": "Runout (rotational wobble)", "ar": "الانحراف الدوراني", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "propeller_static_balance", "en": "Propeller static balance (shop balancing stand)", "ar": "الموازنة الساكنة للمروحة", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "dynamic_balance", "en": "Dynamic propeller balancing (on the aircraft)", "ar": "الموازنة الديناميكية للمروحة", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vibration_analyzer", "en": "Vibration analyzer (propeller balancer)", "ar": "جهاز تحليل الاهتزاز", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "spinner_bulkhead", "en": "Spinner bulkhead (backplate)", "ar": "حاجز مخروط المروحة", "ata": "61", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

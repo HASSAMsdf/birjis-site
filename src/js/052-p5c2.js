@@ -86,13 +86,42 @@ const GL = !HAS3D ? null : (()=>{
 
   /* (v36) phones: a lighter tier. Fewer pixels (1.5 instead of 2), cheaper soft-shadow filter, smaller shadow map and a slower idle spin: the GPU and the main thread were both kept busy by a 30 fps idle render of ~390 draw calls */
   const PHONE=(()=>{ try{ return matchMedia("(max-width:700px)").matches||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700); }catch(e){ return false; } })();
+  /* (R031) three quality levels: high is the desktop tier above (pixel ratio up to 2, soft shadows, 2048 map), medium the phone tier
+     (1.5, plain filtered shadows, 1024), low a weak device's (1, 512). «تلقائي» (auto, the default) starts where this viewer always
+     started (high on a desktop, medium on a phone) and lowers the pixel ratio on a device that cannot keep up (as before). For the
+     Cessna only, auto also starts at low on a phone that reports 2 GB of memory or less, and once the ratio is down to 0.8 and still
+     slow it steps down a level; the A380, 747 and 737 keep the old auto (their shadows never change by themselves), and auto
+     follows the aircraft on screen (qSync). A level picked by hand (#bQual in «المزيد») is for every aircraft, stays as picked,
+     with no stepping, and is kept in "atlas-q3d". Nothing is drawn while nothing moves: step() renders only when the view, a part,
+     the turn-table, an animation, the marker or the airflow changed */
+  const QL={high:{pr:2,soft:true,map:2048},medium:{pr:1.5,soft:false,map:1024},low:{pr:1,soft:false,map:512}}, QORD=["high","medium","low"];
+  const qC7=()=>!!(B&&B.key==="c172");
+  const qAuto=()=>{ try{ if(qC7()&&PHONE&&navigator.deviceMemory&&navigator.deviceMemory<=2) return "low"; }catch(e){} return PHONE?"medium":"high"; };
+  let qMode=(()=>{ try{ const v=localStorage.getItem("atlas-q3d"); return QORD.indexOf(v)>=0?v:"auto"; }catch(e){ return "auto"; } })(), qLv=qMode==="auto"?qAuto():qMode;
+  function applyQ(first,fresh){
+    const q=QL[qLv], st=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+    prMax=Math.min(window.devicePixelRatio||1,q.pr); if(first||fresh||qMode!=="auto"||prCur>prMax) prCur=prMax;   /* auto keeps a lower ratio it already stepped down to, unless it starts again */
+    ren.setPixelRatio(prCur);
+    if(!first&&(ren.shadowMap.type!==st||key.shadow.mapSize.x!==q.map)){
+      if(key.shadow.map){ key.shadow.map.dispose(); key.shadow.map=null; }   /* remade at the new size on the next shadow pass */
+      const nu=o=>{ if(o.material) [].concat(o.material).forEach(m=>{ m.needsUpdate=true; }); };   /* the shadow filter is compiled into each material: the scene's, and the kept aircraft and hangars out of it */
+      scene.traverse(nu); Object.keys(builds).forEach(k=>builds[k].root.traverse(nu)); Object.keys(hangars).forEach(k=>hangars[k].group.traverse(nu));
+    }
+    ren.shadowMap.type=st; key.shadow.mapSize.set(q.map,q.map);
+    if(!first){ slowN=0; resize(); dirty=true; shDirty=true; }
+  }
+  function qSync(){ if(qMode!=="auto"||!ren) return; const w=qAuto(); if(w!==qLv){ qLv=w; applyQ(false); } }   /* the aircraft changed: auto starts at its level (a pixel ratio stepped down stays) */
+  function setQ(m){
+    qMode=QORD.indexOf(m)>=0?m:"auto"; try{ if(qMode==="auto") localStorage.removeItem("atlas-q3d"); else localStorage.setItem("atlas-q3d",qMode); }catch(e){}
+    qLv=qMode==="auto"?qAuto():qMode; if(ren) applyQ(false,true);
+  }
   let ctxLost=false;
   function init(el,opts){
     host=el; H={pick:opts.pick,hover:opts.hover,fail:opts.fail||(()=>{}),frame:opts.frame,lost:opts.lost||(()=>{})}; getState=opts.getState;
     ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    prMax=prCur=Math.min(window.devicePixelRatio||1,PHONE?1.5:2); ren.setPixelRatio(prCur); ren.setClearColor(0x000000,0);
+    ren.setClearColor(0x000000,0);
     ren.outputEncoding=THREE.sRGBEncoding; ren.toneMapping=THREE.ACESFilmicToneMapping; ren.toneMappingExposure=1.0;
-    ren.shadowMap.enabled=true; ren.shadowMap.autoUpdate=false; ren.shadowMap.needsUpdate=true; ren.shadowMap.type=PHONE?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+    ren.shadowMap.enabled=true; ren.shadowMap.autoUpdate=false; ren.shadowMap.needsUpdate=true;
     cvs=ren.domElement; host.prepend(cvs);
     /* (v36) a lost WebGL context (memory pressure, a backgrounded tab, too many contexts) used to leave a dead canvas: say so, and draw again as soon as the browser gives it back */
     cvs.addEventListener("webglcontextlost",e=>{ e.preventDefault(); ctxLost=true; try{ H.lost(true); }catch(x){} });
@@ -104,8 +133,9 @@ const GL = !HAS3D ? null : (()=>{
     scene=new THREE.Scene(); cam=new THREE.PerspectiveCamera(34,1,0.3,4000);
     hemi=new THREE.HemisphereLight(0xE6EFFA,0x3E4A55,0.55); scene.add(hemi);
     key=new THREE.DirectionalLight(0xFFF6EA,1.55); key.castShadow=true;
-    key.shadow.mapSize.set(PHONE?1024:2048,PHONE?1024:2048); key.shadow.bias=-0.0006; key.shadow.normalBias=0.15;
+    key.shadow.bias=-0.0006; key.shadow.normalBias=0.15;
     scene.add(key); scene.add(key.target);
+    applyQ(true);   /* (R031) the pixel ratio, the shadow filter and the map size of the level */
     const fill=new THREE.DirectionalLight(0xDFEAFF,0.55); fill.position.set(-80,40,-60); scene.add(fill);
     ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:0.22}));
     ground.receiveShadow=true; scene.add(ground);
@@ -134,7 +164,9 @@ const GL = !HAS3D ? null : (()=>{
     ready=true;
   }
   function ndc(e){ const r=cvs.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); }
-  function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); const h=ray.intersectObjects(pick,false); return h.length?h[0].object.userData.id:null; }
+  function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); let h=ray.intersectObjects(pick,false);
+    if(ren.localClippingEnabled) h=h.filter(x=>{ const cp=x.object.material.clippingPlanes; return !cp||cp.every(q=>q.distanceToPoint(x.point)>=0); });   /* (c7) the Cessna's cutaway (186p): a click passes through the skin it cut away */
+    return h.length?h[0].object.userData.id:null; }
   function tap(e){ const id=hitId(e); if(id&&H.pick) H.pick(id); }
   function hover(e){
     if(hoverPend) return; hoverPend=true;
@@ -235,7 +267,7 @@ const GL = !HAS3D ? null : (()=>{
     flowOn=!!on;
     if(flowOn&&B&&(!flowObj||flowKey!==B.key)){
       if(flowObj) scene.remove(flowObj);
-      flowObj=makeFlow(B.c); flowKey=B.key; scene.add(flowObj);
+      flowObj=B.mkFlow?B.mkFlow({bg:css("--bg"),col:FLOWCOL,trk:TRK,tds:TDS}):makeFlow(B.c); flowKey=B.key; if(flowObj) scene.add(flowObj);   /* (c7, E4) the Cessna lays out its own lanes from its meshes (186p c7xFlow) and moves them itself (userData.step) */
     }
     if(flowObj) flowObj.visible=flowOn;
     dirty=true; shDirty=true;
@@ -254,6 +286,7 @@ const GL = !HAS3D ? null : (()=>{
     if(flowObj){ scene.remove(flowObj); flowObj=null; flowKey=null; }
     for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; for(const q in spinA) delete spinA[q]; lastDoor=-1;
     B=builds[k]||(builds[k]=buildAircraft(k));
+    qSync();
     scene.add(B.root);
     const c=B.c; R0=Math.max(c.span,c.L)*1.5;
     B.root.traverse(m=>{ if(m.material){ m.castShadow=true; m.receiveShadow=true; } });
@@ -293,11 +326,11 @@ const GL = !HAS3D ? null : (()=>{
       if(!isInt&&!/^(nav|beacon)/.test(u.mk)){
         const mt=MATS[B.key]&&MATS[B.key][id];
         if(s.matView&&mt&&MATCOL[mt[0]]) base=MATCOL[mt[0]];
-        else if(LIVERY[s.livery]&&LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk]) base=LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk];
+        else if(!(B.c7&&s.livery==="classic")&&LIVERY[s.livery]&&LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk]) base=LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk];
       }
       const col=linCol(base);
       const grp=!!(s.grp&&s.grp.indexOf(id)>=0), pick=(id===s.sel||grp);
-      if(isInt) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours */
+      if(isInt&&!(B.c7&&lay!=="int")) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours; (c7, E5) the Cessna's inside keeps the model's colours outside the X-ray view (engine lab, cutaway, a tour's system step), as /c172/ shows it */
       else if(flt!=="all"&&sys===flt) col.lerp(css("--"+sys),0.5);
       /* (v30) an added glow cannot tint white paint (a white surface is already saturated), so the picked part takes the accent colour itself and the rest of the aircraft steps back */
       if(!isInt&&lay!=="int"&&!/^ed/.test(u.mk)){ if(pick) col.lerp(acc,0.9).multiplyScalar(0.72); else if(s.sel) col.multiplyScalar(0.52);   /* a little darker than the accent: the light would wash a bright amber out to cream */ }
@@ -316,6 +349,7 @@ const GL = !HAS3D ? null : (()=>{
       else if(u.mk==="navL") m.emissive.set("#FF2A2A").multiplyScalar(0.9);
       else if(u.mk==="navR") m.emissive.set("#22FF66").multiplyScalar(0.9);
       else if(u.mk==="beacon") m.emissive.set("#FF2020").multiplyScalar(0.9);
+      else if(u.em) m.emissive.copy(linCol(u.em));   /* (c7, E5) the Cessna's own glow (the displays), at the model's intensity */
       if(pick) m.emissive.copy(acc).multiplyScalar(0.32);
       else if(id===hoverId) m.emissive.copy(acc).multiplyScalar(0.2);
       u.em0=m.emissive.clone();
@@ -336,7 +370,7 @@ const GL = !HAS3D ? null : (()=>{
     pick=[];
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||!m.material) return;
-      if(u.layer==="int") m.visible=(lay==="int");
+      if(u.layer==="int") m.visible=(lay==="int"||!!s.intOn);   /* (c7) the Cessna's engine lab (186p) shows its internal parts without the X-ray ghosting (s.intOn) */
       if(u.edSel) m.visible=(s.sel===u.id);   /* (ed) exaggerated or coloured detail models show only while their part is selected */
       if(m.visible&&m.material.opacity>=0.5) pick.push(m);
     });
@@ -355,16 +389,26 @@ const GL = !HAS3D ? null : (()=>{
     let moving=false;
     for(const id in animPlay){ if(animPlay[id]){ animV[id]=0.5+0.5*Math.sin(sec*1.6); moving=true; } }
     ambientOn=false;
-    for(const id in ANIM){ const an=ANIM[id]; if((an.t==="glow"||an.t==="blink"||an.t==="breathe"||an.t==="spin")&&getV(id)>0.001){ ambientOn=true; break; } }   /* (v31) ambient only: drawn at a low rate, no shadow redraw */
+    for(const id in ANIM){ const an=ANIM[id]; if(/^c7_/.test(id)!==!!B.c7) continue;   /* (R031) only this aircraft's own: the Cessna's animations (c7_*) never keep an airliner drawing, nor the airliners' the Cessna */
+      if((an.t==="glow"||an.t==="blink"||an.t==="breathe"||an.t==="spin")&&getV(id)>0.001){ ambientOn=true; break; } }   /* (v31) ambient only: drawn at a low rate, no shadow redraw */
+    if(B.c7) new Set(Object.keys(pulled).concat(Object.keys(pulledTgt))).forEach(k=>{ const cur=pulled[k]||0, tg=pulledTgt[k]||0; let nv=cur+(tg-cur)*0.14; if(Math.abs(tg-nv)<0.002) nv=tg; if(nv!==cur){ moving=true; pulled[k]=nv; } });   /* (c7) each pulled Cessna part (a group too, with no mesh of its own) moves once a frame */
+    if(B.c7Pull) B.c7Pull(pulled,PULLK*L);   /* (c7) the riders (the trim tab on the elevator) */
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||u.child) return;
       if(u.gearDep){ const gv=Math.max(getV("gear_main"),getV("wheels"),getV("gear_nose")); if(gv>0.02){ m.visible=false; u.gdHid=true; return; } else if(u.gdHid){ u.gdHid=false; m.visible=u.layer==="ext"||getState().layer==="int"; } }   /* (ed) gear details leave with the gear */
-      const id=u.id, cur=pulled[id]||0, tg=pulledTgt[id]||0;
+      const id=u.id; let ox, oy, oz;
+      if(u.pg){   /* (c7) a Cessna mesh: explode along its own offset, pull along the pulled part that holds it (itself, or a group such as the wing or the engine, which then comes out whole); u.pg = [[id, x, y, z], …] from 186j, the ids animated once a frame above */
+        let nv=0, g=null; for(const q of u.pg){ const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } }
+        const d=u.dir||[0,0,0];   /* (R057) the Cessna's composed explode (186j): a part with no offset (the fuselage) stays where it is */
+        const e=ex*L, k=nv*PULLK*L;
+        ox=(u.mirror?-1:1)*d[0]*e+(g?g[1]*k:0); oy=d[1]*e+(g?g[2]*k:0); oz=d[2]*e+(g?g[3]*k:0);
+      } else {
+      const cur=pulled[id]||0, tg=pulledTgt[id]||0;
       let nv=cur+(tg-cur)*0.14; if(Math.abs(tg-nv)<0.002) nv=tg;
       if(nv!==cur) moving=true; pulled[id]=nv;
       let d=u.dir; if(!d||(!d[0]&&!d[1]&&!d[2])) d=PULLD[id]||[0,0.35,0];
       const total=ex*L+nv*PULLK*L;
-      let ox=(u.mirror?-1:1)*d[0]*total, oy=d[1]*total, oz=d[2]*total;
+      ox=(u.mirror?-1:1)*d[0]*total; oy=d[1]*total; oz=d[2]*total; }
       if(envMode==="hangar"&&ex>0){ const m0=expMin(); oy-=m0.y*ex*L; oz-=m0.z*ex*L; }   /* v19 airport: the exploded set is lifted and moved back, so the wheels stay on the apron and the nose stays clear of the terminal */
       let rx=0,ry=0,rz=0,mx=0,my=0,mz=0,sc=1,useQ=false;
       const an=ANIM[id];
@@ -417,6 +461,7 @@ const GL = !HAS3D ? null : (()=>{
         else { m.position.set(P[0],P[1],P[2]); m.rotation.set(0,0,sg*1.9*ez(dv)); }   /* hatch hinged on its top edge */
       });
     }
+    if(B.c7Post&&B.c7Post(sec,dt)) moving=true;   /* (c7) the Cessna's engine lab moves its engine once every part is placed (186p) */
     return moving;
   }
 
@@ -427,7 +472,7 @@ const GL = !HAS3D ? null : (()=>{
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */
     const intSel=list.some(id=>PARTS[id]&&PARTS[id].int);   /* an X-ray part is framed before the sync that makes its layer visible */
     B.root.traverse(m=>{
-      const u=m.userData; if(!u||!u.id||u.child||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+      const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||(!m.visible&&!(intSel&&u.layer==="int")&&!u.edSel)||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;   /* u.cf: a part that rides on another part's mesh (the Cessna trim tab) is still framed */
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const mb=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
       if(xr&&!both){ const cx=(mb.min.x+mb.max.x)/2; if(cx<xr[0]||cx>xr[1]) return; }
@@ -454,7 +499,7 @@ const GL = !HAS3D ? null : (()=>{
     lastMv=moveParts(performance.now()); if(lastMv){ ch=true; shDirty=true; } else if(ambientOn) ch=true;
     if(mk&&mk.visible&&!lent){ const t=performance.now()/1000, w=(Math.sin(t*3.4)+1)/2, k=Math.max(0.12,sph.r*0.018), u=mk.userData;
       u.core.scale.setScalar(k); u.halo.scale.setScalar(k*(1.9+1.7*w)); u.halo.material.opacity=0.42-0.3*w; ch=true; }
-    if(flowOn&&flowObj){ flowStep(1/60); ch=true; }
+    if(flowOn&&flowObj){ if(flowObj.userData.step) flowObj.userData.step(1/60); else flowStep(1/60); ch=true; }
     if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } ren.render(scene,cam); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
   }
   function setPR(v){ prCur=v; ren.setPixelRatio(v); resize(); }
@@ -463,8 +508,8 @@ const GL = !HAS3D ? null : (()=>{
     const t=performance.now();
     const busy=dirty||goal.on||vgoal||drag||pinch||lastMv||hoverPend;                         /* the viewer is being used: full rate */
     if(!busy){ const gap=(spin&&!touched)?(PHONE?44:30):95; if(t-lastStepT<gap) return; }                  /* idle: spin ~30 fps, ambient light animation ~10 fps */
-    else if(renderedLast&&lastStepT){                                                           /* adaptive resolution: only while rendering back to back */
-      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18&&prCur>0.8){ slowN=0; setPR(Math.max(0.8,prCur-0.25)); } } else if(dtf<26&&slowN>0) slowN--;
+    else if(renderedLast&&lastStepT&&qMode==="auto"){                                           /* adaptive resolution: only while rendering back to back, on «تلقائي» */
+      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(qLv!=="low"&&qC7()){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) the Cessna, down to 0.8 and still slow: one level down */
     }
     lastStepT=t;
     try{ step(); }catch(e){ running=false; console.error(e); H.fail(e); }
@@ -472,7 +517,7 @@ const GL = !HAS3D ? null : (()=>{
   function project(ids){
     if(!B||!ready) return null; const list=[].concat(ids);
     const box=new THREE.Box3(); let n=0; const hasR=symR(list);
-    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||u.child||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
+    B.root.traverse(m=>{ const u=m.userData; if(!u||!u.id||(u.child&&!u.cf)||!m.geometry||!m.visible||list.indexOf(u.id)<0||(hasR&&u.mirror)) return;
       if(!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); n++; });
     if(!n) return null;
@@ -513,7 +558,13 @@ const GL = !HAS3D ? null : (()=>{
     lend:()=>{ if(!B) return null; lent=true; running=false; scene.remove(B.root); return B; },
     restore:()=>{ if(!B) return; B.root.position.set(0,0,0); B.root.quaternion.identity(); B.root.scale.set(1,1,1); scene.add(B.root); lent=false; for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; lastDoor=-1; applyEnvMode(); applyEnv(); sync(); dirty=true; },
     pose:()=>moveParts(performance.now()),
-    info:()=>ren?{calls:ren.info.render.calls,tris:ren.info.render.triangles,geos:ren.info.memory.geometries,tex:ren.info.memory.textures,ap:airport?(()=>{ let n=0; airport.group.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine) n++; }); return n; })():0}:null,
+    /* (c7) the Cessna's cutaway (186p): the clipping planes its shell materials carry are honoured only while this is on; this
+       renderer's alone (the flight draws with its own) */
+    setClip:on=>{ if(!ren) return; ren.localClippingEnabled=!!on; if(on) touched=true; dirty=true; shDirty=true; },   /* the turn-table stops: the cut faces the camera that opened it */
+    clipOn:()=>!!(ren&&ren.localClippingEnabled),
+    info:()=>ren?{calls:ren.info.render.calls,tris:ren.info.render.triangles,frame:ren.info.render.frame,geos:ren.info.memory.geometries,tex:ren.info.memory.textures,ap:airport?(()=>{ let n=0; airport.group.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine) n++; }); return n; })():0}:null,
+    /* (R031) the quality: GL.quality() reads it, GL.quality("auto"|"high"|"medium"|"low") sets it (kept in "atlas-q3d") */
+    quality:m=>{ if(m!==undefined) setQ(m); const q=QL[qLv]; return {mode:qMode,level:qLv,pr:prCur,prMax,soft:q.soft,map:q.map,auto:qAuto()}; },
     camState:()=>({r:sph.r,theta:sph.theta,phi:sph.phi,t:tgt.toArray(),goalR:goal.r,goalT:goal.t.toArray(),goalOn:goal.on,goalTh:vgoal?vgoal.theta:null,goalPh:vgoal?vgoal.phi:null,R0}),
     setCam:(th,ph,r,t)=>{ sph.theta=th; sph.phi=ph; sph.r=r; if(t) tgt.set(t[0],t[1],t[2]); goal.on=false; vgoal=null; touched=true; camEase=0.12; dirty=true; },
     reset:()=>{ touched=false; reset(false); dirty=true; },
