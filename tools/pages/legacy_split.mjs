@@ -90,7 +90,8 @@ if (pleft.length) { console.error(`legacy split FAILED: the detail of ${pleft.le
 // 2b) the English layer: the translations of the paid lessons leave the page's compressed dictionary (const ILDATA, keyed by the
 //     hash of the canonical Arabic text) and are served with the lesson: every entry keyed by a piece of the paid text (the whole
 //     strings and every piece the page's translation layer cuts them into), unless free text of the page can ask for the same key or
-//     the Arabic piece occurs in the page, so the English of the free lessons and of the rest of the app is untouched.
+//     the Arabic piece occurs in the page with a short English (it stays), so the English of the free lessons and of the rest of the app
+//     is untouched and no key a paid text asks for is lost.
 const I18N = fs.readFileSync(path.join(ROOT, "src/js/138-x_fly_gate~i18n.js"), "utf8");
 const { ilH, ilC } = new Function(I18N.match(/function ilH\(s\)\{[\s\S]*?\n\}/)[0] + "\n" + I18N.match(/function ilC\(s,html\)\{[\s\S]*?\n\}/)[0] + "\nreturn { ilH, ilC };")();   // the page's own hash, not a copy
 const IM = out.match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+/=]+)"\}/);
@@ -121,11 +122,14 @@ const liveAdd = (c, d) => { const k = ilH(c); if (live.has(k) && d > 0) return f
 (function walkL(n) { if (!n || typeof n.type !== "string") return; if (n.type === "Literal") textKeys(n.value, liveAdd); else if (n.type === "TemplateElement") textKeys(n.value.cooked, liveAdd);
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walkL); else if (v && typeof v === "object" && typeof v.type === "string") walkL(v); } })(acorn.parse(out, { ecmaVersion: "latest", sourceType: "script" }));
 { const rest = html.slice(0, sStart) + html.slice(sEnd); for (const m of rest.matchAll(/>([^<>]+)</g)) textKeys(m[1], liveAdd); for (const m of rest.matchAll(/="([^"]*)"|'([^'\n]*)'/g)) textKeys(m[1] ?? m[2], liveAdd); }
-// a dictionary entry moves with a paid lesson / sub-part when its key is the hash of a piece of that paid text, no free text asks for
-// that key, and the Arabic piece itself occurs nowhere in the split page
+// a dictionary entry moves with a paid lesson / sub-part when its key is the hash of a piece of that paid text and no free text asks for
+// that key. A short piece whose Arabic also occurs in the split page («نصف», «مانع تسرب», inside longer free text) keeps its English in
+// the page instead (inPage): the paid text still asks for that key, so it is a current key, never an older copy for step 2c. Its English
+// is under 40 characters (a word, not paid prose); a 40+ character value always moves (tests/security_test.mjs: no such piece in the page).
+const inPage = new Set();
 const paidKeys = (strs) => { const m = {}, seen = new Set();
   for (const s of strs) textKeys(s, (c, d) => { const k = ilH(c); if (seen.has(k) && d > 0) return false; seen.add(k);
-    if (DICT.d[k] != null && !live.has(k) && !out.includes(c)) m[k] = DICT.d[k]; return true; }, true);
+    const v = DICT.d[k]; if (v != null && !live.has(k)) { if (!out.includes(c) || v.length >= 40) m[k] = v; else inPage.add(k); } return true; }, true);
   return m; };
 const en = {};
 for (const h of paidHand) { const m = paidKeys(strsOf(h.f)); if (Object.keys(m).length) en[h.b + ":" + h.i] = m; }
@@ -135,10 +139,13 @@ for (const id of PIDS) { const P = PT[id], m = paidKeys([P.sum, ...P.comps.flat(
 let enMoved = 0, penMoved = 0; for (const m of Object.values(en)) for (const id of Object.keys(m)) if (id in DICT.d) { delete DICT.d[id]; enMoved++; }
 for (const m of Object.values(pen)) for (const k of Object.keys(m)) if (k in DICT.d) { delete DICT.d[k]; penMoved++; }
 // 2c) the same English can also sit under an older key of the dictionary: the hash of an earlier wording of the Arabic, which no text
-//     of the page looks up any more (not live). Those copies leave too.
+//     of the page looks up any more (not live, and no paid text asks for it: not inPage). Those copies leave too. A short moved value
+//     («Half», «Seal») is often also the English of a current key; that key stays (until 2026-12-06 step 2c took 16 of them, and
+//     subscribers lost 28 English texts: quiz answers, fastener notes, inspection points).
 const movedVals = new Set([...Object.values(en), ...Object.values(pen)].flatMap((m) => Object.values(m)));
-let staleMoved = 0; for (const k of Object.keys(DICT.d)) if (movedVals.has(DICT.d[k]) && !live.has(k)) { delete DICT.d[k]; staleMoved++; }
-// what the page may still say in English: a moved value that remains under a live key (free text that reads the same); none today
+let staleMoved = 0; for (const k of Object.keys(DICT.d)) if (movedVals.has(DICT.d[k]) && !live.has(k) && !inPage.has(k)) { delete DICT.d[k]; staleMoved++; }
+// what the page may still say in English: a moved value that remains under a key the page still needs (free text that reads the same,
+// or a short paid piece whose Arabic occurs in the page); all under 40 characters
 const freeVals = new Set(Object.values(DICT.d).filter((v) => movedVals.has(v)));
 // leak probes for tests/security_test.mjs: every moved translation longer than 40 characters (not a sample)
 const enProbes = [...new Set(Object.values(en).flatMap((m) => Object.values(m)))].filter((s) => s.length > 40 && !freeVals.has(s));
@@ -162,5 +169,5 @@ fs.writeFileSync(path.join(ROOT, "build/paid/legacy.json"), JSON.stringify({ sec
   parts_probes: [...new Set([...Object.values(parts).map((p) => p.sum).filter((s) => s.length > 50).map((s) => s.slice(5, 65)),
     ...Object.values(parts).flatMap((p) => [...p.comps.map((x) => x[1]), ...p.fast.map((x) => x[1]), ...p.insp]).filter((s) => s.length >= 30 && !out.includes(s))])] }));
 const bookLessons = Object.values(RT.books).reduce((a, x) => a + x.n - 1, 0);
-console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them (+ ${staleMoved} older dictionary copies of them removed${freeVals.size ? `, ${freeVals.size} kept under live keys` : ""}); ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
+console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them (+ ${staleMoved} older dictionary copies of them removed${freeVals.size ? `, ${freeVals.size} short ones kept under keys the page still asks for` : ""}); ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
 function LESSONS_COUNT(rt) { const o = {}; rt.hand.forEach((h) => (o[h.b] = 1)); Object.keys(rt.books).forEach((k) => (o[k] = 1)); return o; }

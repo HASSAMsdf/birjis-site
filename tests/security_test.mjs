@@ -903,7 +903,8 @@ if (fs.existsSync(site)) {
     let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
     ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`);
     // every moved translation, of any length, under ANY key: an older dictionary key (the hash of an earlier wording of the Arabic) kept
-    // copies of 156 of them until 2026-12-06. free_en lists a value the split kept because free text of the page still asks for it.
+    // copies of 156 of them until 2026-12-06. free_en lists a short value the split kept under a key the page still asks for (free text,
+    // or a short paid piece whose Arabic also occurs in the page).
     const vals = new Set(im ? Object.values(JSON.parse(dict).d || {}) : []), free = new Set(LJ.free_en || []);
     const moved = [...new Set([...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})].flatMap((m) => Object.values(m)))];
     const stale = moved.filter((v) => vals.has(v) && !free.has(v)); stale.slice(0, 5).forEach((v) => console.log("LEAK moved English under another key:", v.slice(0, 50)));
@@ -916,14 +917,42 @@ if (fs.existsSync(site)) {
     const left = im ? pieces(JSON.parse(dict).d || {}) : [["", "no dictionary"]]; left.slice(0, 5).forEach(([k, v]) => console.log("LEAK piece of paid English:", k, v.slice(0, 60)));
     ok(left.length === 0, `no piece (40+ characters) of the paid airliner English, lessons or sub-parts, anywhere in the site page's dictionary (${vals.size} values checked against ${moved.length} paid translations)`);
     // and nothing was lost for subscribers: every entry the split took out of the dictionary (build/site-unsplit keeps the page before it)
-    // comes back with a paid lesson or sub-part under the same key with the same English, or is an older copy of English that does
+    // comes back with a paid lesson or sub-part under the same key with the same English, or is an older copy that no text asks for.
+    // "Asks for" is measured with the page's own translation layer (src/js/138 up to ilT, in a vm): every Arabic text of every paid lesson
+    // and sub-part (whole, and the pieces between tags, as ilT / ilTextNode / ilMixed ask) is translated with the dictionary before the
+    // split, recording each key it looks up; each of those keys must give the same English from the split page's dictionary plus that
+    // lesson's or sub-part's served "en" (what lpEn gives a subscriber), and the translation must come out the same. Until 2026-12-06 the
+    // split's step 2c deleted 16 such keys whose short English («Half», «Seal») was also moved under another key: 28 texts (quiz answers,
+    // fastener notes, inspection points) lost their English, and the old key-level check excused them as "older copies".
     const un = path.join(ROOT, "build/site-unsplit/index.html"), um = fs.existsSync(un) ? fs.readFileSync(un, "utf8").match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/) : null;
-    if (um && im) { const full = JSON.parse(zlib.inflateRawSync(Buffer.from(um[2], "base64")).toString("utf8")).d, now = JSON.parse(dict).d, served = {};
+    if (um && im) { const FULL = JSON.parse(zlib.inflateRawSync(Buffer.from(um[2], "base64")).toString("utf8")), full = FULL.d, NOW = JSON.parse(dict), now = NOW.d, served = {};
       for (const m of [...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})]) for (const [k, v] of Object.entries(m)) (served[k] = served[k] || new Set()).add(v);
-      const movedSet = new Set(moved), gone = Object.keys(full).filter((k) => !(k in now)), lost = gone.filter((k) => !(served[k] && served[k].has(full[k])) && !movedSet.has(full[k]));
+      const vm = await import("node:vm"), I18 = fs.readFileSync(path.join(ROOT, "src/js/138-x_fly_gate~i18n.js"), "utf8"), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      const core = I18.slice(0, I18.indexOf("/* ilT: Arabic text")) + "\n;globalThis.__api={IL,ilTrans,ilC,ilCompile};";
+      const layer = (d, pat) => { const ctx = vm.createContext({ console, localStorage: { getItem() { return null; }, setItem() {} } }); vm.runInContext(core, ctx); const A = ctx.__api; A.IL.d = d; A.ilCompile(pat || []); A.IL.lang = "en"; return A; };
+      let asked = new Set(); const before = layer(new Proxy(full, { get: (t, k) => { if (typeof k === "string" && own(t, k)) asked.add(k); return t[k]; } }), FULL.p);
+      const strs = (o, a = []) => { if (typeof o === "string") a.push(o); else if (Array.isArray(o)) o.forEach((x) => strs(x, a)); else if (o && typeof o === "object") Object.values(o).forEach((x) => strs(x, a)); return a; };
+      const items = [...Object.entries(LJ.hand || {}).map(([k, h]) => ["lesson " + k, strs(h), (LJ.en || {})[k] || {}]),
+        ...Object.entries(LJ.parts || {}).map(([id, P]) => ["sub-part " + id, [P.sum, ...P.comps.flat(), ...P.fast.map((x) => x[1]), ...P.insp], (LJ.parts_en || {})[id] || {}])];
+      // texts of a paid lesson / sub-part whose translation for a subscriber differs from the one before the split, and keys it asks for that
+      // the subscriber's dictionary gives differently (pageD: the split page's dictionary, or a control)
+      const losses = (pageD) => { let texts = 0; const bad = [], badKeys = new Set(); let en = {}; const after = layer(new Proxy({}, { get: (t, k) => (own(en, k) ? en[k] : pageD[k]) }), NOW.p);
+        for (const [label, arr, m] of items) { en = m; asked = new Set(); before.IL.cache.clear(); after.IL.cache.clear();
+          for (const s0 of arr) if (typeof s0 === "string" && /[\u0600-\u06FF]/.test(s0)) for (const s of new Set([s0, ...s0.split(/<[^>]+>/)])) {
+            const c = before.ilC(s, false); if (!c || !/[\u0600-\u06FF]/.test(c)) continue; texts++; const html = /<[a-zA-Z\/]/.test(c), a = before.ilTrans(c, html, 0), b = after.ilTrans(c, html, 0);
+            if (a !== b) bad.push([label, c.slice(0, 30), a, b]); }
+          for (const k of asked) if ((own(en, k) ? en[k] : pageD[k]) !== full[k]) badKeys.add(k); }
+        return { texts, bad, badKeys }; };
+      const R = losses(now); R.bad.slice(0, 5).forEach((x) => console.log("LOST English for a subscriber:", JSON.stringify(x))); [...R.badKeys].slice(0, 5).forEach((k) => console.log("LOST key:", k, String(full[k]).slice(0, 60)));
+      // negative control: every key that is not served and holds English moved under another key leaves the page (what the split's step
+      // 2c did, live keys aside, until 2026-12-06)
+      const movedSet = new Set(moved), ctl = Object.fromEntries(Object.entries(now).filter(([k, v]) => served[k] || !movedSet.has(v))), RC = losses(ctl);
+      ok(RC.bad.length > 0 && RC.badKeys.size > 0, `negative control: when every unserved key holding moved English leaves the page, the check sees it (${RC.bad.length} paid texts and ${RC.badKeys.size} keys lose their English)`);
+      const gone = Object.keys(full).filter((k) => !(k in now)), old = gone.filter((k) => !served[k]), oddOld = old.filter((k) => !movedSet.has(full[k]));
       const wrong = Object.entries(served).filter(([k, s]) => [...s].some((v) => v !== full[k]));
-      lost.slice(0, 5).forEach((k) => console.log("LOST English:", k, String(full[k]).slice(0, 60)));
-      ok(gone.length > 2500 && !lost.length && !wrong.length && Object.keys(now).every((k) => now[k] === full[k]), `the split loses no English: the ${gone.length} entries that left the dictionary all come back with their lesson or sub-part (same key, same English) or are older copies of English that does; nothing else changed (${lost.length} lost, ${wrong.length} served differently)`); } }
+      oddOld.slice(0, 5).forEach((k) => console.log("LOST English:", k, String(full[k]).slice(0, 60)));
+      ok(R.texts > 5000 && !R.bad.length && !R.badKeys.size, `the split loses no English for a subscriber: the page's translation layer gives the same English as before the split for all ${R.texts} Arabic texts of the paid lessons and sub-parts, and every key they ask for gives the same English (${R.bad.length} texts and ${R.badKeys.size} keys differ)`);
+      ok(gone.length > 2500 && !oddOld.length && !wrong.length && Object.keys(now).every((k) => now[k] === full[k]), `the ${gone.length} entries that left the dictionary come back with their lesson or sub-part (same key, same English), or are ${old.length} older copies of English that does and that no paid text asks for; nothing else changed (${oddOld.length} lost, ${wrong.length} served differently)`); } }
   // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
