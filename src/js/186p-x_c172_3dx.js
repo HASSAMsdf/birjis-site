@@ -126,12 +126,17 @@ function c7xCut(on){
     C7X.side=s; pl.normal.set(-s,0,0); pl.constant=c7xCutK();   /* kept: s·x ≤ k */
     const M=B.mats.filter(m=>m.userData&&m.userData.layer==="ext"&&C7X_CUT.shell.test(m.userData.mk));
     M.forEach(m=>{ m.clippingPlanes=[pl]; m.clipShadows=true; m.onBeforeCompile=c7xCutTint; m.needsUpdate=true; });
-    C7X.cut=true; C7X.cutM=M; GL.setClip(true); GL.sync(); GL.kick(); }
+    C7X.cut=true; C7X.cutM=M; c7xXray(false); GL.setClip(true); GL.sync(); GL.kick(); }
   else { C7X.cut=false;
     (C7X.cutM||[]).forEach(m=>{ m.clippingPlanes=null; m.clipShadows=false; delete m.onBeforeCompile; m.needsUpdate=true; });   /* the prototype's empty hook again */
+    if(S.sel&&PARTS[S.sel]&&PARTS[S.sel].int) c7xXray(true);   /* an internal part picked through the cut stays in sight */
     C7X.cutM=null; if(GL){ GL.setClip(false); if(GLOK){ GL.sync(); GL.kick(); } } }
   c7xUI();
 }
+/* the X-ray that a pick of an internal part turns on by itself (180: S.xrayAuto) belongs to that pick, not to the student. The cutaway
+   already shows the inside, so a pick through the cut leaves it off (the select wrapper below), and the cutaway and a tour start
+   without it; closing the cut with an internal part picked turns it on as that pick would have. X-ray the student turned on stays */
+function c7xXray(on){ if(on?S.xray:!(S.xray&&S.xrayAuto)) return; S.xray=!!on; S.xrayAuto=!!on; syncDock(); applyFlat(); }
 /* E3 the guided tours (C7D.tours rows: [id, lesson, title_ar, title_en, flag, [[mode, [part ids], text_ar, text_en], …]]), as the
    /c172/ viewer runs them: each step lights its parts and frames them; a «lab» step runs in the engine lab (the step's casing parts
    less see-through), a «system:…» step keeps every part of that system in the tour solid (the rest of the aircraft faded, the
@@ -142,6 +147,7 @@ function c7xTour(id){
   if(t<0||!c7xOn()){ c7xTourEnd(); return; }
   if(C7X.cut) c7xCut(false);
   if(S.sel) clearSel();
+  c7xXray(false);
   C7X.tour={t,i:0}; c7xTourGo(0);
 }
 function c7xTourGo(i){
@@ -308,4 +314,7 @@ document.addEventListener("input",e=>{
   syncDock=function(){ oD(); try{ if(!c7xOn()) c7xOff(); c7xUI(); }catch(e){ console.error(e); } };
   if(typeof GL!=="undefined"&&GL&&GL.lend){ const oL=GL.lend; GL.lend=function(){ try{ c7xOff(); }catch(e){ console.error(e); } return oL.apply(GL,arguments); }; }
   const r=document.getElementById("bReset"); if(r) r.addEventListener("click",()=>{ try{ c7xOff(); }catch(e){ console.error(e); } });
+  /* a pick through the cut: no automatic X-ray (c7xXray) */
+  const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; oS.apply(this,arguments);
+    if(cut&&C7X.cut&&!x0&&S.xray&&S.xrayAuto){ S.xray=false; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); } };
 })();

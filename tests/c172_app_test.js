@@ -320,11 +320,20 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(c1.int > 0 && c1.box && c1.more && c1.pressed === 'true', `E2: the internal parts show (${c1.int} meshes), the box with its slider is open, «المزيد» closed`);
     const pk1 = await pickAt(FR);
     ok(pk1.some(h => h && h[1]), 'E2: a click where the near skin is cut away picks an internal part behind it ' + JSON.stringify(pk1));
-    await pg.evaluate('select("c7_wing"); clearSel()'); await pg.waitForTimeout(300);   // (an internal pick turned X-ray on by itself)
+    await pg.evaluate('select("c7_wing"); clearSel()'); await pg.waitForTimeout(300);
+    { const ip = (pk1.find(h => h && h[1]) || [])[0] || 'c7_front_spar'; await pg.evaluate(`select(${JSON.stringify(ip)})`); await pg.waitForTimeout(300);
+      ok(await pg.evaluate('C7X.cut&&!!S.sel&&!!PARTS[S.sel].int&&!S.xray&&document.getElementById("bXray").getAttribute("aria-pressed")==="false"'), 'E2: a pick of an internal part through the cut leaves X-ray off (the cut already shows the inside) ' + ip);
+      await pg.evaluate('clearSel()'); await pg.waitForTimeout(200); }
     await pg.evaluate(() => { const r = document.getElementById('c7xCutR'); r.value = '20'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await pg.waitForTimeout(300);
     ok(await pg.evaluate('C7X.cut&&C7X.cutV===20&&Math.abs(C7X.plane.constant-(-0.7+0.2*1.6))<1e-9&&GLOK'), 'E2: the slider moves the plane');
     await pg.click('[data-c7x="cutx"]'); await pg.waitForTimeout(600);
     ok(await pg.evaluate('!C7X.cut&&!GL.clipOn()&&GL.dbg().mats.every(m=>!m.clippingPlanes&&!m.hasOwnProperty("onBeforeCompile"))&&GL.dbg().root.children.every(m=>!(m.userData&&m.userData.layer==="int"&&m.visible))&&GLOK'), 'E2: «أغلق المقطع» takes every plane and the tint away, and hides the internal parts again');
+    // an internal part picked through the cut stays in sight when the cut closes (X-ray on by itself, as that pick would have turned it
+    // on), and a tour after it starts without that automatic X-ray
+    await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('select("c7_front_spar"); c7xCut(false)'); await pg.waitForTimeout(400);
+    { const xa = await pg.evaluate('[S.xray,!!S.xrayAuto,S.sel]'); await pg.evaluate('c7xTour("walkaround")'); await pg.waitForTimeout(500);
+      const xb = await pg.evaluate('[S.xray,!!C7X.tour]'); await pg.evaluate('c7xTourEnd()'); await pg.waitForTimeout(300);
+      ok(xa[0] && xa[1] && xa[2] === 'c7_front_spar' && !xb[0] && xb[1], 'E2: closing the cut with an internal part picked turns X-ray on by itself; a tour after it starts without that X-ray ' + JSON.stringify([xa, xb])); }
     await pg.evaluate('c7xCut(true)'); await pg.waitForTimeout(300); await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(300);
     ok(await pg.evaluate('C7X.lab&&!C7X.cut&&!GL.clipOn()'), 'E2: the lab and the cutaway are one at a time'); await pg.evaluate('c7xLab(false)'); await pg.waitForTimeout(300);
     // the flight borrows the model: the cut ends first, and the flight's own renderer never clips
