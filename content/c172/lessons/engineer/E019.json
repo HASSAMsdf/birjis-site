@@ -32,21 +32,21 @@
    "heading": "لغة واحدة لكل الطائرات",
    "heading_en": "One language for every aircraft",
    "text": "مهندس في مطار عراقي يعمل اليوم على سيسنا 172S، وغداً يساعد في فحص طائرة نقل كبيرة. الطائرتان مختلفتان تماماً، لكن إن أراد جهاز الهبوط (Landing gear) في كلتيهما فهو يفتح الفصل 32 في دليل الصيانة (Maintenance Manual, ATA 05). هذا هو نظام فصول ATA (ATA chapter): ترقيم موحد لأنظمة الطائرة وأجزائها، تستعمله أدلة الصيانة، وكتالوج القطع المصوّر (Illustrated Parts Catalog, IPC)، وتقارير الأعطال، وسجلات الموثوقية.\n\nبدأ النظام مواصفةً لجمعية النقل الجوي الأمريكية اسمها ATA Spec 100، ثم دُمجت لاحقاً في مواصفة أوسع هي iSpec 2200. ويشرح كتاب المهندس العام من FAA هذا الترقيم ضمن حديثه عن وثائق الصيانة.",
-   "text_en": "An engineer at an Iraqi airport works today on a Cessna 172S, and tomorrow helps inspect a large transport aircraft. The two aircraft are completely different, but if he needs the landing gear on either of them, he opens chapter 32 of the Maintenance Manual (ATA 05). This is the ATA chapter system: a standard numbering of the aircraft's systems and components, used by maintenance manuals, the Illustrated Parts Catalog (IPC), fault reports and reliability records.\n\nThe system started as a specification of the Air Transport Association of America called ATA Spec 100, and was later merged into a broader specification, iSpec 2200. The FAA's general handbook for maintenance technicians explains this numbering as part of its discussion of maintenance documents."
+   "text_en": "Today an engineer at an Iraqi airport is working on a Cessna 172S; tomorrow he is helping to inspect a large transport aircraft. The two aircraft are completely different, but if he is looking for the landing gear on either of them, he opens the Maintenance Manual (ATA 05) at chapter 32. This is the ATA chapter system: a standard numbering of the aircraft's systems and components, used by maintenance manuals, the Illustrated Parts Catalog (IPC), fault reports and reliability records.\n\nThe system started as a specification of the Air Transport Association of America called ATA Spec 100, and was later merged into a broader specification, iSpec 2200. The FAA's general handbook for maintenance technicians explains this numbering as part of its discussion of maintenance documents."
   },
   {
    "type": "text",
    "heading": "كيف يُقرأ الرقم؟",
    "heading_en": "How is the number read?",
    "text": "الرقم الكامل ثلاثة أزواج من الأرقام: الفصل، ثم القسم، ثم الموضوع. الفصل يحدد النظام، والقسم يحدد جزءاً منه، والموضوع يحدد وحدة أو مهمة بعينها ويخصصه المصنّع غالباً.\n\nمثال من كتالوج قطع هذا الموقع: علبة المرفق موسومة 72-20، أي الفصل 72 (المحرك) والقسم 20 منه. ومجموعة الأسطوانة موسومة 72-30. وحين يكون القسم صفرين فالمقصود الفصل عموماً.\n\nوفي أدلة طائرات النقل الكبيرة تُقسم صفحات كل موضوع أيضاً إلى كتل: الوصف والتشغيل، ثم عزل الأعطال، ثم ممارسات الصيانة، ثم الخدمة (Servicing)، ثم الفك والتركيب، ثم الضبط والاختبار، ثم الفحص، وغيرها. الطائرات الخفيفة لا تلتزم بهذا التقسيم دائماً.",
-   "text_en": "The full number is three pairs of digits: the chapter, then the section, then the subject. The chapter identifies the system, the section identifies a part of it, and the subject identifies a specific unit or task and is usually assigned by the manufacturer.\n\nAn example from this site's parts catalog: the crankcase is tagged 72-20, meaning chapter 72 (the engine) and section 20 of it. The cylinder assembly is tagged 72-30. When the section is two zeros, the chapter as a whole is meant.\n\nIn the manuals of large transport aircraft, the pages of each subject are also divided into blocks: description and operation, then fault isolation, then maintenance practices, then servicing, then removal and installation, then adjustment and test, then inspection, and others. Light aircraft do not always follow this division."
+   "text_en": "The full number is three pairs of digits: the chapter, then the section, then the subject. The chapter identifies the system, the section identifies a part of it, and the subject identifies a specific unit or task and is usually assigned by the manufacturer.\n\nAn example from this site's parts catalog: the crankcase is labeled 72-20, meaning chapter 72 (the engine) and section 20 of it. The cylinder assembly is labeled 72-30. When the section is two zeros, the number refers to the chapter as a whole.\n\nIn the manuals of large transport aircraft, the pages of each subject are also divided into page blocks: description and operation, then fault isolation, then maintenance practices, then servicing, then removal and installation, then adjustment and test, then inspection, and others. Light aircraft do not always follow this division."
   },
   {
    "type": "text",
    "heading": "المجموعات الكبرى",
    "heading_en": "The major groups",
    "text": "تتوزع الفصول في مجموعات: الفصول الأولى حتى ATA 12 لعموميات الطائرة، ومن ATA 20 إلى ATA 49 لأنظمة الهيكل، ومن ATA 51 إلى ATA 57 للهيكل الإنشائي، ومن ATA 60 إلى ATA 67 للمراوح والدوّارات، ومن ATA 70 وما بعده للمحرك وأنظمته.\n\nوفي العموميات فصلان يهمان هذه الوحدة والتي قبلها: قسم حدود صلاحية الطيران (Airworthiness Limitations section, ATA 04) في ATA 04، والحدود الزمنية وفحوص الصيانة في ATA 05. ثم فصول المناولة والخدمة من ATA 06 إلى ATA 12، وهي موضوع الدروس التالية.",
-   "text_en": "The chapters are arranged in groups: the first chapters up to ATA 12 cover the aircraft in general, ATA 20 to ATA 49 cover the airframe systems, ATA 51 to ATA 57 cover the structure, ATA 60 to ATA 67 cover propellers and rotors, and ATA 70 onward cover the engine and its systems.\n\nAmong the general chapters, two matter for this module and the one before it: the Airworthiness Limitations section (ATA 04) in ATA 04, and time limits and maintenance checks in ATA 05. Then come the handling and servicing chapters, ATA 06 to ATA 12, which are the subject of the next lessons."
+   "text_en": "The chapters are arranged in groups: the first chapters up to ATA 12 cover the aircraft in general, ATA 20 to ATA 49 cover the airframe systems, ATA 51 to ATA 57 cover the structure, ATA 60 to ATA 67 cover propellers and rotors, and ATA 70 onward cover the engine and its systems.\n\nAmong the general chapters, two matter for this module and the one before it: the Airworthiness Limitations section, in ATA 04, and time limits and maintenance checks in ATA 05. Then come the handling and servicing chapters, ATA 06 to ATA 12, which are the subject of the next lessons."
   },
   {
    "type": "steps",
@@ -60,7 +60,7 @@
     "ATA 61 المروحة، ثم ATA 71 مجموعة القدرة، وATA 72 المحرك، وATA 73 وقود المحرك والتحكم به، وATA 74 الإشعال، وATA 77 بيان المحرك، وATA 78 العادم، وATA 79 الزيت، وATA 80 بدء التشغيل."
    ],
    "items_en": [
-    "ATA 06 dimensions and areas, ATA 07 lifting and shoring, ATA 08 leveling and weighing, ATA 09 towing and taxiing, ATA 10 parking, mooring and storage, ATA 11 placards and markings, and ATA 12 servicing.",
+    "ATA 06 dimensions and areas, ATA 07 lifting and shoring, ATA 08 leveling and weighing, ATA 09 towing and taxiing, ATA 10 parking, tie-down and storage, ATA 11 placards and markings, and ATA 12 servicing.",
     "ATA 21 heating and ventilation, ATA 23 communications, ATA 24 electrical power, and ATA 25 equipment and furnishings, including the ELT.",
     "ATA 27 flight controls, ATA 28 fuel, ATA 31 indicating and recording instruments, ATA 32 landing gear, ATA 33 lights, and ATA 34 navigation, including the pitot-static system.",
     "ATA 52 doors, ATA 53 fuselage, ATA 55 stabilizers, ATA 56 windows, and ATA 57 wings.",
@@ -86,7 +86,7 @@
    "heading": "تطبيق عملي: من العطل إلى الصفحة",
    "heading_en": "In practice: from the fault to the page",
    "text": "طيار يكتب أن فرامل العجلة اليسرى ضعيفة. تحدد النظام أولاً: المكابح جزء من جهاز الهبوط، فالفصل 32. ثم تبحث في فهرس الفصل عن القسم الخاص بالعجلات والمكابح، ثم الموضوع: المكبح، أو الأسطوانة الرئيسية، أو تنفيس الهواء من الخطوط. وحين تحتاج قطعة تفتح كتالوج القطع المصوّر في الفصل نفسه، فتجد رسماً مفككاً وأرقام البنود.\n\nوتكتب في السجل وصف العمل مع مرجعه في الدليل، فيعرف من يأتي بعدك ما الذي فُعل وبأي بيانات.",
-   "text_en": "A pilot writes that the left wheel brake is weak. First you identify the system: the brakes are part of the landing gear, so chapter 32. Then you search the chapter index for the section on wheels and brakes, then the subject: the brake, the master cylinder, or bleeding air from the lines. When you need a part, you open the Illustrated Parts Catalog at the same chapter and find an exploded view and item numbers.\n\nIn the record you write a description of the work with its reference in the manual, so whoever comes after you knows what was done and with which data."
+   "text_en": "A pilot reports that the left wheel brake is weak. First you identify the system: the brakes are part of the landing gear, so chapter 32. Then you search the chapter index for the section on wheels and brakes, then the subject: the brake, the master cylinder, or bleeding the air from the lines. When you need a part, you open the Illustrated Parts Catalog at the same chapter and find an exploded view and item numbers.\n\nIn the maintenance record you enter a description of the work together with its manual reference, so whoever comes after you knows what was done and on the basis of which data."
   },
   {
    "type": "cockpit",
@@ -105,7 +105,7 @@
    "title": "الطائرات الخفيفة لا تطابق المواصفة دائماً",
    "title_en": "Light aircraft do not always match the specification",
    "text": "أدلة الطائرات الخفيفة قد تختصر الأقسام أو ترتبها بطريقتها، وقد تضع المحرك المكبسي في فصل غير الذي يستعمله هذا الموقع. وكتالوج قطع المحرك من صانعه قد يُرتب بالأشكال والمجموعات لا بأرقام ATA. لذلك اعتمد فهرس الدليل الذي بين يديك، واستعمل رقم الفصل دليلاً للبحث لا بديلاً عن القراءة.",
-   "text_en": "Light aircraft manuals may shorten the sections or arrange them their own way, and may place the piston engine in a chapter other than the one this site uses. The engine manufacturer's parts catalog may be arranged by figures and assemblies rather than by ATA numbers. So rely on the index of the manual in your hands, and use the chapter number as a guide for searching, not as a substitute for reading."
+   "text_en": "Light aircraft manuals may shorten the sections or arrange them in their own way, and may place the piston engine in a chapter other than the one this site uses. The engine manufacturer's parts catalog may be arranged by figures and assemblies rather than by ATA numbers. So rely on the index of the manual in your hands, and use the chapter number as a guide for searching, not as a substitute for reading."
   },
   {
    "type": "check",
@@ -225,7 +225,7 @@
    "choices_en": [
     "Because light aircraft do not use the numbers at all",
     "Because the chapter number changes every year",
-    "Because light aircraft manuals may arrange the sections and subjects their own way, so the reference is the manual's own index",
+    "Because light aircraft manuals may arrange the sections and subjects in their own way, so the reference is the manual's own index",
     "Because the number is for the pilot, not the engineer"
    ],
    "answer": 2,

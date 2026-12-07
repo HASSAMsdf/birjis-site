@@ -20,7 +20,7 @@
  "objectives_en": [
   "List the basic servicing values for the 172S from the Information Manual: fuel and oil capacities, tire and strut pressures, and the hydraulic fluid.",
   "Explain why a fuel sample is taken from all the drain points before every flight and after every refueling.",
-  "Apply checking and adding oil, inflating tires and servicing the nose strut according to the correct principles.",
+  "Apply the correct principles to checking and adding oil, inflating tires and servicing the nose strut.",
   "Recognize common servicing mistakes and their effects, such as mixing hydraulic fluids or inflating the nose strut with the aircraft standing on its wheels."
  ],
  "summary_ar": "خدمة سيسنا 172S اليومية: نوع الوقود وسعاته وأخذ العينات، وفحص الزيت وتعبئته، وضغوط الإطارات، وخدمة الدعامة الأمامية بالهواء والسائل، ومستوى سائل الفرامل، مع القيم من دليل المعلومات وأخطاء شائعة.",
@@ -31,14 +31,14 @@
    "heading": "عمل يومي لا يُستهان به",
    "heading_en": "Daily work not to be taken lightly",
    "text": "في مدرسة طيران قد تطير الطائرة نفسها رحلات كثيرة في اليوم، وبين كل رحلتين يتزود أحدهم بالوقود، ويفحص الزيت، وينظر إلى الإطارات. خدمة الطائرة (Servicing, ATA 12) تبدو عملاً بسيطاً، لكن خطأً صغيراً فيها، مثل غطاء زيت غير محكم أو ماء في الوقود، قد يوقف المحرك في الجو.\n\nفي نموذج FAA تدخل بعض أعمال الخدمة، كإضافة الهواء أو السائل إلى الدعامات وتعبئة السائل الهيدروليكي، في الصيانة الوقائية (Preventive maintenance) التي درستها في E004. القيم في هذا الدرس من دليل المعلومات لطائرة 172S، وطائرتك قد يختلف دليلها.",
-   "text_en": "At a flight school the same aircraft may fly many flights a day, and between any two flights someone refuels it, checks the oil and looks at the tires. Servicing (ATA 12) looks like simple work, but a small mistake in it, such as an oil cap that is not secured or water in the fuel, can stop the engine in flight.\n\nIn the FAA model, some servicing tasks, such as adding air or fluid to the struts and refilling hydraulic fluid, fall under the preventive maintenance you studied in E004. The values in this lesson are from the Information Manual for the 172S, and your aircraft's manual may differ."
+   "text_en": "At a flight school the same aircraft may fly many times a day, and between any two flights someone refuels it, checks the oil and looks at the tires. Servicing (ATA 12) looks like simple work, but a small mistake in it, such as an oil cap that is not secured or water in the fuel, can stop the engine in flight.\n\nIn the FAA model, some servicing tasks, such as adding air or fluid to the struts and refilling hydraulic fluid, fall under the preventive maintenance you studied in lesson E004. The values in this lesson are from the Information Manual for the 172S, and your aircraft's manual may differ."
   },
   {
    "type": "text",
    "heading": "الوقود",
    "heading_en": "Fuel",
    "text": "يحدد دليل المعلومات درجات وقود الطيران المكبسي (Avgas, ATA 12) المعتمدة، وأشهرها 100LL الأزرق. لا يُستعمل وقود غير مذكور في الدليل أو في تعديل معتمد.\n\nالسعة الكلية للخزانين {{fact:fuel.total}}، منها {{fact:fuel.usable}} قابلة للاستعمال، وسعة كل خزان {{fact:fuel.per_tank}}. وللرحلات التي لا تحتاج خزانات ممتلئة توجد علامة داخل فتحة التعبئة، والتعبئة حتى أسفلها تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان.\n\nقبل كل رحلة وبعد كل تزود يأتي أخذ عينة الوقود (Fuel sampling, ATA 12)، حتى لو طارت الطائرة قبل ساعة ولم تتزود: بكأس شفافة من كل نقاط التصريف التي يحددها الدليل تحت الجناحين وأسفل جسم الطائرة. تبحث عن ثلاثة: الماء الذي يستقر في قاع الكأس، والشوائب، واللون الصحيح للدرجة. إن وجدت ماءً فكرر التصريف حتى يصفو الوقود. ويُنصح بملء الخزانات بعد آخر رحلة لتقليل الهواء الرطب فيها فيقل التكثف.",
-   "text_en": "The Information Manual specifies the approved grades of aviation gasoline (avgas, ATA 12), the best known being blue 100LL. Do not use any fuel that is not listed in the manual or in an approved alteration.\n\nThe total capacity of the two tanks is {{fact:fuel.total}}, of which {{fact:fuel.usable}} is usable, and each tank holds {{fact:fuel.per_tank}}. For flights that do not need full tanks, there is a mark inside the filler opening, and filling to its bottom gives {{fact:fuel.reduced_usable_per_tank}} usable in each tank.\n\nBefore every flight and after every refueling comes fuel sampling (ATA 12), even if the aircraft flew an hour ago and was not refueled: with a clear cup, from all the drain points the manual specifies under the two wings and under the fuselage. You look for three things: water, which settles at the bottom of the cup, contaminants, and the correct color for the grade. If you find water, keep draining until the fuel is clear. Filling the tanks after the last flight is recommended to reduce the moist air in them, so there is less condensation."
+   "text_en": "The Information Manual specifies the approved grades of aviation gasoline (avgas, ATA 12), the best known being blue 100LL. Do not use any fuel that is not listed in the manual or in an approved alteration.\n\nThe total capacity of the two tanks is {{fact:fuel.total}}, of which {{fact:fuel.usable}} is usable, and each tank holds {{fact:fuel.per_tank}}. For flights that do not need full tanks, there is a mark inside the filler opening, and filling up to the bottom of this mark gives {{fact:fuel.reduced_usable_per_tank}} usable in each tank.\n\nFuel sampling (ATA 12) comes before every flight and after every refueling, even if the aircraft flew an hour ago and was not refueled: with a clear cup, from all the drain points the manual specifies under the wings and under the fuselage. You look for three things: water, which settles at the bottom of the cup, contaminants, and the correct color for the grade. If you find water, keep draining until the fuel is clear. Filling the tanks after the last flight of the day is recommended to reduce the moist air in them, so there is less condensation."
   },
   {
    "type": "show3d",
@@ -64,14 +64,14 @@
    "heading": "الإطارات والدعامة الأمامية",
    "heading_en": "Tires and the nose strut",
    "text": "ضغط الإطار الرئيسي في دليل المعلومات {{fact:tire.main_pressure}}، ومقاسه {{fact:tire.main_size}}، وضغط الإطار الأمامي {{fact:tire.nose_pressure}}، ومقاسه {{fact:tire.nose_size}}. يُقاس الضغط والإطار بارد بمقياس معايَر. الإطار الناقص يسخن ويتضرر جداره وقد يدور على الطوق، والزائد يتآكل وسطه ويقل تماسكه.\n\nالدعامة الأمامية الممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والسائل الهيدروليكي (Hydraulic fluid, ATA 12) من نوع {{fact:fluid.hydraulic}}. تُنفخ إلى {{fact:strut.nose_pressure}} والعجلة الأمامية مرفوعة عن الأرض بلا حمل، لا والطائرة واقفة على عجلاتها. الدعامة الناقصة تخفض الأنف فتقل المسافة بين المروحة والأرض ويرتفع الذيل، والدعامة الخالية من السائل تصدم بقسوة. تفاصيل تعبئة السائل وتنفيس الهواء في الدرس E056 ودليل الصيانة.",
-   "text_en": "The main tire pressure in the Information Manual is {{fact:tire.main_pressure}}, with tire size {{fact:tire.main_size}}, and the nose tire pressure is {{fact:tire.nose_pressure}}, with tire size {{fact:tire.nose_size}}. The pressure is measured with the tire cold, using a calibrated gauge. An under-inflated tire heats up, its sidewall gets damaged, and it may slip around the wheel rim; an over-inflated tire wears in the center and has less grip.\n\nThe nose shock strut (ATA 32) works with air and hydraulic fluid (ATA 12) of type {{fact:fluid.hydraulic}}. It is inflated to {{fact:strut.nose_pressure}} with the nose wheel off the ground and unloaded, not with the aircraft standing on its wheels. An under-inflated strut lowers the nose, so the propeller clearance from the ground decreases and the tail rises, and a strut with no fluid bottoms out harshly. The details of filling the fluid and bleeding the air are in lesson E056 and the maintenance manual."
+   "text_en": "The main tire pressure in the Information Manual is {{fact:tire.main_pressure}}, with tire size {{fact:tire.main_size}}, and the nose tire pressure is {{fact:tire.nose_pressure}}, with tire size {{fact:tire.nose_size}}. The pressure is measured with the tire cold, using a calibrated gauge. An under-inflated tire heats up, its sidewall gets damaged, and it may slip around the wheel rim; an over-inflated tire wears in the center and has less grip.\n\nThe nose shock strut (ATA 32) works with air and hydraulic fluid (ATA 12) to specification {{fact:fluid.hydraulic}}. It is inflated to {{fact:strut.nose_pressure}} with the nose wheel off the ground and unloaded, not with the aircraft standing on its wheels. An under-inflated strut lowers the nose, so the propeller clearance from the ground decreases and the tail rises, and a strut with no fluid bottoms out harshly. The details of filling the fluid and bleeding the air are in lesson E056 and the Maintenance Manual."
   },
   {
    "type": "text",
    "heading": "الفرامل",
    "heading_en": "Brakes",
    "text": "سائل الفرامل في 172 من النوع نفسه {{fact:fluid.hydraulic}}، ويُخزن في الأسطوانات الرئيسية المتصلة بدواسات دفة الاتجاه. يُفحص مستواه حسب الدليل ويُكمل بالنوع نفسه فقط. لا تضع سائل فرامل السيارات أو أي سائل آخر؛ السوائل المختلفة قد تتلف موانع التسرب فتفقد الفرامل. والدواسة الإسفنجية تعني هواءً في الخطوط يحتاج تنفيساً، وهذا في الدرس E060.",
-   "text_en": "The brake fluid in the 172 is the same type, {{fact:fluid.hydraulic}}, and it is stored in the master cylinders connected to the rudder pedals. Its level is checked as the manual directs and topped up with the same type only. Do not put in automotive brake fluid or any other fluid; different fluids can ruin the seals, and the brakes are lost. A spongy pedal means air in the lines that needs bleeding, which is covered in lesson E060."
+   "text_en": "The brake fluid in the 172 is the same type, {{fact:fluid.hydraulic}}, and it is held in the master cylinders connected to the rudder pedals. Its level is checked as the manual directs and topped up with the same type only. Do not put in automotive brake fluid or any other fluid; different fluids can ruin the seals and cause a loss of braking. A spongy pedal means air in the lines that needs bleeding, which is covered in lesson E060."
   },
   {
    "type": "show3d",
@@ -89,7 +89,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشرات كمية الوقود وضغط الزيت وحرارته في شريط المحرك",
-   "label_en": "Show in the cockpit: the fuel quantity, oil pressure and oil temperature indications in the engine strip",
+   "label_en": "Show in the cockpit: the fuel quantity, oil pressure and oil temperature indications in the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -122,7 +122,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "خدمة 172S اليومية: الوقود الصحيح وعينات من كل نقاط التصريف، والزيت بين الحد الأدنى والامتلاء حسب الرحلة، والإطارات بضغطها البارد، والدعامة الأمامية بالسائل والهواء والعجلة مرفوعة، وسائل الفرامل بالنوع نفسه. القيم من دليل المعلومات، وكل خطوة تفصيلية من دليل الصيانة المعتمد.",
-   "text_en": "Daily servicing of the 172S: the correct fuel and samples from all the drain points, oil between the minimum and full depending on the flight, tires at their cold pressure, the nose strut serviced with fluid and air with the wheel raised, and brake fluid of the same type. The values come from the Information Manual, and every detailed step from the approved maintenance manual."
+   "text_en": "Daily servicing of the 172S: the correct fuel and samples from all the drain points, oil between the minimum and full depending on the flight, tires at their cold pressure, the nose strut serviced with fluid and air with the wheel raised, and brake fluid of the same type. The values come from the Information Manual, and every detailed step from the approved Maintenance Manual."
   }
  ],
  "key_terms": [
@@ -222,7 +222,7 @@
    ],
    "answer": 1,
    "explain_ar": "المحرك يطرد جزءاً من الزيت الزائد عبر فتحة التنفس، فيضيع الزيت ويتسخ أسفل الطائرة. للرحلات الطويلة يوصي الدليل بالامتلاء، ولا تشغيل أبداً تحت الحد الأدنى.",
-   "explain_en": "The engine expels part of the excess oil through the breather, so the oil is lost and the underside of the aircraft gets dirty. For long flights the manual recommends full, and never operate below the minimum."
+   "explain_en": "The engine expels part of the excess oil through the breather, so the oil is lost and the underside of the aircraft gets dirty. For long flights the manual recommends full, and the engine is never operated below the minimum."
   },
   {
    "q_ar": "نقص سائل الفرامل في إحدى الأسطوانات الرئيسية لطائرة 172S، ولم يتوفر إلا سائل فرامل للسيارات. ما الصحيح؟",
@@ -241,7 +241,7 @@
    ],
    "answer": 3,
    "explain_ar": "السوائل الهيدروليكية المختلفة قد تتلف موانع التسرب فتفقد الفرامل. يُستعمل النوع الذي يحدده الدليل فقط، ولا خلط.",
-   "explain_en": "Different hydraulic fluids can ruin the seals, and the brakes are lost. Only the type the manual specifies is used, with no mixing."
+   "explain_en": "Different hydraulic fluids can ruin the seals and cause a loss of braking. Only the type the manual specifies is used, with no mixing."
   },
   {
    "q_ar": "ما أثر الدعامة الأمامية الناقصة الضغط على الطائرة الواقفة؟",

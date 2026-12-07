@@ -46,7 +46,7 @@
    "heading": "نقطة الإسناد والذراع والعزم",
    "heading_en": "Datum, arm and moment",
    "text": "نقطة الإسناد (Datum, ATA 08) مستوى عمودي وهمي يختاره المصنّع، وتُقاس منه كل المسافات الأفقية على طول الطائرة. لا يلزم أن تكون على الطائرة نفسها؛ قد تكون عند الأنف، أو عند الجدار الناري، أو أمام الطائرة كلها. وفي عائلة 172 تقع حسب ما نعرفه عند الوجه الأمامي للجدار الناري، وهذا قيد التحقق في صحيفة بيانات شهادة النوع (TCDS) وفي القسم 6 من دليل المعلومات.\n\nالمسافة الأفقية من نقطة الإسناد إلى مركز ثقل جسم ما هي الذراع (Arm, ATA 08)، وتُكتب في الاصطلاح الشائع موجبة خلف نقطة الإسناد وسالبة أمامها. وحاصل ضرب الوزن في الذراع هو العزم (Moment, ATA 08)، وعليه يُبنى حساب مركز الثقل (Center of gravity) في الوزن والاتزان (Weight and balance).",
-   "text_en": "The datum (ATA 08) is an imaginary vertical plane chosen by the manufacturer, from which all horizontal distances along the aircraft are measured. It does not have to be on the aircraft itself; it may be at the nose, at the firewall, or ahead of the whole aircraft. In the 172 family, as far as we know, it is at the front face of the firewall; this is still being verified in the Type Certificate Data Sheet (TCDS) and in Section 6 of the Information Manual.\n\nThe horizontal distance from the datum to the center of gravity of an item is the arm (ATA 08); by the common convention it is written positive aft of the datum and negative forward of it. Weight multiplied by arm is the moment (ATA 08), and the center of gravity calculation in weight and balance is built on it."
+   "text_en": "The datum (ATA 08) is an imaginary vertical plane chosen by the manufacturer, from which all horizontal distances along the aircraft are measured. It does not have to be on the aircraft itself; it may be at the nose, at the firewall, or ahead of the whole aircraft. In the 172 family, as far as we know, it is at the front face of the firewall; this is still to be verified against the Type Certificate Data Sheet (TCDS) and Section 6 of the Information Manual.\n\nThe horizontal distance from the datum to the center of gravity of an item is the arm (ATA 08); by the common convention it is written positive aft of the datum and negative forward of it. Weight multiplied by arm is the moment (ATA 08), and the center of gravity calculation in weight and balance is built on it."
   },
   {
    "type": "diagram",
@@ -59,7 +59,7 @@
    "heading": "المحطات والخطوط",
    "heading_en": "Stations and lines",
    "text": "المحطة (Station, ATA 06) موقع على طول جسم الطائرة يُعبَّر عنه بالمسافة بالإنش من نقطة الإسناد، ولذلك تتطابق المحطة والذراع عادة في الاتجاه الطولي. هكذا يقول المهندس «الحاجز عند المحطة كذا» فيعرف الجميع مكانه.\n\nولتحديد نقطة في الفضاء يُضاف محوران: الخط الجانبي (Butt line, ATA 06) يقيس البعد يميناً أو يساراً عن خط منتصف الطائرة، وخط المنسوب (Water line, ATA 06) يقيس الارتفاع عن مستوى مرجعي أفقي. وفي الجناح تُقاس محطات الجناح عادة من خط المنتصف نحو الطرف.\n\nمثال من 172S: حسب القسم 6 من دليل المعلومات تمتد منطقة الأمتعة الأولى بين المحطتين {{fact:bag.area1_stations}}، والثانية بين المحطتين {{fact:bag.area2_stations}}. هذه حدود المنطقة خلف نقطة الإسناد، لا ذراعها. ويعطي القسم 6 من دليل المعلومات لكل منطقة ذراعاً واحدة تُستعمل في الحساب، فلا تضرب وزن الأمتعة في أحد الحدين، وإلا خرج العزم ومركز الثقل خاطئين.",
-   "text_en": "A station (ATA 06) is a position along the fuselage expressed as the distance in inches from the datum, which is why the station and the arm usually coincide in the longitudinal direction. That way an engineer says \"the bulkhead at station such-and-such\" and everyone knows where it is.\n\nTo locate a point in space, two more axes are added: the butt line (ATA 06) measures the distance right or left of the aircraft centerline, and the water line (ATA 06) measures the height above a horizontal reference plane. On the wing, wing stations are usually measured from the centerline outward toward the tip.\n\nAn example from the 172S: according to Section 6 of the Information Manual, the first baggage area extends between stations {{fact:bag.area1_stations}}, and the second between stations {{fact:bag.area2_stations}}. These are the limits of the area aft of the datum, not its arm. Section 6 of the Information Manual gives each area a single arm to be used in the calculation, so do not multiply the baggage weight by either limit; otherwise the moment and the center of gravity will come out wrong."
+   "text_en": "A station (ATA 06) is a position along the fuselage expressed as the distance in inches from the datum, which is why the station and the arm usually coincide in the longitudinal direction. That way an engineer can say \"the bulkhead at station such-and-such\" and everyone knows where it is.\n\nTo locate a point in space, two more axes are added: the butt line (ATA 06) measures the distance right or left of the aircraft centerline, and the water line (ATA 06) measures the height above a horizontal reference plane. On the wing, wing stations are usually measured from the centerline outward toward the tip.\n\nAn example from the 172S: according to Section 6 of the Information Manual, the first baggage area extends between stations {{fact:bag.area1_stations}}, and the second between stations {{fact:bag.area2_stations}}. These are the area's limits, measured aft of the datum, not its arm. Section 6 of the Information Manual gives each area a single arm to be used in the calculation, so do not multiply the baggage weight by either limit; otherwise the moment and the center of gravity will come out wrong."
   },
   {
    "type": "show3d",
@@ -79,7 +79,7 @@
    "heading": "المناطق والمساحات",
    "heading_en": "Zones and areas",
    "text": "في طائرات النقل يقسم هذا الفصل الطائرة أيضاً إلى مناطق مرقمة، ولكل لوحة فحص رقم يدل على منطقتها، فتقول بطاقة العمل «افتح اللوحة كذا» دون وصف طويل. أدلة الطائرات الخفيفة أبسط عادة، لكنك قد تجد فيها رسماً لمواقع لوحات الفحص.\n\nو«المساحات» تشمل مساحة الجناح والأسطح، ومنها تُحسب قيم مثل حمل الجناح، أي الوزن على كل وحدة مساحة. يذكر دليل المعلومات لطائرة 172S حمل جناح قدره {{fact:loading.wing}}.",
-   "text_en": "On transport aircraft, this chapter also divides the aircraft into numbered zones, and every access panel has a number that indicates its zone, so the task card says \"open panel such-and-such\" without a long description. Light aircraft manuals are usually simpler, but you may find in them a drawing of the access panel locations.\n\nThe \"areas\" include the area of the wing and the surfaces, from which values such as wing loading are calculated, that is, the weight per unit of area. The Information Manual for the 172S gives a wing loading of {{fact:loading.wing}}."
+   "text_en": "On transport aircraft, this chapter also divides the aircraft into numbered zones, and every access panel has a number that indicates its zone, so the task card says \"open panel such-and-such\" without a long description. Light aircraft manuals are usually simpler, but you may find in them a drawing of the access panel locations.\n\nThe \"areas\" include the wing area and the areas of the surfaces, from which values such as wing loading are calculated, that is, the weight per unit of area. The Information Manual for the 172S gives a wing loading of {{fact:loading.wing}}."
   },
   {
    "type": "steps",
@@ -106,7 +106,7 @@
    "title": "مرجع واحد لكل الأذرع",
    "title_en": "One reference for all arms",
    "text": "حين تجمع بيانات من مصادر مختلفة، مثل تقرير وزن قديم أو ملحق شهادة نوع إضافية، تأكد أنها تقيس من نقطة الإسناد نفسها. ذراع من مرجع آخر تُفسد حساب مركز الثقل، وطائرة مركز ثقلها خارج الحدود قد يصعب التحكم بها أو يستحيل. وعند تحريك الطائرة في الهنجر راقب طرفي الجناح والذيل. هذا الدرس تعليمي.",
-   "text_en": "When you combine data from different sources, such as an old weighing report or a Supplemental Type Certificate supplement, make sure they measure from the same datum. An arm from another reference corrupts the center of gravity calculation, and an aircraft with its center of gravity outside the limits may be difficult or impossible to control. When moving the aircraft in the hangar, watch the wingtips and the tail. This lesson is for education only."
+   "text_en": "When you combine data from different sources, such as an old weighing report or a supplement for a Supplemental Type Certificate, make sure they measure from the same datum. An arm from another reference corrupts the center of gravity calculation, and an aircraft with its center of gravity outside the limits may be difficult or impossible to control. When moving the aircraft in the hangar, watch the wingtips and the tail. This lesson is for education only."
   },
   {
    "type": "check",
@@ -209,7 +209,7 @@
     "The distance right or left of the aircraft centerline",
     "The height above a reference plane",
     "The longitudinal distance from the datum",
-    "The angle of the wing's tilt"
+    "The tilt angle of the wing"
    ],
    "answer": 0,
    "explain_ar": "الخط الجانبي للبعد الجانبي عن خط المنتصف، وخط المنسوب للارتفاع، والمحطة للمسافة الطولية.",
@@ -246,7 +246,7 @@
    "choices_en": [
     "The manual is always wrong",
     "The measured height is affected by the nose strut and tire pressures and by how the aircraft is loaded",
-    "The aircraft is longer than when it was built",
+    "The aircraft is taller than when it was built",
     "The height changes only when the model changes"
    ],
    "answer": 1,

@@ -18,7 +18,7 @@
   "أن يطبّق خطوات إعادة طائرة مخزنة إلى الخدمة دون أن ينسى غطاءً أو سدادة."
  ],
  "objectives_en": [
-  "Explain the requirements for parking a Cessna 172 and tying it down in wind, and when the parking brake is not set.",
+  "Explain the requirements for parking a Cessna 172 and tying it down in wind, and when the parking brake should not be set.",
   "Distinguish between short-term parking, flyable storage, and long-term engine preservation.",
   "List the hazards of storage: moisture and internal corrosion, the tires, the battery, and nests and insects.",
   "Apply the steps for returning a stored aircraft to service without forgetting a cover or a plug."
@@ -38,14 +38,14 @@
    "heading": "الإيقاف",
    "heading_en": "Parking",
    "text": "للإيقاف القصير: وجّه الطائرة نحو الريح إن أمكن، وضع حواجز العجلة (Wheel chock) أمام العجلات وخلفها، وركّب قفل أدوات التحكم (Control lock, ATA 27) حتى لا تضرب الريح أسطح التحكم وتضر وصلاتها.\n\nوفرامل الوقوف مفيدة، لكن دليل المعلومات ينبّه إلى حالتين لا تُضبط فيهما: حين تكون الفرامل ساخنة جداً بعد استعمال شديد، وفي الطقس البارد حين قد تتجمد الرطوبة المتجمعة في المكابح فتعلقها. في هاتين الحالتين اعتمد على الحواجز والربط.",
-   "text_en": "For short-term parking: head the aircraft into the wind if possible, place wheel chocks in front of and behind the wheels, and install the control lock (ATA 27) so the wind does not slam the control surfaces and damage their linkages.\n\nThe parking brake is useful, but the Information Manual warns of two cases in which it is not set: when the brakes are very hot after heavy use, and in cold weather when moisture collected in the brakes may freeze and lock them. In these two cases, rely on the chocks and the tie-downs."
+   "text_en": "For short-term parking: head the aircraft into the wind if possible, place wheel chocks in front of and behind the wheels, and install the control lock (ATA 27) so the wind does not slam the control surfaces and damage their linkages.\n\nThe parking brake is useful, but the Information Manual warns of two cases in which it should not be set: when the brakes are very hot after heavy use, and in cold weather when moisture collected in the brakes may freeze and lock them. In these two cases, rely on the chocks and the tie-downs."
   },
   {
    "type": "text",
    "heading": "الربط بالأرض",
    "heading_en": "Tie-down",
    "text": "الربط بالأرض (Tie-down, ATA 10) يثبّت الطائرة بحبال أو سلاسل إلى حلقات مثبتة في الساحة. في 172 تُربط الحبال إلى نقاط الربط التي يحددها الدليل تحت الجناحين وفي الذيل، وقد يذكر الدليل نقطة عند الأنف أيضاً. استعمل حبالاً أو سلاسل بقوة الشد التي يطلبها الدليل، وعقداً لا تنفلت.\n\nاترك في الحبل ارتخاءً قليلاً إن كان من نوع ينكمش إذا ابتل، وإلا شدّ الطائرة إلى الأسفل بقوة حين يبتل. ثم ركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) على الزعنفة والدفة، وغطاء أنبوب بيتو (Pitot tube)، وأغطية مداخل الهواء في غطاء المحرك إن وُجدت.\n\nوإن كانت العاصفة متوقعة فالهنجر أفضل من أي ربط.",
-   "text_en": "Tie-down (ATA 10) secures the aircraft with ropes or chains to rings anchored in the ramp. On the 172 the ropes are tied to the tie-down points the manual specifies under the two wings and at the tail, and the manual may also mention a point at the nose. Use ropes or chains with the tensile strength the manual requires, and knots that will not slip loose.\n\nLeave a little slack in the rope if it is a type that shrinks when wet; otherwise it pulls the aircraft down hard when it gets wet. Then install the rudder gust lock (ATA 10) on the fin and rudder, the pitot tube cover, and the covers for the air inlets in the engine cowling if there are any.\n\nIf a storm is expected, a hangar is better than any tie-down."
+   "text_en": "Tie-down (ATA 10) secures the aircraft with ropes or chains to rings anchored in the ramp. On the 172 the ropes are tied to the tie-down points the manual specifies under the wings and at the tail, and the manual may also mention a point at the nose. Use ropes or chains with the tensile strength the manual requires, and knots that will not slip loose.\n\nLeave a little slack in the rope if it is a type that shrinks when wet; otherwise it pulls the aircraft down hard when it gets wet. Then install the rudder gust lock (ATA 10) on the fin and rudder, the pitot tube cover, and the covers for the air inlets in the engine cowling if there are any.\n\nIf a storm is expected, a hangar is better than any tie-down."
   },
   {
    "type": "show3d",
@@ -66,7 +66,7 @@
    "heading": "التخزين: ما الذي يضر الطائرة الواقفة؟",
    "heading_en": "Storage: what harms a parked aircraft?",
    "text": "المحرك الذي لا يعمل يفقد طبقة الزيت عن جدرانه الداخلية تدريجياً، والرطوبة في الهواء تتكثف داخله فيبدأ التآكل (Corrosion, ATA 51) على جدران الأسطوانات وعمود الكامات. ويرى صانع المحرك أن تشغيله على الأرض لا يغني عن الطيران، لأنه قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء، فيزيد التكثف بدل أن يقلله.\n\nوالإطارات تتشوه في الموضع الذي تقف عليه، والبطارية تفرغ ذاتياً، والطيور والحشرات تبني أعشاشها في غطاء المحرك وأنبوب بيتو وفتحات تهوية الوقود.\n\nلذلك تميّز أدلة الطائرة والمحرك بين مستويات: التخزين الجاهز للطيران (Flyable storage, ATA 10) لفترات قصيرة تبقى فيها الطائرة صالحة للاستعمال مع عناية دورية، والتخزين المؤقت أو الطويل الذي يتطلب حفظ المحرك (Engine preservation, ATA 10). مدد كل مستوى وإجراءاته في دليل طائرتك ودليل المحرك، لا في هذا الدرس.",
-   "text_en": "An engine that is not run gradually loses the oil film on its internal walls, and moisture in the air condenses inside it, so corrosion (ATA 51) starts on the cylinder walls and the camshaft. The engine manufacturer holds that running it on the ground is no substitute for flying, because it may not raise the oil temperature enough to evaporate the water, so condensation increases instead of decreasing.\n\nThe tires deform at the spot they rest on, the battery self-discharges, and birds and insects build nests in the engine cowling, the pitot tube and the fuel vents.\n\nThat is why the aircraft and engine manuals distinguish between levels: flyable storage (ATA 10) for short periods during which the aircraft stays usable with periodic care, and temporary or long-term storage, which requires engine preservation (ATA 10). The durations and procedures for each level are in your aircraft's manual and the engine manual, not in this lesson."
+   "text_en": "An engine that is not run gradually loses the oil film on its internal walls, and moisture in the air condenses inside it, so corrosion (ATA 51) starts on the cylinder walls and the camshaft. The engine manufacturer holds that running it on the ground is no substitute for flying, because it may not raise the oil temperature enough to evaporate the water, so condensation increases instead of decreasing.\n\nThe tires develop flat spots where they rest, the battery self-discharges, and birds and insects build nests in the engine cowling, the pitot tube and the fuel vents.\n\nThat is why the aircraft and engine manuals distinguish between levels: flyable storage (ATA 10) for short periods during which the aircraft stays usable with periodic care, and temporary or long-term storage, which requires engine preservation (ATA 10). The durations and procedures for each level are in your aircraft's manual and the engine manual, not in this lesson."
   },
   {
    "type": "steps",
@@ -93,7 +93,7 @@
    "title": "المروحة لا تعرف أن المحرك متوقف",
    "title_en": "The propeller does not know the engine is off",
    "text": "إذا انقطع سلك التأريض في المغناطيس (Magneto) صار المغناطيس «حياً» حتى ومفتاح الإشعال مطفأ، وتدوير المروحة باليد قد يشغّل المحرك. أثناء التخزين والفحص تعامل مع المروحة دائماً كأنها قد تدور، ولا تقف في مسارها. هذا الدرس تعليمي؛ اتبع دليل طائرتك ومنشورات صانع المحرك.",
-   "text_en": "If the ground wire in a magneto breaks, the magneto becomes \"hot\" even with the ignition switch off, and turning the propeller by hand may start the engine. During storage and inspection, always treat the propeller as if it could turn, and do not stand in its arc. This lesson is for education only; follow your aircraft's manual and the engine manufacturer's publications."
+   "text_en": "If a magneto's ground wire breaks, the magneto becomes \"hot\" even with the ignition switch off, and turning the propeller by hand may start the engine. During storage and inspection, always treat the propeller as if it could start turning, and do not stand in its arc. This lesson is for education only; follow your aircraft's manual and the engine manufacturer's publications."
   },
   {
    "type": "steps",
@@ -112,12 +112,12 @@
    "items_en": [
     "Remove all the covers, plugs and tags, and check them off against the list so no cover is left on the pitot tube or a static port.",
     "Inspect the engine cowling, the air box, the pitot tube and the fuel vents for nests and insects.",
-    "De-preserve the engine according to its manufacturer's publications: the desiccant plugs, the spark plugs, and the preservative oil followed by fresh oil.",
+    "De-preserve the engine according to its manufacturer's publications: remove the desiccant plugs, reinstall the spark plugs, and replace the preservative oil with fresh oil.",
     "Drain fuel samples from all the drain points until the fuel is free of water and contaminants.",
     "Service the tires: main {{fact:tire.main_pressure}} and nose {{fact:tire.nose_pressure}} according to the Information Manual, and inspect the nose strut and the brakes.",
     "Charge or install the battery, and check that the control surfaces move freely and that the aircraft is free of corrosion.",
     "Review the records: has the annual inspection, required every {{fact:reg.annual_months}} under 14 CFR 91.409 in the FAA model, or any other inspection or directive, come due during storage?",
-    "Do an engine test run and check for leaks, then record the work in the maintenance record and sign the return to service if you are authorized to do so."
+    "Do an engine test run and check for leaks, then record the work in the maintenance record and sign the approval for return to service if you are authorized to do so."
    ]
   },
   {
@@ -135,7 +135,7 @@
    "q_ar": "طائرة بقيت في الساحة أسابيع في جو رطب، وكان المالك يشغّل محركها على الأرض بضع دقائق كل فترة. هل هذا يحميه؟",
    "q_en": "An aircraft sat on the ramp for weeks in humid weather, and the owner ran its engine on the ground for a few minutes every so often. Does this protect it?",
    "a_ar": "لا يكفي، وقد يضر. التشغيل القصير على الأرض قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء المتكثف، فيبقى الماء داخل المحرك. الأفضل الطيران المنتظم أو حفظ المحرك حسب منشورات صانعه.",
-   "a_en": "It is not enough, and it may do harm. A short ground run may not raise the oil temperature enough to evaporate the condensed water, so the water stays inside the engine. Better is regular flying or preserving the engine according to its manufacturer's publications."
+   "a_en": "It is not enough, and it may do harm. A short ground run may not raise the oil temperature enough to evaporate the condensed water, so the water stays inside the engine. Regular flying, or preserving the engine according to its manufacturer's publications, is better."
   },
   {
    "type": "text",
@@ -149,7 +149,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الطائرة الواقفة تحتاج حواجز وقفلاً للتحكم، والطائرة المعرضة للريح تحتاج ربطاً صحيحاً وأقفالاً وأغطية. والتخزين الأطول له مستويات يحددها دليل الطائرة ودليل المحرك، وأخطر أعدائه الرطوبة داخل المحرك. وعند الإعادة إلى الخدمة (Approval for return to service) تُزال كل الأغطية بقائمة، ويُفحص الوقود والإطارات والبطارية والسجلات، قبل أي تشغيل أو طيران.",
-   "text_en": "A parked aircraft needs chocks and a control lock, and an aircraft exposed to wind needs proper tie-downs, locks and covers. Longer storage has levels set by the aircraft manual and the engine manual, and its worst enemy is moisture inside the engine. For approval for return to service, all covers are removed against a list, and the fuel, tires, battery and records are checked before any engine run or flight."
+   "text_en": "A parked aircraft needs chocks and a control lock, and an aircraft exposed to wind needs proper tie-downs, locks and covers. Longer storage has levels set by the aircraft manual and the engine manual, and its worst enemy is moisture inside the engine. When the aircraft is returned to service, all covers are removed against a list, and the fuel, tires, battery and records are checked before any engine run or flight."
   }
  ],
  "key_terms": [

@@ -31,14 +31,14 @@
    "heading": "شرارة لا تراها",
    "heading_en": "A spark you cannot see",
    "text": "يوم حار على الساحة، وعامل يمد خرطوم الوقود إلى جناح سيسنا 172. يفتح الغطاء ويقرّب الفوهة. بين المعدن والمعدن فرق جهد كهربائي لا يُرى، وفوق الفتحة سحابة من أبخرة الوقود. شرارة صغيرة واحدة تكفي.\n\nالحريق يحتاج ثلاثة: وقوداً، وهواءً، ومصدر اشتعال. على الساحة يكون الوقود والهواء موجودين دائماً، فكل إجراءات السلامة تدور حول منع مصدر الاشتعال، وحول الاستعداد إن وقع الحريق رغم ذلك.",
-   "text_en": "A hot day on the ramp, and a fueler runs the fuel hose to the wing of a Cessna 172. He opens the cap and brings the nozzle close. Between metal and metal there is an invisible difference in electrical potential, and above the opening hangs a cloud of fuel vapor. One small spark is enough.\n\nA fire needs three things: fuel, air and an ignition source. On the ramp, fuel and air are always present, so all the safety procedures revolve around preventing an ignition source, and around being ready if a fire breaks out anyway."
+   "text_en": "A hot day on the ramp, and a fueler runs the fuel hose to the wing of a Cessna 172. He opens the cap and brings the nozzle close. Between the two metal parts lies an invisible difference in electrical potential, and above the opening hangs a cloud of fuel vapor. One small spark is enough.\n\nA fire needs three things: fuel, air and an ignition source. On the ramp, fuel and air are always present, so all the safety procedures revolve around preventing an ignition source, and around being ready if a fire breaks out anyway."
   },
   {
    "type": "text",
    "heading": "الكهرباء الساكنة والربط",
    "heading_en": "Static electricity and bonding",
    "text": "حين يتدفق الوقود في الخرطوم والمرشحات يحتك بجدرانها فتتجمع عليه شحنة من الكهرباء الساكنة (Static electricity). وقد تتجمع الشحنة أيضاً على الطائرة من الريح، وعلى جسم الإنسان من ملابسه. إن اقترب جسمان بجهدين مختلفين قفزت بينهما شرارة.\n\nالحل هو الربط الكهربائي (Bonding): سلك يصل الطائرة بمعدات التزود فيتساوى جهدهما قبل أن يقترب أحدهما من الآخر. أما التأريض (Grounding) فهو وصل جسم بالأرض نفسها، وتختلف المراجع والإجراءات المحلية في طلبه أثناء التزود؛ اتبع إجراءات مطارك، لكن لا تتخلَّ عن الربط أبداً.\n\nوأبخرة وقود الطيران المكبسي أثقل من الهواء، فتتجمع في المواضع المنخفضة وتنتقل بعيداً عن مكان الانسكاب.",
-   "text_en": "When fuel flows through the hose and the filters, it rubs against their walls and builds up a charge of static electricity. A charge can also build up on the aircraft from the wind, and on the human body from clothing. If two objects at different potentials come close, a spark jumps between them.\n\nThe solution is electrical bonding: a wire that connects the aircraft to the fueling equipment so their potentials are equalized before one comes close to the other. Grounding, by contrast, is connecting an object to the earth itself, and references and local procedures differ on whether it is required during fueling; follow your airport's procedures, but never give up bonding.\n\nThe vapors of aviation gasoline are heavier than air, so they collect in low places and travel away from the spill site."
+   "text_en": "When fuel flows through the hose and the filters, it rubs against their walls and builds up a charge of static electricity. A charge can also build up on the aircraft from the wind, and on the human body from clothing. If two objects at different potentials come close, a spark jumps between them.\n\nThe solution is electrical bonding: a wire that connects the aircraft to the fueling equipment so their potentials are equalized before one comes close to the other. Grounding, by contrast, is connecting an object to the earth itself, and references and local procedures differ on whether it is required during fueling; follow your airport's procedures, but never skip bonding.\n\nThe vapors of aviation gasoline are heavier than air, so they collect in low places and travel away from the spill site."
   },
   {
    "type": "steps",
@@ -97,7 +97,7 @@
    "heading": "مخاطر الساحة الأخرى",
    "heading_en": "Other ramp hazards",
    "text": "المروحة (Propeller) أخطر ما في الساحة. لا تمر أبداً في مسارها، وتعامل معها كأن المحرك قد يدور في أي لحظة، لأن سلكاً مقطوعاً في دائرة المغناطيس (Magneto) قد يجعله حياً والمفتاح مطفأ.\n\nوالأجسام الغريبة الضارة (FOD)، كالبراغي والحجارة وقطع الأسلاك، قد تبتلعها المروحة فتقذفها أو تتضرر شفراتها. احسب أدواتك بعد كل عمل، والتقط ما تراه على الأرض.\n\nوعلى الساحة أيضاً: تيار المراوح وعادم الطائرات الأخرى، والضجيج الذي يحتاج واقياً للأذن، والمركبات التي يجب أن تسير ببطء وتبتعد عن الأجنحة. والسترة العاكسة تجعلك مرئياً للسائقين والطيارين.",
-   "text_en": "The propeller is the most dangerous thing on the ramp. Never walk through its arc, and treat it as if the engine could turn at any moment, because a broken wire in a magneto circuit can make it hot with the switch off.\n\nForeign object debris (FOD), such as bolts, stones and pieces of wire, can be drawn in by the propeller and flung out, or damage its blades. Count your tools after every job, and pick up what you see on the ground.\n\nAlso on the ramp: propeller wash and the exhaust of other aircraft, noise that calls for ear protection, and vehicles that must drive slowly and keep clear of the wings. A reflective vest makes you visible to drivers and pilots."
+   "text_en": "The propeller is the most dangerous thing on the ramp. Never walk through its arc, and treat it as if the engine could start at any moment, because a broken wire in a magneto circuit can leave the magneto hot with the switch off.\n\nForeign object debris (FOD), such as bolts, stones and pieces of wire, can be drawn in by the propeller and flung out, or damage its blades. Count your tools after every job, and pick up what you see on the ground.\n\nAlso on the ramp: propeller wash and the exhaust of other aircraft, noise that calls for ear protection, and vehicles that must drive slowly and keep clear of the wings. A reflective vest makes you visible to drivers and pilots."
   },
   {
    "type": "cockpit",
@@ -196,7 +196,7 @@
    ],
    "answer": 0,
    "explain_ar": "يبقى الربط موصولاً ما دامت الفتحة مفتوحة والأبخرة حولها. الفصل يكون بعكس ترتيب التوصيل: الغطاء أولاً ثم الفوهة ثم المركبة.",
-   "explain_en": "The bond stays connected as long as the opening is open and vapor is around it. Disconnecting is done in the reverse order of connecting: the cap first, then the nozzle, then the truck."
+   "explain_en": "The bond stays connected as long as the filler opening is open and there is vapor around it. Disconnecting is done in the reverse order of connecting: the cap first, then the nozzle, then the truck."
   },
   {
    "q_ar": "انسكب وقود تحت جناح طائرة أثناء التزود. أي تصرف خاطئ؟",

@@ -31,21 +31,21 @@
    "heading": "الضرر الذي لا يحدث في الجو",
    "heading_en": "Damage that does not happen in the air",
    "text": "جزء كبير من أضرار الطائرات الصغيرة لا يقع في الطيران، بل في الهنجر وعلى الساحة: طرف جناح يحتك بباب الهنجر، أو ذيل يصطدم بسقف منخفض، أو عجلة أمامية تُلوى أكثر مما تحتمل. وهذه أضرار سببها في الغالب العجلة، أو فريق ناقص، أو انتباه ضائع.\n\nفصل السحب والدرج ATA 09 (Towing and Taxiing) يغطي تحريك الطائرة على الأرض، سحباً أو بمحركها. والمناولة الأرضية (Ground handling, ATA 09) تشمل معه كل ما يحدث للطائرة على الأرض من تحريك وتوجيه وإيقاف.",
-   "text_en": "A large share of the damage to small aircraft does not happen in flight but in the hangar and on the ramp: a wingtip rubbing against the hangar door, a tail striking a low ceiling, or a nose wheel twisted further than it can take. This damage is usually caused by haste, a short-handed team, or a lapse in attention.\n\nThe towing and taxiing chapter, ATA 09, covers moving the aircraft on the ground, either towed or under its own power. Ground handling (ATA 09) includes, along with it, everything done to the aircraft on the ground: moving, steering and parking."
+   "text_en": "A large share of the damage to small aircraft does not happen in flight but in the hangar and on the ramp: a wingtip rubbing against the hangar door, a tail striking a low ceiling, or a nose wheel twisted further than it can take. This damage is usually caused by haste, a short-handed team, or a lapse in attention.\n\nThe towing and taxiing chapter, ATA 09, covers moving the aircraft on the ground, either towed or under its own power. Alongside it, ground handling (ATA 09) covers everything done to the aircraft on the ground: moving, steering and parking."
   },
   {
    "type": "text",
    "heading": "كيف تُحرَّك 172؟",
    "heading_en": "How is a 172 moved?",
    "text": "حسب دليل المعلومات، أسهل طريقة وأكثرها أماناً لتحريك 172 باليد هي قضيب السحب (Tow bar, ATA 09) مثبتاً على العجلة الأمامية. وفي الساحات الكبيرة تُسحب بمركبة سحب صغيرة عبر القضيب نفسه أو وصلة مناسبة.\n\nولا تدفع أبداً على أسطح التحكم أو المثبتات لتحريك الطائرة، ولا على أطراف شفرات المروحة. وإن احتجت إلى رفع الأنف لتدوير الطائرة في مكانها، فاضغط على مخروط الذيل عند الحاجز الذي يحدده الدليل، لا على المثبت الأفقي، كما رأيت في الدرس E021.\n\nوقبل أي سحب أزل قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) إن كان مركباً، لأن دفة الاتجاه مرتبطة بتوجيه العجلة الأمامية، والقفل يقاوم دوران العجلة فيتضرر هو أو الوصلات.",
-   "text_en": "According to the Information Manual, the easiest and safest way to move a 172 by hand is with a tow bar (ATA 09) attached to the nose wheel. On large ramps it is towed by a small tow vehicle through the same bar or a suitable adapter.\n\nNever push on the control surfaces or the stabilizers to move the aircraft, nor on the propeller blade tips. If you need to raise the nose to turn the aircraft in place, press down on the tailcone at the bulkhead the manual specifies, not on the horizontal stabilizer, as you saw in lesson E021.\n\nBefore any towing, remove the rudder gust lock (ATA 10) if it is installed, because the rudder is linked to the nose wheel steering, and the lock resists the turning of the wheel, so the lock or the linkage gets damaged."
+   "text_en": "According to the Information Manual, the easiest and safest way to move a 172 by hand is with a tow bar (ATA 09) attached to the nose wheel. On large ramps it is towed by a small tow vehicle through the same bar or a suitable adapter.\n\nNever push on the control surfaces or the stabilizers to move the aircraft, nor on the propeller blade tips. If you need to raise the nose to turn the aircraft in place, press down on the tailcone at the bulkhead the manual specifies, not on the horizontal stabilizer, as you saw in lesson E021.\n\nBefore any towing, remove the rudder gust lock (ATA 10) if it is installed, because the rudder is linked to the nose wheel steering: the lock resists the wheel as it turns, so the lock or the linkage gets damaged."
   },
   {
    "type": "text",
    "heading": "حد دوران العجلة الأمامية",
    "heading_en": "The nose wheel turning limit",
    "text": "العجلة الأمامية في 172S تتوجه من دواسات دفة الاتجاه عبر نابض التوجيه (Steering bungee, ATA 32) بزاوية نحو {{fact:steer.bungee_deg}} لكل جهة، وتصل حتى {{fact:steer.diff_brake_deg}} حين يستعمل الطيار الفرملة التفاضلية. قضيب السحب يستطيع أن يلوي العجلة أكثر من ذلك بكثير، لأن يد الإنسان أو المركبة أقوى من النابض.\n\nلذلك يحذّر دليل المعلومات من تجاوز زاوية دوران العجلة الأمامية عند السحب بمركبة، وهي حسب ما نعرفه {{fact:tow.nose_turn_limit}} عن المنتصف لكل جهة، وتجاوزها يضر جهاز الهبوط الأمامي. خذ القيمة من دليل طائرتك. وفي المنعطفات الحادة خفّف السرعة ووسّع القوس بدل أن تلوي العجلة.",
-   "text_en": "The nose wheel on the 172S is steered from the rudder pedals through the steering bungee (ATA 32) through an angle of about {{fact:steer.bungee_deg}} to each side, and up to {{fact:steer.diff_brake_deg}} when the pilot uses differential braking. A tow bar can twist the wheel much further than that, because a person's hand or a vehicle is stronger than the bungee.\n\nThat is why the Information Manual warns against exceeding the nose wheel turning angle when towing with a vehicle; as far as we know, it is {{fact:tow.nose_turn_limit}} either side of center, and exceeding it damages the nose landing gear. Take the value from your aircraft's manual. In sharp turns, slow down and widen the arc instead of twisting the wheel."
+   "text_en": "The nose wheel on the 172S is steered by the rudder pedals, through the steering bungee (ATA 32), up to about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} when the pilot uses differential braking. A tow bar can twist the wheel much further than that, because a person's hand or a vehicle is stronger than the bungee.\n\nThat is why the Information Manual warns against exceeding the nose wheel turning limit when towing with a vehicle; as far as we know, the limit is {{fact:tow.nose_turn_limit}} either side of center, and exceeding it damages the nose landing gear. Take the value from your aircraft's manual. In sharp turns, slow down and widen the arc instead of twisting the wheel."
   },
   {
    "type": "show3d",
@@ -99,7 +99,7 @@
    "heading": "الإدخال إلى الهنجر",
    "heading_en": "Moving into the hangar",
    "text": "باب الهنجر هو أضيق نقطة في الرحلة. قبل الدخول قدّر المسافة عند طرفي الجناح وعند قمة الذيل. وينبّه دليل المعلومات إلى أمر قد لا تتوقعه: حين تمر الطائرة على أرض غير مستوية تهتز الدعامة الأمامية الممتصة للصدمات (Shock strut) فيرتفع الذيل وينخفض، وقد يلمس باباً أو سقفاً منخفضاً. والإطار الأمامي المفرغ من الهواء أو الدعامة الناقصة الضغط يخفضان الأنف فيرفعان الذيل أكثر.\n\nفي الأماكن الضيقة تحرك ببطء شديد، وتوقف وانظر بنفسك إن شككت؛ السحب لا يحتاج عجلة.",
-   "text_en": "The hangar door is the narrowest point of the trip. Before going in, judge the clearance at both wingtips and at the top of the tail. The Information Manual points out something you might not expect: when the aircraft rolls over uneven ground, the nose shock strut bounces, so the tail rises and falls and may touch a door or a low ceiling. A deflated nose tire or an under-inflated strut lowers the nose and so raises the tail even more.\n\nIn tight spaces, move very slowly, and stop and look for yourself if in doubt; towing is never a rush."
+   "text_en": "The hangar door is the narrowest point of the move. Before going in, judge the clearance at both wingtips and at the top of the tail. The Information Manual points out something you might not expect: when the aircraft rolls over uneven ground, the nose shock strut bounces, so the tail rises and falls and may touch a door or a low ceiling. A deflated nose tire or an under-inflated strut lowers the nose and so raises the tail even more.\n\nIn tight spaces, move very slowly, and stop and look for yourself if in doubt; there is no need to rush a tow."
   },
   {
    "type": "callout",
@@ -107,14 +107,14 @@
    "title": "قضيب السحب والمروحة",
    "title_en": "The tow bar and the propeller",
    "text": "من أخطر الأخطاء تشغيل المحرك وقضيب السحب ما زال مثبتاً على العجلة الأمامية؛ قد تصطدم به المروحة أو يُقذف نحو الناس. اجعل إزالة القضيب خطوة مكتوبة في إجراءاتكم، وضعه في مكانه المخصص بعد كل استعمال. وتعامل مع المروحة دائماً كأن المحرك قد يدور، فلا تقف في مسارها أثناء التحريك. هذا الدرس تعليمي؛ اتبع دليل طائرتك وإجراءات منشأتك.",
-   "text_en": "One of the most dangerous mistakes is starting the engine with the tow bar still attached to the nose wheel; the propeller may strike it or fling it toward people. Make removing the bar a written step in your procedures, and put it in its designated place after every use. Always treat the propeller as if the engine could turn, so do not stand in its arc while moving the aircraft. This lesson is for education only; follow your aircraft's manual and your facility's procedures."
+   "text_en": "One of the most dangerous mistakes is starting the engine with the tow bar still attached to the nose wheel; the propeller may strike it or fling it toward people. Make removing the bar a written step in your procedures, and put it in its designated place after every use. Always treat the propeller as if the engine could start, so do not stand in its arc while moving the aircraft. This lesson is for education only; follow your aircraft's manual and your facility's procedures."
   },
   {
    "type": "text",
    "heading": "التحريك بالمحرك والإشارات",
    "heading_en": "Moving under power and signals",
    "text": "قد يحتاج فني الصيانة إلى تحريك الطائرة بمحركها لتجربة أو نقل، وهذا لا يجوز إلا لمن تخوّله منشأته ويعرف الطائرة وإجراءات المطار. وعلى الساحة يُستعمل التوجيه بالإشارات (Marshalling, ATA 09)، أي إشارات يد موحدة بين الموجّه على الأرض ومن في المقصورة، مثل التقدم والتوقف والانعطاف وقطع المحرك. تعلّمها من مرجعها، ولا تخترع إشارة جديدة؛ الإشارة غير المفهومة أسوأ من عدمها.",
-   "text_en": "A maintenance technician may need to move the aircraft under its own power for a test or a repositioning, and this is permitted only for someone authorized by their facility who knows the aircraft and the airport procedures. On the ramp, marshalling (ATA 09) is used: standard hand signals between the marshaller on the ground and the person in the cockpit, such as move ahead, stop, turn and cut the engine. Learn them from their reference, and do not invent a new signal; a signal that is not understood is worse than none."
+   "text_en": "A maintenance technician may need to move the aircraft under its own power for a test or a repositioning, and this is permitted only for someone authorized by their facility who knows the aircraft and the airport procedures. On the ramp, marshalling (ATA 09) is used: standard hand signals between the marshaller on the ground and the person in the cockpit, such as move ahead, stop, turn and cut the engine. Learn them from the reference that defines them, and do not invent a new signal; a signal that is not understood is worse than none."
   },
   {
    "type": "check",
@@ -128,14 +128,14 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: لي العجلة الأمامية أكثر من حدها في منعطف حاد.\n\nثانياً: السحب دون مراقبين لطرفي الجناح أو للذيل.\n\nثالثاً: نسيان قفل دفة الاتجاه أو حواجز العجلات قبل التحريك.\n\nرابعاً: الدفع على أسطح التحكم أو على أطراف المروحة.\n\nخامساً: ترك قضيب السحب مركباً بعد الانتهاء.",
-   "text_en": "First: twisting the nose wheel beyond its limit in a sharp turn.\n\nSecond: towing without watchers for the wingtips or the tail.\n\nThird: forgetting the rudder lock or the wheel chocks before moving.\n\nFourth: pushing on the control surfaces or on the propeller tips.\n\nFifth: leaving the tow bar attached after finishing."
+   "text_en": "First: twisting the nose wheel beyond its limit in a sharp turn.\n\nSecond: towing without watchers for the wingtips or the tail.\n\nThird: forgetting to remove the rudder lock or the wheel chocks before moving.\n\nFourth: pushing on the control surfaces or on the propeller tips.\n\nFifth: leaving the tow bar attached after finishing."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "تُحرَّك 172 على الأرض بقضيب السحب على العجلة الأمامية، باليد أو بمركبة، مع احترام حد دوران العجلة الذي يحدده الدليل. فريق السحب يعمل بقائد واحد وإشارات متفق عليها ومراقبين للأطراف، ويتحرك بسرعة المشي. وينتهي السحب بالحواجز وفرامل الوقوف أو الربط، وبإزالة القضيب قبل أن يفكر أحد في تشغيل المحرك.",
-   "text_en": "A 172 is moved on the ground with the tow bar on the nose wheel, by hand or with a vehicle, respecting the wheel turning limit the manual specifies. The towing team works with a single leader, agreed signals and watchers for the extremities, and moves at walking speed. Towing ends with the chocks and the parking brake or tie-downs, and with the bar removed before anyone thinks of starting the engine."
+   "text_en": "A 172 is moved on the ground with the tow bar on the nose wheel, by hand or with a vehicle, respecting the wheel turning limit the manual specifies. The towing team works with a single leader, agreed signals and watchers at the wingtips and tail, and moves at walking speed. Towing ends with the chocks and the parking brake or tie-downs, and with the bar removed before anyone thinks of starting the engine."
   }
  ],
  "key_terms": [
