@@ -7,8 +7,11 @@
  "name_ar": "شاشات G1000 NXi والجهاز الاحتياطي GI 275",
  "name_en": "G1000 NXi PFD/MFD displays with GI 275 standby ADI",
  "function_ar": "شاشتان تعرضان أجهزة الطيران والملاحة والمحرك، وجهاز احتياطي مستقل يعرض الموقف والسرعة والارتفاع إن تعطلتا.",
+ "function_en": "Two displays for the flight, navigation and engine instruments, plus an independent standby instrument showing attitude, airspeed and altitude if they fail.",
  "description_ar": "في 172S الحديثة شاشتان متماثلتان بنمط G1000 NXi-style، قياس كل منهما {{fact:cockpit.display_size}} ودقتها {{fact:cockpit.display_resolution}}، وهذا الجيل قياسي منذ {{fact:nxi.since}}. أمام الطيار شاشة الطيران الرئيسية (Primary Flight Display, PFD, ATA 31) تعرض الموقف والسرعة والارتفاع ومؤشر الوضع الأفقي، وفي الوسط الشاشة متعددة الوظائف (Multi-Function Display, MFD) تعرض الخريطة والمحرك والتخطيط. والشاشات لا تقيس شيئاً بنفسها: خلف اللوحة وحدات مستقلة، منها حاسوب بيانات الهواء الذي يأخذ الضغوط من نظام البيتو والضغط الساكن، ونظام مرجع الموقف والاتجاه (AHRS)، ووحدات الراديو والملاحة، ووحدة تقرأ حساسات المحرك. فإن تعطلت شاشة انتقل عرض الطيران والمحرك إلى الأخرى في الوضع الاحتياطي (Reversionary mode)، تلقائياً أو بزر أحمر في لوحة الصوت. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} يحل جهاز GI 275 الاحتياطي محل أجهزة السرعة والموقف والارتفاع الميكانيكية، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل. يشرح PHAK في فصل أجهزة الطيران الشاشات الإلكترونية وأعطالها. مثال من الهنجر: علامة X حمراء على شريط السرعة وحده، فيبحث الفني في حاسوب بيانات الهواء ومصادره قبل أن يتهم الشاشة.",
+ "description_en": "The modern 172S has two identical G1000 NXi-style displays, each {{fact:cockpit.display_size}} with a resolution of {{fact:cockpit.display_resolution}}, and this generation has been standard since {{fact:nxi.since}}. In front of the pilot is the primary flight display (PFD, ATA 31), which shows attitude, airspeed, altitude and the horizontal situation indicator, and in the center is the multi-function display (MFD), which shows the map, the engine information and flight planning. The displays measure nothing themselves: behind the panel are separate units, including the air data computer, which takes its pressures from the pitot-static system, the attitude and heading reference system (AHRS), the radio and navigation units, and a unit that reads the engine sensors. If one display fails, the flight and engine information moves to the other one in reversionary mode, either automatically or with a red button on the audio panel. On airplanes delivered after {{fact:cockpit.gi275_after}}, the GI 275 standby instrument replaces the mechanical airspeed, attitude and altitude instruments, and it has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}. The PHAK, in its chapter on flight instruments, explains electronic displays and their failures. A hangar example: a red X on the airspeed tape alone, so the technician looks into the air data computer and its sources before blaming the display.",
  "location_ar": "في لوحة العدادات: شاشة الطيران الرئيسية أمام الطيار، والشاشة متعددة الوظائف في الوسط، والجهاز الاحتياطي بينهما أو قربهما حسب التجهيز، ووحدات النظام خلف اللوحة.",
+ "location_en": "On the instrument panel: the primary flight display in front of the pilot, the multi-function display in the center, and the standby instrument between or near them depending on the equipment; the system units are behind the panel.",
  "mesh_nodes": [
   "g1000_displays_gi275"
  ],
@@ -36,10 +39,22 @@
   "اختبر بطارية الجهاز الاحتياطي وسعتها بالطريقة والمواعيد التي يحددها صانعه، وسجّل النتيجة.",
   "علامة X حمراء على جزء من العرض تعني أن مصدر تلك البيانات مفقود: ابدأ التشخيص من المصدر لا من الشاشة."
  ],
+ "inspection_en": [
+  "Inspect the mounting of the displays and the standby instrument in the panel, their connectors, and their cooling vents and fans; heat is the enemy of electronics.",
+  "Replacing any unit must be followed by loading the software and configuration and by the post-installation test per the system manufacturer's maintenance manual; installing the part alone is not enough.",
+  "Inspect the wiring, the ground bonding and the shielding behind the panel, and the antennas and their mounting; paragraph (i) of Appendix D to Part 43 covers the installation of electronic equipment and its wiring, bonding, shielding and antennas.",
+  "Test the standby instrument's battery and its capacity by the method and at the intervals its manufacturer specifies, and record the result.",
+  "A red X over part of the display means the source of that data is lost: start troubleshooting from the source, not from the display."
+ ],
  "pilot_notes_ar": [
   "بعد تشغيل الإلكترونيات تحقق من صلاحية قواعد البيانات على الشاشة متعددة الوظائف، ومن غياب علامات X الحمراء، ومن عمل الجهاز الاحتياطي.",
   "تعرّف إلى الوضع الاحتياطي وزره الأحمر في لوحة الصوت قبل أن تحتاجه في الجو.",
   "إن تعطلت الشاشات فالجهاز الاحتياطي ببطاريته يكفيك وقتاً محدوداً: خطط للهبوط واتبع POH."
+ ],
+ "pilot_notes_en": [
+  "After turning on the avionics, check that the databases on the multi-function display are current, that there are no red X marks, and that the standby instrument works.",
+  "Get to know reversionary mode and its red button on the audio panel before you need it in the air.",
+  "If the displays fail, the standby instrument on its battery gives you limited time: plan to land and follow the POH."
  ],
  "related": [
   "pitot_static",

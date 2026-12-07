@@ -7,8 +7,11 @@
  "name_ar": "صمام تجاوز مبرد الزيت",
  "name_en": "Oil cooler bypass valve",
  "function_ar": "صمام حراري يمرر الزيت البارد حول المبرّد حتى يسخن المحرك، ثم يوجهه إلى المبرّد كي لا تتجاوز حرارته حدها.",
+ "function_en": "A thermostatic valve that routes cold oil around the cooler until the engine warms up, then sends it through the cooler so it stays within its temperature limit.",
  "description_ar": "صمام تجاوز مبرد الزيت (Oil cooler bypass valve, ATA 79) يتحكم في الطريق الذي يسلكه الزيت: عبر المبرّد أو حوله. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد صمامات التحكم في تدفق المبرّد: عنصر حراري يتمدد مع الحرارة. فحين يكون الزيت بارداً بعد التشغيل يبقى طريق التجاوز مفتوحاً، فيعود الزيت إلى المحرك دون أن يُبرَّد، فيسخن بسرعة إلى حرارة التشغيل التي يزيّت فيها جيداً ويتبخر منه الماء المتكثف. وحين يسخن الزيت يتمدد العنصر فيغلق التجاوز، فيُجبر الزيت على المرور في المبرّد. ويذكر الكتاب أيضاً أن هذه الصمامات تحمي المبرّد من الضغط العالي حين يكون الزيت بارداً وثقيلاً جداً أو حين ينسد المبرّد، فتفتح الطريق حوله. وفي محركات لايكومنغ الأفقية يكون هذا الصمام غالباً في علبة الملحقات قرب وصلات المبرّد. وحسب دليل المعلومات أقصى حرارة للزيت {{fact:oil.temp_max_f}}. مثال من الهنجر: حرارة زيت ترتفع فوق المعتاد مع أن المبرّد نظيف، فيفحص الفني الصمام الحراري لأنه قد يبقى عالقاً على طريق التجاوز فلا يصل الزيت إلى المبرّد.",
+ "description_en": "The oil cooler bypass valve (ATA 79) controls the path the oil takes: through the cooler or around it. The Powerplant Handbook, in its chapter on lubrication and cooling, explains oil cooler flow control valves: a thermostatic element that expands with heat. When the oil is cold after starting, the bypass path stays open, so the oil returns to the engine without being cooled and quickly warms up to the operating temperature at which it lubricates well and the condensed water in it evaporates. When the oil heats up, the element expands and closes the bypass, forcing the oil through the cooler. The handbook also notes that these valves protect the cooler from high pressure when the oil is cold and very thick or when the cooler is blocked, by opening the path around it. On horizontally opposed Lycoming engines this valve is usually in the accessory housing near the cooler connections. According to the Information Manual, the maximum oil temperature is {{fact:oil.temp_max_f}}. A hangar example: the oil temperature runs higher than usual even though the cooler is clean, so the technician checks the thermostatic valve, because it can stick in the bypass position so that the oil never reaches the cooler.",
  "location_ar": "داخل حجرة المحرك في مؤخرته، على علبة الملحقات قرب وصلتي خرطومي المبرّد.",
+ "location_en": "Inside the engine compartment at its rear, on the accessory housing near the two cooler hose fittings.",
  "mesh_nodes": [
   "oil_cooler_bypass_valve"
  ],
@@ -35,9 +38,19 @@
   "الصمام يُفك ويُختبر ويُستبدل حسب منشورات صانع المحرك فقط، بالقطعة المعتمدة للمحرك.",
   "بعد العمل عليه شغّل المحرك وراقب صعود حرارة الزيت وثباتها، وافحص التسرب."
  ],
+ "inspection_en": [
+  "Inspect for leaks around the valve body, its gasket and the cooler hose fittings, and make sure the safetying is intact.",
+  "When the oil temperature stays high or low, start with the indicator, the sensor, the oil quantity, the cooler and the baffles, then inspect the valve by the method the maintenance manual specifies.",
+  "The valve is removed, tested and replaced only per the engine manufacturer's publications, with the approved part for the engine.",
+  "After working on it, run the engine and watch the oil temperature rise and stabilize, and check for leaks."
+ ],
  "pilot_notes_ar": [
   "حرارة الزيت تحتاج وقتاً لتصعد بعد التشغيل البارد؛ هذا طبيعي لأن الزيت يتجاوز المبرّد في البداية.",
   "حرارة تبقى منخفضة جداً في الطيران أو ترتفع إلى {{fact:oil.temp_max_f}} دون سبب واضح تُسجَّل وتُبلَّغ للصيانة، وتُعامل الحالة العالية حسب POH."
+ ],
+ "pilot_notes_en": [
+  "The oil temperature takes time to come up after a cold start; this is normal, because the oil bypasses the cooler at first.",
+  "A temperature that stays very low in flight, or rises to {{fact:oil.temp_max_f}} with no clear reason, is written down and reported to maintenance, and a high temperature is handled per the POH."
  ],
  "related": [
   "oil_cooler",

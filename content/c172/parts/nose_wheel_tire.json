@@ -7,8 +7,11 @@
  "name_ar": "العجلة والإطار الأمامي",
  "name_en": "Nose wheel and tire (5.00-5)",
  "function_ar": "عجلة منقسمة بلا مكبح عليها إطار، في شوكة الدعامة الأمامية، تحمل مقدمة الطائرة على الأرض وتوجّهها أثناء الدرج.",
+ "function_en": "A split wheel with a tire and no brake, mounted in the nose strut fork, that carries the front of the airplane on the ground and steers it while taxiing.",
  "description_ar": "العجلة والإطار الأمامي (Nose wheel and tire, ATA 32) يحملان مقدمة 172S على الأرض، ويُثبتان على محور بين ذراعي شوكة العجلة الأمامية في أسفل الدعامة الممتصة للصدمات. حسب دليل المعلومات مقاس الإطار الأمامي {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، وهو أصغر من الإطار الرئيسي. والعجلة من النوع المنقسم إلى نصفين كما يصف كتاب هيكل الطائرة في فصله الثالث عشر، وفيها محملا بكرات مخروطية، لكنها بلا مكبح: الفرملة كلها على العجلتين الرئيسيتين. وتدور العجلة مع الشوكة حين يوجّه الطيار بالدواسات عبر نابض التوجيه، أو حين يستعمل الفرملة التفاضلية. ولحالة هذه العجلة علاقة مباشرة باهتزاز العجلة الأمامية (Nosewheel shimmy): إطار غير متزن، أو ضغط غير صحيح، أو محمل مرتخٍ، كلها قد تسهم فيه مع مخمد الاهتزاز وذراع منع الدوران. ولا تخلط بين ضغط الإطار الأمامي وضغط الدعامة الأمامية: لكل منهما صمامه وقيمته. مثال من الساحة: إطار أمامي بجدار منتفخ عند الأرض، يتبين بالقياس أن ضغطه ناقص، فيُبحث عن سبب التسرب قبل النفخ.",
+ "description_en": "The nose wheel and tire (ATA 32) carry the front of the 172S on the ground and are mounted on an axle between the two arms of the nose gear fork at the bottom of the shock strut. According to the Information Manual, the nose tire size is {{fact:tire.nose_size}} and its pressure is {{fact:tire.nose_pressure}}; it is smaller than the main tire. The wheel is the split type, made in two halves, as the Airframe Handbook describes in its thirteenth chapter, and it has two tapered roller bearings, but it has no brake: all the braking is done by the two main wheels. The wheel turns with the fork when the pilot steers with the pedals through the steering bungee, or uses differential braking. The condition of this wheel is directly related to nosewheel shimmy: an unbalanced tire, incorrect pressure or a loose bearing can all contribute to it, along with the shimmy damper and the torque link. Do not confuse the nose tire pressure with the nose strut pressure: each has its own valve and its own value. A flight line example: a nose tire with a sidewall bulging at the ground turns out to be underinflated when measured, so the cause of the leak is found before it is inflated.",
  "location_ar": "تحت مقدمة الطائرة خلف المروحة، بين ذراعي شوكة العجلة الأمامية في أسفل الدعامة الأمامية، وغالباً داخل غطاء انسيابي.",
+ "location_en": "Under the front of the airplane behind the propeller, between the two arms of the nose gear fork at the bottom of the nose strut, usually inside a wheel fairing.",
  "mesh_nodes": [
   "nose_wheel_tire"
  ],
@@ -37,10 +40,23 @@
   "بعد بلاغ اهتزاز افحص اتزان العجلة وضغط الإطار ونمط اهترائه ومحمله، مع فحص المخمد وذراع منع الدوران، ولا تكتفِ بسبب واحد.",
   "اضبط صامولة المحور وأمّنها بمسمار فاصل جديد بالطريقة التي يحددها دليل الصيانة."
  ],
+ "inspection_en": [
+  "Measure the tire pressure with the tire cold and compare it with {{fact:tire.nose_pressure}}, and make sure you are measuring at the tire valve, not at the strut valve.",
+  "Inspect the tread and both sidewalls: wear and its pattern, cuts, bulges, sun and ozone cracks, and flat spots; remove any stuck gravel.",
+  "With the nose of the airplane raised by the manual's procedure, spin the wheel by hand: roughness, grinding or side play is the sign of a bearing that needs inspection or adjustment.",
+  "When removing it, deflate the tire completely before loosening the tie bolts, inspect both wheel halves for cracks and corrosion, and clean, inspect and grease the bearings with the approved grease.",
+  "After a shimmy report, check the wheel balance, the tire pressure, its wear pattern and its bearing, along with the damper and the torque link, and do not stop at a single cause.",
+  "Adjust the axle nut and secure it with a new cotter pin by the method the maintenance manual specifies."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى الإطار الأمامي وانتفاخه عند الأرض، وإلى القطوع والبقع المسطحة، وإلى الغطاء الانسيابي إن وُجد.",
   "لا تهبط على العجلة الأمامية أولاً، وفي الأرض اللينة أبقِ الحمل عنها بعجلة التحكم كما يشرح كتيب الطيران بالطائرة.",
   "إن اهتزت العجلة الأمامية في الدرج أو بعد الملامسة فأبلغ الصيانة؛ قد يكون السبب في الإطار نفسه."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at the nose tire and how much it bulges at the ground, check for cuts and flat spots, and look at the wheel fairing if there is one.",
+  "Do not land on the nose wheel first, and on soft ground keep the weight off it with the control wheel, as the Airplane Flying Handbook explains.",
+  "If the nose wheel shimmies while taxiing or after touchdown, report it to maintenance; the cause may be the tire itself."
  ],
  "related": [
   "nose_gear_fork",

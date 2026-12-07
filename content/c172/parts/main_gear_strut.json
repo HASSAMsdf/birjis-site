@@ -7,8 +7,11 @@
  "name_ar": "دعامة العجلة الرئيسية الفولاذية النابضية",
  "name_en": "Tubular spring-steel main gear strut",
  "function_ar": "دعامة أنبوبية من فولاذ نابضي تحمل كل عجلة رئيسية، وتمتص صدمة الهبوط بانثنائها دون زيت أو هواء.",
+ "function_en": "A tubular spring-steel strut that carries each main wheel and absorbs the landing impact by flexing, without oil or air.",
  "description_ar": "دعامة العجلة الرئيسية (Main gear strut, ATA 32) في 172S أنبوب من فولاذ نابضي يخرج من أسفل جسم الطائرة تحت المقصورة، وتُثبت في نهايته السفلى العجلة الرئيسية ومكبحها. لا زيت فيها ولا هواء ولا أجزاء منزلقة: عند الملامسة تنثني إلى الخارج والأعلى فتخزن طاقة الهبوط كما يفعل النابض، ثم تعيدها. يشرح كتاب هيكل الطائرة في فصله الثالث عشر أن ميزة هذا النوع البساطة وقلة الصيانة، وأن عيبه أنه يعيد معظم الطاقة ولا يبددها كما تفعل الدعامة الهوائية الزيتية، فقد ترتد الطائرة بعد هبوط عنيف. ويذكر دليل المعلومات أن الإطار الرئيسي مقاسه {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}، ويمتد خط المكبح الهيدروليكي على طول الدعامة. ومحاذاة العجلة تتغير إن انحنت الدعامة، فيظهر الانحناء أولاً في تآكل غير متساوٍ للإطار. والفولاذ عالي المتانة حساس لنقرة التآكل، لأنها تركّز الإجهاد ويبدأ منها التعب المعدني، لذلك يُعدّ طلاء الدعامة جزءاً من حمايتها. مثال من الورشة: إطار أيسر يتآكل من حافته الداخلية بعد أسابيع من هبوط عنيف، فيُكتشف أن الدعامة انحنت قليلاً.",
+ "description_en": "The main gear strut (ATA 32) on the 172S is a spring-steel tube that comes out of the bottom of the fuselage under the cabin, with the main wheel and its brake mounted at its lower end. It has no oil, no air and no sliding parts: at touchdown it flexes outward and upward, storing the landing energy as a spring does, and then gives it back. The Airframe Handbook, in its thirteenth chapter, explains that the advantage of this type is simplicity and low maintenance, and that its drawback is that it returns most of the energy instead of dissipating it as an air/oil strut does, so the airplane may bounce after a hard landing. The Information Manual gives the main tire size as {{fact:tire.main_size}} and its pressure as {{fact:tire.main_pressure}}, and the hydraulic brake line runs along the strut. The wheel alignment changes if the strut bends, so a bend shows up first as uneven tire wear. High-strength steel is sensitive to corrosion pits, because they concentrate stress and metal fatigue starts from them, which is why the strut's paint counts as part of its protection. A shop example: a left tire wears on its inner edge in the weeks after a hard landing, and it turns out the strut has bent slightly.",
  "location_ar": "تحت المقصورة على جانبي جسم الطائرة: دعامة لكل عجلة رئيسية تخرج من أسفل الجسم إلى الخارج والأسفل.",
+ "location_en": "Under the cabin on both sides of the fuselage: one strut for each main wheel, coming out of the bottom of the fuselage and angling outward and down.",
  "mesh_nodes": [
   "main_gear_strut"
  ],
@@ -37,10 +40,23 @@
   "افحص خط المكبح ومثبتاته على الدعامة، وإن شككت في تشقق فطبّق الفحص غير الإتلافي الذي يحدده الدليل، ولا تُزل التآكل بالتجليخ العشوائي.",
   "بعد بلاغ هبوط عنيف طبّق فحص الهبوط العنيف في دليل الصيانة، وطبّق النشرات وتوجيهات الصلاحية التي تنطبق على الرقم التسلسلي."
  ],
+ "inspection_en": [
+  "Inspect the strut's paint along its length: any scratch or peeling exposes the steel to corrosion, and pitting corrosion is the beginning of cracking.",
+  "Concentrate on the area where the strut exits the fuselage and on the axle attachment area, because these are the points of highest stress.",
+  "Compare the two struts from the front and from behind: any difference in shape or angle is a sign of bending; also look at the wear pattern of both tires.",
+  "From inside the fuselage, where the manual allows access, inspect the attach points and the structure around them for wrinkles, loose fasteners or cracks.",
+  "Inspect the brake line and its clamps on the strut; if you suspect a crack, apply the nondestructive inspection the manual specifies, and do not remove corrosion by random grinding.",
+  "After a hard landing is reported, perform the hard landing inspection in the maintenance manual, and apply the bulletins and airworthiness directives that apply to the serial number."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى الدعامتين: لا انحناء ظاهر، ولا شقوق أو صدأ قرب خروجهما من الجسم، ولا سائل مكابح على طولهما.",
   "الدعامة النابضية تعيد طاقة الهبوط، فالهبوط العنيف قد ينتهي بارتداد؛ لا تدفع الأنف إلى الأسفل بعد الارتداد، واتبع ما يشرحه كتيب الطيران بالطائرة أو أعد المحاولة.",
   "أبلغ عن كل هبوط عنيف ولو بدا كل شيء سليماً، فبعض الانحناء لا يظهر إلا في تآكل الإطار لاحقاً."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at both struts: no visible bend, no cracks or rust near where they exit the fuselage, and no brake fluid along them.",
+  "The spring strut gives back the landing energy, so a hard landing can end in a bounce; do not push the nose down after a bounce, and follow what the Airplane Flying Handbook explains, or go around.",
+  "Report every hard landing even if everything looks fine, because some bending shows up only later in tire wear."
  ],
  "related": [
   "main_wheel_tire",

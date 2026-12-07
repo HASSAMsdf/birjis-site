@@ -7,8 +7,11 @@
  "name_ar": "المثبت الأفقي",
  "name_en": "Horizontal stabilizer",
  "function_ar": "سطح ثابت في الذيل يعطي الطائرة استقرارها في الميل، وتُعلَّق على حافته الخلفية دفة الارتفاع.",
+ "function_en": "A fixed surface in the tail that gives the airplane its stability in pitch; the elevator hangs from its trailing edge.",
  "description_ar": "المثبت الأفقي (Horizontal stabilizer, ATA 55) سطح ثابت في مؤخرة الطائرة، يمتد يميناً ويساراً من مخروط الذيل. لا تتغير زاويته في 172، فالموازنة فيها بلسان على دفة الارتفاع لا بتحريك المثبت. وظيفته الأولى الاستقرار الطولي (Longitudinal stability): يشرح كتيب معارف الطيار أن مركز الثقل يقع عادة أمام مركز الرفع فيميل الأنف إلى النزول، ويوازن الذيل ذلك بقوة نحو الأسفل، وإذا اضطرب الميل أعاده المثبت نحو وضعه. ووظيفته الثانية أن يحمل دفة الارتفاع (Elevator, ATA 55/27) على مفصلات في حافته الخلفية. بنيته تشبه جناحاً صغيراً: عوارض وأضلاع وقشرة مبرشمة، ويُثبت بحواجز مخروط الذيل. ولأنه قريب من الأرض وفي طرف الطائرة، يتعرض لاصطدام أبواب الهنجر وأجنحة الطائرات الأخرى ومركبات الساحة، ويضغط عليه بعض الناس لخفض الذيل وتدوير الطائرة. مثال من الساحة: عامل يدفع طرف المثبت إلى الأسفل ليرفع العجلة الأمامية، فيترك تجعداً صغيراً في القشرة عند الجذر لا يلاحظه أحد حتى الفحص التالي.",
+ "description_en": "The horizontal stabilizer (ATA 55) is a fixed surface at the rear of the airplane that extends to the right and left of the tailcone. Its angle does not change on the 172; pitch trim on this airplane is done with a tab on the elevator, not by moving the stabilizer. Its first job is longitudinal stability: the Pilot's Handbook of Aeronautical Knowledge explains that the center of gravity is usually ahead of the center of lift, so the nose tends to drop, and the tail balances this with a downward force; if the pitch attitude is disturbed, the stabilizer brings it back toward where it was. Its second job is to carry the elevator (ATA 55/27) on hinges along its trailing edge. Its structure resembles a small wing, with spars, ribs and riveted skin, and it is attached to the tailcone bulkheads. Because it is close to the ground and at the end of the airplane, it is exposed to hits from hangar doors, other airplanes' wings and ramp vehicles, and some people press on it to lower the tail and turn the airplane. A flight line example: a worker pushes down on the stabilizer tip to raise the nose wheel and leaves a small wrinkle in the skin at the root that nobody notices until the next inspection.",
  "location_ar": "في مؤخرة الطائرة على جانبي مخروط الذيل، أمام دفة الارتفاع وتحت المثبت العمودي.",
+ "location_en": "At the rear of the airplane on both sides of the tailcone, in front of the elevator and below the vertical stabilizer.",
  "mesh_nodes": [
   "horizontal_stabilizer"
  ],
@@ -36,10 +39,22 @@
   "تأكد أن فتحات التصريف مفتوحة، وابحث عن التآكل عند الأسطح المتلامسة وحول البراغي المصنوعة من معدن مختلف.",
   "بعد اصطدام الذيل بالأرض أو بعائق افحص المثبت ومخروط الذيل وحواجزه معاً حسب دليل الصيانة، فالحمل ينتقل من المثبت إلى الحواجز."
  ],
+ "inspection_en": [
+  "Inspect the upper and lower skin under oblique light, especially at the root and around the attach points: wrinkling or a working rivet may point to an earlier impact or overload.",
+  "Through the access openings, inspect where the stabilizer attaches to the tailcone bulkheads: bolts in place and safetied, and no cracks or corrosion in the brackets.",
+  "Inspect the elevator hinge brackets on the trailing edge: no cracks and no excessive play, with the bolts and cotter pins in place.",
+  "Make sure the drain holes are open, and look for corrosion at faying surfaces and around bolts made of a dissimilar metal.",
+  "After the tail strikes the ground or an obstacle, inspect the stabilizer, the tailcone and its bulkheads together per the maintenance manual, because the load passes from the stabilizer into the bulkheads."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى المثبت من الأمام والخلف: انبعاج أو تجعد أو برشام حوله أثر داكن يحتاج رأي الصيانة قبل الطيران.",
   "لا تدفع الطائرة ولا تخفض ذيلها بالضغط على المثبت أو طرفه؛ استعمل قضيب السحب ونقاط الدفع التي يذكرها دليل طائرتك.",
   "أزل الثلج والصقيع عن الذيل كما تزيله عن الجناح قبل الإقلاع؛ طبقة رقيقة تغيّر شكل المقطع وتُنقص فعالية الذيل."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at the stabilizer from the front and from behind: a dent, a wrinkle, or a rivet with a dark stain around it needs maintenance's opinion before flight.",
+  "Do not push the airplane or lower its tail by pressing on the stabilizer or its tip; use the tow bar and the push points your airplane's manual gives.",
+  "Remove snow and frost from the tail before takeoff just as you do from the wing; a thin layer changes the airfoil shape and reduces the tail's effectiveness."
  ],
  "related": [
   "elevator",

@@ -7,8 +7,11 @@
  "name_ar": "دعامة العجلة الأمامية الممتصة للصدمات (هواء/زيت)",
  "name_en": "Air/oil nose gear shock strut",
  "function_ar": "أسطوانة بالهواء والزيت تحمل وزن الأنف وتبدد صدمات الهبوط والدرج، وتعيد العجلة الأمامية إلى الوسط في الجو.",
+ "function_en": "An air/oil cylinder that carries the weight of the nose, dissipates landing and taxi shocks, and centers the nose wheel in the air.",
  "description_ar": "الدعامة الممتصة للصدمات (Shock strut, ATA 32) للعجلة الأمامية في 172S تعمل بالهواء والزيت. يشرح كتاب هيكل الطائرة في فصله الثالث عشر هذا النوع: أسطوانة عليا مثبتة في الطائرة، ومكبس سفلي ينزلق داخلها ويحمل الشوكة والعجلة، وفي الداخل سائل يُدفع عبر فتحة ضيقة حين تنضغط الدعامة، فتتحول طاقة الصدمة إلى حرارة ولا ترتد الطائرة. وفوق السائل هواء مضغوط يعمل نابضاً يحمل وزن الأنف ويحدد امتداد الدعامة. وحسب دليل المعلومات تُملأ بالسائل {{fact:fluid.hydraulic}}، ويُضبط ضغط الهواء على {{fact:strut.nose_pressure}} والدعامة ممتدة بلا حمل. وفي داخلها حدبة توسيط تعيد العجلة إلى الوسط حين تمتد الدعامة بعد الإقلاع، ويُربط بها ذراع منع الدوران (Torque link) ونابض التوجيه ومخمد الاهتزاز. والدعامة الهابطة تقرّب المروحة من الأرض وتنقل الصدمات إلى الهيكل، والسائل الناقص يجعلها تصل إلى نهايتها مع كل حفرة. مثال من الساحة: طيار يلاحظ أن الجزء اللامع من المكبس بالكاد يظهر، فيؤجل الرحلة حتى تُخدم الدعامة.",
+ "description_en": "The nose wheel shock strut (ATA 32) on the 172S works with air and oil. The Airframe Handbook, in its thirteenth chapter, explains this type: an upper cylinder attached to the airplane, and a lower piston that slides inside it and carries the fork and the wheel; inside is a fluid that is forced through a narrow orifice when the strut compresses, so the shock energy is turned into heat and the airplane does not bounce. Above the fluid is compressed air that acts as a spring, carrying the weight of the nose and setting the strut's extension. According to the Information Manual, it is filled with {{fact:fluid.hydraulic}} hydraulic fluid, and the air pressure is set to {{fact:strut.nose_pressure}} with the strut extended and unloaded. Inside it is a centering cam that returns the wheel to center when the strut extends after takeoff, and the torque link, the steering bungee and the shimmy damper attach to it. A low strut brings the propeller closer to the ground and passes shocks into the structure, and a strut low on fluid bottoms out at every pothole. A flight line example: a pilot notices that the shiny part of the piston barely shows, so the flight is postponed until the strut is serviced.",
  "location_ar": "تحت مقدمة الطائرة خلف المروحة، مثبتة في البنية الأمامية قرب الجدار الناري، وتحمل العجلة الأمامية في أسفلها.",
+ "location_en": "Under the front of the airplane behind the propeller, attached to the forward structure near the firewall, with the nose wheel at its bottom end.",
  "mesh_nodes": [
   "nose_gear_strut"
  ],
@@ -36,10 +39,22 @@
   "لا تقِس الضغط والطائرة واقفة على العجلة الأمامية؛ القراءة حينها أعلى ولا تُقارن بالقيمة المعتمدة.",
   "افحص ذراع منع الدوران ومساميره وخلوصه، ونقاط تثبيت الدعامة بالهيكل، والمصدّات وأثر أي سحب تجاوز حد الانعطاف."
  ],
+ "inspection_en": [
+  "Check the strut's extension with the airplane on its wheels at a normal load, compare it with what the manual specifies, and look for fluid on the shiny piston or under the wheel.",
+  "Inspect the shiny piston: clean, with no scratches or pits, because a scratch cuts the seal and causes leaks.",
+  "Service it by the manual's procedure and in its order: take the weight off the wheel, release the air slowly with your face away from the valve, then fill the fluid and bleed out the trapped air, then inflate with the strut extended and unloaded.",
+  "Do not measure the pressure with the airplane standing on its nose wheel; the reading is then higher and cannot be compared with the approved value.",
+  "Inspect the torque link, its bolts and its play, the strut's attach points to the structure, and the stops, along with any signs of towing past the turn limit."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى امتداد الدعامة: جزء لامع ظاهر بالمقدار المعتاد، ولا سائل على المكبس أو تحت العجلة.",
   "اهبط على العجلتين الرئيسيتين أولاً وأنزل الأنف بلطف؛ الهبوط على العجلة الأمامية يحمّل الدعامة ما لم تُصمم له.",
   "على الأرض اللينة أبقِ الحمل عن العجلة الأمامية بسحب عجلة التحكم، كما يشرح كتيب الطيران بالطائرة."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at the strut's extension: the usual amount of shiny piston showing, and no fluid on the piston or under the wheel.",
+  "Land on the main wheels first and lower the nose gently; landing on the nose wheel loads the strut in a way it was not designed for.",
+  "On soft ground, keep the weight off the nose wheel by holding back pressure on the control wheel, as the Airplane Flying Handbook explains."
  ],
  "related": [
   "nose_gear_fork",

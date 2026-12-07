@@ -7,8 +7,11 @@
  "name_ar": "جسم الطائرة شبه الأحادي القشرة",
  "name_en": "Fuselage (semi-monocoque)",
  "function_ar": "البنية المركزية للطائرة: تحمل المحرك والمقصورة والذيل وجهاز الهبوط، وتُثبت عليها الأجنحة ودعاماتها.",
+ "function_en": "The central structure of the airplane: it carries the engine, the cabin, the tail and the landing gear, and the wings and their struts attach to it.",
  "description_ar": "جسم الطائرة (Fuselage, ATA 53) في 172S معدني مبني بطريقة البنية شبه الأحادية القشرة (Semi-monocoque): القشرة تحمل جزءاً من الأحمال، ويساعدها الحاجز (Bulkhead, ATA 53) والإطارات العرضية التي تحفظ الشكل، والمقوّي الطولي (Stringer, ATA 53) الذي يمنع القشرة من التجعد ويحمل جزءاً من الانحناء. يمكن تقسيمه إلى ثلاثة أجزاء: حجرة المحرك في الأمام، يفصلها عن المقصورة الجدار الناري (Firewall, ATA 53)؛ ثم المقصورة بأبوابها ونوافذها ومقاعدها وحجرة الأمتعة؛ ثم مخروط الذيل الذي يضيق نحو الخلف ويحمل مجموعة الذيل. تُثبت الأجنحة في سقف المقصورة، والدعامتان وجهاز الهبوط الرئيسي في أسفلها، فتتركز الأحمال حول هذه النقاط. وكل فتحة في الجسم، كالأبواب والنوافذ وثقوب الهوائيات، تقطع مسار الحمل، فتُقوّى حوافها بأطر وألواح تقوية. وتُعرّف المواقع على طوله بالمحطة (Station). مثال من الورشة: هوائي أُضيف على البطن بلا لوح تقوية وبلا سجل تعديل مشكلة هيكل ومطابقة معاً.",
+ "description_en": "The fuselage (ATA 53) of the 172S is metal and built as a semi-monocoque structure: the skin carries part of the loads, helped by the bulkheads (ATA 53) and the transverse formers that keep the shape, and by the stringers (ATA 53), which keep the skin from wrinkling and carry part of the bending. It can be divided into three parts: the engine compartment at the front, separated from the cabin by the firewall (ATA 53); then the cabin with its doors, windows, seats and baggage compartment; then the tailcone, which narrows toward the rear and carries the empennage. The wings attach at the cabin roof, and the two struts and the main landing gear at its bottom, so the loads concentrate around these points. Every opening in the fuselage, such as the doors, the windows and the antenna holes, interrupts the load path, so its edges are reinforced with frames and doubler plates. Locations along its length are identified by station. A shop example: an antenna added on the belly without a doubler and without an alteration record is both a structural problem and a conformity problem.",
  "location_ar": "يمتد من الجدار الناري وقاعدة المحرك في الأمام إلى مخروط الذيل والمثبتين في الخلف، وتعلوه الأجنحة.",
+ "location_en": "It runs from the firewall and the engine mount at the front to the tailcone and the two stabilizers at the rear, with the wings above it.",
  "mesh_nodes": [
   "fuselage"
  ],
@@ -37,10 +40,23 @@
   "ابحث عن أي ثقوب أو تعديلات غير موثقة، وطابقها مع سجلات الصيانة ونماذج التعديل.",
   "سجّل كل ضرر بالمحطة، وقيّمه بدليل الصيانة الإنشائي أو بطرق AC 43.13 حيث تنطبق."
  ],
+ "inspection_en": [
+  "Look at the skin along the fuselage under oblique light for dents, wrinkling, waviness and working rivets, especially around the strut attachments and the landing gear.",
+  "Inspect the edges and frames of the doors, the windows and the baggage door, and the area around every antenna and opening: cracks usually start at corners and holes.",
+  "Inspect the belly: exhaust deposits and water trapped under the floor are causes of corrosion, and the drain holes must stay open.",
+  "Inspect the underside of the tailcone for signs of runway strikes, and if you find any, inspect the aft bulkheads through the access panels.",
+  "Look for any undocumented holes or alterations, and check them against the maintenance records and the alteration forms.",
+  "Record every damage by station, and assess it with the structural repair manual or with AC 43.13 methods where they apply."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي امشِ حول الجسم وانظر إلى القشرة: تجعد جديد بعد هبوط قاسٍ يحتاج رأي الصيانة قبل الطيران.",
   "انظر تحت مخروط الذيل: خدوش الاحتكاك بالمدرج تعني أن الذيل لمس الأرض، فأبلغ عنها ولو كانت صغيرة.",
   "آثار زيت أو سخام كثيف على البطن تستحق السؤال قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, walk around the fuselage and look at the skin: new wrinkling after a hard landing needs maintenance's opinion before flight.",
+  "Look under the tailcone: scrape marks from the runway mean the tail touched the ground, so report them even if they are small.",
+  "Oil streaks or heavy soot on the belly are worth asking about before flight."
  ],
  "related": [
   "tailcone_bulkhead",

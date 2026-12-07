@@ -7,8 +7,11 @@
  "name_ar": "وحدة التحكم بالوقود والهواء (الحاقن)",
  "name_en": "Fuel/air control unit (fuel injector)",
  "function_ar": "وحدة يحركها ذراعا الخانق والخليط، تقيس هواء السحب وتقيس معه كمية الوقود المناسبة وترسله إلى صمام التوزيع.",
+ "function_en": "A unit moved by the throttle and mixture controls that meters the induction air, meters the matching fuel with it, and sends the fuel to the distribution valve.",
  "description_ar": "وحدة التحكم بالوقود والهواء (Fuel/air control unit, ATA 73)، ويسميها الفنيون الحاقن، قلب نظام الحقن المستمر في محرك 172S. فيها جزء للهواء: صمام الخانق (Throttle valve) الذي يحركه ذراع الخانق في القمرة، وممر يقاس فيه الهواء الداخل إلى المحرك. وجزء للوقود: صمام الخليط الذي يحركه ذراع الخليط، وفتحات قياس تحدد كمية الوقود. يشرح كتاب محرك الطائرة في فصل أنظمة الوقود أن هذا النوع من الحاقنات يستعمل أغشية (Diaphragms) توازن قوة الهواء الداخل بقوة ضغط الوقود، فيزيد الوقود كلما زاد الهواء، ويبقى الخليط متناسباً عبر مدى القدرة. ثم يخرج الوقود المقاس إلى صمام التوزيع ومنه إلى الفوهات. ولأن الوقود لا يتبخر في ممر ضيق كما في الكاربوريتر، يذكر PHAK أن محرك الحقن أقل تعرضاً لجليد التبخر، لكن جليد الصدم قد يسد مدخل الهواء أو المرشح. ويُطفأ المحرك بسحب ذراع الخليط حتى نهايته، فينقطع الوقود عن الفوهات. مثال من الهنجر: محرك ينطفئ على الخمول بعد الهبوط؛ يفحص الفني ضبط الخمول والخليط حسب دليل الصيانة، وحركة الذراعين حتى نهايتيهما، ومصفاة دخول الوقود في الوحدة، قبل أن يتهم الفوهات.",
+ "description_en": "The fuel/air control unit (ATA 73), which technicians call the fuel injector, is the heart of the continuous-flow injection system on the 172S engine. It has an air section: the throttle valve, moved by the throttle control in the cockpit, and a passage where the air entering the engine is measured. It also has a fuel section: the mixture valve, moved by the mixture control, and metering orifices that set the amount of fuel. The Powerplant Handbook, in its chapter on fuel systems, explains that this type of injector uses diaphragms that balance the force of the incoming air against the force of the fuel pressure, so fuel increases as air increases and the mixture stays in proportion across the power range. The metered fuel then goes to the distribution valve and from there to the nozzles. Because the fuel does not evaporate in a narrow passage as it does in a carburetor, the PHAK notes that a fuel-injected engine is less exposed to fuel evaporation ice, but impact ice can still block the air inlet or the filter. The engine is shut down by pulling the mixture control all the way out, which cuts off fuel to the nozzles. A hangar example: an engine quits at idle after landing; the technician checks the idle and mixture adjustment per the maintenance manual, the travel of both controls to their stops, and the fuel inlet screen in the unit before blaming the nozzles.",
  "location_ar": "في أسفل المحرك، مثبتة على مدخل مجمّع السحب، وأمامها صندوق الهواء، ويصل إليها كابلا الخانق والخليط من القمرة.",
+ "location_en": "At the bottom of the engine, mounted on the induction manifold inlet, with the air box in front of it; the throttle and mixture cables reach it from the cockpit.",
  "mesh_nodes": [
   "fuel_air_control_unit"
  ],
@@ -36,10 +39,22 @@
   "ضبط الخمول والخليط يتم بالطريقة التي يحددها دليل الصيانة ومنشورات صانع النظام فقط، وبعدها يُختبر المحرك على الأرض.",
   "فك الوحدة الداخلي وإصلاحها عمل ورشة معتمدة لهذا النوع، لا عمل الساحة."
  ],
+ "inspection_en": [
+  "Make sure the throttle and mixture arms on the unit reach their stops as the controls in the cockpit move, and that the connections are secured, per the engine controls inspection in paragraph (d) of Appendix D to Part 43.",
+  "Inspect for leaks around the unit and its fuel connections, and check the gasket that mounts it on the induction inlet; an air leak here leans the mixture.",
+  "Clean the fuel inlet screen in the unit, if there is one, by the method and at the interval the manual specifies.",
+  "Idle and mixture adjustment is done only by the method the maintenance manual and the system manufacturer's publications specify, and the engine is then tested on the ground.",
+  "Internal disassembly and repair of the unit is work for a repair station rated for this type, not flight line work."
+ ],
  "pilot_notes_ar": [
   "في الفحص قبل الطيران حرّك الخانق والخليط في مداهما كاملاً، وتأكد من النعومة وعمل قفل الاحتكاك وزر قفل الخليط.",
   "استعمل الخليط حسب POH في الصعود والطيران المستوي، وراقب تدفق الوقود وحرارة العادم.",
   "يُطفأ المحرك بسحب الخليط إلى القطع، ثم إطفاء المغانيط حسب قائمة POH."
+ ],
+ "pilot_notes_en": [
+  "During the preflight inspection, move the throttle and mixture through their full range and confirm smooth movement and that the friction lock and the mixture lock button work.",
+  "Use the mixture as the POH directs in the climb and in level flight, and watch the fuel flow and the exhaust gas temperature.",
+  "The engine is shut down by pulling the mixture to cutoff, then turning off the magnetos, as the POH checklist specifies."
  ],
  "related": [
   "air_box",

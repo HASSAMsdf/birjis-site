@@ -7,8 +7,11 @@
  "name_ar": "حزمة أسلاك الإشعال",
  "name_en": "Ignition harness",
  "function_ar": "أسلاك جهد عالٍ معزولة ومدرّعة تنقل الشرارة من موزّع كل مغناطيس إلى شمعات الإشعال في الأسطوانات.",
+ "function_en": "Insulated, shielded high-voltage leads that carry the spark from each magneto's distributor to the spark plugs in the cylinders.",
  "description_ar": "حزمة أسلاك الإشعال (Ignition harness, ATA 74) مجموعة أسلاك جهد عالٍ تبدأ من غطاء الموزّع في كل مغناطيس وتنتهي عند شمعات الإشعال، سلك لكل شمعة. كل سلك ناقل في عازل سميك يتحمل الجهد العالي، وحوله تدريع (Shielding) من شبكة معدنية مضفورة متصلة بالأرض، يمنع الشرارة من بث تشويش يُسمع في الراديو وتتأثر به أجهزة الملاحة. وفي طرف السلك عند الشمعة نهاية خاصة فيها نابض تماس وعازل، تُحكم صامولتها على الشمعة. يشرح كتاب محرك الطائرة في فصل الإشعال أن ضعف الأسلاك قلّما يظهر بالنظر: العازل القديم أو الرطب قد يسرب الجهد العالي إلى التدريع بدل أن يقفز في الشمعة، خصوصاً في الارتفاع حيث يقل ضغط الهواء، فتظهر خشونة متقطعة. لذلك يُختبر العزل بجهاز اختبار خاص عند الشك. والأسلاك تمر قرب أنابيب العادم الساخنة وتهتز مع المحرك، فالاحتكاك والحرارة عدواها الأولى. مثال من الهنجر: هبوط دورات كبير على مغناطيس واحد، والشمعات سليمة، فيجد الفني نهاية سلك فيها رطوبة وأثر احتراق على العازل، فيُصلح النهاية أو يستبدل السلك حسب تعليمات الصانع.",
+ "description_en": "The ignition harness (ATA 74) is a set of high-voltage leads that start at the distributor cap of each magneto and end at the spark plugs, one lead for each plug. Each lead is a conductor inside thick insulation that withstands the high voltage, surrounded by shielding made of grounded braided metal mesh, which keeps the spark from radiating interference that can be heard on the radio and that affects the navigation equipment. At the end of the lead, at the spark plug, is a special terminal with a contact spring and an insulator, whose nut is tightened onto the plug. The Powerplant Handbook, in its chapter on ignition, explains that weakness in the leads rarely shows to the eye: old or damp insulation can leak the high voltage to the shielding instead of letting it jump across the plug, especially at altitude where air pressure is lower, which causes intermittent roughness. That is why the insulation is tested with a special tester when in doubt. The leads run near hot exhaust pipes and vibrate with the engine, so chafing and heat are their main enemies. A hangar example: a large RPM drop on one magneto while the spark plugs are good; the technician finds a lead terminal with moisture and burn marks on the insulator, and repairs the terminal or replaces the lead per the manufacturer's instructions.",
  "location_ar": "تحت غطاء المحرك، من المغناطيسين على مؤخرة المحرك إلى الشمعات العلوية والسفلية في كل أسطوانة، مثبتة بمشابك على طول مسارها.",
+ "location_en": "Under the cowling, from the two magnetos at the rear of the engine to the upper and lower spark plugs in each cylinder, secured with clamps along its route.",
  "mesh_nodes": [
   "ignition_harness"
  ],
@@ -36,9 +39,20 @@
   "عند الشك في العزل استعمل جهاز اختبار أسلاك الإشعال بالطريقة التي يحددها صانعه وصانع المغناطيس.",
   "فحص الأسلاك والمغانيط والشمعات جزء من فحص مجموعة المحرك في الفقرة (d) من الملحق D في Part 43."
  ],
+ "inspection_en": [
+  "Inspect the leads along their route for chafing or wear in the shielding, or burning or cracking in the outer jacket, especially near the exhaust pipes and metal edges.",
+  "Make sure the clamps and supports are in place and that no lead touches the exhaust or moves freely with vibration.",
+  "Inspect the lead terminals at the spark plugs: the insulator clean and dry, the contact spring intact, and no sign of voltage leakage or moisture.",
+  "When in doubt about the insulation, use an ignition harness tester by the method its manufacturer and the magneto manufacturer specify.",
+  "Inspecting the leads, the magnetos and the spark plugs is part of the engine and nacelle group inspection in paragraph (d) of Appendix D to Part 43."
+ ],
  "pilot_notes_ar": [
   "الأسلاك لا تُرى في الفحص الخارجي، لكن نتيجة فحص المغانيط تكشفها: هبوط كبير أو خشونة على جهة واحدة يُبلَّغ للصيانة.",
   "خشونة متقطعة تزيد في الارتفاع أو في الجو الرطب قد يكون سببها عزل الأسلاك؛ سجّل متى وأين ظهرت لتساعد الفني."
+ ],
+ "pilot_notes_en": [
+  "The leads cannot be seen during the exterior preflight inspection, but the magneto check reveals them: a large drop or roughness on one side is reported to maintenance.",
+  "Intermittent roughness that gets worse at altitude or in humid weather may be caused by the lead insulation; note when and where it appeared to help the technician."
  ],
  "related": [
   "magnetos",

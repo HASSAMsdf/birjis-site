@@ -7,8 +7,11 @@
  "name_ar": "مفتاح الإشعال",
  "name_en": "Ignition switch (OFF-R-L-BOTH-START)",
  "function_ar": "مفتاح دوّار بمفتاح معدني يختار المغناطيس العامل أو يطفئ الاثنين، ويشغّل بادئ التشغيل في موقع START.",
+ "function_en": "A rotary switch operated by a metal key that selects which magneto works or turns both off, and engages the starter in the START position.",
  "description_ar": "مفتاح الإشعال (Ignition switch, ATA 74/80) مفتاح دوّار في اللوحة السفلى يُدار بمفتاح معدني، ومواقعه في 172S بالمغناطيس {{fact:ignition.positions}}. والمهم في فهمه أنه لا يشغّل المغناطيس بل يطفئه: في كل موقع يُطفأ فيه مغناطيس يصل المفتاح سلك الإطفاء (P-lead) لذلك المغناطيس بالأرض فتتوقف شرارته. ففي OFF يُطفأ الاثنان، وفي R يعمل الأيمن ويُطفأ الأيسر، وفي L العكس، وفي BOTH يعمل الاثنان، وهو موقع الطيران. وموقع START مؤقت بنابض: يغلق دائرة مرحّل بادئ التشغيل فيدير البادئ المحرك، فإذا تُرك المفتاح عاد وحده إلى BOTH. يشرح PHAK في فصل أنظمة الطائرة أن عطل المفتاح أو انقطاع سلك الإطفاء يترك المغناطيس حياً مهما كان الموقع، وهذا سبب قاعدة أن كل مروحة حية. وفي الطائرات المسلَّمة بالإشعال الإلكتروني المزدوج قد يختلف شكل المفتاح وتسمياته ومنطقه، فالمرجع POH تلك الطائرة. مثال من الساحة: في فحص المغانيط لا يتغير شيء على R ولا على L؛ يجد الفني عطلاً في المفتاح لا يصل أياً من سلكي الإطفاء بالأرض، فتُمنع الطائرة من الطيران حتى يُصلح.",
+ "description_en": "The ignition switch (ATA 74/80) is a rotary switch on the lower panel turned with a metal key; on the magneto-equipped 172S its positions are {{fact:ignition.positions}}. The key to understanding it is that it does not turn a magneto on but turns it off: in every position where a magneto is off, the switch connects that magneto's P-lead to ground so that it stops sparking. So in OFF both are off, in R the right one works and the left one is off, in L the opposite, and in BOTH both work, which is the position for flight. The START position is momentary and spring-loaded: it closes the starter relay circuit so the starter turns the engine, and when the key is released it returns by itself to BOTH. The PHAK, in its chapter on aircraft systems, explains that a switch fault or a broken P-lead leaves the magneto live whatever the position, which is the reason for the rule that every propeller is live. On airplanes delivered with dual electronic ignition, the switch's shape, labels and logic may differ, so the reference is that airplane's POH. A flight line example: during the magneto check nothing changes on R or on L; the technician finds a fault in the switch that connects neither P-lead to ground, so the airplane is grounded until it is repaired.",
  "location_ar": "في اللوحة السفلى على يسار الطيار، قرب المفتاح الرئيسي، وأسلاكه خلف اللوحة إلى المغناطيسين ومرحّل بادئ التشغيل.",
+ "location_en": "On the lower panel to the pilot's left, near the master switch; its wiring runs behind the panel to the two magnetos and the starter relay.",
  "mesh_nodes": [
   "ignition_switch"
  ],
@@ -35,10 +38,21 @@
   "افحص تثبيت المفتاح في اللوحة وحال القفل والمفتاح المعدني، وتأكد أن دائرة مرحّل البادئ لا تبقى مغلقة بعد ترك المفتاح.",
   "فحص المفاتيح والأجهزة في اللوحة جزء من فحص مجموعة المقصورة وحجرة القيادة في الفقرة (c) من الملحق D في Part 43، وتُتبع بيانات الصانع في أي استبدال."
  ],
+ "inspection_en": [
+  "Test the switch in every position: each magneto turns off only in the positions where it should, and START springs back to BOTH without sticking.",
+  "Inspect the P-leads and their terminals behind the panel and at the magnetos: no chafing and no loose terminals, because a broken lead means a magneto that cannot be turned off.",
+  "Inspect the switch's mounting in the panel and the condition of the lock and the key, and make sure the starter relay circuit does not stay closed after the key is released.",
+  "Inspecting the switches and instruments on the panel is part of the cabin and cockpit group inspection in paragraph (c) of Appendix D to Part 43, and the manufacturer's data is followed for any replacement."
+ ],
  "pilot_notes_ar": [
   "قبل التشغيل نادِ بخلو منطقة المروحة، ثم START حتى يدور المحرك، واترك المفتاح وتأكد أنه عاد إلى BOTH.",
   "في فحص المغانيط عُد إلى BOTH بين R وL، ولا تتجاوز BOTH إلى OFF بالخطأ، ولا تنسَ المفتاح على مغناطيس واحد.",
   "بعد إطفاء المحرك ضع المفتاح على OFF وانزع المفتاح المعدني، ومع ذلك عامل المروحة كأنها حية."
+ ],
+ "pilot_notes_en": [
+  "Before starting, call out that the propeller area is clear, then turn to START until the engine runs, release the key, and make sure it has returned to BOTH.",
+  "During the magneto check, return to BOTH between R and L, do not go past BOTH to OFF by mistake, and do not leave the switch on a single magneto.",
+  "After shutting down the engine, set the switch to OFF and remove the key, and even so treat the propeller as if it were live."
  ],
  "related": [
   "magnetos",

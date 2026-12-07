@@ -7,8 +7,11 @@
  "name_ar": "صمام انتقاء خزان الوقود",
  "name_en": "Fuel selector valve (BOTH/LEFT/RIGHT)",
  "function_ar": "صمام بمقبض في أرضية المقصورة يختار الخزان الذي يغذي المحرك: الأيسر أو الأيمن أو الاثنين معاً.",
+ "function_en": "A valve with a handle on the cabin floor that selects which tank feeds the engine: the left, the right, or both together.",
  "description_ar": "صمام انتقاء خزان الوقود (Fuel selector valve, ATA 28) يحدد من أي خزان يصل الوقود إلى المحرك. في 172S له ثلاثة مواضع: الأيسر (LEFT)، والأيمن (RIGHT)، والاثنان معاً (BOTH)، ولا موضع إغلاق فيه؛ فقطع الوقود في هذه الطائرة عمل صمام القطع المنفصل، بينما كان لمنتقي بعض طرازات 172 الأقدم موضع إغلاق. ينزل الوقود من الخزانين بالجاذبية إلى المنتقي، ومنه إلى الخزان الاحتياطي الصغير ثم بقية النظام. يشرح PHAK في فصل أنظمة الطائرة أن المنتقي يسمح باختيار الخزان، وأن سوء استعماله قد يوقف المحرك لانقطاع الوقود ولو بقي في الخزان الآخر وقود كثير. وفي موضع BOTH يسحب المحرك من الخزانين معاً، لكن السحب قد لا يتساوى إن لم يُحفظ الجناحان مستويين، فتختلف كميتا الخزانين مع الوقت، ويصحح الطيار ذلك في الطيران المستوي باختيار الخزان الأكثر وقوداً حسب POH. ويطلب POH عادة أن يكون المنتقي على BOTH في الإقلاع والهبوط. ومقبض المنتقي على أرضية المقصورة بين المقعدين الأماميين، والصمام نفسه تحته. مثال من الهنجر: مقبض ينتقل بين المواضع دون نقرة واضحة، فيفحص الفني آلية التثبيت، لأن منتقياً متوقفاً بين موضعين قد يقلل تدفق الوقود.",
+ "description_en": "The fuel selector valve (ATA 28) determines which tank the fuel reaches the engine from. On the 172S it has three positions, LEFT, RIGHT and BOTH, and no OFF position; in this airplane, cutting off fuel is the job of the separate shutoff valve, whereas the selector on some older 172 models had an OFF position. Fuel flows by gravity from the two tanks to the selector, and from there to the small reservoir tank and then the rest of the system. The PHAK, in its chapter on aircraft systems, explains that the selector lets the pilot choose the tank, and that misusing it can stop the engine from fuel starvation even when plenty of fuel remains in the other tank. In the BOTH position the engine draws from both tanks together, but the draw may not be equal if the wings are not held level, so the quantities in the two tanks drift apart over time; the pilot corrects this in level flight by selecting the tank with more fuel, as the POH directs. The POH usually calls for the selector to be on BOTH for takeoff and landing. The selector handle is on the cabin floor between the two front seats, and the valve itself is beneath it. A hangar example: a handle moves between positions without a clear detent, so the technician inspects the detent mechanism, because a selector resting between two positions can reduce fuel flow.",
  "location_ar": "مقبضه على أرضية المقصورة بين المقعدين الأماميين عند قاعدة المنصة، والصمام تحت الأرضية في مسار خطي الخزانين.",
+ "location_en": "Its handle is on the cabin floor between the two front seats at the base of the pedestal, and the valve is under the floor in the path of the two tank lines.",
  "mesh_nodes": [
   "fuel_selector_valve"
  ],
@@ -36,11 +39,24 @@
   "يدخل المنتقي في فحص أدوات التحكم بالمحرك ضمن مجموعة المقصورة وحجرة القيادة في الفقرة (c) من الملحق D في Part 43.",
   "شكوى توقف أو تعثر عند تبديل الخزان تستدعي فحص الصمام والتهوية والخزان الاحتياطي معاً."
  ],
+ "inspection_en": [
+  "Move the handle through all positions: each position must lock in with a clear detent, and the movement must be free of sticking or excessive looseness.",
+  "Inspect the placard for the positions and quantities: legible, matching the manual, and in place.",
+  "Open the floor access panel per the manual and inspect the valve and its connections for leaks and fuel smell, and inspect the mounting and safetying of the handle shaft.",
+  "The selector is part of the engine controls check in the cabin and cockpit group inspection, paragraph (c) of Appendix D to Part 43.",
+  "A complaint of the engine quitting or stumbling when switching tanks calls for inspecting the valve, the venting and the reservoir tank together."
+ ],
  "pilot_notes_ar": [
   "المنتقي على BOTH في الإقلاع والهبوط حسب POH، وتأكد أنه مثبت في الموضع لا بين موضعين.",
   "عند الوقوف على أرض مائلة قد يطلب POH اختيار خزان واحد ليقل انتقال الوقود من خزان إلى آخر.",
   "إن تعثر المحرك أو توقف فمن أوائل ما تفحصه حسب قائمة POH موضع المنتقي.",
   "إن اختلفت كميتا الخزانين في الطيران المستوي فاختر الأكثر وقوداً حتى تتوازنا، ثم ارجع إلى BOTH حسب POH."
+ ],
+ "pilot_notes_en": [
+  "The selector is on BOTH for takeoff and landing per the POH; make sure it is seated in the detent and not between two positions.",
+  "When parked on sloping ground, the POH may call for selecting a single tank to reduce fuel crossflow from one tank to the other.",
+  "If the engine stumbles or quits, one of the first things to check per the POH checklist is the selector position.",
+  "If the two tank quantities differ in level flight, select the fuller tank until they balance, then return to BOTH per the POH."
  ],
  "related": [
   "fuel_tank",

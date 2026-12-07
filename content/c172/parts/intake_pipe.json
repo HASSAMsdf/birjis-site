@@ -7,8 +7,11 @@
  "name_ar": "أنبوب السحب",
  "name_en": "Intake pipe",
  "function_ar": "أنبوب يوصل الهواء المقاس من نظام السحب إلى فتحة السحب في رأس كل أسطوانة، حيث يُحقن الوقود قرب الصمام.",
+ "function_en": "A pipe that carries the metered air from the induction system to the intake port in the head of each cylinder, where fuel is injected near the valve.",
  "description_ar": "أنبوب السحب (Intake pipe, ATA 72-30) آخر جزء من نظام السحب (Induction system) قبل الأسطوانة. يشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم أن هذه الأنابيب توزّع الهواء من مجمّع السحب على الأسطوانات. في محرك 172S يمر هواء الاحتراق عبر مرشح هواء السحب وصندوق الهواء، ثم عبر وحدة التحكم بالوقود والهواء التي تقيسه بالخانق، ثم يتوزع عبر أنابيب السحب، أنبوب لكل أسطوانة، إلى فتحة السحب في رأسها. ولأن المحرك بحقن الوقود، فالوقود لا يمر في هذه الأنابيب كما في محرك الكاربوريتر، بل تحقنه فوهة في رأس الأسطوانة قرب صمام السحب، فيحمل الأنبوب هواءً فقط. ويتصل الأنبوب بأحد طرفيه بوصلة مرنة ومشابك، وبالطرف الآخر بشفة وحشية على الأسطوانة. وأي تسرب في هذه الوصلات يُدخل هواءً لم تقسه وحدة التحكم، فيصير خليط تلك الأسطوانة أفقر من غيرها، ويظهر الأثر أكثر عند القدرة المنخفضة حين يكون ضغط السحب أقل. مثال من الهنجر: محرك يدور بخشونة عند الخمول فقط، وحرارة عادم إحدى أسطواناته أعلى، والسبب وصلة مرنة متشققة على أنبوب سحبها.",
+ "description_en": "The intake pipe (ATA 72-30) is the last part of the induction system before the cylinder. The Powerplant Handbook, in its chapter on induction and exhaust systems, explains that these pipes distribute air from the induction manifold to the cylinders. In the 172S engine, the combustion air passes through the induction air filter and the air box, then through the fuel/air control unit, which meters it with the throttle, and is then distributed through the intake pipes, one pipe for each cylinder, to the intake port in each cylinder head. Because the engine is fuel-injected, fuel does not travel through these pipes as it does in a carbureted engine; instead a nozzle in the cylinder head injects it near the intake valve, so the pipe carries only air. One end of the pipe connects through a flexible coupling and clamps, and the other end through a flange and gasket on the cylinder. Any leak at these joints lets in air that the control unit did not meter, so that cylinder's mixture becomes leaner than the others, and the effect shows more at low power, when manifold pressure is lower. A hangar example: an engine runs rough only at idle, and one of its cylinders has a higher exhaust temperature; the cause is a cracked flexible coupling on that cylinder's intake pipe.",
  "location_ar": "تحت المحرك وعلى جانبيه، تمتد من مجمّع السحب في أسفل المحرك إلى فتحة السحب في رأس كل أسطوانة.",
+ "location_en": "Under the engine and along its sides, running from the induction manifold at the bottom of the engine to the intake port in the head of each cylinder.",
  "mesh_nodes": [
   "intake_pipe"
  ],
@@ -36,9 +39,20 @@
   "عند الشك استعمل طريقة كشف تسرب السحب التي يقبلها دليل الصيانة، ولا ترشّ سائلاً قابلاً للاشتعال قرب محرك يعمل.",
   "عند التركيب استعمل حشيات ووصلات جديدة من النوع المعتمد، وتأكد أن لا شيء سقط داخل الأنبوب قبل إغلاقه."
  ],
+ "inspection_en": [
+  "Inspect the flexible couplings for cracking, hardening, swelling, and oil or fuel stains, and make sure the clamps are tight and in position.",
+  "Inspect the pipe flange and its gasket at the cylinder for signs of leaks, and the pipe itself for cracks, dents and chafing against other parts.",
+  "A rough idle with a lean mixture in one cylinder calls for looking for an induction leak before changing the fuel adjustment.",
+  "When in doubt, use an induction leak detection method that the maintenance manual accepts, and never spray a flammable liquid near a running engine.",
+  "At installation, use new gaskets and couplings of the approved type, and make sure nothing has fallen into the pipe before closing it."
+ ],
  "pilot_notes_ar": [
   "خشونة جديدة عند الخمول، أو صعوبة في التشغيل لم تكن من قبل، قد تدل على تسرب هواء في السحب؛ أبلغ الصيانة.",
   "في الفحص الخارجي يظهر جزء من أنابيب السحب من فتحات الغطاء: انظر إلى الوصلات المرنة وإلى أي أثر وقود حولها."
+ ],
+ "pilot_notes_en": [
+  "New roughness at idle, or starting difficulty you did not have before, may indicate an induction air leak; report it to maintenance.",
+  "During the exterior preflight inspection, part of the intake pipes can be seen through the cowling openings: look at the flexible couplings and for any fuel stains around them."
  ],
  "related": [
   "fuel_air_control_unit",

@@ -7,8 +7,11 @@
  "name_ar": "مصفاة الوقود",
  "name_en": "Fuel strainer",
  "function_ar": "مصفاة في أخفض نقطة من خط الوقود قبل مضخة المحرك، تحجز الماء والرواسب ولها صمام تصريف لأخذ العينة.",
+ "function_en": "A strainer at the lowest point of the fuel line, before the engine pump, that traps water and sediment and has a drain valve for taking samples.",
  "description_ar": "مصفاة الوقود (Fuel strainer, ATA 28) آخر حاجز للتلوث قبل أن يصل الوقود إلى مضخة المحرك ووحدة الحقن. يشرح كتاب هيكل الطائرة في فصل نظام الوقود أن المصفاة الرئيسية تُركّب عادة في أخفض نقطة من النظام، وفيها وعاء يهدأ فيه الوقود فينزل الماء والرواسب إلى قاعه، وشبكة ناعمة يمر الوقود عبرها فتحجز الجسيمات. وفي أسفل الوعاء صمام تصريف لأخذ العينة وإخراج ما تجمع. وفي 172S تأتي المصفاة بعد صمام القطع وقبل المضخة الميكانيكية، حسب وصف دليل المعلومات للنظام، وتُثبت على الجدار الناري من جهة المحرك. وأهميتها لمحرك الحقن كبيرة: فوهات الحقن ووحدة التحكم فيها ممرات دقيقة، وأي شائبة تمر قد تسد فوهة فتفقر أسطوانة. ويصف PHAK في فصل أنظمة الطائرة تصريف المصفاة ضمن فحص الوقود قبل الطيران. وفي نموذج FAA يُعد تنظيف مصافي الوقود أو استبدال عناصرها من أعمال الصيانة الوقائية. مثال من الهنجر: في الفحص الدوري يفتح الفني المصفاة فيجد على الشبكة قطعاً صغيرة من مانع تسرب، فيبحث عن مصدرها في الخزانات والخطوط قبل الإعادة إلى الخدمة.",
+ "description_en": "The fuel strainer (ATA 28) is the last barrier against contamination before fuel reaches the engine pump and the injection unit. The Airframe Handbook, in its chapter on the fuel system, explains that the main strainer is usually installed at the lowest point of the system and has a bowl where the fuel settles so that water and sediment sink to the bottom, and a fine screen the fuel passes through, which traps particles. At the bottom of the bowl is a drain valve for taking samples and removing what has collected. On the 172S the strainer comes after the shutoff valve and before the engine-driven pump, according to the Information Manual's description of the system, and it is mounted on the engine side of the firewall. It matters a great deal for a fuel-injected engine: the injection nozzles and the control unit have fine passages, and any particle that gets through can clog a nozzle and lean out a cylinder. The PHAK, in its chapter on aircraft systems, describes draining the strainer as part of the preflight fuel check. Under the FAA's framework, cleaning fuel strainers or replacing their elements counts as preventive maintenance. A hangar example: during a scheduled inspection the technician opens the strainer and finds small pieces of sealant on the screen, and so looks for their source in the tanks and lines before approval for return to service.",
  "location_ar": "على الجدار الناري من جهة المحرك في أسفل حجرة المحرك، ويُصرَّف من صمام يُوصل إليه من أسفل غطاء المحرك.",
+ "location_en": "On the engine side of the firewall at the bottom of the engine compartment; it is drained through a valve reached from below the cowling.",
  "mesh_nodes": [
   "fuel_strainer"
  ],
@@ -36,10 +39,22 @@
   "افحص تثبيت المصفاة على الجدار الناري ووصلات الخطوط ومشابكها، حسب فحص مجموعة المحرك في الفقرة (d) من الملحق D في Part 43.",
   "ماء أو رواسب متكررة في المصفاة تعني البحث عن المصدر في الخزانات ومصدر الوقود، لا التصريف فقط."
  ],
+ "inspection_en": [
+  "During the scheduled inspection, open the strainer by the method the manual specifies, clean the bowl and the screen, and record what kind of material you find.",
+  "Use a new gasket or sealing ring of the approved type, secure the bowl as the manual specifies, then check for leaks with the auxiliary pump on and with the engine running.",
+  "Inspect the drain valve and its operating mechanism: it opens easily, closes fully and does not drip.",
+  "Inspect the strainer's mounting on the firewall and the line connections and their clamps, per the engine and nacelle group inspection in paragraph (d) of Appendix D to Part 43.",
+  "Repeated water or sediment in the strainer means looking for the source in the tanks and the fuel supply, not just draining."
+ ],
  "pilot_notes_ar": [
   "صرّف عينة من المصفاة في كل فحص قبل الطيران حسب قائمة POH، وافحصها بحثاً عن الماء والرواسب ولون الوقود.",
   "إن وجدت ماءً فكرر التصريف حتى تخرج العينة نظيفة، وافحص نقاط الجناحين أيضاً.",
   "بعد التصريف تأكد أن الصمام أُغلق ولا يقطر تحت غطاء المحرك."
+ ],
+ "pilot_notes_en": [
+  "Drain a sample from the strainer at every preflight inspection per the POH checklist, and check it for water, sediment and fuel color.",
+  "If you find water, keep draining until the sample comes out clean, and check the wing drain points too.",
+  "After draining, make sure the valve has closed and is not dripping under the cowling."
  ],
  "related": [
   "fuel_shutoff_valve",

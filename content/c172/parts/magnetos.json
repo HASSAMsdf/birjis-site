@@ -7,8 +7,11 @@
  "name_ar": "المغناطيس (الماغنيتو) الأيسر والأيمن",
  "name_en": "Magneto (left and right)",
  "function_ar": "مولّدان صغيران يديرهما المحرك، يصنع كل منهما بنفسه شرارة الجهد العالي لشمعة في كل أسطوانة، دون حاجة إلى كهرباء الطائرة.",
+ "function_en": "Two small engine-driven generators, each making its own high-voltage spark for one spark plug in every cylinder, without needing the airplane's electrical power.",
  "description_ar": "المغناطيس (Magneto, ATA 74) مولّد صغير مغلق يركب على علبة الملحقات في مؤخرة المحرك وتديره تروس المحرك. في داخله مغناطيس دائم يدور قرب ملف، ونقاط قطع ومكثف يقطعان التيار في اللحظة المحددة، فيتولد في الملف الثانوي جهد عالٍ يوزعه موزّع داخلي على أسلاك الإشعال بترتيب الإشعال. في محرك 172S عدد المغانيط {{fact:ignition.magnetos}}، ولكل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، يغذي كل مغناطيس واحدة منهما، فإن تعطل أحدهما بقي الآخر. ولأنه يولد طاقته بنفسه يستمر المحرك إن انطفأت كهرباء الطائرة. ويُطفأ المغناطيس بوصل دائرته الأولية بالأرض عبر سلك الإطفاء (P-lead) ومفتاح الإشعال؛ فإن انقطع هذا السلك بقي المغناطيس حياً، وصارت المروحة خطرة حتى والمفتاح على OFF. ويشرح كتاب محرك الطائرة في فصل الإشعال أن الدوران البطيء عند التشغيل لا يكفي لشرارة قوية، فتُستعمل وصلة دفع (Impulse coupling) تؤخر الشرارة وتسرّع دوران المغناطيس لحظياً. وتوقيت المغناطيس مع المحرك يضبطه الفني بقيم صانع المحرك. وحسب إعلانات الصانع (قيد التحقق)، صار الإشعال الإلكتروني المزدوج قياسياً بدل المغناطيس في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}}.",
+ "description_en": "The magneto (ATA 74) is a small, self-contained generator mounted on the accessory housing at the rear of the engine and turned by the engine's gears. Inside it, a permanent magnet rotates near a coil, and breaker points and a condenser interrupt the current at the set moment, so a high voltage is generated in the secondary coil, which an internal distributor sends to the ignition leads in the firing order. The 172S engine has {{fact:ignition.magnetos}} magnetos, and each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs, with each magneto feeding one of them, so if one magneto fails the other remains. Because it generates its own power, the engine keeps running if the airplane's electrical power fails. A magneto is turned off by connecting its primary circuit to ground through the P-lead and the ignition switch; if this lead breaks, the magneto stays live, and the propeller becomes dangerous even with the switch on OFF. The Powerplant Handbook, in its chapter on ignition, explains that the slow rotation during engine start is not enough for a strong spark, so an impulse coupling is used, which retards the spark and momentarily speeds up the magneto's rotation. The technician sets the magneto timing to the engine using the engine manufacturer's values. According to the manufacturer's announcements (pending verification), dual electronic ignition replaced magnetos as standard on new Skyhawks from {{fact:eis.skyhawk_standard_year}}, and then on the rest of Cessna's new piston airplanes from {{fact:eis.standard_year}}.",
  "location_ar": "على علبة الملحقات في مؤخرة المحرك، واحد على كل جانب، بين المحرك والجدار الناري وتحت غطاء المحرك.",
+ "location_en": "On the accessory housing at the rear of the engine, one on each side, between the engine and the firewall and under the cowling.",
  "mesh_nodes": [
   "magnetos"
  ],
@@ -36,10 +39,22 @@
   "اقرأ نتيجة فحص المغانيط على الأرض مع الطيار: غياب الهبوط في موقع، أو هبوط كبير، أو فرق كبير بين الجهتين، يوجّه البحث إلى المغناطيس أو أسلاكه أو الشمعات أو التوقيت.",
   "قبل أي عمل قرب المروحة تأكد من الإطفاء الفعلي، وتعامل مع المروحة دائماً كأنها حية."
  ],
+ "inspection_en": [
+  "Inspect each magneto's mounting on the accessory housing, the gasket under it for oil leaks, and its cover and vent holes.",
+  "Inspect the P-lead and both of its terminals: a broken lead or a loose terminal means a magneto that cannot be turned off, a dangerous condition for anyone who comes near the propeller.",
+  "Internal and external timing, periodic inspection of the points, the distributor and the impulse coupling, and overhaul are all done per the magneto manufacturer's and the engine manufacturer's instructions and with the tools they specify.",
+  "Read the result of the ground magneto check together with the pilot: no drop in one position, a large drop, or a large difference between the two sides points the search to the magneto, its leads, the spark plugs or the timing.",
+  "Before any work near the propeller, make sure the ignition is actually off, and always treat the propeller as if it were live."
+ ],
  "pilot_notes_ar": [
   "فحص المغانيط في فحص ما قبل الإقلاع يختبر كل مغناطيس وحده ويختبر أنه يُطفأ؛ الدورات والحدود من قائمة POH لطائرتك.",
   "لا هبوط في الدورات على R أو L ليس نتيجة ممتازة، بل علامة على مغناطيس لا يُطفأ أو خلل في التوقيت: لا تقلع.",
   "في الطائرات بالإشعال الإلكتروني اتبع POH الخاص بها؛ مصدر الطاقة وطريقة الفحص قد يختلفان عن المغناطيس."
+ ],
+ "pilot_notes_en": [
+  "The magneto check in the before-takeoff check tests each magneto on its own and tests that it turns off; the RPM and the limits come from your airplane's POH checklist.",
+  "No RPM drop on R or L is not an excellent result but a sign of a magneto that does not turn off or of a timing fault: do not take off.",
+  "On airplanes with electronic ignition, follow their own POH; the power source and the check method may differ from those of magnetos."
  ],
  "related": [
   "ignition_harness",

@@ -7,8 +7,11 @@
  "name_ar": "خط تهوية الوقود مع صمام عدم الرجوع",
  "name_en": "Fuel vent line with check valve",
  "function_ar": "أنبوب يصل الخزانات بالهواء الخارجي ليدخل الهواء مكان الوقود المستهلك، وفيه صمام يحدّ من خروج الوقود عبره.",
+ "function_en": "A tube that connects the tanks to the outside air so that air can enter in place of the fuel used, with a valve that limits fuel escaping through it.",
  "description_ar": "خط تهوية الوقود (Fuel vent line, ATA 28) أنبوب يصل أعلى الخزان بالهواء الخارجي، فيدخل منه الهواء مكان الوقود الذي يستهلكه المحرك، ويخرج منه الضغط الزائد حين يتمدد الوقود في الحر. يشرح PHAK في فصل أنظمة الطائرة أن الخزانات تُهوّى كي يبقى الضغط فوق الوقود قريباً من الضغط الجوي، ويذكر كتاب هيكل الطائرة في فصل نظام الوقود أن انسداد التهوية يقلل التدفق وقد يوقف المحرك. وفي 172S يخرج خط التهوية من أسفل الجناح الأيسر قرب دعامة الجناح، ويتصل الخزانان بخط تهوية بينهما، وتشارك الأغطية المهوّاة في التهوية أيضاً. وفي الخط صمام عدم رجوع (Check valve) يسمح للهواء بالدخول إلى الخزان بسهولة، ويحدّ من خروج الوقود عبر الخط. ولأن فتحة الخط صغيرة ومكشوفة تحت الجناح فهي هدف للحشرات التي تبني أعشاشها فيها، وللطين والجليد، وللثني أثناء المناولة الأرضية أو التنظيف. مثال من الساحة: طائرة متوقفة في الشمس بخزانات ممتلئة يقطر الوقود من فتحة التهوية؛ هذا غالباً تمدد حراري، لكن الطيار يتأكد قبل الإقلاع أن الفتحة مفتوحة وينظر في كمية الخزانين بعينه.",
+ "description_en": "The fuel vent line (ATA 28) is a tube that connects the top of the tank to the outside air: air enters through it in place of the fuel the engine uses, and excess pressure escapes through it when the fuel expands in the heat. The PHAK, in its chapter on aircraft systems, explains that the tanks are vented so that the pressure above the fuel stays close to atmospheric pressure, and the Airframe Handbook, in its chapter on the fuel system, notes that a blocked vent reduces fuel flow and can stop the engine. On the 172S the vent line exits under the left wing near the wing strut, the two tanks are connected by a vent line between them, and the vented caps also take part in venting. The line has a check valve that lets air into the tank easily and limits fuel escaping through the line. Because the line's opening is small and exposed under the wing, it is a target for insects that build nests in it, for mud and ice, and for bending during ground handling or cleaning. A flight line example: an airplane parked in the sun with full tanks drips fuel from the vent opening; this is usually thermal expansion, but before takeoff the pilot makes sure the opening is clear and checks the quantity in both tanks visually.",
  "location_ar": "تحت الجناح الأيسر قرب دعامة الجناح تخرج فتحة الخط، والخط نفسه داخل الجناح يصل بين الخزانين.",
+ "location_en": "The line's opening comes out under the left wing near the wing strut, and the line itself runs inside the wing and connects the two tanks.",
  "mesh_nodes": [
   "fuel_vent_line"
  ],
@@ -35,10 +38,21 @@
   "افحص تثبيت الخط ووصلاته داخل الجناح عند فتح ألواح الوصول، وابحث عن آثار الوقود حولها.",
   "شكوى تكرر قلة تدفق الوقود من خزان واحد، أو تشوه في قشرة حول الخزان، تستدعي فحص التهوية أولاً."
  ],
+ "inspection_en": [
+  "Inspect the line's opening and the shape of the tube: no blockage, no bends and no flattening; clear any blockage by the method the manual specifies, without inserting tools that could damage the tube or the valve.",
+  "Test the check valve and the vent system by the method the maintenance manual specifies, and make sure air enters the tank freely.",
+  "When the access panels are open, inspect the mounting of the line and its connections inside the wing, and look for fuel traces around them.",
+  "A recurring complaint of low fuel flow from one tank, or distortion of the skin around a tank, calls for checking the venting first."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي تأكد أن فتحة التهوية تحت الجناح الأيسر مفتوحة وخالية من الحشرات والطين والجليد.",
   "تهوية مسدودة قد تسبب انقطاع الوقود مع أن الخزانات ممتلئة؛ وإن تعثر المحرك في الطيران فاتبع قائمة POH، ومنها فحص المنتقي.",
   "وقود يقطر من الفتحة في يوم حار بخزانات ممتلئة غالباً تمدد، لكن قطرات مستمرة في الجو البارد تُبلَّغ للصيانة."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, make sure the vent opening under the left wing is open and free of insects, mud and ice.",
+  "A blocked vent can cause fuel starvation even with full tanks; if the engine stumbles in flight, follow the POH checklist, which includes checking the selector.",
+  "Fuel dripping from the opening on a hot day with full tanks is usually expansion, but continuous dripping in cold weather is reported to maintenance."
  ],
  "related": [
   "fuel_tank",
