@@ -588,8 +588,22 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const a = await pg.evaluate('[(document.getElementById("aLbl")||{}).textContent||"",(document.getElementById("aDesc")||{}).textContent||""]');
       ok(a[0] && a[1] && !AR.test(a[0] + a[1]), `English ${id} animation label and description: ` + JSON.stringify(a)); }
     // the free function line stays Arabic: in English the card says so right under it, on a Cessna part only
-    await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(500);
-    ok(await pg.evaluate('(()=>{ const n=document.getElementById("c7ArNote"); return !!n&&n.previousElementSibling===document.getElementById("cSum")&&/Arabic only/.test(n.textContent); })()'), 'English Cessna card: «Arabic only for now» under the Arabic function line');
+    // (the propeller has its function_en now: it is set aside while the card is drawn, as fl() below does)
+    await pg.evaluate('window.__sumEn=PARTS.c7_propeller.sumEn; PARTS.c7_propeller.sumEn=""; select("c7_propeller")'); await pg.waitForTimeout(500);
+    ok(await pg.evaluate('(()=>{ const n=document.getElementById("c7ArNote"); PARTS.c7_propeller.sumEn=window.__sumEn; return !!n&&n.previousElementSibling===document.getElementById("cSum")&&/Arabic only/.test(n.textContent); })()'), 'English Cessna card: «Arabic only for now» under the Arabic function line');
+    // that line is its whole Arabic, marked lang="ar" dir="rtl" and kept from the page dictionary, never half English (the battery's read
+    // «Main battery: تشغّل بادئ التشغيل, …» left to right), its lines from the right edge; back in Arabic it is the plain text again. (Its function_en is set aside while
+    // the card is drawn, so the check holds once the translations land: the dictionary then knows the whole line, the span must still win.)
+    const fl = async (id) => { await pg.evaluate((k) => { window.__sumEn = PARTS[k].sumEn; PARTS[k].sumEn = ''; select(k); }, id); await pg.waitForTimeout(500);
+      return pg.evaluate((k) => { const s = document.getElementById('cSum'), sp = s.firstElementChild, rg = document.createRange(), cs = getComputedStyle(s); if (sp) rg.selectNodeContents(sp); const rs = sp ? rg.getClientRects() : [], last = rs[rs.length - 1];
+        const r = { id: k, want: PARTS[k].sum, t: s.textContent, kids: s.children.length, lang: sp && sp.getAttribute('lang'), dir: sp && getComputedStyle(sp).direction, skip: !!sp && sp.hasAttribute('data-il-skip'),
+          note: !!document.getElementById('c7ArNote'), gap: last ? Math.round(s.getBoundingClientRect().right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) - last.right) : -1 };
+        PARTS[k].sumEn = window.__sumEn; return r; }, id); };
+    for (const id of ['c7_battery', 'c7_propeller']) { const f = await fl(id);
+      ok(f.t === f.want && f.kids === 1 && f.lang === 'ar' && f.dir === 'rtl' && f.skip && f.note && Math.abs(f.gap) < 2, `English ${id} card: the function line without its English is its whole Arabic, marked lang="ar" dir="rtl", from the right edge, the note under it ` + JSON.stringify(f)); }
+    await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600); const fa = await fl('c7_battery');
+    ok(fa.t === fa.want && !fa.kids && !fa.note, 'Arabic battery card: the function line is the plain Arabic text, as before, no note ' + JSON.stringify(fa));
+    await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(500);
     // with the detailed card shown (as /api/part/1 or the review copy draw it), the card still says it once
     ok(await pg.evaluate('(()=>{ document.getElementById("c7Det").innerHTML=c7CardHTML({status:"published",description_ar:"وصف"},{},"fetch"); return document.getElementById("card").textContent.split("Arabic only for now").length-1; })()') === 1, 'English Cessna card with its detailed block: «Arabic only for now» once');
     // a translated card (its *_en fields, synthetic here: tests/lib/c7fixture.cjs enFill): the function line (function_en → C7D.parts r[10],

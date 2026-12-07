@@ -437,7 +437,12 @@ function c7Card(id){
     const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
     if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
-  c7ArNote(IL.lang==="en"&&!!p.sum&&!p.sumEn);   /* a free function line without its English (function_en) stays Arabic: say so in English (PLAN 3.7) */
+  /* a free function line without its English (function_en) stays Arabic, whole and marked (the page dictionary would put the few words it
+     knows into English, the rest left Arabic in a left-to-right line), and the card says so in English (PLAN 3.7). With function_en the
+     dictionary writes the whole line (c7Extra above); in Arabic it is the plain text 180 writes, as before */
+  const sumAr=IL.lang==="en"&&!!p.sum&&!p.sumEn;
+  if(sumAr){ const sm=document.getElementById("cSum"); if(sm) sm.innerHTML=`<span lang="ar" dir="rtl" data-il-skip style="display:block">${esc(p.sum)}</span>`; }
+  c7ArNote(sumAr);
   if(card) card.classList.remove("acLocked"); box.hidden=false;
   if(st==="absent"){ box.innerHTML=c7Note(c7LinkOwner()?"own":"site"); return; }
   if(st==="review"){ box.innerHTML=c7Note("rev"); return; }
