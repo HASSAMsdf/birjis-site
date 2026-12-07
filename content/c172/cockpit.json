@@ -10,9 +10,13 @@
    "name_ar": "شاشة الطيران الرئيسية (PFD)",
    "name_en": "Primary Flight Display (PFD)",
    "desc_ar": "الشاشة اليسرى أمام الطيار في لوحة G1000 NXi-style، قياسها {{fact:cockpit.display_size}}. تجمع في صورة واحدة الموقف والسرعة والارتفاع والاتجاه ومعلومات الملاحة، وتأخذ بياناتها من حاسوب بيانات الهواء ونظام مرجع الموقف والاتجاه بدل الأجهزة الميكانيكية. يراجعها الطيار باستمرار، ويضبط منها مقياس الارتفاع والترانسبوندر بالمقابض والمفاتيح التي حولها.",
+   "desc_en": "The left display, in front of the pilot, on the G1000 NXi-style panel; it measures {{fact:cockpit.display_size}}. It brings attitude, airspeed, altitude, heading and navigation information together in one picture, and it takes its data from the air data computer and the attitude and heading reference system (AHRS) instead of mechanical instruments. The pilot scans it continuously and uses the knobs and keys around it to set the altimeter and the transponder.",
    "category": "display",
    "checklist_steps": [
     "تأكد من عملها بعد وضع STBY BATT على ARM"
+   ],
+   "checklist_steps_en": [
+    "Confirm it is working after setting STBY BATT to ARM."
    ],
    "sim_binding": null,
    "sources": [
@@ -50,10 +54,15 @@
    "name_ar": "الشاشة متعددة الوظائف (MFD)",
    "name_en": "Multi-Function Display (MFD)",
    "desc_ar": "الشاشة اليمنى، وهي بقياس الـPFD نفسه، تعرض الخريطة المتحركة وصفحات خطة الرحلة والمطارات القريبة، وعلى حافتها اليسرى شريط مؤشرات المحرك. يحمل إطارها في هذه اللوحة مفاتيح الطيار الآلي. إذا تعطلت إحدى الشاشتين تعرض الأخرى البيانات الأساسية في الوضع الاحتياطي.",
+   "desc_en": "The right display, the same size as the PFD. It shows the moving map, the flight plan pages and nearby airports, with the engine indication strip along its left edge. On this panel its bezel carries the autopilot keys. If one of the two displays fails, the other shows the essential data in reversionary mode.",
    "category": "display",
    "checklist_steps": [
     "راجع صفحة قاعدة البيانات عند التشغيل ثم اضغط ENT",
     "اضبط مجمّع الوقود (totalizer) على الوقود الموجود فعلاً"
+   ],
+   "checklist_steps_en": [
+    "At power-up, review the database page, then press ENT.",
+    "Set the fuel totalizer to the fuel actually on board."
    ],
    "sim_binding": null,
    "sources": [
@@ -91,6 +100,7 @@
    "name_ar": "لوحة الصوت",
    "name_en": "Audio panel",
    "desc_ar": "لوحة عمودية بين الشاشتين يختار منها الطيار جهاز الاتصال الذي يرسل عليه والأجهزة التي يسمعها، وفيها التحكم بالإنتركوم بين المقاعد. تذكر المراجع أنها من طراز {{fact:cockpit.audio_panel}}، وفي أسفلها زر DISPLAY BACKUP الأحمر. قبل أن يتكلم مع البرج يتأكد الطيار أن مفتاح الإرسال المختار هو جهاز COM الصحيح.",
+   "desc_en": "A vertical panel between the two displays where the pilot selects the radio to transmit on and the receivers to listen to; it also holds the intercom controls between the seats. The references give its model as {{fact:cockpit.audio_panel}}, and the red DISPLAY BACKUP button is at its bottom. Before talking to the tower, the pilot checks that the selected transmit key is for the correct COM radio.",
    "category": "radio",
    "checklist_steps": [],
    "sim_binding": null,
@@ -129,6 +139,7 @@
    "name_ar": "زر العرض الاحتياطي (DISPLAY BACKUP)",
    "name_en": "DISPLAY BACKUP button",
    "desc_ar": "زر أحمر في أسفل لوحة الصوت يحوّل الشاشات يدوياً إلى الوضع الاحتياطي (Reversionary mode). في هذا الوضع تعرض الشاشة السليمة أجهزة الطيران ومؤشرات المحرك معاً. يضغطه الطيار إذا تعطلت إحدى الشاشتين أو صارت بياناتها غير موثوقة، ثم يكمل الطيران على شاشة واحدة.",
+   "desc_en": "A red button at the bottom of the audio panel that manually switches the displays to reversionary mode. In this mode the working display shows the flight instruments and the engine indications together. The pilot presses it if one of the displays fails or its data become unreliable, then continues the flight on a single display.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
@@ -162,9 +173,13 @@
    "name_ar": "الأجهزة الاحتياطية الميكانيكية (2017–2022)",
    "name_en": "Mechanical standby instruments (2017–2022)",
    "desc_ar": "في طائرات NXi المسلَّمة حتى 2022 ثلاثة أجهزة احتياطية تقليدية: مؤشر سرعة جوية ومؤشر موقف ومقياس ارتفاع. تعمل مستقلة عن الشاشات، فيرجع إليها الطيار إذا تعطلت الشاشتان أو تعارضت قراءاتهما. يُضبط مقياس الارتفاع الاحتياطي على ضغط المطار مثل الـPFD تماماً.",
+   "desc_en": "NXi aircraft delivered through 2022 have three conventional standby instruments: an airspeed indicator, an attitude indicator and an altimeter. They work independently of the displays, so the pilot turns to them if both displays fail or their readings disagree. The standby altimeter is set to the airport pressure setting, exactly like the PFD.",
    "category": "standby",
    "checklist_steps": [
     "اضبط مقياس الارتفاع الاحتياطي على الضغط نفسه المضبوط في الـPFD"
+   ],
+   "checklist_steps_en": [
+    "Set the standby altimeter to the same pressure setting as the PFD."
    ],
    "sim_binding": null,
    "sources": [
@@ -197,9 +212,13 @@
    "name_ar": "الجهاز الاحتياطي الإلكتروني GI 275 (2023+)",
    "name_en": "GI 275 electronic standby (2023+)",
    "desc_ar": "في الطائرات المسلَّمة بعد 2022 حلّ جهاز إلكتروني واحد من طراز GI 275 محل الأجهزة الاحتياطية الميكانيكية، وأُلغي معه نظام الفاكيوم. يعرض الموقف والسرعة والارتفاع، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل. يرجع إليه الطيار عند تعطل الشاشتين، ويُضبط مقياس ارتفاعه على ضغط المطار قبل الإقلاع.",
+   "desc_en": "In aircraft delivered after 2022, a single GI 275 electronic instrument replaced the mechanical standby instruments, and the vacuum system was removed along with them. It shows attitude, airspeed and altitude, and its internal battery keeps it running for at least {{fact:elec.gi275_batt_min}}. The pilot turns to it if both displays fail, and its altimeter is set to the airport pressure setting before takeoff.",
    "category": "standby",
    "checklist_steps": [
     "اضبط مقياس الارتفاع الاحتياطي على الضغط نفسه المضبوط في الـPFD"
+   ],
+   "checklist_steps_en": [
+    "Set the standby altimeter to the same pressure setting as the PFD."
    ],
    "sim_binding": null,
    "sources": [
@@ -229,6 +248,7 @@
    "name_ar": "مفاتيح الطيار الآلي (AFCS)",
    "name_en": "Autopilot (AFCS) keys",
    "desc_ar": "مجموعة مفاتيح على إطار الـMFD يشغّل بها الطيار الطيار الآلي ومرشد الطيران ويختار الأنماط: AP وFD وHDG وNAV وAPR وALT وVS وFLC وVNV، مع مفتاحي NOSE UP وNOSE DN لتعديل الميل أو سرعة الصعود. في طائرات NXi انتقلت هذه المفاتيح إلى إطار الشاشة بدل جهاز الطيار الآلي المستقل (KAP 140) في لوحة NAV III الأقدم. بعد كل ضغطة يتحقق الطيار من النمط المعروض أعلى الـPFD.",
+   "desc_en": "A group of keys on the MFD bezel that the pilot uses to engage the autopilot and the flight director and to select modes: AP, FD, HDG, NAV, APR, ALT, VS, FLC and VNV, plus the NOSE UP and NOSE DN keys to adjust the pitch or the climb speed. In NXi aircraft these keys moved onto the display bezel, replacing the separate autopilot unit (KAP 140) of the older NAV III panel. After every key press, the pilot checks the mode shown at the top of the PFD.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -267,6 +287,7 @@
    "name_ar": "زر إعادة المحاولة (GA)",
    "name_en": "Go-around (GA) button",
    "desc_ar": "زر صغير بجانب ذراع الخانق يضغطه الطيار عند قطع الاقتراب. يضع مرشد الطيران في نمط إعادة المحاولة فيعرض زاوية ميل مناسبة للصعود، ويتبعها الطيار مع رفع القدرة. وجوده قرب الخانق يتيح الضغط عليه دون أن يرفع الطيار يده.",
+   "desc_en": "A small button next to the throttle that the pilot presses when abandoning an approach. It puts the flight director in go-around mode, which shows a pitch attitude suitable for the climb, and the pilot follows it while adding power. Because it sits by the throttle, the pilot can press it without taking a hand off.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
@@ -301,6 +322,7 @@
    "name_ar": "مؤشر زاوية الهجوم (AoA)",
    "name_en": "Angle of attack (AoA) indicator",
    "desc_ar": "مؤشر ضوئي صغير أعلى اللوحة على يسار البوصلة المغناطيسية، وهو قياسي في 172S منذ 2016. يبيّن بأضواء متدرجة مدى قرب الجناح من زاوية الانهيار الهوائي، بصرف النظر عن السرعة والوزن. هو جهاز استشاري فقط، ويبقى منبه الانهيار هو التحذير الأساسي.",
+   "desc_en": "A small light indicator at the top of the panel, to the left of the magnetic compass; it has been standard on the 172S since 2016. Its stepped lights show how close the wing is to the stall angle of attack, regardless of airspeed and weight. It is advisory only; the stall warning remains the primary warning.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": null,
@@ -330,6 +352,7 @@
    "name_ar": "مقبض صوت الملاحة والتعريف (NAV VOL/ID)",
    "name_en": "NAV volume / ID knob",
    "desc_ar": "مقبض في أعلى الجهة اليسرى من إطار الشاشة يرفع صوت جهاز الملاحة المختار ويخفضه. بالضغط عليه يُسمع رمز مورس الذي تبثه المحطة، فيتأكد الطيار أنه ضبط المحطة الصحيحة قبل أن يعتمد عليها.",
+   "desc_en": "A knob at the upper left of the display bezel that raises and lowers the volume of the selected NAV radio. Pressing it lets you hear the Morse code identifier the station transmits, so the pilot can confirm the correct station is tuned before relying on it.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -359,6 +382,7 @@
    "name_ar": "مفتاح تبديل تردد الملاحة",
    "name_en": "NAV frequency transfer key",
    "desc_ar": "مفتاح بسهمين تحت مقبض صوت الملاحة يبدّل بين التردد النشط والتردد الاحتياطي لجهاز الملاحة. يجهّز الطيار التردد التالي في الخانة الاحتياطية مسبقاً، ثم ينقله إلى النشط بضغطة واحدة عندما يحتاجه.",
+   "desc_en": "A double-arrow key below the NAV volume knob that swaps the active and standby frequencies of the NAV radio. The pilot sets up the next frequency in the standby field ahead of time, then moves it to active with a single press when it is needed.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -384,6 +408,7 @@
    "name_ar": "مقبض الملاحة المزدوج (NAV)",
    "name_en": "NAV dual knob",
    "desc_ar": "مقبض مزدوج: الحلقة الكبيرة تغيّر الجزء الصحيح من تردد الملاحة، والصغيرة تغيّر الكسور. الضغط على المقبض الصغير ينقل مربع الضبط بين جهازي الملاحة الأول والثاني. يضبط به الطيار محطات VOR وأجهزة الهبوط الآلي قبل أن يحتاجها.",
+   "desc_en": "A dual knob: the large ring changes the whole-number part of the NAV frequency and the small knob changes the decimals. Pressing the small knob moves the tuning box between the first and second NAV radios. The pilot uses it to tune VOR stations and instrument landing system (ILS) frequencies before they are needed.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -413,6 +438,7 @@
    "name_ar": "مقبض الاتجاه (HDG)",
    "name_en": "Heading (HDG) knob",
    "desc_ar": "مقبض يحرّك علامة الاتجاه على دائرة البوصلة في الـHSI، ويتبعها الطيار الآلي في نمط HDG. الضغط عليه ينقل العلامة فوراً إلى اتجاه الطائرة الحالي. في نموذجنا يقع على إطار الـMFD قرب مفاتيح الطيار الآلي.",
+   "desc_en": "A knob that moves the heading bug around the compass rose of the HSI; in HDG mode the autopilot follows the bug. Pressing it moves the bug instantly to the airplane's current heading. In our model it sits on the MFD bezel, near the autopilot keys.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -447,6 +473,7 @@
    "name_ar": "عصا الخريطة (RANGE/PAN)",
    "name_en": "Map joystick (range and pan)",
    "desc_ar": "مقبض صغير يدور ويُحرَّك كعصا. تدويره يكبّر مدى الخريطة أو يصغّره، والضغط عليه ثم تحريكه يحرّك مؤشراً على الخريطة لاستكشاف ما حول المسار. يستعمله الطيار لرؤية التضاريس والمجال الجوي القريب دون تغيير خطة الرحلة.",
+   "desc_en": "A small knob that turns and also moves like a joystick. Turning it increases or decreases the map range, and pressing it and then moving it moves a pointer across the map to explore the area around the route. The pilot uses it to look at nearby terrain and airspace without changing the flight plan.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -472,9 +499,13 @@
    "name_ar": "مقبض المسار وضغط الارتفاع (CRS/BARO)",
    "name_en": "CRS/BARO knob",
    "desc_ar": "مقبض مزدوج: الحلقة الكبيرة تضبط ضغط مقياس الارتفاع (BARO)، والصغيرة تختار المسار (CRS) على مؤشر انحراف المسار. الضغط على الصغيرة يضبط المسار على الاتجاه المباشر إلى محطة VOR النشطة. قبل الإقلاع يضبط الطيار BARO على ضغط المطار فيقرأ مقياس الارتفاع ارتفاع المطار.",
+   "desc_en": "A dual knob: the large ring sets the altimeter pressure setting (BARO), and the small knob selects the course (CRS) on the course deviation indicator. Pressing the small knob sets the course direct to the active VOR station. Before takeoff the pilot sets BARO to the airport pressure setting so the altimeter reads the airport elevation.",
    "category": "bezel",
    "checklist_steps": [
     "اضبط BARO على ضغط المطار قبل الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Set BARO to the airport pressure setting before takeoff."
    ],
    "sim_binding": null,
    "sources": [
@@ -503,6 +534,7 @@
    "name_ar": "مقبض الاتصالات المزدوج (COM)",
    "name_en": "COM dual knob",
    "desc_ar": "مقبض في الجهة اليمنى من الإطار: الحلقة الكبيرة تغيّر الجزء الصحيح من تردد الاتصال، والصغيرة تغيّر الكسور. الضغط على الصغيرة ينقل مربع الضبط بين جهازي الاتصال الأول والثاني. يجهّز به الطيار تردد البرج أو المراقبة التالي في الخانة الاحتياطية.",
+   "desc_en": "A knob on the right side of the bezel: the large ring changes the whole-number part of the COM frequency and the small knob changes the decimals. Pressing the small knob moves the tuning box between the first and second COM radios. The pilot uses it to set up the next tower or air traffic control frequency in the standby field.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -532,6 +564,7 @@
    "name_ar": "مفتاح تبديل تردد الاتصال (EMERG)",
    "name_en": "COM frequency transfer key (EMERG)",
    "desc_ar": "مفتاح بسهمين يبدّل بين تردد الاتصال النشط والاحتياطي. الضغط المطوّل عليه يضبط جهاز الاتصال الأول مباشرة على تردد الطوارئ، وهذا مفيد عند ضغط العمل أو تعطل جزء من الشاشات.",
+   "desc_en": "A double-arrow key that swaps the active and standby COM frequencies. Pressing and holding it tunes the first COM radio directly to the emergency frequency, which helps under a heavy workload or when part of the display system has failed.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -561,6 +594,7 @@
    "name_ar": "مقبض صوت الاتصال وكاتم الضجيج (COM VOL/SQ)",
    "name_en": "COM volume / squelch knob",
    "desc_ar": "مقبض يضبط مستوى صوت جهاز الاتصال المختار. الضغط عليه يوقف كاتم الضجيج التلقائي فيُسمع الهسيس، فيعرف الطيار أن الصوت مرتفع بما يكفي ويسمع المحطات الضعيفة.",
+   "desc_en": "A knob that sets the volume of the selected COM radio. Pressing it turns off the automatic squelch so the background hiss can be heard; this tells the pilot the volume is high enough and lets weak stations be heard.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -586,6 +620,7 @@
    "name_ar": "مفتاح الطيران المباشر (Direct-to)",
    "name_en": "Direct-to key",
    "desc_ar": "مفتاح يحمل حرف D وسهماً، يفتح نافذة لاختيار نقطة يطير إليها الطيار مباشرة من موقعه الحالي. بعد اختيار النقطة والتأكيد يرسم النظام مساراً مستقيماً إليها ويوجّه مؤشر انحراف المسار نحوها.",
+   "desc_en": "A key marked with the letter D and an arrow. It opens a window for choosing a point to fly to directly from the present position. Once the point is chosen and confirmed, the system draws a straight course to it and steers the course deviation indicator toward it.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -611,6 +646,7 @@
    "name_ar": "مفتاح خطة الرحلة (FPL)",
    "name_en": "Flight plan (FPL) key",
    "desc_ar": "يعرض صفحة خطة الرحلة النشطة بنقاطها ومساراتها والمسافات بينها. منها يضيف الطيار نقاطاً أو يحذفها أو يفعّل جزءاً من الخطة، والضغط عليه مرة أخرى يغلق الصفحة.",
+   "desc_en": "Shows the active flight plan page with its waypoints, courses and the distances between them. From there the pilot adds or deletes waypoints or activates part of the plan; pressing the key again closes the page.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -636,6 +672,7 @@
    "name_ar": "مفتاح المسح (CLR / DFLT MAP)",
    "name_en": "Clear key (CLR / DFLT MAP)",
    "desc_ar": "يمسح المعلومة المدخلة أو يلغي العملية الجارية ويعود خطوة إلى الخلف. الضغط المطوّل عليه في الـMFD يعيد عرض صفحة الخريطة الافتراضية، وهي طريقة سريعة للعودة إلى الخريطة من أي صفحة.",
+   "desc_en": "Erases the entered information or cancels the operation in progress and goes back one step. Pressing and holding it on the MFD brings back the default map page, a quick way back to the map from any page.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -661,6 +698,7 @@
    "name_ar": "مفتاح القائمة (MENU)",
    "name_en": "MENU key",
    "desc_ar": "يفتح قائمة الخيارات الخاصة بالصفحة المعروضة حالياً، مثل إعدادات الخريطة أو ترتيب البيانات. ما يظهر فيها يتغير من صفحة إلى أخرى، فإذا لم يجد الطيار خياراً في الصفحة يبحث عنه هنا.",
+   "desc_en": "Opens the options menu for the page currently shown, such as map settings or how the data are arranged. Its contents change from page to page, so if the pilot cannot find an option on the page, this is where to look for it.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -686,6 +724,7 @@
    "name_ar": "مفتاح الإجراءات (PROC)",
    "name_en": "Procedures (PROC) key",
    "desc_ar": "يفتح قائمة إجراءات المغادرة والوصول والاقتراب للمطار المختار. يختار منها الطيار الإجراء المناسب فيضيفه إلى خطة الرحلة أو يفعّله مباشرة.",
+   "desc_en": "Opens the list of departure, arrival and approach procedures for the selected airport. The pilot picks the right procedure there and either adds it to the flight plan or activates it directly.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -711,9 +750,13 @@
    "name_ar": "مفتاح الإدخال (ENT)",
    "name_en": "Enter (ENT) key",
    "desc_ar": "يؤكد المعلومة المدخلة أو الخيار المحدد في الصفحة. عند تشغيل الأجهزة يضغطه الطيار لتأكيد صفحة قاعدة البيانات بعد أن يراجع تواريخ صلاحيتها.",
+   "desc_en": "Confirms the entered information or the option selected on the page. At avionics power-up, the pilot presses it to acknowledge the database page after checking its validity dates.",
    "category": "bezel",
    "checklist_steps": [
     "بعد مراجعة صفحة قاعدة البيانات اضغط ENT"
+   ],
+   "checklist_steps_en": [
+    "After reviewing the database page, press ENT."
    ],
    "sim_binding": null,
    "sources": [
@@ -742,6 +785,7 @@
    "name_ar": "مقبض إدارة الرحلة (FMS)",
    "name_en": "FMS dual knob",
    "desc_ar": "مقبض مزدوج في أسفل الجهة اليمنى من الإطار. الضغط على الصغير يُظهر المؤشر في الصفحة، ثم تختار الحلقة الكبيرة الحقل وتغيّر الصغيرة الحروف والأرقام. خارج وضع المؤشر تتنقل الحلقة الكبيرة بين مجموعات الصفحات والصغيرة بين صفحات المجموعة الواحدة.",
+   "desc_en": "A dual knob at the lower right of the bezel. Pressing the small knob brings up the cursor on the page; the large ring then selects the field and the small knob changes the letters and numbers. With the cursor off, the large ring moves between page groups and the small knob moves between the pages of a group.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -771,6 +815,7 @@
    "name_ar": "مقبض الارتفاع المختار (ALT SEL)",
    "name_en": "Selected altitude (ALT SEL) knob",
    "desc_ar": "مقبض يضبط الارتفاع المختار الذي يظهر أعلى شريط الارتفاع، وتتحرك معه علامته على الشريط. يتخذه الطيار الآلي هدفاً للصعود أو النزول، وينبّه النظام الطيار عند الاقتراب منه. في نموذجنا يقع على إطار الـMFD.",
+   "desc_en": "A knob that sets the selected altitude shown above the altitude tape; its bug moves along the tape with it. The autopilot uses it as the target for a climb or descent, and the system alerts the pilot when approaching it. In our model it sits on the MFD bezel.",
    "category": "bezel",
    "checklist_steps": [],
    "sim_binding": null,
@@ -805,9 +850,13 @@
    "name_ar": "المفاتيح الوظيفية أسفل الـPFD",
    "name_en": "PFD softkeys",
    "desc_ar": "صف من المفاتيح أسفل الشاشة تتغير وظيفة كل منها حسب التسمية المعروضة فوقه، ومن تسمياتها PFD Opt وMap/HSI وTMR/REF وCDI وOBS وXPDR وNearest وADF/DME. منها يغيّر الطيار مصدر الملاحة على الـCDI، ويضبط الترانسبوندر، ويفتح المؤقت والسرعات المرجعية.",
+   "desc_en": "A row of keys along the bottom of the display; the function of each key changes with the label shown above it. Labels include PFD Opt, Map/HSI, TMR/REF, CDI, OBS, XPDR, Nearest and ADF/DME. With them the pilot changes the navigation source on the CDI, sets the transponder, and opens the timer and reference speeds.",
    "category": "bezel",
    "checklist_steps": [
     "اضبط رمز الترانسبوندر ووضعه من مفتاح XPDR"
+   ],
+   "checklist_steps_en": [
+    "Set the transponder code and mode with the XPDR softkey."
    ],
    "sim_binding": null,
    "sources": [
@@ -836,6 +885,7 @@
    "name_ar": "مؤشر الموقف في الـPFD",
    "name_en": "Attitude indicator (PFD)",
    "desc_ar": "يملأ خلفية الـPFD بأفق صناعي أزرق وبني، مع سلم لميل الأنف، ومقياس لانعطاف الجناحين في الأعلى، ومثلث صغير للانزلاق تحته. يأخذ بياناته من نظام مرجع الموقف والاتجاه، وهو أول ما ينظر إليه الطيار للتحكم بالطائرة. إذا انزاح مؤشر الانزلاق عن موضعه يصحّحه الطيار بالدواسة في جهة انزياحه.",
+   "desc_en": "It fills the PFD background with a blue and brown artificial horizon, with a pitch ladder, a bank scale at the top and a small slip indicator below it. It takes its data from the attitude and heading reference system (AHRS), and it is the first thing the pilot looks at to control the airplane. If the slip indicator shifts off center, the pilot corrects with rudder on the side it has shifted to.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "pitch",
@@ -865,6 +915,7 @@
    "name_ar": "شريط السرعة الجوية",
    "name_en": "Airspeed tape",
    "desc_ar": "شريط عمودي على يسار الأفق يعرض السرعة الجوية المبينة رقماً في نافذة وسطه. على حافته ألوان تطابق أقواس العداد التقليدي، وعلامات للسرعات المرجعية، وسهم اتجاه يبيّن أين ستصل السرعة إن استمر التسارع الحالي. يراقبه الطيار في الإقلاع والاقتراب ليبقى داخل النطاق الصحيح.",
+   "desc_en": "A vertical tape to the left of the horizon that shows indicated airspeed as a number in a window at its center. Along its edge are colors matching the arcs of the conventional airspeed indicator, marks for the reference speeds, and a trend vector that shows where the airspeed will be if the current acceleration continues. The pilot watches it during takeoff and approach to stay within the correct range.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "ias",
@@ -894,9 +945,13 @@
    "name_ar": "شريط الارتفاع",
    "name_en": "Altitude tape",
    "desc_ar": "شريط عمودي على يمين الأفق يعرض الارتفاع، وفوقه الارتفاع المختار مع علامة تبيّن موقعه على الشريط. تحته خانة ضغط الضبط (BARO) التي تُغيَّر بمقبض CRS/BARO، وبجانبه مؤشر السرعة العمودية. أي خطأ في ضبط BARO يجعل الارتفاع المعروض خاطئاً، لذلك يضبطه الطيار على ضغط المطار قبل الإقلاع وعلى ضغط المنطقة أثناء الرحلة.",
+   "desc_en": "A vertical tape to the right of the horizon that shows altitude, with the selected altitude above it and a bug marking its position on the tape. Below it is the barometric setting box (BARO), changed with the CRS/BARO knob, and beside it is the vertical speed indicator. Any error in the BARO setting makes the displayed altitude wrong, so the pilot sets it to the airport pressure setting before takeoff and to the area pressure setting en route.",
    "category": "flight_instrument",
    "checklist_steps": [
     "اضبط BARO على ضغط المطار قبل الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Set BARO to the airport pressure setting before takeoff."
    ],
    "sim_binding": "alt",
    "sources": [
@@ -925,6 +980,7 @@
    "name_ar": "مؤشر الوضع الأفقي (HSI)",
    "name_en": "Horizontal Situation Indicator (HSI)",
    "desc_ar": "دائرة بوصلة في أسفل الـPFD تعرض اتجاه الطائرة الحالي، مع علامة الاتجاه المختار وسهم المسار المختار. في وسطها مؤشر انحراف المسار (CDI) يبيّن هل الطائرة على المسار أم إلى يمينه أو يساره. يختار الطيار مصدر الملاحة (GPS أو VOR) من مفتاح CDI أسفل الشاشة.",
+   "desc_en": "A compass rose at the bottom of the PFD that shows the airplane's current heading, with the selected heading bug and the selected course arrow. In its center, the course deviation indicator (CDI) shows whether the airplane is on course or to the right or left of it. The pilot selects the navigation source (GPS or VOR) with the CDI softkey at the bottom of the display.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "hdg",
@@ -954,11 +1010,17 @@
    "name_ar": "شريط مؤشرات المحرك (EIS)",
    "name_en": "Engine indication strip (EIS)",
    "desc_ar": "عمود على الحافة اليسرى للـMFD يعرض في 172S دورات المحرك وتدفق الوقود وضغط الزيت وحرارته وكمية الوقود وحرارة العادم والأسطوانات، مع جهد الناقلين وتيار البطاريتين. خط عداد الدورات الأحمر عند {{fact:engine.tach_redline}}، ويومض الرقم بالأحمر فوق {{fact:engine.tach_flash_above}}. ينتقل الشريط إلى الـPFD في الوضع الاحتياطي.",
+   "desc_en": "A column along the left edge of the MFD. In the 172S it shows engine RPM, fuel flow, oil pressure and temperature, fuel quantity, and exhaust gas and cylinder head temperatures, plus the voltage of both buses and the current of both batteries. The tachometer red line is at {{fact:engine.tach_redline}}, and the number flashes red above {{fact:engine.tach_flash_above}}. In reversionary mode the strip moves to the PFD.",
    "category": "engine_instrument",
    "checklist_steps": [
     "قبل التشغيل: لا علامات X حمراء على مؤشرات المحرك",
     "قبل MASTER: راجع جهد الناقل الأساسي وتفريغ البطارية الاحتياطية حسب القائمة",
     "بعد التشغيل: تأكد من ظهور ضغط الزيت وأن تيار البطارية الرئيسية موجب"
+   ],
+   "checklist_steps_en": [
+    "Before start: no red X marks on the engine indications.",
+    "Before MASTER: check the essential bus voltage and the standby battery discharge as the checklist requires.",
+    "After start: confirm that oil pressure is indicating and that the main battery current is positive."
    ],
    "sim_binding": null,
    "sources": [
@@ -991,10 +1053,15 @@
    "name_ar": "مفتاح البطارية الاحتياطية (STBY BATT)",
    "name_en": "Standby battery switch (STBY BATT)",
    "desc_ar": "مفتاح في اللوحة السفلى على يسار الطيار له وضع اختبار ووضع تهيئة (ARM) ووضع إطفاء، وبجانبه مصباح اختبار أخضر. في وضع ARM تتولى البطارية الاحتياطية تغذية الناقل الأساسي (Essential bus) وحده إذا انقطعت الطاقة الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل. يختبره الطيار قبل كل تشغيل ليتأكد أن البطارية قادرة على حمل هذا الناقل.",
+   "desc_en": "A switch on the lower panel to the pilot's left with TEST, ARM and OFF positions, and a green test light beside it. In ARM, if main power is lost, the standby battery takes over powering the essential bus alone, for at least {{fact:elec.stby_batt_min}}. The pilot tests it before every engine start to make sure the battery can carry this bus.",
    "category": "switch",
    "checklist_steps": [
     "اختبره وتأكد أن المصباح الأخضر يبقى مضيئاً طوال الاختبار",
     "ضعه على ARM وتأكد من تشغيل الـPFD"
+   ],
+   "checklist_steps_en": [
+    "Test it and confirm that the green light stays on for the whole test.",
+    "Set it to ARM and confirm that the PFD comes on."
    ],
    "sim_binding": null,
    "sources": [
@@ -1027,10 +1094,15 @@
    "name_ar": "مفتاح الإلكترونيات (AVIONICS BUS 1/BUS 2)",
    "name_en": "Avionics switch (BUS 1 / BUS 2)",
    "desc_ar": "مفتاح مزدوج في اللوحة السفلى يصل الطاقة إلى ناقلي الإلكترونيات الأول والثاني. يبقى مطفأً أثناء تشغيل المحرك حتى لا تتعرض الأجهزة لتذبذب الجهد، ثم يُشغَّل بعد استقرار المحرك. بعد الرحلة يُطفأ قبل المفتاح الرئيسي.",
+   "desc_en": "A split switch on the lower panel that connects power to the first and second avionics buses. It stays off during engine start so the avionics are not exposed to voltage fluctuations, and it is turned on once the engine is running smoothly. After the flight it is turned off before the master switch.",
    "category": "switch",
    "checklist_steps": [
     "تأكد أنه مطفأ قبل تشغيل المحرك",
     "شغّله بعد تشغيل المحرك واستقراره"
+   ],
+   "checklist_steps_en": [
+    "Check that it is off before engine start.",
+    "Turn it on after the engine has started and is running smoothly."
    ],
    "sim_binding": null,
    "sources": [
@@ -1059,6 +1131,7 @@
    "name_ar": "لوحة التعتيم",
    "name_en": "Dimming panel",
    "desc_ar": "مجموعة مقابض دوارة في اللوحة السفلى تضبط شدة إضاءة الشاشات واللوحة والمنصة والإضاءة العامة. في الليل يخفضها الطيار إلى أقل سطوع مريح حتى يحافظ على رؤيته الليلية ويقلّ انعكاس الضوء على الزجاج.",
+   "desc_en": "A set of rotary knobs on the lower panel that adjust the brightness of the displays, the panel, the pedestal and the general lighting. At night the pilot turns them down to the lowest comfortable brightness to preserve night vision and reduce reflections on the windows.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1089,6 +1162,7 @@
    "name_ar": "زر فصل الطيار الآلي والتريم (A/P TRIM DISC)",
    "name_en": "Autopilot / trim disconnect",
    "desc_ar": "زر أحمر على مقبض عجلة التحكم من جهة الطيار. ضغطه يفصل الطيار الآلي، وإبقاؤه مضغوطاً يوقف التريم الكهربائي إن تحرك من تلقاء نفسه. يجب أن يعرف الطيار موضعه دون أن ينظر، لأنه أسرع طريقة لاستعادة التحكم اليدوي.",
+   "desc_en": "A red button on the pilot's control wheel grip. Pressing it disconnects the autopilot, and holding it down stops the electric trim if it starts running on its own. The pilot must know where it is without looking, because it is the fastest way to regain manual control.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1123,6 +1197,7 @@
    "name_ar": "مفتاح الإرسال (PTT)",
    "name_en": "Microphone push-to-talk switch",
    "desc_ar": "مفتاح ضغط على مقبض عجلة التحكم يرسل صوت الطيار عبر جهاز الاتصال المختار في لوحة الصوت ما دام مضغوطاً. قبل الضغط يستمع الطيار لحظة ليتأكد أن التردد غير مشغول، ويرفع إصبعه فور انتهاء كلامه حتى لا يحجب التردد عن غيره.",
+   "desc_en": "A push switch on the control wheel grip that transmits the pilot's voice on the COM radio selected on the audio panel for as long as it is held down. Before pressing it, the pilot listens for a moment to make sure the frequency is not in use, and lets go as soon as they finish talking so the frequency is not blocked for others.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1153,11 +1228,17 @@
    "name_ar": "مفاتيح الأضواء وتسخين البيتو",
    "name_en": "Light and pitot-heat switches",
    "desc_ar": "صف من المفاتيح القلابة في اللوحة السفلى يشغّل الأضواء الخارجية مثل المنارة وأضواء الهبوط والتدرج والملاحة والوميض، ومعها تسخين أنبوب بيتو. في طائرات 2011 وما بعدها يُذكر مفتاح ثلاثي للأضواء LAND/RECOG-TAXI/OFF. يشغّل الطيار المنارة قبل تشغيل المحرك، وتسخين البيتو عند الطيران في رطوبة مرئية قرب التجمد.",
+   "desc_en": "A row of rocker switches on the lower panel for the exterior lights, such as the beacon and the landing, taxi, navigation and strobe lights, together with the pitot heat. For 2011 and later aircraft, a three-position LAND/RECOG-TAXI/OFF light switch is described. The pilot turns the beacon on before engine start, and the pitot heat when flying in visible moisture near freezing.",
    "category": "switch",
    "checklist_steps": [
     "أطفئ المعدات الكهربائية قبل التشغيل",
     "شغّل المنارة قبل تشغيل المحرك",
     "شغّل أضواء الملاحة بعد التشغيل حسب الحاجة"
+   ],
+   "checklist_steps_en": [
+    "Turn electrical equipment off before engine start.",
+    "Turn the beacon on before engine start.",
+    "Turn the navigation lights on after start as needed."
    ],
    "sim_binding": null,
    "sources": [
@@ -1195,6 +1276,7 @@
    "name_ar": "عداد ساعات التشغيل",
    "name_en": "Hour meter",
    "desc_ar": "عداد صغير في اللوحة السفلى يسجّل وقت التشغيل بالساعات. يدوّن الطيار قراءته في سجل الرحلة قبل الإقلاع وبعد الهبوط، ويستعملها المشغّل للتأجير ومتابعة السجلات. قد تعتمد جداول الصيانة على عداد آخر حسب المشغّل.",
+   "desc_en": "A small meter on the lower panel that records operating time in hours. The pilot writes its reading in the flight log before takeoff and after landing, and the operator uses it for rental billing and record keeping. Depending on the operator, maintenance schedules may be based on a different meter.",
    "category": "other",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1216,6 +1298,7 @@
    "name_ar": "مقبض تدفئة المقصورة (CABIN HT)",
    "name_en": "Cabin heat knob",
    "desc_ar": "مقبض يُسحب لإدخال هواء ساخن إلى المقصورة، يُسخَّن بمروره حول غلاف كاتم صوت العادم. كلما سُحب أكثر زادت الحرارة، ويُدفع للداخل لإغلاقه. إذا شمّ الطيار رائحة عادم أو شعر بصداع أو نعاس يغلق التدفئة ويفتح الهواء البارد، لأن تسرب العادم قد يحمل أول أكسيد الكربون.",
+   "desc_en": "A knob you pull to let hot air into the cabin; the air is heated as it passes through a shroud around the exhaust muffler. The farther it is pulled, the more heat; push it in to close it. If the pilot smells exhaust or feels a headache or drowsiness, they close the heat and open the cabin air, because an exhaust leak can carry carbon monoxide.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1245,6 +1328,7 @@
    "name_ar": "مقبض هواء المقصورة (CABIN AIR)",
    "name_en": "Cabin air knob",
    "desc_ar": "مقبض بجانب مقبض التدفئة يُسحب لإدخال هواء خارجي بارد إلى المقصورة. يُمزج مع التدفئة للوصول إلى حرارة مريحة، ويُفتح كاملاً عند الشك في دخان أو أول أكسيد الكربون. يُغلق بدفعه للداخل.",
+   "desc_en": "A knob next to the cabin heat knob that you pull to let cool outside air into the cabin. It is mixed with the heat to reach a comfortable temperature, and opened fully if smoke or carbon monoxide is suspected. Push it in to close it.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1274,6 +1358,7 @@
    "name_ar": "مأخذ الطاقة في المقصورة",
    "name_en": "Cabin power outlet",
    "desc_ar": "مأخذ كهربائي في الجزء السفلي من اللوحة قرب المنصة يغذي أجهزة صغيرة مثل جهاز لوحي أو جهاز ملاحة محمول. حمله محدود، فلا تُوصل به أجهزة تسحب تياراً كبيراً. عند أي عطل كهربائي يفصل الطيار الأجهزة عنه لتخفيف الحمل.",
+   "desc_en": "A power outlet in the lower part of the panel near the pedestal that powers small devices such as a tablet or a portable navigation device. Its capacity is limited, so do not plug in devices that draw a lot of current. In any electrical failure, the pilot unplugs the devices from it to reduce the load.",
    "category": "other",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1304,6 +1389,7 @@
    "name_ar": "مقبس الصوت الإضافي (AUX AUDIO)",
    "name_en": "Auxiliary audio jack",
    "desc_ar": "مقبس صغير يُوصَل به مشغل صوت أو جهاز محمول ليُسمع صوته في السماعات. يُخفض أو يُفصل في الإقلاع والاقتراب والهبوط حتى لا يحجب نداءات البرج أو يشتت انتباه الطيار.",
+   "desc_en": "A small jack for connecting a music player or a portable device so its audio plays in the headsets. Turn it down or disconnect it for takeoff, approach and landing so it does not cover tower calls or distract the pilot.",
    "category": "other",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1330,6 +1416,7 @@
    "name_ar": "صمام مصدر الضغط الساكن البديل",
    "name_en": "Alternate static source valve",
    "desc_ar": "مقبض في اللوحة السفلى يُسحب عندما يشك الطيار في انسداد فتحات الضغط الساكن، فتأخذ الأجهزة الضغط من داخل المقصورة. ضغط المقصورة أقل قليلاً عادة، فيقرأ الارتفاع والسرعة أعلى من الحقيقة، ويُظهر مؤشر السرعة العمودية صعوداً لحظياً عند فتحه. بعد استعماله يرجع الطيار إلى جداول التصحيح في POH.",
+   "desc_en": "A knob on the lower panel that the pilot pulls when the static ports are suspected to be blocked, so the instruments take their static pressure from inside the cabin. Cabin pressure is usually slightly lower, so altitude and airspeed read higher than actual, and the vertical speed indicator shows a momentary climb when it is opened. After using it, the pilot refers to the correction tables in the POH.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1359,9 +1446,13 @@
    "name_ar": "قواطع الناقل الأساسي (ESS BUS)",
    "name_en": "Essential bus circuit breakers",
    "desc_ar": "مجموعة قواطع تحمي دوائر الناقل الأساسي (Essential bus)، وهو الناقل الذي يغذي أهم الأجهزة مثل الـPFD، وتغذيه البطارية الاحتياطية عند فقد الطاقة الرئيسية. القاطع المرتفع يعني أن دائرته فُصلت بسبب حمل زائد. لا يُعاد دفعه إلا وفق POH، لأن تكرار الدفع قد يخفي عطلاً خطيراً.",
+   "desc_en": "A group of circuit breakers protecting the circuits of the essential bus: the bus that powers the most important equipment, such as the PFD, and that the standby battery powers if main power is lost. A popped breaker means its circuit was opened by an overload. Reset it only as the POH directs, because pushing it in again and again can hide a serious fault.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1395,6 +1486,7 @@
    "name_ar": "مقبض إضاءة مصباح الخرائط",
    "name_en": "Chart light dimmer",
    "desc_ar": "مقبض يضبط شدة مصباح صغير يضيء الخرائط والأوراق على حجر الطيار في الليل. يبقيه الطيار خافتاً بما يكفي للقراءة دون أن يضعف رؤيته الليلية للخارج.",
+   "desc_en": "A knob that sets the brightness of a small light that illuminates charts and papers on the pilot's lap at night. The pilot keeps it just bright enough to read without degrading night vision outside.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1425,9 +1517,13 @@
    "name_ar": "قواطع ناقل الإلكترونيات 1 (AVN BUS 1)",
    "name_en": "Avionics bus 1 circuit breakers",
    "desc_ar": "قواطع تحمي الأجهزة المغذاة من ناقل الإلكترونيات الأول، الذي يصله نصف مفتاح AVIONICS الخاص به. إذا توقف جهاز من أجهزة هذا الناقل يفحص الطيار قاطعه أولاً. لا يُعاد دفع القاطع المرتفع إلا وفق POH.",
+   "desc_en": "Circuit breakers protecting the equipment powered from the first avionics bus, which its half of the AVIONICS switch connects. If a unit on this bus stops working, the pilot checks its breaker first. Reset a popped breaker only as the POH directs.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1457,9 +1553,13 @@
    "name_ar": "قواطع ناقل الإلكترونيات 2 (AVN BUS 2)",
    "name_en": "Avionics bus 2 circuit breakers",
    "desc_ar": "قواطع تحمي الأجهزة المغذاة من ناقل الإلكترونيات الثاني، الذي يصله نصف مفتاح AVIONICS الخاص به. إذا توقف جهاز من أجهزة هذا الناقل يفحص الطيار قاطعه أولاً. لا يُعاد دفع القاطع المرتفع إلا وفق POH.",
+   "desc_en": "Circuit breakers protecting the equipment powered from the second avionics bus, which its half of the AVIONICS switch connects. If a unit on this bus stops working, the pilot checks its breaker first. Reset a popped breaker only as the POH directs.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1489,9 +1589,13 @@
    "name_ar": "قواطع الناقل الكهربائي 1 (BUS 1)",
    "name_en": "Electrical bus 1 circuit breakers",
    "desc_ar": "قواطع تحمي الدوائر الموزعة على الناقل الكهربائي الأول من أحمال الطائرة. معرفة موضع كل قاطع تختصر وقت تشخيص العطل في الجو. لا يُعاد دفع القاطع المرتفع إلا وفق POH.",
+   "desc_en": "Circuit breakers protecting the aircraft load circuits distributed on the first electrical bus. Knowing where each breaker is shortens the time needed to diagnose a fault in flight. Reset a popped breaker only as the POH directs.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1521,9 +1625,13 @@
    "name_ar": "قواطع الناقل الكهربائي 2 (BUS 2)",
    "name_en": "Electrical bus 2 circuit breakers",
    "desc_ar": "قواطع تحمي الدوائر الموزعة على الناقل الكهربائي الثاني من أحمال الطائرة. معرفة موضع كل قاطع تختصر وقت تشخيص العطل في الجو. لا يُعاد دفع القاطع المرتفع إلا وفق POH.",
+   "desc_en": "Circuit breakers protecting the aircraft load circuits distributed on the second electrical bus. Knowing where each breaker is shortens the time needed to diagnose a fault in flight. Reset a popped breaker only as the POH directs.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1553,9 +1661,13 @@
    "name_ar": "قواطع التغذية المتبادلة (XFEED)",
    "name_en": "Cross-feed circuit breakers",
    "desc_ar": "قواطع تحمي خطوط التغذية التي تربط نواقل الكهرباء ببعضها، فتصل الطاقة إلى الأجهزة الأساسية من أكثر من طريق. سلامتها جزء من بقاء هذه الأجهزة عاملة إذا تعطل جزء من النظام. وظيفتها الدقيقة مشروحة في مخطط النظام الكهربائي في POH.",
+   "desc_en": "Circuit breakers protecting the feeder lines that connect the electrical buses to one another, so power reaches the essential equipment by more than one path. Keeping them intact is part of keeping this equipment working if part of the system fails. Their exact function is explained in the electrical system schematic in the POH.",
    "category": "circuit_breaker",
    "checklist_steps": [
     "تأكد أن كل القواطع مدفوعة للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that all circuit breakers are pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -1585,6 +1697,7 @@
    "name_ar": "الميكروفون اليدوي",
    "name_en": "Hand microphone",
    "desc_ar": "ميكروفون بسلك وزر إرسال، محفوظ عادة في حامل قرب المنصة. يستعمله الطيار احتياطياً إذا تعطلت سماعة الرأس أو ميكروفونها، فيضغط زره ويتكلم قريباً منه، ويسمع الرد من سماعة المقصورة إذا اختارها في لوحة الصوت.",
+   "desc_en": "A corded microphone with a transmit button, usually kept in a holder near the pedestal. The pilot uses it as a backup if the headset or its microphone fails: press its button and speak close to it, and hear the reply through the cabin speaker if it is selected on the audio panel.",
    "category": "radio",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1609,6 +1722,7 @@
    "name_ar": "مؤشر السرعة الجوية",
    "name_en": "Airspeed indicator",
    "desc_ar": "أول الأجهزة الستة في الصف العلوي على اليسار، يقيس الفرق بين ضغط أنبوب بيتو والضغط الساكن ويعرضه سرعةً جويةً مبينة. أقواسه: الأبيض {{fact:speed.arc_white}} لمدى القلابات، والأخضر {{fact:speed.arc_green}} للتشغيل العادي، والأصفر {{fact:speed.arc_yellow}} للهواء الهادئ فقط، والخط الأحمر عند {{fact:speed.redline}}. فيه نافذة بحلقة دوارة يحسب بها الطيار السرعة الحقيقية (TAS).",
+   "desc_en": "The first of the six basic instruments, at the left of the top row. It measures the difference between pitot pressure and static pressure and displays it as indicated airspeed. Its arcs: white {{fact:speed.arc_white}} for the flap operating range, green {{fact:speed.arc_green}} for normal operation, yellow {{fact:speed.arc_yellow}} for smooth air only, and the red line at {{fact:speed.redline}}. It has a window with a rotating ring that the pilot uses to work out true airspeed (TAS).",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "ias",
@@ -1642,6 +1756,7 @@
    "name_ar": "مؤشر الموقف (الأفق الصناعي)",
    "name_en": "Attitude indicator",
    "desc_ar": "في وسط الصف العلوي، جيروسكوب يديره نظام الفاكيوم ويعرض ميل الأنف وانعطاف الجناحين أمام خط أفق. هو المرجع الأساسي للموقف في الطيران بالأجهزة. إذا خرج ضغط الفاكيوم عن مداه الطبيعي {{fact:vac.normal}} قد ينحرف المؤشر ببطء دون إنذار واضح، فيقارنه الطيار دائماً بالأجهزة الأخرى.",
+   "desc_en": "In the middle of the top row: a gyro driven by the vacuum system that shows pitch and bank against a horizon line. It is the primary attitude reference in instrument flight. If the vacuum goes outside its normal range of {{fact:vac.normal}}, the indicator may drift slowly without a clear warning, so the pilot always cross-checks it against the other instruments.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "pitch",
@@ -1671,9 +1786,13 @@
    "name_ar": "مقياس الارتفاع",
    "name_en": "Altimeter",
    "desc_ar": "في أعلى يمين الأجهزة الستة، مقياس ضغط يعرض الارتفاع بثلاث إبر: الطويلة للمئات، والمتوسطة للآلاف، والقصيرة لعشرات الآلاف. في نافذة Kollsman يظهر ضغط الضبط، ويُغيَّر بالزر في أسفل يساره. يضبطه الطيار على ضغط المطار قبل الإقلاع وعلى ضغط المنطقة أثناء الرحلة.",
+   "desc_en": "At the top right of the six instruments: a pressure instrument that shows altitude with three pointers: the long one for hundreds, the medium one for thousands and the short one for tens of thousands. The pressure setting appears in the Kollsman window and is changed with the knob at its lower left. The pilot sets it to the airport pressure setting before takeoff and to the area pressure setting en route.",
    "category": "flight_instrument",
    "checklist_steps": [
     "اضبطه على ضغط المطار قبل الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Set it to the airport pressure setting before takeoff."
    ],
    "sim_binding": "alt",
    "sources": [
@@ -1702,6 +1821,7 @@
    "name_ar": "منسق الانعطاف",
    "name_en": "Turn coordinator",
    "desc_ar": "في أسفل يسار الأجهزة الستة، جيروسكوب كهربائي يعرض طائرة صغيرة تميل مع معدل الانعطاف، وتحتها أنبوب فيه كرة. عندما يحاذي جناح الطائرة الصغيرة العلامة يكون الانعطاف بالمعدل القياسي {{fact:phak.standard_rate}}. الكرة تبيّن الانزلاق، ويعيدها الطيار إلى الوسط بالدواسة في جهتها، ولأنه كهربائي يبقى عاملاً إذا تعطل الفاكيوم.",
+   "desc_en": "At the bottom left of the six instruments: an electric gyro showing a miniature airplane that banks with the rate of turn, with a tube containing a ball below it. When the miniature airplane's wing lines up with the index mark, the turn is at standard rate ({{fact:phak.standard_rate}}). The ball shows slip or skid, and the pilot centers it with rudder on the side the ball is on. Because it is electric, it keeps working if the vacuum fails.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "turn",
@@ -1731,9 +1851,13 @@
    "name_ar": "مؤشر الاتجاه",
    "name_en": "Heading indicator",
    "desc_ar": "في وسط الصف السفلي، جيروسكوب يديره الفاكيوم ويعرض الاتجاه دون أخطاء البوصلة أثناء الانعطاف والتسارع. لكنه ينحرف مع الوقت، فيعيد الطيار ضبطه على البوصلة المغناطيسية نحو كل {{fact:phak.hi_realign}} بالزر في أسفل يساره. الزر في أسفل يمينه يحرّك علامة الاتجاه المختار.",
+   "desc_en": "In the middle of the bottom row: a vacuum-driven gyro that shows heading without the compass errors in turns and acceleration. It does drift over time, though, so the pilot realigns it with the magnetic compass about every {{fact:phak.hi_realign}} using the knob at its lower left. The knob at its lower right moves the heading bug.",
    "category": "flight_instrument",
    "checklist_steps": [
     "اضبطه على البوصلة المغناطيسية قبل الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Align it with the magnetic compass before takeoff."
    ],
    "sim_binding": "hdg",
    "sources": [
@@ -1762,6 +1886,7 @@
    "name_ar": "مؤشر السرعة العمودية",
    "name_en": "Vertical speed indicator (VSI)",
    "desc_ar": "في أسفل يمين الأجهزة الستة، يعرض معدل الصعود أو النزول من سرعة تغيّر الضغط الساكن. يتأخر في إظهار المعدل الثابت بنحو {{fact:phak.vsi_lag}} بعد تغيير الموقف، لكنه يبيّن اتجاه التغيير فوراً. لذلك يضبط الطيار الموقف أولاً ثم يقرأ المعدل بعد أن يستقر.",
+   "desc_en": "At the bottom right of the six instruments: it shows the rate of climb or descent from how fast static pressure is changing. It lags by about {{fact:phak.vsi_lag}} after an attitude change before showing the steady rate, but it shows the direction of the change immediately. So the pilot sets the attitude first, then reads the rate once it has settled.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": "vs",
@@ -1791,9 +1916,13 @@
    "name_ar": "مقياس التيار والفاكيوم",
    "name_en": "Ammeter / vacuum gauge",
    "desc_ar": "عداد مزدوج في أسفل يسار اللوحة: نصفه مقياس تيار يبيّن هل البطارية تُشحن أم تُفرَّغ، ونصفه الآخر يبيّن ضغط الفاكيوم الذي يدير مؤشري الموقف والاتجاه. بعد التشغيل يجب أن يشير مقياس التيار إلى الشحن، وأن يبقى الفاكيوم ضمن {{fact:vac.normal}}. التفريغ المستمر في الطيران يدل غالباً على عطل في الشحن.",
+   "desc_en": "A dual gauge at the lower left of the panel: one half is an ammeter showing whether the battery is charging or discharging, and the other half shows the vacuum that drives the attitude and heading indicators. After start the ammeter should show a charge and the vacuum should stay within {{fact:vac.normal}}. A continuing discharge in flight usually points to a fault in the charging system.",
    "category": "engine_instrument",
    "checklist_steps": [
     "بعد التشغيل تأكد أن مقياس التيار يشير إلى الشحن"
+   ],
+   "checklist_steps_en": [
+    "After start, check that the ammeter shows a charge."
    ],
    "sim_binding": null,
    "sources": [
@@ -1830,6 +1959,7 @@
    "name_ar": "الساعة وحرارة الهواء ومقياس الجهد",
    "name_en": "Clock / OAT / voltmeter",
    "desc_ar": "جهاز رقمي صغير في أعلى يسار اللوحة يعرض الوقت ومؤقتاً للرحلة وحرارة الهواء الخارجي وجهد النظام الكهربائي، ويتنقل الطيار بين القراءات بأزراره. حرارة الهواء تهم لحساب الارتفاع الكثافي وتقدير خطر التجمد، والجهد يكشف مبكراً ضعف الشحن.",
+   "desc_en": "A small digital unit at the upper left of the panel that shows the time, a flight timer, outside air temperature and electrical system voltage; the pilot steps through the readings with its buttons. Air temperature matters for working out density altitude and judging icing risk, and the voltage reveals weak charging early.",
    "category": "other",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1855,9 +1985,13 @@
    "name_ar": "لوحة التنبيهات",
    "name_en": "Annunciator panel",
    "desc_ar": "صف صغير من الأضواء يلفت نظر الطيار إلى الأعطال. يضيء تنبيه VOLTS بالأحمر عندما ينخفض الجهد تحت {{fact:elec.low_volts}}، ويضيء تنبيه الفاكيوم (L VAC أو VAC R) بالكهرماني عندما ينخفض الفاكيوم تحت {{fact:vac.low_annunciation}}. عند أي تنبيه يتحقق الطيار من العداد المرتبط به ثم يتبع إجراء POH.",
+   "desc_en": "A small row of lights that draws the pilot's attention to faults. The VOLTS annunciator lights red when voltage falls below {{fact:elec.low_volts}}, and the vacuum annunciator (L VAC or VAC R) lights amber when vacuum falls below {{fact:vac.low_annunciation}}. For any annunciation, the pilot checks the related gauge, then follows the POH procedure.",
    "category": "other",
    "checklist_steps": [
     "بعد التشغيل تأكد من انطفاء تنبيه VOLTS"
+   ],
+   "checklist_steps_en": [
+    "After start, check that the VOLTS annunciator is off."
    ],
    "sim_binding": null,
    "sources": [
@@ -1886,6 +2020,7 @@
    "name_ar": "عداد دورات المحرك",
    "name_en": "Tachometer",
    "desc_ar": "يعرض دورات المحرك في الدقيقة، وهي المقياس الأساسي للقدرة مع مروحة ثابتة الخطوة. عليه قوس أخضر للتشغيل العادي وخط أحمر عند {{fact:engine.tach_redline}}. يضبط به الطيار القدرة في كل مرحلة، ويراقبه عند فحص المغناطيسين قبل الإقلاع.",
+   "desc_en": "Shows engine revolutions per minute, the primary power indication with a fixed-pitch propeller. It has a green arc for normal operation and a red line at {{fact:engine.tach_redline}}. The pilot sets power with it in every phase of flight and watches it during the magneto check before takeoff.",
    "category": "engine_instrument",
    "checklist_steps": [],
    "sim_binding": "rpm",
@@ -1923,9 +2058,13 @@
    "name_ar": "حرارة الزيت وضغطه",
    "name_en": "Oil temperature / pressure",
    "desc_ar": "عداد مزدوج يعرض حرارة زيت المحرك وضغطه. الضغط الطبيعي {{fact:oil.press_normal}} ولا يقل عن {{fact:oil.press_min}}، وأقصى حرارة {{fact:oil.temp_max_f}}. بعد التشغيل يجب أن يظهر ضغط الزيت خلال المهلة المذكورة في POH، وإلا يُطفأ المحرك فوراً.",
+   "desc_en": "A dual gauge showing engine oil temperature and pressure. Normal pressure is {{fact:oil.press_normal}} and must not drop below {{fact:oil.press_min}}, and the maximum temperature is {{fact:oil.temp_max_f}}. After start, oil pressure must indicate within the time given in the POH; otherwise shut the engine down immediately.",
    "category": "engine_instrument",
    "checklist_steps": [
     "بعد التشغيل تحقق من ظهور ضغط الزيت"
+   ],
+   "checklist_steps_en": [
+    "After start, check that oil pressure is indicating."
    ],
    "sim_binding": null,
    "sources": [
@@ -1958,6 +2097,7 @@
    "name_ar": "كمية الوقود يسار/يمين",
    "name_en": "Fuel quantity (L / R)",
    "desc_ar": "عداد مزدوج بإبرتين لخزاني الجناح الأيسر والأيمن. قراءاته تقريبية خصوصاً في الانعطاف والصعود، فلا يعتمد الطيار عليها وحدها: يرى الوقود بعينه داخل الخزانين قبل الطيران ويحسب الاستهلاك بالوقت. الوقود الصالح للاستعمال في الخزانين {{fact:fuel.usable}}.",
+   "desc_en": "A dual gauge with two pointers, for the left and right wing tanks. Its readings are approximate, especially in turns and climbs, so the pilot does not rely on them alone: the pilot checks the fuel visually inside both tanks before flight and tracks consumption by time. Usable fuel in both tanks is {{fact:fuel.usable}}.",
    "category": "engine_instrument",
    "checklist_steps": [],
    "sim_binding": null,
@@ -1991,6 +2131,7 @@
    "name_ar": "حرارة غاز العادم (EGT)",
    "name_en": "Exhaust gas temperature (EGT)",
    "desc_ar": "عداد يعرض حرارة غازات العادم الخارجة من الأسطوانة المقيسة. يستعمله الطيار لإفقار الخليط: يسحب مقبض الخليط ببطء فترتفع الحرارة حتى قمتها، ثم يضبط الخليط بالنسبة إلى القمة حسب طريقة POH.",
+   "desc_en": "A gauge showing the temperature of the exhaust gases leaving the measured cylinder. The pilot uses it to lean the mixture: pull the mixture control out slowly and the temperature rises to its peak, then set the mixture relative to the peak using the POH method.",
    "category": "engine_instrument",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2028,10 +2169,15 @@
    "name_ar": "مفاتيح الأضواء بقواطعها",
    "name_en": "Light switches / breakers",
    "desc_ar": "صف من المفاتيح القلابة في أسفل يسار اللوحة، يجمع كل منها المفتاح وقاطع الدائرة في قطعة واحدة، ويُرفع للأعلى للتشغيل. تشمل المنارة وأضواء الهبوط والتدرج والملاحة والوميض. يشغّل الطيار المنارة قبل التشغيل، وبقية الأضواء حسب الوقت والحاجة.",
+   "desc_en": "A row of rocker switches at the lower left of the panel; each combines the switch and its circuit breaker in one unit and is pushed up for ON. They include the beacon and the landing, taxi, navigation and strobe lights. The pilot turns the beacon on before engine start, and the other lights according to the time of day and need.",
    "category": "switch",
    "checklist_steps": [
     "أطفئ المعدات الكهربائية قبل التشغيل",
     "شغّل المنارة قبل تشغيل المحرك"
+   ],
+   "checklist_steps_en": [
+    "Turn electrical equipment off before engine start.",
+    "Turn the beacon on before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -2060,6 +2206,7 @@
    "name_ar": "تسخين أنبوب بيتو (PITOT HEAT)",
    "name_en": "Pitot heat switch",
    "desc_ar": "مفتاح في صف المفاتيح نفسه يشغّل سخاناً كهربائياً داخل أنبوب بيتو. يمنع الجليد من سد الأنبوب، لأن انسداده يجعل مؤشر السرعة يقرأ خطأ. يُشغَّل عند الطيران في رطوبة مرئية قرب التجمد، ويلاحظ الطيار عند تشغيله أثره على مقياس التيار.",
+   "desc_en": "A switch in the same row that turns on an electric heater inside the pitot tube. It keeps ice from blocking the tube, because a blocked tube makes the airspeed indicator read wrong. It is turned on when flying in visible moisture near freezing, and when switching it on the pilot notes its effect on the ammeter.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2093,6 +2240,7 @@
    "name_ar": "مصدر الضغط الساكن البديل",
    "name_en": "Alternate static source",
    "desc_ar": "مقبض تحت الخانق يُسحب عند انسداد فتحات الضغط الساكن الخارجية، فتأخذ الأجهزة الضغط من داخل المقصورة. لأن ضغط المقصورة أقل قليلاً يقرأ مقياس الارتفاع ومؤشر السرعة أعلى من الحقيقة، ويُظهر مؤشر السرعة العمودية صعوداً لحظياً. بعدها يرجع الطيار إلى جداول التصحيح في POH.",
+   "desc_en": "A knob below the throttle that is pulled when the external static ports are blocked, so the instruments take their static pressure from inside the cabin. Because cabin pressure is slightly lower, the altimeter and airspeed indicator read higher than actual, and the vertical speed indicator shows a momentary climb. The pilot then refers to the correction tables in the POH.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2122,6 +2270,7 @@
    "name_ar": "مقابض التعتيم",
    "name_en": "Dimmers",
    "desc_ar": "أربعة مقابض دوارة تضبط إضاءة واقي الوهج (GLARESHIELD) والمنصة (PEDESTAL) ولوحة الأجهزة (PANEL) وأجهزة الراديو (RADIO). يخفضها الطيار ليلاً إلى أقل سطوع مريح حفاظاً على رؤيته الليلية، ويتعرّف على مواضعها قبل الرحلة الليلية حتى لا يبحث عنها في الظلام.",
+   "desc_en": "Four rotary knobs, labeled GLARESHIELD, PEDESTAL, PANEL and RADIO, that adjust the lighting of the glareshield, the pedestal, the instrument panel and the radios. At night the pilot turns them down to the lowest comfortable brightness to preserve night vision, and learns where they are before a night flight so as not to search for them in the dark.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2147,6 +2296,7 @@
    "name_ar": "تدفئة وتهوية المقصورة",
    "name_en": "Cabin heat / cabin air",
    "desc_ar": "مقبضان يُسحبان: الأول يُدخل هواءً مسخّناً بمروره حول كاتم صوت العادم، والثاني يُدخل هواءً خارجياً بارداً، ويُمزجان للحصول على حرارة مريحة. إذا شمّ الطيار رائحة عادم أو شعر بصداع أو دوار يغلق التدفئة ويفتح الهواء البارد، لأن تسرب العادم قد يحمل أول أكسيد الكربون.",
+   "desc_en": "Two pull knobs: the first lets in air heated as it passes around the exhaust muffler, and the second lets in cool outside air; the two are mixed to get a comfortable temperature. If the pilot smells exhaust or feels a headache or dizziness, they close the heat and open the cool air, because an exhaust leak can carry carbon monoxide.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2176,9 +2326,13 @@
    "name_ar": "مجموعة أجهزة الراديو",
    "name_en": "Radio stack",
    "desc_ar": "مجموعة أجهزة في وسط اللوحة تضم لوحة صوت من طراز KMA-26 وجهاز اتصال وملاحة KX-155A وترانسبوندر KT-76C. يضبط منها الطيار ترددات البرج والملاحة ورمز الترانسبوندر بالمقابض والأزرار. التجهيز الفعلي يختلف من طائرة لأخرى، فيرجع الطيار إلى قائمة المعدات في POH.",
+   "desc_en": "A stack of units in the center of the panel, including a KMA-26 audio panel, a KX-155A NAV/COM radio and a KT-76C transponder. With their knobs and buttons the pilot sets the tower and navigation frequencies and the transponder code. The actual equipment varies from aircraft to aircraft, so the pilot refers to the equipment list in the POH.",
    "category": "radio",
    "checklist_steps": [
     "اضبط رمز الترانسبوندر ووضعه قبل الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Set the transponder code and mode before takeoff."
    ],
    "sim_binding": null,
    "sources": [
@@ -2213,6 +2367,7 @@
    "name_ar": "البوصلة المغناطيسية",
    "name_en": "Magnetic compass",
    "desc_ar": "بوصلة سائلة معلّقة في أعلى منتصف الزجاج الأمامي، تعمل دون كهرباء أو فاكيوم. تحتها بطاقة انحراف تبيّن التصحيح اللازم لكل اتجاه بسبب مغناطيسية الطائرة نفسها. تخطئ أثناء التسارع والانعطاف فتُقرأ في طيران مستقيم ثابت، وتُستعمل لضبط مؤشر الاتجاه في اللوحة الكلاسيكية ومرجعاً احتياطياً في لوحة NXi.",
+   "desc_en": "A liquid-filled compass mounted at the top center of the windshield; it works without electrical power or vacuum. Below it is a deviation card showing the correction needed on each heading because of the airplane's own magnetism. It errs during acceleration and turns, so it is read in straight, steady flight. It is used to set the heading indicator on the classic panel and as a backup reference on the NXi panel.",
    "category": "flight_instrument",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2239,9 +2394,13 @@
    "name_ar": "المفتاح الرئيسي (ALT/BAT)",
    "name_en": "Master switch (ALT / BAT)",
    "desc_ar": "مفتاح مزدوج في اللوحة السفلى على يسار الطيار: نصف BAT يصل البطارية بالنظام الكهربائي، ونصف ALT يشغّل المولد المتناوب. يُشغَّل النصفان معاً عادة، ويمكن إطفاء ALT وحده عند عطل في المولد. النصفان مترابطان، فلا يعمل ALT ما لم يكن BAT مشغلاً.",
+   "desc_en": "A split switch on the lower panel to the pilot's left: the BAT half connects the battery to the electrical system, and the ALT half turns the alternator on. Both halves are normally switched on together, and ALT can be turned off alone if the alternator fails. The two halves are interlocked, so ALT cannot be on unless BAT is on.",
    "category": "switch",
    "checklist_steps": [
     "تأكد أن منطقة المروحة خالية ثم شغّل MASTER"
+   ],
+   "checklist_steps_en": [
+    "Make sure the propeller area is clear, then turn MASTER on."
    ],
    "sim_binding": null,
    "sources": [
@@ -2275,10 +2434,15 @@
    "name_ar": "مفتاح الإشعال (MAGNETOS)",
    "name_en": "Ignition switch (MAGNETOS)",
    "desc_ar": "مفتاح يعمل بمفتاح معدني في اللوحة السفلى على يسار الطيار، ومواقعه {{fact:ignition.positions}}. يختار به الطيار المغناطيس العامل، ويديره إلى START لتشغيل المحرك فيعود بنابض إلى BOTH عند تركه، وفي فحص ما قبل الإقلاع يختبر كل مغناطيس وحده. وتشير معلومات سابقة إلى أن الإشعال الإلكتروني المزدوج صار قياسياً في طائرات Skyhawk الجديدة (سنة ذلك: {{fact:eis.skyhawk_standard_year}})، فقد يختلف شكل المفتاح وتسمياته فيها.",
+   "desc_en": "A key-operated switch on the lower panel to the pilot's left; its positions are {{fact:ignition.positions}}. With it the pilot selects the operating magneto, and turns it to START to start the engine; a spring returns it to BOTH when it is released. In the before-takeoff check, the pilot tests each magneto on its own. Earlier information indicates that dual electronic ignition has become standard on new Skyhawk aircraft (year: {{fact:eis.skyhawk_standard_year}}), so the shape and labels of the switch may differ on them.",
    "category": "switch",
    "checklist_steps": [
     "بعد التأكد من خلو منطقة المروحة أدره إلى START",
     "اتركه فور دوران المحرك فيعود إلى BOTH"
+   ],
+   "checklist_steps_en": [
+    "After making sure the propeller area is clear, turn it to START.",
+    "Release it as soon as the engine starts so it returns to BOTH."
    ],
    "sim_binding": null,
    "sources": [
@@ -2325,9 +2489,13 @@
    "name_ar": "الخانق (THROTTLE)",
    "name_en": "Throttle",
    "desc_ar": "مقبض في وسط اللوحة السفلى يُدفع إلى الأمام لزيادة قدرة المحرك ويُسحب إلى الخلف لإنقاصها. حوله قفل احتكاك (friction lock) يُشد حتى لا يتحرك المقبض بالاهتزاز. في لوحة NXi يوجد بجانبه زر GA.",
+   "desc_en": "A knob in the center of the lower panel, pushed forward to increase engine power and pulled back to reduce it. Around it is a friction lock that is tightened so vibration does not move the knob. On the NXi panel, the GA button is next to it.",
    "category": "control",
    "checklist_steps": [
     "افتحه فتحة صغيرة قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Open it slightly before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -2362,11 +2530,17 @@
    "name_ar": "الخليط (MIXTURE)",
    "name_en": "Mixture control",
    "desc_ar": "مقبض أحمر بجانب الخانق يضبط نسبة الوقود إلى الهواء. في وسطه زر قفل يُضغط قبل تحريكه مسافة كبيرة، ويمكن تدويره للضبط الدقيق. سحبه كاملاً إلى القطع (IDLE CUTOFF) يوقف تدفق الوقود ويطفئ المحرك، ويُفقر الخليط في الارتفاع وفق POH.",
+   "desc_en": "A red knob next to the throttle that sets the fuel-to-air ratio. In its center is a lock button that is pressed before moving it a long way, and the knob can be turned for fine adjustment. Pulling it fully out to IDLE CUTOFF stops the fuel flow and shuts the engine down; at altitude the mixture is leaned according to the POH.",
    "category": "control",
    "checklist_steps": [
     "ضعه على القطع قبل التشغيل",
     "قدّمه إلى الغني فور دوران المحرك",
     "للمحرك البارد: اتبع خطوات التحضير في POH"
+   ],
+   "checklist_steps_en": [
+    "Set it to idle cutoff before engine start.",
+    "Advance it to rich as soon as the engine starts.",
+    "For a cold engine: follow the preparation steps in the POH."
    ],
    "sim_binding": null,
    "sources": [
@@ -2401,9 +2575,13 @@
    "name_ar": "ذراع القلابات ومؤشرها",
    "name_en": "Flap lever and position indicator",
    "desc_ar": "ذراع كهربائي على يمين مقبض الخليط له موضع UP ومواضع {{fact:flaps.settings}}، وبجانبه مؤشر يبيّن الموضع الفعلي للقلابات. يضع الطيار الذراع في الموضع المطلوب فيحرّك المحرك الكهربائي القلابات حتى تصل إليه. أقصى انحراف {{fact:flaps.max}}، ولكل موضع حد سرعة لا يُتجاوز.",
+   "desc_en": "An electric lever to the right of the mixture control, with an UP position and positions at {{fact:flaps.settings}}, and an indicator next to it that shows the actual position of the flaps. The pilot moves the lever to the desired position and the electric motor drives the flaps until they reach it. Maximum deflection is {{fact:flaps.max}}, and each position has a speed limit that must not be exceeded.",
    "category": "control",
    "checklist_steps": [
     "تأكد أن القلابات للأعلى (UP) بعد التشغيل"
+   ],
+   "checklist_steps_en": [
+    "After start, check that the flaps are UP."
    ],
    "sim_binding": null,
    "sources": [
@@ -2438,9 +2616,13 @@
    "name_ar": "صمام قطع الوقود",
    "name_en": "Fuel shutoff valve",
    "desc_ar": "مقبض أحمر في أسفل المنصة قرب منتقي الوقود؛ دفعه للداخل يعني أن الوقود يتدفق إلى المحرك. يُسحب للخارج لقطع الوقود في الطوارئ مثل حريق المحرك. يتأكد الطيار قبل كل تشغيل أنه مدفوع بالكامل.",
+   "desc_en": "A red knob at the bottom of the pedestal near the fuel selector; pushed in, it lets fuel flow to the engine. It is pulled out to shut off the fuel in an emergency such as an engine fire. Before every engine start, the pilot checks that it is pushed fully in.",
    "category": "control",
    "checklist_steps": [
     "تأكد أنه مدفوع للداخل قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Check that it is pushed in before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -2479,9 +2661,13 @@
    "name_ar": "منتقي خزان الوقود",
    "name_en": "Fuel selector valve",
    "desc_ar": "مقبض دوار على أرضية المنصة بين المقعدين له ثلاثة مواقع: BOTH وLEFT وRIGHT. في التشغيل العادي يبقى على BOTH فيأخذ المحرك الوقود من الخزانين معاً. لا يوجد فيه موقع OFF في الطرازات الأحدث، والقطع يتم بصمام منفصل.",
+   "desc_en": "A rotary handle on the floor of the pedestal between the seats, with three positions: BOTH, LEFT and RIGHT. In normal operation it stays on BOTH, so the engine takes fuel from both tanks together. On newer models it has no OFF position; the fuel is shut off with a separate valve.",
    "category": "control",
    "checklist_steps": [
     "ضعه على BOTH قبل التشغيل"
+   ],
+   "checklist_steps_en": [
+    "Set it to BOTH before engine start."
    ],
    "sim_binding": null,
    "sources": [
@@ -2520,9 +2706,13 @@
    "name_ar": "عجلة الموازنة ومؤشرها",
    "name_en": "Elevator trim wheel and indicator",
    "desc_ar": "عجلة عمودية في المنصة تُدار إلى الأمام لخفض الأنف وإلى الخلف لرفعه، وبجانبها مؤشر يبيّن موضع لسان الموازنة وعلامة الإقلاع. تخفف الموازنة الضغط الذي يبذله الطيار على عجلة التحكم بعد كل تغيير في السرعة أو القدرة. في لوحة NXi يوجد أيضاً تريم كهربائي بمفتاح على عجلة التحكم.",
+   "desc_en": "A vertical wheel in the pedestal, rolled forward for nose down and back for nose up, with an indicator beside it that shows the trim tab position and the takeoff mark. Trim relieves the pressure the pilot holds on the control wheel after every change in airspeed or power. The NXi panel also has electric trim, with a switch on the control wheel.",
    "category": "control",
    "checklist_steps": [
     "قبل الإقلاع: اضبطه على علامة الإقلاع"
+   ],
+   "checklist_steps_en": [
+    "Before takeoff: set it to the takeoff mark."
    ],
    "sim_binding": null,
    "sources": [
@@ -2548,10 +2738,15 @@
    "name_ar": "فرامل الوقوف",
    "name_en": "Parking brake",
    "desc_ar": "مقبض في أسفل اللوحة من جهة الطيار. لتثبيتها يضغط الطيار على أعلى الدواستين ثم يسحب المقبض ويديره، ولتحريرها يعيده إلى الداخل. يتأكد من تحريرها قبل بدء التدرج.",
+   "desc_en": "A handle at the bottom of the panel on the pilot's side. To set the brake, the pilot presses the tops of both rudder pedals, then pulls the handle out and turns it; to release it, the pilot returns the handle in. The pilot makes sure it is released before starting to taxi.",
    "category": "control",
    "checklist_steps": [
     "اختبر الفرامل ثم ثبّت فرامل الوقوف قبل التشغيل",
     "حرّرها قبل بدء التدرج"
+   ],
+   "checklist_steps_en": [
+    "Test the brakes, then set the parking brake before engine start.",
+    "Release it before starting to taxi."
    ],
    "sim_binding": null,
    "sources": [
@@ -2581,9 +2776,13 @@
    "name_ar": "عجلة التحكم",
    "name_en": "Control wheel",
    "desc_ar": "عجلة أمام كل مقعد تُدار يميناً ويساراً لتحريك الجُنيحين، وتُدفع وتُسحب لتحريك دفة الارتفاع. على مقبض الطيار في لوحة NXi مفتاح الإرسال (PTT)، ومفتاح CWS لتجاوز الطيار الآلي مؤقتاً، وزر فصل الطيار الآلي والتريم، ومفتاح التريم الكهربائي. قبل الإقلاع يحرّكها الطيار إلى أقصى مداها في كل اتجاه ليتأكد أنها حرة وتتحرك بالاتجاه الصحيح.",
+   "desc_en": "A wheel in front of each seat, turned right and left to move the ailerons and pushed and pulled to move the elevator. On the NXi panel, the pilot's grip carries the push-to-talk (PTT) switch, the CWS button for overriding the autopilot temporarily, the autopilot and trim disconnect button, and the electric trim switch. Before takeoff, the pilot moves it to the full limit of travel in every direction to make sure the controls are free and move in the correct direction.",
    "category": "control",
    "checklist_steps": [
     "قبل الإقلاع: تأكد أن أدوات التحكم حرة وتتحرك بالاتجاه الصحيح"
+   ],
+   "checklist_steps_en": [
+    "Before takeoff: check that the flight controls are free and move in the correct direction."
    ],
    "sim_binding": null,
    "sources": [
@@ -2613,6 +2812,7 @@
    "name_ar": "مفتاح جهاز ELT عن بُعد",
    "name_en": "ELT remote switch",
    "desc_ar": "مفتاح صغير يتحكم بجهاز إرسال تحديد الموقع في الطوارئ (ELT) المركّب في مؤخرة الطائرة، فيسمح باختباره أو تشغيله يدوياً من المقعد. يقع أعلى وسط لوحة المساعد في اللوحة الكلاسيكية، وفي اللوحة السفلى في لوحة NXi. يرسل الجهاز على {{fact:elt.freqs_im}} حسب دليل 2004، ويُتوقع أن تحمل الطائرات الحالية جهازاً أحدث بتردد آخر: {{fact:elt.freq_406}}.",
+   "desc_en": "A small switch that controls the emergency locator transmitter (ELT) installed in the rear of the airplane, so it can be tested or activated manually from the seat. On the classic panel it is at the top center of the copilot's side of the panel, and on the NXi panel it is on the lower panel. According to the 2004 manual the unit transmits on {{fact:elt.freqs_im}}, and current aircraft are expected to carry a newer unit on another frequency: {{fact:elt.freq_406}}.",
    "category": "switch",
    "checklist_steps": [],
    "sim_binding": null,
