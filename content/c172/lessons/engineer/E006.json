@@ -78,7 +78,7 @@
    "heading": "التسجيل والمسؤولية",
    "heading_en": "Recording and responsibility",
    "text": "بعد التنفيذ يُدوَّن قيد صيانة للعمل (الدرس E005)، ويُحدَّث سجل حالة التوجيهات: رقم التوجيه وتاريخ مراجعته، وطريقة الامتثال، وتاريخ التنفيذ والوقت في الخدمة (Time in service)، وموعد الإجراء التالي إن كان متكرراً. ويبقى المالك أو المشغّل المسؤول الأول عن الامتثال، حتى إن الطيار نفسه يُسأل عن التوجيهات في معيار اختبار الطيار الخاص.",
-   "text_en": "After compliance, a maintenance entry is made for the work (lesson E005), and the directive status record is updated: the directive number and its revision date, the method of compliance, the date of compliance and the time in service, and the time of the next action if it is recurring. The owner or operator remains primarily responsible for compliance, and even the pilot is tested on directives under the private pilot test standard."
+   "text_en": "After compliance, a maintenance entry is made for the work (lesson E005), and the directive status record is updated: the directive number and its revision date, the method of compliance, the date of compliance and the time in service, and the time of the next action if it is recurring. The owner or operator remains primarily responsible for compliance, and even the pilot is tested on directives in the Private Pilot Airman Certification Standards."
   },
   {
    "type": "steps",
