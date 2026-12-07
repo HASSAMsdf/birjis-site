@@ -20,7 +20,7 @@
  ],
  "objectives_en": [
   "Determine when the airplane is actually clear of the runway, and why the after-landing checklist waits until then.",
-  "Apply the 172S engine shutdown sequence in their own words, knowing that the reference is their airplane's POH checklist.",
+  "Apply the 172S engine shutdown sequence and explain it in their own words, knowing that the reference is their airplane's POH checklist.",
   "Protect the passengers and the people around the airplane from the propeller on arrival and when getting out.",
   "Secure the airplane with the control lock, wheel chocks, tie-downs and covers.",
   "Perform the postflight inspection, and record and report discrepancies."
@@ -133,7 +133,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "بدء القائمة على المدرج. والتوقف قبل تجاوز علامة الانتظار. وعبور مدرج آخر عند الخروج دون إذن. والاكتفاء بفرامل الوقوف بدل الحواجز والربط. ونزول الركاب والمروحة تدور. ونسيان المفتاح الرئيسي فتفرغ البطارية. وعدم تسجيل عيب لأنه «صغير».",
-   "text_en": "Starting the checklist on the runway. Stopping before crossing the holding position marking. Crossing another runway on the way out without a clearance. Relying on the parking brake instead of chocks and tie-downs. Letting passengers out while the propeller is turning. Forgetting the master switch, so the battery runs down. Not recording a discrepancy because it is “minor.”"
+   "text_en": "Starting the checklist on the runway. Stopping before crossing the holding position marking. Crossing another runway on the way out without a clearance. Relying on the parking brake instead of chocks and tie-downs. Letting passengers out while the propeller is turning. Forgetting to turn off the master switch, so the battery runs down. Not recording a discrepancy because it is “minor.”"
   },
   {
    "type": "text",

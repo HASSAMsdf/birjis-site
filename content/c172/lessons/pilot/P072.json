@@ -21,7 +21,7 @@
  "objectives_en": [
   "Explain why preparing the fuel-injected IO-360-L2A engine differs from a carbureted engine, and why there is no carburetor heat in the 172S checklist.",
   "Prepare the cockpit and the airplane's position for a safe start, with attention to the propeller and to the people and obstacles around it.",
-  "Apply the cold-engine starting sequence in their own words, knowing that the reference is their airplane's POH checklist.",
+  "Apply the cold-engine starting sequence and explain it in their own words, knowing that the reference is their airplane's POH checklist.",
   "Distinguish a hot start from a flooded engine and know the logic behind each.",
   "Decide to shut the engine down immediately when the oil pressure does not rise or a fire appears."
  ],
@@ -154,7 +154,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "نسيان تقديم الخليط بعد اشتغال المحرك فيتوقف. وتحضير محرك ساخن من باب العادة فيُغمر. وترك مضخة الوقود الإضافية تعمل بعد التحضير. وإبقاء المفتاح على START بعد الاشتغال. وتشغيل الإلكترونيات قبل التشغيل. وإدارة بادئ التشغيل مدة طويلة متصلة. وبدء التشغيل دون النظر حول الطائرة أو دون تثبيت الفرامل. والانشغال بالشاشات عن ضغط الزيت في اللحظات الأولى.",
-   "text_en": "Forgetting to advance the mixture after the engine starts, so it stops. Priming a hot engine out of habit, so it floods. Leaving the auxiliary fuel pump on after priming. Holding the switch at START after the engine starts. Turning on the avionics before the start. Running the starter for a long continuous period. Starting without looking around the airplane or without setting the brakes. Being busy with the displays instead of the oil pressure in the first moments."
+   "text_en": "Forgetting to advance the mixture after the engine starts, so it stops. Priming a hot engine out of habit, so it floods. Leaving the auxiliary fuel pump on after priming. Holding the switch at START after the engine starts. Turning on the avionics before the start. Running the starter for a long continuous period. Starting without looking around the airplane or without setting the brakes. Focusing on the displays instead of the oil pressure in the first few moments."
   },
   {
    "type": "text",
@@ -285,7 +285,7 @@
     "Increase the RPM to raise the pressure",
     "Wait for the oil to warm up, then taxi",
     "Shut the engine down immediately with the mixture and ask for a maintenance inspection",
-    "Taxi to the holding point and watch it there"
+    "Taxi to the runway holding position and watch it there"
    ],
    "answer": 2,
    "explain_ar": "غياب ضغط الزيت يعني أن المحرك يدور بلا تزييت كافٍ، وكل ثانية تزيد الضرر. رفع الدورات أو الانتظار أو التدرج يزيد الخطر. أوقف المحرك وابحث عن السبب مع الصيانة.",

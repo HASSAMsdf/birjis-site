@@ -201,13 +201,13 @@
    ],
    "choices_en": [
     "As soon as you start moving, after a short distance",
-    "When you reach the holding point before the runway",
+    "When you reach the holding position short of the runway",
     "Only after landing, because the brakes are not used before takeoff",
     "At the first tight turn you come to"
    ],
    "answer": 0,
    "explain_ar": "الغرض أن تعرف أن الفرامل تعمل قبل أن تحتاجها فعلاً، ولذلك يكون الاختبار بعد بدء الحركة مباشرة وفي مكان آمن. الانتظار حتى نقطة الانتظار أو أول منعطف يعني أنك قد تكتشف العطل حين لا يبقى مجال.",
-   "explain_en": "The aim is to know that the brakes work before you actually need them, so the test comes right after you start moving, in a safe place. Waiting until the holding point or the first turn means you may discover the fault when there is no room left."
+   "explain_en": "The aim is to know that the brakes work before you actually need them, so the test comes right after you start moving, in a safe place. Waiting until the holding position or the first turn means you may discover the fault when there is no room left."
   },
   {
    "q_ar": "تجد نفسك تضغط الفرامل باستمرار لتمنع الطائرة من التسارع في ممر مستوٍ. ما المشكلة وما الحل؟",

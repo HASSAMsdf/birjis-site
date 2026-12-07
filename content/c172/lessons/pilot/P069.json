@@ -87,7 +87,7 @@
     "Wing trailing edges: the aileron and flaps are free of damage, their hinges and actuating arms are secure, and the aileron moves freely and opposite to the other aileron.",
     "Wings: remove the tie-down, and check the strut, the skin, the wingtip and its lights, and the leading edge for dents. Then the fuel: check the quantity visually, make sure the cap is secure, and take the samples (lesson P070).",
     "Main wheels: the tire is properly inflated with no wear or cracks, and there are no brake fluid stains around the brake.",
-    "Nose: the oil level, leaks, the cooling air inlets free of nests, a clean air filter, the propeller and spinner free of nicks or cracks, and the nose gear strut, its tire and the shimmy damper in good condition.",
+    "Nose: check the oil level and look for leaks; the cooling air inlets are free of nests, the air filter is clean, the propeller and spinner are free of nicks or cracks, and the nose gear strut, its tire and the shimmy damper are in good condition.",
     "Left side: the static port is clean. Under the left wing: remove the pitot tube cover and make sure the tube is not blocked, and that the fuel vent line opening is clear. On its leading edge: the stall warning opening is clean; test it the way your instructor teaches you."
    ]
   },
@@ -271,7 +271,7 @@
    ],
    "answer": 3,
    "explain_ar": "حسب IM لا يُشغَّل المحرك تحت هذه الكمية، والزيت يجب أن يكون من النوع والدرجة المعتمدين لا أي زيت متوفر.",
-   "explain_en": "According to the IM, the engine is not operated below this quantity, and the oil must be of the approved type and grade, not just any oil that happens to be available."
+   "explain_en": "According to the IM, the engine is not to be operated below this quantity, and the oil must be of the approved type and grade, not just any oil that happens to be available."
   },
   {
    "q_ar": "لماذا لا تقف في مسار المروحة ولا تديرها باليد أثناء الفحص؟",
