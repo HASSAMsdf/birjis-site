@@ -47,13 +47,13 @@ export default async (req, context) => {
     const m = new URL(req.url).pathname.match(/^\/api\/(lesson|part)\/(\d)\/([A-Za-z0-9_\-]{1,80})$/); if (!m || req.method !== "GET") return json(404, { error: "not_found" });
     const [, kind, s, id] = m, sec = Number(s), P = paid();
     if (kind === "lesson") {
-      const L = sec === 1 ? P.lessons[id] : null; if (!L) return json(404, { error: "not_found" });
+      const L = sec === 1 && own(P.lessons, id) ? P.lessons[id] : null; if (!L || typeof L !== "object") return json(404, { error: "not_found" });   // own key only: an inherited name (__proto__, constructor) is 404
       if (!L.free) { const a = await allowed(req, sec); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: sec }); }
       const terms = Object.fromEntries((L.key_terms || []).filter((t) => P.glossary?.[t]).map((t) => [t, P.glossary[t]]));
       return json(200, { lesson: L, facts: factsOf(L, P), glossary: terms, sources: sourcesOf(L, P), draft: L.status === "draft" });
     }
     if (sec !== 1) return json(404, { error: "not_found" });
-    const p = P.parts[id]; if (!p) return json(404, { error: "not_found" });
+    const p = own(P.parts, id) ? P.parts[id] : null; if (!p || typeof p !== "object") return json(404, { error: "not_found" });
     const a = await allowed(req, 1); if (a.code === 401) return json(401, { error: "signin" }); if (a.code === 402) return json(402, { error: "subscribers_only", section: 1 });
     return json(200, { part: p, facts: factsOf(p, P) });
   } catch (e) { console.error("content", e?.message); return json(500, { error: "server" }); }

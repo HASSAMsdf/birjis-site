@@ -62,6 +62,11 @@ r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(
 await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "revoked entitlement is refused");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: ADM }); ok(r.st === 200, "admin can read paid content");
+// a lesson or part id is looked up as the bundle's own key: an inherited name (hasOwnProperty, constructor, __proto__) is 404, never a
+// 500 or an empty 200 (it was P.lessons[id] / P.parts[id] on plain objects)
+{ let nf = 0; for (const k of ["lesson", "part"]) for (const x of ["hasOwnProperty", "constructor", "__proto__", "toString", "valueOf"]) {
+    const y = await call(fns.content, `/api/${k}/1/${x}`, undefined, { cookie: ADM }); if (y.st === 404 && y.j.error === "not_found" && y.cc === "private, no-store") nf++; else console.log("inherited id", k, x, y.st, JSON.stringify(y.j).slice(0, 80)); }
+  ok(nf === 10, "/api/lesson/1 and /api/part/1: an inherited name as the id (hasOwnProperty, constructor, __proto__, …) -> 404 (private, no-store)"); }
 // the texts of the cockpit's subscriber modes (GET /api/cockpit/1, content/c172/cockpit-modes.json): section 1 or an admin, private, no free variant
 { const CK = "/api/cockpit/1", has = (x) => JSON.stringify(x.j || {}).includes(CK_SECRET) || JSON.stringify(x.j || {}).includes(CK_EN_SECRET), pv = (x) => x.cc === "private, no-store";
   let k = await call(fns.content, CK); ok(k.st === 401 && k.j.error === "signin" && !has(k) && pv(k), "cockpit mode texts without sign-in -> 401 (private, no-store)");
