@@ -6,7 +6,10 @@
  "order": 90,
  "title_ar": "تسوية المروحة وتتبعها وموازنتها",
  "title_en": "Propeller dressing, track, balance and spinner",
- "ata": ["61", "61-10"],
+ "ata": [
+  "61",
+  "61-10"
+ ],
  "level": "advanced",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,21 +18,33 @@
   "أن يميّز الموازنة الساكنة في الورشة من الموازنة الديناميكية على الطائرة، ومتى يُلجأ إلى كل منهما.",
   "أن يقيّم أثر مخروط المروحة وحاجزه على التوازن والسلامة، ويوثّق كل عمل في السجلات."
  ],
+ "objectives_en": [
+  "Explain the principle of dressing nicks in a blade, and why its limits come from the propeller manufacturer's data alone.",
+  "Describe how to check the track of the two blades and the causes of an out-of-track condition, without values from memory.",
+  "Distinguish static balancing in the shop from dynamic balancing on the airplane, and when each one is used.",
+  "Evaluate the effect of the spinner and its bulkhead on balance and safety, and document every task in the records."
+ ],
  "summary_ar": "تسوية حزوز شفرات مروحة سيسنا 172S وتتبع الشفرتين والموازنة الساكنة والديناميكية ومخروط المروحة لمهندس الصيانة: المبادئ والطرق والأخطاء الشائعة، والحدود كلها من بيانات صانع المروحة.",
+ "summary_en": "Dressing nicks in Cessna 172S propeller blades, blade track, static and dynamic balancing, and the spinner, for the maintenance engineer: the principles, the methods and the common mistakes, with every limit taken from the propeller manufacturer's data.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "طيار يعود من رحلة قصيرة ويقول: «في الطائرة اهتزاز لم يكن أمس». قبل أيام نُعِّم حزّ في إحدى الشفرتين، واستُبدل مخروط متشقق. المروحة كتلة تدور بسرعة كبيرة، وأي فرق صغير بين جانبيها يتحول إلى قوة تهز المحرك كل دورة، فتتعب قاعدة المحرك والعادم والأغطية والأجهزة مع الوقت. في E089 تعلمت كيف تجد العيب؛ هنا نتعلم مبادئ معالجته وضبط المروحة بعده: التسوية، والتتبع، والموازنة، والمخروط. نعتمد كتاب فنيي صيانة المحركات (PP) في الفصل السابع، وAC 43.13-1B في الفصل الثامن، بكلماتنا. وكل حد رقمي في هذا الموضوع من بيانات صانع المروحة لطرازها، فلا ننقل هنا أي حد."
+   "heading_en": "Why does it matter?",
+   "text": "طيار يعود من رحلة قصيرة ويقول: «في الطائرة اهتزاز لم يكن أمس». قبل أيام نُعِّم حزّ في إحدى الشفرتين، واستُبدل مخروط متشقق. المروحة كتلة تدور بسرعة كبيرة، وأي فرق صغير بين جانبيها يتحول إلى قوة تهز المحرك كل دورة، فتتعب قاعدة المحرك والعادم والأغطية والأجهزة مع الوقت. في E089 تعلمت كيف تجد العيب؛ هنا نتعلم مبادئ معالجته وضبط المروحة بعده: التسوية، والتتبع، والموازنة، والمخروط. نعتمد كتاب فنيي صيانة المحركات (PP) في الفصل السابع، وAC 43.13-1B في الفصل الثامن، بكلماتنا. وكل حد رقمي في هذا الموضوع من بيانات صانع المروحة لطرازها، فلا ننقل هنا أي حد.",
+   "text_en": "A pilot returns from a short flight and says: \"There is a vibration in the airplane that wasn't there yesterday.\" A few days earlier a nick on one of the blades was blended, and a cracked spinner was replaced. The propeller is a mass turning at high speed, and any small difference between its two sides becomes a force that shakes the engine on every revolution, so the engine mount, the exhaust, the cowlings and the instruments fatigue over time. In E089 you learned how to find the defect; here we learn the principles of correcting it and adjusting the propeller afterward: dressing, track, balance and the spinner. We rely on the Aviation Maintenance Technician Handbook—Powerplant (PP), Chapter Seven, and AC 43.13-1B, Chapter Eight, in our own words. Every numerical limit on this subject comes from the propeller manufacturer's data for its model, so we do not quote any limit here."
   },
   {
    "type": "text",
    "heading": "التسوية: إزالة أقل ما يمكن",
-   "text": "تسوية الحزّ، أو التنعيم (Blending, ATA 61)، تعني إزالة معدن قليل حول العيب حتى يصبح تجويفاً ناعماً متدرجاً بلا زوايا حادة ولا خدوش عرضية، فيتوزع الإجهاد على مساحة أكبر بدل أن يتركز في قاع الحزّ. الفكرة أن تستبدل عيباً حاداً خطراً بتجويف واسع ضحل آمن.\n\nلكن لكل تسوية حدوداً: أين يُسمح بها على الشفرة، فالقرب من الجذر والطرف له قواعد خاصة؛ وكم عمقها؛ وكم يُسمح أن ينقص عرض الشفرة وسمكها؛ وكم يُسمح أن ينقص القطر الاسمي {{fact:prop.diameter}} بعد إصلاح الأطراف. هذه كلها من دليل صانع المروحة لطرازها، وما يتجاوزها يذهب إلى محطة إصلاح معتمدة (Repair station)."
+   "heading_en": "Dressing: remove as little as possible",
+   "text": "تسوية الحزّ، أو التنعيم (Blending, ATA 61)، تعني إزالة معدن قليل حول العيب حتى يصبح تجويفاً ناعماً متدرجاً بلا زوايا حادة ولا خدوش عرضية، فيتوزع الإجهاد على مساحة أكبر بدل أن يتركز في قاع الحزّ. الفكرة أن تستبدل عيباً حاداً خطراً بتجويف واسع ضحل آمن.\n\nلكن لكل تسوية حدوداً: أين يُسمح بها على الشفرة، فالقرب من الجذر والطرف له قواعد خاصة؛ وكم عمقها؛ وكم يُسمح أن ينقص عرض الشفرة وسمكها؛ وكم يُسمح أن ينقص القطر الاسمي {{fact:prop.diameter}} بعد إصلاح الأطراف. هذه كلها من دليل صانع المروحة لطرازها، وما يتجاوزها يذهب إلى محطة إصلاح معتمدة (Repair station).",
+   "text_en": "Dressing a nick, or blending (ATA 61), means removing a little metal around the defect until it becomes a smooth, gradual cavity with no sharp corners and no cross scratches, so that the stress spreads over a larger area instead of concentrating at the bottom of the nick. The idea is to replace a sharp, dangerous defect with a wide, shallow, safe cavity.\n\nBut every dressing has limits: where on the blade it is allowed, since areas near the root and the tip have special rules; how deep it may go; how much the blade width and thickness may be reduced; and how much the nominal diameter of {{fact:prop.diameter}} may be reduced after tip repairs. All of these come from the propeller manufacturer's manual for its model, and anything beyond them goes to a certificated repair station."
   },
   {
    "type": "steps",
    "title": "التسوية خطوة خطوة (المبدأ)",
+   "title_en": "Dressing step by step (the principle)",
    "items": [
     "قِس العيب وحدد مكانه وقارنه بحدود صانع المروحة؛ إن تجاوزها فلا تسوية في الساحة.",
     "أزل المعدن بمبرد ناعم يدوياً، بحركات تمتد على طول الحافة، حتى يختفي قاع الحزّ ويتدرج التجويف بسلاسة إلى السطح حوله.",
@@ -37,123 +52,232 @@
     "افحص بعدسة مكبرة، واستعمل الفحص بالسائل النافذ (Liquid penetrant inspection, ATA 51) إن بقي شك في شق.",
     "أعد حماية السطح من التآكل (Corrosion, ATA 51) بالمعالجة والطلاء اللذين يحددهما صانع المروحة.",
     "سجّل المكان والحجم والعمل في سجل المروحة، ليعرف من بعدك كم بقي من حدود الشفرة."
+   ],
+   "items_en": [
+    "Measure the defect, locate it and compare it with the propeller manufacturer's limits; if it exceeds them, there is no dressing in the field.",
+    "Remove the metal by hand with a fine file, using strokes that run along the edge, until the bottom of the nick disappears and the cavity blends smoothly into the surrounding surface.",
+    "Smooth it with fine abrasive paper, making the final strokes along the blade, not across it, because a cross scratch is the start of a new crack.",
+    "Inspect with a magnifying glass, and use liquid penetrant inspection (ATA 51) if any doubt about a crack remains.",
+    "Restore the surface's protection against corrosion (ATA 51) with the treatment and paint the propeller manufacturer specifies.",
+    "Record the location, the size and the work in the propeller logbook, so that whoever comes after you knows how much of the blade's limits remains."
    ]
   },
   {
    "type": "text",
    "heading": "التتبع: هل تسير الشفرتان في المسار نفسه؟",
-   "text": "تتبع الشفرات (Blade track, ATA 61) يقارن موضع طرفي الشفرتين في أثناء الدوران. الطريقة المعروفة: تُثبت الطائرة بالأسافين ويؤمَّن المحرك، ويوضع مؤشر ثابت على حامل قرب طرف الشفرة في أدنى نقطة من دورانها، ثم تُدار المروحة باليد بحذر وتُعلَّم نقطة مرور كل طرف، ويُقارن الفرق بما يسمح به صانع المروحة.\n\nإن خرج التتبع فابحث أولاً عن الأسباب البسيطة: مروحة غير جالسة تماماً على الشفة، أو جسم غريب أو طلاء بين سطحي التلامس، أو براغي غير مشدودة بالتساوي. ثم انحراف دوراني (Runout, ATA 61) في شفة عمود المرفق نفسها، وأخيراً شفرة منحنية. والشفرة المنحنية لا تُقوَّم في الساحة، بل تذهب إلى محطة إصلاح معتمدة."
+   "heading_en": "Track: do both blades follow the same path?",
+   "text": "تتبع الشفرات (Blade track, ATA 61) يقارن موضع طرفي الشفرتين في أثناء الدوران. الطريقة المعروفة: تُثبت الطائرة بالأسافين ويؤمَّن المحرك، ويوضع مؤشر ثابت على حامل قرب طرف الشفرة في أدنى نقطة من دورانها، ثم تُدار المروحة باليد بحذر وتُعلَّم نقطة مرور كل طرف، ويُقارن الفرق بما يسمح به صانع المروحة.\n\nإن خرج التتبع فابحث أولاً عن الأسباب البسيطة: مروحة غير جالسة تماماً على الشفة، أو جسم غريب أو طلاء بين سطحي التلامس، أو براغي غير مشدودة بالتساوي. ثم انحراف دوراني (Runout, ATA 61) في شفة عمود المرفق نفسها، وأخيراً شفرة منحنية. والشفرة المنحنية لا تُقوَّم في الساحة، بل تذهب إلى محطة إصلاح معتمدة.",
+   "text_en": "Blade track (ATA 61) compares the positions of the two blade tips as they rotate. The usual method: the airplane is chocked and the engine made safe, a fixed pointer on a stand is placed near the blade tip at the lowest point of its rotation, then the propeller is turned carefully by hand, the point where each tip passes is marked, and the difference is compared with what the propeller manufacturer allows.\n\nIf the track is out, first look for the simple causes: a propeller not fully seated on the flange, a foreign object or paint between the contact surfaces, or bolts not torqued evenly. Then runout (ATA 61) of the crankshaft flange itself, and finally a bent blade. A bent blade is not straightened in the field; it goes to a certificated repair station."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة والمخروط وعمود المرفق وقاعدة المحرك التي يتعبها الاهتزاز",
-   "parts": ["propeller", "spinner", "crankshaft", "engine_mount"],
+   "label_en": "Show on the airplane: the propeller, the spinner, the crankshaft, and the engine mount that vibration fatigues",
+   "parts": [
+    "propeller",
+    "spinner",
+    "crankshaft",
+    "engine_mount"
+   ],
    "mode": "explode"
   },
   {
    "type": "text",
    "heading": "الموازنة الساكنة والديناميكية",
-   "text": "الموازنة الساكنة للمروحة (Static balance, ATA 61) تُجرى في ورشة المراوح على حامل موازنة، والمروحة وحدها خارج الطائرة: إن مال جانب إلى الأسفل فهو أثقل. تُجرى عادة بعد العَمرة أو الإصلاح الكبير، ولا تُجرى في الساحة.\n\nأما الموازنة الديناميكية (Dynamic balance) فتُجرى على الطائرة والمحرك يعمل، فتقيس المجموعة الدوارة كلها: المروحة والمخروط وحاجزه والبراغي وما يدور من المحرك. يُركّب حساس اهتزاز على المحرك قرب المروحة، وحساس بصري يرى علامة عاكسة على إحدى الشفرتين ليعرف موضعها، فيحسب جهاز تحليل الاهتزاز (Vibration analyzer, ATA 61) مقدار الاختلال واتجاهه، ويقترح ثقلاً وموضعاً. تُركّب الأثقال على حاجز المخروط الخلفي (Spinner bulkhead) بالمواضع والقطع والطريقة التي يعتمدها صانع المروحة أو الطائرة، ثم يُعاد التشغيل للتأكد. وحد الاهتزاز المقبول من تعليمات الصانع والجهاز، والنتيجة تُسجَّل بمقدار الأثقال ومواضعها."
+   "heading_en": "Static and dynamic balancing",
+   "text": "الموازنة الساكنة للمروحة (Static balance, ATA 61) تُجرى في ورشة المراوح على حامل موازنة، والمروحة وحدها خارج الطائرة: إن مال جانب إلى الأسفل فهو أثقل. تُجرى عادة بعد العَمرة أو الإصلاح الكبير، ولا تُجرى في الساحة.\n\nأما الموازنة الديناميكية (Dynamic balance) فتُجرى على الطائرة والمحرك يعمل، فتقيس المجموعة الدوارة كلها: المروحة والمخروط وحاجزه والبراغي وما يدور من المحرك. يُركّب حساس اهتزاز على المحرك قرب المروحة، وحساس بصري يرى علامة عاكسة على إحدى الشفرتين ليعرف موضعها، فيحسب جهاز تحليل الاهتزاز (Vibration analyzer, ATA 61) مقدار الاختلال واتجاهه، ويقترح ثقلاً وموضعاً. تُركّب الأثقال على حاجز المخروط الخلفي (Spinner bulkhead) بالمواضع والقطع والطريقة التي يعتمدها صانع المروحة أو الطائرة، ثم يُعاد التشغيل للتأكد. وحد الاهتزاز المقبول من تعليمات الصانع والجهاز، والنتيجة تُسجَّل بمقدار الأثقال ومواضعها.",
+   "text_en": "Static propeller balancing (ATA 61) is done in a propeller shop on a balancing stand, with the propeller alone, off the airplane: if one side drops, it is heavier. It is usually done after an overhaul or a major repair, and it is not done in the field.\n\nDynamic balancing, on the other hand, is done on the airplane with the engine running, so it measures the whole rotating assembly: the propeller, the spinner and its bulkhead, the bolts and the rotating parts of the engine. A vibration sensor is mounted on the engine near the propeller, and an optical sensor watches a reflective mark on one of the blades to know its position; the vibration analyzer (ATA 61) then calculates the amount and direction of the imbalance and suggests a weight and a location. The weights are installed on the rear spinner bulkhead at the locations, with the parts and by the method approved by the propeller or airplane manufacturer, and the engine is run again to confirm. The acceptable vibration limit comes from the instructions of the manufacturer and of the instrument, and the result is recorded with the amount and locations of the weights."
   },
   {
    "type": "text",
    "heading": "المخروط جزء من الكتلة الدوارة",
-   "text": "مخروط المروحة (Spinner, ATA 61) يبدو غطاء تجميلياً، لكنه يدور بسرعة المروحة. استبداله أو تركيبه في موضع مختلف يغيّر التوازن، ولذلك يُعاد غالباً إلى الموضع نفسه بعلامات المحاذاة. وإن رأيت المخروط يتمايل وهو يدور ببطء فهذا انحراف دوراني يدل على حاجز مشوه أو تركيب غير صحيح. والشقوق تبدأ حول ثقوب البراغي وعند فتحات الشفرتين، وفي الحاجز الخلفي الذي يحمل أثقال الموازنة. لا يطير مخروط ببراغي ناقصة، ولا يُصلح إلا ببيانات صانعه."
+   "heading_en": "The spinner is part of the rotating mass",
+   "text": "مخروط المروحة (Spinner, ATA 61) يبدو غطاء تجميلياً، لكنه يدور بسرعة المروحة. استبداله أو تركيبه في موضع مختلف يغيّر التوازن، ولذلك يُعاد غالباً إلى الموضع نفسه بعلامات المحاذاة. وإن رأيت المخروط يتمايل وهو يدور ببطء فهذا انحراف دوراني يدل على حاجز مشوه أو تركيب غير صحيح. والشقوق تبدأ حول ثقوب البراغي وعند فتحات الشفرتين، وفي الحاجز الخلفي الذي يحمل أثقال الموازنة. لا يطير مخروط ببراغي ناقصة، ولا يُصلح إلا ببيانات صانعه.",
+   "text_en": "The propeller spinner (ATA 61) looks like a cosmetic cover, but it turns at propeller speed. Replacing it, or installing it in a different position, changes the balance, which is why it is usually reinstalled in the same position using alignment marks. If you see the spinner wobble as it turns slowly, that is runout, and it indicates a distorted bulkhead or incorrect installation. Cracks start around the screw holes and at the blade cutouts, and in the rear bulkhead that carries the balance weights. A spinner does not fly with missing screws, and it is repaired only with its manufacturer's data."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "التشغيل لأجل الموازنة",
-   "text": "الموازنة الديناميكية تعني تشغيل المحرك وأسلاك الحساسات ممتدة قرب المروحة. ثبّت كل سلك بعيداً عن قوس الدوران، وتأكد من الأسافين وربط الطائرة، ولا يقترب أحد من المروحة حتى يتوقف المحرك ويُطفأ الإشعال. وعند تدوير المروحة باليد للتتبع، عاملها كأنها قادرة على الدوران."
+   "title_en": "Engine runs for balancing",
+   "text": "الموازنة الديناميكية تعني تشغيل المحرك وأسلاك الحساسات ممتدة قرب المروحة. ثبّت كل سلك بعيداً عن قوس الدوران، وتأكد من الأسافين وربط الطائرة، ولا يقترب أحد من المروحة حتى يتوقف المحرك ويُطفأ الإشعال. وعند تدوير المروحة باليد للتتبع، عاملها كأنها قادرة على الدوران.",
+   "text_en": "Dynamic balancing means running the engine with sensor cables routed close to the propeller. Secure every cable well away from the propeller arc, check the chocks and the airplane's tie-downs, and let no one approach the propeller until the engine has stopped and the ignition is off. And when you turn the propeller by hand for tracking, treat it as if it could start."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: دورات المحرك التي تُضبط عليها قراءة الموازنة",
+   "label_en": "Show in the cockpit: the engine RPM at which the balancing reading is taken",
    "panel": "nxi",
-   "hotspots": ["eis_strip", "throttle"]
+   "hotspots": [
+    "eis_strip",
+    "throttle"
+   ]
   },
   {
    "type": "check",
    "q_ar": "نُعِّم حزّ صغير في شفرة ضمن الحدود، وبعده بأيام استُبدل المخروط، ثم ظهر اهتزاز جديد. بأي ترتيب تبحث؟",
-   "a_ar": "تركيب المخروط ومحاذاته وانحرافه الدوراني وبراغيه أولاً، ثم جلوس المروحة وتتبعها، ثم الموازنة الديناميكية حسب بيانات الصانع إن بقي الاهتزاز."
+   "q_en": "A small nick in a blade was blended within limits, a few days later the spinner was replaced, and then a new vibration appeared. In what order do you look?",
+   "a_ar": "تركيب المخروط ومحاذاته وانحرافه الدوراني وبراغيه أولاً، ثم جلوس المروحة وتتبعها، ثم الموازنة الديناميكية حسب بيانات الصانع إن بقي الاهتزاز.",
+   "a_en": "The spinner's installation, alignment, runout and screws first; then the propeller's seating and track; then dynamic balancing per the manufacturer's data if the vibration remains."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تسوية بلا مقارنة بحدود الصانع، أو بأداة تترك خدوشاً عرضية.\n\nثانياً: علاج الاهتزاز بأثقال على المخروط قبل فحص التتبع والتركيب.\n\nثالثاً: تقويم شفرة منحنية في الساحة.\n\nرابعاً: تركيب المخروط في موضع مختلف دون إعادة فحص التوازن.\n\nخامساً: عدم تسجيل التسوية والأثقال، فيضيع تاريخ المروحة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تسوية بلا مقارنة بحدود الصانع، أو بأداة تترك خدوشاً عرضية.\n\nثانياً: علاج الاهتزاز بأثقال على المخروط قبل فحص التتبع والتركيب.\n\nثالثاً: تقويم شفرة منحنية في الساحة.\n\nرابعاً: تركيب المخروط في موضع مختلف دون إعادة فحص التوازن.\n\nخامساً: عدم تسجيل التسوية والأثقال، فيضيع تاريخ المروحة.",
+   "text_en": "First: dressing without comparing with the manufacturer's limits, or with a tool that leaves cross scratches.\n\nSecond: treating vibration with weights on the spinner before checking track and installation.\n\nThird: straightening a bent blade in the field.\n\nFourth: installing the spinner in a different position without rechecking the balance.\n\nFifth: not recording the dressing and the weights, so the propeller's history is lost."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التسوية تزيل أقل ما يمكن لتحوّل الحزّ الحاد إلى تجويف ناعم، ضمن حدود صانع المروحة فقط. والتتبع يكشف الشفرة المنحنية والتركيب غير الصحيح، فابدأ بالأسباب البسيطة. والموازنة الساكنة في الورشة، والديناميكية على الطائرة للمجموعة الدوارة كلها. والمخروط جزء من هذه المجموعة. وكل عمل يُسجَّل، وكل حد من الصانع."
+   "heading_en": "Summary",
+   "text": "التسوية تزيل أقل ما يمكن لتحوّل الحزّ الحاد إلى تجويف ناعم، ضمن حدود صانع المروحة فقط. والتتبع يكشف الشفرة المنحنية والتركيب غير الصحيح، فابدأ بالأسباب البسيطة. والموازنة الساكنة في الورشة، والديناميكية على الطائرة للمجموعة الدوارة كلها. والمخروط جزء من هذه المجموعة. وكل عمل يُسجَّل، وكل حد من الصانع.",
+   "text_en": "Dressing removes as little as possible to turn a sharp nick into a smooth cavity, within the propeller manufacturer's limits only. Tracking reveals a bent blade or incorrect installation, so start with the simple causes. Static balancing is done in the shop; dynamic balancing is done on the airplane, for the whole rotating assembly. The spinner is part of that assembly. Every task is recorded, and every limit comes from the manufacturer."
   }
  ],
- "key_terms": ["blending", "blade_track", "runout", "propeller_static_balance", "dynamic_balance", "vibration_analyzer", "spinner", "spinner_bulkhead", "liquid_penetrant", "repair_station", "maintenance_record", "corrosion"],
- "facts_used": ["prop.diameter"],
- "parts": ["propeller", "spinner", "crankshaft", "engine_mount", "engine_io360", "cowling_baffling"],
- "cockpit": ["eis_strip", "throttle"],
+ "key_terms": [
+  "blending",
+  "blade_track",
+  "runout",
+  "propeller_static_balance",
+  "dynamic_balance",
+  "vibration_analyzer",
+  "spinner",
+  "spinner_bulkhead",
+  "liquid_penetrant",
+  "repair_station",
+  "maintenance_record",
+  "corrosion"
+ ],
+ "facts_used": [
+  "prop.diameter"
+ ],
+ "parts": [
+  "propeller",
+  "spinner",
+  "crankshaft",
+  "engine_mount",
+  "engine_io360",
+  "cowling_baffling"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle"
+ ],
  "quiz": [
   {
    "q_ar": "من أين تأتي حدود تسوية حزّ في شفرة مروحة 172S: مكانه وعمقه وما يُسمح بإزالته؟",
+   "q_en": "Where do the limits for dressing a nick in a 172S propeller blade come from: its location, its depth and how much may be removed?",
    "choices_ar": [
     "من بيانات صانع المروحة لطرازها",
     "من خبرة الفني بمراوح مشابهة",
     "من دليل الطيار POH",
     "من حدود أي مروحة معدنية بالقطر نفسه"
    ],
+   "choices_en": [
+    "From the propeller manufacturer's data for its model",
+    "From the technician's experience with similar propellers",
+    "From the Pilot's Operating Handbook (POH)",
+    "From the limits of any metal propeller of the same diameter"
+   ],
    "answer": 0,
-   "explain_ar": "الحدود تخص تصميم الشفرة ومادتها وطرازها، فلا تُنقل من مروحة أخرى ولا من الذاكرة. ما يتجاوزها يذهب إلى محطة إصلاح معتمدة."
+   "explain_ar": "الحدود تخص تصميم الشفرة ومادتها وطرازها، فلا تُنقل من مروحة أخرى ولا من الذاكرة. ما يتجاوزها يذهب إلى محطة إصلاح معتمدة.",
+   "explain_en": "The limits belong to the blade's design, material and model, so they are not carried over from another propeller or from memory. Anything beyond them goes to a certificated repair station."
   },
   {
    "q_ar": "ماذا يقارن فحص تتبع الشفرات؟",
+   "q_en": "What does a blade track check compare?",
    "choices_ar": [
     "وزن الشفرتين",
     "عرض الشفرتين عند الجذر",
     "زاوية الشفرة عند الجذر",
     "موضع مرور طرفي الشفرتين بالنسبة لمؤشر ثابت أثناء تدوير المروحة"
    ],
+   "choices_en": [
+    "The weight of the two blades",
+    "The width of the two blades at the root",
+    "The blade angle at the root",
+    "Where the two blade tips pass relative to a fixed pointer as the propeller is turned"
+   ],
    "answer": 3,
-   "explain_ar": "الشفرتان في مروحة سليمة مركّبة جيداً تمران بالموضع نفسه تقريباً. الفرق الزائد يدل على انحناء أو تركيب غير صحيح أو انحراف في الشفة."
+   "explain_ar": "الشفرتان في مروحة سليمة مركّبة جيداً تمران بالموضع نفسه تقريباً. الفرق الزائد يدل على انحناء أو تركيب غير صحيح أو انحراف في الشفة.",
+   "explain_en": "On a sound, properly installed propeller, the two blades pass at nearly the same position. An excessive difference indicates a bend, incorrect installation or runout at the flange."
   },
   {
    "q_ar": "ظهر فرق في التتبع مباشرة بعد إعادة تركيب المروحة. ما أول ما يُفحص قبل اتهام الشفرة؟",
+   "q_en": "A track difference appeared right after the propeller was reinstalled. What is checked first, before blaming the blade?",
    "choices_ar": [
     "تقويم الشفرة الخارجة عن المسار",
     "جلوس المروحة على الشفة ونظافة سطحي التلامس وتساوي شد البراغي حسب بيانات الصانع",
     "إضافة ثقل على حاجز المخروط",
     "ضغط الإطارات الأمامية"
    ],
+   "choices_en": [
+    "Straightening the blade that is out of track",
+    "The propeller's seating on the flange, the cleanliness of the contact surfaces and even bolt torque per the manufacturer's data",
+    "Adding a weight to the spinner bulkhead",
+    "The front tire pressure"
+   ],
    "answer": 1,
-   "explain_ar": "بعد التركيب مباشرة يكون السبب الأرجح في التركيب نفسه: جسم غريب أو طلاء بين السطحين، أو شد غير متساوٍ."
+   "explain_ar": "بعد التركيب مباشرة يكون السبب الأرجح في التركيب نفسه: جسم غريب أو طلاء بين السطحين، أو شد غير متساوٍ.",
+   "explain_en": "Right after installation, the most likely cause lies in the installation itself: a foreign object or paint between the surfaces, or uneven torque."
   },
   {
    "q_ar": "ما الذي يميز الموازنة الديناميكية عن الموازنة الساكنة للمروحة؟",
+   "q_en": "What distinguishes dynamic balancing from static balancing of a propeller?",
    "choices_ar": [
     "الديناميكية تُجرى على المروحة وحدها على حامل في الورشة",
     "لا فرق بينهما إلا في الاسم",
     "الديناميكية تُجرى على الطائرة والمحرك يعمل، بحساس اهتزاز وحساس يحدد موضع الشفرة، فتقيس المجموعة الدوارة كلها",
     "الساكنة تحتاج تشغيل المحرك بكامل الخانق"
    ],
+   "choices_en": [
+    "Dynamic balancing is done on the propeller alone, on a stand in the shop",
+    "There is no difference between them except the name",
+    "Dynamic balancing is done on the airplane with the engine running, using a vibration sensor and a sensor that locates the blade, so it measures the whole rotating assembly",
+    "Static balancing requires running the engine at full throttle"
+   ],
    "answer": 2,
-   "explain_ar": "الساكنة للمروحة وحدها خارج الطائرة. الديناميكية تشمل المروحة والمخروط وحاجزه وما يدور من المحرك، وهي ما يشعر به الطيار اهتزازاً."
+   "explain_ar": "الساكنة للمروحة وحدها خارج الطائرة. الديناميكية تشمل المروحة والمخروط وحاجزه وما يدور من المحرك، وهي ما يشعر به الطيار اهتزازاً.",
+   "explain_en": "Static balancing is for the propeller alone, off the airplane. Dynamic balancing includes the propeller, the spinner and its bulkhead, and the rotating parts of the engine, and it is what the pilot feels as vibration."
   },
   {
    "q_ar": "بعد استبدال مخروط المروحة ظهر اهتزاز جديد. ما المنطق الصحيح؟",
+   "q_en": "After the propeller spinner was replaced, a new vibration appeared. What is the correct logic?",
    "choices_ar": [
     "المخروط لا يؤثر في التوازن، فابحث في المحرك فقط",
     "أضف ثقلاً على الحاجز في أي موضع حتى يخف الاهتزاز",
     "تجنّب الدورات العالية في الطيران حتى الفحص السنوي",
     "افحص تركيبه ومحاذاته وانحرافه الدوراني وحالته، ثم الموازنة الديناميكية حسب بيانات الصانع إن لزم"
    ],
+   "choices_en": [
+    "The spinner does not affect balance, so look at the engine only",
+    "Add a weight to the bulkhead anywhere until the vibration eases",
+    "Avoid high RPM in flight until the annual inspection",
+    "Check its installation, alignment, runout and condition, then do dynamic balancing per the manufacturer's data if needed"
+   ],
    "answer": 3,
-   "explain_ar": "المخروط جزء من الكتلة الدوارة. التركيب الصحيح أولاً، ثم القياس، والأثقال لا توضع إلا بالطريقة والمواضع المعتمدة."
+   "explain_ar": "المخروط جزء من الكتلة الدوارة. التركيب الصحيح أولاً، ثم القياس، والأثقال لا توضع إلا بالطريقة والمواضع المعتمدة.",
+   "explain_en": "The spinner is part of the rotating mass. Correct installation comes first, then measurement, and weights are installed only by the approved method and at the approved locations."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 7 (Propellers: blade repair, track, static and dynamic balancing)"},
-  {"id": "AC43.13", "loc": "Chapter 8 (propellers section) (verify)"},
-  {"id": "P43D", "loc": "(h)"},
-  {"id": "IM", "loc": "Section 1"}
+  {
+   "id": "PP",
+   "loc": "Chapter 7 (Propellers: blade repair, track, static and dynamic balancing)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8 (propellers section) (verify)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(h)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

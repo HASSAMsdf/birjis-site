@@ -21,26 +21,40 @@
   "أن يصف كيف قد يختلف فحص الإشعال قبل الإقلاع، ولماذا تؤخذ طريقته وقيمه من POH الطائرة نفسها.",
   "أن يوضح أن تركيب إشعال إلكتروني في طائرة أقدم تعديل يحتاج بيانات معتمدة، غالباً شهادة نوع إضافية."
  ],
+ "objectives_en": [
+  "Identify the ignition system to expect in the airplane in front of you: magnetos in older 172S airplanes and most of the fleet, and standard dual electronic ignition in new airplanes, according to earlier research that is still being verified.",
+  "Explain the principle of electronic ignition: the position sensor, the circuit, the coils and variable timing, and compare it with the magneto.",
+  "Identify the most important question for any electronic system: where it gets its power, and what the backup is if the airplane's electrical power is lost.",
+  "Describe how the pre-takeoff ignition check may differ, and why its method and values are taken from that airplane's own POH.",
+  "Explain that installing electronic ignition in an older airplane is a modification that requires approved data, often a supplemental type certificate."
+ ],
  "summary_ar": "الإشعال الإلكتروني المزدوج لمحركات لايكومنغ لمهندس سيسنا 172: المغانيط في معظم الأسطول، والنظام الإلكتروني قياسياً في الطائرات الجديدة حسب بحث سابق، واختلافه عن المغناطيس في الطاقة والتوقيت والفحص، وتركيبه في الطائرات الأقدم ببيانات معتمدة.",
+ "summary_en": "Lycoming dual electronic ignition for the Cessna 172 engineer: magnetos in most of the fleet, the electronic system as standard in new airplanes according to earlier research, how it differs from the magneto in power, timing and checks, and its installation in older airplanes with approved data.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر نفسه قد تقف طائرتان من 172S: واحدة صُنعت قبل سنوات وفي محركها مغانيط، وأخرى جديدة خرجت من المصنع بلا مغانيط أصلاً. إن عاملت الثانية كما تعامل الأولى، في الصيانة أو في فحص التشغيل، فقد تخطئ في أمر يمس السلامة. لذلك يبدأ هذا الدرس بسؤال بسيط: أي نظام إشعال في الطائرة التي أمامك؟\n\nمعظم الأسطول الذي ستصونه، ومنه طائرات 172S الأقدم التي يصفها دليل المعلومات IM، يعمل محركها {{fact:engine.model}} بالمغانيط (Magneto, ATA 74): عددها {{fact:ignition.magnetos}}، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، كما في الدرسين E083 وE084.\n\nأما الطائرات الجديدة فحسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني مزدوج من صانع المحرك لايكومنغ قياسياً بدل المغانيط في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}}، وجاء مع هذه المرحلة الإصدار السابع لبرمجيات G1000 NXi (System Release 7). فالحكم يأتي من الطائرة نفسها: لوحة بياناتها ورقمها التسلسلي ودليلها وسجلاتها، لا من الانطباع.\n\nوتنبيه في التسمية: الاختصار EIS هنا يعني نظام الإشعال الإلكتروني (Electronic Ignition System)، ولا تخلطه بشريط مؤشرات المحرك على الشاشة الذي يحمل الاختصار نفسه (Engine Indication System)."
+   "heading_en": "Why does it matter?",
+   "text": "في الهنجر نفسه قد تقف طائرتان من 172S: واحدة صُنعت قبل سنوات وفي محركها مغانيط، وأخرى جديدة خرجت من المصنع بلا مغانيط أصلاً. إن عاملت الثانية كما تعامل الأولى، في الصيانة أو في فحص التشغيل، فقد تخطئ في أمر يمس السلامة. لذلك يبدأ هذا الدرس بسؤال بسيط: أي نظام إشعال في الطائرة التي أمامك؟\n\nمعظم الأسطول الذي ستصونه، ومنه طائرات 172S الأقدم التي يصفها دليل المعلومات IM، يعمل محركها {{fact:engine.model}} بالمغانيط (Magneto, ATA 74): عددها {{fact:ignition.magnetos}}، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، كما في الدرسين E083 وE084.\n\nأما الطائرات الجديدة فحسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني مزدوج من صانع المحرك لايكومنغ قياسياً بدل المغانيط في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات سيسنا المكبسية الجديدة منذ {{fact:eis.standard_year}}، وجاء مع هذه المرحلة الإصدار السابع لبرمجيات G1000 NXi (System Release 7). فالحكم يأتي من الطائرة نفسها: لوحة بياناتها ورقمها التسلسلي ودليلها وسجلاتها، لا من الانطباع.\n\nوتنبيه في التسمية: الاختصار EIS هنا يعني نظام الإشعال الإلكتروني (Electronic Ignition System)، ولا تخلطه بشريط مؤشرات المحرك على الشاشة الذي يحمل الاختصار نفسه (Engine Indication System).",
+   "text_en": "Two 172S airplanes may stand in the same hangar: one built years ago with magnetos on its engine, and a new one that left the factory with no magnetos at all. If you treat the second like the first, in maintenance or in the run-up, you may get something wrong that affects safety. That is why this lesson starts with a simple question: which ignition system is in the airplane in front of you?\n\nMost of the fleet you will maintain, including the older 172S airplanes described in the Information Manual (IM), has a {{fact:engine.model}} engine fired by magnetos (ATA 74): there are {{fact:ignition.magnetos}} of them, and each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs, as in lessons E083 and E084.\n\nAs for new airplanes, according to earlier research that is still being verified, a dual electronic ignition system from the engine manufacturer, Lycoming, replaced the magnetos as standard in new Skyhawks starting in {{fact:eis.skyhawk_standard_year}}, and then in Cessna's other new piston airplanes starting in {{fact:eis.standard_year}}; this phase came with the seventh G1000 NXi software release (System Release 7). So the answer comes from the airplane itself: its data plate, serial number, manual and records, not from an impression.\n\nA note on naming: the abbreviation EIS here means Electronic Ignition System; do not confuse it with the engine indication strip on the display, which carries the same abbreviation (Engine Indication System)."
   },
   {
    "type": "diagram",
    "diagram": "ignition_system",
-   "caption": "الأساس الذي نقارن به: مغناطيسان يديرهما المحرك، لكل منهما شمعة في كل أسطوانة، ومفتاح الإشعال يطفئ كل مغناطيس بوصله بالأرض."
+   "caption": "الأساس الذي نقارن به: مغناطيسان يديرهما المحرك، لكل منهما شمعة في كل أسطوانة، ومفتاح الإشعال يطفئ كل مغناطيس بوصله بالأرض.",
+   "caption_en": "The baseline we compare against: two engine-driven magnetos, each with one spark plug in every cylinder, and an ignition switch that shuts off each magneto by grounding it."
   },
   {
    "type": "text",
    "heading": "كيف يعمل الإشعال الإلكتروني؟",
-   "text": "يتناول كتاب فنيي صيانة المحركات (PP) أنظمة الإشعال في الفصل الرابع. الفكرة العامة للإشعال الإلكتروني (Electronic ignition): لا نقاط قاطع ميكانيكية ولا مغناطيس (Magneto) دوار. يعرف النظام موضع المحرك من حساس موضع عمود المرفق (Crank position sensor, ATA 74) أو حساس مشابه، وتقرر دائرة إلكترونية لحظة الشرارة، ثم يولّد ملف الإشعال (Ignition coil, ATA 74) الجهد العالي ويرسله عبر الأسلاك إلى الشمعات.\n\nولأن الدائرة هي التي تقرر اللحظة، يمكن أن يكون التوقيت متغيراً (Variable ignition timing) حسب الدورات وحمل المحرك، بدل زاوية ثابتة تُضبط على المغناطيس. المبدأ العام: شرارة متأخرة عند التشغيل، فلا حاجة إلى وصلة الدفع (Impulse coupling, ATA 74)، وتوقيت أكثر تقدماً حين يسمح الحمل، فيحترق الخليط بكفاءة أعلى. ولا نقاط تتآكل فينزاح التوقيت مع الساعات.\n\nوكلمة «المزدوج» تعني أن الفكرة القديمة باقية: نظامان مستقلان، إن تعطل أحدهما بقي الآخر يشعل المحرك. أما قيم التوقيت ومنحنياته فمن وثائق الصانع، لا من هذا الدرس."
+   "heading_en": "How does electronic ignition work?",
+   "text": "يتناول كتاب فنيي صيانة المحركات (PP) أنظمة الإشعال في الفصل الرابع. الفكرة العامة للإشعال الإلكتروني (Electronic ignition): لا نقاط قاطع ميكانيكية ولا مغناطيس (Magneto) دوار. يعرف النظام موضع المحرك من حساس موضع عمود المرفق (Crank position sensor, ATA 74) أو حساس مشابه، وتقرر دائرة إلكترونية لحظة الشرارة، ثم يولّد ملف الإشعال (Ignition coil, ATA 74) الجهد العالي ويرسله عبر الأسلاك إلى الشمعات.\n\nولأن الدائرة هي التي تقرر اللحظة، يمكن أن يكون التوقيت متغيراً (Variable ignition timing) حسب الدورات وحمل المحرك، بدل زاوية ثابتة تُضبط على المغناطيس. المبدأ العام: شرارة متأخرة عند التشغيل، فلا حاجة إلى وصلة الدفع (Impulse coupling, ATA 74)، وتوقيت أكثر تقدماً حين يسمح الحمل، فيحترق الخليط بكفاءة أعلى. ولا نقاط تتآكل فينزاح التوقيت مع الساعات.\n\nوكلمة «المزدوج» تعني أن الفكرة القديمة باقية: نظامان مستقلان، إن تعطل أحدهما بقي الآخر يشعل المحرك. أما قيم التوقيت ومنحنياته فمن وثائق الصانع، لا من هذا الدرس.",
+   "text_en": "The Aviation Maintenance Technician Handbook—Powerplant (PP) covers ignition systems in Chapter Four. The general idea of electronic ignition: no mechanical breaker points and no rotating magneto. The system knows the engine's position from a crankshaft position sensor (ATA 74) or a similar sensor, an electronic circuit decides the instant of the spark, and then the ignition coil (ATA 74) generates the high voltage and sends it through the leads to the spark plugs.\n\nBecause the circuit decides the instant, the ignition timing can be variable with RPM and engine load, instead of a fixed angle set on the magneto. The general principle: a retarded spark during starting, so no impulse coupling (ATA 74) is needed, and more advanced timing when the load allows, so the mixture burns more efficiently. And there are no points to wear and make the timing drift with the hours.\n\nThe word \"dual\" means the old idea remains: two independent systems, so if one fails, the other keeps firing the engine. Timing values and curves come from the manufacturer's documents, not from this lesson."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغانيط على علبة الملحقات كما في المحرك الذي يمثله المجسم، وحزمة الأسلاك والشمعات والبطارية",
+   "label_en": "Show on the airplane: the magnetos on the accessory housing, as on the engine the model represents, plus the harness, the spark plugs and the battery",
    "parts": [
     "magnetos",
     "ignition_harness",
@@ -53,11 +67,14 @@
   {
    "type": "text",
    "heading": "السؤال الأهم: من أين الطاقة؟",
-   "text": "المغناطيس مولّد صغير يديره المحرك، فلا يهمه أن تنطفئ كهرباء الطائرة. أما الدائرة الإلكترونية فتحتاج طاقة. في التصاميم المعروفة عامةً تأتي من نظام الطائرة الكهربائي، وهو في 172S بجهد {{fact:elec.system}}، أو من مولّد خاص يديره المحرك، أو من بطارية احتياطية مخصصة، أو من مزيج منها. والنظام المزدوج بلا مغانيط يحتاج تصميماً للطاقة يضمن استمرار الإشعال إذا تعطل المولد المتناوب أو البطارية.\n\nكيف يحقق نظام لايكومنغ ذلك في طائرات سيسنا الجديدة؟ لم نتحقق من التفاصيل بعد، فخذها من دليل الطيار (POH) ودليل الصيانة لطائرتك ومن تعليمات صانع المحرك. واسأل ثلاثة أسئلة: ما مصدر طاقة كل نظام؟ وما الاحتياط عند انقطاع الناقل الكهربائي؟ وكيف يعرف الطيار أن الاحتياط جاهز؟ عندها تصبح البطارية وأسلاكها وتوصيلاتها الأرضية جزءاً من سلامة الإشعال نفسه."
+   "heading_en": "The key question: where does the power come from?",
+   "text": "المغناطيس مولّد صغير يديره المحرك، فلا يهمه أن تنطفئ كهرباء الطائرة. أما الدائرة الإلكترونية فتحتاج طاقة. في التصاميم المعروفة عامةً تأتي من نظام الطائرة الكهربائي، وهو في 172S بجهد {{fact:elec.system}}، أو من مولّد خاص يديره المحرك، أو من بطارية احتياطية مخصصة، أو من مزيج منها. والنظام المزدوج بلا مغانيط يحتاج تصميماً للطاقة يضمن استمرار الإشعال إذا تعطل المولد المتناوب أو البطارية.\n\nكيف يحقق نظام لايكومنغ ذلك في طائرات سيسنا الجديدة؟ لم نتحقق من التفاصيل بعد، فخذها من دليل الطيار (POH) ودليل الصيانة لطائرتك ومن تعليمات صانع المحرك. واسأل ثلاثة أسئلة: ما مصدر طاقة كل نظام؟ وما الاحتياط عند انقطاع الناقل الكهربائي؟ وكيف يعرف الطيار أن الاحتياط جاهز؟ عندها تصبح البطارية وأسلاكها وتوصيلاتها الأرضية جزءاً من سلامة الإشعال نفسه.",
+   "text_en": "A magneto is a small generator driven by the engine, so it does not care if the airplane's electrical power goes out. An electronic circuit, however, needs power. In the generally known designs it comes from the airplane's electrical system, which in the 172S is a {{fact:elec.system}} system, from a dedicated engine-driven generator, from a dedicated backup battery, or from a combination of these. A dual system without magnetos needs a power design that keeps the ignition going if the alternator or the battery fails.\n\nHow does the Lycoming system achieve this in new Cessna airplanes? We have not verified the details yet, so take them from your airplane's Pilot's Operating Handbook (POH) and maintenance manual and from the engine manufacturer's instructions. And ask three questions: What is the power source of each system? What is the backup if the electrical bus is lost? And how does the pilot know the backup is ready? At that point the battery, its wiring and its ground connections become part of the safety of the ignition itself."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال (MAGNETOS في الطائرات الأقدم) والمفتاح الرئيسي وجهد الناقل في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the ignition switch (MAGNETOS on older airplanes), the master switch, and bus voltage on the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "ignition_switch",
@@ -68,16 +85,21 @@
   {
    "type": "text",
    "heading": "فحص الإشعال قبل الإقلاع",
-   "text": "في الطائرة بالمغانيط تعرف الفحص من الدرس P022: يُدار المفتاح إلى R ثم إلى L، ويُقارن هبوط الدورات بحدود POH. والهبوط الصغير المتقارب يدل على أن كل مغناطيس يشعل المحرك وحده وأن المفتاح يطفئ الآخر.\n\nفي النظام الإلكتروني المزدوج يبقى المنطق غالباً: يُختبر كل نظام وحده للتأكد أنه يشعل المحرك وحده وأن الآخر يُطفأ فعلاً. لكن ما حول هذا المنطق قد يتغير: شكل المفتاح وتسمياته، ودورات الفحص، والهبوط المقبول الذي قد يختلف لأن التوقيت متغير، وربما فحص إضافي لمصدر الطاقة الاحتياطي. كل ذلك من POH الطائرة نفسها، لا من ذاكرتك عن المغانيط. ولا تعدّ غياب الهبوط نتيجة جيدة قبل أن تعرف ما يقوله الدليل."
+   "heading_en": "The ignition check before takeoff",
+   "text": "في الطائرة بالمغانيط تعرف الفحص من الدرس P022: يُدار المفتاح إلى R ثم إلى L، ويُقارن هبوط الدورات بحدود POH. والهبوط الصغير المتقارب يدل على أن كل مغناطيس يشعل المحرك وحده وأن المفتاح يطفئ الآخر.\n\nفي النظام الإلكتروني المزدوج يبقى المنطق غالباً: يُختبر كل نظام وحده للتأكد أنه يشعل المحرك وحده وأن الآخر يُطفأ فعلاً. لكن ما حول هذا المنطق قد يتغير: شكل المفتاح وتسمياته، ودورات الفحص، والهبوط المقبول الذي قد يختلف لأن التوقيت متغير، وربما فحص إضافي لمصدر الطاقة الاحتياطي. كل ذلك من POH الطائرة نفسها، لا من ذاكرتك عن المغانيط. ولا تعدّ غياب الهبوط نتيجة جيدة قبل أن تعرف ما يقوله الدليل.",
+   "text_en": "On an airplane with magnetos you know the check from lesson P022: the switch is turned to R and then to L, and the RPM drop is compared with the POH limits. A small drop that is similar on both sides shows that each magneto fires the engine on its own and that the switch shuts off the other.\n\nWith dual electronic ignition the logic usually stays the same: each system is tested on its own to make sure it fires the engine by itself and that the other one is really shut off. But what surrounds this logic may change: the form of the switch and its labels, the check RPM, the acceptable drop, which may differ because the timing is variable, and perhaps an additional check of the backup power source. All of this comes from that airplane's own POH, not from your memory of magnetos. And do not count the absence of a drop as a good result before you know what the manual says."
   },
   {
    "type": "text",
    "heading": "الطائرات الأقدم: تعديل ببيانات معتمدة",
-   "text": "وجود النظام في الطائرات الجديدة لا يعني أن تركّبه في طائرة أقدم كما تبدّل قطعة. تحويل طائرة قائمة من المغانيط إلى إشعال إلكتروني تغيير في تصميم نوعها، يحتاج بيانات معتمدة (Approved data) تشمل طراز الطائرة والمحرك ورقمها التسلسلي، وهي غالباً شهادة نوع إضافية (STC). وفي نموذج FAA يُعدّ هذا عادة تعديلاً كبيراً يُوثَّق في Form 337 كما تشرح AC 43.9-1G، ومعه ملحق لدليل الطيران (AFM Supplement) وتعليمات استمرار الصلاحية (ICA) وتحديث الوزن والاتزان. وقد تطلب سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قبول الموافقة الأجنبية أولاً."
+   "heading_en": "Older airplanes: a modification with approved data",
+   "text": "وجود النظام في الطائرات الجديدة لا يعني أن تركّبه في طائرة أقدم كما تبدّل قطعة. تحويل طائرة قائمة من المغانيط إلى إشعال إلكتروني تغيير في تصميم نوعها، يحتاج بيانات معتمدة (Approved data) تشمل طراز الطائرة والمحرك ورقمها التسلسلي، وهي غالباً شهادة نوع إضافية (STC). وفي نموذج FAA يُعدّ هذا عادة تعديلاً كبيراً يُوثَّق في Form 337 كما تشرح AC 43.9-1G، ومعه ملحق لدليل الطيران (AFM Supplement) وتعليمات استمرار الصلاحية (ICA) وتحديث الوزن والاتزان. وقد تطلب سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قبول الموافقة الأجنبية أولاً.",
+   "text_en": "The system being on new airplanes does not mean you can install it in an older airplane the way you swap a part. Converting an existing airplane from magnetos to electronic ignition is a change to its type design, and it needs approved data that cover the airplane model, the engine and the serial number, which is often a supplemental type certificate (STC). Under the FAA model this is usually a major alteration documented on Form 337, as AC 43.9-1G explains, together with an Airplane Flight Manual Supplement (AFMS), Instructions for Continued Airworthiness (ICA) and an updated weight and balance. The local aviation authority, such as the Iraqi Civil Aviation Authority, may first need to accept the foreign approval."
   },
   {
    "type": "steps",
    "title": "ما يتغير في الصيانة",
+   "title_en": "What changes in maintenance",
    "items": [
     "حدد أولاً نظام الإشعال في الطائرة من لوحة البيانات والسجلات، ولا تفترضه من سنة الصنع وحدها.",
     "الفحوص ومواعيدها من تعليمات الصانع أو حامل الموافقة، لا من جدول فحص المغانيط.",
@@ -85,23 +107,37 @@
     "تركيب الحساس ومحاذاته حسب التعليمات فقط، بلا قيم من الذاكرة.",
     "نوع الشمعات والأسلاك قد يختلف عن الأصلي، فلا تركّب إلا ما تحدده الوثائق.",
     "لصانع المحرك تعليمات خدمة عن تركيب نظامه وتشغيله وصيانته (SI 1569)، فهي مرجع مع وثائق الطائرة."
+   ],
+   "items_en": [
+    "First identify the ignition system in the airplane from the data plate and the records; do not assume it from the year of manufacture alone.",
+    "The inspections and their intervals come from the instructions of the manufacturer or the approval holder, not from the magneto inspection schedule.",
+    "The sensors, their wiring and their connectors are sensitive to vibration, chafing and heat, so inspect them along their entire routing.",
+    "Install and align the sensor according to the instructions only, with no values from memory.",
+    "The type of spark plugs and leads may differ from the original, so install only what the documents specify.",
+    "The engine manufacturer has a service instruction on installing, operating and maintaining its system (SI 1569); it is a reference alongside the airplane's documents."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تفترض أن الإشعال مطفأ",
-   "text": "في المغناطيس تعرف أن السلك الأرضي هو ما يطفئه. أما النظام الإلكتروني فقد يبقى قادراً على الشرارة ما دامت تصله طاقة، أو قد يولّدها بنفسه إن دار المحرك. اعرف من وثائقه كيف يُجعل آمناً قبل العمل، وعامل المروحة دائماً على أنها حية."
+   "title_en": "Do not assume the ignition is off",
+   "text": "في المغناطيس تعرف أن السلك الأرضي هو ما يطفئه. أما النظام الإلكتروني فقد يبقى قادراً على الشرارة ما دامت تصله طاقة، أو قد يولّدها بنفسه إن دار المحرك. اعرف من وثائقه كيف يُجعل آمناً قبل العمل، وعامل المروحة دائماً على أنها حية.",
+   "text_en": "With a magneto you know that the P-lead is what shuts it off. An electronic system, however, may remain able to spark as long as it has power, or may generate that power itself if the engine turns. Learn from its documents how to make it safe before you work on it, and always treat the propeller as live."
   },
   {
    "type": "check",
    "q_ar": "في الهنجر طائرتان 172S: واحدة بمغانيط وأخرى جديدة بإشعال إلكتروني مزدوج. لو انطفأ النظام الكهربائي كله في الطيران، ما الفرق في سؤال الإشعال بينهما؟",
-   "a_ar": "في الأولى يستمر المغناطيسان لأنهما يولّدان طاقتهما بنفسهما. في الثانية يحدد الجواب تصميم الطاقة والاحتياط كما في POH ودليل الصيانة، وهذا ما يجب أن تعرفه قبل أن تحكم."
+   "q_en": "Two 172S airplanes in the hangar: one with magnetos and a new one with dual electronic ignition. If the entire electrical system failed in flight, how does the ignition question differ between them?",
+   "a_ar": "في الأولى يستمر المغناطيسان لأنهما يولّدان طاقتهما بنفسهما. في الثانية يحدد الجواب تصميم الطاقة والاحتياط كما في POH ودليل الصيانة، وهذا ما يجب أن تعرفه قبل أن تحكم.",
+   "a_en": "In the first, the two magnetos keep running because they generate their own power. In the second, the answer depends on the power and backup design given in the POH and the maintenance manual, and that is what you must know before you judge."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "معظم طائرات 172 التي ستراها، ومنها 172S الأقدم، تعمل بمغانيط مستقلة عن الكهرباء. وطائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، حسب بحث سابق قيد التحقق، تأتي بإشعال إلكتروني مزدوج قياسي. الإلكتروني يستبدل النقاط بحساس ودائرة وملفات، ويتيح توقيتاً متغيراً وتشغيلاً بلا وصلة دفع، لكنه يحتاج طاقة واحتياطاً. وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد. وفي كل حالة، وثائق الطائرة نفسها هي مرجعك."
+   "heading_en": "Summary",
+   "text": "معظم طائرات 172 التي ستراها، ومنها 172S الأقدم، تعمل بمغانيط مستقلة عن الكهرباء. وطائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، حسب بحث سابق قيد التحقق، تأتي بإشعال إلكتروني مزدوج قياسي. الإلكتروني يستبدل النقاط بحساس ودائرة وملفات، ويتيح توقيتاً متغيراً وتشغيلاً بلا وصلة دفع، لكنه يحتاج طاقة واحتياطاً. وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد. وفي كل حالة، وثائق الطائرة نفسها هي مرجعك.",
+   "text_en": "Most of the 172 airplanes you will see, including the older 172S, run on magnetos that are independent of the electrical system. New Skyhawks since {{fact:eis.skyhawk_standard_year}}, according to earlier research that is still being verified, come with standard dual electronic ignition. Electronic ignition replaces the points with a sensor, a circuit and coils, and allows variable timing and starting without an impulse coupling, but it needs power and a backup. In an older airplane it comes only through an approved modification. In every case, the airplane's own documents are your reference."
   }
  ],
  "key_terms": [
@@ -144,58 +180,98 @@
  "quiz": [
   {
    "q_ar": "طائرة 172S من الطائرات الأقدم التي يصفها دليل المعلومات IM، ولم يُجرَ على إشعالها أي تعديل. ما نظام إشعالها؟",
+   "q_en": "A 172S from the older airplanes described in the Information Manual (IM), with no modification ever made to its ignition. What is its ignition system?",
    "choices_ar": [
     "إشعال إلكتروني مزدوج بلا مغانيط",
     "مغناطيسان مستقلان عن كهرباء الطائرة، لكل منهما شمعة في كل أسطوانة",
     "مغناطيس واحد ونظام إلكتروني واحد",
     "نظام إلكتروني واحد يغذي كل الشمعات"
    ],
+   "choices_en": [
+    "Dual electronic ignition without magnetos",
+    "Two magnetos independent of the airplane's electrical power, each with one spark plug in every cylinder",
+    "One magneto and one electronic system",
+    "A single electronic system feeding all the spark plugs"
+   ],
    "answer": 1,
-   "explain_ar": "طائرات 172S الأقدم، ومعظم الأسطول، تعمل بمغانيط كما في IM والدرس E083. الإشعال الإلكتروني المزدوج قياسي في الطائرات الجديدة حسب بحث سابق، وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد يظهر في سجلاتها."
+   "explain_ar": "طائرات 172S الأقدم، ومعظم الأسطول، تعمل بمغانيط كما في IM والدرس E083. الإشعال الإلكتروني المزدوج قياسي في الطائرات الجديدة حسب بحث سابق، وفي الطائرة الأقدم لا يأتي إلا بتعديل معتمد يظهر في سجلاتها.",
+   "explain_en": "Older 172S airplanes, and most of the fleet, run on magnetos, as in the IM and lesson E083. Dual electronic ignition is standard on new airplanes according to earlier research, and in an older airplane it comes only through an approved modification that shows in its records."
   },
   {
    "q_ar": "ما الفرق الجوهري بين المغناطيس والإشعال الإلكتروني من جهة السلامة؟",
+   "q_en": "What is the essential safety difference between a magneto and electronic ignition?",
    "choices_ar": [
     "النظام الإلكتروني لا يحتاج شمعات",
     "المغناطيس يحتاج البطارية ليعمل",
     "النظام الإلكتروني يحتاج طاقة، فتصميم تغذيته واحتياطه يحدد ما يحدث عند انقطاع كهرباء الطائرة",
     "لا فرق بينهما في السلامة"
    ],
+   "choices_en": [
+    "The electronic system does not need spark plugs",
+    "The magneto needs the battery to work",
+    "The electronic system needs power, so the design of its supply and backup determines what happens when the airplane's electrical power is lost",
+    "There is no safety difference between them"
+   ],
    "answer": 2,
-   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، أما الدائرة الإلكترونية فتعتمد على مصدر طاقة، فيُدرس هذا المصدر واحتياطه من وثائق الطائرة."
+   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، أما الدائرة الإلكترونية فتعتمد على مصدر طاقة، فيُدرس هذا المصدر واحتياطه من وثائق الطائرة.",
+   "explain_en": "The magneto is a self-contained generator driven by the engine, while the electronic circuit depends on a power source, so that source and its backup are studied from the airplane's documents."
   },
   {
    "q_ar": "مالك طائرة 172S أقدم بمغانيط يقول: «الطائرات الجديدة تأتي بإشعال إلكتروني مزدوج، فركّبه لي». ما الموقف الصحيح؟",
+   "q_en": "The owner of an older 172S with magnetos says: \"New airplanes come with dual electronic ignition, so install it on mine.\" What is the correct position?",
    "choices_ar": [
     "يلزم بيانات معتمدة تشمل طراز طائرته ومحركها ورقمها التسلسلي، غالباً شهادة نوع إضافية، مع وثائقها",
     "يكفي أن النظام قياسي في الطائرات الجديدة، فيُركَّب مثلها",
     "يكفي فحص تشغيل ناجح بعد التركيب",
     "تكفي موافقة المالك الكتابية"
    ],
+   "choices_en": [
+    "Approved data are required that cover his airplane's model, engine and serial number, often a supplemental type certificate, along with its documents",
+    "It is enough that the system is standard on new airplanes, so it is installed the same way",
+    "A successful run-up after installation is enough",
+    "The owner's written approval is enough"
+   ],
    "answer": 0,
-   "explain_ar": "كون النظام قياسياً في الإنتاج الجديد لا يجعله معتمداً لطائرة أخرى. التعديل يحتاج بيانات معتمدة تغطي هذه الطائرة بعينها، ويأتي معه ملحق لدليل الطيران وتعليمات استمرار الصلاحية."
+   "explain_ar": "كون النظام قياسياً في الإنتاج الجديد لا يجعله معتمداً لطائرة أخرى. التعديل يحتاج بيانات معتمدة تغطي هذه الطائرة بعينها، ويأتي معه ملحق لدليل الطيران وتعليمات استمرار الصلاحية.",
+   "explain_en": "Being standard in new production does not make the system approved for another airplane. The modification needs approved data covering this specific airplane, and it comes with an Airplane Flight Manual Supplement and Instructions for Continued Airworthiness."
   },
   {
    "q_ar": "طيار يستلم طائرة جديدة بإشعال إلكتروني مزدوج، ويسأل عن طريقة فحص الإشعال قبل الإقلاع والهبوط المقبول في الدورات. أين يجدها؟",
+   "q_en": "A pilot takes delivery of a new airplane with dual electronic ignition and asks how to do the pre-takeoff ignition check and what RPM drop is acceptable. Where does he find this?",
    "choices_ar": [
     "في قيم فحص المغانيط التي حفظها من طائرات التدريب الأقدم",
     "في كتالوج القطع",
     "لا حاجة إلى فحص لأن النظام إلكتروني",
     "في POH الطائرة نفسها، لأن المفتاح وطريقة الفحص وقيمه قد تختلف"
    ],
+   "choices_en": [
+    "In the magneto check values he memorized from older training airplanes",
+    "In the parts catalog",
+    "No check is needed, because the system is electronic",
+    "In that airplane's own POH, because the switch, the check method and its values may differ"
+   ],
    "answer": 3,
-   "explain_ar": "منطق اختبار كل نظام وحده قد يبقى، لكن شكل المفتاح والدورات والهبوط المقبول، وأي فحص لمصدر الطاقة الاحتياطي، تأتي من POH تلك الطائرة لا من عادات المغانيط."
+   "explain_ar": "منطق اختبار كل نظام وحده قد يبقى، لكن شكل المفتاح والدورات والهبوط المقبول، وأي فحص لمصدر الطاقة الاحتياطي، تأتي من POH تلك الطائرة لا من عادات المغانيط.",
+   "explain_en": "The logic of testing each system on its own may stay, but the form of the switch, the RPM, the acceptable drop and any check of the backup power source come from that airplane's POH, not from magneto habits."
   },
   {
    "q_ar": "لماذا لا تحتاج أنظمة الإشعال الإلكتروني عادة إلى وصلة الدفع؟",
+   "q_en": "Why do electronic ignition systems usually not need an impulse coupling?",
    "choices_ar": [
     "لأن النظام الإلكتروني يعمل بلا شمعات",
     "لأن الدائرة تؤخر الشرارة عند التشغيل وتعطي شرارة قوية رغم الدوران البطيء",
     "لأن المحرك يُشغَّل بالمضخة الإضافية",
     "لأن الشرارة تأتي من المولد المتناوب مباشرة"
    ],
+   "choices_en": [
+    "Because the electronic system works without spark plugs",
+    "Because the circuit retards the spark during starting and gives a strong spark despite the slow cranking",
+    "Because the engine is started with the auxiliary fuel pump",
+    "Because the spark comes directly from the alternator"
+   ],
    "answer": 1,
-   "explain_ar": "قوة الشرارة لا تعتمد على سرعة دوران مغناطيس، والتوقيت يُؤخَّر إلكترونياً عند التشغيل، فيتحقق ما كانت تفعله وصلة الدفع."
+   "explain_ar": "قوة الشرارة لا تعتمد على سرعة دوران مغناطيس، والتوقيت يُؤخَّر إلكترونياً عند التشغيل، فيتحقق ما كانت تفعله وصلة الدفع.",
+   "explain_en": "Spark strength does not depend on how fast a magnet rotates, and the timing is retarded electronically during starting, which achieves what the impulse coupling used to do."
   }
  ],
  "sources": [

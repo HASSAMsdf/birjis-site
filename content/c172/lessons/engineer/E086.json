@@ -20,26 +20,39 @@
   "أن يقيّم ما يجده في المصفاة والمرشح، ويعرف متى يوقف الطائرة ويرجع إلى إرشادات الصانع.",
   "أن يشخّص أعطال الضغط والحرارة والتسرب بترتيب منطقي قبل ضبط أي صمام."
  ],
+ "objectives_en": [
+  "Trace the oil path in the 172S wet-sump engine from the sump to the bearings and back, and the role of each valve along it.",
+  "Carry out the steps of an oil change and the inspection of the oil suction screen and the filter, as Appendix D to Part 43 requires.",
+  "Evaluate what is found in the screen and the filter, and know when to ground the airplane and refer to the manufacturer's guidance.",
+  "Troubleshoot pressure, temperature and leak problems in a logical order before adjusting any valve."
+ ],
  "summary_ar": "نظام الزيت في محرك سيسنا 172S لمهندس الصيانة: مسار الحوض الرطب والمضخة والمرشح والمبرّد وصماماتها، وتغيير الزيت وفحص المصفاة والمرشح، وتقييم البرادة، وتشخيص أعطال الضغط والحرارة والتسرب.",
+ "summary_en": "The oil system of the Cessna 172S engine for the maintenance engineer: the wet-sump path, the pump, filter and cooler and their valves, changing the oil and inspecting the screen and filter, evaluating metal particles, and troubleshooting pressure, temperature and leak problems.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "تغيير الزيت أكثر أعمال الصيانة تكراراً، وأكثرها قدرة على إتلاف المحرك إن أُخطئ فيه: حلقة مانعة مزدوجة على قاعدة المرشح قد تُفرغ الزيت في دقائق. وهو أيضاً أغنى فرصة للتشخيص: ما تجده في المصفاة والمرشح يخبرك بما يجري داخل محرك لا تراه. شرح الدرس P021 حدود الزيت للطيار، ونشرح هنا النظام لمهندس الصيانة، معتمدين كتاب فنيي صيانة المحركات في الفصل السادس، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "تغيير الزيت أكثر أعمال الصيانة تكراراً، وأكثرها قدرة على إتلاف المحرك إن أُخطئ فيه: حلقة مانعة مزدوجة على قاعدة المرشح قد تُفرغ الزيت في دقائق. وهو أيضاً أغنى فرصة للتشخيص: ما تجده في المصفاة والمرشح يخبرك بما يجري داخل محرك لا تراه. شرح الدرس P021 حدود الزيت للطيار، ونشرح هنا النظام لمهندس الصيانة، معتمدين كتاب فنيي صيانة المحركات في الفصل السادس، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "An oil change is the most frequent maintenance task, and the one most able to destroy the engine if it is done wrong: a double gasket on the filter mount can pump the oil out in minutes. It is also the richest opportunity for diagnosis: what you find in the screen and the filter tells you what is going on inside an engine you cannot see. Lesson P021 explained the oil limits for the pilot; here we explain the system for the maintenance engineer, relying on the Aviation Maintenance Technician Handbook—Powerplant, Chapter Six, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المسار والصمامات",
-   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet sump): الزيت في حوض أسفل المحرك. تسحبه مضخة تروس داخل علبة الملحقات عبر مصفاة شفط الزيت (Oil suction screen, ATA 72-50) التي تحجز القطع الكبيرة. ثم يمر في صمام تنظيم ضغط الزيت (Oil pressure relief valve, ATA 79) الذي يعيد الزائد فيبقى الضغط في مداه، وفي مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) الذي يمر فيه كل الزيت، وفيه صمام تجاوز يفتح إن انسد العنصر حتى لا ينقطع الزيت عن المحرك.\n\nوفي الطريق مبرّد الزيت (Oil cooler, ATA 79)، ومعه صمام التجاوز الحراري (Thermostatic bypass valve): يحوّل الزيت البارد حول المبرّد حتى يسخن، ثم يرسله فيه. ومن ممرات علبة المرفق يصل الزيت إلى المحامل وآلية الصمامات، ثم يعود بالجاذبية إلى الحوض. ويرسل حساسان الضغط والحرارة إلى شريط مؤشرات المحرك، وخط التنفس يُخرج غازات علبة المرفق إلى الخارج."
+   "heading_en": "The path and the valves",
+   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet sump): الزيت في حوض أسفل المحرك. تسحبه مضخة تروس داخل علبة الملحقات عبر مصفاة شفط الزيت (Oil suction screen, ATA 72-50) التي تحجز القطع الكبيرة. ثم يمر في صمام تنظيم ضغط الزيت (Oil pressure relief valve, ATA 79) الذي يعيد الزائد فيبقى الضغط في مداه، وفي مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) الذي يمر فيه كل الزيت، وفيه صمام تجاوز يفتح إن انسد العنصر حتى لا ينقطع الزيت عن المحرك.\n\nوفي الطريق مبرّد الزيت (Oil cooler, ATA 79)، ومعه صمام التجاوز الحراري (Thermostatic bypass valve): يحوّل الزيت البارد حول المبرّد حتى يسخن، ثم يرسله فيه. ومن ممرات علبة المرفق يصل الزيت إلى المحامل وآلية الصمامات، ثم يعود بالجاذبية إلى الحوض. ويرسل حساسان الضغط والحرارة إلى شريط مؤشرات المحرك، وخط التنفس يُخرج غازات علبة المرفق إلى الخارج.",
+   "text_en": "The {{fact:engine.model}} engine uses a wet-sump system: the oil is held in a sump at the bottom of the engine. A gear-type pump inside the accessory housing draws it through the oil suction screen (ATA 72-50), which traps large pieces. The oil then passes the oil pressure relief valve (ATA 79), which returns the excess so that the pressure stays within its range, and the full-flow oil filter (ATA 79), through which all the oil passes; the filter has a bypass valve that opens if the element clogs, so that the engine is not cut off from oil.\n\nAlong the way is the oil cooler (ATA 79), with its thermostatic bypass valve: it routes cold oil around the cooler until it warms up, then sends it through the cooler. From passages in the crankcase the oil reaches the bearings and the valve train, then returns by gravity to the sump. Two sensors send pressure and temperature to the engine indication strip, and the breather line vents crankcase gases overboard."
   },
   {
    "type": "diagram",
    "diagram": "oil_system",
-   "caption": "مسار الزيت: الحوض، فمصفاة الشفط، فالمضخة، فالمرشح والمبرّد، فالمحامل، ثم العودة إلى الحوض."
+   "caption": "مسار الزيت: الحوض، فمصفاة الشفط، فالمضخة، فالمرشح والمبرّد، فالمحامل، ثم العودة إلى الحوض.",
+   "caption_en": "The oil path: the sump, then the suction screen, the pump, the filter and the cooler, the bearings, and back to the sump."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الحوض والمضخة والمرشح والمبرّد وصمامه ومقياس الزيت",
+   "label_en": "Show on the airplane: the sump, the pump, the filter, the cooler and its valve, and the oil dipstick",
    "parts": [
     "oil_sump_screen",
     "oil_pump",
@@ -53,11 +66,14 @@
   {
    "type": "text",
    "heading": "الأرقام التي تعمل بها",
-   "text": "حسب دليل المعلومات: سعة الحوض {{fact:oil.sump}}، والسعة الكلية مع المرشح {{fact:oil.total}}، ولا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}. والضغط الطبيعي {{fact:oil.press_normal}}، ولا يقل عن {{fact:oil.press_min}} ولا يزيد على {{fact:oil.press_max}}، وأقصى حرارة {{fact:oil.temp_max_f}}. هذه قيم الدليل القديم للتدريب، فطابقها مع دليل طائرتك. ونوع الزيت ودرجة لزوجته حسب حرارة الجو يحددهما صانع المحرك: زيت معدني في التشغيل الأولي بعد العَمرة، ثم الزيت المشتت عديم الرماد (Ashless dispersant oil, ATA 12)."
+   "heading_en": "The numbers you work with",
+   "text": "حسب دليل المعلومات: سعة الحوض {{fact:oil.sump}}، والسعة الكلية مع المرشح {{fact:oil.total}}، ولا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}. والضغط الطبيعي {{fact:oil.press_normal}}، ولا يقل عن {{fact:oil.press_min}} ولا يزيد على {{fact:oil.press_max}}، وأقصى حرارة {{fact:oil.temp_max_f}}. هذه قيم الدليل القديم للتدريب، فطابقها مع دليل طائرتك. ونوع الزيت ودرجة لزوجته حسب حرارة الجو يحددهما صانع المحرك: زيت معدني في التشغيل الأولي بعد العَمرة، ثم الزيت المشتت عديم الرماد (Ashless dispersant oil, ATA 12).",
+   "text_en": "According to the Information Manual, the sump capacity is {{fact:oil.sump}}, the total capacity including the filter is {{fact:oil.total}}, and the engine is not operated with less than {{fact:oil.min_operate}}. Normal pressure is {{fact:oil.press_normal}}; it must not drop below {{fact:oil.press_min}} or exceed {{fact:oil.press_max}}, and the maximum temperature is {{fact:oil.temp_max_f}}. These are values from the older manual used for training, so check them against your airplane's manual. The oil type and its viscosity grade for the ambient temperature are specified by the engine manufacturer: straight mineral oil during the initial break-in after an overhaul, then ashless dispersant oil (ATA 12)."
   },
   {
    "type": "steps",
    "title": "تغيير الزيت خطوة خطوة",
+   "title_en": "Changing the oil step by step",
    "items": [
     "شغّل المحرك حتى يدفأ، فالزيت الدافئ يحمل الشوائب ويُصرَّف كاملاً، ثم أطفئه وتأكد أن المفتاح على OFF.",
     "صرّف الزيت، وخذ في منتصف التصريف عينة لتحليل الزيت إن كانت الطائرة في برنامج تحليل.",
@@ -67,22 +83,37 @@
     "ركّب المرشح الجديد المعتمد بحلقة مدهونة بالزيت وبالعزم الذي يحدده الصانع، ثم المصفاة بحلقة جديدة، وأمّن كل شيء بسلك الأمان حيث يطلب الدليل.",
     "املأ بالنوع والكمية المحددين، ثم شغّل وتأكد أن الضغط يرتفع خلال المدة المحددة في POH، وإلا أطفئ فوراً.",
     "افحص التسرب، ثم أعد قراءة المستوى بعد أن يستقر الزيت، وسجّل العمل وما وجدته."
+   ],
+   "items_en": [
+    "Run the engine until it is warm, because warm oil carries the contaminants with it and drains completely, then shut it down and make sure the switch is OFF.",
+    "Drain the oil, and take a sample for oil analysis midway through the drain if the airplane is in an analysis program.",
+    "Remove the suction screen and inspect it under good light for metal particles and foreign material.",
+    "Remove the old filter, and make sure its gasket came off with it and did not stay on the mount.",
+    "Cut the filter open with an oil filter can cutter (ATA 79), unfold the pleated element, and inspect it under light and with a magnet to separate ferrous metal from the rest; record what you find.",
+    "Install the new approved filter with an oiled gasket at the torque the manufacturer specifies, then the screen with a new gasket, and secure everything with safety wire where the manual calls for it.",
+    "Fill with the specified type and quantity, then start the engine and make sure the pressure rises within the time specified in the POH; if it does not, shut down immediately.",
+    "Check for leaks, then recheck the level after the oil has settled, and record the work and what you found."
    ]
   },
   {
    "type": "text",
    "heading": "ماذا لو وجدت معدناً؟",
-   "text": "تطلب الفقرة (d) من الملحق D في Part 43 فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. والسؤال بعد ذلك: هل هذا طبيعي؟ بضع ذرات لامعة دقيقة قد تكون مقبولة، أما الرقائق والقطع الكبيرة فإنذار. حدد هل المعدن حديدي أم لا بالمغناطيس، وقدّر كميته وحجمه، وقارنه بالفحص السابق وبنتائج تحليل الزيت (Oil analysis). ثم ارجع إلى إرشادات صانع المحرك، فهي تحدد هل يكفي فحص قريب بعد ساعات قليلة، أم يلزم فحص بالمنظار والانضغاط، أم يُوقف المحرك عن الطيران. لا تُطِر الطائرة «لترى ما يحدث»."
+   "heading_en": "What if you find metal?",
+   "text": "تطلب الفقرة (d) من الملحق D في Part 43 فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. والسؤال بعد ذلك: هل هذا طبيعي؟ بضع ذرات لامعة دقيقة قد تكون مقبولة، أما الرقائق والقطع الكبيرة فإنذار. حدد هل المعدن حديدي أم لا بالمغناطيس، وقدّر كميته وحجمه، وقارنه بالفحص السابق وبنتائج تحليل الزيت (Oil analysis). ثم ارجع إلى إرشادات صانع المحرك، فهي تحدد هل يكفي فحص قريب بعد ساعات قليلة، أم يلزم فحص بالمنظار والانضغاط، أم يُوقف المحرك عن الطيران. لا تُطِر الطائرة «لترى ما يحدث».",
+   "text_en": "Paragraph (d) of Appendix D to Part 43 requires inspecting the screens and the sump drain plugs for metal particles or foreign matter. The question after that is: is this normal? A few fine shiny specks may be acceptable, but flakes and large pieces are a warning. Use a magnet to determine whether the metal is ferrous or not, estimate its amount and size, and compare it with the previous inspection and with the oil analysis results. Then refer to the engine manufacturer's guidance, which determines whether a follow-up inspection after a few hours is enough, whether a borescope inspection and compression check are needed, or whether the engine is grounded. Do not fly the airplane \"to see what happens\"."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "زيت حار وضغط مفقود",
-   "text": "الزيت الدافئ يحرق الجلد، فاستعمل قفازات وأداة مناسبة. وأي تشغيل بعد عمل على نظام الزيت يحتاج شخصاً يراقب ضغط الزيت من أول ثانية، فالمرشح غير المحكم أو الحلقة المزدوجة قد يفرغان المحرك بسرعة. والمحرك الذي فقد ضغطه ولو لحظات يُقيَّم قبل أن يطير."
+   "title_en": "Hot oil and lost pressure",
+   "text": "الزيت الدافئ يحرق الجلد، فاستعمل قفازات وأداة مناسبة. وأي تشغيل بعد عمل على نظام الزيت يحتاج شخصاً يراقب ضغط الزيت من أول ثانية، فالمرشح غير المحكم أو الحلقة المزدوجة قد يفرغان المحرك بسرعة. والمحرك الذي فقد ضغطه ولو لحظات يُقيَّم قبل أن يطير.",
+   "text_en": "Warm oil burns skin, so use gloves and a suitable tool. Any engine run after work on the oil system needs someone watching the oil pressure from the very first second, because a loose filter or a double gasket can empty the engine quickly. An engine that has lost oil pressure, even for a few moments, is evaluated before it flies."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت وحرارته في شريط المؤشرات",
+   "label_en": "Show in the cockpit: oil pressure and temperature on the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -91,17 +122,23 @@
   {
    "type": "text",
    "heading": "تشخيص الضغط والحرارة والتسرب",
-   "text": "ضغط منخفض والحرارة طبيعية: ابدأ بالمؤشر والحساس وأسلاكه، ثم كمية الزيت ومصفاة الشفط، ولا تلمس صمام التنظيم إلا أخيراً وبطريقة الصانع.\n\nحرارة مرتفعة: كمية الزيت، وزعانف المبرّد المسدودة بالغبار، وحواجز التبريد ومانعاتها حوله، ثم صمام التجاوز الحراري، فقد يعلق على طريق التجاوز فلا يمر الزيت في المبرّد.\n\nتسرب: نظّف المحرك وشغّله ثم تتبع الزيت إلى أعلى نقطة، فالهواء يدفعه إلى الخلف. المواضع الشائعة: قاعدة المرشح، وحشيات أغطية الأذرع، وخراطيم المبرّد ووصلاته، وغطاء التعبئة. وتأكد أن خط التنفس سليم ومفتوح، فانسداده يرفع الضغط داخل علبة المرفق ويدفع الزيت من المانعات."
+   "heading_en": "Troubleshooting pressure, temperature and leaks",
+   "text": "ضغط منخفض والحرارة طبيعية: ابدأ بالمؤشر والحساس وأسلاكه، ثم كمية الزيت ومصفاة الشفط، ولا تلمس صمام التنظيم إلا أخيراً وبطريقة الصانع.\n\nحرارة مرتفعة: كمية الزيت، وزعانف المبرّد المسدودة بالغبار، وحواجز التبريد ومانعاتها حوله، ثم صمام التجاوز الحراري، فقد يعلق على طريق التجاوز فلا يمر الزيت في المبرّد.\n\nتسرب: نظّف المحرك وشغّله ثم تتبع الزيت إلى أعلى نقطة، فالهواء يدفعه إلى الخلف. المواضع الشائعة: قاعدة المرشح، وحشيات أغطية الأذرع، وخراطيم المبرّد ووصلاته، وغطاء التعبئة. وتأكد أن خط التنفس سليم ومفتوح، فانسداده يرفع الضغط داخل علبة المرفق ويدفع الزيت من المانعات.",
+   "text_en": "Low pressure with normal temperature: start with the indicator, the sensor and its wiring, then the oil quantity and the suction screen, and touch the relief valve only last, and only by the manufacturer's method.\n\nHigh temperature: the oil quantity, cooler fins clogged with dust, the cooling baffles and their seals around the cooler, then the thermostatic bypass valve, which can stick in the bypass position so that the oil does not pass through the cooler.\n\nLeaks: clean the engine and run it, then trace the oil back to its highest point, because the airflow pushes it rearward. Common locations: the filter mount, the rocker cover gaskets, the cooler hoses and fittings, and the filler cap. And make sure the breather line is intact and open, because a blockage raises the pressure inside the crankcase and pushes oil out past the seals."
   },
   {
    "type": "check",
    "q_ar": "بعد تغيير الزيت وجد الطيار زيتاً كثيراً على بطن الطائرة وانخفض المستوى بوضوح في رحلة قصيرة. ما أول ما تفحصه؟",
-   "a_ar": "قاعدة المرشح: حلقة قديمة بقيت تحت الجديدة أو مرشح غير محكم، ثم غطاء التعبئة وسدادة التصريف. وتُقيَّم الطائرة قبل الطيران التالي."
+   "q_en": "After an oil change, the pilot found a lot of oil on the belly of the airplane, and the level dropped noticeably on a short flight. What do you check first?",
+   "a_ar": "قاعدة المرشح: حلقة قديمة بقيت تحت الجديدة أو مرشح غير محكم، ثم غطاء التعبئة وسدادة التصريف. وتُقيَّم الطائرة قبل الطيران التالي.",
+   "a_en": "The filter mount: an old gasket left under the new one, or a filter that is not tight; then the filler cap and the drain plug. And the airplane is evaluated before its next flight."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الزيت في 172S يُسحب من الحوض عبر المصفاة، وتدفعه المضخة عبر صمام التنظيم والمرشح والمبرّد إلى المحامل، ثم يعود بالجاذبية. تغيير الزيت فرصة للتشخيص: افحص المصفاة، واقطع المرشح، وسجّل ما تجد، وارجع إلى إرشادات الصانع عند وجود معدن. راقب الضغط في أول تشغيل، وشخّص بالترتيب قبل أن تضبط أي صمام."
+   "heading_en": "Summary",
+   "text": "الزيت في 172S يُسحب من الحوض عبر المصفاة، وتدفعه المضخة عبر صمام التنظيم والمرشح والمبرّد إلى المحامل، ثم يعود بالجاذبية. تغيير الزيت فرصة للتشخيص: افحص المصفاة، واقطع المرشح، وسجّل ما تجد، وارجع إلى إرشادات الصانع عند وجود معدن. راقب الضغط في أول تشغيل، وشخّص بالترتيب قبل أن تضبط أي صمام.",
+   "text_en": "In the 172S the oil is drawn from the sump through the screen, and the pump pushes it through the relief valve, the filter and the cooler to the bearings; then it returns by gravity. An oil change is an opportunity for diagnosis: inspect the screen, cut open the filter, record what you find, and refer to the manufacturer's guidance when you find metal. Watch the pressure on the first run, and troubleshoot in order before you adjust any valve."
   }
  ],
  "key_terms": [
@@ -146,58 +183,98 @@
  "quiz": [
   {
    "q_ar": "ماذا تطلب الفقرة (d) من الملحق D في Part 43 في مصافي الزيت وسدادات تصريف الحوض؟",
+   "q_en": "What does paragraph (d) of Appendix D to Part 43 require for oil screens and sump drain plugs?",
    "choices_ar": [
     "قياس لزوجة الزيت",
     "استبدالها في كل فحص",
     "فحصها بحثاً عن جسيمات معدنية أو مواد غريبة",
     "طلاؤها لمنع التآكل"
    ],
+   "choices_en": [
+    "Measuring the oil viscosity",
+    "Replacing them at every inspection",
+    "Inspecting them for metal particles or foreign matter",
+    "Painting them to prevent corrosion"
+   ],
    "answer": 2,
-   "explain_ar": "هذا بند الفحص الداخلي للمحرك ضمن مجموعة المحرك والكنّة في الفحص السنوي وفحص 100 ساعة."
+   "explain_ar": "هذا بند الفحص الداخلي للمحرك ضمن مجموعة المحرك والكنّة في الفحص السنوي وفحص 100 ساعة.",
+   "explain_en": "This is the internal engine inspection item in the engine and nacelle group of the annual and 100-hour inspections."
   },
   {
    "q_ar": "بعد تغيير الزيت لم يرتفع الضغط في التشغيل خلال المدة المحددة في POH. ما القرار؟",
+   "q_en": "After an oil change, the pressure did not rise during the engine run within the time specified in the POH. What is the decision?",
    "choices_ar": [
     "أطفئ المحرك فوراً وابحث عن السبب، كحلقة مزدوجة أو مرشح غير محكم أو زيت ناقص",
     "انتظر دقائق إضافية بدورات أعلى",
     "أقلع وراقب الضغط في الطيران",
     "أضف زيتاً حتى الحد الأعلى وأعد التشغيل مباشرة"
    ],
+   "choices_en": [
+    "Shut the engine down immediately and find the cause, such as a double gasket, a loose filter or low oil",
+    "Wait a few more minutes at higher RPM",
+    "Take off and watch the pressure in flight",
+    "Add oil up to the maximum and restart right away"
+   ],
    "answer": 0,
-   "explain_ar": "المحرك بلا ضغط زيت يتلف بسرعة، فالإطفاء الفوري ثم البحث عن السبب هو الإجراء الصحيح."
+   "explain_ar": "المحرك بلا ضغط زيت يتلف بسرعة، فالإطفاء الفوري ثم البحث عن السبب هو الإجراء الصحيح.",
+   "explain_en": "An engine without oil pressure is damaged quickly, so shutting down immediately and then finding the cause is the correct action."
   },
   {
    "q_ar": "لماذا يُقطع مرشح الزيت القديم ويُنشر عنصره؟",
+   "q_en": "Why is the old oil filter cut open and its element unfolded?",
    "choices_ar": [
     "لإعادة استعماله بعد التنظيف",
     "لتسهيل التخلص منه",
     "لأن القانون يمنع رميه كاملاً",
     "لفحصه بحثاً عن البرادة المعدنية التي تنذر بتآكل داخلي"
    ],
+   "choices_en": [
+    "To reuse it after cleaning",
+    "To make it easier to dispose of",
+    "Because the law forbids discarding it whole",
+    "To inspect it for metal particles that warn of internal wear"
+   ],
    "answer": 3,
-   "explain_ar": "المرشح يحجز الجسيمات الدقيقة، فهو سجل لما يجري داخل المحرك منذ التغيير السابق."
+   "explain_ar": "المرشح يحجز الجسيمات الدقيقة، فهو سجل لما يجري داخل المحرك منذ التغيير السابق.",
+   "explain_en": "The filter traps fine particles, so it is a record of what has gone on inside the engine since the previous change."
   },
   {
    "q_ar": "حرارة الزيت مرتفعة مع مبرّد نظيف وحواجز سليمة وكمية صحيحة. ما الذي يستحق الفحص؟",
+   "q_en": "Oil temperature is high, with a clean cooler, intact baffles and the correct oil quantity. What deserves checking?",
    "choices_ar": [
     "مرشح هواء السحب",
     "صمام التجاوز الحراري للمبرّد، فقد يعلق على طريق التجاوز فلا يمر الزيت في المبرّد",
     "مضخة الوقود الإضافية",
     "شمعات الإشعال العلوية"
    ],
+   "choices_en": [
+    "The induction air filter",
+    "The cooler's thermostatic bypass valve, which can stick in the bypass position so that the oil does not pass through the cooler",
+    "The auxiliary fuel pump",
+    "The top spark plugs"
+   ],
    "answer": 1,
-   "explain_ar": "بعد استبعاد الأسباب الأبسط يبقى الصمام الذي يقرر هل يمر الزيت في المبرّد أم حوله."
+   "explain_ar": "بعد استبعاد الأسباب الأبسط يبقى الصمام الذي يقرر هل يمر الزيت في المبرّد أم حوله.",
+   "explain_en": "Once the simpler causes are ruled out, what remains is the valve that decides whether the oil goes through the cooler or around it."
   },
   {
    "q_ar": "ضغط الزيت منخفض قليلاً والحرارة طبيعية. ما الترتيب الصحيح؟",
+   "q_en": "Oil pressure is slightly low and the temperature is normal. What is the correct order?",
    "choices_ar": [
     "اضبط صمام التنظيم فوراً لرفع الضغط",
     "استبدل المضخة",
     "تحقق من المؤشر والحساس وكمية الزيت ومصفاة الشفط أولاً، ثم اضبط الصمام بطريقة الصانع إن لزم",
     "غيّر نوع الزيت إلى أثقل دون مراجعة الصانع"
    ],
+   "choices_en": [
+    "Adjust the relief valve immediately to raise the pressure",
+    "Replace the pump",
+    "Check the indicator, the sensor, the oil quantity and the suction screen first, then adjust the valve by the manufacturer's method if needed",
+    "Change to a heavier oil without consulting the manufacturer"
+   ],
    "answer": 2,
-   "explain_ar": "ضبط الصمام قد يخفي عطلاً حقيقياً أو يعالج قراءة خاطئة، فالأسباب الأبسط تُستبعد أولاً."
+   "explain_ar": "ضبط الصمام قد يخفي عطلاً حقيقياً أو يعالج قراءة خاطئة، فالأسباب الأبسط تُستبعد أولاً.",
+   "explain_en": "Adjusting the valve can hide a real fault or compensate for a false reading, so the simpler causes are ruled out first."
   }
  ],
  "sources": [

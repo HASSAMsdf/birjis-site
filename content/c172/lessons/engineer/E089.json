@@ -18,21 +18,33 @@
   "أن يميّز العيب الذي يُعالج ضمن حدود صانع المروحة من العيب الذي يرسلها إلى محطة إصلاح معتمدة أو يرفضها.",
   "أن يربط دورات التشغيل الثابت والاهتزاز وارتطام المروحة بقرار فحص أعمق، ويراجع السجلات والتوجيهات المنطبقة."
  ],
+ "objectives_en": [
+  "Describe the 172S fixed-pitch propeller and how it is mounted, and why stress concentrates at its edges and roots.",
+  "Carry out a systematic inspection of the two blades, the roots, the hub, the bolts and the spinner, as paragraph (h) of Appendix D to Part 43 requires.",
+  "Distinguish a defect that is dealt with within the propeller manufacturer's limits from one that sends the propeller to a certificated repair station or rejects it.",
+  "Link static RPM, vibration and propeller strikes to the decision for a deeper inspection, and review the records and the applicable directives."
+ ],
  "summary_ar": "فحص مروحة سيسنا 172S ثابتة الخطوة لمهندس الصيانة: بنيتها وتثبيتها، والفحص المنظم للحواف والوجوه والجذور والبراغي والمخروط، والحزوز والشقوق والتآكل، وارتطام المروحة، والسجلات وتوجيهات الصلاحية.",
+ "summary_en": "Inspection of the Cessna 172S fixed-pitch propeller for the maintenance engineer: its construction and mounting, the systematic inspection of the edges, faces, roots, bolts and spinner, nicks, cracks and corrosion, propeller strikes, and the records and airworthiness directives.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "المروحة (Propeller) أكثر قطعة في الطائرة إجهاداً لحجمها: تدور بدورات المحرك نفسها، وتشدها قوة طاردة كبيرة، وتهتز مع كل نبضة احتراق، وتضربها الحصى عند كل تشغيل على أرض غير نظيفة. حزّ صغير على الحافة الأمامية يركّز الإجهاد، وقد يبدأ منه شق ينمو بصمت حتى ينفصل طرف الشفرة، فيختل توازن المروحة بعنف قد يقتلع المحرك من قاعدته. رأيت بند المروحة في الملحق D في الدرس E016؛ هنا نفصّل الفحص نفسه، معتمدين كتاب فنيي صيانة المحركات (PP) في الفصل السابع، وAC 43.13-1B في الفصل الثامن، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "المروحة (Propeller) أكثر قطعة في الطائرة إجهاداً لحجمها: تدور بدورات المحرك نفسها، وتشدها قوة طاردة كبيرة، وتهتز مع كل نبضة احتراق، وتضربها الحصى عند كل تشغيل على أرض غير نظيفة. حزّ صغير على الحافة الأمامية يركّز الإجهاد، وقد يبدأ منه شق ينمو بصمت حتى ينفصل طرف الشفرة، فيختل توازن المروحة بعنف قد يقتلع المحرك من قاعدته. رأيت بند المروحة في الملحق D في الدرس E016؛ هنا نفصّل الفحص نفسه، معتمدين كتاب فنيي صيانة المحركات (PP) في الفصل السابع، وAC 43.13-1B في الفصل الثامن، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "For its size, the propeller is the most highly stressed part of the airplane: it turns at engine RPM, a large centrifugal force pulls on it, it vibrates with every combustion pulse, and stones strike it every time the engine is run on ground that is not clean. A small nick on the leading edge concentrates stress, and a crack can start from it and grow silently until the blade tip separates; the propeller then goes so violently out of balance that it can tear the engine from its mount. You saw the propeller item of Appendix D in lesson E016; here we detail the inspection itself, relying on the Aviation Maintenance Technician Handbook—Powerplant (PP), Chapter Seven, AC 43.13-1B, Chapter Eight, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المروحة التي تفحصها",
-   "text": "حسب دليل المعلومات، مروحة 172S معدنية ثابتة الخطوة (Fixed-pitch propeller, ATA 61) طرازها {{fact:prop.model}}، وعدد شفراتها {{fact:prop.blades}}، وقطرها {{fact:prop.diameter}}. هي قطعة واحدة من سبيكة ألومنيوم مطروقة، تُثبَّت ببراغي على شفة عمود المرفق (Crankshaft flange, ATA 61)، ويغطي محورها مخروط المروحة. وزاوية الشفرة (Blade angle, ATA 61) ثابتة من المصنع وتتغير على طول الشفرة، فلا آلية تحكم ولا نظام منع جليد في التجهيز القياسي، وهذان البندان من الفقرة (h) لا ينطبقان.\n\nولكل شفرة جانبان: الجانب المسطح تقريباً المواجه للطيار ويسمى وجه الشفرة (Blade face)، والجانب الأمامي المحدب ويسمى ظهر الشفرة (Blade back). والحافة الأمامية هي التي تتلقى الحصى، والجزء الخارجي من الشفرة هو الأسرع، فهو الأكثر تعرضاً للحزوز والتآكل بالاحتكاك."
+   "heading_en": "The propeller you are inspecting",
+   "text": "حسب دليل المعلومات، مروحة 172S معدنية ثابتة الخطوة (Fixed-pitch propeller, ATA 61) طرازها {{fact:prop.model}}، وعدد شفراتها {{fact:prop.blades}}، وقطرها {{fact:prop.diameter}}. هي قطعة واحدة من سبيكة ألومنيوم مطروقة، تُثبَّت ببراغي على شفة عمود المرفق (Crankshaft flange, ATA 61)، ويغطي محورها مخروط المروحة. وزاوية الشفرة (Blade angle, ATA 61) ثابتة من المصنع وتتغير على طول الشفرة، فلا آلية تحكم ولا نظام منع جليد في التجهيز القياسي، وهذان البندان من الفقرة (h) لا ينطبقان.\n\nولكل شفرة جانبان: الجانب المسطح تقريباً المواجه للطيار ويسمى وجه الشفرة (Blade face)، والجانب الأمامي المحدب ويسمى ظهر الشفرة (Blade back). والحافة الأمامية هي التي تتلقى الحصى، والجزء الخارجي من الشفرة هو الأسرع، فهو الأكثر تعرضاً للحزوز والتآكل بالاحتكاك.",
+   "text_en": "According to the Information Manual, the 172S propeller is a metal fixed-pitch propeller (ATA 61), model {{fact:prop.model}}, with {{fact:prop.blades}} blades and a diameter of {{fact:prop.diameter}}. It is a single piece of forged aluminum alloy, bolted to the crankshaft flange (ATA 61), and its hub is covered by the spinner. The blade angle (ATA 61) is fixed at the factory and changes along the length of the blade, so in the standard configuration there is no control mechanism and no anti-icing system, and these two items of paragraph (h) do not apply.\n\nEach blade has two sides: the nearly flat side facing the pilot, called the blade face, and the cambered forward side, called the blade back. The leading edge is what takes the stones, and the outer part of the blade moves fastest, so it is the most exposed to nicks and erosion."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة ومخروطها وعمود المرفق الذي تُثبت على شفته",
+   "label_en": "Show on the airplane: the propeller, its spinner, and the crankshaft whose flange it is mounted on",
    "parts": [
     "propeller",
     "spinner",
@@ -43,6 +55,7 @@
   {
    "type": "steps",
    "title": "الفحص خطوة خطوة",
+   "title_en": "The inspection step by step",
    "items": [
     "قبل أن تلمسها: مفتاح الإشعال على OFF والمفتاح خارج القفل، والخليط على القطع، والمفتاح الرئيسي مطفأ، وعامل المروحة كأنها قادرة على الدوران.",
     "نظّف الشفرتين من الحشرات والزيت والغبار، فالشق الدقيق يختفي تحت الأوساخ، ثم افحص بإضاءة قوية وعدسة مكبرة.",
@@ -53,27 +66,45 @@
     "خطوط الزيت على الوجه الخلفي أو حول المحور: غالباً من مانع تسرب عمود المرفق الأمامي، فتتبع مصدرها.",
     "المخروط وحواجزه: الشقوق حول ثقوب البراغي وعند فتحات الشفرتين، والبراغي الناقصة.",
     "سجّل ما وجدته، ومكانه من المحور، وحجمه، حتى يُقارن في الفحص التالي."
+   ],
+   "items_en": [
+    "Before you touch it: ignition switch OFF with the key out of the lock, mixture at idle cutoff, master switch off, and treat the propeller as able to turn.",
+    "Clean the blades of insects, oil and dust, because a fine crack disappears under dirt, then inspect under strong light with a magnifying glass.",
+    "The leading edges from root to tip: nicks, scratches and erosion; then the trailing edges and the tips.",
+    "The blade face and blade back (ATA 61): scratches, blistered or peeling paint, which can hide pitting corrosion, and any decal covering a surface that has not been inspected.",
+    "The roots, the hub and the contact surface with the flange: cracks, corrosion, and black or gray powder that may indicate movement and fretting corrosion.",
+    "The bolts: safetying present and intact, and signs of movement. Check the torque by the method and value the propeller manufacturer specifies, not from memory.",
+    "Oil streaks on the rear face or around the hub: usually from the front crankshaft seal, so trace their source.",
+    "The spinner and its bulkheads: cracks around the screw holes and at the blade cutouts, and missing screws.",
+    "Record what you found, its location relative to the hub, and its size, so that it can be compared at the next inspection."
    ]
   },
   {
    "type": "text",
    "heading": "الحزّ والشق والانحناء",
-   "text": "الحزّ الصغير الذي حوافه حادة يُعالج بالتنعيم (Blending, ATA 61): إزالة معدن قليل بالمبرد والصنفرة حتى يصبح التجويف ناعماً بلا زوايا، فيتوزع الإجهاد بدل أن يتركز. لكن متى يُسمح بالتنعيم، وأين على الشفرة، وإلى أي عمق، فهذا تحدده بيانات صانع المروحة وحدها؛ نشرح الطريقة في E090.\n\nأما الشق فلا يُنعَّم ليختفي: إن شككت في خط يشبه الشق فتأكد بالفحص بالسائل النافذ (Liquid penetrant, ATA 51)، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. والشفرة المنحنية لا تُقوَّم في الساحة أبداً، لأن التقويم على البارد قد يخفي شقوقاً داخلية. والتآكل النقري (Pitting corrosion, ATA 51) تحت الطلاء يُكشف بإزالة الطلاء في المنطقة المشكوك فيها، ثم يُقيَّم بالحدود نفسها."
+   "heading_en": "Nick, crack and bend",
+   "text": "الحزّ الصغير الذي حوافه حادة يُعالج بالتنعيم (Blending, ATA 61): إزالة معدن قليل بالمبرد والصنفرة حتى يصبح التجويف ناعماً بلا زوايا، فيتوزع الإجهاد بدل أن يتركز. لكن متى يُسمح بالتنعيم، وأين على الشفرة، وإلى أي عمق، فهذا تحدده بيانات صانع المروحة وحدها؛ نشرح الطريقة في E090.\n\nأما الشق فلا يُنعَّم ليختفي: إن شككت في خط يشبه الشق فتأكد بالفحص بالسائل النافذ (Liquid penetrant, ATA 51)، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. والشفرة المنحنية لا تُقوَّم في الساحة أبداً، لأن التقويم على البارد قد يخفي شقوقاً داخلية. والتآكل النقري (Pitting corrosion, ATA 51) تحت الطلاء يُكشف بإزالة الطلاء في المنطقة المشكوك فيها، ثم يُقيَّم بالحدود نفسها.",
+   "text_en": "A small nick with sharp edges is dealt with by blending (ATA 61): removing a little metal with a file and abrasive paper until the cavity is smooth with no corners, so that the stress spreads out instead of concentrating. But when blending is allowed, where on the blade, and to what depth are determined by the propeller manufacturer's data alone; we explain the method in E090.\n\nA crack, however, is not blended out to make it disappear: if you suspect a line that looks like a crack, confirm it with liquid penetrant inspection (ATA 51), and a confirmed crack sends the propeller to a certificated repair station or rejects it. A bent blade is never straightened in the field, because cold straightening can hide internal cracks. Pitting corrosion (ATA 51) under the paint is revealed by removing the paint in the suspect area, and is then evaluated against the same limits."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "ارتطام المروحة ليس خدشاً",
-   "text": "إن لمست المروحة الأرض أو جسماً صلباً وهي تدور، أو توقف المحرك فجأة، فهذا ارتطام مروحة (Propeller strike, ATA 72) وليس حزاً عادياً. المروحة قد تكون انحنت أو تشققت، وعمود المرفق والتروس قد تأثرت. ارجع إلى تعليمات صانع المحرك وصانع المروحة، ولا تحكم بالعين أن كل شيء سليم."
+   "title_en": "A propeller strike is not a scratch",
+   "text": "إن لمست المروحة الأرض أو جسماً صلباً وهي تدور، أو توقف المحرك فجأة، فهذا ارتطام مروحة (Propeller strike, ATA 72) وليس حزاً عادياً. المروحة قد تكون انحنت أو تشققت، وعمود المرفق والتروس قد تأثرت. ارجع إلى تعليمات صانع المحرك وصانع المروحة، ولا تحكم بالعين أن كل شيء سليم.",
+   "text_en": "If the propeller touched the ground or a solid object while turning, or the engine stopped suddenly, this is a propeller strike (ATA 72), not an ordinary nick. The propeller may have bent or cracked, and the crankshaft and gears may have been affected. Refer to the engine manufacturer's and the propeller manufacturer's instructions, and do not judge by eye that everything is fine."
   },
   {
    "type": "text",
    "heading": "الأدلة من التشغيل والسجلات",
-   "text": "المروحة لا تُفحص بالعين وحدها. دورات التشغيل الثابت (Static RPM, ATA 71) بكامل الخانق على الأرض، والمتوقع فيها حسب دليل المعلومات {{fact:engine.static_rpm}}، تعطي فكرة عن المحرك والمروحة معاً: دورات خارج المدى تستحق البحث في الاثنين. والاهتزاز الجديد الذي يشكو منه الطيار قد يأتي من تتبع الشفرتين أو توازن المروحة أو المخروط، وهذا موضوع E090.\n\nوراجع السجلات: توجيهات صلاحية الطيران المنطبقة على طراز المروحة، ونشرات صانعها، وتوصيته بعَمرة المروحة (Propeller overhaul, ATA 61) بالساعات أو بالزمن، وأي إصلاح سابق خفّض قطرها أو غيّر شكلها. وفي لوائح FAA تبقى القرارات لمن يوقّع على الإعادة إلى الخدمة، وقد تضيف سلطة الطيران المدني العراقية متطلباتها."
+   "heading_en": "Evidence from engine runs and the records",
+   "text": "المروحة لا تُفحص بالعين وحدها. دورات التشغيل الثابت (Static RPM, ATA 71) بكامل الخانق على الأرض، والمتوقع فيها حسب دليل المعلومات {{fact:engine.static_rpm}}، تعطي فكرة عن المحرك والمروحة معاً: دورات خارج المدى تستحق البحث في الاثنين. والاهتزاز الجديد الذي يشكو منه الطيار قد يأتي من تتبع الشفرتين أو توازن المروحة أو المخروط، وهذا موضوع E090.\n\nوراجع السجلات: توجيهات صلاحية الطيران المنطبقة على طراز المروحة، ونشرات صانعها، وتوصيته بعَمرة المروحة (Propeller overhaul, ATA 61) بالساعات أو بالزمن، وأي إصلاح سابق خفّض قطرها أو غيّر شكلها. وفي لوائح FAA تبقى القرارات لمن يوقّع على الإعادة إلى الخدمة، وقد تضيف سلطة الطيران المدني العراقية متطلباتها.",
+   "text_en": "A propeller is not inspected by eye alone. Static RPM (ATA 71) at full throttle on the ground, which according to the Information Manual is expected to be {{fact:engine.static_rpm}}, gives an idea of the engine and the propeller together: RPM outside the range calls for a look at both. And a new vibration the pilot complains about may come from blade track, propeller balance or the spinner, which is the subject of E090.\n\nAlso review the records: the airworthiness directives applicable to the propeller model, its manufacturer's service bulletins, the manufacturer's recommendation for propeller overhaul (ATA 61) by hours or by calendar time, and any previous repair that reduced its diameter or changed its shape. Under FAA regulations the decisions rest with the person who signs the return to service, and the Iraqi Civil Aviation Authority may add its own requirements."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: دورات المحرك في شريط المؤشرات، تُقرأ في التشغيل الثابت بكامل الخانق",
+   "label_en": "Show in the cockpit: engine RPM on the engine indication strip, read during the full-throttle static run-up",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -83,17 +114,23 @@
   {
    "type": "check",
    "q_ar": "في الفحص قبل الطيران وجد الطيار خطاً شعرياً قصيراً يبدأ من حافة حزّ قديم قرب طرف الشفرة. هل يكفي أن ينعّمه الفني ويطير؟",
-   "a_ar": "لا. الخط قد يكون شقاً بدأ من الحزّ. يُتأكد منه بالسائل النافذ، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. التنعيم للحزوز ضمن حدود الصانع، لا لإخفاء الشقوق."
+   "q_en": "During the preflight inspection, the pilot found a short hairline starting from the edge of an old nick near the blade tip. Is it enough for the technician to blend it out and fly?",
+   "a_ar": "لا. الخط قد يكون شقاً بدأ من الحزّ. يُتأكد منه بالسائل النافذ، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. التنعيم للحزوز ضمن حدود الصانع، لا لإخفاء الشقوق.",
+   "a_en": "No. The line may be a crack that started from the nick. It is confirmed with liquid penetrant, and a confirmed crack sends the propeller to a certificated repair station or rejects it. Blending is for nicks within the manufacturer's limits, not for hiding cracks."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: فحص شفرة واحدة بعناية والأخرى بنظرة سريعة.\n\nثانياً: الفحص دون تنظيف، فيضيع الشق تحت الحشرات والزيت.\n\nثالثاً: نسيان سطح التلامس مع الشفة والمسحوق الذي يدل على الحركة.\n\nرابعاً: تنعيم ما يشبه الشق بدل التأكد منه.\n\nخامساً: شد البراغي بقيمة من الذاكرة أو من طائرة أخرى."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: فحص شفرة واحدة بعناية والأخرى بنظرة سريعة.\n\nثانياً: الفحص دون تنظيف، فيضيع الشق تحت الحشرات والزيت.\n\nثالثاً: نسيان سطح التلامس مع الشفة والمسحوق الذي يدل على الحركة.\n\nرابعاً: تنعيم ما يشبه الشق بدل التأكد منه.\n\nخامساً: شد البراغي بقيمة من الذاكرة أو من طائرة أخرى.",
+   "text_en": "First: inspecting one blade carefully and the other with a quick glance.\n\nSecond: inspecting without cleaning, so a crack is lost under insects and oil.\n\nThird: forgetting the contact surface with the flange and the powder that indicates movement.\n\nFourth: blending something that looks like a crack instead of confirming it.\n\nFifth: torquing the bolts to a value from memory or from another airplane."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مروحة 172S قطعة واحدة ثابتة الخطوة تُثبت على شفة عمود المرفق، والإجهاد يتركز في الحواف والجذور. افحصها نظيفة وبضوء قوي: الحواف، ووجه الشفرة وظهرها (Blade face and blade back)، والجذور، والبراغي وتأمينها، والزيت، والمخروط. الحزّ ضمن حدود الصانع يُنعَّم، والشق والانحناء والارتطام تخرج من الساحة إلى الصانع ومحطة الإصلاح. وكل قيمة من بيانات صانع المروحة."
+   "heading_en": "Summary",
+   "text": "مروحة 172S قطعة واحدة ثابتة الخطوة تُثبت على شفة عمود المرفق، والإجهاد يتركز في الحواف والجذور. افحصها نظيفة وبضوء قوي: الحواف، ووجه الشفرة وظهرها (Blade face and blade back)، والجذور، والبراغي وتأمينها، والزيت، والمخروط. الحزّ ضمن حدود الصانع يُنعَّم، والشق والانحناء والارتطام تخرج من الساحة إلى الصانع ومحطة الإصلاح. وكل قيمة من بيانات صانع المروحة.",
+   "text_en": "The 172S propeller is a single fixed-pitch piece mounted on the crankshaft flange, and stress concentrates at the edges and the roots. Inspect it clean and under strong light: the edges, the blade face and blade back, the roots, the bolts and their safetying, oil, and the spinner. A nick within the manufacturer's limits is blended; cracks, bends and strikes leave the field for the manufacturer and the repair station. And every value comes from the propeller manufacturer's data."
   }
  ],
  "key_terms": [
@@ -131,58 +168,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يتركز فحص الحزوز في الجزء الخارجي من الحافة الأمامية للشفرة؟",
+   "q_en": "Why does the inspection for nicks focus on the outer part of the blade's leading edge?",
    "choices_ar": [
     "لأن الطلاء هناك أرق فقط",
     "لأن الجزء الخارجي يدور أسرع ويتلقى الحصى والاحتكاك، والحزّ فيه يركّز الإجهاد",
     "لأن الجذر لا يتعرض لأي إجهاد",
     "لأن اللائحة لا تطلب فحص بقية الشفرة"
    ],
+   "choices_en": [
+    "Only because the paint is thinner there",
+    "Because the outer part turns faster and takes stones and abrasion, and a nick there concentrates stress",
+    "Because the root is not subjected to any stress",
+    "Because the regulation does not require inspecting the rest of the blade"
+   ],
    "answer": 1,
-   "explain_ar": "سرعة الطرف أكبر فالارتطام أقوى، والحزّ نقطة تركيز إجهاد قد يبدأ منها شق. لكن الجذور والمحور تُفحص أيضاً بعناية."
+   "explain_ar": "سرعة الطرف أكبر فالارتطام أقوى، والحزّ نقطة تركيز إجهاد قد يبدأ منها شق. لكن الجذور والمحور تُفحص أيضاً بعناية.",
+   "explain_en": "The tip speed is higher, so impacts are harder, and a nick is a stress concentration point from which a crack can start. But the roots and the hub are also inspected carefully."
   },
   {
    "q_ar": "وجدت مسحوقاً أسود دقيقاً عند سطح التلامس بين محور المروحة وشفة عمود المرفق. ماذا يدل عليه غالباً؟",
+   "q_en": "You found a fine black powder at the contact surface between the propeller hub and the crankshaft flange. What does it usually indicate?",
    "choices_ar": [
     "أوساخ عادية من المدرج لا قيمة لها",
     "زيت محترق من العادم",
     "بقايا طلاء جديد",
     "حركة بين السطحين وتآكل احتكاكي، فيُفحص التثبيت وشد البراغي حسب بيانات الصانع"
    ],
+   "choices_en": [
+    "Ordinary dirt from the runway, of no significance",
+    "Burned oil from the exhaust",
+    "Remnants of new paint",
+    "Movement between the two surfaces and fretting corrosion, so the mounting and bolt torque are checked per the manufacturer's data"
+   ],
    "answer": 3,
-   "explain_ar": "المسحوق عند سطح تلامس مشدود علامة على حركة صغيرة متكررة. يُبحث عن سببها قبل أن تتلف البراغي أو السطحان."
+   "explain_ar": "المسحوق عند سطح تلامس مشدود علامة على حركة صغيرة متكررة. يُبحث عن سببها قبل أن تتلف البراغي أو السطحان.",
+   "explain_en": "Powder at a clamped contact surface is a sign of small, repeated movement. Its cause is found before the bolts or the two surfaces are damaged."
   },
   {
    "q_ar": "شفرة منحنية قليلاً بعد أن اصطدمت المروحة الواقفة بعربة جر. ما الإجراء الصحيح؟",
+   "q_en": "A blade is slightly bent after the stationary propeller was struck by a tug. What is the correct action?",
    "choices_ar": [
     "ترسل المروحة إلى محطة إصلاح معتمدة أو تُرفض، ولا تُقوَّم في الساحة",
     "تُقوَّم يدوياً ثم يُفحص التتبع",
     "تُترك إن كان التتبع ضمن ما يبدو مقبولاً",
     "تُنعَّم منطقة الانحناء بالمبرد"
    ],
+   "choices_en": [
+    "The propeller is sent to a certificated repair station or rejected; it is not straightened in the field",
+    "It is straightened by hand, then the track is checked",
+    "It is left alone if the track seems acceptable",
+    "The bent area is blended with a file"
+   ],
    "answer": 0,
-   "explain_ar": "التقويم في الساحة قد يخفي شقوقاً ويغيّر خواص المعدن. تقييم الانحناء وإصلاحه من عمل محطة إصلاح معتمدة ببيانات الصانع."
+   "explain_ar": "التقويم في الساحة قد يخفي شقوقاً ويغيّر خواص المعدن. تقييم الانحناء وإصلاحه من عمل محطة إصلاح معتمدة ببيانات الصانع.",
+   "explain_en": "Straightening in the field can hide cracks and change the metal's properties. Evaluating and repairing a bend is work for a certificated repair station using the manufacturer's data."
   },
   {
    "q_ar": "ماذا تطلب الفقرة (h) من الملحق D في Part 43 في مجموعة المروحة؟",
+   "q_en": "What does paragraph (h) of Appendix D to Part 43 require for the propeller group?",
    "choices_ar": [
     "قياس قطر المروحة في كل فحص",
     "استبدال البراغي في كل فحص سنوي",
     "فحصها للشقوق والحزوز والتعلّق وتسرب الزيت، والبراغي للشد غير الصحيح ونقص التأمين، وأجهزة الجليد وآليات التحكم إن وُجدت",
     "إعادة طلاء الشفرتين"
    ],
+   "choices_en": [
+    "Measuring the propeller diameter at every inspection",
+    "Replacing the bolts at every annual inspection",
+    "Inspecting the propeller for cracks, nicks, binds and oil leakage, the bolts for improper torquing and lack of safetying, and anti-icing devices and control mechanisms if installed",
+    "Repainting the blades"
+   ],
    "answer": 2,
-   "explain_ar": "هذه بنود الفقرة (h). في مروحة 172S ثابتة الخطوة لا آلية تحكم ولا نظام جليد في التجهيز القياسي، فيتركز الفحص على المروحة وبراغيها."
+   "explain_ar": "هذه بنود الفقرة (h). في مروحة 172S ثابتة الخطوة لا آلية تحكم ولا نظام جليد في التجهيز القياسي، فيتركز الفحص على المروحة وبراغيها.",
+   "explain_en": "These are the items of paragraph (h). On the 172S fixed-pitch propeller there is no control mechanism and no anti-icing system in the standard configuration, so the inspection focuses on the propeller and its bolts."
   },
   {
    "q_ar": "خط شعري قصير يبدأ من حزّ قديم على الحافة الأمامية. ما الخطوة التالية؟",
+   "q_en": "A short hairline starting from an old nick on the leading edge. What is the next step?",
    "choices_ar": [
     "تنعيمه حتى يختفي ثم الطيران",
     "التأكد منه بالفحص بالسائل النافذ، والشق المؤكد يُخرج المروحة من الخدمة إلى محطة إصلاح معتمدة",
     "طلاؤه لمنع التآكل",
     "تسجيله ومتابعته في الفحص السنوي القادم"
    ],
+   "choices_en": [
+    "Blend it until it disappears, then fly",
+    "Confirm it with liquid penetrant inspection; a confirmed crack takes the propeller out of service to a certificated repair station",
+    "Paint it to prevent corrosion",
+    "Record it and follow it up at the next annual inspection"
+   ],
    "answer": 1,
-   "explain_ar": "التنعيم للحزوز ضمن حدود الصانع، لا لإخفاء الشقوق. الشق في الشفرة ينمو بالاهتزاز ولا يُترك للفحص القادم."
+   "explain_ar": "التنعيم للحزوز ضمن حدود الصانع، لا لإخفاء الشقوق. الشق في الشفرة ينمو بالاهتزاز ولا يُترك للفحص القادم.",
+   "explain_en": "Blending is for nicks within the manufacturer's limits, not for hiding cracks. A crack in a blade grows with vibration and is not left for the next inspection."
   }
  ],
  "sources": [

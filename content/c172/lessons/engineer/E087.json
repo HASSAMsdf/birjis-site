@@ -19,52 +19,79 @@
   "أن يقرأ تقرير التحليل اتجاهاً عبر عينات متتالية، لا رقماً منفرداً.",
   "أن يصنّف ما يجده في المرشح والمصفاة بالمغناطيس والشكل والكمية، ويربطه بالتحليل قبل الرجوع إلى إرشادات صانع المحرك."
  ],
+ "objectives_en": [
+  "Explain what spectrometric oil analysis reveals about wear metals and contaminants, and what it does not reveal.",
+  "Apply a consistent method for taking an oil sample, and record the data the laboratory needs to interpret it.",
+  "Read the analysis report as a trend across successive samples, not as a single number.",
+  "Classify what is found in the filter and the screen by magnet, shape and quantity, and relate it to the analysis before referring to the engine manufacturer's guidance."
+ ],
  "summary_ar": "تحليل الزيت الطيفي وفحص محتوى المرشح لمهندس سيسنا 172S: ماذا يكشف كل منهما، وكيف تؤخذ العينة وتُسجَّل بياناتها، وكيف يُقرأ التقرير اتجاهاً، وكيف تُصنَّف البرادة وتُربط بقرار الصيانة حسب إرشادات صانع المحرك.",
+ "summary_en": "Spectrometric oil analysis and filter debris inspection for the Cessna 172S engineer: what each one reveals, how the sample is taken and its data recorded, how the report is read as a trend, and how metal particles are classified and tied to the maintenance decision according to the engine manufacturer's guidance.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "محرك 172S لا يُفتح إلا عند العَمرة أو عند عطل، لكن زيته يمر على كل محمل وكل أسطوانة ثم يعود إلى الحوض حاملاً شيئاً مما تآكل منها. لذلك يقال في الهنجر إن الزيت يحمل تقرير المحرك. في الدرس E086 تعلمت تغيير الزيت وقطع المرشح، وهنا نتعلم قراءة ما فيهما بطريقتين تكمل إحداهما الأخرى: تحليل الزيت (Oil analysis, ATA 79) في المختبر، وفحص محتوى المرشح والمصفاة بالعين والمغناطيس. نعتمد كتاب فنيي صيانة المحركات (PP) في الفصلين السادس والعاشر، والفقرة (d) من الملحق D في Part 43، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "محرك 172S لا يُفتح إلا عند العَمرة أو عند عطل، لكن زيته يمر على كل محمل وكل أسطوانة ثم يعود إلى الحوض حاملاً شيئاً مما تآكل منها. لذلك يقال في الهنجر إن الزيت يحمل تقرير المحرك. في الدرس E086 تعلمت تغيير الزيت وقطع المرشح، وهنا نتعلم قراءة ما فيهما بطريقتين تكمل إحداهما الأخرى: تحليل الزيت (Oil analysis, ATA 79) في المختبر، وفحص محتوى المرشح والمصفاة بالعين والمغناطيس. نعتمد كتاب فنيي صيانة المحركات (PP) في الفصلين السادس والعاشر، والفقرة (d) من الملحق D في Part 43، بكلماتنا.",
+   "text_en": "The 172S engine is opened only at overhaul or after a failure, but its oil passes over every bearing and every cylinder and then returns to the sump carrying some of what has worn off them. That is why people in the hangar say the oil carries the engine's report. In lesson E086 you learned to change the oil and cut open the filter; here we learn to read what is in them in two ways that complement each other: oil analysis (ATA 79) in the laboratory, and inspection of the filter and screen contents by eye and with a magnet. We rely on the Aviation Maintenance Technician Handbook—Powerplant (PP), Chapters Six and Ten, and paragraph (d) of Appendix D to Part 43, in our own words."
   },
   {
    "type": "text",
    "heading": "ماذا يرى التحليل الطيفي؟",
-   "text": "في التحليل الطيفي يُثار جزء صغير من العينة في جهاز حتى يبعث كل عنصر فيها ضوءاً خاصاً به، فيقيس الجهاز تركيز كل عنصر بأجزاء في المليون (Parts per million, ppm, ATA 79). هذه الطريقة ترى الجسيمات الدقيقة جداً العالقة في الزيت، وهي معادن البلى (Wear metals, ATA 79) الناتجة عن الاحتكاك. أما الجسيمات الأكبر فتحجزها المصفاة والمرشح أو تترسب، فلا يراها التحليل جيداً. لهذا لا يغني أحدهما عن الآخر.\n\nويربط المختبر كل عنصر بمصادره المحتملة. أمثلة عامة: الحديد من جدران الأسطوانات وعمود الكامات والرافعات والتروس، والألمنيوم من المكابس وعلبة المرفق، والنحاس والقصدير من المحامل والجلب البرونزية، والكروم من الحلقات أو الأسطوانات المطلية، والسيليكون غالباً من غبار دخل مع هواء السحب. أما الرصاص فمعظمه من الوقود المحتوي على الرصاص، فلا يُقرأ وحده بلى. والتفسير الدقيق لمواد محركك من المختبر وصانع المحرك، لا من هذه الأمثلة."
+   "heading_en": "What does spectrometric analysis see?",
+   "text": "في التحليل الطيفي يُثار جزء صغير من العينة في جهاز حتى يبعث كل عنصر فيها ضوءاً خاصاً به، فيقيس الجهاز تركيز كل عنصر بأجزاء في المليون (Parts per million, ppm, ATA 79). هذه الطريقة ترى الجسيمات الدقيقة جداً العالقة في الزيت، وهي معادن البلى (Wear metals, ATA 79) الناتجة عن الاحتكاك. أما الجسيمات الأكبر فتحجزها المصفاة والمرشح أو تترسب، فلا يراها التحليل جيداً. لهذا لا يغني أحدهما عن الآخر.\n\nويربط المختبر كل عنصر بمصادره المحتملة. أمثلة عامة: الحديد من جدران الأسطوانات وعمود الكامات والرافعات والتروس، والألمنيوم من المكابس وعلبة المرفق، والنحاس والقصدير من المحامل والجلب البرونزية، والكروم من الحلقات أو الأسطوانات المطلية، والسيليكون غالباً من غبار دخل مع هواء السحب. أما الرصاص فمعظمه من الوقود المحتوي على الرصاص، فلا يُقرأ وحده بلى. والتفسير الدقيق لمواد محركك من المختبر وصانع المحرك، لا من هذه الأمثلة.",
+   "text_en": "In spectrometric analysis, a small portion of the sample is excited in an instrument until each element in it emits its own characteristic light, and the instrument measures the concentration of each element in parts per million (ppm, ATA 79). This method sees the very fine particles suspended in the oil, which are the wear metals (ATA 79) produced by friction. Larger particles are trapped by the screen and the filter or settle out, so the analysis does not see them well. That is why neither method replaces the other.\n\nThe laboratory links each element to its likely sources. General examples: iron from cylinder walls, the camshaft, the lifters and the gears; aluminum from the pistons and the crankcase; copper and tin from bearings and bronze bushings; chromium from the rings or chrome-plated cylinders; and silicon, usually from dust that came in with the induction air. Lead, on the other hand, comes mostly from leaded fuel, so on its own it is not read as wear. The precise interpretation for your engine's materials comes from the laboratory and the engine manufacturer, not from these examples."
   },
   {
    "type": "diagram",
    "diagram": "oil_system",
-   "caption": "عينة الزيت تمثل زيتاً دار في هذا المسار كله، أما المصفاة والمرشح فيحجزان ما هو أكبر من أن يبقى عالقاً."
+   "caption": "عينة الزيت تمثل زيتاً دار في هذا المسار كله، أما المصفاة والمرشح فيحجزان ما هو أكبر من أن يبقى عالقاً.",
+   "caption_en": "The oil sample represents oil that has circulated along this whole path, while the screen and the filter trap whatever is too large to stay suspended."
   },
   {
    "type": "text",
    "heading": "العينة: الطريقة أهم من الجهاز",
-   "text": "قيمة التحليل في المقارنة، فتؤخذ كل عينة بالطريقة نفسها: بعد تشغيل أو طيران يدفّئ الزيت، ومن منتصف التصريف لا من أوله الذي يحمل الرواسب، في وعاء نظيف يرسله المختبر. ومع العينة يحتاج المختبر بيانات لا يعرفها من الزيت: طراز المحرك {{fact:engine.model}} ورقمه التسلسلي، وساعاته الكلية ومنذ العَمرة، وساعات هذا الزيت، وكمية الزيت المضاف بين التغييرين، وأي عمل جرى على المحرك.\n\nلماذا الزيت المضاف مهم؟ لأن التحليل يقيس تركيزاً لا كمية. سعة النظام حسب دليل المعلومات {{fact:oil.total}}، وكل زيت جديد يُضاف يخفف التركيز، وكل ساعة إضافية على الزيت نفسه ترفعه. فعينة بعد ساعات قليلة لا تُقارن بعينة بعد ساعات كثيرة إلا إذا عرف المختبر الساعات. وإن غيّرت نوع الزيت أو أضفت إليه مادة فاذكر ذلك، فبعض الإضافات فيها عناصر تظهر في التقرير."
+   "heading_en": "The sample: the method matters more than the instrument",
+   "text": "قيمة التحليل في المقارنة، فتؤخذ كل عينة بالطريقة نفسها: بعد تشغيل أو طيران يدفّئ الزيت، ومن منتصف التصريف لا من أوله الذي يحمل الرواسب، في وعاء نظيف يرسله المختبر. ومع العينة يحتاج المختبر بيانات لا يعرفها من الزيت: طراز المحرك {{fact:engine.model}} ورقمه التسلسلي، وساعاته الكلية ومنذ العَمرة، وساعات هذا الزيت، وكمية الزيت المضاف بين التغييرين، وأي عمل جرى على المحرك.\n\nلماذا الزيت المضاف مهم؟ لأن التحليل يقيس تركيزاً لا كمية. سعة النظام حسب دليل المعلومات {{fact:oil.total}}، وكل زيت جديد يُضاف يخفف التركيز، وكل ساعة إضافية على الزيت نفسه ترفعه. فعينة بعد ساعات قليلة لا تُقارن بعينة بعد ساعات كثيرة إلا إذا عرف المختبر الساعات. وإن غيّرت نوع الزيت أو أضفت إليه مادة فاذكر ذلك، فبعض الإضافات فيها عناصر تظهر في التقرير.",
+   "text_en": "The value of the analysis lies in comparison, so every sample is taken the same way: after a ground run or a flight that warms the oil, from the middle of the drain, not from its beginning, which carries sediment, into a clean container supplied by the laboratory. Along with the sample, the laboratory needs data it cannot learn from the oil: the engine model, {{fact:engine.model}}, and its serial number, its total hours and hours since overhaul, the hours on this oil, the amount of oil added between changes, and any work done on the engine.\n\nWhy does added oil matter? Because the analysis measures a concentration, not an amount. The system capacity according to the Information Manual is {{fact:oil.total}}; any new oil that is added dilutes the concentration, and every additional hour on the same oil raises it. So a sample taken after a few hours cannot be compared with one taken after many hours unless the laboratory knows the hours. And if you change the oil type or put an additive in it, say so, because some additives contain elements that show up in the report."
   },
   {
    "type": "steps",
    "title": "أخذ العينة خطوة خطوة",
+   "title_en": "Taking the sample step by step",
    "items": [
     "دفّئ المحرك بتشغيل أو طيران، ثم أطفئه وتأكد أن مفتاح الإشعال على OFF.",
     "املأ نموذج المختبر قبل التصريف: ساعات المحرك والزيت، والزيت المضاف، والملاحظات.",
     "صرّف الزيت، والتقط العينة من منتصف التدفق في الوعاء النظيف دون أن يلمس داخله شيء، وأغلقه فوراً.",
     "اكتب على الوعاء تسجيل الطائرة والتاريخ وساعات الزيت، وأرسله مع النموذج.",
     "افحص المصفاة والمرشح، وسجّل ما وجدته في سجل الصيانة لتقارن به النتيجة حين تصل."
+   ],
+   "items_en": [
+    "Warm the engine with a ground run or a flight, then shut it down and make sure the ignition switch is OFF.",
+    "Fill in the laboratory form before draining: engine and oil hours, oil added, and remarks.",
+    "Drain the oil and catch the sample from the middle of the flow in the clean container, without anything touching its inside, and close it immediately.",
+    "Write the airplane's registration, the date and the oil hours on the container, and send it with the form.",
+    "Inspect the screen and the filter, and record what you found in the maintenance record so that you can compare the result with it when it arrives."
    ]
   },
   {
    "type": "text",
    "heading": "اقرأ الاتجاه لا الرقم",
-   "text": "يصل التقرير بجدول للعناصر، وغالباً بتعليق يقارن بالعينات السابقة لهذا المحرك وبمتوسط محركات الطراز نفسه. عينة واحدة لا تكفي للحكم: المحرك الجديد، أو بعد تبديل أسطوانة، يعطي قيماً أعلى في التشغيل الأولي ثم تستقر. أما الاتجاه، أي تغيّر القيم عبر عدة عينات أُخذت بالطريقة نفسها، فهو الذي يتكلم. ارتفاع الحديد مع السيليكون معاً يوجهك إلى هواء سحب غير مرشّح وبلى كاشط، فتفحص مرشح الهواء وصندوقه كما في E079. وارتفاع النحاس أو القصدير المفاجئ يستحق انتباهاً أسرع لأنه قد يشير إلى المحامل.\n\nثم اجمع الأدلة كما في مراقبة اتجاه حالة المحرك (Trend monitoring, ATA 71): التحليل، ومحتوى المرشح، واستهلاك الزيت، والانضغاط، والمنظار الداخلي، وحرارة الأسطوانات. دليل واحد يدعو إلى المتابعة، وعدة أدلة متفقة تدعو إلى القرار."
+   "heading_en": "Read the trend, not the number",
+   "text": "يصل التقرير بجدول للعناصر، وغالباً بتعليق يقارن بالعينات السابقة لهذا المحرك وبمتوسط محركات الطراز نفسه. عينة واحدة لا تكفي للحكم: المحرك الجديد، أو بعد تبديل أسطوانة، يعطي قيماً أعلى في التشغيل الأولي ثم تستقر. أما الاتجاه، أي تغيّر القيم عبر عدة عينات أُخذت بالطريقة نفسها، فهو الذي يتكلم. ارتفاع الحديد مع السيليكون معاً يوجهك إلى هواء سحب غير مرشّح وبلى كاشط، فتفحص مرشح الهواء وصندوقه كما في E079. وارتفاع النحاس أو القصدير المفاجئ يستحق انتباهاً أسرع لأنه قد يشير إلى المحامل.\n\nثم اجمع الأدلة كما في مراقبة اتجاه حالة المحرك (Trend monitoring, ATA 71): التحليل، ومحتوى المرشح، واستهلاك الزيت، والانضغاط، والمنظار الداخلي، وحرارة الأسطوانات. دليل واحد يدعو إلى المتابعة، وعدة أدلة متفقة تدعو إلى القرار.",
+   "text_en": "The report arrives with a table of elements, and usually with a comment comparing it with this engine's previous samples and with the average for engines of the same model. A single sample is not enough to judge: a new engine, or one with a newly replaced cylinder, gives higher values during break-in, which then settle. It is the trend, meaning the change in values across several samples taken the same way, that tells the story. Iron rising together with silicon points you to unfiltered induction air and abrasive wear, so you inspect the air filter and its airbox as in E079. A sudden rise in copper or tin deserves faster attention, because it may point to the bearings.\n\nThen put the evidence together, as in engine trend monitoring (ATA 71): the analysis, the filter contents, oil consumption, compression, the borescope and cylinder temperatures. One piece of evidence calls for follow-up; several pieces that agree call for a decision."
   },
   {
    "type": "text",
    "heading": "محتوى المرشح والمصفاة",
-   "text": "تطلب الفقرة (d) من الملحق D في Part 43، في بند المحرك الداخلي، فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. وفي 172S يُضاف إليها عنصر مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) بعد فتحه بأداة قطع المرشح. انشر العنصر، واغسل ما بين طياته بمذيب نظيف فوق ورق ترشيح أو قماش أبيض، ثم افحص بإضاءة قوية وعدسة مكبرة.\n\nصنّف ما تجده بثلاثة أسئلة. هل يلتصق بالمغناطيس؟ المعدن الحديدي (Ferrous metal, ATA 79) يأتي من الفولاذ، وغير الحديدي من الألمنيوم أو البرونز أو النحاس. ما شكله؟ غبار ناعم لامع شيء، ورقائق تُلتقط بالملقط شيء آخر. وما كميته مقارنة بالمرة السابقة؟ وانتبه لما يشبه المعدن وليس منه: قطع مانع تسرب سيليكوني، أو كربون، أو بقايا حشية. وعند الشك تقدم مختبرات كثيرة تحليل محتوى المرشح (Filter debris analysis, ATA 79) الذي يحدد نوع السبيكة، فيقرّبك من القطعة التي تتآكل."
+   "heading_en": "Filter and screen contents",
+   "text": "تطلب الفقرة (d) من الملحق D في Part 43، في بند المحرك الداخلي، فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. وفي 172S يُضاف إليها عنصر مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) بعد فتحه بأداة قطع المرشح. انشر العنصر، واغسل ما بين طياته بمذيب نظيف فوق ورق ترشيح أو قماش أبيض، ثم افحص بإضاءة قوية وعدسة مكبرة.\n\nصنّف ما تجده بثلاثة أسئلة. هل يلتصق بالمغناطيس؟ المعدن الحديدي (Ferrous metal, ATA 79) يأتي من الفولاذ، وغير الحديدي من الألمنيوم أو البرونز أو النحاس. ما شكله؟ غبار ناعم لامع شيء، ورقائق تُلتقط بالملقط شيء آخر. وما كميته مقارنة بالمرة السابقة؟ وانتبه لما يشبه المعدن وليس منه: قطع مانع تسرب سيليكوني، أو كربون، أو بقايا حشية. وعند الشك تقدم مختبرات كثيرة تحليل محتوى المرشح (Filter debris analysis, ATA 79) الذي يحدد نوع السبيكة، فيقرّبك من القطعة التي تتآكل.",
+   "text_en": "Paragraph (d) of Appendix D to Part 43, under the internal engine item, requires inspecting the screens and the sump drain plugs for metal particles or foreign matter. On the 172S, the element of the full-flow oil filter (ATA 79) is added to these once it has been opened with the filter can cutter. Unfold the element, wash out the pleats with clean solvent over filter paper or a white cloth, then inspect under strong light with a magnifying glass.\n\nClassify what you find with three questions. Does it stick to the magnet? Ferrous metal (ATA 79) comes from steel; nonferrous metal comes from aluminum, bronze or copper. What is its shape? Fine shiny dust is one thing; flakes you can pick up with tweezers are another. And how much is there compared with last time? Watch for things that look like metal but are not: bits of silicone sealant, carbon, or gasket remnants. When in doubt, many laboratories offer filter debris analysis (ATA 79), which identifies the alloy and brings you closer to the part that is wearing."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المرشح والحوض ومصفاته ومقياس الزيت",
+   "label_en": "Show on the airplane: the filter, the sump and its screen, and the oil dipstick",
    "parts": [
     "oil_filter",
     "oil_sump_screen",
@@ -77,11 +104,14 @@
    "type": "callout",
    "tone": "safety",
    "title": "لا تطِر لترى",
-   "text": "رقائق معدنية في المرشح أو قفزة كبيرة في تقرير التحليل ليست أمراً يؤجَّل إلى الفحص القادم. أوقف الطائرة، وارجع إلى إرشادات صانع المحرك: هي التي تحدد هل يكفي تغيير الزيت وفحص قريب، أم يلزم المنظار والانضغاط، أم فك المحرك. والقرار يتخذه فني مؤهل ويوقّع عليه، لا المالك وحده."
+   "title_en": "Do not fly it just to see",
+   "text": "رقائق معدنية في المرشح أو قفزة كبيرة في تقرير التحليل ليست أمراً يؤجَّل إلى الفحص القادم. أوقف الطائرة، وارجع إلى إرشادات صانع المحرك: هي التي تحدد هل يكفي تغيير الزيت وفحص قريب، أم يلزم المنظار والانضغاط، أم فك المحرك. والقرار يتخذه فني مؤهل ويوقّع عليه، لا المالك وحده.",
+   "text_en": "Metal flakes in the filter or a big jump in the analysis report are not something to put off until the next inspection. Ground the airplane and refer to the engine manufacturer's guidance: it determines whether an oil change and a follow-up inspection are enough, whether a borescope and compression check are needed, or whether the engine must be torn down. The decision is made and signed off by a qualified technician, not by the owner alone."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت وحرارته وحرارة الأسطوانات التي تكمل صورة التحليل",
+   "label_en": "Show in the cockpit: oil pressure and temperature, and the cylinder temperatures that complete the picture from the analysis",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -90,17 +120,23 @@
   {
    "type": "check",
    "q_ar": "التقرير الأخير يُظهر ارتفاعاً في الحديد مقارنة بالعينات السابقة، ومعه ارتفاع واضح في السيليكون، والمرشح نظيف تقريباً. إلى أين تتجه أولاً؟",
-   "a_ar": "إلى نظام السحب: مرشح الهواء وصندوق الهواء ووصلاته، فالسيليكون غالباً غبار، والغبار يسبب بلى كاشطاً يرفع الحديد. ثم عينة متابعة بالطريقة نفسها."
+   "q_en": "The latest report shows iron higher than in previous samples, together with a clear rise in silicon, and the filter is nearly clean. Where do you look first?",
+   "a_ar": "إلى نظام السحب: مرشح الهواء وصندوق الهواء ووصلاته، فالسيليكون غالباً غبار، والغبار يسبب بلى كاشطاً يرفع الحديد. ثم عينة متابعة بالطريقة نفسها.",
+   "a_en": "At the induction system: the air filter, the airbox and its connections, because silicon is usually dust, and dust causes abrasive wear that raises iron. Then a follow-up sample taken the same way."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الحكم من عينة واحدة.\n\nثانياً: أخذ العينة من أول التصريف، أو بطريقة تختلف كل مرة.\n\nثالثاً: إرسال العينة دون ساعات الزيت والزيت المضاف.\n\nرابعاً: رمي المرشح دون فتحه لأن التحليل يكفي.\n\nخامساً: الخلط بين قطع مانع التسرب والمعدن."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم من عينة واحدة.\n\nثانياً: أخذ العينة من أول التصريف، أو بطريقة تختلف كل مرة.\n\nثالثاً: إرسال العينة دون ساعات الزيت والزيت المضاف.\n\nرابعاً: رمي المرشح دون فتحه لأن التحليل يكفي.\n\nخامساً: الخلط بين قطع مانع التسرب والمعدن.",
+   "text_en": "First: judging from a single sample.\n\nSecond: taking the sample from the beginning of the drain, or in a different way each time.\n\nThird: sending the sample without the oil hours and the oil added.\n\nFourth: throwing the filter away without opening it, because the analysis is enough.\n\nFifth: confusing bits of sealant with metal."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التحليل الطيفي يرى الجسيمات الدقيقة العالقة في الزيت، والمرشح والمصفاة يحجزان الأكبر، فاستعمل الاثنين معاً. خذ العينة بالطريقة نفسها كل مرة وسجّل بياناتها، واقرأ الاتجاه لا الرقم، وصنّف البرادة بالمغناطيس والشكل والكمية. وعند الشك أوقف الطائرة وارجع إلى إرشادات صانع المحرك."
+   "heading_en": "Summary",
+   "text": "التحليل الطيفي يرى الجسيمات الدقيقة العالقة في الزيت، والمرشح والمصفاة يحجزان الأكبر، فاستعمل الاثنين معاً. خذ العينة بالطريقة نفسها كل مرة وسجّل بياناتها، واقرأ الاتجاه لا الرقم، وصنّف البرادة بالمغناطيس والشكل والكمية. وعند الشك أوقف الطائرة وارجع إلى إرشادات صانع المحرك.",
+   "text_en": "Spectrometric analysis sees the fine particles suspended in the oil, and the filter and screen trap the larger ones, so use both together. Take the sample the same way every time and record its data, read the trend rather than the number, and classify metal particles by magnet, shape and quantity. When in doubt, ground the airplane and refer to the engine manufacturer's guidance."
   }
  ],
  "key_terms": [
@@ -139,58 +175,98 @@
  "quiz": [
   {
    "q_ar": "لماذا لا يغني تحليل الزيت الطيفي عن فتح المرشح وفحصه؟",
+   "q_en": "Why does spectrometric oil analysis not replace opening and inspecting the filter?",
    "choices_ar": [
     "لأن المختبر لا يقيس الحديد",
     "لأن التحليل يرى الجسيمات الدقيقة العالقة، أما الرقائق الأكبر فيحجزها المرشح والمصفاة فلا تظهر جيداً في العينة",
     "لأن فتح المرشح أرخص من التحليل",
     "لأن التحليل لا يصلح لمحركات الحقن"
    ],
+   "choices_en": [
+    "Because the laboratory does not measure iron",
+    "Because the analysis sees the fine suspended particles, while larger flakes are trapped by the filter and the screen and do not show up well in the sample",
+    "Because opening the filter is cheaper than the analysis",
+    "Because the analysis is not suitable for fuel-injected engines"
+   ],
    "answer": 1,
-   "explain_ar": "الطريقتان تريان أحجاماً مختلفة من الجسيمات، فالصورة الكاملة تأتي من جمعهما."
+   "explain_ar": "الطريقتان تريان أحجاماً مختلفة من الجسيمات، فالصورة الكاملة تأتي من جمعهما.",
+   "explain_en": "The two methods see different particle sizes, so the complete picture comes from combining them."
   },
   {
    "q_ar": "لماذا يطلب المختبر ساعات الزيت وكمية الزيت المضاف مع كل عينة؟",
+   "q_en": "Why does the laboratory ask for the oil hours and the amount of oil added with every sample?",
    "choices_ar": [
     "لحساب موعد العَمرة",
     "لأن الزيت المضاف يغيّر لون العينة",
     "لتحديد نوع الوقود المستعمل",
     "لأن التحليل يقيس تركيزاً، والزيت الجديد يخففه والساعات الأطول ترفعه، فلا تصح المقارنة بدونهما"
    ],
+   "choices_en": [
+    "To calculate when the overhaul is due",
+    "Because added oil changes the color of the sample",
+    "To determine the type of fuel used",
+    "Because the analysis measures a concentration: new oil dilutes it and longer hours raise it, so the comparison is not valid without them"
+   ],
    "answer": 3,
-   "explain_ar": "الرقم في التقرير تركيز في حجم الزيت، فيتأثر بعمر الزيت وبما أُضيف إليه، لا بالبلى وحده."
+   "explain_ar": "الرقم في التقرير تركيز في حجم الزيت، فيتأثر بعمر الزيت وبما أُضيف إليه، لا بالبلى وحده.",
+   "explain_en": "The number in the report is a concentration in the volume of oil, so it is affected by the age of the oil and by what was added to it, not by wear alone."
   },
   {
    "q_ar": "تقرير لمحرك يعمل بوقود فيه رصاص يُظهر رصاصاً مرتفعاً، وبقية العناصر مستقرة على اتجاهها السابق. ما التفسير الأرجح؟",
+   "q_en": "A report for an engine that runs on leaded fuel shows high lead, while the other elements are steady on their previous trend. What is the most likely explanation?",
    "choices_ar": [
     "معظم الرصاص من الوقود المحترق، فلا يُقرأ وحده دليلاً على بلى في المحرك",
     "تآكل شديد في المحامل",
     "تسرب في مبرّد الزيت",
     "عينة ملوثة بالماء"
    ],
+   "choices_en": [
+    "Most of the lead comes from burned fuel, so on its own it is not read as evidence of engine wear",
+    "Severe bearing wear",
+    "A leak in the oil cooler",
+    "A sample contaminated with water"
+   ],
    "answer": 0,
-   "explain_ar": "الرصاص في هذه المحركات يأتي أساساً من الوقود. البلى الحقيقي يظهر في اتجاه العناصر الأخرى المرتبطة بقطع المحرك."
+   "explain_ar": "الرصاص في هذه المحركات يأتي أساساً من الوقود. البلى الحقيقي يظهر في اتجاه العناصر الأخرى المرتبطة بقطع المحرك.",
+   "explain_en": "In these engines lead comes mainly from the fuel. Real wear shows up in the trend of the other elements linked to engine parts."
   },
   {
    "q_ar": "وجدت بين طيات المرشح جسيمات لامعة لا يجذبها المغناطيس. ما الخطوة الصحيحة؟",
+   "q_en": "You found shiny particles between the filter pleats that the magnet does not attract. What is the correct step?",
    "choices_ar": [
     "اعتبرها فولاذاً من عمود الكامات",
     "اعتبرها قطع مانع تسرب لا قيمة لها وأهملها",
     "عاملها معدناً غير حديدي محتملاً كالألمنيوم أو البرونز: قدّر كميتها وحجمها، وقارن بالمرة السابقة، واطلب تحليل نوعها عند الشك",
     "اعتبرها رملاً دخل مع الوقود"
    ],
+   "choices_en": [
+    "Treat them as steel from the camshaft",
+    "Treat them as worthless bits of sealant and ignore them",
+    "Treat them as possible nonferrous metal such as aluminum or bronze: estimate their amount and size, compare with last time, and request an analysis of their type when in doubt",
+    "Treat them as sand that came in with the fuel"
+   ],
    "answer": 2,
-   "explain_ar": "عدم الالتصاق بالمغناطيس يستبعد الفولاذ، لكنه لا يجعلها غير مهمة. الكمية والحجم والمقارنة وتحليل السبيكة تحدد خطورتها."
+   "explain_ar": "عدم الالتصاق بالمغناطيس يستبعد الفولاذ، لكنه لا يجعلها غير مهمة. الكمية والحجم والمقارنة وتحليل السبيكة تحدد خطورتها.",
+   "explain_en": "Not sticking to the magnet rules out steel, but it does not make the particles unimportant. Quantity, size, comparison and alloy analysis determine how serious they are."
   },
   {
    "q_ar": "بعد تبديل أسطوانة جاءت أول عينة بحديد أعلى قليلاً من المعتاد، والمرشح نظيف والمؤشرات الأخرى طبيعية. ما الموقف الصحيح؟",
+   "q_en": "After a cylinder replacement, the first sample came back with iron slightly higher than usual, while the filter is clean and the other indicators are normal. What is the correct position?",
    "choices_ar": [
     "أوقف المحرك عن الخدمة حتى العَمرة",
     "توقّع ارتفاعاً في التشغيل الأولي، وتابع بعينات لاحقة بالطريقة نفسها، واجمعها مع المرشح وبقية المؤشرات",
     "توقف عن تحليل الزيت لأنه غير دقيق",
     "غيّر المختبر حتى تحصل على قيمة أقل"
    ],
+   "choices_en": [
+    "Take the engine out of service until overhaul",
+    "Expect a rise during break-in, follow up with later samples taken the same way, and combine them with the filter and the other indicators",
+    "Stop analyzing the oil, because it is not accurate",
+    "Change laboratories until you get a lower value"
+   ],
    "answer": 1,
-   "explain_ar": "القطع الجديدة تعطي بلى أعلى في التشغيل الأولي. الاتجاه عبر عدة عينات، مع الأدلة الأخرى، هو ما يُبنى عليه القرار."
+   "explain_ar": "القطع الجديدة تعطي بلى أعلى في التشغيل الأولي. الاتجاه عبر عدة عينات، مع الأدلة الأخرى، هو ما يُبنى عليه القرار.",
+   "explain_en": "New parts produce more wear during break-in. The trend across several samples, together with the other evidence, is what the decision is built on."
   }
  ],
  "sources": [
