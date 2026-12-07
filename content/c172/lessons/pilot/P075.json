@@ -97,7 +97,7 @@
    "heading": "تأمين الطائرة",
    "heading_en": "Securing the airplane",
    "text": "ركّب قفل أدوات التحكم (Control lock) حتى لا تضرب الريح الأسطح بعضها ببعض. وضع حواجز العجلات (Wheel chock)، ولا تعتمد على فرامل الوقوف لمدة طويلة. ثم الربط بالأرض (Tie-down) من الجناحين والذيل بحبال مشدودة بقدر معقول وعُقد مناسبة، حسب POH وتعليمات المطار. وركّب غطاء أنبوب بيتو (Pitot cover) وأغطية مداخل الهواء إن وُجدت، وأغلق النوافذ والأبواب، وضع منتقي الوقود على خزان واحد (LEFT أو RIGHT) إن طلبت ذلك قائمة POH، حتى لا ينتقل الوقود بين الخزانين والطائرة واقفة. وفي ريح قوية متوقعة فكّر في الهنجر.\n\nوعند سحب الطائرة أو دفعها بقضيب السحب لا تُدِر العجلة الأمامية أبعد من حدها. ويذكر IM عند السحب بمركبة ألا تتجاوز {{fact:tow.nose_turn_limit}} عن المنتصف لكل جهة، فتجاوزه يتلف جهاز الهبوط الأمامي.",
-   "text_en": "Install the control lock so the wind does not slam the control surfaces around. Place the wheel chocks, and do not rely on the parking brake for a long period. Then tie the airplane down at the wings and the tail, with ropes that are reasonably taut and suitable knots, according to the POH and the airport instructions. Install the pitot cover and the air inlet covers if there are any, close the windows and doors, and put the fuel selector on one tank (LEFT or RIGHT) if the POH checklist calls for it, so that fuel does not transfer between the tanks while the airplane is parked. If strong wind is expected, consider a hangar.\n\nWhen towing or pushing the airplane with the tow bar, do not turn the nosewheel beyond its limit. The IM states that when towing with a vehicle, the nosewheel must not exceed {{fact:tow.nose_turn_limit}} from center to either side, because exceeding it damages the nose landing gear."
+   "text_en": "Install the control lock so the wind cannot slam the control surfaces back and forth. Place the wheel chocks, and do not rely on the parking brake for a long period. Then tie the airplane down at the wings and the tail, with ropes that are reasonably snug and suitable knots, according to the POH and the airport instructions. Install the pitot cover and the air inlet covers if there are any, close the windows and doors, and put the fuel selector on one tank (LEFT or RIGHT) if the POH checklist calls for it, so that fuel does not transfer between the tanks while the airplane is parked. If strong wind is expected, consider a hangar.\n\nWhen towing or pushing the airplane with the tow bar, do not turn the nosewheel beyond its limit. The IM states that when towing with a vehicle, the nosewheel must not be turned more than {{fact:tow.nose_turn_limit}} either side of center, because exceeding this damages the nose landing gear."
   },
   {
    "type": "show3d",
@@ -119,7 +119,7 @@
    "heading": "الفحص بعد الطيران وتسجيل العيوب",
    "heading_en": "Postflight inspection and recording discrepancies",
    "text": "الفحص بعد الطيران (Postflight inspection) جولة قصيرة حول الطائرة وأنت ما زلت تتذكر الرحلة: آثار زيت أو وقود تحت المحرك، وحال الإطارات والمكابح، وأي ضرر في الأسطح أو المروحة، وأي جسم غريب. وإن لاحظت في الرحلة شيئاً غير طبيعي، كجهاز يتقطع أو هبوط قاسٍ، فاكتبه في المكان الذي يحدده المشغّل وأبلغ الصيانة قبل الرحلة التالية. الطيار الذي بعدك يعتمد على ما تكتبه، والهبوط القاسي يحتاج فحصاً ولو بدت الطائرة سليمة.",
-   "text_en": "The postflight inspection is a short walk around the airplane while you still remember the flight: traces of oil or fuel under the engine, the condition of the tires and brakes, any damage to the surfaces or the propeller, and any foreign object. If you noticed anything abnormal during the flight, such as an instrument that cuts in and out or a hard landing, write it in the place the operator specifies and report it to maintenance before the next flight. The pilot after you depends on what you write, and a hard landing needs an inspection even if the airplane looks fine."
+   "text_en": "The postflight inspection is a short walk around the airplane while you still remember the flight: traces of oil or fuel under the engine, the condition of the tires and brakes, any damage to the surfaces or the propeller, and any foreign object. If you noticed anything abnormal during the flight, such as an instrument that cuts in and out or a hard landing, write it up where the operator specifies and report it to maintenance before the next flight. The pilot after you depends on what you write, and a hard landing needs an inspection even if the airplane looks fine."
   },
   {
    "type": "check",
@@ -268,7 +268,7 @@
   },
   {
    "q_ar": "في الفحص بعد الطيران لاحظت أثر زيت جديد تحت المحرك، والرحلة التالية لطالب آخر بعد ساعة. ماذا تفعل؟",
-   "q_en": "During the postflight inspection you notice a fresh oil trace under the engine, and the next flight is another student's, in an hour. What do you do?",
+   "q_en": "During the postflight inspection you notice a fresh oil trace under the engine, and another student is flying the airplane in an hour. What do you do?",
    "choices_ar": [
     "تمسح الأثر وتخبر الطالب شفهياً إن رأيته",
     "تكتب العيب في المكان الذي يحدده المشغّل وتبلغ الصيانة قبل الرحلة التالية",
@@ -277,7 +277,7 @@
    ],
    "choices_en": [
     "Wipe off the trace and tell the student verbally if you see them",
-    "Write up the discrepancy in the place the operator specifies and report it to maintenance before the next flight",
+    "Write up the discrepancy where the operator specifies and report it to maintenance before the next flight",
     "Nothing, because a little oil is normal in every engine",
     "Add oil up to the maximum and consider the matter closed"
    ],

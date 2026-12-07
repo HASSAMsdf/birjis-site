@@ -18,8 +18,8 @@
   "أن يقرر الصحيح حين يجد خللاً: لا طيران حتى يُحل أو يُعالج حسب الأنظمة."
  ],
  "objectives_en": [
-  "Explain why the pilot in command performs a full preflight inspection before every flight, however recently the airplane has flown.",
-  "Apply an organized inspection of the Cessna 172S in a fixed order: the cabin, then the tail, the wings and the nose, using the POH checklist.",
+  "Explain why the pilot in command performs a full preflight inspection before every flight, regardless of the airplane's recent history.",
+  "Perform a systematic inspection of the Cessna 172S in a fixed order: the cabin, then the tail, the wings and the nose, using the POH checklist.",
   "Recognize what to look for in each area and why, such as free movement of the control surfaces and blockage of the pitot, static and vent openings.",
   "Make the right decision on finding a fault: no flight until it is resolved or dealt with in accordance with the regulations."
  ],
@@ -31,7 +31,7 @@
    "heading": "لماذا تفحص طائرة طارت قبل ساعة؟",
    "heading_en": "Why inspect an airplane that flew an hour ago?",
    "text": "يقول لك زميلك: «الطائرة طارت قبل ساعة ولا مشكلة فيها». لكن في تلك الساعة ربما وضع أحدهم قفل أدوات التحكم، أو بنى طائر عشاً في مدخل الهواء، أو بقي غطاء الوقود مفتوحاً بعد التزود. في نموذج FAA قائد الطائرة (Pilot in command, PIC) هو المسؤول عن تقرير أنها في حالة تسمح بالطيران الآمن، والفحص الخارجي (Preflight inspection) أداته الأولى. تطلب مهمة ACS في المنطقة الثانية (المهمة A) أن تجريه بقائمة، وأن تقرر بعده هل الطائرة صالحة للرحلة.",
-   "text_en": "A colleague tells you: “The airplane flew an hour ago and there is nothing wrong with it.” But in that hour someone may have installed the control lock, a bird may have built a nest in an air inlet, or a fuel cap may have been left open after fueling. In the FAA model, the pilot in command (PIC) is responsible for determining that the airplane is in a condition for safe flight, and the preflight inspection is the first tool for that. The ACS task in Area of Operation II (Task A) requires you to perform it with a checklist and then decide whether the airplane is airworthy for the flight."
+   "text_en": "A colleague tells you: “The airplane flew an hour ago and there is nothing wrong with it.” But in that hour someone may have installed the control lock, a bird may have built a nest in an air inlet, or a fuel cap may have been left open after fueling. In the FAA model, the pilot in command (PIC) is responsible for determining that the airplane is in a condition for safe flight, and the preflight inspection is the primary tool for that. The ACS task in Area of Operation II (Task A) requires you to perform it with a checklist and then decide whether the airplane is airworthy for the flight."
   },
   {
    "type": "callout",
@@ -85,8 +85,8 @@
    "items_en": [
     "Tail: remove the tail tie-down. The rudder, elevator and trim tab move freely and are secure on their hinges, the bolts and locking devices are in place, and the antennas and lights are intact.",
     "Wing trailing edges: the aileron and flaps are free of damage, their hinges and actuating arms are secure, and the aileron moves freely and opposite to the other aileron.",
-    "Wings: remove the tie-down, and check the strut, the skin, the wingtip and its lights, and the leading edge for dents. Then the fuel: the quantity seen with your own eyes, the cap secure, and the samples (lesson P070).",
-    "Main wheels: the tire is inflated with no worn spots or cracks, and there are no brake fluid stains around the brake.",
+    "Wings: remove the tie-down, and check the strut, the skin, the wingtip and its lights, and the leading edge for dents. Then the fuel: check the quantity visually, make sure the cap is secure, and take the samples (lesson P070).",
+    "Main wheels: the tire is properly inflated with no wear or cracks, and there are no brake fluid stains around the brake.",
     "Nose: the oil level, leaks, the cooling air inlets free of nests, a clean air filter, the propeller and spinner free of nicks or cracks, and the nose gear strut, its tire and the shimmy damper in good condition.",
     "Left side: the static port is clean. Under the left wing: remove the pitot tube cover and make sure the tube is not blocked, and that the fuel vent line opening is clear. On its leading edge: the stall warning opening is clean; test it the way your instructor teaches you."
    ]
@@ -113,7 +113,7 @@
    "heading": "الزيت",
    "heading_en": "Oil",
    "text": "افتح باب الوصول إلى مقياس مستوى الزيت (Oil dipstick) واقرأه. حسب IM لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}، وللرحلات الطويلة يُملأ نحو {{fact:oil.sump}}. أضف فقط الزيت من النوع والدرجة اللذين يعتمدهما POH، ثم تأكد أن غطاء المقياس محكم؛ غطاء مفتوح قد يرش الزيت على الزجاج ويفرغ المحرك.",
-   "text_en": "Open the access door to the oil dipstick and read it. According to the Information Manual (IM), the engine is not to be operated with less than {{fact:oil.min_operate}}, and for long flights it is filled to about {{fact:oil.sump}}. Add only oil of the type and grade approved in the POH, then make sure the dipstick cap is secure; a loose cap can spray oil onto the windshield and drain the engine."
+   "text_en": "Open the access door to the oil dipstick and read it. According to the Information Manual (IM), the engine is not to be operated with less than {{fact:oil.min_operate}}, and for long flights it is filled to about {{fact:oil.sump}}. Add only oil of the type and grade approved in the POH, then make sure the dipstick cap is secure; a loose cap can spray oil onto the windshield and let the engine lose its oil."
   },
   {
    "type": "show3d",
@@ -136,7 +136,7 @@
    "title": "المروحة دائماً حيّة",
    "title_en": "The propeller is always live",
    "text": "لا تقف في مسار دوران المروحة، ولا تدرها باليد. إن انقطع سلك تأريض المغناطيس (P-lead) قد يبقى المغناطيس قادراً على الإشعال والمفتاح على OFF، فتكفي حركة صغيرة ليعمل المحرك. افحصها بعينك ويدك على حافتها دون أن تديرها، وأبعد الناس عنها.",
-   "text_en": "Do not stand in the propeller's arc, and do not turn it by hand. If a magneto ground lead (P-lead) is broken, the magneto may still be able to fire with the switch at OFF, so a small movement is enough to start the engine. Inspect it by eye and by feeling its edge without turning it, and keep people away from it."
+   "text_en": "Do not stand in the propeller's arc, and do not turn it by hand. If a magneto ground lead (P-lead) is broken, the magneto may still be able to fire with the switch at OFF, so a small movement is enough to start the engine. Inspect it visually and run your hand along its edge without turning it, and keep people away from it."
   },
   {
    "type": "text",

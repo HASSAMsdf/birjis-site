@@ -21,7 +21,7 @@
   "Organize the flight deck before starting the engine, and secure everything that could move or interfere with the flight controls.",
   "Give the passenger briefing with its required elements, including the seat belts, the doors and silence during critical phases.",
   "Use the approved checklist in the way that suits each phase of flight, and know what to do when interrupted.",
-  "Apply the positive exchange of flight controls, and explain the principles of resource, workload and automation management for the single pilot."
+  "Apply the positive exchange of flight controls, and explain the principles of single-pilot resource management, workload management and automation management."
  ],
  "summary_ar": "كيف ترتب حجرة القيادة في سيسنا 172S قبل التشغيل، وتجري إحاطة الركاب، وتستعمل قوائم الفحص دون أن تسقط بنداً، وتسلّم أدوات التحكم وتستلمها بلا لبس، وتدير مواردك وعبء عملك والأتمتة وأنت الطيار الوحيد.",
  "summary_en": "How to organize the flight deck of the Cessna 172S before engine start, give the passenger briefing, use checklists without skipping an item, hand over and take the controls without any confusion, and manage your resources, your workload and the automation as the only pilot on board.",
@@ -78,7 +78,7 @@
    "heading": "قوائم الفحص: كيف تُستعمل؟",
    "heading_en": "Checklists: how are they used?",
    "text": "الذاكرة تخون تحت الضغط ومع التعود، ولذلك وُجدت قائمة الفحص (Checklist). استعمل القائمة المعتمدة لطائرتك من POH أو المأخوذة منه، لا قائمة عامة لطراز آخر.\n\nعلى الأرض وحين لا يستعجلك شيء، كقبل التشغيل وعند الإيقاف، اقرأ البند ونفذه ثم انتقل إلى التالي. وفي الجو، حين يجب أن تبقى عيناك خارج الطائرة، قد تنفذ البنود بحركة منظمة تعرفها، ثم تراجعها بالقائمة لتتأكد أنك لم تنسَ شيئاً. وإن قاطعك شيء، كنداء من البرج، فارجع إلى آخر بند متأكد أنك أكملته، أو ابدأ القسم من أوله.\n\nوفي الطوارئ: طِر الطائرة أولاً، ونفذ عناصر الذاكرة (Memory items) التي تعلمتها، ثم استعمل القائمة لتتأكد. وارجع دائماً إلى قائمة الطوارئ في POH طائرتك.",
-   "text_en": "Memory fails under pressure and with routine, and that is why the checklist exists. Use the approved checklist for your airplane, from the POH or derived from it, not a generic checklist for another model.\n\nOn the ground, when nothing is rushing you, such as before engine start and at shutdown, read the item, do it, then move on to the next. In the air, when your eyes need to stay outside the airplane, you may carry out the items with an organized flow you know, then review them with the checklist to make sure you have not forgotten anything. If something interrupts you, such as a call from the tower, go back to the last item you are sure you completed, or start the section again from the beginning.\n\nIn an emergency: fly the airplane first, perform the memory items you have learned, then use the checklist to confirm. And always refer to the emergency checklist in your airplane's POH."
+   "text_en": "Memory fails under pressure and with routine, and that is why the checklist exists. Use the approved checklist for your airplane, from the POH or derived from it, not a generic checklist for another model.\n\nOn the ground, when nothing is rushing you, such as before engine start and at shutdown, read the item, do it, then move on to the next. In the air, when your eyes need to stay outside the airplane, you may perform the items as a practiced, organized flow, then review them with the checklist to make sure you have not forgotten anything. If something interrupts you, such as a call from the tower, go back to the last item you are sure you completed, or start the section again from the beginning.\n\nIn an emergency: fly the airplane first, perform the memory items you have learned, then use the checklist to confirm. And always refer to the emergency checklist in your airplane's POH."
   },
   {
    "type": "callout",
@@ -93,7 +93,7 @@
    "heading": "أنت وحدك: إدارة الموارد",
    "heading_en": "On your own: resource management",
    "text": "إدارة الموارد للطيار المنفرد (Single-pilot resource management) تعني أن تستعمل كل ما حولك: المراقبة الجوية ومحطات المعلومات، والراكب ليراقب الحركة، والطيار الآلي ليخفف عنك، وPOH والخريطة. والأولوية ثابتة: طِر الطائرة، ثم اعرف أين أنت وإلى أين تذهب، ثم تكلم.\n\nإدارة عبء العمل (Workload management) أن تجهّز في الأوقات الهادئة ما ستحتاجه في المزدحمة: استمع إلى نشرة الوصول، واضبط الترددات، وراجع مخطط المطار قبل أن تقترب. والوعي بالموقف (Situational awareness) أن تعرف دائماً موقعك وحالة الطائرة وما سيأتي بعد قليل.\n\nأما الأتمتة فأداة: اعرف أي نمط يعمل الآن من شريط أنماط الطيار الآلي، وتأكد أن الطائرة تفعل ما تتوقعه، وكن مستعداً لتطير بيديك في أي لحظة (الدرس P034).",
-   "text_en": "Single-pilot resource management means using everything around you: air traffic control and information services, the passenger to watch for traffic, the autopilot to lighten your load, and the POH and the chart. The priority is fixed: fly the airplane, then know where you are and where you are going, then talk.\n\nWorkload management means preparing during quiet periods what you will need during busy ones: listen to the arrival information broadcast, set the frequencies, and review the airport diagram before you get close. Situational awareness means always knowing your position, the airplane's condition, and what is coming next.\n\nAutomation is a tool: know which mode is active right now from the autopilot mode annunciation bar, make sure the airplane is doing what you expect, and be ready to fly by hand at any moment (lesson P034)."
+   "text_en": "Single-pilot resource management means using everything around you: air traffic control and information services, the passenger to watch for traffic, the autopilot to reduce your workload, and the POH and the chart. The priority is fixed: fly the airplane, then know where you are and where you are going, then talk.\n\nWorkload management means preparing during quiet periods what you will need during busy ones: listen to the arrival information broadcast (ATIS), set the frequencies, and review the airport diagram before you get close. Situational awareness means always knowing your position, the airplane's condition, and what is coming next.\n\nAutomation is a tool: know which mode is active right now from the autopilot mode annunciation bar, make sure the airplane is doing what you expect, and be ready to fly by hand at any moment (lesson P034)."
   },
   {
    "type": "cockpit",
@@ -120,7 +120,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "قراءة القائمة دون تنفيذ بنودها فعلاً. وتجاوز القائمة لأنك «تحفظها». واستعمال قائمة لطائرة أخرى. وترك أشياء حرة في المقصورة. ونسيان إحاطة الركاب (Passenger briefing) أو اختصارها. والحديث مع الراكب في الاقتراب. وبرمجة الشاشات والطائرة في مرحلة حرجة. وترك المقود قبل تأكيد التسليم.",
-   "text_en": "Reading the checklist without actually performing its items. Skipping the checklist because you “know it by heart.” Using a checklist for another airplane. Leaving loose items in the cabin. Forgetting or shortening the passenger briefing. Talking with the passenger during the approach. Programming the displays and the airplane during a critical phase. Letting go of the controls before the exchange is confirmed."
+   "text_en": "Reading the checklist without actually performing its items. Skipping the checklist because you “know it by heart.” Using a checklist for another airplane. Leaving loose items in the cabin. Forgetting or shortening the passenger briefing. Talking with the passenger during the approach. Programming the displays and the avionics during a critical phase. Letting go of the controls before the exchange is confirmed."
   },
   {
    "type": "callout",
@@ -199,7 +199,7 @@
     "تنتظر حتى يترك المدرب المقود ثم تمسكه"
    ],
    "choices_en": [
-    "You reply “I have the flight controls,” then wait for the instructor to repeat “You have the flight controls” and confirm it visually",
+    "You reply “I have the flight controls,” then wait for the instructor to repeat “You have the flight controls” and confirm visually that you have them",
     "You take the controls without saying anything",
     "You reply with the word “Roger”",
     "You wait until the instructor lets go of the controls, then take hold of them"
