@@ -197,7 +197,7 @@
    ],
    "answer": 2,
    "explain_ar": "في الطيران يرفع الجناح نفسه فتمسكه الدعامة من الأسفل وهي مشدودة. وعلى الأرض يتدلى وزن الجناح ووقوده فتدفعه الدعامة إلى الأعلى وهي مضغوطة.",
-   "explain_en": "In flight the wing lifts itself, and the strut holds it from below while in tension. On the ground the weight of the wing and its fuel hangs down, and the strut pushes it upward while in compression."
+   "explain_en": "In flight, lift pulls the wing upward, and the strut holds it down from below while in tension. On the ground the weight of the wing and its fuel hangs down, and the strut pushes it upward while in compression."
   },
   {
    "q_ar": "أين يبدأ الشق في قشرة الطائرة غالباً؟",

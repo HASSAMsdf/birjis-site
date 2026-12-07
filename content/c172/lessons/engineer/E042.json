@@ -21,11 +21,11 @@
  "objectives_en": [
   "Describe the components of the 172 empennage and the role of the balance weights in preventing flutter.",
   "Explain why the elevator corrodes from the inside, and list the causes.",
-  "Apply a sequence for inspecting the elevator and the trim tab that covers the drain holes, the torque tube and its adapters, free play and the weights.",
+  "Apply a sequence for inspecting the elevator and the trim tab, covering the drain holes, the torque tube and its adapters, free play and the weights.",
   "Decide when surface treatment is enough and when replacement or a balance check is required."
  ],
  "summary_ar": "بنية مجموعة الذيل في سيسنا 172، ولماذا تتآكل دفة الارتفاع من الداخل بالماء المحبوس والأسطح المتلامسة والمعادن المختلفة، وعند أنبوب الالتواء، وكيف يفحصها المهندس ويعالج ما يجده، ولماذا يرتبط ذلك بالرفرفة وموازنة الأسطح.",
- "summary_en": "The structure of the Cessna 172 empennage, why the elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals, and at the torque tube, how the engineer inspects it and treats what is found, and why this is linked to flutter and control-surface balance.",
+ "summary_en": "The structure of the Cessna 172 empennage; why the elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals, and also at the torque tube; how the engineer inspects it and treats what is found; and why this is linked to flutter and control-surface balance.",
  "body": [
   {
    "type": "text",

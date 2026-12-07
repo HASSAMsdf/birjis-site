@@ -112,7 +112,7 @@
    "q_ar": "ورشة طلاء تريد طلاء الجنيحين وهما مركّبان على الجناح لتوفير الوقت. ما الذي تشترطه؟",
    "q_en": "A paint shop wants to paint the two ailerons while they are installed on the wing, to save time. What do you require?",
    "a_ar": "أن يُتبع ما يحدده الدليل لطلاء الأسطح، وأن يُفحص كل سطح بعد الطلاء بطريقة الدليل وحدوده، وأن يُصحَّح ما خرج عنها قبل الطيران.",
-   "a_en": "That the manual's requirements for painting the surfaces are followed, that each surface is checked after painting by the manual's method and against its limits, and that anything out of limits is corrected before flight."
+   "a_en": "That the manual's requirements for painting the surfaces are followed, that the balance of each surface is checked after painting by the manual's method and against its limits, and that anything out of limits is corrected before flight."
   },
   {
    "type": "text",
