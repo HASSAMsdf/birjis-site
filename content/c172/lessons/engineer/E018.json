@@ -59,7 +59,7 @@
    "heading": "أنواع التآكل وأين تبحث",
    "heading_en": "Types of corrosion and where to look",
    "text": "يصف كتاب المهندس العام من FAA أنواعاً عدة للتآكل. أهمها في 172: التآكل السطحي والنقري على الألومنيوم، والخيطي الذي يزحف تحت الطلاء، والتقشري الذي ينفخ طبقات المعدن، والتآكل الغلفاني (Galvanic corrosion, ATA 51) حين يتلامس معدنان مختلفان بوجود الرطوبة.\n\nأين تبحث؟ حيث يتجمع الماء أو تنسد فتحات التصريف، وفي مجرى غازات العادم تحت الجسم، وحول البطارية، وعند نقاط تثبيت جهاز الهبوط ودعامات الجناح، وفي الوصلات بين أجزاء من معادن مختلفة. وقد نشرت سلطة أستراليا نشرات عن مناطق بعينها في 172، منها العارضة العابرة (Carry-through spar, ATA 57) في سقف المقصورة ودفة الارتفاع.",
-   "text_en": "The FAA's general handbook for maintenance technicians describes several types of corrosion. The most important on the 172 are: surface and pitting corrosion on aluminum, filiform corrosion that creeps under the paint, exfoliation corrosion that swells the layers of the metal, and galvanic corrosion (ATA 51) when two dissimilar metals are in contact in the presence of moisture.\n\nWhere do you look? Where water collects or drain holes get blocked, in the path of the exhaust gases under the fuselage, around the battery, at the landing gear and wing strut attachment points, and in joints between parts made of different metals. Australia's aviation authority has published bulletins on specific areas of the 172, among them the carry-through spar (ATA 57) in the cabin roof and the elevator."
+   "text_en": "The FAA's Aviation Maintenance Technician Handbook (General) describes several types of corrosion. The most important on the 172 are: surface and pitting corrosion on aluminum, filiform corrosion that creeps under the paint, exfoliation corrosion that swells and lifts the layers of the metal, and galvanic corrosion (ATA 51) when two dissimilar metals are in contact in the presence of moisture.\n\nWhere do you look? Where water collects or drain holes get blocked, in the path of the exhaust gases under the fuselage, around the battery, at the landing gear and wing strut attachment points, and in joints between parts made of different metals. Australia's aviation authority has published bulletins on specific areas of the 172, among them the carry-through spar (ATA 57) in the cabin roof and the elevator."
   },
   {
    "type": "show3d",
@@ -81,7 +81,7 @@
    "heading": "هل هي إلزامية؟",
    "heading_en": "Are they mandatory?",
    "text": "في نموذج FAA، الوثيقة والبرنامج جزء من تعليمات الصانع، والمالك الذي يشغّل طائرته وفق Part 91 بفحص سنوي لا يلزمه نصّها بذاته ما لم يفرضه توجيه صلاحية الطيران (Airworthiness Directive) أو برنامج صيانة معتمد. لكن المهندس الذي يحكم على صلاحية طائرة عمرها عقود يحتاجها مرجعاً، وتجاهلها لا يغيّر حالة الهيكل.\n\nوسلطات أخرى قد تأخذ موقفاً مختلفاً؛ سلطة أستراليا مثلاً نشرت نشرة صلاحية عن الالتزام بوثائق SID من سيسنا. فارجع إلى أنظمة سلطتك، مثل سلطة الطيران المدني العراقية، لتعرف موقفها.",
-   "text_en": "In the FAA model, the document and the program are part of the manufacturer's instructions, and an owner operating the aircraft under Part 91 with an annual inspection is not bound by their text in itself unless an airworthiness directive or an approved maintenance program imposes it. But an engineer judging the airworthiness of a decades-old aircraft needs them as a reference, and ignoring them does not change the condition of the structure.\n\nOther authorities may take a different position; Australia's authority, for example, has published an airworthiness bulletin on compliance with Cessna SIDs. So refer to the regulations of your authority, such as the Iraqi Civil Aviation Authority, to know its position."
+   "text_en": "In the FAA model, the document and the program are part of the manufacturer's instructions, and an owner operating the aircraft under Part 91 with an annual inspection is not bound by their text as such unless an airworthiness directive or an approved maintenance program imposes it. But an engineer judging the airworthiness of a decades-old aircraft needs them as a reference, and ignoring them does not change the condition of the structure.\n\nOther authorities may take a different position; Australia's authority, for example, has published an airworthiness bulletin on compliance with Cessna SIDs. So refer to the regulations of your authority, such as the Iraqi Civil Aviation Authority, to know its position."
   },
   {
    "type": "steps",
@@ -101,7 +101,7 @@
     "Review the records: which SID and CPCP items have been done, and when?",
     "Plan the items that are due together with the annual inspection, so the aircraft is not opened up twice.",
     "Carry out each item with the method specified for it, and do not substitute one method for another without approval.",
-    "Treat the corrosion, record its location and severity, and report to the party the document specifies if it requires that."
+    "Treat the corrosion, record its location and severity, and report it to the party the document specifies, if the document requires a report."
    ]
   },
   {
@@ -115,7 +115,7 @@
   {
    "type": "check",
    "q_ar": "طائرة 172 للتدريب في مدينة ساحلية رطبة، تطير كثيراً بهبوطات متكررة. هل تخطط بنود SID لها بمواعيد الاستعمال العادي؟",
-   "q_en": "A 172 used for training in a humid coastal city flies a lot, with frequent landings. Do you plan its SID items on the normal-usage times?",
+   "q_en": "A 172 used for training in a humid coastal city flies a lot, with frequent landings. Do you plan its SID items using the normal-usage times?",
    "a_ar": "لا. التدريب المكثف والبيئة المالحة الرطبة من صور الاستعمال الشديد، فتُطبَّق المواعيد الأقصر كما يحددها دليل الصانع.",
    "a_en": "No. Intensive training and a salty, humid environment are forms of severe usage, so the shorter times apply, as specified in the manufacturer's manual."
   },
@@ -131,7 +131,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "وثيقة الفحص الإضافي وبرنامج منع التآكل يكملان الفحص السنوي في الطائرات المتقادمة: بنود هيكلية بمواعيد تتبع الساعات والعمر ونوع الاستعمال، وفحص تآكل دوري بالمناطق. موقفها من الإلزام يختلف بين السلطات، لكن قيمتها الهندسية ثابتة.",
-   "text_en": "The Supplemental Inspection Document and the corrosion prevention program complement the annual inspection on aging aircraft: structural items with times that follow hours, age and type of usage, and a periodic corrosion inspection by zone. Whether they are mandatory differs between authorities, but their engineering value does not change."
+   "text_en": "The Supplemental Inspection Document and the Corrosion Prevention and Control Program complement the annual inspection on aging aircraft: structural items with times that follow hours, age and type of usage, and a periodic corrosion inspection by zone. Whether they are mandatory differs between authorities, but their engineering value does not change."
   }
  ],
  "key_terms": [

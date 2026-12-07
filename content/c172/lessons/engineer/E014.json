@@ -39,13 +39,13 @@
    "heading": "جهاز هبوط 172S باختصار",
    "heading_en": "The 172S landing gear in brief",
    "text": "جهاز هبوط 172S ثابت بثلاث عجلات. العجلتان الرئيسيتان على دعامتين من فولاذ نابضي تمتصان الصدمة بانثنائهما. والعجلة الأمامية على دعامة ممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والزيت.\n\nتوجيه العجلة الأمامية يأتي من الدواسات عبر نابض التوجيه (Steering bungee, ATA 32)، نحو {{fact:steer.bungee_deg}} لكل جهة، ويصل حتى {{fact:steer.diff_brake_deg}} بالفرملة التفاضلية. ومعه مخمد الاهتزاز (Shimmy damper, ATA 32) الذي يمنع العجلة من الاهتزاز السريع يميناً ويساراً. أما المكبح القرصي (Disc brake, ATA 32) فيعمل بسائل هيدروليكي تدفعه أسطوانات رئيسية يضغطها الطيار بأعلى الدواسات.",
-   "text_en": "The 172S has fixed tricycle landing gear. The two main wheels are on spring-steel struts that absorb shock by flexing. The nose wheel is on an air-oil shock strut (ATA 32).\n\nNose wheel steering comes from the rudder pedals through the steering bungee (ATA 32), about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} with differential braking. With it is the shimmy damper (ATA 32), which keeps the wheel from oscillating rapidly left and right. The disc brakes (ATA 32) work with hydraulic fluid pushed by master cylinders that the pilot presses with the tops of the pedals."
+   "text_en": "The 172S has fixed tricycle landing gear. The two main wheels are on spring-steel struts that absorb shock by flexing. The nose wheel is on an air-oil shock strut (ATA 32).\n\nNose wheel steering comes from the rudder pedals through the steering bungee (ATA 32), about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} with differential braking. Alongside it is the shimmy damper (ATA 32), which keeps the wheel from oscillating rapidly left and right. The disc brakes (ATA 32) are operated by hydraulic fluid from master cylinders, which the pilot actuates by pressing the tops of the pedals."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
    "caption": "جهاز هبوط 172S الثابت: دعامتان رئيسيتان نابضيتان، ودعامة أمامية بالهواء والزيت، والتوجيه والمكابح.",
-   "caption_en": "The fixed landing gear of the 172S: two spring main struts, an air-oil nose strut, steering and brakes."
+   "caption_en": "The fixed landing gear of the 172S: two spring-steel main struts, an air-oil nose strut, steering and brakes."
   },
   {
    "type": "steps",
@@ -114,7 +114,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض فرامل الوقوف الذي يُجرَّب مع فحص المكابح",
-   "label_en": "Show in the cockpit: the parking brake handle, which is tried along with the brake inspection",
+   "label_en": "Show in the cockpit: the parking brake handle, which is checked as part of the brake inspection",
    "panel": "nxi",
    "hotspots": [
     "parking_brake"
@@ -140,14 +140,14 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: نفخ الإطار أو قياس ضغطه مباشرة بعد التاكسي والإطار ساخن.\n\nثانياً: الاكتفاء بالنظر إلى الدعامة الأمامية مضغوطة دون التحقق من مستوى السائل.\n\nثالثاً: فحص الدعامات من الخارج دون إزالة أغطية العجلات والنظر إلى نقاط التثبيت.\n\nرابعاً: استبدال إطار مهترئ دون البحث عن سبب اهترائه.",
-   "text_en": "First: inflating a tire or measuring its pressure right after taxiing, while the tire is hot.\n\nSecond: settling for looking at the nose strut under pressure without checking the fluid level.\n\nThird: inspecting the struts from the outside without removing the wheel fairings and looking at the attachment points.\n\nFourth: replacing a worn tire without looking for the cause of its wear."
+   "text_en": "First: inflating a tire or measuring its pressure right after taxiing, while the tire is hot.\n\nSecond: being satisfied that the nose strut looks inflated, without checking the fluid level.\n\nThird: inspecting the struts from the outside without removing the wheel fairings and looking at the attachment points.\n\nFourth: replacing a worn tire without looking for the cause of its wear."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "مجموعة جهاز الهبوط في 172S تعني دعامتين نابضيتين ودعامة أمامية بالهواء والزيت، وتوجيهاً ومخمداً، وعجلات ومحامل، وإطارات بضغوط محددة، ومكابح قرصية. افحص كل وحدة بحثاً عن الشقوق والتآكل والتسرب والاهتراء، وابحث عن سبب كل عيب، واعمل بقائمة تغطي الفقرة (e) على الأقل وبقيم دليل الصيانة.",
-   "text_en": "The landing gear group on the 172S means two spring struts and an air-oil nose strut, steering and a damper, wheels and bearings, tires at specified pressures, and disc brakes. Inspect every unit for cracks, corrosion, leaks and wear, look for the cause of every defect, and work from a checklist that covers at least paragraph (e) and from the Maintenance Manual values."
+   "text_en": "The landing gear group on the 172S means two spring-steel main struts and an air-oil nose strut, steering and a damper, wheels and bearings, tires at specified pressures, and disc brakes. Inspect every unit for cracks, corrosion, leaks and wear, look for the cause of every defect, and work from a checklist that covers at least paragraph (e) and from the Maintenance Manual values."
   }
  ],
  "key_terms": [
