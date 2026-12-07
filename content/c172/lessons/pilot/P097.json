@@ -236,7 +236,7 @@
     "The electric flaps",
     "Pitot heat",
     "The landing lights",
-    "The engine, the stall warning and the magnetic compass"
+    "The engine, the pneumatic stall warning and the magnetic compass"
    ],
    "answer": 3,
    "explain_ar": "المغناطيسان يولدان شرارتهما بنفسيهما، ومنبه الانهيار هوائي، والبوصلة لا تحتاج كهرباء. أما القلابات والتسخين والأضواء فتحتاج الكهرباء.",

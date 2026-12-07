@@ -51,8 +51,8 @@
     "الارتفاعات هنا ارتفاع ضغط المقصورة، وهي في 172S غير المضغوطة ارتفاع الطائرة نفسه. وأنظمة سلطتك المحلية قد تختلف."
    ],
    "items_en": [
-    "Above {{fact:reg.o2_lower_alt}} and up to {{fact:reg.o2_upper_alt}}: the required flight crew uses oxygen for the part of the flight at these altitudes that exceeds {{fact:reg.o2_lower_minutes}}.",
-    "Above {{fact:reg.o2_upper_alt}}: the crew uses it the entire time.",
+    "Above {{fact:reg.o2_lower_alt}} and up to and including {{fact:reg.o2_upper_alt}}: the required flight crew must use oxygen for the part of the flight at these altitudes that exceeds {{fact:reg.o2_lower_minutes}}.",
+    "Above {{fact:reg.o2_upper_alt}}: the crew must use it the entire time.",
     "Above {{fact:reg.o2_pax_alt}}: every passenger must be provided with it.",
     "The altitudes here are cabin pressure altitudes, which in the unpressurized 172S are the airplane's own altitude. The regulations of your local authority may differ."
    ]
