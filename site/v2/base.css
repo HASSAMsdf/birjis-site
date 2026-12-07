@@ -189,6 +189,8 @@ main{flex:1;padding-block-end:40px}
 .hs.ok>*{filter:drop-shadow(0 0 10px #52c28a) brightness(1.3)}.hs.no>*{filter:drop-shadow(0 0 10px #f0705f)}
 .sw.on .flip{transform:translateY(22px)}
 .ck-side{display:grid;gap:12px}
+/* a failure switched on (Failures mode, [data-f]) looks pressed, as the viewer bar's buttons do */
+.cockpit-app [data-f][aria-pressed="true"],.cockpit-app [data-f][aria-pressed="true"]:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sims{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.sims input{width:100%;accent-color:var(--accent)}
 @media (min-width:1000px){.cockpit-app{grid-template-columns:1fr}.ck-side{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.ck-zoom button{width:34px;height:34px;font-size:15px}}

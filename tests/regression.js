@@ -413,6 +413,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             await pg.evaluate(() => CK7.m.root.querySelector('#ckMode [data-f="alt_static"]').click()); await pg.waitForTimeout(200);
             const fe = await ck(); ok(fe.t.includes(CKE.fail_intro_en.replace(/\{\{[^}]+\}\}/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ')) && /Alternate static source/.test(fe.t) && /Synthetic English/.test((await pg.evaluate(() => CK7.m.root.querySelector('#failOut').textContent))) && fe.n === (fe.cardAr ? 1 : 0) && !fe.ar.length,
               `${T}: in English the failures mode, its intro and the failure's explanation are the served English ${JSON.stringify(fe).slice(0, 260)}`);
+            // a failure switched on looks pressed (the buttons looked the same on and off)
+            await pg.waitForTimeout(300);
+            const fp = await pg.evaluate(() => { const r = CK7.m.root; return { bs: [...r.querySelectorAll('#ckMode [data-f]')].map((b) => [b.dataset.f, b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor, getComputedStyle(b).color]), sim: (r.querySelector('#simOut') || {}).textContent || '' }; });
+            const on = fp.bs.find((x) => x[1] === 'true'), off = fp.bs.find((x) => x[1] === 'false');
+            ok(on && off && on[0] === 'alt_static' && on[2] !== off[2] && on[3] !== off[3], `${T}: a failure switched on looks pressed, another one does not ${JSON.stringify(fp.bs)}`);
             await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
             // (the hotspots are the app's own, content/c172/cockpit.json in 186i: the fuel selector's description has its English or not)
             const FS_EN = !!((JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'fuel_selector') || {}).desc_en || '').trim();
