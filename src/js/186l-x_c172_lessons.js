@@ -294,6 +294,10 @@ function c7lPartsView(l){
   const ce=c7lCtxEn(cx), ca=Object.assign({},cx,{facts:c7Shown(l._R||{},true)}), P=c7lParts(v.D,ce);
   if(v.ar.body.size) try{ P.body=`<div class="lbody">${v.D.body.map((b,i)=>v.ar.body.has(i)?`<div lang="ar" dir="rtl">${C7R.block(b,ca)}</div>`:C7R.block(b,ce)).join("\n")}</div>`; }catch(e){}
   if(v.ar.obj) P.objectives=P.objectives.replace(/<ul>[\s\S]*<\/ul>/,`<ul lang="ar" dir="rtl">${(D.objectives_ar||[]).map(o=>`<li>${c7Inline(o,ca.facts,false)}</li>`).join("")}</ul>`);
+  /* the reviewers' claims (the review copy's «Being checked» list) stay Arabic: a fact not verified in them reads «قيد التحقق», never the
+     English "being checked" inside an Arabic sentence. The section's own heading and note stay English (ce). (The English lesson drawn
+     again for its review piece: no lesson object is written here, the page code names no paid field as a key, tests/lib/leak.cjs) */
+  if((D.needs_review||[]).length) try{ P.review=C7R.lessonParts(Object.assign({},v.D,{needs_review:D.needs_review}),Object.assign({},ce,{facts:ca.facts})).review; }catch(e){}
   return {P,ar:v.ar};
 }
 /* ---- links inside a lesson: render.mjs writes the /c172/ site addresses (show3d: /c172/?parts=a,b&mode=m#viewer; cockpit:

@@ -780,6 +780,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         { const ln = () => pg.evaluate(() => { const l = document.querySelector('#lArt .lhd .len'); return [l && l.textContent, !!l && l.getClientRects().length > 0]; });
           const e = await ln(); await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600); const a = await ln(); await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); const e2 = await ln();
           ok(e[0] === en.want && !e[1] && a[0] === en.want && a[1] && !e2[1], 'the lesson header: its English sub-line is hidden in English (it repeated the title), shown in Arabic ' + JSON.stringify([e, a, e2])); }
+        // the review copy's «Being checked» list in English: the reviewers' claims stay Arabic, a fact under review in them reads «قيد التحقق»
+        // (E071's run-up claim read «فحص المغناطيسين عند being checked»)
+        { await pg.evaluate((d) => { C7L_IN.lessons.E071 = d; c7lFill(LESSONS.c7e[70], c7lInline('E071')); }, require('./lib/c7fixture.cjs')(['E071']).lessons.E071);
+          await pg.evaluate('lrnOpen("c7e",70,false)'); await pg.waitForTimeout(400);
+          const rv = await pg.evaluate(() => ({ h: ((document.querySelector('#lArt .c7l .review h2') || {}).textContent || '').trim(), li: [...document.querySelectorAll('#lArt .c7l .review li')].map((x) => x.textContent) }));
+          ok(/^Being checked/.test(rv.h) && rv.li.length && !rv.li.some((t) => /being checked/i.test(t)) && rv.li.some((t) => /قيد التحقق/.test(t)), 'English review copy, E071: the «Being checked» list keeps its Arabic claims whole, «قيد التحقق» inside them ' + JSON.stringify([rv.h, rv.li.slice(0, 1)]));
+          await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300); }
         // every title in English, with an airliner on screen too (the airliner dictionary knows parts of some titles: «الحواجز والغطاء»)
         for (const bk of ['c7e', 'c7p']) { await pg.evaluate((bk) => lrnOpen(bk, 0, false), bk); await pg.waitForTimeout(300);
           const ar = await pg.evaluate(() => ({ ac: S.ac, n: document.querySelectorAll('#lIdx [data-li]').length, ar: [...document.querySelectorAll('#lIdx [data-li]')].filter((b) => /[\u0621-\u064A]/.test(b.textContent)).map((b) => b.textContent.slice(0, 50)) }));
