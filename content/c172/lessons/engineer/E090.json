@@ -239,7 +239,7 @@
    ],
    "answer": 2,
    "explain_ar": "الساكنة للمروحة وحدها خارج الطائرة. الديناميكية تشمل المروحة والمخروط وحاجزه وما يدور من المحرك، وهي ما يشعر به الطيار اهتزازاً.",
-   "explain_en": "Static balancing is for the propeller alone, off the airplane. Dynamic balancing includes the propeller, the spinner and its bulkhead, and the rotating parts of the engine, and it is what the pilot feels as vibration."
+   "explain_en": "Static balancing is for the propeller alone, off the airplane. Dynamic balancing includes the propeller, the spinner and its bulkhead, and the rotating parts of the engine, so it measures the imbalance the pilot feels as vibration."
   },
   {
    "q_ar": "بعد استبدال مخروط المروحة ظهر اهتزاز جديد. ما المنطق الصحيح؟",
