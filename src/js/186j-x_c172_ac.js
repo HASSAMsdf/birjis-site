@@ -429,7 +429,9 @@ function c7PartInline(src){
 const C7C={}, C7P={};   /* this session's answers of /api/part/1/<id>: {st, j} (200, 404 and a second 402 are kept); C7P: requests on the way */
 function c7ArNote(on){ const sm=document.getElementById("cSum"), n=document.getElementById("c7ArNote");
   if(on&&sm&&!n) sm.insertAdjacentHTML("afterend",`<p class="status" id="c7ArNote" data-il-skip>This is available in Arabic only for now.</p>`); else if(!on&&n) n.remove(); }
-function c7Note(k,btn){ return `<p class="status c7st" role="note">${C7C_TXT[k][0]}${btn||""}</p>`; }
+/* a state line (sign in, under review, retry): a flex row, so inside the card (direction:rtl) its English would start from the right
+   edge under the left-aligned English function line; in English it is a left-to-right row (its text: the page dictionary's English) */
+function c7Note(k,btn){ return `<p class="status c7st" role="note"${c7En()?' dir="ltr" lang="en"':""}>${C7C_TXT[k][0]}${btn||""}</p>`; }
 function c7Card(id){
   const box=document.getElementById("c7Det"), p=PARTS[id], card=document.getElementById("card"); if(!box||!p) return;
   const src=p.src, st=c7State("part",src);

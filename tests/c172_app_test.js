@@ -650,6 +650,17 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const sp = await cn('c7_spark_plug'); await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500); const fan0 = await cn('eng_fan'), sl = await cn('slats'), fan1 = await cn('eng_fan');
       await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(800);
       ok(sp[0] === 'Spark plug' && !sp[2] && fan0[0] === fan0[1] && !fan0[2] && sl[0] !== sl[1] && sl[2] && !fan1[2], 'English card: the English sub-line is hidden where it repeats the name (Cessna, A380), shown where it differs ' + JSON.stringify([sp, fan0, sl, fan1])); }
+    // the English function line and a state line of the card read left to right inside the RTL card: from its left edge, the final period
+    // at the end (IL_CSS_EN's unicode-bidi:plaintext on p and .status; c7Note's dir="ltr": the flex row «Sign in to see the detailed card.»
+    // started from the right edge)
+    { await pg.evaluate('select("c7_oil_filter")'); await pg.waitForTimeout(500);
+      await pg.evaluate(() => document.getElementById('c7Det').insertAdjacentHTML('afterbegin', c7Note('in'))); await pg.waitForTimeout(300);
+      const ln = await pg.evaluate(() => [document.getElementById('cSum'), document.querySelector('#c7Det .c7st')].map((e) => { if (!e) return null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), ns = []; let n; while ((n = w.nextNode())) if (n.data.trim()) ns.push(n);
+        const a = ns[0], z = ns[ns.length - 1], ai = a.data.search(/\S/), zi = z.data.replace(/\s+$/, '').length - 1, rc = (n, i) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect(); };
+        const b = e.getBoundingClientRect(), pl = parseFloat(getComputedStyle(e).paddingLeft) || 0, f = rc(a, ai), l = rc(z, zi), p = zi > 0 ? rc(z, zi - 1) : l;
+        return { t: e.textContent.trim().slice(0, 40), left: Math.round(f.left - b.left - pl), dot: z.data.trim().slice(-1), dotEnd: l.left >= p.right - 1 }; }));
+      ok(ln.every((x) => x && x.left <= 2 && x.dot === '.' && x.dotEnd) && /^A filter/.test(ln[0].t) && /^Sign in/.test(ln[1].t), 'English card: the function line and a state line read left to right from the left edge, the period at the end ' + JSON.stringify(ln));
+      await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(400); }
     await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500);
     const lk = await pg.evaluate(() => { const id = Object.keys(PARTS).find(k => PARTS[k].parent && partVisible(k)); select(id); const l = document.querySelector('#card .acLock'); return l ? { dir: getComputedStyle(l).direction, t: l.textContent.trim().slice(0, 60) } : { id }; });
     ok(lk.dir === 'ltr', 'English lock box on the card is left to right: ' + JSON.stringify(lk));
