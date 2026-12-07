@@ -94,7 +94,7 @@
     "Operating rules: pitot heat is not required for day VFR flight.",
     "The KOEL in your airplane's manual: look at the day VFR column and confirm that it is not required.",
     "Airworthiness directives and type certification: confirm from the records that they do not require it.",
-    "All the answers are \"no\": the system is deactivated, for example by pulling and securing the circuit breaker, provided that is not a maintenance task, and an \"INOPERATIVE\" placard is placed on the switch.",
+    "All the answers are \"no\": the system is deactivated, for example by pulling and securing the circuit breaker if doing so does not involve maintenance, and an \"INOPERATIVE\" placard is placed on the switch.",
     "The failure is recorded for repair, and you determine that the flight is safe: no flying in visible moisture near freezing temperatures."
    ]
   },
