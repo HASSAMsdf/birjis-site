@@ -25,7 +25,7 @@
   "Decide when surface treatment is enough and when replacement or a balance check is required."
  ],
  "summary_ar": "بنية مجموعة الذيل في سيسنا 172، ولماذا تتآكل دفة الارتفاع من الداخل بالماء المحبوس والأسطح المتلامسة والمعادن المختلفة، وعند أنبوب الالتواء، وكيف يفحصها المهندس ويعالج ما يجده، ولماذا يرتبط ذلك بالرفرفة وموازنة الأسطح.",
- "summary_en": "The structure of the Cessna 172 empennage, why the elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals, and at the torque tube, how the engineer inspects it and treats what he finds, and why this is linked to flutter and control-surface balance.",
+ "summary_en": "The structure of the Cessna 172 empennage, why the elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals, and at the torque tube, how the engineer inspects it and treats what is found, and why this is linked to flutter and control-surface balance.",
  "body": [
   {
    "type": "text",
@@ -39,7 +39,7 @@
    "heading": "مكونات مجموعة الذيل",
    "heading_en": "Components of the empennage",
    "text": "مجموعة الذيل (Empennage, ATA 55) في 172 سطحان ثابتان وسطحان متحركان. المثبت الأفقي (Horizontal stabilizer, ATA 55) سطح ثابت له عوارض وأضلاع وقشرة، يُثبت بالحواجز الخلفية لمخروط الذيل كما في E041، وخلفه دفة الارتفاع على مفصلات. ودفة الارتفاع نصفان يربطهما عند جذرهما أنبوب الالتواء، فينقل إليهما الحركة بالدوران، ويتصل بكل نصف بمحوّل (Adapter) مثبت فيه. والمثبت العمودي (Vertical stabilizer, ATA 55) سطح ثابت خلفه دفة الاتجاه (Rudder, ATA 27).\n\nوعلى الحافة الخلفية لدفة الارتفاع لسان الموازنة (Trim tab, ATA 27) الذي يحركه الطيار بعجلة الموازنة. وفي طرفي دفة الارتفاع وأعلى دفة الاتجاه امتدادات أمام خط المفصلة فيها أثقال موازنة (Balance weight)، تقرّب مركز ثقل السطح من خط المفصلة. هذه الأثقال تقاوم الرفرفة (Flutter, ATA 55): اهتزاز متصاعد بين القوى الهوائية ومرونة الهيكل قد يكسر السطح بسرعة.",
-   "text_en": "The empennage (ATA 55) of the 172 consists of two fixed surfaces and two movable surfaces. The horizontal stabilizer (ATA 55) is a fixed surface with spars, ribs and skin, attached to the aft bulkheads of the tailcone as in E041, with the elevator behind it on hinges. The elevator is made of two halves joined at their roots by the torque tube, which transmits motion to them by rotating and connects to each half through an adapter fixed in it. The vertical stabilizer (ATA 55) is a fixed surface with the rudder (ATA 27) behind it.\n\nOn the trailing edge of the elevator is the trim tab (ATA 27), which the pilot moves with the trim wheel. At the tips of the elevator and the top of the rudder are extensions ahead of the hinge line that hold balance weights, which bring the surface's center of gravity closer to the hinge line. These weights resist flutter (ATA 55): a growing oscillation between the aerodynamic forces and the flexibility of the structure that can break the surface quickly."
+   "text_en": "The empennage (ATA 55) of the 172 consists of two fixed surfaces and two movable surfaces. The horizontal stabilizer (ATA 55) is a fixed surface with spars, ribs and skin, attached to the aft bulkheads of the tailcone as in E041, with the elevator behind it on hinges. The elevator is made of two halves joined at their roots by the torque tube, which transmits motion to them by rotating and connects to each half through an adapter fixed in it. The vertical stabilizer (ATA 55) is a fixed surface with the rudder (ATA 27) behind it.\n\nOn the trailing edge of the elevator is the trim tab (ATA 27), which the pilot moves with the trim wheel. At the tips of the elevator and the top of the rudder are extensions ahead of the hinge line that hold balance weights, which bring the surface's center of gravity closer to the hinge line. These weights resist flutter (ATA 55): a growing oscillation, produced by the interaction of aerodynamic forces and structural flexibility, that can break the surface quickly."
   },
   {
    "type": "show3d",
@@ -60,7 +60,7 @@
    "heading": "لماذا تتآكل دفة الارتفاع؟",
    "heading_en": "Why does the elevator corrode?",
    "text": "ما يلي مبادئ عامة للتآكل من الفصل 8 من كتاب فنيي الصيانة العام (GEN) والفصل 6 من AC 43.13، تنطبق على أي سطح رقيق مغلق، وتجتمع كلها في هذا السطح:\n\nالماء: يدخل من فجوات المفصلات والحواف مع المطر والغسيل، ويتكاثف داخلها مع تغيّر الحرارة. إن انسدت فتحات التصريف (Drain hole) بالغبار أو الطلاء بقي الماء في أسفلها.\n\nالأسطح المتلامسة (Faying surface): حيث تلتقي القشرة بالأضلاع والعارضة، تبقى الرطوبة محبوسة في الفجوة الضيقة.\n\nالمعادن المختلفة: أثقال الموازنة وبراغي المفصلات ليست من الألومنيوم، فإن تلف العازل بينها وبين القشرة بدأ التآكل الغلفاني (Galvanic corrosion, ATA 51).\n\nوالتآكل الخيطي (Filiform corrosion, ATA 51) تحت الطلاء يظهر خيوطاً دقيقة تتقدم من حواف البرشام والوصلات.\n\nأما أنبوب الالتواء ومحوّلاته عند جذر الدفة فموضع مستقل: هو ما خصّته نشرة CASA في الطرازات الأقدم، ويختفي عن النظر المباشر، فيحتاج فحصاً خاصاً.",
-   "text_en": "The following are general corrosion principles from chapter 8 of the Aviation Maintenance Technician Handbook – General (GEN) and chapter 6 of AC 43.13. They apply to any thin, closed surface, and all of them come together in this one:\n\nWater: it enters through the gaps at the hinges and edges with rain and washing, and condenses inside as the temperature changes. If the drain holes are blocked with dust or paint, the water stays at the bottom.\n\nFaying surfaces: where the skin meets the ribs and the spar, moisture stays trapped in the narrow gap.\n\nDissimilar metals: the balance weights and hinge bolts are not aluminum, so if the insulation between them and the skin is damaged, galvanic corrosion (ATA 51) begins.\n\nFiliform corrosion (ATA 51) under the paint shows as fine threads advancing from the edges of rivets and joints.\n\nThe torque tube and its adapters at the root of the elevator are a separate location: this is what the CASA bulletin singled out in the older models, and it is hidden from direct view, so it needs a special inspection."
+   "text_en": "The following are general corrosion principles from chapter 8 of the Aviation Maintenance Technician Handbook—General (GEN) and chapter 6 of AC 43.13. They apply to any thin, closed surface, and all of them come together in this one:\n\nWater: it enters through the gaps at the hinges and edges with rain and washing, and condenses inside as the temperature changes. If the drain holes are blocked with dust or paint, the water stays at the bottom.\n\nFaying surfaces: where the skin meets the ribs and the spar, moisture stays trapped in the narrow gap.\n\nDissimilar metals: the balance weights and hinge bolts are not aluminum, so if the insulation between them and the skin is damaged, galvanic corrosion (ATA 51) begins.\n\nFiliform corrosion (ATA 51) under the paint shows as fine threads advancing from the edges of rivets and joints.\n\nThe torque tube and its adapters at the root of the elevator are a separate location: this is what the CASA bulletin singled out in the older models, and it is hidden from direct view, so it needs a special inspection."
   },
   {
    "type": "steps",
@@ -82,7 +82,7 @@
     "Inspect the torque tube and its adapters at the root of the two elevator halves with a strong light and an inspection mirror: look for corrosion powder, pitting and cracks at the joints and bolts. If you cannot see clearly, removing the elevator according to the maintenance manual may be necessary.",
     "Inspect the hinges, their bolts and bushings, and measure the free play (ATA 27) of the elevator and the trim tab against the manual's limits.",
     "Make sure the balance weights are secure and undamaged, and that the stops, the cables and their arms are in good condition.",
-    "Move the surfaces from the cockpit while a colleague watches: the direction, reaching the stops, and the trim wheel's movement matching the tab and its indicator."
+    "Move the surfaces from the cockpit while a colleague watches: check the direction of travel, that each surface reaches its stops, and that the trim wheel movement agrees with the tab and its indicator."
    ]
   },
   {
@@ -100,7 +100,7 @@
    "heading": "بعد العثور على التآكل",
    "heading_en": "After finding corrosion",
    "text": "التآكل السطحي الخفيف يُزال ويُعالج حسب الدليل والفصل 6 من AC 43.13، ثم يُحمى المعدن ويُعاد طلاؤه. أما التآكل الذي ترك نقراً عميقة أو أنقص سماكة العارضة أو الأضلاع فوق حدود الدليل، فيُعالج باستبدال الجزء أو بإصلاح ببيانات معتمدة.\n\nوتذكّر: أي إصلاح أو طلاء في سطح تحكم يغيّر توزيع وزنه، فيجب بعده فحص موازنته حسب الدليل قبل الطيران، كما في E046.",
-   "text_en": "Light surface corrosion is removed and treated according to the manual and chapter 6 of AC 43.13, and then the metal is protected and repainted. Corrosion that has left deep pits or has reduced the thickness of the spar or ribs beyond the manual's limits is dealt with by replacing the part or by a repair with approved data.\n\nRemember: any repair or paint on a control surface changes its weight distribution, so its balance must then be checked according to the manual before flight, as in E046."
+   "text_en": "Light surface corrosion is removed and treated according to the manual and chapter 6 of AC 43.13, and then the metal is protected and repainted. Corrosion that has left deep pits or has reduced the thickness of the spar or ribs beyond the manual's limits is dealt with by replacing the part or by a repair with approved data.\n\nRemember: any repair or painting of a control surface changes its weight distribution, so its balance must then be checked according to the manual before flight, as in E046."
   },
   {
    "type": "callout",
@@ -213,13 +213,13 @@
    ],
    "choices_en": [
     "It is recorded and monitored at the next inspection",
-    "It is compensated for by tensioning the trim cables beyond their value",
+    "It is compensated for by tensioning the trim cables beyond their specified tension",
     "The aircraft is not returned to service until it is repaired, because free play can cause flutter",
     "The tab is painted to strengthen it"
    ],
    "answer": 2,
    "explain_ar": "ارتخاء لسان الموازنة فوق الحد من أسباب الرفرفة المعروفة. يُصلح بإصلاح سببه، كالمفصلات والجلب والوصلات، حسب الدليل، لا بشد الكابلات فوق قيمتها.",
-   "explain_en": "Trim tab free play beyond the limit is one of the known causes of flutter. It is corrected by repairing its cause, such as the hinges, bushings and connections, according to the manual, not by tensioning the cables beyond their value."
+   "explain_en": "Trim tab free play beyond the limit is one of the known causes of flutter. It is corrected by repairing its cause, such as the hinges, bushings and connections, according to the manual, not by tensioning the cables beyond their specified tension."
   },
   {
    "q_ar": "ما التآكل الذي يظهر خيوطاً دقيقة تحت الطلاء تتقدم من حواف البرشام؟",
@@ -257,7 +257,7 @@
    ],
    "answer": 1,
    "explain_ar": "الطلاء يضيف وزناً خلف خط المفصلة غالباً، فيغيّر موازنة السطح. فحص الموازنة حسب الدليل يسبق الطيران مهما بدا الطلاء متجانساً.",
-   "explain_en": "Paint adds weight, mostly behind the hinge line, so it changes the balance of the surface. The balance check according to the manual comes before flight, however even the paint looks."
+   "explain_en": "Paint adds weight, mostly behind the hinge line, so it changes the balance of the surface. The balance check according to the manual comes before flight, no matter how even the paint looks."
   },
   {
    "q_ar": "تريد فحص أنبوب الالتواء ومحوّلاته عند جذر دفة الارتفاع، والقشرة من الخارج تبدو سليمة. ما الأسلوب المناسب؟",

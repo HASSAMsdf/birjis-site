@@ -57,7 +57,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العارضتان والأضلاع والقشرة وطرف الجناح",
-   "label_en": "Show on the aircraft: the two spars, the ribs, the skin and the wing tip",
+   "label_en": "Show on the aircraft: the two spars, the ribs, the skin and the wingtip",
    "parts": [
     "wing",
     "front_spar",
@@ -100,7 +100,7 @@
     "Inspect the leading edge for hail and impact dents, and locate each dent relative to the ribs.",
     "Remove the access panels called for by the inspection checklist, and examine the spars, ribs and hinge brackets for cracks and corrosion.",
     "Make sure the drain holes are open, and look for traces of fuel around the tank.",
-    "Record each damage with its location, then assess it with the structural repair manual."
+    "Record all damage with its location, then assess it with the structural repair manual."
    ]
   },
   {
@@ -109,7 +109,7 @@
    "title": "الجناح خزان وقود",
    "title_en": "The wing is a fuel tank",
    "text": "لا تثقب ولا تسخّن ولا تبرشم قرب الخزان قبل تفريغه وتهويته حسب الدليل؛ بخار الوقود قابل للانفجار. استعمل سلماً أو منصة ثابتة، ولا تتكئ على الحافة الأمامية أو طرف الجناح. هذا الدرس للاستخدام التعليمي فقط.",
-   "text_en": "Do not drill, heat or rivet near the tank before it has been defueled and ventilated according to the manual; fuel vapor is explosive. Use a ladder or a stable platform, and do not lean on the leading edge or the wing tip. This lesson is for educational use only."
+   "text_en": "Do not drill, heat or rivet near the tank before it has been defueled and ventilated according to the manual; fuel vapor is explosive. Use a ladder or a stable platform, and do not lean on the leading edge or the wingtip. This lesson is for educational use only."
   },
   {
    "type": "check",
@@ -130,7 +130,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "جناح 172 مدعوم بدعامة، وفيه عارضتان تحملان الانحناء بشفتيهما والقص بجسديهما، وأضلاع تعطي الشكل وتنقل الحمل، وقشرة ومقويات تكوّن مع العارضتين صندوق الالتواء. وفي داخله خزان مدمج. افحصه بالضوء المائل ومن ألواح الوصول، وقيّم كل ضرر بموقعه وببيانات الصانع.",
-   "text_en": "The 172 wing is braced by a strut. It has two spars that carry bending in their caps and shear in their webs, ribs that give the shape and transfer the load, and a skin and stringers that form the torque box together with the two spars. Inside it is an integral tank. Inspect it with oblique light and through the access panels, and assess each damage by its location and with the manufacturer's data."
+   "text_en": "The 172 wing is braced by a strut. It has two spars that carry bending in their caps and shear in their webs, ribs that give the shape and transfer the load, and a skin and stringers that form the torque box together with the two spars. Inside it is an integral tank. Inspect it with oblique light and through the access panels, and assess all damage according to its location and with the manufacturer's data."
   }
  ],
  "key_terms": [
@@ -201,7 +201,7 @@
    ],
    "answer": 0,
    "explain_ar": "الفتحة تخفف الوزن، والحافة المثنية تعيد الصلابة التي فقدها الضلع. ولا يعني وجود الفتحة أنها مخصصة لتمرير الأسلاك، فذلك يحتاج بيانات.",
-   "explain_en": "The hole saves weight, and the flanged edge restores the stiffness the rib lost. The hole does not mean it is intended for routing wires; that requires data."
+   "explain_en": "The hole saves weight, and the flanged edge restores the stiffness the rib lost. The presence of the hole does not mean it is meant for routing wires; that requires data."
   },
   {
    "q_ar": "لماذا يمكن أن تكون عوارض جناح 172 المدعوم أخف من عوارض جناح كابولي مماثل؟",
@@ -253,7 +253,7 @@
    "choices_en": [
     "A toolbox kept in the wing",
     "The closed structure of skin and the two spars that resists twisting of the wing",
-    "The fairing on the wing tip",
+    "The fairing on the wingtip",
     "The space where the aircraft lights are mounted"
    ],
    "answer": 1,

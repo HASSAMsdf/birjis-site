@@ -22,30 +22,30 @@
  "objectives_en": [
   "Explain how a composite material is made of fibers, resin and plies, and distinguish thermosets from thermoplastics.",
   "Recognize the common defects in composite parts, including delamination and hidden impact damage.",
-  "Apply visual inspection and the tap test to a wheel fairing or a wing tip.",
+  "Apply visual inspection and the tap test to a wheel fairing or a wingtip.",
   "Put in order the steps of a scarf repair to a non-load-carrying fiberglass part, with the safety precautions."
  ],
  "summary_ar": "أغطية العجلات وأطراف الجناح وغيرها من القطع المركبة والبلاستيكية في سيسنا 172: ممّ تُصنع، وما عيوبها الشائعة، وكيف تُفحص بالنظر والنقر، ومبادئ إصلاح الألياف الزجاجية بالطريقة المشطوفة، واحتياطات الغبار والراتنج.",
- "summary_en": "The wheel fairings, wing tips and other composite and plastic parts of the Cessna 172: what they are made of, what their common defects are, how they are inspected by looking and tapping, the principles of repairing fiberglass by the scarf method, and the precautions for dust and resin.",
+ "summary_en": "The wheel fairings, wingtips and other composite and plastic parts of the Cessna 172: what they are made of, what their common defects are, how they are inspected visually and by tapping, the principles of repairing fiberglass by the scarf method, and the precautions for dust and resin.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "بعد أسبوع من الهبوط على مدرج ترابي رطب، وجد فني شقاً حول مسامير غطاء العجلة الانسيابي لطائرة 172S، وداخله طين جاف يكاد يلامس الإطار. أغطية العجلات وأطراف الجناح ليست هيكلاً أساسياً، لكن الغطاء الذي ينفصل في الطيران قد يضرب الذيل، والطين المتراكم داخله قد يحتك بالإطار أو يعيق دورانه. وهذه القطع تُصنع غالباً من مواد مركبة أو بلاستيك، ولها عيوب وطرق إصلاح تختلف عن المعدن.",
-   "text_en": "A week after landing on a wet dirt runway, a technician found a crack around the screws of the wheel fairing of a 172S, and inside it dry mud almost touching the tire. Wheel fairings and wing tips are not primary structure, but a fairing that comes off in flight may strike the tail, and mud built up inside it may rub against the tire or keep it from turning. These parts are usually made of composite materials or plastic, and they have defects and repair methods that differ from metal."
+   "text_en": "A week after landing on a wet dirt runway, a technician found a crack around the screws of the wheel fairing of a 172S, and inside it dry mud almost touching the tire. Wheel fairings and wingtips are not primary structure, but a fairing that comes off in flight may strike the tail, and mud built up inside it may rub against the tire or hinder its rotation. These parts are usually made of composite materials or plastic, and they have defects and repair methods that differ from metal."
   },
   {
    "type": "text",
    "heading": "ما هذه المواد؟",
    "heading_en": "What are these materials?",
    "text": "المادة المركبة (Composite material, ATA 51) ألياف قوية يربطها راتنج (Resin, ATA 51). الألياف الزجاجية (Fiberglass, ATA 51) أشيعها في الطيران الخفيف، ومعها ألياف الكربون والأراميد في تطبيقات أخرى. تُبنى القطعة من طبقات (Ply, ATA 51) من القماش المشرّب بالراتنج، واتجاه الألياف في كل طبقة يحدد اتجاه تحملها للحمل.\n\nوالمواد من حيث السلوك نوعان: اللدائن المتصلدة حرارياً (Thermoset) مثل الإيبوكسي والبوليستر، تتصلب بتفاعل كيميائي ولا تلين بعده بالتسخين. واللدائن الحرارية (Thermoplastic, ATA 51) تلين بالحرارة وتتصلب بالتبريد، وتُصنع منها بعض الأغطية والقطع الداخلية. معرفة النوع تحدد طريقة الإصلاح.\n\nفي 172S تظهر هذه المواد غالباً في أجزاء غير حاملة، مثل أغطية العجلات الانسيابية وطرف الجناح وبعض الأغطية الصغيرة.",
-   "text_en": "A composite material (ATA 51) is strong fibers bound together by a resin (ATA 51). Fiberglass (ATA 51) is the most common in light aviation, along with carbon and aramid fibers in other applications. The part is built of plies (ATA 51) of resin-impregnated cloth, and the fiber direction in each ply determines the direction in which it carries load.\n\nIn terms of behavior, the materials are of two kinds. Thermosets, such as epoxy and polyester, harden by a chemical reaction and do not soften with heat afterward. Thermoplastics (ATA 51) soften with heat and harden when cooled, and some fairings and interior parts are made of them. Knowing the type determines the repair method.\n\nOn the 172S these materials mostly appear in non-load-carrying parts, such as the wheel fairings, the wing tip and some small fairings."
+   "text_en": "A composite material (ATA 51) consists of strong fibers bound together by a resin (ATA 51). Fiberglass (ATA 51) is the most common in light aviation, and carbon and aramid fibers are used in other applications. The part is built of plies (ATA 51) of resin-impregnated cloth, and the fiber direction in each ply determines the direction in which it carries load.\n\nIn terms of behavior, the materials are of two kinds. Thermosets, such as epoxy and polyester, harden by a chemical reaction and do not soften with heat afterward. Thermoplastics (ATA 51) soften with heat and harden when cooled, and some fairings and interior parts are made of them. Knowing the type determines the repair method.\n\nOn the 172S these materials mostly appear in non-load-carrying parts, such as the wheel fairings, the wingtip and some small fairings."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أغطية العجلات الانسيابية وطرف الجناح",
-   "label_en": "Show on the aircraft: the wheel fairings and the wing tip",
+   "label_en": "Show on the aircraft: the wheel fairings and the wingtip",
    "parts": [
     "wheel_fairing",
     "main_wheel_tire",
@@ -59,14 +59,14 @@
    "heading": "العيوب الشائعة",
    "heading_en": "Common defects",
    "text": "الشقوق: تبدأ غالباً حول ثقوب المسامير وحواف التثبيت، حيث يتركز الإجهاد والاهتزاز.\n\nالانفصال بين الطبقات (Delamination, ATA 51): تنفصل طبقتان فتفقد القطعة صلابتها، وقد لا يظهر على السطح إلا انتفاخ خفيف أو لا شيء.\n\nضرر الصدمة: ضربة صغيرة على السطح قد تخفي ضرراً داخلياً أوسع، لأن الطبقات الداخلية تتكسر وتنفصل.\n\nوأيضاً: تآكل الحواف الأمامية بالاحتكاك والحصى، وتلف الراتنج بالشمس إذا تلف الطلاء الواقي، وتلفه بالحرارة قرب مصادرها.",
-   "text_en": "Cracks: they usually start around screw holes and attachment edges, where stress and vibration concentrate.\n\nDelamination (ATA 51): two plies separate and the part loses its stiffness, and the surface may show only a slight bulge or nothing at all.\n\nImpact damage: a small blow on the surface may hide wider internal damage, because the inner plies break and separate.\n\nAlso: erosion of the leading edges by rubbing and gravel, degradation of the resin by the sun if the protective paint is damaged, and its degradation by heat near heat sources."
+   "text_en": "Cracks: they usually start around screw holes and attachment edges, where stress and vibration concentrate.\n\nDelamination (ATA 51): two plies separate and the part loses its stiffness, and the surface may show only a slight bulge or nothing at all.\n\nImpact damage: a small blow on the surface may hide wider internal damage, because the inner plies break and separate.\n\nAlso: erosion of the leading edges by rubbing and gravel, degradation of the resin by sunlight if the protective paint is damaged, and heat damage to it near heat sources."
   },
   {
    "type": "text",
    "heading": "الفحص",
    "heading_en": "Inspection",
    "text": "ابدأ بالنظر بضوء مائل: شقوق، وانتفاخ، وتغيّر لون، وألياف ظاهرة. ثم فحص النقر (Tap test, ATA 51): انقر السطح بقطعة نقود أو مطرقة خفيفة وقارن الصوت. الصوت الحاد الصافي يدل على طبقات ملتصقة، والصوت المكتوم يدل غالباً على انفصال تحته. هذا فحص غير إتلافي (Nondestructive inspection, ATA 51) بسيط، والحالات الأدق تحتاج طرقاً أخرى كما في E034.\n\nوفي غطاء العجلة افحص الداخل أيضاً: الطين والحصى، والخلوص بين الغطاء والإطار، وحوامل التثبيت المعدنية وشقوقها.",
-   "text_en": "Start by looking with oblique light: cracks, bulges, discoloration and exposed fibers. Then the tap test (ATA 51): tap the surface with a coin or a light hammer and compare the sound. A sharp, clear sound indicates bonded plies, and a dull sound usually indicates a separation underneath. This is a simple nondestructive inspection (ATA 51), and more demanding cases need other methods, as in E034.\n\nOn a wheel fairing, inspect the inside too: the mud and gravel, the clearance between the fairing and the tire, and the metal mounting brackets and any cracks in them."
+   "text_en": "Start with a visual inspection using oblique light: cracks, bulges, discoloration and exposed fibers. Then do a tap test (ATA 51): tap the surface with a coin or a light hammer and compare the sound. A sharp, clear sound indicates bonded plies, and a dull sound usually indicates a separation underneath. This is a simple nondestructive inspection (ATA 51), and more demanding cases need other methods, as in E034.\n\nOn a wheel fairing, inspect the inside too: the mud and gravel, the clearance between the fairing and the tire, and the metal mounting brackets and any cracks in them."
   },
   {
    "type": "steps",
@@ -83,7 +83,7 @@
    ],
    "items_en": [
     "Confirm the data: the manufacturer's manual first, then AC 43.13 where it is accepted for a non-load-carrying part.",
-    "Determine the extent of the damage by looking and by the tap test, and remove the paint around it.",
+    "Determine the extent of the damage by visual inspection and tap testing, and remove the paint around it.",
     "Remove all the damaged material, then sand the edges of the area to a gradual taper; this is the basis of the scarf repair (ATA 51).",
     "Cut plies of the same cloth, matching the number of original plies and their fiber direction, in stepped sizes that cover the taper.",
     "Mix the resin according to its manufacturer's instructions for ratio and time, wet out the plies, and lay them up without air bubbles.",
@@ -109,7 +109,7 @@
   {
    "type": "check",
    "q_ar": "نقرت على طرف الجناح بقطعة نقود، فكان الصوت مكتوماً في منطقة بحجم كف اليد، والسطح يبدو سليماً. ماذا تستنتج؟",
-   "q_en": "You tapped the wing tip with a coin, and the sound was dull over an area the size of a palm, while the surface looks undamaged. What do you conclude?",
+   "q_en": "You tapped the wingtip with a coin, and the sound was dull over an area the size of a palm, while the surface looks undamaged. What do you conclude?",
    "a_ar": "على الأرجح انفصال بين الطبقات تحت السطح. أحدد امتداده، وأقيّمه بدليل الصانع أو AC 43.13 حيث يُقبل، ولا أكتفي بأن السطح يبدو سليماً.",
    "a_en": "Most likely delamination under the surface. I determine its extent and assess it with the manufacturer's manual, or AC 43.13 where it is accepted, and I do not settle for the surface looking undamaged."
   },
@@ -125,7 +125,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "القطع المركبة ألياف وراتنج وطبقات، والبلاستيك الحراري يختلف عن الراتنج المتصلد. عيوبها الشقوق حول المسامير والانفصال وضرر الصدمة الخفي، وتُفحص بالنظر والنقر. وتُصلح بإزالة التالف والانحدار التدريجي وطبقات مطابقة، بالبيانات الصحيحة واحتياطات السلامة.",
-   "text_en": "Composite parts are fibers, resin and plies, and thermoplastics differ from thermoset resin. Their defects are cracks around screws, delamination and hidden impact damage, and they are inspected by looking and tapping. They are repaired by removing the damaged material, tapering gradually and laying up matching plies, with the correct data and safety precautions."
+   "text_en": "Composite parts are made of fibers, resin and plies, and thermoplastics differ from thermoset resin. Their defects are cracks around screws, delamination and hidden impact damage, and they are inspected visually and by tapping. They are repaired by removing the damaged material, tapering gradually and laying up matching plies, with the correct data and safety precautions."
   }
  ],
  "key_terms": [
@@ -166,7 +166,7 @@
    ],
    "answer": 1,
    "explain_ar": "الطبقات الملتصقة تعطي صوتاً حاداً صافياً، أما الفراغ بين طبقتين فيكتم الصوت. لذلك يُقارن الصوت بين المنطقة المشكوك فيها ومنطقة سليمة.",
-   "explain_en": "Bonded plies give a sharp, clear sound, while a void between two plies dulls the sound. That is why the sound of the suspect area is compared with that of a sound area."
+   "explain_en": "Bonded plies give a sharp, clear sound, while a void between two plies dulls the sound. That is why the sound of the suspect area is compared with that of a known-good area."
   },
   {
    "q_ar": "ما الفرق الأساسي بين اللدائن المتصلدة حرارياً واللدائن الحرارية؟",
@@ -236,13 +236,13 @@
    ],
    "choices_en": [
     "It raises the tire pressure",
-    "It may rub against the tire or keep it from turning, and it makes the fairing heavier and loads its brackets",
+    "It may rub against the tire or hinder its rotation, and it makes the fairing heavier and loads its brackets",
     "It improves streamlining",
     "There is no danger once it dries"
    ],
    "answer": 1,
    "explain_ar": "الطين الجاف يضيّق الخلوص بين الغطاء والإطار، وقد يحتك به أو يعيق دورانه، ويزيد وزن الغطاء فيجهد حوامله ومساميره.",
-   "explain_en": "Dry mud narrows the clearance between the fairing and the tire, may rub against the tire or keep it from turning, and adds weight to the fairing, which stresses its brackets and screws."
+   "explain_en": "Dry mud narrows the clearance between the fairing and the tire, may rub against the tire or hinder its rotation, and adds weight to the fairing, which stresses its brackets and screws."
   }
  ],
  "sources": [

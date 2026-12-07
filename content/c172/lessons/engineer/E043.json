@@ -41,14 +41,14 @@
    "heading": "ماذا يطلب الفحص؟",
    "heading_en": "What does the inspection require?",
    "text": "في نموذج FAA تطلب الفقرة (c) من الملحق D في Part 43، ضمن مجموعة المقصورة، فحص النوافذ والزجاج الأمامي بحثاً عن التدهور والكسر، إلى جانب الحالة العامة للمقصورة وأنظمتها وإحكام تثبيتها. والأبواب تدخل في فحص الجسم وأنظمته. واللوائح هنا نموذج مرجعي، والملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية.",
-   "text_en": "In the FAA model, paragraph (c) of Appendix D to Part 43, under the cabin group, requires the windows and windshield to be inspected for deterioration and breakage, along with the general condition of the cabin and its systems and the security of their installation. The doors are covered by the inspection of the fuselage and its systems. The regulations here are a reference model; what is binding is the rules of the local authority, such as the Iraqi Civil Aviation Authority."
+   "text_en": "In the FAA model, paragraph (c) of Appendix D to Part 43, under the cabin and cockpit group, requires the windows and windshield to be inspected for deterioration and breakage, along with the general condition of the cabin and its systems and the security of their installation. The doors are covered by the inspection of the fuselage and its systems. The regulations here are a reference model; the binding rules are those of the local authority, such as the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "مادة الزجاج",
-   "heading_en": "The windshield material",
+   "heading_en": "Windshield and window material",
    "text": "الزجاج الأمامي ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic, ATA 56) من نوع الأكريليك (Acrylic, ATA 56) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة (Static electricity).",
-   "text_en": "The windshield and windows of the 172 are not real glass but transparent plastic (ATA 56), usually acrylic (ATA 56). The Airframe handbook in its seventh chapter, and AC 43.13 in its third chapter, explain the properties of this material: it is lighter than glass and less brittle, but softer, so it scratches easily; it is affected by solvents, which cause it to craze; it expands with heat more than aluminum; and it attracts dust through static electricity."
+   "text_en": "The windshield and windows of the 172 are not real glass but transparent plastic (ATA 56), usually acrylic (ATA 56). The Aviation Maintenance Technician Handbook—Airframe, in its seventh chapter, and AC 43.13, in its third chapter, explain the properties of this material: it is lighter than glass and less brittle, but softer, so it scratches easily; it is affected by solvents, which cause it to craze; it expands with heat more than aluminum; and it attracts dust through static electricity."
   },
   {
    "type": "steps",
@@ -66,7 +66,7 @@
     "Do not wipe the plastic while it is dry; dust particles scratch it.",
     "After washing, use the plastic cleaner or polish the manufacturer allows, with a soft cloth.",
     "Do not use fuel, alcohol, acetone, paint thinners or household glass-cleaner sprays; these cause crazing.",
-    "Cover the windshield when painting or using solvents near it, and protect it with a cover when the aircraft is parked in the sun."
+    "Cover the windshield and windows when painting or using solvents near them, and protect them with a cover when the aircraft is parked in the sun."
    ]
   },
   {
@@ -86,21 +86,21 @@
    "heading": "العيوب وتقييمها",
    "heading_en": "Defects and their assessment",
    "text": "الخدوش الخفيفة قد تُزال بالتلميع بطرق ومواد معتمدة، بشرط ألا يُحدث التلميع تشوهاً بصرياً. والتشقق الشعري العميق لا يُزال عادة، فيُستبدل الجزء إن أثّر في الرؤية أو المتانة.\n\nوالشق الحقيقي يبدأ غالباً من ثقوب المسامير أو من حواف الإطار حيث يُضغط البلاستيك. يذكر AC 43.13 ثقب إيقاف الشق (Stop drilling, ATA 51) عند طرفه لمنع امتداده، لكنه حل محدود المواضع، والشق في مجال رؤية الطيار يعني الاستبدال غالباً.\n\nوافحص التشوه البصري: انظر عبر الزجاج إلى خطوط مستقيمة، فإن تموجت فالزجاج مشوَّه.",
-   "text_en": "Light scratches may be removed by polishing with approved methods and materials, provided the polishing does not cause optical distortion. Deep crazing usually cannot be removed, so the part is replaced if it affects visibility or strength.\n\nA real crack usually starts at screw holes or at the edges of the frame, where the plastic is under pressure. AC 43.13 describes stop drilling (ATA 51) at its end to keep it from spreading, but it is a solution limited to certain locations, and a crack in the pilot's field of view usually means replacement.\n\nCheck for optical distortion: look through the windshield at straight lines; if they appear wavy, the windshield is distorted."
+   "text_en": "Light scratches may be removed by polishing with approved methods and materials, provided the polishing does not cause optical distortion. Deep crazing usually cannot be removed, so the part is replaced if it affects visibility or strength.\n\nA real crack usually starts at screw holes or at the edges of the frame, where the plastic is clamped. AC 43.13 describes stop drilling (ATA 51) at the end of the crack to keep it from spreading, but this fix is acceptable only in limited locations, and a crack in the pilot's field of view usually means replacement.\n\nCheck for optical distortion: look through the windshield at straight lines; if they appear wavy, the windshield is distorted."
   },
   {
    "type": "text",
    "heading": "الاستبدال والتركيب",
    "heading_en": "Replacement and installation",
    "text": "البلاستيك الشفاف يتمدد وينكمش أكثر من الإطار المعدني، لذلك يُركّب بخلوص يسمح بالحركة، وتكون ثقوبه أوسع قليلاً من المسامير، ولا تُشد المسامير بقوة تضغطه. ويُثقب بمثاقب مناسبة للبلاستيك، ويبقى عليه الورق الواقي حتى آخر خطوة، ويُستعمل المانع أو الشريط الذي يحدده الدليل.\n\nوفي نموذج FAA قد يُعد استبدال النوافذ الجانبية صيانة وقائية (Preventive maintenance) إن لم يمس الهيكل أو الأنظمة، أما الزجاج الأمامي فليس من هذه القائمة.",
-   "text_en": "Transparent plastic expands and contracts more than the metal frame, so it is installed with a clearance that allows movement, its holes are slightly larger than the screws, and the screws are not tightened hard enough to squeeze it. It is drilled with drills suited to plastic, the protective paper stays on it until the last step, and the sealant or tape the manual specifies is used.\n\nIn the FAA model, replacing the side windows may count as preventive maintenance if it does not affect the structure or the systems, but the windshield is not on this list."
+   "text_en": "Transparent plastic expands and contracts more than the metal frame, so it is installed with a clearance that allows movement, its holes are slightly larger than the screws, and the screws are not tightened so hard that they squeeze it. It is drilled with drill bits suited to plastic, the protective paper stays on it until the last step, and the sealant or tape the manual specifies is used.\n\nIn the FAA model, replacing the side windows may count as preventive maintenance if it does not affect the structure or the systems, but the windshield is not on the preventive maintenance list."
   },
   {
    "type": "text",
    "heading": "الأبواب",
    "heading_en": "The doors",
    "text": "باب المقصورة (Cabin door, ATA 52) في 172 على جانبي الطائرة، له مفصلات، ومزلاج (Door latch) يُحكم إغلاقه، ومانع تسرب (Door seal) حول حافته، وفيه نافذة تُفتح. ويسمح دليل المعلومات بفتح هذه النوافذ حتى {{fact:speed.windows_open_max}}.\n\nافحص المفصلات ودبابيسها بحثاً عن الارتخاء، وتأكد أن المزلاج يدخل كاملاً ويقفل، وأن المانع سليم غير متشقق. الباب الذي لا يُحكم قد ينفتح بعد الإقلاع فيشتت الطيار، والمانع التالف يُدخل الماء الذي رأينا أثره على العارضة العابرة في E040. وافحص باب الأمتعة وقفله بالطريقة نفسها.",
-   "text_en": "The 172 has a cabin door (ATA 52) on each side of the aircraft, with hinges, a latch that secures it closed, a seal around its edge, and a window that opens. The Information Manual allows these windows to be open up to {{fact:speed.windows_open_max}}.\n\nInspect the hinges and their pins for looseness, and make sure the latch engages fully and locks, and that the seal is undamaged and not cracked. A door that does not close securely may open after takeoff and distract the pilot, and a damaged seal lets in the water whose effect on the carry-through spar we saw in E040. Inspect the baggage door and its lock in the same way."
+   "text_en": "The 172 has a cabin door (ATA 52) on each side of the aircraft, with hinges, a latch that secures it closed, a seal around its edge, and a window that opens. The Information Manual allows these windows to be open at speeds up to {{fact:speed.windows_open_max}}.\n\nInspect the hinges and their pins for looseness, and make sure the latch engages fully and locks, and that the seal is undamaged and not cracked. A door that does not close securely may open after takeoff and distract the pilot, and a damaged seal lets in the water whose effect on the carry-through spar we saw in E040. Inspect the baggage door and its lock in the same way."
   },
   {
    "type": "callout",
@@ -129,7 +129,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الزجاج الأمامي والنوافذ بلاستيك شفاف يُخدش ويتشقق بالمذيبات ويتمدد بالحرارة، فيُنظف بالماء والصابون والمواد المسموحة، ويُركّب بخلوص، ويُقيَّم كل خدش وشق وتشوه بالدليل. والأبواب تُفحص بمفصلاتها ومزاليجها وموانع تسربها، لأنها تحمي المقصورة والهيكل معاً.",
-   "text_en": "The windshield and windows are transparent plastic that scratches, crazes with solvents and expands with heat, so it is cleaned with water, soap and the permitted materials, installed with clearance, and every scratch, crack and distortion is assessed with the manual. The doors are inspected with their hinges, latches and seals, because they protect both the cabin and the structure."
+   "text_en": "The windshield and windows are transparent plastic that scratches, crazes with solvents and expands with heat, so it is cleaned with water, soap and the permitted materials, installed with clearance, and every scratch, crack and distortion is assessed with the manual. The doors are inspected together with their hinges, latches and seals, because they protect both the cabin and the structure."
   }
  ],
  "key_terms": [

@@ -24,7 +24,7 @@
   "Distinguish countersinking from dimpling, and explain bend allowance and minimum bend radius."
  ],
  "summary_ar": "مبادئ إصلاح قشرة الطائرة المعدنية كما في دليل فنيي الهيكل وAC 43.13: تصنيف الضرر واختيار البيانات، وتسلسل إصلاح برقعة، والتخويش والتنقير، وسماح الثني ونصف قطره، ولماذا لا يكون الإصلاح الأقوى دائماً هو الأفضل.",
- "summary_en": "The principles of repairing metal aircraft skin as in the airframe technician's handbook and AC 43.13: classifying the damage and choosing the data, the sequence of a patch repair, countersinking and dimpling, bend allowance and bend radius, and why the strongest repair is not always the best.",
+ "summary_en": "The principles of repairing metal aircraft skin as presented in the Aviation Maintenance Technician Handbook—Airframe and AC 43.13: classifying the damage and choosing the data, the sequence of a patch repair, countersinking and dimpling, bend allowance and bend radius, and why the strongest repair is not always the best.",
  "body": [
   {
    "type": "text",
@@ -38,20 +38,20 @@
    "heading": "مبادئ الإصلاح",
    "heading_en": "Repair principles",
    "text": "يلخص كتاب هيكل الطائرة لفنيي الصيانة في فصله الرابع أهداف أي إصلاح معدني:\n\nالمتانة: يعيد الإصلاح متانة الجزء الأصلية. والإصلاح الأقوى والأصلب بكثير ليس أفضل، لأنه ينقل تركيز الإجهاد إلى حوافه.\n\nالشكل: يحافظ على الشكل الانسيابي الأصلي، فتُستعمل الرقع المستوية والبرشام الغاطس حيث يهم انسياب الهواء.\n\nالوزن: أقل وزن ممكن، خصوصاً في الأسطح المتحركة التي يغيّر الوزن موازنتها.\n\nالحماية من التآكل: مواد متوافقة، وطلاء الأسطح المتلامسة قبل التجميع.",
-   "text_en": "The Aviation Maintenance Technician Handbook – Airframe summarizes the goals of any metal repair in its fourth chapter:\n\nStrength: the repair restores the original strength of the part. A much stronger and stiffer repair is not better, because it moves the stress concentration to its edges.\n\nShape: it keeps the original aerodynamic shape, so flush patches and flush rivets are used where airflow matters.\n\nWeight: the lowest possible weight, especially on movable surfaces, whose balance is changed by weight.\n\nCorrosion protection: compatible materials, and coating the faying surfaces before assembly."
+   "text_en": "The Aviation Maintenance Technician Handbook—Airframe summarizes the goals of any metal repair in its fourth chapter:\n\nStrength: the repair restores the original strength of the part. A much stronger and stiffer repair is not better, because it moves the stress concentration to its edges.\n\nShape: it keeps the original aerodynamic shape, so flush patches and flush rivets are used where airflow matters.\n\nWeight: as little weight as possible, especially on movable surfaces, where added weight changes the balance.\n\nCorrosion protection: compatible materials, and coating the faying surfaces before assembly."
   },
   {
    "type": "text",
    "heading": "قبل أن تقص أو تثقب",
    "heading_en": "Before you cut or drill",
    "text": "صنّف الضرر أولاً. بعضه مهمل يُترك أو يُنعّم ضمن حدود الدليل، وبعضه يُصلح برقعة فوق المنطقة، وبعضه يُقص ويُستبدل بقطعة مُدخلة، وبعضه يستوجب استبدال الجزء كله.\n\nثم حدد هل الإصلاح كبير (Major repair) أو صغير، وما البيانات التي ستعمل بها. المرجع الأول دليل الصيانة الإنشائي للصانع. وAC 43.13 بيانات مقبولة (Acceptable data) للإصلاحات الصغيرة. أما الإصلاح الكبير فيحتاج بيانات معتمدة (Approved data)، ويُوثق في نموذج FAA على Form 337 كما في E007. ويجوز في هذا النموذج أن يكون AC 43.13 نفسه بيانات معتمدة لإصلاح كبير بثلاثة شروط: أن يناسب المنتج، وأن ينطبق مباشرة على الإصلاح، وألا يخالف بيانات الصانع. وحينها يُذكر الفصل والصفحة والفقرة في الخانة 8 من Form 337. واختر المادة بالسبيكة وحالة المعالجة والسماكة التي تحددها البيانات، كما في E036.",
-   "text_en": "Classify the damage first. Some of it is negligible and is left alone or smoothed out within the manual's limits, some is repaired with a patch over the area, some is cut out and replaced with an insertion, and some requires replacing the whole part.\n\nThen determine whether the repair is a major repair or a minor one, and what data you will work with. The first reference is the manufacturer's structural repair manual. AC 43.13 is acceptable data for minor repairs. A major repair, however, needs approved data and is documented, in the FAA model, on Form 337, as in E007. In this model, AC 43.13 itself may serve as approved data for a major repair under three conditions: it is appropriate to the product, it is directly applicable to the repair, and it is not contrary to the manufacturer's data. In that case the chapter, page and paragraph are entered in block 8 of Form 337. Choose the material by the alloy, temper and thickness that the data specify, as in E036."
+   "text_en": "Classify the damage first. Some of it is negligible and is left alone or smoothed out within the manual's limits, some is repaired with a patch over the area, some is cut out and replaced with an insert, and some requires replacing the whole part.\n\nThen determine whether the repair is a major repair or a minor one, and what data you will work with. The first reference is the manufacturer's structural repair manual. AC 43.13 is acceptable data for minor repairs. A major repair, however, needs approved data and is documented, in the FAA model, on Form 337, as in E007. In this model, AC 43.13 itself may serve as approved data for a major repair under three conditions: it is appropriate to the product, it is directly applicable to the repair, and it is not contrary to the manufacturer's data. In that case the chapter, page and paragraph are entered in block 8 of Form 337. Choose the material by the alloy, temper and thickness that the data specify, as in E036."
   },
   {
    "type": "diagram",
    "diagram": "rivet_types",
    "caption": "أنواع البرشام في الإصلاح: الرأس البارز والغاطس، والرأس المشكَّل بعد الدق، والبرشامة العمياء حيث لا يُوصل إلى الجهة الخلفية.",
-   "caption_en": "Rivet types used in repairs: protruding and flush heads, the shop head formed by driving, and the blind rivet where the back side cannot be reached."
+   "caption_en": "Rivet types used in repairs: protruding and flush heads, the shop head formed when the rivet is driven, and the blind rivet where the back side cannot be reached."
   },
   {
    "type": "steps",
@@ -70,7 +70,7 @@
    ],
    "items_en": [
     "Clean the area and determine the full extent of the damage, including the ribs and stringers under the skin.",
-    "Cut the damaged part out to a regular shape with rounded corners, and stop any crack by stop drilling (ATA 51) or remove it by cutting.",
+    "Cut out the damaged area to a regular shape with rounded corners, and stop any crack by stop drilling (ATA 51) or remove it by cutting.",
     "Design the patch or doubler (ATA 51) from the data: the material, the thickness, the number and diameter of the rivets, the edge distance (ATA 20) and the rivet pitch (ATA 20). We do not give the values here.",
     "Lay out the rivet rows, hold the pieces with Cleco temporary fasteners (ATA 51), and drill pilot holes, then drill to the final diameter.",
     "Deburr the edges of the holes, and remove the chips from between the sheets.",
@@ -105,7 +105,7 @@
    "title": "قبل الثقب",
    "title_en": "Before drilling",
    "text": "ارتدِ واقي العينين والأذنين، واعرف ما خلف الصفيحة من أسلاك وخطوط وقود وكابلات قبل أن تثقب. لا تعمل في منطقة خزان الوقود قبل تفريغه وتهويته. وأي إصلاح في هيكل أساسي لا يُعاد إلى الخدمة إلا ببيانات صحيحة وفحص من شخص مؤهل. هذا الدرس للاستخدام التعليمي فقط.",
-   "text_en": "Wear eye and ear protection, and know what is behind the sheet, such as wires, fuel lines and cables, before you drill. Do not work in the fuel tank area before it has been defueled and ventilated. Any repair to primary structure is not returned to service without correct data and an inspection by a qualified person. This lesson is for educational use only."
+   "text_en": "Wear eye and ear protection, and know what is behind the sheet, such as wires, fuel lines and cables, before you drill. Do not work in the fuel tank area before it has been defueled and ventilated. No repair to primary structure is returned to service without correct data and an inspection by a qualified person. This lesson is for educational use only."
   },
   {
    "type": "check",
@@ -187,7 +187,7 @@
     "لأن المقص لا يقطع زوايا حادة"
    ],
    "choices_en": [
-    "Because sharp corners concentrate stress and a crack starts from them",
+    "Because sharp corners concentrate stress and cracks start from them",
     "To make painting easier after the repair",
     "To reduce the number of rivets required",
     "Because snips cannot cut sharp corners"

@@ -41,7 +41,7 @@
    "heading": "نظام التشطيب",
    "heading_en": "The finishing system",
    "text": "يشرح كتاب هيكل الطائرة في فصله الثامن التشطيب كنظام من طبقات متتالية لكل منها وظيفة. على الألومنيوم يأتي أولاً طلاء التحويل الكيميائي (Conversion coating, ATA 51) الذي رأيته في E033. ثم الطلاء الأساسي (Primer, ATA 51) الذي يلتصق بالسطح المعالَج ويحميه من التآكل ويمسك الطبقة التالية. ثم الطلاء النهائي (Topcoat, ATA 51) الذي يقاوم الشمس والسوائل والاحتكاك ويعطي اللون.\n\nأي طبقة ضعيفة تُسقط النظام كله: الطلاء النهائي فوق سطح غير مُعدّ يتقشر، ويبدأ تحته التآكل الخيطي (Filiform corrosion, ATA 51).",
-   "text_en": "The Airframe handbook, in its eighth chapter, explains finishing as a system of successive layers, each with a function. On aluminum, the chemical conversion coating (ATA 51), which you saw in E033, comes first. Then the primer (ATA 51), which bonds to the treated surface, protects it from corrosion and holds the next layer. Then the topcoat (ATA 51), which resists sun, fluids and abrasion and gives the color.\n\nAny weak layer brings down the whole system: a topcoat over a surface that was not prepared peels, and filiform corrosion (ATA 51) begins under it."
+   "text_en": "The Aviation Maintenance Technician Handbook—Airframe, in its eighth chapter, explains finishing as a system of successive layers, each with a function. On aluminum, the chemical conversion coating (ATA 51), which you saw in E033, comes first. Then the primer (ATA 51), which bonds to the treated surface, protects it from corrosion and holds the next layer. Then the topcoat (ATA 51), which resists sunlight, fluids and abrasion and gives the color.\n\nAny weak layer brings down the whole system: a topcoat over an unprepared surface peels, and filiform corrosion (ATA 51) begins under it."
   },
   {
    "type": "steps",
@@ -60,7 +60,7 @@
     "Know the paint system the manufacturer or the supplier specifies, and do not mix materials from different systems.",
     "Protect whatever is not painted and cannot tolerate the stripper: the plastic windows, the composite parts, the rubber seals, and the static ports and the pitot tube.",
     "Remove the old paint by the method the manual allows, and keep the stripper from seeping into joints and gaps.",
-    "Treat any corrosion that appears, and do not sand away the protective cladding of Alclad (ATA 51).",
+    "Treat any corrosion that appears, and do not sand away the protective cladding of Alclad (ATA 51) sheet.",
     "Clean and degrease, then apply the conversion coating and the primer within the time the supplier specifies.",
     "Apply the topcoat at suitable temperature and humidity, then the markings.",
     "After painting, make sure the drain holes are open and that the required placards and markings are in place."
@@ -78,7 +78,7 @@
    "heading": "الطلاء والوزن والاتزان",
    "heading_en": "Paint and weight and balance",
    "text": "إعادة طلاء الطائرة كلها تغيّر وزنها الفارغ وموضع مركز ثقلها، فيُحدَّث سجل الوزن والاتزان (Weight and balance) بالوزن أو بالحساب حسب ما يقبله الدليل، كما في E022. وتُعاد علامات الجنسية والتسجيل (Registration marks, ATA 11) بالمواضع والمقاسات المطلوبة، كما في E025.",
-   "text_en": "Repainting the whole aircraft changes its empty weight and the location of its center of gravity, so the weight and balance record is updated by weighing or by calculation, as the manual accepts, as in E022. The nationality and registration marks (ATA 11) are reapplied in the required locations and sizes, as in E025."
+   "text_en": "Repainting the whole aircraft changes its empty weight and the location of its center of gravity, so the weight and balance record is updated by weighing or by calculation, whichever the manual accepts, as in E022. The nationality and registration marks (ATA 11) are reapplied in the required locations and sizes, as in E025."
   },
   {
    "type": "text",
@@ -112,7 +112,7 @@
    "q_ar": "ورشة طلاء تريد طلاء الجنيحين وهما مركّبان على الجناح لتوفير الوقت. ما الذي تشترطه؟",
    "q_en": "A paint shop wants to paint the two ailerons while they are installed on the wing, to save time. What do you require?",
    "a_ar": "أن يُتبع ما يحدده الدليل لطلاء الأسطح، وأن يُفحص كل سطح بعد الطلاء بطريقة الدليل وحدوده، وأن يُصحَّح ما خرج عنها قبل الطيران.",
-   "a_en": "That what the manual specifies for painting the surfaces is followed, that each surface is checked after painting by the manual's method and against its limits, and that anything outside them is corrected before flight."
+   "a_en": "That the manual's requirements for painting the surfaces are followed, that each surface is checked after painting by the manual's method and against its limits, and that anything out of limits is corrected before flight."
   },
   {
    "type": "text",
@@ -241,7 +241,7 @@
    ],
    "choices_en": [
     "Nothing, as long as the color is the same",
-    "Updating the weight and balance by weighing or by calculation, as the manual accepts",
+    "Updating the weight and balance by weighing or by calculation, whichever the manual accepts",
     "Changing the registration number",
     "Applying for a new type certificate"
    ],
