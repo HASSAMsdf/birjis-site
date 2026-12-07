@@ -38,7 +38,7 @@
    "heading": "مكان الشاشة ومصادر بياناتها",
    "heading_en": "Where the display is and where its data comes from",
    "text": "في قمرة 172S بنظام NXi شاشتان، قياس كل منهما {{fact:cockpit.display_size}} بدقة {{fact:cockpit.display_resolution}}: شاشة الطيران الرئيسية يساراً أمام الطيار، والشاشة متعددة الوظائف (Multi-Function Display, MFD) يميناً، ولوحة الصوت بينهما. تشير الوثائق المتاحة إلى أن وحدتها من طراز {{fact:cockpit.pfd_unit}}، وهذا قيد التحقق.\n\nالشاشة لا تقيس شيئاً بنفسها. حاسوب بيانات الهواء (Air Data Computer, ADC, ATA 34) يحسب السرعة والارتفاع والسرعة العمودية من ضغط أنبوب بيتو وفتحة الضغط الساكن وحرارة الهواء. ونظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34) يحسب وضع المقدمة وميلان الجناحين بمستشعرات إلكترونية، والاتجاه من مقياس مغناطيسي. فإذا انسد أنبوب بيتو أخطأ شريط السرعة.",
-   "text_en": "The cockpit of an NXi-equipped 172S has two displays, each {{fact:cockpit.display_size}} with a resolution of {{fact:cockpit.display_resolution}}: the primary flight display on the left in front of the pilot, the multi-function display (MFD) on the right, and the audio panel between them. The available documents indicate that its display unit is the {{fact:cockpit.pfd_unit}}; this is still being verified.\n\nThe display measures nothing by itself. The air data computer (ADC, ATA 34) computes airspeed, altitude and vertical speed from the pitot tube and static port pressures and the air temperature. The Attitude and Heading Reference System (AHRS, ATA 34) computes pitch attitude and bank with electronic sensors, and heading from a magnetometer. So if the pitot tube is blocked, the airspeed tape will be wrong."
+   "text_en": "The cockpit of an NXi-equipped 172S has two displays, each {{fact:cockpit.display_size}} with a resolution of {{fact:cockpit.display_resolution}}: the primary flight display on the left in front of the pilot, the multi-function display (MFD) on the right, and the audio panel between them. The available documents indicate that the PFD's display unit is the {{fact:cockpit.pfd_unit}}; this is still being verified.\n\nThe display measures nothing by itself. The air data computer (ADC, ATA 34) computes airspeed, altitude and vertical speed from the pitot tube and static port pressures and the air temperature. The Attitude and Heading Reference System (AHRS, ATA 34) computes pitch attitude and bank with electronic sensors, and heading from a magnetometer. So if the pitot tube is blocked, the airspeed tape will be wrong."
   },
   {
    "type": "show3d",
@@ -142,7 +142,7 @@
     "Set the heading bug to the runway heading or the first required heading.",
     "Set the selected altitude to the planned or cleared altitude.",
     "Check the color of the course deviation indicator and the navigation source.",
-    "Compare the display with the standby instruments, and set their pressure too."
+    "Compare the display with the standby instruments, and set the altimeter setting on them too."
    ]
   },
   {
@@ -276,7 +276,7 @@
    ],
    "answer": 2,
    "explain_ar": "سهم الاتجاه يبين اتجاه التغير ومقداره القريب بناءً على المعدل الحالي. الارتفاع المختار يظهر في المربع السماوي وعلامته، لا في السهم.",
-   "explain_en": "The trend vector shows the direction and near-term amount of change based on the current rate. The selected altitude appears in the cyan box and its mark, not in the vector."
+   "explain_en": "The trend vector shows the direction and near-term amount of change based on the current rate. The selected altitude appears in the cyan box and its bug, not in the vector."
   },
   {
    "q_ar": "مؤشر انحراف المسار على مؤشر الوضع الأفقي لونه أخضر. ماذا تستنتج؟",

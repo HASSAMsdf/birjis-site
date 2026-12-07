@@ -107,7 +107,7 @@
    "heading": "حين تختلف الأجهزة",
    "heading_en": "When the instruments disagree",
    "text": "أعراض انسداد أنبوب بيتو أو فتحة الضغط الساكن شرحناها في P024. في 172S بنظام NXi قارن الشاشة دائماً بالأجهزة الاحتياطية: الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، والجهاز الإلكتروني GI 275 في الطائرات المسلَّمة بعدها. وتذكّر أن الأجهزة الاحتياطية تأخذ ضغطها من أنبوب بيتو وفتحة الضغط الساكن أيضاً، فإن ظهر الخطأ نفسه في الاثنين فالسبب غالباً في الضغط لا في الشاشة.",
-   "text_en": "We explained the symptoms of a blocked pitot tube or static port in P024. In a 172S with the NXi system, always compare the display with the standby instruments: mechanical ones in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument in airplanes delivered after that. And remember that the standby instruments also take their pressure from the pitot tube and the static port, so if the same error appears on both, the cause is most likely the pressure, not the display."
+   "text_en": "We explained the symptoms of a blocked pitot tube or static port in P024. In a 172S with the NXi system, always compare the display with the standby instruments: mechanical ones in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument in airplanes delivered after that. And remember that the standby instruments also take their pressure from the pitot tube and the static port, so if the same error appears on both, the cause most likely lies in the pressure sources, not the display."
   },
   {
    "type": "show3d",
