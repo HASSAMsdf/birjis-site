@@ -417,12 +417,16 @@ LAB.cyl_inspect=function(P){
     if(kd===2){ for(var k=0;k<5;k++) dot(g,px-shW*0.2+k*shW*0.1,shT-2+Math.sin(st.fl*2+k)*1.2,2.2,"#2B2622",0.9); }
     if(kd===3){ for(k=0;k<4;k++) dot(g,px-shW*0.08+k*shW*0.06,top+s*0.16,2,"#B5A46E"); }
     var wg=kd===4?s*0.12:s*0.06, ceT=top+s*0.12, ceY=ceT+(kd===4?s*0.04:0);
+    /* the gap and insulator labels: a column right of the ground electrode's bar, up to the tray (drawn at the bar they lost letters under
+       it, «I…ulator»), each on the row of what it names with a dashed leader drawn before the electrodes, so the bar crosses over it */
+    var lx=px+shW*0.45+s*0.04+6, lmw=Math.max(24,x0+wd*0.46-lx-6), gy=ceY-wg*0.5, iy=top+s*0.33;
+    if(!M.ph){ var lc=K.alpha(C.muted,0.55); line(g,[[px+s*0.02,gy],[lx-4,gy]],lc,1,[2,3]); line(g,[[px+shW*0.2,iy],[lx-4,iy]],lc,1,[2,3]); }
     line(g,[[px,top+s*0.2],[px,ceY]],K.mix(C.panel,C.ink,0.75),s*0.05);
     [-1,1].forEach(function(d){ line(g,[[px+d*shW*0.45,shT],[px+d*shW*0.42,ceY-wg-s*0.02],[px+d*s*0.07,ceY-wg-s*0.02]],K.mix(C.panel,C.ink,0.7),s*(kd===4?0.035:0.05)); });
     var sp=0.5+0.5*Math.sin(st.fl*9), fireOK=kd===0||kd===4;
     if(fireOK) line(g,[[px-1,ceY-1],[px+2,ceY-wg*0.5],[px-2,ceY-wg*0.6],[px+1,ceY-wg-s*0.015]],K.mix(C.accent,C.ctrl,0.3),1.8*sp+0.8);
     else { g.save(); g.globalAlpha=0.35+0.4*sp; line(g,[[px+shW*0.12,top+s*0.26],[px+shW*0.28,shT-2]],C.ctrl,1.6); g.restore(); }
-    if(!M.ph){ K.tx(g,CI.gap,px+s*0.18,ceY-wg*0.5,{s:M.sm,c:C.muted,a:"left"}); K.tx(g,CI.ins,px+shW*0.42,top+s*0.33,{s:M.sm,c:C.muted,a:"left"}); }
+    if(!M.ph){ K.tx(g,CI.gap,lx,gy,{s:M.sm,c:C.muted,a:"left",mw:lmw}); K.tx(g,CI.ins,lx,iy,{s:M.sm,c:C.muted,a:"left",mw:lmw}); }
     K.ping(g,px,top+s*0.27,Math.max(6,s*0.07),st.fl,fireOK?C.hyd:C.power);
     if(!fireOK) K.tx(g,CI.shunt,px,Math.min(y1-M.sm*0.6,shB+M.sm),{s:M.sm,c:C.power,w:600,mw:wd*0.42});
     /* rotation tray (right): 4 cylinders x top/bottom, polarity marks; plugs travel top <-> bottom of the partner cylinder */
