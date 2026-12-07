@@ -17,31 +17,47 @@
   "أن يميّز السجلات المؤقتة من السجلات الدائمة التي تنتقل مع الطائرة.",
   "أن يتجنب الأخطاء الشائعة في كتابة القيود وتصحيحها."
  ],
+ "objectives_en": [
+  "List the elements of a maintenance entry and of an inspection entry in the FAA model.",
+  "Write an inspection entry for an airworthy aircraft and an entry for an aircraft found to have discrepancies.",
+  "Distinguish temporary records from the permanent records that transfer with the aircraft.",
+  "Avoid the common mistakes in writing and correcting entries."
+ ],
  "summary_ar": "كيف يكتب مهندس الصيانة قيداً صحيحاً بعد العمل أو الفحص على سيسنا 172S، وما السجلات التي يحفظها المالك وتنتقل مع الطائرة، ولماذا يُعد السجل الناقص أو الكاذب خطراً على السلامة لا مخالفة ورقية فقط.",
+ "summary_en": "How a maintenance engineer writes a correct entry after work or an inspection on a Cessna 172S, which records the owner keeps and which transfer with the aircraft, and why an incomplete or false record is a safety hazard, not just a paperwork violation.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "طائرة 172S معروضة للبيع، ومحركها يعمل بسلاسة، وطلاؤها جديد. يفتح مهندس المشتري سجلاتها فيجد توجيه صلاحية متكرراً (Airworthiness Directive) لا أثر لتنفيذه منذ مدة طويلة، وإصلاحاً في الذيل بلا وصف ولا توقيع. في الصيانة (Maintenance) قاعدة مشهورة: ما لم يُكتب فكأنه لم يحدث. السجلات ذاكرة الطائرة القانونية، وبها يثبت المالك أن طائرته صالحة للطيران (Airworthiness)."
+   "heading_en": "Why does this matter?",
+   "text": "طائرة 172S معروضة للبيع، ومحركها يعمل بسلاسة، وطلاؤها جديد. يفتح مهندس المشتري سجلاتها فيجد توجيه صلاحية متكرراً (Airworthiness Directive) لا أثر لتنفيذه منذ مدة طويلة، وإصلاحاً في الذيل بلا وصف ولا توقيع. في الصيانة (Maintenance) قاعدة مشهورة: ما لم يُكتب فكأنه لم يحدث. السجلات ذاكرة الطائرة القانونية، وبها يثبت المالك أن طائرته صالحة للطيران (Airworthiness).",
+   "text_en": "A 172S is up for sale; its engine runs smoothly and its paint is new. The buyer's engineer opens its records and finds a recurring Airworthiness Directive with no trace of compliance for a long time, and a repair to the tail with no description and no signature. Maintenance has a well-known rule: if it was not written down, it is as if it never happened. The records are the aircraft's legal memory, and they are how the owner proves that the aircraft is airworthy."
   },
   {
    "type": "text",
    "heading": "ثلاثة مصادر للقواعد",
-   "text": "في نموذج FAA تنظّم ثلاث فقرات هذا الموضوع: الفقرة 43.9 لقيود الصيانة والصيانة الوقائية (Preventive maintenance) والتعديل، والفقرة 43.11 لقيود الفحوص مثل الفحص السنوي (Annual inspection) وفحص 100 ساعة، والفقرة 91.417 لما يحفظه المالك أو المشغّل من سجلات. ويضاف للعمل الكبير نموذج 337 (الدرس E007). وتشرح النشرة الاستشارية AC 43-9D كيف تُكتب قيود الصيانة."
+   "heading_en": "Three sources of the rules",
+   "text": "في نموذج FAA تنظّم ثلاث فقرات هذا الموضوع: الفقرة 43.9 لقيود الصيانة والصيانة الوقائية (Preventive maintenance) والتعديل، والفقرة 43.11 لقيود الفحوص مثل الفحص السنوي (Annual inspection) وفحص 100 ساعة، والفقرة 91.417 لما يحفظه المالك أو المشغّل من سجلات. ويضاف للعمل الكبير نموذج 337 (الدرس E007). وتشرح النشرة الاستشارية AC 43-9D كيف تُكتب قيود الصيانة.",
+   "text_en": "In the FAA model, three sections govern this subject: section 43.9 for entries for maintenance, preventive maintenance and alterations; section 43.11 for entries for inspections such as the annual inspection and the 100-hour inspection; and section 91.417 for the records the owner or operator keeps. For major work, Form 337 is added (lesson E007). Advisory circular AC 43-9D explains how maintenance entries are written."
   },
   {
    "type": "text",
    "heading": "قيد الصيانة",
-   "text": "كل من يجري صيانة أو صيانة وقائية أو تعديلاً يدوّن في سجل الصيانة (Maintenance record) قيداً فيه: وصف العمل أو إحالة إلى بيانات مقبولة لدى السلطة تصفه، وتاريخ إنجازه، واسم من أداه إن كان غير الموقّع. وإن أُعيدت الطائرة إلى الخدمة فيضاف توقيع الموافق ورقم شهادته ونوعها.\n\nالوصف الجيد يجيب عن أسئلة مهندس لم يرَ العمل: ماذا فعلت؟ وأين؟ وبأي وثيقة ومراجعة؟ وما الذي استُبدل؟ وما نتيجة الاختبار بعد العمل؟"
+   "heading_en": "The maintenance entry",
+   "text": "كل من يجري صيانة أو صيانة وقائية أو تعديلاً يدوّن في سجل الصيانة (Maintenance record) قيداً فيه: وصف العمل أو إحالة إلى بيانات مقبولة لدى السلطة تصفه، وتاريخ إنجازه، واسم من أداه إن كان غير الموقّع. وإن أُعيدت الطائرة إلى الخدمة فيضاف توقيع الموافق ورقم شهادته ونوعها.\n\nالوصف الجيد يجيب عن أسئلة مهندس لم يرَ العمل: ماذا فعلت؟ وأين؟ وبأي وثيقة ومراجعة؟ وما الذي استُبدل؟ وما نتيجة الاختبار بعد العمل؟",
+   "text_en": "Anyone who performs maintenance, preventive maintenance or an alteration makes an entry in the maintenance record containing: a description of the work, or a reference to data acceptable to the authority that describes it; the date it was completed; and the name of the person who performed it, if other than the signer. If the aircraft is approved for return to service, the approver's signature, certificate number and certificate type are added.\n\nA good description answers the questions of an engineer who did not see the work: What did you do? Where? Using which document and revision? What was replaced? What was the result of the test after the work?"
   },
   {
    "type": "text",
    "heading": "قيد الفحص",
-   "text": "قيد الفحص أكثر تحديداً. يذكر نوع الفحص ووصفاً موجزاً لمداه، وتاريخه، والوقت الكلي في الخدمة (Time in service) للطائرة، وتوقيع الفاحص ورقم شهادته ونوعها.\n\nإن وجد الفاحص الطائرة صالحة كتب عبارة يشهد فيها أنه فحصها وفق ذلك النوع من الفحص ووجدها في حالة صالحة للطيران. وإن لم يجدها صالحة كتب أنه فحصها، وأن قائمة العيوب (Discrepancy list) والبنود غير الصالحة سُلّمت للمالك أو المشغّل بتاريخ محدد. فالقيد يثبت الفحص ونتيجته معاً، ولا يُؤجَّل حتى تُصلح العيوب."
+   "heading_en": "The inspection entry",
+   "text": "قيد الفحص أكثر تحديداً. يذكر نوع الفحص ووصفاً موجزاً لمداه، وتاريخه، والوقت الكلي في الخدمة (Time in service) للطائرة، وتوقيع الفاحص ورقم شهادته ونوعها.\n\nإن وجد الفاحص الطائرة صالحة كتب عبارة يشهد فيها أنه فحصها وفق ذلك النوع من الفحص ووجدها في حالة صالحة للطيران. وإن لم يجدها صالحة كتب أنه فحصها، وأن قائمة العيوب (Discrepancy list) والبنود غير الصالحة سُلّمت للمالك أو المشغّل بتاريخ محدد. فالقيد يثبت الفحص ونتيجته معاً، ولا يُؤجَّل حتى تُصلح العيوب.",
+   "text_en": "The inspection entry is more specific. It states the type of inspection and a brief description of its extent, the date, the aircraft's total time in service, and the inspector's signature, certificate number and certificate type.\n\nIf the inspector finds the aircraft airworthy, the inspector writes a statement certifying that the aircraft was inspected in accordance with that type of inspection and found to be in airworthy condition. If the aircraft is not found airworthy, the inspector writes that it was inspected and that a list of discrepancies and unairworthy items was provided to the owner or operator on a specific date. So the entry records both the inspection and its result, and it is not postponed until the discrepancies are repaired."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عداد ساعات التشغيل، أحد المصادر التي يُقرأ منها وقت الطائرة",
+   "label_en": "Show in the cockpit: the hour meter, one of the sources from which the aircraft's time is read",
    "panel": "nxi",
    "hotspots": [
     "hour_meter"
@@ -50,21 +66,27 @@
   {
    "type": "text",
    "heading": "الوقت في الخدمة: من أين تقرؤه؟",
-   "text": "تعرّف اللوائح الوقت في الخدمة (Time in service) لأغراض سجلات الصيانة بأنه الوقت من مغادرة الطائرة سطح الأرض حتى ملامستها عند الهبوط التالي. وفي الواقع يتابعه كثير من المشغّلين بعداد في الطائرة، مثل عداد ساعات التشغيل أو عداد مرتبط بدوران المحرك. المهم أن يكون المصدر محدداً في سجلات الطائرة، وأن يُستعمل باستمرار، وألا تُخلط قراءات عدادين."
+   "heading_en": "Time in service: where do you read it from?",
+   "text": "تعرّف اللوائح الوقت في الخدمة (Time in service) لأغراض سجلات الصيانة بأنه الوقت من مغادرة الطائرة سطح الأرض حتى ملامستها عند الهبوط التالي. وفي الواقع يتابعه كثير من المشغّلين بعداد في الطائرة، مثل عداد ساعات التشغيل أو عداد مرتبط بدوران المحرك. المهم أن يكون المصدر محدداً في سجلات الطائرة، وأن يُستعمل باستمرار، وألا تُخلط قراءات عدادين.",
+   "text_en": "For maintenance recording purposes, the regulations define time in service as the time from the moment the aircraft leaves the surface of the earth until it touches the ground at the next landing. In practice, many operators track it with a meter in the aircraft, such as an hour meter or a meter tied to engine rotation. What matters is that the source is specified in the aircraft's records, that it is used consistently, and that readings from two meters are not mixed."
   },
   {
    "type": "text",
    "heading": "سجلات المالك",
-   "text": "يحفظ المالك نوعين من السجلات. الأول قيود الصيانة والتعديل والفحوص، وتُحفظ حتى يُكرَّر العمل أو يحل محله عمل أحدث، أو تمضي على إنجازه المدة التي تحددها الفقرة 91.417.\n\nوالثاني سجلات دائمة تنتقل مع الطائرة عند بيعها: الوقت الكلي في الخدمة للهيكل وكل محرك وكل مروحة، والحالة الحالية للقطع محددة العمر، والوقت منذ آخر عَمرة (Overhaul / TBO) لكل ما يُعمَر حسب جدول زمني، وحالة الفحوص الحالية، وحالة توجيهات الصلاحية المنطبقة، ونسخ نماذج 337 للتعديلات الكبيرة الحالية.\n\nوسجل التوجيه يذكر رقمه وتاريخ مراجعته وطريقة الامتثال، وموعد الإجراء التالي إن كان متكرراً."
+   "heading_en": "The owner's records",
+   "text": "يحفظ المالك نوعين من السجلات. الأول قيود الصيانة والتعديل والفحوص، وتُحفظ حتى يُكرَّر العمل أو يحل محله عمل أحدث، أو تمضي على إنجازه المدة التي تحددها الفقرة 91.417.\n\nوالثاني سجلات دائمة تنتقل مع الطائرة عند بيعها: الوقت الكلي في الخدمة للهيكل وكل محرك وكل مروحة، والحالة الحالية للقطع محددة العمر، والوقت منذ آخر عَمرة (Overhaul / TBO) لكل ما يُعمَر حسب جدول زمني، وحالة الفحوص الحالية، وحالة توجيهات الصلاحية المنطبقة، ونسخ نماذج 337 للتعديلات الكبيرة الحالية.\n\nوسجل التوجيه يذكر رقمه وتاريخ مراجعته وطريقة الامتثال، وموعد الإجراء التالي إن كان متكرراً.",
+   "text_en": "The owner keeps two kinds of records. The first is the entries for maintenance, alterations and inspections; these are kept until the work is repeated or superseded by later work, or until the period set by section 91.417 has passed since the work was done.\n\nThe second is permanent records that transfer with the aircraft when it is sold: the total time in service of the airframe, each engine and each propeller; the current status of life-limited parts; the time since the last overhaul of each item that is overhauled on a time schedule; the current inspection status; the status of the applicable airworthiness directives; and copies of the Form 337s for current major alterations.\n\nThe directive record states the directive's number, its revision date and the method of compliance, and the time of the next action if it is recurring."
   },
   {
    "type": "diagram",
    "diagram": "maintenance_docs",
-   "caption": "من الوثيقة إلى القيد: العمل يُنجز بوثيقة محددة، ثم يُدوَّن في سجل الهيكل أو المحرك أو المروحة، وتتجمع القيود في سجلات دائمة تنتقل مع الطائرة."
+   "caption": "من الوثيقة إلى القيد: العمل يُنجز بوثيقة محددة، ثم يُدوَّن في سجل الهيكل أو المحرك أو المروحة، وتتجمع القيود في سجلات دائمة تنتقل مع الطائرة.",
+   "caption_en": "From document to entry: the work is done using a specific document, then recorded in the airframe, engine or propeller log, and the entries add up to permanent records that transfer with the aircraft."
   },
   {
    "type": "steps",
    "title": "قيد نموذجي بعد تبديل مرشح الزيت",
+   "title_en": "A sample entry after an oil filter change",
    "items": [
     "اكتب التاريخ ووقت الطائرة من المصدر المعتمد في سجلاتها.",
     "صف العمل: استُبدل مرشح الزيت، وأُضيف الزيت بالنوع والكمية المحددين، وفُحص المرشح القديم حسب تعليمات مصنّع المحرك.",
@@ -72,40 +94,60 @@
     "سجّل نتيجة التشغيل بعد العمل: لا تسرّب، وضغط الزيت ضمن المدى.",
     "وقّع، واكتب نوع شهادتك ورقمها، مع عبارة الموافقة على الإعادة إلى الخدمة (Approval for return to service).",
     "اكتب القيد في السجل الصحيح: سجل المحرك هنا، لا سجل الهيكل."
+   ],
+   "items_en": [
+    "Write the date and the aircraft time from the source specified in its records.",
+    "Describe the work: the oil filter was replaced, oil of the specified type and quantity was added, and the old filter was inspected according to the engine manufacturer's instructions.",
+    "Cite the reference: the document and its revision number.",
+    "Record the result of the engine run after the work: no leaks, and oil pressure within range.",
+    "Sign, and write your certificate type and number, together with the approval for return to service statement.",
+    "Make the entry in the correct record: the engine log in this case, not the airframe log."
    ]
   },
   {
    "type": "callout",
    "tone": "tip",
    "title": "اكتب لمهندس يقرأ بعد سنوات",
-   "text": "اكتب بخط واضح أو بنظام إلكتروني مقبول، ولا تترك فراغات يمكن أن يُضاف فيها شيء. إن أخطأت فاشطب الخطأ بخط واحد يبقى مقروءاً، واكتب التصحيح مع التاريخ والتوقيع، ولا تستعمل مزيل الحبر ولا تنزع صفحة."
+   "title_en": "Write for an engineer reading it years from now",
+   "text": "اكتب بخط واضح أو بنظام إلكتروني مقبول، ولا تترك فراغات يمكن أن يُضاف فيها شيء. إن أخطأت فاشطب الخطأ بخط واحد يبقى مقروءاً، واكتب التصحيح مع التاريخ والتوقيع، ولا تستعمل مزيل الحبر ولا تنزع صفحة.",
+   "text_en": "Write legibly or use an acceptable electronic system, and do not leave blank spaces where something could be added. If you make a mistake, strike it out with a single line that leaves it legible, and write the correction with the date and your signature; do not use correction fluid and do not tear out a page."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: وصف غامض مثل «خدمة المحرك» بلا تفصيل ولا مرجع.\n\nثانياً: قيد فحص بلا الوقت الكلي في الخدمة، أو بلا رقم الشهادة.\n\nثالثاً: تسجيل توجيه صلاحية بكلمة «نُفّذ» دون طريقة الامتثال أو الموعد التالي.\n\nرابعاً: نسيان القيد بعد الصيانة الوقائية لأن العمل صغير.\n\nخامساً: إعادة بناء سجل مفقود من الذاكرة بدل الوثائق."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: وصف غامض مثل «خدمة المحرك» بلا تفصيل ولا مرجع.\n\nثانياً: قيد فحص بلا الوقت الكلي في الخدمة، أو بلا رقم الشهادة.\n\nثالثاً: تسجيل توجيه صلاحية بكلمة «نُفّذ» دون طريقة الامتثال أو الموعد التالي.\n\nرابعاً: نسيان القيد بعد الصيانة الوقائية لأن العمل صغير.\n\nخامساً: إعادة بناء سجل مفقود من الذاكرة بدل الوثائق.",
+   "text_en": "First: a vague description such as “engine serviced” with no detail and no reference.\n\nSecond: an inspection entry without the total time in service, or without the certificate number.\n\nThird: recording an airworthiness directive with the word “complied” but no method of compliance or next due time.\n\nFourth: forgetting the entry after preventive maintenance because the job was small.\n\nFifth: rebuilding a lost record from memory instead of from documents."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "القيد الكاذب أخطر من غيابه",
-   "text": "تمنع اللوائح القيد المزوّر أو الكاذب عمداً في السجلات، وتعاقب عليه. وفوق العقوبة، القيد الكاذب يجعل المهندس التالي يثق بعمل لم يحدث، فقد يطير أحد بطائرة غير صالحة وهو يظن العكس."
+   "title_en": "A false entry is more dangerous than a missing one",
+   "text": "تمنع اللوائح القيد المزوّر أو الكاذب عمداً في السجلات، وتعاقب عليه. وفوق العقوبة، القيد الكاذب يجعل المهندس التالي يثق بعمل لم يحدث، فقد يطير أحد بطائرة غير صالحة وهو يظن العكس.",
+   "text_en": "The regulations prohibit fraudulent or intentionally false entries in the records, and penalize them. Beyond the penalty, a false entry leads the next engineer to trust work that never happened, so someone may fly an unairworthy aircraft while believing the opposite."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "قد تطلب سلطة الطيران المدني العراقية سجلات أو شهادة إعادة إلى الخدمة بصيغة مختلفة عن نموذج FAA، ومدد حفظ مختلفة. ارجع إلى أنظمتها قبل اعتماد أي نموذج."
+   "title_en": "Outside the United States",
+   "text": "قد تطلب سلطة الطيران المدني العراقية سجلات أو شهادة إعادة إلى الخدمة بصيغة مختلفة عن نموذج FAA، ومدد حفظ مختلفة. ارجع إلى أنظمتها قبل اعتماد أي نموذج.",
+   "text_en": "The Iraqi Civil Aviation Authority may require records, or a certificate of return to service, in a format different from the FAA model, with different retention periods. Refer to its regulations before adopting any format."
   },
   {
    "type": "check",
    "q_ar": "أنهيت الفحص السنوي لطائرة 172S ووجدت عيباً لم يُصلح. هل تؤجل القيد حتى يُصلح العيب؟",
-   "a_ar": "لا. تدوّن قيد الفحص الآن بعبارة عدم الصلاحية، وتسلّم المالك قائمة العيوب وتذكر تاريخ التسليم في القيد. وإصلاح العيب لاحقاً يُدوَّن بقيد صيانة مستقل."
+   "q_en": "You have finished the annual inspection of a 172S and found a discrepancy that has not been repaired. Do you postpone the entry until the discrepancy is repaired?",
+   "a_ar": "لا. تدوّن قيد الفحص الآن بعبارة عدم الصلاحية، وتسلّم المالك قائمة العيوب وتذكر تاريخ التسليم في القيد. وإصلاح العيب لاحقاً يُدوَّن بقيد صيانة مستقل.",
+   "a_en": "No. You make the inspection entry now with the unairworthy statement, give the owner the list of discrepancies, and state the date it was delivered in the entry. The later repair of the discrepancy is recorded in a separate maintenance entry."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "قيد الصيانة يصف العمل ويذكر تاريخه ومن أداه ومن وافق عليه. وقيد الفحص يضيف نوع الفحص والوقت الكلي في الخدمة ونتيجته، صالحة أو غير صالحة مع قائمة العيوب. والمالك يحفظ القيود والسجلات الدائمة التي تنتقل مع الطائرة. اكتب كل قيد كأنه الدليل الوحيد على عملك، لأنه كذلك."
+   "heading_en": "Summary",
+   "text": "قيد الصيانة يصف العمل ويذكر تاريخه ومن أداه ومن وافق عليه. وقيد الفحص يضيف نوع الفحص والوقت الكلي في الخدمة ونتيجته، صالحة أو غير صالحة مع قائمة العيوب. والمالك يحفظ القيود والسجلات الدائمة التي تنتقل مع الطائرة. اكتب كل قيد كأنه الدليل الوحيد على عملك، لأنه كذلك.",
+   "text_en": "The maintenance entry describes the work and states its date, who performed it and who approved it. The inspection entry adds the type of inspection, the total time in service and the result: airworthy, or unairworthy with a list of discrepancies. The owner keeps the entries and the permanent records that transfer with the aircraft. Write every entry as if it were the only proof of your work, because it is."
   }
  ],
  "key_terms": [
@@ -130,58 +172,98 @@
  "quiz": [
   {
    "q_ar": "أي عنصر مما يلي ليس مطلوباً في قيد الصيانة حسب 43.9؟",
+   "q_en": "Which of the following is not required in a maintenance entry under 43.9?",
    "choices_ar": [
     "وصف العمل أو إحالة إلى بيانات مقبولة تصفه",
     "تاريخ إنجاز العمل",
     "توقيع الموافق على الإعادة إلى الخدمة ونوع شهادته ورقمها",
     "تكلفة القطع وأجرة العمل"
    ],
+   "choices_en": [
+    "A description of the work, or a reference to acceptable data that describes it",
+    "The date the work was completed",
+    "The signature of the person approving the return to service, with their certificate type and number",
+    "The cost of parts and labor"
+   ],
    "answer": 3,
-   "explain_ar": "القيد يثبت ما عُمل ومتى ومن وافق عليه. التكلفة شأن تجاري لا تطلبه اللائحة."
+   "explain_ar": "القيد يثبت ما عُمل ومتى ومن وافق عليه. التكلفة شأن تجاري لا تطلبه اللائحة.",
+   "explain_en": "The entry records what was done, when, and who approved it. Cost is a commercial matter that the regulation does not require."
   },
   {
    "q_ar": "أنهى الفاحص الفحص السنوي ووجد شرخاً في غطاء المحرك لم يُصلح بعد. ماذا يكتب؟",
+   "q_en": "The inspector finished the annual inspection and found a crack in the engine cowling that has not yet been repaired. What does the inspector write?",
    "choices_ar": [
     "قيداً بأنه فحصها ولم يجدها صالحة، وأن قائمة العيوب سُلّمت للمالك بتاريخ محدد",
     "لا يكتب شيئاً حتى يُصلح العيب",
     "يكتب أنها صالحة ويذكر العيب في ملاحظة جانبية",
     "يكتب القيد في سجل المحرك فقط"
    ],
+   "choices_en": [
+    "An entry stating that the aircraft was inspected and not found airworthy, and that the list of discrepancies was given to the owner on a specific date",
+    "Nothing, until the discrepancy is repaired",
+    "That the aircraft is airworthy, with the discrepancy mentioned in a side note",
+    "The entry in the engine log only"
+   ],
    "answer": 0,
-   "explain_ar": "قيد الفحص يثبت الفحص ونتيجته معاً. الطائرة غير الصالحة يُكتب قيدها بعبارة عدم الصلاحية مع تسليم قائمة العيوب، ولا يجوز وصفها بالصالحة."
+   "explain_ar": "قيد الفحص يثبت الفحص ونتيجته معاً. الطائرة غير الصالحة يُكتب قيدها بعبارة عدم الصلاحية مع تسليم قائمة العيوب، ولا يجوز وصفها بالصالحة.",
+   "explain_en": "The inspection entry records both the inspection and its result. For an unairworthy aircraft, the entry carries the unairworthy statement and the list of discrepancies is delivered; the aircraft may not be described as airworthy."
   },
   {
    "q_ar": "ماذا يتضمن سجل حالة توجيه صلاحية متكرر؟",
+   "q_en": "What does the status record of a recurring airworthiness directive include?",
    "choices_ar": [
     "رقم التوجيه وحده",
     "اسم المالك وتاريخ شراء الطائرة",
     "رقم التوجيه وتاريخ مراجعته وطريقة الامتثال وموعد الإجراء التالي",
     "نسخة من نشرة الخدمة دون أي ملاحظة"
    ],
+   "choices_en": [
+    "The directive number alone",
+    "The owner's name and the date the aircraft was purchased",
+    "The directive number, its revision date, the method of compliance and the time of the next action",
+    "A copy of the service bulletin without any note"
+   ],
    "answer": 2,
-   "explain_ar": "سجل حالة التوجيه يجب أن يبيّن ما نُفّذ وكيف، وأي مراجعة من التوجيه، ومتى يحين الإجراء التالي إن كان التوجيه متكرراً."
+   "explain_ar": "سجل حالة التوجيه يجب أن يبيّن ما نُفّذ وكيف، وأي مراجعة من التوجيه، ومتى يحين الإجراء التالي إن كان التوجيه متكرراً.",
+   "explain_en": "The directive status record must show what was done and how, which revision of the directive, and when the next action is due if the directive is recurring."
   },
   {
    "q_ar": "أي السجلات تنتقل مع الطائرة عند بيعها؟",
+   "q_en": "Which records transfer with the aircraft when it is sold?",
    "choices_ar": [
     "فواتير الوقود",
     "الوقت الكلي للهيكل والمحرك والمروحة وحالة القطع محددة العمر والتوجيهات",
     "سجل ساعات الطيار الشخصي",
     "جدول التدريب في المدرسة"
    ],
+   "choices_en": [
+    "Fuel receipts",
+    "The total time of the airframe, engine and propeller, the status of life-limited parts, and the directives",
+    "The pilot's personal logbook",
+    "The school's training schedule"
+   ],
    "answer": 1,
-   "explain_ar": "هذه السجلات الدائمة تصف حالة الطائرة نفسها، فتنتقل معها إلى المالك الجديد. أما سجل الطيار وفواتير الوقود فلا علاقة لها بصلاحية الطائرة."
+   "explain_ar": "هذه السجلات الدائمة تصف حالة الطائرة نفسها، فتنتقل معها إلى المالك الجديد. أما سجل الطيار وفواتير الوقود فلا علاقة لها بصلاحية الطائرة.",
+   "explain_en": "These permanent records describe the condition of the aircraft itself, so they transfer with it to the new owner. The pilot's logbook and fuel receipts have nothing to do with the aircraft's airworthiness."
   },
   {
    "q_ar": "وجدت خطأ في قيد كتبته أمس. ما التصرف المقبول عموماً؟",
+   "q_en": "You found a mistake in an entry you wrote yesterday. What is the generally accepted action?",
    "choices_ar": [
     "أمسحه بمزيل الحبر وأكتب فوقه",
     "أنزع الصفحة وأعيد كتابة القيود",
     "أشطبه بخط واحد يبقى مقروءاً، وأكتب التصحيح مع التاريخ والتوقيع",
     "أتركه وأشرح الخطأ للمالك شفهياً"
    ],
+   "choices_en": [
+    "I erase it with correction fluid and write over it",
+    "I tear out the page and rewrite the entries",
+    "I strike it out with a single line that stays legible, and write the correction with the date and my signature",
+    "I leave it and explain the mistake to the owner verbally"
+   ],
    "answer": 2,
-   "explain_ar": "السجل يجب أن يبقى قابلاً للتتبع. الشطب المقروء مع تصحيح موقّع يحفظ الأصل والتصحيح معاً، أما المسح ونزع الصفحات فيُفقد الثقة بالسجل."
+   "explain_ar": "السجل يجب أن يبقى قابلاً للتتبع. الشطب المقروء مع تصحيح موقّع يحفظ الأصل والتصحيح معاً، أما المسح ونزع الصفحات فيُفقد الثقة بالسجل.",
+   "explain_en": "The record must stay traceable. A legible strike-through with a signed correction keeps both the original and the correction, whereas erasing and tearing out pages destroys trust in the record."
   }
  ],
  "sources": [

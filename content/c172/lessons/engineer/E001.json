@@ -17,36 +17,53 @@
   "أن يميّز طرازات عائلة سيسنا 172 الرئيسية فلا يخلط أرقام طراز بآخر.",
   "أن يطبّق خطوات مقارنة طائرة فعلية بصحيفة البيانات وبتعديلاتها المعتمدة قبل الحكم على صلاحيتها."
  ],
+ "objectives_en": [
+  "Explain the difference between the type certificate, which approves the design of a model, and the airworthiness certificate that each individual aircraft carries.",
+  "List the main contents of a type certificate data sheet, and recognize what it does not contain.",
+  "Tell apart the main models of the Cessna 172 family so as not to mix up the figures of one model with another.",
+  "Apply the steps for comparing an actual aircraft with the data sheet and its approved alterations before judging its airworthiness."
+ ],
  "summary_ar": "ما شهادة النوع وما صحيفة بياناتها، وكيف تجمع وثيقة واحدة عائلة سيسنا 172 من طرازات 172N و172P إلى 172S، وكيف يستعملها مهندس الصيانة ليتأكد أن الطائرة تطابق تصميمها المعتمد وتعديلاتها.",
+ "summary_en": "What a type certificate and its data sheet are, how a single document covers the Cessna 172 family from the 172N and 172P to the 172S, and how a maintenance engineer uses it to confirm that the aircraft matches its approved design and alterations.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا نبدأ من هنا؟",
-   "text": "تخيّل أنك في الهنجر، وأمامك طائرة سيسنا 172S جاءت لفحصها السنوي. يقول المالك إن المروحة (Propeller, ATA 61) استُبدلت قبل مدة، وإن المحرك «من النوع نفسه». كيف تعرف أن ما تراه هو ما وافقت عليه سلطة الطيران؟ الجواب يبدأ من وثيقة صغيرة: صحيفة بيانات شهادة النوع (Type Certificate Data Sheet, TCDS). كل حكم تصدره لاحقاً على صلاحية الطيران (Airworthiness) يعود إليها."
+   "heading_en": "Why start here?",
+   "text": "تخيّل أنك في الهنجر، وأمامك طائرة سيسنا 172S جاءت لفحصها السنوي. يقول المالك إن المروحة (Propeller, ATA 61) استُبدلت قبل مدة، وإن المحرك «من النوع نفسه». كيف تعرف أن ما تراه هو ما وافقت عليه سلطة الطيران؟ الجواب يبدأ من وثيقة صغيرة: صحيفة بيانات شهادة النوع (Type Certificate Data Sheet, TCDS). كل حكم تصدره لاحقاً على صلاحية الطيران (Airworthiness) يعود إليها.",
+   "text_en": "Imagine you are in the hangar, looking at a Cessna 172S that has come in for its annual inspection. The owner says the propeller (ATA 61) was replaced some time ago, and that the engine is “the same type.” How do you know that what you see is what the aviation authority approved? The answer starts with a small document: the Type Certificate Data Sheet (TCDS). Every airworthiness judgment you make later goes back to it."
   },
   {
    "type": "text",
    "heading": "شهادة النوع وتصميم النوع",
-   "text": "شهادة النوع (Type Certificate) تصدرها سلطة دولة التصميم حين يثبت المصنّع أن تصميم طراز ما يحقق متطلبات الاعتماد. في نموذج FAA الذي نعتمده مرجعاً هنا، تنظّم هذه العملية لوائح Part 21. والشهادة لا تخص طائرة بعينها، بل تخص التصميم.\n\nتصميم النوع (Type Design) حسب الفقرة 21.31 يضم: الرسومات والمواصفات التي تحدد هيئة الطراز، ومعلومات الأبعاد والمواد وطرق التصنيع التي تحدد متانة هيكله، وقسم حدود الصلاحية (Airworthiness Limitations) من تعليمات استمرار الصلاحية. أما حدود التشغيل فليست منه؛ الفقرة 21.41 تجعلها جزءاً من شهادة النوع نفسها، إلى جانب تصميم النوع وصحيفة البيانات.\n\nأما الطائرة الواحدة فتحمل شهادة صلاحية الطيران (Airworthiness Certificate) الخاصة بها. وهنا مفهومان لا تخلط بينهما. الطائرة صالحة للطيران حين تطابق تصميم النوع أو تعديلاً معتمداً عليه، وحالتها تسمح بالتشغيل الآمن؛ المطابقة تقيسها بصحيفة البيانات، والحالة يكشفها الفحص. أما سريان الشهادة فأمر آخر: حسب الفقرة 21.181 تبقى الشهادة العادية سارية ما دامت الصيانة والتعديلات تُجرى وفق Part 43 وPart 91 والطائرة مسجلة. فقد تكون الشهادة سارية والطائرة غير صالحة للطيران اليوم بسبب عطل لم يُصلح."
+   "heading_en": "The type certificate and the type design",
+   "text": "شهادة النوع (Type Certificate) تصدرها سلطة دولة التصميم حين يثبت المصنّع أن تصميم طراز ما يحقق متطلبات الاعتماد. في نموذج FAA الذي نعتمده مرجعاً هنا، تنظّم هذه العملية لوائح Part 21. والشهادة لا تخص طائرة بعينها، بل تخص التصميم.\n\nتصميم النوع (Type Design) حسب الفقرة 21.31 يضم: الرسومات والمواصفات التي تحدد هيئة الطراز، ومعلومات الأبعاد والمواد وطرق التصنيع التي تحدد متانة هيكله، وقسم حدود الصلاحية (Airworthiness Limitations) من تعليمات استمرار الصلاحية. أما حدود التشغيل فليست منه؛ الفقرة 21.41 تجعلها جزءاً من شهادة النوع نفسها، إلى جانب تصميم النوع وصحيفة البيانات.\n\nأما الطائرة الواحدة فتحمل شهادة صلاحية الطيران (Airworthiness Certificate) الخاصة بها. وهنا مفهومان لا تخلط بينهما. الطائرة صالحة للطيران حين تطابق تصميم النوع أو تعديلاً معتمداً عليه، وحالتها تسمح بالتشغيل الآمن؛ المطابقة تقيسها بصحيفة البيانات، والحالة يكشفها الفحص. أما سريان الشهادة فأمر آخر: حسب الفقرة 21.181 تبقى الشهادة العادية سارية ما دامت الصيانة والتعديلات تُجرى وفق Part 43 وPart 91 والطائرة مسجلة. فقد تكون الشهادة سارية والطائرة غير صالحة للطيران اليوم بسبب عطل لم يُصلح.",
+   "text_en": "A Type Certificate is issued by the authority of the state of design when the manufacturer shows that the design of a model meets the certification requirements. In the FAA model that we use as our reference here, this process is governed by Part 21. The certificate does not belong to one particular aircraft; it belongs to the design.\n\nUnder section 21.31, the type design consists of: the drawings and specifications that define the configuration of the model; the dimension, material and manufacturing-process information that defines the strength of its structure; and the Airworthiness Limitations section of the Instructions for Continued Airworthiness. Operating limitations are not part of it: section 21.41 makes them part of the type certificate itself, alongside the type design and the data sheet.\n\nAn individual aircraft, on the other hand, carries its own Airworthiness Certificate. Here there are two concepts you must not confuse. The aircraft is airworthy when it conforms to the type design or to an approved alteration of it, and its condition is safe for operation; conformity is measured against the data sheet, and condition is revealed by inspection. The validity of the certificate is a separate matter: under section 21.181, a standard certificate remains in effect as long as maintenance and alterations are performed in accordance with Part 43 and Part 91 and the aircraft is registered. So the certificate can be in effect while the aircraft is not airworthy today because of a defect that has not been repaired."
   },
   {
    "type": "diagram",
    "diagram": "airworthiness_chain",
-   "caption": "سلسلة الصلاحية: شهادة النوع تعتمد التصميم، وشهادة صلاحية الطيران تخص كل طائرة، والصيانة تحفظ المطابقة والحالة الآمنة."
+   "caption": "سلسلة الصلاحية: شهادة النوع تعتمد التصميم، وشهادة صلاحية الطيران تخص كل طائرة، والصيانة تحفظ المطابقة والحالة الآمنة.",
+   "caption_en": "The airworthiness chain: the type certificate approves the design, the airworthiness certificate belongs to each aircraft, and maintenance preserves conformity and a safe condition."
   },
   {
    "type": "text",
    "heading": "ماذا في صحيفة البيانات؟",
-   "text": "صحيفة البيانات ملخص رسمي لأهم ما في شهادة النوع. تبدأ باسم حامل الشهادة، ثم قسم لكل طراز. في قسم الطراز تجد عادة: المحرك المعتمد، ونوع الوقود، وحدود المحرك، والمروحة المعتمدة وحدودها، وحدود السرعة، ومدى مركز الثقل (Center of Gravity)، وأقصى وزن، وعدد المقاعد، وأقصى حمولة للأمتعة، وسعة الوقود والزيت، ومدى حركة أسطح التحكم، والأرقام التسلسلية المؤهلة لهذا الطراز.\n\nثم يأتي قسم مشترك فيه: نقطة الإسناد (Datum) التي تقاس منها الأذرع في حسابات الوزن والاتزان (Weight and Balance)، ووسيلة التسوية (Leveling means)، وأساس الاعتماد أي اللوائح التي اعتُمد التصميم عليها، والمعدات المطلوبة، وملاحظات مثل اللوحات الإرشادية الإلزامية.\n\nلاحظ أن الصحيفة تقول ما المسموح، لا كيف تصون الطائرة؛ الإجراءات تأتي من دليل الصيانة المعتمد."
+   "heading_en": "What is in the data sheet?",
+   "text": "صحيفة البيانات ملخص رسمي لأهم ما في شهادة النوع. تبدأ باسم حامل الشهادة، ثم قسم لكل طراز. في قسم الطراز تجد عادة: المحرك المعتمد، ونوع الوقود، وحدود المحرك، والمروحة المعتمدة وحدودها، وحدود السرعة، ومدى مركز الثقل (Center of Gravity)، وأقصى وزن، وعدد المقاعد، وأقصى حمولة للأمتعة، وسعة الوقود والزيت، ومدى حركة أسطح التحكم، والأرقام التسلسلية المؤهلة لهذا الطراز.\n\nثم يأتي قسم مشترك فيه: نقطة الإسناد (Datum) التي تقاس منها الأذرع في حسابات الوزن والاتزان (Weight and Balance)، ووسيلة التسوية (Leveling means)، وأساس الاعتماد أي اللوائح التي اعتُمد التصميم عليها، والمعدات المطلوبة، وملاحظات مثل اللوحات الإرشادية الإلزامية.\n\nلاحظ أن الصحيفة تقول ما المسموح، لا كيف تصون الطائرة؛ الإجراءات تأتي من دليل الصيانة المعتمد.",
+   "text_en": "The data sheet is an official summary of the most important contents of the type certificate. It begins with the name of the certificate holder, followed by a section for each model. In a model's section you will usually find: the approved engine, the fuel grade, engine limits, the approved propeller and its limits, airspeed limits, the center of gravity range, maximum weight, number of seats, maximum baggage load, fuel and oil capacity, control surface travel, and the serial numbers eligible for that model.\n\nThen comes a common section containing: the datum from which arms are measured in weight and balance calculations, the leveling means, the certification basis (that is, the regulations the design was approved against), required equipment, and notes such as mandatory placards.\n\nNote that the data sheet says what is permitted, not how to maintain the aircraft; procedures come from the approved maintenance manual."
   },
   {
    "type": "text",
    "heading": "صحيفة واحدة لعائلة كاملة",
-   "text": "تحمل عائلة سيسنا 172 صحيفة بيانات واحدة، رقمها حسب بحث سابق قيد التحقق {{fact:airframe.tcds}}، وداخلها طرازات كثيرة يميزها حرف بعد الرقم. الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بكاربوريتر. وبعد توقف الإنتاج سنوات عاد بالطراز 172R ثم 172S، وكلاهما بمحرك حقن وقود.\n\nالطراز 172S يحمل المحرك {{fact:engine.model}}، وقدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}، مع مروحة ثابتة الخطوة طرازها {{fact:prop.model}}. وللمحرك شهادة نوع مستقلة، وصحيفتها حسب البحث نفسه {{fact:engine.tcds}}، وللمروحة شهادتها كذلك. أما صحيفة الطائرة فتحدد أي محرك وأي مروحة مسموحان على كل طراز.\n\nمثال: يذكر بحث سابق أن 172R تستعمل طراز المحرك نفسه بحدود قدرة أدنى. فاسم المحرك وحده لا يكفي؛ الحدود تأتي من قسم الطراز في الصحيفة.\n\nوتطور الطراز داخل الشهادة نفسها: إلكترونيات G1000 NXi منذ {{fact:nxi.since}}، وفي {{fact:eis.skyhawk_standard_year}} صار نظام إشعال إلكتروني مزدوج قياسياً في طائرات Skyhawk الجديدة بدل المغناطيس (Magneto, ATA 74)، ثم في بقية طائرات Cessna المكبسية الجديدة في {{fact:eis.standard_year}}، حسب بحث سابق. هذه تغييرات يجريها حامل الشهادة على تصميم النوع نفسه بموافقة السلطة."
+   "heading_en": "One data sheet for a whole family",
+   "text": "تحمل عائلة سيسنا 172 صحيفة بيانات واحدة، رقمها حسب بحث سابق قيد التحقق {{fact:airframe.tcds}}، وداخلها طرازات كثيرة يميزها حرف بعد الرقم. الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بكاربوريتر. وبعد توقف الإنتاج سنوات عاد بالطراز 172R ثم 172S، وكلاهما بمحرك حقن وقود.\n\nالطراز 172S يحمل المحرك {{fact:engine.model}}، وقدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}، مع مروحة ثابتة الخطوة طرازها {{fact:prop.model}}. وللمحرك شهادة نوع مستقلة، وصحيفتها حسب البحث نفسه {{fact:engine.tcds}}، وللمروحة شهادتها كذلك. أما صحيفة الطائرة فتحدد أي محرك وأي مروحة مسموحان على كل طراز.\n\nمثال: يذكر بحث سابق أن 172R تستعمل طراز المحرك نفسه بحدود قدرة أدنى. فاسم المحرك وحده لا يكفي؛ الحدود تأتي من قسم الطراز في الصحيفة.\n\nوتطور الطراز داخل الشهادة نفسها: إلكترونيات G1000 NXi منذ {{fact:nxi.since}}، وفي {{fact:eis.skyhawk_standard_year}} صار نظام إشعال إلكتروني مزدوج قياسياً في طائرات Skyhawk الجديدة بدل المغناطيس (Magneto, ATA 74)، ثم في بقية طائرات Cessna المكبسية الجديدة في {{fact:eis.standard_year}}، حسب بحث سابق. هذه تغييرات يجريها حامل الشهادة على تصميم النوع نفسه بموافقة السلطة.",
+   "text_en": "The Cessna 172 family has a single data sheet, whose number, according to earlier research still being verified, is {{fact:airframe.tcds}}, and within it are many models distinguished by a letter after the number. Older models such as the 172N and 172P use a carbureted O-320 engine. After production stopped for some years, it resumed with the 172R and then the 172S, both with fuel-injected engines.\n\nThe 172S carries the {{fact:engine.model}} engine, rated in the information manual at {{fact:engine.power}} at {{fact:engine.power_rpm}}, with a fixed-pitch propeller, model {{fact:prop.model}}. The engine has its own type certificate, whose data sheet, according to the same research, is {{fact:engine.tcds}}, and the propeller has its own certificate too. The aircraft's data sheet, in turn, specifies which engine and which propeller are permitted on each model.\n\nExample: earlier research states that the 172R uses the same engine model with lower power limits. So the engine name alone is not enough; the limits come from the model's section of the data sheet.\n\nThe model has also evolved under the same certificate: G1000 NXi avionics since {{fact:nxi.since}}; in {{fact:eis.skyhawk_standard_year}} a dual electronic ignition system became standard on new Skyhawks in place of magnetos (ATA 74), and then on Cessna's other new piston aircraft in {{fact:eis.standard_year}}, according to earlier research. These are changes that the certificate holder makes to the type design itself, with the authority's approval."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة اللذان تحددهما صحيفة البيانات لكل طراز",
+   "label_en": "Show on the aircraft: the engine and propeller that the data sheet specifies for each model",
    "parts": [
     "engine_io360",
     "propeller"
@@ -56,17 +73,22 @@
   {
    "type": "text",
    "heading": "عندما لا تطابق الطائرة الصحيفة حرفياً",
-   "text": "قد تحمل الطائرة محركاً أو مروحة أو إلكترونيات مختلفة رُكّبت بموجب شهادة نوع إضافية (Supplemental Type Certificate, STC)، وهي موافقة على تغيير تصميم النوع لطراز معين. عندها تصبح المرجعية: الصحيفة مع الشهادة الإضافية ووثائقها، ومنها ملحق دليل الطيران إن وُجد.\n\nويُوثَّق التعديل الكبير (Major alteration) في نموذج FAA عادة على Form 337، وهو موضوع الدرس E007. وتذكّر أن توجيهات صلاحية الطيران (Airworthiness Directive) تنطبق حسب الطراز والرقم التسلسلي، فمعرفة الطراز الدقيق أول خطوة لمعرفة ما ينطبق منها."
+   "heading_en": "When the aircraft does not match the data sheet exactly",
+   "text": "قد تحمل الطائرة محركاً أو مروحة أو إلكترونيات مختلفة رُكّبت بموجب شهادة نوع إضافية (Supplemental Type Certificate, STC)، وهي موافقة على تغيير تصميم النوع لطراز معين. عندها تصبح المرجعية: الصحيفة مع الشهادة الإضافية ووثائقها، ومنها ملحق دليل الطيران إن وُجد.\n\nويُوثَّق التعديل الكبير (Major alteration) في نموذج FAA عادة على Form 337، وهو موضوع الدرس E007. وتذكّر أن توجيهات صلاحية الطيران (Airworthiness Directive) تنطبق حسب الطراز والرقم التسلسلي، فمعرفة الطراز الدقيق أول خطوة لمعرفة ما ينطبق منها.",
+   "text_en": "The aircraft may carry a different engine, propeller or avionics installed under a Supplemental Type Certificate (STC), which is an approval of a change to the type design of a specific model. In that case the reference becomes the data sheet together with the STC and its documents, including the flight manual supplement, if there is one.\n\nIn the FAA model, a major alteration is usually documented on Form 337, which is the subject of lesson E007. And remember that airworthiness directives apply by model and serial number, so knowing the exact model is the first step to knowing which of them apply."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "نستعمل لوائح FAA هنا نموذجاً مرجعياً. الدول الأخرى تقبل شهادة نوع دولة التصميم أو تصادق عليها بإجراءاتها، ومثال ذلك تقرير قبول النوع الذي أصدرته سلطة نيوزيلندا لعائلة 172. وأنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تختلف في المسميات والإجراءات، فارجع إليها دائماً."
+   "title_en": "Outside the United States",
+   "text": "نستعمل لوائح FAA هنا نموذجاً مرجعياً. الدول الأخرى تقبل شهادة نوع دولة التصميم أو تصادق عليها بإجراءاتها، ومثال ذلك تقرير قبول النوع الذي أصدرته سلطة نيوزيلندا لعائلة 172. وأنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تختلف في المسميات والإجراءات، فارجع إليها دائماً.",
+   "text_en": "We use FAA regulations here as a reference model. Other countries accept or validate the type certificate of the state of design through their own procedures; one example is the type acceptance report that the New Zealand authority issued for the 172 family. The regulations of the local aviation authority, such as the Iraqi Civil Aviation Authority, may differ in terms and procedures, so always refer to them."
   },
   {
    "type": "steps",
    "title": "تطبيق عملي في الهنجر",
+   "title_en": "Hands-on in the hangar",
    "items": [
     "اقرأ لوحة التعريف المثبتة على هيكل الطائرة: الطراز والرقم التسلسلي.",
     "نزّل أحدث مراجعة للصحيفة من نظام FAA DRS، ولا تعتمد نسخة ورقية قديمة.",
@@ -74,11 +96,20 @@
     "قارن طراز المحرك والمروحة المركّبين بما في الصحيفة، وإن اختلفا فابحث عن شهادة نوع إضافية أو Form 337.",
     "دوّن نقطة الإسناد ووسيلة التسوية لعمل الوزن، ومدى حركة الأسطح لعمل الضبط، ثم ارجع لدليل الصيانة للإجراء.",
     "سجّل كل اختلاف لا تجد له موافقة، ولا تعِد الطائرة للخدمة قبل حله."
+   ],
+   "items_en": [
+    "Read the identification plate fixed to the airframe: the model and serial number.",
+    "Download the latest revision of the data sheet from the FAA DRS system; do not rely on an old paper copy.",
+    "Open the model's section and confirm that the serial number is among the eligible serial numbers.",
+    "Compare the installed engine and propeller models with the data sheet; if they differ, look for a Supplemental Type Certificate or a Form 337.",
+    "Write down the datum and leveling means for the weighing, and the control surface travel for the rigging, then go to the maintenance manual for the procedure.",
+    "Record every discrepancy for which you cannot find an approval, and do not return the aircraft to service until it is resolved."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: حدود السرعة المعتمدة كما تظهر للطيار ألواناً على شريط السرعة",
+   "label_en": "Show in the cockpit: the approved airspeed limits as the pilot sees them, as colors on the airspeed tape",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape"
@@ -87,23 +118,31 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار كل طائرات 172 متشابهة. أرقام 172N و172P لا تصلح لطائرة 172S، والعكس.\n\nثانياً: العمل بمراجعة قديمة من الصحيفة. تصدر FAA مراجعات جديدة لها بطلب من حامل الشهادة، فتحقق من رقم المراجعة وتاريخها.\n\nثالثاً: اعتبار الصحيفة دليل صيانة. هي تعطي الحدود والمرجعيات، والإجراء يأتي من الدليل المعتمد.\n\nرابعاً: الحكم بعدم المطابقة قبل البحث عن تعديل معتمد في السجلات."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار كل طائرات 172 متشابهة. أرقام 172N و172P لا تصلح لطائرة 172S، والعكس.\n\nثانياً: العمل بمراجعة قديمة من الصحيفة. تصدر FAA مراجعات جديدة لها بطلب من حامل الشهادة، فتحقق من رقم المراجعة وتاريخها.\n\nثالثاً: اعتبار الصحيفة دليل صيانة. هي تعطي الحدود والمرجعيات، والإجراء يأتي من الدليل المعتمد.\n\nرابعاً: الحكم بعدم المطابقة قبل البحث عن تعديل معتمد في السجلات.",
+   "text_en": "First: treating all 172s as the same. 172N and 172P figures do not apply to a 172S, and vice versa.\n\nSecond: working from an old revision of the data sheet. The FAA issues new revisions of it at the request of the certificate holder, so check the revision number and date.\n\nThird: treating the data sheet as a maintenance manual. It gives the limits and references; the procedure comes from the approved manual.\n\nFourth: declaring a nonconformity before searching the records for an approved alteration."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المطابقة جزء من السلامة",
-   "text": "طائرة لا تطابق تصميم نوعها ليست صالحة للطيران، حتى لو عمل محركها بسلاسة. مروحة غير معتمدة لهذا الطراز قد تعمل على الأرض بلا مشكلة، لكنها لم تُثبت مع هذا المحرك وهذا الهيكل. لا تعتمد على أرقام هذا الدرس في العمل الفعلي؛ استعمل أحدث صحيفة بيانات وبيانات المصنّع للرقم التسلسلي لطائرتك."
+   "title_en": "Conformity is part of safety",
+   "text": "طائرة لا تطابق تصميم نوعها ليست صالحة للطيران، حتى لو عمل محركها بسلاسة. مروحة غير معتمدة لهذا الطراز قد تعمل على الأرض بلا مشكلة، لكنها لم تُثبت مع هذا المحرك وهذا الهيكل. لا تعتمد على أرقام هذا الدرس في العمل الفعلي؛ استعمل أحدث صحيفة بيانات وبيانات المصنّع للرقم التسلسلي لطائرتك.",
+   "text_en": "An aircraft that does not conform to its type design is not airworthy, even if its engine runs smoothly. A propeller that is not approved for this model may run on the ground without a problem, but it has not been proven with this engine and this airframe. Do not rely on the figures in this lesson for actual work; use the latest data sheet and the manufacturer's data for your aircraft's serial number."
   },
   {
    "type": "check",
    "q_ar": "مالك يقول إن طائرته 172S تحمل منذ سنوات مروحة من طراز آخر ولم تظهر أي مشكلة. ما أول ما تبحث عنه؟",
-   "a_ar": "أبحث في السجلات عن موافقة معتمدة لهذا التغيير، مثل شهادة نوع إضافية أو Form 337. بدونها لا تطابق الطائرة تصميم نوعها، وحسن الأداء لا يغني عن الموافقة."
+   "q_en": "An owner says his 172S has carried a propeller of a different model for years and no problem has ever shown up. What is the first thing you look for?",
+   "a_ar": "أبحث في السجلات عن موافقة معتمدة لهذا التغيير، مثل شهادة نوع إضافية أو Form 337. بدونها لا تطابق الطائرة تصميم نوعها، وحسن الأداء لا يغني عن الموافقة.",
+   "a_en": "I search the records for an approval of this change, such as a Supplemental Type Certificate or a Form 337. Without it, the aircraft does not conform to its type design, and good performance is no substitute for approval."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "شهادة النوع تعتمد تصميماً، وصحيفة بياناتها تلخصه. عائلة 172 كلها على صحيفة واحدة بقسم لكل طراز، والمحرك والمروحة لهما شهاداتهما. والطائرة صالحة للطيران ما دامت مطابقة لتصميم النوع وتعديلاته المعتمدة وفي حالة آمنة، أما سريان شهادتها فمرتبط بالصيانة وفق Part 43 وPart 91 وبالتسجيل. لذلك تبدأ كل مهمة فحص أو تعديل بسؤالين: أي طراز هذا؟ وما الذي تسمح به صحيفته؟"
+   "heading_en": "Summary",
+   "text": "شهادة النوع تعتمد تصميماً، وصحيفة بياناتها تلخصه. عائلة 172 كلها على صحيفة واحدة بقسم لكل طراز، والمحرك والمروحة لهما شهاداتهما. والطائرة صالحة للطيران ما دامت مطابقة لتصميم النوع وتعديلاته المعتمدة وفي حالة آمنة، أما سريان شهادتها فمرتبط بالصيانة وفق Part 43 وPart 91 وبالتسجيل. لذلك تبدأ كل مهمة فحص أو تعديل بسؤالين: أي طراز هذا؟ وما الذي تسمح به صحيفته؟",
+   "text_en": "A type certificate approves a design, and its data sheet summarizes it. The whole 172 family is on one data sheet with a section for each model, and the engine and propeller have their own certificates. The aircraft is airworthy as long as it conforms to the type design and its approved alterations and is in a safe condition, while the validity of its certificate depends on maintenance in accordance with Part 43 and Part 91 and on registration. That is why every inspection or alteration task begins with two questions: Which model is this? And what does its data sheet permit?"
   }
  ],
  "key_terms": [
@@ -142,58 +181,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي تعتمده شهادة النوع؟",
+   "q_en": "What does a type certificate approve?",
    "choices_ar": [
     "طائرة واحدة برقمها التسلسلي",
     "تصميم طراز كامل بمواصفاته وحدوده",
     "رخصة المهندس الذي يصون الطائرة",
     "برنامج الصيانة الذي يختاره المالك"
    ],
+   "choices_en": [
+    "A single aircraft, by its serial number",
+    "The complete design of a model, with its specifications and limits",
+    "The license of the engineer who maintains the aircraft",
+    "The maintenance program the owner chooses"
+   ],
    "answer": 1,
-   "explain_ar": "شهادة النوع تخص التصميم لا طائرة بعينها، وتضم معه حدود التشغيل. أما الطائرة الواحدة فتحمل شهادة صلاحية طيران خاصة بها، وتكون صالحة للطيران حين تطابق ذلك التصميم وتكون في حالة آمنة."
+   "explain_ar": "شهادة النوع تخص التصميم لا طائرة بعينها، وتضم معه حدود التشغيل. أما الطائرة الواحدة فتحمل شهادة صلاحية طيران خاصة بها، وتكون صالحة للطيران حين تطابق ذلك التصميم وتكون في حالة آمنة.",
+   "explain_en": "A type certificate covers the design, not a particular aircraft, and it includes the operating limitations along with it. An individual aircraft carries its own airworthiness certificate, and it is airworthy when it conforms to that design and is in a safe condition."
   },
   {
    "q_ar": "أي مما يلي لا تتوقع أن تجده في صحيفة بيانات شهادة النوع؟",
+   "q_en": "Which of the following would you not expect to find in a type certificate data sheet?",
    "choices_ar": [
     "المحرك والمروحة المعتمدان لكل طراز",
     "نقطة الإسناد ووسيلة التسوية",
     "خطوات تفصيلية لاستبدال إطار العجلة",
     "الأرقام التسلسلية المؤهلة لكل طراز"
    ],
+   "choices_en": [
+    "The approved engine and propeller for each model",
+    "The datum and the leveling means",
+    "Detailed steps for replacing a wheel tire",
+    "The eligible serial numbers for each model"
+   ],
    "answer": 2,
-   "explain_ar": "الصحيفة تعطي الحدود والمرجعيات (ماذا يُسمح به)، أما الإجراءات التفصيلية (كيف تعمل) فتأتي من دليل الصيانة المعتمد."
+   "explain_ar": "الصحيفة تعطي الحدود والمرجعيات (ماذا يُسمح به)، أما الإجراءات التفصيلية (كيف تعمل) فتأتي من دليل الصيانة المعتمد.",
+   "explain_en": "The data sheet gives the limits and references (what is permitted); detailed procedures (how to do the work) come from the approved maintenance manual."
   },
   {
    "q_ar": "وجدت على طائرة 172S محركاً يختلف عما في قسم طرازها بالصحيفة. ما التصرف الصحيح؟",
+   "q_en": "On a 172S you find an engine that differs from the one in its model's section of the data sheet. What is the correct action?",
    "choices_ar": [
     "أبحث في السجلات عن شهادة نوع إضافية أو تعديل معتمد يغطي هذا التغيير",
     "أعيدها للخدمة ما دام المحرك يعمل جيداً",
     "أكتب على نسختي من الصحيفة ما يطابق الطائرة",
     "أطبّق حدود طراز أقدم لأنها أكثر تحفظاً"
    ],
+   "choices_en": [
+    "I search the records for a Supplemental Type Certificate or an approved alteration that covers this change",
+    "I return it to service as long as the engine runs well",
+    "I write on my copy of the data sheet whatever matches the aircraft",
+    "I apply the limits of an older model because they are more conservative"
+   ],
    "answer": 0,
-   "explain_ar": "الاختلاف لا يعني بالضرورة مخالفة؛ قد يكون التغيير معتمداً بشهادة نوع إضافية. لكن بلا موافقة موثقة لا تطابق الطائرة تصميم نوعها. وليس للمهندس أو المالك أن يعدّل الصحيفة، فمراجعاتها تصدرها FAA بطلب من حامل الشهادة، ولا أن يستعير حدود طراز آخر."
+   "explain_ar": "الاختلاف لا يعني بالضرورة مخالفة؛ قد يكون التغيير معتمداً بشهادة نوع إضافية. لكن بلا موافقة موثقة لا تطابق الطائرة تصميم نوعها. وليس للمهندس أو المالك أن يعدّل الصحيفة، فمراجعاتها تصدرها FAA بطلب من حامل الشهادة، ولا أن يستعير حدود طراز آخر.",
+   "explain_en": "A difference does not necessarily mean a violation; the change may be approved by a Supplemental Type Certificate. But without documented approval, the aircraft does not conform to its type design. Neither the engineer nor the owner may amend the data sheet, since its revisions are issued by the FAA at the request of the certificate holder, nor may they borrow the limits of another model."
   },
   {
    "q_ar": "لماذا لا يكفي أن تعرف أن الطائرة «سيسنا 172» حين تبحث عن حدودها؟",
+   "q_en": "Why is it not enough to know that the aircraft is a “Cessna 172” when you look up its limits?",
    "choices_ar": [
     "لأن الصحيفة تخص المحرك فقط",
     "لأن الحدود تتغير كل سنة تلقائياً",
     "لأن الطيار هو من يحدد الحدود",
     "لأن الصحيفة تقسّم الحدود حسب الطراز الفرعي والرقم التسلسلي"
    ],
+   "choices_en": [
+    "Because the data sheet covers only the engine",
+    "Because the limits change automatically every year",
+    "Because the pilot is the one who sets the limits",
+    "Because the data sheet divides the limits by sub-model and serial number"
+   ],
    "answer": 3,
-   "explain_ar": "العائلة كلها على صحيفة واحدة، لكن لكل طراز قسمه: المحرك وحدوده والأوزان قد تختلف بين 172N و172S، وحتى المحرك نفسه قد يُقنَّن بحدود مختلفة بين طرازين."
+   "explain_ar": "العائلة كلها على صحيفة واحدة، لكن لكل طراز قسمه: المحرك وحدوده والأوزان قد تختلف بين 172N و172S، وحتى المحرك نفسه قد يُقنَّن بحدود مختلفة بين طرازين.",
+   "explain_en": "The whole family is on one data sheet, but each model has its own section: the engine, its limits and the weights can differ between the 172N and the 172S, and even the same engine can be rated with different limits on two models."
   },
   {
    "q_ar": "مهندس في العراق يصون طائرة 172S مسجلة محلياً. ما الموقف الصحيح من لوائح FAA الواردة في هذا الدرس؟",
+   "q_en": "An engineer in Iraq maintains a locally registered 172S. What is the correct position on the FAA regulations cited in this lesson?",
    "choices_ar": [
     "هي ملزمة حرفياً في كل دولة",
     "هي نموذج مرجعي، والملزم أنظمة سلطة الطيران المدني العراقية وطريقة قبولها لشهادة النوع",
     "تسقط كل وثائق التصميم بمجرد تسجيل الطائرة خارج الولايات المتحدة",
     "تُستعمل فقط إن لم يوجد دليل صيانة"
    ],
+   "choices_en": [
+    "They are literally binding in every country",
+    "They are a reference model; what is binding is the regulations of the Iraqi Civil Aviation Authority and the way it accepts the type certificate",
+    "All design documents lapse as soon as the aircraft is registered outside the United States",
+    "They are used only when there is no maintenance manual"
+   ],
    "answer": 1,
-   "explain_ar": "شهادة النوع تصدرها دولة التصميم، والدول الأخرى تقبلها أو تصادق عليها بإجراءاتها. لذلك نتعلم نموذج FAA، لكن المرجع الملزم هو أنظمة السلطة المحلية."
+   "explain_ar": "شهادة النوع تصدرها دولة التصميم، والدول الأخرى تقبلها أو تصادق عليها بإجراءاتها. لذلك نتعلم نموذج FAA، لكن المرجع الملزم هو أنظمة السلطة المحلية.",
+   "explain_en": "The type certificate is issued by the state of design, and other countries accept or validate it through their own procedures. That is why we learn the FAA model, but the binding reference is the regulations of the local authority."
   }
  ],
  "sources": [
