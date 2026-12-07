@@ -20,7 +20,7 @@
  "objectives_en": [
   "Explain why some joints need a mechanical lock, and what it means for safety wire to pull in the tightening direction.",
   "Distinguish the double-twist method, the single-wire method and shear wire, and when each is used.",
-  "Apply the installation of a cotter pin with a castle nut, and the alignment of the slot without backing off the nut.",
+  "Install a cotter pin with a castle nut, and align the slot without backing off the nut.",
   "Inspect installed safety wire and cotter pins and detect their common mistakes."
  ],
  "summary_ar": "كيف يقفل سلك الأمان والمسمار الفاصل الوصلات ضد الاهتزاز في طائرة مثل سيسنا 172: اتجاه السحب، وطريقة الجدل المزدوج والسلك المفرد وسلك القص، والذيل المجدول، وتركيب المسمار الفاصل مع الصامولة التاجية، والفحص.",
@@ -38,7 +38,7 @@
    "heading": "مبدأ سلك الأمان",
    "heading_en": "The principle of safety wire",
    "text": "سلك الأمان يربط القطعة بقطعة ثابتة أو بقطعة أخرى، بحيث إن حاولت القطعة أن تدور في اتجاه الفك شدّ السلك وقاومها. لذلك القاعدة الأولى: يُمدّ السلك بحيث يسحب في اتجاه الشد، لا في اتجاه الفك. السلك الممدود في الاتجاه الخطأ يبدو مرتباً، لكنه يرتخي حين تدور الصامولة نحو الفك، فلا يمنع شيئاً.\n\nوالقاعدة الثانية: يُشد المسمار أو الصامولة إلى العزم المحدد أولاً، ثم يُركّب السلك. لا تفك القطعة ولا تزد عزمها لتحاذي الثقب؛ إن لم يتحاذ الثقب في حدود العزم فاتبع ما يقوله الدليل.",
-   "text_en": "Safety wire ties a part to a fixed part or to another part, so that if the part tries to turn in the loosening direction, the wire pulls tight and resists it. Hence the first rule: the wire is routed so that it pulls in the tightening direction, not the loosening direction. Wire routed in the wrong direction looks neat, but it goes slack when the nut turns toward loosening, so it prevents nothing.\n\nThe second rule: the bolt or nut is first tightened to the specified torque, and then the wire is installed. Do not back the part off or add torque to align the hole; if the hole does not line up within the torque limits, follow what the manual says."
+   "text_en": "Safety wire ties a part to a fixed part or to another part, so that if the part tries to turn in the loosening direction, the wire pulls tight and resists it. Hence the first rule: the wire is routed so that it pulls in the tightening direction, not the loosening direction. Wire routed in the wrong direction looks neat, but it goes slack when the nut turns toward loosening, so it prevents nothing.\n\nThe second rule: the bolt or nut is first tightened to the specified torque, and then the wire is installed. Do not back the part off or overtorque it to align the hole; if the hole does not line up within the torque limits, follow what the manual says."
   },
   {
    "type": "diagram",
@@ -102,7 +102,7 @@
    "title": "قفل في الاتجاه الخطأ أسوأ من لا شيء",
    "title_en": "A lock in the wrong direction is worse than none",
    "text": "سلك أمان ممدود في اتجاه الفك يعطي من ينظر إليه ثقة كاذبة. وفي أسطح التحكم وقاعدة المحرك ونظام الزيت قد يعني انفكاك قطعة واحدة فقد السيطرة أو فقد الزيت. افحص اتجاه كل سلك، وكل مسمار فاصل، بعد كل عمل وقبل الإعادة إلى الخدمة. هذا الدرس تعليمي؛ مواضع القفل وطريقته ومواده من دليل طائرتك ومحركها.",
-   "text_en": "Safety wire routed in the loosening direction gives anyone who looks at it false confidence. In the control surfaces, the engine mount and the oil system, a single part coming loose can mean loss of control or loss of oil. Check the direction of every wire, and every cotter pin, after every job and before return to service. This lesson is educational; the locking locations, methods and materials come from the manuals for your aircraft and its engine."
+   "text_en": "Safety wire routed in the loosening direction gives anyone who looks at it false confidence. In the control surfaces, the engine mount and the oil system, a single part coming loose can mean loss of control or loss of oil. Check the direction of every wire, and check every cotter pin, after every job and before return to service. This lesson is educational; the locking locations, methods and materials come from the manuals for your aircraft and its engine."
   },
   {
    "type": "check",

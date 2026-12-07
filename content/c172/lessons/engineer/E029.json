@@ -21,7 +21,7 @@
  "objectives_en": [
   "Distinguish the solid rivet and the blind rivet and their heads, and identify a rivet's alloy from its head marking.",
   "Explain the principles of rivet diameter, edge distance and rivet pitch without needing to memorize their values.",
-  "Apply the inspection of driven rivets and the removal of a rivet without enlarging its hole.",
+  "Inspect driven rivets, and remove a rivet without enlarging its hole.",
   "Distinguish the types of screws and the limits of the self-tapping screw, and avoid mistakes with access panels."
  ],
  "summary_ar": "البرشام والمسامير اللولبية في هيكل سيسنا 172 المعدني: البرشامة المصمتة وعلامات سبائكها، والرأس المشكَّل، والمسافة من الحافة وخطوة البرشمة، والفحص والإزالة، والبرشام الأعمى، والمسامير وصواميل اللوح الثابتة في ألواح الوصول.",
@@ -32,7 +32,7 @@
    "heading": "آلاف النقاط الصغيرة",
    "heading_en": "Thousands of small points",
    "text": "انظر إلى جناح سيسنا 172 من قريب: صفوف طويلة من الرؤوس المعدنية الصغيرة تربط القشرة بالأضلاع والمقويات. هذه البرشامات (Rivet, ATA 20) تنقل الحمل من القشرة إلى الهيكل، والهيكل كله شبه أحادي القشرة يعتمد عليها. وعلى الأطراف وأغطية العجلات وألواح الوصول ترى رؤوس مسامير لولبية، لأن هذه الأجزاء تُفك وتُركّب كثيراً.\n\nفي الفحص قد تجد برشامة حولها حلقة سوداء، أو لوح وصول (Inspection plate / access panel, ATA 06) نقص مسماره فأكمله أحدهم بمسمار لا يشبهه. لتحكم على ما تراه يجب أن تعرف كيف صُنعت الوصلة أصلاً.",
-   "text_en": "Look closely at a Cessna 172 wing: long rows of small metal heads join the skin to the ribs and stiffeners. These rivets (ATA 20) carry the load from the skin into the structure, and the whole semi-monocoque structure depends on them. On the tips, the wheel fairings and the access panels you see screw heads, because these parts are removed and installed often.\n\nDuring an inspection you may find a rivet with a black ring around it, or an access panel (ATA 06) missing a screw that someone replaced with a screw that does not match. To judge what you see, you must know how the joint was made in the first place."
+   "text_en": "Look closely at a Cessna 172 wing: long rows of small metal heads join the skin to the ribs and stiffeners. These rivets (ATA 20) carry the load from the skin into the structure, and the whole semi-monocoque structure depends on them. On the wingtips, the wheel fairings and the access panels you see screw heads, because these parts are removed and installed often.\n\nDuring an inspection you may find a rivet with a black ring around it, or an access panel (ATA 06) missing a screw that someone replaced with a screw that does not match. To judge what you see, you must know how the joint was made in the first place."
   },
   {
    "type": "text",
@@ -67,7 +67,7 @@
     "اجمع الرايش والرؤوس المقطوعة، فهي أجسام غريبة ضارة."
    ],
    "items_en": [
-    "Inspect both heads: the shop head with the shape and dimensions the reference specifies, without cracks or tilt, and the manufactured head seated flush on the surface.",
+    "Inspect both heads: the shop head with the shape and dimensions the reference specifies, without cracks or tilt, and the manufactured head seated firmly against the surface.",
     "Look for signs of movement: a black ring around the head, cracked paint around it, or a head that moves. This is the working rivet (ATA 51) you met in E011.",
     "Look for tool marks on the skin around the heads, because they scratch the surface and cracks start from them.",
     "When removing, work from the manufactured head side: mark the center, drill through the head only with a drill slightly smaller than the shank, then break off the head with a pin punch, and drive out the shank while backing up the sheet from behind.",
