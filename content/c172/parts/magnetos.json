@@ -43,7 +43,7 @@
   "Inspect each magneto's mounting on the accessory housing, the gasket under it for oil leaks, and its cover and vent holes.",
   "Inspect the P-lead and both of its terminals: a broken lead or a loose terminal means a magneto that cannot be turned off, a dangerous condition for anyone who comes near the propeller.",
   "Internal and external timing, periodic inspection of the points, the distributor and the impulse coupling, and overhaul are all done per the magneto manufacturer's and the engine manufacturer's instructions and with the tools they specify.",
-  "Read the result of the ground magneto check together with the pilot: no drop in one position, a large drop, or a large difference between the two sides points the search to the magneto, its leads, the spark plugs or the timing.",
+  "Read the result of the ground magneto check together with the pilot: no drop in one position, a large drop, or a large difference between the two magnetos points the search to the magneto, its leads, the spark plugs or the timing.",
   "Before any work near the propeller, make sure the ignition is actually off, and always treat the propeller as if it were live."
  ],
  "pilot_notes_ar": [
@@ -53,7 +53,7 @@
  ],
  "pilot_notes_en": [
   "The magneto check during the before-takeoff checks tests each magneto on its own and confirms that it turns off; take the RPM and the limits from your airplane's POH checklist.",
-  "No RPM drop on R or L is not an excellent result but a sign of a magneto that does not turn off or of a timing fault: do not take off.",
+  "If the RPM does not drop at all on R or L, that is not an excellent result but a sign of a magneto that does not turn off or of a timing fault: do not take off.",
   "On airplanes with electronic ignition, follow their own POH; the power source and the check method may differ from those of magnetos."
  ],
  "related": [
