@@ -31,7 +31,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "في الانعطاف الأخير نحو المدرج، بسرعة منخفضة وقريباً من الأرض، يسحب الطيار المقود قليلاً حتى لا يتجاوز خط المنتصف. الأنف لا يبدو مرتفعاً، والسرعة ليست أقل كثيراً من المعتاد، ومع ذلك يهتز الجناح فجأة ويميل. ما حدث ليس «نقص سرعة» فقط، بل تجاوز لزاوية الهجوم الحرجة (Critical angle of attack).\n\nفهم زاوية الهجوم (Angle of attack) هو مفتاح فهم الانهيار الهوائي (Stall). نبني هنا على القوى الأربع في الدرس P010، ونعتمد شرح كتاب PHAK في الفصلين 4 و5 بكلماتنا.",
-   "text_en": "In the final turn toward the runway, at low airspeed and close to the ground, the pilot pulls the control wheel back a little so as not to overshoot the centerline. The nose does not look high, and the airspeed is not much lower than usual, yet the wing suddenly shudders and drops. What happened is not just “too little airspeed”: the critical angle of attack was exceeded.\n\nUnderstanding the angle of attack is the key to understanding the stall. Here we build on the four forces of lesson P010, and we follow the explanation in Chapters 4 and 5 of the PHAK, in our own words."
+   "text_en": "In the turn to final, at low airspeed and close to the ground, the pilot pulls the control wheel back a little to avoid overshooting the centerline. The nose does not look high, and the airspeed is not much lower than usual, yet the wing suddenly shudders and drops. What happened is not just “too little airspeed”: the critical angle of attack was exceeded.\n\nUnderstanding the angle of attack is the key to understanding the stall. Here we build on the four forces of lesson P010, and we follow the explanation in Chapters 4 and 5 of the PHAK, in our own words."
   },
   {
    "type": "text",
@@ -58,7 +58,7 @@
    "heading": "الزاوية الحرجة والانهيار",
    "heading_en": "The critical angle and the stall",
    "text": "يزداد معامل الرفع مع زاوية الهجوم حتى حدّ اسمه زاوية الهجوم الحرجة (Critical angle of attack). بعده لا يبقى الهواء ملتصقاً بالسطح العلوي، فينفصل ويضطرب، فينخفض الرفع بسرعة وتزداد المقاومة. هذا هو الانهيار الهوائي.\n\nالنقطة الأهم: للجناح بتهيئة معينة زاوية حرجة واحدة، لا سرعة انهيار واحدة. السرعة التي يحدث عندها الانهيار تتغير مع الوزن، ومعامل الحمل في الانعطاف، وموقع مركز الثقل (Center of gravity)، ووضع القلّابات، والقدرة. فقد تنهار الطائرة بسرعة أعلى من المكتوب في الدليل إن كانت في انعطاف حاد أو ثقيلة، وقد تنهار والأنف منخفض.\n\nوكثير من أجنحة طائرات التدريب مصمم بحيث يبدأ الانفصال قرب جذر الجناح ثم يتقدم نحو الطرف، فيبقى الجُنيح (Aileron, ATA 27) فعالاً في بداية الانهيار. لكن هذا لا يمنع جناحاً من أن ينهار قبل الآخر إن كانت الطائرة غير متناسقة.",
-   "text_en": "The lift coefficient increases with the angle of attack up to a limit called the critical angle of attack. Beyond it, the air no longer stays attached to the upper surface; it separates and becomes turbulent, so lift drops quickly and drag increases. This is the stall.\n\nThe key point: a wing in a given configuration has one critical angle, not one stall speed. The airspeed at which the stall happens changes with weight, with the load factor in a turn, with the position of the center of gravity, with the flap setting and with power. So the airplane can stall at an airspeed higher than the one written in the manual if it is in a steep turn or heavy, and it can stall with the nose low.\n\nThe wings of many training airplanes are designed so that the separation begins near the wing root and then moves toward the tip, so the aileron (ATA 27) stays effective at the start of the stall. But this does not prevent one wing from stalling before the other if the airplane is uncoordinated."
+   "text_en": "The lift coefficient increases with the angle of attack up to a limit called the critical angle of attack. Beyond it, the air no longer stays attached to the upper surface; it separates and becomes turbulent, so lift drops quickly and drag increases. This is the stall.\n\nThe key point: a wing in a given configuration has one critical angle, not one stall speed. The airspeed at which the stall happens changes with weight, with the load factor in a turn, with the position of the center of gravity, with the flap setting and with power. So the airplane can stall at an airspeed higher than the one written in the manual if it is heavy or in a steep turn, and it can stall with the nose low.\n\nThe wings of many training airplanes are designed so that the separation begins near the wing root and then moves toward the tip, so the ailerons (ATA 27) stay effective at the start of the stall. But this does not prevent one wing from stalling before the other if the airplane is uncoordinated."
   },
   {
    "type": "diagram",
@@ -71,7 +71,7 @@
    "heading": "علامات اقتراب الانهيار في 172S",
    "heading_en": "Signs of an approaching stall in the 172S",
    "text": "في 172S منبّه انهيار يعمل بالهواء: فتحة صغيرة في الحافة الأمامية للجناح الأيسر تتصل ببوق قرب أعلى الزجاج الأمامي، فيصدر صوتاً حين تقترب زاوية الهجوم من الحرجة. وفي الطائرات منذ {{fact:cockpit.aoa_since}} مؤشر زاوية هجوم استشاري يريك الهامش الباقي. وتفصيل المنبّه في الدرس P025.\n\nلا تنتظر المنبّه وحده. العلامات الأخرى: أوامر رخوة تحتاج حركة أكبر للأثر نفسه، وصوت ريح أهدأ، واهتزاز في الهيكل قبيل الانهيار، وسرعة تقترب من بداية القوسين على شريط السرعة. القوس الأبيض {{fact:speed.arc_white}} يبدأ عند سرعة الانهيار بالقلّابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} يبدأ عند سرعة الانهيار بلا قلّابات. وهذه البدايات تخص طيراناً مستوياً بلا تسارع؛ في الانعطاف أو السحب المفاجئ يحدث الانهيار فوقها.",
-   "text_en": "The 172S has an air-operated stall warning: a small opening in the leading edge of the left wing is connected to a horn near the top of the windshield, and it sounds as the angle of attack approaches the critical angle. Airplanes since {{fact:cockpit.aoa_since}} also have an advisory angle of attack indicator that shows you the margin left. The stall warning is covered in detail in lesson P025.\n\nDo not wait for the warning alone. The other signs are soft controls that need more movement for the same effect, a quieter wind noise, buffeting of the airframe just before the stall, and an airspeed approaching the start of the two arcs on the airspeed tape. The white arc, {{fact:speed.arc_white}}, begins at the stall speed with full flaps at maximum weight, and the green arc, {{fact:speed.arc_green}}, begins at the stall speed without flaps. These starting points apply to level, unaccelerated flight; in a turn or a sudden pull, the stall happens above them."
+   "text_en": "The 172S has an air-operated stall warning: a small opening in the leading edge of the left wing is connected to a horn near the top of the windshield, and it sounds as the angle of attack approaches the critical angle. Airplanes from {{fact:cockpit.aoa_since}} onward also have an advisory angle of attack indicator that shows you the margin left. The stall warning is covered in detail in lesson P025.\n\nDo not wait for the warning alone. The other signs are mushy controls that need more movement for the same effect, quieter wind noise, buffeting of the airframe just before the stall, and an airspeed approaching the start of the two arcs on the airspeed tape. The white arc, {{fact:speed.arc_white}}, begins at the stall speed with full flaps at maximum weight, and the green arc, {{fact:speed.arc_green}}, begins at the stall speed without flaps. These starting points apply to level, unaccelerated flight; in a turn or a sudden pull, the stall happens above them."
   },
   {
    "type": "show3d",
@@ -109,7 +109,7 @@
    "items_en": [
     "If the autopilot is engaged, disconnect it.",
     "Reduce the angle of attack: relax the back pressure or push the control wheel forward as much as needed until the wing is flying again. This step comes before anything else.",
-    "Once the wing is flying again, level the wings with the ailerons, and prevent yaw with the rudder pedals.",
+    "Once the wing is flying again, level the wings with the ailerons, and prevent yaw with the rudder pedals (ATA 27).",
     "Add power as needed to minimize the loss of altitude.",
     "Return smoothly to the desired flight path, without a hard pull that causes a secondary stall."
    ]
@@ -120,7 +120,7 @@
    "title": "الانهيار قرب الأرض",
    "title_en": "Stalls near the ground",
    "text": "كثير من حوادث فقدان السيطرة يقع قرب الأرض: بعد الإقلاع، وفي الانعطاف من الضلع الأساسي إلى الاقتراب النهائي، وفي إعادة المحاولة. هناك قد لا يكفي الارتفاع للاستعادة. لا تسحب المقود لتمدد انزلاقاً أو لتصحح انعطافاً متأخراً؛ أعد المحاولة. وإن سمعت المنبّه فقلّل زاوية الهجوم فوراً حتى لو بدا الأنف منخفضاً.",
-   "text_en": "Many loss-of-control accidents happen near the ground: after takeoff, in the turn from base leg to final approach, and during a go-around. There, the altitude may not be enough to recover. Do not pull the control wheel back to stretch a glide or to correct a late turn; go around. And if you hear the stall warning, reduce the angle of attack immediately, even if the nose seems low."
+   "text_en": "Many loss-of-control accidents happen near the ground: after takeoff, in the turn from base leg to final approach, and during a go-around. There may not be enough altitude there to recover. Do not pull the control wheel back to stretch a glide or to correct a late turn; go around. And if you hear the stall warning, reduce the angle of attack immediately, even if the nose seems low."
   },
   {
    "type": "text",
@@ -224,7 +224,7 @@
    ],
    "choices_en": [
     "Straight-and-level flight at a weight below the maximum",
-    "Straight-and-level flight at that same maximum weight",
+    "Straight-and-level flight at maximum weight",
     "A straight, power-off, unaccelerated descent",
     "A level turn at a steep bank angle"
    ],

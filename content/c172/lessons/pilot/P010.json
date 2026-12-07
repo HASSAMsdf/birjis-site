@@ -36,7 +36,7 @@
    "heading": "القوى الأربع واتجاهاتها",
    "heading_en": "The four forces and their directions",
    "text": "قوة الرفع (Lift) تعمل عمودياً على الريح النسبية (Relative wind)، أي على اتجاه مرور الهواء بالنسبة للجناح، وتمر عبر مركز الرفع. والوزن يتجه دائماً نحو مركز الأرض ويمر عبر مركز الثقل (Center of gravity). وقوة الدفع (Thrust) تدفع الطائرة إلى الأمام، وتنتجها المروحة. والمقاومة تعمل إلى الخلف موازية للريح النسبية، وتعاكس الحركة.\n\nفي الطيران الثابت غير المتسارع، مستقيماً مستوياً أو صاعداً أو هابطاً بسرعة ثابتة، تتوازن القوى: مجموع ما يتجه إلى الأعلى يساوي مجموع ما يتجه إلى الأسفل، ومجموع ما يتجه إلى الأمام يساوي مجموع ما يتجه إلى الخلف. والتوازن لا يعني أن الطائرة ساكنة، بل أنها لا تتسارع.",
-   "text_en": "Lift acts perpendicular to the relative wind, that is, to the direction of the airflow relative to the wing, and passes through the center of lift. Weight always points toward the center of the earth and passes through the center of gravity. Thrust pushes the airplane forward and is produced by the propeller. Drag acts rearward, parallel to the relative wind, and opposes the motion.\n\nIn steady, unaccelerated flight, whether straight and level or climbing or descending at a constant airspeed, the forces are in balance: the sum of the upward forces equals the sum of the downward forces, and the sum of the forward forces equals the sum of the rearward forces. Balance does not mean the airplane is standing still; it means it is not accelerating."
+   "text_en": "Lift acts perpendicular to the relative wind, that is, to the direction of the airflow relative to the wing, and passes through the center of lift. Weight always points toward the center of the earth and passes through the center of gravity. Thrust pushes the airplane forward and is produced by the propeller. Drag acts rearward, parallel to the relative wind, and opposes the motion.\n\nIn steady, unaccelerated flight (straight and level, or climbing or descending at a constant airspeed), the forces are in balance: the sum of the upward forces equals the sum of the downward forces, and the sum of the forward forces equals the sum of the rearward forces. Balance does not mean the airplane is standing still; it means it is not accelerating."
   },
   {
    "type": "diagram",
@@ -49,7 +49,7 @@
    "heading": "الرفع",
    "heading_en": "Lift",
    "text": "ينتج الرفع حين يمر الهواء بالمقطع الانسيابي (Airfoil) للجناح بزاوية هجوم (Angle of attack) مناسبة، فيقل الضغط فوقه ويزيد تحته، وينحرف الهواء إلى الأسفل خلفه. ومقداره يتوقف على كثافة الهواء، ومساحة الجناح، ومعامل الرفع الذي تحدده زاوية الهجوم وشكل المقطع، ومربع السرعة: إن تضاعفت السرعة صار الرفع أربعة أضعاف.\n\nلذلك يتحكم الطيار في الرفع بأمرين: زاوية الهجوم عبر دفة الارتفاع، والسرعة عبر القدرة والوضع. والقلابات تزيد انحناء المقطع فترفع معامل الرفع عند السرعات المنخفضة. وحمل الجناح في 172S عند الوزن الأقصى {{fact:loading.wing}}.",
-   "text_en": "Lift is produced when air flows past the wing's airfoil at a suitable angle of attack: pressure drops above the wing and rises below it, and the air is deflected downward behind it. How much lift depends on air density, wing area, the lift coefficient (set by the angle of attack and the shape of the airfoil) and the square of the airspeed: if the airspeed doubles, lift becomes four times as great.\n\nSo the pilot controls lift in two ways: the angle of attack, through the elevator, and the airspeed, through power and attitude. The flaps increase the camber of the airfoil and so raise the lift coefficient at low airspeeds. The wing loading of the 172S at maximum weight is {{fact:loading.wing}}."
+   "text_en": "Lift is produced when air flows past the wing's airfoil at a suitable angle of attack: pressure drops above the wing and rises below it, and the air is deflected downward behind it. The amount of lift depends on air density, wing area, the lift coefficient (set by the angle of attack and the shape of the airfoil) and the square of the airspeed: if the airspeed doubles, lift becomes four times as great.\n\nSo the pilot controls lift in two ways: the angle of attack, through the elevator, and the airspeed, through power and attitude. The flaps increase the camber of the airfoil and so raise the lift coefficient at low airspeeds. The wing loading of the 172S at maximum weight is {{fact:loading.wing}}."
   },
   {
    "type": "show3d",
@@ -68,7 +68,7 @@
    "heading": "الوزن",
    "heading_en": "Weight",
    "text": "الوزن مجموع وزن الطائرة والوقود والركاب والأمتعة، وأقصاه في 172S للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، ويقل أثناء الرحلة مع احتراق الوقود. وفي المنعطف يجب أن يحمل الجناح أكثر من الوزن، لأن جزءاً من الرفع يميل إلى الجانب؛ وهذا معامل الحمل (Load factor) الذي ندرسه لاحقاً.\n\nوفي أغلب الطائرات يقع مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الأسفل، ويوازنه المثبت الأفقي بقوة إلى الأسفل في الذيل. هذه القوة تضاف عملياً إلى ما يحمله الجناح، ولذلك يرفع مركز الثقل الأمامي سرعة الانهيار قليلاً.",
-   "text_en": "Weight is the total of the airplane, fuel, passengers and baggage. The 172S maximum for takeoff and landing is {{fact:weight.max_takeoff_landing}}, and weight decreases during the flight as fuel burns. In a turn the wing must carry more than the weight, because part of the lift is tilted to the side; this is the load factor, which we study later.\n\nIn most airplanes the center of gravity lies ahead of the center of lift, so the nose tends to pitch down, and the horizontal stabilizer balances this with a downward force on the tail. In effect, this force adds to what the wing must carry, which is why a forward center of gravity raises the stall speed slightly."
+   "text_en": "Weight is the combined weight of the airplane, fuel, passengers and baggage. The 172S maximum for takeoff and landing is {{fact:weight.max_takeoff_landing}}, and weight decreases during the flight as fuel burns. In a turn the wing must carry more than the weight, because part of the lift is tilted to the side; this is the load factor, which we study later.\n\nIn most airplanes the center of gravity lies ahead of the center of lift, so the nose tends to pitch down, and the horizontal stabilizer balances this with a downward force on the tail. In effect, this force adds to what the wing must carry, which is why a forward center of gravity raises the stall speed slightly."
   },
   {
    "type": "text",
@@ -82,7 +82,7 @@
    "heading": "المقاومة",
    "heading_en": "Drag",
    "text": "للمقاومة نوعان. المقاومة الطفيلية (Parasite drag) تأتي من شكل الطائرة واحتكاك الهواء بسطحها وتداخل أجزائها، كدعامات الجناح والعجلات الثابتة، وتزيد بسرعة مع السرعة. والمقاومة المستحثة (Induced drag) ثمن إنتاج الرفع، تنتج من دوامات أطراف الجناح، وتكبر عند السرعات المنخفضة وزوايا الهجوم الكبيرة.\n\nومجموعهما منحنى له أدنى نقطة عند سرعة معينة، حيث تبلغ نسبة الرفع إلى المقاومة (Lift-to-drag ratio) أفضل قيمها. وقريباً منها تقع سرعة أفضل انزلاق في 172S، {{fact:speed.best_glide}} عند الوزن الأقصى: إن توقف المحرك فهي السرعة التي تقطع بها أبعد مسافة.",
-   "text_en": "Drag comes in two kinds. Parasite drag comes from the airplane's shape, from the friction of the air over its surface and from interference between its parts, such as the wing struts and the fixed landing gear, and it rises quickly with airspeed. Induced drag is the price of producing lift: it comes from the wingtip vortices, and it grows at low airspeeds and high angles of attack.\n\nAdded together they form a curve with a lowest point at a particular airspeed, where the lift-to-drag ratio reaches its best value. Close to that point lies the best glide speed of the 172S, {{fact:speed.best_glide}} at maximum weight: if the engine quits, it is the speed at which you cover the greatest distance."
+   "text_en": "Drag comes in two kinds. Parasite drag comes from the airplane's shape, from the friction of the air over its surface and from interference between its parts, such as the wing struts and the fixed landing gear, and it rises quickly with airspeed. Induced drag is the price of producing lift: it comes from the wingtip vortices, and it grows at low airspeeds and high angles of attack.\n\nTheir sum forms a curve with its lowest point at a particular airspeed, where the lift-to-drag ratio reaches its best value. Close to that point lies the best glide speed of the 172S, {{fact:speed.best_glide}} at maximum weight: if the engine quits, it is the speed at which you cover the greatest distance."
   },
   {
    "type": "cockpit",
@@ -191,7 +191,7 @@
    "choices_en": [
     "It stays the same",
     "It doubles",
-    "It drops to half",
+    "It is halved",
     "It becomes four times as great"
    ],
    "answer": 3,

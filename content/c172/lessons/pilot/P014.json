@@ -36,7 +36,7 @@
    "heading": "رد فعل العزم",
    "heading_en": "Torque reaction",
    "text": "رد فعل العزم (Torque reaction) تطبيق لقانون نيوتن الثالث: المحرك يدير المروحة باتجاه عقارب الساعة، فتميل الطائرة إلى الدوران بالعكس حول محورها الطولي، أي أن يهبط جناحها الأيسر. في الطيران يظهر ذلك ميلاً إلى اليسار تصححه بالجنيحين وبما صممه المصنّع.\n\nوعلى الأرض في بداية الإقلاع يضغط هذا الميل الإطار الأيسر على المدرج أكثر من الأيمن، فيزيد احتكاكه ويشد الأنف قليلاً إلى اليسار.",
-   "text_en": "Torque reaction is an application of Newton's third law: the engine turns the propeller clockwise, so the airplane tends to rotate the opposite way about its longitudinal axis, that is, to drop its left wing. In flight this shows up as a tendency to the left, which is corrected with the ailerons and by what the manufacturer built into the design.\n\nOn the ground, at the start of the takeoff roll, this tendency presses the left tire against the runway harder than the right one, which increases its friction and pulls the nose slightly to the left."
+   "text_en": "Torque reaction is an application of Newton's third law: the engine turns the propeller clockwise, so the airplane tends to rotate the opposite way about its longitudinal axis, that is, to drop its left wing. In flight this shows up as a tendency to roll to the left, which is corrected with the ailerons and by what the manufacturer built into the design.\n\nOn the ground, at the start of the takeoff roll, this tendency presses the left tire against the runway harder than the right one, which increases its friction and pulls the nose slightly to the left."
   },
   {
    "type": "text",
@@ -57,7 +57,7 @@
    "heading": "المبادرة الجيروسكوبية",
    "heading_en": "Gyroscopic precession",
    "text": "المروحة الدوّارة تتصرف كجيروسكوب. إن دفعتها لتغير اتجاه محورها ظهر أثر الدفع بعد ربع دورة في اتجاه الدوران. هذه المبادرة الجيروسكوبية (Gyroscopic precession). فحين ينخفض الأنف بسرعة ينعرج إلى اليسار، وحين ينعرج إلى اليمين يميل الأنف إلى الأسفل.\n\nأثرها أوضح في الطائرات ذات العجلة الخلفية حين يرفع الطيار ذيلها في الإقلاع. أما في 172S بعجلتها الأمامية فتغيرات الميل في الإقلاع هادئة، فيكون أثرها صغيراً، لكنه يظهر مع الحركات السريعة للمقود.",
-   "text_en": "A spinning propeller behaves like a gyroscope. If you push on it to change the direction of its axis, the effect of the push appears a quarter turn later, in the direction of rotation. This is gyroscopic precession. So when the nose pitches down quickly it yaws to the left, and when the nose yaws to the right it tends to pitch down.\n\nIts effect is most noticeable in tailwheel airplanes, when the pilot raises the tail on takeoff. In the 172S, with its nose wheel, the pitch changes on takeoff are gentle, so the effect is small, but it does show up with rapid control wheel movements."
+   "text_en": "A spinning propeller behaves like a gyroscope. If you push on it to change the direction of its axis, the effect of the push appears a quarter turn later, in the direction of rotation. This is gyroscopic precession. So when the nose pitches down quickly it yaws to the left, and when the nose yaws to the right it tends to pitch down.\n\nIts effect is most noticeable in tailwheel airplanes, when the pilot raises the tail on takeoff. In the 172S, with its nosewheel, the pitch changes on takeoff are gentle, so the effect is small, but it does show up with rapid control wheel movements."
   },
   {
    "type": "show3d",
@@ -76,7 +76,7 @@
    "heading": "متى تشتد ومتى تخف؟",
    "heading_en": "When are they strongest, and when do they fade?",
    "text": "تجتمع الأسباب الأربعة حين تكون القدرة عالية والسرعة منخفضة وزاوية الهجوم كبيرة: الإقلاع، والصعود بسرعة {{fact:speed.vy_sl}} أو {{fact:speed.vx_sl}} عند مستوى البحر، والطيران البطيء، والانهيار مع القدرة، وإعادة المحاولة (Go-around). يذكر PHAK أن المصممين يضبطون الطائرة عادة لتكون متوازنة في طيران الإبحار، فيبقى على الطيار أن يصحح في المراحل الأخرى.\n\nالتصحيح الأساسي دواسة دفة الاتجاه (Rudder, ATA 27) اليمنى، بقدر يبقي مؤشر الانزلاق في الوسط والأنف على الاتجاه المطلوب. في الإقلاع زد الضغط تدريجياً مع زيادة القدرة والسرعة، ثم حافظ عليه في الصعود. وحين تخفض القدرة للنزول تقل الحاجة إليه، فخففه أيضاً.",
-   "text_en": "The four causes add up when power is high, airspeed is low and the angle of attack is large: on takeoff, in the climb at {{fact:speed.vy_sl}} or {{fact:speed.vx_sl}} at sea level, in slow flight, in a power-on stall and in a go-around. The PHAK notes that designers usually rig the airplane to be balanced in cruise flight, which leaves the pilot to correct in the other phases.\n\nThe basic correction is the right rudder (ATA 27) pedal, applied just enough to keep the slip/skid indicator centered and the nose on the desired heading. On takeoff, increase the pressure gradually as power and airspeed increase, then hold it in the climb. When you reduce power to descend, less of it is needed, so ease it off as well."
+   "text_en": "The four causes combine when power is high, airspeed is low and the angle of attack is large: on takeoff, in the climb at {{fact:speed.vy_sl}} or {{fact:speed.vx_sl}} at sea level, in slow flight, in a power-on stall and in a go-around. The PHAK notes that designers usually rig the airplane to be balanced in cruise flight, which leaves the pilot to correct in the other phases.\n\nThe basic correction is right rudder (ATA 27): press the right pedal just enough to keep the slip/skid indicator centered and the nose on the desired heading. On takeoff, increase the pressure gradually as power and airspeed increase, then hold it in the climb. When you reduce power to descend, less of it is needed, so ease it off as well."
   },
   {
    "type": "cockpit",
@@ -90,7 +90,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: منسّق الانعطاف وكرة الانزلاق",
-   "label_en": "On the analog panel: the turn coordinator and its slip/skid ball",
+   "label_en": "On the analog panel: the turn coordinator and its inclinometer ball",
    "panel": "classic",
    "hotspots": [
     "turn_coordinator"
@@ -116,7 +116,7 @@
    "heading": "أخطاء شائعة وخلاصة",
    "heading_en": "Common mistakes and summary",
    "text": "من الأخطاء: تصحيح الاتجاه بالجنيحين وحدهما فتطير الطائرة منزلقة، وترك الدواسة اليمنى فجأة بعد الإقلاع، ونسيان أن الحاجة إليها تتغير مع كل تغيير في القدرة أو السرعة.\n\nالخلاصة: رد فعل العزم والتيار الحلزوني والحمل غير المتماثل والمبادرة الجيروسكوبية تدفع الأنف إلى اليسار، وأشدها عند القدرة العالية والسرعة المنخفضة. تصحيحها دواسة يمنى بقدر يبقي مؤشر الانزلاق في الوسط. والمرجع العملي مدربك وPOH طائرتك.",
-   "text_en": "Common mistakes: correcting the heading with the ailerons alone, so the airplane flies in a slip; releasing the right pedal suddenly after takeoff; and forgetting that the amount needed changes with every change of power or airspeed.\n\nIn summary: torque reaction, the spiraling slipstream, asymmetric propeller loading and gyroscopic precession push the nose to the left, and they are strongest at high power and low airspeed. The correction is right pedal, just enough to keep the slip/skid indicator centered. Your practical references are your instructor and your airplane's POH."
+   "text_en": "Common mistakes: correcting the heading with the ailerons alone, so the airplane flies in a slip; releasing the right pedal suddenly after takeoff; and forgetting that the amount needed changes with every change of power or airspeed.\n\nIn summary: torque reaction, the spiraling slipstream, asymmetric propeller loading and gyroscopic precession push the nose to the left, and they are strongest at high power and low airspeed. The correction is right rudder pedal, just enough to keep the slip/skid indicator centered. Your practical references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -210,7 +210,7 @@
   },
   {
    "q_ar": "ما التصحيح الصحيح لميول الانعطاف لليسار في الصعود؟",
-   "q_en": "What is the correct correction for the left-turning tendencies in a climb?",
+   "q_en": "What is the correct way to counter the left-turning tendencies in a climb?",
    "choices_ar": [
     "إدارة المقود إلى اليمين حتى يستوي الجناحان فقط",
     "ضغط الدواسة اليمنى حتى يعود مؤشر الانزلاق إلى الوسط",
