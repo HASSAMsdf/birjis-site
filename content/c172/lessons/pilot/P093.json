@@ -75,7 +75,7 @@
    "heading": "على الأرض وفي الجو",
    "heading_en": "On the ground and in the air",
    "text": "تخدعك المسافات ليلاً، فتدرّج ببطء أكبر، واستعمل ضوء التدرج، وانتبه لأضواء الممرات الزرقاء. في 172S منذ {{fact:cockpit.light_switch_since}} يُذكر مفتاح يجمع أضواء الهبوط والتعريف والتدرج، فتعرّف على تسمياته في طائرتك.\n\nفي الجو اقرأ أضواء الطائرات الأخرى: الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر والأخضر معاً فالطائرة تتجه نحوك. وإن رأيت ضوء الذيل الأبيض دون الأحمر والأخضر فهي تبتعد. وأضواء منع التصادم (Anticollision lights) الوامضة تُرى من كل الجهات فلا تدل على الاتجاه.\n\nالأرض المرتفعة والأبراج لا تُرى، فاعرف أعلى العوائق على مسارك وطِر فوقها بهامش، واستعمل صفحة التضاريس في الشاشة متعددة الوظائف إن وُجدت. وإن عكس الغيم أو الغبار ضوء الوميض عليك فأطفئه حتى لا يسبب دواراً.",
-   "text_en": "Distances are deceptive at night, so taxi more slowly, use the taxi light, and watch for the blue taxiway lights. In 172S airplanes from {{fact:cockpit.light_switch_since}} onward, one switch is listed for the landing, recognition and taxi lights together, so learn how it is labeled in your airplane.\n\nIn the air, read the lights of other aircraft: red on the left wingtip, green on the right, and white on the tail. If you see red and green together, the aircraft is heading toward you. If you see the white tail light without the red and green, it is moving away. The flashing anticollision lights are visible from all directions, so they do not indicate the direction of travel.\n\nHigh terrain and towers cannot be seen, so know the highest obstacles along your route and fly above them with a margin, and use the terrain page on the multi-function display if there is one. If cloud or dust reflects the strobe lights back at you, turn them off so they do not cause vertigo."
+   "text_en": "Distances are deceptive at night, so taxi more slowly, use the taxi light, and watch for the blue taxiway lights. In 172S airplanes from {{fact:cockpit.light_switch_since}} onward, sources describe a single switch that combines the landing, recognition and taxi lights, so learn how it is labeled in your airplane.\n\nIn the air, read the lights of other aircraft: red on the left wingtip, green on the right, and white on the tail. If you see red and green together, the aircraft is heading toward you. If you see the white tail light without the red and green, it is moving away. The flashing anticollision lights are visible from all directions, so they do not indicate the direction of travel.\n\nHigh terrain and towers cannot be seen, so know the highest obstacles along your route and fly above them with a margin, and use the terrain page on the multi-function display if there is one. If cloud or dust reflects the strobe lights back at you, turn them off so they do not cause vertigo."
   },
   {
    "type": "callout",
@@ -219,7 +219,7 @@
     "No effect, because adaptation improves with light",
     "Part of your dark adaptation is lost in seconds, and it takes a long time to come back",
     "Adaptation improves because the eye becomes more active",
-    "You permanently lose your peripheral vision until morning"
+    "You lose your peripheral vision completely until morning"
    ],
    "answer": 1,
    "explain_ar": "التكيف مع الظلام بطيء، والضوء الساطع يفسده بسرعة. لذلك يُستعمل ضوء خافت، ويغمض الطيار عيناً واحدة أمام ضوء قوي ليحفظ تكيفها.",

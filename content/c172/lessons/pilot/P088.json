@@ -47,7 +47,7 @@
    "heading": "قبل أن تبدأ",
    "heading_en": "Before you start",
    "text": "حسب ACS، ادخل على ارتفاع {{fact:acs.ground_ref_alt_agl}}. اختر منطقة بعيدة عن الناس والمباني والمركبات لتلتزم بالارتفاعات الدنيا الآمنة (الدرس P009)، وفيها حقل يصلح لهبوط اضطراري. انتبه للأسلاك والأبراج والطيور، فأنت أقرب إلى الأرض من المعتاد.\n\nنفّذ منعطفات الاستطلاع (Clearing turn)، وحدد اتجاه الريح من الدخان أو الماء أو انجراف الطائرة. ويوصي AFH بالدخول في الانعطافات والريح خلفك، فيأتي أشد ميلان في البداية.",
-   "text_en": "According to the ACS, enter at {{fact:acs.ground_ref_alt_agl}}. Choose an area away from people, buildings and vehicles so that you comply with the minimum safe altitudes (lesson P009), and with a field suitable for an emergency landing. Watch for wires, towers and birds, because you are closer to the ground than usual.\n\nFly clearing turns, and determine the wind direction from smoke, water or the airplane's drift. The AFH recommends entering the turns with the wind behind you, so that the steepest bank comes at the beginning."
+   "text_en": "According to the ACS, enter at {{fact:acs.ground_ref_alt_agl}}. Choose an area that is away from people, buildings and vehicles, so that you comply with the minimum safe altitudes (lesson P009), and that has a field suitable for an emergency landing. Watch for wires, towers and birds, because you are closer to the ground than usual.\n\nFly clearing turns, and determine the wind direction from smoke, water or the airplane's drift. The AFH recommends entering the turns with the wind behind you, so that the steepest bank comes at the beginning."
   },
   {
    "type": "text",

@@ -279,7 +279,7 @@
    ],
    "answer": 1,
    "explain_ar": "ميول الانعطاف لليسار (رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة) تزيد مع القدرة الكبيرة والسرعة الأقل، فتنعرج الطائرة نحو اليسار وتحتاج دواسة يمنى.",
-   "explain_en": "The left-turning tendencies (torque reaction, spiraling slipstream and asymmetric propeller loading (P-factor)) increase with high power and lower airspeed, so the airplane yaws to the left and needs right rudder."
+   "explain_en": "The left-turning tendencies (torque reaction, spiraling slipstream and asymmetric propeller loading, or P-factor) increase with high power and lower airspeed, so the airplane yaws to the left and needs right rudder."
   }
  ],
  "sources": [
