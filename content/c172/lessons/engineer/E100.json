@@ -17,31 +17,46 @@
   "أن يتنبأ باتجاه انتقال مركز الثقل حين تُضاف معدة أو تُزال أو تُنقل أمامه أو خلفه.",
   "أن يحدّث قائمة المعدات وسجل الوزن والاتزان ويعرف متى يلزم فحص التحميل الأسوأ أو إعادة الوزن الفعلي."
  ],
+ "objectives_en": [
+  "Explain why every installation, removal or relocation of equipment changes the empty weight and its center of gravity, and the effect of that on the useful load and the pilot's calculations.",
+  "Apply the method for calculating the new empty weight and its center of gravity from the last approved record, using weights, arms and moments, and from correct data sources.",
+  "Predict which way the center of gravity moves when equipment is added, removed or relocated ahead of it or behind it.",
+  "Update the equipment list and the weight and balance record, and know when an adverse-loading check or an actual reweighing is required."
+ ],
  "summary_ar": "كيف يحسب مهندس الصيانة الوزن الفارغ الجديد ومركز ثقله في سيسنا 172 بعد تركيب معدة أو إزالتها أو نقلها، وفق مبادئ FAA للوزن والاتزان: الأذرع والعزوم، ومصادر البيانات، واتجاه انتقال مركز الثقل، وتحديث قائمة المعدات والسجل.",
+ "summary_en": "How the maintenance engineer calculates the new empty weight and its center of gravity on the Cessna 172 after equipment is installed, removed or relocated, following FAA weight and balance principles: arms and moments, data sources, the direction the center of gravity moves, and updating the equipment list and the record.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "مالك طائرة 172S تناظرية قرر تحديث لوحته: أزال الأجهزة الفراغية ومضخات الفاكيوم، وركّب جهازاً احتياطياً إلكترونياً وإلكترونيات جديدة بموجب شهادة نوع إضافية، ونقل جهازاً من خلف اللوحة إلى مخروط الذيل. الطائرة تبدو كما هي، لكن وزنها الفارغ ومركز ثقلها (Center of gravity) تغيّرا. والطيار يبدأ كل حساب حمولة من رقمين في سجل الطائرة: الوزن الفارغ الأساسي (Basic empty weight, ATA 08) ومركز ثقله. إن لم يحدّثهما المهندس، صار كل حساب بعدهما خاطئاً، ربما بحمل زائد أو مركز ثقل خارج حدوده دون أن يعلم أحد. نعتمد كتاب فنيي الصيانة العام (GEN) في فصل الوزن والاتزان، ومبادئ FAA نفسها، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "مالك طائرة 172S تناظرية قرر تحديث لوحته: أزال الأجهزة الفراغية ومضخات الفاكيوم، وركّب جهازاً احتياطياً إلكترونياً وإلكترونيات جديدة بموجب شهادة نوع إضافية، ونقل جهازاً من خلف اللوحة إلى مخروط الذيل. الطائرة تبدو كما هي، لكن وزنها الفارغ ومركز ثقلها (Center of gravity) تغيّرا. والطيار يبدأ كل حساب حمولة من رقمين في سجل الطائرة: الوزن الفارغ الأساسي (Basic empty weight, ATA 08) ومركز ثقله. إن لم يحدّثهما المهندس، صار كل حساب بعدهما خاطئاً، ربما بحمل زائد أو مركز ثقل خارج حدوده دون أن يعلم أحد. نعتمد كتاب فنيي الصيانة العام (GEN) في فصل الوزن والاتزان، ومبادئ FAA نفسها، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "The owner of an analog 172S decided to upgrade the panel: he removed the vacuum-driven instruments and the vacuum pumps, installed an electronic standby instrument and new avionics under a supplemental type certificate, and relocated a unit from behind the panel to the tailcone. The airplane looks the same, but its empty weight and its center of gravity have changed. The pilot starts every loading calculation from two numbers in the airplane's records: the basic empty weight (ATA 08) and its center of gravity. If the engineer does not update them, every calculation after that becomes wrong, possibly with an overload or a center of gravity outside its limits without anyone knowing. We rely on the Aviation Maintenance Technician Handbook—General (GEN), its chapter on weight and balance, the FAA principles themselves, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المبادئ في سطور",
-   "text": "الذراع (Arm) مسافة أفقية من نقطة الإسناد (Datum) إلى مركز ثقل المعدة، موجبة خلفها وسالبة أمامها في الاصطلاح الذي تعتمده كتب FAA، فاتبع اصطلاح دليل طائرتك. والعزم (Moment) هو الوزن مضروباً في الذراع. ومركز الثقل (Center of gravity) لأي مجموعة هو مجموع العزوم مقسوماً على مجموع الأوزان.\n\nبعد تغيير المعدات تبدأ من آخر سجل وزن واتزان (Weight and balance record) ساري: الوزن الفارغ وعزمه. ثم:\n\nالوزن الجديد يساوي القديم مضافاً إليه أوزان ما رُكّب، مطروحاً منه أوزان ما أُزيل.\n\nوالعزم الجديد يساوي القديم مضافاً إليه عزوم ما رُكّب، مطروحاً منه عزوم ما أُزيل.\n\nومركز ثقل الوزن الفارغ (Empty-weight CG, ATA 08) الجديد هو العزم الجديد مقسوماً على الوزن الجديد.\n\nأما نقل معدة من مكان إلى آخر فهو إزالة عند الذراع القديمة وإضافة عند الذراع الجديدة: الوزن لا يتغير، والعزم يتغير."
+   "heading_en": "The principles in a few lines",
+   "text": "الذراع (Arm) مسافة أفقية من نقطة الإسناد (Datum) إلى مركز ثقل المعدة، موجبة خلفها وسالبة أمامها في الاصطلاح الذي تعتمده كتب FAA، فاتبع اصطلاح دليل طائرتك. والعزم (Moment) هو الوزن مضروباً في الذراع. ومركز الثقل (Center of gravity) لأي مجموعة هو مجموع العزوم مقسوماً على مجموع الأوزان.\n\nبعد تغيير المعدات تبدأ من آخر سجل وزن واتزان (Weight and balance record) ساري: الوزن الفارغ وعزمه. ثم:\n\nالوزن الجديد يساوي القديم مضافاً إليه أوزان ما رُكّب، مطروحاً منه أوزان ما أُزيل.\n\nوالعزم الجديد يساوي القديم مضافاً إليه عزوم ما رُكّب، مطروحاً منه عزوم ما أُزيل.\n\nومركز ثقل الوزن الفارغ (Empty-weight CG, ATA 08) الجديد هو العزم الجديد مقسوماً على الوزن الجديد.\n\nأما نقل معدة من مكان إلى آخر فهو إزالة عند الذراع القديمة وإضافة عند الذراع الجديدة: الوزن لا يتغير، والعزم يتغير.",
+   "text_en": "The arm is the horizontal distance from the datum to the center of gravity of an item of equipment; it is positive aft of the datum and negative ahead of it in the convention FAA handbooks use, so follow the convention of your airplane's manual. The moment is the weight multiplied by the arm. The center of gravity of any group of items is the sum of the moments divided by the sum of the weights.\n\nAfter an equipment change, you start from the last current weight and balance record: the empty weight and its moment. Then:\n\nThe new weight equals the old weight plus the weights of what was installed, minus the weights of what was removed.\n\nThe new moment equals the old moment plus the moments of what was installed, minus the moments of what was removed.\n\nThe new empty-weight center of gravity (ATA 08) is the new moment divided by the new weight.\n\nRelocating an item from one place to another is a removal at the old arm and an addition at the new arm: the weight does not change, but the moment does."
   },
   {
    "type": "diagram",
    "diagram": "weight_balance_cg",
-   "caption": "كل وزن مضروب في ذراعه من نقطة الإسناد يعطي عزماً، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي مركز الثقل."
+   "caption": "كل وزن مضروب في ذراعه من نقطة الإسناد يعطي عزماً، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي مركز الثقل.",
+   "caption_en": "Each weight multiplied by its arm from the datum gives a moment, and the sum of the moments divided by the sum of the weights gives the center of gravity."
   },
   {
    "type": "text",
    "heading": "من أين تأتي الأرقام؟",
-   "text": "وزن كل معدة وذراعها من مصدر موثوق: قائمة المعدات (Equipment list, ATA 08) في القسم السادس من دليل الطائرة للمعدات الأصلية، ووثائق التركيب أو شهادة النوع الإضافية للمعدات الجديدة. ولا تنسَ ما يرافق المعدة: الحامل والبراغي والأسلاك والهوائي والكابل، فهي وزن حقيقي قد يكون في مكان آخر بذراع أخرى.\n\nإن لم يُعرف وزن قطعة فزنها على ميزان معاير، وقِس ذراعها أفقياً من نقطة الإسناد والطائرة مسوّاة. ونقطة الإسناد وحدود مركز الثقل (CG limits) لطائرتك تأتيان من صحيفة بيانات شهادة النوع ودليلها، لا من الذاكرة. وإن تراكمت التغييرات حتى صار الحساب غير موثوق، أو ضاع السجل، فأعد الوزن الفعلي كما في الدرس E022."
+   "heading_en": "Where do the numbers come from?",
+   "text": "وزن كل معدة وذراعها من مصدر موثوق: قائمة المعدات (Equipment list, ATA 08) في القسم السادس من دليل الطائرة للمعدات الأصلية، ووثائق التركيب أو شهادة النوع الإضافية للمعدات الجديدة. ولا تنسَ ما يرافق المعدة: الحامل والبراغي والأسلاك والهوائي والكابل، فهي وزن حقيقي قد يكون في مكان آخر بذراع أخرى.\n\nإن لم يُعرف وزن قطعة فزنها على ميزان معاير، وقِس ذراعها أفقياً من نقطة الإسناد والطائرة مسوّاة. ونقطة الإسناد وحدود مركز الثقل (CG limits) لطائرتك تأتيان من صحيفة بيانات شهادة النوع ودليلها، لا من الذاكرة. وإن تراكمت التغييرات حتى صار الحساب غير موثوق، أو ضاع السجل، فأعد الوزن الفعلي كما في الدرس E022.",
+   "text_en": "The weight and arm of each item come from a reliable source: the equipment list (ATA 08) in Section Six of the airplane's manual for the original equipment, and the installation documents or the supplemental type certificate for new equipment. Do not forget what comes with the equipment: the mounting tray, the screws, the wiring, the antenna and the cable, which are real weight that may sit in another place with a different arm.\n\nIf the weight of an item is not known, weigh it on a calibrated scale, and measure its arm horizontally from the datum with the airplane leveled. The datum and the CG limits for your airplane come from the type certificate data sheet and its manual, not from memory. If changes have piled up until the calculation is no longer reliable, or the record has been lost, reweigh the airplane as in lesson E022."
   },
   {
    "type": "steps",
    "title": "خطوات الحساب والتسجيل",
+   "title_en": "Steps for calculating and recording",
    "items": [
     "خذ آخر سجل وزن واتزان ساري، وتأكد أنه يعتمد تعريف الوزن الفارغ نفسه الذي في دليل طائرتك.",
     "اكتب جدولاً لكل معدة أُزيلت: وزنها وذراعها وعزمها، بإشارة الذراع الصحيحة.",
@@ -50,11 +65,21 @@
     "احسب الحمولة المفيدة (Useful load, ATA 08) الجديدة: أقصى وزن مسموح مطروحاً منه الوزن الفارغ الجديد.",
     "تأكد أن أقصى تحميل أمامي وأقصى تحميل خلفي ما زالا ضمن حدود مركز الثقل، بفحص التحميل الأسوأ (Adverse-loading check, ATA 08) إن لزم.",
     "حدّث قائمة المعدات، واكتب السجل الجديد بتاريخه وتوقيعك، وعلّم السجل القديم بأنه حُلّ محله."
+   ],
+   "items_en": [
+    "Take the last current weight and balance record, and confirm it uses the same empty weight definition as your airplane's manual.",
+    "Make a table of every item removed: its weight, arm and moment, with the correct sign on the arm.",
+    "Make a table of every item installed, with its accessories; a relocated item goes in both tables.",
+    "Add and subtract the weights and moments, calculate the new empty-weight center of gravity, and check the calculation a second time.",
+    "Calculate the new useful load (ATA 08): the maximum allowed weight minus the new empty weight.",
+    "Confirm that the most forward loading and the most aft loading are still within the center of gravity limits, with an adverse-loading check (ATA 08) if needed.",
+    "Update the equipment list, write the new record with its date and your signature, and mark the old record as superseded."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: معدات يغيّر تركيبها أو نقلها مركز الثقل، من البطارية عند الجدار الناري إلى اللوحة وحجرة الأمتعة وجهاز ELT في الذيل",
+   "label_en": "Show on the airplane: equipment whose installation or relocation changes the center of gravity, from the battery at the firewall to the panel, the baggage compartment and the ELT in the tail",
    "parts": [
     "battery",
     "firewall",
@@ -67,28 +92,38 @@
   {
    "type": "text",
    "heading": "إلى أين يتحرك مركز الثقل؟",
-   "text": "قبل أن تحسب، توقّع الاتجاه، فهذا يكشف أخطاء الإشارة. إزالة وزن أمام مركز الثقل تنقله إلى الخلف، وإزالة وزن خلفه تنقله إلى الأمام. إضافة وزن أمامه تنقله إلى الأمام، وإضافة وزن خلفه تنقله إلى الخلف. وإضافة وزن عند مركز الثقل تماماً تزيد الوزن ولا تحرك المركز. وكلما بعدت المعدة عن مركز الثقل كبر أثرها، لأن العزم يكبر مع الذراع.\n\nفي مثال التحديث: إزالة المضخات من علبة الملحقات وراء المحرك، والأجهزة القديمة من اللوحة، ونقل جهاز إلى الذيل، كلها تدفع مركز الثقل نحو الخلف؛ أما الجهاز الاحتياطي والإلكترونيات الجديدة في اللوحة فتدفعه نحو الأمام. فالاتجاه الصافي يتوقف على الفرق بين ما أُزيل وما رُكّب في المقدمة. توقّع اتجاه كل بند وحده، وتأكد أن إشارة عزمه في الجدول تطابق توقعك؛ فإن لم تطابقه فابحث عن خطأ في الإشارة أو في جمع العزوم."
+   "heading_en": "Which way does the center of gravity move?",
+   "text": "قبل أن تحسب، توقّع الاتجاه، فهذا يكشف أخطاء الإشارة. إزالة وزن أمام مركز الثقل تنقله إلى الخلف، وإزالة وزن خلفه تنقله إلى الأمام. إضافة وزن أمامه تنقله إلى الأمام، وإضافة وزن خلفه تنقله إلى الخلف. وإضافة وزن عند مركز الثقل تماماً تزيد الوزن ولا تحرك المركز. وكلما بعدت المعدة عن مركز الثقل كبر أثرها، لأن العزم يكبر مع الذراع.\n\nفي مثال التحديث: إزالة المضخات من علبة الملحقات وراء المحرك، والأجهزة القديمة من اللوحة، ونقل جهاز إلى الذيل، كلها تدفع مركز الثقل نحو الخلف؛ أما الجهاز الاحتياطي والإلكترونيات الجديدة في اللوحة فتدفعه نحو الأمام. فالاتجاه الصافي يتوقف على الفرق بين ما أُزيل وما رُكّب في المقدمة. توقّع اتجاه كل بند وحده، وتأكد أن إشارة عزمه في الجدول تطابق توقعك؛ فإن لم تطابقه فابحث عن خطأ في الإشارة أو في جمع العزوم.",
+   "text_en": "Before you calculate, predict the direction, because that catches sign errors. Removing weight ahead of the center of gravity moves it aft, and removing weight behind it moves it forward. Adding weight ahead of it moves it forward, and adding weight behind it moves it aft. Adding weight exactly at the center of gravity increases the weight without moving the center. The farther the item is from the center of gravity, the greater its effect, because the moment grows with the arm.\n\nIn the upgrade example: removing the pumps from the accessory housing at the rear of the engine and the old instruments from the panel, and relocating a unit to the tail, all push the center of gravity aft; the standby instrument and the new avionics in the panel push it forward. So the net direction depends on the difference between what was removed and what was installed up front. Predict the direction of each item on its own, and confirm that the sign of its moment in the table matches your prediction; if it does not, look for an error in the sign or in adding up the moments."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مركز ثقل خلفي يغيّر طيران الطائرة",
-   "text": "كلما اقترب مركز الثقل من حده الخلفي قل الاستقرار الطولي، وصار التعافي من الانهيار أصعب، وقد يصير مستحيلاً خارج الحد. الطيار لا يرى ذلك على الأرض؛ يثق بأرقامك. لذلك لا تقرّب الحساب ولا تؤجل تحديث السجل، وإن خرجت الطائرة عن حدودها في تحميل ممكن فالحل بيانات معتمدة: صابورة (Ballast, ATA 08) ثابتة مركّبة ومعلّمة، أو قيد تحميل بلوحة إرشادية، لا تجاهل المشكلة."
+   "title_en": "An aft center of gravity changes how the airplane flies",
+   "text": "كلما اقترب مركز الثقل من حده الخلفي قل الاستقرار الطولي، وصار التعافي من الانهيار أصعب، وقد يصير مستحيلاً خارج الحد. الطيار لا يرى ذلك على الأرض؛ يثق بأرقامك. لذلك لا تقرّب الحساب ولا تؤجل تحديث السجل، وإن خرجت الطائرة عن حدودها في تحميل ممكن فالحل بيانات معتمدة: صابورة (Ballast, ATA 08) ثابتة مركّبة ومعلّمة، أو قيد تحميل بلوحة إرشادية، لا تجاهل المشكلة.",
+   "text_en": "The closer the center of gravity gets to its aft limit, the less longitudinal stability there is, and stall recovery becomes harder; beyond the limit it may become impossible. The pilot cannot see this on the ground; they trust your numbers. So do not round off the calculation and do not put off updating the record. If the airplane goes outside its limits in a possible loading, the fix is approved data: fixed ballast (ATA 08), installed and marked, or a loading restriction with a placard, not ignoring the problem."
   },
   {
    "type": "text",
    "heading": "الوثائق",
-   "text": "سجل الوزن والاتزان (Weight and balance record, ATA 08) وقائمة المعدات جزء من وثائق الطائرة التي يعتمد عليها الطيار، فيبقيان مع دليل الطائرة. والتركيب نفسه يُسجَّل في سجل الصيانة كأي عمل، وإن كان تعديلاً كبيراً (Major alteration) ففي نموذج FAA يُوثَّق عادة على Form 337 كما في الدرس E007. والحد الأقصى للوزن لا يتغير بتغيير المعدات: أقصى وزن للإقلاع والهبوط في الفئة العادية حسب دليل المعلومات {{fact:weight.max_takeoff_landing}}، وفي فئة utility {{fact:weight.utility_takeoff}}، فكل رطل يضاف إلى الوزن الفارغ يُنقص الحمولة المفيدة بقدره. وأنظمة سلطة الطيران المدني العراقية قد تختلف في الشكل والإجراء."
+   "heading_en": "The documents",
+   "text": "سجل الوزن والاتزان (Weight and balance record, ATA 08) وقائمة المعدات جزء من وثائق الطائرة التي يعتمد عليها الطيار، فيبقيان مع دليل الطائرة. والتركيب نفسه يُسجَّل في سجل الصيانة كأي عمل، وإن كان تعديلاً كبيراً (Major alteration) ففي نموذج FAA يُوثَّق عادة على Form 337 كما في الدرس E007. والحد الأقصى للوزن لا يتغير بتغيير المعدات: أقصى وزن للإقلاع والهبوط في الفئة العادية حسب دليل المعلومات {{fact:weight.max_takeoff_landing}}، وفي فئة utility {{fact:weight.utility_takeoff}}، فكل رطل يضاف إلى الوزن الفارغ يُنقص الحمولة المفيدة بقدره. وأنظمة سلطة الطيران المدني العراقية قد تختلف في الشكل والإجراء.",
+   "text_en": "The weight and balance record (ATA 08) and the equipment list are part of the airplane documents the pilot relies on, so they stay with the airplane's manual. The installation itself is recorded in the maintenance record like any work, and if it is a major alteration, under the FAA model it is usually documented on Form 337, as in lesson E007. The maximum weight does not change when equipment changes: the maximum takeoff and landing weight in the normal category, according to the Information Manual, is {{fact:weight.max_takeoff_landing}}, and in the utility category {{fact:weight.utility_takeoff}}, so every pound added to the empty weight reduces the useful load by the same amount. Iraqi Civil Aviation Authority regulations may differ in form and procedure."
   },
   {
    "type": "check",
    "q_ar": "نقلت البطارية من الجدار الناري إلى مخروط الذيل دون تغيير وزنها. ماذا يحدث للوزن الفارغ ومركز ثقله؟",
-   "a_ar": "الوزن لا يتغير، لكن مركز الثقل ينتقل إلى الخلف، لأن الوزن نفسه صار على ذراع أطول. تحسبها إزالة عند الذراع القديمة وإضافة عند الجديدة، وتحتاج بيانات معتمدة لنقل كهذا."
+   "q_en": "You relocated the battery from the firewall to the tailcone without changing its weight. What happens to the empty weight and its center of gravity?",
+   "a_ar": "الوزن لا يتغير، لكن مركز الثقل ينتقل إلى الخلف، لأن الوزن نفسه صار على ذراع أطول. تحسبها إزالة عند الذراع القديمة وإضافة عند الجديدة، وتحتاج بيانات معتمدة لنقل كهذا.",
+   "a_en": "The weight does not change, but the center of gravity moves aft, because the same weight is now on a longer arm. You calculate it as a removal at the old arm and an addition at the new one, and a relocation like this needs approved data."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "كل معدة تُركّب أو تُزال أو تُنقل تغيّر الوزن الفارغ أو مركز ثقله أو كليهما. ابدأ من آخر سجل ساري، واجمع الأوزان والعزوم واطرحها بأذرع من مصادر موثوقة وبالإشارة الصحيحة، ولا تنسَ الملحقات. توقّع اتجاه انتقال مركز الثقل قبل الحساب، وتحقق من التحميل الأسوأ، ثم حدّث قائمة المعدات والسجل وعلّم القديم. وأعد الوزن الفعلي حين لا يعود الحساب موثوقاً."
+   "heading_en": "Summary",
+   "text": "كل معدة تُركّب أو تُزال أو تُنقل تغيّر الوزن الفارغ أو مركز ثقله أو كليهما. ابدأ من آخر سجل ساري، واجمع الأوزان والعزوم واطرحها بأذرع من مصادر موثوقة وبالإشارة الصحيحة، ولا تنسَ الملحقات. توقّع اتجاه انتقال مركز الثقل قبل الحساب، وتحقق من التحميل الأسوأ، ثم حدّث قائمة المعدات والسجل وعلّم القديم. وأعد الوزن الفعلي حين لا يعود الحساب موثوقاً.",
+   "text_en": "Every item of equipment that is installed, removed or relocated changes the empty weight, its center of gravity, or both. Start from the last current record, add and subtract weights and moments using arms from reliable sources and with the correct sign, and do not forget the accessories. Predict the direction the center of gravity will move before calculating, check the adverse loading, then update the equipment list and the record and mark the old one. Reweigh the airplane when the calculation is no longer reliable."
   }
  ],
  "key_terms": [
@@ -123,58 +158,98 @@
  "quiz": [
   {
    "q_ar": "أُزيلت معدة تقع أمام مركز ثقل الوزن الفارغ، ولم يُضف شيء. إلى أين ينتقل مركز الثقل؟",
+   "q_en": "An item of equipment located ahead of the empty-weight center of gravity was removed, and nothing was added. Which way does the center of gravity move?",
    "choices_ar": [
     "إلى الأمام",
     "إلى الخلف",
     "لا يتحرك",
     "يتحرك جانبياً"
    ],
+   "choices_en": [
+    "Forward",
+    "Aft",
+    "It does not move",
+    "It moves sideways"
+   ],
    "answer": 1,
-   "explain_ar": "إزالة وزن من أمام مركز الثقل تخفف المقدمة، فينتقل المركز إلى الخلف. هذا التوقع يكشف أخطاء الإشارة في الحساب."
+   "explain_ar": "إزالة وزن من أمام مركز الثقل تخفف المقدمة، فينتقل المركز إلى الخلف. هذا التوقع يكشف أخطاء الإشارة في الحساب.",
+   "explain_en": "Removing weight ahead of the center of gravity lightens the nose, so the center moves aft. This prediction catches sign errors in the calculation."
   },
   {
    "q_ar": "كيف يُحسب مركز ثقل الوزن الفارغ الجديد بعد التغيير؟",
+   "q_en": "How is the new empty-weight center of gravity calculated after the change?",
    "choices_ar": [
     "بمتوسط أذرع المعدات المضافة",
     "بطرح الذراع القديمة من الجديدة",
     "بقسمة العزم الكلي الجديد على الوزن الفارغ الجديد",
     "بضرب الوزن الجديد في الذراع القديمة"
    ],
+   "choices_en": [
+    "By averaging the arms of the added equipment",
+    "By subtracting the old arm from the new one",
+    "By dividing the new total moment by the new empty weight",
+    "By multiplying the new weight by the old arm"
+   ],
    "answer": 2,
-   "explain_ar": "العزم الجديد هو القديم مع عزوم ما أُضيف وبدون عزوم ما أُزيل، ومركز الثقل هو هذا العزم مقسوماً على الوزن الجديد."
+   "explain_ar": "العزم الجديد هو القديم مع عزوم ما أُضيف وبدون عزوم ما أُزيل، ومركز الثقل هو هذا العزم مقسوماً على الوزن الجديد.",
+   "explain_en": "The new moment is the old one plus the moments of what was added and minus the moments of what was removed, and the center of gravity is that moment divided by the new weight."
   },
   {
    "q_ar": "نُقل جهاز من خلف اللوحة إلى مخروط الذيل. كيف يدخل في الحساب؟",
+   "q_en": "A unit was relocated from behind the panel to the tailcone. How does it enter the calculation?",
    "choices_ar": [
     "إزالة عند الذراع القديمة وإضافة عند الذراع الجديدة، فيبقى الوزن ويتغير العزم",
     "لا يدخل لأن الوزن لم يتغير",
     "يُضاف وزنه مرة ثانية فقط",
     "يُطرح وزنه فقط"
    ],
+   "choices_en": [
+    "As a removal at the old arm and an addition at the new arm, so the weight stays the same and the moment changes",
+    "It does not enter, because the weight did not change",
+    "Its weight is only added a second time",
+    "Its weight is only subtracted"
+   ],
    "answer": 0,
-   "explain_ar": "النقل لا يغيّر الوزن الكلي لكنه يغيّر العزم بقدر الوزن مضروباً في فرق الذراعين، فينتقل مركز الثقل."
+   "explain_ar": "النقل لا يغيّر الوزن الكلي لكنه يغيّر العزم بقدر الوزن مضروباً في فرق الذراعين، فينتقل مركز الثقل.",
+   "explain_en": "Relocation does not change the total weight, but it changes the moment by the weight times the difference between the two arms, so the center of gravity moves."
   },
   {
    "q_ar": "عند حساب تركيب جهاز جديد، ما الذي يُنسى كثيراً؟",
+   "q_en": "When calculating the installation of a new unit, what is often forgotten?",
    "choices_ar": [
     "لون الجهاز",
     "رقم الرحلة القادمة",
     "اسم صانع الطائرة",
     "الحامل والبراغي والأسلاك والهوائي والكابل المرافقة له، وقد تكون في أماكن بأذرع مختلفة"
    ],
+   "choices_en": [
+    "The color of the unit",
+    "The number of the next flight",
+    "The name of the airplane's manufacturer",
+    "The mounting tray, screws, wiring, antenna and cable that come with it, which may be in places with different arms"
+   ],
    "answer": 3,
-   "explain_ar": "الملحقات وزن حقيقي، وقد يقع الهوائي على الظهر والكابل على طول الجسم، فلكل منها ذراعه وعزمه."
+   "explain_ar": "الملحقات وزن حقيقي، وقد يقع الهوائي على الظهر والكابل على طول الجسم، فلكل منها ذراعه وعزمه.",
+   "explain_en": "Accessories are real weight, and the antenna may sit on top of the fuselage and the cable along its length, so each has its own arm and moment."
   },
   {
    "q_ar": "بعد الحساب تبيّن أن أقصى تحميل خلفي ممكن يخرج بمركز الثقل عن حده الخلفي. ما التصرف الصحيح؟",
+   "q_en": "After the calculation, it turns out that the most aft possible loading puts the center of gravity beyond its aft limit. What is the right action?",
    "choices_ar": [
     "تسجيل الأرقام كما هي وترك القرار للطيار",
     "تقريب الذراع حتى يدخل ضمن الحد",
     "معالجة ذلك ببيانات معتمدة، مثل صابورة ثابتة معلّمة أو قيد تحميل بلوحة إرشادية، وتسجيله",
     "تخفيض الوزن الأقصى في الدليل بخط اليد"
    ],
+   "choices_en": [
+    "Record the numbers as they are and leave the decision to the pilot",
+    "Round off the arm until it falls within the limit",
+    "Deal with it using approved data, such as marked fixed ballast or a loading restriction with a placard, and record it",
+    "Lower the maximum weight in the manual by hand"
+   ],
    "answer": 2,
-   "explain_ar": "خروج مركز الثقل عن حده في تحميل ممكن خطر على الاستقرار. الحل يكون ببيانات معتمدة ويُسجَّل ويُعلَّم، لا بتعديل الأرقام أو الدليل."
+   "explain_ar": "خروج مركز الثقل عن حده في تحميل ممكن خطر على الاستقرار. الحل يكون ببيانات معتمدة ويُسجَّل ويُعلَّم، لا بتعديل الأرقام أو الدليل.",
+   "explain_en": "A center of gravity beyond its limit in a possible loading is a danger to stability. The fix is made with approved data, and it is recorded and marked, not by changing the numbers or the manual."
   }
  ],
  "sources": [

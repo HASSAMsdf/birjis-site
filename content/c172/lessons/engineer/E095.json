@@ -18,26 +18,39 @@
   "أن يقارن أعطال النظامين وطريقة ظهورها، وبنود فحص كل منهما.",
   "أن يميّز أي طائرة 172 تحمل نظام فاكيوم وأيها لا تحمله، ويحيل التفاصيل الخاصة بسنة الصنع إلى سجلات الطائرة."
  ],
+ "objectives_en": [
+  "Explain how the vacuum system drives the attitude and heading gyros in the analog 172, and its components from the pump to the filter, the regulator and the gauge.",
+  "Explain how the AHRS computes attitude and heading in the G1000 NXi-style panel without any spinning parts.",
+  "Compare the faults of the two systems and how they show up, and the inspection items for each.",
+  "Tell which 172 airplanes carry a vacuum system and which do not, and refer details specific to the year of manufacture to the airplane's records."
+ ],
  "summary_ar": "مقارنة لمهندس الصيانة بين نظام الفاكيوم الذي يدير الجيروسكوبات في سيسنا 172 التناظرية ونظام AHRS الإلكتروني في لوحة G1000 NXi: المكونات، وطريقة ظهور الأعطال، وبنود الفحص، وما يتغير حسب سنة الصنع والتجهيز.",
+ "summary_en": "A comparison for the maintenance engineer between the vacuum system that drives the gyros in the analog Cessna 172 and the electronic AHRS in the G1000 NXi panel: the components, how faults show up, the inspection items, and what changes with the year of manufacture and the equipment installed.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر طائرتان 172S: الأولى بعدادات تناظرية من منتصف العقد الأول من هذا القرن، والثانية بلوحة G1000 NXi-style مسلَّمة بعد {{fact:cockpit.gi275_after}}. المالك يسأل: لماذا تتضمن خطة صيانة الأولى مضخات ومرشحات، والثانية لا؟ الجواب في مصدر معلومات الموقف والاتجاه. الأولى تديرها مضخات فاكيوم (Vacuum pump, ATA 37) وجيروسكوبات دوارة تبلى، والثانية تحسبها مستشعرات إلكترونية بلا أجزاء متحركة. والفرق يغير طريقة الفحص وطريقة ظهور العطل. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "في الهنجر طائرتان 172S: الأولى بعدادات تناظرية من منتصف العقد الأول من هذا القرن، والثانية بلوحة G1000 NXi-style مسلَّمة بعد {{fact:cockpit.gi275_after}}. المالك يسأل: لماذا تتضمن خطة صيانة الأولى مضخات ومرشحات، والثانية لا؟ الجواب في مصدر معلومات الموقف والاتجاه. الأولى تديرها مضخات فاكيوم (Vacuum pump, ATA 37) وجيروسكوبات دوارة تبلى، والثانية تحسبها مستشعرات إلكترونية بلا أجزاء متحركة. والفرق يغير طريقة الفحص وطريقة ظهور العطل. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "In the hangar are two 172S airplanes: the first with analog gauges from the middle of the first decade of this century, and the second with a G1000 NXi-style panel delivered after {{fact:cockpit.gi275_after}}. The owner asks: why does the maintenance plan for the first include pumps and filters, and the second does not? The answer lies in the source of attitude and heading information. In the first, it is driven by vacuum pumps (ATA 37) and spinning gyros that wear out; in the second, it is computed by electronic sensors with no moving parts. The difference changes how the systems are inspected and how faults show up. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on instrument systems, the PHAK, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "نظام الفاكيوم في الطائرة التناظرية",
-   "text": "نظام الفاكيوم (Vacuum system, ATA 37) في 172S التناظرية يبدأ بمضختي فاكيوم جافتين يديرهما المحرك من علبة الملحقات. تسحب المضختان الهواء من المقصورة عبر مرشح هواء الجيروسكوبات (Central air filter, ATA 37)، ثم عبر مؤشر الموقف (Attitude indicator, ATA 34) ومؤشر الاتجاه (Heading indicator, ATA 34)، فيصطدم تيار الهواء بريش العجلة الدوارة داخل كل جهاز فيديرها. ومنظم الفاكيوم (Vacuum regulator, ATA 37) يحد الفرق في الضغط حتى لا يدور الجيروسكوب أسرع مما يحتمل.\n\nويعرض مقياس الفاكيوم (Suction gauge, ATA 37) هذا الفرق، ويذكر PHAK مدى نموذجياً {{fact:vac.normal}}؛ والمرجع لطائرتك دليلها. ويضيء تنبيه L VAC أو VAC R حين ينخفض فاكيوم إحدى المضختين تحت {{fact:vac.low_annunciation}}، فتعرف أي جهة تعطلت. أما منسق الانعطاف (Turn coordinator, ATA 34) فجيروسكوبه كهربائي، فيبقى مرجعاً إن تعطل الفاكيوم كله.\n\nوالطرازات الأقدم مثل 172N و172P فيها نظام فاكيوم أيضاً، لكن عدد المضخات ونوعها ومواضع المقياس والتنبيه تختلف، فارجع لدليل الطراز."
+   "heading_en": "The vacuum system in the analog airplane",
+   "text": "نظام الفاكيوم (Vacuum system, ATA 37) في 172S التناظرية يبدأ بمضختي فاكيوم جافتين يديرهما المحرك من علبة الملحقات. تسحب المضختان الهواء من المقصورة عبر مرشح هواء الجيروسكوبات (Central air filter, ATA 37)، ثم عبر مؤشر الموقف (Attitude indicator, ATA 34) ومؤشر الاتجاه (Heading indicator, ATA 34)، فيصطدم تيار الهواء بريش العجلة الدوارة داخل كل جهاز فيديرها. ومنظم الفاكيوم (Vacuum regulator, ATA 37) يحد الفرق في الضغط حتى لا يدور الجيروسكوب أسرع مما يحتمل.\n\nويعرض مقياس الفاكيوم (Suction gauge, ATA 37) هذا الفرق، ويذكر PHAK مدى نموذجياً {{fact:vac.normal}}؛ والمرجع لطائرتك دليلها. ويضيء تنبيه L VAC أو VAC R حين ينخفض فاكيوم إحدى المضختين تحت {{fact:vac.low_annunciation}}، فتعرف أي جهة تعطلت. أما منسق الانعطاف (Turn coordinator, ATA 34) فجيروسكوبه كهربائي، فيبقى مرجعاً إن تعطل الفاكيوم كله.\n\nوالطرازات الأقدم مثل 172N و172P فيها نظام فاكيوم أيضاً، لكن عدد المضخات ونوعها ومواضع المقياس والتنبيه تختلف، فارجع لدليل الطراز.",
+   "text_en": "The vacuum system (ATA 37) in the analog 172S starts with two dry vacuum pumps driven by the engine from the accessory housing. The pumps draw air from the cabin through the central gyro air filter (ATA 37), then through the attitude indicator (ATA 34) and the heading indicator (ATA 34), where the airflow strikes the buckets of the spinning wheel inside each instrument and turns it. The vacuum regulator (ATA 37) limits the pressure difference so the gyro does not spin faster than it can take.\n\nThe suction gauge (ATA 37) shows this difference, and the PHAK gives a typical range of {{fact:vac.normal}}; the reference for your airplane is its own manual. The L VAC or VAC R annunciator lights when the vacuum of one of the pumps drops below {{fact:vac.low_annunciation}}, so you know which side has failed. The turn coordinator (ATA 34), however, has an electric gyro, so it remains a reference if the whole vacuum system fails.\n\nOlder models such as the 172N and 172P also have a vacuum system, but the number and type of pumps and the locations of the gauge and the annunciator differ, so refer to the manual for the model."
   },
   {
    "type": "diagram",
    "diagram": "vacuum_system",
-   "caption": "في اللوحة التناظرية: الهواء يدخل عبر المرشح، ويمر في مؤشري الموقف والاتجاه فيدير جيروسكوبيهما، ثم يخرج من المضختين، والمنظم يحد الفاكيوم."
+   "caption": "في اللوحة التناظرية: الهواء يدخل عبر المرشح، ويمر في مؤشري الموقف والاتجاه فيدير جيروسكوبيهما، ثم يخرج من المضختين، والمنظم يحد الفاكيوم.",
+   "caption_en": "In the analog panel: air enters through the filter, passes through the attitude and heading indicators and spins their gyros, then leaves through the two pumps, and the regulator limits the vacuum."
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مؤشر الموقف ومؤشر الاتجاه ومنسق الانعطاف ومقياس الفاكيوم ولوحة التنبيهات",
+   "label_en": "In the analog panel: the attitude indicator, the heading indicator, the turn coordinator, the suction gauge and the annunciator panel",
    "panel": "classic",
    "hotspots": [
     "ai",
@@ -50,11 +63,14 @@
   {
    "type": "text",
    "heading": "AHRS: موقف بلا أجزاء دوارة",
-   "text": "في لوحة G1000 NXi-style يأتي الموقف والاتجاه الرئيسيان من نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34)، لا من الفاكيوم. داخله مستشعرات ذات حالة صلبة (Solid-state sensor) تقيس معدل الدوران حول المحاور الثلاثة والتسارع على امتدادها، ويحسب منها الحاسوب الموقف باستمرار، ويستعين ببيانات أخرى مثل السرعة الجوية ليصحح انحرافه. والاتجاه يأتيه من مقياس مغناطيسي (Magnetometer, ATA 34) مركّب بعيداً عن مصادر المغناطيسية في الطائرة.\n\nوفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 الاحتياطي ببطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل محل الأجهزة الاحتياطية (Standby flight instruments, ATA 34) الميكانيكية، ولم يعد في الطائرة نظام فاكيوم إطلاقاً. أما طائرات NXi منذ {{fact:nxi.since}} وقبل ذلك فتحمل أجهزة احتياطية ميكانيكية، وتذكر المراجع أن مؤشر الموقف الاحتياطي فيها يديره الفاكيوم بمضخة واحدة، فتبقى في خطة صيانتها مضخة ومرشح؛ والتأكيد من سجلات الطائرة وقائمة معداتها."
+   "heading_en": "AHRS: attitude with no spinning parts",
+   "text": "في لوحة G1000 NXi-style يأتي الموقف والاتجاه الرئيسيان من نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34)، لا من الفاكيوم. داخله مستشعرات ذات حالة صلبة (Solid-state sensor) تقيس معدل الدوران حول المحاور الثلاثة والتسارع على امتدادها، ويحسب منها الحاسوب الموقف باستمرار، ويستعين ببيانات أخرى مثل السرعة الجوية ليصحح انحرافه. والاتجاه يأتيه من مقياس مغناطيسي (Magnetometer, ATA 34) مركّب بعيداً عن مصادر المغناطيسية في الطائرة.\n\nوفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 الاحتياطي ببطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل محل الأجهزة الاحتياطية (Standby flight instruments, ATA 34) الميكانيكية، ولم يعد في الطائرة نظام فاكيوم إطلاقاً. أما طائرات NXi منذ {{fact:nxi.since}} وقبل ذلك فتحمل أجهزة احتياطية ميكانيكية، وتذكر المراجع أن مؤشر الموقف الاحتياطي فيها يديره الفاكيوم بمضخة واحدة، فتبقى في خطة صيانتها مضخة ومرشح؛ والتأكيد من سجلات الطائرة وقائمة معداتها.",
+   "text_en": "In the G1000 NXi-style panel, primary attitude and heading come from the Attitude and Heading Reference System (AHRS) (ATA 34), not from vacuum. Inside it are solid-state sensors that measure the rate of rotation about the three axes and the acceleration along them; the computer continuously calculates attitude from them, and uses other data, such as airspeed, to correct its drift. Heading comes from a magnetometer (ATA 34) mounted away from the magnetic sources in the airplane.\n\nIn airplanes delivered after {{fact:cockpit.gi275_after}}, the GI 275 standby instrument, with its internal battery that keeps it running for at least {{fact:elec.gi275_batt_min}}, replaced the mechanical standby flight instruments (ATA 34), and there is no longer any vacuum system in the airplane at all. NXi airplanes from {{fact:nxi.since}} up to then, however, carry mechanical standby instruments, and references state that their standby attitude indicator is vacuum-driven by a single pump, so a pump and a filter remain in their maintenance plan; confirm this from the airplane's records and its equipment list."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشات والجهاز الاحتياطي، وعلبة الملحقات حيث تُركّب مضخات الفاكيوم في الطائرة التناظرية",
+   "label_en": "Show on the airplane: the displays and the standby instrument, and the accessory housing where the vacuum pumps are mounted on the analog airplane",
    "parts": [
     "g1000_displays_gi275",
     "accessory_housing",
@@ -65,11 +81,14 @@
   {
    "type": "text",
    "heading": "كيف يظهر العطل في كل نظام؟",
-   "text": "عطل الفاكيوم خبيث: حين يضعف الفاكيوم يتباطأ الجيروسكوب، فيميل مؤشر الموقف ببطء أو ينحرف مؤشر الاتجاه دون علم أو إنذار على الجهاز نفسه غالباً. الدليل الوحيد مقياس الفاكيوم والتنبيه ومقارنة الأجهزة. والمضخة الجافة قد تتعطل فجأة دون مقدمات حين تنكسر ريشها.\n\nأما نظام AHRS فيراقب نفسه: إن فقد بياناته أو شك فيها ظهرت علامة X حمراء (Red X, ATA 31) على الموقف أو الاتجاه، وقد يتعطل الاتجاه وحده إن فقد بيانات المقياس المغناطيسي. لكن الاتجاه قد يخطئ دون علامة إن تغيرت البيئة المغناطيسية حول المقياس، كقطعة فولاذية أو سلك جديد يحمل تياراً قريباً منه."
+   "heading_en": "How does a fault show up in each system?",
+   "text": "عطل الفاكيوم خبيث: حين يضعف الفاكيوم يتباطأ الجيروسكوب، فيميل مؤشر الموقف ببطء أو ينحرف مؤشر الاتجاه دون علم أو إنذار على الجهاز نفسه غالباً. الدليل الوحيد مقياس الفاكيوم والتنبيه ومقارنة الأجهزة. والمضخة الجافة قد تتعطل فجأة دون مقدمات حين تنكسر ريشها.\n\nأما نظام AHRS فيراقب نفسه: إن فقد بياناته أو شك فيها ظهرت علامة X حمراء (Red X, ATA 31) على الموقف أو الاتجاه، وقد يتعطل الاتجاه وحده إن فقد بيانات المقياس المغناطيسي. لكن الاتجاه قد يخطئ دون علامة إن تغيرت البيئة المغناطيسية حول المقياس، كقطعة فولاذية أو سلك جديد يحمل تياراً قريباً منه.",
+   "text_en": "A vacuum failure is insidious: when vacuum weakens, the gyro slows down, so the attitude indicator slowly tilts or the heading indicator drifts, usually without any flag or warning on the instrument itself. The only clues are the suction gauge, the annunciator and cross-checking the instruments. A dry pump can also fail suddenly, without warning, when its vanes break.\n\nThe AHRS, on the other hand, monitors itself: if it loses its data or doubts it, a red X (ATA 31) appears over the attitude or the heading, and heading alone may fail if it loses the magnetometer data. But heading can be wrong without any flag if the magnetic environment around the magnetometer changes, such as a steel part or a new current-carrying wire close to it."
   },
   {
    "type": "steps",
    "title": "بنود الفحص في كل نظام",
+   "title_en": "Inspection items for each system",
    "items": [
     "الفاكيوم: افحص خراطيم النظام بحثاً عن التشقق والانضغاط والوصلات المرتخية، فالتسرب يُضعف الفاكيوم.",
     "الفاكيوم: استبدل مرشح هواء الجيروسكوبات وشبكات مداخل الأجهزة حسب الجدول، وأكثر في جو مغبر أو مع التدخين في المقصورة.",
@@ -77,17 +96,28 @@
     "الفاكيوم: عند تركيب مضخة اتبع تعليمات صانعها حرفياً، ولا تستعمل مواد إحكام قد يدخل فتاتها إليها، وافحص قارنة الإدارة.",
     "AHRS: افحص تثبيت الوحدة واستواءها، وموصلاتها، وتبريد الإلكترونيات خلف اللوحة.",
     "AHRS: لا تركّب قطعة مغناطيسية أو سلكاً جديداً قرب المقياس المغناطيسي، وبعد استبدال أي وحدة نفّذ المعايرة واختبارات ما بعد التركيب حسب دليل صيانة النظام."
+   ],
+   "items_en": [
+    "Vacuum: inspect the system hoses for cracking, collapse and loose connections, because a leak weakens the vacuum.",
+    "Vacuum: replace the central gyro air filter and the instrument inlet screens on schedule, and more often in dusty conditions or when people smoke in the cabin.",
+    "Vacuum: watch the gauge reading during the ground run, and adjust or replace the regulator only by the approved method.",
+    "Vacuum: when installing a pump, follow its manufacturer's instructions to the letter, do not use sealants whose fragments could get into it, and inspect the drive coupling.",
+    "AHRS: inspect the unit's mounting and leveling, its connectors, and the cooling of the electronics behind the panel.",
+    "AHRS: do not install a magnetic part or a new wire near the magnetometer, and after replacing any unit, carry out the calibration and the post-installation tests according to the system's maintenance manual."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الجيروسكوب يدور بعد الإيقاف",
-   "text": "عجلة الجيروسكوب تبقى تدور مدة بعد إيقاف المحرك، فلا تفك الجهاز أو تنقله أو تقلبه قبل أن تتوقف، فقد يتلف أو يؤذيك. والوحدات الإلكترونية حساسة للكهرباء الساكنة، فاستعمل سوار التأريض حسب الدليل. وفحص الفاكيوم في التشغيل الأرضي يعني مروحة تدور: ابقَ خارج منطقتها."
+   "title_en": "The gyro keeps spinning after shutdown",
+   "text": "عجلة الجيروسكوب تبقى تدور مدة بعد إيقاف المحرك، فلا تفك الجهاز أو تنقله أو تقلبه قبل أن تتوقف، فقد يتلف أو يؤذيك. والوحدات الإلكترونية حساسة للكهرباء الساكنة، فاستعمل سوار التأريض حسب الدليل. وفحص الفاكيوم في التشغيل الأرضي يعني مروحة تدور: ابقَ خارج منطقتها.",
+   "text_en": "The gyro wheel keeps spinning for some time after the engine is shut down, so do not remove, move or tip the instrument before it stops, because it may be damaged or hurt you. Electronic units are sensitive to static electricity, so use a grounding wrist strap as the manual directs. Checking the vacuum during a ground run means a turning propeller: stay out of its area."
   },
   {
    "type": "cockpit",
    "label": "في لوحة NXi: مؤشر الموقف ومؤشر الوضع الأفقي والأجهزة الاحتياطية",
+   "label_en": "In the NXi panel: the attitude indicator, the horizontal situation indicator and the standby instruments",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -99,12 +129,16 @@
   {
    "type": "check",
    "q_ar": "طائرة 172S تناظرية: تنبيه VAC R مضاء، ومقياس الفاكيوم في مداه الطبيعي. ما التفسير وما العمل؟",
-   "a_ar": "فاكيوم المضخة اليمنى انخفض، والمضخة اليسرى تحفظ الفاكيوم الكافي للأجهزة. الطائرة فقدت احتياطها، فيُشخَّص العطل، مثل المضخة نفسها أو قارنتها أو خرطومها، ويُصلح ويُسجل قبل الإعادة إلى الخدمة."
+   "q_en": "An analog 172S: the VAC R annunciator is lit, and the suction gauge is in its normal range. What is the explanation and what do you do?",
+   "a_ar": "فاكيوم المضخة اليمنى انخفض، والمضخة اليسرى تحفظ الفاكيوم الكافي للأجهزة. الطائرة فقدت احتياطها، فيُشخَّص العطل، مثل المضخة نفسها أو قارنتها أو خرطومها، ويُصلح ويُسجل قبل الإعادة إلى الخدمة.",
+   "a_en": "The right pump's vacuum has dropped, and the left pump is maintaining enough vacuum for the instruments. The airplane has lost its backup, so the fault, such as the pump itself, its coupling or its hose, is diagnosed, repaired and recorded before return to service."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في 172 التناظرية تدير مضخات الفاكيوم جيروسكوبي الموقف والاتجاه، وفحصها خراطيم ومرشحات ومنظم ومضخات تبلى وتتعطل فجأة. وفي لوحة NXi يحسب نظام AHRS الموقف بمستشعرات ذات حالة صلبة ويأخذ الاتجاه من مقياس مغناطيسي، وفحصه تثبيت وموصلات وبيئة مغناطيسية ومعايرة بعد الاستبدال. وبعد {{fact:cockpit.gi275_after}} لا فاكيوم في الطائرة الجديدة أصلاً. اعرف أولاً ما في طائرتك من سجلاتها."
+   "heading_en": "Summary",
+   "text": "في 172 التناظرية تدير مضخات الفاكيوم جيروسكوبي الموقف والاتجاه، وفحصها خراطيم ومرشحات ومنظم ومضخات تبلى وتتعطل فجأة. وفي لوحة NXi يحسب نظام AHRS الموقف بمستشعرات ذات حالة صلبة ويأخذ الاتجاه من مقياس مغناطيسي، وفحصه تثبيت وموصلات وبيئة مغناطيسية ومعايرة بعد الاستبدال. وبعد {{fact:cockpit.gi275_after}} لا فاكيوم في الطائرة الجديدة أصلاً. اعرف أولاً ما في طائرتك من سجلاتها.",
+   "text_en": "In the analog 172, vacuum pumps drive the attitude and heading gyros, and their inspection covers hoses, filters, a regulator and pumps that wear out and fail suddenly. In the NXi panel, the AHRS computes attitude with solid-state sensors and takes heading from a magnetometer, and its inspection covers mounting, connectors, the magnetic environment and calibration after replacement. After {{fact:cockpit.gi275_after}}, the new airplane has no vacuum at all. First find out from its records what your airplane has."
   }
  ],
  "key_terms": [
@@ -150,58 +184,98 @@
  "quiz": [
   {
    "q_ar": "في طائرة 172S بلوحة NXi مسلَّمة بعد سنة دخول GI 275، من أين يأتي الموقف الرئيسي على الشاشة؟",
+   "q_en": "In a 172S with an NXi panel delivered after the year the GI 275 was introduced, where does the primary attitude on the display come from?",
    "choices_ar": [
     "من جيروسكوب يديره الفاكيوم خلف الشاشة",
     "من نظام AHRS بمستشعرات ذات حالة صلبة",
     "من البوصلة المغناطيسية",
     "من جهاز GPS وحده"
    ],
+   "choices_en": [
+    "From a vacuum-driven gyro behind the display",
+    "From the AHRS, with solid-state sensors",
+    "From the magnetic compass",
+    "From the GPS alone"
+   ],
    "answer": 1,
-   "explain_ar": "الموقف الرئيسي في لوحة NXi يحسبه نظام AHRS بمستشعرات إلكترونية. وفي هذه الطائرات لا يوجد نظام فاكيوم أصلاً، والجهاز الاحتياطي GI 275 إلكتروني ببطارية داخلية."
+   "explain_ar": "الموقف الرئيسي في لوحة NXi يحسبه نظام AHRS بمستشعرات إلكترونية. وفي هذه الطائرات لا يوجد نظام فاكيوم أصلاً، والجهاز الاحتياطي GI 275 إلكتروني ببطارية داخلية.",
+   "explain_en": "Primary attitude in the NXi panel is computed by the AHRS with electronic sensors. These airplanes have no vacuum system at all, and the GI 275 standby instrument is electronic with an internal battery."
   },
   {
    "q_ar": "لماذا يُعد هبوط الفاكيوم في الطائرة التناظرية عطلاً خبيثاً؟",
+   "q_en": "Why is a vacuum drop in the analog airplane considered an insidious failure?",
    "choices_ar": [
     "لأنه يطفئ الشاشات فوراً",
     "لأنه يوقف منسق الانعطاف أيضاً",
     "لأن الجيروسكوب يتباطأ فيخطئ المؤشر ببطء دون علامة على الجهاز نفسه",
     "لأنه يسبب علامة X حمراء لا يفهمها الطيار"
    ],
+   "choices_en": [
+    "Because it turns off the displays immediately",
+    "Because it also stops the turn coordinator",
+    "Because the gyro slows down, so the indicator slowly becomes wrong with no flag on the instrument itself",
+    "Because it causes a red X that the pilot does not understand"
+   ],
    "answer": 2,
-   "explain_ar": "مؤشرا الموقف والاتجاه الفراغيان في اللوحة التناظرية غالباً لا يحملان علامة عطل؛ يضعف دوران العجلة فتتدهور الدقة تدريجياً. الدليل مقياس الفاكيوم والتنبيه ومقارنة الأجهزة، ومنسق الانعطاف كهربائي فيبقى سليماً."
+   "explain_ar": "مؤشرا الموقف والاتجاه الفراغيان في اللوحة التناظرية غالباً لا يحملان علامة عطل؛ يضعف دوران العجلة فتتدهور الدقة تدريجياً. الدليل مقياس الفاكيوم والتنبيه ومقارنة الأجهزة، ومنسق الانعطاف كهربائي فيبقى سليماً.",
+   "explain_en": "The vacuum-driven attitude and heading indicators in the analog panel usually carry no failure flag; the wheel's rotation weakens and accuracy degrades gradually. The clues are the suction gauge, the annunciator and cross-checking the instruments, and the turn coordinator is electric, so it stays sound."
   },
   {
    "q_ar": "بعد تركيب دعامة فولاذية وحزمة أسلاك جديدة قرب المقياس المغناطيسي، اشتكى الطيار من خطأ ثابت في الاتجاه دون علامة X. ما أول ما تشك فيه؟",
+   "q_en": "After a steel bracket and a new wire bundle were installed near the magnetometer, the pilot complained of a constant heading error with no red X. What do you suspect first?",
    "choices_ar": [
     "تغيّر البيئة المغناطيسية حول المقياس، فيلزم إزالة السبب أو المعايرة حسب دليل النظام",
     "عطل في مضخة الفاكيوم",
     "انسداد أنبوب بيتو",
     "خطأ في قاعدة بيانات الملاحة"
    ],
+   "choices_en": [
+    "A change in the magnetic environment around the magnetometer, so the cause must be removed or a calibration done according to the system manual",
+    "A vacuum pump failure",
+    "A blocked pitot tube",
+    "An error in the navigation database"
+   ],
    "answer": 0,
-   "explain_ar": "المقياس المغناطيسي يقرأ المجال حوله، فالفولاذ والتيار القريب يشوهانه دون أن يفقد النظام بياناته، فلا تظهر علامة X. الحل إبعاد المصدر أو معالجته، ثم المعايرة والاختبار حسب دليل صيانة النظام."
+   "explain_ar": "المقياس المغناطيسي يقرأ المجال حوله، فالفولاذ والتيار القريب يشوهانه دون أن يفقد النظام بياناته، فلا تظهر علامة X. الحل إبعاد المصدر أو معالجته، ثم المعايرة والاختبار حسب دليل صيانة النظام.",
+   "explain_en": "The magnetometer reads the field around it, so nearby steel and current distort it without the system losing its data, and no red X appears. The fix is to move or treat the source, then calibrate and test according to the system's maintenance manual."
   },
   {
    "q_ar": "مالك طائرة تناظرية يدخن فيها ويطير في جو مغبر. أي بند من فحص الفاكيوم يستحق اهتماماً أكبر؟",
+   "q_en": "The owner of an analog airplane smokes in it and flies in dusty conditions. Which vacuum inspection item deserves more attention?",
    "choices_ar": [
     "ضغط الإطارات",
     "شمعات الإشعال",
     "مرشح هواء الجيروسكوبات وشبكات مداخل الأجهزة",
     "قاطع تسخين بيتو"
    ],
+   "choices_en": [
+    "Tire pressure",
+    "The spark plugs",
+    "The central gyro air filter and the instrument inlet screens",
+    "The pitot heat circuit breaker"
+   ],
    "answer": 2,
-   "explain_ar": "الفاكيوم يسحب هواء المقصورة عبر الأجهزة، فالدخان والغبار يسدان المرشح ويتلفان محامل الجيروسكوب. لذلك يُستبدل المرشح وتُنظف الشبكات حسب الجدول، وأبكر في الظروف القاسية."
+   "explain_ar": "الفاكيوم يسحب هواء المقصورة عبر الأجهزة، فالدخان والغبار يسدان المرشح ويتلفان محامل الجيروسكوب. لذلك يُستبدل المرشح وتُنظف الشبكات حسب الجدول، وأبكر في الظروف القاسية.",
+   "explain_en": "The vacuum system draws cabin air through the instruments, so smoke and dust clog the filter and damage the gyro bearings. That is why the filter is replaced and the screens are cleaned on schedule, and earlier in harsh conditions."
   },
   {
    "q_ar": "استُبدلت وحدة AHRS في طائرة NXi واختفت علامات X بعد التشغيل. هل انتهى العمل؟",
+   "q_en": "The AHRS unit in an NXi airplane was replaced, and the red X flags disappeared after power-up. Is the job finished?",
    "choices_ar": [
     "نعم، اختفاء العلامات يثبت أن كل شيء سليم",
     "نعم، إن طار الطيار بها رحلة قصيرة",
     "لا، يجب نقل الأجهزة الاحتياطية إلى الفاكيوم",
     "لا، تبقى المعايرة والإعدادات واختبارات ما بعد التركيب حسب دليل صيانة النظام، ثم التسجيل"
    ],
+   "choices_en": [
+    "Yes, the flags disappearing proves everything is sound",
+    "Yes, if the pilot flies it on a short flight",
+    "No, the standby instruments must be moved to vacuum",
+    "No, the calibration, the configuration and the post-installation tests according to the system's maintenance manual remain, then the record entry"
+   ],
    "answer": 3,
-   "explain_ar": "الوحدة قد تعمل وتعطي موقفاً منحرفاً قليلاً إن لم تُعاير على محاور الطائرة. دليل صيانة النظام يحدد ما يلزم بعد الاستبدال، والإعادة إلى الخدمة تأتي بعده."
+   "explain_ar": "الوحدة قد تعمل وتعطي موقفاً منحرفاً قليلاً إن لم تُعاير على محاور الطائرة. دليل صيانة النظام يحدد ما يلزم بعد الاستبدال، والإعادة إلى الخدمة تأتي بعده.",
+   "explain_en": "The unit may work and still give a slightly offset attitude if it was not calibrated to the airplane's axes. The system's maintenance manual specifies what is required after replacement, and return to service comes after that."
   }
  ],
  "sources": [

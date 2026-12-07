@@ -6,7 +6,12 @@
  "order": 96,
  "title_ar": "وحدات G1000 NXi لفني الصيانة",
  "title_en": "G1000 NXi units for maintainers (ATA 23/31/34)",
- "ata": ["31", "23", "34", "22"],
+ "ata": [
+  "31",
+  "23",
+  "34",
+  "22"
+ ],
  "level": "advanced",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,38 +20,69 @@
   "أن يشرح تغذية الوحدات بالطاقة ونواقلها والبطارية الاحتياطية والوضع الاحتياطي للشاشات.",
   "أن يطبّق بنود الفحص المادي للإلكترونيات والأسلاك والهوائيات، ويعرف أن استبدال الوحدات يتبعه ما يحدده دليل صيانة الصانع."
  ],
+ "objectives_en": [
+  "Describe the architecture of the G1000 NXi-style panel in the 172S: the two displays and the remote units behind the panel, what each provides, and where they fall in the ATA chapters.",
+  "Link every red X or displayed fault to the unit that sends its data, so troubleshooting starts at the source, not at the display.",
+  "Explain how the units are powered, their buses, the standby battery and the displays' reversionary mode.",
+  "Apply the physical inspection items for the avionics, the wiring and the antennas, and know that replacing a unit is followed by whatever the manufacturer's maintenance manual specifies."
+ ],
  "summary_ar": "لوحة G1000 NXi-style في سيسنا 172S من منظور فني الصيانة: الشاشتان والوحدات البعيدة ووظائفها، وتغذيتها بالطاقة، والوضع الاحتياطي، وتشخيص علامات X الحمراء من مصدر البيانات، والفحص المادي للأسلاك والهوائيات، وحدود ما يُعمل دون دليل الصانع.",
+ "summary_en": "The G1000 NXi-style panel in the Cessna 172S from the maintenance technician's point of view: the two displays and the remote units and their functions, how they are powered, reversionary mode, troubleshooting red X flags from the data source, the physical inspection of wiring and antennas, and the limits of what can be done without the manufacturer's manual.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "يكتب الطيار في السجل: علامة X حمراء (Red X, ATA 31) على حرارة الزيت، وجهاز الاتصال الأول لا يرسل. الفني قليل الخبرة يفكر فوراً في استبدال الشاشة، لكن الشاشة في هذه اللوحة لا تقيس شيئاً بنفسها؛ هي تعرض ما ترسله وحدات أخرى خلف اللوحة. لذلك يبدأ التشخيص بسؤال: أي وحدة تصدر هذه البيانات؟ هذا الدرس خريطة لتلك الوحدات بكلماتنا، معتمدين كتاب فنيي صيانة هيكل الطائرة (AF) في فصلي الأجهزة والاتصال والملاحة. أما الإجراءات التفصيلية فمكانها دليل صيانة الصانع للنظام، ولا ننقلها هنا."
+   "heading_en": "Why does it matter?",
+   "text": "يكتب الطيار في السجل: علامة X حمراء (Red X, ATA 31) على حرارة الزيت، وجهاز الاتصال الأول لا يرسل. الفني قليل الخبرة يفكر فوراً في استبدال الشاشة، لكن الشاشة في هذه اللوحة لا تقيس شيئاً بنفسها؛ هي تعرض ما ترسله وحدات أخرى خلف اللوحة. لذلك يبدأ التشخيص بسؤال: أي وحدة تصدر هذه البيانات؟ هذا الدرس خريطة لتلك الوحدات بكلماتنا، معتمدين كتاب فنيي صيانة هيكل الطائرة (AF) في فصلي الأجهزة والاتصال والملاحة. أما الإجراءات التفصيلية فمكانها دليل صيانة الصانع للنظام، ولا ننقلها هنا.",
+   "text_en": "The pilot writes in the logbook: a red X (ATA 31) over oil temperature, and the first COM radio does not transmit. An inexperienced technician immediately thinks of replacing the display, but in this panel the display does not measure anything by itself; it shows what other units behind the panel send it. So troubleshooting starts with a question: which unit sends this data? This lesson is a map of those units in our own words, relying on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapters on instruments and on communication and navigation. The detailed procedures belong in the manufacturer's maintenance manual for the system, and we do not reproduce them here."
   },
   {
    "type": "text",
    "heading": "الشاشتان والوحدات البعيدة",
-   "text": "أمام الطيار شاشة الطيران الرئيسية (Primary Flight Display, PFD, ATA 31)، وفي الوسط الشاشة متعددة الوظائف (Multi-Function Display, MFD, ATA 31/34)، وقياس كل منهما {{fact:cockpit.display_size}}. تذكر المراجع أن وحدة الأولى {{fact:cockpit.pfd_unit}} والثانية {{fact:cockpit.mfd_unit}}، والتوزيع الدقيق قيد التحقق. وبينهما لوحة الصوت (Audio panel, ATA 23)، وتذكر المراجع أنها {{fact:cockpit.audio_panel}}.\n\nوخلف اللوحة وفي الجسم وحدات بعيدة، كل منها وحدة قابلة للاستبدال في الخط (Line Replaceable Unit, LRU, ATA 31):\n\nوحدة الإلكترونيات المتكاملة (Integrated avionics unit, ATA 34) تضم أجهزة الاتصال والملاحة واستقبال GPS، وتربط وحدات أخرى بالنظام.\n\nوحدة واجهة المحرك والهيكل (Engine/airframe interface unit, ATA 31) تقرأ حساسات المحرك والوقود والكهرباء، فتغذي شريط مؤشرات المحرك.\n\nحاسوب بيانات الهواء (ADC, ATA 34) يأخذ ضغوط البيتو والضغط الساكن وحرارة الهواء الخارجي، ونظام مرجع الموقف والاتجاه (AHRS, ATA 34) ومعه المقياس المغناطيسي، والمرسل المجيب (Transponder)، وخوادم الطيار الآلي (Autopilot) التي تحرك أسطح التحكم، وأحياناً مستقبل بيانات الطقس.\n\nوتتبادل الوحدات البيانات عبر ناقل البيانات بين الوحدات (Avionics data bus, ATA 31)، فعطل وصلة واحدة قد يُفقد بيانات وحدة كاملة."
+   "heading_en": "The two displays and the remote units",
+   "text": "أمام الطيار شاشة الطيران الرئيسية (Primary Flight Display, PFD, ATA 31)، وفي الوسط الشاشة متعددة الوظائف (Multi-Function Display, MFD, ATA 31/34)، وقياس كل منهما {{fact:cockpit.display_size}}. تذكر المراجع أن وحدة الأولى {{fact:cockpit.pfd_unit}} والثانية {{fact:cockpit.mfd_unit}}، والتوزيع الدقيق قيد التحقق. وبينهما لوحة الصوت (Audio panel, ATA 23)، وتذكر المراجع أنها {{fact:cockpit.audio_panel}}.\n\nوخلف اللوحة وفي الجسم وحدات بعيدة، كل منها وحدة قابلة للاستبدال في الخط (Line Replaceable Unit, LRU, ATA 31):\n\nوحدة الإلكترونيات المتكاملة (Integrated avionics unit, ATA 34) تضم أجهزة الاتصال والملاحة واستقبال GPS، وتربط وحدات أخرى بالنظام.\n\nوحدة واجهة المحرك والهيكل (Engine/airframe interface unit, ATA 31) تقرأ حساسات المحرك والوقود والكهرباء، فتغذي شريط مؤشرات المحرك.\n\nحاسوب بيانات الهواء (ADC, ATA 34) يأخذ ضغوط البيتو والضغط الساكن وحرارة الهواء الخارجي، ونظام مرجع الموقف والاتجاه (AHRS, ATA 34) ومعه المقياس المغناطيسي، والمرسل المجيب (Transponder)، وخوادم الطيار الآلي (Autopilot) التي تحرك أسطح التحكم، وأحياناً مستقبل بيانات الطقس.\n\nوتتبادل الوحدات البيانات عبر ناقل البيانات بين الوحدات (Avionics data bus, ATA 31)، فعطل وصلة واحدة قد يُفقد بيانات وحدة كاملة.",
+   "text_en": "In front of the pilot is the Primary Flight Display (PFD) (ATA 31), and in the center is the Multi-Function Display (MFD) (ATA 31/34); each measures {{fact:cockpit.display_size}}. References state that the first is a {{fact:cockpit.pfd_unit}} unit and the second a {{fact:cockpit.mfd_unit}}; the exact assignment is still being verified. Between them is the audio panel (ATA 23), which references state is a {{fact:cockpit.audio_panel}}.\n\nBehind the panel and in the fuselage are remote units, each of them a Line Replaceable Unit (LRU) (ATA 31):\n\nThe integrated avionics unit (ATA 34) contains the communication and navigation radios and the GPS receiver, and links other units to the system.\n\nThe engine/airframe interface unit (ATA 31) reads the engine, fuel and electrical sensors and feeds the engine indication strip.\n\nThe Air Data Computer (ADC) (ATA 34) takes the pitot and static pressures and the outside air temperature; then there are the Attitude and Heading Reference System (AHRS) (ATA 34) with its magnetometer, the transponder, the autopilot servos that move the control surfaces, and sometimes a weather data receiver.\n\nThe units exchange data over the avionics data bus (ATA 31), so a fault in a single connection can cause the loss of an entire unit's data."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشات والجهاز الاحتياطي، ومفاتيح الطاقة ووحدة توزيعها، ومصادر البيتو والضغط الساكن",
-   "parts": ["g1000_displays_gi275", "master_avionics_switches", "power_distribution_jbox", "pitot_static"],
+   "label_en": "Show on the airplane: the displays and the standby instrument, the power switches and the power distribution unit, and the pitot and static sources",
+   "parts": [
+    "g1000_displays_gi275",
+    "master_avionics_switches",
+    "power_distribution_jbox",
+    "pitot_static"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "الطاقة والوضع الاحتياطي",
-   "text": "تصل الطاقة إلى أغلب الوحدات عبر ناقلي الإلكترونيات بمفتاح AVIONICS، ويبقى المفتاح مطفأ أثناء تشغيل المحرك حمايةً من تذبذب الجهد. وأهم الأجهزة، ومنها شاشة الطيران الرئيسية، على الناقل الأساسي (Essential bus, ATA 24) الذي تغذيه البطارية الاحتياطية (Standby battery) وحده {{fact:elec.stby_batt_min}} على الأقل إن انقطعت الطاقة الرئيسية. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} للجهاز الاحتياطي GI 275 بطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل.\n\nوإن تعطلت شاشة انتقل عرض الطيران والمحرك إلى الأخرى في الوضع الاحتياطي (Reversionary mode)، تلقائياً أو بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. لذلك يبدأ فحص وحدة لا تعمل بقاطعها في اللوحة وبالناقل الذي يغذيها."
+   "heading_en": "Power and reversionary mode",
+   "text": "تصل الطاقة إلى أغلب الوحدات عبر ناقلي الإلكترونيات بمفتاح AVIONICS، ويبقى المفتاح مطفأ أثناء تشغيل المحرك حمايةً من تذبذب الجهد. وأهم الأجهزة، ومنها شاشة الطيران الرئيسية، على الناقل الأساسي (Essential bus, ATA 24) الذي تغذيه البطارية الاحتياطية (Standby battery) وحده {{fact:elec.stby_batt_min}} على الأقل إن انقطعت الطاقة الرئيسية. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} للجهاز الاحتياطي GI 275 بطاريته الداخلية التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل.\n\nوإن تعطلت شاشة انتقل عرض الطيران والمحرك إلى الأخرى في الوضع الاحتياطي (Reversionary mode)، تلقائياً أو بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. لذلك يبدأ فحص وحدة لا تعمل بقاطعها في اللوحة وبالناقل الذي يغذيها.",
+   "text_en": "Power reaches most units through the two avionics buses via the AVIONICS switch, and the switch stays off during engine start to protect against voltage fluctuations. The most important equipment, including the PFD, is on the essential bus (ATA 24), which the standby battery powers alone for at least {{fact:elec.stby_batt_min}} if main power is lost. In airplanes delivered after {{fact:cockpit.gi275_after}}, the GI 275 standby instrument has its own internal battery that keeps it running for at least {{fact:elec.gi275_batt_min}}.\n\nIf a display fails, the flight and engine displays move to the other one in reversionary mode, either automatically or with the red DISPLAY BACKUP button on the audio panel. That is why troubleshooting a unit that does not work starts with its circuit breaker on the panel and the bus that feeds it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشتين ولوحة الصوت وزر العرض الاحتياطي ومفاتيح الطاقة وقواطع الإلكترونيات",
+   "label_en": "Show in the cockpit: the two displays, the audio panel, the display backup button, the power switches and the avionics circuit breakers",
    "panel": "nxi",
-   "hotspots": ["pfd", "mfd", "audio_panel", "display_backup", "avionics_switch", "stby_batt_switch", "cb_ess_bus", "cb_avn_bus1", "cb_avn_bus2"]
+   "hotspots": [
+    "pfd",
+    "mfd",
+    "audio_panel",
+    "display_backup",
+    "avionics_switch",
+    "stby_batt_switch",
+    "cb_ess_bus",
+    "cb_avn_bus1",
+    "cb_avn_bus2"
+   ]
   },
   {
    "type": "steps",
    "title": "تشخيص علامة X حمراء: من المصدر لا من الشاشة",
+   "title_en": "Troubleshooting a red X: from the source, not from the display",
    "items": [
     "حدد البيانات المفقودة: حرارة زيت وحدها؟ كل مؤشرات المحرك؟ السرعة والارتفاع معاً؟ الموقف؟",
     "اربطها بمصدرها: حساس واحد أو وحدة واجهة المحرك، أو حاسوب بيانات الهواء، أو نظام AHRS.",
@@ -54,103 +90,222 @@
     "افحص القاطع والناقل، ثم الموصلات والأسلاك، بالطاقة مطفأة عند الفك والتركيب.",
     "استعمل صفحات الحالة والصيانة في النظام وأدوات التشخيص بالطريقة التي يحددها دليل صيانة الصانع.",
     "لا تبدّل الوحدات بين طائرتين للتجربة إلا إن سمح الدليل، فالبرمجيات والإعدادات خاصة بكل طائرة."
+   ],
+   "items_en": [
+    "Identify the missing data: oil temperature alone? All the engine indications? Airspeed and altitude together? Attitude?",
+    "Link it to its source: a single sensor or the engine interface unit, the Air Data Computer, or the AHRS.",
+    "Loss of a single piece of data from a healthy unit points to the sensor, its wire or its connector; loss of all of a unit's data points to its power, its connection or the unit itself.",
+    "Check the circuit breaker and the bus, then the connectors and wiring, with power off whenever you disconnect or connect anything.",
+    "Use the system's status and maintenance pages and the diagnostic tools in the way the manufacturer's maintenance manual specifies.",
+    "Do not swap units between two airplanes to test them unless the manual allows it, because the software and configuration are specific to each airplane."
    ]
   },
   {
    "type": "text",
    "heading": "استبدال وحدة ليس تركيب قطعة فقط",
-   "text": "كل وحدة تعمل ببرمجيات بإصدار محدد، وبإعدادات تخبرها بتجهيز هذه الطائرة: أي محرك وأي حساسات وأي خيارات. لذلك يتبع استبدال أي وحدة تحميل البرمجيات والإعدادات (Software and configuration loading, ATA 31) والتحقق من توافق الإصدارات، ثم المعايرة واختبارات ما بعد التركيب حسب دليل صيانة الصانع. وحدة AHRS مثلاً تحتاج تثبيتاً مستوياً على محاور الطائرة ومعايرة، والمقياس المغناطيسي حساس لأي قطعة فولاذية تقربه. لا نذكر هنا أرقام القطع ولا خطوات الإعداد؛ مكانها الدليل المعتمد بالمراجعة السارية.\n\nوقاعدة بيانات الملاحة تُحدَّث في دورات منتظمة، وهي مسألة مختلفة عن إصدار برمجيات النظام؛ تحقق ممن يحق له تحميلها حسب أنظمة سلطة الطيران المحلية."
+   "heading_en": "Replacing a unit is not just installing a part",
+   "text": "كل وحدة تعمل ببرمجيات بإصدار محدد، وبإعدادات تخبرها بتجهيز هذه الطائرة: أي محرك وأي حساسات وأي خيارات. لذلك يتبع استبدال أي وحدة تحميل البرمجيات والإعدادات (Software and configuration loading, ATA 31) والتحقق من توافق الإصدارات، ثم المعايرة واختبارات ما بعد التركيب حسب دليل صيانة الصانع. وحدة AHRS مثلاً تحتاج تثبيتاً مستوياً على محاور الطائرة ومعايرة، والمقياس المغناطيسي حساس لأي قطعة فولاذية تقربه. لا نذكر هنا أرقام القطع ولا خطوات الإعداد؛ مكانها الدليل المعتمد بالمراجعة السارية.\n\nوقاعدة بيانات الملاحة تُحدَّث في دورات منتظمة، وهي مسألة مختلفة عن إصدار برمجيات النظام؛ تحقق ممن يحق له تحميلها حسب أنظمة سلطة الطيران المحلية.",
+   "text_en": "Every unit runs software of a specific version, and configuration settings that tell it how this airplane is equipped: which engine, which sensors and which options. So replacing any unit is followed by software and configuration loading (ATA 31) and checking version compatibility, then calibration and post-installation tests according to the manufacturer's maintenance manual. An AHRS unit, for example, needs level mounting aligned with the airplane's axes and a calibration, and the magnetometer is sensitive to any steel part near it. We do not give part numbers or configuration steps here; they belong in the approved manual at its current revision.\n\nThe navigation database is updated in regular cycles, and that is a different matter from the system software version; check who is allowed to load it under the local aviation authority's regulations."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الكهرباء الساكنة والطاقة",
-   "text": "الوحدات حساسة للتفريغ الكهروستاتيكي (Electrostatic discharge, ATA 20): استعمل سوار التأريض، ولا تلمس أطراف الموصلات، واحفظ الوحدة المنزوعة في كيسها الواقي. لا تفك موصلاً أو وحدة والطاقة موصولة. ولا تمسح الشاشات بمذيبات، واستعمل ما يحدده الصانع. وتشغيل الإلكترونيات على الأرض مدة طويلة دون مصدر طاقة خارجي يستنزف البطارية."
+   "title_en": "Static electricity and power",
+   "text": "الوحدات حساسة للتفريغ الكهروستاتيكي (Electrostatic discharge, ATA 20): استعمل سوار التأريض، ولا تلمس أطراف الموصلات، واحفظ الوحدة المنزوعة في كيسها الواقي. لا تفك موصلاً أو وحدة والطاقة موصولة. ولا تمسح الشاشات بمذيبات، واستعمل ما يحدده الصانع. وتشغيل الإلكترونيات على الأرض مدة طويلة دون مصدر طاقة خارجي يستنزف البطارية.",
+   "text_en": "The units are sensitive to electrostatic discharge (ESD) (ATA 20): use a grounding wrist strap, do not touch connector pins, and keep a removed unit in its protective bag. Do not disconnect a connector or a unit with power applied. Do not wipe the displays with solvents; use what the manufacturer specifies. Running the avionics on the ground for a long time without an external power source drains the battery."
   },
   {
    "type": "text",
    "heading": "الفحص المادي في الفحص الدوري",
-   "text": "يطلب الملحق D من Part 43 في مجموعة الراديو فحص تركيب الأجهزة الإلكترونية وتثبيتها، ومسار الأسلاك وتثبيتها، والربط الكهربائي (Bonding) والتدريع (Shielding)، والهوائيات (Antenna) وحالتها وتثبيتها. وفي هذه اللوحة أضف: مراوح التبريد خلف اللوحة وفتحاتها، فالحرارة تقصّر عمر الإلكترونيات وقد تظهر تنبيهاً. وافحص هوائيات الاتصال والملاحة وGPS والمرسل المجيب: مانع التسرب حولها، والتآكل تحت قاعدتها، وكابلاتها المحورية وموصلاتها."
+   "heading_en": "Physical inspection during periodic inspections",
+   "text": "يطلب الملحق D من Part 43 في مجموعة الراديو فحص تركيب الأجهزة الإلكترونية وتثبيتها، ومسار الأسلاك وتثبيتها، والربط الكهربائي (Bonding) والتدريع (Shielding)، والهوائيات (Antenna) وحالتها وتثبيتها. وفي هذه اللوحة أضف: مراوح التبريد خلف اللوحة وفتحاتها، فالحرارة تقصّر عمر الإلكترونيات وقد تظهر تنبيهاً. وافحص هوائيات الاتصال والملاحة وGPS والمرسل المجيب: مانع التسرب حولها، والتآكل تحت قاعدتها، وكابلاتها المحورية وموصلاتها.",
+   "text_en": "Appendix D to Part 43, in the radio group, requires inspection of the installation and mounting of the electronic equipment, the routing and securing of the wiring, the bonding and shielding, and the antennas, their condition and their mounting. For this panel, add: the cooling fans behind the panel and their vents, because heat shortens the life of the electronics and may trigger an alert. Inspect the COM, NAV, GPS and transponder antennas: the sealant around them, corrosion under their bases, and their coaxial cables and connectors."
   },
   {
    "type": "check",
    "q_ar": "علامة X حمراء على شريطي السرعة والارتفاع معاً، والموقف والاتجاه سليمان. أين تبدأ؟",
-   "a_ar": "السرعة والارتفاع يأتيان من حاسوب بيانات الهواء، والموقف من نظام AHRS السليم. ابدأ بطاقة حاسوب بيانات الهواء وقاطعه ووصلته، ثم مصادر الضغط، لا بالشاشة."
+   "q_en": "A red X over both the airspeed and altitude tapes, while attitude and heading are fine. Where do you start?",
+   "a_ar": "السرعة والارتفاع يأتيان من حاسوب بيانات الهواء، والموقف من نظام AHRS السليم. ابدأ بطاقة حاسوب بيانات الهواء وقاطعه ووصلته، ثم مصادر الضغط، لا بالشاشة.",
+   "a_en": "Airspeed and altitude come from the Air Data Computer, and attitude from the AHRS, which is working. Start with the Air Data Computer's power, its circuit breaker and its connection, then the pressure sources, not the display."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الشاشتان تعرضان ما تصدره وحدات بعيدة: وحدة الإلكترونيات المتكاملة للاتصال والملاحة، ووحدة واجهة المحرك والهيكل، وحاسوب بيانات الهواء، ونظام AHRS، والمرسل المجيب، وخوادم الطيار الآلي. شخّص من المصدر، وابدأ بالقاطع والناقل والموصل. والاستبدال يتبعه تحميل البرمجيات والإعدادات والمعايرة والاختبارات حسب دليل الصانع، والفحص الدوري يشمل التثبيت والأسلاك والربط والتدريع والهوائيات والتبريد."
+   "heading_en": "Summary",
+   "text": "الشاشتان تعرضان ما تصدره وحدات بعيدة: وحدة الإلكترونيات المتكاملة للاتصال والملاحة، ووحدة واجهة المحرك والهيكل، وحاسوب بيانات الهواء، ونظام AHRS، والمرسل المجيب، وخوادم الطيار الآلي. شخّص من المصدر، وابدأ بالقاطع والناقل والموصل. والاستبدال يتبعه تحميل البرمجيات والإعدادات والمعايرة والاختبارات حسب دليل الصانع، والفحص الدوري يشمل التثبيت والأسلاك والربط والتدريع والهوائيات والتبريد.",
+   "text_en": "The two displays show what remote units send: the integrated avionics unit for communication and navigation, the engine/airframe interface unit, the Air Data Computer, the AHRS, the transponder and the autopilot servos. Troubleshoot from the source, and start with the circuit breaker, the bus and the connector. A replacement is followed by software and configuration loading, calibration and testing according to the manufacturer's manual, and the periodic inspection covers mounting, wiring, bonding, shielding, antennas and cooling."
   }
  ],
- "key_terms": ["pfd", "mfd", "lru", "integrated_avionics_unit", "engine_airframe_unit", "adc", "ahrs", "avionics_data_bus", "essential_bus", "reversionary_mode", "red_x", "software_configuration", "electrostatic_discharge", "antenna"],
- "facts_used": ["cockpit.display_size", "cockpit.pfd_unit", "cockpit.mfd_unit", "cockpit.audio_panel", "elec.stby_batt_min", "cockpit.gi275_after", "elec.gi275_batt_min"],
- "parts": ["g1000_displays_gi275", "master_avionics_switches", "power_distribution_jbox", "pitot_static", "battery", "elt"],
- "cockpit": ["pfd", "mfd", "audio_panel", "display_backup", "avionics_switch", "stby_batt_switch", "cb_ess_bus", "cb_avn_bus1", "cb_avn_bus2", "eis_strip", "afcs_keys", "standby_gi275"],
+ "key_terms": [
+  "pfd",
+  "mfd",
+  "lru",
+  "integrated_avionics_unit",
+  "engine_airframe_unit",
+  "adc",
+  "ahrs",
+  "avionics_data_bus",
+  "essential_bus",
+  "reversionary_mode",
+  "red_x",
+  "software_configuration",
+  "electrostatic_discharge",
+  "antenna"
+ ],
+ "facts_used": [
+  "cockpit.display_size",
+  "cockpit.pfd_unit",
+  "cockpit.mfd_unit",
+  "cockpit.audio_panel",
+  "elec.stby_batt_min",
+  "cockpit.gi275_after",
+  "elec.gi275_batt_min"
+ ],
+ "parts": [
+  "g1000_displays_gi275",
+  "master_avionics_switches",
+  "power_distribution_jbox",
+  "pitot_static",
+  "battery",
+  "elt"
+ ],
+ "cockpit": [
+  "pfd",
+  "mfd",
+  "audio_panel",
+  "display_backup",
+  "avionics_switch",
+  "stby_batt_switch",
+  "cb_ess_bus",
+  "cb_avn_bus1",
+  "cb_avn_bus2",
+  "eis_strip",
+  "afcs_keys",
+  "standby_gi275"
+ ],
  "quiz": [
   {
    "q_ar": "علامة X حمراء على حرارة الزيت وحدها، وبقية مؤشرات المحرك تعمل. ما المرشح الأول؟",
+   "q_en": "A red X over oil temperature alone, and the other engine indications work. What is the first suspect?",
    "choices_ar": [
     "شاشة الطيران الرئيسية",
     "حساس حرارة الزيت أو سلكه أو موصله",
     "حاسوب بيانات الهواء",
     "البطارية الاحتياطية"
    ],
+   "choices_en": [
+    "The PFD",
+    "The oil temperature sensor, its wire or its connector",
+    "The Air Data Computer",
+    "The standby battery"
+   ],
    "answer": 1,
-   "explain_ar": "بقية مؤشرات المحرك تأتي من وحدة الواجهة نفسها وتعمل، فالوحدة سليمة. فقد بيانات واحدة يشير إلى الحساس أو مساره إلى الوحدة."
+   "explain_ar": "بقية مؤشرات المحرك تأتي من وحدة الواجهة نفسها وتعمل، فالوحدة سليمة. فقد بيانات واحدة يشير إلى الحساس أو مساره إلى الوحدة.",
+   "explain_en": "The other engine indications come from the same interface unit and they work, so the unit is sound. Loss of a single piece of data points to the sensor or its path to the unit."
   },
   {
    "q_ar": "لماذا لا يكفي تركيب وحدة بديلة سليمة من المخزن ثم التشغيل؟",
+   "q_en": "Why is it not enough to install a healthy replacement unit from stores and turn it on?",
    "choices_ar": [
     "لأن الوحدات لا تعمل إلا بعد أول رحلة",
     "لأن اللائحة تمنع استبدال الإلكترونيات",
     "لأن كل وحدة تحتاج برمجيات بإصدار متوافق وإعدادات خاصة بالطائرة، ثم معايرة واختبارات حسب دليل الصانع",
     "لأن الوحدة البديلة يجب أن تُطلى أولاً"
    ],
+   "choices_en": [
+    "Because the units only work after the first flight",
+    "Because the regulation prohibits replacing avionics",
+    "Because each unit needs software of a compatible version and configuration specific to the airplane, then calibration and tests according to the manufacturer's manual",
+    "Because the replacement unit must be painted first"
+   ],
    "answer": 2,
-   "explain_ar": "الوحدة تعرف تجهيز الطائرة من إعداداتها، وقد تعمل جزئياً بإعدادات خاطئة دون إنذار واضح. دليل صيانة الصانع يحدد ما يلزم بعد الاستبدال قبل الإعادة إلى الخدمة."
+   "explain_ar": "الوحدة تعرف تجهيز الطائرة من إعداداتها، وقد تعمل جزئياً بإعدادات خاطئة دون إنذار واضح. دليل صيانة الصانع يحدد ما يلزم بعد الاستبدال قبل الإعادة إلى الخدمة.",
+   "explain_en": "The unit learns how the airplane is equipped from its configuration, and it may work partly with the wrong configuration without any clear warning. The manufacturer's maintenance manual specifies what is required after replacement before return to service."
   },
   {
    "q_ar": "انقطعت الطاقة الرئيسية في الجو، والبطارية الاحتياطية على ARM. ماذا تغذي؟",
+   "q_en": "Main power is lost in flight, and the standby battery is on ARM. What does it power?",
    "choices_ar": [
     "الناقل الأساسي وحده لمدة محددة على الأقل",
     "كل نواقل الطائرة كما كانت",
     "مضخة الوقود وحدها",
     "الأضواء الخارجية وحدها"
    ],
+   "choices_en": [
+    "The essential bus alone, for at least a specified time",
+    "All the airplane's buses, as before",
+    "The fuel pump alone",
+    "The exterior lights alone"
+   ],
    "answer": 0,
-   "explain_ar": "البطارية الاحتياطية تغذي الناقل الأساسي وحده، وعليه أهم الأجهزة مثل شاشة الطيران الرئيسية، لمدة يذكرها دليل الطائرة على الأقل."
+   "explain_ar": "البطارية الاحتياطية تغذي الناقل الأساسي وحده، وعليه أهم الأجهزة مثل شاشة الطيران الرئيسية، لمدة يذكرها دليل الطائرة على الأقل.",
+   "explain_en": "The standby battery powers the essential bus alone, which carries the most important equipment such as the PFD, for at least the time the airplane's manual gives."
   },
   {
    "q_ar": "تعطلت شاشة الـMFD في الجو. أين يرى الطيار مؤشرات المحرك؟",
+   "q_en": "The MFD failed in flight. Where does the pilot see the engine indications?",
    "choices_ar": [
     "لا يراها حتى الهبوط",
     "على الجهاز الاحتياطي",
     "على لوحة الصوت",
     "على الـPFD في الوضع الاحتياطي"
    ],
+   "choices_en": [
+    "Nowhere until landing",
+    "On the standby instrument",
+    "On the audio panel",
+    "On the PFD, in reversionary mode"
+   ],
    "answer": 3,
-   "explain_ar": "في الوضع الاحتياطي تعرض الشاشة السليمة أجهزة الطيران ومؤشرات المحرك معاً، تلقائياً أو بالزر الأحمر في لوحة الصوت."
+   "explain_ar": "في الوضع الاحتياطي تعرض الشاشة السليمة أجهزة الطيران ومؤشرات المحرك معاً، تلقائياً أو بالزر الأحمر في لوحة الصوت.",
+   "explain_en": "In reversionary mode, the working display shows the flight instruments and the engine indications together, either automatically or with the red button on the audio panel."
   },
   {
    "q_ar": "أي مما يلي ليس من بنود فحص مجموعة الراديو في الملحق D من Part 43؟",
+   "q_en": "Which of the following is not one of the radio group inspection items in Appendix D to Part 43?",
    "choices_ar": [
     "تحميل قاعدة بيانات الملاحة الجديدة",
     "تركيب الأجهزة الإلكترونية وتثبيتها",
     "مسار الأسلاك والقنوات وتثبيتها",
     "الربط الكهربائي والتدريع والهوائيات"
    ],
+   "choices_en": [
+    "Loading the new navigation database",
+    "The installation and mounting of the electronic equipment",
+    "The routing and securing of wiring and conduits",
+    "Bonding, shielding and antennas"
+   ],
    "answer": 0,
-   "explain_ar": "مجموعة الراديو تفحص الحالة المادية: التركيب والأسلاك والربط والتدريع والهوائيات. تحديث قاعدة بيانات الملاحة عمل دوري مختلف له قواعده."
+   "explain_ar": "مجموعة الراديو تفحص الحالة المادية: التركيب والأسلاك والربط والتدريع والهوائيات. تحديث قاعدة بيانات الملاحة عمل دوري مختلف له قواعده.",
+   "explain_en": "The radio group inspects physical condition: installation, wiring, bonding, shielding and antennas. Updating the navigation database is a different periodic task with its own rules."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 10 (Aircraft Instrument Systems: electronic flight instruments, ADC, AHRS)"},
-  {"id": "AF", "loc": "Chapter 11 (Communication and Navigation: avionics installation, antennas, transponders)"},
-  {"id": "P43D", "loc": "(i)"},
-  {"id": "CRG", "loc": "System overview; reversionary mode; EIS"},
-  {"id": "CAP172S", "loc": "G1000 NXi avionics description; electrical system (standby battery); GI 275 standby"},
-  {"id": "GMM", "loc": "System description and LRU list (facts only; procedures not reproduced)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 10 (Aircraft Instrument Systems: electronic flight instruments, ADC, AHRS)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11 (Communication and Navigation: avionics installation, antennas, transponders)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  },
+  {
+   "id": "CRG",
+   "loc": "System overview; reversionary mode; EIS"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "G1000 NXi avionics description; electrical system (standby battery); GI 275 standby"
+  },
+  {
+   "id": "GMM",
+   "loc": "System description and LRU list (facts only; procedures not reproduced)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

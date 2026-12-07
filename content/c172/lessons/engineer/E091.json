@@ -20,31 +20,46 @@
   "أن يطبّق قواعد خدمة البطارية وفحصها كما في AC 43.13-1B والملحق D في Part 43.",
   "أن يشخّص شكوى توقف الشحن بترتيب منطقي من السير إلى دائرة المجال إلى خرج المولد وأرضيه."
  ],
+ "objectives_en": [
+  "Describe the parts of the 172S electrical system: the sources, control, protection, distribution and monitoring, and the role of the airframe as the return path.",
+  "Explain how the alternator produces direct current, and how its control unit regulates and protects the voltage.",
+  "Apply the rules for battery servicing and inspection as given in AC 43.13-1B and Appendix D to Part 43.",
+  "Troubleshoot a no-charge complaint in a logical order: from the belt, to the field circuit, to the alternator output and its ground."
+ ],
  "summary_ar": "النظام الكهربائي في سيسنا 172S لمهندس الصيانة: المولد المتناوب ووحدة تحكمه، والبطارية الرئيسية والاحتياطية، والمرحّلات والنواقل، والهيكل كمسار عودة، والمراقبة في القمرة، وخدمة البطارية وتشخيص توقف الشحن.",
+ "summary_en": "The Cessna 172S electrical system for the maintenance engineer: the alternator and its control unit, the main and standby batteries, the contactors and buses, the airframe as the return path, monitoring in the cockpit, battery servicing, and troubleshooting a no-charge condition.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في طائرة بلوحة G1000 NXi لا تعمل الشاشات ولا الراديو ولا الطيار الآلي ولا القلابات ولا الأضواء بلا كهرباء. لذلك حين يكتب الطيار في قائمة العيوب «تنبيه جهد منخفض بعد الإقلاع»، فهذه ليست شكوى صغيرة. شرح الدرس P023 النظام للطيار؛ وهنا نشرحه لمهندس الصيانة (Electrical system, ATA 24)، معتمدين كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، والكتاب العام (GEN) في فصل الكهرباء، وAC 43.13-1B في الفصل الحادي عشر، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "في طائرة بلوحة G1000 NXi لا تعمل الشاشات ولا الراديو ولا الطيار الآلي ولا القلابات ولا الأضواء بلا كهرباء. لذلك حين يكتب الطيار في قائمة العيوب «تنبيه جهد منخفض بعد الإقلاع»، فهذه ليست شكوى صغيرة. شرح الدرس P023 النظام للطيار؛ وهنا نشرحه لمهندس الصيانة (Electrical system, ATA 24)، معتمدين كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، والكتاب العام (GEN) في فصل الكهرباء، وAC 43.13-1B في الفصل الحادي عشر، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "In an airplane with a G1000 NXi panel, the displays, the radios, the autopilot, the flaps and the lights do not work without electrical power. So when the pilot writes “low-voltage alert after takeoff” in the discrepancy list, this is not a minor complaint. Lesson P023 explained the system for the pilot; here we explain the electrical system (ATA 24) for the maintenance engineer, relying on the Aviation Maintenance Technician Handbook—Airframe (AF), Chapter Nine, the Aviation Maintenance Technician Handbook—General (GEN), its chapter on electricity, AC 43.13-1B, Chapter Eleven, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "أساسيات تكفي للعمل",
-   "text": "الجهد ضغط يدفع التيار، والتيار كمية الشحنة التي تمر، والمقاومة ما يعيقها. وقانون أوم يربطها: التيار يساوي الجهد مقسوماً على المقاومة، والقدرة تساوي الجهد ضرب التيار. النتيجة العملية: أي وصلة متآكلة أو مرتخية مقاومة إضافية، فيضيع عليها جزء من الجهد ويتحول إلى حرارة. معظم أعطال الكهرباء في الطائرات الصغيرة ليست في الأجهزة، بل في الأطراف والموصلات والأرضي.\n\nوالنظام في 172S تيار مستمر بجهد {{fact:elec.system}}، وهو نظام أحادي السلك (Single-wire system, ATA 24): يصل التيار إلى الحمل بسلك، ويعود في كثير من الدوائر عبر هيكل الطائرة المعدني إلى قطب البطارية السالب. فتوصيلة الأرضي جزء من الدائرة كأي سلك."
+   "heading_en": "Basics that are enough for the job",
+   "text": "الجهد ضغط يدفع التيار، والتيار كمية الشحنة التي تمر، والمقاومة ما يعيقها. وقانون أوم يربطها: التيار يساوي الجهد مقسوماً على المقاومة، والقدرة تساوي الجهد ضرب التيار. النتيجة العملية: أي وصلة متآكلة أو مرتخية مقاومة إضافية، فيضيع عليها جزء من الجهد ويتحول إلى حرارة. معظم أعطال الكهرباء في الطائرات الصغيرة ليست في الأجهزة، بل في الأطراف والموصلات والأرضي.\n\nوالنظام في 172S تيار مستمر بجهد {{fact:elec.system}}، وهو نظام أحادي السلك (Single-wire system, ATA 24): يصل التيار إلى الحمل بسلك، ويعود في كثير من الدوائر عبر هيكل الطائرة المعدني إلى قطب البطارية السالب. فتوصيلة الأرضي جزء من الدائرة كأي سلك.",
+   "text_en": "Voltage is the pressure that pushes current, current is the amount of charge that flows, and resistance is what opposes it. Ohm's law links them: current equals voltage divided by resistance, and power equals voltage times current. The practical result: any corroded or loose connection is an extra resistance, so part of the voltage is lost across it and turns into heat. Most electrical faults in small airplanes are not in the equipment but in the terminals, the connectors and the grounds.\n\nThe 172S system is a {{fact:elec.system}} system, and it is a single-wire system (ATA 24): current reaches the load through a wire and, in many circuits, returns through the metal airframe to the negative terminal of the battery. So the ground connection is part of the circuit, just like any wire."
   },
   {
    "type": "text",
    "heading": "المصادر والتحكم",
-   "text": "المولد المتناوب (Alternator, ATA 24) مصدر الطاقة في الطيران، يديره المحرك بسير، وقدرته حسب دليل المعلومات {{fact:elec.alternator}}. في داخله ملف المجال (Field winding, ATA 24) على الجزء الدوار، يغذيه تيار صغير يصنع مجالاً مغناطيسياً، وحوله ملفات ثابتة يتولد فيها تيار متناوب، ثم تحوّله ثنائيات المقوّم (Rectifier, ATA 24) الداخلية إلى تيار مستمر.\n\nوحدة تحكم المولد (Alternator control unit, ATA 24) تقيس جهد النظام وتغيّر تيار ملف المجال فيبقى الجهد ثابتاً مع تغير الأحمال والدورات. وفيها الحماية من الجهد الزائد (Overvoltage protection, ATA 24): إن ارتفع الجهد فوق حد معين قطعت تيار المجال ففصلت المولد. وتشغّل تنبيه الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}.\n\nوالبطارية الرئيسية بطارية رصاص حمضية (Lead-acid battery, ATA 24) جهدها {{fact:elec.battery}}، أقل من جهد النظام عن قصد، فيشحنها المولد ما دام يعمل. وفي طائرات NXi بطارية احتياطية تغذي الناقل الأساسي (Essential bus, ATA 24) وحده لمدة {{fact:elec.stby_batt_min}} على الأقل، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي الإلكتروني تكفيه {{fact:elec.gi275_batt_min}} على الأقل. وهناك مقبس للطاقة الخارجية يصل عبر مرحّله."
+   "heading_en": "Sources and control",
+   "text": "المولد المتناوب (Alternator, ATA 24) مصدر الطاقة في الطيران، يديره المحرك بسير، وقدرته حسب دليل المعلومات {{fact:elec.alternator}}. في داخله ملف المجال (Field winding, ATA 24) على الجزء الدوار، يغذيه تيار صغير يصنع مجالاً مغناطيسياً، وحوله ملفات ثابتة يتولد فيها تيار متناوب، ثم تحوّله ثنائيات المقوّم (Rectifier, ATA 24) الداخلية إلى تيار مستمر.\n\nوحدة تحكم المولد (Alternator control unit, ATA 24) تقيس جهد النظام وتغيّر تيار ملف المجال فيبقى الجهد ثابتاً مع تغير الأحمال والدورات. وفيها الحماية من الجهد الزائد (Overvoltage protection, ATA 24): إن ارتفع الجهد فوق حد معين قطعت تيار المجال ففصلت المولد. وتشغّل تنبيه الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}.\n\nوالبطارية الرئيسية بطارية رصاص حمضية (Lead-acid battery, ATA 24) جهدها {{fact:elec.battery}}، أقل من جهد النظام عن قصد، فيشحنها المولد ما دام يعمل. وفي طائرات NXi بطارية احتياطية تغذي الناقل الأساسي (Essential bus, ATA 24) وحده لمدة {{fact:elec.stby_batt_min}} على الأقل، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي الإلكتروني تكفيه {{fact:elec.gi275_batt_min}} على الأقل. وهناك مقبس للطاقة الخارجية يصل عبر مرحّله.",
+   "text_en": "The alternator (ATA 24) is the power source in flight. The engine drives it with a belt, and its rating according to the Information Manual is {{fact:elec.alternator}}. Inside it, the field winding (ATA 24) sits on the rotating part; a small current feeds it and creates a magnetic field. Around it are stationary windings in which alternating current is generated, and the internal rectifier diodes (ATA 24) then convert it to direct current.\n\nThe alternator control unit (ATA 24) senses system voltage and varies the field winding current, so the voltage stays constant as loads and RPM change. It also contains overvoltage protection (ATA 24): if the voltage rises above a set limit, it cuts off the field current and so takes the alternator off line. It also triggers the low-voltage alert when the voltage drops below {{fact:elec.low_volts}}.\n\nThe main battery is a lead-acid battery (ATA 24) rated at {{fact:elec.battery}}, deliberately lower than system voltage, so the alternator charges it as long as the alternator is working. NXi airplanes also have a standby battery that powers the essential bus (ATA 24) alone for at least {{fact:elec.stby_batt_min}}, and airplanes delivered after {{fact:cockpit.gi275_after}} have an internal battery in the electronic standby instrument that keeps it running for at least {{fact:elec.gi275_batt_min}}. There is also an external power receptacle, connected through its own contactor."
   },
   {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
-   "caption": "المولد والبطارية يغذيان الناقل الرئيسي عبر وحدة توزيع الطاقة، والبطارية الاحتياطية تحمل الناقل الأساسي، وناقلا الإلكترونيات خلف مفتاحهما."
+   "caption": "المولد والبطارية يغذيان الناقل الرئيسي عبر وحدة توزيع الطاقة، والبطارية الاحتياطية تحمل الناقل الأساسي، وناقلا الإلكترونيات خلف مفتاحهما.",
+   "caption_en": "The alternator and the battery feed the main bus through the power distribution unit, the standby battery carries the essential bus, and the two avionics buses sit behind their switch."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية والمولد وسيره ووحدة تحكمه ووحدة توزيع الطاقة ومقبس الطاقة الخارجية",
+   "label_en": "Show on the airplane: the battery, the alternator and its belt, its control unit, the power distribution unit and the external power receptacle",
    "parts": [
     "battery",
     "alternator_belt",
@@ -57,11 +72,14 @@
   {
    "type": "text",
    "heading": "التوزيع والمراقبة",
-   "text": "في وحدة توزيع الطاقة على الجدار الناري مرحّلات تصل البطارية والبادئ والطاقة الخارجية، ومنها تخرج التغذية إلى نواقل القمرة. وفي 172S NXi ناقلان كهربائيان (Bus bar, ATA 24) وناقل أساسي وناقلا إلكترونيات، وقواطع تغذية متبادلة تربطها، ولكل مجموعة قواطعها. وتوزيع الأحمال على النواقل يختلف حسب التجهيز، فالمرجع مخطط POH ودليل الصيانة لطائرتك.\n\nوللمراقبة يعرض شريط مؤشرات المحرك جهد الناقلين الرئيسي والأساسي وتيار البطاريتين. وفي اللوحة التناظرية مقياس التيار (Ammeter, ATA 24) وتنبيه VOLTS."
+   "heading_en": "Distribution and monitoring",
+   "text": "في وحدة توزيع الطاقة على الجدار الناري مرحّلات تصل البطارية والبادئ والطاقة الخارجية، ومنها تخرج التغذية إلى نواقل القمرة. وفي 172S NXi ناقلان كهربائيان (Bus bar, ATA 24) وناقل أساسي وناقلا إلكترونيات، وقواطع تغذية متبادلة تربطها، ولكل مجموعة قواطعها. وتوزيع الأحمال على النواقل يختلف حسب التجهيز، فالمرجع مخطط POH ودليل الصيانة لطائرتك.\n\nوللمراقبة يعرض شريط مؤشرات المحرك جهد الناقلين الرئيسي والأساسي وتيار البطاريتين. وفي اللوحة التناظرية مقياس التيار (Ammeter, ATA 24) وتنبيه VOLTS.",
+   "text_en": "The power distribution unit on the firewall holds contactors that connect the battery, the starter and external power, and from it the feeds go out to the cockpit buses. The 172S NXi has two electrical buses (ATA 24), an essential bus and two avionics buses, with cross-feed circuit breakers linking them, and each group has its own circuit breakers. How the loads are spread across the buses varies with the installed equipment, so the reference is the diagram in the POH and the maintenance manual for your airplane.\n\nFor monitoring, the engine indication strip shows the voltage of the main and essential buses and the current of the two batteries. The analog panel has an ammeter (ATA 24) and a VOLTS annunciator."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي ومفتاح الإلكترونيات ومفتاح البطارية الاحتياطية وقراءات الجهد والتيار",
+   "label_en": "Show in the cockpit: the master switch, the avionics switch, the standby battery switch, and the voltage and current readings",
    "panel": "nxi",
    "hotspots": [
     "master_switch",
@@ -74,11 +92,14 @@
   {
    "type": "text",
    "heading": "البطارية في الهنجر",
-   "text": "تطلب الفقرة (c) من الملحق D في Part 43 فحص البطاريات لسوء التركيب وسوء الشحن. افحص تثبيت البطارية وصندوقها، وأنبوبي التهوية والتصريف، فبطارية الرصاص تطلق الهيدروجين عند الشحن وقد يتسرب منها الحمض. ونظّف الأطراف من التآكل الأبيض، وعادل الحمض حولها بالطريقة التي يشرحها AC 43.13-1B، ولا تخدم بطاريات الرصاص وبطاريات النيكل كادميوم في المكان نفسه. والحكم على البطارية باختبار سعتها حسب تعليمات صانعها، لا بجهدها وهي بلا حمل."
+   "heading_en": "The battery in the hangar",
+   "text": "تطلب الفقرة (c) من الملحق D في Part 43 فحص البطاريات لسوء التركيب وسوء الشحن. افحص تثبيت البطارية وصندوقها، وأنبوبي التهوية والتصريف، فبطارية الرصاص تطلق الهيدروجين عند الشحن وقد يتسرب منها الحمض. ونظّف الأطراف من التآكل الأبيض، وعادل الحمض حولها بالطريقة التي يشرحها AC 43.13-1B، ولا تخدم بطاريات الرصاص وبطاريات النيكل كادميوم في المكان نفسه. والحكم على البطارية باختبار سعتها حسب تعليمات صانعها، لا بجهدها وهي بلا حمل.",
+   "text_en": "Paragraph (c) of Appendix D to Part 43 requires batteries to be inspected for improper installation and improper charge. Inspect the battery mounting and its box, and the vent and drain tubes, because a lead-acid battery gives off hydrogen while charging and acid may leak from it. Clean the white corrosion off the terminals and neutralize the acid around them the way AC 43.13-1B explains, and do not service lead-acid and nickel-cadmium batteries in the same place. A battery is judged by a capacity test according to its manufacturer's instructions, not by its no-load voltage."
   },
   {
    "type": "steps",
    "title": "تشخيص: تنبيه جهد منخفض وتيار بطارية سالب",
+   "title_en": "Troubleshooting: low-voltage alert and negative battery current",
    "items": [
     "اسأل الطيار: متى ظهر التنبيه، وعلى أي دورات، وما الأحمال، وهل أعاد تشغيل نصف ALT كما في القائمة.",
     "افحص السير ودعامة المولد وأسلاكه وأطرافه بالعين أولاً.",
@@ -86,23 +107,37 @@
     "تتبع دائرة المجال: نصف ALT وقاطعه ووحدة التحكم وخرجها إلى ملف المجال.",
     "افحص خرج المولد وكابله وأرضيه بقياس هبوط الجهد تحت الحمل.",
     "استبدل ما تلف حسب دليل الصيانة، ثم تحقق من الشحن تحت حمل حقيقي قبل الإعادة إلى الخدمة."
+   ],
+   "items_en": [
+    "Ask the pilot: when did the alert appear, at what RPM, with what loads, and did they cycle the ALT half of the master switch as the checklist says?",
+    "First inspect the belt, the alternator bracket, and its wires and terminals visually.",
+    "Measure bus voltage with the engine stopped, then with it running: if it does not rise, the alternator is not charging.",
+    "Trace the field circuit: the ALT half of the master switch, its circuit breaker, the control unit, and its output to the field winding.",
+    "Check the alternator output, its cable and its ground by measuring voltage drop under load.",
+    "Replace whatever is damaged according to the maintenance manual, then verify charging under a real load before return to service."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مصادر لا تنساها",
-   "text": "قبل العمل افصل البطارية الرئيسية حسب الدليل، ولا تنس البطارية الاحتياطية، فهي مصدر مستقل قد يبقي دوائر مغذاة. اخلع الخاتم والساعة، فالكابل الرئيسي يصهر المعدن. لا شرارة ولا لهب قرب بطارية تُشحن، وارتدِ واقي العينين مع الحمض. والطاقة الخارجية بجهد النظام وقطبيته الصحيحة فقط."
+   "title_en": "Power sources you must not forget",
+   "text": "قبل العمل افصل البطارية الرئيسية حسب الدليل، ولا تنس البطارية الاحتياطية، فهي مصدر مستقل قد يبقي دوائر مغذاة. اخلع الخاتم والساعة، فالكابل الرئيسي يصهر المعدن. لا شرارة ولا لهب قرب بطارية تُشحن، وارتدِ واقي العينين مع الحمض. والطاقة الخارجية بجهد النظام وقطبيته الصحيحة فقط.",
+   "text_en": "Before starting work, disconnect the main battery as the manual directs, and do not forget the standby battery: it is an independent source that may keep circuits powered. Take off rings and watches, because the main battery cable can melt metal. No sparks or flames near a battery that is charging, and wear eye protection around acid. Use external power only at system voltage and with the correct polarity."
   },
   {
    "type": "check",
    "q_ar": "المولد يُفصل في الطيران مرة بعد مرة، وقبل كل فصل يرتفع الجهد. هل تستبدل وحدة التحكم فوراً؟",
-   "a_ar": "ليس قبل فحص الأسلاك والأطراف والأرضي، فوصلة متقطعة في دائرة القياس قد تخدع الوحدة. إن كانت سليمة فالوحدة المرشح الأول، وتُستبدل حسب الدليل."
+   "q_en": "The alternator drops off line in flight again and again, and before each drop-off the voltage rises. Do you replace the control unit right away?",
+   "a_ar": "ليس قبل فحص الأسلاك والأطراف والأرضي، فوصلة متقطعة في دائرة القياس قد تخدع الوحدة. إن كانت سليمة فالوحدة المرشح الأول، وتُستبدل حسب الدليل.",
+   "a_en": "Not before checking the wires, terminals and grounds, because an intermittent connection in the sensing circuit can fool the unit. If they are sound, the unit is the first suspect, and it is replaced according to the manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نظام 172S تيار مستمر أحادي السلك: المولد مصدر الطيران، ووحدة تحكمه تنظم الجهد وتحميه، والبطارية الرئيسية للتشغيل والاحتياط، والاحتياطية للناقل الأساسي. المرحّلات تبقي الكابلات الثقيلة في حجرة المحرك، والنواقل والقواطع توزع وتحمي. ابحث أولاً في الأطراف والأرضي، وشخّص الشحن من السير إلى المجال إلى الخرج."
+   "heading_en": "Summary",
+   "text": "نظام 172S تيار مستمر أحادي السلك: المولد مصدر الطيران، ووحدة تحكمه تنظم الجهد وتحميه، والبطارية الرئيسية للتشغيل والاحتياط، والاحتياطية للناقل الأساسي. المرحّلات تبقي الكابلات الثقيلة في حجرة المحرك، والنواقل والقواطع توزع وتحمي. ابحث أولاً في الأطراف والأرضي، وشخّص الشحن من السير إلى المجال إلى الخرج.",
+   "text_en": "The 172S system is single-wire direct current: the alternator is the source in flight, its control unit regulates and protects the voltage, the main battery is for starting and backup, and the standby battery is for the essential bus. Contactors keep the heavy cables in the engine compartment, and the buses and circuit breakers distribute and protect. Look first at the terminals and grounds, and troubleshoot charging from the belt, to the field, to the output."
   }
  ],
  "key_terms": [
@@ -153,58 +188,98 @@
  "quiz": [
   {
    "q_ar": "لماذا جهد البطارية الرئيسية {{fact:elec.battery}} أقل من جهد النظام {{fact:elec.system}}؟",
+   "q_en": "Why is the main battery voltage ({{fact:elec.battery}}) lower than the system voltage ({{fact:elec.system}})?",
    "choices_ar": [
     "خطأ في التصميم يعوضه المولد",
     "حتى يستطيع المولد بجهده الأعلى أن يشحنها ما دام يعمل",
     "لأن البطارية تغذي الإلكترونيات فقط",
     "لتقليل وزن البطارية فقط"
    ],
+   "choices_en": [
+    "It is a design error that the alternator makes up for",
+    "So that the alternator, at its higher voltage, can charge it as long as the alternator is working",
+    "Because the battery powers only the avionics",
+    "Only to reduce the weight of the battery"
+   ],
    "answer": 1,
-   "explain_ar": "التيار يتدفق من الجهد الأعلى إلى الأدنى، فجهد المولد الأعلى يشحن البطارية ويغذي الأحمال معاً."
+   "explain_ar": "التيار يتدفق من الجهد الأعلى إلى الأدنى، فجهد المولد الأعلى يشحن البطارية ويغذي الأحمال معاً.",
+   "explain_en": "Current flows from the higher voltage to the lower one, so the alternator's higher voltage charges the battery and powers the loads at the same time."
   },
   {
    "q_ar": "في 172S يعود التيار من كثير من الأحمال عبر هيكل الطائرة. ماذا يعني ذلك للمهندس؟",
+   "q_en": "In the 172S, the current from many loads returns through the airframe. What does this mean for the engineer?",
    "choices_ar": [
     "لا أهمية لتوصيلات الأرضي",
     "أن الهيكل يجب أن يُعزل عن كل الأحمال",
     "أن الأرضي المرتخي أو المتآكل يقطع الدائرة أو يسبب هبوط جهد وسخونة، فتُفحص توصيلاته كأي سلك",
     "أن التيار المتناوب يمر في الهيكل"
    ],
+   "choices_en": [
+    "Ground connections do not matter",
+    "The airframe must be insulated from all loads",
+    "A loose or corroded ground opens the circuit or causes voltage drop and heating, so its connections are inspected like any wire",
+    "Alternating current flows through the airframe"
+   ],
    "answer": 2,
-   "explain_ar": "في النظام أحادي السلك الهيكل نصف الدائرة. عطل الأرضي يظهر كعطل في الجهاز نفسه، فيُفحص قبل استبدال الجهاز."
+   "explain_ar": "في النظام أحادي السلك الهيكل نصف الدائرة. عطل الأرضي يظهر كعطل في الجهاز نفسه، فيُفحص قبل استبدال الجهاز.",
+   "explain_en": "In a single-wire system, the airframe is half of the circuit. A ground fault shows up as a fault in the unit itself, so the ground is checked before the unit is replaced."
   },
   {
    "q_ar": "فصلت وحدة تحكم المولد المولد في الطيران بعد ارتفاع الجهد. أي وظيفة من وظائفها عملت؟",
+   "q_en": "The alternator control unit took the alternator off line in flight after the voltage rose. Which of its functions worked?",
    "choices_ar": [
     "الحماية من الجهد الزائد بقطع تيار ملف المجال",
     "تنبيه الجهد المنخفض",
     "شحن البطارية الاحتياطية",
     "تشغيل مرحّل البادئ"
    ],
+   "choices_en": [
+    "Overvoltage protection, by cutting off the field winding current",
+    "The low-voltage alert",
+    "Charging the standby battery",
+    "Operating the starter contactor"
+   ],
    "answer": 0,
-   "explain_ar": "الجهد الزائد يتلف البطارية والأجهزة، فتقطع الوحدة تيار المجال فيتوقف المولد عن التوليد."
+   "explain_ar": "الجهد الزائد يتلف البطارية والأجهزة، فتقطع الوحدة تيار المجال فيتوقف المولد عن التوليد.",
+   "explain_en": "Overvoltage damages the battery and the equipment, so the unit cuts off the field current and the alternator stops generating."
   },
   {
    "q_ar": "بعد التشغيل وعلى دورات معتدلة، جهد الناقل لا يرتفع عن جهد البطارية والمحرك متوقف، والسير سليم ومشدود. أين تبحث؟",
+   "q_en": "After start, at moderate RPM, the bus voltage does not rise above the battery voltage measured with the engine stopped, and the belt is sound and properly tensioned. Where do you look?",
    "choices_ar": [
     "في البطارية الاحتياطية فقط",
     "في مرشح الزيت",
     "في مفتاح الإلكترونيات",
     "في دائرة المجال: نصف ALT وقاطعه ووحدة التحكم، ثم خرج المولد وأرضيه"
    ],
+   "choices_en": [
+    "In the standby battery only",
+    "In the oil filter",
+    "In the avionics switch",
+    "In the field circuit: the ALT half of the master switch, its circuit breaker and the control unit, then the alternator output and its ground"
+   ],
    "answer": 3,
-   "explain_ar": "المولد لا يولّد بلا تيار مجال. إن كان السير سليماً فالخطوة التالية دائرة المجال ثم الخرج والأرضي."
+   "explain_ar": "المولد لا يولّد بلا تيار مجال. إن كان السير سليماً فالخطوة التالية دائرة المجال ثم الخرج والأرضي.",
+   "explain_en": "The alternator does not generate without field current. If the belt is sound, the next step is the field circuit, then the output and the ground."
   },
   {
    "q_ar": "قبل العمل في حجرة المحرك لطائرة NXi فصلت البطارية الرئيسية. ما الذي يُنسى كثيراً؟",
+   "q_en": "Before working in the engine compartment of an NXi airplane, you disconnected the main battery. What is often forgotten?",
    "choices_ar": [
     "أن المولد يولّد والمحرك متوقف",
     "أن البطارية الاحتياطية مصدر مستقل قد يبقي دوائر مغذاة، فتُعزل حسب الدليل",
     "أن مقبس الطاقة الخارجية يغذي الطائرة دائماً",
     "أن القواطع تفصل البطارية تلقائياً"
    ],
+   "choices_en": [
+    "That the alternator generates with the engine stopped",
+    "That the standby battery is an independent source that may keep circuits powered, so it is isolated according to the manual",
+    "That the external power receptacle always powers the airplane",
+    "That the circuit breakers disconnect the battery automatically"
+   ],
    "answer": 1,
-   "explain_ar": "فصل البطارية الرئيسية لا يعني أن الطائرة بلا طاقة. إجراء العزل في الدليل يشمل كل المصادر."
+   "explain_ar": "فصل البطارية الرئيسية لا يعني أن الطائرة بلا طاقة. إجراء العزل في الدليل يشمل كل المصادر.",
+   "explain_en": "Disconnecting the main battery does not mean the airplane has no power. The isolation procedure in the manual covers every source."
   }
  ],
  "sources": [
