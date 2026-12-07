@@ -15,6 +15,10 @@ K.en=function(o){ for(var k in o) if(own(o,k)) EN[k]=o[k]; };
 K.cl=function(v,a,b){ return v<a?a:v>b?b:v; };
 K.nf=function(v,d){ return typeof nf==="function"?nf(v,d||0):Number(v).toFixed(d||0); };
 K.ar=function(s){ return AR.test(String(s)); };
+/* the page reads left to right (the app in English: IL.lang, read only). A drawing is never mirrored (C172-LABS.md §6), but a list whose
+   lines start with a mark (a check circle, a pointer beside the current line) mirrors its x positions with the language: in English its
+   lines start from the left, as in risk_layers' checklist (P071) */
+K.ltr=function(){ try{ return typeof IL!=="undefined"&&!!IL&&IL.lang==="en"; }catch(e){ return false; } };
 
 /* ---- facts: verified only. fact(key) -> the C7D entry or null; num -> finite number or null; rng("40–85") -> [40,85] or null;
    ft -> display text "<value> <unit>" or null. Never read C7D.facts directly. ---- */

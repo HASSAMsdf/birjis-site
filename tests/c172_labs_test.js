@@ -148,6 +148,27 @@ const writes = new Set(); let LABS = {}, MAP = {};
     for (const t of toks) if (t.re.test(x) && !pt.some((y) => t.re.test(y))) leak.push(`${id} «${x.slice(0, 40)}» (${t.k})`); } }
   ok(!err.length, `the 200 labs run with every fact unverified and with every fact changed ${err.slice(0, 3).join(' | ')}`);
   ok(!leak.length, `with every fact unverified no lab draws an aircraft value from a literal ${[...new Set(leak)].slice(0, 6).join(' | ')}`); }
+// a layout, drawn in a vm with a recording canvas (each text with its x and anchor, each stroke with its points and width), in Arabic
+// and in English (IL.lang, which the kit's K.ltr reads):
+// P071 (risk_layers, checklist): the list reads from its start edge, its items anchored right in the right half in Arabic and anchored
+//   left in the left half in English (it kept the Arabic layout: right-aligned English, the circles on the right); the S-A-F-E-T-Y ring
+//   moves to the other side (the focus plate above it repeats the current item, centred: not a list line)
+{ const lay = (lang, id, W, H) => { const tx = [], strokes = []; let cur = [];
+    const g = new Proxy({ measureText: (t) => ({ width: String(t).length * 6 }), getLineDash: () => [], createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }),
+      createConicGradient: () => ({ addColorStop() {} }), createPattern: () => null, isPointInPath: () => false, getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
+      beginPath() { cur = []; }, moveTo(x, y) { cur.push([x, y]); }, lineTo(x, y) { cur.push([x, y]); }, stroke() { strokes.push({ pts: cur.slice(), w: this.lineWidth }); } },
+      { get: (t, k) => (k in t ? t[k] : typeof k === 'string' ? () => {} : undefined), set: (t, k, v) => { t[k] = v; return true; } });
+    const sb = { Math, Object, Number, String, Array, JSON, isFinite, parseInt, parseFloat, RegExp, Error, Map, Set, Symbol, console, Infinity, NaN, undefined, __tx: tx };
+    sb.window = sb; if (lang === 'en') sb.IL = { lang: 'en' }; vm.createContext(sb);
+    vm.runInContext('function nf(v,d){ if(!isFinite(v)) return "—"; return v.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); } var LF="sans", LM="mono"; function ltx(g,s,x,y,o){ __tx.push({ s: String(s), x: x, a: o && o.a }); }', sb);
+    vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), sb); for (const f of FILES) vm.runInContext(SRC[f], sb, { filename: f });
+    const m = sb.C7LAB_MAP[id], l = sb.C7LAB[m.lab](JSON.parse(JSON.stringify(m.params || {}))), st = { t: 0 }; (l.ctl || []).forEach((c) => { st[c.k] = c.v; }); (l.tog || []).forEach((t) => { st[t.k] = !!t.v; });
+    if (l.init) l.init(st); if (l.calc) l.calc(st); for (let i = 0; i < 10; i++) { st.t += 0.05; if (l.step) l.step(st, 0.05, W, H); } l.draw(g, W, H, st, { bg: '#fff', panel: '#f4f4f4', ink: '#111', muted: '#666', line: '#ccc', accent: '#06c', power: '#c00', fuel: '#0a0', hyd: '#09a', ctrl: '#a0a', gear: '#aa0', sys: '#555', struct: '#777' });
+    return { tx, strokes, W }; };
+  const IT = ['الأبواب والأحزمة', 'المقاعد مقفلة', 'محدِّد الوقود', 'أدوات التحكم حرة', 'الموازنة للإقلاع', 'القلابات', 'الأجهزة والمحرك', 'الأضواء والترانسبوندر'], RING = ['S', 'A', 'F', 'E', 'T', 'Y'];
+  const ck = ['ar', 'en'].map((lang) => { const r = lay(lang, 'P071', 866, 420), it = r.tx.filter((t) => IT.includes(t.s) && t.a), rg = r.tx.filter((t) => RING.includes(t.s));
+    return { lang, n: it.length, items: lang === 'ar' ? it.every((t) => t.a === 'right' && t.x > r.W / 2) : it.every((t) => t.a === 'left' && t.x < r.W / 2), ring: rg.length === 6 && rg.every((t) => (lang === 'ar' ? t.x < r.W / 2 : t.x > r.W / 2)), x: it.slice(0, 1).map((t) => Math.round(t.x)) }; });
+  ok(ck.every((c) => c.n === 8 && c.items && c.ring), `P071's checklist reads from the right in Arabic and from the left in English (its items anchored to the start edge, the briefing ring on the other side) ${JSON.stringify(ck)}`); }
 // the formulas under the canvas (eq) in Arabic: a line is a formula (symbols, short variable names: «L = ½·ρ·V²·S·CL») or an Arabic line
 // with its English pair; English prose (three or more ordinary English words) would show untranslated in the Arabic lesson
 { const ctx = vm.createContext({}); ctx.window = ctx; const FN = new Set(['sin', 'cos', 'tan', 'asin', 'atan', 'atan2', 'sqrt', 'max', 'min', 'abs', 'log', 'exp']), prose = [];
