@@ -33,7 +33,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "قد تحتاج يوماً إلى انعطاف سريع لتتجنب طائرة أخرى أو مرتفعاً أمامك. والانعطاف الحاد (Steep turn) يعلّمك التحكم الدقيق في الطائرة وهي تحت حمل أكبر من المعتاد، وتقسيم انتباهك بين الخارج والأجهزة، والتنسيق بين اليدين والقدمين.\n\nمهمة ACS (Area V, Task A) تطلب دورة كاملة متناسقة بميلان {{fact:acs.steep_turn_bank}} تقريباً، ثم دورة في الجهة المعاكسة. والمعايير: الميلان {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}} عن ارتفاع الدخول، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}. نشرح ذلك من الفصل العاشر في AFH ومن IM، بكلماتنا.",
-   "text_en": "One day you may need a quick turn to avoid another airplane or rising terrain ahead of you. The steep turn teaches you precise control of the airplane while it is under a greater load than usual, dividing your attention between outside and the instruments, and coordinating your hands and feet.\n\nThe ACS task (Area V, Task A) calls for a complete coordinated turn at a bank of approximately {{fact:acs.steep_turn_bank}}, then a turn in the opposite direction. The standards: bank {{fact:acs.steep_turn_bank_tol}}, altitude {{fact:acs.altitude_tol}} of the entry altitude, airspeed {{fact:acs.airspeed_tol}}, and rollout on the entry heading {{fact:acs.heading_tol}}. We explain this from Chapter Ten of the AFH and from the IM, in our own words."
+   "text_en": "One day you may need a quick turn to avoid another airplane or rising terrain ahead of you. The steep turn teaches you precise control of the airplane while it is under a greater load than usual, dividing your attention between outside references and the instruments, and coordinating your hands and feet.\n\nThe ACS task (Area V, Task A) calls for a complete coordinated turn at a bank of approximately {{fact:acs.steep_turn_bank}}, then a turn in the opposite direction. The standards: bank {{fact:acs.steep_turn_bank_tol}}, altitude {{fact:acs.altitude_tol}} of the entry altitude, airspeed {{fact:acs.airspeed_tol}}, and rollout on the entry heading {{fact:acs.heading_tol}}. We explain this from Chapter Ten of the AFH and from the IM, in our own words."
   },
   {
    "type": "text",
@@ -70,7 +70,7 @@
     "Hold the bank with the horizon picture and the attitude indicator, hold the altitude with the nose attitude, and hold the airspeed with power. Keep the ball centered.",
     "Look outside most of the time, and confirm with quick glances at the altitude, the airspeed and the bank.",
     "Start the rollout before the entry heading by about half the bank angle, and relax the back pressure and reduce the power together so you do not climb.",
-    "Roll directly into the opposite direction, and repeat the steps."
+    "Roll directly into a turn in the opposite direction, and repeat the steps."
    ]
   },
   {
@@ -278,7 +278,7 @@
     "القلابات كانت مرفوعة"
    ],
    "choices_en": [
-    "You started the rollout much too early",
+    "You started the rollout too early",
     "You did not relax the back pressure and reduce the power as you leveled the wings",
     "The rudder was on the wrong side",
     "The flaps were up"

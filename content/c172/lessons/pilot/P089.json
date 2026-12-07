@@ -33,14 +33,14 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "في كل إقلاع وهبوط تطير ببطء قرب الأرض. هناك تكون أدوات التحكم أقل فعالية، والطائرة أقرب إلى الانهيار الهوائي (Stall). الطيران البطيء (Slow flight) يعلّمك أن تعرف هذه المنطقة بيدك وأذنك وعينك، فتتعرف عليها قبل أن تصلها دون قصد.\n\nيصفه ACS (Area VII, Task A) بأنه سرعة إن زدت بعدها زاوية الهجوم أو معامل الحمل (Load factor) أو نقصت القدرة ظهر إنذار الانهيار. والمطلوب أن تطير مستقيماً ومنعطفاً وصاعداً ونازلاً بالتهيئة التي يحددها الفاحص، دون أن يظهر إنذار الانهيار. نعتمد AFH الفصل 5 وIM، بكلماتنا.",
-   "text_en": "On every takeoff and landing you fly slowly close to the ground. There the flight controls are less effective, and the airplane is closer to a stall. Slow flight teaches you to know this region with your hands, your ears and your eyes, so that you recognize it before you reach it unintentionally.\n\nThe ACS (Area VII, Task A) describes it as an airspeed at which any further increase in angle of attack or load factor, or reduction in power, would result in a stall warning. You are required to fly straight, turning, climbing and descending in the configuration the examiner specifies, without a stall warning. We rely on AFH Chapter 5 and the IM, in our own words."
+   "text_en": "On every takeoff and landing you fly slowly close to the ground. There the flight controls are less effective, and the airplane is closer to a stall. Slow flight teaches you to know this region with your hands, your ears and your eyes, so that you recognize it before you reach it unintentionally.\n\nThe ACS (Area VII, Task A) describes it as an airspeed at which any further increase in angle of attack or load factor, or reduction in power, would result in a stall warning. You are required to fly straight, in turns, in climbs and in descents in the configuration the examiner specifies, without a stall warning. We rely on AFH Chapter 5 and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "ماذا تلاحظ قرب الانهيار؟",
    "heading_en": "What do you notice close to the stall?",
    "text": "الطائرة في الطيران البطيء على زاوية هجوم (Angle of attack) كبيرة. تلاحظ أن أدوات التحكم رخوة وتحتاج حركة أكبر لنتيجة أقل، وأن صوت الهواء أهدأ، والأنف أعلى من المعتاد. ومنبه الانهيار (Stall warning) في 172S صفّارة هوائية تبدأ قبل الانهيار بهامش صغير من السرعة يذكره IM (الدرس P025). وفي الطائرات منذ {{fact:cockpit.aoa_since}} يريك مؤشر زاوية الهجوم (Angle of attack indicator) الهامش بالتدريج.\n\nوعلى شريط السرعة يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات (Flaps) الكاملة والوزن الأقصى، ويبدأ القوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. لكن سرعتك في الطيران البطيء تعتمد على الوزن والتهيئة والميلان، فاعتمد على علامات زاوية الهجوم لا على رقم تحفظه.",
-   "text_en": "In slow flight the airplane is at a high angle of attack. You notice that the flight controls feel mushy and need larger movements for a smaller result, that the sound of the air is quieter, and that the nose is higher than usual. The stall warning in the 172S is an air-operated horn that sounds a small airspeed margin before the stall, as stated in the IM (lesson P025). In airplanes from {{fact:cockpit.aoa_since}} onward, the angle of attack indicator shows you the margin gradually.\n\nOn the airspeed tape, the white arc {{fact:speed.arc_white}} begins at the stall speed with full flaps at maximum weight, and the green arc {{fact:speed.arc_green}} begins at the stall speed with the flaps up. But your airspeed in slow flight depends on the weight, the configuration and the bank, so rely on the angle of attack cues, not on a number you memorize."
+   "text_en": "In slow flight the airplane is at a high angle of attack. You notice that the flight controls feel mushy and need larger movements for a smaller result, that the wind noise is quieter, and that the nose is higher than usual. The stall warning in the 172S is an air-operated horn that starts to sound at a small airspeed margin before the stall, a margin the IM states (lesson P025). In airplanes from {{fact:cockpit.aoa_since}} onward, the angle of attack indicator shows you the margin gradually.\n\nOn the airspeed tape, the white arc ({{fact:speed.arc_white}}) begins at the stall speed with full flaps at maximum weight, and the green arc ({{fact:speed.arc_green}}) begins at the stall speed with the flaps up. But your airspeed in slow flight depends on the weight, the configuration and the bank, so rely on the angle of attack cues, not on a number you memorize."
   },
   {
    "type": "text",
@@ -65,7 +65,7 @@
     "Choose an altitude that lets the maneuver be completed above {{fact:acs.slow_stall_min_agl}}, and fly clearing turns.",
     "Reduce the power, and hold the altitude by gradually raising the nose as the airspeed decreases.",
     "Extend the flaps for the required configuration: to {{fact:flaps.setting_10}} with the airspeed below {{fact:speed.vfe_10}}, and beyond that with the airspeed below {{fact:speed.vfe_10_30}}.",
-    "Before the airspeed reaches the target, add power to hold the altitude, press the right rudder pedal, and trim.",
+    "Before the airspeed reaches the target, add power to hold the altitude, apply right rudder, and trim.",
     "Turn with a shallow, coordinated bank: bank raises the load factor and the stall speed.",
     "To climb, add power; to descend, reduce it; and hold the airspeed with the nose attitude."
    ]
@@ -83,7 +83,7 @@
    "heading": "الخروج",
    "heading_en": "Recovery",
    "text": "للخروج أضف القدرة الكاملة بسلاسة، وأخفض الأنف بما يحفظ الارتفاع، وتوقع انعراجاً نحو اليسار فاضغط الدواسة اليمنى. ثم اسحب القلابات على مراحل، إلى {{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة، مع ازدياد السرعة، فالسحب المفاجئ يقلل الرفع فتنزل الطائرة. ثم خفّض القدرة إلى قدرة الطيران المستوي واضبط الموازنة. ترتيب القلابات هنا تطبيق للمبدأ نفسه في إعادة المحاولة (الدرس P084)، وتسلسل مدرستك هو المرجع.",
-   "text_en": "To recover, add full power smoothly, lower the nose enough to hold the altitude, and expect a yaw to the left, so press the right rudder pedal. Then retract the flaps in stages, to {{fact:flaps.setting_20}}, then {{fact:flaps.setting_10}}, then fully, as the airspeed increases, because retracting them suddenly reduces the lift and the airplane sinks. Then reduce the power to level-flight power and trim. The flap sequence here applies the same principle as in a go-around (lesson P084), and your school's procedure is the reference."
+   "text_en": "To recover, add full power smoothly, lower the nose enough to hold the altitude, and expect a yaw to the left, so apply right rudder. Then retract the flaps in stages, to {{fact:flaps.setting_20}}, then {{fact:flaps.setting_10}}, then fully up, as the airspeed increases, because retracting them suddenly reduces the lift and the airplane sinks. Then reduce the power to level-flight power and trim. The flap sequence here applies the same principle as in a go-around (lesson P084), and your school's procedure is the reference."
   },
   {
    "type": "diagram",
@@ -125,7 +125,7 @@
    "title": "منبه الانهيار ونظام ESP",
    "title_en": "The stall warning and the ESP system",
    "text": "إن صفّر منبه الانهيار فخفض زاوية الهجوم فوراً بإرخاء السحب، وأضف قدرة. لا تسحب المقود لتمسك الارتفاع وأنت تسمع الصفير. وفي الطائرات المزودة بنظام ESP تعمل حماية السرعة المنخفضة تحت {{fact:esp.low_speed_protection}}، فقد تشعر بدفع خفيف للأنف نحو الأسفل. تعرّف على سلوكه من ملحق POH ومدربك، ولا تعتمد عليه بدل مراقبتك.",
-   "text_en": "If the stall warning sounds, reduce the angle of attack immediately by relaxing the back pressure, and add power. Do not pull the control wheel to hold the altitude while you hear the horn. In airplanes equipped with ESP, low-speed protection works below {{fact:esp.low_speed_protection}}, so you may feel a light nose-down push. Learn how it behaves from the POH supplement and your instructor, and do not rely on it in place of your own monitoring."
+   "text_en": "If the stall warning sounds, reduce the angle of attack immediately by relaxing the back pressure, and add power. Do not pull the control wheel to hold the altitude while you hear the horn. In airplanes equipped with ESP, low-speed protection becomes active below {{fact:esp.low_speed_protection}}, so you may feel a light nose-down push. Learn how it behaves from the POH supplement and your instructor, and do not rely on it in place of your own monitoring."
   },
   {
    "type": "check",
@@ -209,7 +209,7 @@
    ],
    "answer": 2,
    "explain_ar": "التعريف مبني على هامش الإنذار لا على رقم ثابت، والمطلوب أن تطير دون أن يظهر الإنذار. بداية القوس الأخضر سرعة انهيار عند الوزن الأقصى بلا قلابات، ولا تناسب كل تهيئة ووزن.",
-   "explain_en": "The definition is based on the warning margin, not on a fixed number, and you are required to fly without the warning appearing. The start of the green arc is a stall speed at maximum weight with the flaps up, and it does not fit every configuration and weight."
+   "explain_en": "The definition is based on the warning margin, not on a fixed number, and you are required to fly without triggering the warning. The start of the green arc is a stall speed at maximum weight with the flaps up, and it does not fit every configuration and weight."
   },
   {
    "q_ar": "في الطيران البطيء تريد أن تبقى على ارتفاعك وأنت تبطئ أكثر. ماذا تحتاج؟",
@@ -266,7 +266,7 @@
    ],
    "answer": 3,
    "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة أقوى مع القدرة العالية وزاوية الهجوم الكبيرة، وأدوات التحكم أقل فعالية في السرعة المنخفضة، فتلزم دواسة يمنى أكبر للتناسق.",
-   "explain_en": "Torque reaction, spiraling slipstream and asymmetric propeller loading are stronger at high power and a high angle of attack, and the flight controls are less effective at low airspeed, so more right rudder is needed for coordination."
+   "explain_en": "Torque reaction, spiraling slipstream and asymmetric propeller loading (P-factor) are stronger at high power and a high angle of attack, and the flight controls are less effective at low airspeed, so more right rudder is needed for coordination."
   },
   {
    "q_ar": "ما الطريقة الصحيحة للخروج من الطيران البطيء بالقلابات الكاملة؟",
@@ -280,7 +280,7 @@
    "choices_en": [
     "Retract the flaps fully first, then add power",
     "Lower the nose firmly to gain airspeed quickly",
-    "Full power, then the nose set to hold the altitude with right rudder, then the flaps in stages as the airspeed increases",
+    "Full power, then a nose attitude that holds the altitude, with right rudder, then the flaps up in stages as the airspeed increases",
     "Reduce the power until the airspeed stabilizes"
    ],
    "answer": 2,

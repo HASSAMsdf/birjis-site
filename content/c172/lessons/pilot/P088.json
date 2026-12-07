@@ -33,21 +33,21 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "في دائرة المطار (Traffic pattern) تطير أضلاعاً مستقيمة وانعطافات حول مدرج ثابت، والريح تدفعك طوال الوقت. إن لم تصحح الانجراف ضاقت الدائرة أو اتسعت، وتجاوزت خط المدرج في الانعطاف الأخير. مناورات المرجع الأرضي (Ground reference maneuvers) تدربك على ذلك بعيداً عن المطار، على ارتفاع منخفض نسبياً، وانتباهك مقسوم بين الطائرة والأرض والحركة.\n\nمهمة ACS (Area V, Task B) يختار فيها الفاحص مناورة على الأقل: المسار المستطيل (Rectangular course)، أو منعطفات S (S-turns across a road)، أو الدوران حول نقطة (Turns around a point). والمعايير: تصحيح انجراف كافٍ، والطيران المتناسق (Coordinated flight)، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}. نشرحها من AFH الفصل 7، بكلماتنا.",
-   "text_en": "In the traffic pattern you fly straight legs and turns around a fixed runway, and the wind pushes you the whole time. If you do not correct for drift, the pattern gets tighter or wider, and you overshoot the runway centerline in the final turn. Ground reference maneuvers train you for this away from the airport, at a relatively low altitude, with your attention divided between the airplane, the ground and the traffic.\n\nIn the ACS task (Area V, Task B), the examiner selects at least one maneuver: the rectangular course, S-turns across a road, or turns around a point. The standards: adequate wind drift correction, coordinated flight, altitude {{fact:acs.altitude_tol}}, and airspeed {{fact:acs.airspeed_tol}}. We explain them from AFH Chapter 7, in our own words."
+   "text_en": "In the traffic pattern you fly straight legs and turns around a fixed runway, and the wind pushes you the whole time. If you do not correct for drift, the pattern gets tighter or wider, and you overshoot the runway centerline on the turn to final. Ground reference maneuvers train you for this away from the airport, at a relatively low altitude, with your attention divided between the airplane, the ground and the traffic.\n\nIn the ACS task (Area V, Task B), the examiner selects at least one maneuver: the rectangular course, S-turns across a road, or turns around a point. The standards: adequate wind drift correction, coordinated flight, altitude {{fact:acs.altitude_tol}}, and airspeed {{fact:acs.airspeed_tol}}. We explain them from AFH Chapter 7, in our own words."
   },
   {
    "type": "text",
    "heading": "الريح والسرعة الأرضية",
    "heading_en": "Wind and groundspeed",
    "text": "الطائرة تطير داخل كتلة الهواء، والهواء كله يتحرك مع الريح. لذلك تختلف السرعة الأرضية (Groundspeed) حسب اتجاهك: أعلى ما تكون والريح خلفك، وأدنى ما تكون والريح أمامك. وفي الأضلاع المستقيمة تحتاج زاوية تصحيح الريح (Wind correction angle) نحو الريح حتى يبقى المسار الأرضي (Ground track) على الخط الذي تريده.\n\nوفي الانعطاف حول مرجع ثابت تأتي القاعدة الأهم: كلما زادت السرعة الأرضية احتجت ميلاناً أشد لتبقى على نصف القطر نفسه فوق الأرض. فأشد ميلان يكون والريح خلفك، وأخفه والريح أمامك، ويتغير الميلان بالتدريج بينهما.",
-   "text_en": "The airplane flies within the air mass, and the whole air mass moves with the wind. That is why your groundspeed differs depending on your heading: it is highest with the wind behind you and lowest with the wind ahead of you. On the straight legs you need a wind correction angle into the wind so that the ground track stays on the line you want.\n\nWhen turning around a fixed reference comes the most important rule: the higher the groundspeed, the steeper the bank you need to stay on the same radius over the ground. So the steepest bank is with the wind behind you, the shallowest with the wind ahead of you, and the bank changes gradually in between."
+   "text_en": "The airplane flies within the air mass, and the whole air mass moves with the wind. That is why your groundspeed differs depending on your heading: it is highest with the wind behind you and lowest with the wind ahead of you. On the straight legs you need a wind correction angle into the wind so that the ground track stays on the line you want.\n\nWhen you turn around a fixed reference, the most important rule applies: the higher the groundspeed, the steeper the bank you need to stay on the same radius over the ground. So the steepest bank is with the wind behind you, the shallowest with the wind ahead of you, and the bank changes gradually in between."
   },
   {
    "type": "text",
    "heading": "قبل أن تبدأ",
    "heading_en": "Before you start",
    "text": "حسب ACS، ادخل على ارتفاع {{fact:acs.ground_ref_alt_agl}}. اختر منطقة بعيدة عن الناس والمباني والمركبات لتلتزم بالارتفاعات الدنيا الآمنة (الدرس P009)، وفيها حقل يصلح لهبوط اضطراري. انتبه للأسلاك والأبراج والطيور، فأنت أقرب إلى الأرض من المعتاد.\n\nنفّذ منعطفات الاستطلاع (Clearing turn)، وحدد اتجاه الريح من الدخان أو الماء أو انجراف الطائرة. ويوصي AFH بالدخول في الانعطافات والريح خلفك، فيأتي أشد ميلان في البداية.",
-   "text_en": "According to the ACS, enter at {{fact:acs.ground_ref_alt_agl}}. Choose an area away from people, buildings and vehicles so that you comply with the minimum safe altitudes (lesson P009), with a field suitable for an emergency landing. Watch for wires, towers and birds, because you are closer to the ground than usual.\n\nFly clearing turns, and determine the wind direction from smoke, water or the airplane's drift. The AFH recommends entering the turns with the wind behind you, so that the steepest bank comes at the beginning."
+   "text_en": "According to the ACS, enter at {{fact:acs.ground_ref_alt_agl}}. Choose an area away from people, buildings and vehicles so that you comply with the minimum safe altitudes (lesson P009), and with a field suitable for an emergency landing. Watch for wires, towers and birds, because you are closer to the ground than usual.\n\nFly clearing turns, and determine the wind direction from smoke, water or the airplane's drift. The AFH recommends entering the turns with the wind behind you, so that the steepest bank comes at the beginning."
   },
   {
    "type": "text",
@@ -106,7 +106,7 @@
    "title": "انتبه لنفسك قرب الأرض",
    "title_en": "Watch yourself close to the ground",
    "text": "التركيز على النقطة قد ينسيك الطائرة. لا تشد الانعطاف بالدواسة لتلحق بالمسار؛ هذا هو الانعطاف المنحرف الذي يقود إلى انهيار متقاطع الأوامر (Cross-controlled stall) (الدرس P017). إن انحرف المسار كثيراً فاخرج من المناورة وابدأ من جديد. وراقب الحركة الجوية، فمنطقة التدريب يستعملها غيرك.",
-   "text_en": "Concentrating on the point can make you forget the airplane. Do not tighten the turn with rudder to catch up with the track; that is the skidding turn that leads to a cross-controlled stall (lesson P017). If the track drifts off a lot, exit the maneuver and start again. And scan for traffic, because others use the practice area too."
+   "text_en": "Concentrating on the point can make you forget the airplane. Do not tighten the turn with rudder to catch up with the track; that is the skidding turn that leads to a cross-controlled stall (lesson P017). If the track drifts far off, exit the maneuver and start again. And scan for traffic, because others use the practice area too."
   },
   {
    "type": "check",
@@ -226,13 +226,13 @@
    ],
    "choices_en": [
     "Increasing the bank with the ailerons, coordinated with the rudder",
-    "Exiting the maneuver and starting again if the track has drifted off a lot",
+    "Exiting the maneuver and starting again if the track has drifted far off",
     "Watching the altitude while correcting",
     "Tightening the turn with rudder alone while holding opposite aileron"
    ],
    "answer": 3,
    "explain_ar": "الدواسة الزائدة مع الجنيح المعاكس انعطاف منحرف غير متناسق، وقرب الأرض قد يقود إلى انهيار متقاطع الأوامر. أما الخيارات الأخرى فتصحيح صحيح أو قرار آمن.",
-   "explain_en": "Excessive rudder with opposite aileron is an uncoordinated skidding turn, and close to the ground it can lead to a cross-controlled stall. The other choices are a correct correction or a safe decision."
+   "explain_en": "Excessive rudder with opposite aileron is an uncoordinated skidding turn, and close to the ground it can lead to a cross-controlled stall. The other choices are proper corrections or a safe decision."
   },
   {
    "q_ar": "لماذا يوصي AFH بالدخول في الدوران حول نقطة والريح خلفك؟",
@@ -245,7 +245,7 @@
    ],
    "choices_en": [
     "Because the airspeed is higher",
-    "Because the steepest bank comes at the beginning, so you know how much it is early on and shallow it afterward",
+    "Because the steepest bank comes at the beginning, so you find out early how much bank you need and then shallow it",
     "Because a tailwind prevents drift",
     "Because this reduces the load factor"
    ],

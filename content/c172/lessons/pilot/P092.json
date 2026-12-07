@@ -23,7 +23,7 @@
   "أن يتعرف على سلوك شاشة الطيران الرئيسية والأجهزة الاحتياطية في الأوضاع الحادة وعند فقد الموقف."
  ],
  "objectives_en": [
-  "Explain why a private pilot trains in flight by reference to instruments, and that the goal is to get out of the cloud or dust, not to continue in it.",
+  "Explain why a private pilot trains in flight by reference to instruments, and that the goal is to get out of cloud or dust, not to continue in it.",
   "Apply the instrument cross-check and the principle of attitude plus power equals performance in straight-and-level flight, climbs, descents and turns to a heading.",
   "Distinguish a nose-high unusual attitude from a nose-low one by reading the performance instruments.",
   "Apply the correct recovery sequence for each one without exceeding the airspeed and load factor limits.",
@@ -37,14 +37,14 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "عصر يوم صيفي تطير فوق الصحراء، ويرتفع الغبار ببطء حتى يختفي الأفق. لا غيمة أمامك، لكنك لا ترى شيئاً خارج الطائرة. بعد قليل تشعر أن الجناحين مستويان، والحقيقة أن الطائرة تميل وتنزل. هذا موقف الدخول غير المقصود في ظروف الطيران بالأجهزة (Inadvertent VFR flight into IMC)، وهو من أخطر ما يواجه الطيار الخاص.\n\nالطيار الخاص لا يحمل تأهيل الطيران بالأجهزة، فالهدف من هذا التدريب أن يحافظ على السيطرة وقتاً كافياً ليخرج إلى ظروف الرؤية، غالباً بالعودة من حيث أتى، وبمساعدة المراقبة الجوية. نعتمد مهام ACS في Area VIII، وAFH في فصليه الخامس والثامن عشر، وIFH، بكلماتنا.",
-   "text_en": "On a summer afternoon you are flying over the desert, and the dust slowly rises until the horizon disappears. There is no cloud ahead of you, but you cannot see anything outside the airplane. After a while you feel that the wings are level, when in fact the airplane is banking and descending. This is inadvertent VFR flight into IMC, one of the most dangerous situations a private pilot can face.\n\nA private pilot does not hold an instrument rating, so the goal of this training is to keep control long enough to get out into visual conditions, usually by turning back the way you came, with help from air traffic control. We rely on the ACS tasks in Area VIII, on chapters five and eighteen of the AFH, and on the IFH, in our own words."
+   "text_en": "On a summer afternoon you are flying over the desert, and the dust slowly rises until the horizon disappears. There is no cloud ahead of you, but you cannot see anything outside the airplane. After a while you feel that the wings are level, when in fact the airplane is banking and descending. This is inadvertent VFR flight into IMC, one of the most dangerous situations a private pilot can face.\n\nA private pilot does not hold an instrument rating, so the goal of this training is to keep control long enough to get out into visual conditions, usually by turning back the way you came, with help from air traffic control. We rely on the ACS tasks in Area VIII, on Chapters Five and Eighteen of the AFH, and on the IFH, in our own words."
   },
   {
    "type": "text",
    "heading": "ثلاث مهارات: المسح والتفسير والتحكم",
    "heading_en": "Three skills: scan, interpret, control",
    "text": "المسح المتقاطع للأجهزة (Instrument cross-check) يعني أن تنقل عينك باستمرار بين الأجهزة، ومركزه مؤشر الموقف (Attitude indicator): تنظر إليه، ثم إلى جهاز أداء، ثم تعود إليه. ثم التفسير: ماذا تقول القراءات معاً؟ ثم التحكم: تغيير صغير في الوضع أو القدرة، والانتظار حتى يظهر أثره.\n\nالقاعدة: الوضع مع القدرة يساوي الأداء. اضبط وضع المقدمة والميلان على مؤشر الموقف، واضبط القدرة، ثم راقب أجهزة الأداء: شريط السرعة، وشريط الارتفاع، ومؤشر السرعة العمودية، ومؤشر الوضع الأفقي. وفي نمط G1000 NXi-style يُظهر سهم الاتجاه (Trend vector) على شريطي السرعة والارتفاع إلى أين تتجه القراءة، فيكشف التغيير مبكراً.\n\nأخطاء المسح ثلاثة: التحديق في جهاز واحد، وإهمال جهاز، والثقة الزائدة بجهاز واحد دون تأكيده من غيره.",
-   "text_en": "The instrument cross-check means moving your eyes continuously between the instruments, centered on the attitude indicator: you look at it, then at a performance instrument, then back to it. Then you interpret: what do the readings say together? Then you control: a small change in attitude or power, and you wait until its effect shows.\n\nThe rule: attitude plus power equals performance. Set the pitch and bank on the attitude indicator, set the power, then watch the performance instruments: the airspeed tape, the altitude tape, the vertical speed indicator and the horizontal situation indicator. On a G1000 NXi-style display, the trend vector on the airspeed and altitude tapes shows where the reading is heading, so it reveals a change early.\n\nThere are three scanning errors: fixating on one instrument, omitting an instrument, and relying too much on one instrument without confirming it with the others."
+   "text_en": "The instrument cross-check means moving your eyes continuously between the instruments, centered on the attitude indicator: you look at it, then at a performance instrument, then back to it. Then you interpret: what do the readings say together? Then you control: a small change in attitude or power, and you wait until its effect shows.\n\nThe rule: attitude plus power equals performance. Set the pitch and bank on the attitude indicator, set the power, then watch the performance instruments: the airspeed tape, the altitude tape, the vertical speed indicator and the horizontal situation indicator. On a G1000 NXi-style display, the trend vector on the airspeed and altitude tapes shows where the reading is heading, so it reveals a change early.\n\nThe three scan errors are fixating on one instrument, omitting an instrument, and relying too much on one instrument without confirming it with the others."
   },
   {
    "type": "steps",
@@ -61,8 +61,8 @@
     "Straight-and-level flight: wings level on the attitude indicator, the nose at the known level-flight attitude, normal cruise power, then trim. Correct any deviation in altitude and heading with small changes.",
     "Constant-airspeed climb: raise the nose to the known climb attitude and increase the power to climb power, then adjust the attitude slightly until the airspeed holds steady, and trim.",
     "Constant-airspeed descent: reduce the power, hold the airspeed with the nose attitude, and trim. Before reaching the desired altitude, start the level-off and restore the power.",
-    "Turn to a heading: a standard-rate turn, {{fact:phak.standard_rate}}, with a small bank, with light back pressure to hold the altitude. Start the rollout a little before the desired heading.",
-    "Getting out of cloud or dust: a gentle standard-rate turn through half a circle toward the last place where the visibility was good, then ask air traffic control for help."
+    "Turn to a heading: a standard-rate turn ({{fact:phak.standard_rate}}) at a small bank angle, with light back pressure to hold the altitude. Start the rollout a little before the desired heading.",
+    "Getting out of cloud or dust: a gentle standard-rate turn to reverse course, toward the last place where the visibility was good, then ask air traffic control for help."
    ]
   },
   {
@@ -70,12 +70,12 @@
    "heading": "الوضع غير الطبيعي: اعرف اتجاه المقدمة أولاً",
    "heading_en": "Unusual attitudes: first know where the nose is",
    "text": "الوضع غير الطبيعي (Unusual attitude) ميلان أو وضع مقدمة لا تحتاجهما في الطيران العادي. أسبابه تشتت الانتباه، والتوهان المكاني (Spatial disorientation)، والاضطراب، والموازنة الخاطئة. وفي التدريب يضع المدرب الطائرة فيه وعيناك مغمضتان، ثم يسلمك القيادة.\n\nلا تبدأ بتحريك المقود قبل أن تعرف: السرعة تتناقص والارتفاع يزيد يعني أن المقدمة مرتفعة. والسرعة تتزايد والارتفاع ينقص يعني أن المقدمة منخفضة. وفي الأوضاع الحادة جداً تُظهر شاشة الطيران الرئيسية علامات حمراء تشير نحو الأفق، وتخفي بعض المعلومات لتبقى الصورة واضحة. وإن ظهرت علامة X حمراء على الموقف فانتقل إلى الجهاز الاحتياطي (الدرس P036).",
-   "text_en": "An unusual attitude is a bank or nose attitude that you do not need in normal flight. Its causes include distraction, spatial disorientation, turbulence and incorrect trim. In training, the instructor puts the airplane in one while your eyes are closed, then hands the controls back to you.\n\nDo not start moving the controls before you know: airspeed decreasing and altitude increasing means the nose is high. Airspeed increasing and altitude decreasing means the nose is low. In very extreme attitudes, the primary flight display shows red chevrons pointing toward the horizon, and it removes some information to keep the picture clear. If a red X appears over the attitude display, switch to the standby instrument (lesson P036)."
+   "text_en": "An unusual attitude is a bank or nose attitude that you do not need in normal flight. Its causes include distraction, spatial disorientation, turbulence and incorrect trim. In training, the instructor puts the airplane in one while your eyes are closed, then hands the controls back to you.\n\nDo not start moving the controls until you know which way the nose is: airspeed decreasing and altitude increasing means the nose is high. Airspeed increasing and altitude decreasing means the nose is low. In very extreme attitudes, the primary flight display shows red chevrons pointing toward the horizon, and it removes some information to keep the picture clear. If a red X appears over the attitude display, switch to the standby instrument (lesson P036)."
   },
   {
    "type": "steps",
    "title": "استعادة المقدمة المرتفعة والسرعة تتناقص",
-   "title_en": "Recovery from nose high with decreasing airspeed",
+   "title_en": "Recovering from a nose-high attitude with decreasing airspeed",
    "items": [
     "افصل الطيار الآلي إن كان يعمل.",
     "خفّض المقدمة بضغط المقود إلى الأمام لتخفض زاوية الهجوم وتمنع الانهيار، وزد القدرة حسب الحاجة في الوقت نفسه تقريباً.",
@@ -92,7 +92,7 @@
   {
    "type": "steps",
    "title": "استعادة المقدمة المنخفضة والسرعة تتزايد",
-   "title_en": "Recovery from nose low with increasing airspeed",
+   "title_en": "Recovering from a nose-low attitude with increasing airspeed",
    "items": [
     "افصل الطيار الآلي إن كان يعمل، وخفّض القدرة لتمنع زيادة السرعة.",
     "سوِّ الجناحين أولاً بتنسيق. السحب والطائرة مائلة يضيّق الانعطاف ويزيد معامل الحمل (Load factor)، وهذا هو النزول الحلزوني (Spiral dive).",
@@ -101,8 +101,8 @@
     "حين تستقر الطائرة أعد القدرة المعتادة ووازن."
    ],
    "items_en": [
-    "Disconnect the autopilot if it is engaged, and reduce the power to stop the airspeed from increasing.",
-    "Level the wings first, with coordinated controls. Pulling back while the airplane is banked tightens the turn and increases the load factor, and this is the spiral dive.",
+    "Disconnect the autopilot if it is engaged, and reduce the power to keep the airspeed from building.",
+    "Level the wings first, with coordinated controls. Pulling back while the airplane is banked tightens the turn and increases the load factor: this is the spiral dive.",
     "After the wings are level, raise the nose smoothly to the horizon without pulling abruptly, because the limit load factor in the normal category with the flaps up is {{fact:load.normal_pos_flaps_up}}.",
     "Watch the airspeed: never exceed {{fact:speed.vne}}, and do not fly above {{fact:speed.vno}} except in smooth air.",
     "When the airplane is stabilized, restore normal power and trim."
@@ -149,7 +149,7 @@
    "title": "صدّق الأجهزة لا جسمك",
    "title_en": "Believe the instruments, not your body",
    "text": "بلا أفق ظاهر تخدعك الأذن الداخلية: قد تشعر بالاستواء والطائرة تميل وتنزل في حلزون متسارع. لا تقم بحركات حادة، وثبّت الجناحين على مؤشر الموقف، واطلب المساعدة. وفي الطائرات المزودة بنظام الحماية ESP قد تشعر بقوة خفيفة على المقود نحو الوضع الطبيعي، وهي مساعدة لا بديل عنك. ولا تتدرب على هذه المناورات إلا مع مدرب، وبنظارة تحجب الرؤية في جو صحو، لا في غيم حقيقي.",
-   "text_en": "Without a visible horizon, your inner ear deceives you: you may feel level while the airplane is banking and descending in an accelerating spiral. Do not make abrupt movements, hold the wings level on the attitude indicator, and ask for help. In airplanes equipped with the ESP protection system, you may feel a light force on the control wheel toward a normal attitude; it is an aid, not a substitute for you. Practice these maneuvers only with an instructor, wearing a view-limiting device in clear weather, not in real cloud."
+   "text_en": "Without a visible horizon, your inner ear deceives you: you may feel level while the airplane is banking and descending in an accelerating spiral. Do not make abrupt movements, hold the wings level on the attitude indicator, and ask for help. In airplanes equipped with ESP, you may feel a light force on the control wheel toward a normal attitude; it is an aid, not a substitute for you. Practice these maneuvers only with an instructor, wearing a view-limiting device in clear weather, not in real cloud."
   },
   {
    "type": "check",
@@ -217,7 +217,7 @@
     "أن يتدرب على الهبوط دون رؤية المدرج"
    ],
    "choices_en": [
-    "To fly complete trips inside cloud without a rating",
+    "To fly entire flights in cloud without an instrument rating",
     "To keep control and get out into visual conditions after inadvertently entering cloud or dust",
     "To do without the standby instruments",
     "To practice landing without seeing the runway"
@@ -275,7 +275,7 @@
    ],
    "choices_en": [
     "Descend quickly so you can see the ground",
-    "Continue on the same course hoping the dust will end",
+    "Continue on the same course hoping the dust will clear",
     "Hold the wings level on the attitude indicator, then make a gentle standard-rate turn toward the last good visibility, and ask for help",
     "Make a quick steep turn to get out in the shortest time"
    ],
@@ -300,7 +300,7 @@
    ],
    "answer": 1,
    "explain_ar": "علامة X تعني أن الشاشة فقدت بيانات الموقف، فتنتقل إلى الجهاز الاحتياطي وإلى الأفق الخارجي إن وُجد. البوصلة لا تعطي الموقف، وإطفاء المفتاح الرئيسي لا يصلح نظام الموقف.",
-   "explain_en": "A red X means the display has lost attitude data, so you switch to the standby instrument and to the outside horizon if there is one. The compass does not give attitude, and turning off the master switch does not fix the attitude system."
+   "explain_en": "A red X means the display has lost attitude data, so you switch to the standby instrument and to the outside horizon if there is one. The compass does not show attitude, and turning off the master switch does not fix the attitude system."
   }
  ],
  "sources": [

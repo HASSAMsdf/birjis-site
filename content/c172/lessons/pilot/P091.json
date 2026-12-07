@@ -40,7 +40,7 @@
    "heading": "ما الذي يختلف مع القدرة؟",
    "heading_en": "What is different with power?",
    "text": "الأنف أعلى بكثير من الانهيار بدون قدرة، لأن الدفع يحمل جزءاً من الوزن ويؤخر نقص السرعة. والتيار الحلزوني (Spiraling slipstream) من المروحة فوق الجناح يجعل الانهيار أحياناً أشد مفاجأة.\n\nومع القدرة العالية والسرعة المنخفضة تبلغ ميول الانعطاف لليسار أقصاها (الدرس P014). إن لم تضغط الدواسة اليمنى بما يكفي صار الطيران غير متناسق، فينهار جناح قبل الآخر وينخفض. وهذه بداية الدوران اللولبي (Spin) إن لم تُصحح. لذلك فالتناسق في هذا الانهيار أهم من أي انهيار آخر.",
-   "text_en": "The nose is much higher than in the power-off stall, because thrust supports part of the weight and delays the loss of airspeed. And the spiraling slipstream from the propeller over the wing sometimes makes the stall more abrupt.\n\nWith high power and low airspeed, the left-turning tendencies are at their strongest (lesson P014). If you do not press enough right rudder, the flight becomes uncoordinated, so one wing stalls before the other and drops. This is the beginning of a spin if it is not corrected. That is why coordination matters more in this stall than in any other."
+   "text_en": "The nose is much higher than in the power-off stall, because thrust supports part of the weight and delays the loss of airspeed. And the spiraling slipstream from the propeller over the wing sometimes makes the stall more abrupt.\n\nWith high power and low airspeed, the left-turning tendencies are at their strongest (lesson P014). If you do not apply enough right rudder, the flight becomes uncoordinated, so one wing stalls before the other and drops. This is the beginning of a spin if it is not corrected. That is why coordination matters more in this stall than in any other."
   },
   {
    "type": "steps",
@@ -56,10 +56,10 @@
    ],
    "items_en": [
     "Choose an altitude that lets the recovery be completed above {{fact:acs.slow_stall_min_agl}}, and fly clearing turns.",
-    "Configure the airplane as the instructor specifies: for takeoff with flaps up to {{fact:flaps.setting_10}}, or for departure with the flaps up.",
+    "Configure the airplane as the instructor specifies: for takeoff, with the flaps extended no more than {{fact:flaps.setting_10}}; or for departure, with the flaps retracted.",
     "Reduce the power and slow down while holding the altitude until you are close to a takeoff airspeed, such as the rotation speed {{fact:speed.rotate_normal}} according to the IM.",
-    "Set the required power and raise the nose to the climb attitude together, then increase the pitch smoothly until the stall occurs.",
-    "Keep pressing the right rudder pedal so that the ball stays centered.",
+    "Set the required power and raise the nose to the climb attitude together, then smoothly increase the pitch attitude until the stall occurs.",
+    "Hold right rudder continuously so that the ball stays centered.",
     "Maintain heading {{fact:acs.heading_tol}}, or a specified bank of up to {{fact:acs.stall_max_bank}} within {{fact:acs.slow_stall_bank_tol}} in a turn."
    ]
   },
@@ -78,8 +78,8 @@
     "If the autopilot is engaged, disconnect it.",
     "Reduce the angle of attack first: relax the back pressure and move the control wheel forward until the horn stops. The nose is higher here, so you may need a larger movement than in the power-off stall, but without pushing abruptly.",
     "Level the wings with ailerons and rudder together.",
-    "Set full power if it is not already, and maintain coordination with right rudder.",
-    "Return to the flight path: climb at the best angle-of-climb speed {{fact:speed.vx_sl}} or the best rate-of-climb speed {{fact:speed.vy_sl}}, retract the flaps after the climb is established if they are down, then return to the required altitude and heading."
+    "Set full power if it is not already set, and maintain coordination with right rudder.",
+    "Return to the flight path: climb at the best angle-of-climb speed {{fact:speed.vx_sl}} or the best rate-of-climb speed {{fact:speed.vy_sl}}, retract the flaps once the climb has started if they are extended, then return to the required altitude and heading."
    ]
   },
   {
@@ -205,14 +205,14 @@
     "النزول بلا قدرة بسرعة أفضل انزلاق"
    ],
    "choices_en": [
-    "The final turn before landing with the power at idle",
+    "The turn to final before landing, with the power at idle",
     "Level flight at high airspeed",
     "The takeoff and climb, especially with a high nose or a turn while distracted",
     "A power-off descent at the best glide speed"
    ],
    "answer": 2,
    "explain_ar": "القدرة العالية والأنف المرتفع والسرعة المتناقصة صفات مرحلة الإقلاع والصعود. أما الانعطاف الأخير بقدرة الخمول فيحاكيه الانهيار بدون قدرة.",
-   "explain_en": "High power, a high nose and a decreasing airspeed are the features of the takeoff and climb phase. The final turn at idle power is what the power-off stall simulates."
+   "explain_en": "High power, a high nose and a decreasing airspeed are the features of the takeoff and climb phase. The turn to final at idle power is what the power-off stall simulates."
   },
   {
    "q_ar": "لماذا تحتاج دواسة يمنى أكبر في الانهيار مع القدرة؟",
@@ -231,7 +231,7 @@
    ],
    "answer": 0,
    "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة أقوى مع القدرة العالية وزاوية الهجوم الكبيرة، وأدوات التحكم أقل فعالية في السرعة المنخفضة. الدواسة لا تخفض زاوية الهجوم، ولا علاقة لها بالمنبه.",
-   "explain_en": "Torque reaction, spiraling slipstream and asymmetric propeller loading are stronger at high power and a high angle of attack, and the flight controls are less effective at low airspeed. The rudder does not reduce the angle of attack, and it has nothing to do with the warning horn."
+   "explain_en": "Torque reaction, spiraling slipstream and asymmetric propeller loading (P-factor) are stronger at high power and a high angle of attack, and the flight controls are less effective at low airspeed. The rudder does not reduce the angle of attack, and it has nothing to do with the warning horn."
   },
   {
    "q_ar": "عند الانهيار مع القدرة انخفض الجناح الأيمن فجأة. ما التصرف الصحيح أولاً؟",
@@ -244,7 +244,7 @@
    ],
    "choices_en": [
     "Full left aileron to raise the wing",
-    "Pull the control wheel to stop the descent",
+    "Pull back on the control wheel to stop the descent",
     "Reduce the power to idle immediately",
     "Reduce the angle of attack by relaxing the back pressure and moving the control wheel forward, then level the wings with coordinated controls"
    ],
@@ -281,14 +281,14 @@
     "إنزال القلابات الكاملة لزيادة الرفع"
    ],
    "choices_en": [
-    "Pull the control wheel hard to return to the altitude immediately",
+    "Pull back hard on the control wheel to regain the altitude immediately",
     "Reduce the power because the airspeed will increase",
     "Full power if it is not already set, with coordination, then climb at the best angle-of-climb or best rate-of-climb speed",
     "Extend full flaps to increase the lift"
    ],
    "answer": 2,
    "explain_ar": "بعد كسر الانهيار تكمل القدرة وتحافظ على التناسق، ثم تصعد بسرعة الصعود المناسبة. السحب القوي قد يسبب انهياراً ثانوياً، وتقليل القدرة يضيع الارتفاع، والقلابات الكاملة تزيد المقاومة وليست جزءاً من الاستعادة.",
-   "explain_en": "After breaking the stall, you complete the power and maintain coordination, then climb at the appropriate climb airspeed. Pulling hard can cause a secondary stall, reducing the power wastes altitude, and full flaps increase the drag and are not part of the recovery."
+   "explain_en": "After breaking the stall, you bring the power to full and maintain coordination, then climb at the appropriate climb airspeed. Pulling hard can cause a secondary stall, reducing the power wastes altitude, and full flaps increase the drag and are not part of the recovery."
   }
  ],
  "sources": [

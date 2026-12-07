@@ -21,7 +21,7 @@
  "objectives_en": [
   "Explain how the eye sees at night, why a pilot looks to the side of an object, and how to preserve dark adaptation.",
   "Recognize night visual illusions, such as autokinesis, the false horizon and the black-hole approach, and know how to counter them.",
-  "Apply night flight preparation: recent experience, fuel, weather, flashlights and checking the airplane's lights.",
+  "Apply night flight preparation: recent flight experience, fuel, weather, flashlights and checking the airplane's lights.",
   "Read the lights of other aircraft to tell their direction of travel.",
   "Plan for emergencies at night, especially an engine failure and an electrical failure."
  ],
@@ -40,7 +40,7 @@
    "heading": "العين في الظلام",
    "heading_en": "The eye in the dark",
    "text": "في الشبكية نوعان من الخلايا. المخاريط في المركز ترى اللون والتفاصيل، لكنها ضعيفة في الضوء الخافت. والعصيّ في الأطراف ترى في الضوء الخافت وتلتقط الحركة، لكنها لا ترى اللون. لذلك في مركز النظر نقطة عمياء ليلية (Night blind spot): قد يختفي ضوء خافت إن نظرت إليه مباشرة. انظر جانباً عن الجسم بنحو {{fact:vision.off_center_deg}}، وحرّك نظرك ببطء على قطاعات.\n\nوتكيف العين مع الظلام (Dark adaptation) يحتاج نحو {{fact:vision.dark_adaptation_min}}، ويضيع في ثوانٍ أمام ضوء ساطع. تجنب الأضواء القوية قبل الإقلاع، وخفّض إضاءة الشاشات واللوحة إلى أقل سطوع مريح، وأغمض عيناً واحدة إن واجهت ضوءاً قوياً لتحفظ تكيفها. والضوء الأحمر يحفظ التكيف لكنه يغيّر ألوان الخريطة فيُخفي بعض رموزها.\n\nونقص الأكسجين يضعف الرؤية الليلية مبكراً، من ارتفاع مقصورة يبدأ قرب {{fact:aeromed.night_vision_hypoxia_alt}} حسب AIM، وأول أكسيد الكربون من التدخين يزيد ذلك (الدرس P100).",
-   "text_en": "The retina has two kinds of cells. The cones in the center see color and detail, but they are weak in dim light. The rods at the periphery see in dim light and pick up motion, but they do not see color. That is why there is a night blind spot at the center of your vision: a dim light can disappear if you look straight at it. Look off to the side of the object by about {{fact:vision.off_center_deg}}, and move your gaze slowly in sectors.\n\nDark adaptation takes about {{fact:vision.dark_adaptation_min}}, and it is lost in seconds in front of a bright light. Avoid strong lights before takeoff, dim the displays and the panel to the lowest comfortable brightness, and close one eye if you face a strong light to preserve its adaptation. Red light preserves adaptation, but it changes the colors of the chart and hides some of its symbols.\n\nHypoxia degrades night vision early, starting from a cabin altitude near {{fact:aeromed.night_vision_hypoxia_alt}} according to the AIM, and carbon monoxide from smoking makes this worse (lesson P100)."
+   "text_en": "The retina has two kinds of cells. The cones in the center see color and detail, but they are weak in dim light. The rods at the periphery see in dim light and pick up motion, but they do not see color. That is why there is a night blind spot at the center of your vision: a dim light can disappear if you look straight at it. Look about {{fact:vision.off_center_deg}} to the side of the object, and move your gaze slowly from sector to sector.\n\nDark adaptation takes about {{fact:vision.dark_adaptation_min}}, and it is lost in seconds on exposure to a bright light. Avoid strong lights before takeoff, dim the displays and the panel to the lowest comfortable brightness, and close one eye if you face a strong light to preserve its adaptation. Red light preserves adaptation, but it changes the colors of the chart and hides some of its symbols.\n\nHypoxia degrades night vision early, beginning at a cabin altitude of about {{fact:aeromed.night_vision_hypoxia_alt}} according to the AIM, and carbon monoxide from smoking makes this worse (lesson P100)."
   },
   {
    "type": "text",
@@ -63,8 +63,8 @@
    ],
    "items_en": [
     "Recent flight experience: to carry passengers at night you need {{fact:reg.pax_currency_landings}} takeoffs and landings to a full stop during the night period that begins {{fact:reg.night_currency_offset}} after sunset (lesson P002).",
-    "Fuel: under the FAA model, the VFR fuel reserve at night is larger than during the day: {{fact:reg.vfr_reserve_night}}.",
-    "Weather: clouds cannot be seen at night, and fog forms as the temperature and the dew point get close together. Raise your personal minimums.",
+    "Fuel: under the FAA rules we use as our model, the VFR fuel reserve at night is larger than during the day: {{fact:reg.vfr_reserve_night}}.",
+    "Weather: clouds cannot be seen at night, and fog forms as the temperature/dew point spread narrows. Raise your personal minimums.",
     "At least two flashlights, one of them with white and red light, and spare batteries, within reach.",
     "Do the exterior inspection with a flashlight, and turn on and check all the exterior lights: the position lights, the beacon, the strobes, and the landing and taxi lights.",
     "In the cabin: know where the switches are by touch, organize your charts, and dim the lighting."
@@ -75,7 +75,7 @@
    "heading": "على الأرض وفي الجو",
    "heading_en": "On the ground and in the air",
    "text": "تخدعك المسافات ليلاً، فتدرّج ببطء أكبر، واستعمل ضوء التدرج، وانتبه لأضواء الممرات الزرقاء. في 172S منذ {{fact:cockpit.light_switch_since}} يُذكر مفتاح يجمع أضواء الهبوط والتعريف والتدرج، فتعرّف على تسمياته في طائرتك.\n\nفي الجو اقرأ أضواء الطائرات الأخرى: الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر والأخضر معاً فالطائرة تتجه نحوك. وإن رأيت ضوء الذيل الأبيض دون الأحمر والأخضر فهي تبتعد. وأضواء منع التصادم (Anticollision lights) الوامضة تُرى من كل الجهات فلا تدل على الاتجاه.\n\nالأرض المرتفعة والأبراج لا تُرى، فاعرف أعلى العوائق على مسارك وطِر فوقها بهامش، واستعمل صفحة التضاريس في الشاشة متعددة الوظائف إن وُجدت. وإن عكس الغيم أو الغبار ضوء الوميض عليك فأطفئه حتى لا يسبب دواراً.",
-   "text_en": "Distances are deceptive at night, so taxi more slowly, use the taxi light, and watch for the blue taxiway lights. In 172S airplanes from {{fact:cockpit.light_switch_since}} onward, a single switch is described that combines the landing, recognition and taxi lights, so learn its labels in your airplane.\n\nIn the air, read the lights of other aircraft: red on the left wingtip, green on the right, and white on the tail. If you see red and green together, the aircraft is heading toward you. If you see the white tail light without the red and green, it is moving away. The flashing anticollision lights are visible from all directions, so they do not indicate the direction of travel.\n\nHigh terrain and towers cannot be seen, so know the highest obstacles along your route and fly above them with a margin, and use the terrain page on the multi-function display if there is one. If cloud or dust reflects the strobe light back at you, turn it off so it does not cause vertigo."
+   "text_en": "Distances are deceptive at night, so taxi more slowly, use the taxi light, and watch for the blue taxiway lights. In 172S airplanes from {{fact:cockpit.light_switch_since}} onward, one switch is listed for the landing, recognition and taxi lights together, so learn how it is labeled in your airplane.\n\nIn the air, read the lights of other aircraft: red on the left wingtip, green on the right, and white on the tail. If you see red and green together, the aircraft is heading toward you. If you see the white tail light without the red and green, it is moving away. The flashing anticollision lights are visible from all directions, so they do not indicate the direction of travel.\n\nHigh terrain and towers cannot be seen, so know the highest obstacles along your route and fly above them with a margin, and use the terrain page on the multi-function display if there is one. If cloud or dust reflects the strobe lights back at you, turn them off so they do not cause vertigo."
   },
   {
    "type": "callout",
@@ -83,12 +83,12 @@
    "title": "الطوارئ ليلاً",
    "title_en": "Emergencies at night",
    "text": "عطل المحرك ليلاً: السرعة {{fact:speed.best_glide}}، واتجه نحو مطار وابتعد عن المناطق المأهولة. وإن كنت تعرف الأرض فخطط للهبوط على جزء غير مضاء منها، فالأضواء تدل غالباً على مبانٍ وعوائق. استعمل ضوء الهبوط (Landing light) في الاقتراب الأخير إن كان يعمل، واتبع قائمة POH. لذلك طِر أعلى ليلاً لتكسب مسافة انزلاق أكبر. والعطل الكهربائي أخطر ليلاً: مصباحك جاهز، وشاشة الطيران الرئيسية تبقى على البطارية الاحتياطية مدة لا تقل عن {{fact:elec.stby_batt_min}} إن كان مفتاحها على ARM، والقلابات كهربائية فاستعد لهبوط بلا قلابات (الدرس P097).",
-   "text_en": "Engine failure at night: airspeed {{fact:speed.best_glide}}, head toward an airport and away from populated areas. If you know the terrain, plan to land on an unlit part of it, because lights usually indicate buildings and obstacles. Use the landing light on final approach if it works, and follow the POH checklist. That is why you fly higher at night, to gain a longer glide distance. An electrical failure is more dangerous at night: have your flashlight ready; the primary flight display stays powered by the standby battery for no less than {{fact:elec.stby_batt_min}} if its switch is in ARM; and the flaps are electric, so be ready for a no-flap landing (lesson P097)."
+   "text_en": "Engine failure at night: establish {{fact:speed.best_glide}}, and head toward an airport, away from populated areas. If you know the terrain, plan to land on an unlit part of it, because lights usually indicate buildings and obstacles. Use the landing light on final approach if it works, and follow the POH checklist. That is also why you fly higher at night: to gain a longer glide distance. An electrical failure is more dangerous at night: have your flashlight ready; the primary flight display stays powered by the standby battery for at least {{fact:elec.stby_batt_min}} if the standby battery switch is in ARM; and the flaps are electric, so be ready for a no-flap landing (lesson P097)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة التعتيم ومفاتيح الأضواء والمفتاح الرئيسي والبطارية الاحتياطية",
-   "label_en": "Show in the cockpit: the dimming panel, the light switches, the master switch and the standby battery",
+   "label_en": "Show in the cockpit: the dimmer controls, the light switches, the master switch and the standby battery",
    "panel": "nxi",
    "hotspots": [
     "dimming_panel",
@@ -115,7 +115,7 @@
    "q_ar": "ليلاً ترى أمامك قليلاً ضوءاً أحمر وضوءاً أخضر معاً من طائرة أخرى. ماذا يعني ذلك؟",
    "q_en": "At night you see a red light and a green light together from another aircraft, slightly ahead of you. What does that mean?",
    "a_ar": "أنها تتجه نحوك تقريباً، فأنت ترى طرفي جناحيها معاً. انتبه، وتصرّف حسب قواعد أولوية المرور.",
-   "a_en": "That it is heading roughly toward you, because you are seeing both of its wingtips at once. Pay attention, and act according to the right-of-way rules."
+   "a_en": "That it is heading roughly toward you, because you are seeing both of its wingtips at once. Stay alert, and act according to the right-of-way rules."
   },
   {
    "type": "text",
@@ -199,8 +199,8 @@
    "choices_en": [
     "Feeling lower than you really are, so you climb away from the runway",
     "The runway lights suddenly going out",
-    "Feeling higher than you really are, so you descend more than necessary short of the runway",
-    "The visual glideslope indicator stopping working"
+    "Feeling higher than you really are, so you descend too low before reaching the runway",
+    "The visual glideslope indicator failing"
    ],
    "answer": 2,
    "explain_ar": "في الاقتراب فوق ثقب أسود يغيب أي مرجع بين الطائرة والمدرج، فيظن الطيار أنه مرتفع وينزل منخفضاً. العلاج مؤشر الانحدار البصري ومراقبة الارتفاع واقتراب مستقر.",
@@ -227,7 +227,7 @@
   },
   {
    "q_ar": "ليلاً، أي أضواء الموقع تراها من طائرة أمامك تبتعد عنك في الاتجاه نفسه؟",
-   "q_en": "At night, which position light do you see on an aircraft ahead of you that is moving away from you in the same direction?",
+   "q_en": "At night, which position lights do you see on an aircraft ahead of you that is moving away from you in the same direction?",
    "choices_ar": [
     "الأحمر والأخضر معاً",
     "الأحمر وحده",
