@@ -29,7 +29,7 @@
    "heading": "لماذا حدود دنيا؟",
    "heading_en": "Why minimums?",
    "text": "صباح فيه ضباب خفيف، والنشرة تقول إن الرؤية منخفضة والسحب قريبة. هل تقلع بطائرة 172S بقواعد الطيران بالرؤية (Visual Flight Rules, VFR)؟ هذه القواعد مبنية على مبدأ واحد: أن ترى وتُرى في وقت يكفي لتتجنب غيرك. والطائرة التي تطير بالقواعد الآلية قد تخرج من سحابة أمامك فجأة. لذلك تحدد اللائحة رؤية دنيا وبعداً أدنى عن السحب، يختلفان حسب فئة المجال الجوي (Airspace class) والارتفاع والوقت. وحين يتحققان نقول إن الظروف الجوية للطيران بالرؤية (VMC) قائمة.",
-   "text_en": "It is a morning with light fog, and the weather report says the visibility is low and the clouds are close. Do you take off in a 172S under Visual Flight Rules (VFR)? These rules are built on a single principle: to see and be seen in time to avoid others. An airplane flying under instrument rules may suddenly emerge from a cloud in front of you. That is why the regulation sets a minimum visibility and a minimum distance from clouds, which vary with the airspace class, the altitude and the time of day. When they are met, we say that visual meteorological conditions (VMC) exist."
+   "text_en": "It is a morning with light fog, and the weather report says the visibility is poor and the clouds are low. Do you take off in a 172S under Visual Flight Rules (VFR)? These rules are built on a single principle: to see and be seen in time to avoid others. An airplane flying under instrument rules may suddenly emerge from a cloud in front of you. That is why the regulation sets a minimum visibility and a minimum distance from clouds, which vary with the airspace class, the altitude and the time of day. When they are met, we say that visual meteorological conditions (VMC) exist."
   },
   {
    "type": "text",
@@ -55,7 +55,7 @@
     "Class A: no VFR flight at all.",
     "Class B: visibility of {{fact:vfr.vis_basic}}, and remain clear of clouds.",
     "Classes C and D, and Class E below {{fact:vfr.high_altitude}}: visibility of {{fact:vfr.vis_basic}}, and a distance of {{fact:vfr.cloud_below}} below clouds, {{fact:vfr.cloud_above}} above them and {{fact:vfr.cloud_horizontal}} horizontally. This is the basic minimum.",
-    "Class E at or above {{fact:vfr.high_altitude}}: visibility of {{fact:vfr.vis_high}}, and a distance of {{fact:vfr.high_cloud_vertical}} below clouds and the same above them, and {{fact:vfr.high_cloud_horizontal}} horizontally.",
+    "Class E at or above {{fact:vfr.high_altitude}}: visibility of {{fact:vfr.vis_high}}, and a distance of {{fact:vfr.high_cloud_vertical}} below clouds, the same above them, and {{fact:vfr.high_cloud_horizontal}} horizontally.",
     "Class G up to {{fact:vfr.class_g_low}}: by day, visibility of {{fact:vfr.class_g_day_vis}} and remain clear of clouds; at night, the basic minimum, with a limited exception for the traffic pattern near the runway at night.",
     "Class G above {{fact:vfr.class_g_low}} and below {{fact:vfr.high_altitude}}: by day, visibility of {{fact:vfr.class_g_day_vis}} with the basic cloud clearance; at night, the full basic minimum.",
     "Class G above {{fact:vfr.class_g_low}} and at or above {{fact:vfr.high_altitude}}: the same as Class E at high altitude."
@@ -72,7 +72,7 @@
    "heading": "شرط إضافي قرب المطار",
    "heading_en": "An additional requirement near the airport",
    "text": "في المنطقة السطحية للمجال المراقب، أي الجزء الذي يبدأ من الأرض حول المطار في الفئات B وC وD وE، يضيف القانون شرطين. الأول للسقف (Ceiling): إن كان أدنى من {{fact:vfr.ceiling_surface_area}} فلا تطر بالرؤية تحت السقف داخل المنطقة السطحية أصلاً، ولو كنت عابراً لا تقلع ولا تهبط. والثاني للرؤية: لا إقلاع ولا هبوط ولا دخول لدائرة المطار بالرؤية إلا برؤية أرضية {{fact:vfr.vis_basic}} على الأقل، وإن لم تُبلغ رؤية أرضية في المطار فالمعتبر رؤية الطيران. والسقف ارتفاع أدنى طبقة سحب مكسورة أو ملبدة أو حاجبة للرؤية فوق الأرض.",
-   "text_en": "In the surface area of controlled airspace, meaning the part that begins at the ground around the airport in Classes B, C, D and E, the rules add two requirements. The first concerns the ceiling: if it is lower than {{fact:vfr.ceiling_surface_area}}, you may not fly VFR beneath the ceiling within the surface area at all, even if you are only passing through and not taking off or landing. The second concerns visibility: no VFR takeoff, landing or entry into the traffic pattern unless ground visibility is at least {{fact:vfr.vis_basic}}, and if ground visibility is not reported at the airport, flight visibility is what counts. The ceiling is the height above the ground of the lowest cloud layer that is broken, overcast or obscuring."
+   "text_en": "In the surface area of controlled airspace, meaning the part that begins at the ground around the airport in Classes B, C, D and E, the rules add two requirements. The first concerns the ceiling: if it is lower than {{fact:vfr.ceiling_surface_area}}, you may not fly VFR beneath the ceiling within the surface area at all, even if you are only passing through and not taking off or landing. The second concerns visibility: no VFR takeoff, landing or entry into the traffic pattern unless ground visibility is at least {{fact:vfr.vis_basic}}, and if ground visibility is not reported at the airport, flight visibility is what counts. The ceiling is the height above the ground of the lowest broken or overcast cloud layer, or of an obscuring layer."
   },
   {
    "type": "text",
@@ -84,7 +84,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط الارتفاع وضبط الضغط، فحدك يتغير مع ارتفاعك، والطقس يظهر على الشاشة متعددة الوظائف إن توفرت بياناته",
-   "label_en": "Show in the cockpit: the altitude tape and the barometric setting, because your minimum changes with your altitude; the weather appears on the multifunction display if its data is available",
+   "label_en": "Show in the cockpit: the altitude tape and the altimeter setting, because your minimum changes with your altitude; and weather appears on the multifunction display if weather data is available",
    "panel": "nxi",
    "hotspots": [
     "altitude_tape",
@@ -98,7 +98,7 @@
    "title": "الحد القانوني ليس هامش أمان",
    "title_en": "The legal minimum is not a safety margin",
    "text": "الدخول غير المقصود في السحب وأنت تطير بالرؤية من أخطر أسباب الحوادث القاتلة في الطيران العام: يفقد الطيار الأفق ثم السيطرة خلال وقت قصير. ضع حدوداً شخصية أعلى بكثير من الحد القانوني، وعد أو اهبط في أقرب مطار مناسب عند أول تدهور، ولا تتابع على أمل أن يتحسن الطقس.",
-   "text_en": "Inadvertent flight into clouds while flying VFR is one of the most dangerous causes of fatal accidents in general aviation: the pilot loses the horizon, then control, within a short time. Set personal minimums well above the legal minimum, and turn back or land at the nearest suitable airport at the first sign of deterioration; do not press on in the hope that the weather will improve."
+   "text_en": "Inadvertent flight into clouds while flying VFR is one of the most dangerous causes of fatal accidents in general aviation: the pilot loses sight of the horizon, then control of the airplane, within a short time. Set personal minimums well above the legal minimum, and turn back or land at the nearest suitable airport at the first sign of deterioration; do not press on in the hope that the weather will improve."
   },
   {
    "type": "steps",
@@ -115,7 +115,7 @@
     "Read the current weather reports and forecasts for the departure and destination airports and the route.",
     "Identify the airspace classes and your altitudes along the route (lesson P006).",
     "Compare the expected visibility and ceiling with the legal minimum for each segment, then with your personal minimums.",
-    "If any segment of the route does not meet both, change the route or the time, or cancel the flight.",
+    "If any segment of the route does not meet both sets of minimums, change the route or the time, or cancel the flight.",
     "Prepare an alternate airport and a decision point for turning back."
    ]
   },
@@ -131,7 +131,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: الخلط بين حدود الفئة G نهاراً وليلاً.\n\nثانياً: نسيان صف الارتفاع العالي، حيث تزيد الرؤية والبعد المطلوبان.\n\nثالثاً: الاكتفاء بالرؤية الأرضية المبلغة، مع أن الرؤية أثناء الطيران على المسار قد تكون أسوأ.\n\nرابعاً: نسيان شرطي المنطقة السطحية: السقف لأي طيران بالرؤية تحت السحب فيها، والرؤية الأرضية للإقلاع والهبوط ودخول الدائرة.\n\nخامساً: معاملة الحد القانوني هدفاً لا حداً أدنى.",
-   "text_en": "First: confusing the Class G day and night minimums.\n\nSecond: forgetting the high-altitude row, where the required visibility and cloud clearance increase.\n\nThird: relying on the reported ground visibility, even though flight visibility along the route may be worse.\n\nFourth: forgetting the two surface area requirements: the ceiling for any VFR flight beneath the clouds within it, and ground visibility for takeoff, landing and entering the traffic pattern.\n\nFifth: treating the legal minimum as a target rather than a minimum."
+   "text_en": "First: confusing the Class G day and night minimums.\n\nSecond: forgetting the high-altitude row, where the required visibility and cloud clearance increase.\n\nThird: relying only on the reported ground visibility, even though flight visibility along the route may be worse.\n\nFourth: forgetting the two surface area requirements: the ceiling for any VFR flight beneath the clouds within it, and ground visibility for takeoff, landing and entering the traffic pattern.\n\nFifth: treating the legal minimum as a target rather than a minimum."
   },
   {
    "type": "callout",

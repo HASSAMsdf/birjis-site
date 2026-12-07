@@ -51,7 +51,7 @@
    "heading": "الوثائق على متن الطائرة",
    "heading_en": "Documents on board",
    "text": "في نموذج FAA يتذكر الطلاب وثائق الطائرة بكلمة ARROW الإنجليزية:\n\nA: شهادة صلاحية الطيران، معروضة قرب المدخل بحيث يقرؤها الركاب والطاقم.\n\nR: شهادة التسجيل (Registration certificate)، ولها مدة سريان تُجدَّد قبل انتهائها.\n\nR: رخصة المحطة اللاسلكية، وتلزم في النموذج الأمريكي للرحلات الدولية فقط.\n\nO: حدود التشغيل: دليل الطيران المعتمد للطائرة، والعلامات واللوحات الإرشادية (Placard). نشرح الدليل في الدرس P005.\n\nW: بيانات الوزن والاتزان لهذه الطائرة بعينها، أي وزنها الفارغ وذراعه بعد آخر وزن أو تعديل.",
-   "text_en": "Under the FAA model, students remember the airplane's documents with the English word ARROW:\n\nA: the airworthiness certificate, displayed near the entrance where passengers and crew can read it.\n\nR: the registration certificate, which is valid for a set period and must be renewed before it expires.\n\nR: the radio station license, required in the U.S. model only for international flights.\n\nO: operating limitations: the airplane's approved flight manual, plus its markings and placards. We explain the manual in lesson P005.\n\nW: the weight and balance data for this specific airplane, meaning its empty weight and its arm after the most recent weighing or alteration."
+   "text_en": "Under the FAA model, students remember the airplane's documents with the English word ARROW:\n\nA: the airworthiness certificate, displayed near the entrance where passengers and crew can read it.\n\nR: the registration certificate, which is valid for a set period and must be renewed before it expires.\n\nR: the radio station license, required in the U.S. model only for international flights.\n\nO: operating limitations: the airplane's approved flight manual, plus its markings and placards. We explain the manual in lesson P005.\n\nW: the weight and balance data for this specific airplane, meaning its empty weight and empty-weight arm after the most recent weighing or alteration."
   },
   {
    "type": "text",
@@ -253,7 +253,7 @@
    ],
    "answer": 2,
    "explain_ar": "بيانات الوزن والاتزان تسجّل الوزن الفارغ لهذه الطائرة وذراعه، وتُحدَّث بعد كل وزن أو تعديل يغيّرهما. أما بقية الوثائق فلا يغيّرها وزن الطائرة.",
-   "explain_en": "The weight and balance data record this airplane's empty weight and its arm, and they are updated after every weighing or alteration that changes them. The airplane's weight does not change the other documents."
+   "explain_en": "The weight and balance data record this airplane's empty weight and empty-weight arm, and they are updated after every weighing or alteration that changes them. The airplane's weight does not change the other documents."
   },
   {
    "q_ar": "من المسؤول عن التأكد من أن الطائرة في حالة صالحة للطيران قبل بدء الرحلة؟",

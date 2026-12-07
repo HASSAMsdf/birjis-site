@@ -22,7 +22,7 @@
   "Apply the manual in preflight planning and in the cockpit."
  ],
  "summary_ar": "الكتاب الذي يجيب عن كل رقم في القمرة: الفرق بين دليل تشغيل الطيار ودليل الطيران المعتمد ودليل المعلومات، وأقسامه التسعة بأمثلة من سيسنا 172S، والملاحق، وطريقة استعماله على الأرض وفي الجو.",
- "summary_en": "The book that answers for every number in the cockpit: the difference between the Pilot's Operating Handbook, the approved Airplane Flight Manual and the Information Manual, its nine sections with examples from the Cessna 172S, the supplements, and how to use it on the ground and in the air.",
+ "summary_en": "The book behind every number in the cockpit: the difference between the Pilot's Operating Handbook, the approved Airplane Flight Manual and the Information Manual, its nine sections with examples from the Cessna 172S, the supplements, and how to use it on the ground and in the air.",
  "body": [
   {
    "type": "text",
@@ -211,7 +211,7 @@
    ],
    "choices_en": [
     "Section 3: Emergency Procedures",
-    "Section 8: Servicing and Maintenance",
+    "Section 8: Service and Maintenance",
     "It needs no limitations because it is optional",
     "Section 9: Supplements"
    ],
@@ -270,7 +270,7 @@
     "In the abbreviated checklist itself",
     "In Section 6: Weight and Balance",
     "In the amplified explanation within Section 4",
-    "In Section 8: Servicing and Maintenance"
+    "In Section 8: Service and Maintenance"
    ],
    "answer": 2,
    "explain_ar": "القائمة المختصرة تذكّرك بالخطوات، أما الشرح الموسع في القسم 4 فيبين سببها وتفاصيلها، ولذلك يُقرأ على الأرض قبل الطيران.",
