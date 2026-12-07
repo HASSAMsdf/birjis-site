@@ -15,21 +15,33 @@
   "أن يشرح كيف يسبب أول أكسيد الكربون نقص الأكسجين الدموي، وأن يعدّد أعراضه المبكرة.",
   "أن يطبّق منطق التصرف الصحيح عند الشك في التسمم، وأن يميّز دور الكاشف وفحص نظام العادم."
  ],
+ "objectives_en": [
+  "Explain how warm air reaches the 172S cabin through the heat shroud around the exhaust muffler.",
+  "Identify the cabin heat and cabin air knobs and the cabin air outlets, and use them to adjust the temperature and clear fog from the windshield.",
+  "Explain how carbon monoxide causes hypemic hypoxia, and list its early symptoms.",
+  "Apply the logic of the correct response when poisoning is suspected, and distinguish the roles of the detector and of the exhaust system inspection."
+ ],
  "summary_ar": "كيف تُدفّأ مقصورة سيسنا 172S بهواء يسخن حول كاتم صوت العادم، ولماذا قد يحمل هذا الهواء أول أكسيد الكربون، وكيف تتعرف على أعراض التسمم به وتكتشفه بكاشف، وما منطق التصرف حين تشك فيه.",
+ "summary_en": "How the Cessna 172S cabin is heated with air warmed around the exhaust muffler, why this air can carry carbon monoxide, how to recognize the symptoms of poisoning and detect it with a detector, and the logic of what to do when you suspect it.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "صباح شتوي بارد، وأنت في رحلة تدريبية فوق السهل. تسحب مقبض التدفئة فيدفأ المكان، وبعد قليل تشعر بصداع خفيف ونعاس غريب، وتخطئ في حساب بسيط كنت تجيده. قد يكون السبب أول أكسيد الكربون (Carbon monoxide, CO) يتسرب إلى المقصورة مع الهواء الدافئ. هذا الغاز بلا لون ولا رائحة ولا طعم، ويضعف قدرتك على التفكير قبل أن تنتبه له.\n\nفي هذا الدرس نشرح كيف تُدفّأ مقصورة سيسنا 172S وتُهوّى، ولماذا يرتبط نظام التدفئة بالعادم، وكيف تكتشف التسمم وتتصرف معه."
+   "heading_en": "Why does this lesson matter?",
+   "text": "صباح شتوي بارد، وأنت في رحلة تدريبية فوق السهل. تسحب مقبض التدفئة فيدفأ المكان، وبعد قليل تشعر بصداع خفيف ونعاس غريب، وتخطئ في حساب بسيط كنت تجيده. قد يكون السبب أول أكسيد الكربون (Carbon monoxide, CO) يتسرب إلى المقصورة مع الهواء الدافئ. هذا الغاز بلا لون ولا رائحة ولا طعم، ويضعف قدرتك على التفكير قبل أن تنتبه له.\n\nفي هذا الدرس نشرح كيف تُدفّأ مقصورة سيسنا 172S وتُهوّى، ولماذا يرتبط نظام التدفئة بالعادم، وكيف تكتشف التسمم وتتصرف معه.",
+   "text_en": "A cold winter morning, and you are on a training flight over the plain. You pull the cabin heat knob and the cabin warms up, and shortly afterward you feel a mild headache and an odd drowsiness, and you make a mistake in a simple calculation you used to get right. The cause may be carbon monoxide (CO) leaking into the cabin with the warm air. This gas has no color, odor or taste, and it impairs your ability to think before you notice it.\n\nIn this lesson we explain how the Cessna 172S cabin is heated and ventilated, why the heating system is linked to the exhaust, and how to detect poisoning and respond to it."
   },
   {
    "type": "text",
    "heading": "من أين يأتي الهواء الدافئ؟",
-   "text": "الطائرة لا تحمل سخاناً مستقلاً. يدخل هواء خارجي من فتحة في مقدمة غطاء المحرك (Cowling)، ويمر داخل غلاف معدني يحيط بكاتم صوت العادم (Muffler, ATA 78). هذا الغلاف هو غلاف التسخين (Heat shroud, ATA 21): الهواء لا يختلط بغازات العادم، بل يسخن بملامسة جدار الكاتم الساخن من الخارج. ثم يسير في أنبوب مرن إلى صمام عند الجدار الناري (Firewall)، ومنه إلى المقصورة.\n\nيتحكم الطيار بالنظام بمقبضين: مقبض التدفئة CABIN HT يفتح صمام الهواء الدافئ بقدر ما تسحبه، ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. بمزجهما تضبط الحرارة. يخرج الهواء من فتحات قرب أرضية المقصورة، ومن فتحات إزالة الضباب عند أسفل الزجاج الأمامي، وهناك فتحات هواء خارجي قابلة للتوجيه في السقف."
+   "heading_en": "Where does the warm air come from?",
+   "text": "الطائرة لا تحمل سخاناً مستقلاً. يدخل هواء خارجي من فتحة في مقدمة غطاء المحرك (Cowling)، ويمر داخل غلاف معدني يحيط بكاتم صوت العادم (Muffler, ATA 78). هذا الغلاف هو غلاف التسخين (Heat shroud, ATA 21): الهواء لا يختلط بغازات العادم، بل يسخن بملامسة جدار الكاتم الساخن من الخارج. ثم يسير في أنبوب مرن إلى صمام عند الجدار الناري (Firewall)، ومنه إلى المقصورة.\n\nيتحكم الطيار بالنظام بمقبضين: مقبض التدفئة CABIN HT يفتح صمام الهواء الدافئ بقدر ما تسحبه، ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. بمزجهما تضبط الحرارة. يخرج الهواء من فتحات قرب أرضية المقصورة، ومن فتحات إزالة الضباب عند أسفل الزجاج الأمامي، وهناك فتحات هواء خارجي قابلة للتوجيه في السقف.",
+   "text_en": "The airplane does not carry a separate heater. Outside air enters through an opening at the front of the cowling and passes inside a metal shroud that surrounds the exhaust muffler (ATA 78). This shroud is the heat shroud (ATA 21): the air does not mix with the exhaust gases; it is heated by contact with the outside of the hot muffler wall. It then travels through a flexible duct to a valve at the firewall, and from there into the cabin.\n\nThe pilot controls the system with two knobs: the CABIN HT knob opens the warm-air valve as far as you pull it, and the CABIN AIR knob lets in cold outside air. By mixing the two, you adjust the temperature. The air comes out of outlets near the cabin floor and from the defroster outlets at the base of the windshield, and there are adjustable outside-air vents in the ceiling."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كاتم الصوت وغلاف التسخين والجدار الناري ومقابض التدفئة وفتحات إزالة الضباب",
+   "label_en": "Show on the airplane: the muffler, the heat shroud, the firewall, the cabin heat knobs and the defroster outlets",
    "parts": [
     "muffler_heat_shroud",
     "firewall",
@@ -41,6 +53,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبضا التدفئة والهواء",
+   "label_en": "Show in the cockpit: the cabin heat and cabin air knobs",
    "panel": "nxi",
    "hotspots": [
     "cabin_heat",
@@ -50,6 +63,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مقبضا التدفئة والتهوية",
+   "label_en": "On the analog panel: the cabin heat and ventilation knobs",
    "panel": "classic",
    "hotspots": [
     "cabin_heat_air"
@@ -58,21 +72,28 @@
   {
    "type": "text",
    "heading": "كيف يدخل أول أكسيد الكربون؟",
-   "text": "أول أكسيد الكربون ناتج عن احتراق الوقود غير الكامل، وغازات العادم تحمل منه كمية كبيرة. ما دام الكاتم سليماً يبقى العادم داخله ويخرج من أنبوب العادم الخلفي تحت الطائرة. لكن الكاتم يعمل في حرارة عالية واهتزاز مستمر، فقد يتشقق جداره أو يتآكل مع الزمن. عندها يتسرب العادم إلى هواء التدفئة نفسه، ويدخل المقصورة مع الهواء الدافئ.\n\nوهناك طرق أخرى أقل شيوعاً، مثل تسرب عند وصلات أنابيب العادم في حجرة المحرك، أو ثقوب غير محكمة في الجدار الناري. لذلك يؤكد PHAK في الفصل 7 أهمية فحص أنظمة التدفئة المعتمدة على العادم بانتظام، وفائدة كاشف أول أكسيد الكربون."
+   "heading_en": "How does carbon monoxide get in?",
+   "text": "أول أكسيد الكربون ناتج عن احتراق الوقود غير الكامل، وغازات العادم تحمل منه كمية كبيرة. ما دام الكاتم سليماً يبقى العادم داخله ويخرج من أنبوب العادم الخلفي تحت الطائرة. لكن الكاتم يعمل في حرارة عالية واهتزاز مستمر، فقد يتشقق جداره أو يتآكل مع الزمن. عندها يتسرب العادم إلى هواء التدفئة نفسه، ويدخل المقصورة مع الهواء الدافئ.\n\nوهناك طرق أخرى أقل شيوعاً، مثل تسرب عند وصلات أنابيب العادم في حجرة المحرك، أو ثقوب غير محكمة في الجدار الناري. لذلك يؤكد PHAK في الفصل 7 أهمية فحص أنظمة التدفئة المعتمدة على العادم بانتظام، وفائدة كاشف أول أكسيد الكربون.",
+   "text_en": "Carbon monoxide is a product of incomplete fuel combustion, and exhaust gases carry a large amount of it. As long as the muffler is intact, the exhaust stays inside it and leaves through the exhaust tailpipe under the airplane. But the muffler works at high temperatures under constant vibration, so its wall can crack or corrode over time. The exhaust then leaks into the heating air itself and enters the cabin with the warm air.\n\nThere are other, less common paths, such as leaks at the exhaust pipe joints in the engine compartment, or unsealed openings in the firewall. That is why Chapter 7 of the PHAK stresses the importance of regularly inspecting exhaust-based heating systems, and the value of a carbon monoxide detector."
   },
   {
    "type": "text",
    "heading": "ماذا يفعل بالجسم؟",
-   "text": "يرتبط أول أكسيد الكربون بالهيموغلوبين في الدم أقوى بكثير من ارتباط الأكسجين به، فيأخذ مكانه. النتيجة نقص الأكسجين الدموي (Hypemic hypoxia)، وهو نوع من نقص الأكسجين (Hypoxia) سببه أن الدم لا يحمل الأكسجين الكافي، مهما كان الهواء غنياً به. ولأن ضغط الهواء ينخفض مع الارتفاع، يشتد أثر الغاز كلما صعدت.\n\nالأعراض تبدأ خفيفة وغامضة: صداع، ونعاس، ودوار، وغثيان، وتشوش في الرؤية والتفكير. ومع زيادة التعرض قد يفقد الطيار قوة عضلاته ثم وعيه. والخطر أن نقص الأكسجين يضعف الحكم نفسه، فيشعر المصاب أحياناً أن كل شيء على ما يرام. ويتخلص الجسم من الغاز ببطء، فقد تبقى آثاره بعد الهبوط وقتاً طويلاً. والمدخن يحمل في دمه نسبة منه قبل أن يركب الطائرة."
+   "heading_en": "What does it do to the body?",
+   "text": "يرتبط أول أكسيد الكربون بالهيموغلوبين في الدم أقوى بكثير من ارتباط الأكسجين به، فيأخذ مكانه. النتيجة نقص الأكسجين الدموي (Hypemic hypoxia)، وهو نوع من نقص الأكسجين (Hypoxia) سببه أن الدم لا يحمل الأكسجين الكافي، مهما كان الهواء غنياً به. ولأن ضغط الهواء ينخفض مع الارتفاع، يشتد أثر الغاز كلما صعدت.\n\nالأعراض تبدأ خفيفة وغامضة: صداع، ونعاس، ودوار، وغثيان، وتشوش في الرؤية والتفكير. ومع زيادة التعرض قد يفقد الطيار قوة عضلاته ثم وعيه. والخطر أن نقص الأكسجين يضعف الحكم نفسه، فيشعر المصاب أحياناً أن كل شيء على ما يرام. ويتخلص الجسم من الغاز ببطء، فقد تبقى آثاره بعد الهبوط وقتاً طويلاً. والمدخن يحمل في دمه نسبة منه قبل أن يركب الطائرة.",
+   "text_en": "Carbon monoxide binds to hemoglobin in the blood much more strongly than oxygen does, so it takes oxygen's place. The result is hypemic hypoxia, a type of hypoxia caused by the blood not carrying enough oxygen, no matter how rich in oxygen the air is. And because air pressure decreases with altitude, the effect of the gas grows stronger the higher you climb.\n\nThe symptoms start mild and vague: headache, drowsiness, dizziness, nausea, and blurred vision and thinking. With more exposure, the pilot may lose muscle strength and then consciousness. The danger is that hypoxia impairs judgment itself, so the affected person sometimes feels that everything is fine. The body gets rid of the gas slowly, so its effects may last a long time after landing. A smoker already carries some of it in the blood before boarding the airplane."
   },
   {
    "type": "text",
    "heading": "كيف تكتشفه؟",
-   "text": "لا تعتمد على أنفك. رائحة العادم إشارة تحذير مهمة لأن العادم يحمل غازات أخرى لها رائحة، لكن غياب الرائحة لا يعني غياب أول أكسيد الكربون. الوسيلة الموثوقة هي كاشف أول أكسيد الكربون (Carbon monoxide detector): إما بطاقة كيميائية تُلصق في المقصورة ويتغير لونها عند وجود الغاز، ولها مدة صلاحية وقد يفوتك تغيّر لونها؛ وإما جهاز إلكتروني يطلق إنذاراً صوتياً أو ضوئياً. بعض الطائرات تحمل كاشفاً مركّباً يظهر تنبيهه في القمرة، فراجع قائمة تجهيزات طائرتك وملحقات POH لتعرف ما لديك.\n\nوراقب نفسك وركابك: نعاس غير معتاد أو صداع يبدأ بعد تشغيل التدفئة علامة تستحق الشك."
+   "heading_en": "How do you detect it?",
+   "text": "لا تعتمد على أنفك. رائحة العادم إشارة تحذير مهمة لأن العادم يحمل غازات أخرى لها رائحة، لكن غياب الرائحة لا يعني غياب أول أكسيد الكربون. الوسيلة الموثوقة هي كاشف أول أكسيد الكربون (Carbon monoxide detector): إما بطاقة كيميائية تُلصق في المقصورة ويتغير لونها عند وجود الغاز، ولها مدة صلاحية وقد يفوتك تغيّر لونها؛ وإما جهاز إلكتروني يطلق إنذاراً صوتياً أو ضوئياً. بعض الطائرات تحمل كاشفاً مركّباً يظهر تنبيهه في القمرة، فراجع قائمة تجهيزات طائرتك وملحقات POH لتعرف ما لديك.\n\nوراقب نفسك وركابك: نعاس غير معتاد أو صداع يبدأ بعد تشغيل التدفئة علامة تستحق الشك.",
+   "text_en": "Do not rely on your nose. The smell of exhaust is an important warning sign, because exhaust carries other gases that do have an odor, but the absence of a smell does not mean the absence of carbon monoxide. The reliable means is a carbon monoxide detector: either a chemical card stuck in the cabin that changes color when the gas is present, which has an expiration date and whose color change you may miss; or an electronic device that gives an audible or visual alarm. Some airplanes carry an installed detector whose alert appears in the cockpit, so check your airplane's equipment list and the POH supplements to know what you have.\n\nAnd watch yourself and your passengers: unusual drowsiness or a headache that starts after turning on the heat is a sign worth suspecting."
   },
   {
    "type": "steps",
    "title": "منطق التصرف عند الشك (ارجع لقائمة POH لطائرتك)",
+   "title_en": "The logic of what to do when you suspect it (refer to your airplane's POH checklist)",
    "items": [
     "أغلق التدفئة فوراً بدفع مقبض CABIN HT إلى الداخل.",
     "افتح هواء المقصورة كاملاً وفتحات السقف لإدخال هواء خارجي نقي، ويمكن فتح النافذة ما دامت السرعة ضمن حد فتحها {{fact:speed.windows_open_max}}.",
@@ -80,33 +101,51 @@
     "اهبط في أقرب مطار مناسب، واطلب مساعدة المراقبة الجوية إن احتجت.",
     "اطلب فحصاً طبياً بعد الهبوط، ولا تطر حتى تزول الأعراض.",
     "سجّل ما حدث، واطلب من الصيانة فحص كاتم الصوت ونظام العادم قبل الرحلة التالية."
+   ],
+   "items_en": [
+    "Shut off the heat immediately by pushing the CABIN HT knob in.",
+    "Open the cabin air fully and the ceiling vents to bring in fresh outside air; you can open a window as long as the airspeed is within its opening limit of {{fact:speed.windows_open_max}}.",
+    "Use supplemental oxygen if the airplane has it.",
+    "Land at the nearest suitable airport, and ask air traffic control for help if you need it.",
+    "Get a medical examination after landing, and do not fly until the symptoms are gone.",
+    "Record what happened, and ask maintenance to inspect the muffler and the exhaust system before the next flight."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "التدفئة والحريق",
-   "text": "أنبوب التدفئة يعبر الجدار الناري من حجرة المحرك إلى المقصورة. لذلك تطلب قائمة حريق المحرك في الجو إغلاق مقبضي التدفئة والهواء، حتى لا يُسحب الدخان إلى الداخل. اتبع قائمة POH لطائرتك بالترتيب، ولا تعتمد على ذاكرتك وحدها."
+   "title_en": "Cabin heat and fire",
+   "text": "أنبوب التدفئة يعبر الجدار الناري من حجرة المحرك إلى المقصورة. لذلك تطلب قائمة حريق المحرك في الجو إغلاق مقبضي التدفئة والهواء، حتى لا يُسحب الدخان إلى الداخل. اتبع قائمة POH لطائرتك بالترتيب، ولا تعتمد على ذاكرتك وحدها.",
+   "text_en": "The heating duct passes through the firewall from the engine compartment into the cabin. That is why the engine fire in flight checklist calls for closing the cabin heat and cabin air knobs, so smoke is not drawn inside. Follow your airplane's POH checklist in order, and do not rely on your memory alone."
   },
   {
    "type": "text",
    "heading": "الفحص قبل الطيران وفي الصيانة",
-   "text": "في الجولة الخارجية انظر إلى أنبوب العادم الخلفي تحت مقدمة الطائرة: هل هو مثبت جيداً، وهل ترى شقوقاً أو آثار سخام غير معتادة على غطاء المحرك قربه؟ وبعد الطيران أبلغ عن أي رائحة عادم لاحظتها في المقصورة.\n\nأما الكاتم وغلافه فلا يراهما الطيار؛ يفحصهما فني الصيانة بالطرق المعتمدة في فحص 100 ساعة والفحص السنوي. لا تقبل طائرة سُجّلت فيها رائحة عادم دون إجراء صيانة موثّق."
+   "heading_en": "Preflight and maintenance inspection",
+   "text": "في الجولة الخارجية انظر إلى أنبوب العادم الخلفي تحت مقدمة الطائرة: هل هو مثبت جيداً، وهل ترى شقوقاً أو آثار سخام غير معتادة على غطاء المحرك قربه؟ وبعد الطيران أبلغ عن أي رائحة عادم لاحظتها في المقصورة.\n\nأما الكاتم وغلافه فلا يراهما الطيار؛ يفحصهما فني الصيانة بالطرق المعتمدة في فحص 100 ساعة والفحص السنوي. لا تقبل طائرة سُجّلت فيها رائحة عادم دون إجراء صيانة موثّق.",
+   "text_en": "On the exterior inspection, look at the exhaust tailpipe under the front of the airplane: is it securely attached, and do you see cracks or unusual soot marks on the cowling near it? After the flight, report any exhaust smell you noticed in the cabin.\n\nThe muffler and its shroud, however, are not visible to the pilot; a maintenance technician inspects them with approved methods during the 100-hour and annual inspections. Do not accept an airplane in which an exhaust smell was recorded without a documented maintenance action."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاعتقاد أن غياب الرائحة يعني غياب الغاز. تفسير الصداع والنعاس بالتعب أو الطقس. الاعتماد على بطاقة كاشف منتهية الصلاحية أو مخفية عن النظر. تشغيل التدفئة لأقصى حد دون أي هواء خارجي في رحلة طويلة. إكمال الرحلة إلى الوجهة رغم الأعراض بدل الهبوط في أقرب مطار مناسب."
+   "heading_en": "Common mistakes",
+   "text": "الاعتقاد أن غياب الرائحة يعني غياب الغاز. تفسير الصداع والنعاس بالتعب أو الطقس. الاعتماد على بطاقة كاشف منتهية الصلاحية أو مخفية عن النظر. تشغيل التدفئة لأقصى حد دون أي هواء خارجي في رحلة طويلة. إكمال الرحلة إلى الوجهة رغم الأعراض بدل الهبوط في أقرب مطار مناسب.",
+   "text_en": "Believing that no smell means no gas. Explaining away headache and drowsiness as fatigue or the weather. Relying on a detector card that has expired or is out of sight. Running the heat at maximum without any outside air on a long flight. Continuing to the destination despite symptoms instead of landing at the nearest suitable airport."
   },
   {
    "type": "check",
    "q_ar": "بعد تشغيل التدفئة بقليل قال راكبك إنه يشعر بالنعاس، وأنت تشعر بصداع، ولا رائحة عادم. ماذا تفعل؟",
-   "a_ar": "أتعامل معها كتسمم محتمل بأول أكسيد الكربون: أغلق التدفئة وأفتح الهواء الخارجي، وأستعمل الأكسجين إن وُجد، وأهبط في أقرب مطار مناسب. غياب الرائحة لا ينفي وجود الغاز."
+   "q_en": "Shortly after you turned on the heat, your passenger says they feel drowsy, you have a headache, and there is no exhaust smell. What do you do?",
+   "a_ar": "أتعامل معها كتسمم محتمل بأول أكسيد الكربون: أغلق التدفئة وأفتح الهواء الخارجي، وأستعمل الأكسجين إن وُجد، وأهبط في أقرب مطار مناسب. غياب الرائحة لا ينفي وجود الغاز.",
+   "a_en": "I treat it as possible carbon monoxide poisoning: I shut off the heat and open the outside air, use oxygen if available, and land at the nearest suitable airport. The absence of a smell does not rule out the gas."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "تدفئة 172S تأتي من هواء يسخن حول كاتم صوت العادم، فكل شق في الكاتم قد يُدخل العادم إلى المقصورة. أول أكسيد الكربون بلا لون ولا رائحة، ويسبب نقص الأكسجين الدموي الذي يضعف التفكير قبل أن تشعر به. احمل كاشفاً يعمل، وعند الشك أغلق التدفئة وافتح الهواء واهبط، ثم اطلب فحص العادم."
+   "heading_en": "Summary",
+   "text": "تدفئة 172S تأتي من هواء يسخن حول كاتم صوت العادم، فكل شق في الكاتم قد يُدخل العادم إلى المقصورة. أول أكسيد الكربون بلا لون ولا رائحة، ويسبب نقص الأكسجين الدموي الذي يضعف التفكير قبل أن تشعر به. احمل كاشفاً يعمل، وعند الشك أغلق التدفئة وافتح الهواء واهبط، ثم اطلب فحص العادم.",
+   "text_en": "The 172S cabin heat comes from air warmed around the exhaust muffler, so any crack in the muffler can let exhaust into the cabin. Carbon monoxide has no color or odor, and it causes hypemic hypoxia, which impairs thinking before you feel it. Carry a working detector, and when in doubt, shut off the heat, open the air and land, then have the exhaust inspected."
   }
  ],
  "key_terms": [
@@ -138,58 +177,98 @@
  "quiz": [
   {
    "q_ar": "من أين يأتي الهواء الدافئ الذي يدخل مقصورة 172S؟",
+   "q_en": "Where does the warm air that enters the 172S cabin come from?",
    "choices_ar": [
     "من سخان كهربائي خلف لوحة العدادات",
     "من هواء خارجي يسخن بمروره حول كاتم صوت العادم",
     "من غازات العادم نفسها بعد ترشيحها",
     "من الهواء الخارج من مبرّد الزيت"
    ],
+   "choices_en": [
+    "From an electric heater behind the instrument panel",
+    "From outside air heated as it passes around the exhaust muffler",
+    "From the exhaust gases themselves after filtering",
+    "From the air leaving the oil cooler"
+   ],
    "answer": 1,
-   "explain_ar": "الهواء الخارجي يمر في غلاف التسخين المحيط بالكاتم فيسخن دون أن يختلط بالعادم ما دام الكاتم سليماً، ثم يدخل المقصورة عبر صمام عند الجدار الناري يتحكم به مقبض CABIN HT."
+   "explain_ar": "الهواء الخارجي يمر في غلاف التسخين المحيط بالكاتم فيسخن دون أن يختلط بالعادم ما دام الكاتم سليماً، ثم يدخل المقصورة عبر صمام عند الجدار الناري يتحكم به مقبض CABIN HT.",
+   "explain_en": "Outside air passes through the heat shroud around the muffler and is heated without mixing with the exhaust as long as the muffler is intact; it then enters the cabin through a valve at the firewall controlled by the CABIN HT knob."
   },
   {
    "q_ar": "لماذا يصعب أن يكتشف الطيار أول أكسيد الكربون بنفسه؟",
+   "q_en": "Why is it hard for a pilot to detect carbon monoxide unaided?",
    "choices_ar": [
     "لأنه لا يظهر إلا على ارتفاعات عالية جداً",
     "لأنه يسبب ألماً في الصدر يشبه ألم الإرهاق",
     "لأنه بلا لون ولا رائحة، ويضعف الحكم قبل ظهور أعراض واضحة",
     "لأنه أثقل من الهواء فيبقى تحت المقاعد"
    ],
+   "choices_en": [
+    "Because it appears only at very high altitudes",
+    "Because it causes chest pain similar to the pain of exhaustion",
+    "Because it has no color or odor, and it impairs judgment before clear symptoms appear",
+    "Because it is heavier than air and stays under the seats"
+   ],
    "answer": 2,
-   "explain_ar": "الغاز نفسه لا يُرى ولا يُشم، وأعراضه الأولى غامضة، ونقص الأكسجين يضعف قدرة المصاب على الحكم على حالته. لذلك نحتاج كاشفاً ولا نعتمد على الحواس."
+   "explain_ar": "الغاز نفسه لا يُرى ولا يُشم، وأعراضه الأولى غامضة، ونقص الأكسجين يضعف قدرة المصاب على الحكم على حالته. لذلك نحتاج كاشفاً ولا نعتمد على الحواس.",
+   "explain_en": "The gas itself cannot be seen or smelled, its first symptoms are vague, and hypoxia impairs the affected person's ability to judge their own condition. That is why we need a detector and do not rely on the senses."
   },
   {
    "q_ar": "أي نوع من نقص الأكسجين يسببه أول أكسيد الكربون؟",
+   "q_en": "What type of hypoxia does carbon monoxide cause?",
    "choices_ar": [
     "نقص ناتج عن انخفاض ضغط الهواء في الارتفاع",
     "نقص ناتج عن بطء الدورة الدموية",
     "نقص ناتج عن عجز الخلايا عن استعمال الأكسجين",
     "نقص الأكسجين الدموي: الدم لا يحمل الأكسجين الكافي"
    ],
+   "choices_en": [
+    "Hypoxia caused by low air pressure at altitude",
+    "Hypoxia caused by slow blood circulation",
+    "Hypoxia caused by the cells being unable to use oxygen",
+    "Hypemic hypoxia: the blood does not carry enough oxygen"
+   ],
    "answer": 3,
-   "explain_ar": "أول أكسيد الكربون يحتل مكان الأكسجين على الهيموغلوبين، فيعجز الدم عن نقل الأكسجين حتى لو كان الهواء غنياً به. هذا هو نقص الأكسجين الدموي. والارتفاع يزيد الأثر لكنه ليس السبب هنا."
+   "explain_ar": "أول أكسيد الكربون يحتل مكان الأكسجين على الهيموغلوبين، فيعجز الدم عن نقل الأكسجين حتى لو كان الهواء غنياً به. هذا هو نقص الأكسجين الدموي. والارتفاع يزيد الأثر لكنه ليس السبب هنا.",
+   "explain_en": "Carbon monoxide takes oxygen's place on the hemoglobin, so the blood cannot carry oxygen even if the air is rich in it. This is hypemic hypoxia. Altitude increases the effect, but it is not the cause here."
   },
   {
    "q_ar": "شممت رائحة عادم خفيفة بعد سحب مقبض التدفئة. ما أول خطوة؟",
+   "q_en": "You smell a faint exhaust odor after pulling the cabin heat knob. What is the first step?",
    "choices_ar": [
     "أغلق التدفئة بدفع المقبض وأفتح الهواء الخارجي",
     "أزيد التدفئة لأن الرائحة تعني أن المحرك دافئ",
     "أطفئ المفتاح الرئيسي فوراً",
     "أكمل الرحلة وأبلغ الصيانة بعد الهبوط فقط"
    ],
+   "choices_en": [
+    "Shut off the heat by pushing the knob in, and open the outside air",
+    "Increase the heat, because the smell means the engine is warm",
+    "Turn off the master switch immediately",
+    "Continue the flight and report it to maintenance only after landing"
+   ],
    "answer": 0,
-   "explain_ar": "رائحة العادم قد تعني أن العادم يدخل مع هواء التدفئة. أوقف المصدر أولاً بإغلاق التدفئة، وأدخل هواءً نقياً، ثم أكمل منطق التصرف: أكسجين إن وُجد، وهبوط في أقرب مطار مناسب، وإبلاغ الصيانة."
+   "explain_ar": "رائحة العادم قد تعني أن العادم يدخل مع هواء التدفئة. أوقف المصدر أولاً بإغلاق التدفئة، وأدخل هواءً نقياً، ثم أكمل منطق التصرف: أكسجين إن وُجد، وهبوط في أقرب مطار مناسب، وإبلاغ الصيانة.",
+   "explain_en": "An exhaust smell may mean exhaust is entering with the heating air. Stop the source first by shutting off the heat, bring in fresh air, then complete the response logic: oxygen if available, a landing at the nearest suitable airport, and a report to maintenance."
   },
   {
    "q_ar": "بطاقة الكاشف في المقصورة لم يتغير لونها، لكنك وراكبك تشعران بصداع ونعاس منذ تشغيل التدفئة. ما التقدير الأسلم؟",
+   "q_en": "The detector card in the cabin has not changed color, but you and your passenger have had a headache and drowsiness since turning on the heat. What is the safest assessment?",
    "choices_ar": [
     "البطاقة لم تتغير فلا يوجد غاز، والأعراض من التعب",
     "أعامل الحالة كتسمم محتمل، فقد تكون البطاقة منتهية الصلاحية أو بطيئة الاستجابة",
     "أنتظر حتى يتغير لون البطاقة قبل أي تصرف",
     "أصعد إلى ارتفاع أعلى ليقل أثر الغاز"
    ],
+   "choices_en": [
+    "The card has not changed, so there is no gas, and the symptoms are from fatigue",
+    "I treat it as possible poisoning, because the card may have expired or be slow to respond",
+    "I wait until the card changes color before taking any action",
+    "I climb to a higher altitude to reduce the effect of the gas"
+   ],
    "answer": 1,
-   "explain_ar": "البطاقات الكيميائية قد تنتهي صلاحيتها أو يفوتك تغيّر لونها، والأعراض المشتركة بعد تشغيل التدفئة علامة قوية. والصعود يزيد نقص الأكسجين سوءاً لا العكس."
+   "explain_ar": "البطاقات الكيميائية قد تنتهي صلاحيتها أو يفوتك تغيّر لونها، والأعراض المشتركة بعد تشغيل التدفئة علامة قوية. والصعود يزيد نقص الأكسجين سوءاً لا العكس.",
+   "explain_en": "Chemical cards can expire, or you may miss their color change, and shared symptoms after turning on the heat are a strong sign. Climbing makes hypoxia worse, not better."
   }
  ],
  "sources": [

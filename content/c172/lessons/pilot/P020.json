@@ -16,31 +16,47 @@
   "أن يشرح لماذا لا يُعتمد على مجمّع الوقود ومؤشرات الكمية وحدها، ويتحقق بالنظر قبل الطيران.",
   "أن يميّز انقطاع الوقود عن نفاده وعن تلوّثه، ويطبّق عادات الوقاية منها."
  ],
+ "objectives_en": [
+  "Trace the fuel path in the 172S from the wing tanks to the injection nozzles.",
+  "Distinguish total fuel from usable fuel, and know the 172S fuel quantities and the reduced-fuel filling mark.",
+  "Use the fuel selector, the fuel shutoff valve and the auxiliary fuel pump as the POH specifies.",
+  "Explain why the fuel totalizer and the quantity indicators should not be relied on alone, and verify visually before flight.",
+  "Distinguish fuel starvation from fuel exhaustion and from fuel contamination, and apply the habits that prevent them."
+ ],
  "summary_ar": "كيف يصل الوقود في سيسنا 172S من خزانات الجناحين إلى المحرك: الخزانات والتهوية، والمنتقي وصمام القطع، والمضخات والمصفاة، وكميات الوقود القابل للاستعمال، ومجمّع الوقود، وكيف تتجنب انقطاع الوقود ونفاده.",
+ "summary_en": "How fuel reaches the engine in the Cessna 172S from the wing tanks: the tanks and venting, the selector and shutoff valve, the pumps and strainer, the usable fuel quantities, the fuel totalizer, and how to avoid fuel starvation and fuel exhaustion.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "يتوقف المحرك وفي الخزانات وقود كافٍ، لأن المنتقي على خزان شبه فارغ أو لأن فتحة التهوية مسدودة. ويتوقف محرك آخر لأن الطيار صدّق رقماً على الشاشة ولم ينظر في الخزانات قبل الإقلاع. يذكر AFH أن سوء إدارة الوقود من الأسباب المتكررة لتوقف المحركات، وأغلبها يمكن منعه.\n\nنشرح هنا نظام الوقود في 172S معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا. وفحص العينات بالتفصيل في الدرس P070."
+   "heading_en": "Why does this lesson matter?",
+   "text": "يتوقف المحرك وفي الخزانات وقود كافٍ، لأن المنتقي على خزان شبه فارغ أو لأن فتحة التهوية مسدودة. ويتوقف محرك آخر لأن الطيار صدّق رقماً على الشاشة ولم ينظر في الخزانات قبل الإقلاع. يذكر AFH أن سوء إدارة الوقود من الأسباب المتكررة لتوقف المحركات، وأغلبها يمكن منعه.\n\nنشرح هنا نظام الوقود في 172S معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا. وفحص العينات بالتفصيل في الدرس P070.",
+   "text_en": "An engine quits with enough fuel in the tanks, because the selector is on a nearly empty tank or because the vent is blocked. Another engine quits because the pilot believed a number on the screen and did not look into the tanks before takeoff. The AFH notes that fuel mismanagement is a recurring cause of engine failures, and most of these can be prevented.\n\nHere we explain the 172S fuel system, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words. Fuel sampling is covered in detail in lesson P070."
   },
   {
    "type": "text",
    "heading": "الخزانات والتهوية",
-   "text": "في كل جناح خزان وقود مدمج في بنية الجناح، سعته {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال. فالمجموع {{fact:fuel.total}}، والقابل للاستعمال (Usable fuel) {{fact:fuel.usable}}، ويبقى {{fact:fuel.unusable}} غير قابل للاستعمال (Unusable fuel) لا يصل إلى المحرك في كل الأوضاع، فلا تحسبه في التخطيط أبداً.\n\nوفي فتحة التعبئة علامة للتعبئة المخفضة؛ إن عبأت حتى العلامة فقط فالقابل للاستعمال {{fact:fuel.reduced_usable_per_tank}} في كل خزان. هذا يفيد حين تحتاج وزناً أقل لراكب أو أمتعة.\n\nكلما خرج الوقود من الخزان يجب أن يدخل هواء مكانه، وإلا قل التدفق وقد يتوقف. لذلك النظام مهوّى: أغطية التعبئة المهوّاة، وخط تهوية تحت الجناح الأيسر فيه صمام عدم رجوع. في الفحص الخارجي تأكد أن فتحة خط التهوية مفتوحة وخالية من الحشرات والطين."
+   "heading_en": "Tanks and venting",
+   "text": "في كل جناح خزان وقود مدمج في بنية الجناح، سعته {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال. فالمجموع {{fact:fuel.total}}، والقابل للاستعمال (Usable fuel) {{fact:fuel.usable}}، ويبقى {{fact:fuel.unusable}} غير قابل للاستعمال (Unusable fuel) لا يصل إلى المحرك في كل الأوضاع، فلا تحسبه في التخطيط أبداً.\n\nوفي فتحة التعبئة علامة للتعبئة المخفضة؛ إن عبأت حتى العلامة فقط فالقابل للاستعمال {{fact:fuel.reduced_usable_per_tank}} في كل خزان. هذا يفيد حين تحتاج وزناً أقل لراكب أو أمتعة.\n\nكلما خرج الوقود من الخزان يجب أن يدخل هواء مكانه، وإلا قل التدفق وقد يتوقف. لذلك النظام مهوّى: أغطية التعبئة المهوّاة، وخط تهوية تحت الجناح الأيسر فيه صمام عدم رجوع. في الفحص الخارجي تأكد أن فتحة خط التهوية مفتوحة وخالية من الحشرات والطين.",
+   "text_en": "Each wing has a fuel tank built into the wing structure, with a capacity of {{fact:fuel.per_tank}}, of which {{fact:fuel.usable_per_tank}} is usable. The total is therefore {{fact:fuel.total}}, the usable fuel is {{fact:fuel.usable}}, and {{fact:fuel.unusable}} remains as unusable fuel that does not reach the engine in all attitudes, so never count it in your planning.\n\nThe filler neck has a reduced-fuel mark; if you fill only to the mark, usable fuel is {{fact:fuel.reduced_usable_per_tank}} in each tank. This is useful when you need less weight for a passenger or baggage.\n\nWhenever fuel leaves the tank, air must enter to take its place; otherwise flow decreases and may stop. That is why the system is vented: vented filler caps, and a vent line under the left wing with a check valve. During the exterior inspection, make sure the vent line opening is open and free of insects and mud."
   },
   {
    "type": "text",
    "heading": "مسار الوقود إلى المحرك",
-   "text": "ينزل الوقود من الخزانين بالجاذبية إلى صمام انتقاء الخزان في القمرة بمواضعه الثلاثة: الأيسر، والأيمن، والاثنان معاً (BOTH). ومنه إلى خزان احتياطي صغير تحت الأرضية. بعدها يمر بالمضخة الإضافية الكهربائية، ثم بصمام قطع الوقود، ثم بالمصفاة التي تحجز الماء والرواسب ولها صمام تصريف في أسفلها.\n\nبعد المصفاة تدفع مضخة يديرها المحرك الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الخانق والخليط (Mixture)، ويوزعه صمام التوزيع على فوهات الأسطوانات الأربع. تفصيل الحقن في الدرس P019."
+   "heading_en": "The fuel path to the engine",
+   "text": "ينزل الوقود من الخزانين بالجاذبية إلى صمام انتقاء الخزان في القمرة بمواضعه الثلاثة: الأيسر، والأيمن، والاثنان معاً (BOTH). ومنه إلى خزان احتياطي صغير تحت الأرضية. بعدها يمر بالمضخة الإضافية الكهربائية، ثم بصمام قطع الوقود، ثم بالمصفاة التي تحجز الماء والرواسب ولها صمام تصريف في أسفلها.\n\nبعد المصفاة تدفع مضخة يديرها المحرك الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الخانق والخليط (Mixture)، ويوزعه صمام التوزيع على فوهات الأسطوانات الأربع. تفصيل الحقن في الدرس P019.",
+   "text_en": "Fuel flows by gravity from the two tanks to the fuel selector valve in the cockpit, with its three positions: LEFT, RIGHT and BOTH. From there it goes to a small reservoir tank under the floor. It then passes through the electric auxiliary fuel pump, then the fuel shutoff valve, then the fuel strainer, which traps water and sediment and has a drain valve at its bottom.\n\nAfter the strainer, an engine-driven pump pushes the fuel to the fuel/air control unit, which meters it according to the throttle and the mixture, and the distribution valve divides it among the nozzles of the four cylinders. The injection details are in lesson P019."
   },
   {
    "type": "diagram",
    "diagram": "fuel_system_172s",
-   "caption": "نظام الوقود في 172S: الخزانان والتهوية، والمنتقي والخزان الاحتياطي، والمضخة الإضافية وصمام القطع والمصفاة، ثم مضخة المحرك ووحدة الوقود والهواء والفوهات."
+   "caption": "نظام الوقود في 172S: الخزانان والتهوية، والمنتقي والخزان الاحتياطي، والمضخة الإضافية وصمام القطع والمصفاة، ثم مضخة المحرك ووحدة الوقود والهواء والفوهات.",
+   "caption_en": "The 172S fuel system: the two tanks and venting, the selector and the reservoir tank, the auxiliary pump, the shutoff valve and the strainer, then the engine-driven pump, the fuel/air control unit and the nozzles."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مكونات نظام الوقود من الخزانين إلى الفوهات",
+   "label_en": "Show on the airplane: the fuel system components from the two tanks to the nozzles",
    "parts": [
     "fuel_tank",
     "fuel_filler_cap",
@@ -61,11 +77,14 @@
   {
    "type": "text",
    "heading": "المنتقي وصمام القطع والمضخة الإضافية",
-   "text": "يطلب POH عادة أن تقلع وتهبط والمنتقي على BOTH، وأن تستعمل خزاناً واحداً في الطيران المستوي فقط، كأن توازن الخزانين إن اختلفت كميتهما. ومع وقود قليل في الخزان المختار يتجنب الطيار الانزلاق الجانبي الطويل، لأن الوقود قد يبتعد عن مخرج الخزان. وحين توقف الطائرة على أرض مائلة قد يطلب POH اختيار خزان واحد ليقل انتقال الوقود من خزان إلى آخر.\n\nصمام القطع ذراع أحمر في المنصة: مدفوع إلى الداخل يعني مفتوحاً، ومسحوب يعني مقطوعاً. يُسحب في الطوارئ كحريق المحرك حسب POH.\n\nالمضخة الإضافية الكهربائية تُستعمل في تشغيل المحرك البارد حسب قائمة POH، وفي حال تعطل مضخة المحرك. وتظهر لك كمية كل خزان وتدفق الوقود على شريط مؤشرات المحرك."
+   "heading_en": "The selector, the shutoff valve and the auxiliary pump",
+   "text": "يطلب POH عادة أن تقلع وتهبط والمنتقي على BOTH، وأن تستعمل خزاناً واحداً في الطيران المستوي فقط، كأن توازن الخزانين إن اختلفت كميتهما. ومع وقود قليل في الخزان المختار يتجنب الطيار الانزلاق الجانبي الطويل، لأن الوقود قد يبتعد عن مخرج الخزان. وحين توقف الطائرة على أرض مائلة قد يطلب POH اختيار خزان واحد ليقل انتقال الوقود من خزان إلى آخر.\n\nصمام القطع ذراع أحمر في المنصة: مدفوع إلى الداخل يعني مفتوحاً، ومسحوب يعني مقطوعاً. يُسحب في الطوارئ كحريق المحرك حسب POH.\n\nالمضخة الإضافية الكهربائية تُستعمل في تشغيل المحرك البارد حسب قائمة POH، وفي حال تعطل مضخة المحرك. وتظهر لك كمية كل خزان وتدفق الوقود على شريط مؤشرات المحرك.",
+   "text_en": "The POH usually calls for takeoff and landing with the selector on BOTH, and for using a single tank in level flight only, for example to balance the two tanks if their quantities differ. With little fuel in the selected tank, the pilot avoids prolonged sideslips, because the fuel may move away from the tank outlet. When the airplane is parked on sloping ground, the POH may call for selecting a single tank to reduce fuel crossfeeding from one tank to the other.\n\nThe fuel shutoff valve is a red knob on the pedestal: pushed in means open, and pulled out means shut off. It is pulled in emergencies such as an engine fire, as the POH specifies.\n\nThe electric auxiliary fuel pump is used to start a cold engine according to the POH checklist, and if the engine-driven pump fails. The quantity in each tank and the fuel flow appear on the engine indication strip."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: منتقي الوقود وصمام القطع والخليط وشريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the fuel selector, the fuel shutoff valve, the mixture and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "fuel_selector",
@@ -77,6 +96,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مؤشرا كمية الوقود",
+   "label_en": "On the analog panel: the two fuel quantity indicators",
    "panel": "classic",
    "hotspots": [
     "fuel_qty_l_r"
@@ -85,28 +105,38 @@
   {
    "type": "text",
    "heading": "كم معك من الوقود حقاً؟",
-   "text": "مؤشرات الكمية قد تخطئ، خصوصاً والطائرة على الأرض. ومجمّع الوقود (Fuel totalizer) لا يقيس الوقود في الخزانين، بل يحسب المستهلك من تدفق الوقود ويطرحه من رقم أدخلته أنت. بعد التعبئة الكاملة تضبطه على {{fact:fuel.totalizer_preset_full}}، وبعد التعبئة حتى العلامة على {{fact:fuel.totalizer_preset_reduced}}، حسب CAP. إن أدخلت رقماً خاطئاً أو لم تضبطه بعد التعبئة فكل حساباته خاطئة.\n\nلذلك انظر في الخزانين بعينك قبل كل رحلة، وخطط بالزمن وتدفق الوقود، واترك احتياطياً. تفرض لوائح FAA للطيران بالرؤية حداً أدنى للاحتياطي، وأنظمة سلطتك المحلية قد تختلف؛ التخطيط بالتفصيل في الدرس P043."
+   "heading_en": "How much fuel do you really have?",
+   "text": "مؤشرات الكمية قد تخطئ، خصوصاً والطائرة على الأرض. ومجمّع الوقود (Fuel totalizer) لا يقيس الوقود في الخزانين، بل يحسب المستهلك من تدفق الوقود ويطرحه من رقم أدخلته أنت. بعد التعبئة الكاملة تضبطه على {{fact:fuel.totalizer_preset_full}}، وبعد التعبئة حتى العلامة على {{fact:fuel.totalizer_preset_reduced}}، حسب CAP. إن أدخلت رقماً خاطئاً أو لم تضبطه بعد التعبئة فكل حساباته خاطئة.\n\nلذلك انظر في الخزانين بعينك قبل كل رحلة، وخطط بالزمن وتدفق الوقود، واترك احتياطياً. تفرض لوائح FAA للطيران بالرؤية حداً أدنى للاحتياطي، وأنظمة سلطتك المحلية قد تختلف؛ التخطيط بالتفصيل في الدرس P043.",
+   "text_en": "Quantity indicators can be wrong, especially with the airplane on the ground. The fuel totalizer does not measure the fuel in the tanks; it calculates the fuel used from the fuel flow and subtracts it from a number that you entered. After filling the tanks completely, set it to {{fact:fuel.totalizer_preset_full}}, and after filling to the mark, to {{fact:fuel.totalizer_preset_reduced}}, according to the Civil Air Patrol (CAP) material. If you enter a wrong number or do not reset it after refueling, all its calculations are wrong.\n\nSo look into both tanks with your own eyes before every flight, plan by time and fuel flow, and keep a reserve. FAA regulations set a minimum fuel reserve for VFR flight, and your local authority's regulations may differ; detailed planning is in lesson P043."
   },
   {
    "type": "text",
    "heading": "نوع الوقود ونظافته",
-   "text": "استعمل الدرجة التي يعتمدها POH لمحركك، ومنها البنزين الجوي 100LL الأزرق. الوقود الخطأ، كوقود الطائرات النفاثة الشفاف أو المائل إلى الصفرة، قد يوقف المحرك بعد الإقلاع بقليل.\n\nقبل الطيران خذ عينات من كل نقاط التصريف: تحت الخزانين، والخزان الاحتياطي، والمصفاة. ابحث عن الماء الذي يتجمع قطرات أو طبقة في أسفل الكأس، وعن الرواسب، وتأكد من اللون والرائحة. كرر حتى تخرج العينة نظيفة."
+   "heading_en": "Fuel grade and cleanliness",
+   "text": "استعمل الدرجة التي يعتمدها POH لمحركك، ومنها البنزين الجوي 100LL الأزرق. الوقود الخطأ، كوقود الطائرات النفاثة الشفاف أو المائل إلى الصفرة، قد يوقف المحرك بعد الإقلاع بقليل.\n\nقبل الطيران خذ عينات من كل نقاط التصريف: تحت الخزانين، والخزان الاحتياطي، والمصفاة. ابحث عن الماء الذي يتجمع قطرات أو طبقة في أسفل الكأس، وعن الرواسب، وتأكد من اللون والرائحة. كرر حتى تخرج العينة نظيفة.",
+   "text_en": "Use the grade your POH approves for your engine, including blue 100LL aviation gasoline. The wrong fuel, such as jet fuel, which is clear or yellowish, can stop the engine shortly after takeoff.\n\nBefore flight, take samples from all the drain points: under both tanks, the reservoir tank, and the strainer. Look for water, which collects as droplets or as a layer at the bottom of the sampler cup, and for sediment, and check the color and odor. Repeat until the sample comes out clean."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "نفاد الوقود وانقطاعه وتلوّثه",
-   "text": "نفاد الوقود (Fuel exhaustion) أن تفرغ الخزانات. وانقطاع الوقود (Fuel starvation) أن يبقى وقود في الطائرة لكنه لا يصل إلى المحرك بسبب سوء الإدارة أو عطل في النظام: منتقٍ على خزان فارغ، أو تهوية مسدودة، أو صمام قطع مسحوب. أما الماء والرواسب فتلوّث الوقود (Fuel contamination)، وتكشفه العينات قبل الطيران. تحقق بعينك من الكمية، واجعل المنتقي على BOTH للإقلاع والهبوط، وافحص العينات والتهوية. وإن تعثر المحرك في الطيران فمن أوائل ما تفحصه حسب POH: المنتقي، والخليط، والمضخة الإضافية."
+   "title_en": "Fuel exhaustion, starvation and contamination",
+   "text": "نفاد الوقود (Fuel exhaustion) أن تفرغ الخزانات. وانقطاع الوقود (Fuel starvation) أن يبقى وقود في الطائرة لكنه لا يصل إلى المحرك بسبب سوء الإدارة أو عطل في النظام: منتقٍ على خزان فارغ، أو تهوية مسدودة، أو صمام قطع مسحوب. أما الماء والرواسب فتلوّث الوقود (Fuel contamination)، وتكشفه العينات قبل الطيران. تحقق بعينك من الكمية، واجعل المنتقي على BOTH للإقلاع والهبوط، وافحص العينات والتهوية. وإن تعثر المحرك في الطيران فمن أوائل ما تفحصه حسب POH: المنتقي، والخليط، والمضخة الإضافية.",
+   "text_en": "Fuel exhaustion means the tanks run dry. Fuel starvation means there is still fuel in the airplane, but it does not reach the engine because of mismanagement or a system fault: the selector on an empty tank, a blocked vent, or a pulled shutoff valve. Water and sediment are fuel contamination, which sampling before flight reveals. Verify the quantity with your own eyes, keep the selector on BOTH for takeoff and landing, and check the samples and the vents. If the engine falters in flight, among the first things to check, as the POH specifies, are the selector, the mixture and the auxiliary fuel pump."
   },
   {
    "type": "check",
    "q_ar": "مجمّع الوقود يعرض كمية كافية لساعتين، لكنك لا تعرف إن ضُبط بعد آخر تعبئة. هل تعتمد عليه؟",
-   "a_ar": "لا. المجمّع يحسب من الرقم الذي أُدخل ولا يقيس الخزانات. أنظر في الخزانين بعيني، وأضبط المجمّع على الكمية الفعلية قبل الإقلاع."
+   "q_en": "The fuel totalizer shows enough fuel for two hours, but you do not know whether it was set after the last refueling. Do you rely on it?",
+   "a_ar": "لا. المجمّع يحسب من الرقم الذي أُدخل ولا يقيس الخزانات. أنظر في الخزانين بعيني، وأضبط المجمّع على الكمية الفعلية قبل الإقلاع.",
+   "a_en": "No. The totalizer calculates from the number that was entered and does not measure the tanks. I look into both tanks with my own eyes and set the totalizer to the actual quantity before takeoff."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في 172S خزانان في الجناحين، والوقود ينزل بالجاذبية عبر المنتقي والخزان الاحتياطي والمضخة الإضافية وصمام القطع والمصفاة، ثم مضخة المحرك ووحدة الوقود والهواء إلى الفوهات. احسب بالوقود القابل للاستعمال (Usable fuel) فقط، وتحقق بعينك، وأقلع وأهبط والمنتقي على BOTH، وافحص التهوية والعينات. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "في 172S خزانان في الجناحين، والوقود ينزل بالجاذبية عبر المنتقي والخزان الاحتياطي والمضخة الإضافية وصمام القطع والمصفاة، ثم مضخة المحرك ووحدة الوقود والهواء إلى الفوهات. احسب بالوقود القابل للاستعمال (Usable fuel) فقط، وتحقق بعينك، وأقلع وأهبط والمنتقي على BOTH، وافحص التهوية والعينات. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The 172S has two tanks in the wings, and fuel flows by gravity through the selector, the reservoir tank, the auxiliary fuel pump, the shutoff valve and the strainer, then through the engine-driven pump and the fuel/air control unit to the nozzles. Plan with usable fuel only, verify with your own eyes, take off and land with the selector on BOTH, and check the vents and the fuel samples. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -155,58 +185,98 @@
  "quiz": [
   {
    "q_ar": "عند تخطيط رحلة في 172S، أي كمية تستعمل في الحساب؟",
+   "q_en": "When planning a flight in the 172S, which quantity do you use in the calculation?",
    "choices_ar": [
     "الكمية الكلية في الخزانين",
     "الكمية القابلة للاستعمال فقط، مع احتياطي",
     "الكمية الكلية ناقص نصف الاحتياطي",
     "ما يعرضه مجمّع الوقود دون تحقق"
    ],
+   "choices_en": [
+    "The total quantity in both tanks",
+    "The usable quantity only, with a reserve",
+    "The total quantity minus half the reserve",
+    "Whatever the fuel totalizer shows, without verification"
+   ],
    "answer": 1,
-   "explain_ar": "الوقود غير القابل للاستعمال لا يصل إلى المحرك في كل الأوضاع، فلا يدخل الحساب. والمجمّع يحسب من رقم أدخلته ولا يقيس الخزانات، فتتحقق بعينك وتترك احتياطياً."
+   "explain_ar": "الوقود غير القابل للاستعمال لا يصل إلى المحرك في كل الأوضاع، فلا يدخل الحساب. والمجمّع يحسب من رقم أدخلته ولا يقيس الخزانات، فتتحقق بعينك وتترك احتياطياً.",
+   "explain_en": "Unusable fuel does not reach the engine in all attitudes, so it does not enter the calculation. The totalizer calculates from a number you entered and does not measure the tanks, so you verify with your own eyes and keep a reserve."
   },
   {
    "q_ar": "توقف المحرك في الطيران، وفي الخزان الأيمن وقود كافٍ، والمنتقي على الأيسر الفارغ. ماذا يسمى هذا؟",
+   "q_en": "The engine stops in flight; the right tank has enough fuel, and the selector is on the empty left tank. What is this called?",
    "choices_ar": [
     "نفاد الوقود",
     "احتراق انفجاري",
     "انقطاع الوقود",
     "جليد في نظام السحب"
    ],
+   "choices_en": [
+    "Fuel exhaustion",
+    "Detonation",
+    "Fuel starvation",
+    "Induction system ice"
+   ],
    "answer": 2,
-   "explain_ar": "انقطاع الوقود أن يبقى وقود في الطائرة لكنه لا يصل إلى المحرك. أما النفاد فأن تفرغ الخزانات كلها."
+   "explain_ar": "انقطاع الوقود أن يبقى وقود في الطائرة لكنه لا يصل إلى المحرك. أما النفاد فأن تفرغ الخزانات كلها.",
+   "explain_en": "Fuel starvation means there is still fuel in the airplane but it does not reach the engine. Exhaustion means all the tanks have run dry."
   },
   {
    "q_ar": "ما الذي يحدث إن انسدت تهوية الخزانات؟",
+   "q_en": "What happens if the tank vents become blocked?",
    "choices_ar": [
     "يزيد ضغط الوقود فتزيد القدرة",
     "يتحول المنتقي تلقائياً إلى BOTH",
     "تتوقف مؤشرات الكمية فقط عن العمل",
     "لا يدخل هواء مكان الوقود المستهلك، فقد يقل التدفق ويتوقف المحرك"
    ],
+   "choices_en": [
+    "Fuel pressure increases, so power increases",
+    "The selector automatically switches to BOTH",
+    "Only the quantity indicators stop working",
+    "No air enters to replace the fuel used, so the flow may decrease and the engine may stop"
+   ],
    "answer": 3,
-   "explain_ar": "الوقود الخارج من الخزان يحتاج هواء يحل محله. بلا تهوية ينخفض الضغط في الخزان فيقل التدفق، وقد يتوقف المحرك وفي الخزان وقود."
+   "explain_ar": "الوقود الخارج من الخزان يحتاج هواء يحل محله. بلا تهوية ينخفض الضغط في الخزان فيقل التدفق، وقد يتوقف المحرك وفي الخزان وقود.",
+   "explain_en": "Fuel leaving the tank needs air to take its place. Without venting, the pressure in the tank drops and the flow decreases, and the engine may stop with fuel still in the tank."
   },
   {
    "q_ar": "كيف يحسب مجمّع الوقود الكمية التي يعرضها؟",
+   "q_en": "How does the fuel totalizer calculate the quantity it displays?",
    "choices_ar": [
     "يطرح الوقود المستهلك المحسوب من التدفق من الرقم الذي أدخله الطيار",
     "يقيس مستوى الوقود في الخزانين مباشرة",
     "يأخذ متوسط مؤشري الخزانين",
     "يحسب من الدورات وحدها"
    ],
+   "choices_en": [
+    "It subtracts the fuel used, calculated from the fuel flow, from the number the pilot entered",
+    "It measures the fuel level in both tanks directly",
+    "It takes the average of the two tank indicators",
+    "It calculates from RPM alone"
+   ],
    "answer": 0,
-   "explain_ar": "المجمّع حاسبة: يبدأ من الرقم الذي ضبطته بعد التعبئة ويطرح ما يُستهلك حسب تدفق الوقود. لذلك يخطئ إن لم يُضبط أو ضُبط خطأ."
+   "explain_ar": "المجمّع حاسبة: يبدأ من الرقم الذي ضبطته بعد التعبئة ويطرح ما يُستهلك حسب تدفق الوقود. لذلك يخطئ إن لم يُضبط أو ضُبط خطأ.",
+   "explain_en": "The totalizer is a calculator: it starts from the number you set after refueling and subtracts what is used according to the fuel flow. That is why it is wrong if it was not set or was set incorrectly."
   },
   {
    "q_ar": "أين يكون المنتقي عادة في الإقلاع والهبوط في 172S؟",
+   "q_en": "Where is the fuel selector usually set for takeoff and landing in the 172S?",
    "choices_ar": [
     "على الخزان الأيسر دائماً",
     "على الخزان الأكثر وقوداً فقط",
     "على BOTH، حسب POH",
     "على الخزان الأيمن ثم الأيسر بعد الإقلاع"
    ],
+   "choices_en": [
+    "Always on the left tank",
+    "Only on the tank with more fuel",
+    "On BOTH, as the POH specifies",
+    "On the right tank, then the left after takeoff"
+   ],
    "answer": 2,
-   "explain_ar": "يطلب POH عادة الإقلاع والهبوط على BOTH، ويُستعمل الخزان الواحد في الطيران المستوي فقط، مثلاً لموازنة الكميتين."
+   "explain_ar": "يطلب POH عادة الإقلاع والهبوط على BOTH، ويُستعمل الخزان الواحد في الطيران المستوي فقط، مثلاً لموازنة الكميتين.",
+   "explain_en": "The POH usually calls for takeoff and landing on BOTH, and a single tank is used in level flight only, for example to balance the two quantities."
   }
  ],
  "sources": [

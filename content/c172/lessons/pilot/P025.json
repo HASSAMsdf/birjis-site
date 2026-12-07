@@ -16,92 +16,143 @@
   "أن يشرح أثر القلابات على الرفع والمقاومة وسرعة الانهيار.",
   "أن يطبّق تقليل القلابات بالتدريج في إعادة المحاولة."
  ],
+ "objectives_en": [
+  "Explain how the 172S stall warning works and why it needs no electrical power.",
+  "Perform the preflight check of the stall warning and the flaps.",
+  "Identify the flap settings and their speed limits, and read them on the airspeed indicator.",
+  "Explain the effect of flaps on lift, drag and stall speed.",
+  "Apply gradual flap retraction in a go-around."
+ ],
  "summary_ar": "منبه الانهيار ومؤشر زاوية الهجوم والقلابات في سيسنا 172S: كيف يعمل المنبه وكيف تفحصه، ومواضع القلابات وحدود سرعتها، وأثرها على الرفع والمقاومة وسرعة الانهيار، واستعمالها في الإقلاع والاقتراب وإعادة المحاولة.",
+ "summary_en": "The stall warning, the angle of attack indicator and the flaps of the Cessna 172S: how the warning works and how to check it, the flap settings and their speed limits, their effect on lift, drag and stall speed, and their use in takeoff, approach and go-around.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في دائرة المطار يدور طالب إلى الاقتراب النهائي وعينه على المدرج، والسرعة تتناقص دون أن ينتبه. فجأة يُسمع صفير حاد: منبه الانهيار (Stall warning) يقول إن الجناح قريب من زاوية الهجوم الحرجة (Critical angle of attack). هذا الصوت قد يكون آخر تحذير، فيجب أن تعرفه وتثق به وتتصرف فوراً.\n\nنشرح هنا منبه الانهيار والقلابات (Flaps, ATA 27) في 172S، معتمدين PHAK والكتيب AFH ودليل المعلومات IM، بكلماتنا. وأساس الانهيار نفسه في الدرس P011."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في دائرة المطار يدور طالب إلى الاقتراب النهائي وعينه على المدرج، والسرعة تتناقص دون أن ينتبه. فجأة يُسمع صفير حاد: منبه الانهيار (Stall warning) يقول إن الجناح قريب من زاوية الهجوم الحرجة (Critical angle of attack). هذا الصوت قد يكون آخر تحذير، فيجب أن تعرفه وتثق به وتتصرف فوراً.\n\nنشرح هنا منبه الانهيار والقلابات (Flaps, ATA 27) في 172S، معتمدين PHAK والكتيب AFH ودليل المعلومات IM، بكلماتنا. وأساس الانهيار نفسه في الدرس P011.",
+   "text_en": "In the traffic pattern, a student turns onto final approach with eyes on the runway, and the airspeed decays without the student noticing. Suddenly a shrill whistle is heard: the stall warning is saying that the wing is close to the critical angle of attack. This sound may be the last warning, so you must know it, trust it, and act immediately.\n\nHere we explain the stall warning and the flaps (ATA 27) of the 172S, relying on the PHAK, the AFH and the Information Manual (IM), in our own words. The basics of the stall itself are in lesson P011."
   },
   {
    "type": "text",
    "heading": "منبه الانهيار: صفّارة يحركها الهواء",
-   "text": "منبه الانهيار في 172S هوائي لا كهربائي: فتحة صغيرة في الحافة الأمامية للجناح الأيسر، متصلة بصفّارة يُسمع صوتها في المقصورة. حين تكبر زاوية الهجوم (Angle of attack) تنتقل منطقة الضغط المنخفض إلى مكان الفتحة، فيُسحب الهواء عبر الصفّارة فتصفر. يبدأ الصوت قبل الانهيار الهوائي (Stall) بهامش صغير من السرعة يذكره IM، ويستمر حتى تخفض زاوية الهجوم.\n\nولأنه يستجيب لزاوية الهجوم لا للسرعة، فقد يصفر عند سرعة أعلى من المعتاد إن بلغ الجناح تلك الزاوية، كما في انعطاف حاد أو سحب مفاجئ للعجلة. ولأنه هوائي يبقى يعمل حتى لو انقطعت الكهرباء كلها."
+   "heading_en": "The stall warning: a horn driven by air",
+   "text": "منبه الانهيار في 172S هوائي لا كهربائي: فتحة صغيرة في الحافة الأمامية للجناح الأيسر، متصلة بصفّارة يُسمع صوتها في المقصورة. حين تكبر زاوية الهجوم (Angle of attack) تنتقل منطقة الضغط المنخفض إلى مكان الفتحة، فيُسحب الهواء عبر الصفّارة فتصفر. يبدأ الصوت قبل الانهيار الهوائي (Stall) بهامش صغير من السرعة يذكره IM، ويستمر حتى تخفض زاوية الهجوم.\n\nولأنه يستجيب لزاوية الهجوم لا للسرعة، فقد يصفر عند سرعة أعلى من المعتاد إن بلغ الجناح تلك الزاوية، كما في انعطاف حاد أو سحب مفاجئ للعجلة. ولأنه هوائي يبقى يعمل حتى لو انقطعت الكهرباء كلها.",
+   "text_en": "The stall warning in the 172S is pneumatic, not electric: a small opening in the leading edge of the left wing, connected to a horn whose sound is heard in the cabin. As the angle of attack increases, the low-pressure area moves to the location of the opening, so air is drawn through the horn and it sounds. The sound begins a small airspeed margin before the stall, which the IM states, and continues until you reduce the angle of attack.\n\nBecause it responds to the angle of attack, not to airspeed, it may sound at a higher airspeed than usual if the wing reaches that angle, as in a steep turn or an abrupt pull on the control wheel. And because it is pneumatic, it keeps working even if all electrical power is lost."
   },
   {
    "type": "text",
    "heading": "مؤشر زاوية الهجوم",
-   "text": "ومنذ {{fact:cockpit.aoa_since}} صار في 172S مؤشر زاوية الهجوم (AoA indicator) قياسياً حسب CAP: أضواء صغيرة أعلى اللوحة تبيّن بالتدريج قرب الجناح من زاوية الهجوم الحرجة (Critical angle of attack)، بصرف النظر عن الوزن والسرعة. هو جهاز استشاري يساعدك على رؤية الهامش، ويبقى منبه الانهيار هو التحذير الأساسي."
+   "heading_en": "The angle of attack indicator",
+   "text": "ومنذ {{fact:cockpit.aoa_since}} صار في 172S مؤشر زاوية الهجوم (AoA indicator) قياسياً حسب CAP: أضواء صغيرة أعلى اللوحة تبيّن بالتدريج قرب الجناح من زاوية الهجوم الحرجة (Critical angle of attack)، بصرف النظر عن الوزن والسرعة. هو جهاز استشاري يساعدك على رؤية الهامش، ويبقى منبه الانهيار هو التحذير الأساسي.",
+   "text_en": "Since {{fact:cockpit.aoa_since}}, an angle of attack (AoA) indicator has been standard in the 172S, according to the Civil Air Patrol (CAP) material: small lights at the top of the panel that progressively show how close the wing is to the critical angle of attack, regardless of weight and airspeed. It is an advisory instrument that helps you see the margin; the stall warning remains the primary warning."
   },
   {
    "type": "diagram",
    "diagram": "stall_progression",
-   "caption": "مع زيادة زاوية الهجوم ينفصل الهواء عن سطح الجناح تدريجياً حتى الانهيار، والمنبه يصفر قبل ذلك بهامش صغير."
+   "caption": "مع زيادة زاوية الهجوم ينفصل الهواء عن سطح الجناح تدريجياً حتى الانهيار، والمنبه يصفر قبل ذلك بهامش صغير.",
+   "caption_en": "As the angle of attack increases, the airflow gradually separates from the wing surface until the stall, and the warning sounds a small margin before that."
   },
   {
    "type": "text",
    "heading": "القلابات: ماذا تفعل؟",
-   "text": "القلابات في 172S قلابات ذات شق (Slotted flap) على الحافة الخلفية لكل جناح، بين الجسم والجنيح. حين تنبسط تزيد تحدّب الجناح، ويمر هواء من تحت الجناح عبر الشق إلى سطحها العلوي فيؤخر انفصاله عنها. والنتيجة كما يشرح PHAK: قوة رفع (Lift) أكبر عند السرعة نفسها، وسرعة انهيار أقل، ومقاومة أكبر. فتقترب بسرعة أقل وزاوية نزول أشد دون أن تزيد السرعة.\n\nوالمواضع الأولى تضيف رفعاً أكثر مما تضيف مقاومة، أما المواضع الأخيرة فتضيف مقاومة كثيرة. وفي 172S تميل المقدمة عادة إلى الارتفاع حين تُبسط القلابات، فاستعد بضغط أمامي ثم أعد الموازنة."
+   "heading_en": "Flaps: what do they do?",
+   "text": "القلابات في 172S قلابات ذات شق (Slotted flap) على الحافة الخلفية لكل جناح، بين الجسم والجنيح. حين تنبسط تزيد تحدّب الجناح، ويمر هواء من تحت الجناح عبر الشق إلى سطحها العلوي فيؤخر انفصاله عنها. والنتيجة كما يشرح PHAK: قوة رفع (Lift) أكبر عند السرعة نفسها، وسرعة انهيار أقل، ومقاومة أكبر. فتقترب بسرعة أقل وزاوية نزول أشد دون أن تزيد السرعة.\n\nوالمواضع الأولى تضيف رفعاً أكثر مما تضيف مقاومة، أما المواضع الأخيرة فتضيف مقاومة كثيرة. وفي 172S تميل المقدمة عادة إلى الارتفاع حين تُبسط القلابات، فاستعد بضغط أمامي ثم أعد الموازنة.",
+   "text_en": "The 172S flaps are slotted flaps on the trailing edge of each wing, between the fuselage and the aileron. When extended, they increase the wing's camber, and air from under the wing flows through the slot to their upper surface, delaying its separation from them. The result, as the PHAK explains: more lift at the same airspeed, a lower stall speed, and more drag. So you approach at a lower airspeed and a steeper descent angle without the airspeed increasing.\n\nThe first settings add more lift than drag, while the last settings add a lot of drag. In the 172S the nose usually tends to pitch up when the flaps are extended, so be ready with forward pressure and then retrim."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات وذراعها ومؤشرها",
-   "parts": ["wing_flaps", "flap_switch_indicator", "wing"],
+   "label_en": "Show on the airplane: the flaps, their lever and their indicator",
+   "parts": [
+    "wing_flaps",
+    "flap_switch_indicator",
+    "wing"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "المواضع والحدود",
-   "text": "القلابات كهربائية، ودائرتها محمية بقاطع {{fact:cb.flaps}}. ذراعها في اللوحة على يمين الخليط، له موضع UP والمواضع {{fact:flaps.settings}}، وأقصى انحراف {{fact:flaps.max}}، وبجانبه مؤشر يبيّن الموضع الفعلي. ضع الذراع في الموضع المطلوب ثم انظر إلى المؤشر لتتأكد أن القلابات وصلت.\n\nولكل موضع حد سرعة، هو السرعة القصوى للقلابات المبسوطة (VFE): مع {{fact:flaps.setting_10}} لا تتجاوز {{fact:speed.vfe_10}}، وما زاد على ذلك حتى {{fact:flaps.setting_30}} لا تتجاوز {{fact:speed.vfe_10_30}}. وعلى مؤشر السرعة القوس الأبيض {{fact:speed.arc_white}}: طرفه الأدنى سرعة الانهيار بكامل القلابات عند الوزن الأقصى، وطرفه الأعلى حد بسطها كاملة. والطرف الأدنى للقوس الأخضر {{fact:speed.arc_green}} سرعة الانهيار والقلابات مرفوعة. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك."
+   "heading_en": "Settings and limits",
+   "text": "القلابات كهربائية، ودائرتها محمية بقاطع {{fact:cb.flaps}}. ذراعها في اللوحة على يمين الخليط، له موضع UP والمواضع {{fact:flaps.settings}}، وأقصى انحراف {{fact:flaps.max}}، وبجانبه مؤشر يبيّن الموضع الفعلي. ضع الذراع في الموضع المطلوب ثم انظر إلى المؤشر لتتأكد أن القلابات وصلت.\n\nولكل موضع حد سرعة، هو السرعة القصوى للقلابات المبسوطة (VFE): مع {{fact:flaps.setting_10}} لا تتجاوز {{fact:speed.vfe_10}}، وما زاد على ذلك حتى {{fact:flaps.setting_30}} لا تتجاوز {{fact:speed.vfe_10_30}}. وعلى مؤشر السرعة القوس الأبيض {{fact:speed.arc_white}}: طرفه الأدنى سرعة الانهيار بكامل القلابات عند الوزن الأقصى، وطرفه الأعلى حد بسطها كاملة. والطرف الأدنى للقوس الأخضر {{fact:speed.arc_green}} سرعة الانهيار والقلابات مرفوعة. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك.",
+   "text_en": "The flaps are electric, and their circuit is protected by a {{fact:cb.flaps}} breaker. The flap lever is on the panel to the right of the mixture; it has an UP position and the settings {{fact:flaps.settings}}, with a maximum deflection of {{fact:flaps.max}}, and next to it an indicator shows the actual position. Put the lever in the required position, then look at the indicator to confirm the flaps got there.\n\nEach setting has a speed limit, the maximum flap extended speed (VFE): with the flaps at {{fact:flaps.setting_10}}, do not exceed {{fact:speed.vfe_10}}, and beyond that, up to {{fact:flaps.setting_30}}, do not exceed {{fact:speed.vfe_10_30}}. On the airspeed indicator, the white arc is {{fact:speed.arc_white}}: its lower end is the stall speed with full flaps at maximum weight, and its upper end is the limit for full flap extension. The lower end of the green arc, {{fact:speed.arc_green}}, is the stall speed with the flaps up. These values are from the older 172S manual and are for training only; compare them with your airplane's POH."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات ومؤشرها ومؤشر زاوية الهجوم وشريط السرعة",
+   "label_en": "Show in the cockpit: the flap lever and its indicator, the angle of attack indicator and the airspeed tape",
    "panel": "nxi",
-   "hotspots": ["flap_lever_indicator", "aoa_indicator", "airspeed_tape"]
+   "hotspots": [
+    "flap_lever_indicator",
+    "aoa_indicator",
+    "airspeed_tape"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: القوس الأبيض على مؤشر السرعة",
+   "label_en": "On the analog panel: the white arc on the airspeed indicator",
    "panel": "classic",
-   "hotspots": ["asi", "flap_lever_indicator"]
+   "hotspots": [
+    "asi",
+    "flap_lever_indicator"
+   ]
   },
   {
    "type": "steps",
    "title": "الفحص قبل الطيران (المرجع قائمة POH)",
+   "title_en": "Preflight check (the reference is the POH checklist)",
    "items": [
     "تأكد أن فتحة منبه الانهيار في الجناح الأيسر نظيفة وغير مسدودة.",
     "لفحص عمله يذكر IM طريقة بسيطة: ضع منديلاً نظيفاً على الفتحة واسحب الهواء منها بلطف، فإن سُمعت الصفّارة فالنظام يعمل. لا تنفخ فيها.",
     "شغّل المفتاح الرئيسي وابسط القلابات كاملة، وتأكد من حركتها ومن تطابق المؤشر.",
     "في الجولة افحص سطحي القلابات وسككها وبكراتها ووصلاتها بحثاً عن تلف أو ارتخاء.",
     "أعد القلابات إلى الموضع الذي تطلبه القائمة قبل التدرج."
+   ],
+   "items_en": [
+    "Make sure the stall warning opening in the left wing is clean and not blocked.",
+    "To check that it works, the IM gives a simple method: place a clean handkerchief over the opening and gently draw air from it; if the horn sounds, the system works. Do not blow into it.",
+    "Turn on the master switch and extend the flaps fully, and check their movement and that the indicator agrees.",
+    "On the walkaround, inspect the flap surfaces, tracks, rollers and linkages for damage or looseness.",
+    "Return the flaps to the position the checklist calls for before taxiing."
    ]
   },
   {
    "type": "text",
    "heading": "استعمال القلابات في الرحلة",
-   "text": "في الإقلاع العادي يسمح IM بالقلابات بين المرفوعة و{{fact:flaps.setting_10}}، وفي الإقلاع من مدرج قصير يستعمل {{fact:flaps.setting_10}}. وفي الاقتراب تبسطها بالتدريج: سرعة الاقتراب في IM والقلابات مرفوعة {{fact:speed.approach_noflap}}، ومع {{fact:flaps.setting_30}} {{fact:speed.approach_flaps30}}.\n\nوفي إعادة المحاولة (Go-around) تزيد القدرة كاملة أولاً، ثم تقلل القلابات إلى {{fact:flaps.setting_20}} وتحافظ على {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} حتى تتجاوز العوائق، ثم ترفعها كلياً على ارتفاع آمن وسرعة أعلى، حسب POH. لا تُعِد القلابات كلها دفعة واحدة قرب الأرض، فإعادتها المفاجئة تُنقص قوة الرفع فتهبط الطائرة."
+   "heading_en": "Using the flaps in flight",
+   "text": "في الإقلاع العادي يسمح IM بالقلابات بين المرفوعة و{{fact:flaps.setting_10}}، وفي الإقلاع من مدرج قصير يستعمل {{fact:flaps.setting_10}}. وفي الاقتراب تبسطها بالتدريج: سرعة الاقتراب في IM والقلابات مرفوعة {{fact:speed.approach_noflap}}، ومع {{fact:flaps.setting_30}} {{fact:speed.approach_flaps30}}.\n\nوفي إعادة المحاولة (Go-around) تزيد القدرة كاملة أولاً، ثم تقلل القلابات إلى {{fact:flaps.setting_20}} وتحافظ على {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} حتى تتجاوز العوائق، ثم ترفعها كلياً على ارتفاع آمن وسرعة أعلى، حسب POH. لا تُعِد القلابات كلها دفعة واحدة قرب الأرض، فإعادتها المفاجئة تُنقص قوة الرفع فتهبط الطائرة.",
+   "text_en": "For a normal takeoff, the IM allows flaps between up and {{fact:flaps.setting_10}}, and a short-field takeoff uses {{fact:flaps.setting_10}}. On the approach, extend them gradually: the approach speed in the IM with flaps up is {{fact:speed.approach_noflap}}, and with the flaps at {{fact:flaps.setting_30}} it is {{fact:speed.approach_flaps30}}.\n\nIn a go-around, first add full power, then reduce the flaps to {{fact:flaps.setting_20}} and hold {{fact:speed.balked_landing}}, then to {{fact:flaps.setting_10}} until you clear the obstacles, then retract them fully at a safe altitude and a higher airspeed, as the POH specifies. Do not retract all the flaps at once near the ground: retracting them suddenly reduces lift and the airplane sinks."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حين يصفر المنبه",
-   "text": "إن صفر المنبه في غير مناورة تدريبية مقصودة فاخفض زاوية الهجوم فوراً بإرخاء الضغط الخلفي أو دفع المقدمة، ثم سوِّ الجناحين، ثم أضف القدرة حسب الحاجة، ثم عد إلى مسارك. صفيره القصير لحظة الملامسة في هبوط جيد معتاد، أما صفيره في الدوران إلى النهائي فإنذار حقيقي. ولا تبسط القلابات فوق حد سرعتها."
+   "title_en": "When the warning sounds",
+   "text": "إن صفر المنبه في غير مناورة تدريبية مقصودة فاخفض زاوية الهجوم فوراً بإرخاء الضغط الخلفي أو دفع المقدمة، ثم سوِّ الجناحين، ثم أضف القدرة حسب الحاجة، ثم عد إلى مسارك. صفيره القصير لحظة الملامسة في هبوط جيد معتاد، أما صفيره في الدوران إلى النهائي فإنذار حقيقي. ولا تبسط القلابات فوق حد سرعتها.",
+   "text_en": "If the warning sounds outside an intentional training maneuver, reduce the angle of attack immediately by relaxing back pressure or pushing the nose down, then level the wings, then add power as needed, then return to your flight path. A short chirp at the moment of touchdown in a good landing is normal, but a warning in the turn to final is a real alarm. And do not extend the flaps above their speed limit."
   },
   {
    "type": "text",
    "heading": "أعطال وأخطاء شائعة",
-   "text": "إن لم تتحرك القلابات فتحقق من قاطعها. وتعطل الكهرباء يعني هبوطاً بلا قلابات: سرعة اقتراب أعلى ومسافة هبوط أطول، فخطط لمدرج مناسب.\n\nومن الأخطاء الشائعة: بسط القلابات فوق حدها؛ وإعادتها كلها دفعة واحدة بعد الإقلاع أو في إعادة المحاولة؛ وعدم النظر إلى المؤشر بعد تحريك الذراع؛ ومقاومة تغيّر الموقف بالعجلة بدل الموازنة؛ ونسيان فحص فتحة المنبه."
+   "heading_en": "Failures and common mistakes",
+   "text": "إن لم تتحرك القلابات فتحقق من قاطعها. وتعطل الكهرباء يعني هبوطاً بلا قلابات: سرعة اقتراب أعلى ومسافة هبوط أطول، فخطط لمدرج مناسب.\n\nومن الأخطاء الشائعة: بسط القلابات فوق حدها؛ وإعادتها كلها دفعة واحدة بعد الإقلاع أو في إعادة المحاولة؛ وعدم النظر إلى المؤشر بعد تحريك الذراع؛ ومقاومة تغيّر الموقف بالعجلة بدل الموازنة؛ ونسيان فحص فتحة المنبه.",
+   "text_en": "If the flaps do not move, check their circuit breaker. An electrical failure means a no-flap landing: a higher approach speed and a longer landing distance, so plan for a suitable runway.\n\nCommon mistakes include: extending the flaps above their limit; retracting them all at once after takeoff or in a go-around; not looking at the indicator after moving the lever; fighting the pitch change with the control wheel instead of trimming; and forgetting to check the stall warning opening."
   },
   {
    "type": "check",
    "q_ar": "لماذا قد تسمع المنبه لحظة الملامسة في هبوط جيد؟",
-   "a_ar": "لأن الهبوط الجيد يكون بزاوية هجوم كبيرة وسرعة قريبة من سرعة الانهيار، فيقترب الجناح من الزاوية الحرجة لحظة الملامسة. أما الصفير قبل ذلك في الاقتراب فإنذار يستدعي خفض زاوية الهجوم."
+   "q_en": "Why might you hear the stall warning at the moment of touchdown in a good landing?",
+   "a_ar": "لأن الهبوط الجيد يكون بزاوية هجوم كبيرة وسرعة قريبة من سرعة الانهيار، فيقترب الجناح من الزاوية الحرجة لحظة الملامسة. أما الصفير قبل ذلك في الاقتراب فإنذار يستدعي خفض زاوية الهجوم.",
+   "a_en": "Because a good landing is made at a high angle of attack and an airspeed close to the stall speed, so the wing approaches the critical angle at the moment of touchdown. A warning earlier, during the approach, is an alarm that calls for reducing the angle of attack."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "منبه الانهيار في 172S هوائي يستجيب لزاوية الهجوم ويعمل دون كهرباء، ومؤشر زاوية الهجوم استشاري يساعدك. القلابات الكهربائية تزيد الرفع والمقاومة وتخفض سرعة الانهيار، ولكل موضع حد سرعة. ابسطها بالتدريج، وأعدها بالتدريج في إعادة المحاولة بعد القدرة الكاملة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "منبه الانهيار في 172S هوائي يستجيب لزاوية الهجوم ويعمل دون كهرباء، ومؤشر زاوية الهجوم استشاري يساعدك. القلابات الكهربائية تزيد الرفع والمقاومة وتخفض سرعة الانهيار، ولكل موضع حد سرعة. ابسطها بالتدريج، وأعدها بالتدريج في إعادة المحاولة بعد القدرة الكاملة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The 172S stall warning is pneumatic; it responds to the angle of attack and works without electrical power, and the angle of attack indicator is an advisory aid. The electric flaps increase lift and drag and lower the stall speed, and each setting has a speed limit. Extend them gradually, and in a go-around retract them gradually after full power. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -146,69 +197,133 @@
  "quiz": [
   {
    "q_ar": "لماذا يبقى منبه الانهيار في 172S يعمل إن انقطعت الكهرباء كلها؟",
+   "q_en": "Why does the 172S stall warning keep working if all electrical power is lost?",
    "choices_ar": [
     "لأن له بطارية داخلية خاصة به",
     "لأنه موصول بالناقل الأساسي",
     "لأنه يعمل بسحب الهواء عبر فتحة في الجناح لا بالكهرباء",
     "لأن المغناطيس يغذيه مباشرة"
    ],
+   "choices_en": [
+    "Because it has its own internal battery",
+    "Because it is connected to the essential bus",
+    "Because it works by drawing air through an opening in the wing, not by electricity",
+    "Because the magnetos power it directly"
+   ],
    "answer": 2,
-   "explain_ar": "المنبه في 172S هوائي: الضغط المنخفض عند فتحة الجناح يسحب الهواء عبر الصفّارة. لذلك لا يتأثر بانقطاع الكهرباء."
+   "explain_ar": "المنبه في 172S هوائي: الضغط المنخفض عند فتحة الجناح يسحب الهواء عبر الصفّارة. لذلك لا يتأثر بانقطاع الكهرباء.",
+   "explain_en": "The 172S stall warning is pneumatic: the low pressure at the wing opening draws air through the horn. That is why a loss of electrical power does not affect it."
   },
   {
    "q_ar": "على أي شيء يستجيب منبه الانهيار في 172S؟",
+   "q_en": "What does the 172S stall warning respond to?",
    "choices_ar": [
     "على زاوية الهجوم، فقد يصفر عند سرعة أعلى من المعتاد في انعطاف حاد",
     "على السرعة المبينة وحدها",
     "على الارتفاع فوق الأرض",
     "على دورات المحرك"
    ],
+   "choices_en": [
+    "The angle of attack, so it may sound at a higher airspeed than usual in a steep turn",
+    "Indicated airspeed alone",
+    "Height above the ground",
+    "Engine RPM"
+   ],
    "answer": 0,
-   "explain_ar": "الانهيار يحدث عند زاوية هجوم حرجة لا عند سرعة ثابتة. في الانعطاف الحاد يزيد معامل الحمل فيبلغ الجناح الزاوية الحرجة عند سرعة أعلى، والمنبه يستجيب للزاوية."
+   "explain_ar": "الانهيار يحدث عند زاوية هجوم حرجة لا عند سرعة ثابتة. في الانعطاف الحاد يزيد معامل الحمل فيبلغ الجناح الزاوية الحرجة عند سرعة أعلى، والمنبه يستجيب للزاوية.",
+   "explain_en": "A stall occurs at a critical angle of attack, not at a fixed airspeed. In a steep turn the load factor increases, so the wing reaches the critical angle at a higher airspeed, and the warning responds to the angle."
   },
   {
    "q_ar": "ماذا يمثل الطرف الأدنى للقوس الأبيض على مؤشر السرعة؟",
+   "q_en": "What does the lower end of the white arc on the airspeed indicator represent?",
    "choices_ar": [
     "أقصى سرعة لبسط القلابات كاملة",
     "سرعة الانهيار والقلابات مرفوعة",
     "سرعة أفضل انزلاق",
     "سرعة الانهيار بكامل القلابات عند الوزن الأقصى"
    ],
+   "choices_en": [
+    "The maximum speed for full flap extension",
+    "The stall speed with the flaps up",
+    "The best glide speed",
+    "The stall speed with full flaps at maximum weight"
+   ],
    "answer": 3,
-   "explain_ar": "القوس الأبيض مدى تشغيل القلابات: طرفه الأدنى سرعة الانهيار في وضع الهبوط بالوزن الأقصى، وطرفه الأعلى حد بسطها كاملة. وسرعة الانهيار والقلابات مرفوعة هي الطرف الأدنى للقوس الأخضر."
+   "explain_ar": "القوس الأبيض مدى تشغيل القلابات: طرفه الأدنى سرعة الانهيار في وضع الهبوط بالوزن الأقصى، وطرفه الأعلى حد بسطها كاملة. وسرعة الانهيار والقلابات مرفوعة هي الطرف الأدنى للقوس الأخضر.",
+   "explain_en": "The white arc is the flap operating range: its lower end is the stall speed in the landing configuration at maximum weight, and its upper end is the limit for full flap extension. The stall speed with the flaps up is the lower end of the green arc."
   },
   {
    "q_ar": "في إعادة المحاولة من اقتراب بقلابات {{fact:flaps.setting_30}}، ما الترتيب الصحيح حسب منطق IM؟",
+   "q_en": "In a go-around from an approach with the flaps at {{fact:flaps.setting_30}}, what is the correct order according to the IM logic?",
    "choices_ar": [
     "إعادة القلابات كلها أولاً ثم زيادة القدرة",
     "القدرة الكاملة أولاً، ثم تقليل القلابات إلى {{fact:flaps.setting_20}}، ثم إعادتها بالتدريج بعد تجاوز العوائق",
     "زيادة القدرة وترك القلابات كما هي حتى ارتفاع الدائرة",
     "رفع المقدمة بقوة قبل زيادة القدرة"
    ],
+   "choices_en": [
+    "Retract all the flaps first, then add power",
+    "Full power first, then reduce the flaps to {{fact:flaps.setting_20}}, then retract them gradually after clearing the obstacles",
+    "Add power and leave the flaps as they are until pattern altitude",
+    "Raise the nose forcefully before adding power"
+   ],
    "answer": 1,
-   "explain_ar": "القدرة أولاً لإيقاف النزول، ثم تقليل القلابات خطوة لتقل المقاومة دون فقد كبير للرفع، ثم البقية بعد العوائق وبسرعة أعلى. إعادتها كلها أولاً قد تُهبط الطائرة، وتركها كاملة يضعف الصعود."
+   "explain_ar": "القدرة أولاً لإيقاف النزول، ثم تقليل القلابات خطوة لتقل المقاومة دون فقد كبير للرفع، ثم البقية بعد العوائق وبسرعة أعلى. إعادتها كلها أولاً قد تُهبط الطائرة، وتركها كاملة يضعف الصعود.",
+   "explain_en": "Power first to stop the descent, then reduce the flaps one step to lower the drag without a large loss of lift, then the rest after the obstacles and at a higher airspeed. Retracting them all first can make the airplane sink, and leaving them fully extended weakens the climb."
   },
   {
    "q_ar": "تريد بسط القلابات إلى {{fact:flaps.setting_20}} وسرعتك أعلى من {{fact:speed.vfe_10_30}}. ما الصحيح؟",
+   "q_en": "You want to extend the flaps to {{fact:flaps.setting_20}}, and your airspeed is above {{fact:speed.vfe_10_30}}. What is correct?",
    "choices_ar": [
     "أبسطها فوراً لأنها ستخفض السرعة",
     "أبسطها إلى {{fact:flaps.setting_30}} مباشرة لأن الحد واحد",
     "أخفض السرعة إلى ما دون الحد أولاً ثم أبسطها",
     "أبسطها ما دامت السرعة دون {{fact:speed.vfe_10}}"
    ],
+   "choices_en": [
+    "Extend them immediately, because they will reduce the airspeed",
+    "Extend them directly to {{fact:flaps.setting_30}}, because the limit is the same",
+    "Reduce the airspeed below the limit first, then extend them",
+    "Extend them as long as the airspeed is below {{fact:speed.vfe_10}}"
+   ],
    "answer": 2,
-   "explain_ar": "حد {{fact:speed.vfe_10}} يخص الموضع {{fact:flaps.setting_10}} وحده، وما بعده حده {{fact:speed.vfe_10_30}}. بسط القلابات فوق حدها قد يُجهد بنيتها، فخفّض السرعة أولاً."
+   "explain_ar": "حد {{fact:speed.vfe_10}} يخص الموضع {{fact:flaps.setting_10}} وحده، وما بعده حده {{fact:speed.vfe_10_30}}. بسط القلابات فوق حدها قد يُجهد بنيتها، فخفّض السرعة أولاً.",
+   "explain_en": "The {{fact:speed.vfe_10}} limit applies to the {{fact:flaps.setting_10}} setting alone, and the limit beyond it is {{fact:speed.vfe_10_30}}. Extending the flaps above their limit can overstress their structure, so reduce the airspeed first."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 5 (angle of attack, stalls)"},
-  {"id": "PHAK", "loc": "Chapter 6 (flaps)"},
-  {"id": "AFH", "loc": "Chapter 5 (stall warning, stall recovery)"},
-  {"id": "AFH", "loc": "Chapter 9 (use of flaps, go-around)"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (angle of attack, stalls)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6 (flaps)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (stall warning, stall recovery)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (use of flaps, go-around)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

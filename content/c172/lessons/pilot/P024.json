@@ -15,92 +15,141 @@
   "أن يتنبأ بأثر انسداد أنبوب بيتو أو فتحة الضغط الساكن على قراءات الأجهزة.",
   "أن يستعمل مصدر الضغط الساكن البديل ويعرف أثره على القراءات."
  ],
+ "objectives_en": [
+  "Explain the components of the 172S pitot-static system and the instruments that depend on each of them.",
+  "Perform the preflight check of the pitot tube, the static port and the pitot heat.",
+  "Predict the effect of a blocked pitot tube or a blocked static port on the instrument readings.",
+  "Use the alternate static source and know its effect on the readings."
+ ],
  "summary_ar": "نظام البيتو والضغط الساكن في سيسنا 172S: أنبوب بيتو المسخّن وفتحة الضغط الساكن، والأجهزة التي تعتمد على كل منهما، والفحص قبل الطيران، وأثر الانسداد على القراءات، ومتى تشغّل التسخين وتفتح المصدر البديل.",
+ "summary_en": "The pitot-static system of the Cessna 172S: the heated pitot tube and the static port, the instruments that depend on each, the preflight check, the effect of blockages on the readings, and when to turn on pitot heat and open the alternate static source.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "يقلع طالب في صباح رطب وغطاء أنبوب بيتو ما زال في مكانه. على المدرج لا يتحرك شريط السرعة، فيوقف الإقلاع ويتعلم الدرس رخيصاً. غيره لم ينتبه إلا في الهواء، وطار دون سرعة يثق بها.\n\nنشرح هنا نظام البيتو والضغط الساكن (Pitot-static system, ATA 34) في 172S، وتسخين البيتو، والمصدر البديل، معتمدين PHAK الفصل 8 ودليل المعلومات IM، بكلماتنا. أما الأجهزة نفسها فتفصيلها في الدرس P028."
+   "heading_en": "Why does this lesson matter?",
+   "text": "يقلع طالب في صباح رطب وغطاء أنبوب بيتو ما زال في مكانه. على المدرج لا يتحرك شريط السرعة، فيوقف الإقلاع ويتعلم الدرس رخيصاً. غيره لم ينتبه إلا في الهواء، وطار دون سرعة يثق بها.\n\nنشرح هنا نظام البيتو والضغط الساكن (Pitot-static system, ATA 34) في 172S، وتسخين البيتو، والمصدر البديل، معتمدين PHAK الفصل 8 ودليل المعلومات IM، بكلماتنا. أما الأجهزة نفسها فتفصيلها في الدرس P028.",
+   "text_en": "A student takes off on a humid morning with the pitot tube cover still in place. On the runway the airspeed tape does not move, so the student aborts the takeoff and learns the lesson cheaply. Another pilot did not notice until airborne, and flew without an airspeed indication to trust.\n\nHere we explain the pitot-static system (ATA 34) of the 172S, pitot heat and the alternate static source, relying on Chapter 8 of the PHAK and the Information Manual (IM), in our own words. The instruments themselves are covered in detail in lesson P028."
   },
   {
    "type": "text",
    "heading": "ضغطان: الكلي والساكن",
-   "text": "أنبوب بيتو (Pitot tube) يواجه تيار الهواء فيلتقط ضغط الاصطدام، وهو الضغط الساكن مضافاً إليه الضغط الديناميكي (Dynamic pressure) الناتج عن حركة الطائرة. وفتحة الضغط الساكن (Static port) على جانب جسم الطائرة، موازية لتيار الهواء، فتلتقط الضغط الساكن (Static pressure)، أي ضغط الجو المحيط وحده.\n\nمؤشر السرعة الجوية (Airspeed indicator) يقارن الضغطين، فيحتاج إلى الاثنين. أما مقياس الارتفاع (Altimeter) ومؤشر السرعة العمودية (VSI) فيحتاجان إلى الضغط الساكن وحده. وفي لوحة G1000 NXi-style تذهب الضغوط إلى حاسوب بيانات الهواء (Air Data Computer, ADC) فيحسب منها ما تعرضه الشاشة، وتتصل الأجهزة الاحتياطية بالمصادر نفسها عادةً."
+   "heading_en": "Two pressures: total and static",
+   "text": "أنبوب بيتو (Pitot tube) يواجه تيار الهواء فيلتقط ضغط الاصطدام، وهو الضغط الساكن مضافاً إليه الضغط الديناميكي (Dynamic pressure) الناتج عن حركة الطائرة. وفتحة الضغط الساكن (Static port) على جانب جسم الطائرة، موازية لتيار الهواء، فتلتقط الضغط الساكن (Static pressure)، أي ضغط الجو المحيط وحده.\n\nمؤشر السرعة الجوية (Airspeed indicator) يقارن الضغطين، فيحتاج إلى الاثنين. أما مقياس الارتفاع (Altimeter) ومؤشر السرعة العمودية (VSI) فيحتاجان إلى الضغط الساكن وحده. وفي لوحة G1000 NXi-style تذهب الضغوط إلى حاسوب بيانات الهواء (Air Data Computer, ADC) فيحسب منها ما تعرضه الشاشة، وتتصل الأجهزة الاحتياطية بالمصادر نفسها عادةً.",
+   "text_en": "The pitot tube faces the airflow and picks up impact pressure, which is static pressure plus the dynamic pressure produced by the airplane's motion. The static port, on the side of the fuselage and parallel to the airflow, picks up static pressure, that is, the surrounding atmospheric pressure alone.\n\nThe airspeed indicator compares the two pressures, so it needs both. The altimeter and the vertical speed indicator (VSI), on the other hand, need static pressure alone. On the G1000 NXi-style panel, the pressures go to the air data computer (ADC), which calculates from them what the display shows, and the standby instruments are usually connected to the same sources."
   },
   {
    "type": "text",
    "heading": "أين تجدهما في 172S؟",
-   "text": "أنبوب بيتو تحت الجناح الأيسر، وفيه سخان كهربائي، وفيه فتحة تصريف صغيرة يخرج منها الماء. وفتحة الضغط الساكن على الجانب الأيسر من مقدمة جسم الطائرة. لا تسد أيهما بالشمع أو الطلاء عند الغسل والتلميع، ولا تنفخ فيهما أبداً، فذلك قد يتلف الأجهزة."
+   "heading_en": "Where do you find them on the 172S?",
+   "text": "أنبوب بيتو تحت الجناح الأيسر، وفيه سخان كهربائي، وفيه فتحة تصريف صغيرة يخرج منها الماء. وفتحة الضغط الساكن على الجانب الأيسر من مقدمة جسم الطائرة. لا تسد أيهما بالشمع أو الطلاء عند الغسل والتلميع، ولا تنفخ فيهما أبداً، فذلك قد يتلف الأجهزة.",
+   "text_en": "The pitot tube is under the left wing; it has an electric heater and a small drain hole through which water escapes. The static port is on the left side of the forward fuselage. Do not block either of them with wax or paint when washing and polishing, and never blow into them, because that can damage the instruments."
   },
   {
    "type": "diagram",
    "diagram": "pitot_static",
-   "caption": "أنبوب بيتو يغذي مؤشر السرعة وحده، وفتحة الضغط الساكن تغذي مؤشر السرعة ومقياس الارتفاع ومؤشر السرعة العمودية، والمصدر البديل يأخذ الضغط من المقصورة."
+   "caption": "أنبوب بيتو يغذي مؤشر السرعة وحده، وفتحة الضغط الساكن تغذي مؤشر السرعة ومقياس الارتفاع ومؤشر السرعة العمودية، والمصدر البديل يأخذ الضغط من المقصورة.",
+   "caption_en": "The pitot tube feeds only the airspeed indicator; the static port feeds the airspeed indicator, the altimeter and the vertical speed indicator; and the alternate source takes pressure from the cabin."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنبوب بيتو تحت الجناح وفتحة الضغط الساكن",
-   "parts": ["pitot_static", "wing", "g1000_displays_gi275"],
+   "label_en": "Show on the airplane: the pitot tube under the wing and the static port",
+   "parts": [
+    "pitot_static",
+    "wing",
+    "g1000_displays_gi275"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "تسخين البيتو",
-   "text": "الجليد يسد فتحة أنبوب بيتو بسرعة، لذلك فيه سخان يُشغَّل بمفتاح تسخين أنبوب بيتو (Pitot heat)، ودائرته محمية بقاطع {{fact:cb.pitot_heat}}. شغّله قبل دخول رطوبة مرئية، مثل المطر أو السحب، حين تكون الحرارة قرب التجمد أو تحته، ولا تنتظر حتى يتوقف مؤشر السرعة. والتسخين يحمي الأنبوب فقط، ولا يجعل 172S معتمدة للطيران في ظروف التجمد المعروفة: إن صادفت جليداً فاخرج منه فوراً حسب POH.\n\nوالسخان حمل كهربائي يظهر أثره على تيار البطارية، فإن تعطل المولد فقد تحتاج إلى الموازنة بينه وبين الأحمال الأخرى."
+   "heading_en": "Pitot heat",
+   "text": "الجليد يسد فتحة أنبوب بيتو بسرعة، لذلك فيه سخان يُشغَّل بمفتاح تسخين أنبوب بيتو (Pitot heat)، ودائرته محمية بقاطع {{fact:cb.pitot_heat}}. شغّله قبل دخول رطوبة مرئية، مثل المطر أو السحب، حين تكون الحرارة قرب التجمد أو تحته، ولا تنتظر حتى يتوقف مؤشر السرعة. والتسخين يحمي الأنبوب فقط، ولا يجعل 172S معتمدة للطيران في ظروف التجمد المعروفة: إن صادفت جليداً فاخرج منه فوراً حسب POH.\n\nوالسخان حمل كهربائي يظهر أثره على تيار البطارية، فإن تعطل المولد فقد تحتاج إلى الموازنة بينه وبين الأحمال الأخرى.",
+   "text_en": "Ice blocks the pitot tube opening quickly, so the tube has a heater that is turned on with the pitot heat switch, and its circuit is protected by a {{fact:cb.pitot_heat}} breaker. Turn it on before entering visible moisture, such as rain or clouds, when the temperature is near or below freezing, and do not wait until the airspeed indicator stops working. The heat protects only the tube and does not make the 172S approved for flight in known icing conditions: if you encounter ice, get out of it immediately as the POH specifies.\n\nThe heater is an electrical load that shows up in the battery current, so if the alternator fails, you may need to balance it against the other loads."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الأضواء وتسخين البيتو وصمام المصدر البديل",
+   "label_en": "Show in the cockpit: the light and pitot heat switches and the alternate static valve",
    "panel": "nxi",
-   "hotspots": ["electrical_switches", "alt_static_valve"]
+   "hotspots": [
+    "electrical_switches",
+    "alt_static_valve"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مفتاح تسخين البيتو ومقبض المصدر البديل",
+   "label_en": "On the analog panel: the pitot heat switch and the alternate static source knob",
    "panel": "classic",
-   "hotspots": ["pitot_heat", "alt_static"]
+   "hotspots": [
+    "pitot_heat",
+    "alt_static"
+   ]
   },
   {
    "type": "steps",
    "title": "الفحص قبل الطيران (المرجع قائمة POH)",
+   "title_en": "Preflight check (the reference is the POH checklist)",
    "items": [
     "انزع غطاء أنبوب بيتو، وتأكد أن فتحته وفتحة التصريف خاليتان من الحشرات والأوساخ.",
     "افحص فتحة الضغط الساكن: نظيفة، بلا شريط لاصق أو شمع أو طلاء.",
     "إن طلبت القائمة فحص التسخين فشغّله لفترة قصيرة، وقرّب ظهر يدك من الأنبوب بحذر لتحس بحرارته دون أن تمسكه، ثم أطفئه.",
     "بعد تشغيل الأجهزة وضبط الضغط قارن الارتفاع المعروض بارتفاع المطار المنشور.",
     "في بداية الإقلاع تأكد أن السرعة ترتفع، وإلا فأوقف الإقلاع."
+   ],
+   "items_en": [
+    "Remove the pitot tube cover, and make sure its opening and the drain hole are free of insects and dirt.",
+    "Check the static port: clean, with no adhesive tape, wax or paint.",
+    "If the checklist calls for a pitot heat check, turn it on briefly, carefully bring the back of your hand close to the tube to feel its heat without gripping it, then turn it off.",
+    "After turning on the instruments and entering the altimeter setting, compare the displayed altitude with the published airport elevation.",
+    "At the start of the takeoff roll, confirm that the airspeed is increasing; otherwise, abort the takeoff."
    ]
   },
   {
    "type": "text",
    "heading": "ماذا يحدث عند الانسداد؟",
-   "text": "يصف PHAK الحالات الرئيسية هكذا:\n\nانسداد فتحة بيتو مع بقاء فتحة التصريف مفتوحة: يتسرب الضغط منها، فتنخفض السرعة المبينة حتى الصفر.\n\nانسداد فتحة بيتو وفتحة التصريف معاً: يُحبس الضغط في الأنبوب فيتصرف مؤشر السرعة كمقياس ارتفاع، تزيد قراءته مع الصعود وتنقص مع النزول مهما كانت السرعة الحقيقية. هذه الحالة خادعة لأن الرقم يبدو منطقياً.\n\nانسداد فتحة الضغط الساكن: يتجمد مقياس الارتفاع على الارتفاع الذي انسدت عنده، ويبقى مؤشر السرعة العمودية على الصفر، ويخطئ مؤشر السرعة: فوق ارتفاع الانسداد يُظهر سرعة أقل من الحقيقية، وتحته أعلى منها.\n\nوفي الشاشة الإلكترونية قد لا تظهر علامة X حمراء، لأن الحاسوب يحسب من ضغوط خاطئة أرقاماً تبدو مقبولة، والأجهزة الاحتياطية المتصلة بالمصدر نفسه قد تخطئ معها. فالمرجع الموقف والقدرة."
+   "heading_en": "What happens when there is a blockage?",
+   "text": "يصف PHAK الحالات الرئيسية هكذا:\n\nانسداد فتحة بيتو مع بقاء فتحة التصريف مفتوحة: يتسرب الضغط منها، فتنخفض السرعة المبينة حتى الصفر.\n\nانسداد فتحة بيتو وفتحة التصريف معاً: يُحبس الضغط في الأنبوب فيتصرف مؤشر السرعة كمقياس ارتفاع، تزيد قراءته مع الصعود وتنقص مع النزول مهما كانت السرعة الحقيقية. هذه الحالة خادعة لأن الرقم يبدو منطقياً.\n\nانسداد فتحة الضغط الساكن: يتجمد مقياس الارتفاع على الارتفاع الذي انسدت عنده، ويبقى مؤشر السرعة العمودية على الصفر، ويخطئ مؤشر السرعة: فوق ارتفاع الانسداد يُظهر سرعة أقل من الحقيقية، وتحته أعلى منها.\n\nوفي الشاشة الإلكترونية قد لا تظهر علامة X حمراء، لأن الحاسوب يحسب من ضغوط خاطئة أرقاماً تبدو مقبولة، والأجهزة الاحتياطية المتصلة بالمصدر نفسه قد تخطئ معها. فالمرجع الموقف والقدرة.",
+   "text_en": "The PHAK describes the main cases as follows:\n\nPitot opening blocked with the drain hole still open: the pressure leaks out through the drain hole, so the indicated airspeed drops to zero.\n\nPitot opening and drain hole both blocked: the pressure is trapped in the tube, so the airspeed indicator acts like an altimeter, reading higher as you climb and lower as you descend, regardless of the true airspeed. This case is deceptive because the number looks reasonable.\n\nStatic port blocked: the altimeter freezes at the altitude at which the blockage occurred, the vertical speed indicator stays at zero, and the airspeed indicator is in error: above the altitude of the blockage it shows less than the true airspeed, and below it more.\n\nOn an electronic display, a red X may not appear, because the computer calculates numbers that look acceptable from wrong pressures, and standby instruments connected to the same source can be wrong along with it. So the reference is attitude and power."
   },
   {
    "type": "text",
    "heading": "مصدر الضغط الساكن البديل",
-   "text": "إن شككت في انسداد فتحة الضغط الساكن فاسحب مقبض مصدر الضغط الساكن البديل (Alternate static source) في اللوحة السفلى، فتأخذ الأجهزة الضغط من داخل المقصورة. ضغط المقصورة أقل قليلاً من الخارج بسبب تيار الهواء حول الطائرة، فيقرأ مقياس الارتفاع ومؤشر السرعة أعلى قليلاً من الحقيقة، ويُظهر مؤشر السرعة العمودية صعوداً لحظياً عند الفتح.\n\nيتغير الفرق مع التهوية، أي فتحات الهواء والتدفئة والنوافذ، لذلك يحدد POH طريقة ضبطها، ويعطي جداول تصحيح للسرعة والارتفاع في القسم 5."
+   "heading_en": "The alternate static source",
+   "text": "إن شككت في انسداد فتحة الضغط الساكن فاسحب مقبض مصدر الضغط الساكن البديل (Alternate static source) في اللوحة السفلى، فتأخذ الأجهزة الضغط من داخل المقصورة. ضغط المقصورة أقل قليلاً من الخارج بسبب تيار الهواء حول الطائرة، فيقرأ مقياس الارتفاع ومؤشر السرعة أعلى قليلاً من الحقيقة، ويُظهر مؤشر السرعة العمودية صعوداً لحظياً عند الفتح.\n\nيتغير الفرق مع التهوية، أي فتحات الهواء والتدفئة والنوافذ، لذلك يحدد POH طريقة ضبطها، ويعطي جداول تصحيح للسرعة والارتفاع في القسم 5.",
+   "text_en": "If you suspect a blocked static port, pull the alternate static source knob on the lower panel, and the instruments take their pressure from inside the cabin. Cabin pressure is slightly lower than outside because of the airflow around the airplane, so the altimeter and the airspeed indicator read slightly higher than the true values, and the vertical speed indicator shows a momentary climb when the source is opened.\n\nThe difference changes with ventilation, that is, the air vents, cabin heat and windows, which is why the POH specifies how to set them, and gives correction tables for airspeed and altitude in Section 5."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حين لا تثق بالسرعة",
-   "text": "إن تناقضت السرعة مع الموقف والقدرة فصدّق الموقف والقدرة: ضع المقدمة والقدرة على قيم تعرف أنها تعطي سرعة آمنة، وشغّل التسخين، وجرّب المصدر البديل، ثم اتبع قائمة POH. لا تطارد رقماً خاطئاً برفع المقدمة أو خفضها."
+   "title_en": "When you cannot trust the airspeed",
+   "text": "إن تناقضت السرعة مع الموقف والقدرة فصدّق الموقف والقدرة: ضع المقدمة والقدرة على قيم تعرف أنها تعطي سرعة آمنة، وشغّل التسخين، وجرّب المصدر البديل، ثم اتبع قائمة POH. لا تطارد رقماً خاطئاً برفع المقدمة أو خفضها.",
+   "text_en": "If the airspeed contradicts the attitude and power, believe the attitude and power: set the pitch and power to values you know give a safe airspeed, turn on pitot heat, try the alternate static source, then follow the POH checklist. Do not chase a wrong number by raising or lowering the nose."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "نسيان غطاء أنبوب بيتو؛ وتشغيل التسخين بعد أن يتوقف المؤشر؛ وإمساك الأنبوب الساخن باليد؛ وتغطية فتحة الضغط الساكن عند الغسل؛ ونسيان المصدر البديل مفتوحاً بعد زوال الحاجة؛ والثقة برقم يبدو منطقياً على الشاشة دون مقارنته بالموقف والقدرة."
+   "heading_en": "Common mistakes",
+   "text": "نسيان غطاء أنبوب بيتو؛ وتشغيل التسخين بعد أن يتوقف المؤشر؛ وإمساك الأنبوب الساخن باليد؛ وتغطية فتحة الضغط الساكن عند الغسل؛ ونسيان المصدر البديل مفتوحاً بعد زوال الحاجة؛ والثقة برقم يبدو منطقياً على الشاشة دون مقارنته بالموقف والقدرة.",
+   "text_en": "Forgetting the pitot tube cover; turning on pitot heat after the indicator has stopped; gripping the hot tube by hand; covering the static port when washing; leaving the alternate static source open after the need has passed; and trusting a number that looks reasonable on the display without comparing it with attitude and power."
   },
   {
    "type": "check",
    "q_ar": "في صعود داخل سحابة والحرارة قرب التجمد نسيت التسخين، فانسد أنبوب بيتو وفتحة تصريفه معاً. ما الخطر وأنت تكمل الصعود؟",
-   "a_ar": "تزيد السرعة المبينة مع الارتفاع، فتظن أنك أسرع من اللازم وترفع المقدمة، فتنخفض السرعة الحقيقية نحو الانهيار. صدّق الموقف والقدرة، وشغّل التسخين، واتبع POH."
+   "q_en": "Climbing inside a cloud with the temperature near freezing, you forgot the pitot heat, and the pitot tube and its drain hole both became blocked. What is the danger as you continue the climb?",
+   "a_ar": "تزيد السرعة المبينة مع الارتفاع، فتظن أنك أسرع من اللازم وترفع المقدمة، فتنخفض السرعة الحقيقية نحو الانهيار. صدّق الموقف والقدرة، وشغّل التسخين، واتبع POH.",
+   "a_en": "The indicated airspeed increases with altitude, so you think you are faster than necessary and raise the nose, and the true airspeed decreases toward a stall. Believe the attitude and power, turn on pitot heat, and follow the POH."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "أنبوب بيتو يغذي مؤشر السرعة، وفتحة الضغط الساكن تغذي الأجهزة الثلاثة. افحصهما قبل كل رحلة، وشغّل التسخين قبل الرطوبة المرئية قرب التجمد. انسداد بيتو يُفسد السرعة، وانسداد الفتحة الساكنة يجمّد الارتفاع ويُفسد السرعة، والمصدر البديل يعيد الضغط الساكن بقراءات أعلى قليلاً. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "أنبوب بيتو يغذي مؤشر السرعة، وفتحة الضغط الساكن تغذي الأجهزة الثلاثة. افحصهما قبل كل رحلة، وشغّل التسخين قبل الرطوبة المرئية قرب التجمد. انسداد بيتو يُفسد السرعة، وانسداد الفتحة الساكنة يجمّد الارتفاع ويُفسد السرعة، والمصدر البديل يعيد الضغط الساكن بقراءات أعلى قليلاً. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The pitot tube feeds the airspeed indicator, and the static port feeds all three instruments. Check both before every flight, and turn on pitot heat before visible moisture near freezing. A pitot blockage corrupts the airspeed; a static port blockage freezes the altitude and corrupts the airspeed; and the alternate source restores static pressure with slightly higher readings. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -132,66 +181,121 @@
  "quiz": [
   {
    "q_ar": "أي جهاز يحتاج إلى أنبوب بيتو وفتحة الضغط الساكن معاً؟",
+   "q_en": "Which instrument needs both the pitot tube and the static port?",
    "choices_ar": [
     "مقياس الارتفاع",
     "مؤشر السرعة الجوية",
     "مؤشر السرعة العمودية",
     "البوصلة المغناطيسية"
    ],
+   "choices_en": [
+    "The altimeter",
+    "The airspeed indicator",
+    "The vertical speed indicator",
+    "The magnetic compass"
+   ],
    "answer": 1,
-   "explain_ar": "مؤشر السرعة يقارن ضغط الاصطدام من بيتو بالضغط الساكن. مقياس الارتفاع ومؤشر السرعة العمودية يحتاجان الضغط الساكن وحده، والبوصلة لا تحتاج أياً منهما."
+   "explain_ar": "مؤشر السرعة يقارن ضغط الاصطدام من بيتو بالضغط الساكن. مقياس الارتفاع ومؤشر السرعة العمودية يحتاجان الضغط الساكن وحده، والبوصلة لا تحتاج أياً منهما.",
+   "explain_en": "The airspeed indicator compares the impact pressure from the pitot tube with static pressure. The altimeter and the vertical speed indicator need static pressure alone, and the compass needs neither."
   },
   {
    "q_ar": "انسدت فتحة الضغط الساكن أثناء الصعود. ماذا يعرض مقياس الارتفاع؟",
+   "q_en": "The static port became blocked during the climb. What does the altimeter display?",
    "choices_ar": [
     "ارتفاعاً يزداد أسرع من الحقيقي",
     "ارتفاع المطار الذي أقلعت منه",
     "ارتفاعاً ينخفض تدريجياً إلى الصفر",
     "الارتفاع الذي انسدت عنده الفتحة، دون تغيير"
    ],
+   "choices_en": [
+    "An altitude that increases faster than the true altitude",
+    "The elevation of the airport you departed from",
+    "An altitude that gradually decreases to zero",
+    "The altitude at which the port became blocked, without change"
+   ],
    "answer": 3,
-   "explain_ar": "مقياس الارتفاع يقرأ الضغط الساكن، فإن حُبس الضغط في الخطوط بقيت القراءة على الارتفاع الذي حدث عنده الانسداد."
+   "explain_ar": "مقياس الارتفاع يقرأ الضغط الساكن، فإن حُبس الضغط في الخطوط بقيت القراءة على الارتفاع الذي حدث عنده الانسداد.",
+   "explain_en": "The altimeter reads static pressure, so if the pressure is trapped in the lines, the reading stays at the altitude at which the blockage occurred."
   },
   {
    "q_ar": "فتحت مصدر الضغط الساكن البديل في 172S. ماذا تتوقع عادةً؟",
+   "q_en": "You opened the alternate static source in the 172S. What do you usually expect?",
    "choices_ar": [
     "ارتفاعاً وسرعة أعلى قليلاً من الحقيقة، وصعوداً لحظياً على مؤشر السرعة العمودية",
     "ارتفاعاً وسرعة أقل قليلاً من الحقيقة",
     "لا تغيّر في أي قراءة لأن الضغطين متساويان دائماً",
     "توقف مؤشر السرعة عند الصفر"
    ],
+   "choices_en": [
+    "Altitude and airspeed slightly higher than the true values, and a momentary climb on the vertical speed indicator",
+    "Altitude and airspeed slightly lower than the true values",
+    "No change in any reading, because the two pressures are always equal",
+    "The airspeed indicator stopping at zero"
+   ],
    "answer": 0,
-   "explain_ar": "ضغط المقصورة أقل قليلاً من الضغط الخارجي، والضغط الساكن الأقل يعني ارتفاعاً أعلى وسرعة مبينة أعلى. وجداول POH تعطي التصحيح."
+   "explain_ar": "ضغط المقصورة أقل قليلاً من الضغط الخارجي، والضغط الساكن الأقل يعني ارتفاعاً أعلى وسرعة مبينة أعلى. وجداول POH تعطي التصحيح.",
+   "explain_en": "Cabin pressure is slightly lower than outside pressure, and a lower static pressure means a higher altitude and a higher indicated airspeed. The POH tables give the correction."
   },
   {
    "q_ar": "متى تشغّل تسخين أنبوب بيتو؟",
+   "q_en": "When do you turn on pitot heat?",
    "choices_ar": [
     "بعد أن يتوقف مؤشر السرعة عن الحركة",
     "على الأرض فقط أثناء الفحص",
     "قبل دخول رطوبة مرئية والحرارة قرب التجمد أو تحته",
     "في الهبوط الليلي فقط"
    ],
+   "choices_en": [
+    "After the airspeed indicator stops moving",
+    "Only on the ground during the check",
+    "Before entering visible moisture with the temperature near or below freezing",
+    "Only for night landings"
+   ],
    "answer": 2,
-   "explain_ar": "التسخين وقاية: يمنع تكوّن الجليد، وتشغيله بعد الانسداد قد يتأخر كثيراً. والرطوبة المرئية قرب التجمد هي الظرف الذي يتكون فيه الجليد."
+   "explain_ar": "التسخين وقاية: يمنع تكوّن الجليد، وتشغيله بعد الانسداد قد يتأخر كثيراً. والرطوبة المرئية قرب التجمد هي الظرف الذي يتكون فيه الجليد.",
+   "explain_en": "Pitot heat is prevention: it keeps ice from forming, and turning it on after the blockage may be far too late. Visible moisture near freezing is the condition in which ice forms."
   },
   {
    "q_ar": "في بداية الإقلاع لا يتحرك شريط السرعة والدورات طبيعية. ما التصرف الصحيح؟",
+   "q_en": "At the start of the takeoff roll, the airspeed tape does not move and the RPM is normal. What is the correct action?",
    "choices_ar": [
     "أكمل الإقلاع، فالسرعة ستظهر بعد مغادرة الأرض",
     "أوقف الإقلاع ما دام المدرج يسمح، ثم أفحص أنبوب بيتو",
     "أشغّل التسخين وأكمل الإقلاع",
     "أفتح المصدر البديل وأكمل الإقلاع"
    ],
+   "choices_en": [
+    "Continue the takeoff; the airspeed will appear after leaving the ground",
+    "Abort the takeoff while the runway allows, then inspect the pitot tube",
+    "Turn on pitot heat and continue the takeoff",
+    "Open the alternate static source and continue the takeoff"
+   ],
    "answer": 1,
-   "explain_ar": "السرعة التي لا ترتفع في بداية الإقلاع تعني غالباً غطاءً أو انسداداً في بيتو. الإقلاع دون سرعة موثوقة خطر لا حاجة إليه، والمصدر البديل لا يعالج انسداد بيتو."
+   "explain_ar": "السرعة التي لا ترتفع في بداية الإقلاع تعني غالباً غطاءً أو انسداداً في بيتو. الإقلاع دون سرعة موثوقة خطر لا حاجة إليه، والمصدر البديل لا يعالج انسداد بيتو.",
+   "explain_en": "An airspeed that does not increase at the start of the takeoff roll usually means a cover or a blockage in the pitot tube. Taking off without a reliable airspeed is an unnecessary hazard, and the alternate static source does not fix a pitot blockage."
   }
  ],
  "sources": [
-  {"id": "PHAK8", "loc": "Chapter 8 (pitot-static system, blockage)"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 5"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (pitot-static system, blockage)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

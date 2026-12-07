@@ -16,81 +16,131 @@
   "أن يطبّق منطق التعامل مع تعطل المولد وتخفيف الأحمال حسب POH.",
   "أن يحدد ما يتوقف وما يبقى عاملاً حين تنقطع الكهرباء."
  ],
+ "objectives_en": [
+  "Explain the components of the 172S electrical system: the battery, the alternator, the buses and the circuit breakers.",
+  "Distinguish the function of the two halves of the master switch, the avionics switch and the standby battery.",
+  "Read the voltage and current indications on both panels and use them to determine the charging state.",
+  "Apply the logic for handling an alternator failure and load shedding as the POH specifies.",
+  "Identify what stops and what keeps working when electrical power is lost."
+ ],
  "summary_ar": "النظام الكهربائي في سيسنا 172S للطيار: البطارية والمولد المتناوب ووحدة التحكم، والنواقل وقواطع الدوائر، والمفتاح الرئيسي والبطارية الاحتياطية، وقراءة الجهد والتيار، وما يحدث عند توقف الشحن وكيف تتصرف.",
+ "summary_en": "The Cessna 172S electrical system for the pilot: the battery, the alternator and its control unit, the buses and circuit breakers, the master switch and the standby battery, reading voltage and current, and what happens when charging stops and how to respond.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في رحلة ليلية يضيء تنبيه الجهد المنخفض، ثم يُظهر تيار البطارية قيمة سالبة. الطائرة تطير والمحرك سليم، لكن البطارية وحدها تغذي الآن الشاشات والراديو والأضواء، ولن تدوم طويلاً. من يفهم النظام يعرف ما يطفئه أولاً وكم لديه من وقت.\n\nنشرح هنا النظام الكهربائي (Electrical system, ATA 24) في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في رحلة ليلية يضيء تنبيه الجهد المنخفض، ثم يُظهر تيار البطارية قيمة سالبة. الطائرة تطير والمحرك سليم، لكن البطارية وحدها تغذي الآن الشاشات والراديو والأضواء، ولن تدوم طويلاً. من يفهم النظام يعرف ما يطفئه أولاً وكم لديه من وقت.\n\nنشرح هنا النظام الكهربائي (Electrical system, ATA 24) في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "On a night flight, the low-voltage annunciation comes on, and then the battery current shows a negative value. The airplane is flying and the engine is fine, but the battery alone is now powering the displays, the radio and the lights, and it will not last long. A pilot who understands the system knows what to turn off first and how much time is left.\n\nHere we explain the electrical system (ATA 24) of the 172S, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المصادر: المولد والبطاريات",
-   "text": "النظام في 172S تيار مستمر بجهد {{fact:elec.system}}. مصدره الرئيسي المولد المتناوب (Alternator, ATA 24) يديره المحرك بسير، وقدرته {{fact:elec.alternator}}. ووحدة تحكم المولد تنظم جهده وتحميه من الجهد الزائد، فإن ارتفع أكثر من اللازم فصلت المولد عن النظام. ويذكر PHAK أن المولد المتناوب يعطي تياراً كافياً حتى في الدورات المنخفضة، بخلاف مولّد التيار المستمر القديم.\n\nوجهد البطارية الرئيسية {{fact:elec.battery}}، أي أقل من جهد النظام، وهذا مقصود: جهد المولد الأعلى يشحنها حين يعمل. والبطارية تشغّل بادئ التشغيل (Starter)، وتغذي النظام إن توقف المولد.\n\nوفي طائرات NXi بطارية احتياطية (Standby battery) تغذي الناقل الأساسي (Essential bus) وحده عند فقد الطاقة الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل حسب CAP. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي GI 275 تكفيه {{fact:elec.gi275_batt_min}} على الأقل."
+   "heading_en": "The sources: the alternator and the batteries",
+   "text": "النظام في 172S تيار مستمر بجهد {{fact:elec.system}}. مصدره الرئيسي المولد المتناوب (Alternator, ATA 24) يديره المحرك بسير، وقدرته {{fact:elec.alternator}}. ووحدة تحكم المولد تنظم جهده وتحميه من الجهد الزائد، فإن ارتفع أكثر من اللازم فصلت المولد عن النظام. ويذكر PHAK أن المولد المتناوب يعطي تياراً كافياً حتى في الدورات المنخفضة، بخلاف مولّد التيار المستمر القديم.\n\nوجهد البطارية الرئيسية {{fact:elec.battery}}، أي أقل من جهد النظام، وهذا مقصود: جهد المولد الأعلى يشحنها حين يعمل. والبطارية تشغّل بادئ التشغيل (Starter)، وتغذي النظام إن توقف المولد.\n\nوفي طائرات NXi بطارية احتياطية (Standby battery) تغذي الناقل الأساسي (Essential bus) وحده عند فقد الطاقة الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل حسب CAP. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} بطارية داخلية في الجهاز الاحتياطي GI 275 تكفيه {{fact:elec.gi275_batt_min}} على الأقل.",
+   "text_en": "The 172S system is direct current at {{fact:elec.system}}. Its main source is the alternator (ATA 24), driven by the engine through a belt, with an output of {{fact:elec.alternator}}. The alternator control unit regulates its voltage and protects against overvoltage: if the voltage rises too high, it disconnects the alternator from the system. The PHAK notes that an alternator delivers sufficient current even at low RPM, unlike the older DC generator.\n\nThe main battery voltage is {{fact:elec.battery}}, which is lower than the system voltage, and this is intentional: the higher alternator voltage charges the battery while the alternator is working. The battery powers the starter, and it supplies the system if the alternator stops.\n\nNXi airplanes have a standby battery that powers the essential bus alone when main power is lost, for at least {{fact:elec.stby_batt_min}} according to the Civil Air Patrol (CAP) material. In airplanes delivered after {{fact:cockpit.gi275_after}}, the GI 275 standby instrument has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
   },
   {
    "type": "text",
    "heading": "النواقل والقواطع",
-   "text": "لا تتصل الأجهزة بالبطارية مباشرة، بل بناقل كهربائي (Bus bar): نقطة توزيع تتفرع منها الدوائر. في 172S NXi نواقل عدة، منها ناقل رئيسي، وناقل أساسي يغذي أهم الأجهزة مثل شاشة الطيران الرئيسية، وناقلا إلكترونيات يصلهما مفتاح الإلكترونيات. وتوزيع الأجهزة على النواقل يختلف حسب التجهيز، فارجع إلى مخطط POH.\n\nولكل دائرة قاطع دائرة (Circuit breaker) يفصلها عند الحمل الزائد فيرتفع زره. لا تُعِد دفعه إلا كما يسمح POH، وإن فصل مرة ثانية فاتركه، لأن تكرار الدفع قد يغذي عطلاً يسبب حريقاً."
+   "heading_en": "Buses and circuit breakers",
+   "text": "لا تتصل الأجهزة بالبطارية مباشرة، بل بناقل كهربائي (Bus bar): نقطة توزيع تتفرع منها الدوائر. في 172S NXi نواقل عدة، منها ناقل رئيسي، وناقل أساسي يغذي أهم الأجهزة مثل شاشة الطيران الرئيسية، وناقلا إلكترونيات يصلهما مفتاح الإلكترونيات. وتوزيع الأجهزة على النواقل يختلف حسب التجهيز، فارجع إلى مخطط POH.\n\nولكل دائرة قاطع دائرة (Circuit breaker) يفصلها عند الحمل الزائد فيرتفع زره. لا تُعِد دفعه إلا كما يسمح POH، وإن فصل مرة ثانية فاتركه، لأن تكرار الدفع قد يغذي عطلاً يسبب حريقاً.",
+   "text_en": "The equipment is not connected directly to the battery but to an electrical bus (bus bar): a distribution point from which the circuits branch off. The 172S NXi has several buses, including a main bus, an essential bus that powers the most important equipment such as the primary flight display, and two avionics buses connected through the avionics switch. The distribution of equipment among the buses varies with the installed equipment, so refer to the diagram in the POH.\n\nEach circuit has a circuit breaker that opens it in an overload, and its button pops out. Do not push it back in except as the POH allows, and if it pops a second time, leave it out, because pushing it in repeatedly can feed a fault that causes a fire."
   },
   {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
-   "caption": "النظام الكهربائي في 172S: المولد والبطارية الرئيسية يغذيان الناقل الرئيسي، والبطارية الاحتياطية تحمل الناقل الأساسي عند الحاجة، وناقلا الإلكترونيات خلف مفتاحهما."
+   "caption": "النظام الكهربائي في 172S: المولد والبطارية الرئيسية يغذيان الناقل الرئيسي، والبطارية الاحتياطية تحمل الناقل الأساسي عند الحاجة، وناقلا الإلكترونيات خلف مفتاحهما.",
+   "caption_en": "The 172S electrical system: the alternator and the main battery supply the main bus, the standby battery carries the essential bus when needed, and the two avionics buses are behind their switch."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية والمولد ووحدة التحكم ووحدة التوزيع ومقبس الطاقة الخارجية",
-   "parts": ["battery", "alternator_belt", "alternator_control_unit", "power_distribution_jbox", "master_avionics_switches", "external_power_receptacle", "starter_motor"],
+   "label_en": "Show on the airplane: the battery, the alternator, the control unit, the power distribution unit and the external power receptacle",
+   "parts": [
+    "battery",
+    "alternator_belt",
+    "alternator_control_unit",
+    "power_distribution_jbox",
+    "master_avionics_switches",
+    "external_power_receptacle",
+    "starter_motor"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "المفاتيح الثلاثة",
-   "text": "المفتاح الرئيسي (Master switch) مزدوج: نصف BAT يصل البطارية بالنظام، ونصف ALT يشغّل المولد. يُشغَّلان معاً عادة، ويمكن إطفاء ALT وحده عند عطل المولد، أما ALT فلا يعمل ما لم يكن BAT مشغلاً.\n\nومفتاح الإلكترونيات يصل ناقلي الإلكترونيات، ويبقى مطفأً أثناء تشغيل المحرك حتى لا تتعرض الأجهزة لتذبذب الجهد، ثم يُشغَّل بعد استقرار المحرك.\n\nومفتاح البطارية الاحتياطية STBY BATT له وضع اختبار ووضع تهيئة ARM. تختبره قبل التشغيل حسب القائمة ثم تتركه على ARM، فتتولى البطارية الاحتياطية الناقل الأساسي تلقائياً إن انقطعت الطاقة الرئيسية."
+   "heading_en": "The three switches",
+   "text": "المفتاح الرئيسي (Master switch) مزدوج: نصف BAT يصل البطارية بالنظام، ونصف ALT يشغّل المولد. يُشغَّلان معاً عادة، ويمكن إطفاء ALT وحده عند عطل المولد، أما ALT فلا يعمل ما لم يكن BAT مشغلاً.\n\nومفتاح الإلكترونيات يصل ناقلي الإلكترونيات، ويبقى مطفأً أثناء تشغيل المحرك حتى لا تتعرض الأجهزة لتذبذب الجهد، ثم يُشغَّل بعد استقرار المحرك.\n\nومفتاح البطارية الاحتياطية STBY BATT له وضع اختبار ووضع تهيئة ARM. تختبره قبل التشغيل حسب القائمة ثم تتركه على ARM، فتتولى البطارية الاحتياطية الناقل الأساسي تلقائياً إن انقطعت الطاقة الرئيسية.",
+   "text_en": "The master switch is a split switch: the BAT half connects the battery to the system, and the ALT half turns on the alternator. They are normally turned on together, and ALT can be turned off alone after an alternator failure, but ALT does not work unless BAT is on.\n\nThe avionics switch connects the two avionics buses; it stays off during engine start so the equipment is not exposed to voltage fluctuations, and it is turned on after the engine has stabilized.\n\nThe STBY BATT standby battery switch has a test position and an ARM position. You test it before engine start according to the checklist and then leave it on ARM, so the standby battery automatically takes over the essential bus if main power is lost."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي والبطارية الاحتياطية ومفتاح الإلكترونيات والقواطع",
+   "label_en": "Show in the cockpit: the master switch, the standby battery, the avionics switch and the circuit breakers",
    "panel": "nxi",
-   "hotspots": ["master_switch", "stby_batt_switch", "avionics_switch", "cb_ess_bus", "cb_bus1", "cb_bus2"]
+   "hotspots": [
+    "master_switch",
+    "stby_batt_switch",
+    "avionics_switch",
+    "cb_ess_bus",
+    "cb_bus1",
+    "cb_bus2"
+   ]
   },
   {
    "type": "text",
    "heading": "قراءة الجهد والتيار",
-   "text": "في شريط مؤشرات المحرك بنمط G1000 NXi-style تجد جهد الناقلين، M للرئيسي وE للأساسي، وتيار البطاريتين، M للرئيسية وS للاحتياطية. بعد التشغيل تتوقع تيار البطارية الرئيسية موجباً، أي أنها تُشحن، ثم يقترب من الصفر حين تمتلئ. والتيار السالب في الطيران يعني أن البطارية تُفرَّغ لأن المولد لا يغطي الأحمال.\n\nوقبل تشغيل المفتاح الرئيسي تطلب القائمة مراجعة جهد الناقل الأساسي وتيار البطارية الاحتياطية، لتتأكد أنها تحمل الناقل الأساسي فعلاً.\n\nوفي اللوحة التناظرية يبيّن مقياس التيار (Ammeter) الشحن والتفريغ، ويضيء تنبيه VOLTS الأحمر حين ينخفض الجهد تحت {{fact:elec.low_volts}} حسب IM. وفي لوحة NXi يظهر تنبيه LOW VOLTS على الشاشة."
+   "heading_en": "Reading voltage and current",
+   "text": "في شريط مؤشرات المحرك بنمط G1000 NXi-style تجد جهد الناقلين، M للرئيسي وE للأساسي، وتيار البطاريتين، M للرئيسية وS للاحتياطية. بعد التشغيل تتوقع تيار البطارية الرئيسية موجباً، أي أنها تُشحن، ثم يقترب من الصفر حين تمتلئ. والتيار السالب في الطيران يعني أن البطارية تُفرَّغ لأن المولد لا يغطي الأحمال.\n\nوقبل تشغيل المفتاح الرئيسي تطلب القائمة مراجعة جهد الناقل الأساسي وتيار البطارية الاحتياطية، لتتأكد أنها تحمل الناقل الأساسي فعلاً.\n\nوفي اللوحة التناظرية يبيّن مقياس التيار (Ammeter) الشحن والتفريغ، ويضيء تنبيه VOLTS الأحمر حين ينخفض الجهد تحت {{fact:elec.low_volts}} حسب IM. وفي لوحة NXi يظهر تنبيه LOW VOLTS على الشاشة.",
+   "text_en": "On the G1000 NXi-style engine indication strip, you find the voltage of the two buses, M for the main bus and E for the essential bus, and the current of the two batteries, M for the main battery and S for the standby battery. After engine start, you expect the main battery current to be positive, meaning it is charging, and then to approach zero once the battery is full. A negative current in flight means the battery is discharging because the alternator is not covering the loads.\n\nBefore turning on the master switch, the checklist calls for checking the essential bus voltage and the standby battery current, to confirm that the standby battery is actually carrying the essential bus.\n\nOn the analog panel, the ammeter shows charging and discharging, and the red VOLTS annunciator comes on when the voltage drops below {{fact:elec.low_volts}}, according to the IM. On the NXi panel, a LOW VOLTS annunciation appears on the display."
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مقياس التيار ولوحة التنبيهات",
+   "label_en": "On the analog panel: the ammeter and the annunciator panel",
    "panel": "classic",
-   "hotspots": ["ammeter_vacuum", "annunciators"]
+   "hotspots": [
+    "ammeter_vacuum",
+    "annunciators"
+   ]
   },
   {
    "type": "text",
    "heading": "عندما يتوقف الشحن",
-   "text": "علامات تعطل المولد: تنبيه الجهد المنخفض، وتيار بطارية سالب، وجهد يتناقص. والمنطق الذي يتكرر في قوائم POH: تحقق من القواطع ومن المفتاح الرئيسي، وقد تطلب القائمة إطفاء نصف ALT ثم تشغيله مرة واحدة. فإن لم يعد الشحن فالبطارية وحدها تغذي النظام: خفّف الأحمال (Load shedding) بإطفاء ما لا تحتاجه من أضواء وتسخين وأجهزة، وخطط للهبوط في أقرب مطار مناسب قبل أن تفرغ.\n\nوتذكّر ما يبقى بلا كهرباء: المحرك بالمغناطيس يستمر، وكذلك البوصلة المغناطيسية، ومؤشرا السرعة والارتفاع الاحتياطيان الميكانيكيان إن وُجدا. أما القلابات فكهربائية، فاستعد لهبوط بلا قلابات، والشاشات والراديو تعيش على ما بقي في البطاريات. التفاصيل في الدرس P097."
+   "heading_en": "When charging stops",
+   "text": "علامات تعطل المولد: تنبيه الجهد المنخفض، وتيار بطارية سالب، وجهد يتناقص. والمنطق الذي يتكرر في قوائم POH: تحقق من القواطع ومن المفتاح الرئيسي، وقد تطلب القائمة إطفاء نصف ALT ثم تشغيله مرة واحدة. فإن لم يعد الشحن فالبطارية وحدها تغذي النظام: خفّف الأحمال (Load shedding) بإطفاء ما لا تحتاجه من أضواء وتسخين وأجهزة، وخطط للهبوط في أقرب مطار مناسب قبل أن تفرغ.\n\nوتذكّر ما يبقى بلا كهرباء: المحرك بالمغناطيس يستمر، وكذلك البوصلة المغناطيسية، ومؤشرا السرعة والارتفاع الاحتياطيان الميكانيكيان إن وُجدا. أما القلابات فكهربائية، فاستعد لهبوط بلا قلابات، والشاشات والراديو تعيش على ما بقي في البطاريات. التفاصيل في الدرس P097.",
+   "text_en": "Signs of an alternator failure: the low-voltage annunciation, a negative battery current, and a decreasing voltage. The logic that recurs in POH checklists: check the circuit breakers and the master switch, and the checklist may call for turning the ALT half off and then on once. If charging does not return, the battery alone is powering the system: shed loads by turning off the lights, heating and equipment you do not need, and plan to land at the nearest suitable airport before the battery is depleted.\n\nRemember what keeps working without electrical power: an engine with magnetos keeps running, and so do the magnetic compass and the mechanical standby airspeed indicator and altimeter, if installed. The flaps, however, are electric, so prepare for a no-flap landing, and the displays and radio live on whatever remains in the batteries. The details are in lesson P097."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الكهرباء قد تعني حريقاً",
-   "text": "رائحة عازل محترق أو دخان من خلف اللوحة علامة حريق كهربائي محتمل: اتبع قائمة POH فوراً، وهي تبدأ عادة بفصل مصادر الكهرباء. لا تدفع قاطعاً فصل مرتين. وعلى الأرض لا تقلع وتيار الشحن سالب أو تنبيه الجهد المنخفض باقٍ."
+   "title_en": "Electrical can mean fire",
+   "text": "رائحة عازل محترق أو دخان من خلف اللوحة علامة حريق كهربائي محتمل: اتبع قائمة POH فوراً، وهي تبدأ عادة بفصل مصادر الكهرباء. لا تدفع قاطعاً فصل مرتين. وعلى الأرض لا تقلع وتيار الشحن سالب أو تنبيه الجهد المنخفض باقٍ.",
+   "text_en": "The smell of burning insulation or smoke from behind the panel is a sign of a possible electrical fire: follow the POH checklist immediately, which usually begins by turning off the sources of electrical power. Do not push in a breaker that has popped twice. On the ground, do not take off with a negative charging current or with the low-voltage annunciation still on."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "تشغيل مفتاح الإلكترونيات قبل تشغيل المحرك؛ ونسيان اختبار البطارية الاحتياطية أو تركها مطفأة؛ وتجاهل تيار سالب صغير مستمر؛ ودفع القاطع مرات متكررة؛ وترك المفتاح الرئيسي مشغلاً بعد الرحلة فتفرغ البطارية؛ وتأجيل الهبوط بعد تعطل المولد حتى تنطفئ الشاشات."
+   "heading_en": "Common mistakes",
+   "text": "تشغيل مفتاح الإلكترونيات قبل تشغيل المحرك؛ ونسيان اختبار البطارية الاحتياطية أو تركها مطفأة؛ وتجاهل تيار سالب صغير مستمر؛ ودفع القاطع مرات متكررة؛ وترك المفتاح الرئيسي مشغلاً بعد الرحلة فتفرغ البطارية؛ وتأجيل الهبوط بعد تعطل المولد حتى تنطفئ الشاشات.",
+   "text_en": "Turning on the avionics switch before engine start; forgetting to test the standby battery or leaving it off; ignoring a small, continuous negative current; pushing a breaker in repeatedly; leaving the master switch on after the flight so the battery runs down; and delaying the landing after an alternator failure until the displays go dark."
   },
   {
    "type": "check",
    "q_ar": "في الطيران أطفأت نصف ALT بالخطأ وبقي BAT مشغلاً. ماذا سيحدث مع الوقت؟",
-   "a_ar": "يتوقف الشحن وتحمل البطارية الرئيسية كل الأحمال حتى تفرغ: يظهر تيار سالب ثم تنبيه الجهد المنخفض. أعد تشغيل ALT وراقب عودة التيار الموجب."
+   "q_en": "In flight, you turned off the ALT half by mistake and BAT stayed on. What will happen over time?",
+   "a_ar": "يتوقف الشحن وتحمل البطارية الرئيسية كل الأحمال حتى تفرغ: يظهر تيار سالب ثم تنبيه الجهد المنخفض. أعد تشغيل ALT وراقب عودة التيار الموجب.",
+   "a_en": "Charging stops and the main battery carries all the loads until it is depleted: a negative current appears, followed by the low-voltage annunciation. Turn ALT back on and watch for the positive current to return."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المولد المتناوب مصدر الطاقة في الطيران، والبطارية للتشغيل والاحتياط، والبطارية الاحتياطية تحمل الناقل الأساسي عند الحاجة. القواطع تحمي الدوائر فلا تكرر دفعها. راقب الجهد والتيار: التيار السالب يعني تفريغاً. وعند توقف الشحن خفّف الأحمال واهبط قريباً، والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "المولد المتناوب مصدر الطاقة في الطيران، والبطارية للتشغيل والاحتياط، والبطارية الاحتياطية تحمل الناقل الأساسي عند الحاجة. القواطع تحمي الدوائر فلا تكرر دفعها. راقب الجهد والتيار: التيار السالب يعني تفريغاً. وعند توقف الشحن خفّف الأحمال واهبط قريباً، والمرجع POH طائرتك ومدربك.",
+   "text_en": "The alternator is the power source in flight, the battery is for engine start and backup, and the standby battery carries the essential bus when needed. Circuit breakers protect the circuits, so do not push them in repeatedly. Watch voltage and current: a negative current means discharge. When charging stops, shed loads and land soon. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -137,66 +187,121 @@
  "quiz": [
   {
    "q_ar": "لماذا يكون جهد البطارية الرئيسية أقل من جهد النظام؟",
+   "q_en": "Why is the main battery voltage lower than the system voltage?",
    "choices_ar": [
     "لأن البطارية لا تُستعمل إلا في تشغيل المحرك",
     "لأن الفرق يحمي القلابات من الحمل الزائد",
     "ليكون جهد المولد أعلى منها فيشحنها حين يعمل",
     "لأن البطارية الاحتياطية تعوّض الفرق دائماً"
    ],
+   "choices_en": [
+    "Because the battery is used only for engine start",
+    "Because the difference protects the flaps from overload",
+    "So that the alternator voltage is higher and charges the battery while the alternator is working",
+    "Because the standby battery always makes up the difference"
+   ],
    "answer": 2,
-   "explain_ar": "الشحن يحتاج جهداً أعلى من جهد البطارية. جهد النظام الذي يعطيه المولد أعلى من جهد البطارية، فيشحنها حين يعمل، وتتولى هي التغذية إن توقف."
+   "explain_ar": "الشحن يحتاج جهداً أعلى من جهد البطارية. جهد النظام الذي يعطيه المولد أعلى من جهد البطارية، فيشحنها حين يعمل، وتتولى هي التغذية إن توقف.",
+   "explain_en": "Charging requires a voltage higher than the battery voltage. The system voltage that the alternator supplies is higher than the battery voltage, so it charges the battery while it works, and the battery takes over the supply if the alternator stops."
   },
   {
    "q_ar": "بعد الإقلاع يُظهر تيار البطارية الرئيسية قيمة سالبة ثابتة. ماذا يعني ذلك؟",
+   "q_en": "After takeoff, the main battery current shows a steady negative value. What does this mean?",
    "choices_ar": [
     "أن البطارية تُفرَّغ لأن المولد لا يغطي الأحمال",
     "أن البطارية امتلأت تماماً",
     "أن البطارية الاحتياطية تُشحن من الرئيسية",
     "أن مفتاح الإلكترونيات مطفأ"
    ],
+   "choices_en": [
+    "That the battery is discharging because the alternator is not covering the loads",
+    "That the battery is completely full",
+    "That the standby battery is being charged from the main battery",
+    "That the avionics switch is off"
+   ],
    "answer": 0,
-   "explain_ar": "التيار الموجب شحن، والقريب من الصفر بطارية ممتلئة، والسالب تفريغ. التفريغ المستمر في الطيران علامة على أن الشحن متوقف أو ضعيف، فطبّق منطق قائمة POH."
+   "explain_ar": "التيار الموجب شحن، والقريب من الصفر بطارية ممتلئة، والسالب تفريغ. التفريغ المستمر في الطيران علامة على أن الشحن متوقف أو ضعيف، فطبّق منطق قائمة POH.",
+   "explain_en": "A positive current means charging, a current near zero means a full battery, and a negative current means discharging. Continuous discharging in flight is a sign that charging has stopped or is weak, so apply the logic of the POH checklist."
   },
   {
    "q_ar": "في 172S بالمغناطيس انقطعت كل مصادر الكهرباء. أي مما يلي يبقى يعمل؟",
+   "q_en": "In a 172S with magnetos, all sources of electrical power are lost. Which of the following keeps working?",
    "choices_ar": [
     "القلابات ومؤشرات كمية الوقود",
     "شاشة الطيران الرئيسية والراديو",
     "تسخين أنبوب بيتو والأضواء",
     "المحرك والبوصلة المغناطيسية"
    ],
+   "choices_en": [
+    "The flaps and the fuel quantity indicators",
+    "The primary flight display and the radio",
+    "The pitot heat and the lights",
+    "The engine and the magnetic compass"
+   ],
    "answer": 3,
-   "explain_ar": "المغناطيس مستقل عن كهرباء الطائرة، والبوصلة لا تحتاج كهرباء. أما القلابات والتسخين والأضواء فكهربائية، والشاشات والراديو تتوقف حين تفرغ البطاريات."
+   "explain_ar": "المغناطيس مستقل عن كهرباء الطائرة، والبوصلة لا تحتاج كهرباء. أما القلابات والتسخين والأضواء فكهربائية، والشاشات والراديو تتوقف حين تفرغ البطاريات.",
+   "explain_en": "The magnetos are independent of the airplane's electrical power, and the compass needs no electrical power. The flaps, heating and lights, however, are electric, and the displays and radio stop when the batteries are depleted."
   },
   {
    "q_ar": "لماذا يبقى مفتاح الإلكترونيات مطفأً أثناء تشغيل المحرك؟",
+   "q_en": "Why does the avionics switch stay off during engine start?",
    "choices_ar": [
     "لأن بادئ التشغيل يحتاج طاقة البطارية الاحتياطية",
     "لحماية الأجهزة من تذبذب الجهد أثناء التشغيل",
     "لأن الأجهزة تمنع المحرك من الدوران",
     "لأن المغناطيس يأخذ طاقته من ناقل الإلكترونيات"
    ],
+   "choices_en": [
+    "Because the starter needs the standby battery's power",
+    "To protect the equipment from voltage fluctuations during engine start",
+    "Because the equipment keeps the engine from turning over",
+    "Because the magnetos take their power from the avionics bus"
+   ],
    "answer": 1,
-   "explain_ar": "بادئ التشغيل يسحب تياراً كبيراً فيتذبذب الجهد، والأجهزة الإلكترونية حساسة لذلك. لذلك تُشغَّل بعد استقرار المحرك."
+   "explain_ar": "بادئ التشغيل يسحب تياراً كبيراً فيتذبذب الجهد، والأجهزة الإلكترونية حساسة لذلك. لذلك تُشغَّل بعد استقرار المحرك.",
+   "explain_en": "The starter draws a large current, so the voltage fluctuates, and electronic equipment is sensitive to that. That is why the avionics are turned on after the engine has stabilized."
   },
   {
    "q_ar": "ارتفع قاطع دائرة الأضواء الخارجية في الطيران، فأعدت دفعه كما يسمح POH، ففصل مرة أخرى. ما التصرف الصحيح؟",
+   "q_en": "The external lights circuit breaker popped in flight; you pushed it back in as the POH allows, and it popped again. What is the correct action?",
    "choices_ar": [
     "أدفعه مراراً حتى يثبت",
     "أثبّته بشريط لاصق",
     "أتركه مفصولاً وأتابع دون هذه الدائرة، وأبلغ الصيانة بعد الهبوط",
     "أطفئ المفتاح الرئيسي لبقية الرحلة"
    ],
+   "choices_en": [
+    "Push it in repeatedly until it stays in",
+    "Hold it in with adhesive tape",
+    "Leave it open, continue without this circuit, and report it to maintenance after landing",
+    "Turn off the master switch for the rest of the flight"
+   ],
    "answer": 2,
-   "explain_ar": "الفصل المتكرر يعني عطلاً حقيقياً في الدائرة، وإجبارها على العمل قد يسبب حريقاً. أما إطفاء النظام كله فيحرمك من أجهزة سليمة دون سبب."
+   "explain_ar": "الفصل المتكرر يعني عطلاً حقيقياً في الدائرة، وإجبارها على العمل قد يسبب حريقاً. أما إطفاء النظام كله فيحرمك من أجهزة سليمة دون سبب.",
+   "explain_en": "Repeated tripping means a real fault in the circuit, and forcing it to work can cause a fire. Turning off the whole system, on the other hand, deprives you of working equipment for no reason."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "IM", "loc": "Section 3"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "Electrical system (standby battery, GI 275)"},
-  {"id": "CAPCL", "loc": "Before starting engine / Starting engine"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Electrical system (standby battery, GI 275)"
+  },
+  {
+   "id": "CAPCL",
+   "loc": "Before starting engine / Starting engine"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
