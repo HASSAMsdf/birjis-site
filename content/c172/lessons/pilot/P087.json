@@ -18,27 +18,42 @@
   "أن يصحح فقد الارتفاع بتقليل الميلان أولاً، ويتعرف على بداية النزول الحلزوني.",
   "أن يتحكم في الميل إلى زيادة الميلان وفي الصعود عند الخروج."
  ],
+ "objectives_en": [
+  "Explain the effect of a steep bank on the load factor, the stall speed and the need for back pressure and power.",
+  "Choose the entry airspeed appropriate for the weight from the maneuvering speed table in the IM, and not exceed it.",
+  "Fly a complete coordinated steep turn in both directions within the ACS standards for bank, altitude, airspeed and heading.",
+  "Correct a loss of altitude by reducing the bank first, and recognize the onset of a spiral dive.",
+  "Control the overbanking tendency, and the tendency to climb on the rollout."
+ ],
  "summary_ar": "كيف تنفذ انعطافاً حاداً كاملاً في سيسنا 172S كما يطلبه اختبار الطيار الخاص: معامل الحمل وسرعة الانهيار، واختيار سرعة الدخول حسب الوزن، والتقنية في الجهتين، وتصحيح فقد الارتفاع، والأخطاء الشائعة.",
+ "summary_en": "How to fly a complete steep turn in the Cessna 172S as the private pilot practical test requires: the load factor and the stall speed, choosing the entry airspeed by weight, the technique in both directions, correcting a loss of altitude, and the common errors.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "قد تحتاج يوماً إلى انعطاف سريع لتتجنب طائرة أخرى أو مرتفعاً أمامك. والانعطاف الحاد (Steep turn) يعلّمك التحكم الدقيق في الطائرة وهي تحت حمل أكبر من المعتاد، وتقسيم انتباهك بين الخارج والأجهزة، والتنسيق بين اليدين والقدمين.\n\nمهمة ACS (Area V, Task A) تطلب دورة كاملة متناسقة بميلان {{fact:acs.steep_turn_bank}} تقريباً، ثم دورة في الجهة المعاكسة. والمعايير: الميلان {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}} عن ارتفاع الدخول، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}. نشرح ذلك من الفصل العاشر في AFH ومن IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "قد تحتاج يوماً إلى انعطاف سريع لتتجنب طائرة أخرى أو مرتفعاً أمامك. والانعطاف الحاد (Steep turn) يعلّمك التحكم الدقيق في الطائرة وهي تحت حمل أكبر من المعتاد، وتقسيم انتباهك بين الخارج والأجهزة، والتنسيق بين اليدين والقدمين.\n\nمهمة ACS (Area V, Task A) تطلب دورة كاملة متناسقة بميلان {{fact:acs.steep_turn_bank}} تقريباً، ثم دورة في الجهة المعاكسة. والمعايير: الميلان {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}} عن ارتفاع الدخول، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}. نشرح ذلك من الفصل العاشر في AFH ومن IM، بكلماتنا.",
+   "text_en": "One day you may need a quick turn to avoid another airplane or rising terrain ahead of you. The steep turn teaches you precise control of the airplane while it is under a greater load than usual, dividing your attention between outside and the instruments, and coordinating your hands and feet.\n\nThe ACS task (Area V, Task A) calls for a complete coordinated turn at a bank of approximately {{fact:acs.steep_turn_bank}}, then a turn in the opposite direction. The standards: bank {{fact:acs.steep_turn_bank_tol}}, altitude {{fact:acs.altitude_tol}} of the entry altitude, airspeed {{fact:acs.airspeed_tol}}, and rollout on the entry heading {{fact:acs.heading_tol}}. We explain this from Chapter Ten of the AFH and from the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "ماذا يحدث للطائرة؟",
-   "text": "في الانعطاف المستوي يميل الرفع مع الجناحين، فيجب أن يزيد الرفع الكلي ليبقى جزؤه العمودي مساوياً للوزن. عند ميلان {{fact:acs.steep_turn_bank}} يبلغ معامل الحمل (Load factor) نحو {{fact:phak.lf_bank_45}}، فتشعر أنك أثقل في مقعدك، وتحتاج سحباً واضحاً على المقود.\n\nولأن الجناح يعمل بزاوية هجوم أكبر، ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار المتسارع (Accelerated stall): قد يحدث بسرعة أعلى بكثير من بداية القوس الأخضر إن سحبت المقود بقوة (الدرس P015). وتزيد المقاومة المستحثة (Induced drag) مع زاوية الهجوم، فتنقص السرعة ما لم تضف قدرة.\n\nوفي الميلان الحاد يتحرك الجناح الخارجي أسرع من الداخلي فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان (Overbanking tendency). لذلك تحتاج غالباً جنيحاً معاكساً قليلاً لتثبيت الميلان."
+   "heading_en": "What happens to the airplane?",
+   "text": "في الانعطاف المستوي يميل الرفع مع الجناحين، فيجب أن يزيد الرفع الكلي ليبقى جزؤه العمودي مساوياً للوزن. عند ميلان {{fact:acs.steep_turn_bank}} يبلغ معامل الحمل (Load factor) نحو {{fact:phak.lf_bank_45}}، فتشعر أنك أثقل في مقعدك، وتحتاج سحباً واضحاً على المقود.\n\nولأن الجناح يعمل بزاوية هجوم أكبر، ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار المتسارع (Accelerated stall): قد يحدث بسرعة أعلى بكثير من بداية القوس الأخضر إن سحبت المقود بقوة (الدرس P015). وتزيد المقاومة المستحثة (Induced drag) مع زاوية الهجوم، فتنقص السرعة ما لم تضف قدرة.\n\nوفي الميلان الحاد يتحرك الجناح الخارجي أسرع من الداخلي فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان (Overbanking tendency). لذلك تحتاج غالباً جنيحاً معاكساً قليلاً لتثبيت الميلان.",
+   "text_en": "In a level turn the lift tilts with the wings, so the total lift must increase for its vertical component to stay equal to the weight. At a bank of {{fact:acs.steep_turn_bank}}, the load factor reaches about {{fact:phak.lf_bank_45}}, so you feel heavier in your seat and you need noticeable back pressure on the control wheel.\n\nBecause the wing is working at a higher angle of attack, the stall speed increases with the square root of the load factor. This is the accelerated stall: it can happen at an airspeed well above the start of the green arc if you pull hard on the control wheel (lesson P015). Induced drag also increases with the angle of attack, so the airspeed decreases unless you add power.\n\nIn a steep bank, the outside wing moves faster than the inside wing and produces more lift, so the airplane tends to increase its bank (the overbanking tendency). That is why you usually need a little opposite aileron to hold the bank."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "سرعة الدخول في 172S",
-   "text": "يطلب ACS سرعة الشركة المصنعة، فإن لم توجد فسرعة لا تتجاوز سرعة المناورة (Maneuvering speed). يعطي IM سرعة المناورة {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، وتنخفض مع نقص الوزن حتى {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}، وبينهما {{fact:speed.va_2200}}. اختر القيمة المناسبة لوزنك الفعلي. هذه الأرقام للتدريب فقط، والمرجع POH طائرتك."
+   "title_en": "Entry airspeed in the 172S",
+   "text": "يطلب ACS سرعة الشركة المصنعة، فإن لم توجد فسرعة لا تتجاوز سرعة المناورة (Maneuvering speed). يعطي IM سرعة المناورة {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، وتنخفض مع نقص الوزن حتى {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}، وبينهما {{fact:speed.va_2200}}. اختر القيمة المناسبة لوزنك الفعلي. هذه الأرقام للتدريب فقط، والمرجع POH طائرتك.",
+   "text_en": "The ACS calls for the manufacturer's recommended airspeed or, if there is none, an airspeed not exceeding the maneuvering speed. The IM gives the maneuvering speed as {{fact:speed.va_2550}} at {{fact:weight.max_takeoff_landing}}, decreasing as the weight decreases down to {{fact:speed.va_1900}} at {{fact:weight.va_table_low}}, with {{fact:speed.va_2200}} in between. Choose the value appropriate for your actual weight. These numbers are for training only; your reference is your airplane's POH."
   },
   {
    "type": "steps",
    "title": "الانعطاف الحاد خطوة خطوة (بكلماتنا؛ اتبع مدربك)",
+   "title_en": "The steep turn step by step (in our own words; follow your instructor)",
    "items": [
     "اختر ارتفاعاً يترك هامشاً آمناً فوق الأرض، ونفّذ منعطفات الاستطلاع (Clearing turn) (الدرس P068).",
     "استقر على سرعة الدخول وارتفاعه، واختر نقطة واضحة على الأفق ولاحظ الاتجاه.",
@@ -47,26 +62,41 @@
     "انظر إلى الخارج معظم الوقت، وأكد بنظرات سريعة إلى الارتفاع والسرعة والميلان.",
     "ابدأ الخروج قبل اتجاه الدخول بمقدار يقارب نصف زاوية الميلان، وخفف السحب والقدرة معاً حتى لا تصعد.",
     "ادخل مباشرة في الجهة المعاكسة، وكرر الخطوات."
+   ],
+   "items_en": [
+    "Choose an altitude that leaves a safe margin above the ground, and fly clearing turns (lesson P068).",
+    "Stabilize at the entry airspeed and altitude, pick a clear point on the horizon, and note the heading.",
+    "Roll into the turn smoothly with ailerons and rudder together. As the bank increases, increase the back pressure and add power to hold the altitude and the airspeed.",
+    "Hold the bank with the horizon picture and the attitude indicator, hold the altitude with the nose attitude, and hold the airspeed with power. Keep the ball centered.",
+    "Look outside most of the time, and confirm with quick glances at the altitude, the airspeed and the bank.",
+    "Start the rollout before the entry heading by about half the bank angle, and relax the back pressure and reduce the power together so you do not climb.",
+    "Roll directly into the opposite direction, and repeat the steps."
    ]
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "معامل الحمل في الانعطاف الأفقي المتناسق يرتفع بسرعة في الميلان الحاد، ومعه سرعة الانهيار."
+   "caption": "معامل الحمل في الانعطاف الأفقي المتناسق يرتفع بسرعة في الميلان الحاد، ومعه سرعة الانهيار.",
+   "caption_en": "The load factor in a coordinated level turn rises quickly at steep banks, and the stall speed rises with it."
   },
   {
    "type": "text",
    "heading": "الجهتان مختلفتان",
-   "text": "الانعطاف إلى اليسار يختلف عن اليمين. أنت تجلس في المقعد الأيسر، فصورة الأنف على الأفق تختلف بين الجهتين، كما يشير AFH. وتختلف حاجة الدواسة أيضاً بسبب ميول الانعطاف لليسار (الدرس P014). لذلك تعلّم صورة كل جهة على حدة، ولا تعتمد على الصورة نفسها."
+   "heading_en": "The two directions are different",
+   "text": "الانعطاف إلى اليسار يختلف عن اليمين. أنت تجلس في المقعد الأيسر، فصورة الأنف على الأفق تختلف بين الجهتين، كما يشير AFH. وتختلف حاجة الدواسة أيضاً بسبب ميول الانعطاف لليسار (الدرس P014). لذلك تعلّم صورة كل جهة على حدة، ولا تعتمد على الصورة نفسها.",
+   "text_en": "A turn to the left is different from a turn to the right. You sit in the left seat, so the picture of the nose against the horizon differs between the two directions, as the AFH points out. The rudder needed also differs because of the left-turning tendencies (lesson P014). So learn the picture for each direction separately, and do not rely on one picture for both."
   },
   {
    "type": "text",
    "heading": "تصحيح فقد الارتفاع",
-   "text": "إن بدأ الأنف ينخفض والارتفاع ينقص، فلا تسحب المقود بقوة وأنت على الميلان الحاد. السحب هنا يشد الانعطاف ويرفع معامل الحمل أكثر مما يرفع الأنف. يصف AFH التصحيح: قلل الميلان أولاً، ثم ارفع الأنف لتستعيد الارتفاع، ثم أعد الميلان المطلوب.\n\nوإن تُرك الأنف ينخفض والميلان يزيد، بدأت الطائرة نزولاً حلزونياً (Spiral dive) والسرعة ترتفع بسرعة. علاجه: خفف القدرة، وسوِّ الجناحين، ثم اسحب بلطف (الدرس P017)."
+   "heading_en": "Correcting a loss of altitude",
+   "text": "إن بدأ الأنف ينخفض والارتفاع ينقص، فلا تسحب المقود بقوة وأنت على الميلان الحاد. السحب هنا يشد الانعطاف ويرفع معامل الحمل أكثر مما يرفع الأنف. يصف AFH التصحيح: قلل الميلان أولاً، ثم ارفع الأنف لتستعيد الارتفاع، ثم أعد الميلان المطلوب.\n\nوإن تُرك الأنف ينخفض والميلان يزيد، بدأت الطائرة نزولاً حلزونياً (Spiral dive) والسرعة ترتفع بسرعة. علاجه: خفف القدرة، وسوِّ الجناحين، ثم اسحب بلطف (الدرس P017).",
+   "text_en": "If the nose starts to drop and the altitude decreases, do not pull hard on the control wheel while you are in the steep bank. Pulling here tightens the turn and raises the load factor more than it raises the nose. The AFH describes the correction: reduce the bank first, then raise the nose to regain the altitude, then return to the desired bank.\n\nIf the nose is allowed to drop and the bank to increase, the airplane enters a spiral dive and the airspeed builds quickly. The recovery: reduce the power, level the wings, then pull back gently (lesson P017)."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته والجنيح ودفة الارتفاع ودفة الاتجاه",
+   "label_en": "Show on the airplane: the wing and its strut, the aileron, the elevator and the rudder",
    "parts": [
     "wing",
     "wing_strut",
@@ -79,6 +109,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقياس الميلان في مؤشر الموقف وشريطي الارتفاع والسرعة ومؤشر الوضع الأفقي والخانق",
+   "label_en": "Show in the cockpit: the bank scale on the attitude indicator, the altitude and airspeed tapes, the horizontal situation indicator and the throttle",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -93,17 +124,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "حدود لا تتجاوزها",
-   "text": "نفّذ الانعطاف الحاد بلا قلابات. حد معامل الحمل الموجب في الفئة العادية {{fact:load.normal_pos_flaps_up}} بلا قلابات، وينخفض إلى {{fact:load.normal_pos_flaps_down}} معها. وإن سمعت منبه الانهيار (Stall warning) فخفف السحب وقلل الميلان فوراً. وفي الطائرات المزودة بنظام ESP قد تشعر بقوة خفيفة على المقود نحو تقليل الميلان في الميلان الحاد؛ تعرّف على سلوكه من ملحق POH ومدربك، ولا تعتمد عليه."
+   "title_en": "Limits you must not exceed",
+   "text": "نفّذ الانعطاف الحاد بلا قلابات. حد معامل الحمل الموجب في الفئة العادية {{fact:load.normal_pos_flaps_up}} بلا قلابات، وينخفض إلى {{fact:load.normal_pos_flaps_down}} معها. وإن سمعت منبه الانهيار (Stall warning) فخفف السحب وقلل الميلان فوراً. وفي الطائرات المزودة بنظام ESP قد تشعر بقوة خفيفة على المقود نحو تقليل الميلان في الميلان الحاد؛ تعرّف على سلوكه من ملحق POH ومدربك، ولا تعتمد عليه.",
+   "text_en": "Fly the steep turn with the flaps up. The positive limit load factor in the normal category is {{fact:load.normal_pos_flaps_up}} with the flaps up, and it drops to {{fact:load.normal_pos_flaps_down}} with the flaps extended. If you hear the stall warning, relax the back pressure and reduce the bank immediately. In airplanes equipped with ESP, you may feel a light force on the control wheel toward reducing the bank when the bank is steep; learn how it behaves from the POH supplement and your instructor, and do not rely on it."
   },
   {
    "type": "check",
    "q_ar": "في منتصف انعطاف حاد إلى اليمين لاحظت أن الارتفاع نقص والسرعة تزيد. ما الترتيب الصحيح للتصحيح؟",
-   "a_ar": "قلل الميلان أولاً، ثم ارفع الأنف لتستعيد الارتفاع، ثم أعد الميلان المطلوب. السحب القوي وأنت على الميلان الحاد يشد الانعطاف ويرفع معامل الحمل، وقد يقود إلى نزول حلزوني (Spiral dive)."
+   "q_en": "In the middle of a steep turn to the right, you notice that the altitude has decreased and the airspeed is increasing. What is the correct order of the correction?",
+   "a_ar": "قلل الميلان أولاً، ثم ارفع الأنف لتستعيد الارتفاع، ثم أعد الميلان المطلوب. السحب القوي وأنت على الميلان الحاد يشد الانعطاف ويرفع معامل الحمل، وقد يقود إلى نزول حلزوني (Spiral dive).",
+   "a_en": "Reduce the bank first, then raise the nose to regain the altitude, then return to the desired bank. Pulling hard while you are in a steep bank tightens the turn and raises the load factor, and it can lead to a spiral dive."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "سحب غير كافٍ فينقص الارتفاع، أو زائد فيصعد. ونسيان القدرة فتنقص السرعة. وترك الميلان يزيد. والطيران غير المتناسق. والتحديق في الأجهزة. والصعود عند الخروج لأن السحب لم يُخفف. والخروج متأخراً عن الاتجاه.\n\nالخلاصة: سرعة دخول لا تتجاوز سرعة المناورة لوزنك، ودخول ناعم، وسحب وقدرة يزيدان مع الميلان، وتثبيت الميلان بجنيح معاكس قليل، وخروج قبل الاتجاه مع تخفيف السحب. وإن نقص الارتفاع فقلل الميلان أولاً. والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Common errors and summary",
+   "text": "سحب غير كافٍ فينقص الارتفاع، أو زائد فيصعد. ونسيان القدرة فتنقص السرعة. وترك الميلان يزيد. والطيران غير المتناسق. والتحديق في الأجهزة. والصعود عند الخروج لأن السحب لم يُخفف. والخروج متأخراً عن الاتجاه.\n\nالخلاصة: سرعة دخول لا تتجاوز سرعة المناورة لوزنك، ودخول ناعم، وسحب وقدرة يزيدان مع الميلان، وتثبيت الميلان بجنيح معاكس قليل، وخروج قبل الاتجاه مع تخفيف السحب. وإن نقص الارتفاع فقلل الميلان أولاً. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "Too little back pressure, so the altitude decreases, or too much, so the airplane climbs. Forgetting the power, so the airspeed decreases. Letting the bank increase. Uncoordinated flight. Staring at the instruments. Climbing on the rollout because the back pressure was not relaxed. Rolling out late, past the heading.\n\nIn summary: an entry airspeed that does not exceed the maneuvering speed for your weight, a smooth entry, back pressure and power that increase with the bank, holding the bank with a little opposite aileron, and a rollout before the heading while relaxing the back pressure. If the altitude decreases, reduce the bank first. Your references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -157,58 +194,98 @@
  "quiz": [
   {
    "q_ar": "لماذا ترتفع سرعة الانهيار في الانعطاف الحاد المستوي؟",
+   "q_en": "Why does the stall speed increase in a level steep turn?",
    "choices_ar": [
     "لأن القدرة تزيد",
     "لأن الجناح يحمل حملاً أكبر من الوزن فيعمل بزاوية هجوم أكبر عند السرعة نفسها",
     "لأن الهواء أخف في الانعطاف",
     "لأن القلابات تنسحب تلقائياً"
    ],
+   "choices_en": [
+    "Because the power increases",
+    "Because the wing carries a load greater than the weight, so it works at a higher angle of attack at the same airspeed",
+    "Because the air is thinner in a turn",
+    "Because the flaps retract automatically"
+   ],
    "answer": 1,
-   "explain_ar": "ليبقى الارتفاع ثابتاً يجب أن يزيد الرفع الكلي، فيرتفع معامل الحمل وتلزم زاوية هجوم أكبر، فيقترب الجناح من الزاوية الحرجة عند سرعة أعلى. القدرة وكثافة الهواء والقلابات ليست السبب هنا."
+   "explain_ar": "ليبقى الارتفاع ثابتاً يجب أن يزيد الرفع الكلي، فيرتفع معامل الحمل وتلزم زاوية هجوم أكبر، فيقترب الجناح من الزاوية الحرجة عند سرعة أعلى. القدرة وكثافة الهواء والقلابات ليست السبب هنا.",
+   "explain_en": "To keep the altitude constant, the total lift must increase, so the load factor rises and a higher angle of attack is needed, and the wing reaches the critical angle at a higher airspeed. Power, air density and the flaps are not the cause here."
   },
   {
    "q_ar": "طائرتك أخف من الوزن الأقصى. كيف تختار سرعة الدخول في الانعطاف الحاد؟",
+   "q_en": "Your airplane is lighter than the maximum weight. How do you choose the entry airspeed for a steep turn?",
    "choices_ar": [
     "سرعة المناورة عند الوزن الأقصى دائماً، لأنها الأعلى",
     "أي سرعة في القوس الأصفر",
     "سرعة المناورة المناسبة لوزنك الفعلي من جدول IM، ولا تتجاوزها",
     "سرعة أفضل معدل صعود"
    ],
+   "choices_en": [
+    "Always the maneuvering speed at maximum weight, because it is the highest",
+    "Any airspeed in the yellow arc",
+    "The maneuvering speed appropriate for your actual weight from the IM table, without exceeding it",
+    "The best rate-of-climb speed"
+   ],
    "answer": 2,
-   "explain_ar": "سرعة المناورة تنخفض مع نقص الوزن، فالقيمة عند الوزن الأقصى قد تكون أعلى من اللازم لطائرة أخف. والقوس الأصفر للهواء الهادئ فقط، وسرعة أفضل معدل صعود ليست سرعة دخول الانعطاف الحاد."
+   "explain_ar": "سرعة المناورة تنخفض مع نقص الوزن، فالقيمة عند الوزن الأقصى قد تكون أعلى من اللازم لطائرة أخف. والقوس الأصفر للهواء الهادئ فقط، وسرعة أفضل معدل صعود ليست سرعة دخول الانعطاف الحاد.",
+   "explain_en": "The maneuvering speed decreases as the weight decreases, so the value at maximum weight may be higher than appropriate for a lighter airplane. The yellow arc is for smooth air only, and the best rate-of-climb speed is not a steep turn entry airspeed."
   },
   {
    "q_ar": "في انعطاف حاد تلاحظ أن الميلان يزيد وحده. ما السبب والتصحيح؟",
+   "q_en": "In a steep turn you notice that the bank is increasing on its own. What is the cause, and what is the correction?",
    "choices_ar": [
     "الجناح الخارجي أسرع فيصنع رفعاً أكبر؛ ثبّت الميلان بجنيح معاكس قليل",
     "الدواسة زائدة؛ اتركها تماماً",
     "القدرة زائدة؛ اسحب الخانق إلى الخمول",
     "الموازنة خاطئة؛ أدر عجلة الموازنة إلى الأمام"
    ],
+   "choices_en": [
+    "The outside wing is faster and produces more lift; hold the bank with a little opposite aileron",
+    "There is too much rudder; release it completely",
+    "There is too much power; pull the throttle to idle",
+    "The trim is wrong; roll the trim wheel forward"
+   ],
    "answer": 0,
-   "explain_ar": "هذا هو الميل إلى زيادة الميلان في الانعطاف الحاد. تثبّته بجنيح معاكس قليل مع الحفاظ على التناسق. ترك الدواسة يجعل الطيران غير متناسق، وسحب القدرة يفقد السرعة، والموازنة الأمامية تُنزل الأنف."
+   "explain_ar": "هذا هو الميل إلى زيادة الميلان في الانعطاف الحاد. تثبّته بجنيح معاكس قليل مع الحفاظ على التناسق. ترك الدواسة يجعل الطيران غير متناسق، وسحب القدرة يفقد السرعة، والموازنة الأمامية تُنزل الأنف.",
+   "explain_en": "This is the overbanking tendency in a steep turn. You hold the bank with a little opposite aileron while keeping the turn coordinated. Releasing the rudder makes the flight uncoordinated, pulling the power loses airspeed, and nose-down trim lowers the nose."
   },
   {
    "q_ar": "فقدت ارتفاعاً في انعطاف حاد. ما التصحيح الذي يصفه AFH؟",
+   "q_en": "You lost altitude in a steep turn. What correction does the AFH describe?",
    "choices_ar": [
     "اسحب المقود بقوة مع الإبقاء على الميلان",
     "أضف قلابات لزيادة الرفع",
     "زد الميلان لتنهي الانعطاف أسرع",
     "قلل الميلان أولاً، ثم ارفع الأنف، ثم أعد الميلان"
    ],
+   "choices_en": [
+    "Pull hard on the control wheel while keeping the bank",
+    "Add flaps to increase lift",
+    "Increase the bank to finish the turn sooner",
+    "Reduce the bank first, then raise the nose, then return to the bank"
+   ],
    "answer": 3,
-   "explain_ar": "السحب القوي على الميلان الحاد يشد الانعطاف ويرفع معامل الحمل وقد يقود إلى انهيار متسارع أو نزول حلزوني. تقليل الميلان أولاً يجعل السحب يرفع الأنف فعلاً. والقلابات تخفض حد معامل الحمل، وزيادة الميلان تزيد المشكلة."
+   "explain_ar": "السحب القوي على الميلان الحاد يشد الانعطاف ويرفع معامل الحمل وقد يقود إلى انهيار متسارع أو نزول حلزوني. تقليل الميلان أولاً يجعل السحب يرفع الأنف فعلاً. والقلابات تخفض حد معامل الحمل، وزيادة الميلان تزيد المشكلة.",
+   "explain_en": "Pulling hard in a steep bank tightens the turn and raises the load factor, and it can lead to an accelerated stall or a spiral dive. Reducing the bank first makes the back pressure actually raise the nose. Flaps lower the limit load factor, and increasing the bank makes the problem worse."
   },
   {
    "q_ar": "عند الخروج من الانعطاف الحاد صعدت الطائرة فوق ارتفاع الدخول. ما السبب الأرجح؟",
+   "q_en": "On the rollout from a steep turn, the airplane climbed above the entry altitude. What is the most likely cause?",
    "choices_ar": [
     "بدأت الخروج مبكراً جداً",
     "لم تخفف السحب والقدرة مع تسوية الجناحين",
     "الدواسة كانت في الجهة الخطأ",
     "القلابات كانت مرفوعة"
    ],
+   "choices_en": [
+    "You started the rollout much too early",
+    "You did not relax the back pressure and reduce the power as you leveled the wings",
+    "The rudder was on the wrong side",
+    "The flaps were up"
+   ],
    "answer": 1,
-   "explain_ar": "مع تسوية الجناحين يعود الرفع كله عمودياً، فإن بقي السحب والقدرة الإضافية صعدت الطائرة. لذلك تخفف السحب والقدرة مع الخروج. وتوقيت الخروج يؤثر في الاتجاه لا في الارتفاع، والقلابات يجب أن تكون مرفوعة أصلاً."
+   "explain_ar": "مع تسوية الجناحين يعود الرفع كله عمودياً، فإن بقي السحب والقدرة الإضافية صعدت الطائرة. لذلك تخفف السحب والقدرة مع الخروج. وتوقيت الخروج يؤثر في الاتجاه لا في الارتفاع، والقلابات يجب أن تكون مرفوعة أصلاً.",
+   "explain_en": "As the wings level, all of the lift becomes vertical again, so if the back pressure and the extra power remain, the airplane climbs. That is why you relax the back pressure and reduce the power during the rollout. The timing of the rollout affects the heading, not the altitude, and the flaps should be up in the first place."
   }
  ],
  "sources": [

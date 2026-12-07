@@ -18,26 +18,41 @@
   "أن يطبّق ترتيب الاستعادة: خفض زاوية الهجوم أولاً، ثم تسوية الجناحين، ثم القدرة، ثم التهيئة والعودة إلى المسار.",
   "أن يتجنب الانهيار الثانوي والانهيار غير المتناسق الذي قد يقود إلى دوران لولبي."
  ],
+ "objectives_en": [
+  "Explain why the power-off stall simulates the approach and landing, and why a stall can happen at any airspeed or attitude.",
+  "Recognize the signs of an impending stall in the 172S: the warning horn, the angle of attack indicator, buffeting and mushy flight controls.",
+  "Enter the power-off stall in the approach or landing configuration within the ACS standards.",
+  "Apply the recovery sequence: reduce the angle of attack first, then level the wings, then power, then the configuration and a return to the flight path.",
+  "Avoid a secondary stall and an uncoordinated stall that could lead to a spin."
+ ],
  "summary_ar": "الانهيار بتهيئة الاقتراب والهبوط في سيسنا 172S: لماذا يحدث قرب الأرض، وعلاماته، والدخول كما يطلبه ACS، وترتيب الاستعادة بخفض زاوية الهجوم أولاً، والانهيار الثانوي، ولماذا يبقى الطيران متناسقاً.",
+ "summary_en": "The stall in the approach and landing configuration in the Cessna 172S: why it happens close to the ground, its signs, the entry as the ACS requires it, the recovery sequence that reduces the angle of attack first, the secondary stall, and why the flight must stay coordinated.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "طيار في الانعطاف الأخير، القدرة قليلة والقلابات (Flaps) نازلة، والريح دفعته بعد خط المدرج. يسحب المقود ليشد الانعطاف دون أن ينتبه للسرعة. هذا الموقف بالضبط هو ما يحاكيه الانهيار بدون قدرة (Power-off stall): انهيار هوائي (Stall) بتهيئة الاقتراب أو الهبوط وقدرة منخفضة. تتدرب عليه على ارتفاع آمن حتى تتعرف عليه وتمنعه قرب الأرض.\n\nمهمة ACS (Area VII, Task B) تطلب أن تدخل الانهيار من نزول مستقر بتهيئة الاقتراب أو الهبوط، والطيران متناسق (Coordinated flight)، وأن تتعرف على علامات الانهيار الوشيك ثم تستعيد فوراً بعد اكتمال الانهيار حسب POH، ثم تتسارع إلى سرعة الصعود. نعتمد AFH الفصل 5، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "طيار في الانعطاف الأخير، القدرة قليلة والقلابات (Flaps) نازلة، والريح دفعته بعد خط المدرج. يسحب المقود ليشد الانعطاف دون أن ينتبه للسرعة. هذا الموقف بالضبط هو ما يحاكيه الانهيار بدون قدرة (Power-off stall): انهيار هوائي (Stall) بتهيئة الاقتراب أو الهبوط وقدرة منخفضة. تتدرب عليه على ارتفاع آمن حتى تتعرف عليه وتمنعه قرب الأرض.\n\nمهمة ACS (Area VII, Task B) تطلب أن تدخل الانهيار من نزول مستقر بتهيئة الاقتراب أو الهبوط، والطيران متناسق (Coordinated flight)، وأن تتعرف على علامات الانهيار الوشيك ثم تستعيد فوراً بعد اكتمال الانهيار حسب POH، ثم تتسارع إلى سرعة الصعود. نعتمد AFH الفصل 5، بكلماتنا.",
+   "text_en": "A pilot is in the final turn, with low power and the flaps down, and the wind has pushed him past the runway centerline. He pulls the control wheel to tighten the turn without paying attention to the airspeed. This exact situation is what the power-off stall simulates: a stall in the approach or landing configuration at low power. You practice it at a safe altitude so that you recognize it and prevent it close to the ground.\n\nThe ACS task (Area VII, Task B) requires you to enter the stall from a stabilized descent in the approach or landing configuration, in coordinated flight, to recognize the signs of an impending stall, then recover promptly once the stall is fully developed, as the POH specifies, and then accelerate to a climb airspeed. We rely on AFH Chapter 5, in our own words."
   },
   {
    "type": "text",
    "heading": "الانهيار وزاوية الهجوم",
-   "text": "الانهيار يحدث حين تتجاوز زاوية الهجوم (Angle of attack) الزاوية الحرجة، فينفصل الهواء عن سطح الجناح العلوي ويقل الرفع فجأة (الدرس P011). وهذا يحدث عند أي سرعة وأي وضع وأي قدرة. السرعة دليل فقط.\n\nفي 172S يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. وفي IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل. والقاعدة: الميلان يرفع معامل الحمل (Load factor) فيرفع سرعة الانهيار، ونقص الوزن يخفضها."
+   "heading_en": "The stall and the angle of attack",
+   "text": "الانهيار يحدث حين تتجاوز زاوية الهجوم (Angle of attack) الزاوية الحرجة، فينفصل الهواء عن سطح الجناح العلوي ويقل الرفع فجأة (الدرس P011). وهذا يحدث عند أي سرعة وأي وضع وأي قدرة. السرعة دليل فقط.\n\nفي 172S يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. وفي IM القسم 5 جدول لسرعات الانهيار بدون قدرة حسب القلابات والميلان وموقع مركز الثقل. والقاعدة: الميلان يرفع معامل الحمل (Load factor) فيرفع سرعة الانهيار، ونقص الوزن يخفضها.",
+   "text_en": "A stall happens when the angle of attack exceeds the critical angle, so the airflow separates from the upper surface of the wing and the lift drops suddenly (lesson P011). This can happen at any airspeed, any attitude and any power setting. The airspeed is only a guide.\n\nIn the 172S, the white arc {{fact:speed.arc_white}} begins at the stall speed with full flaps at maximum weight, and the green arc {{fact:speed.arc_green}} begins at the stall speed with the flaps up. Section 5 of the IM has a table of power-off stall speeds by flap setting, bank angle and center of gravity position. The rule: bank raises the load factor and therefore the stall speed, and a lower weight reduces it."
   },
   {
    "type": "text",
    "heading": "علامات الانهيار الوشيك",
-   "text": "صفّارة منبه الانهيار (Stall warning)، ومؤشر زاوية الهجوم (Angle of attack indicator) في الطائرات منذ {{fact:cockpit.aoa_since}}، واهتزاز في الهيكل قبل الانهيار، وأدوات تحكم رخوة، وأنف مرتفع، وصوت هواء أهدأ، ونزول يبدأ رغم سحب المقود. تعرّف عليها كلها، فقد لا تسمع المنبه في كل موقف."
+   "heading_en": "Signs of an impending stall",
+   "text": "صفّارة منبه الانهيار (Stall warning)، ومؤشر زاوية الهجوم (Angle of attack indicator) في الطائرات منذ {{fact:cockpit.aoa_since}}، واهتزاز في الهيكل قبل الانهيار، وأدوات تحكم رخوة، وأنف مرتفع، وصوت هواء أهدأ، ونزول يبدأ رغم سحب المقود. تعرّف عليها كلها، فقد لا تسمع المنبه في كل موقف.",
+   "text_en": "The stall warning horn, the angle of attack indicator in airplanes from {{fact:cockpit.aoa_since}} onward, buffeting in the airframe before the stall, mushy flight controls, a high nose, a quieter sound of the air, and a descent that begins even though you are pulling the control wheel. Learn all of them, because you may not hear the horn in every situation."
   },
   {
    "type": "steps",
    "title": "الدخول (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
+   "title_en": "Entry (in our own words; follow your instructor and your airplane's POH)",
    "items": [
     "اختر ارتفاعاً تكتمل عنده الاستعادة فوق {{fact:acs.slow_stall_min_agl}}، ونفّذ منعطفات الاستطلاع.",
     "خفّض القدرة وهيّئ الطائرة للاقتراب أو للهبوط كما يحدد المدرب، والقلابات ضمن حدود سرعتها.",
@@ -45,11 +60,20 @@
     "خفّض القدرة إلى الخمول وارفع الأنف بنعومة إلى وضع يُحدث الانهيار، وأبقِ الكرة في الوسط بالدواسة.",
     "حافظ على الاتجاه {{fact:acs.heading_tol}} في الطيران المستقيم، أو على الميلان المحدد حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}} في الانعطاف.",
     "تعرّف على العلامات، ثم استعد فوراً عند اكتمال الانهيار."
+   ],
+   "items_en": [
+    "Choose an altitude that lets the recovery be completed above {{fact:acs.slow_stall_min_agl}}, and fly clearing turns.",
+    "Reduce the power and configure the airplane for the approach or for landing as the instructor specifies, with the flaps within their airspeed limits.",
+    "Stabilize in a descent at the approach airspeed: {{fact:speed.approach_noflap}} with the flaps up, or {{fact:speed.approach_flaps30}} with full flaps, according to the IM.",
+    "Reduce the power to idle and smoothly raise the nose to an attitude that will produce the stall, keeping the ball centered with the rudder.",
+    "Maintain heading {{fact:acs.heading_tol}} in straight flight, or the specified bank of up to {{fact:acs.stall_max_bank}} within {{fact:acs.slow_stall_bank_tol}} in a turn.",
+    "Recognize the signs, then recover promptly when the stall is fully developed."
    ]
   },
   {
    "type": "steps",
    "title": "الاستعادة: المنطق كما يرتبه AFH",
+   "title_en": "Recovery: the logic as the AFH orders it",
    "items": [
     "إن كان الطيار الآلي يعمل فافصله.",
     "خفّض زاوية الهجوم: أرخِ السحب وادفع المقود حتى يتوقف المنبه وتزول العلامات، دون دفع عنيف. وأعد الموازنة نحو الأسفل إن لزم.",
@@ -57,21 +81,33 @@
     "أضف القدرة الكاملة بسلاسة، مع الدواسة اليمنى.",
     "قلل القلابات على مراحل: إلى {{fact:flaps.setting_20}} أولاً، ثم {{fact:flaps.setting_10}} بعد بدء الصعود وازدياد السرعة، ثم كاملة.",
     "عد إلى المسار: اصعد بسرعة أفضل زاوية {{fact:speed.vx_sl}} أو أفضل معدل {{fact:speed.vy_sl}}، ثم الارتفاع والاتجاه المطلوبين."
+   ],
+   "items_en": [
+    "If the autopilot is engaged, disconnect it.",
+    "Reduce the angle of attack: relax the back pressure and move the control wheel forward until the horn stops and the signs go away, without pushing abruptly. Retrim nose-down if needed.",
+    "Level the wings with ailerons and rudder together, after reducing the angle of attack.",
+    "Add full power smoothly, with right rudder.",
+    "Reduce the flaps in stages: to {{fact:flaps.setting_20}} first, then to {{fact:flaps.setting_10}} once the climb has started and the airspeed is increasing, then fully up.",
+    "Return to the flight path: climb at the best angle-of-climb speed {{fact:speed.vx_sl}} or the best rate-of-climb speed {{fact:speed.vy_sl}}, then to the required altitude and heading."
    ]
   },
   {
    "type": "diagram",
    "diagram": "stall_progression",
-   "caption": "مع ازدياد زاوية الهجوم يتقدم انفصال الهواء على الجناح حتى يقل الرفع فجأة عند الزاوية الحرجة."
+   "caption": "مع ازدياد زاوية الهجوم يتقدم انفصال الهواء على الجناح حتى يقل الرفع فجأة عند الزاوية الحرجة.",
+   "caption_en": "As the angle of attack increases, airflow separation moves forward on the wing until the lift drops suddenly at the critical angle."
   },
   {
    "type": "text",
    "heading": "الانهيار الثانوي",
-   "text": "بعد الاستعادة يريد الطالب أن يوقف فقد الارتفاع بسرعة، فيسحب المقود بقوة قبل أن تزيد السرعة كفاية، فتنهار الطائرة مرة ثانية. هذا هو الانهيار الثانوي (Secondary stall). اسحب بتدرج، وراقب المنبه والسرعة. وانتبه في الجهة الأخرى: مع الأنف المنخفض تزيد السرعة بسرعة، فلا تتجاوز حد سرعة القلابات المبسوطة."
+   "heading_en": "The secondary stall",
+   "text": "بعد الاستعادة يريد الطالب أن يوقف فقد الارتفاع بسرعة، فيسحب المقود بقوة قبل أن تزيد السرعة كفاية، فتنهار الطائرة مرة ثانية. هذا هو الانهيار الثانوي (Secondary stall). اسحب بتدرج، وراقب المنبه والسرعة. وانتبه في الجهة الأخرى: مع الأنف المنخفض تزيد السرعة بسرعة، فلا تتجاوز حد سرعة القلابات المبسوطة.",
+   "text_en": "After the recovery, the student wants to stop the loss of altitude quickly, so he pulls the control wheel hard before the airspeed has increased enough, and the airplane stalls a second time. This is the secondary stall. Pull back gradually, and watch the horn and the airspeed. And be careful on the other side too: with the nose low the airspeed builds quickly, so do not exceed the flap extended airspeed limit."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات ودفة الارتفاع والجنيح ودفة الاتجاه",
+   "label_en": "Show on the airplane: the wing, the flaps, the elevator, the aileron and the rudder",
    "parts": [
     "wing",
     "wing_flaps",
@@ -84,6 +120,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة ومؤشر الموقف والخانق وذراع القلابات وزر فصل الطيار الآلي",
+   "label_en": "Show in the cockpit: the angle of attack indicator, the airspeed tape, the attitude indicator, the throttle, the flap lever and the autopilot disconnect button",
    "panel": "nxi",
    "hotspots": [
     "aoa_indicator",
@@ -98,17 +135,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "التناسق يمنع الدوران اللولبي",
-   "text": "الانهيار مع انعراج قد يُنزل جناحاً قبل الآخر ويبدأ دوراناً لولبياً (Spin). أبقِ الكرة في الوسط، ولا تستعمل الجنيحات لرفع جناح ينخفض والجناح منهار؛ خفّض زاوية الهجوم أولاً. والدوران اللولبي (Spin) المقصود غير مسموح في الفئة العادية (Normal category)، وهذا الدرس لا يعلّم الدخول فيه؛ ارجع إلى قسم الحدود في POH والدرس P017. وأي تدريب على الانهيار يكون مع مدرب مؤهل."
+   "title_en": "Coordination prevents a spin",
+   "text": "الانهيار مع انعراج قد يُنزل جناحاً قبل الآخر ويبدأ دوراناً لولبياً (Spin). أبقِ الكرة في الوسط، ولا تستعمل الجنيحات لرفع جناح ينخفض والجناح منهار؛ خفّض زاوية الهجوم أولاً. والدوران اللولبي (Spin) المقصود غير مسموح في الفئة العادية (Normal category)، وهذا الدرس لا يعلّم الدخول فيه؛ ارجع إلى قسم الحدود في POH والدرس P017. وأي تدريب على الانهيار يكون مع مدرب مؤهل.",
+   "text_en": "A stall with yaw can drop one wing before the other and start a spin. Keep the ball centered, and do not use the ailerons to raise a dropping wing while the wing is stalled; reduce the angle of attack first. Intentional spins are not approved in the normal category, and this lesson does not teach spin entry; refer to the limitations section of the POH and lesson P017. Any stall training is done with a qualified instructor."
   },
   {
    "type": "check",
    "q_ar": "في انهيار بدون قدرة انخفض الجناح الأيسر فجأة. ما أول ما تفعله؟",
-   "a_ar": "تخفض زاوية الهجوم بإرخاء السحب ودفع المقود. بعدها تسوّي الجناحين بالجنيحات والدواسة معاً. رفع الجناح بالجنيح وهو منهار قد يزيد زاوية هجومه فيعمق الانهيار فيه."
+   "q_en": "During a power-off stall, the left wing suddenly drops. What is the first thing you do?",
+   "a_ar": "تخفض زاوية الهجوم بإرخاء السحب ودفع المقود. بعدها تسوّي الجناحين بالجنيحات والدواسة معاً. رفع الجناح بالجنيح وهو منهار قد يزيد زاوية هجومه فيعمق الانهيار فيه.",
+   "a_en": "You reduce the angle of attack by relaxing the back pressure and moving the control wheel forward. After that, you level the wings with ailerons and rudder together. Raising the wing with aileron while it is stalled can increase its angle of attack and deepen the stall on that wing."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الانهيار بدون قدرة يحاكي الاقتراب والهبوط، حين تكون القدرة قليلة والقلابات نازلة والأرض قريبة. تعرّف على علاماته، وأبقِ الطيران متناسقاً. وفي الاستعادة خفّض زاوية الهجوم أولاً، ثم سوِّ الجناحين، ثم القدرة، ثم القلابات على مراحل، ثم الصعود، واسحب بتدرج حتى لا تنهار مرة ثانية. والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Summary",
+   "text": "الانهيار بدون قدرة يحاكي الاقتراب والهبوط، حين تكون القدرة قليلة والقلابات نازلة والأرض قريبة. تعرّف على علاماته، وأبقِ الطيران متناسقاً. وفي الاستعادة خفّض زاوية الهجوم أولاً، ثم سوِّ الجناحين، ثم القدرة، ثم القلابات على مراحل، ثم الصعود، واسحب بتدرج حتى لا تنهار مرة ثانية. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "The power-off stall simulates the approach and landing, when the power is low, the flaps are down and the ground is close. Learn its signs, and keep the flight coordinated. In the recovery, reduce the angle of attack first, then level the wings, then power, then the flaps in stages, then the climb, and pull back gradually so you do not stall a second time. Your references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -163,58 +206,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي يسبب الانهيار الهوائي دائماً؟",
+   "q_en": "What always causes an aerodynamic stall?",
    "choices_ar": [
     "انخفاض السرعة تحت بداية القوس الأخضر",
     "تقليل القدرة إلى الخمول",
     "إنزال القلابات الكاملة",
     "تجاوز زاوية الهجوم الحرجة"
    ],
+   "choices_en": [
+    "An airspeed below the start of the green arc",
+    "Reducing the power to idle",
+    "Extending full flaps",
+    "Exceeding the critical angle of attack"
+   ],
    "answer": 3,
-   "explain_ar": "الانهيار سببه زاوية الهجوم، ويحدث عند أي سرعة أو وضع أو قدرة. بداية القوس الأخضر سرعة انهيار في ظرف واحد فقط، والقدرة والقلابات تغيّران سرعة الانهيار ولا تسببانه."
+   "explain_ar": "الانهيار سببه زاوية الهجوم، ويحدث عند أي سرعة أو وضع أو قدرة. بداية القوس الأخضر سرعة انهيار في ظرف واحد فقط، والقدرة والقلابات تغيّران سرعة الانهيار ولا تسببانه.",
+   "explain_en": "The stall is caused by the angle of attack, and it happens at any airspeed, attitude or power setting. The start of the green arc is a stall speed under one condition only, and power and flaps change the stall speed but do not cause the stall."
   },
   {
    "q_ar": "ما أول خطوة في استعادة الانهيار حسب AFH، بعد فصل الطيار الآلي إن كان يعمل؟",
+   "q_en": "According to the AFH, what is the first step in stall recovery, after disconnecting the autopilot if it is engaged?",
    "choices_ar": [
     "خفض زاوية الهجوم",
     "إضافة القدرة الكاملة",
     "تسوية الجناحين بالجنيحات",
     "سحب القلابات كاملة"
    ],
+   "choices_en": [
+    "Reduce the angle of attack",
+    "Add full power",
+    "Level the wings with the ailerons",
+    "Retract the flaps fully"
+   ],
    "answer": 0,
-   "explain_ar": "الجناح لا يستعيد الرفع حتى تنخفض زاوية الهجوم تحت الحرجة. القدرة وحدها قد لا تكسر الانهيار، والجنيحات قبل خفض الزاوية قد تعمق الانهيار في أحد الجناحين، وسحب القلابات يقلل الرفع."
+   "explain_ar": "الجناح لا يستعيد الرفع حتى تنخفض زاوية الهجوم تحت الحرجة. القدرة وحدها قد لا تكسر الانهيار، والجنيحات قبل خفض الزاوية قد تعمق الانهيار في أحد الجناحين، وسحب القلابات يقلل الرفع.",
+   "explain_en": "The wing does not regain lift until the angle of attack drops below the critical angle. Power alone may not break the stall, ailerons before reducing the angle can deepen the stall on one wing, and retracting the flaps reduces the lift."
   },
   {
    "q_ar": "بعد استعادة انهيار سحب طالب المقود بقوة ليوقف النزول، فصفر المنبه وانهارت الطائرة مجدداً. ما اسم هذا؟",
+   "q_en": "After recovering from a stall, a student pulled the control wheel hard to stop the descent, the horn sounded and the airplane stalled again. What is this called?",
    "choices_ar": [
     "انهيار متقاطع الأوامر",
     "الانهيار الثانوي",
     "نزول حلزوني",
     "انهيار مع القدرة"
    ],
+   "choices_en": [
+    "A cross-controlled stall",
+    "A secondary stall",
+    "A spiral dive",
+    "A power-on stall"
+   ],
    "answer": 1,
-   "explain_ar": "الانهيار الثانوي يحدث حين يُسحب المقود بقوة قبل أن تكفي السرعة بعد الاستعادة. علاجه الوقائي سحب متدرج مع مراقبة المنبه والسرعة. الانهيار متقاطع الأوامر سببه دواسة وجنيح متعاكسان."
+   "explain_ar": "الانهيار الثانوي يحدث حين يُسحب المقود بقوة قبل أن تكفي السرعة بعد الاستعادة. علاجه الوقائي سحب متدرج مع مراقبة المنبه والسرعة. الانهيار متقاطع الأوامر سببه دواسة وجنيح متعاكسان.",
+   "explain_en": "A secondary stall happens when the control wheel is pulled hard before the airspeed is sufficient after the recovery. The way to prevent it is gradual back pressure while watching the horn and the airspeed. A cross-controlled stall is caused by opposing rudder and aileron."
   },
   {
    "q_ar": "لماذا لا تُسحب القلابات الكاملة دفعة واحدة أثناء الاستعادة؟",
+   "q_en": "Why are full flaps not retracted all at once during the recovery?",
    "choices_ar": [
     "لأن محرك القلابات بطيء",
     "لأن ذلك يزيد المقاومة",
     "لأن الرفع يقل فجأة فقد تفقد ارتفاعاً أو تنهار من جديد",
     "لأن القلابات لا تتحرك والقدرة كاملة"
    ],
+   "choices_en": [
+    "Because the flap motor is slow",
+    "Because that increases the drag",
+    "Because the lift drops suddenly, so you may lose altitude or stall again",
+    "Because the flaps do not move when the power is at full"
+   ],
    "answer": 2,
-   "explain_ar": "القلابات تزيد الرفع عند السرعة المنخفضة، فسحبها كاملة قبل أن تزيد السرعة يقلل الرفع فجأة. لذلك تُقلل على مراحل. وسحبها يقلل المقاومة لا يزيدها."
+   "explain_ar": "القلابات تزيد الرفع عند السرعة المنخفضة، فسحبها كاملة قبل أن تزيد السرعة يقلل الرفع فجأة. لذلك تُقلل على مراحل. وسحبها يقلل المقاومة لا يزيدها.",
+   "explain_en": "Flaps increase the lift at low airspeed, so retracting them fully before the airspeed increases reduces the lift suddenly. That is why they are reduced in stages. Retracting them reduces the drag; it does not increase it."
   },
   {
    "q_ar": "في انهيار أثناء انعطاف بتهيئة الهبوط، ما الذي يقلل احتمال تحوله إلى دوران لولبي؟",
+   "q_en": "In a stall during a turn in the landing configuration, what reduces the chance of it developing into a spin?",
    "choices_ar": [
     "استعمال الجنيح لرفع الجناح المنخفض فوراً",
     "إضافة دواسة في جهة الانعطاف لإنهائه أسرع",
     "زيادة السحب حتى يتوقف المنبه",
     "إبقاء الطيران متناسقاً وخفض زاوية الهجوم أولاً"
    ],
+   "choices_en": [
+    "Using the aileron to raise the low wing immediately",
+    "Adding rudder in the direction of the turn to finish it sooner",
+    "Increasing the back pressure until the horn stops",
+    "Keeping the flight coordinated and reducing the angle of attack first"
+   ],
    "answer": 3,
-   "explain_ar": "الدوران اللولبي يحتاج انهياراً وانعراجاً معاً. التناسق يمنع الانعراج، وخفض زاوية الهجوم يكسر الانهيار. الجنيح على جناح منهار قد يعمق انهياره، والدواسة الزائدة تصنع انعراجاً، والسحب يزيد زاوية الهجوم."
+   "explain_ar": "الدوران اللولبي يحتاج انهياراً وانعراجاً معاً. التناسق يمنع الانعراج، وخفض زاوية الهجوم يكسر الانهيار. الجنيح على جناح منهار قد يعمق انهياره، والدواسة الزائدة تصنع انعراجاً، والسحب يزيد زاوية الهجوم.",
+   "explain_en": "A spin needs a stall and yaw together. Coordination prevents the yaw, and reducing the angle of attack breaks the stall. Aileron on a stalled wing can deepen its stall, excessive rudder creates yaw, and back pressure increases the angle of attack."
   }
  ],
  "sources": [

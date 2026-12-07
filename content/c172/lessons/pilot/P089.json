@@ -18,26 +18,41 @@
   "أن يشرح لماذا يحتاج الطيران الأبطأ قدرة أكبر، ولماذا تكون أدوات التحكم أقل فعالية.",
   "أن يخرج من الطيران البطيء إلى السرعة العادية بالترتيب الصحيح."
  ],
+ "objectives_en": [
+  "Define slow flight as the ACS describes it, and recognize the signs of an approaching stall in the 172S.",
+  "Enter slow flight in the required configuration, extending the flaps within their airspeed limits.",
+  "Maintain altitude, heading and airspeed in straight flight, turns, climbs and descents without setting off the stall warning.",
+  "Explain why slower flight needs more power, and why the flight controls are less effective.",
+  "Recover from slow flight to normal airspeed in the correct order."
+ ],
  "summary_ar": "كيف تطير سيسنا 172S على سرعة قريبة من الانهيار دون أن تنهار: تعريف ACS للطيران البطيء، والدخول والتهيئة، والتحكم بالقدرة والوضع، والانعطافات الخفيفة، والخروج الصحيح، ونظام ESP، والأخطاء الشائعة.",
+ "summary_en": "How to fly the Cessna 172S at an airspeed close to the stall without stalling: the ACS definition of slow flight, the entry and configuration, controlling power and attitude, shallow turns, the correct recovery, the ESP system, and the common errors.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في كل إقلاع وهبوط تطير ببطء قرب الأرض. هناك تكون أدوات التحكم أقل فعالية، والطائرة أقرب إلى الانهيار الهوائي (Stall). الطيران البطيء (Slow flight) يعلّمك أن تعرف هذه المنطقة بيدك وأذنك وعينك، فتتعرف عليها قبل أن تصلها دون قصد.\n\nيصفه ACS (Area VII, Task A) بأنه سرعة إن زدت بعدها زاوية الهجوم أو معامل الحمل (Load factor) أو نقصت القدرة ظهر إنذار الانهيار. والمطلوب أن تطير مستقيماً ومنعطفاً وصاعداً ونازلاً بالتهيئة التي يحددها الفاحص، دون أن يظهر إنذار الانهيار. نعتمد AFH الفصل 5 وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في كل إقلاع وهبوط تطير ببطء قرب الأرض. هناك تكون أدوات التحكم أقل فعالية، والطائرة أقرب إلى الانهيار الهوائي (Stall). الطيران البطيء (Slow flight) يعلّمك أن تعرف هذه المنطقة بيدك وأذنك وعينك، فتتعرف عليها قبل أن تصلها دون قصد.\n\nيصفه ACS (Area VII, Task A) بأنه سرعة إن زدت بعدها زاوية الهجوم أو معامل الحمل (Load factor) أو نقصت القدرة ظهر إنذار الانهيار. والمطلوب أن تطير مستقيماً ومنعطفاً وصاعداً ونازلاً بالتهيئة التي يحددها الفاحص، دون أن يظهر إنذار الانهيار. نعتمد AFH الفصل 5 وIM، بكلماتنا.",
+   "text_en": "On every takeoff and landing you fly slowly close to the ground. There the flight controls are less effective, and the airplane is closer to a stall. Slow flight teaches you to know this region with your hands, your ears and your eyes, so that you recognize it before you reach it unintentionally.\n\nThe ACS (Area VII, Task A) describes it as an airspeed at which any further increase in angle of attack or load factor, or reduction in power, would result in a stall warning. You are required to fly straight, turning, climbing and descending in the configuration the examiner specifies, without a stall warning. We rely on AFH Chapter 5 and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "ماذا تلاحظ قرب الانهيار؟",
-   "text": "الطائرة في الطيران البطيء على زاوية هجوم (Angle of attack) كبيرة. تلاحظ أن أدوات التحكم رخوة وتحتاج حركة أكبر لنتيجة أقل، وأن صوت الهواء أهدأ، والأنف أعلى من المعتاد. ومنبه الانهيار (Stall warning) في 172S صفّارة هوائية تبدأ قبل الانهيار بهامش صغير من السرعة يذكره IM (الدرس P025). وفي الطائرات منذ {{fact:cockpit.aoa_since}} يريك مؤشر زاوية الهجوم (Angle of attack indicator) الهامش بالتدريج.\n\nوعلى شريط السرعة يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات (Flaps) الكاملة والوزن الأقصى، ويبدأ القوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. لكن سرعتك في الطيران البطيء تعتمد على الوزن والتهيئة والميلان، فاعتمد على علامات زاوية الهجوم لا على رقم تحفظه."
+   "heading_en": "What do you notice close to the stall?",
+   "text": "الطائرة في الطيران البطيء على زاوية هجوم (Angle of attack) كبيرة. تلاحظ أن أدوات التحكم رخوة وتحتاج حركة أكبر لنتيجة أقل، وأن صوت الهواء أهدأ، والأنف أعلى من المعتاد. ومنبه الانهيار (Stall warning) في 172S صفّارة هوائية تبدأ قبل الانهيار بهامش صغير من السرعة يذكره IM (الدرس P025). وفي الطائرات منذ {{fact:cockpit.aoa_since}} يريك مؤشر زاوية الهجوم (Angle of attack indicator) الهامش بالتدريج.\n\nوعلى شريط السرعة يبدأ القوس الأبيض {{fact:speed.arc_white}} عند سرعة الانهيار بالقلابات (Flaps) الكاملة والوزن الأقصى، ويبدأ القوس الأخضر {{fact:speed.arc_green}} عند سرعة الانهيار بلا قلابات. لكن سرعتك في الطيران البطيء تعتمد على الوزن والتهيئة والميلان، فاعتمد على علامات زاوية الهجوم لا على رقم تحفظه.",
+   "text_en": "In slow flight the airplane is at a high angle of attack. You notice that the flight controls feel mushy and need larger movements for a smaller result, that the sound of the air is quieter, and that the nose is higher than usual. The stall warning in the 172S is an air-operated horn that sounds a small airspeed margin before the stall, as stated in the IM (lesson P025). In airplanes from {{fact:cockpit.aoa_since}} onward, the angle of attack indicator shows you the margin gradually.\n\nOn the airspeed tape, the white arc {{fact:speed.arc_white}} begins at the stall speed with full flaps at maximum weight, and the green arc {{fact:speed.arc_green}} begins at the stall speed with the flaps up. But your airspeed in slow flight depends on the weight, the configuration and the bank, so rely on the angle of attack cues, not on a number you memorize."
   },
   {
    "type": "text",
    "heading": "لماذا تحتاج قدرة أكبر لتطير أبطأ؟",
-   "text": "مع نقص السرعة يجب أن تزيد زاوية الهجوم ليبقى الرفع مساوياً للوزن، فتكبر المقاومة المستحثة (Induced drag). في هذه المنطقة تحتاج قدرة أكبر لتبقى على ارتفاعك كلما أبطأت (الدرس P085). لذلك تصحح الارتفاع أساساً بالقدرة، والسرعة أساساً بوضع الأنف، والاثنان يعملان معاً.\n\nوالقدرة العالية مع السرعة المنخفضة تزيد ميول الانعطاف لليسار (الدرس P014)، فتحتاج دواسة يمنى واضحة ليبقى مؤشر الانزلاق في الوسط."
+   "heading_en": "Why do you need more power to fly slower?",
+   "text": "مع نقص السرعة يجب أن تزيد زاوية الهجوم ليبقى الرفع مساوياً للوزن، فتكبر المقاومة المستحثة (Induced drag). في هذه المنطقة تحتاج قدرة أكبر لتبقى على ارتفاعك كلما أبطأت (الدرس P085). لذلك تصحح الارتفاع أساساً بالقدرة، والسرعة أساساً بوضع الأنف، والاثنان يعملان معاً.\n\nوالقدرة العالية مع السرعة المنخفضة تزيد ميول الانعطاف لليسار (الدرس P014)، فتحتاج دواسة يمنى واضحة ليبقى مؤشر الانزلاق في الوسط.",
+   "text_en": "As the airspeed decreases, the angle of attack must increase to keep the lift equal to the weight, so the induced drag grows. In this region, the slower you fly, the more power you need to hold your altitude (lesson P085). That is why you correct the altitude mainly with power and the airspeed mainly with the nose attitude, and the two work together.\n\nHigh power at low airspeed increases the left-turning tendencies (lesson P014), so you need noticeable right rudder to keep the slip/skid indicator centered."
   },
   {
    "type": "steps",
    "title": "الدخول والطيران (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
+   "title_en": "Entry and flight (in our own words; follow your instructor and your airplane's POH)",
    "items": [
     "اختر ارتفاعاً تكتمل عنده المناورة فوق {{fact:acs.slow_stall_min_agl}}، ونفّذ منعطفات الاستطلاع.",
     "خفّض القدرة، وأمسك الارتفاع برفع الأنف تدريجياً مع نقص السرعة.",
@@ -45,27 +60,41 @@
     "قبل أن تبلغ السرعة المطلوبة أضف قدرة لتثبت الارتفاع، واضغط الدواسة اليمنى، واضبط الموازنة.",
     "انعطف بميلان خفيف ومتناسق: الميلان يرفع معامل الحمل وسرعة الانهيار.",
     "للصعود أضف قدرة، وللنزول خفّضها، وأمسك السرعة بوضع الأنف."
+   ],
+   "items_en": [
+    "Choose an altitude that lets the maneuver be completed above {{fact:acs.slow_stall_min_agl}}, and fly clearing turns.",
+    "Reduce the power, and hold the altitude by gradually raising the nose as the airspeed decreases.",
+    "Extend the flaps for the required configuration: to {{fact:flaps.setting_10}} with the airspeed below {{fact:speed.vfe_10}}, and beyond that with the airspeed below {{fact:speed.vfe_10_30}}.",
+    "Before the airspeed reaches the target, add power to hold the altitude, press the right rudder pedal, and trim.",
+    "Turn with a shallow, coordinated bank: bank raises the load factor and the stall speed.",
+    "To climb, add power; to descend, reduce it; and hold the airspeed with the nose attitude."
    ]
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "معايير ACS",
-   "text": "الارتفاع {{fact:acs.altitude_tol}}، والاتجاه {{fact:acs.heading_tol}}، والسرعة {{fact:acs.slow_flight_speed_tol}}، والميلان المحدد {{fact:acs.slow_stall_bank_tol}}، ودون إنذار انهيار. لاحظ أن السرعة لا يُسمح لها أن تنقص عن المطلوب."
+   "title_en": "ACS standards",
+   "text": "الارتفاع {{fact:acs.altitude_tol}}، والاتجاه {{fact:acs.heading_tol}}، والسرعة {{fact:acs.slow_flight_speed_tol}}، والميلان المحدد {{fact:acs.slow_stall_bank_tol}}، ودون إنذار انهيار. لاحظ أن السرعة لا يُسمح لها أن تنقص عن المطلوب.",
+   "text_en": "Altitude {{fact:acs.altitude_tol}}, heading {{fact:acs.heading_tol}}, airspeed {{fact:acs.slow_flight_speed_tol}}, the specified bank {{fact:acs.slow_stall_bank_tol}}, and no stall warning. Note that the airspeed is not allowed to drop below the target."
   },
   {
    "type": "text",
    "heading": "الخروج",
-   "text": "للخروج أضف القدرة الكاملة بسلاسة، وأخفض الأنف بما يحفظ الارتفاع، وتوقع انعراجاً نحو اليسار فاضغط الدواسة اليمنى. ثم اسحب القلابات على مراحل، إلى {{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة، مع ازدياد السرعة، فالسحب المفاجئ يقلل الرفع فتنزل الطائرة. ثم خفّض القدرة إلى قدرة الطيران المستوي واضبط الموازنة. ترتيب القلابات هنا تطبيق للمبدأ نفسه في إعادة المحاولة (الدرس P084)، وتسلسل مدرستك هو المرجع."
+   "heading_en": "Recovery",
+   "text": "للخروج أضف القدرة الكاملة بسلاسة، وأخفض الأنف بما يحفظ الارتفاع، وتوقع انعراجاً نحو اليسار فاضغط الدواسة اليمنى. ثم اسحب القلابات على مراحل، إلى {{fact:flaps.setting_20}} ثم {{fact:flaps.setting_10}} ثم كاملة، مع ازدياد السرعة، فالسحب المفاجئ يقلل الرفع فتنزل الطائرة. ثم خفّض القدرة إلى قدرة الطيران المستوي واضبط الموازنة. ترتيب القلابات هنا تطبيق للمبدأ نفسه في إعادة المحاولة (الدرس P084)، وتسلسل مدرستك هو المرجع.",
+   "text_en": "To recover, add full power smoothly, lower the nose enough to hold the altitude, and expect a yaw to the left, so press the right rudder pedal. Then retract the flaps in stages, to {{fact:flaps.setting_20}}, then {{fact:flaps.setting_10}}, then fully, as the airspeed increases, because retracting them suddenly reduces the lift and the airplane sinks. Then reduce the power to level-flight power and trim. The flap sequence here applies the same principle as in a go-around (lesson P084), and your school's procedure is the reference."
   },
   {
    "type": "diagram",
    "diagram": "airfoil_aoa",
-   "caption": "في الطيران البطيء يعمل الجناح بزاوية هجوم كبيرة قريبة من الزاوية الحرجة."
+   "caption": "في الطيران البطيء يعمل الجناح بزاوية هجوم كبيرة قريبة من الزاوية الحرجة.",
+   "caption_en": "In slow flight the wing works at a high angle of attack, close to the critical angle."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات ودفة الارتفاع ودفة الاتجاه والجنيح",
+   "label_en": "Show on the airplane: the wing, the flaps, the elevator, the rudder and the aileron",
    "parts": [
     "wing",
     "wing_flaps",
@@ -78,6 +107,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة ومؤشر زاوية الهجوم ومؤشر الموقف وشريط الارتفاع والخانق وذراع القلابات",
+   "label_en": "Show in the cockpit: the airspeed tape, the angle of attack indicator, the attitude indicator, the altitude tape, the throttle and the flap lever",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -93,17 +123,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "منبه الانهيار ونظام ESP",
-   "text": "إن صفّر منبه الانهيار فخفض زاوية الهجوم فوراً بإرخاء السحب، وأضف قدرة. لا تسحب المقود لتمسك الارتفاع وأنت تسمع الصفير. وفي الطائرات المزودة بنظام ESP تعمل حماية السرعة المنخفضة تحت {{fact:esp.low_speed_protection}}، فقد تشعر بدفع خفيف للأنف نحو الأسفل. تعرّف على سلوكه من ملحق POH ومدربك، ولا تعتمد عليه بدل مراقبتك."
+   "title_en": "The stall warning and the ESP system",
+   "text": "إن صفّر منبه الانهيار فخفض زاوية الهجوم فوراً بإرخاء السحب، وأضف قدرة. لا تسحب المقود لتمسك الارتفاع وأنت تسمع الصفير. وفي الطائرات المزودة بنظام ESP تعمل حماية السرعة المنخفضة تحت {{fact:esp.low_speed_protection}}، فقد تشعر بدفع خفيف للأنف نحو الأسفل. تعرّف على سلوكه من ملحق POH ومدربك، ولا تعتمد عليه بدل مراقبتك.",
+   "text_en": "If the stall warning sounds, reduce the angle of attack immediately by relaxing the back pressure, and add power. Do not pull the control wheel to hold the altitude while you hear the horn. In airplanes equipped with ESP, low-speed protection works below {{fact:esp.low_speed_protection}}, so you may feel a light nose-down push. Learn how it behaves from the POH supplement and your instructor, and do not rely on it in place of your own monitoring."
   },
   {
    "type": "check",
    "q_ar": "في الطيران البطيء المستقيم بدأ الارتفاع ينقص والسرعة صحيحة. ما التصحيح الأساسي؟",
-   "a_ar": "أضف قدرة. رفع الأنف وحده يرفع زاوية الهجوم والمقاومة فتنقص السرعة وتقترب من الانهيار. القدرة تصحح الارتفاع، ووضع الأنف يمسك السرعة."
+   "q_en": "In straight slow flight, the altitude has started to decrease while the airspeed is correct. What is the primary correction?",
+   "a_ar": "أضف قدرة. رفع الأنف وحده يرفع زاوية الهجوم والمقاومة فتنقص السرعة وتقترب من الانهيار. القدرة تصحح الارتفاع، ووضع الأنف يمسك السرعة.",
+   "a_en": "Add power. Raising the nose alone increases the angle of attack and the drag, so the airspeed decreases and you get closer to the stall. Power corrects the altitude, and the nose attitude holds the airspeed."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "إنزال القلابات فوق حد سرعتها. ونسيان الدواسة اليمنى. وتصحيح الارتفاع بالمقود وحده. وميلان زائد في الانعطاف فيصفر المنبه. والتحديق في شريط السرعة. والخروج بسحب القلابات دفعة واحدة. والطيران البطيء أقل من الارتفاع الآمن.\n\nالخلاصة: الطيران البطيء منطقة قريبة من الانهيار تتعرف عليها بالإحساس والصوت والأجهزة. القدرة للارتفاع، والوضع للسرعة، والدواسة اليمنى للتناسق، والميلان خفيف. وتخرج بقدرة كاملة ثم قلابات على مراحل. والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Common errors and summary",
+   "text": "إنزال القلابات فوق حد سرعتها. ونسيان الدواسة اليمنى. وتصحيح الارتفاع بالمقود وحده. وميلان زائد في الانعطاف فيصفر المنبه. والتحديق في شريط السرعة. والخروج بسحب القلابات دفعة واحدة. والطيران البطيء أقل من الارتفاع الآمن.\n\nالخلاصة: الطيران البطيء منطقة قريبة من الانهيار تتعرف عليها بالإحساس والصوت والأجهزة. القدرة للارتفاع، والوضع للسرعة، والدواسة اليمنى للتناسق، والميلان خفيف. وتخرج بقدرة كاملة ثم قلابات على مراحل. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "Extending the flaps above their airspeed limit. Forgetting right rudder. Correcting the altitude with the control wheel alone. Too much bank in a turn, so the warning horn sounds. Staring at the airspeed tape. Recovering by retracting the flaps all at once. Practicing slow flight below a safe altitude.\n\nIn summary: slow flight is a region close to the stall that you recognize by feel, sound and the instruments. Power for altitude, attitude for airspeed, right rudder for coordination, and a shallow bank. You recover with full power, then the flaps in stages. Your references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -158,58 +194,98 @@
  "quiz": [
   {
    "q_ar": "كيف يصف ACS سرعة الطيران البطيء؟",
+   "q_en": "How does the ACS describe the slow flight airspeed?",
    "choices_ar": [
     "أقل سرعة تبقى فيها الطائرة قادرة على الصعود بالقدرة الكاملة",
     "سرعة الانهيار تماماً مع صوت المنبه المستمر",
     "سرعة إن زدت بعدها زاوية الهجوم أو معامل الحمل أو نقصت القدرة ظهر إنذار الانهيار",
     "بداية القوس الأخضر دائماً"
    ],
+   "choices_en": [
+    "The lowest airspeed at which the airplane can still climb at full power",
+    "Exactly the stall speed, with the horn sounding continuously",
+    "An airspeed at which any further increase in angle of attack or load factor, or reduction in power, would result in a stall warning",
+    "Always the start of the green arc"
+   ],
    "answer": 2,
-   "explain_ar": "التعريف مبني على هامش الإنذار لا على رقم ثابت، والمطلوب أن تطير دون أن يظهر الإنذار. بداية القوس الأخضر سرعة انهيار عند الوزن الأقصى بلا قلابات، ولا تناسب كل تهيئة ووزن."
+   "explain_ar": "التعريف مبني على هامش الإنذار لا على رقم ثابت، والمطلوب أن تطير دون أن يظهر الإنذار. بداية القوس الأخضر سرعة انهيار عند الوزن الأقصى بلا قلابات، ولا تناسب كل تهيئة ووزن.",
+   "explain_en": "The definition is based on the warning margin, not on a fixed number, and you are required to fly without the warning appearing. The start of the green arc is a stall speed at maximum weight with the flaps up, and it does not fit every configuration and weight."
   },
   {
    "q_ar": "في الطيران البطيء تريد أن تبقى على ارتفاعك وأنت تبطئ أكثر. ماذا تحتاج؟",
+   "q_en": "In slow flight you want to hold your altitude while slowing down further. What do you need?",
    "choices_ar": [
     "قدرة أكبر، لأن المقاومة المستحثة تكبر مع زاوية الهجوم",
     "قدرة أقل، لأن السرعة أقل",
     "لا تغيير في القدرة",
     "سحب القلابات"
    ],
+   "choices_en": [
+    "More power, because induced drag grows with the angle of attack",
+    "Less power, because the airspeed is lower",
+    "No change in power",
+    "Retracting the flaps"
+   ],
    "answer": 0,
-   "explain_ar": "في منطقة الأمر المعكوس يحتاج الطيران الأبطأ قدرة أكبر لأن المقاومة المستحثة تزيد مع زاوية الهجوم. وسحب القلابات في هذه السرعة يقلل الرفع فتنزل الطائرة أو تقترب من الانهيار."
+   "explain_ar": "في منطقة الأمر المعكوس يحتاج الطيران الأبطأ قدرة أكبر لأن المقاومة المستحثة تزيد مع زاوية الهجوم. وسحب القلابات في هذه السرعة يقلل الرفع فتنزل الطائرة أو تقترب من الانهيار.",
+   "explain_en": "In the region of reversed command, slower flight needs more power because induced drag increases with the angle of attack. Retracting the flaps at this airspeed reduces the lift, so the airplane sinks or gets closer to the stall."
   },
   {
    "q_ar": "سمعت منبه الانهيار أثناء انعطاف في الطيران البطيء. ما التصرف الصحيح؟",
+   "q_en": "You heard the stall warning during a turn in slow flight. What is the correct action?",
    "choices_ar": [
     "زيادة السحب لإمساك الارتفاع",
     "إرخاء السحب لخفض زاوية الهجوم، وإضافة قدرة، وتقليل الميلان",
     "زيادة الميلان لإنهاء الانعطاف أسرع",
     "إنزال قلابات إضافية فوراً"
    ],
+   "choices_en": [
+    "Increase the back pressure to hold the altitude",
+    "Relax the back pressure to reduce the angle of attack, add power, and reduce the bank",
+    "Increase the bank to finish the turn sooner",
+    "Extend more flaps immediately"
+   ],
    "answer": 1,
-   "explain_ar": "المنبه يقول إن زاوية الهجوم قريبة من الحرجة. خفضها أولاً، ثم أضف قدرة وقلل الميلان لأن الميلان يرفع معامل الحمل وسرعة الانهيار. زيادة السحب أو الميلان تقربك من الانهيار المتسارع."
+   "explain_ar": "المنبه يقول إن زاوية الهجوم قريبة من الحرجة. خفضها أولاً، ثم أضف قدرة وقلل الميلان لأن الميلان يرفع معامل الحمل وسرعة الانهيار. زيادة السحب أو الميلان تقربك من الانهيار المتسارع.",
+   "explain_en": "The warning tells you the angle of attack is close to critical. Reduce it first, then add power and reduce the bank, because bank raises the load factor and the stall speed. Increasing the back pressure or the bank brings you closer to an accelerated stall."
   },
   {
    "q_ar": "لماذا تحتاج دواسة يمنى واضحة في الطيران البطيء بقدرة عالية؟",
+   "q_en": "Why do you need noticeable right rudder in slow flight at high power?",
    "choices_ar": [
     "لأن القلابات تدير الطائرة نحو اليمين",
     "لأن منبه الانهيار في الجناح الأيسر",
     "لأن الدواسة اليمنى ترفع الأنف",
     "لأن ميول الانعطاف لليسار تزيد مع القدرة العالية والسرعة المنخفضة"
    ],
+   "choices_en": [
+    "Because the flaps turn the airplane to the right",
+    "Because the stall warning is in the left wing",
+    "Because the right rudder pedal raises the nose",
+    "Because the left-turning tendencies increase with high power and low airspeed"
+   ],
    "answer": 3,
-   "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة أقوى مع القدرة العالية وزاوية الهجوم الكبيرة، وأدوات التحكم أقل فعالية في السرعة المنخفضة، فتلزم دواسة يمنى أكبر للتناسق."
+   "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة أقوى مع القدرة العالية وزاوية الهجوم الكبيرة، وأدوات التحكم أقل فعالية في السرعة المنخفضة، فتلزم دواسة يمنى أكبر للتناسق.",
+   "explain_en": "Torque reaction, spiraling slipstream and asymmetric propeller loading are stronger at high power and a high angle of attack, and the flight controls are less effective at low airspeed, so more right rudder is needed for coordination."
   },
   {
    "q_ar": "ما الطريقة الصحيحة للخروج من الطيران البطيء بالقلابات الكاملة؟",
+   "q_en": "What is the correct way to recover from slow flight with full flaps?",
    "choices_ar": [
     "سحب القلابات كاملة أولاً ثم إضافة القدرة",
     "خفض الأنف بقوة لزيادة السرعة بسرعة",
     "القدرة الكاملة، ثم الأنف بما يحفظ الارتفاع والدواسة اليمنى، ثم القلابات على مراحل مع ازدياد السرعة",
     "تقليل القدرة حتى تستقر السرعة"
    ],
+   "choices_en": [
+    "Retract the flaps fully first, then add power",
+    "Lower the nose firmly to gain airspeed quickly",
+    "Full power, then the nose set to hold the altitude with right rudder, then the flaps in stages as the airspeed increases",
+    "Reduce the power until the airspeed stabilizes"
+   ],
    "answer": 2,
-   "explain_ar": "القدرة أولاً تعطي الطاقة، والقلابات تُسحب على مراحل حتى لا ينقص الرفع فجأة. سحبها أولاً قد يُنزل الطائرة أو يقربها من الانهيار، وخفض الأنف بقوة يفقد الارتفاع."
+   "explain_ar": "القدرة أولاً تعطي الطاقة، والقلابات تُسحب على مراحل حتى لا ينقص الرفع فجأة. سحبها أولاً قد يُنزل الطائرة أو يقربها من الانهيار، وخفض الأنف بقوة يفقد الارتفاع.",
+   "explain_en": "Power first provides the energy, and the flaps are retracted in stages so that the lift does not drop suddenly. Retracting them first can make the airplane sink or bring it closer to the stall, and lowering the nose firmly loses altitude."
   }
  ],
  "sources": [

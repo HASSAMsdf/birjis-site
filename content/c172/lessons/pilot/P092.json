@@ -6,7 +6,13 @@
  "order": 92,
  "title_ar": "المناورات بالأجهزة واستعادة الأوضاع غير الطبيعية",
  "title_en": "Basic instrument maneuvers and unusual attitudes",
- "acs": ["VIII.A", "VIII.B", "VIII.C", "VIII.D", "VIII.E"],
+ "acs": [
+  "VIII.A",
+  "VIII.B",
+  "VIII.C",
+  "VIII.D",
+  "VIII.E"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -16,169 +22,348 @@
   "أن يطبّق ترتيب الاستعادة الصحيح لكل منهما دون تجاوز حدود السرعة ومعامل الحمل.",
   "أن يتعرف على سلوك شاشة الطيران الرئيسية والأجهزة الاحتياطية في الأوضاع الحادة وعند فقد الموقف."
  ],
+ "objectives_en": [
+  "Explain why a private pilot trains in flight by reference to instruments, and that the goal is to get out of the cloud or dust, not to continue in it.",
+  "Apply the instrument cross-check and the principle of attitude plus power equals performance in straight-and-level flight, climbs, descents and turns to a heading.",
+  "Distinguish a nose-high unusual attitude from a nose-low one by reading the performance instruments.",
+  "Apply the correct recovery sequence for each one without exceeding the airspeed and load factor limits.",
+  "Recognize how the primary flight display and the standby instruments behave in extreme attitudes and when attitude information is lost."
+ ],
  "summary_ar": "المناورات الأساسية بالأجهزة في سيسنا 172S بنمط G1000 NXi: المسح المتقاطع، والطيران المستقيم والصعود والنزول والانعطاف إلى اتجاه، والخروج من الغيم أو الغبار، واستعادة الأوضاع ذات الأنف المرتفع والمنخفض بالترتيب الصحيح.",
+ "summary_en": "Basic instrument maneuvers in the Cessna 172S with a G1000 NXi-style panel: the instrument cross-check, straight-and-level flight, climbs, descents and turns to a heading, getting out of cloud or dust, and recovering from nose-high and nose-low attitudes in the correct order.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "عصر يوم صيفي تطير فوق الصحراء، ويرتفع الغبار ببطء حتى يختفي الأفق. لا غيمة أمامك، لكنك لا ترى شيئاً خارج الطائرة. بعد قليل تشعر أن الجناحين مستويان، والحقيقة أن الطائرة تميل وتنزل. هذا موقف الدخول غير المقصود في ظروف الطيران بالأجهزة (Inadvertent VFR flight into IMC)، وهو من أخطر ما يواجه الطيار الخاص.\n\nالطيار الخاص لا يحمل تأهيل الطيران بالأجهزة، فالهدف من هذا التدريب أن يحافظ على السيطرة وقتاً كافياً ليخرج إلى ظروف الرؤية، غالباً بالعودة من حيث أتى، وبمساعدة المراقبة الجوية. نعتمد مهام ACS في Area VIII، وAFH في فصليه الخامس والثامن عشر، وIFH، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "عصر يوم صيفي تطير فوق الصحراء، ويرتفع الغبار ببطء حتى يختفي الأفق. لا غيمة أمامك، لكنك لا ترى شيئاً خارج الطائرة. بعد قليل تشعر أن الجناحين مستويان، والحقيقة أن الطائرة تميل وتنزل. هذا موقف الدخول غير المقصود في ظروف الطيران بالأجهزة (Inadvertent VFR flight into IMC)، وهو من أخطر ما يواجه الطيار الخاص.\n\nالطيار الخاص لا يحمل تأهيل الطيران بالأجهزة، فالهدف من هذا التدريب أن يحافظ على السيطرة وقتاً كافياً ليخرج إلى ظروف الرؤية، غالباً بالعودة من حيث أتى، وبمساعدة المراقبة الجوية. نعتمد مهام ACS في Area VIII، وAFH في فصليه الخامس والثامن عشر، وIFH، بكلماتنا.",
+   "text_en": "On a summer afternoon you are flying over the desert, and the dust slowly rises until the horizon disappears. There is no cloud ahead of you, but you cannot see anything outside the airplane. After a while you feel that the wings are level, when in fact the airplane is banking and descending. This is inadvertent VFR flight into IMC, one of the most dangerous situations a private pilot can face.\n\nA private pilot does not hold an instrument rating, so the goal of this training is to keep control long enough to get out into visual conditions, usually by turning back the way you came, with help from air traffic control. We rely on the ACS tasks in Area VIII, on chapters five and eighteen of the AFH, and on the IFH, in our own words."
   },
   {
    "type": "text",
    "heading": "ثلاث مهارات: المسح والتفسير والتحكم",
-   "text": "المسح المتقاطع للأجهزة (Instrument cross-check) يعني أن تنقل عينك باستمرار بين الأجهزة، ومركزه مؤشر الموقف (Attitude indicator): تنظر إليه، ثم إلى جهاز أداء، ثم تعود إليه. ثم التفسير: ماذا تقول القراءات معاً؟ ثم التحكم: تغيير صغير في الوضع أو القدرة، والانتظار حتى يظهر أثره.\n\nالقاعدة: الوضع مع القدرة يساوي الأداء. اضبط وضع المقدمة والميلان على مؤشر الموقف، واضبط القدرة، ثم راقب أجهزة الأداء: شريط السرعة، وشريط الارتفاع، ومؤشر السرعة العمودية، ومؤشر الوضع الأفقي. وفي نمط G1000 NXi-style يُظهر سهم الاتجاه (Trend vector) على شريطي السرعة والارتفاع إلى أين تتجه القراءة، فيكشف التغيير مبكراً.\n\nأخطاء المسح ثلاثة: التحديق في جهاز واحد، وإهمال جهاز، والثقة الزائدة بجهاز واحد دون تأكيده من غيره."
+   "heading_en": "Three skills: scan, interpret, control",
+   "text": "المسح المتقاطع للأجهزة (Instrument cross-check) يعني أن تنقل عينك باستمرار بين الأجهزة، ومركزه مؤشر الموقف (Attitude indicator): تنظر إليه، ثم إلى جهاز أداء، ثم تعود إليه. ثم التفسير: ماذا تقول القراءات معاً؟ ثم التحكم: تغيير صغير في الوضع أو القدرة، والانتظار حتى يظهر أثره.\n\nالقاعدة: الوضع مع القدرة يساوي الأداء. اضبط وضع المقدمة والميلان على مؤشر الموقف، واضبط القدرة، ثم راقب أجهزة الأداء: شريط السرعة، وشريط الارتفاع، ومؤشر السرعة العمودية، ومؤشر الوضع الأفقي. وفي نمط G1000 NXi-style يُظهر سهم الاتجاه (Trend vector) على شريطي السرعة والارتفاع إلى أين تتجه القراءة، فيكشف التغيير مبكراً.\n\nأخطاء المسح ثلاثة: التحديق في جهاز واحد، وإهمال جهاز، والثقة الزائدة بجهاز واحد دون تأكيده من غيره.",
+   "text_en": "The instrument cross-check means moving your eyes continuously between the instruments, centered on the attitude indicator: you look at it, then at a performance instrument, then back to it. Then you interpret: what do the readings say together? Then you control: a small change in attitude or power, and you wait until its effect shows.\n\nThe rule: attitude plus power equals performance. Set the pitch and bank on the attitude indicator, set the power, then watch the performance instruments: the airspeed tape, the altitude tape, the vertical speed indicator and the horizontal situation indicator. On a G1000 NXi-style display, the trend vector on the airspeed and altitude tapes shows where the reading is heading, so it reveals a change early.\n\nThere are three scanning errors: fixating on one instrument, omitting an instrument, and relying too much on one instrument without confirming it with the others."
   },
   {
    "type": "steps",
    "title": "المناورات الأساسية (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
+   "title_en": "The basic maneuvers (in our own words; follow your instructor and your airplane's POH)",
    "items": [
     "الطيران المستقيم المستوي: الجناحان مستويان على مؤشر الموقف، والمقدمة على وضع الطيران المستوي المعروف، وقدرة الطيران المعتادة، ثم الموازنة. صحّح انحراف الارتفاع والاتجاه بتغييرات صغيرة.",
     "الصعود بسرعة ثابتة: ارفع المقدمة إلى وضع الصعود المعروف وزد القدرة إلى قدرة الصعود، ثم صحّح الوضع قليلاً حتى تثبت السرعة، ووازن.",
     "النزول بسرعة ثابتة: خفّض القدرة، وأمسك السرعة بوضع المقدمة، ووازن. وقبل الارتفاع المطلوب ابدأ التسوية وأعد القدرة.",
     "الانعطاف إلى اتجاه: انعطاف بالمعدل القياسي (Standard-rate turn) {{fact:phak.standard_rate}} بميلان صغير، مع ضغط خفيف للخلف لتحفظ الارتفاع. ابدأ الخروج قبل الاتجاه المطلوب بقليل.",
     "الخروج من الغيم أو الغبار: انعطاف هادئ بالمعدل القياسي نصف دورة نحو آخر مكان كانت فيه الرؤية جيدة، ثم اطلب المساعدة من المراقبة الجوية."
+   ],
+   "items_en": [
+    "Straight-and-level flight: wings level on the attitude indicator, the nose at the known level-flight attitude, normal cruise power, then trim. Correct any deviation in altitude and heading with small changes.",
+    "Constant-airspeed climb: raise the nose to the known climb attitude and increase the power to climb power, then adjust the attitude slightly until the airspeed holds steady, and trim.",
+    "Constant-airspeed descent: reduce the power, hold the airspeed with the nose attitude, and trim. Before reaching the desired altitude, start the level-off and restore the power.",
+    "Turn to a heading: a standard-rate turn, {{fact:phak.standard_rate}}, with a small bank, with light back pressure to hold the altitude. Start the rollout a little before the desired heading.",
+    "Getting out of cloud or dust: a gentle standard-rate turn through half a circle toward the last place where the visibility was good, then ask air traffic control for help."
    ]
   },
   {
    "type": "text",
    "heading": "الوضع غير الطبيعي: اعرف اتجاه المقدمة أولاً",
-   "text": "الوضع غير الطبيعي (Unusual attitude) ميلان أو وضع مقدمة لا تحتاجهما في الطيران العادي. أسبابه تشتت الانتباه، والتوهان المكاني (Spatial disorientation)، والاضطراب، والموازنة الخاطئة. وفي التدريب يضع المدرب الطائرة فيه وعيناك مغمضتان، ثم يسلمك القيادة.\n\nلا تبدأ بتحريك المقود قبل أن تعرف: السرعة تتناقص والارتفاع يزيد يعني أن المقدمة مرتفعة. والسرعة تتزايد والارتفاع ينقص يعني أن المقدمة منخفضة. وفي الأوضاع الحادة جداً تُظهر شاشة الطيران الرئيسية علامات حمراء تشير نحو الأفق، وتخفي بعض المعلومات لتبقى الصورة واضحة. وإن ظهرت علامة X حمراء على الموقف فانتقل إلى الجهاز الاحتياطي (الدرس P036)."
+   "heading_en": "Unusual attitudes: first know where the nose is",
+   "text": "الوضع غير الطبيعي (Unusual attitude) ميلان أو وضع مقدمة لا تحتاجهما في الطيران العادي. أسبابه تشتت الانتباه، والتوهان المكاني (Spatial disorientation)، والاضطراب، والموازنة الخاطئة. وفي التدريب يضع المدرب الطائرة فيه وعيناك مغمضتان، ثم يسلمك القيادة.\n\nلا تبدأ بتحريك المقود قبل أن تعرف: السرعة تتناقص والارتفاع يزيد يعني أن المقدمة مرتفعة. والسرعة تتزايد والارتفاع ينقص يعني أن المقدمة منخفضة. وفي الأوضاع الحادة جداً تُظهر شاشة الطيران الرئيسية علامات حمراء تشير نحو الأفق، وتخفي بعض المعلومات لتبقى الصورة واضحة. وإن ظهرت علامة X حمراء على الموقف فانتقل إلى الجهاز الاحتياطي (الدرس P036).",
+   "text_en": "An unusual attitude is a bank or nose attitude that you do not need in normal flight. Its causes include distraction, spatial disorientation, turbulence and incorrect trim. In training, the instructor puts the airplane in one while your eyes are closed, then hands the controls back to you.\n\nDo not start moving the controls before you know: airspeed decreasing and altitude increasing means the nose is high. Airspeed increasing and altitude decreasing means the nose is low. In very extreme attitudes, the primary flight display shows red chevrons pointing toward the horizon, and it removes some information to keep the picture clear. If a red X appears over the attitude display, switch to the standby instrument (lesson P036)."
   },
   {
    "type": "steps",
    "title": "استعادة المقدمة المرتفعة والسرعة تتناقص",
+   "title_en": "Recovery from nose high with decreasing airspeed",
    "items": [
     "افصل الطيار الآلي إن كان يعمل.",
     "خفّض المقدمة بضغط المقود إلى الأمام لتخفض زاوية الهجوم وتمنع الانهيار، وزد القدرة حسب الحاجة في الوقت نفسه تقريباً.",
     "سوِّ الجناحين بالجنيحات والدواسة معاً، والكرة في الوسط.",
     "عد إلى الطيران المستقيم المستوي، ثم إلى الارتفاع والاتجاه المطلوبين."
+   ],
+   "items_en": [
+    "Disconnect the autopilot if it is engaged.",
+    "Lower the nose with forward pressure on the control wheel to reduce the angle of attack and prevent a stall, and add power as needed at about the same time.",
+    "Level the wings with ailerons and rudder together, with the ball centered.",
+    "Return to straight-and-level flight, then to the desired altitude and heading."
    ]
   },
   {
    "type": "steps",
    "title": "استعادة المقدمة المنخفضة والسرعة تتزايد",
+   "title_en": "Recovery from nose low with increasing airspeed",
    "items": [
     "افصل الطيار الآلي إن كان يعمل، وخفّض القدرة لتمنع زيادة السرعة.",
     "سوِّ الجناحين أولاً بتنسيق. السحب والطائرة مائلة يضيّق الانعطاف ويزيد معامل الحمل (Load factor)، وهذا هو النزول الحلزوني (Spiral dive).",
     "بعد تسوية الجناحين ارفع المقدمة بسلاسة إلى الأفق، دون سحب عنيف، فحد معامل الحمل في الفئة العادية والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}}.",
     "راقب السرعة: لا تتجاوز {{fact:speed.vne}} أبداً، ولا تطِر فوق {{fact:speed.vno}} إلا في هواء هادئ.",
     "حين تستقر الطائرة أعد القدرة المعتادة ووازن."
+   ],
+   "items_en": [
+    "Disconnect the autopilot if it is engaged, and reduce the power to stop the airspeed from increasing.",
+    "Level the wings first, with coordinated controls. Pulling back while the airplane is banked tightens the turn and increases the load factor, and this is the spiral dive.",
+    "After the wings are level, raise the nose smoothly to the horizon without pulling abruptly, because the limit load factor in the normal category with the flaps up is {{fact:load.normal_pos_flaps_up}}.",
+    "Watch the airspeed: never exceed {{fact:speed.vne}}, and do not fly above {{fact:speed.vno}} except in smooth air.",
+    "When the airplane is stabilized, restore normal power and trim."
    ]
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "معامل الحمل يزيد مع الميلان، والسحب في انعطاف حاد يزيده أكثر؛ لذلك تُسوّى الجناحان قبل رفع المقدمة."
+   "caption": "معامل الحمل يزيد مع الميلان، والسحب في انعطاف حاد يزيده أكثر؛ لذلك تُسوّى الجناحان قبل رفع المقدمة.",
+   "caption_en": "The load factor increases with bank, and pulling back in a steep turn increases it even more; that is why the wings are leveled before the nose is raised."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف وشريطا السرعة والارتفاع ومؤشر الوضع الأفقي والأجهزة الاحتياطية",
+   "label_en": "Show in the cockpit: the attitude indicator, the airspeed and altitude tapes, the horizontal situation indicator and the standby instruments",
    "panel": "nxi",
-   "hotspots": ["attitude", "airspeed_tape", "altitude_tape", "hsi", "standby_gi275", "standby_2017_2022", "throttle", "ap_trim_disconnect"]
+   "hotspots": [
+    "attitude",
+    "airspeed_tape",
+    "altitude_tape",
+    "hsi",
+    "standby_gi275",
+    "standby_2017_2022",
+    "throttle",
+    "ap_trim_disconnect"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دفة الارتفاع والجنيحات ودفة الاتجاه وعجلة التحكم والدواسات",
-   "parts": ["elevator", "aileron", "rudder", "control_wheel", "rudder_pedals"],
+   "label_en": "Show on the airplane: the elevator, the ailerons, the rudder, the control wheel and the rudder pedals",
+   "parts": [
+    "elevator",
+    "aileron",
+    "rudder",
+    "control_wheel",
+    "rudder_pedals"
+   ],
    "mode": "focus"
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "صدّق الأجهزة لا جسمك",
-   "text": "بلا أفق ظاهر تخدعك الأذن الداخلية: قد تشعر بالاستواء والطائرة تميل وتنزل في حلزون متسارع. لا تقم بحركات حادة، وثبّت الجناحين على مؤشر الموقف، واطلب المساعدة. وفي الطائرات المزودة بنظام الحماية ESP قد تشعر بقوة خفيفة على المقود نحو الوضع الطبيعي، وهي مساعدة لا بديل عنك. ولا تتدرب على هذه المناورات إلا مع مدرب، وبنظارة تحجب الرؤية في جو صحو، لا في غيم حقيقي."
+   "title_en": "Believe the instruments, not your body",
+   "text": "بلا أفق ظاهر تخدعك الأذن الداخلية: قد تشعر بالاستواء والطائرة تميل وتنزل في حلزون متسارع. لا تقم بحركات حادة، وثبّت الجناحين على مؤشر الموقف، واطلب المساعدة. وفي الطائرات المزودة بنظام الحماية ESP قد تشعر بقوة خفيفة على المقود نحو الوضع الطبيعي، وهي مساعدة لا بديل عنك. ولا تتدرب على هذه المناورات إلا مع مدرب، وبنظارة تحجب الرؤية في جو صحو، لا في غيم حقيقي.",
+   "text_en": "Without a visible horizon, your inner ear deceives you: you may feel level while the airplane is banking and descending in an accelerating spiral. Do not make abrupt movements, hold the wings level on the attitude indicator, and ask for help. In airplanes equipped with the ESP protection system, you may feel a light force on the control wheel toward a normal attitude; it is an aid, not a substitute for you. Practice these maneuvers only with an instructor, wearing a view-limiting device in clear weather, not in real cloud."
   },
   {
    "type": "check",
    "q_ar": "السرعة تتزايد بسرعة والارتفاع ينقص والطائرة مائلة كثيراً. ما أول ما تفعله بالمقود؟",
-   "a_ar": "بعد تخفيض القدرة: تسوية الجناحين بتنسيق قبل رفع المقدمة. السحب والطائرة مائلة يضيّق الحلزون ويزيد معامل الحمل."
+   "q_en": "The airspeed is increasing quickly, the altitude is decreasing and the airplane is in a steep bank. What is the first thing you do with the control wheel?",
+   "a_ar": "بعد تخفيض القدرة: تسوية الجناحين بتنسيق قبل رفع المقدمة. السحب والطائرة مائلة يضيّق الحلزون ويزيد معامل الحمل.",
+   "a_en": "After reducing the power: level the wings with coordinated controls before raising the nose. Pulling back while the airplane is banked tightens the spiral and increases the load factor."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "التحديق في جهاز واحد؛ وتحريك المقود قبل معرفة اتجاه المقدمة؛ والسحب قبل تسوية الجناحين في المقدمة المنخفضة؛ ونسيان القدرة؛ والتصحيح الكبير المتأخر بدل الصغير المبكر؛ وتأخير طلب المساعدة.\n\nالخلاصة: الوضع مع القدرة يساوي الأداء، ومؤشر الموقف مركز المسح. في المقدمة المرتفعة خفّض المقدمة وزد القدرة ثم سوِّ الجناحين. وفي المقدمة المنخفضة خفّض القدرة وسوِّ الجناحين ثم ارفع المقدمة بلطف. وأفضل استعادة ألا تدخل الغيم أصلاً، والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Common errors and summary",
+   "text": "التحديق في جهاز واحد؛ وتحريك المقود قبل معرفة اتجاه المقدمة؛ والسحب قبل تسوية الجناحين في المقدمة المنخفضة؛ ونسيان القدرة؛ والتصحيح الكبير المتأخر بدل الصغير المبكر؛ وتأخير طلب المساعدة.\n\nالخلاصة: الوضع مع القدرة يساوي الأداء، ومؤشر الموقف مركز المسح. في المقدمة المرتفعة خفّض المقدمة وزد القدرة ثم سوِّ الجناحين. وفي المقدمة المنخفضة خفّض القدرة وسوِّ الجناحين ثم ارفع المقدمة بلطف. وأفضل استعادة ألا تدخل الغيم أصلاً، والمرجع مدربك وPOH طائرتك.",
+   "text_en": "Fixating on one instrument; moving the controls before knowing where the nose is; pulling back before leveling the wings in a nose-low attitude; forgetting the power; making a large late correction instead of a small early one; and waiting too long to ask for help.\n\nIn summary: attitude plus power equals performance, and the attitude indicator is the center of the scan. With the nose high, lower the nose and add power, then level the wings. With the nose low, reduce the power and level the wings, then raise the nose gently. The best recovery is never to enter the cloud in the first place, and your references are your instructor and your airplane's POH."
   }
  ],
- "key_terms": ["attitude_flying", "instrument_cross_check", "unusual_attitude", "inadvertent_imc", "spatial_disorientation", "standard_rate_turn", "trend_vector", "spiral_dive", "load_factor", "standby_instruments", "partial_panel", "esp"],
- "facts_used": ["phak.standard_rate", "load.normal_pos_flaps_up", "speed.vne", "speed.vno"],
- "parts": ["elevator", "aileron", "rudder", "control_wheel", "rudder_pedals", "g1000_displays_gi275", "pitot_static"],
- "cockpit": ["attitude", "airspeed_tape", "altitude_tape", "hsi", "standby_gi275", "standby_2017_2022", "throttle", "ap_trim_disconnect", "pfd"],
+ "key_terms": [
+  "attitude_flying",
+  "instrument_cross_check",
+  "unusual_attitude",
+  "inadvertent_imc",
+  "spatial_disorientation",
+  "standard_rate_turn",
+  "trend_vector",
+  "spiral_dive",
+  "load_factor",
+  "standby_instruments",
+  "partial_panel",
+  "esp"
+ ],
+ "facts_used": [
+  "phak.standard_rate",
+  "load.normal_pos_flaps_up",
+  "speed.vne",
+  "speed.vno"
+ ],
+ "parts": [
+  "elevator",
+  "aileron",
+  "rudder",
+  "control_wheel",
+  "rudder_pedals",
+  "g1000_displays_gi275",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "attitude",
+  "airspeed_tape",
+  "altitude_tape",
+  "hsi",
+  "standby_gi275",
+  "standby_2017_2022",
+  "throttle",
+  "ap_trim_disconnect",
+  "pfd"
+ ],
  "quiz": [
   {
    "q_ar": "ما هدف تدريب الطيار الخاص على المناورات بالأجهزة؟",
+   "q_en": "What is the goal of training a private pilot in instrument maneuvers?",
    "choices_ar": [
     "أن يطير رحلات كاملة داخل الغيم دون تأهيل",
     "أن يحافظ على السيطرة ويخرج إلى ظروف الرؤية إن دخل الغيم أو الغبار دون قصد",
     "أن يستغني عن الأجهزة الاحتياطية",
     "أن يتدرب على الهبوط دون رؤية المدرج"
    ],
+   "choices_en": [
+    "To fly complete trips inside cloud without a rating",
+    "To keep control and get out into visual conditions after inadvertently entering cloud or dust",
+    "To do without the standby instruments",
+    "To practice landing without seeing the runway"
+   ],
    "answer": 1,
-   "explain_ar": "الطيار الخاص بلا تأهيل أجهزة لا يطير في الغيم عمداً. التدريب يعطيه ما يكفي ليحافظ على السيطرة ويخرج بانعطاف هادئ وبمساعدة المراقبة."
+   "explain_ar": "الطيار الخاص بلا تأهيل أجهزة لا يطير في الغيم عمداً. التدريب يعطيه ما يكفي ليحافظ على السيطرة ويخرج بانعطاف هادئ وبمساعدة المراقبة.",
+   "explain_en": "A private pilot without an instrument rating does not fly into cloud intentionally. The training gives the pilot enough to keep control and get out with a gentle turn and help from air traffic control."
   },
   {
    "q_ar": "شريط السرعة يتناقص بسرعة وشريط الارتفاع يزيد. ما الوضع على الأرجح؟",
+   "q_en": "The airspeed tape is decreasing quickly and the altitude tape is increasing. What is the most likely attitude?",
    "choices_ar": [
     "مقدمة مرتفعة",
     "مقدمة منخفضة",
     "طيران مستقيم مستوٍ في هواء هادئ",
     "انعطاف متناسق بالمعدل القياسي دون تغيير في المقدمة"
    ],
+   "choices_en": [
+    "Nose high",
+    "Nose low",
+    "Straight-and-level flight in smooth air",
+    "A coordinated standard-rate turn with no change in pitch"
+   ],
    "answer": 0,
-   "explain_ar": "نقص السرعة مع زيادة الارتفاع علامة المقدمة المرتفعة. أما المقدمة المنخفضة فتعطي العكس: سرعة تزيد وارتفاعاً ينقص."
+   "explain_ar": "نقص السرعة مع زيادة الارتفاع علامة المقدمة المرتفعة. أما المقدمة المنخفضة فتعطي العكس: سرعة تزيد وارتفاعاً ينقص.",
+   "explain_en": "Decreasing airspeed with increasing altitude is the sign of a nose-high attitude. A nose-low attitude gives the opposite: increasing airspeed and decreasing altitude."
   },
   {
    "q_ar": "في استعادة المقدمة المنخفضة والطائرة مائلة كثيراً، لماذا تُسوّى الجناحان قبل رفع المقدمة؟",
+   "q_en": "When recovering from a nose-low attitude with the airplane in a steep bank, why are the wings leveled before the nose is raised?",
    "choices_ar": [
     "لأن تسوية الجناحين تخفض السرعة وحدها إلى الصفر",
     "لأن رفع المقدمة أولاً يعطل مؤشر الموقف",
     "لأن الدواسة لا تعمل والطائرة مائلة",
     "لأن السحب والطائرة مائلة يضيّق الانعطاف ويزيد معامل الحمل وقد يقود إلى نزول حلزوني"
    ],
+   "choices_en": [
+    "Because leveling the wings brings the airspeed down to zero on its own",
+    "Because raising the nose first disables the attitude indicator",
+    "Because the rudder does not work while the airplane is banked",
+    "Because pulling back while the airplane is banked tightens the turn, increases the load factor and can lead to a spiral dive"
+   ],
    "answer": 3,
-   "explain_ar": "مع الميلان يتجه جزء من الرفع جانباً، فالسحب يزيد معدل الانعطاف ومعامل الحمل بدل أن يرفع المقدمة. بعد تسوية الجناحين يرفع السحب اللطيف المقدمة مباشرة."
+   "explain_ar": "مع الميلان يتجه جزء من الرفع جانباً، فالسحب يزيد معدل الانعطاف ومعامل الحمل بدل أن يرفع المقدمة. بعد تسوية الجناحين يرفع السحب اللطيف المقدمة مباشرة.",
+   "explain_en": "In a bank, part of the lift points sideways, so pulling back increases the rate of turn and the load factor instead of raising the nose. After the wings are level, gentle back pressure raises the nose directly."
   },
   {
    "q_ar": "دخلت غباراً كثيفاً واختفى الأفق. أي تصرف هو الأنسب؟",
+   "q_en": "You flew into thick dust and the horizon disappeared. Which action is most appropriate?",
    "choices_ar": [
     "النزول بسرعة لترى الأرض",
     "الاستمرار في المسار نفسه على أمل أن ينتهي الغبار",
     "تثبيت الجناحين على مؤشر الموقف، ثم انعطاف هادئ بالمعدل القياسي نحو آخر رؤية جيدة، وطلب المساعدة",
     "انعطاف حاد سريع للخروج بأقصر وقت"
    ],
+   "choices_en": [
+    "Descend quickly so you can see the ground",
+    "Continue on the same course hoping the dust will end",
+    "Hold the wings level on the attitude indicator, then make a gentle standard-rate turn toward the last good visibility, and ask for help",
+    "Make a quick steep turn to get out in the shortest time"
+   ],
    "answer": 2,
-   "explain_ar": "الحركات الحادة والنزول دون مرجع يزيدان خطر التوهان وفقد السيطرة قرب الأرض. الانعطاف الهادئ بالمعدل القياسي يعيدك نحو الرؤية والطائرة تحت السيطرة."
+   "explain_ar": "الحركات الحادة والنزول دون مرجع يزيدان خطر التوهان وفقد السيطرة قرب الأرض. الانعطاف الهادئ بالمعدل القياسي يعيدك نحو الرؤية والطائرة تحت السيطرة.",
+   "explain_en": "Abrupt maneuvers and descending without a reference increase the risk of disorientation and loss of control close to the ground. A gentle standard-rate turn takes you back toward visibility with the airplane under control."
   },
   {
    "q_ar": "ظهرت علامة X حمراء على مؤشر الموقف في الشاشة. ما مرجعك للموقف الآن؟",
+   "q_en": "A red X has appeared over the attitude indicator on the display. What is your attitude reference now?",
    "choices_ar": [
     "البوصلة المغناطيسية وحدها",
     "الجهاز الاحتياطي، والأفق الخارجي إن كان ظاهراً",
     "شريط الارتفاع وحده",
     "الشاشة نفسها بعد إطفاء المفتاح الرئيسي وتشغيله"
    ],
+   "choices_en": [
+    "The magnetic compass alone",
+    "The standby instrument, and the outside horizon if it is visible",
+    "The altitude tape alone",
+    "The same display after cycling the master switch off and on"
+   ],
    "answer": 1,
-   "explain_ar": "علامة X تعني أن الشاشة فقدت بيانات الموقف، فتنتقل إلى الجهاز الاحتياطي وإلى الأفق الخارجي إن وُجد. البوصلة لا تعطي الموقف، وإطفاء المفتاح الرئيسي لا يصلح نظام الموقف."
+   "explain_ar": "علامة X تعني أن الشاشة فقدت بيانات الموقف، فتنتقل إلى الجهاز الاحتياطي وإلى الأفق الخارجي إن وُجد. البوصلة لا تعطي الموقف، وإطفاء المفتاح الرئيسي لا يصلح نظام الموقف.",
+   "explain_en": "A red X means the display has lost attitude data, so you switch to the standby instrument and to the outside horizon if there is one. The compass does not give attitude, and turning off the master switch does not fix the attitude system."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VIII, Tasks A–E (Basic Instrument Maneuvers: straight-and-level, constant airspeed climbs and descents, turns to headings, recovery from unusual flight attitudes)"},
-  {"id": "AFH", "loc": "Chapter 5 (Maintaining Aircraft Control: upset prevention and recovery; nose-high and nose-low recovery)"},
-  {"id": "AFH", "loc": "Chapter 18 (Emergency Procedures: inadvertent VFR flight into IMC) (verify)"},
-  {"id": "IFH", "loc": "Chapters 6–7 (Airplane Attitude Instrument Flying; Airplane Basic Flight Maneuvers: unusual attitudes and recoveries) (verify chapters)"},
-  {"id": "PHAK8", "loc": "Chapter 8 (electronic flight displays, trend vectors, standard-rate turn)"},
-  {"id": "PHAK", "loc": "Chapter 17 (spatial disorientation)"},
-  {"id": "IM", "loc": "Section 2 (airspeed and maneuver load factor limits)"},
-  {"id": "CRG", "loc": "PFD: extreme attitude indications; ESP (facts only)"}
+  {
+   "id": "ACS",
+   "loc": "Area VIII, Tasks A–E (Basic Instrument Maneuvers: straight-and-level, constant airspeed climbs and descents, turns to headings, recovery from unusual flight attitudes)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5 (Maintaining Aircraft Control: upset prevention and recovery; nose-high and nose-low recovery)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (Emergency Procedures: inadvertent VFR flight into IMC) (verify)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapters 6–7 (Airplane Attitude Instrument Flying; Airplane Basic Flight Maneuvers: unusual attitudes and recoveries) (verify chapters)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8 (electronic flight displays, trend vectors, standard-rate turn)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17 (spatial disorientation)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (airspeed and maneuver load factor limits)"
+  },
+  {
+   "id": "CRG",
+   "loc": "PFD: extreme attitude indications; ESP (facts only)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "ربط الدرس بمهام ACS في Area VIII من Task A إلى Task E (المستقيم المستوي، والصعود والنزول بسرعة ثابتة، والانعطاف إلى اتجاه، واستعادة الأوضاع غير الطبيعية).", "reason": "ترقيم المهام من الذاكرة لـFAA-S-ACS-6C؛ تحقق منه في نص ACS."},
-  {"claim_ar": "ترتيب الاستعادة: في المقدمة المرتفعة خفض المقدمة وزيادة القدرة معاً تقريباً ثم تسوية الجناحين؛ وفي المقدمة المنخفضة خفض القدرة ثم تسوية الجناحين ثم رفع المقدمة.", "reason": "ملخص من الذاكرة لـIFH (الفصل 7) وAFH الفصل 5؛ تحقق من الصياغة ومن تفضيل AFH لخفض زاوية الهجوم أولاً في المقدمة المرتفعة."},
-  {"claim_ar": "في الأوضاع الحادة تُظهر شاشة الطيران الرئيسية علامات حمراء تشير نحو الأفق، وتخفي بعض المعلومات لتبقى الصورة واضحة.", "reason": "سلوك معروف عموماً في نمط G1000؛ حدود الميلان ووضع المقدمة التي يبدأ عندها ذلك في 172S NXi لم تُطابَق مع CRG فلم تُذكر."},
-  {"claim_ar": "نظام الحماية ESP يضع قوة خفيفة على المقود نحو الوضع الطبيعي في الطائرات المزودة به.", "reason": "وصف عام متسق مع الدرس P034؛ سنة إدخاله (esp.introduced) وحدوده لم يُتحقق منها في CRG وملحق POH."},
-  {"claim_ar": "أرقام فصول IFH (الفصلان 6 و7) وموضع الدخول غير المقصود في ظروف الطيران بالأجهزة في AFH الفصل 18.", "reason": "مواضع الفصول من الذاكرة؛ تحقق في FAA-H-8083-15B وFAA-H-8083-3C."},
-  {"claim_ar": "حدود السرعة {{fact:speed.vne}} و{{fact:speed.vno}} ومعامل الحمل {{fact:load.normal_pos_flaps_up}}.", "reason": "من IM إصدار 2004؛ مطابقتها لـPOH طائرات NXi الحالية قيد التحقق حسب حزمة الكاتب."}
+  {
+   "claim_ar": "ربط الدرس بمهام ACS في Area VIII من Task A إلى Task E (المستقيم المستوي، والصعود والنزول بسرعة ثابتة، والانعطاف إلى اتجاه، واستعادة الأوضاع غير الطبيعية).",
+   "reason": "ترقيم المهام من الذاكرة لـFAA-S-ACS-6C؛ تحقق منه في نص ACS."
+  },
+  {
+   "claim_ar": "ترتيب الاستعادة: في المقدمة المرتفعة خفض المقدمة وزيادة القدرة معاً تقريباً ثم تسوية الجناحين؛ وفي المقدمة المنخفضة خفض القدرة ثم تسوية الجناحين ثم رفع المقدمة.",
+   "reason": "ملخص من الذاكرة لـIFH (الفصل 7) وAFH الفصل 5؛ تحقق من الصياغة ومن تفضيل AFH لخفض زاوية الهجوم أولاً في المقدمة المرتفعة."
+  },
+  {
+   "claim_ar": "في الأوضاع الحادة تُظهر شاشة الطيران الرئيسية علامات حمراء تشير نحو الأفق، وتخفي بعض المعلومات لتبقى الصورة واضحة.",
+   "reason": "سلوك معروف عموماً في نمط G1000؛ حدود الميلان ووضع المقدمة التي يبدأ عندها ذلك في 172S NXi لم تُطابَق مع CRG فلم تُذكر."
+  },
+  {
+   "claim_ar": "نظام الحماية ESP يضع قوة خفيفة على المقود نحو الوضع الطبيعي في الطائرات المزودة به.",
+   "reason": "وصف عام متسق مع الدرس P034؛ سنة إدخاله (esp.introduced) وحدوده لم يُتحقق منها في CRG وملحق POH."
+  },
+  {
+   "claim_ar": "أرقام فصول IFH (الفصلان 6 و7) وموضع الدخول غير المقصود في ظروف الطيران بالأجهزة في AFH الفصل 18.",
+   "reason": "مواضع الفصول من الذاكرة؛ تحقق في FAA-H-8083-15B وFAA-H-8083-3C."
+  },
+  {
+   "claim_ar": "حدود السرعة {{fact:speed.vne}} و{{fact:speed.vno}} ومعامل الحمل {{fact:load.normal_pos_flaps_up}}.",
+   "reason": "من IM إصدار 2004؛ مطابقتها لـPOH طائرات NXi الحالية قيد التحقق حسب حزمة الكاتب."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"
