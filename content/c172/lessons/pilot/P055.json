@@ -124,7 +124,7 @@
    "heading": "خلاصة",
    "heading_en": "Summary",
    "text": "مثلث الرياح يربط اتجاه الطائرة وسرعتها الحقيقية بالريح، فيعطيك المسار الأرضي والسرعة الأرضية. وجّه المقدمة نحو جهة الريح، وتوقع سرعة أرضية أقل مع المكوّن الأمامي. حُلّ المثلث بالاتجاهات الحقيقية، وتحقق من معقولية النتيجة، وقارن الريح المحسوبة في الجو بالتنبؤ.",
-   "text_en": "The wind triangle links the airplane's heading and true airspeed with the wind, giving you the ground track and the groundspeed. Point the nose toward the side of the wind, and expect a lower groundspeed with a headwind component. Solve the triangle with true directions, check that the result is reasonable, and compare the wind computed in flight with the forecast."
+   "text_en": "The wind triangle links the airplane's heading and true airspeed with the wind, giving you the ground track and the groundspeed. Point the nose toward the side the wind is coming from, and expect a lower groundspeed with a headwind component. Solve the triangle with true directions, check that the result is reasonable, and compare the wind computed in flight with the forecast."
   }
  ],
  "key_terms": [
