@@ -29,7 +29,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "يقلع طالب في صباح رطب وغطاء أنبوب بيتو ما زال في مكانه. على المدرج لا يتحرك شريط السرعة، فيوقف الإقلاع ويتعلم الدرس رخيصاً. غيره لم ينتبه إلا في الهواء، وطار دون سرعة يثق بها.\n\nنشرح هنا نظام البيتو والضغط الساكن (Pitot-static system, ATA 34) في 172S، وتسخين البيتو، والمصدر البديل، معتمدين PHAK الفصل 8 ودليل المعلومات IM، بكلماتنا. أما الأجهزة نفسها فتفصيلها في الدرس P028.",
-   "text_en": "A student takes off on a humid morning with the pitot tube cover still in place. On the runway the airspeed tape does not move, so the student aborts the takeoff and learns the lesson cheaply. Another pilot did not notice until airborne, and flew without an airspeed indication to trust.\n\nHere we explain the pitot-static system (ATA 34) of the 172S, pitot heat and the alternate static source, relying on Chapter 8 of the PHAK and the Information Manual (IM), in our own words. The instruments themselves are covered in detail in lesson P028."
+   "text_en": "A student starts the takeoff on a humid morning with the pitot tube cover still in place. On the runway the airspeed tape does not move, so the student aborts the takeoff and learns the lesson cheaply. Another pilot did not notice until airborne, and flew without an airspeed indication to trust.\n\nHere we explain the pitot-static system (ATA 34) of the 172S, pitot heat and the alternate static source, relying on Chapter 8 of the PHAK and the Information Manual (IM), in our own words. The instruments themselves are covered in detail in lesson P028."
   },
   {
    "type": "text",
@@ -67,7 +67,7 @@
    "heading": "تسخين البيتو",
    "heading_en": "Pitot heat",
    "text": "الجليد يسد فتحة أنبوب بيتو بسرعة، لذلك فيه سخان يُشغَّل بمفتاح تسخين أنبوب بيتو (Pitot heat)، ودائرته محمية بقاطع {{fact:cb.pitot_heat}}. شغّله قبل دخول رطوبة مرئية، مثل المطر أو السحب، حين تكون الحرارة قرب التجمد أو تحته، ولا تنتظر حتى يتوقف مؤشر السرعة. والتسخين يحمي الأنبوب فقط، ولا يجعل 172S معتمدة للطيران في ظروف التجمد المعروفة: إن صادفت جليداً فاخرج منه فوراً حسب POH.\n\nوالسخان حمل كهربائي يظهر أثره على تيار البطارية، فإن تعطل المولد فقد تحتاج إلى الموازنة بينه وبين الأحمال الأخرى.",
-   "text_en": "Ice blocks the pitot tube opening quickly, so the tube has a heater that is turned on with the pitot heat switch, and its circuit is protected by a {{fact:cb.pitot_heat}} breaker. Turn it on before entering visible moisture, such as rain or clouds, when the temperature is near or below freezing, and do not wait until the airspeed indicator stops working. The heat protects only the tube and does not make the 172S approved for flight in known icing conditions: if you encounter ice, get out of it immediately as the POH specifies.\n\nThe heater is an electrical load that shows up in the battery current, so if the alternator fails, you may need to balance it against the other loads."
+   "text_en": "Ice blocks the pitot tube opening quickly, so the tube has a heater that is turned on with the pitot heat switch, and its circuit is protected by a {{fact:cb.pitot_heat}} breaker. Turn it on before entering visible moisture, such as rain or clouds, when the temperature is near or below freezing, and do not wait until the airspeed indicator stops working. The heat protects only the tube and does not make the 172S approved for flight in known icing conditions: if you encounter icing, leave the icing conditions immediately as the POH specifies.\n\nThe heater is an electrical load that shows up in the battery current, so if the alternator fails, you may need to balance it against the other loads."
   },
   {
    "type": "cockpit",
@@ -142,14 +142,14 @@
    "q_ar": "في صعود داخل سحابة والحرارة قرب التجمد نسيت التسخين، فانسد أنبوب بيتو وفتحة تصريفه معاً. ما الخطر وأنت تكمل الصعود؟",
    "q_en": "Climbing inside a cloud with the temperature near freezing, you forgot the pitot heat, and the pitot tube and its drain hole both became blocked. What is the danger as you continue the climb?",
    "a_ar": "تزيد السرعة المبينة مع الارتفاع، فتظن أنك أسرع من اللازم وترفع المقدمة، فتنخفض السرعة الحقيقية نحو الانهيار. صدّق الموقف والقدرة، وشغّل التسخين، واتبع POH.",
-   "a_en": "The indicated airspeed increases with altitude, so you think you are faster than necessary and raise the nose, and the true airspeed decreases toward a stall. Believe the attitude and power, turn on pitot heat, and follow the POH."
+   "a_en": "The indicated airspeed increases with altitude, so you think you are faster than you should be and raise the nose, and the true airspeed decreases toward a stall. Believe the attitude and power, turn on pitot heat, and follow the POH."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "أنبوب بيتو يغذي مؤشر السرعة، وفتحة الضغط الساكن تغذي الأجهزة الثلاثة. افحصهما قبل كل رحلة، وشغّل التسخين قبل الرطوبة المرئية قرب التجمد. انسداد بيتو يُفسد السرعة، وانسداد الفتحة الساكنة يجمّد الارتفاع ويُفسد السرعة، والمصدر البديل يعيد الضغط الساكن بقراءات أعلى قليلاً. والمرجع POH طائرتك ومدربك.",
-   "text_en": "The pitot tube feeds the airspeed indicator, and the static port feeds all three instruments. Check both before every flight, and turn on pitot heat before visible moisture near freezing. A pitot blockage corrupts the airspeed; a static port blockage freezes the altitude and corrupts the airspeed; and the alternate source restores static pressure with slightly higher readings. The reference is your airplane's POH and your instructor."
+   "text_en": "The pitot tube feeds the airspeed indicator, and the static port feeds all three instruments. Check both before every flight, and turn on pitot heat before entering visible moisture near freezing temperatures. A pitot blockage corrupts the airspeed; a static port blockage freezes the altitude and corrupts the airspeed; and the alternate source restores static pressure with slightly higher readings. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [

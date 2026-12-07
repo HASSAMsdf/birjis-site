@@ -29,7 +29,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "صباح شتوي بارد، وأنت في رحلة تدريبية فوق السهل. تسحب مقبض التدفئة فيدفأ المكان، وبعد قليل تشعر بصداع خفيف ونعاس غريب، وتخطئ في حساب بسيط كنت تجيده. قد يكون السبب أول أكسيد الكربون (Carbon monoxide, CO) يتسرب إلى المقصورة مع الهواء الدافئ. هذا الغاز بلا لون ولا رائحة ولا طعم، ويضعف قدرتك على التفكير قبل أن تنتبه له.\n\nفي هذا الدرس نشرح كيف تُدفّأ مقصورة سيسنا 172S وتُهوّى، ولماذا يرتبط نظام التدفئة بالعادم، وكيف تكتشف التسمم وتتصرف معه.",
-   "text_en": "A cold winter morning, and you are on a training flight over the plain. You pull the cabin heat knob and the cabin warms up, and shortly afterward you feel a mild headache and an odd drowsiness, and you make a mistake in a simple calculation you used to get right. The cause may be carbon monoxide (CO) leaking into the cabin with the warm air. This gas has no color, odor or taste, and it impairs your ability to think before you notice it.\n\nIn this lesson we explain how the Cessna 172S cabin is heated and ventilated, why the heating system is linked to the exhaust, and how to detect poisoning and respond to it."
+   "text_en": "It is a cold winter morning, and you are on a training flight over the plains. You pull the cabin heat knob and the cabin warms up, and shortly afterward you feel a mild headache and an odd drowsiness, and you make a mistake in a simple calculation you normally get right. The cause may be carbon monoxide (CO) leaking into the cabin with the warm air. This gas has no color, odor or taste, and it impairs your ability to think before you notice it.\n\nIn this lesson we explain how the Cessna 172S cabin is heated and ventilated, why the heating system is linked to the exhaust, and how to detect poisoning and respond to it."
   },
   {
    "type": "text",
@@ -41,7 +41,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كاتم الصوت وغلاف التسخين والجدار الناري ومقابض التدفئة وفتحات إزالة الضباب",
-   "label_en": "Show on the airplane: the muffler, the heat shroud, the firewall, the cabin heat knobs and the defroster outlets",
+   "label_en": "Show on the airplane: the muffler, the heat shroud, the firewall, the cabin heat controls and the defroster outlets",
    "parts": [
     "muffler_heat_shroud",
     "firewall",
@@ -81,14 +81,14 @@
    "heading": "ماذا يفعل بالجسم؟",
    "heading_en": "What does it do to the body?",
    "text": "يرتبط أول أكسيد الكربون بالهيموغلوبين في الدم أقوى بكثير من ارتباط الأكسجين به، فيأخذ مكانه. النتيجة نقص الأكسجين الدموي (Hypemic hypoxia)، وهو نوع من نقص الأكسجين (Hypoxia) سببه أن الدم لا يحمل الأكسجين الكافي، مهما كان الهواء غنياً به. ولأن ضغط الهواء ينخفض مع الارتفاع، يشتد أثر الغاز كلما صعدت.\n\nالأعراض تبدأ خفيفة وغامضة: صداع، ونعاس، ودوار، وغثيان، وتشوش في الرؤية والتفكير. ومع زيادة التعرض قد يفقد الطيار قوة عضلاته ثم وعيه. والخطر أن نقص الأكسجين يضعف الحكم نفسه، فيشعر المصاب أحياناً أن كل شيء على ما يرام. ويتخلص الجسم من الغاز ببطء، فقد تبقى آثاره بعد الهبوط وقتاً طويلاً. والمدخن يحمل في دمه نسبة منه قبل أن يركب الطائرة.",
-   "text_en": "Carbon monoxide binds to hemoglobin in the blood much more strongly than oxygen does, so it takes oxygen's place. The result is hypemic hypoxia, a type of hypoxia caused by the blood not carrying enough oxygen, no matter how rich in oxygen the air is. And because air pressure decreases with altitude, the effect of the gas grows stronger the higher you climb.\n\nThe symptoms start mild and vague: headache, drowsiness, dizziness, nausea, and blurred vision and thinking. With more exposure, the pilot may lose muscle strength and then consciousness. The danger is that hypoxia impairs judgment itself, so the affected person sometimes feels that everything is fine. The body gets rid of the gas slowly, so its effects may last a long time after landing. A smoker already carries some of it in the blood before boarding the airplane."
+   "text_en": "Carbon monoxide binds to hemoglobin in the blood much more strongly than oxygen does, so it takes oxygen's place. The result is hypemic hypoxia, a type of hypoxia caused by the blood not carrying enough oxygen, no matter how rich in oxygen the air is. And because air pressure decreases with altitude, the effect of the gas grows stronger the higher you climb.\n\nThe symptoms start mild and vague: headache, drowsiness, dizziness, nausea, and blurred vision and muddled thinking. With more exposure, the pilot may lose muscle strength and then consciousness. The danger is that hypoxia impairs judgment itself, so the affected person sometimes feels that everything is fine. The body gets rid of the gas slowly, so its effects may last a long time after landing. A smoker already carries some of it in the blood before boarding the airplane."
   },
   {
    "type": "text",
    "heading": "كيف تكتشفه؟",
    "heading_en": "How do you detect it?",
    "text": "لا تعتمد على أنفك. رائحة العادم إشارة تحذير مهمة لأن العادم يحمل غازات أخرى لها رائحة، لكن غياب الرائحة لا يعني غياب أول أكسيد الكربون. الوسيلة الموثوقة هي كاشف أول أكسيد الكربون (Carbon monoxide detector): إما بطاقة كيميائية تُلصق في المقصورة ويتغير لونها عند وجود الغاز، ولها مدة صلاحية وقد يفوتك تغيّر لونها؛ وإما جهاز إلكتروني يطلق إنذاراً صوتياً أو ضوئياً. بعض الطائرات تحمل كاشفاً مركّباً يظهر تنبيهه في القمرة، فراجع قائمة تجهيزات طائرتك وملحقات POH لتعرف ما لديك.\n\nوراقب نفسك وركابك: نعاس غير معتاد أو صداع يبدأ بعد تشغيل التدفئة علامة تستحق الشك.",
-   "text_en": "Do not rely on your nose. The smell of exhaust is an important warning sign, because exhaust carries other gases that do have an odor, but the absence of a smell does not mean the absence of carbon monoxide. The reliable means is a carbon monoxide detector: either a chemical card stuck in the cabin that changes color when the gas is present, which has an expiration date and whose color change you may miss; or an electronic device that gives an audible or visual alarm. Some airplanes carry an installed detector whose alert appears in the cockpit, so check your airplane's equipment list and the POH supplements to know what you have.\n\nAnd watch yourself and your passengers: unusual drowsiness or a headache that starts after turning on the heat is a sign worth suspecting."
+   "text_en": "Do not rely on your nose. The smell of exhaust is an important warning sign, because exhaust carries other gases that do have an odor, but the absence of a smell does not mean the absence of carbon monoxide. The reliable means is a carbon monoxide detector: either a chemical card stuck in the cabin that changes color when the gas is present, which has an expiration date and whose color change you may miss; or an electronic device that gives an audible or visual alarm. Some airplanes carry an installed detector whose alert appears in the cockpit, so check your airplane's equipment list and the POH supplements to know what you have.\n\nAnd watch yourself and your passengers: unusual drowsiness or a headache that starts after turning on the heat is a sign that should raise your suspicion."
   },
   {
    "type": "steps",
@@ -124,7 +124,7 @@
    "heading": "الفحص قبل الطيران وفي الصيانة",
    "heading_en": "Preflight and maintenance inspection",
    "text": "في الجولة الخارجية انظر إلى أنبوب العادم الخلفي تحت مقدمة الطائرة: هل هو مثبت جيداً، وهل ترى شقوقاً أو آثار سخام غير معتادة على غطاء المحرك قربه؟ وبعد الطيران أبلغ عن أي رائحة عادم لاحظتها في المقصورة.\n\nأما الكاتم وغلافه فلا يراهما الطيار؛ يفحصهما فني الصيانة بالطرق المعتمدة في فحص 100 ساعة والفحص السنوي. لا تقبل طائرة سُجّلت فيها رائحة عادم دون إجراء صيانة موثّق.",
-   "text_en": "On the exterior inspection, look at the exhaust tailpipe under the front of the airplane: is it securely attached, and do you see cracks or unusual soot marks on the cowling near it? After the flight, report any exhaust smell you noticed in the cabin.\n\nThe muffler and its shroud, however, are not visible to the pilot; a maintenance technician inspects them with approved methods during the 100-hour and annual inspections. Do not accept an airplane in which an exhaust smell was recorded without a documented maintenance action."
+   "text_en": "On the exterior inspection, look at the exhaust tailpipe under the front of the airplane: is it securely attached, and do you see cracks or unusual soot marks on the cowling near it? After the flight, report any exhaust smell you noticed in the cabin.\n\nThe muffler and its shroud, however, are not visible to the pilot; a maintenance technician inspects them with approved methods during the 100-hour and annual inspections. Do not accept an airplane with a recorded exhaust smell unless a maintenance action has been documented."
   },
   {
    "type": "text",
