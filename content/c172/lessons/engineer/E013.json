@@ -147,7 +147,7 @@
    "title": "المروحة قاتلة",
    "title_en": "The propeller can kill",
    "text": "اعتبر المروحة دائماً قادرة على الدوران. المغناطيس الذي انقطع سلك تأريضه قد يُشعل الشمعات عند تحريك المروحة باليد ولو كان مفتاح الإشعال على OFF. أثناء التشغيل الأرضي ثبّت الطائرة، وأبعد الناس عن قوس المروحة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المحرك.",
-   "text_en": "Always treat the propeller as if it could start turning. A magneto whose ground wire has broken may fire the spark plugs when the propeller is moved by hand, even with the ignition switch at OFF. During a ground run, secure the aircraft and keep people clear of the propeller arc. This lesson is for educational use; follow the Maintenance Manual and the engine manufacturer's instructions."
+   "text_en": "Always treat the propeller as if the engine could start. A magneto whose ground wire has broken may fire the spark plugs when the propeller is moved by hand, even with the ignition switch at OFF. During a ground run, secure the aircraft and keep people clear of the propeller arc. This lesson is for educational use; follow the Maintenance Manual and the engine manufacturer's instructions."
   },
   {
    "type": "check",
@@ -310,7 +310,7 @@
    ],
    "answer": 2,
    "explain_ar": "المغناطيس يولّد شرارته بنفسه حين تدور المروحة. إن انقطع سلك تأريضه فلن يوقفه مفتاح الإشعال، لذلك تُعامل المروحة دائماً كأنها قادرة على الدوران.",
-   "explain_en": "A magneto generates its own spark when the propeller turns. If its ground wire is broken, the ignition switch will not stop it, so the propeller is always treated as if it could start turning."
+   "explain_en": "A magneto generates its own spark when the propeller turns. If its ground wire is broken, the ignition switch will not stop it, so the propeller is always treated as if the engine could start."
   }
  ],
  "sources": [
