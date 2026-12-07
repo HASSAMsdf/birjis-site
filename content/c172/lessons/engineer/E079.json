@@ -32,19 +32,19 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "بعد موسم من العواصف الترابية لاحظ فني في الهنجر أن استهلاك الزيت في إحدى الطائرات ارتفع، وأن الانضغاط في أسطوانتين انخفض. المحرك لم يتعطل فجأة؛ لقد شرب الغبار ببطء من مرشح فيه شق صغير. نظام السحب (Induction system, ATA 71) يبدو بسيطاً، لكنه البوابة التي يدخل منها كل هواء الاحتراق، ومعه كل ما يحمله الهواء. نعتمد هنا كتاب فنيي صيانة المحركات في الفصل الثالث، وPHAK في الفصل السابع، ودليل المعلومات IM في القسمين السابع والثامن، بكلماتنا.",
-   "text_en": "After a season of dust storms, a technician in the hangar noticed that oil consumption had risen in one of the airplanes and that compression had dropped in two cylinders. The engine did not fail suddenly; it had been slowly drinking dust through a filter with a small tear in it. The induction system (ATA 71) looks simple, but it is the gateway through which all the combustion air enters, along with everything the air carries. Here we draw on Chapter Three of the Powerplant Handbook, Chapter Seven of the PHAK, and Sections Seven and Eight of the Information Manual (IM), in our own words."
+   "text_en": "After a season of dust storms, a technician in the hangar noticed that oil consumption had risen in one of the airplanes and that compression had dropped in two cylinders. The engine did not fail suddenly; it had been slowly ingesting dust through a filter with a small tear in it. The induction system (ATA 71) looks simple, but it is the gateway through which all the combustion air enters, along with everything the air carries. Here we draw on Chapter Three of the Powerplant Handbook, Chapter Seven of the PHAK, and Sections Seven and Eight of the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "مسار الهواء",
    "heading_en": "The air path",
    "text": "حسب وصف دليل المعلومات، يدخل الهواء من فتحة في مقدمة غطاء المحرك السفلي، فيمر في مرشح هواء السحب (Induction air filter, ATA 71)، ثم في صندوق الهواء (Air box, ATA 71) الذي يوجهه إلى جسم الخانق في وحدة التحكم بالوقود والهواء. بعد الوحدة يتوزع الهواء في مجاري السحب إلى أنبوب لكل أسطوانة، وتضيف الفوهة الوقود عند منفذ السحب كما في الدرس E077.\n\nتذكّر الفرق بين موضعين للتسرب: هواء يدخل قبل الوحدة دون أن يمر في المرشح هو هواء غير مرشّح يحمل الغبار؛ وهواء يدخل بعد الوحدة هو هواء غير مقيس يُفقر الخليط. كلاهما عيب، لكن أثرهما مختلف.",
-   "text_en": "As the Information Manual describes it, air enters through an opening at the front of the lower engine cowling, passes through the induction air filter (ATA 71), and then through the air box (ATA 71), which directs it to the throttle body in the fuel-air control unit. After the unit, the air is distributed through the induction passages to a tube for each cylinder, and the nozzle adds fuel at the intake port, as in lesson E077.\n\nRemember the difference between two leak locations: air that enters upstream of the unit without passing through the filter is unfiltered air that carries dust; air that enters downstream of the unit is unmetered air that leans the mixture. Both are defects, but their effects are different."
+   "text_en": "As the Information Manual describes it, air enters through an opening at the front of the lower engine cowling, passes through the induction air filter (ATA 71), and then through the air box (ATA 71), which directs it to the throttle body in the fuel-air control unit. After the unit, the induction system distributes the air to an intake pipe for each cylinder, and the nozzle adds fuel at the intake port, as in lesson E077.\n\nRemember the difference between two leak locations: air that enters upstream of the unit without passing through the filter is unfiltered air that carries dust; air that enters downstream of the unit is unmetered air that leans the mixture. Both are defects, but their effects are different."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المرشح وصندوق الهواء والباب البديل ووحدة التحكم وأنابيب السحب",
-   "label_en": "Show on the airplane: the filter, the air box, the alternate air door, the control unit and the induction tubes",
+   "label_en": "Show on the airplane: the filter, the air box, the alternate air door, the control unit and the intake pipes",
    "parts": [
     "induction_air_filter",
     "air_box",
@@ -59,14 +59,14 @@
    "heading": "لماذا يُبلي الغبار المحرك؟",
    "heading_en": "Why does dust wear out the engine?",
    "text": "حبيبات الرمل الدقيقة أقسى من جدار الأسطوانة ومن الحلقات. حين تدخل مع الهواء تعلق في طبقة الزيت فتعمل كورق الصنفرة، وهذا هو البلى الكاشط (Abrasive wear): جدران الأسطوانات تتآكل، والحلقات تفقد إحكامها، وأدلة الصمامات تتسع. النتيجة بعد ساعات طويلة: استهلاك زيت أعلى، وانضغاط أضعف كما في الدرس E067، وعمر أقصر للمحرك. ويظهر الغبار أيضاً في تحليل الزيت (Oil analysis, ATA 79) على شكل ارتفاع في السيليكون، فيكون إنذاراً مبكراً قبل أن تظهر الأرقام في الانضغاط.\n\nلهذا تعامل مع المرشح على أنه قطعة حماية للمحرك كله، لا مجرد إسفنجة في مقدمة الغطاء.",
-   "text_en": "Fine grains of sand are harder than the cylinder wall and the rings. When they enter with the air, they get caught in the oil film and act like sandpaper, and this is abrasive wear: the cylinder walls wear, the rings lose their seal, and the valve guides open up. The result after many hours: higher oil consumption, weaker compression as in lesson E067, and a shorter engine life. Dust also shows up in oil analysis (ATA 79) as a rise in silicon, giving an early warning before the numbers show in the compression check.\n\nThat is why you treat the filter as a protective part for the whole engine, not just a sponge at the front of the cowling."
+   "text_en": "Fine grains of sand are harder than the cylinder walls and the rings. When they enter with the air, they get caught in the oil film and act like sandpaper; this is abrasive wear: the cylinder walls wear, the rings lose their seal, and the valve guides wear oversize. The result after many hours: higher oil consumption, weaker compression as in lesson E067, and a shorter engine life. Dust also shows up in oil analysis (ATA 79) as a rise in silicon, giving an early warning before it shows up in the compression readings.\n\nThat is why you treat the filter as a protective part for the whole engine, not just a sponge at the front of the cowling."
   },
   {
    "type": "text",
    "heading": "باب الهواء البديل",
    "heading_en": "The alternate air door",
    "text": "ماذا لو انسد المرشح بالجليد أو الثلج أو كيس بلاستيك؟ في صندوق الهواء باب الهواء البديل (Alternate air door, ATA 71). يبقى مغلقاً في التشغيل العادي، فإذا انسد المرشح زاد شفط المحرك خلفه ففتح الباب، فيدخل هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن انفتاح الباب يُنقص القدرة بكامل الخانق بنحو {{fact:induction.alt_air_power_loss}}، لأن هذا الهواء أدفأ وأقل كثافة ولا يستفيد من اندفاع الهواء في المدخل.\n\nالحقن يمنع جليد المكربن، لكنه لا يمنع جليد الارتطام (Impact ice, ATA 71) الذي يتراكم على المدخل والمرشح في الهطول البارد، كما يشرح PHAK. والباب البديل هو الذي يبقي المحرك يتنفس حينها. ولأن الهواء الداخل منه غير مرشّح، فالباب الذي لا يُحكم الغلق يُدخل الغبار في كل تشغيل أرضي.",
-   "text_en": "What if the filter is blocked by ice, snow or a plastic bag? The air box has an alternate air door (ATA 71). It stays closed in normal operation; if the filter becomes blocked, the engine's suction behind it increases and opens the door, so air enters from inside the engine cowling. The Information Manual states that the door opening reduces full-throttle power by about {{fact:induction.alt_air_power_loss}}, because this air is warmer and less dense and does not benefit from the ram effect of the air at the inlet.\n\nInjection prevents carburetor ice, but it does not prevent impact ice (ATA 71), which builds up on the inlet and the filter in cold precipitation, as the PHAK explains. The alternate air door is what keeps the engine breathing then. And because the air that comes in through it is unfiltered, a door that does not close tightly lets dust in on every ground run."
+   "text_en": "What if the filter is blocked by ice, snow or a plastic bag? The air box has an alternate air door (ATA 71). It stays closed in normal operation; if the filter becomes blocked, the engine's suction behind it increases and opens the door, so air enters from inside the engine cowling. The Information Manual states that when the door opens, full-throttle power drops by about {{fact:induction.alt_air_power_loss}}, because this air is warmer and less dense and does not benefit from the ram air effect at the inlet.\n\nInjection prevents carburetor ice, but it does not prevent impact ice (ATA 71), which builds up on the inlet and the filter in cold precipitation, as the PHAK explains. The alternate air door is what keeps the engine breathing then. And because the air that comes in through it is unfiltered, a door that does not close tightly lets dust in on every ground run."
   },
   {
    "type": "cockpit",
@@ -114,7 +114,7 @@
    "heading": "أعراض وأسبابها",
    "heading_en": "Symptoms and their causes",
    "text": "دورات ثابتة أقل من المتوقع بكامل الخانق، وهي حسب دليل المعلومات {{fact:engine.static_rpm}}: افحص المرشح شبه المسدود والباب البديل المفتوح قبل أن تتهم المحرك.\n\nارتفاع استهلاك الزيت وهبوط الانضغاط في طائرة تعمل في بيئة مغبرة: افحص المرشح وما بعده، واطلب تحليل الزيت.\n\nوفي العواصف الترابية قلّل التشغيل الأرضي، ولا تُجرِ فحص التشغيل فوق أرض رملية مكشوفة، وغطِّ المدخل بغطائه المعتمد والطائرة واقفة، ثم انزعه قبل التشغيل.",
-   "text_en": "Static RPM at full throttle lower than expected, which according to the Information Manual is {{fact:engine.static_rpm}}: check for a partly blocked filter and an open alternate air door before you blame the engine.\n\nRising oil consumption and falling compression in an airplane operating in a dusty environment: inspect the filter and what lies downstream of it, and request an oil analysis.\n\nIn dust storms, keep ground running to a minimum, do not do the run-up over exposed sandy ground, and cover the inlet with its approved cover while the airplane is parked, then remove it before starting."
+   "text_en": "Full-throttle static RPM lower than expected (the Information Manual gives {{fact:engine.static_rpm}}): check for a partly blocked filter and an open alternate air door before you blame the engine.\n\nRising oil consumption and falling compression in an airplane operating in a dusty environment: inspect the filter and what lies downstream of it, and request an oil analysis.\n\nIn dust storms, keep ground running to a minimum, do not do the run-up over exposed sandy ground, and cover the inlet with its approved cover while the airplane is parked, then remove it before starting."
   },
   {
    "type": "check",
@@ -219,7 +219,7 @@
    ],
    "answer": 0,
    "explain_ar": "الهواء من داخل الغطاء أدفأ وأقل كثافة ولا يستفيد من اندفاع المدخل، فتنقص القدرة، لكن المحرك يستمر في العمل.",
-   "explain_en": "Air from inside the cowling is warmer and less dense and does not benefit from the ram effect at the inlet, so power is reduced, but the engine keeps running."
+   "explain_en": "Air from inside the cowling is warmer and less dense and does not benefit from the ram air effect at the inlet, so power is reduced, but the engine keeps running."
   },
   {
    "q_ar": "وجدت غباراً ناعماً داخل صندوق الهواء بعد المرشح. ما أول ما تشك فيه؟",
@@ -257,7 +257,7 @@
    ],
    "answer": 2,
    "explain_ar": "الباب يجب أن يبقى مغلقاً حتى ينسد المرشح فعلاً؛ الباب الرخو يفتح دون حاجة فيمرر الغبار ويُنقص القدرة.",
-   "explain_en": "The door must stay closed until the filter is actually blocked; a loose door opens with no need, letting dust through and reducing power."
+   "explain_en": "The door must stay closed until the filter is actually blocked; a loose door opens when it is not needed, letting dust through and reducing power."
   }
  ],
  "sources": [

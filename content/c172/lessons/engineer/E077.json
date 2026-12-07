@@ -61,14 +61,14 @@
    "heading": "كيف تقيس الوحدة الوقود؟",
    "heading_en": "How does the unit meter fuel?",
    "text": "في النظام الشائع على محركات لايكومنغ الأفقية يمر هواء السحب كله في جسم الخانق داخل الوحدة، وفيه فنتوري (Venturi, ATA 73) وأنابيب صغيرة تواجه تيار الهواء. الفرق بين ضغط الهواء المصطدم وضغط الفنتوري المنخفض قوة تكبر كلما زاد الهواء الداخل، وتعمل على حجاب داخل الوحدة. وعلى حجاب آخر تعمل قوة الوقود: الفرق بين ضغطه قبل فتحة القياس وبعدها. يتوازن الحجابان بصمام كروي يفتح ويغلق، فيبقى فرق ضغط الوقود عبر فتحة القياس تابعاً لكمية الهواء. هكذا يزيد الوقود حين يزيد الهواء، دون أن يحسب الطيار شيئاً.\n\nالخانق يحرك صمام الهواء، ويرتبط به صمام الوقود للخمول. والخليط يغيّر مساحة المرور إلى فتحة القياس، فيُفقر أو يُغني، وفي آخر مداه قطع الخمول (Idle cutoff, ATA 73) الذي يوقف الوقود كله، وهو الطريقة العادية لإيقاف المحرك. هذا وصف للمبدأ؛ نوع الوحدة وتفاصيل ممراتها في 172S من كتالوج القطع وتعليمات صانعها.",
-   "text_en": "In the system common on Lycoming horizontally opposed engines, all of the induction air passes through the throttle body inside the unit, which contains a venturi (ATA 73) and small tubes facing the airflow. The difference between the impact air pressure and the low venturi pressure is a force that grows as more air enters, and it acts on a diaphragm inside the unit. On another diaphragm acts the fuel force: the difference between the fuel pressure before and after the metering jet. The two diaphragms are balanced by a ball valve that opens and closes, so the fuel pressure difference across the metering jet keeps following the amount of air. This is how fuel increases when air increases, without the pilot calculating anything.\n\nThe throttle moves the air valve, and the idle fuel valve is linked to it. The mixture changes the flow area to the metering jet, leaning or enriching, and at the end of its travel is idle cutoff (ATA 73), which stops all fuel and is the normal way to shut down the engine. This is a description of the principle; the type of unit in the 172S and the details of its passages come from the parts catalog and its manufacturer's instructions."
+   "text_en": "In the system common on Lycoming horizontally opposed engines, all of the induction air passes through the throttle body inside the unit, which contains a venturi (ATA 73) and small tubes facing the airflow. The difference between the impact air pressure and the low venturi pressure is a force that grows as more air enters, and it acts on a diaphragm inside the unit. The fuel force acts on another diaphragm: the difference between the fuel pressure before and after the metering jet. The two diaphragms balance each other through a ball valve that opens and closes, so the fuel pressure difference across the metering jet keeps following the amount of air. This is how fuel increases when air increases, without the pilot calculating anything.\n\nThe throttle moves the air valve, and the idle fuel valve is linked to it. The mixture control changes the flow area to the metering jet, leaning or enriching the mixture, and at the end of its travel is idle cutoff (ATA 73), which stops all fuel flow and is the normal way to shut down the engine. This is a description of the principle; the type of unit in the 172S and the details of its passages come from the parts catalog and its manufacturer's instructions."
   },
   {
    "type": "text",
    "heading": "صمام التوزيع",
    "heading_en": "The distribution valve",
    "text": "في صمام التوزيع صمام يحمله نابض وحجاب، لا يفتح حتى يبلغ ضغط الوقود المقيس حداً معيناً، ثم يقسم الوقود على خطوط الفوهات بالتساوي. عند الخمول، والتدفق قليل، يحفظ ضغطاً يكفي لتوزيع عادل بين الأسطوانات. وحين يُسحب الخليط إلى القطع يغلق بسرعة فيقطع الوقود عن الفوهات كلها معاً، فيتوقف المحرك نظيفاً. وفي بعض الأنظمة يتصل به مقياس ضغط يُعرض للطيار على أنه تدفق، أما في 172S بالشاشات فالتدفق يأتي من مجس في خط الوقود، كما في الدرس E074.",
-   "text_en": "The distribution valve contains a spring-loaded valve and a diaphragm; it does not open until the metered fuel pressure reaches a certain value, and then it divides the fuel equally among the nozzle lines. At idle, when flow is low, it maintains enough pressure for an even distribution between the cylinders. When the mixture is pulled to cutoff, it closes quickly and cuts fuel to all the nozzles at once, so the engine stops cleanly. In some systems a pressure gauge connected to it is shown to the pilot as flow; in the 172S with displays, however, flow comes from a transducer in the fuel line, as in lesson E074."
+   "text_en": "The distribution valve contains a spring-loaded valve and a diaphragm; it does not open until the metered fuel pressure reaches a set value, and then it divides the fuel equally among the nozzle lines. At idle, when flow is low, it maintains enough pressure for an even distribution between the cylinders. When the mixture is pulled to cutoff, it closes quickly and cuts off fuel to all the nozzles at once, so the engine stops cleanly. In some systems a pressure gauge connected to it is presented to the pilot as a fuel flow indication; in the 172S with its electronic displays, however, fuel flow comes from a transducer in the fuel line, as in lesson E074."
   },
   {
    "type": "text",
@@ -105,7 +105,7 @@
     "Make sure the thin nozzle lines are secured by their clamps in their positions and do not chafe on anything; an unsecured line fatigues from vibration and cracks.",
     "Move the throttle and the mixture from the cockpit to both ends of their travel, and make sure the two arms on the unit reach their stops and that the linkages are secured.",
     "Clean the fuel inlet screen on the unit, if there is one, at the interval and by the method the manufacturer's instructions specify.",
-    "Inspect the induction passage connections downstream of the unit; an air leak here leans the mixture.",
+    "Inspect the induction system connections downstream of the unit; an air leak here leans the mixture.",
     "After any disassembly, run the engine and check for leaks, then the idle and the idle mixture as in lesson E071."
    ]
   },
@@ -136,7 +136,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "نظام الحقن في 172S: مضختان، ووحدة تقيس الوقود بنسبة الهواء حسب الخانق والخليط، وصمام توزيع يقسم الوقود بالتساوي ويقطعه نظيفاً، وفوهة في كل أسطوانة ترش باستمرار. مزاياه الدقة والتوزيع وغياب جليد المكربن، وعيبه البخار مع المحرك الحار. افحص التسرب والتثبيت والوصلات ومدى حركة الذراعين، واترك إصلاح الوحدة لمن يحمل تعليمات صانعها.",
-   "text_en": "The 172S injection system: two pumps, a unit that meters fuel in proportion to the air according to throttle and mixture, a distribution valve that divides the fuel equally and cuts it off cleanly, and a nozzle in each cylinder that sprays continuously. Its advantages are precision, distribution and no carburetor ice; its drawback is vapor with a hot engine. Inspect for leaks, mounting, connections and the travel of the two arms, and leave repair of the unit to those who hold its manufacturer's instructions."
+   "text_en": "The 172S injection system: two pumps, a unit that meters fuel in proportion to the air according to throttle and mixture, a distribution valve that divides the fuel equally and cuts it off cleanly, and a nozzle in each cylinder that sprays continuously. Its advantages are precision, even distribution and no carburetor ice; its drawback is fuel vaporizing when the engine is hot. Check for leaks, and inspect the mounting, the connections and the travel of the two arms; leave repair of the unit to those who hold its manufacturer's instructions."
   }
  ],
  "key_terms": [
@@ -259,7 +259,7 @@
    ],
    "choices_en": [
     "The fuel quantity transmitter in the left tank",
-    "An air leak in the induction passage downstream of the control unit",
+    "An air leak in the induction system downstream of the control unit",
     "A fuel totalizer that was not reset",
     "A wrong fuel quantity entry at startup"
    ],

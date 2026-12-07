@@ -23,7 +23,7 @@
  "objectives_en": [
   "Describe the parts of the 172S exhaust system and how the muffler relates to cabin heating.",
   "Explain how exhaust parts crack and why every defect in them is a carbon monoxide and fire hazard.",
-  "Apply the exhaust inspection as Appendix D to Part 43 requires it, including removing the heat shroud and leak testing.",
+  "Apply the exhaust inspection that Appendix D to Part 43 requires, including removing the heat shroud and leak testing.",
   "Recognize the signs of leaks and internal muffler failures, and know the limits of repair."
  ],
  "summary_ar": "فحص نظام العادم في سيسنا 172S: الأنابيب الصاعدة والكاتم وغلاف التسخين وأنبوب العادم الخلفي، وكيف تتشقق، ولماذا يحمل أي تسرب خطر أول أكسيد الكربون والحريق، وطرق الفحص واختبار التسرب وحدود الإصلاح.",
@@ -87,21 +87,21 @@
    "items_en": [
     "Wait until the exhaust has cooled completely; touching it after a run will burn you.",
     "Remove the heat shroud and any cover that hides the muffler surface, because dangerous cracks cannot be seen with the shroud installed.",
-    "Inspect every surface with strong light and a mirror: cracks, bulging, thin or burned spots, and unusual discoloration.",
+    "Inspect every surface with a strong light and a mirror for cracks, bulging, thin or burned spots, and unusual discoloration.",
     "Look for light gray deposits or soot around joints and flanges; they are the trace of escaping gas.",
     "Inspect the gaskets and nuts at the cylinder ports, the clamps and slip joints, and the mounting brackets.",
     "Look inside the muffler through the tailpipe with a light or a borescope for loose baffles.",
     "If the manual calls for an exhaust system pressure leak test (ATA 78), its method and pressure come from the manual: low-pressure air is pushed into the system and the joints are coated with soap solution, so bubbles appear where there is a leak.",
-    "Inspect what surrounds the exhaust, the wiring, hoses, baffle seals and engine cowling, for signs of heat."
+    "Inspect everything around the exhaust for signs of heat: the wiring, the hoses, the baffle seals and the engine cowling."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "غاز بلا لون ولا رائحة",
-   "title_en": "A gas with no color and no smell",
+   "title_en": "A colorless, odorless gas",
    "text": "لا تشغّل المحرك داخل هنجر مغلق أو قرب بابه المفتوح والريح تدفع العادم إلى الداخل، فأول أكسيد الكربون يتجمع دون أن تشمه. وأي طائرة سُجّلت فيها رائحة عادم أو إنذار من كاشف أول أكسيد الكربون (Carbon monoxide detector) لا تعود إلى الطيران قبل أن يُفحص العادم والتدفئة ويُسجَّل ما وُجد وما أُصلح.",
-   "text_en": "Do not run the engine inside a closed hangar, or near its open door when the wind blows the exhaust inside, because carbon monoxide builds up without your smelling it. And any airplane with a recorded exhaust smell or an alarm from a carbon monoxide detector does not return to flight until the exhaust and the heating system have been inspected and what was found and what was repaired has been recorded."
+   "text_en": "Do not run the engine inside a closed hangar, or near its open door when the wind blows the exhaust inside, because carbon monoxide builds up without your being able to smell it. And any airplane with a recorded exhaust smell or an alarm from a carbon monoxide detector does not return to flight until the exhaust and the heating system have been inspected and what was found and what was repaired has been recorded."
   },
   {
    "type": "text",
@@ -252,11 +252,11 @@
     "Because the engine cools only in the open air",
     "Because exhaust gases carry carbon monoxide, which builds up in an enclosed space without being smelled",
     "Because the noise damages the instruments",
-    "Because the oil does not reach its temperature"
+    "Because the oil does not reach its operating temperature"
    ],
    "answer": 1,
    "explain_ar": "أول أكسيد الكربون بلا لون ولا رائحة، ويتجمع في المكان المغلق فيسمم من فيه.",
-   "explain_en": "Carbon monoxide has no color and no smell, and it builds up in an enclosed space and poisons the people in it."
+   "explain_en": "Carbon monoxide is colorless and odorless, and it builds up in an enclosed space and poisons the people in it."
   }
  ],
  "sources": [

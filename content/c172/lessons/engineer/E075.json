@@ -39,19 +39,19 @@
    "heading": "أنواع التلوث",
    "heading_en": "Types of contamination",
    "text": "الماء أكثرها شيوعاً. الماء الحر (Free water, ATA 28) أثقل من الوقود فيستقر في أسفل الخزان وفي أسفل الكأس قطرات أو طبقة بحد واضح. والماء المعلّق (Entrained water, ATA 28) دقيق منتشر في الوقود يجعله عكراً، وقد ينفصل حين يبرد الوقود. يدخل الماء من التكثف في خزان نصف فارغ، ومن مطر يتسرب عبر غطاء موانعه تالفة، ومن وقود ملوث أصلاً.\n\nوالشوائب الصلبة: صدأ ورمل، وقشور من مادة إحكام الخزان، وفتات من الخراطيم. والنمو الميكروبي (Microbial growth) كائنات دقيقة تعيش عند حد الماء والوقود فتترك مادة لزجة داكنة تسد المصافي، وهو أشيع في الوقود النفاث لكنه ممكن حيث يبقى الماء طويلاً.\n\nوأخيراً الوقود الخطأ: درجة الوقود (Fuel grade, ATA 12) غير المعتمدة، أو وقود نفاث في محرك مكبسي، كما في الدرس E027.",
-   "text_en": "Water is the most common. Free water (ATA 28) is heavier than fuel, so it settles at the bottom of the tank, and at the bottom of the cup it shows as droplets or a layer with a clear boundary. Entrained water (ATA 28) is fine and dispersed through the fuel, making it cloudy, and it may separate out when the fuel cools. Water gets in through condensation in a half-empty tank, through rain seeping past a cap with damaged seals, and through fuel that was contaminated to begin with.\n\nThen there are solid contaminants: rust and sand, flakes of tank sealant, and particles from hoses. Microbial growth is microorganisms that live at the boundary between water and fuel and leave a dark, slimy substance that clogs strainers; it is more common in jet fuel, but it is possible wherever water stays for a long time.\n\nFinally, the wrong fuel: an unapproved fuel grade (ATA 12), or jet fuel in a reciprocating engine, as in lesson E027."
+   "text_en": "Water is the most common. Free water (ATA 28) is heavier than fuel, so it settles at the bottom of the tank, and at the bottom of the cup it shows as droplets or a layer with a clear boundary. Entrained water (ATA 28) is finely dispersed through the fuel, making it cloudy, and it may separate out when the fuel cools. Water gets in through condensation in a half-empty tank, through rain seeping past a cap with damaged seals, and through fuel that was contaminated to begin with.\n\nThen there are solid contaminants: rust and sand, flakes of tank sealant, and particles from hoses. Microbial growth means microorganisms that live at the boundary between water and fuel and leave a dark, slimy substance that clogs strainers; it is more common in jet fuel, but it is possible wherever water stays for a long time.\n\nFinally, the wrong fuel: an unapproved fuel grade (ATA 12), or jet fuel in a reciprocating engine, as in lesson E027."
   },
   {
    "type": "text",
    "heading": "أين ومتى؟",
    "heading_en": "Where and when?",
    "text": "حسب دليل المعلومات تؤخذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف: صمامات التصريف السريع (Quick-drain valves, ATA 28) أسفل كل خزان في الجناحين، وصمام الخزان الاحتياطي أسفل الجسم، وصمام تصريف المصفاة. عدد نقاط الجناح يختلف بين الطائرات حسب رقمها التسلسلي، فاعرفه من دليل طائرتك ولا تكتفِ بواحدة.\n\nبعد التزود انتظر قليلاً حتى يستقر الماء والشوائب في الأسفل. وإن كانت الطائرة واقفة على أرض مائلة فقد يتجمع الماء بعيداً عن صمام التصريف، فلا تطمئن إلى عينة نظيفة واحدة.",
-   "text_en": "According to the Information Manual, samples are taken before every flight and after every refueling, from all drain points: the quick-drain valves (ATA 28) under each tank in the wings, the reservoir tank valve under the fuselage, and the strainer drain valve. The number of wing drain points differs between airplanes according to their serial number, so find it in your airplane's manual and do not settle for one.\n\nAfter refueling, wait a little for the water and contaminants to settle to the bottom. And if the airplane is parked on sloping ground, water may collect away from the drain valve, so do not trust a single clean sample."
+   "text_en": "According to the Information Manual, samples are taken before every flight and after every refueling, from all drain points: the quick-drain valves (ATA 28) under each tank in the wings, the reservoir tank drain valve under the fuselage, and the strainer drain valve. The number of wing drain points differs from airplane to airplane according to serial number, so find it in your airplane's manual and do not stop at one.\n\nAfter refueling, wait a little for the water and contaminants to settle to the bottom. And if the airplane is parked on sloping ground, water may collect away from the drain valve, so do not trust a single clean sample."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كأس العينة وصمامات التصريف في الخزانين والخزان الاحتياطي والمصفاة",
-   "label_en": "Show on the airplane: the sampling cup and the drain valves of the two tanks, the reservoir tank and the strainer",
+   "label_en": "Show on the airplane: the sample cup and the drain valves of the two tanks, the reservoir tank and the strainer",
    "parts": [
     "fuel_sampler_drain",
     "fuel_tank",
@@ -105,7 +105,7 @@
    "title": "الوقود ليس ماءً",
    "title_en": "Fuel is not water",
    "text": "البنزين الجوي سريع الاشتعال، وبخاره يشتعل بشرارة كهرباء ساكنة. لا تدخين ولا لهب قرب التصريف، والطائرة مؤرَّضة كما في التزود. وارتدِ قفازات ونظارة واقية، فالوقود يهيج الجلد والعينين، والبنزين الجوي الشائع يحتوي على الرصاص.",
-   "text_en": "Avgas is highly flammable, and its vapor ignites from a spark of static electricity. No smoking and no flames near the draining, and the airplane is grounded as it is for refueling. Wear gloves and safety glasses, because fuel irritates the skin and eyes, and common avgas contains lead."
+   "text_en": "Avgas is highly flammable, and its vapor can be ignited by a spark of static electricity. No smoking and no open flames near the drain points, and the airplane is grounded, as for refueling. Wear gloves and safety glasses, because fuel irritates the skin and eyes, and common avgas contains lead."
   },
   {
    "type": "check",

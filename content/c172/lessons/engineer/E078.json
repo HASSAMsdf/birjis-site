@@ -39,7 +39,7 @@
    "heading": "تركيب الفوهة",
    "heading_en": "How the nozzle is built",
    "text": "فوهة حقن الوقود (Fuel injection nozzle, ATA 73) تُثبت بلولبة في رأس الأسطوانة، ويصلها خط رفيع من صمام توزيع الوقود (Fuel distribution valve, ATA 73)، كما في الدرس E077. في داخلها فتحة الفوهة المعايَرة (Calibrated restrictor, ATA 73): ثقب دقيق بحجم محدد يضبط كمية الوقود التي تمر، فتتساوى الأسطوانات إذا تساوت الفوهات.\n\nوالشائع في المحركات غير المزودة بشاحن فوهة الحقن ذات منفذ الهواء (Air-bleed nozzle, ATA 73): في جسمها ثقوب صغيرة تحميها شبكة، تُدخل هواءً إلى داخل الفوهة. عند الخمول يكون ضغط مجرى السحب منخفضاً جداً، ولولا هذا الهواء لشفط الوقود من الفوهات بطريقة غير متساوية. والهواء يمتزج بالوقود أيضاً فيخرج رذاذاً أنعم. ولكل فوهة علامة تدل على معايرتها، والفوهات في المحرك الواحد يجب أن تكون من المعايرة التي يحددها كتالوج القطع.",
-   "text_en": "The fuel injection nozzle (ATA 73) screws into the cylinder head, and a thin line from the fuel distribution valve (ATA 73) connects to it, as in lesson E077. Inside it is the calibrated nozzle restrictor (ATA 73): a precise hole of a set size that controls how much fuel passes, so the cylinders are equal when the nozzles are equal.\n\nCommon on engines without a turbocharger or supercharger is the air-bleed injection nozzle (ATA 73): its body has small holes, protected by a screen, that let air into the inside of the nozzle. At idle the pressure in the induction passage is very low, and without this air the fuel would be drawn out of the nozzles unevenly. The air also mixes with the fuel, so it comes out as a finer spray. Each nozzle has a marking that indicates its calibration, and the nozzles in a single engine must be of the calibration the parts catalog specifies."
+   "text_en": "The fuel injection nozzle (ATA 73) screws into the cylinder head, and a thin line from the fuel distribution valve (ATA 73) connects to it, as in lesson E077. Inside it is the calibrated nozzle restrictor (ATA 73): a precisely sized hole that controls how much fuel passes, so matched nozzles give the cylinders equal fuel.\n\nThe air-bleed injection nozzle (ATA 73) is common on normally aspirated engines: its body has small holes, protected by a screen, that let air into the inside of the nozzle. At idle the pressure in the induction system is very low, and without this air the fuel would be drawn out of the nozzles unevenly. The air also mixes with the fuel, so it comes out as a finer spray. Each nozzle has a marking that indicates its calibration, and the nozzles in a single engine must be of the calibration the parts catalog specifies."
   },
   {
    "type": "show3d",
@@ -57,7 +57,7 @@
    "heading": "أعراض الانسداد الجزئي",
    "heading_en": "Symptoms of a partial blockage",
    "text": "الأوساخ التي تفلت من المصافي، أو رواسب الوقود المتبخر في طائرة وقفت طويلاً، أو غبار دخل حين فُتح خط ولم يُغطَّ، كلها تضيّق الفتحة المعايَرة. فتأخذ تلك الأسطوانة وقوداً أقل من أخواتها فيصير خليطها أفقر: خشونة في الخمول أو عند قدرة معينة، وحرارة عادم وحرارة رأس أعلى في تلك الأسطوانة حين يكون الخليط على الجهة الغنية. وفي الأنظمة التي يُعرض فيها ضغط صمام التوزيع على أنه تدفق، يُظهر المؤشر تدفقاً أعلى من الحقيقي لأن الفوهة المسدودة ترفع الضغط. أما إن كان عرض حرارة العادم لكل أسطوانة متاحاً في شريط المؤشرات، فالمقارنة بين الأسطوانات أوضح دليل.",
-   "text_en": "Dirt that gets past the strainers, deposits of evaporated fuel in an airplane that has sat for a long time, or dust that got in when a line was opened and not capped: all of these narrow the calibrated restrictor. That cylinder then receives less fuel than the others, so its mixture becomes leaner: roughness at idle or at a particular power, and a higher exhaust temperature and cylinder head temperature in that cylinder when the mixture is on the rich side. In systems where distribution valve pressure is displayed as flow, the indicator shows a higher flow than the real one, because the clogged nozzle raises the pressure. If a per-cylinder exhaust temperature display is available on the indication strip, however, comparing the cylinders is the clearest evidence."
+   "text_en": "Dirt that gets past the strainers, deposits of evaporated fuel in an airplane that has sat for a long time, or dust that got in when a line was opened and not capped: all of these narrow the calibrated restrictor. That cylinder then receives less fuel than the others, so its mixture becomes leaner: roughness at idle or at a particular power setting, and a higher exhaust gas temperature and cylinder head temperature in that cylinder when the mixture is on the rich side. In systems where distribution valve pressure is displayed as fuel flow, the indicator shows a higher flow than the actual flow, because the clogged nozzle raises the pressure. If a per-cylinder exhaust temperature display is available on the indication strip, however, comparing the cylinders is the clearest evidence."
   },
   {
    "type": "cockpit",
@@ -74,7 +74,7 @@
    "heading": "تأكيد التشخيص",
    "heading_en": "Confirming the diagnosis",
    "text": "لا تستبدل الفوهات كلها على الشك. سجّل حرارة العادم لكل أسطوانة عند قدرة ثابتة، ثم افحص أولاً تسربات السحب حول تلك الأسطوانة، لأنها تعطي العرض نفسه. وإن سمح دليل الصيانة، بدّل فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة وأعد التشغيل: إن انتقلت الحرارة العالية مع الفوهة فالعيب فيها، وإن بقيت في مكانها فابحث في السحب أو الصمامات أو الإشعال. وسجّل أي تبديل في سجل الصيانة (Maintenance record) حتى لا يضيع أثر الفوهة.",
-   "text_en": "Do not replace all the nozzles on a suspicion. Record the exhaust temperature of each cylinder at a steady power, then first check for induction leaks around that cylinder, because they produce the same symptom. If the maintenance manual allows it, swap the nozzle of the hot cylinder with the nozzle of a healthy cylinder and run the engine again: if the high temperature moves with the nozzle, the defect is in the nozzle; if it stays where it was, look at the induction, the valves or the ignition. Record any swap in the maintenance record so that the nozzle's history is not lost."
+   "text_en": "Do not replace all the nozzles on a suspicion. Record the exhaust temperature of each cylinder at a steady power setting, then first check for induction leaks around that cylinder, because they produce the same symptom. If the maintenance manual allows it, swap the nozzle of the hot cylinder with the nozzle of a healthy cylinder and run the engine again: if the high temperature moves with the nozzle, the defect is in the nozzle; if it stays where it was, look at the induction system, the valves or the ignition. Record any swap in the maintenance record so that the nozzle's history is not lost."
   },
   {
    "type": "steps",
@@ -95,9 +95,9 @@
     "Disconnect the nozzle line with two wrenches: a backup wrench holds the nozzle body while the other loosens the nut, so the line does not twist and the nozzle does not turn.",
     "Cover the end of the line and the nozzle opening with clean caps immediately, then remove the nozzle from the cylinder head and mark it with its cylinder number.",
     "Inspect the threads, the screen and the air holes, and look for deposits or damage.",
-    "Clean the nozzle by soaking it in the solvent the manufacturer approves, then dry it with clean compressed air in the direction opposite to the flow.",
-    "Never push a wire, a drill or a needle into the orifice, and do not take the nozzle apart if the manufacturer says it is not to be disassembled.",
-    "Install each nozzle in its own cylinder with the thread compound and the torque the manual specifies, then the line using a backup wrench, and put the clamps back in place.",
+    "Clean the nozzle by soaking it in the solvent the manufacturer approves, then blow it dry with clean compressed air in the direction opposite to normal flow.",
+    "Never push a wire, a drill bit or a needle into the orifice, and do not take the nozzle apart if the manufacturer says it is not to be disassembled.",
+    "Install each nozzle in its own cylinder with the thread compound and the torque the manual specifies, then connect the line using a backup wrench, and put the clamps back in place.",
     "Run the engine and check for leaks, compare the exhaust temperature with what you recorded before the work, then record the work in the maintenance record."
    ]
   },
@@ -112,7 +112,7 @@
    "type": "callout",
    "tone": "safety",
    "title": "وقود مكشوف وحجرة محرك",
-   "title_en": "Exposed fuel and an engine compartment",
+   "title_en": "Exposed fuel in an engine compartment",
    "text": "أي عمل يُخرج الوقود من الفوهات خارج الأسطوانات يعني بخاراً قابلاً للاشتعال قرب أجزاء ساخنة وأسلاك. الطائرة مؤرَّضة، والمكان مهوّى، ولا شرر ولا مصباح عادي قريب، ومطفأة جاهزة. وعامل المروحة دائماً على أنها حية، فالمغناطيس قد يشعل الشمعة إن تحركت المروحة.",
    "text_en": "Any work that releases fuel from the nozzles outside the cylinders means flammable vapor near hot parts and wiring. The airplane is grounded, the area is ventilated, there are no sparks and no ordinary lamp nearby, and a fire extinguisher is ready. And always treat the propeller as live: the magneto may fire the spark plug if the propeller is moved."
   },
@@ -121,7 +121,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "تمرير سلك في الفتحة فيخدشها أو يوسعها فتتغير معايرتها للأبد. خلط فوهات من معايرات مختلفة. نسيان مشابك الخطوط فيتشقق الخط بالاهتزاز بعد ساعات. فك الخط بمفتاح واحد فيلتوي. ترك الفتحات مكشوفة. والشد الزائد في رأس الأسطوانة الألومنيوم فتتلف لولبته.",
-   "text_en": "Running a wire through the orifice, which scratches or enlarges it and changes its calibration forever. Mixing nozzles of different calibrations. Forgetting the line clamps, so the line cracks from vibration after a few hours. Loosening the line with a single wrench, so it twists. Leaving openings uncovered. And overtightening in the aluminum cylinder head, which damages its threads."
+   "text_en": "Running a wire through the orifice, which scratches or enlarges it and permanently changes its calibration. Mixing nozzles of different calibrations. Forgetting the line clamps, so the line cracks from vibration after a few hours. Loosening the line with a single wrench, so it twists. Leaving openings uncovered. And overtightening the nozzle in the aluminum cylinder head, which damages the threads in the head."
   },
   {
    "type": "check",
@@ -169,7 +169,7 @@
  "quiz": [
   {
    "q_ar": "لماذا لا تُنظف فتحة الفوهة بسلك أو مثقاب؟",
-   "q_en": "Why is the nozzle orifice not cleaned with a wire or a drill?",
+   "q_en": "Why is the nozzle orifice not cleaned with a wire or a drill bit?",
    "choices_ar": [
     "لأن السلك يشحن الوقود بالكهرباء الساكنة",
     "لأنه يخدش الفتحة المعايَرة أو يوسعها فيتغير تدفقها",
@@ -184,7 +184,7 @@
    ],
    "answer": 1,
    "explain_ar": "الفتحة ثقب بحجم محدد يضبط نصيب الأسطوانة من الوقود؛ أي خدش أو توسيع يغير معايرتها، فتصير الفوهة عيباً دائماً.",
-   "explain_en": "The orifice is a hole of a set size that controls the cylinder's share of fuel; any scratch or enlargement changes its calibration, and the nozzle becomes a permanent defect."
+   "explain_en": "The orifice is a precisely sized hole that controls the cylinder's share of fuel; any scratch or enlargement changes its calibration, and the nozzle becomes a permanent defect."
   },
   {
    "q_ar": "ما فائدة منفذ الهواء في فوهة الحقن؟",
@@ -196,7 +196,7 @@
     "يرفع ضغط الوقود قبل الفوهة"
    ],
    "choices_en": [
-    "It breaks the effect of the low pressure in the induction passage at idle and helps produce a finer spray",
+    "It offsets the effect of the low induction system pressure at idle and helps produce a finer spray",
     "It cools the cylinder head",
     "It drains water from the fuel",
     "It raises the fuel pressure upstream of the nozzle"

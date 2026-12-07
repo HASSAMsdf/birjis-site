@@ -34,7 +34,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "في 172N/P يصل الوقود إلى المكربن بالجاذبية، كما في الدرس E073. أما محرك {{fact:engine.model}} في 172S فيعمل بحقن الوقود (Fuel injection)، ووحدة الحقن تحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية. لذلك في النظام مضختان. وحين يشكو طيار أن تدفق الوقود (Fuel flow, ATA 73) يتذبذب في الصعود، أو أن المحرك البارد لا يقبل التحضير، يحتاج المهندس أن يعرف ما تفعله كل مضخة ومتى.",
-   "text_en": "In the 172N/P, fuel reaches the carburetor by gravity, as in lesson E073. The {{fact:engine.model}} engine in the 172S, however, works with fuel injection, and the injection unit needs fuel under a steady pressure that gravity cannot provide. That is why the system has two pumps. And when a pilot complains that fuel flow (ATA 73) fluctuates in the climb, or that the cold engine will not accept priming, the engineer needs to know what each pump does and when."
+   "text_en": "In the 172N/P, fuel reaches the carburetor by gravity, as in lesson E073. The {{fact:engine.model}} engine in the 172S, however, is fuel-injected, and the injection unit needs fuel under a steady pressure that gravity cannot provide. That is why the system has two pumps. And when a pilot complains that fuel flow (ATA 73) fluctuates in the climb, or that the cold engine will not take a prime, the engineer needs to know what each pump does and when."
   },
   {
    "type": "text",
@@ -62,14 +62,14 @@
    "heading": "كيف تعمل المضخة؟",
    "heading_en": "How does the pump work?",
    "text": "يشرح كتاب فنيي صيانة المحركات في الفصل الثاني، وكتاب فنيي صيانة الهيكل في الفصل الرابع عشر، أن مضخات الوقود في المحركات الصغيرة غالباً مضخات إزاحة موجبة (Positive-displacement pump, ATA 73): في كل دورة تنقل حجماً محدداً، كمضخة الريش الدوارة التي تدفع ريشها المنزلقة الوقود من المدخل إلى المخرج، أو مضخة الحجاب الحاجز التي يتحرك فيها غشاء مرن.\n\nمضخة كهذه تعطي وقوداً أكثر مما يحتاجه المحرك في معظم الأوقات، فلو أُغلق المخرج لارتفع الضغط بلا حد. لذلك فيها صمام تنفيس الضغط (Pressure relief valve, ATA 73) يعيد الزائد إلى جهة المدخل فيبقى الضغط في حدوده. وفي مضخة المحرك عادة صمام تجاوز (Bypass valve) يسمح للوقود القادم من المضخة الإضافية أن يمر حولها وهي متوقفة، كما في التحضير قبل التشغيل. نوع المضختين في 172S وضغوطهما من كتالوج القطع ودليل الصيانة، لا من هذا الدرس.",
-   "text_en": "Chapter Two of the Powerplant Handbook and Chapter Fourteen of the Airframe Handbook explain that fuel pumps on small engines are usually positive-displacement pumps (ATA 73): each cycle moves a fixed volume, as in the rotary vane pump, whose sliding vanes push fuel from the inlet to the outlet, or the diaphragm pump, in which a flexible membrane moves.\n\nA pump like this delivers more fuel than the engine needs most of the time, so if the outlet were closed the pressure would rise without limit. That is why it has a pressure relief valve (ATA 73) that returns the excess to the inlet side so the pressure stays within its limits. The engine-driven pump also usually has a bypass valve that lets fuel coming from the auxiliary pump flow around it while it is stopped, as during priming before starting. The type of the two pumps in the 172S and their pressures come from the parts catalog and the maintenance manual, not from this lesson."
+   "text_en": "Chapter Two of the Powerplant Handbook and Chapter Fourteen of the Airframe Handbook explain that fuel pumps on small engines are usually positive-displacement pumps (ATA 73): each cycle moves a fixed volume, as in the rotary vane pump, whose sliding vanes push fuel from the inlet to the outlet, or the diaphragm pump, in which a flexible diaphragm moves.\n\nA pump like this delivers more fuel than the engine needs most of the time, so if the outlet were closed the pressure would rise without limit. That is why it has a pressure relief valve (ATA 73) that returns the excess to the inlet side so the pressure stays within its limits. The engine-driven pump also usually has a bypass valve that lets fuel coming from the auxiliary pump flow around it while it is stopped, as during priming before starting. The pump types used in the 172S and their pressures come from the parts catalog and the maintenance manual, not from this lesson."
   },
   {
    "type": "text",
    "heading": "التحضير وخطر الإغراق",
    "heading_en": "Priming and the flooding hazard",
    "text": "في قائمة التشغيل للمحرك البارد، بصياغتنا: تشغيل المضخة الإضافية، ثم وضع الخليط (Mixture) على الغني لحظات حتى يستقر تدفق الوقود على شريط المؤشرات، ثم إرجاع الخليط إلى القطع وإطفاء المضخة، ثم التشغيل. هكذا يصل وقود محسوب إلى الفوهات. أما ترك المضخة تعمل والخليط غني والمحرك لا يدور فيغرق المحرك، وقد يتجمع وقود في مجرى السحب فيشتعل عند التشغيل. والمحرك الحار له إجراء مختلف في دليل الطائرة. ارجع دائماً إلى قائمة POH لطائرتك.",
-   "text_en": "In the starting checklist for a cold engine, in our own words: turn on the auxiliary pump, then set the mixture to rich for a few moments until fuel flow stabilizes on the indication strip, then return the mixture to cutoff and turn off the pump, then start. This way a measured amount of fuel reaches the nozzles. Leaving the pump running with the mixture rich while the engine is not turning, however, floods the engine, and fuel may collect in the induction passage and ignite at start. A hot engine has a different procedure in the airplane's manual. Always refer to the POH checklist for your airplane."
+   "text_en": "In the starting checklist for a cold engine, in our own words: turn on the auxiliary pump, then set the mixture to rich for a few moments until fuel flow stabilizes on the indication strip, then return the mixture to idle cutoff and turn off the pump, then start. This way a controlled amount of fuel reaches the nozzles. Leaving the pump running with the mixture rich while the engine is not turning, however, floods the engine, and fuel may collect in the induction system and ignite at start. A hot engine has a different procedure in the airplane's manual. Always refer to the POH checklist for your airplane."
   },
   {
    "type": "cockpit",
@@ -122,14 +122,14 @@
    "q_ar": "طيار أبقى المضخة الإضافية تعمل والخليط على الغني أثناء محاولات تشغيل فاشلة. ما الخطر؟",
    "q_en": "A pilot kept the auxiliary pump running with the mixture rich during failed start attempts. What is the hazard?",
    "a_ar": "إغراق المحرك بالوقود وتجمع وقود في مجرى السحب قد يشتعل عند التشغيل. المضخة للتحضير المحسوب فقط ثم تُطفأ حسب قائمة POH.",
-   "a_en": "Flooding the engine with fuel, and fuel collecting in the induction passage that may ignite at start. The pump is only for measured priming and is then turned off, according to the POH checklist."
+   "a_en": "Flooding the engine, and fuel collecting in the induction system, where it may ignite at start. The pump is only for controlled priming and is then turned off, according to the POH checklist."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "محرك الحقن في 172S يحتاج ضغطاً لا تعطيه الجاذبية، فله مضختان: إضافية كهربائية للتحضير والاحتياط، ومضخة يديرها المحرك للتشغيل العادي. كلتاهما مضخة إزاحة موجبة، وصمام التنفيس يحد ضغطها، وصمام التجاوز يمرر الوقود حول مضخة المحرك المتوقفة. افحص التسربات والتثبيت والأسلاك، واقرأ تدفق الوقود، وخذ الأنواع والضغوط من دليل الصيانة.",
-   "text_en": "The fuel-injected engine in the 172S needs pressure that gravity cannot provide, so it has two pumps: an electric auxiliary pump for priming and backup, and an engine-driven pump for normal operation. Both are positive-displacement pumps; the relief valve limits their pressure, and the bypass valve passes fuel around the stopped engine-driven pump. Inspect for leaks, mounting and wiring, read the fuel flow, and take the types and pressures from the maintenance manual."
+   "text_en": "The fuel-injected engine in the 172S needs pressure that gravity cannot provide, so it has two pumps: an electric auxiliary pump for priming and backup, and an engine-driven pump for normal operation. Both are positive-displacement pumps; the relief valve limits their pressure, and the bypass valve passes fuel around the stopped engine-driven pump. Check for leaks and inspect the mounting and wiring, read the fuel flow, and take the pump types and pressures from the maintenance manual."
   }
  ],
  "key_terms": [
@@ -251,7 +251,7 @@
    "choices_en": [
     "Damage to the airplane's battery",
     "Fuel freezing in the line",
-    "Fuel sprayed into the compartment near hot parts or a spark, so a fire hazard",
+    "Fuel sprayed into the compartment near hot parts or a spark: a fire hazard",
     "Low oil pressure"
    ],
    "answer": 2,
