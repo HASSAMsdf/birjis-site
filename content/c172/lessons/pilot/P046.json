@@ -15,36 +15,54 @@
   "أن يصنّف الكتل الهوائية حسب منطقة منشئها، ويتوقع طقسها حين تمر فوق سطح أدفأ أو أبرد.",
   "أن يقارن الجبهة الباردة والدافئة والثابتة والمسدودة من حيث الغيوم والطقس وعلامات العبور."
  ],
+ "objectives_en": [
+  "Explain how a pressure difference generates wind, and how the Coriolis force and surface friction deflect it.",
+  "Recognize local winds such as the sea breeze, the land breeze and convective currents, and anticipate their effect on the flight.",
+  "Classify air masses by their source region, and anticipate their weather when they pass over a warmer or colder surface.",
+  "Compare cold, warm, stationary and occluded fronts in terms of clouds, weather and the signs of frontal passage."
+ ],
  "summary_ar": "من أين تأتي الريح وكيف تدور حول مناطق الضغط، وما الرياح المحلية وقص الرياح، وما الكتل الهوائية وكيف تتغير، وما الجبهات الباردة والدافئة والثابتة والمسدودة والطقس الذي يرافق كلاً منها.",
+ "summary_en": "Where wind comes from and how it circulates around pressure systems, what local winds and wind shear are, what air masses are and how they change, and what cold, warm, stationary and occluded fronts are and the weather that comes with each.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "صباح هادئ وسماء صافية، ثم بعد الظهر تشتد الريح فجأة، ويرتفع الغبار، وتصبح دائرة المطار مضطربة. أو رحلة بين مدينتين تقطع فيها جبهة (Front) لم تنتبه لها في النشرة، فتجد أمامك خطاً من الغيوم الركامية.\n\nفهم الريح والكتل الهوائية والجبهات يجعلك تقرأ خرائط الطقس وتقاريره قراءة صحيحة، وتتوقع ما لن تقوله لك الأرقام وحدها. يعتمد هذا الدرس على PHAK في الفصل الثاني عشر وعلى دليل طقس الطيران AWH."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "صباح هادئ وسماء صافية، ثم بعد الظهر تشتد الريح فجأة، ويرتفع الغبار، وتصبح دائرة المطار مضطربة. أو رحلة بين مدينتين تقطع فيها جبهة (Front) لم تنتبه لها في النشرة، فتجد أمامك خطاً من الغيوم الركامية.\n\nفهم الريح والكتل الهوائية والجبهات يجعلك تقرأ خرائط الطقس وتقاريره قراءة صحيحة، وتتوقع ما لن تقوله لك الأرقام وحدها. يعتمد هذا الدرس على PHAK في الفصل الثاني عشر وعلى دليل طقس الطيران AWH.",
+   "text_en": "A calm morning and a clear sky, then in the afternoon the wind suddenly picks up, the dust rises, and the traffic pattern turns bumpy. Or a flight between two cities crosses a front you missed in the briefing, and you find a line of cumulus clouds ahead of you.\n\nUnderstanding wind, air masses and fronts lets you read weather charts and reports correctly, and anticipate what the numbers alone will not tell you. This lesson draws on the twelfth chapter of the PHAK and on the Aviation Weather Handbook (AWH)."
   },
   {
    "type": "text",
    "heading": "كيف تنشأ الريح",
-   "text": "يتحرك الهواء من الضغط المرتفع إلى الضغط المنخفض، والقوة التي تدفعه هي قوة فرق الضغط (Pressure gradient force). كلما تقاربت خطوط الضغط المتساوي على الخريطة كان الفرق أكبر والريح أقوى.\n\nلكن الأرض تدور، فتنشأ قوة كوريوليس (Coriolis force) التي تحرف الهواء المتحرك إلى اليمين في نصف الكرة الشمالي. في الأعلى يتوازن الأثران تقريباً، فتهب الريح موازية لخطوط الضغط. لذلك تدور الريح في نصفنا الشمالي باتجاه عقارب الساعة حول منطقة الضغط المرتفع (High-pressure system)، وعكسها حول المنخفض.\n\nقرب سطح الأرض يبطئ الاحتكاك الريح، فيضعف أثر كوريوليس، وتعبر الريح خطوط الضغط مائلة نحو المنخفض. لذلك تختلف الريح على الأرض غالباً عن الريح على ارتفاع قليل، في السرعة والاتجاه معاً."
+   "heading_en": "How wind forms",
+   "text": "يتحرك الهواء من الضغط المرتفع إلى الضغط المنخفض، والقوة التي تدفعه هي قوة فرق الضغط (Pressure gradient force). كلما تقاربت خطوط الضغط المتساوي على الخريطة كان الفرق أكبر والريح أقوى.\n\nلكن الأرض تدور، فتنشأ قوة كوريوليس (Coriolis force) التي تحرف الهواء المتحرك إلى اليمين في نصف الكرة الشمالي. في الأعلى يتوازن الأثران تقريباً، فتهب الريح موازية لخطوط الضغط. لذلك تدور الريح في نصفنا الشمالي باتجاه عقارب الساعة حول منطقة الضغط المرتفع (High-pressure system)، وعكسها حول المنخفض.\n\nقرب سطح الأرض يبطئ الاحتكاك الريح، فيضعف أثر كوريوليس، وتعبر الريح خطوط الضغط مائلة نحو المنخفض. لذلك تختلف الريح على الأرض غالباً عن الريح على ارتفاع قليل، في السرعة والاتجاه معاً.",
+   "text_en": "Air moves from high pressure to low pressure, and the force that pushes it is the pressure gradient force. The closer together the isobars on the chart, the greater the difference and the stronger the wind.\n\nBut the earth rotates, which produces the Coriolis force, deflecting moving air to the right in the Northern Hemisphere. Aloft, the two effects roughly balance, so the wind blows parallel to the isobars. That is why, in our Northern Hemisphere, the wind circulates clockwise around a high-pressure system and the opposite way around a low.\n\nNear the earth's surface, friction slows the wind, which weakens the Coriolis effect, and the wind crosses the isobars at an angle toward the low. That is why the wind on the ground often differs from the wind a little higher up, in both speed and direction."
   },
   {
    "type": "text",
    "heading": "رياح محلية",
-   "text": "الأرض تسخن وتبرد أسرع من الماء. في النهار يسخن الشاطئ فيصعد هواؤه، ويهب نسيم البحر (Sea breeze) من الماء نحو اليابسة. وفي الليل ينعكس الاتجاه فيهب نسيم البر. والأمر نفسه بين سفوح الجبال والأودية.\n\nوفوق الأسطح غير المتجانسة، كالحقول والطرق والصحراء، يصعد الهواء الساخن في تيارات حملية تجعل الطيران المنخفض بعد الظهر في الصيف مضطرباً. والمباني والتلال قرب المدرج تكسر الريح فتسبب اضطراباً ميكانيكياً.\n\nأما قص الرياح (Wind shear) فهو تغير مفاجئ في سرعة الريح أو اتجاهها على مسافة قصيرة. قرب الأرض هو الأخطر، لأنه قد يسرق منك السرعة الجوية على الاقتراب. يحدث مع الجبهات والعواصف الرعدية والانقلاب الحراري الليلي، وحول التضاريس.\n\nوفي العراق ودول الخليج تهب رياح الشمال الغربي المعروفة بالشمال، وقد تشتد في الصيف وتحمل الغبار فتنقص الرؤية كثيراً."
+   "heading_en": "Local winds",
+   "text": "الأرض تسخن وتبرد أسرع من الماء. في النهار يسخن الشاطئ فيصعد هواؤه، ويهب نسيم البحر (Sea breeze) من الماء نحو اليابسة. وفي الليل ينعكس الاتجاه فيهب نسيم البر. والأمر نفسه بين سفوح الجبال والأودية.\n\nوفوق الأسطح غير المتجانسة، كالحقول والطرق والصحراء، يصعد الهواء الساخن في تيارات حملية تجعل الطيران المنخفض بعد الظهر في الصيف مضطرباً. والمباني والتلال قرب المدرج تكسر الريح فتسبب اضطراباً ميكانيكياً.\n\nأما قص الرياح (Wind shear) فهو تغير مفاجئ في سرعة الريح أو اتجاهها على مسافة قصيرة. قرب الأرض هو الأخطر، لأنه قد يسرق منك السرعة الجوية على الاقتراب. يحدث مع الجبهات والعواصف الرعدية والانقلاب الحراري الليلي، وحول التضاريس.\n\nوفي العراق ودول الخليج تهب رياح الشمال الغربي المعروفة بالشمال، وقد تشتد في الصيف وتحمل الغبار فتنقص الرؤية كثيراً.",
+   "text_en": "Land heats and cools faster than water. During the day the shore warms, its air rises, and a sea breeze blows from the water toward the land. At night the direction reverses and a land breeze blows. The same happens between mountain slopes and valleys.\n\nOver uneven surfaces, such as fields, roads and desert, hot air rises in convective currents that make low-level flying on summer afternoons bumpy. Buildings and hills near the runway break up the wind and cause mechanical turbulence.\n\nWind shear is a sudden change in wind speed or direction over a short distance. It is most dangerous near the ground, because it can rob you of airspeed on the approach. It occurs with fronts, thunderstorms, nighttime temperature inversions, and around terrain.\n\nIn Iraq and the Gulf states, a northwesterly wind known as the Shamal blows; it can strengthen in summer and carry dust, greatly reducing visibility."
   },
   {
    "type": "text",
    "heading": "الكتل الهوائية",
-   "text": "الكتلة الهوائية (Air mass) جسم كبير من الهواء تتشابه حرارته ورطوبته أفقياً، لأنه بقي مدة فوق منطقة منشأ واحدة. تُسمى حسب منشئها: قارية جافة أو بحرية رطبة، وقطبية باردة أو مدارية حارة.\n\nحين تتحرك الكتلة تتغير خصائصها. كتلة باردة تمر فوق سطح أدفأ منها تسخن من أسفل فتصبح غير مستقرة: غيوم ركامية، وزخات، واضطراب، لكن رؤية جيدة خارج الزخات. وكتلة دافئة تمر فوق سطح أبرد تبرد من أسفل فتصبح مستقرة: غيوم طبقية، وضباب أحياناً، ورؤية ضعيفة، وهواء هادئ."
+   "heading_en": "Air masses",
+   "text": "الكتلة الهوائية (Air mass) جسم كبير من الهواء تتشابه حرارته ورطوبته أفقياً، لأنه بقي مدة فوق منطقة منشأ واحدة. تُسمى حسب منشئها: قارية جافة أو بحرية رطبة، وقطبية باردة أو مدارية حارة.\n\nحين تتحرك الكتلة تتغير خصائصها. كتلة باردة تمر فوق سطح أدفأ منها تسخن من أسفل فتصبح غير مستقرة: غيوم ركامية، وزخات، واضطراب، لكن رؤية جيدة خارج الزخات. وكتلة دافئة تمر فوق سطح أبرد تبرد من أسفل فتصبح مستقرة: غيوم طبقية، وضباب أحياناً، ورؤية ضعيفة، وهواء هادئ.",
+   "text_en": "An air mass is a large body of air whose temperature and humidity are similar horizontally, because it has stayed for a while over a single source region. It is named for its source: continental and dry or maritime and moist, polar and cold or tropical and hot.\n\nWhen an air mass moves, its properties change. A cold air mass passing over a surface warmer than itself is heated from below and becomes unstable: cumulus clouds, showers and turbulence, but good visibility outside the showers. A warm air mass passing over a colder surface is cooled from below and becomes stable: stratus clouds, sometimes fog, poor visibility, and smooth air."
   },
   {
    "type": "text",
    "heading": "الجبهات",
-   "text": "الجبهة هي الحد بين كتلتين هوائيتين مختلفتين.\n\nالجبهة الباردة (Cold front): هواء بارد يندفع تحت الهواء الدافئ ويرفعه بسرعة. ميلها حاد وحركتها سريعة، فيكون طقسها في شريط ضيق: غيوم ركامية، وزخات، وعواصف رعدية، وقد يتقدمها خط عواصف. بعد عبورها يصفو الجو غالباً، وتنخفض الحرارة، وتشتد الريح بهبّات.\n\nالجبهة الدافئة (Warm front): هواء دافئ يصعد ببطء فوق هواء بارد. ميلها خفيف، فيمتد طقسها على مساحة واسعة قبلها: غيوم طبقية تنخفض تدريجياً، ومطر مستمر، وسقوف منخفضة، وضباب. وإن كان الهواء الدافئ غير مستقر فقد تختبئ فيها عواصف رعدية داخل الغيوم.\n\nالجبهة الثابتة (Stationary front): لا تتحرك أي من الكتلتين تقريباً، فيبقى الطقس السيئ أياماً فوق المنطقة نفسها. والجبهة المسدودة (Occluded front): تلحق الجبهة الباردة بالدافئة، فيجتمع طقس النوعين.\n\nعلامات عبور الجبهة: تغير اتجاه الريح، وتغير الحرارة ونقطة الندى، وتغير اتجاه الضغط، وتغير نوع الغيوم والهطول."
+   "heading_en": "Fronts",
+   "text": "الجبهة هي الحد بين كتلتين هوائيتين مختلفتين.\n\nالجبهة الباردة (Cold front): هواء بارد يندفع تحت الهواء الدافئ ويرفعه بسرعة. ميلها حاد وحركتها سريعة، فيكون طقسها في شريط ضيق: غيوم ركامية، وزخات، وعواصف رعدية، وقد يتقدمها خط عواصف. بعد عبورها يصفو الجو غالباً، وتنخفض الحرارة، وتشتد الريح بهبّات.\n\nالجبهة الدافئة (Warm front): هواء دافئ يصعد ببطء فوق هواء بارد. ميلها خفيف، فيمتد طقسها على مساحة واسعة قبلها: غيوم طبقية تنخفض تدريجياً، ومطر مستمر، وسقوف منخفضة، وضباب. وإن كان الهواء الدافئ غير مستقر فقد تختبئ فيها عواصف رعدية داخل الغيوم.\n\nالجبهة الثابتة (Stationary front): لا تتحرك أي من الكتلتين تقريباً، فيبقى الطقس السيئ أياماً فوق المنطقة نفسها. والجبهة المسدودة (Occluded front): تلحق الجبهة الباردة بالدافئة، فيجتمع طقس النوعين.\n\nعلامات عبور الجبهة: تغير اتجاه الريح، وتغير الحرارة ونقطة الندى، وتغير اتجاه الضغط، وتغير نوع الغيوم والهطول.",
+   "text_en": "A front is the boundary between two different air masses.\n\nCold front: cold air pushes under the warm air and lifts it quickly. Its slope is steep and it moves fast, so its weather lies in a narrow band: cumulus clouds, showers and thunderstorms, and a squall line may run ahead of it. After it passes, the sky usually clears, the temperature drops, and the wind picks up with gusts.\n\nWarm front: warm air rises slowly over cold air. Its slope is gentle, so its weather spreads over a wide area ahead of it: stratus clouds that gradually lower, steady rain, low ceilings and fog. If the warm air is unstable, thunderstorms may hide inside the clouds.\n\nStationary front: neither air mass moves much, so the bad weather stays over the same area for days. Occluded front: the cold front catches up with the warm front, and the weather of both types combines.\n\nSigns of frontal passage: a change in wind direction, a change in temperature and dew point, a change in the pressure trend, and a change in the type of clouds and precipitation."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شاشة الطيران الرئيسية ومفاتيحها الوظيفية، ومنها خيار عرض الريح المحسوبة",
+   "label_en": "Show in the cockpit: the primary flight display and its softkeys, including the option to display the calculated wind",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -55,22 +73,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "لا تخترق خط العواصف",
-   "text": "لا تحاول عبور جبهة باردة نشطة أو خط عواصف بطائرة صغيرة، ولا تبحث عن فجوة بين الخلايا. انتظر على الأرض أو التف بعيداً أو عد. وعلى الاقتراب، إن فقدت السرعة فجأة أو احتجت قدرة غير معتادة لتبقى على المسار فاشتبه بقص الرياح: أضف القدرة كاملة وأعد المحاولة."
+   "title_en": "Do not penetrate a squall line",
+   "text": "لا تحاول عبور جبهة باردة نشطة أو خط عواصف بطائرة صغيرة، ولا تبحث عن فجوة بين الخلايا. انتظر على الأرض أو التف بعيداً أو عد. وعلى الاقتراب، إن فقدت السرعة فجأة أو احتجت قدرة غير معتادة لتبقى على المسار فاشتبه بقص الرياح: أضف القدرة كاملة وأعد المحاولة.",
+   "text_en": "Do not try to cross an active cold front or a squall line in a small airplane, and do not look for a gap between the cells. Wait on the ground, detour well clear, or turn back. On the approach, if you suddenly lose airspeed or need unusual power to stay on the path, suspect wind shear: apply full power and go around."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "افتراض أن ريح المطار هي الريح على ارتفاع الطيران. ونسيان أن الريح تتغير بعد الظهر مع التسخين. واعتبار الجبهة الدافئة آمنة لأن غيومها طبقية، مع أنها قد تخفي عواصف. والاكتفاء بنشرة صباحية لرحلة بعد الظهر في يوم تمر فيه جبهة."
+   "heading_en": "Common mistakes",
+   "text": "افتراض أن ريح المطار هي الريح على ارتفاع الطيران. ونسيان أن الريح تتغير بعد الظهر مع التسخين. واعتبار الجبهة الدافئة آمنة لأن غيومها طبقية، مع أنها قد تخفي عواصف. والاكتفاء بنشرة صباحية لرحلة بعد الظهر في يوم تمر فيه جبهة.",
+   "text_en": "Assuming that the airport wind is the wind at cruising altitude. Forgetting that the wind changes in the afternoon as the ground heats. Treating a warm front as safe because its clouds are stratiform, even though it may hide storms. Relying on a morning forecast for an afternoon flight on a day when a front is passing."
   },
   {
    "type": "check",
    "q_ar": "كتلة هوائية باردة تتحرك فوق بحر دافئ نحو اليابسة. أي طقس تتوقعه؟",
-   "a_ar": "كتلة غير مستقرة: غيوم ركامية وزخات واضطراب، مع رؤية جيدة خارج الزخات، لأن الهواء يسخن من أسفل فيصعد."
+   "q_en": "A cold air mass is moving over a warm sea toward land. What weather do you expect?",
+   "a_ar": "كتلة غير مستقرة: غيوم ركامية وزخات واضطراب، مع رؤية جيدة خارج الزخات، لأن الهواء يسخن من أسفل فيصعد.",
+   "a_en": "An unstable air mass: cumulus clouds, showers and turbulence, with good visibility outside the showers, because the air is heated from below and rises."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الريح تتحرك من المرتفع إلى المنخفض، وتحرفها قوة كوريوليس، ويبطئها الاحتكاك قرب الأرض. الرياح المحلية وقص الرياح يغيّران رحلتك القصيرة. الكتلة الباردة فوق سطح دافئ تصبح غير مستقرة، والدافئة فوق سطح بارد تصبح مستقرة. والجبهة الباردة طقسها عنيف في شريط ضيق، والدافئة طقسها واسع وطويل."
+   "heading_en": "Summary",
+   "text": "الريح تتحرك من المرتفع إلى المنخفض، وتحرفها قوة كوريوليس، ويبطئها الاحتكاك قرب الأرض. الرياح المحلية وقص الرياح يغيّران رحلتك القصيرة. الكتلة الباردة فوق سطح دافئ تصبح غير مستقرة، والدافئة فوق سطح بارد تصبح مستقرة. والجبهة الباردة طقسها عنيف في شريط ضيق، والدافئة طقسها واسع وطويل.",
+   "text_en": "Wind moves from high to low pressure, the Coriolis force deflects it, and friction slows it near the ground. Local winds and wind shear change your short flight. A cold air mass over a warm surface becomes unstable, and a warm one over a cold surface becomes stable. A cold front brings violent weather in a narrow band, and a warm front brings widespread, long-lasting weather."
   }
  ],
  "key_terms": [
@@ -97,58 +123,98 @@
  "quiz": [
   {
    "q_ar": "في نصف الكرة الشمالي، كيف تدور الريح في الأعلى حول منطقة الضغط المنخفض؟",
+   "q_en": "In the Northern Hemisphere, how does the wind aloft circulate around a low-pressure system?",
    "choices_ar": [
     "باتجاه عقارب الساعة",
     "عكس اتجاه عقارب الساعة",
     "مباشرة نحو المركز دون دوران",
     "مباشرة بعيداً عن المركز"
    ],
+   "choices_en": [
+    "Clockwise",
+    "Counterclockwise",
+    "Straight toward the center, without circulating",
+    "Straight away from the center"
+   ],
    "answer": 1,
-   "explain_ar": "قوة كوريوليس تحرف الهواء إلى اليمين في نصفنا الشمالي، فتدور الريح عكس عقارب الساعة حول المنخفض وباتجاهها حول المرتفع."
+   "explain_ar": "قوة كوريوليس تحرف الهواء إلى اليمين في نصفنا الشمالي، فتدور الريح عكس عقارب الساعة حول المنخفض وباتجاهها حول المرتفع.",
+   "explain_en": "The Coriolis force deflects air to the right in our Northern Hemisphere, so the wind circulates counterclockwise around a low and clockwise around a high."
   },
   {
    "q_ar": "لماذا تختلف الريح على سطح الأرض عن الريح على ارتفاع قليل فوقها؟",
+   "q_en": "Why does the wind at the earth's surface differ from the wind a little higher up?",
    "choices_ar": [
     "لأن فرق الضغط لا يؤثر قرب الأرض",
     "لأن قوة كوريوليس أقوى عند السطح",
     "لأن الاحتكاك يبطئ الريح عند السطح فيضعف أثر كوريوليس ويغيّر اتجاهها",
     "لأن الحرارة عند السطح ثابتة دائماً"
    ],
+   "choices_en": [
+    "Because the pressure difference has no effect near the ground",
+    "Because the Coriolis force is stronger at the surface",
+    "Because friction slows the wind at the surface, which weakens the Coriolis effect and changes its direction",
+    "Because the temperature at the surface is always constant"
+   ],
    "answer": 2,
-   "explain_ar": "الاحتكاك ينقص السرعة، وقوة كوريوليس تتناسب مع السرعة، فتضعف وتعبر الريح خطوط الضغط مائلة نحو المنخفض."
+   "explain_ar": "الاحتكاك ينقص السرعة، وقوة كوريوليس تتناسب مع السرعة، فتضعف وتعبر الريح خطوط الضغط مائلة نحو المنخفض.",
+   "explain_en": "Friction reduces the speed, and the Coriolis force is proportional to speed, so it weakens and the wind crosses the isobars at an angle toward the low."
   },
   {
    "q_ar": "أي وصف يناسب الجبهة الدافئة عادة؟",
+   "q_en": "Which description usually fits a warm front?",
    "choices_ar": [
     "شريط ضيق من العواصف يمر بسرعة ثم يصفو الجو",
     "طقس لا يتغير لأن الكتلتين متشابهتان",
     "رياح قوية بلا غيوم",
     "غيوم طبقية واسعة تنخفض تدريجياً قبلها مع مطر مستمر وسقوف منخفضة"
    ],
+   "choices_en": [
+    "A narrow band of storms that passes quickly, after which the sky clears",
+    "Weather that does not change, because the two air masses are similar",
+    "Strong winds with no clouds",
+    "Widespread stratus clouds that gradually lower ahead of it, with steady rain and low ceilings"
+   ],
    "answer": 3,
-   "explain_ar": "الهواء الدافئ يصعد ببطء فوق البارد على ميل خفيف، فيمتد الطقس على مساحة واسعة قبل الجبهة. الشريط الضيق العنيف صفة الجبهة الباردة."
+   "explain_ar": "الهواء الدافئ يصعد ببطء فوق البارد على ميل خفيف، فيمتد الطقس على مساحة واسعة قبل الجبهة. الشريط الضيق العنيف صفة الجبهة الباردة.",
+   "explain_en": "Warm air rises slowly over the cold air on a gentle slope, so the weather spreads over a wide area ahead of the front. A narrow, violent band is a feature of a cold front."
   },
   {
    "q_ar": "كتلة هوائية دافئة رطبة تتحرك فوق سطح أبرد منها. ما الطقس المتوقع؟",
+   "q_en": "A warm, moist air mass is moving over a surface colder than itself. What weather is expected?",
    "choices_ar": [
     "هواء مستقر وغيوم طبقية وضباب محتمل ورؤية ضعيفة",
     "غيوم ركامية وزخات واضطراب شديد",
     "صحو تام ورؤية ممتازة",
     "عواصف رعدية مؤكدة"
    ],
+   "choices_en": [
+    "Stable air, stratus clouds, possible fog and poor visibility",
+    "Cumulus clouds, showers and severe turbulence",
+    "Completely clear skies and excellent visibility",
+    "Certain thunderstorms"
+   ],
    "answer": 0,
-   "explain_ar": "التبريد من أسفل يجعل الهواء مستقراً، فلا يصعد. يتكاثف البخار في طبقات منخفضة أو ضباب، والرؤية تضعف."
+   "explain_ar": "التبريد من أسفل يجعل الهواء مستقراً، فلا يصعد. يتكاثف البخار في طبقات منخفضة أو ضباب، والرؤية تضعف.",
+   "explain_en": "Cooling from below makes the air stable, so it does not rise. The water vapor condenses in low layers or as fog, and visibility drops."
   },
   {
    "q_ar": "تراقب في المطار تغيراً مفاجئاً في اتجاه الريح، وانخفاضاً في الحرارة ونقطة الندى، وبدء ارتفاع الضغط بعد انخفاض. ما التفسير الأرجح؟",
+   "q_en": "At the airport you notice a sudden change in wind direction, a drop in temperature and dew point, and the pressure starting to rise after a fall. What is the most likely explanation?",
    "choices_ar": [
     "اقتراب جبهة دافئة",
     "بداية نسيم البحر",
     "عبور جبهة باردة",
     "تكوّن ضباب إشعاعي"
    ],
+   "choices_en": [
+    "An approaching warm front",
+    "The onset of a sea breeze",
+    "The passage of a cold front",
+    "Radiation fog forming"
+   ],
    "answer": 2,
-   "explain_ar": "تغير الريح والحرارة ونقطة الندى واتجاه الضغط معاً علامات عبور جبهة، وانخفاض الحرارة وارتفاع الضغط بعد العبور يناسبان الجبهة الباردة."
+   "explain_ar": "تغير الريح والحرارة ونقطة الندى واتجاه الضغط معاً علامات عبور جبهة، وانخفاض الحرارة وارتفاع الضغط بعد العبور يناسبان الجبهة الباردة.",
+   "explain_en": "A change in wind, temperature, dew point and pressure trend together are signs of frontal passage, and a temperature drop with rising pressure after the passage fits a cold front."
   }
  ],
  "sources": [

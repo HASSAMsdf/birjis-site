@@ -15,27 +15,41 @@
   "أن يحدد السقف في التقرير، ويستنتج من الفرق بين الحرارة ونقطة الندى خطر الضباب.",
   "أن يقرأ فترات التغير في TAF مثل FM وTEMPO وPROB وBECMG، ويطبّقها على وقت وصوله."
  ],
+ "objectives_en": [
+  "Distinguish the aviation routine weather report (METAR), the terminal aerodrome forecast (TAF) and the special report (SPECI).",
+  "Decode a METAR group by group: time, wind, visibility, weather, clouds, temperature and pressure.",
+  "Identify the ceiling in a report, and infer the risk of fog from the temperature–dew point spread.",
+  "Read the change groups in a TAF, such as FM, TEMPO, PROB and BECMG, and apply them to the expected arrival time."
+ ],
  "summary_ar": "كيف تقرأ تقرير الرصد الجوي للمطار METAR ونشرة التنبؤ TAF: ترتيب المجموعات ومعنى كل رمز، وتحديد السقف والرؤية، وفترات التغير في التنبؤ، والفروق بين الصيغة الأمريكية وصيغة ICAO المستعملة في العراق، بأمثلة مصطنعة للتعلم.",
+ "summary_en": "How to read a METAR and a TAF: the order of the groups and the meaning of each code, identifying the ceiling and visibility, the change groups in the forecast, and the differences between the US format and the ICAO format used in Iraq, with made-up examples for learning.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "قبل كل رحلة ستقرأ سطوراً مختصرة من الحروف والأرقام. في دقيقة واحدة يجب أن تعرف منها: هل الريح ضمن قدرتك؟ هل السقف (Ceiling) والرؤية يسمحان بالطيران بالرؤية؟ هل سيتغير الطقس عند وصولك؟\n\nيشرح PHAK في الفصل الثالث عشر خدمات الطقس للطيران، ويفصّل دليل طقس الطيران AWH رموز التقارير. هذا الدرس يعلمك القراءة؛ والقرار يأتي في دروس لاحقة."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "قبل كل رحلة ستقرأ سطوراً مختصرة من الحروف والأرقام. في دقيقة واحدة يجب أن تعرف منها: هل الريح ضمن قدرتك؟ هل السقف (Ceiling) والرؤية يسمحان بالطيران بالرؤية؟ هل سيتغير الطقس عند وصولك؟\n\nيشرح PHAK في الفصل الثالث عشر خدمات الطقس للطيران، ويفصّل دليل طقس الطيران AWH رموز التقارير. هذا الدرس يعلمك القراءة؛ والقرار يأتي في دروس لاحقة.",
+   "text_en": "Before every flight you will read a few condensed lines of letters and numbers. Within a single minute you must learn from them: Is the wind within your ability? Do the ceiling and visibility allow VFR flight? Will the weather change by the time you arrive?\n\nThe thirteenth chapter of the PHAK explains aviation weather services, and the Aviation Weather Handbook (AWH) details the report codes. This lesson teaches you to read them; the decision comes in later lessons."
   },
   {
    "type": "text",
    "heading": "ثلاثة أنواع",
-   "text": "تقرير الرصد الجوي للمطار (METAR) يصف ما رصده المراقب أو المحطة الآلية في لحظة محددة، ويصدر بانتظام. والتقرير الخاص (SPECI) يصدر بين التقارير المنتظمة حين يتغير الطقس تغيراً مهماً. أما نشرة التنبؤ للمطار (TAF) فتتوقع الطقس حول المطار لفترة مكتوبة في رأسها.\n\nكل الأوقات بالتوقيت العالمي المنسق (UTC)، وتنتهي بالحرف Z. فاحسب الفرق مع توقيتك المحلي دائماً."
+   "heading_en": "Three types",
+   "text": "تقرير الرصد الجوي للمطار (METAR) يصف ما رصده المراقب أو المحطة الآلية في لحظة محددة، ويصدر بانتظام. والتقرير الخاص (SPECI) يصدر بين التقارير المنتظمة حين يتغير الطقس تغيراً مهماً. أما نشرة التنبؤ للمطار (TAF) فتتوقع الطقس حول المطار لفترة مكتوبة في رأسها.\n\nكل الأوقات بالتوقيت العالمي المنسق (UTC)، وتنتهي بالحرف Z. فاحسب الفرق مع توقيتك المحلي دائماً.",
+   "text_en": "The METAR (aviation routine weather report) describes what the observer or the automated station observed at a specific moment, and it is issued at regular intervals. The SPECI (special report) is issued between routine reports when the weather changes significantly. The TAF (terminal aerodrome forecast) forecasts the weather around the airport for a period written in its heading.\n\nAll times are in Coordinated Universal Time (UTC) and end with the letter Z. So always work out the difference from your local time."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "مثال مصطنع للتعلم فقط، وليس تقريراً حقيقياً",
-   "text": "METAR ZZZZ 121150Z 27012G20KT 6SM -RA BR BKN015 OVC030 18/15 A2990 RMK AO2\n\nالرمز ZZZZ يقوم مقام رمز المطار المكوّن من أربعة أحرف، وكل القيم مختارة للشرح فقط."
+   "title_en": "A made-up example for learning only, not a real report",
+   "text": "METAR ZZZZ 121150Z 27012G20KT 6SM -RA BR BKN015 OVC030 18/15 A2990 RMK AO2\n\nالرمز ZZZZ يقوم مقام رمز المطار المكوّن من أربعة أحرف، وكل القيم مختارة للشرح فقط.",
+   "text_en": "METAR ZZZZ 121150Z 27012G20KT 6SM -RA BR BKN015 OVC030 18/15 A2990 RMK AO2\n\nThe code ZZZZ stands in for the airport's four-letter identifier, and all the values are chosen for explanation only."
   },
   {
    "type": "steps",
    "title": "فك رموز المثال مجموعة بعد مجموعة",
+   "title_en": "Decoding the example group by group",
    "items": [
     "النوع والمطار: METAR ثم رمز المطار بأربعة أحرف حسب ICAO.",
     "اليوم والوقت: 121150Z يعني اليوم الثاني عشر من الشهر، والساعة والدقائق بالتوقيت العالمي.",
@@ -46,32 +60,51 @@
     "الحرارة ونقطة الندى (Dew point) 18/15: بالدرجات المئوية، والحرف M يعني تحت الصفر.",
     "الضغط A2990: الحرف A ثم ضغط الضبط بالإنش زئبق، والفاصلة العشرية بعد الرقمين الأولين.",
     "الملاحظات بعد RMK: معلومات إضافية، منها نوع المحطة الآلية."
+   ],
+   "items_en": [
+    "Type and airport: METAR, then the airport's four-letter ICAO identifier.",
+    "Day and time: 121150Z means the twelfth day of the month, then the hour and minutes in UTC.",
+    "Wind 27012G20KT: the first three digits are the direction the wind is blowing from, relative to true north; the next two digits are the speed in knots; and the letter G is followed by the gust speed. VRB means a variable direction, and five zeros mean calm wind.",
+    "Visibility 6SM: the prevailing visibility in statute miles, in the US format.",
+    "Present weather -RA BR: a minus sign means light and a plus sign means heavy; RA is rain and BR is mist. Other codes include FG for fog, HZ for haze, DU for dust, SA for sand, TS for thunderstorm and SH for showers.",
+    "Clouds BKN015 OVC030: the coverage goes FEW, then SCT, then BKN, then OVC, from least to complete, and the three digits are the height of the base in hundreds of feet above ground level. CB is added for cumulonimbus clouds.",
+    "Temperature and dew point 18/15: in degrees Celsius; the letter M means below zero.",
+    "Pressure A2990: the letter A followed by the altimeter setting in inches of mercury, with the decimal point after the first two digits.",
+    "Remarks after RMK: additional information, including the type of automated station."
    ]
   },
   {
    "type": "text",
    "heading": "ماذا يقول لك المثال؟",
-   "text": "السقف هو أدنى طبقة مكسورة أو مطبقة، أو الرؤية الرأسية VV. في المثال السقف هو طبقة BKN015، لا طبقة OVC030. والفرق الصغير بين الحرارة ونقطة الندى مع مطر خفيف وغبش يقول إن الهواء قريب من التشبع، وإن الرؤية والسقف قد يسوءان. والهبّات تعني فرقاً كبيراً في الريح عليك أن تحسب مكوّنه المستعرض."
+   "heading_en": "What does the example tell you?",
+   "text": "السقف هو أدنى طبقة مكسورة أو مطبقة، أو الرؤية الرأسية VV. في المثال السقف هو طبقة BKN015، لا طبقة OVC030. والفرق الصغير بين الحرارة ونقطة الندى مع مطر خفيف وغبش يقول إن الهواء قريب من التشبع، وإن الرؤية والسقف قد يسوءان. والهبّات تعني فرقاً كبيراً في الريح عليك أن تحسب مكوّنه المستعرض.",
+   "text_en": "The ceiling is the lowest broken or overcast layer, or the vertical visibility VV. In the example, the ceiling is the BKN015 layer, not the OVC030 layer. The small temperature–dew point spread, together with light rain and mist, says the air is close to saturation and that the visibility and ceiling may get worse. And the gusts mean a large variation in the wind, whose crosswind component you must work out."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "مثال مصطنع لنشرة TAF للتعلم فقط",
+   "title_en": "A made-up TAF example for learning only",
    "text": "TAF ZZZZ 121130Z 1212/1312 27010KT P6SM SCT040 FM121800 30015G25KT 5SM -SHRA BKN025 TEMPO 1220/1222 3SM TSRA BKN015CB FM130200 32008KT P6SM SKC"
   },
   {
    "type": "text",
    "heading": "قراءة TAF",
-   "text": "بعد رمز المطار وقت الإصدار، ثم فترة الصلاحية: 1212/1312 تعني من اليوم الثاني عشر الساعة الثانية عشرة إلى اليوم الثالث عشر الساعة نفسها بالتوقيت العالمي. ثم يأتي التنبؤ الأساسي بالترتيب الذي تعرفه من METAR. والحرف P قبل الرؤية يعني أكثر من القيمة المكتوبة.\n\nثم مجموعات التغير. FM تعني «ابتداءً من» يوم وساعة ودقائق، وبعدها طقس جديد يحل محل ما قبله. وTEMPO تعني تقلبات مؤقتة خلال الفترة المذكورة، كالعاصفة الرعدية في المثال. وPROB تليها نسبة تعني احتمال حدوث الظاهرة. وBECMG تعني تغيراً تدريجياً خلال فترة.\n\nاقرأ دائماً الجزء الذي يغطي وقت وصولك المتوقع، ومعه ساعة قبله وساعة بعده على الأقل، لأن الرحلات تتأخر."
+   "heading_en": "Reading a TAF",
+   "text": "بعد رمز المطار وقت الإصدار، ثم فترة الصلاحية: 1212/1312 تعني من اليوم الثاني عشر الساعة الثانية عشرة إلى اليوم الثالث عشر الساعة نفسها بالتوقيت العالمي. ثم يأتي التنبؤ الأساسي بالترتيب الذي تعرفه من METAR. والحرف P قبل الرؤية يعني أكثر من القيمة المكتوبة.\n\nثم مجموعات التغير. FM تعني «ابتداءً من» يوم وساعة ودقائق، وبعدها طقس جديد يحل محل ما قبله. وTEMPO تعني تقلبات مؤقتة خلال الفترة المذكورة، كالعاصفة الرعدية في المثال. وPROB تليها نسبة تعني احتمال حدوث الظاهرة. وBECMG تعني تغيراً تدريجياً خلال فترة.\n\nاقرأ دائماً الجزء الذي يغطي وقت وصولك المتوقع، ومعه ساعة قبله وساعة بعده على الأقل، لأن الرحلات تتأخر.",
+   "text_en": "After the airport identifier comes the issue time, then the valid period: 1212/1312 means from the twelfth day at hour twelve to the thirteenth day at the same hour, UTC. Then comes the base forecast, in the order you know from the METAR. The letter P before the visibility means more than the value written.\n\nThen come the change groups. FM means “from” a given day, hour and minutes, after which new weather replaces what came before. TEMPO means temporary fluctuations during the stated period, such as the thunderstorm in the example. PROB followed by a percentage means the probability that the phenomenon will occur. BECMG means a gradual change during a period.\n\nAlways read the part that covers your expected arrival time, plus at least one hour before and one hour after it, because flights run late."
   },
   {
    "type": "text",
    "heading": "الصيغة في العراق ودول ICAO",
-   "text": "المثالان بالصيغة الأمريكية. في معظم دول العالم ومنها العراق تُكتب الرؤية بالأمتار بأربعة أرقام، ويُكتب الضغط بالهكتوباسكال بعد الحرف Q، وقد تظهر كلمة CAVOK حين تكون الرؤية والغيوم والطقس جيدة كلها، وتضاف أحياناً كلمة NOSIG في آخر التقرير بمعنى لا تغيير مهماً متوقعاً. القراءة نفسها، والوحدات مختلفة، فانتبه لها."
+   "heading_en": "The format in Iraq and ICAO countries",
+   "text": "المثالان بالصيغة الأمريكية. في معظم دول العالم ومنها العراق تُكتب الرؤية بالأمتار بأربعة أرقام، ويُكتب الضغط بالهكتوباسكال بعد الحرف Q، وقد تظهر كلمة CAVOK حين تكون الرؤية والغيوم والطقس جيدة كلها، وتضاف أحياناً كلمة NOSIG في آخر التقرير بمعنى لا تغيير مهماً متوقعاً. القراءة نفسها، والوحدات مختلفة، فانتبه لها.",
+   "text_en": "Both examples are in the US format. In most countries of the world, Iraq among them, visibility is written in meters as four digits, pressure is written in hectopascals after the letter Q, the word CAVOK may appear when visibility, clouds and weather are all good, and the word NOSIG is sometimes added at the end of the report, meaning no significant change expected. The reading is the same but the units differ, so pay attention to them."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف، وقد تعرض تقارير الطقس المنقولة عبر وصلة البيانات",
+   "label_en": "Show in the cockpit: the multi-function display, which may show weather reports received by datalink",
    "panel": "nxi",
    "hotspots": [
     "mfd"
@@ -81,17 +114,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "انظر إلى الوقت قبل القيم",
-   "text": "تقرير METAR يصف الماضي ولو بدقائق، ونشرة TAF توقع قد يخطئ. تحقق من وقت كل تقرير، واطلب أحدثه قبل الإقلاع وأثناء الطريق. وإذا كان الطقس قرب حدودك الشخصية في التقرير أو التنبؤ فاعتبره خارجها."
+   "title_en": "Look at the time before the values",
+   "text": "تقرير METAR يصف الماضي ولو بدقائق، ونشرة TAF توقع قد يخطئ. تحقق من وقت كل تقرير، واطلب أحدثه قبل الإقلاع وأثناء الطريق. وإذا كان الطقس قرب حدودك الشخصية في التقرير أو التنبؤ فاعتبره خارجها.",
+   "text_en": "A METAR describes the past, even if only by minutes, and a TAF is a forecast that can be wrong. Check the time of every report, and get the latest one before takeoff and en route. If the weather in the report or the forecast is close to your personal minimums, treat it as outside them."
   },
   {
    "type": "check",
    "q_ar": "في تقرير: FEW008 SCT020 BKN045. ما ارتفاع السقف؟",
-   "a_ar": "السقف أدنى طبقة مكسورة أو مطبقة، وهي هنا BKN045، وارتفاع قاعدتها هو الرقم المكتوب بمئات الأقدام فوق الأرض. الطبقتان الأدنى FEW وSCT لا تُعدّان سقفاً، لكنهما قد تعيقان رؤيتك."
+   "q_en": "A report reads: FEW008 SCT020 BKN045. What is the ceiling height?",
+   "a_ar": "السقف أدنى طبقة مكسورة أو مطبقة، وهي هنا BKN045، وارتفاع قاعدتها هو الرقم المكتوب بمئات الأقدام فوق الأرض. الطبقتان الأدنى FEW وSCT لا تُعدّان سقفاً، لكنهما قد تعيقان رؤيتك.",
+   "a_en": "The ceiling is the lowest broken or overcast layer, which here is BKN045, and its base height is the number written, in hundreds of feet above the ground. The lower FEW and SCT layers do not count as a ceiling, but they may obstruct your view."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "METAR رصد، وSPECI رصد خاص عند التغير، وTAF تنبؤ لفترة. اقرأ المجموعات بترتيبها: المطار والوقت، والريح، والرؤية، والطقس، والغيوم، والحرارة ونقطة الندى، والضغط. حدد السقف من أدنى طبقة مكسورة أو مطبقة، وراقب الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread)، واقرأ تغيرات TAF حول وقت وصولك، وانتبه لوحدات ICAO."
+   "heading_en": "Summary",
+   "text": "METAR رصد، وSPECI رصد خاص عند التغير، وTAF تنبؤ لفترة. اقرأ المجموعات بترتيبها: المطار والوقت، والريح، والرؤية، والطقس، والغيوم، والحرارة ونقطة الندى، والضغط. حدد السقف من أدنى طبقة مكسورة أو مطبقة، وراقب الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread)، واقرأ تغيرات TAF حول وقت وصولك، وانتبه لوحدات ICAO.",
+   "text_en": "A METAR is an observation, a SPECI is a special observation when conditions change, and a TAF is a forecast for a period. Read the groups in order: airport and time, wind, visibility, weather, clouds, temperature and dew point, and pressure. Identify the ceiling from the lowest broken or overcast layer, watch the temperature–dew point spread, read the TAF changes around your arrival time, and pay attention to ICAO units."
   }
  ],
  "key_terms": [
@@ -115,58 +154,98 @@
  "quiz": [
   {
    "q_ar": "في مجموعة الريح 24015G25KT، ما معنى الأرقام الثلاثة الأولى؟",
+   "q_en": "In the wind group 24015G25KT, what do the first three digits mean?",
    "choices_ar": [
     "الاتجاه الذي تذهب إليه الريح",
     "الاتجاه الذي تأتي منه الريح بالنسبة إلى الشمال الحقيقي",
     "سرعة الهبّات",
     "الاتجاه المغناطيسي للمدرج المستعمل"
    ],
+   "choices_en": [
+    "The direction the wind is blowing toward",
+    "The direction the wind is blowing from, relative to true north",
+    "The gust speed",
+    "The magnetic heading of the runway in use"
+   ],
    "answer": 1,
-   "explain_ar": "اتجاه الريح في التقارير المكتوبة هو الاتجاه الذي تهب منه، بالنسبة إلى الشمال الحقيقي. والرقمان بعده السرعة، وبعد G الهبّات."
+   "explain_ar": "اتجاه الريح في التقارير المكتوبة هو الاتجاه الذي تهب منه، بالنسبة إلى الشمال الحقيقي. والرقمان بعده السرعة، وبعد G الهبّات.",
+   "explain_en": "Wind direction in written reports is the direction the wind blows from, relative to true north. The two digits after it are the speed, and after G come the gusts."
   },
   {
    "q_ar": "تقرير فيه: SCT010 BKN025 OVC040. أين السقف؟",
+   "q_en": "A report contains: SCT010 BKN025 OVC040. Where is the ceiling?",
    "choices_ar": [
     "عند الطبقة SCT010 لأنها الأدنى",
     "لا سقف لأن الطبقة الأولى متفرقة",
     "عند الطبقة BKN025",
     "عند الطبقة OVC040 لأنها مطبقة"
    ],
+   "choices_en": [
+    "At the SCT010 layer, because it is the lowest",
+    "There is no ceiling, because the first layer is scattered",
+    "At the BKN025 layer",
+    "At the OVC040 layer, because it is overcast"
+   ],
    "answer": 2,
-   "explain_ar": "السقف أدنى طبقة مكسورة أو مطبقة أو رؤية رأسية. الطبقة المتفرقة لا تُعد سقفاً، فالسقف عند الطبقة المكسورة الأولى."
+   "explain_ar": "السقف أدنى طبقة مكسورة أو مطبقة أو رؤية رأسية. الطبقة المتفرقة لا تُعد سقفاً، فالسقف عند الطبقة المكسورة الأولى.",
+   "explain_en": "The ceiling is the lowest broken or overcast layer, or a vertical visibility. A scattered layer does not count as a ceiling, so the ceiling is at the first broken layer."
   },
   {
    "q_ar": "في نشرة TAF ترى: TEMPO 1220/1222 3SM TSRA. ما المعنى؟",
+   "q_en": "In a TAF you see: TEMPO 1220/1222 3SM TSRA. What does it mean?",
    "choices_ar": [
     "تقلبات مؤقتة متوقعة خلال تلك الساعتين، منها عاصفة رعدية مع مطر ورؤية منخفضة",
     "تغير دائم يبدأ عند الساعة الأولى ويستمر حتى نهاية النشرة",
     "تقرير عن عاصفة رُصدت فعلاً",
     "احتمال ضعيف لا يحتاج اهتماماً"
    ],
+   "choices_en": [
+    "Temporary fluctuations expected during those two hours, including a thunderstorm with rain and low visibility",
+    "A permanent change that begins at the first hour and lasts until the end of the forecast",
+    "A report of a storm that has actually been observed",
+    "A low probability that needs no attention"
+   ],
    "answer": 0,
-   "explain_ar": "TEMPO تعني تقلبات مؤقتة خلال الفترة المكتوبة. التغير الدائم تعبّر عنه FM، والرصد الفعلي مكانه METAR أو SPECI."
+   "explain_ar": "TEMPO تعني تقلبات مؤقتة خلال الفترة المكتوبة. التغير الدائم تعبّر عنه FM، والرصد الفعلي مكانه METAR أو SPECI.",
+   "explain_en": "TEMPO means temporary fluctuations during the stated period. A permanent change is expressed with FM, and an actual observation belongs in a METAR or a SPECI."
   },
   {
    "q_ar": "في تقرير بصيغة ICAO تقرأ Q1009 بدل مجموعة A. ما الذي يعنيه ذلك؟",
+   "q_en": "In an ICAO-format report you read Q1009 instead of an A group. What does it mean?",
    "choices_ar": [
     "الرؤية بالأمتار",
     "رمز نوع المحطة الآلية",
     "رقم التقرير في اليوم",
     "ضغط ضبط مقياس الارتفاع بالهكتوباسكال"
    ],
+   "choices_en": [
+    "Visibility in meters",
+    "The code for the type of automated station",
+    "The number of the report for the day",
+    "The altimeter setting in hectopascals"
+   ],
    "answer": 3,
-   "explain_ar": "في صيغة ICAO يأتي ضغط الضبط بعد الحرف Q بالهكتوباسكال، أما الصيغة الأمريكية فتستعمل الحرف A والإنش زئبق. اضبط الجهاز بالوحدة الصحيحة."
+   "explain_ar": "في صيغة ICAO يأتي ضغط الضبط بعد الحرف Q بالهكتوباسكال، أما الصيغة الأمريكية فتستعمل الحرف A والإنش زئبق. اضبط الجهاز بالوحدة الصحيحة.",
+   "explain_en": "In the ICAO format, the altimeter setting comes after the letter Q, in hectopascals, while the US format uses the letter A and inches of mercury. Set the instrument in the correct unit."
   },
   {
    "q_ar": "تقرير المساء يعطي حرارة ونقطة ندى متقاربتين جداً مع ريح هادئة وسماء صافية. ما الذي يجب أن تتوقعه؟",
+   "q_en": "The evening report gives a temperature and dew point very close together, with calm wind and a clear sky. What should you expect?",
    "choices_ar": [
     "عاصفة رعدية مؤكدة",
     "احتمال تكوّن ضباب أو غيوم منخفضة مع تبرد الجو",
     "رياحاً قوية بعد منتصف الليل",
     "لا شيء، فالسماء صافية"
    ],
+   "choices_en": [
+    "A certain thunderstorm",
+    "Possible fog or low clouds forming as the air cools",
+    "Strong winds after midnight",
+    "Nothing, since the sky is clear"
+   ],
    "answer": 1,
-   "explain_ar": "الفرق الصغير بين الحرارة ونقطة الندى يعني هواء قريباً من التشبع، ومع التبريد الليلي والريح الهادئة يصبح الضباب محتملاً."
+   "explain_ar": "الفرق الصغير بين الحرارة ونقطة الندى يعني هواء قريباً من التشبع، ومع التبريد الليلي والريح الهادئة يصبح الضباب محتملاً.",
+   "explain_en": "A small temperature–dew point spread means air close to saturation, and with nighttime cooling and calm wind, fog becomes likely."
   }
  ],
  "sources": [

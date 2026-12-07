@@ -15,41 +15,61 @@
   "أن يصنّف الغيوم حسب ارتفاع قاعدتها وشكلها، ويعرف الغيوم التي تنذر بالخطر.",
   "أن يميّز أنواع الضباب وأسباب ضعف الرؤية، ويطبّق قراراً مبكراً لتجنب دخول الغيوم."
  ],
+ "objectives_en": [
+  "Explain how clouds and fog form when air cools to its dew point or gains moisture.",
+  "Distinguish stable from unstable air by the shape of the clouds, the kind of visibility and the turbulence.",
+  "Classify clouds by the height of their bases and their shape, and recognize the clouds that signal danger.",
+  "Distinguish the types of fog and the causes of poor visibility, and apply an early decision to avoid entering clouds."
+ ],
  "summary_ar": "كيف يتكاثف بخار الماء إلى غيوم وضباب، وماذا يقول لك الفرق بين الحرارة ونقطة الندى، وكيف تقرأ الاستقرار من شكل الغيوم، وما أنواع الضباب وأسباب ضعف الرؤية، ولماذا يبقى دخول الغيوم دون تأهيل من أخطر ما يواجه طيار الرؤية.",
+ "summary_en": "How water vapor condenses into clouds and fog, what the temperature–dew point spread tells you, how to read stability from the shape of the clouds, what the types of fog and the causes of poor visibility are, and why entering clouds without an instrument qualification remains one of the gravest dangers a VFR pilot faces.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "دخول طيار الرؤية إلى غيوم أو رؤية متدنية دون تأهيل للطيران بالأجهزة من أكثر أسباب الحوادث المميتة في الطيران العام. يحدث غالباً تدريجياً: سقف (Ceiling) ينخفض، ورؤية تضيق، وطيار يقول «سأتابع قليلاً بعد».\n\nإذا فهمت كيف تتكون الغيوم والضباب فستتوقع متى تسوء الرؤية قبل أن تحاصرك. يشرح PHAK في الفصل الثاني عشر الرطوبة (Humidity) والاستقرار والغيوم والضباب."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "دخول طيار الرؤية إلى غيوم أو رؤية متدنية دون تأهيل للطيران بالأجهزة من أكثر أسباب الحوادث المميتة في الطيران العام. يحدث غالباً تدريجياً: سقف (Ceiling) ينخفض، ورؤية تضيق، وطيار يقول «سأتابع قليلاً بعد».\n\nإذا فهمت كيف تتكون الغيوم والضباب فستتوقع متى تسوء الرؤية قبل أن تحاصرك. يشرح PHAK في الفصل الثاني عشر الرطوبة (Humidity) والاستقرار والغيوم والضباب.",
+   "text_en": "A VFR pilot flying into clouds or low visibility without an instrument qualification is one of the most common causes of fatal accidents in general aviation. It usually happens gradually: a ceiling that lowers, visibility that narrows, and a pilot who says, “I'll keep going just a little longer.”\n\nIf you understand how clouds and fog form, you will anticipate when visibility will deteriorate before it closes in on you. The twelfth chapter of the PHAK explains humidity, stability, clouds and fog."
   },
   {
    "type": "text",
    "heading": "الرطوبة ونقطة الندى",
-   "text": "الهواء يحمل بخار ماء لا تراه. وكلما كان الهواء أدفأ استطاع أن يحمل بخاراً أكثر. نقطة الندى (Dew point) هي الحرارة التي إذا برد الهواء إليها صار مشبعاً، فيبدأ البخار بالتكاثف إلى قطرات صغيرة: غيمة، أو ضباب، أو ندى على الأرض.\n\nلذلك ينظر الطيار في كل تقرير طقس إلى الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread). الفرق الكبير يعني هواء جافاً نسبياً. والفرق الذي يضيق، خصوصاً في المساء مع برودة الجو، إنذار بأن الضباب أو الغيوم المنخفضة قريبة.\n\nيصل الهواء إلى التشبع بطريقتين: أن يبرد، أو أن تُضاف إليه رطوبة. ويبرد حين يصعد فيتمدد، أو حين يلامس سطحاً بارداً، أو حين يختلط بهواء أبرد."
+   "heading_en": "Humidity and dew point",
+   "text": "الهواء يحمل بخار ماء لا تراه. وكلما كان الهواء أدفأ استطاع أن يحمل بخاراً أكثر. نقطة الندى (Dew point) هي الحرارة التي إذا برد الهواء إليها صار مشبعاً، فيبدأ البخار بالتكاثف إلى قطرات صغيرة: غيمة، أو ضباب، أو ندى على الأرض.\n\nلذلك ينظر الطيار في كل تقرير طقس إلى الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread). الفرق الكبير يعني هواء جافاً نسبياً. والفرق الذي يضيق، خصوصاً في المساء مع برودة الجو، إنذار بأن الضباب أو الغيوم المنخفضة قريبة.\n\nيصل الهواء إلى التشبع بطريقتين: أن يبرد، أو أن تُضاف إليه رطوبة. ويبرد حين يصعد فيتمدد، أو حين يلامس سطحاً بارداً، أو حين يختلط بهواء أبرد.",
+   "text_en": "Air carries water vapor that you cannot see, and the warmer the air, the more vapor it can hold. The dew point is the temperature to which air must cool to become saturated; the vapor then begins to condense into tiny droplets: a cloud, fog, or dew on the ground.\n\nThat is why, in every weather report, the pilot looks at the temperature–dew point spread. A large spread means relatively dry air. A narrowing spread, especially in the evening as the air cools, is a warning that fog or low clouds are near.\n\nAir reaches saturation in two ways: by cooling, or by having moisture added to it. It cools when it rises and expands, when it touches a cold surface, or when it mixes with colder air."
   },
   {
    "type": "text",
    "heading": "الاستقرار وشكل الغيوم",
-   "text": "الهواء المستقر يقاوم الحركة الرأسية: إذا دفعته إلى الأعلى عاد. غيومه طبقية (Stratus cloud) ممتدة أفقياً، وهواؤه هادئ، ورؤيته غالباً ضعيفة لأن الغبار والدخان يبقيان قريبين من الأرض.\n\nالهواء غير المستقر إذا رُفع واصل الصعود وحده. غيومه ركامية (Cumulus cloud) متكوّمة، وفيه اضطراب وزخات، لكن رؤيته جيدة خارج الزخات. فشكل الغيوم وحده يخبرك الكثير عن الرحلة."
+   "heading_en": "Stability and cloud shape",
+   "text": "الهواء المستقر يقاوم الحركة الرأسية: إذا دفعته إلى الأعلى عاد. غيومه طبقية (Stratus cloud) ممتدة أفقياً، وهواؤه هادئ، ورؤيته غالباً ضعيفة لأن الغبار والدخان يبقيان قريبين من الأرض.\n\nالهواء غير المستقر إذا رُفع واصل الصعود وحده. غيومه ركامية (Cumulus cloud) متكوّمة، وفيه اضطراب وزخات، لكن رؤيته جيدة خارج الزخات. فشكل الغيوم وحده يخبرك الكثير عن الرحلة.",
+   "text_en": "Stable air resists vertical movement: if you push it upward, it returns. Its clouds are stratus, spread out horizontally; its air is smooth; and its visibility is often poor, because dust and smoke stay close to the ground.\n\nUnstable air, once lifted, keeps rising on its own. Its clouds are heaped cumulus; it brings turbulence and showers, but good visibility outside the showers. So the shape of the clouds alone tells you a great deal about the flight."
   },
   {
    "type": "text",
    "heading": "تصنيف الغيوم",
-   "text": "تُصنَّف الغيوم حسب ارتفاع قاعدتها إلى منخفضة ومتوسطة وعالية، وتضاف إليها مجموعة الغيوم ذات النمو الرأسي. وحسب الشكل: الركامية (Cumulus) متكوّمة، والطبقية (Stratus) ممتدة في طبقات، والسمحاقية (Cirrus) خيطية عالية من بلورات جليد. وكلمة «نيمبوس» في الاسم تعني غيمة ممطرة.\n\nأهم ما يجب أن تتعرف عليه: الركامية النامية التي تتصاعد قممها بسرعة، لأنها قد تصبح ركامية مزنية (Cumulonimbus)، وهي غيمة العاصفة الرعدية بكل أخطارها. والغيوم العدسية الملساء فوق الجبال أو خلفها، لأنها علامة على موجات جبلية واضطراب شديد.\n\nوالسقف في التقارير هو ارتفاع أدنى طبقة غيوم مكسورة أو مطبقة، أو الرؤية الرأسية داخل حجاب يغطي السماء."
+   "heading_en": "Cloud classification",
+   "text": "تُصنَّف الغيوم حسب ارتفاع قاعدتها إلى منخفضة ومتوسطة وعالية، وتضاف إليها مجموعة الغيوم ذات النمو الرأسي. وحسب الشكل: الركامية (Cumulus) متكوّمة، والطبقية (Stratus) ممتدة في طبقات، والسمحاقية (Cirrus) خيطية عالية من بلورات جليد. وكلمة «نيمبوس» في الاسم تعني غيمة ممطرة.\n\nأهم ما يجب أن تتعرف عليه: الركامية النامية التي تتصاعد قممها بسرعة، لأنها قد تصبح ركامية مزنية (Cumulonimbus)، وهي غيمة العاصفة الرعدية بكل أخطارها. والغيوم العدسية الملساء فوق الجبال أو خلفها، لأنها علامة على موجات جبلية واضطراب شديد.\n\nوالسقف في التقارير هو ارتفاع أدنى طبقة غيوم مكسورة أو مطبقة، أو الرؤية الرأسية داخل حجاب يغطي السماء.",
+   "text_en": "Clouds are classified by the height of their bases into low, middle and high clouds, plus the group of clouds with vertical development. By shape: cumulus clouds are heaped, stratus clouds are spread in layers, and cirrus clouds are high, wispy clouds of ice crystals. The word nimbus in a name means a rain cloud.\n\nThe most important ones to recognize: towering cumulus whose tops are building rapidly, because it can become cumulonimbus, the thunderstorm cloud with all its hazards; and smooth lenticular clouds over or behind mountains, because they are a sign of mountain waves and severe turbulence.\n\nIn reports, the ceiling is the height of the lowest broken or overcast cloud layer, or the vertical visibility into an obscuration that covers the sky."
   },
   {
    "type": "text",
    "heading": "أنواع الضباب",
-   "text": "الضباب غيمة قاعدتها على الأرض أو قريبة جداً منها.\n\nالضباب الإشعاعي (Radiation fog): في ليالٍ صافية والريح هادئة، تبرد الأرض بالإشعاع فيبرد الهواء الملامس لها. يتكوّن في الأماكن المنخفضة، ويتبدد عادة بعد شروق الشمس مع التسخين.\n\nضباب الانتقال (Advection fog): هواء رطب دافئ يتحرك فوق سطح أبرد، كالساحل أو الأرض الباردة. قد يتكون مع الريح، وقد يغطي مساحات واسعة ويبقى طويلاً.\n\nوهناك ضباب المنحدرات حين يُدفع الهواء الرطب صعوداً على سفح، وضباب البخار حين يمر هواء بارد فوق ماء أدفأ، وضباب الهطول حين يسقط مطر دافئ عبر هواء بارد، كما يحدث قبل الجبهة الدافئة."
+   "heading_en": "Types of fog",
+   "text": "الضباب غيمة قاعدتها على الأرض أو قريبة جداً منها.\n\nالضباب الإشعاعي (Radiation fog): في ليالٍ صافية والريح هادئة، تبرد الأرض بالإشعاع فيبرد الهواء الملامس لها. يتكوّن في الأماكن المنخفضة، ويتبدد عادة بعد شروق الشمس مع التسخين.\n\nضباب الانتقال (Advection fog): هواء رطب دافئ يتحرك فوق سطح أبرد، كالساحل أو الأرض الباردة. قد يتكون مع الريح، وقد يغطي مساحات واسعة ويبقى طويلاً.\n\nوهناك ضباب المنحدرات حين يُدفع الهواء الرطب صعوداً على سفح، وضباب البخار حين يمر هواء بارد فوق ماء أدفأ، وضباب الهطول حين يسقط مطر دافئ عبر هواء بارد، كما يحدث قبل الجبهة الدافئة.",
+   "text_en": "Fog is a cloud whose base is on the ground or very close to it.\n\nRadiation fog: on clear nights with calm wind, the ground cools by radiation, and so does the air in contact with it. It forms in low-lying areas and usually dissipates after sunrise as the ground warms.\n\nAdvection fog: warm, moist air moving over a colder surface, such as a coastline or cold ground. It can form with wind, cover wide areas and last a long time.\n\nThere is also upslope fog, when moist air is pushed up a slope; steam fog, when cold air passes over warmer water; and precipitation-induced fog, when warm rain falls through cold air, as happens ahead of a warm front."
   },
   {
    "type": "text",
    "heading": "أسباب أخرى لضعف الرؤية",
-   "text": "الضباب الدخاني (Haze) والدخان والغبار يضعفون الرؤية، خصوصاً تحت طبقة انقلاب حراري تحبسهم. وفي العراق والمنطقة تأتي العواصف الترابية والرملية فتنزل الرؤية بسرعة كبيرة وتغطي مساحات واسعة. والمطر والثلج والزخات تحجب الرؤية أيضاً.\n\nوتذكّر أن الرؤية المبلغ عنها رؤية أفقية مقيسة على الأرض. الرؤية من الجو باتجاه الأرض بزاوية مائلة قد تكون أسوأ بكثير، خصوصاً عند الطيران نحو الشمس في جو ضبابي."
+   "heading_en": "Other causes of poor visibility",
+   "text": "الضباب الدخاني (Haze) والدخان والغبار يضعفون الرؤية، خصوصاً تحت طبقة انقلاب حراري تحبسهم. وفي العراق والمنطقة تأتي العواصف الترابية والرملية فتنزل الرؤية بسرعة كبيرة وتغطي مساحات واسعة. والمطر والثلج والزخات تحجب الرؤية أيضاً.\n\nوتذكّر أن الرؤية المبلغ عنها رؤية أفقية مقيسة على الأرض. الرؤية من الجو باتجاه الأرض بزاوية مائلة قد تكون أسوأ بكثير، خصوصاً عند الطيران نحو الشمس في جو ضبابي.",
+   "text_en": "Haze, smoke and dust reduce visibility, especially beneath a temperature inversion that traps them. In Iraq and the region, dust storms and sandstorms bring visibility down very quickly and cover wide areas. Rain, snow and showers also obscure visibility.\n\nRemember that reported visibility is horizontal visibility measured on the ground. Slant visibility from the air toward the ground can be much worse, especially when flying toward the sun in hazy conditions."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف، مرجعك الأول إن فقدت الأفق",
+   "label_en": "Show in the cockpit: the attitude indicator, your primary reference if you lose the horizon",
    "panel": "nxi",
    "hotspots": [
     "attitude"
@@ -59,22 +79,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "استدر قبل أن تدخل",
-   "text": "حين ترى السقف ينخفض أو الرؤية تضيق أمامك، استدر عائداً نحو الطقس الجيد مبكراً، ما دمت ترى الأفق. وإن دخلت الغيوم دون قصد فلا تذعر: انظر إلى مؤشر الموقف، وثبّت الجناحين، ونفّذ استدارة عكسية بميلان خفيف، واطلب مساعدة المراقبة الجوية. التوهان المكاني (Spatial disorientation) يبدأ خلال وقت قصير جداً بعد فقد الأفق."
+   "title_en": "Turn around before you go in",
+   "text": "حين ترى السقف ينخفض أو الرؤية تضيق أمامك، استدر عائداً نحو الطقس الجيد مبكراً، ما دمت ترى الأفق. وإن دخلت الغيوم دون قصد فلا تذعر: انظر إلى مؤشر الموقف، وثبّت الجناحين، ونفّذ استدارة عكسية بميلان خفيف، واطلب مساعدة المراقبة الجوية. التوهان المكاني (Spatial disorientation) يبدأ خلال وقت قصير جداً بعد فقد الأفق.",
+   "text_en": "When you see the ceiling lowering or the visibility narrowing ahead, turn back toward good weather early, while you can still see the horizon. If you enter clouds inadvertently, do not panic: look at the attitude indicator, level the wings, make a shallow-banked turn to reverse course, and ask air traffic control for help. Spatial disorientation sets in within a very short time after you lose the horizon."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "تجاهل الفرق الضيق بين الحرارة ونقطة الندى في رحلة مسائية. والإقلاع صباحاً في ضباب «سيتبدد قريباً». واعتبار الرؤية الأرضية المبلغ عنها هي ما ستراه من الجو. والطيران تحت سقف ينخفض أملاً في أن يتحسن بعد الوادي التالي."
+   "heading_en": "Common mistakes",
+   "text": "تجاهل الفرق الضيق بين الحرارة ونقطة الندى في رحلة مسائية. والإقلاع صباحاً في ضباب «سيتبدد قريباً». واعتبار الرؤية الأرضية المبلغ عنها هي ما ستراه من الجو. والطيران تحت سقف ينخفض أملاً في أن يتحسن بعد الوادي التالي.",
+   "text_en": "Ignoring a narrow temperature–dew point spread on an evening flight. Taking off in the morning in fog that “will burn off soon.” Assuming the reported ground visibility is what you will see from the air. Flying under a lowering ceiling in the hope that it will improve past the next valley."
   },
   {
    "type": "check",
    "q_ar": "مساءً صافياً هادئ الريح، والفرق بين الحرارة ونقطة الندى يضيق كل ساعة. ماذا تتوقع قرب الفجر؟",
-   "a_ar": "ضباباً إشعاعياً محتملاً، خصوصاً في الأماكن المنخفضة. فأخطط لتأخير الإقلاع حتى يتبدد بعد الشروق، أو لا أبدأ رحلة تنتهي في هذه الظروف."
+   "q_en": "It is a clear evening with calm wind, and the temperature–dew point spread is narrowing every hour. What do you expect near dawn?",
+   "a_ar": "ضباباً إشعاعياً محتملاً، خصوصاً في الأماكن المنخفضة. فأخطط لتأخير الإقلاع حتى يتبدد بعد الشروق، أو لا أبدأ رحلة تنتهي في هذه الظروف.",
+   "a_en": "Possible radiation fog, especially in low-lying areas. So I plan to delay the takeoff until it dissipates after sunrise, or I do not start a flight that would end in these conditions."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الغيوم والضباب يتكونان حين يبرد الهواء إلى نقطة الندى أو تزيد رطوبته، والفرق بين الحرارة ونقطة الندى مؤشرك المبكر. الغيوم الطبقية تعني هواء مستقراً ورؤية ضعيفة، والركامية تعني اضطراباً وزخات. اعرف أنواع الضباب ومتى تتكون، واحترم الغبار والعواصف الترابية، واستدر قبل أن تدخل الغيوم."
+   "heading_en": "Summary",
+   "text": "الغيوم والضباب يتكونان حين يبرد الهواء إلى نقطة الندى أو تزيد رطوبته، والفرق بين الحرارة ونقطة الندى مؤشرك المبكر. الغيوم الطبقية تعني هواء مستقراً ورؤية ضعيفة، والركامية تعني اضطراباً وزخات. اعرف أنواع الضباب ومتى تتكون، واحترم الغبار والعواصف الترابية، واستدر قبل أن تدخل الغيوم.",
+   "text_en": "Clouds and fog form when air cools to its dew point or gains moisture, and the temperature–dew point spread is your early indicator. Stratus clouds mean stable air and poor visibility; cumulus clouds mean turbulence and showers. Know the types of fog and when they form, respect dust and dust storms, and turn around before you enter clouds."
   }
  ],
  "key_terms": [
@@ -100,58 +128,98 @@
  "quiz": [
   {
    "q_ar": "في تقرير طقس، الفرق بين الحرارة ونقطة الندى صغير جداً ويتناقص. ما الذي يشير إليه ذلك؟",
+   "q_en": "In a weather report, the temperature–dew point spread is very small and decreasing. What does this indicate?",
    "choices_ar": [
     "هواء جاف ورؤية ممتازة",
     "قرب تكوّن ضباب أو غيوم منخفضة",
     "اقتراب رياح قوية مؤكدة",
     "ارتفاع الضغط الجوي"
    ],
+   "choices_en": [
+    "Dry air and excellent visibility",
+    "Fog or low clouds about to form",
+    "Strong winds certainly approaching",
+    "Rising atmospheric pressure"
+   ],
    "answer": 1,
-   "explain_ar": "حين تقترب الحرارة من نقطة الندى يقترب الهواء من التشبع، فيتكاثف البخار في غيوم منخفضة أو ضباب."
+   "explain_ar": "حين تقترب الحرارة من نقطة الندى يقترب الهواء من التشبع، فيتكاثف البخار في غيوم منخفضة أو ضباب.",
+   "explain_en": "As the temperature approaches the dew point, the air approaches saturation, and the vapor condenses into low clouds or fog."
   },
   {
    "q_ar": "غيوم طبقية ممتدة، وهواء هادئ، ورؤية ضعيفة بسبب الضباب الدخاني. أي هواء هذا؟",
+   "q_en": "Widespread stratus clouds, smooth air, and poor visibility due to haze. What kind of air is this?",
    "choices_ar": [
     "هواء غير مستقر",
     "هواء في عاصفة رعدية ناضجة",
     "هواء مستقر",
     "هواء جاف تماماً"
    ],
+   "choices_en": [
+    "Unstable air",
+    "Air in a mature thunderstorm",
+    "Stable air",
+    "Completely dry air"
+   ],
    "answer": 2,
-   "explain_ar": "الهواء المستقر يقاوم الحركة الرأسية، فتتمدد غيومه أفقياً، ويبقى الغبار والدخان قريبين من الأرض فتضعف الرؤية، والهواء هادئ."
+   "explain_ar": "الهواء المستقر يقاوم الحركة الرأسية، فتتمدد غيومه أفقياً، ويبقى الغبار والدخان قريبين من الأرض فتضعف الرؤية، والهواء هادئ.",
+   "explain_en": "Stable air resists vertical movement, so its clouds spread out horizontally, dust and smoke stay close to the ground so visibility is poor, and the air is smooth."
   },
   {
    "q_ar": "ما الذي يميز الضباب الإشعاعي عن ضباب الانتقال؟",
+   "q_en": "What distinguishes radiation fog from advection fog?",
    "choices_ar": [
     "الإشعاعي يتكون في ليال صافية هادئة الريح بتبريد الأرض، ويتبدد عادة بعد الشروق",
     "الإشعاعي يحتاج ريحاً قوية ليتكون",
     "الإشعاعي يتكون فوق البحر فقط",
     "لا فرق بينهما إلا في الاسم"
    ],
+   "choices_en": [
+    "Radiation fog forms on clear nights with calm wind as the ground cools, and usually dissipates after sunrise",
+    "Radiation fog needs a strong wind to form",
+    "Radiation fog forms only over the sea",
+    "There is no difference between them except the name"
+   ],
    "answer": 0,
-   "explain_ar": "الضباب الإشعاعي سببه تبريد الأرض ليلاً بلا غيوم ولا ريح تذكر. أما ضباب الانتقال فسببه هواء رطب يتحرك فوق سطح أبرد، وقد يتكون مع الريح ويبقى طويلاً."
+   "explain_ar": "الضباب الإشعاعي سببه تبريد الأرض ليلاً بلا غيوم ولا ريح تذكر. أما ضباب الانتقال فسببه هواء رطب يتحرك فوق سطح أبرد، وقد يتكون مع الريح ويبقى طويلاً.",
+   "explain_en": "Radiation fog is caused by the ground cooling at night with no clouds and hardly any wind. Advection fog, by contrast, is caused by moist air moving over a colder surface, and it can form with wind and last a long time."
   },
   {
    "q_ar": "أي غيمة يجب أن تتجنبها لأنها قد تتطور إلى عاصفة رعدية؟",
+   "q_en": "Which cloud should you avoid because it may develop into a thunderstorm?",
    "choices_ar": [
     "السمحاقية الخيطية العالية",
     "الطبقية المنخفضة الرقيقة",
     "الضباب فوق الوادي",
     "الركامية النامية التي تتصاعد قممها بسرعة"
    ],
+   "choices_en": [
+    "High, wispy cirrus",
+    "Thin, low stratus",
+    "Fog over the valley",
+    "Towering cumulus whose tops are building rapidly"
+   ],
    "answer": 3,
-   "explain_ar": "الركامية النامية علامة على هواء غير مستقر يصعد بقوة، وقد تصبح ركامية مزنية تحمل أخطار العاصفة الرعدية كلها."
+   "explain_ar": "الركامية النامية علامة على هواء غير مستقر يصعد بقوة، وقد تصبح ركامية مزنية تحمل أخطار العاصفة الرعدية كلها.",
+   "explain_en": "Towering cumulus is a sign of unstable air rising vigorously, and it can become cumulonimbus carrying all the hazards of a thunderstorm."
   },
   {
    "q_ar": "تطير بالرؤية والسقف أمامك ينخفض تدريجياً. ما القرار الأفضل؟",
+   "q_en": "You are flying VFR and the ceiling ahead is gradually lowering. What is the best decision?",
    "choices_ar": [
     "النزول تحت السقف ومتابعة الطريق قرب الأرض",
     "الاستدارة مبكراً نحو الطقس الجيد ما دمت ترى الأفق",
     "الصعود عبر الغيوم ثم البحث عن فجوة",
     "المتابعة على أمل أن يتحسن الطقس بعد قليل"
    ],
+   "choices_en": [
+    "Descend below the ceiling and continue the route close to the ground",
+    "Turn back early toward good weather while you can still see the horizon",
+    "Climb through the clouds and then look for a gap",
+    "Continue in the hope that the weather will improve shortly"
+   ],
    "answer": 1,
-   "explain_ar": "القرار المبكر وأنت ترى الأفق هو الآمن. النزول تحت سقف ينخفض يقربك من العوائق، والصعود عبر الغيوم دون تأهيل يعرضك للتوهان المكاني."
+   "explain_ar": "القرار المبكر وأنت ترى الأفق هو الآمن. النزول تحت سقف ينخفض يقربك من العوائق، والصعود عبر الغيوم دون تأهيل يعرضك للتوهان المكاني.",
+   "explain_en": "An early decision while you can see the horizon is the safe one. Descending under a lowering ceiling brings you closer to obstacles, and climbing through clouds without a qualification exposes you to spatial disorientation."
   }
  ],
  "sources": [

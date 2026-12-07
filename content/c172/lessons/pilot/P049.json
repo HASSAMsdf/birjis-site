@@ -15,37 +15,55 @@
   "أن يميّز بين جليد السحب في 172S بمحرك الحقن وجليد المكربن في الطرازات الأقدم 172N/P.",
   "أن يطبّق قرار الخروج الفوري من ظروف التجمد واستعمال تسخين البيتو والهواء البديل ومصدر الضغط الساكن البديل."
  ],
+ "objectives_en": [
+  "Identify the two conditions needed for structural icing on the airplane, and distinguish rime ice, clear ice and freezing rain.",
+  "Explain the effect of ice and frost on lift, drag and stall speed, and on the pitot tube and the static port.",
+  "Distinguish induction icing in the fuel-injected 172S from carburetor icing in the older 172N/P models.",
+  "Apply the decision to exit icing conditions immediately, and the use of pitot heat, alternate air and the alternate static source."
+ ],
  "summary_ar": "متى يتكون الجليد على الطائرة وأنواعه وأثره على الطيران، ولماذا لا تطير سيسنا 172S في ظروف التجمد، والفرق بين جليد السحب في محرك الحقن وجليد المكربن في طرازات 172N/P الأقدم، وماذا تفعل إن صادفت الجليد.",
+ "summary_en": "When ice forms on the airplane, its types and its effect on flight, why the Cessna 172S must not fly in icing conditions, the difference between induction icing in the fuel-injected engine and carburetor icing in the older 172N/P models, and what to do if you encounter ice.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "صباح شتوي بارد، وطبقة صقيع رقيقة على الجناح تبدو غير مؤذية. أو رحلة تدخل فيها غيمة رقيقة في هواء بارد، فتلاحظ بعد دقائق أن الحافة الأمامية للجناح صارت بيضاء وأن السرعة تنقص بالقدرة نفسها.\n\nالجليد يغيّر شكل الجناح الذي صُممت عليه الطائرة. وطائرة مثل 172S ليس فيها نظام لإزالة الجليد عن الأجنحة. يشرح PHAK الجليد في فصلي أنظمة الطائرة (الفصل السابع) والطقس (الفصل الثاني عشر)."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "صباح شتوي بارد، وطبقة صقيع رقيقة على الجناح تبدو غير مؤذية. أو رحلة تدخل فيها غيمة رقيقة في هواء بارد، فتلاحظ بعد دقائق أن الحافة الأمامية للجناح صارت بيضاء وأن السرعة تنقص بالقدرة نفسها.\n\nالجليد يغيّر شكل الجناح الذي صُممت عليه الطائرة. وطائرة مثل 172S ليس فيها نظام لإزالة الجليد عن الأجنحة. يشرح PHAK الجليد في فصلي أنظمة الطائرة (الفصل السابع) والطقس (الفصل الثاني عشر).",
+   "text_en": "A cold winter morning, and a thin layer of frost on the wing that looks harmless. Or a flight that enters a thin cloud in cold air, and a few minutes later you notice the wing's leading edge has turned white and the airspeed is dropping at the same power.\n\nIce changes the shape of the wing the airplane was designed around. And an airplane like the 172S has no system for removing ice from the wings. The PHAK covers ice in its chapters on aircraft systems (the seventh) and weather (the twelfth)."
   },
   {
    "type": "text",
    "heading": "الجليد على الهيكل",
-   "text": "يتكون الجليد على الهيكل (Structural icing) بشرطين معاً: رطوبة مرئية كالغيوم أو المطر أو الرذاذ، وحرارة سطح الطائرة عند التجمد أو دونه. قطرات الماء في الغيوم قد تبقى سائلة تحت التجمد، وتتجمد فور اصطدامها بالطائرة.\n\nالجليد الخشن (Rime ice) يتكون من قطرات صغيرة تتجمد فوراً عند الحافة الأمامية، فيكون أبيض حليبياً خشناً. والجليد الشفاف (Clear ice) يتكون من قطرات كبيرة تسيل للخلف قبل أن تتجمد، فيكون أملس ثقيلاً صعب الإزالة، وقد يتراكم خلف الحافة الأمامية. والمختلط يجمع النوعين.\n\nأخطر الحالات المطر المتجمد (Freezing rain): مطر يسقط من طبقة دافئة في الأعلى عبر هواء تحت التجمد قرب الأرض، فيغطي الطائرة بجليد شفاف بسرعة كبيرة. ووجوده يعني أن فوقك هواء أدفأ."
+   "heading_en": "Structural icing",
+   "text": "يتكون الجليد على الهيكل (Structural icing) بشرطين معاً: رطوبة مرئية كالغيوم أو المطر أو الرذاذ، وحرارة سطح الطائرة عند التجمد أو دونه. قطرات الماء في الغيوم قد تبقى سائلة تحت التجمد، وتتجمد فور اصطدامها بالطائرة.\n\nالجليد الخشن (Rime ice) يتكون من قطرات صغيرة تتجمد فوراً عند الحافة الأمامية، فيكون أبيض حليبياً خشناً. والجليد الشفاف (Clear ice) يتكون من قطرات كبيرة تسيل للخلف قبل أن تتجمد، فيكون أملس ثقيلاً صعب الإزالة، وقد يتراكم خلف الحافة الأمامية. والمختلط يجمع النوعين.\n\nأخطر الحالات المطر المتجمد (Freezing rain): مطر يسقط من طبقة دافئة في الأعلى عبر هواء تحت التجمد قرب الأرض، فيغطي الطائرة بجليد شفاف بسرعة كبيرة. ووجوده يعني أن فوقك هواء أدفأ.",
+   "text_en": "Structural icing forms when two conditions exist together: visible moisture, such as clouds, rain or drizzle, and an airplane surface temperature at or below freezing. Water droplets in clouds can remain liquid below freezing and freeze the instant they strike the airplane.\n\nRime ice forms from small droplets that freeze instantly at the leading edge, so it is milky white and rough. Clear ice forms from large droplets that run back before they freeze, so it is smooth, heavy and hard to remove, and it can build up behind the leading edge. Mixed ice combines the two types.\n\nThe most dangerous case is freezing rain: rain falling from a warm layer aloft through below-freezing air near the ground, which coats the airplane with clear ice very quickly. Its presence means there is warmer air above you."
   },
   {
    "type": "text",
    "heading": "أثر الجليد والصقيع",
-   "text": "الجليد يزيد الوزن، ويزيد المقاومة كثيراً، وينقص الرفع لأنه يشوّه المقطع الانسيابي، وينقص دفع المروحة إن تراكم على شفراتها. والنتيجة أن الطائرة تنهار عند زاوية هجوم أصغر وسرعة أعلى مما تعرفه، وقد لا يعطيك منبه الانهيار إنذاره المعتاد. وقد يتجمد المثبت الأفقي أيضاً فيضعف التحكم بالمقدمة.\n\nالصقيع (Frost) على الجناح قبل الإقلاع ليس أمراً بسيطاً: خشونته تفسد سريان الهواء على السطح العلوي، فتطول مسافة الإقلاع وقد لا تقلع الطائرة بأمان. أزل كل الصقيع والثلج والجليد قبل الإقلاع.\n\nوالجليد يسد أنبوب بيتو فتخطئ قراءة السرعة، ويسد فتحة الضغط الساكن فتتجمد قراءات الارتفاع والسرعة العمودية وتخطئ السرعة. لذلك يوجد تسخين أنبوب بيتو (Pitot heat) ومصدر الضغط الساكن البديل (Alternate static source)."
+   "heading_en": "The effect of ice and frost",
+   "text": "الجليد يزيد الوزن، ويزيد المقاومة كثيراً، وينقص الرفع لأنه يشوّه المقطع الانسيابي، وينقص دفع المروحة إن تراكم على شفراتها. والنتيجة أن الطائرة تنهار عند زاوية هجوم أصغر وسرعة أعلى مما تعرفه، وقد لا يعطيك منبه الانهيار إنذاره المعتاد. وقد يتجمد المثبت الأفقي أيضاً فيضعف التحكم بالمقدمة.\n\nالصقيع (Frost) على الجناح قبل الإقلاع ليس أمراً بسيطاً: خشونته تفسد سريان الهواء على السطح العلوي، فتطول مسافة الإقلاع وقد لا تقلع الطائرة بأمان. أزل كل الصقيع والثلج والجليد قبل الإقلاع.\n\nوالجليد يسد أنبوب بيتو فتخطئ قراءة السرعة، ويسد فتحة الضغط الساكن فتتجمد قراءات الارتفاع والسرعة العمودية وتخطئ السرعة. لذلك يوجد تسخين أنبوب بيتو (Pitot heat) ومصدر الضغط الساكن البديل (Alternate static source).",
+   "text_en": "Ice adds weight, greatly increases drag, reduces lift because it distorts the airfoil, and reduces propeller thrust if it builds up on the blades. The result is that the airplane stalls at a smaller angle of attack and a higher airspeed than you are used to, and the stall warning may not give you its usual alert. The horizontal stabilizer can also ice up, weakening pitch control.\n\nFrost on the wing before takeoff is not a minor matter: its roughness disrupts the airflow over the upper surface, so the takeoff distance increases and the airplane may not be able to take off safely. Remove all frost, snow and ice before takeoff.\n\nIce can block the pitot tube, so the airspeed reading becomes wrong, and block the static port, so the altitude and vertical speed readings freeze and the airspeed is in error. That is why there is pitot heat and an alternate static source."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "172S ليست مصممة للجليد",
-   "text": "حسب حدود التشغيل في دليل 172S يُمنع الطيران في ظروف تجمد معروفة. تسخين البيتو وإزالة الضباب عن الزجاج ليسا نظاماً لمكافحة الجليد على الأجنحة؛ هما فقط ما يساعدك على الخروج."
+   "title_en": "The 172S is not designed for ice",
+   "text": "حسب حدود التشغيل في دليل 172S يُمنع الطيران في ظروف تجمد معروفة. تسخين البيتو وإزالة الضباب عن الزجاج ليسا نظاماً لمكافحة الجليد على الأجنحة؛ هما فقط ما يساعدك على الخروج.",
+   "text_en": "According to the operating limitations in the 172S POH, flight into known icing conditions is prohibited. Pitot heat and windshield defrost are not a system for fighting ice on the wings; they are only what helps you get out."
   },
   {
    "type": "text",
    "heading": "جليد السحب في 172S",
-   "text": "محرك 172S يعمل بحقن الوقود (Fuel injection)، فليس فيه مكربن، ولا ذراع لتسخين المكربن. لكن مدخل الهواء قد ينسد بالجليد أو الثلج المتراكم على مرشح هواء السحب. في هذه الحالة يفتح باب الهواء البديل (Alternate air) في صندوق الهواء تلقائياً بفرق الضغط، فيأخذ المحرك هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق. فإن لاحظت نقصاً مفاجئاً في القدرة في هواء رطب بارد، ففكر بجليد السحب (Induction icing)."
+   "heading_en": "Induction icing in the 172S",
+   "text": "محرك 172S يعمل بحقن الوقود (Fuel injection)، فليس فيه مكربن، ولا ذراع لتسخين المكربن. لكن مدخل الهواء قد ينسد بالجليد أو الثلج المتراكم على مرشح هواء السحب. في هذه الحالة يفتح باب الهواء البديل (Alternate air) في صندوق الهواء تلقائياً بفرق الضغط، فيأخذ المحرك هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق. فإن لاحظت نقصاً مفاجئاً في القدرة في هواء رطب بارد، ففكر بجليد السحب (Induction icing).",
+   "text_en": "The 172S engine is fuel-injected, so it has no carburetor and no carburetor heat control. But the air inlet can become blocked by ice or snow accumulating on the induction air filter. In that case, the alternate air door in the airbox opens automatically under the pressure difference, and the engine takes air from inside the engine cowling. The Information Manual states that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle. So if you notice a sudden loss of power in cold, moist air, think of induction icing."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مرشح هواء السحب وصندوق الهواء وباب الهواء البديل وأنبوب بيتو",
+   "label_en": "Show on the airplane: the induction air filter, the airbox, the alternate air door and the pitot tube",
    "parts": [
     "induction_air_filter",
     "air_box",
@@ -57,11 +75,14 @@
   {
    "type": "text",
    "heading": "جليد المكربن في 172N/P الأقدم",
-   "text": "الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بمكربن. في المكربن يتبخر الوقود وينخفض الضغط في الاختناق، فيبرد الهواء كثيراً، وقد يتكون جليد المكربن (Carburetor icing) في هواء صافٍ رطب حتى في أيام غير باردة. ويكثر مع القدرة المنخفضة، كما في النزول.\n\nفي هذه الطائرات بمروحة ثابتة الخطوة أول علامة هي نقص الدورات، ثم خشونة في عمل المحرك. والعلاج تسخين المكربن (Carburetor heat): هواء ساخن من حول العادم. عند تشغيله مع وجود جليد تنخفض الدورات أولاً ثم ترتفع حين يذوب. والتسخين يُغني الخليط وينقص القدرة، فاستعمله كما يقول دليل طائرتك. وتنشر سلطات الطيران مخططات لاحتمال جليد المكربن بحسب الحرارة ونقطة الندى."
+   "heading_en": "Carburetor icing in the older 172N/P",
+   "text": "الطرازات الأقدم مثل 172N و172P تعمل بمحرك O-320 بمكربن. في المكربن يتبخر الوقود وينخفض الضغط في الاختناق، فيبرد الهواء كثيراً، وقد يتكون جليد المكربن (Carburetor icing) في هواء صافٍ رطب حتى في أيام غير باردة. ويكثر مع القدرة المنخفضة، كما في النزول.\n\nفي هذه الطائرات بمروحة ثابتة الخطوة أول علامة هي نقص الدورات، ثم خشونة في عمل المحرك. والعلاج تسخين المكربن (Carburetor heat): هواء ساخن من حول العادم. عند تشغيله مع وجود جليد تنخفض الدورات أولاً ثم ترتفع حين يذوب. والتسخين يُغني الخليط وينقص القدرة، فاستعمله كما يقول دليل طائرتك. وتنشر سلطات الطيران مخططات لاحتمال جليد المكربن بحسب الحرارة ونقطة الندى.",
+   "text_en": "Older models such as the 172N and the 172P use a carbureted O-320 engine. In the carburetor, fuel vaporizes and pressure drops in the venturi, so the air cools sharply, and carburetor icing can form in clear, humid air even on days that are not cold. It is most likely at low power settings, such as during descent.\n\nIn these airplanes, with a fixed-pitch propeller, the first sign is a drop in RPM, followed by engine roughness. The remedy is carburetor heat: hot air from around the exhaust. When you apply it with ice present, the RPM drops first and then rises as the ice melts. Heat enriches the mixture and reduces power, so use it as your airplane's POH directs. Aviation authorities publish charts of carburetor icing probability based on temperature and dew point."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح تسخين البيتو، ومصدر الضغط الساكن البديل، والتدفئة، وشريط المحرك",
+   "label_en": "Show in the cockpit: the pitot heat and alternate static source switches, the cabin heat, and the engine strip",
    "panel": "nxi",
    "hotspots": [
     "electrical_switches",
@@ -74,17 +95,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "إن صادفت الجليد فاخرج فوراً",
-   "text": "لا تنتظر لترى إن كان سيزيد. شغّل تسخين البيتو والتدفئة وإزالة الضباب، ثم اخرج: عد من حيث أتيت، أو غيّر ارتفاعك نحو هواء أدفأ إن كانت التضاريس والمجال تسمح، واطلب مساعدة المراقبة. إن تجمدت قراءات الضغط الساكن فاستعمل المصدر البديل. واقترب بسرعة أعلى، وأبقِ القلابات مرفوعة؛ فمع جليد على المثبت الأفقي قد يُفقدك بسطها فاعلية دفة الارتفاع. وارجع لقائمة POH لطائرتك."
+   "title_en": "If you encounter ice, get out immediately",
+   "text": "لا تنتظر لترى إن كان سيزيد. شغّل تسخين البيتو والتدفئة وإزالة الضباب، ثم اخرج: عد من حيث أتيت، أو غيّر ارتفاعك نحو هواء أدفأ إن كانت التضاريس والمجال تسمح، واطلب مساعدة المراقبة. إن تجمدت قراءات الضغط الساكن فاستعمل المصدر البديل. واقترب بسرعة أعلى، وأبقِ القلابات مرفوعة؛ فمع جليد على المثبت الأفقي قد يُفقدك بسطها فاعلية دفة الارتفاع. وارجع لقائمة POH لطائرتك.",
+   "text_en": "Do not wait to see whether it gets worse. Turn on pitot heat, cabin heat and defrost, then get out: go back the way you came, or change altitude toward warmer air if the terrain and the airspace allow, and ask ATC for help. If the static-pressure readings freeze, use the alternate source. Fly the approach at a higher airspeed and keep the flaps retracted; with ice on the horizontal stabilizer, extending them can cost you elevator effectiveness. And refer to the checklist in your airplane's POH."
   },
   {
    "type": "check",
    "q_ar": "تطير في 172S في هواء رطب بارد، وتنقص القدرة قليلاً فجأة دون تغيير الخانق. ما التفسير المحتمل، ولماذا لا تبحث عن ذراع تسخين المكربن؟",
-   "a_ar": "ربما انسد مرشح الهواء بالجليد وفتح باب الهواء البديل تلقائياً، فنقصت القدرة. ولا يوجد تسخين مكربن لأن 172S بمحرك حقن بلا مكربن."
+   "q_en": "You are flying a 172S in cold, moist air, and power drops slightly and suddenly without any change in throttle. What is the likely explanation, and why do you not look for a carburetor heat control?",
+   "a_ar": "ربما انسد مرشح الهواء بالجليد وفتح باب الهواء البديل تلقائياً، فنقصت القدرة. ولا يوجد تسخين مكربن لأن 172S بمحرك حقن بلا مكربن.",
+   "a_en": "The air filter may have become blocked by ice and the alternate air door opened automatically, so power dropped. There is no carburetor heat because the 172S has a fuel-injected engine with no carburetor."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الجليد على الهيكل يحتاج رطوبة مرئية وحرارة عند التجمد أو دونه، والشفاف والمطر المتجمد أخطر أنواعه. الجليد والصقيع يرفعان سرعة الانهيار ويسدان أنظمة بيتو والضغط الساكن. 172S ممنوعة من ظروف التجمد المعروفة، وفيها باب هواء بديل لا تسخين مكربن، أما جليد المكربن فمشكلة طرازات 172N/P الأقدم. وأمام الجليد: اخرج فوراً."
+   "heading_en": "Summary",
+   "text": "الجليد على الهيكل يحتاج رطوبة مرئية وحرارة عند التجمد أو دونه، والشفاف والمطر المتجمد أخطر أنواعه. الجليد والصقيع يرفعان سرعة الانهيار ويسدان أنظمة بيتو والضغط الساكن. 172S ممنوعة من ظروف التجمد المعروفة، وفيها باب هواء بديل لا تسخين مكربن، أما جليد المكربن فمشكلة طرازات 172N/P الأقدم. وأمام الجليد: اخرج فوراً.",
+   "text_en": "Structural icing needs visible moisture and a temperature at or below freezing, and clear ice and freezing rain are the most dangerous types. Ice and frost raise the stall speed and block the pitot and static systems. The 172S is prohibited from known icing conditions; it has an alternate air door, not carburetor heat, while carburetor icing is a problem of the older 172N/P models. And when you meet ice: get out immediately."
   }
  ],
  "key_terms": [
@@ -123,58 +150,98 @@
  "quiz": [
   {
    "q_ar": "ما الشرطان اللازمان معاً لتكوّن الجليد على هيكل الطائرة؟",
+   "q_en": "What two conditions are needed together for ice to form on the airplane's structure?",
    "choices_ar": [
     "رطوبة مرئية، وحرارة سطح الطائرة عند التجمد أو دونه",
     "رياح قوية وضغط منخفض",
     "هواء جاف وحرارة تحت التجمد",
     "ارتفاع عالٍ وسرعة منخفضة"
    ],
+   "choices_en": [
+    "Visible moisture, and an airplane surface temperature at or below freezing",
+    "Strong winds and low pressure",
+    "Dry air and a below-freezing temperature",
+    "High altitude and low airspeed"
+   ],
    "answer": 0,
-   "explain_ar": "بدون ماء سائل يصطدم بالطائرة لا جليد مهما كان البرد، وبدون حرارة عند التجمد أو دونه لا يتجمد الماء."
+   "explain_ar": "بدون ماء سائل يصطدم بالطائرة لا جليد مهما كان البرد، وبدون حرارة عند التجمد أو دونه لا يتجمد الماء.",
+   "explain_en": "Without liquid water striking the airplane there is no ice, however cold it is, and without a temperature at or below freezing the water does not freeze."
   },
   {
    "q_ar": "تصادف مطراً متجمداً. ماذا يخبرك ذلك عن الجو حولك؟",
+   "q_en": "You encounter freezing rain. What does this tell you about the air around you?",
    "choices_ar": [
     "أن الهواء فوقك أبرد من الهواء حولك",
     "أن الجو مستقر ولا خطر",
     "أن فوقك طبقة أدفأ يذوب فيها الهطول قبل أن يسقط في هواء تحت التجمد",
     "أن الجليد سيكون خشناً وخفيفاً"
    ],
+   "choices_en": [
+    "That the air above you is colder than the air around you",
+    "That the air is stable and there is no danger",
+    "That above you is a warmer layer in which the precipitation melts before falling into below-freezing air",
+    "That the ice will be rough and light"
+   ],
    "answer": 2,
-   "explain_ar": "المطر المتجمد يتكون حين يذوب الهطول في طبقة دافئة ثم يسقط عبر هواء تحت التجمد، فيتجمد عند اصطدامه بالطائرة جليداً شفافاً ثقيلاً."
+   "explain_ar": "المطر المتجمد يتكون حين يذوب الهطول في طبقة دافئة ثم يسقط عبر هواء تحت التجمد، فيتجمد عند اصطدامه بالطائرة جليداً شفافاً ثقيلاً.",
+   "explain_en": "Freezing rain forms when precipitation melts in a warm layer and then falls through below-freezing air, so it freezes on striking the airplane as heavy clear ice."
   },
   {
    "q_ar": "طبقة صقيع رقيقة على الجناح صباحاً. ما القرار الصحيح؟",
+   "q_en": "There is a thin layer of frost on the wing in the morning. What is the correct decision?",
    "choices_ar": [
     "تقلع لأن الصقيع سيذوب في الجو",
     "تقلع بسرعة دوران أعلى قليلاً",
     "تزيل الصقيع عن الجناح فقط وتترك الذيل",
     "تزيل كل الصقيع والثلج والجليد قبل الإقلاع"
    ],
+   "choices_en": [
+    "Take off, because the frost will melt in the air",
+    "Take off with a slightly higher rotation speed",
+    "Remove the frost from the wing only and leave the tail",
+    "Remove all frost, snow and ice before takeoff"
+   ],
    "answer": 3,
-   "explain_ar": "خشونة الصقيع تفسد السريان على السطح العلوي، فتطيل مسافة الإقلاع وترفع سرعة الانهيار. يُزال كله، والذيل سطح رفع أيضاً."
+   "explain_ar": "خشونة الصقيع تفسد السريان على السطح العلوي، فتطيل مسافة الإقلاع وترفع سرعة الانهيار. يُزال كله، والذيل سطح رفع أيضاً.",
+   "explain_en": "The roughness of frost disrupts the airflow over the upper surface, which lengthens the takeoff distance and raises the stall speed. All of it is removed, and the tail is a lifting surface too."
   },
   {
    "q_ar": "أي عبارة صحيحة بشأن الجليد في مدخل هواء محرك 172S؟",
+   "q_en": "Which statement is correct about ice in the 172S engine air inlet?",
    "choices_ar": [
     "يُعالج بذراع تسخين المكربن",
     "قد ينسد مرشح الهواء بالجليد، فيفتح باب الهواء البديل تلقائياً مع نقص في القدرة",
     "لا يمكن أن يتأثر مدخل الهواء بالجليد في محرك الحقن",
     "يُعالج بتسخين أنبوب بيتو"
    ],
+   "choices_en": [
+    "It is treated with the carburetor heat control",
+    "The air filter can become blocked by ice, so the alternate air door opens automatically, with a loss of power",
+    "The air inlet cannot be affected by ice in a fuel-injected engine",
+    "It is treated with pitot heat"
+   ],
    "answer": 1,
-   "explain_ar": "172S بلا مكربن، لكن مرشح الهواء قد ينسد بالجليد أو الثلج، فيفتح باب الهواء البديل ليأخذ هواء من داخل غطاء المحرك، مع نقص في القدرة."
+   "explain_ar": "172S بلا مكربن، لكن مرشح الهواء قد ينسد بالجليد أو الثلج، فيفتح باب الهواء البديل ليأخذ هواء من داخل غطاء المحرك، مع نقص في القدرة.",
+   "explain_en": "The 172S has no carburetor, but the air filter can become blocked by ice or snow, so the alternate air door opens to take air from inside the engine cowling, with a loss of power."
   },
   {
    "q_ar": "في 172P بمروحة ثابتة الخطوة، تشغّل تسخين المكربن بعد نقص في الدورات، فتنخفض الدورات أكثر ثم ترتفع. ما التفسير؟",
+   "q_en": "In a 172P with a fixed-pitch propeller, you apply carburetor heat after a drop in RPM; the RPM drops further and then rises. What is the explanation?",
    "choices_ar": [
     "كان هناك جليد مكربن، والهواء الساخن والماء الذائب نقّصا القدرة أولاً ثم تحسنت حين ذاب الجليد",
     "تسخين المكربن معطل ويجب إطفاؤه فوراً",
     "المحرك يعاني نقصاً في الزيت",
     "الخليط أصبح فقيراً جداً بسبب التسخين"
    ],
+   "choices_en": [
+    "There was carburetor ice; the hot air and the melted water reduced power at first, then power improved as the ice melted",
+    "The carburetor heat has failed and must be turned off immediately",
+    "The engine is low on oil",
+    "The mixture has become very lean because of the heat"
+   ],
    "answer": 0,
-   "explain_ar": "الانخفاض الأول طبيعي: الهواء الساخن أقل كثافة ويُغني الخليط، والجليد الذائب يمر ماءً. ثم ترتفع الدورات حين يزول الجليد، وهذا يؤكد أنه كان موجوداً."
+   "explain_ar": "الانخفاض الأول طبيعي: الهواء الساخن أقل كثافة ويُغني الخليط، والجليد الذائب يمر ماءً. ثم ترتفع الدورات حين يزول الجليد، وهذا يؤكد أنه كان موجوداً.",
+   "explain_en": "The first drop is normal: the hot air is less dense and enriches the mixture, and the melting ice passes through as water. Then the RPM rises as the ice clears, which confirms that it was there."
   }
  ],
  "sources": [
