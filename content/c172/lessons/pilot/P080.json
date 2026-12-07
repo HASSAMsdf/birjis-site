@@ -18,48 +18,75 @@
   "أن يبقي العجلة الأمامية مرفوعة بعد الملامسة ويتجنب الفرامل ويستمر في الحركة حتى أرض صلبة.",
   "أن يقرر إعادة المحاولة أو عدم الهبوط حين لا تكون الأرض أو الاقتراب مناسبين."
  ],
+ "objectives_en": [
+  "Explain the goal of a soft-field landing: a smooth touchdown at the lowest possible airspeed, keeping the load off the nosewheel.",
+  "Fly a stabilized approach at the airspeed and flap setting the POH specifies, and choose a suitable touchdown point.",
+  "Use ground effect and a little power in the flare to touch down on the main wheels with the nose up.",
+  "Keep the nosewheel off the ground after touchdown, avoid the brakes, and keep moving until reaching firm ground.",
+  "Decide to go around, or not to land, when the surface or the approach is not suitable."
+ ],
  "summary_ar": "كيف تهبط بطائرة 172S على عشب رطب أو تراب أو رمل: اقتراب مستقر، وتسوية طويلة داخل التأثير الأرضي، وملامسة هادئة بأقل سرعة والأنف مرتفع، ثم إبقاء العجلة الأمامية مرفوعة والاستمرار في الحركة دون فرامل.",
+ "summary_en": "How to land the 172S on wet grass, dirt or sand: a stabilized approach, a long flare within ground effect, and a smooth touchdown at the lowest airspeed with the nose up, then keeping the nosewheel off the ground and continuing to move without brakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "على الأرض اللينة تغوص العجلات وتقاوم الحركة. إن لمست العجلة الأمامية الأرض بقوة أو بسرعة، فقد تحفر فيها، فتتضرر دعامة الأنف أو تنحرف الطائرة فجأة، وفي أسوأ الحالات تنقلب على مقدمتها. لذلك غاية الهبوط على أرض لينة (Soft-field landing) أن تلمس الأرض بأقل سرعة ممكنة وبهدوء، وأن تبقي الحمل بعيداً عن العجلة الأمامية أطول وقت ممكن.\n\nمهمة ACS (Area IV, Task D) تنتظر منك اقتراباً مستقراً، وملامسة (Touchdown) هادئة بلا انجراف والمحور على خط المنتصف، ثم إبقاء أدوات التحكم في وضعها الصحيح وسرعة كافية للدرج على الأرض اللينة. نشرح ذلك من AFH، بكلماتنا، والسرعات من POH."
+   "heading_en": "Why does this lesson matter?",
+   "text": "على الأرض اللينة تغوص العجلات وتقاوم الحركة. إن لمست العجلة الأمامية الأرض بقوة أو بسرعة، فقد تحفر فيها، فتتضرر دعامة الأنف أو تنحرف الطائرة فجأة، وفي أسوأ الحالات تنقلب على مقدمتها. لذلك غاية الهبوط على أرض لينة (Soft-field landing) أن تلمس الأرض بأقل سرعة ممكنة وبهدوء، وأن تبقي الحمل بعيداً عن العجلة الأمامية أطول وقت ممكن.\n\nمهمة ACS (Area IV, Task D) تنتظر منك اقتراباً مستقراً، وملامسة (Touchdown) هادئة بلا انجراف والمحور على خط المنتصف، ثم إبقاء أدوات التحكم في وضعها الصحيح وسرعة كافية للدرج على الأرض اللينة. نشرح ذلك من AFH، بكلماتنا، والسرعات من POH.",
+   "text_en": "On soft ground the wheels sink in and resist motion. If the nosewheel touches the ground hard or fast, it can dig in, damaging the nose strut or making the airplane veer suddenly, and in the worst case flipping it over onto its nose. That is why the goal of a soft-field landing is to touch down smoothly at the lowest possible airspeed, and to keep the load off the nosewheel for as long as possible.\n\nThe ACS task (Area IV, Task D) expects a stabilized approach and a smooth touchdown with no drift and the longitudinal axis on the centerline, then keeping the flight controls in the correct position and enough speed to keep rolling on the soft surface. We explain this from the AFH, in our own words, with the speeds from the POH."
   },
   {
    "type": "text",
    "heading": "الاقتراب",
-   "text": "اعرف حال المدرج قبل أن تصل: الماء والطين والعشب الطويل والحفر. وجدول الهبوط في POH لا يغطي الطين والرمل والثلج، فإن لم تكن الأرض صالحة فلا تهبط عليها إلا في الطوارئ.\n\nالاقتراب نفسه مثل الاقتراب العادي (الدرس P077): مستقر، بسرعة ثابتة، على مسار نحو نقطة تصويب (Aiming point) تختارها في الجزء الأصلح من المدرج. ويذكر AFH أن القلابات تساعدك على الملامسة (Touchdown) بأقل سرعة، فيُفضَّل استعمالها حين يكون ذلك عملياً. اتبع POH طائرتك ومدربك في الوضع والسرعة."
+   "heading_en": "The approach",
+   "text": "اعرف حال المدرج قبل أن تصل: الماء والطين والعشب الطويل والحفر. وجدول الهبوط في POH لا يغطي الطين والرمل والثلج، فإن لم تكن الأرض صالحة فلا تهبط عليها إلا في الطوارئ.\n\nالاقتراب نفسه مثل الاقتراب العادي (الدرس P077): مستقر، بسرعة ثابتة، على مسار نحو نقطة تصويب (Aiming point) تختارها في الجزء الأصلح من المدرج. ويذكر AFH أن القلابات تساعدك على الملامسة (Touchdown) بأقل سرعة، فيُفضَّل استعمالها حين يكون ذلك عملياً. اتبع POH طائرتك ومدربك في الوضع والسرعة.",
+   "text_en": "Know the condition of the runway before you arrive: water, mud, tall grass and holes. The landing chart in the POH does not cover mud, sand or snow, so if the surface is not suitable, do not land on it except in an emergency.\n\nThe approach itself is like the normal approach (lesson P077): stabilized, at a constant airspeed, on a path toward an aiming point you choose on the best part of the runway. The AFH states that the flaps help you touch down at the lowest airspeed, so it is preferable to use them when practical. Follow your airplane's POH and your instructor for the setting and the airspeed."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "السرعات والقلابات في 172S",
-   "text": "حسب IM: سرعة الاقتراب العادي بالقلابات الكاملة {{fact:speed.approach_flaps30}}، وبلا قلابات {{fact:speed.approach_noflap}}، وأقصى القلابات {{fact:flaps.setting_30}}. هذه أرقام للتدريب فقط، والمرجع POH طائرتك."
+   "title_en": "Speeds and flaps in the 172S",
+   "text": "حسب IM: سرعة الاقتراب العادي بالقلابات الكاملة {{fact:speed.approach_flaps30}}، وبلا قلابات {{fact:speed.approach_noflap}}، وأقصى القلابات {{fact:flaps.setting_30}}. هذه أرقام للتدريب فقط، والمرجع POH طائرتك.",
+   "text_en": "According to the IM: the normal approach speed with full flaps is {{fact:speed.approach_flaps30}}, with flaps up {{fact:speed.approach_noflap}}, and the maximum flap setting is {{fact:flaps.setting_30}}. These numbers are for training only, and the reference is your airplane's POH."
   },
   {
    "type": "text",
    "heading": "التسوية والملامسة",
-   "text": "ابدأ التسوية (Flare) كما في الهبوط العادي، ثم أبقِ الطائرة قريبة جداً من الأرض داخل التأثير الأرضي (Ground effect) وأنت ترفع الأنف تدريجياً، فتنقص السرعة قبل أن تلمس العجلات الأرض. الهدف أن تلمس العجلتان الرئيسيتان الأرض بهدوء والأنف مرتفع، وبأقل سرعة ممكنة.\n\nيذكر AFH أن قليلاً من القدرة أثناء التسوية والملامسة يساعدك: يجعل النزول الأخير أبطأ وأنعم، ويساعدك على إبقاء الأنف مرتفعاً. القدر قليل، والمقصود التحكم في معدل النزول لا الطيران فوق المدرج.\n\nوانتبه للريح المستعرضة كما في أي هبوط: لا انجراف، والمحور على خط المنتصف (الدرس P078)."
+   "heading_en": "Flare and touchdown",
+   "text": "ابدأ التسوية (Flare) كما في الهبوط العادي، ثم أبقِ الطائرة قريبة جداً من الأرض داخل التأثير الأرضي (Ground effect) وأنت ترفع الأنف تدريجياً، فتنقص السرعة قبل أن تلمس العجلات الأرض. الهدف أن تلمس العجلتان الرئيسيتان الأرض بهدوء والأنف مرتفع، وبأقل سرعة ممكنة.\n\nيذكر AFH أن قليلاً من القدرة أثناء التسوية والملامسة يساعدك: يجعل النزول الأخير أبطأ وأنعم، ويساعدك على إبقاء الأنف مرتفعاً. القدر قليل، والمقصود التحكم في معدل النزول لا الطيران فوق المدرج.\n\nوانتبه للريح المستعرضة كما في أي هبوط: لا انجراف، والمحور على خط المنتصف (الدرس P078).",
+   "text_en": "Begin the flare as in a normal landing, then keep the airplane very close to the ground within ground effect while you raise the nose gradually, so the airspeed bleeds off before the wheels touch the ground. The aim is for the two main wheels to touch down smoothly, with the nose up, at the lowest possible airspeed.\n\nThe AFH states that a little power during the flare and touchdown helps you: it makes the final descent slower and softer, and helps you keep the nose up. The amount is small; the point is to control the rate of descent, not to fly along above the runway.\n\nWatch the crosswind as in any landing: no drift, and the longitudinal axis on the centerline (lesson P078)."
   },
   {
    "type": "text",
    "heading": "بعد الملامسة",
-   "text": "أبقِ المقود مسحوباً لتبقى العجلة الأمامية مرفوعة أطول وقت ممكن، ثم أنزلها برفق حين تضعف دفة الارتفاع، واستمر في سحب المقود بعدها لتخفيف الحمل عنها.\n\nلا تفرمل إلا عند الضرورة، فالفرامل على الأرض اللينة تنقل الحمل إلى العجلة الأمامية وتغرز العجلات. والأرض نفسها تبطئك. وقد تحتاج قليلاً من القدرة لتبقى متحركاً: الطائرة المتوقفة على أرض لينة قد لا تتحرك ثانية (الدرس P079). تابع الحركة حتى أرض صلبة قبل أن تتوقف.\n\nويذكر AFH أنه لا يُنصح عادة بسحب القلابات أثناء الدرج بعد الهبوط (Landing roll) على أرض لينة، لأن انتباهك كله مطلوب للتحكم بالطائرة."
+   "heading_en": "After touchdown",
+   "text": "أبقِ المقود مسحوباً لتبقى العجلة الأمامية مرفوعة أطول وقت ممكن، ثم أنزلها برفق حين تضعف دفة الارتفاع، واستمر في سحب المقود بعدها لتخفيف الحمل عنها.\n\nلا تفرمل إلا عند الضرورة، فالفرامل على الأرض اللينة تنقل الحمل إلى العجلة الأمامية وتغرز العجلات. والأرض نفسها تبطئك. وقد تحتاج قليلاً من القدرة لتبقى متحركاً: الطائرة المتوقفة على أرض لينة قد لا تتحرك ثانية (الدرس P079). تابع الحركة حتى أرض صلبة قبل أن تتوقف.\n\nويذكر AFH أنه لا يُنصح عادة بسحب القلابات أثناء الدرج بعد الهبوط (Landing roll) على أرض لينة، لأن انتباهك كله مطلوب للتحكم بالطائرة.",
+   "text_en": "Keep the yoke back so the nosewheel stays off the ground as long as possible, then lower it gently when the elevator loses effectiveness, and keep holding the yoke back afterward to relieve the load on it.\n\nDo not brake unless necessary: on soft ground the brakes shift the load onto the nosewheel and dig the wheels in. The ground itself slows you down. You may need a little power to keep moving: an airplane stopped on soft ground may not move again (lesson P079). Keep moving until you reach firm ground before you stop.\n\nThe AFH states that retracting the flaps during the landing roll on a soft field is usually not recommended, because all of your attention is needed to control the airplane."
   },
   {
    "type": "steps",
    "title": "الخطوات بإيجاز (بكلماتنا)",
+   "title_en": "The steps in brief (in our own words)",
    "items": [
     "اقتراب مستقر (Stabilized approach) بالسرعة والقلابات التي يحددها POH.",
     "تسوية تبقي الطائرة قريبة من الأرض حتى تنقص السرعة.",
     "قليل من القدرة عند الحاجة لملامسة هادئة والأنف مرتفع.",
     "العجلتان الرئيسيتان أولاً، والأمامية مرفوعة أطول وقت ممكن.",
     "لا فرامل إلا للضرورة، والحركة مستمرة والمقود مسحوب حتى أرض صلبة."
+   ],
+   "items_en": [
+    "A stabilized approach at the airspeed and flap setting the POH specifies.",
+    "A flare that keeps the airplane close to the ground until the airspeed bleeds off.",
+    "A little power when needed, for a smooth touchdown with the nose up.",
+    "The main wheels first, and the nosewheel held off as long as possible.",
+    "No brakes unless necessary; keep moving with the yoke held back until you reach firm ground."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلة الأمامية ودعامتها والإطارات وأغطية العجلات والقلابات والمكابح",
+   "label_en": "Show on the airplane: the nosewheel and its strut, the tires, the wheel fairings, the flaps and the brakes",
    "parts": [
     "nose_gear_strut",
     "nose_wheel_tire",
@@ -74,6 +101,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وعجلة التحكم وذراع القلابات وشريط السرعة ومؤشر زاوية الهجوم",
+   "label_en": "Show in the cockpit: the throttle, control wheel, flap lever, airspeed tape and angle of attack indicator",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -88,22 +116,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "متى لا تهبط",
-   "text": "إن لم يستقر الاقتراب، أو ارتفعت الطائرة في التسوية كثيراً، أو ارتدت، فأعد المحاولة (Go-around) كما في الدرس P084. والملامسة بسرعة منخفضة تعني أنك قريب من الانهيار الهوائي (Stall) قرب الأرض: لا تسحب المقود بعنف وأنت عالٍ فوق المدرج. وإن رأيت الأرض أسوأ مما توقعت فلا تهبط عليها ما دام عندك خيار آخر."
+   "title_en": "When not to land",
+   "text": "إن لم يستقر الاقتراب، أو ارتفعت الطائرة في التسوية كثيراً، أو ارتدت، فأعد المحاولة (Go-around) كما في الدرس P084. والملامسة بسرعة منخفضة تعني أنك قريب من الانهيار الهوائي (Stall) قرب الأرض: لا تسحب المقود بعنف وأنت عالٍ فوق المدرج. وإن رأيت الأرض أسوأ مما توقعت فلا تهبط عليها ما دام عندك خيار آخر.",
+   "text_en": "If the approach is not stabilized, or the airplane balloons a lot in the flare, or it bounces, go around as in lesson P084. A low-airspeed touchdown means you are close to a stall near the ground: do not pull the yoke back abruptly while you are high above the runway. And if you see that the surface is worse than you expected, do not land on it as long as you have another option."
   },
   {
    "type": "check",
    "q_ar": "بعد ملامسة هادئة على مدرج عشبي رطب، ضغطت الفرامل بقوة لتتوقف بسرعة. ما الخطر؟",
-   "a_ar": "الفرملة القوية تنقل الحمل إلى العجلة الأمامية فتحفر في الأرض، وقد تتضرر دعامة الأنف أو تنحرف الطائرة، وقد تتوقف فتغوص ولا تتحرك ثانية. الصحيح المقود مسحوب، وفرامل قليلة، والحركة مستمرة."
+   "q_en": "After a smooth touchdown on a wet grass runway, you braked hard to stop quickly. What is the danger?",
+   "a_ar": "الفرملة القوية تنقل الحمل إلى العجلة الأمامية فتحفر في الأرض، وقد تتضرر دعامة الأنف أو تنحرف الطائرة، وقد تتوقف فتغوص ولا تتحرك ثانية. الصحيح المقود مسحوب، وفرامل قليلة، والحركة مستمرة.",
+   "a_en": "Hard braking shifts the load onto the nosewheel so it digs into the ground; the nose strut may be damaged or the airplane may veer, and it may come to a stop, sink in and not move again. The correct technique is the yoke held back, light braking, and continued movement."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "ملامسة بسرعة زائدة أو على العجلة الأمامية. وإنزال العجلة الأمامية بسرعة ثم ترك المقود. والفرملة القوية. والتوقف على الأرض اللينة. والإفراط في القدرة أثناء التسوية فتطفو الطائرة بعيداً. ورفع الأنف بسرعة فتنتفخ الطائرة فوق المدرج. والانشغال بسحب القلابات أثناء الدرج."
+   "heading_en": "Common errors",
+   "text": "ملامسة بسرعة زائدة أو على العجلة الأمامية. وإنزال العجلة الأمامية بسرعة ثم ترك المقود. والفرملة القوية. والتوقف على الأرض اللينة. والإفراط في القدرة أثناء التسوية فتطفو الطائرة بعيداً. ورفع الأنف بسرعة فتنتفخ الطائرة فوق المدرج. والانشغال بسحب القلابات أثناء الدرج.",
+   "text_en": "Touching down with excess airspeed or on the nosewheel. Lowering the nosewheel quickly and then releasing the yoke. Hard braking. Stopping on the soft ground. Using too much power during the flare, so the airplane floats far down the runway. Raising the nose quickly, so the airplane balloons above the runway. Being busy retracting the flaps during the rollout."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اقترب اقتراباً مستقراً كالهبوط العادي، ثم أطل التسوية داخل التأثير الأرضي، واستعمل قليلاً من القدرة عند الحاجة لتلمس الأرض بهدوء بأقل سرعة والأنف مرتفع. أبقِ العجلة الأمامية مرفوعة، وتجنب الفرامل، واستمر في الحركة والمقود مسحوب حتى أرض صلبة. وإن لم يكن الاقتراب أو الأرض مناسبين فأعد المحاولة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "اقترب اقتراباً مستقراً كالهبوط العادي، ثم أطل التسوية داخل التأثير الأرضي، واستعمل قليلاً من القدرة عند الحاجة لتلمس الأرض بهدوء بأقل سرعة والأنف مرتفع. أبقِ العجلة الأمامية مرفوعة، وتجنب الفرامل، واستمر في الحركة والمقود مسحوب حتى أرض صلبة. وإن لم يكن الاقتراب أو الأرض مناسبين فأعد المحاولة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Fly a stabilized approach as for a normal landing, then extend the flare within ground effect, and use a little power when needed to touch down smoothly at the lowest airspeed with the nose up. Keep the nosewheel off the ground, avoid the brakes, and keep moving with the yoke held back until you reach firm ground. If the approach or the surface is not suitable, go around. Your references are your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -146,58 +182,98 @@
  "quiz": [
   {
    "q_ar": "ما الغاية الأساسية من تقنية الهبوط على أرض لينة؟",
+   "q_en": "What is the main goal of the soft-field landing technique?",
    "choices_ar": [
     "أن تلمس الأرض في أقرب نقطة ممكنة من بداية المدرج مهما كانت السرعة",
     "أن تلمس الأرض بهدوء بأقل سرعة ممكنة وتبقي الحمل بعيداً عن العجلة الأمامية",
     "أن تتوقف في أقصر مسافة بفرملة قوية",
     "أن تلمس الأرض بالعجلات الثلاث معاً لتوزيع الحمل"
    ],
+   "choices_en": [
+    "To touch down as close as possible to the start of the runway, whatever the airspeed",
+    "To touch down smoothly at the lowest possible airspeed and keep the load off the nosewheel",
+    "To stop in the shortest distance with hard braking",
+    "To touch down on all three wheels together to spread the load"
+   ],
    "answer": 1,
-   "explain_ar": "على الأرض اللينة الخطر الأكبر أن تحفر العجلة الأمامية. الملامسة الهادئة بأقل سرعة والأنف مرتفع تحمي العجلة الأمامية. الملامسة على نقطة محددة بأقل مسافة موضوع الهبوط على مدرج قصير، والفرملة القوية والملامسة بالعجلات الثلاث تحمّلان العجلة الأمامية."
+   "explain_ar": "على الأرض اللينة الخطر الأكبر أن تحفر العجلة الأمامية. الملامسة الهادئة بأقل سرعة والأنف مرتفع تحمي العجلة الأمامية. الملامسة على نقطة محددة بأقل مسافة موضوع الهبوط على مدرج قصير، والفرملة القوية والملامسة بالعجلات الثلاث تحمّلان العجلة الأمامية.",
+   "explain_en": "On soft ground the biggest danger is the nosewheel digging in. A smooth touchdown at the lowest airspeed with the nose up protects the nosewheel. Touching down on a specific point in the shortest distance is the subject of the short-field landing, and hard braking and a three-wheel touchdown both load the nosewheel."
   },
   {
    "q_ar": "ما فائدة قليل من القدرة أثناء التسوية والملامسة على أرض لينة؟",
+   "q_en": "What is the benefit of a little power during the flare and touchdown on a soft field?",
    "choices_ar": [
     "تزيد السرعة عند الملامسة ليتحسن التوجيه",
     "تمنع المحرك من التوقف بعد الهبوط",
     "تسمح بالهبوط دون تسوية",
     "تجعل النزول الأخير أبطأ وأنعم وتساعد على إبقاء الأنف مرتفعاً"
    ],
+   "choices_en": [
+    "It increases the airspeed at touchdown so steering improves",
+    "It keeps the engine from stopping after landing",
+    "It allows landing without a flare",
+    "It makes the final descent slower and softer and helps keep the nose up"
+   ],
    "answer": 3,
-   "explain_ar": "القدرة القليلة تتحكم في معدل النزول قرب الأرض وتساعد على وضع الأنف المرتفع، فتأتي الملامسة هادئة. الغاية ليست زيادة السرعة، والقدر الزائد يجعل الطائرة تطفو بعيداً."
+   "explain_ar": "القدرة القليلة تتحكم في معدل النزول قرب الأرض وتساعد على وضع الأنف المرتفع، فتأتي الملامسة هادئة. الغاية ليست زيادة السرعة، والقدر الزائد يجعل الطائرة تطفو بعيداً.",
+   "explain_en": "A little power controls the rate of descent close to the ground and helps hold the nose-high attitude, so the touchdown is smooth. The aim is not to increase the airspeed, and too much power makes the airplane float far down the runway."
   },
   {
    "q_ar": "بعد ملامسة العجلتين الرئيسيتين على أرض لينة، ماذا تفعل بالمقود؟",
+   "q_en": "After the main wheels touch down on a soft field, what do you do with the yoke?",
    "choices_ar": [
     "تبقيه مسحوباً لتبقى العجلة الأمامية مرفوعة أطول وقت ممكن، ثم تنزلها برفق",
     "تدفعه إلى الأمام لتلمس العجلة الأمامية بسرعة فيتحسن التوجيه",
     "تتركه في الوسط وتعتمد على الفرامل",
     "تدفعه وتسحبه بالتناوب لتمنع الغوص"
    ],
+   "choices_en": [
+    "Keep it back so the nosewheel stays off the ground as long as possible, then lower it gently",
+    "Push it forward so the nosewheel touches quickly and steering improves",
+    "Leave it neutral and rely on the brakes",
+    "Push and pull it alternately to keep from sinking in"
+   ],
    "answer": 0,
-   "explain_ar": "السحب يبقي الحمل على العجلتين الرئيسيتين ويحمي العجلة الأمامية. دفع المقود يضغط العجلة الأمامية في الأرض اللينة، وتركه في الوسط مع الفرامل ينقل الحمل إليها."
+   "explain_ar": "السحب يبقي الحمل على العجلتين الرئيسيتين ويحمي العجلة الأمامية. دفع المقود يضغط العجلة الأمامية في الأرض اللينة، وتركه في الوسط مع الفرامل ينقل الحمل إليها.",
+   "explain_en": "Back pressure keeps the load on the main wheels and protects the nosewheel. Pushing the yoke presses the nosewheel into the soft ground, and leaving it neutral while braking shifts the load onto it."
   },
   {
    "q_ar": "لماذا لا تتوقف على الأرض اللينة بعد الهبوط، حتى لو بقي من المدرج الكثير؟",
+   "q_en": "Why do you not stop on soft ground after landing, even if plenty of runway remains?",
    "choices_ar": [
     "لأن المحرك يسخن إن توقفت الطائرة",
     "لأن القلابات لا تُسحب والطائرة متوقفة",
     "لأن الطائرة المتوقفة قد تغوص فلا تتحرك ثانية إلا بقدرة كبيرة",
     "لأن المراقب يطلب ذلك في كل المطارات"
    ],
+   "choices_en": [
+    "Because the engine overheats if the airplane stops",
+    "Because the flaps cannot be retracted while the airplane is stopped",
+    "Because a stopped airplane may sink in and not move again without a lot of power",
+    "Because the controller requires it at every airport"
+   ],
    "answer": 2,
-   "explain_ar": "العجلات المتوقفة تغوص في الأرض اللينة، والبدء من جديد يحتاج قدرة كبيرة ترمي الطين والحجارة وقد لا تكفي. لذلك تستمر في الحركة والمقود مسحوب حتى أرض صلبة."
+   "explain_ar": "العجلات المتوقفة تغوص في الأرض اللينة، والبدء من جديد يحتاج قدرة كبيرة ترمي الطين والحجارة وقد لا تكفي. لذلك تستمر في الحركة والمقود مسحوب حتى أرض صلبة.",
+   "explain_en": "Stopped wheels sink into soft ground, and getting moving again takes a lot of power, which throws up mud and stones and may not be enough. That is why you keep moving with the yoke held back until you reach firm ground."
   },
   {
    "q_ar": "في التسوية فوق مدرج عشبي سحبت المقود بسرعة فارتفعت الطائرة بوضوح فوق المدرج والسرعة تنقص. ما التصرف الأسلم؟",
+   "q_en": "In the flare over a grass runway you pulled the yoke back quickly, and the airplane rose noticeably above the runway with the airspeed decreasing. What is the safest action?",
    "choices_ar": [
     "تدفع المقود لتعود إلى الأرض فوراً",
     "تسحب القدرة كلها وتنتظر الملامسة",
     "تسحب المقود أكثر لتلمس الأرض بأقل سرعة",
     "تعيد المحاولة بالقدرة الكاملة"
    ],
+   "choices_en": [
+    "Push the yoke to get back to the ground immediately",
+    "Pull off all the power and wait for the touchdown",
+    "Pull the yoke back further to touch down at the lowest airspeed",
+    "Go around with full power"
+   ],
    "answer": 3,
-   "explain_ar": "انتفاخ كبير مع سرعة تنقص يضعك عالياً قرب الانهيار الهوائي. دفع المقود قد يرمي العجلة الأمامية على الأرض، وسحب القدرة أو المقود يزيد قسوة الملامسة أو يقود إلى الانهيار. إعادة المحاولة تعيد لك الطاقة والوقت."
+   "explain_ar": "انتفاخ كبير مع سرعة تنقص يضعك عالياً قرب الانهيار الهوائي. دفع المقود قد يرمي العجلة الأمامية على الأرض، وسحب القدرة أو المقود يزيد قسوة الملامسة أو يقود إلى الانهيار. إعادة المحاولة تعيد لك الطاقة والوقت.",
+   "explain_en": "A large balloon with decreasing airspeed leaves you high and close to a stall. Pushing the yoke may slam the nosewheel onto the ground, and pulling off the power or pulling the yoke back further makes the touchdown harder or leads to a stall. A go-around gives you back energy and time."
   }
  ],
  "sources": [

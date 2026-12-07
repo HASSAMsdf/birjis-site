@@ -6,7 +6,9 @@
  "order": 79,
  "title_ar": "الإقلاع من أرض لينة",
  "title_en": "Soft-field takeoff and climb",
- "acs": ["IV.C"],
+ "acs": [
+  "IV.C"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -16,26 +18,41 @@
   "أن يتسارع داخل التأثير الأرضي قبل الصعود، ويشرح خطر الصعود المبكر.",
   "أن يحافظ على الاتجاه مع ميول الانعطاف إلى اليسار وهي أقوى في هذا الإقلاع."
  ],
+ "objectives_en": [
+  "Explain why a soft-field takeoff is different, and the purpose of transferring the weight from the wheels to the wings as quickly as possible.",
+  "Taxi on soft ground without stopping, with the elevator held up to relieve the load on the nosewheel.",
+  "Apply the soft-field takeoff sequence: full power while still rolling, raising the nose early, and lifting off at the lowest airspeed.",
+  "Accelerate within ground effect before climbing, and explain the danger of climbing too early.",
+  "Maintain directional control against the left-turning tendencies, which are stronger in this takeoff."
+ ],
  "summary_ar": "كيف تقلع بطائرة 172S من عشب رطب أو تراب أو رمل: الدرج دون توقف، والمقود مسحوب لتخفيف العجلة الأمامية، ومغادرة الأرض بأقل سرعة، ثم التسارع داخل التأثير الأرضي قبل الصعود، مع الأخطاء الشائعة.",
+ "summary_en": "How to take off in the 172S from wet grass, dirt or sand: taxiing without stopping, the yoke held back to lighten the nosewheel, lifting off at the lowest airspeed, then accelerating within ground effect before climbing, with the common errors.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "مدرج عشبي بعد مطر، أو أرض ترابية لينة، أو رمل: العجلات تغوص قليلاً، فتقاوم الحركة وتبطئ التسارع. والعجلة الأمامية أخطر ما في الأمر، فقد تحفر في الأرض وتتضرر، أو توقف الطائرة تماماً. لذلك يختلف الإقلاع من أرض لينة (Soft-field takeoff) عن الإقلاع العادي في غايته: أن تنقل وزن الطائرة من العجلات إلى الجناحين بأسرع ما يمكن.\n\nمهمة ACS (Area IV, Task C) تنتظر منك أن تدرج إلى المدرج دون توقف، وتدفع الخانق بسلاسة أثناء الحركة، وتغادر الأرض بأقل سرعة ممكنة، ثم تبقى في التأثير الأرضي (Ground effect) حتى تتسارع قبل الصعود. نشرح ذلك من AFH، بكلماتنا. والتقنية نفسها تفيد في المدرج الوعر الذي يجهد العجلة الأمامية."
+   "heading_en": "Why does this lesson matter?",
+   "text": "مدرج عشبي بعد مطر، أو أرض ترابية لينة، أو رمل: العجلات تغوص قليلاً، فتقاوم الحركة وتبطئ التسارع. والعجلة الأمامية أخطر ما في الأمر، فقد تحفر في الأرض وتتضرر، أو توقف الطائرة تماماً. لذلك يختلف الإقلاع من أرض لينة (Soft-field takeoff) عن الإقلاع العادي في غايته: أن تنقل وزن الطائرة من العجلات إلى الجناحين بأسرع ما يمكن.\n\nمهمة ACS (Area IV, Task C) تنتظر منك أن تدرج إلى المدرج دون توقف، وتدفع الخانق بسلاسة أثناء الحركة، وتغادر الأرض بأقل سرعة ممكنة، ثم تبقى في التأثير الأرضي (Ground effect) حتى تتسارع قبل الصعود. نشرح ذلك من AFH، بكلماتنا. والتقنية نفسها تفيد في المدرج الوعر الذي يجهد العجلة الأمامية.",
+   "text_en": "A grass runway after rain, soft dirt or sand: the wheels sink in a little, resisting motion and slowing the acceleration. The nosewheel is the biggest concern: it can dig into the ground and be damaged, or stop the airplane completely. That is why the soft-field takeoff differs from the normal takeoff in its goal: to transfer the airplane's weight from the wheels to the wings as quickly as possible.\n\nThe ACS task (Area IV, Task C) expects you to taxi onto the runway without stopping, advance the throttle smoothly while still rolling, lift off at the lowest possible airspeed, and then stay in ground effect until you accelerate before climbing. We explain this from the AFH, in our own words. The same technique helps on a rough runway that strains the nosewheel."
   },
   {
    "type": "text",
    "heading": "قبل الإقلاع: الأرض والأداء",
-   "text": "إن لم تعرف المدرج فاسأل عنه أو امشِ عليه: الماء الواقف، والطين، والعشب الطويل، والحفر. وجدول الأداء (Performance chart) في POH يفترض مدرجاً معبّداً جافاً، وملاحظاته تعطي تصحيحاً للعشب الجاف، أما الطين والرمل والثلج فقد تطيل المسافة أكثر بكثير ولا يغطيها الجدول (الدرس P041). أضف هامشاً كبيراً، وإن شككت فلا تقلع.\n\nأجرِ فحص ما قبل الإقلاع على أرض صلبة إن وُجدت، واضبط القلابات (Flaps) قبل أن تدخل الأرض اللينة. يذكر IM للإقلاع من أرض لينة أو وعرة قلابات {{fact:flaps.setting_10}}، والمرجع POH طائرتك."
+   "heading_en": "Before takeoff: the surface and the performance",
+   "text": "إن لم تعرف المدرج فاسأل عنه أو امشِ عليه: الماء الواقف، والطين، والعشب الطويل، والحفر. وجدول الأداء (Performance chart) في POH يفترض مدرجاً معبّداً جافاً، وملاحظاته تعطي تصحيحاً للعشب الجاف، أما الطين والرمل والثلج فقد تطيل المسافة أكثر بكثير ولا يغطيها الجدول (الدرس P041). أضف هامشاً كبيراً، وإن شككت فلا تقلع.\n\nأجرِ فحص ما قبل الإقلاع على أرض صلبة إن وُجدت، واضبط القلابات (Flaps) قبل أن تدخل الأرض اللينة. يذكر IM للإقلاع من أرض لينة أو وعرة قلابات {{fact:flaps.setting_10}}، والمرجع POH طائرتك.",
+   "text_en": "If you do not know the runway, ask about it or walk it: standing water, mud, tall grass and holes. The performance chart in the POH assumes a dry paved runway, and its notes give a correction for dry grass, but mud, sand and snow can lengthen the distance much more and are not covered by the chart (lesson P041). Add a large margin, and if in doubt, do not take off.\n\nDo the before-takeoff check on firm ground if there is any, and set the flaps before you enter the soft surface. For a takeoff from a soft or rough field the IM gives flaps {{fact:flaps.setting_10}}; the reference is your airplane's POH."
   },
   {
    "type": "text",
    "heading": "الدرج على الأرض اللينة",
-   "text": "أهم قاعدة: لا تتوقف. الطائرة المتوقفة على أرض لينة قد تحتاج قدرة كبيرة لتتحرك ثانية، وقد تغوص فلا تتحرك أبداً. أبقِ المقود مسحوباً إلى الخلف ليخف الحمل عن العجلة الأمامية، واستعمل الفرامل أقل ما يمكن، فهي تبطئك وتغرز العجلات. وادخل المدرج بانعطاف متدرج واصطف على خط المنتصف وأنت ما زلت تتحرك."
+   "heading_en": "Taxiing on soft ground",
+   "text": "أهم قاعدة: لا تتوقف. الطائرة المتوقفة على أرض لينة قد تحتاج قدرة كبيرة لتتحرك ثانية، وقد تغوص فلا تتحرك أبداً. أبقِ المقود مسحوباً إلى الخلف ليخف الحمل عن العجلة الأمامية، واستعمل الفرامل أقل ما يمكن، فهي تبطئك وتغرز العجلات. وادخل المدرج بانعطاف متدرج واصطف على خط المنتصف وأنت ما زلت تتحرك.",
+   "text_en": "The most important rule: do not stop. An airplane stopped on soft ground may need a lot of power to move again, and it may sink so that it never moves. Hold the yoke back to lighten the load on the nosewheel, and use the brakes as little as possible, because they slow you down and dig the wheels in. Enter the runway with a gradual turn and line up on the centerline while you are still moving."
   },
   {
    "type": "steps",
    "title": "تسلسل الإقلاع من أرض لينة (بكلماتنا)",
+   "title_en": "The soft-field takeoff sequence (in our own words)",
    "items": [
     "وأنت تتحرك على المدرج، ادفع الخانق إلى أقصاه بسلاسة، وتحقق من الدورات والمؤشرات.",
     "أبقِ المقود مسحوباً لترتفع العجلة الأمامية عن الأرض في أبكر وقت ممكن.",
@@ -44,127 +61,262 @@
     "فور مغادرة الأرض أخفض الأنف قليلاً لتبقى قريباً من الأرض داخل التأثير الأرضي، وتسارع.",
     "حين تبلغ سرعة الصعود اصعد: سرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) إن كان أمامك عائق، أو سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} إن لم يكن.",
     "اسحب القلابات بعد تجاوز العوائق وبلوغ ارتفاع آمن وسرعة كافية حسب POH."
+   ],
+   "items_en": [
+    "While rolling onto the runway, advance the throttle smoothly to full and check the RPM and the indications.",
+    "Hold the yoke back so the nosewheel lifts off the ground as early as possible.",
+    "When the nose comes up, ease the back pressure slightly to hold a moderately high attitude, no more, so the tail does not strike the ground and the drag does not increase.",
+    "Let the airplane leave the ground at the lowest possible airspeed, which is below the normal takeoff speed.",
+    "Immediately after liftoff, lower the nose slightly to stay close to the ground within ground effect, and accelerate.",
+    "When you reach climb speed, climb: at the best angle-of-climb speed (VX) if there is an obstacle ahead, or at the best rate-of-climb speed (VY), {{fact:speed.vy_sl}}, if there is not.",
+    "Retract the flaps after clearing obstacles and reaching a safe altitude and sufficient airspeed, according to the POH."
    ]
   },
   {
    "type": "text",
    "heading": "لماذا البقاء في التأثير الأرضي؟",
-   "text": "قرب الأرض تقل المقاومة المستحثة (Induced drag) للجناح، فتستطيع الطائرة أن تطير بسرعة لا تكفيها على ارتفاع أعلى. وهذا ما يسمح لك بمغادرة الأرض اللينة مبكراً. لكنه فخ أيضاً: إن صعدت فوراً بعد مغادرة الأرض خرجت من التأثير الأرضي، فتزيد المقاومة وتقل السرعة، فتعود الطائرة إلى الأرض أو تقترب من الانهيار الهوائي (Stall) على ارتفاع منخفض. لذلك تتسارع أولاً وأنت قريب من الأرض، ثم تصعد.\n\nيذكر IM أيضاً أن الطائرة إن لم يكن أمامها عائق تُسوّى بعد مغادرة الأرض لتتسارع إلى سرعة صعود أعلى."
+   "heading_en": "Why stay in ground effect?",
+   "text": "قرب الأرض تقل المقاومة المستحثة (Induced drag) للجناح، فتستطيع الطائرة أن تطير بسرعة لا تكفيها على ارتفاع أعلى. وهذا ما يسمح لك بمغادرة الأرض اللينة مبكراً. لكنه فخ أيضاً: إن صعدت فوراً بعد مغادرة الأرض خرجت من التأثير الأرضي، فتزيد المقاومة وتقل السرعة، فتعود الطائرة إلى الأرض أو تقترب من الانهيار الهوائي (Stall) على ارتفاع منخفض. لذلك تتسارع أولاً وأنت قريب من الأرض، ثم تصعد.\n\nيذكر IM أيضاً أن الطائرة إن لم يكن أمامها عائق تُسوّى بعد مغادرة الأرض لتتسارع إلى سرعة صعود أعلى.",
+   "text_en": "Close to the ground the wing's induced drag is reduced, so the airplane can fly at an airspeed that would not be enough at a greater height. This is what lets you leave the soft ground early. But it is also a trap: if you climb immediately after liftoff you leave ground effect, the drag increases and the airspeed decreases, so the airplane settles back to the ground or approaches a stall at a low altitude. That is why you accelerate first while close to the ground, and then climb.\n\nThe IM also states that if there is no obstacle ahead, the airplane is leveled off after liftoff to accelerate to a higher climb speed."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلة الأمامية ودعامتها والإطارات وأغطية العجلات والقلابات ودفة الارتفاع",
-   "parts": ["nose_gear_strut", "nose_gear_fork", "nose_wheel_tire", "main_wheel_tire", "wheel_fairing", "wing_flaps", "elevator"],
+   "label_en": "Show on the airplane: the nosewheel and its strut, the tires, the wheel fairings, the flaps and the elevator",
+   "parts": [
+    "nose_gear_strut",
+    "nose_gear_fork",
+    "nose_wheel_tire",
+    "main_wheel_tire",
+    "wheel_fairing",
+    "wing_flaps",
+    "elevator"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وعجلة التحكم وذراع القلابات وشريط السرعة ومؤشر الموقف",
+   "label_en": "Show in the cockpit: the throttle, control wheel, flap lever, airspeed tape and attitude indicator",
    "panel": "nxi",
-   "hotspots": ["throttle", "control_wheel", "flap_lever_indicator", "airspeed_tape", "attitude", "trim_wheel_indicator"]
+   "hotspots": [
+    "throttle",
+    "control_wheel",
+    "flap_lever_indicator",
+    "airspeed_tape",
+    "attitude",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "دواسة يمين أكثر",
-   "text": "في هذا الإقلاع تجتمع القدرة الكاملة والأنف المرتفع والسرعة المنخفضة، فيكون الحمل غير المتماثل للمروحة (P-factor) أقوى من الإقلاع العادي، وتميل الطائرة إلى اليسار أكثر (الدرس P014). استعد بدواسة اليمين من بداية الدرج، وعدّلها حين يرتفع الأنف وحين تغادر الأرض، حتى يبقى مؤشر الانزلاق في الوسط."
+   "title_en": "More right rudder",
+   "text": "في هذا الإقلاع تجتمع القدرة الكاملة والأنف المرتفع والسرعة المنخفضة، فيكون الحمل غير المتماثل للمروحة (P-factor) أقوى من الإقلاع العادي، وتميل الطائرة إلى اليسار أكثر (الدرس P014). استعد بدواسة اليمين من بداية الدرج، وعدّلها حين يرتفع الأنف وحين تغادر الأرض، حتى يبقى مؤشر الانزلاق في الوسط.",
+   "text_en": "This takeoff combines full power, a high nose and a low airspeed, so P-factor is stronger than in a normal takeoff and the airplane tends to turn left more (lesson P014). Be ready with right rudder from the start of the roll, and adjust it as the nose comes up and as you lift off, so the slip/skid indicator stays centered."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حدود الأمان",
-   "text": "رفع الأنف أكثر من اللازم يسبب ارتطام الذيل (Tail strike) ويزيد المقاومة فيطول الدرج. والطائرة التي غادرت الأرض بسرعة منخفضة قريبة من الانهيار الهوائي، فلا تشدّ المقود ولا تنعطف بحدة. حدد قبل الإقلاع نقطة على المدرج تلغي عندها الإقلاع إن لم تتسارع كما توقعت. وبعد الرحلة تفقد أغطية العجلات، فالطين المتراكم فيها يعيق دوران العجلات."
+   "title_en": "Safety limits",
+   "text": "رفع الأنف أكثر من اللازم يسبب ارتطام الذيل (Tail strike) ويزيد المقاومة فيطول الدرج. والطائرة التي غادرت الأرض بسرعة منخفضة قريبة من الانهيار الهوائي، فلا تشدّ المقود ولا تنعطف بحدة. حدد قبل الإقلاع نقطة على المدرج تلغي عندها الإقلاع إن لم تتسارع كما توقعت. وبعد الرحلة تفقد أغطية العجلات، فالطين المتراكم فيها يعيق دوران العجلات.",
+   "text_en": "Raising the nose more than necessary causes a tail strike and increases drag, so the ground roll gets longer. An airplane that has left the ground at a low airspeed is close to a stall, so do not yank the yoke back or turn steeply. Before takeoff, pick a point on the runway at which you will reject the takeoff if the airplane has not accelerated as you expected. After the flight, inspect the wheel fairings: mud packed inside them hinders the wheels from turning."
   },
   {
    "type": "check",
    "q_ar": "غادرت الأرض اللينة بسرعة منخفضة، فسحبت المقود فوراً لتصعد بزاوية كبيرة. ماذا تتوقع؟",
-   "a_ar": "أن تخرج من التأثير الأرضي قبل أن تبلغ سرعة كافية، فتزيد المقاومة وتعود الطائرة إلى الأرض أو تقترب من الانهيار الهوائي. الصحيح أن أبقى قريباً من الأرض حتى أتسارع إلى سرعة الصعود."
+   "q_en": "You left the soft ground at a low airspeed and immediately pulled the yoke back to climb at a steep angle. What do you expect?",
+   "a_ar": "أن تخرج من التأثير الأرضي قبل أن تبلغ سرعة كافية، فتزيد المقاومة وتعود الطائرة إلى الأرض أو تقترب من الانهيار الهوائي. الصحيح أن أبقى قريباً من الأرض حتى أتسارع إلى سرعة الصعود.",
+   "a_en": "That I will leave ground effect before reaching sufficient airspeed, so the drag increases and the airplane settles back to the ground or approaches a stall. The correct action is to stay close to the ground until I accelerate to climb speed."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التوقف على الأرض اللينة قبل الإقلاع. وترك المقود في الوسط فتحفر العجلة الأمامية. والإفراط في رفع الأنف. والصعود فوراً بعد مغادرة الأرض. ونسيان دواسة اليمين. وإجراء فحص ما قبل الإقلاع على الأرض اللينة بقدرة عالية. والاعتماد على جدول مدرج معبّد دون تصحيح ولا هامش."
+   "heading_en": "Common errors",
+   "text": "التوقف على الأرض اللينة قبل الإقلاع. وترك المقود في الوسط فتحفر العجلة الأمامية. والإفراط في رفع الأنف. والصعود فوراً بعد مغادرة الأرض. ونسيان دواسة اليمين. وإجراء فحص ما قبل الإقلاع على الأرض اللينة بقدرة عالية. والاعتماد على جدول مدرج معبّد دون تصحيح ولا هامش.",
+   "text_en": "Stopping on the soft ground before takeoff. Leaving the yoke neutral, so the nosewheel digs in. Raising the nose too high. Climbing immediately after liftoff. Forgetting right rudder. Doing the before-takeoff check on the soft ground at high power. Relying on a paved-runway chart with no correction and no margin."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الغاية نقل الوزن إلى الجناحين بأسرع ما يمكن. لا تتوقف، والمقود مسحوب، والقدرة الكاملة أثناء الحركة. ارفع الأنف مبكراً بوضع معتدل، وغادر الأرض بأقل سرعة، ثم ابقَ في التأثير الأرضي حتى تتسارع، ثم اصعد واسحب القلابات في وقتها. ودواسة اليمين جاهزة طوال الوقت. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "الغاية نقل الوزن إلى الجناحين بأسرع ما يمكن. لا تتوقف، والمقود مسحوب، والقدرة الكاملة أثناء الحركة. ارفع الأنف مبكراً بوضع معتدل، وغادر الأرض بأقل سرعة، ثم ابقَ في التأثير الأرضي حتى تتسارع، ثم اصعد واسحب القلابات في وقتها. ودواسة اليمين جاهزة طوال الوقت. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The goal is to transfer the weight to the wings as quickly as possible. Do not stop, keep the yoke back, and apply full power while rolling. Raise the nose early to a moderate attitude, lift off at the lowest airspeed, then stay in ground effect until you accelerate, then climb and retract the flaps at the right time. Keep right rudder ready the whole time. Your references are your airplane's POH and your instructor."
   }
  ],
- "key_terms": ["soft_field_takeoff", "ground_effect", "induced_drag", "performance_chart", "best_angle_climb_speed", "best_rate_climb_speed", "p_factor", "tail_strike", "flaps", "stall"],
- "facts_used": ["flaps.setting_10", "speed.vy_sl"],
- "parts": ["nose_gear_strut", "nose_gear_fork", "nose_wheel_tire", "main_wheel_tire", "wheel_fairing", "wing_flaps", "flap_switch_indicator", "elevator", "control_wheel", "rudder_pedals", "propeller"],
- "cockpit": ["throttle", "control_wheel", "flap_lever_indicator", "airspeed_tape", "attitude", "trim_wheel_indicator"],
+ "key_terms": [
+  "soft_field_takeoff",
+  "ground_effect",
+  "induced_drag",
+  "performance_chart",
+  "best_angle_climb_speed",
+  "best_rate_climb_speed",
+  "p_factor",
+  "tail_strike",
+  "flaps",
+  "stall"
+ ],
+ "facts_used": [
+  "flaps.setting_10",
+  "speed.vy_sl"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_gear_fork",
+  "nose_wheel_tire",
+  "main_wheel_tire",
+  "wheel_fairing",
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "control_wheel",
+  "rudder_pedals",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "control_wheel",
+  "flap_lever_indicator",
+  "airspeed_tape",
+  "attitude",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا تتوقف على الأرض اللينة وأنت تدرج إلى المدرج؟",
+   "q_en": "Why do you not stop on soft ground while taxiing to the runway?",
    "choices_ar": [
     "لأن المراقب الجوي يمنع التوقف على المدارج العشبية",
     "لأن المحرك يسخن بسرعة على العشب",
     "لأن الفرامل لا تعمل على العشب",
     "لأن الطائرة قد تغوص فتحتاج قدرة كبيرة لتتحرك ثانية، أو لا تتحرك أبداً"
    ],
+   "choices_en": [
+    "Because air traffic control prohibits stopping on grass runways",
+    "Because the engine heats up quickly on grass",
+    "Because the brakes do not work on grass",
+    "Because the airplane may sink and need a lot of power to move again, or never move at all"
+   ],
    "answer": 3,
-   "explain_ar": "العجلات المتوقفة تغوص في الأرض اللينة، والبدء من جديد يحتاج قدرة كبيرة ترمي الطين والحجارة على المروحة وقد لا تكفي. الخيارات الأخرى لا أساس لها."
+   "explain_ar": "العجلات المتوقفة تغوص في الأرض اللينة، والبدء من جديد يحتاج قدرة كبيرة ترمي الطين والحجارة على المروحة وقد لا تكفي. الخيارات الأخرى لا أساس لها.",
+   "explain_en": "Stopped wheels sink into soft ground, and getting moving again takes a lot of power, which throws mud and stones at the propeller and may not be enough. The other choices have no basis."
   },
   {
    "q_ar": "لماذا تُبقي المقود مسحوباً في الدرج وفي بداية الإقلاع من أرض لينة؟",
+   "q_en": "Why do you hold the yoke back while taxiing and at the start of a soft-field takeoff?",
    "choices_ar": [
     "ليخف الحمل عن العجلة الأمامية فلا تحفر في الأرض",
     "لتزيد الحمل على العجلة الأمامية فيتحسن التوجيه",
     "ليزيد الضغط على الفرامل",
     "لتقل المقاومة الهوائية للجناح"
    ],
+   "choices_en": [
+    "To relieve the load on the nosewheel so it does not dig into the ground",
+    "To increase the load on the nosewheel and improve steering",
+    "To increase pressure on the brakes",
+    "To reduce the aerodynamic drag of the wing"
+   ],
    "answer": 0,
-   "explain_ar": "دفة الارتفاع المرفوعة تخفف الحمل عن العجلة الأمامية، فلا تغوص ولا تتضرر، وهي الأكثر عرضة للضرر على الأرض اللينة. السحب لا يزيد الحمل على الأمامية ولا يقلل مقاومة الجناح."
+   "explain_ar": "دفة الارتفاع المرفوعة تخفف الحمل عن العجلة الأمامية، فلا تغوص ولا تتضرر، وهي الأكثر عرضة للضرر على الأرض اللينة. السحب لا يزيد الحمل على الأمامية ولا يقلل مقاومة الجناح.",
+   "explain_en": "An up elevator relieves the load on the nosewheel, so it does not sink in or get damaged, and it is the part most exposed to damage on soft ground. Back pressure does not increase the load on the nosewheel, nor does it reduce the drag of the wing."
   },
   {
    "q_ar": "غادرت الطائرة الأرض اللينة بسرعة أقل من سرعة الصعود. ما الخطوة التالية؟",
+   "q_en": "The airplane left the soft ground at an airspeed below climb speed. What is the next step?",
    "choices_ar": [
     "تسحب المقود لتصعد فوراً فوق العوائق البعيدة",
     "تسحب القلابات فوراً لتقل المقاومة",
     "تخفض الأنف قليلاً وتبقى في التأثير الأرضي حتى تتسارع إلى سرعة الصعود",
     "تقلل القدرة حتى تستقر الطائرة"
    ],
+   "choices_en": [
+    "Pull the yoke back to climb immediately over the distant obstacles",
+    "Retract the flaps immediately to reduce drag",
+    "Lower the nose slightly and stay in ground effect until you accelerate to climb speed",
+    "Reduce power until the airplane settles"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة تطير الآن بفضل التأثير الأرضي. البقاء قريباً من الأرض يسمح لها بالتسارع، ثم تصعد. الصعود الفوري يعيدها إلى الأرض أو يقرّبها من الانهيار، وسحب القلابات قرب الأرض بسرعة منخفضة يفقدها رفعاً، وتقليل القدرة خطأ واضح."
+   "explain_ar": "الطائرة تطير الآن بفضل التأثير الأرضي. البقاء قريباً من الأرض يسمح لها بالتسارع، ثم تصعد. الصعود الفوري يعيدها إلى الأرض أو يقرّبها من الانهيار، وسحب القلابات قرب الأرض بسرعة منخفضة يفقدها رفعاً، وتقليل القدرة خطأ واضح.",
+   "explain_en": "The airplane is now flying thanks to ground effect. Staying close to the ground lets it accelerate, and then you climb. Climbing immediately puts it back on the ground or brings it close to a stall, retracting the flaps close to the ground at a low airspeed costs it lift, and reducing power is clearly wrong."
   },
   {
    "q_ar": "ما الذي يجعل الطائرة بعد مغادرة الأرض بسرعة منخفضة تعود إلى المدرج إن صعدت مبكراً؟",
+   "q_en": "After a low-airspeed liftoff, what makes the airplane settle back onto the runway if you climb too early?",
    "choices_ar": [
     "زيادة وزن الوقود في الخزانين",
     "خروجها من التأثير الأرضي، فتزيد المقاومة المستحثة وتنقص السرعة",
     "توقف المحرك عن إعطاء القدرة الكاملة بعد مغادرة الأرض",
     "تمدد دعامة الأنف بعد مغادرة الأرض"
    ],
+   "choices_en": [
+    "An increase in the weight of the fuel in the two tanks",
+    "Leaving ground effect, so induced drag increases and the airspeed decreases",
+    "The engine no longer producing full power after liftoff",
+    "The nose strut extending after liftoff"
+   ],
    "answer": 1,
-   "explain_ar": "داخل التأثير الأرضي تقل المقاومة المستحثة. حين تصعد مبكراً تفقد هذه الميزة، فتحتاج الطائرة سرعة أكبر مما عندها. الوزن ثابت، والمحرك يعطي القدرة نفسها، وتمدد الدعامة لا أثر له على الطيران."
+   "explain_ar": "داخل التأثير الأرضي تقل المقاومة المستحثة. حين تصعد مبكراً تفقد هذه الميزة، فتحتاج الطائرة سرعة أكبر مما عندها. الوزن ثابت، والمحرك يعطي القدرة نفسها، وتمدد الدعامة لا أثر له على الطيران.",
+   "explain_en": "Within ground effect, induced drag is reduced. When you climb too early you lose this advantage, so the airplane needs more airspeed than it has. The weight is unchanged, the engine produces the same power, and the strut extending has no effect on flight."
   },
   {
    "q_ar": "لماذا تحتاج دواسة يمين أكثر في الإقلاع من أرض لينة منه في الإقلاع العادي؟",
+   "q_en": "Why do you need more right rudder in a soft-field takeoff than in a normal takeoff?",
    "choices_ar": [
     "لأن العشب يدفع الطائرة إلى اليسار دائماً",
     "لأن القلابات تجعل الطائرة تنعطف يساراً",
     "لأن القدرة الكاملة مع الأنف المرتفع والسرعة المنخفضة تقوّي الحمل غير المتماثل للمروحة",
     "لأن العجلة الأمامية مرفوعة فلا توجيه أبداً"
    ],
+   "choices_en": [
+    "Because grass always pushes the airplane to the left",
+    "Because the flaps make the airplane turn left",
+    "Because full power with a high nose and a low airspeed strengthens P-factor",
+    "Because the nosewheel is off the ground, so there is no steering at all"
+   ],
    "answer": 2,
-   "explain_ar": "الحمل غير المتماثل للمروحة يزداد بزاوية الهجوم العالية للشفرات، أي مع الأنف المرتفع والقدرة الكاملة. ومع السرعة المنخفضة تكون دفة الاتجاه أضعف، فتحتاج دواسة أكبر. وارتفاع العجلة الأمامية يفقدك توجيهها، لكن دفة الاتجاه تبقى تعمل."
+   "explain_ar": "الحمل غير المتماثل للمروحة يزداد بزاوية الهجوم العالية للشفرات، أي مع الأنف المرتفع والقدرة الكاملة. ومع السرعة المنخفضة تكون دفة الاتجاه أضعف، فتحتاج دواسة أكبر. وارتفاع العجلة الأمامية يفقدك توجيهها، لكن دفة الاتجاه تبقى تعمل.",
+   "explain_en": "P-factor increases with a high blade angle of attack, that is, with a high nose and full power. And at a low airspeed the rudder is less effective, so you need more pedal. With the nosewheel off the ground you lose nosewheel steering, but the rudder still works."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task C (Soft-Field Takeoff and Climb)"},
-  {"id": "AFH", "loc": "Chapter 6 (Takeoffs and Departure Climbs: soft/rough-field takeoff and climb)"},
-  {"id": "PHAK", "loc": "Chapter 5 (ground effect, left-turning tendencies) and Chapter 11 (runway surface and takeoff performance)"},
-  {"id": "IM", "loc": "Section 4 (wing flap settings for soft or rough field takeoff)"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task C (Soft-Field Takeoff and Climb)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6 (Takeoffs and Departure Climbs: soft/rough-field takeoff and climb)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5 (ground effect, left-turning tendencies) and Chapter 11 (runway surface and takeoff performance)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (wing flap settings for soft or rough field takeoff)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "يذكر IM للإقلاع من أرض لينة أو وعرة قلابات {{fact:flaps.setting_10}} ومغادرة الأرض مبكراً بوضع ذيل منخفض قليلاً، ثم التسوية للتسارع إن لم يكن أمام الطائرة عائق.", "reason": "من الذاكرة للإجراءات الموسعة في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."},
-  {"claim_ar": "جدول أداء الإقلاع في POH فيه تصحيح للعشب الجاف ولا يغطي الطين أو الرمل أو الثلج.", "reason": "متسق مع الدرس P041 وتقرير batch-15؛ تحقق من ملاحظات جدول IM Section 5."},
-  {"claim_ar": "عناصر مهمة ACS للإقلاع من أرض لينة: الدرج دون توقف، والقدرة أثناء الحركة، ونقل الوزن إلى الجناحين، ومغادرة الأرض بأقل سرعة، والتسارع في التأثير الأرضي إلى VX أو VY.", "reason": "ملخص من الذاكرة لـACS Area IV, Task C (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."},
-  {"claim_ar": "الطين المتراكم في أغطية العجلات يعيق دورانها، فتُتفقد بعد الأرض الموحلة.", "reason": "ممارسة تشغيلية شائعة؛ تحقق من ذكرها في AFH أو IM."}
+  {
+   "claim_ar": "يذكر IM للإقلاع من أرض لينة أو وعرة قلابات {{fact:flaps.setting_10}} ومغادرة الأرض مبكراً بوضع ذيل منخفض قليلاً، ثم التسوية للتسارع إن لم يكن أمام الطائرة عائق.",
+   "reason": "من الذاكرة للإجراءات الموسعة في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."
+  },
+  {
+   "claim_ar": "جدول أداء الإقلاع في POH فيه تصحيح للعشب الجاف ولا يغطي الطين أو الرمل أو الثلج.",
+   "reason": "متسق مع الدرس P041 وتقرير batch-15؛ تحقق من ملاحظات جدول IM Section 5."
+  },
+  {
+   "claim_ar": "عناصر مهمة ACS للإقلاع من أرض لينة: الدرج دون توقف، والقدرة أثناء الحركة، ونقل الوزن إلى الجناحين، ومغادرة الأرض بأقل سرعة، والتسارع في التأثير الأرضي إلى VX أو VY.",
+   "reason": "ملخص من الذاكرة لـACS Area IV, Task C (FAA-S-ACS-6C)؛ تحقق من العناصر الحالية."
+  },
+  {
+   "claim_ar": "الطين المتراكم في أغطية العجلات يعيق دورانها، فتُتفقد بعد الأرض الموحلة.",
+   "reason": "ممارسة تشغيلية شائعة؛ تحقق من ذكرها في AFH أو IM."
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-12-03"

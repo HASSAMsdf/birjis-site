@@ -16,47 +16,69 @@
   "أن يشرح منطقة الأمر المعكوس ولماذا لا يمد سحب المقود مسار الانحدار.",
   "أن يتجنب الأخطاء الشائعة مثل الغوص نحو المدرج أو الاقتراب المنخفض بقدرة عالية."
  ],
+ "objectives_en": [
+  "Explain the airplane's energy on the approach as the sum of airspeed and altitude, and the role of the throttle, the elevator and the flaps in managing it.",
+  "Recognize the four energy states on the approach (high or low, fast or slow) and choose the appropriate correction for each.",
+  "List the stabilized approach criteria, and set with the instructor a gate at which to decide between landing and going around.",
+  "Explain the region of reversed command and why pulling back on the yoke does not stretch the glidepath.",
+  "Avoid common errors such as diving at the runway or flying a low approach at high power."
+ ],
  "summary_ar": "كيف تدير طاقة الطائرة في الاقتراب: السرعة والارتفاع والقدرة والمقاومة، وحالات الطاقة الأربع وتصحيح كل منها، ومعايير الاقتراب المستقر والبوابة، ومنطقة الأمر المعكوس، ولماذا إعادة المحاولة أفضل من إنقاذ اقتراب غير مستقر.",
+ "summary_en": "How to manage the airplane's energy on the approach: airspeed, altitude, power and drag, the four energy states and the correction for each, the stabilized approach criteria and the gate, the region of reversed command, and why a go-around is better than rescuing an unstabilized approach.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "كثير من حوادث الهبوط لا تبدأ عند المدرج، بل قبله بدقائق. طيار ينعطف إلى الاقتراب النهائي عالياً وسريعاً، فيدفع المقود ليصل إلى المدرج، فيطفو طويلاً ويلمس بعد منتصفه. وآخر يتأخر في القرار فيجد نفسه منخفضاً بطيئاً، فيسحب المقود ليمد المسار، فتنقص السرعة أكثر. المشكلة في الحالتين واحدة: طاقة الطائرة لم تُدَر في وقتها.\n\nيشرح AFH الفصل 4 إدارة الطاقة (Energy management)، ويشرح الفصل 9 الاقتراب المستقر (Stabilized approach). نجمعهما هنا لطائرة 172S، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "كثير من حوادث الهبوط لا تبدأ عند المدرج، بل قبله بدقائق. طيار ينعطف إلى الاقتراب النهائي عالياً وسريعاً، فيدفع المقود ليصل إلى المدرج، فيطفو طويلاً ويلمس بعد منتصفه. وآخر يتأخر في القرار فيجد نفسه منخفضاً بطيئاً، فيسحب المقود ليمد المسار، فتنقص السرعة أكثر. المشكلة في الحالتين واحدة: طاقة الطائرة لم تُدَر في وقتها.\n\nيشرح AFH الفصل 4 إدارة الطاقة (Energy management)، ويشرح الفصل 9 الاقتراب المستقر (Stabilized approach). نجمعهما هنا لطائرة 172S، بكلماتنا.",
+   "text_en": "Many landing accidents do not begin at the runway, but minutes before it. One pilot turns onto final approach high and fast, pushes the yoke to get down to the runway, floats a long way, and touches down past the midpoint. Another decides late and finds himself low and slow, pulls back on the yoke to stretch the glidepath, and the airspeed decays even more. The problem in both cases is the same: the airplane's energy was not managed in time.\n\nAFH Chapter 4 explains energy management, and Chapter 9 explains the stabilized approach. We bring them together here for the 172S, in our own words."
   },
   {
    "type": "text",
    "heading": "طاقة الطائرة: سرعة وارتفاع",
-   "text": "للطائرة في الجو نوعان من الطاقة يهمانك. الطاقة الحركية (Kinetic energy) وتراها في السرعة، والطاقة الكامنة (Potential energy) وتراها في الارتفاع. والمحرك يضيف طاقة من الوقود، والمقاومة (Drag) تأخذ منها باستمرار.\n\nيقسم AFH المسؤولية هكذا: الخانق يتحكم في مجموع الطاقة، يزيده أو ينقصه. ودفة الارتفاع (Elevator, ATA 27) توزّع هذا المجموع بين السرعة والارتفاع: ترفع الأنف فتشتري ارتفاعاً بالسرعة، أو تخفضه فتشتري سرعة بالارتفاع، لكنها لا تضيف طاقة. والقلابات (Flaps, ATA 27) تزيد المقاومة فتسحب طاقة، فتسمح بمسار أشد انحداراً دون زيادة السرعة.\n\nالنتيجة العملية: لا تحاول حل مشكلة طاقة بالمقود وحده. إن كان مجموع الطاقة ناقصاً فأنت تحتاج قدرة، وإن كان زائداً فأنت تحتاج قدرة أقل أو مقاومة أكثر."
+   "heading_en": "The airplane's energy: airspeed and altitude",
+   "text": "للطائرة في الجو نوعان من الطاقة يهمانك. الطاقة الحركية (Kinetic energy) وتراها في السرعة، والطاقة الكامنة (Potential energy) وتراها في الارتفاع. والمحرك يضيف طاقة من الوقود، والمقاومة (Drag) تأخذ منها باستمرار.\n\nيقسم AFH المسؤولية هكذا: الخانق يتحكم في مجموع الطاقة، يزيده أو ينقصه. ودفة الارتفاع (Elevator, ATA 27) توزّع هذا المجموع بين السرعة والارتفاع: ترفع الأنف فتشتري ارتفاعاً بالسرعة، أو تخفضه فتشتري سرعة بالارتفاع، لكنها لا تضيف طاقة. والقلابات (Flaps, ATA 27) تزيد المقاومة فتسحب طاقة، فتسمح بمسار أشد انحداراً دون زيادة السرعة.\n\nالنتيجة العملية: لا تحاول حل مشكلة طاقة بالمقود وحده. إن كان مجموع الطاقة ناقصاً فأنت تحتاج قدرة، وإن كان زائداً فأنت تحتاج قدرة أقل أو مقاومة أكثر.",
+   "text_en": "In flight the airplane has two kinds of energy that matter to you: kinetic energy, which you see as airspeed, and potential energy, which you see as altitude. The engine adds energy from the fuel, and drag continuously takes energy away.\n\nThe AFH divides the responsibilities like this: the throttle controls the total energy, increasing or decreasing it. The elevator (ATA 27) distributes this total between airspeed and altitude: raise the nose and you trade airspeed for altitude, lower it and you trade altitude for airspeed, but it adds no energy. The flaps (ATA 27) increase drag and so remove energy, allowing a steeper path without increasing the airspeed.\n\nThe practical result: do not try to solve an energy problem with the yoke alone. If the total energy is too low, you need power; if it is too high, you need less power or more drag."
   },
   {
    "type": "text",
    "heading": "حالات الطاقة الأربع في الاقتراب",
-   "text": "عالٍ وسريع: طاقة زائدة كثيراً. قلّل القدرة، وأنزل القلابات إن كانت السرعة تحت حدها، ويمكنك استعمال الانزلاق الأمامي (الدرس P083). وإن لم تستقر عند البوابة فأعد المحاولة.\n\nمنخفض وبطيء: طاقة ناقصة كثيراً، وهي الأخطر. أضف قدرة فوراً وارفع الأنف قليلاً فقط بعد أن تبدأ السرعة بالتحسن. لا تسحب المقود وحده أبداً.\n\nعالٍ وبطيء: المجموع قريب من الصحيح، لكنه موزع خطأ. أخفض الأنف لتحول الارتفاع الزائد إلى سرعة، مع تقليل بسيط للقدرة إن لزم.\n\nمنخفض وسريع: أيضاً المجموع قريب، والتوزيع خطأ. ارفع الأنف قليلاً لتبقى على المسار وتترك السرعة تنقص، مع ضبط القدرة.\n\nانتبه أن التصحيح المبكر صغير وهادئ، أما التصحيح المتأخر فكبير ومتسرع."
+   "heading_en": "The four energy states on the approach",
+   "text": "عالٍ وسريع: طاقة زائدة كثيراً. قلّل القدرة، وأنزل القلابات إن كانت السرعة تحت حدها، ويمكنك استعمال الانزلاق الأمامي (الدرس P083). وإن لم تستقر عند البوابة فأعد المحاولة.\n\nمنخفض وبطيء: طاقة ناقصة كثيراً، وهي الأخطر. أضف قدرة فوراً وارفع الأنف قليلاً فقط بعد أن تبدأ السرعة بالتحسن. لا تسحب المقود وحده أبداً.\n\nعالٍ وبطيء: المجموع قريب من الصحيح، لكنه موزع خطأ. أخفض الأنف لتحول الارتفاع الزائد إلى سرعة، مع تقليل بسيط للقدرة إن لزم.\n\nمنخفض وسريع: أيضاً المجموع قريب، والتوزيع خطأ. ارفع الأنف قليلاً لتبقى على المسار وتترك السرعة تنقص، مع ضبط القدرة.\n\nانتبه أن التصحيح المبكر صغير وهادئ، أما التصحيح المتأخر فكبير ومتسرع.",
+   "text_en": "High and fast: a large excess of energy. Reduce power, extend flaps if the airspeed is below their limit, and you can use a forward slip (lesson P083). If you are not stabilized at the gate, go around.\n\nLow and slow: a large shortage of energy, and the most dangerous state. Add power immediately, and raise the nose slightly only after the airspeed starts to improve. Never pull back on the yoke alone.\n\nHigh and slow: the total is close to correct, but it is distributed wrongly. Lower the nose to convert the excess altitude into airspeed, with a small reduction in power if needed.\n\nLow and fast: again the total is close, and the distribution is wrong. Raise the nose slightly to stay on the glidepath and let the airspeed decrease, while adjusting the power.\n\nNote that an early correction is small and calm, while a late correction is large and rushed."
   },
   {
    "type": "text",
    "heading": "منطقة الأمر المعكوس",
-   "text": "في الطيران العادي تحتاج قدرة أكبر لتطير أسرع. لكن تحت سرعة معينة ينقلب الأمر: المقاومة المستحثة (Induced drag) تكبر كلما أبطأت، فتحتاج قدرة أكبر لتطير أبطأ. هذه منطقة الأمر المعكوس (Region of reversed command)، وتسمى أيضاً الجانب الخلفي لمنحنى القدرة.\n\nفيها يسوء الوضع إن سحبت المقود لتمد المسار: ترتفع زاوية الهجوم، فتزيد المقاومة، فتنقص السرعة ويزيد معدل النزول. الحل هو القدرة، لا المقود. وهذا سبب أن الاقتراب المنخفض البطيء خطير قرب الأرض."
+   "heading_en": "The region of reversed command",
+   "text": "في الطيران العادي تحتاج قدرة أكبر لتطير أسرع. لكن تحت سرعة معينة ينقلب الأمر: المقاومة المستحثة (Induced drag) تكبر كلما أبطأت، فتحتاج قدرة أكبر لتطير أبطأ. هذه منطقة الأمر المعكوس (Region of reversed command)، وتسمى أيضاً الجانب الخلفي لمنحنى القدرة.\n\nفيها يسوء الوضع إن سحبت المقود لتمد المسار: ترتفع زاوية الهجوم، فتزيد المقاومة، فتنقص السرعة ويزيد معدل النزول. الحل هو القدرة، لا المقود. وهذا سبب أن الاقتراب المنخفض البطيء خطير قرب الأرض.",
+   "text_en": "In normal flight you need more power to fly faster. But below a certain airspeed this is reversed: induced drag grows as you slow down, so you need more power to fly slower. This is the region of reversed command, also called the back side of the power curve.\n\nIn this region things get worse if you pull back on the yoke to stretch the glidepath: the angle of attack increases, so drag increases, so the airspeed decreases and the rate of descent increases. The answer is power, not the yoke. This is why a low, slow approach is dangerous close to the ground."
   },
   {
    "type": "text",
    "heading": "معايير الاقتراب المستقر",
-   "text": "الاقتراب المستقر يعني أن الطائرة على مسار انحدار ثابت نحو نقطة التصويب (Aiming point)، بسرعة الاقتراب التي في POH، ومعدل نزول ثابت، وبالتهيئة النهائية للهبوط، والقدرة مضبوطة، والموازنة مضبوطة، وقائمة ما قبل الهبوط مكتملة، والتصحيحات صغيرة فقط.\n\nحدد مع مدربك بوابة: ارتفاعاً أو نقطة يجب أن تتحقق عندها هذه المعايير. إن لم تتحقق فالقرار إعادة المحاولة (Go-around)، لا إصلاح اللحظة الأخيرة (الدرس P084). البوابة تحول القرار الصعب في الجو إلى قاعدة اتفقت عليها على الأرض."
+   "heading_en": "Stabilized approach criteria",
+   "text": "الاقتراب المستقر يعني أن الطائرة على مسار انحدار ثابت نحو نقطة التصويب (Aiming point)، بسرعة الاقتراب التي في POH، ومعدل نزول ثابت، وبالتهيئة النهائية للهبوط، والقدرة مضبوطة، والموازنة مضبوطة، وقائمة ما قبل الهبوط مكتملة، والتصحيحات صغيرة فقط.\n\nحدد مع مدربك بوابة: ارتفاعاً أو نقطة يجب أن تتحقق عندها هذه المعايير. إن لم تتحقق فالقرار إعادة المحاولة (Go-around)، لا إصلاح اللحظة الأخيرة (الدرس P084). البوابة تحول القرار الصعب في الجو إلى قاعدة اتفقت عليها على الأرض.",
+   "text_en": "A stabilized approach means the airplane is on a constant glidepath toward the aiming point, at the POH approach speed, with a constant rate of descent, in the final landing configuration, with the power set, the trim set, the before-landing checklist complete, and only small corrections.\n\nSet a gate with your instructor: an altitude or a point at which these criteria must be met. If they are not met, the decision is a go-around, not a last-moment fix (lesson P084). The gate turns a difficult decision in the air into a rule you agreed on while on the ground."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "أرقام 172S المرجعية",
-   "text": "حسب IM: الاقتراب بلا قلابات {{fact:speed.approach_noflap}}، وبالقلابات الكاملة {{fact:speed.approach_flaps30}}. لا تُنزل الوضع الأول فوق {{fact:speed.vfe_10}}، ولا ما بعده فوق {{fact:speed.vfe_10_30}}. وإن توقف المحرك فلا يبقى إلا تبادل الطاقة، وسرعة أفضل انزلاق {{fact:speed.best_glide}} (الدرس P095). هذه الأرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi."
+   "title_en": "172S reference numbers",
+   "text": "حسب IM: الاقتراب بلا قلابات {{fact:speed.approach_noflap}}، وبالقلابات الكاملة {{fact:speed.approach_flaps30}}. لا تُنزل الوضع الأول فوق {{fact:speed.vfe_10}}، ولا ما بعده فوق {{fact:speed.vfe_10_30}}. وإن توقف المحرك فلا يبقى إلا تبادل الطاقة، وسرعة أفضل انزلاق {{fact:speed.best_glide}} (الدرس P095). هذه الأرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
+   "text_en": "According to the IM: the approach with flaps up is {{fact:speed.approach_noflap}}, and with full flaps {{fact:speed.approach_flaps30}}. Do not extend the first setting above {{fact:speed.vfe_10}}, or the settings after it above {{fact:speed.vfe_10_30}}. If the engine stops, all you have left is the energy exchange, and the best glide speed is {{fact:speed.best_glide}} (lesson P095). These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "diagram",
    "diagram": "traffic_pattern",
-   "caption": "التهيئة في وقتها في دائرة المطار تجعل الاقتراب النهائي مستقراً قبل البوابة."
+   "caption": "التهيئة في وقتها في دائرة المطار تجعل الاقتراب النهائي مستقراً قبل البوابة.",
+   "caption_en": "Configuring on time in the traffic pattern makes the final approach stabilized before the gate."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها والمروحة",
+   "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, and the propeller",
    "parts": [
     "wing_flaps",
     "elevator",
@@ -68,6 +90,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة وسهم اتجاهه وشريط الارتفاع ومؤشر الموقف والخانق ومؤشر زاوية الهجوم",
+   "label_en": "Show in the cockpit: the airspeed tape and its trend vector, the altitude tape, the attitude indicator, the throttle and the angle of attack indicator",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -83,23 +106,31 @@
    "type": "callout",
    "tone": "tip",
    "title": "أدوات تساعدك في 172S",
-   "text": "سهم الاتجاه (Trend vector) على شريط السرعة يريك أين ستصل السرعة بعد ثوانٍ، فتصحح قبل أن تبتعد. ومؤشر زاوية الهجوم (Angle of attack indicator) في الطائرات منذ {{fact:cockpit.aoa_since}} يريك الهامش قبل الانهيار، وهو استشاري. وإن كانت الطائرة موزونة جيداً بقيت السرعة ثابتة دون جهد، فلا تطارد إبرة السرعة بالمقود."
+   "title_en": "Tools that help you in the 172S",
+   "text": "سهم الاتجاه (Trend vector) على شريط السرعة يريك أين ستصل السرعة بعد ثوانٍ، فتصحح قبل أن تبتعد. ومؤشر زاوية الهجوم (Angle of attack indicator) في الطائرات منذ {{fact:cockpit.aoa_since}} يريك الهامش قبل الانهيار، وهو استشاري. وإن كانت الطائرة موزونة جيداً بقيت السرعة ثابتة دون جهد، فلا تطارد إبرة السرعة بالمقود.",
+   "text_en": "The trend vector on the airspeed tape shows you where the airspeed will be in a few seconds, so you can correct before you drift away. The angle of attack indicator, in airplanes since {{fact:cockpit.aoa_since}}, shows you the margin before a stall, and it is advisory. If the airplane is well trimmed, the airspeed stays constant without effort, so do not chase the airspeed indication with the yoke."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المنخفض البطيء أخطر حالة",
-   "text": "قرب الأرض لا يبقى ارتفاع تبادله بالسرعة. إن وجدت نفسك منخفضاً بطيئاً فأضف القدرة فوراً، ولا تشد الانعطاف الأخير، ولا تسحب المقود لتمد المسار. والانهيار الهوائي (Stall) في هذا الموقف قد لا يترك مجالاً للاستعادة."
+   "title_en": "Low and slow is the most dangerous state",
+   "text": "قرب الأرض لا يبقى ارتفاع تبادله بالسرعة. إن وجدت نفسك منخفضاً بطيئاً فأضف القدرة فوراً، ولا تشد الانعطاف الأخير، ولا تسحب المقود لتمد المسار. والانهيار الهوائي (Stall) في هذا الموقف قد لا يترك مجالاً للاستعادة.",
+   "text_en": "Close to the ground there is no altitude left to trade for airspeed. If you find yourself low and slow, add power immediately, do not tighten the final turn, and do not pull back on the yoke to stretch the glidepath. A stall in this situation may leave no room for recovery."
   },
   {
    "type": "check",
    "q_ar": "على الاقتراب النهائي أنت فوق المسار والسرعة أقل قليلاً من سرعة الاقتراب. أي حالة طاقة هذه، وما التصحيح؟",
-   "a_ar": "عالٍ وبطيء: المجموع قريب من الصحيح لكن التوزيع خطأ. أخفض الأنف قليلاً لتحول الارتفاع الزائد إلى سرعة، مع تقليل بسيط للقدرة إن لزم، وراقب نقطة التصويب."
+   "q_en": "On final approach you are above the glidepath and the airspeed is slightly below the approach speed. Which energy state is this, and what is the correction?",
+   "a_ar": "عالٍ وبطيء: المجموع قريب من الصحيح لكن التوزيع خطأ. أخفض الأنف قليلاً لتحول الارتفاع الزائد إلى سرعة، مع تقليل بسيط للقدرة إن لزم، وراقب نقطة التصويب.",
+   "a_en": "High and slow: the total is close to correct but distributed wrongly. Lower the nose slightly to convert the excess altitude into airspeed, with a small reduction in power if needed, and watch the aiming point."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الخانق لمجموع الطاقة، ودفة الارتفاع لتوزيعها، والقلابات لسحبها. اعرف حالتك مبكراً وصحح بهدوء، واستقر عند البوابة بالسرعة والتهيئة والمسار. وتحت سرعة معينة لا يمد المقود المسار بل القدرة. وإن لم يستقر الاقتراب فأعد المحاولة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "الخانق لمجموع الطاقة، ودفة الارتفاع لتوزيعها، والقلابات لسحبها. اعرف حالتك مبكراً وصحح بهدوء، واستقر عند البوابة بالسرعة والتهيئة والمسار. وتحت سرعة معينة لا يمد المقود المسار بل القدرة. وإن لم يستقر الاقتراب فأعد المحاولة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The throttle is for the total energy, the elevator for distributing it, and the flaps for removing it. Recognize your state early and correct calmly, and be stabilized at the gate in airspeed, configuration and path. Below a certain airspeed it is power, not the yoke, that stretches the glidepath. If the approach is not stabilized, go around. Your references are your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -145,58 +176,98 @@
  "quiz": [
   {
    "q_ar": "حسب تقسيم AFH للمسؤوليات، ما الذي يتحكم في مجموع طاقة الطائرة؟",
+   "q_en": "According to the AFH's division of responsibilities, what controls the airplane's total energy?",
    "choices_ar": [
     "دفة الارتفاع",
     "الخانق",
     "دفة الاتجاه",
     "عجلة الموازنة"
    ],
+   "choices_en": [
+    "The elevator",
+    "The throttle",
+    "The rudder",
+    "The trim wheel"
+   ],
    "answer": 1,
-   "explain_ar": "الخانق يضيف طاقة من المحرك أو ينقصها، فهو يتحكم في المجموع. دفة الارتفاع توزع الطاقة بين السرعة والارتفاع دون أن تضيفها، والموازنة تثبت الوضع، ودفة الاتجاه للتناسق."
+   "explain_ar": "الخانق يضيف طاقة من المحرك أو ينقصها، فهو يتحكم في المجموع. دفة الارتفاع توزع الطاقة بين السرعة والارتفاع دون أن تضيفها، والموازنة تثبت الوضع، ودفة الاتجاه للتناسق.",
+   "explain_en": "The throttle adds energy from the engine or reduces it, so it controls the total. The elevator distributes the energy between airspeed and altitude without adding to it, the trim holds the attitude, and the rudder is for coordination."
   },
   {
    "q_ar": "أنت منخفض وبطيء في الاقتراب النهائي. ما أول تصحيح؟",
+   "q_en": "You are low and slow on final approach. What is the first correction?",
    "choices_ar": [
     "سحب المقود لرفع الأنف ومد المسار",
     "إنزال قلابات إضافية",
     "إضافة قدرة فوراً، ورفع الأنف قليلاً بعد أن تبدأ السرعة بالتحسن",
     "انزلاق أمامي للوصول إلى المسار"
    ],
+   "choices_en": [
+    "Pull back on the yoke to raise the nose and stretch the glidepath",
+    "Extend additional flaps",
+    "Add power immediately, and raise the nose slightly after the airspeed starts to improve",
+    "A forward slip to get onto the glidepath"
+   ],
    "answer": 2,
-   "explain_ar": "مجموع الطاقة ناقص، والمقود لا يضيف طاقة. سحبه وحده يزيد زاوية الهجوم والمقاومة فتنقص السرعة أكثر. القلابات الإضافية والانزلاق يسحبان طاقة، وهذا عكس المطلوب."
+   "explain_ar": "مجموع الطاقة ناقص، والمقود لا يضيف طاقة. سحبه وحده يزيد زاوية الهجوم والمقاومة فتنقص السرعة أكثر. القلابات الإضافية والانزلاق يسحبان طاقة، وهذا عكس المطلوب.",
+   "explain_en": "The total energy is too low, and the yoke adds no energy. Pulling it back alone increases the angle of attack and the drag, so the airspeed decreases even more. Additional flaps and a slip both remove energy, which is the opposite of what is needed."
   },
   {
    "q_ar": "ما الذي يميز منطقة الأمر المعكوس؟",
+   "q_en": "What characterizes the region of reversed command?",
    "choices_ar": [
     "تحتاج فيها قدرة أكبر لتطير أبطأ، وسحب المقود يزيد معدل النزول",
     "تحتاج فيها قدرة أقل لتطير أبطأ",
     "تنعكس فيها حركة الجنيحين",
     "تظهر فقط عند السرعات القريبة من الخط الأحمر"
    ],
+   "choices_en": [
+    "In it you need more power to fly slower, and pulling back on the yoke increases the rate of descent",
+    "In it you need less power to fly slower",
+    "In it the movement of the ailerons is reversed",
+    "It appears only at airspeeds close to the redline"
+   ],
    "answer": 0,
-   "explain_ar": "تحت سرعة معينة تكبر المقاومة المستحثة كلما أبطأت، فيلزم قدرة أكبر للطيران الأبطأ. سحب المقود هنا يرفع زاوية الهجوم والمقاومة، فيزيد النزول بدل أن يمد المسار. ولا علاقة لها بانعكاس الجنيحين أو بالسرعات العالية."
+   "explain_ar": "تحت سرعة معينة تكبر المقاومة المستحثة كلما أبطأت، فيلزم قدرة أكبر للطيران الأبطأ. سحب المقود هنا يرفع زاوية الهجوم والمقاومة، فيزيد النزول بدل أن يمد المسار. ولا علاقة لها بانعكاس الجنيحين أو بالسرعات العالية.",
+   "explain_en": "Below a certain airspeed induced drag grows as you slow down, so more power is needed to fly slower. Pulling back on the yoke here raises the angle of attack and the drag, so the descent increases instead of the glidepath being stretched. It has nothing to do with aileron reversal or with high airspeeds."
   },
   {
    "q_ar": "وصلت إلى البوابة التي اتفقت عليها مع مدربك والسرعة أعلى بكثير من سرعة الاقتراب. ما القرار؟",
+   "q_en": "You reached the gate you agreed on with your instructor, and the airspeed is well above the approach speed. What is the decision?",
    "choices_ar": [
     "دفع المقود للوصول إلى نقطة التصويب",
     "متابعة الهبوط والتصحيح في التسوية",
     "سحب القلابات لتقليل السرعة",
     "إعادة المحاولة"
    ],
+   "choices_en": [
+    "Push the yoke to reach the aiming point",
+    "Continue the landing and correct in the flare",
+    "Retract the flaps to reduce the airspeed",
+    "Go around"
+   ],
    "answer": 3,
-   "explain_ar": "البوابة قاعدة اتُّفق عليها مسبقاً: إن لم تتحقق المعايير فالقرار إعادة المحاولة. دفع المقود يزيد السرعة، والتصحيح في التسوية يعني طفواً طويلاً، وسحب القلابات يقلل المقاومة فتزيد السرعة لا العكس."
+   "explain_ar": "البوابة قاعدة اتُّفق عليها مسبقاً: إن لم تتحقق المعايير فالقرار إعادة المحاولة. دفع المقود يزيد السرعة، والتصحيح في التسوية يعني طفواً طويلاً، وسحب القلابات يقلل المقاومة فتزيد السرعة لا العكس.",
+   "explain_en": "The gate is a rule agreed on in advance: if the criteria are not met, the decision is a go-around. Pushing the yoke increases the airspeed, correcting in the flare means a long float, and retracting the flaps reduces drag, so the airspeed increases, not the reverse."
   },
   {
    "q_ar": "أي مما يلي من معايير الاقتراب المستقر؟",
+   "q_en": "Which of the following is a stabilized approach criterion?",
    "choices_ar": [
     "تغيير التهيئة باستمرار حتى لحظة التسوية",
     "مسار انحدار ثابت نحو نقطة التصويب، وسرعة ومعدل نزول ثابتان، والتهيئة النهائية للهبوط",
     "سرعة أعلى من سرعة POH لزيادة الهامش دائماً",
     "قدرة في الخمول طوال الاقتراب مهما كان المسار"
    ],
+   "choices_en": [
+    "Changing the configuration continuously until the moment of the flare",
+    "A constant glidepath toward the aiming point, a constant airspeed and rate of descent, and the final landing configuration",
+    "An airspeed above the POH speed, always, to increase the margin",
+    "Power at idle throughout the approach, whatever the glidepath"
+   ],
    "answer": 1,
-   "explain_ar": "الاقتراب المستقر ثابت في المسار والسرعة ومعدل النزول والتهيئة، والتصحيحات فيه صغيرة. تغيير التهيئة المتأخر علامة عدم استقرار، والسرعة الزائدة تطيل الطفو، والقدرة تُضبط حسب المسار لا تُترك في الخمول دائماً."
+   "explain_ar": "الاقتراب المستقر ثابت في المسار والسرعة ومعدل النزول والتهيئة، والتصحيحات فيه صغيرة. تغيير التهيئة المتأخر علامة عدم استقرار، والسرعة الزائدة تطيل الطفو، والقدرة تُضبط حسب المسار لا تُترك في الخمول دائماً.",
+   "explain_en": "A stabilized approach is constant in path, airspeed, rate of descent and configuration, and its corrections are small. A late configuration change is a sign of instability, excess airspeed lengthens the float, and the power is set according to the glidepath, not left at idle all the time."
   }
  ],
  "sources": [

@@ -18,37 +18,56 @@
   "أن يتوقف في أقصر مسافة آمنة بالفرملة القوية دون قفل العجلات، ويعرف لماذا تُسحب القلابات بعد الملامسة حسب POH.",
   "أن يقرر إعادة المحاولة مبكراً حين لا يستقر الاقتراب أو يطول الطفو."
  ],
+ "objectives_en": [
+  "Plan a short-field landing with the landing distance chart, and set a margin and a go-around decision point.",
+  "Fly a stabilized approach with full flaps at the short-field approach speed the POH specifies over the obstacle.",
+  "Touch down on the chosen point at the minimum safe airspeed with power off, with as little float as possible.",
+  "Stop in the shortest safe distance with heavy braking without locking the wheels, and know why the flaps are retracted after touchdown according to the POH.",
+  "Decide on an early go-around when the approach is not stabilized or the float gets long."
+ ],
  "summary_ar": "كيف تهبط بطائرة 172S على مدرج قصير بعد عائق: التخطيط بجدول الهبوط، واقتراب مستقر بالقلابات الكاملة وسرعة دقيقة، وملامسة على النقطة المختارة بلا قدرة، ثم فرملة قوية دون قفل العجلات، ومتى تعيد المحاولة.",
+ "summary_en": "How to land the 172S on a short runway after an obstacle: planning with the landing chart, a stabilized approach with full flaps and a precise airspeed, a power-off touchdown on the chosen point, then heavy braking without locking the wheels, and when to go around.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "مدرج قصير، وأشجار قبل بدايته. إن اقتربت أعلى من اللازم أو أسرع قليلاً طفوت فوق نصف المدرج، وإن اقتربت أبطأ من اللازم نزلت بقوة قبله. الهبوط على مدرج قصير (Short-field landing) يعني اقتراباً دقيقاً فوق العائق، وملامسة (Touchdown) على نقطة اخترتها، ثم توقفاً في أقصر مسافة آمنة.\n\nمهمة ACS (Area IV, Task F) تنتظر منك السرعة الموصى بها والتهيئة الصحيحة واقتراباً مستقراً، وملامسة على النقطة المحددة أو بعدها بمسافة قصيرة تحددها، بلا انجراف، ثم فرملة تتوقف بها في أقصر مسافة آمنة. نشرح ذلك من AFH وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "مدرج قصير، وأشجار قبل بدايته. إن اقتربت أعلى من اللازم أو أسرع قليلاً طفوت فوق نصف المدرج، وإن اقتربت أبطأ من اللازم نزلت بقوة قبله. الهبوط على مدرج قصير (Short-field landing) يعني اقتراباً دقيقاً فوق العائق، وملامسة (Touchdown) على نقطة اخترتها، ثم توقفاً في أقصر مسافة آمنة.\n\nمهمة ACS (Area IV, Task F) تنتظر منك السرعة الموصى بها والتهيئة الصحيحة واقتراباً مستقراً، وملامسة على النقطة المحددة أو بعدها بمسافة قصيرة تحددها، بلا انجراف، ثم فرملة تتوقف بها في أقصر مسافة آمنة. نشرح ذلك من AFH وIM، بكلماتنا.",
+   "text_en": "A short runway, with trees before its threshold. If you approach higher than necessary or a little too fast, you float over half the runway; if you approach slower than necessary, you come down hard before it. A short-field landing means a precise approach over the obstacle, a touchdown on a point you have chosen, and then a stop in the shortest safe distance.\n\nThe ACS task (Area IV, Task F) expects the recommended airspeed, the correct configuration and a stabilized approach, a touchdown at the specified point or within a short distance beyond it that the task specifies, with no drift, and then braking that stops you in the shortest safe distance. We explain this from the AFH and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "التخطيط",
-   "text": "احسب مسافة الهبوط الكلية (Landing distance) من جدول الأداء (Performance chart): الجدول في IM لوزن واحد هو {{fact:weight.max_takeoff_landing}}، وشروطه قلابات كاملة وقدرة مسحوبة وفرملة قصوى على مدرج معبّد جاف. طبّق ملاحظات الريح والعشب، وأضف هامشاً، وتذكر أن الجدول لا يصحح للمدرج المبتل (الدرس P042). وإن لم يكفِ المدرج فاختر مطاراً آخر.\n\nحدد قبل الاقتراب بوابة: ارتفاع يجب أن تكون عنده مستقراً بالتهيئة والسرعة، ونقطة على المدرج إن لم تلمس قبلها أعدت المحاولة. القرار المبكر هو ما يجعل هذا الهبوط آمناً."
+   "heading_en": "Planning",
+   "text": "احسب مسافة الهبوط الكلية (Landing distance) من جدول الأداء (Performance chart): الجدول في IM لوزن واحد هو {{fact:weight.max_takeoff_landing}}، وشروطه قلابات كاملة وقدرة مسحوبة وفرملة قصوى على مدرج معبّد جاف. طبّق ملاحظات الريح والعشب، وأضف هامشاً، وتذكر أن الجدول لا يصحح للمدرج المبتل (الدرس P042). وإن لم يكفِ المدرج فاختر مطاراً آخر.\n\nحدد قبل الاقتراب بوابة: ارتفاع يجب أن تكون عنده مستقراً بالتهيئة والسرعة، ونقطة على المدرج إن لم تلمس قبلها أعدت المحاولة. القرار المبكر هو ما يجعل هذا الهبوط آمناً.",
+   "text_en": "Calculate the total landing distance from the performance chart: the chart in the IM is for a single weight, {{fact:weight.max_takeoff_landing}}, and its conditions are full flaps, power off and maximum braking on a dry paved runway. Apply the notes for wind and grass, add a margin, and remember that the chart does not correct for a wet runway (lesson P042). If the runway is not long enough, choose another airport.\n\nBefore the approach, set a gate: an altitude at which you must be stabilized in configuration and airspeed, and a point on the runway where, if you have not touched down before it, you go around. The early decision is what makes this landing safe."
   },
   {
    "type": "text",
    "heading": "الاقتراب",
-   "text": "هيّئ الطائرة مبكراً: أنزل القلابات (Flaps) على مراحل حتى {{fact:flaps.setting_30}}، واستقر على سرعة الاقتراب القصير في POH قبل العائق بمسافة كافية، واضبط الموازنة. القلابات الكاملة تسمح بمسار أشد انحداراً دون زيادة السرعة، فتعبر العائق وتصل إلى بداية المدرج دون طفو طويل.\n\nاختر نقطة تصويب (Aiming point) تجعل الملامسة على النقطة التي تريدها، واستعمل الوضع والقدرة معاً لتبقى عليها كما في الهبوط العادي (الدرس P077). الدقة في السرعة هنا أهم من أي هبوط آخر: كل زيادة طفو أطول، وكل نقص هبوط أسرع وهامش أقل من الانهيار الهوائي (Stall). ومع الهبّات زِد السرعة بجزء من فرق الهبّات (Gust factor) كما يشرح AFH، واعلم أن المسافة ستطول.\n\nبعد تجاوز العائق تُقلَّل القدرة إلى الخمول حسب POH، فتبدأ التسوية (Round out) من سرعة دقيقة لا تترك طاقة زائدة."
+   "heading_en": "The approach",
+   "text": "هيّئ الطائرة مبكراً: أنزل القلابات (Flaps) على مراحل حتى {{fact:flaps.setting_30}}، واستقر على سرعة الاقتراب القصير في POH قبل العائق بمسافة كافية، واضبط الموازنة. القلابات الكاملة تسمح بمسار أشد انحداراً دون زيادة السرعة، فتعبر العائق وتصل إلى بداية المدرج دون طفو طويل.\n\nاختر نقطة تصويب (Aiming point) تجعل الملامسة على النقطة التي تريدها، واستعمل الوضع والقدرة معاً لتبقى عليها كما في الهبوط العادي (الدرس P077). الدقة في السرعة هنا أهم من أي هبوط آخر: كل زيادة طفو أطول، وكل نقص هبوط أسرع وهامش أقل من الانهيار الهوائي (Stall). ومع الهبّات زِد السرعة بجزء من فرق الهبّات (Gust factor) كما يشرح AFH، واعلم أن المسافة ستطول.\n\nبعد تجاوز العائق تُقلَّل القدرة إلى الخمول حسب POH، فتبدأ التسوية (Round out) من سرعة دقيقة لا تترك طاقة زائدة.",
+   "text_en": "Configure the airplane early: extend the flaps in stages to {{fact:flaps.setting_30}}, settle on the POH short-field approach speed well before the obstacle, and trim. Full flaps allow a steeper path without increasing the airspeed, so you cross the obstacle and reach the start of the runway without a long float.\n\nChoose an aiming point that puts the touchdown on the point you want, and use attitude and power together to stay on it, as in the normal landing (lesson P077). Airspeed precision matters here more than in any other landing: any excess means a longer float, and any shortfall means a faster descent and less margin from a stall. In gusts, add a portion of the gust factor to the airspeed, as the AFH explains, and know that the distance will be longer.\n\nAfter clearing the obstacle, the power is reduced to idle according to the POH, so the round out begins from a precise airspeed that leaves no excess energy."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "السرعات في 172S",
-   "text": "حسب IM: الاقتراب قبل القلابات الكاملة {{fact:speed.approach_noflap}}، وسرعة الاقتراب القصير بالقلابات الكاملة {{fact:speed.short_approach}} حتى التسوية. هذه أرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi."
+   "title_en": "Speeds in the 172S",
+   "text": "حسب IM: الاقتراب قبل القلابات الكاملة {{fact:speed.approach_noflap}}، وسرعة الاقتراب القصير بالقلابات الكاملة {{fact:speed.short_approach}} حتى التسوية. هذه أرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
+   "text_en": "According to the IM: the approach before full flaps is {{fact:speed.approach_noflap}}, and the short-field approach speed with full flaps is {{fact:speed.short_approach}} down to the flare. These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "text",
    "heading": "التسوية والملامسة والتوقف",
-   "text": "التسوية (Flare) قصيرة، فالسرعة لا تترك مجالاً لطفو طويل. المس المدرج على العجلتين الرئيسيتين بلا قدرة، وبأقل سرعة تتحكم فيها، على النقطة المختارة. لا تحاول أن «تضع» الطائرة على النقطة بدفع المقود؛ إن طفوت بعدها فالقرار إعادة المحاولة (Go-around)، لا الضغط على الأرض.\n\nبعد الملامسة أنزل العجلة الأمامية برفق وافرمل بقوة. يذكر IM سحب القلابات بعد الملامسة، فيقل رفع الجناح ويزيد الحمل على العجلات فتتحسن الفرملة؛ تأكد أنك تمسك ذراع القلابات قبل أن تحركه. وأبقِ المقود مسحوباً أثناء الفرملة، وحافظ على خط المنتصف بالدواسات. افرمل بقوة دون أن تقفل العجلات: العجلة المقفلة تنزلق فتقل فعالية الفرملة ويتلف الإطار، وعلى المدرج المبتل قد يحدث الانزلاق المائي (Hydroplaning)."
+   "heading_en": "Flare, touchdown and stopping",
+   "text": "التسوية (Flare) قصيرة، فالسرعة لا تترك مجالاً لطفو طويل. المس المدرج على العجلتين الرئيسيتين بلا قدرة، وبأقل سرعة تتحكم فيها، على النقطة المختارة. لا تحاول أن «تضع» الطائرة على النقطة بدفع المقود؛ إن طفوت بعدها فالقرار إعادة المحاولة (Go-around)، لا الضغط على الأرض.\n\nبعد الملامسة أنزل العجلة الأمامية برفق وافرمل بقوة. يذكر IM سحب القلابات بعد الملامسة، فيقل رفع الجناح ويزيد الحمل على العجلات فتتحسن الفرملة؛ تأكد أنك تمسك ذراع القلابات قبل أن تحركه. وأبقِ المقود مسحوباً أثناء الفرملة، وحافظ على خط المنتصف بالدواسات. افرمل بقوة دون أن تقفل العجلات: العجلة المقفلة تنزلق فتقل فعالية الفرملة ويتلف الإطار، وعلى المدرج المبتل قد يحدث الانزلاق المائي (Hydroplaning).",
+   "text_en": "The flare is short, because the airspeed leaves no room for a long float. Touch down on the main wheels with power off, at the lowest airspeed you can control, on the chosen point. Do not try to “plant” the airplane on the point by pushing the yoke; if you float past it, the decision is a go-around, not forcing it onto the ground.\n\nAfter touchdown, lower the nosewheel gently and brake heavily. The IM calls for retracting the flaps after touchdown, which reduces the wing's lift and puts more weight on the wheels, so braking improves; make sure you have hold of the flap lever before you move it. Keep the yoke back while braking, and keep the centerline with the pedals. Brake hard without locking the wheels: a locked wheel skids, so braking becomes less effective and the tire is damaged, and on a wet runway hydroplaning can occur."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها وجهاز الهبوط الرئيسي والمكابح",
+   "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, the main landing gear and the brakes",
    "parts": [
     "wing_flaps",
     "elevator",
@@ -63,6 +82,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة وذراع القلابات والخانق وعجلة الموازنة ومؤشر زاوية الهجوم",
+   "label_en": "Show in the cockpit: the airspeed tape, flap lever, throttle, trim wheel and angle of attack indicator",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -77,22 +97,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "أعد المحاولة مبكراً",
-   "text": "إن لم تستقر عند البوابة، أو طفوت بعد النقطة التي حددتها، أو ارتدت الطائرة، فأعد المحاولة (Go-around) فوراً: القدرة الكاملة؛ ثم القلابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}؛ ثم إلى {{fact:flaps.setting_10}} حتى تتجاوز العوائق؛ ثم سحبها كاملة بعد ارتفاع آمن وسرعة كافية (الدرس P084 وقائمة POH لطائرتك). مع القلابات الكاملة والعوائق القريبة يكون الصعود ضعيفاً في البداية، فالقرار المتأخر أخطر من أي هبوط طويل."
+   "title_en": "Go around early",
+   "text": "إن لم تستقر عند البوابة، أو طفوت بعد النقطة التي حددتها، أو ارتدت الطائرة، فأعد المحاولة (Go-around) فوراً: القدرة الكاملة؛ ثم القلابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}؛ ثم إلى {{fact:flaps.setting_10}} حتى تتجاوز العوائق؛ ثم سحبها كاملة بعد ارتفاع آمن وسرعة كافية (الدرس P084 وقائمة POH لطائرتك). مع القلابات الكاملة والعوائق القريبة يكون الصعود ضعيفاً في البداية، فالقرار المتأخر أخطر من أي هبوط طويل.",
+   "text_en": "If you are not stabilized at the gate, or you float past the point you set, or the airplane bounces, go around immediately: full power; then flaps to {{fact:flaps.setting_20}} and climb at {{fact:speed.balked_landing}}; then to {{fact:flaps.setting_10}} until you clear the obstacles; then retract them fully after reaching a safe altitude and sufficient airspeed (lesson P084 and your airplane's POH checklist). With full flaps and nearby obstacles the climb is weak at first, so a late decision is more dangerous than any long landing."
   },
   {
    "type": "check",
    "q_ar": "عبرت العائق بسرعة أعلى قليلاً من سرعة الاقتراب القصير، وبدأت تطفو فوق المدرج وتجاوزت نقطة الملامسة التي حددتها. ما القرار؟",
-   "a_ar": "إعادة المحاولة. الطاقة الزائدة ستطيل الطفو والدرج، والمدرج القصير لا يحتمل ذلك، ودفع المقود لإجبار الملامسة قد يرمي العجلة الأمامية على الأرض أولاً."
+   "q_en": "You crossed the obstacle a little faster than the short-field approach speed, started floating over the runway, and passed the touchdown point you had set. What is the decision?",
+   "a_ar": "إعادة المحاولة. الطاقة الزائدة ستطيل الطفو والدرج، والمدرج القصير لا يحتمل ذلك، ودفع المقود لإجبار الملامسة قد يرمي العجلة الأمامية على الأرض أولاً.",
+   "a_en": "A go-around. The excess energy will lengthen the float and the rollout, and a short runway cannot absorb that; pushing the yoke to force a touchdown may slam the nosewheel onto the ground first."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التهيئة المتأخرة فيأتي الاقتراب غير مستقر. والسرعة الزائدة فيطول الطفو، أو الناقصة فيأتي النزول قاسياً. وجرّ الطائرة منخفضة بقدرة عالية قبل المدرج. وإجبار الملامسة بدفع المقود. وقفل العجلات بالفرملة. وتحريك ذراع خاطئ بعد الملامسة. والإصرار على الهبوط بعد تجاوز نقطة القرار."
+   "heading_en": "Common errors",
+   "text": "التهيئة المتأخرة فيأتي الاقتراب غير مستقر. والسرعة الزائدة فيطول الطفو، أو الناقصة فيأتي النزول قاسياً. وجرّ الطائرة منخفضة بقدرة عالية قبل المدرج. وإجبار الملامسة بدفع المقود. وقفل العجلات بالفرملة. وتحريك ذراع خاطئ بعد الملامسة. والإصرار على الهبوط بعد تجاوز نقطة القرار.",
+   "text_en": "Configuring late, so the approach is not stabilized. Excess airspeed, so the float is long, or too little, so the descent ends hard. Dragging the airplane in low with high power before the runway. Forcing the touchdown by pushing the yoke. Locking the wheels when braking. Moving the wrong lever after touchdown. Insisting on landing after passing the decision point."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "احسب المسافة وأضف هامشاً، وحدد البوابة ونقطة القرار. هيّئ مبكراً بالقلابات الكاملة، واستقر على سرعة الاقتراب القصير في POH، واعبر العائق ثم الخانق إلى الخمول. تسوية قصيرة وملامسة على النقطة بلا قدرة، ثم فرملة قوية دون قفل العجلات، والقلابات تُسحب حسب POH. وإن لم يتحقق ذلك فأعد المحاولة مبكراً. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "احسب المسافة وأضف هامشاً، وحدد البوابة ونقطة القرار. هيّئ مبكراً بالقلابات الكاملة، واستقر على سرعة الاقتراب القصير في POH، واعبر العائق ثم الخانق إلى الخمول. تسوية قصيرة وملامسة على النقطة بلا قدرة، ثم فرملة قوية دون قفل العجلات، والقلابات تُسحب حسب POH. وإن لم يتحقق ذلك فأعد المحاولة مبكراً. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Calculate the distance and add a margin, and set the gate and the decision point. Configure early with full flaps, settle on the POH short-field approach speed, cross the obstacle, then throttle to idle. A short flare and a power-off touchdown on the point, then heavy braking without locking the wheels, with the flaps retracted according to the POH. If that does not happen, go around early. Your references are your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -142,58 +170,98 @@
  "quiz": [
   {
    "q_ar": "اقتربت أسرع من سرعة الاقتراب القصير في POH. ما النتيجة المتوقعة على مدرج قصير؟",
+   "q_en": "You approached faster than the POH short-field approach speed. What is the expected result on a short runway?",
    "choices_ar": [
     "ملامسة قبل نقطة التصويب",
     "مسار أشد انحداراً فوق العائق",
     "طفو أطول وملامسة بعد النقطة المختارة ودرج أطول",
     "لا فرق، لأن الفرامل تعوّض أي سرعة زائدة"
    ],
+   "choices_en": [
+    "A touchdown short of the aiming point",
+    "A steeper path over the obstacle",
+    "A longer float, a touchdown beyond the chosen point and a longer rollout",
+    "No difference, because the brakes make up for any excess airspeed"
+   ],
    "answer": 2,
-   "explain_ar": "الطاقة الزائدة يجب أن تُستهلك قبل الملامسة، فتطفو الطائرة أطول وتلمس بعد النقطة، ثم يطول الدرج لأن السرعة عند الملامسة أعلى. والفرامل لا تعوّض المسافة التي ضاعت في الطفو."
+   "explain_ar": "الطاقة الزائدة يجب أن تُستهلك قبل الملامسة، فتطفو الطائرة أطول وتلمس بعد النقطة، ثم يطول الدرج لأن السرعة عند الملامسة أعلى. والفرامل لا تعوّض المسافة التي ضاعت في الطفو.",
+   "explain_en": "The excess energy must be dissipated before touchdown, so the airplane floats longer and touches down beyond the point, and then the rollout is longer because the airspeed at touchdown is higher. The brakes cannot make up for the distance lost in the float."
   },
   {
    "q_ar": "لماذا يذكر IM سحب القلابات بعد الملامسة في الهبوط القصير؟",
+   "q_en": "Why does the IM call for retracting the flaps after touchdown in a short-field landing?",
    "choices_ar": [
     "ليقل رفع الجناح فيزيد الحمل على العجلات وتتحسن الفرملة",
     "لتقل مقاومة الطائرة فتتوقف أسرع",
     "لأن القلابات قد تتلف إن بقيت نازلة على الأرض",
     "لأن ذلك يسمح بإقلاع فوري إن لزم"
    ],
+   "choices_en": [
+    "To reduce the wing's lift, so more weight rests on the wheels and braking improves",
+    "To reduce the airplane's drag so it stops sooner",
+    "Because the flaps may be damaged if they stay down on the ground",
+    "Because that allows an immediate takeoff if needed"
+   ],
    "answer": 0,
-   "explain_ar": "القلابات النازلة تُبقي جزءاً من وزن الطائرة على الجناح، فيقل الحمل على العجلات وتضعف الفرملة. سحبها ينقل الوزن إلى العجلات. أما المقاومة فالقلابات تزيدها، فسحبها لا يزيد التباطؤ الهوائي."
+   "explain_ar": "القلابات النازلة تُبقي جزءاً من وزن الطائرة على الجناح، فيقل الحمل على العجلات وتضعف الفرملة. سحبها ينقل الوزن إلى العجلات. أما المقاومة فالقلابات تزيدها، فسحبها لا يزيد التباطؤ الهوائي.",
+   "explain_en": "Extended flaps keep part of the airplane's weight on the wing, so the load on the wheels is reduced and braking is weaker. Retracting them transfers the weight to the wheels. As for drag, the flaps increase it, so retracting them does not increase aerodynamic deceleration."
   },
   {
    "q_ar": "ما الصحيح في الفرملة بعد الهبوط على مدرج قصير؟",
+   "q_en": "What is correct about braking after landing on a short runway?",
    "choices_ar": [
     "فرملة خفيفة حتى نهاية المدرج لحماية المكابح",
     "قفل العجلتين فوراً للتوقف في أقصر مسافة",
     "الفرملة قبل ملامسة العجلة الأمامية بدفع المقود",
     "فرملة قوية دون قفل العجلات، والمقود مسحوب والاتجاه بالدواسات"
    ],
+   "choices_en": [
+    "Light braking all the way to the end of the runway to protect the brakes",
+    "Locking both wheels immediately to stop in the shortest distance",
+    "Braking before the nosewheel touches down, by pushing the yoke",
+    "Heavy braking without locking the wheels, with the yoke held back and direction kept with the pedals"
+   ],
    "answer": 3,
-   "explain_ar": "العجلة المقفلة تنزلق، والاحتكاك المنزلق أقل من احتكاك العجلة الدوارة، فتطول المسافة ويتلف الإطار. الفرملة الخفيفة تضيع المدرج، ودفع المقود يحمّل العجلة الأمامية ويخفف الحمل عن العجلتين الرئيسيتين حيث المكابح."
+   "explain_ar": "العجلة المقفلة تنزلق، والاحتكاك المنزلق أقل من احتكاك العجلة الدوارة، فتطول المسافة ويتلف الإطار. الفرملة الخفيفة تضيع المدرج، ودفع المقود يحمّل العجلة الأمامية ويخفف الحمل عن العجلتين الرئيسيتين حيث المكابح.",
+   "explain_en": "A locked wheel skids, and sliding friction is lower than the friction of a rolling wheel, so the distance gets longer and the tire is damaged. Light braking wastes runway, and pushing the yoke loads the nosewheel and takes load off the main wheels, which is where the brakes are."
   },
   {
    "q_ar": "متى تقرر إعادة المحاولة في هبوط على مدرج قصير؟",
+   "q_en": "When do you decide to go around in a short-field landing?",
    "choices_ar": [
     "فقط إذا رأيت عائقاً على المدرج",
     "إذا لم تستقر عند البوابة، أو طفوت بعد نقطة القرار، أو ارتدت الطائرة",
     "إذا رن منبه الانهيار لحظة الملامسة",
     "لا تُعاد المحاولة بعد عبور العائق أبداً"
    ],
+   "choices_en": [
+    "Only if you see an obstruction on the runway",
+    "If you are not stabilized at the gate, or you float past the decision point, or the airplane bounces",
+    "If the stall warning sounds at the moment of touchdown",
+    "Never go around after crossing the obstacle"
+   ],
    "answer": 1,
-   "explain_ar": "الهبوط القصير لا يحتمل اقتراباً غير مستقر ولا طفواً طويلاً، والقرار المبكر يحفظ لك المسافة والارتفاع. منبه الانهيار قرب لحظة الملامسة قد يكون طبيعياً في ملامسة بأقل سرعة، وإعادة المحاولة ممكنة بعد العائق ما دمت لم تتجاوز نقطة القرار."
+   "explain_ar": "الهبوط القصير لا يحتمل اقتراباً غير مستقر ولا طفواً طويلاً، والقرار المبكر يحفظ لك المسافة والارتفاع. منبه الانهيار قرب لحظة الملامسة قد يكون طبيعياً في ملامسة بأقل سرعة، وإعادة المحاولة ممكنة بعد العائق ما دمت لم تتجاوز نقطة القرار.",
+   "explain_en": "A short-field landing cannot tolerate an unstabilized approach or a long float, and an early decision preserves your distance and altitude. A stall warning near the moment of touchdown can be normal in a minimum-airspeed touchdown, and a go-around is possible after the obstacle as long as you have not passed the decision point."
   },
   {
    "q_ar": "يقترب طالب أبطأ من سرعة الاقتراب القصير ظناً أنه سيتوقف أسرع. ما الخطر؟",
+   "q_en": "A student approaches slower than the short-field approach speed, thinking he will stop sooner. What is the danger?",
    "choices_ar": [
     "نزول أسرع وهامش أقل من الانهيار الهوائي، وتسوية لا تكفي فيأتي الهبوط قاسياً",
     "لا خطر، فكل نقص في السرعة يقصّر المسافة",
     "زيادة الطفو فوق المدرج",
     "تلف القلابات من السرعة المنخفضة"
    ],
+   "choices_en": [
+    "A faster descent and less margin from a stall, and a flare that is not enough, so the landing is hard",
+    "No danger, since every reduction in airspeed shortens the distance",
+    "More floating over the runway",
+    "Damage to the flaps from the low airspeed"
+   ],
    "answer": 0,
-   "explain_ar": "سرعة POH محسوبة لتترك هامشاً فوق الانهيار وطاقة كافية للتسوية. تحتها يزيد معدل النزول ويقل ما يبقى لإيقافه في التسوية، فقد تلمس الأرض بقوة قبل المدرج أو عليه. والسرعة المنخفضة لا تزيد الطفو ولا تتلف القلابات."
+   "explain_ar": "سرعة POH محسوبة لتترك هامشاً فوق الانهيار وطاقة كافية للتسوية. تحتها يزيد معدل النزول ويقل ما يبقى لإيقافه في التسوية، فقد تلمس الأرض بقوة قبل المدرج أو عليه. والسرعة المنخفضة لا تزيد الطفو ولا تتلف القلابات.",
+   "explain_en": "The POH airspeed is calculated to leave a margin above the stall and enough energy for the flare. Below it the rate of descent increases and less is left to arrest it in the flare, so you may hit the ground hard before the runway or on it. A low airspeed does not increase the float and does not damage the flaps."
   }
  ],
  "sources": [

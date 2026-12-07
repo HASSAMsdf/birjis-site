@@ -16,41 +16,61 @@
   "أن يلمس المدرج بلا انجراف والمحور موازٍ للمدرج، ويزيد الجنيح نحو الريح في الدرج بعد الهبوط.",
   "أن يعيد المحاولة حين لا تكفي أدوات التحكم لتصحيح الريح."
  ],
+ "objectives_en": [
+  "Decide before takeoff or landing whether the crosswind is within one's own ability and the airplane's capability, and know that the maximum demonstrated crosswind is not an operating limit.",
+  "Apply the crosswind takeoff technique: aileron into the wind, reduced as speed builds, then a positive liftoff and a wind correction angle.",
+  "Distinguish the crab method from the wing-low method, and combine them on the approach.",
+  "Touch down with no drift and the longitudinal axis parallel to the runway, and increase aileron into the wind during the landing roll.",
+  "Go around when the flight controls are not enough to correct for the wind."
+ ],
  "summary_ar": "تقنية الإقلاع والهبوط بطائرة 172S مع ريح مستعرضة: القرار قبل الإقلاع، والجنيح نحو الريح في درج الإقلاع، وزاوية التصحيح والجناح المنخفض في الاقتراب، والملامسة بلا انجراف، والتحكم بعد الهبوط، ومتى تعيد المحاولة.",
+ "summary_en": "The technique for crosswind takeoffs and landings in the 172S: the decision before takeoff, aileron into the wind during the takeoff roll, the crab and wing-low methods on the approach, a touchdown with no drift, control after landing, and when to go around.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "نادراً ما تأتي الريح على امتداد المدرج تماماً. وكثير من حوادث فقد السيطرة على المدرج يقع في الإقلاع أو الهبوط مع ريح مستعرضة: طائرة تلمس المدرج وهي تنجرف جانباً، أو جناح ترفعه الريح بعد الملامسة (Touchdown)، أو طائرة تنحرف نحو حافة المدرج.\n\nفي الدرس P044 تعلمت تحليل الريح إلى مكوّنيها. هنا التقنية نفسها: كيف تستعمل الجنيحات (Aileron, ATA 27) ودفة الاتجاه (Rudder, ATA 27) معاً في الإقلاع والاقتراب والملامسة، كما يشرحها AFH ويذكرها IM لطراز 172S، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "نادراً ما تأتي الريح على امتداد المدرج تماماً. وكثير من حوادث فقد السيطرة على المدرج يقع في الإقلاع أو الهبوط مع ريح مستعرضة: طائرة تلمس المدرج وهي تنجرف جانباً، أو جناح ترفعه الريح بعد الملامسة (Touchdown)، أو طائرة تنحرف نحو حافة المدرج.\n\nفي الدرس P044 تعلمت تحليل الريح إلى مكوّنيها. هنا التقنية نفسها: كيف تستعمل الجنيحات (Aileron, ATA 27) ودفة الاتجاه (Rudder, ATA 27) معاً في الإقلاع والاقتراب والملامسة، كما يشرحها AFH ويذكرها IM لطراز 172S، بكلماتنا.",
+   "text_en": "The wind rarely blows exactly down the runway. Many runway loss-of-control accidents happen during takeoff or landing in a crosswind: an airplane that touches down while drifting sideways, a wing lifted by the wind after touchdown, or an airplane veering toward the runway edge.\n\nIn lesson P044 you learned to break the wind down into its two components. Here is the technique itself: how to use the ailerons (ATA 27) and the rudder (ATA 27) together during takeoff, approach and touchdown, as the AFH explains it and the IM describes it for the 172S, in our own words."
   },
   {
    "type": "text",
    "heading": "القرار قبل الحركة",
-   "text": "احسب مكوّن الرياح المستعرضة (Crosswind component) للمدرج الذي ستستعمله. أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) في IM لطراز 172S هي {{fact:wind.max_demo_xwind}}: قيمة اختُبرت بها الطائرة في الاعتماد، لا حد تشغيلي ولا ضمان أنك تستطيعها. ضع لنفسك حداً شخصياً أدنى منها ما دمت تتعلم، ولا ترفعه إلا بعد تدريب مع مدرب. وإن وُجد مدرج يواجه الريح أكثر فاختره."
+   "heading_en": "Decide before you move",
+   "text": "احسب مكوّن الرياح المستعرضة (Crosswind component) للمدرج الذي ستستعمله. أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) في IM لطراز 172S هي {{fact:wind.max_demo_xwind}}: قيمة اختُبرت بها الطائرة في الاعتماد، لا حد تشغيلي ولا ضمان أنك تستطيعها. ضع لنفسك حداً شخصياً أدنى منها ما دمت تتعلم، ولا ترفعه إلا بعد تدريب مع مدرب. وإن وُجد مدرج يواجه الريح أكثر فاختره.",
+   "text_en": "Calculate the crosswind component for the runway you will use. The maximum demonstrated crosswind in the IM for the 172S is {{fact:wind.max_demo_xwind}}: a value the airplane was tested at during certification, not an operating limit and not a guarantee that you can handle it. Set yourself a lower personal limit while you are learning, and raise it only after training with an instructor. If there is a runway more closely aligned with the wind, choose it."
   },
   {
    "type": "diagram",
    "diagram": "crosswind_components",
-   "caption": "الريح بالنسبة إلى المدرج: مكوّن على طوله ومكوّن عمودي عليه يجب تصحيحه بالجنيحات ودفة الاتجاه."
+   "caption": "الريح بالنسبة إلى المدرج: مكوّن على طوله ومكوّن عمودي عليه يجب تصحيحه بالجنيحات ودفة الاتجاه.",
+   "caption_en": "The wind relative to the runway: a component along it and a component perpendicular to it, which must be corrected with the ailerons and the rudder."
   },
   {
    "type": "text",
    "heading": "الإقلاع مع ريح مستعرضة",
-   "text": "في بداية الدرج أدر عجلة التحكم كاملة نحو الريح، فيرتفع الجنيح في جهة الريح ولا ترفع الريح ذلك الجناح. واستعمل الدواسات لتبقى على خط المنتصف، فالطائرة تميل إلى أن تدير مقدمتها نحو الريح (Weathervaning). ومع ازدياد السرعة يقوى أثر الجنيحات، فقلّل إدارتها تدريجياً، وأبقِ منها ما يكفي حتى لا يرتفع الجناح المواجه للريح.\n\nيذكر IM أن الإقلاع في ريح مستعرضة قوية يكون عادة بأقل قلابات يسمح بها طول المدرج، وأن الطائرة تُترك تتسارع إلى سرعة أعلى قليلاً من المعتاد ثم تُرفع عن الأرض بحزم. السبب: لو غادرت الأرض بتردد فقد تنجرف جانباً ثم تلمس المدرج ثانية، فيقع على العجلات حمل جانبي (Side load) قد يضر جهاز الهبوط ويفقدك الاتجاه. وبعد مغادرة الأرض انعطف انعطافاً متناسقاً نحو الريح، واتخذ زاوية تصحيح تُبقيك على امتداد خط منتصف المدرج."
+   "heading_en": "The crosswind takeoff",
+   "text": "في بداية الدرج أدر عجلة التحكم كاملة نحو الريح، فيرتفع الجنيح في جهة الريح ولا ترفع الريح ذلك الجناح. واستعمل الدواسات لتبقى على خط المنتصف، فالطائرة تميل إلى أن تدير مقدمتها نحو الريح (Weathervaning). ومع ازدياد السرعة يقوى أثر الجنيحات، فقلّل إدارتها تدريجياً، وأبقِ منها ما يكفي حتى لا يرتفع الجناح المواجه للريح.\n\nيذكر IM أن الإقلاع في ريح مستعرضة قوية يكون عادة بأقل قلابات يسمح بها طول المدرج، وأن الطائرة تُترك تتسارع إلى سرعة أعلى قليلاً من المعتاد ثم تُرفع عن الأرض بحزم. السبب: لو غادرت الأرض بتردد فقد تنجرف جانباً ثم تلمس المدرج ثانية، فيقع على العجلات حمل جانبي (Side load) قد يضر جهاز الهبوط ويفقدك الاتجاه. وبعد مغادرة الأرض انعطف انعطافاً متناسقاً نحو الريح، واتخذ زاوية تصحيح تُبقيك على امتداد خط منتصف المدرج.",
+   "text_en": "At the start of the roll, turn the control wheel fully into the wind, so the aileron on the upwind side goes up and the wind does not lift that wing. Use the pedals to stay on the centerline, because the airplane tends to turn its nose into the wind (weathervaning). As speed increases the ailerons become more effective, so reduce the deflection gradually, keeping enough of it that the upwind wing does not rise.\n\nThe IM states that a takeoff in a strong crosswind is normally made with the minimum flaps the runway length allows, and that the airplane is allowed to accelerate to a slightly higher speed than normal and is then lifted off positively. The reason: if it leaves the ground hesitantly, it may drift sideways and then touch the runway again, putting a side load on the wheels that can damage the landing gear and cost you directional control. After liftoff, make a coordinated turn into the wind and set a wind correction angle that keeps you on the extended runway centerline."
   },
   {
    "type": "text",
    "heading": "الاقتراب: زاوية التصحيح أو الجناح المنخفض",
-   "text": "في طريقة زاوية التصحيح (Crab method) تدير المقدمة نحو الريح بقدر يلغي الانجراف، فتسير على امتداد المدرج والمقدمة منحرفة عنه. وهي مريحة في الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات بقدر يوقف الانجراف، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. وكثير من الطيارين يجمعون بينهما: زاوية تصحيح في الاقتراب النهائي، ثم الانتقال إلى الجناح المنخفض قبل التسوية (Round out). ويذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم.\n\nفي الريح القوية استعمل أقل قلابات يكفيها طول المدرج، حسب IM. وقد تحس اهتزازاً خفيفاً في دفة الارتفاع إن انزلقت بدواسة كاملة والقلابات فوق {{fact:flaps.setting_20}}، ويذكر IM أن ذلك لا يؤثر على التحكم. ومع الهبّات زِد سرعة الاقتراب بجزء من فرق الهبّات (Gust factor) كما يشرح AFH."
+   "heading_en": "The approach: crab or wing-low",
+   "text": "في طريقة زاوية التصحيح (Crab method) تدير المقدمة نحو الريح بقدر يلغي الانجراف، فتسير على امتداد المدرج والمقدمة منحرفة عنه. وهي مريحة في الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات بقدر يوقف الانجراف، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. وكثير من الطيارين يجمعون بينهما: زاوية تصحيح في الاقتراب النهائي، ثم الانتقال إلى الجناح المنخفض قبل التسوية (Round out). ويذكر IM أن طريقة الجناح المنخفض تعطي أفضل تحكم.\n\nفي الريح القوية استعمل أقل قلابات يكفيها طول المدرج، حسب IM. وقد تحس اهتزازاً خفيفاً في دفة الارتفاع إن انزلقت بدواسة كاملة والقلابات فوق {{fact:flaps.setting_20}}، ويذكر IM أن ذلك لا يؤثر على التحكم. ومع الهبّات زِد سرعة الاقتراب بجزء من فرق الهبّات (Gust factor) كما يشرح AFH.",
+   "text_en": "In the crab method, you turn the nose into the wind enough to cancel the drift, so you track along the extended runway while the nose points off to one side of it. It is comfortable on the approach, but the crab angle must be removed before touchdown.\n\nIn the sideslip, or wing-low, method, you lower the upwind wing with the ailerons enough to stop the drift, and keep the airplane's longitudinal axis parallel to the runway with opposite rudder. Many pilots combine the two: a crab on final approach, then a transition to wing-low before the round out. The IM states that the wing-low method gives the best control.\n\nIn a strong wind, use the minimum flaps the runway length allows, according to the IM. You may feel a slight oscillation in the elevator if you slip with full rudder and the flaps beyond {{fact:flaps.setting_20}}, and the IM states that this does not affect control. In gusts, increase the approach speed by a portion of the gust factor, as the AFH explains."
   },
   {
    "type": "text",
    "heading": "التسوية والملامسة والدرج",
-   "text": "أبقِ الجناح المنخفض أثناء التسوية، وعدّل التصحيح باستمرار: الريح قد تتغير قرب الأرض، والسرعة الأقل تحتاج حركة أكبر من الأسطح للأثر نفسه. تلمس العجلة الرئيسية المواجهة للريح أولاً، ثم الأخرى، ثم العجلة الأمامية. والمهم في لحظة الملامسة: لا انجراف جانبي، ومحور الطائرة موازٍ للمدرج.\n\nبعد الملامسة لا تترك عجلة التحكم: زد إدارتها نحو الريح تدريجياً كلما تباطأت، حتى تصل إلى أقصاها، وحافظ على خط المنتصف بالدواسات. أنزل العجلة الأمامية برفق، وانتبه لوضع الدواستين لحظة ملامستها، فهي تدير العجلة (الدرس P026). واستمر في وضع عجلة التحكم حسب الريح أثناء الدرج (الدرس P073)."
+   "heading_en": "Flare, touchdown and rollout",
+   "text": "أبقِ الجناح المنخفض أثناء التسوية، وعدّل التصحيح باستمرار: الريح قد تتغير قرب الأرض، والسرعة الأقل تحتاج حركة أكبر من الأسطح للأثر نفسه. تلمس العجلة الرئيسية المواجهة للريح أولاً، ثم الأخرى، ثم العجلة الأمامية. والمهم في لحظة الملامسة: لا انجراف جانبي، ومحور الطائرة موازٍ للمدرج.\n\nبعد الملامسة لا تترك عجلة التحكم: زد إدارتها نحو الريح تدريجياً كلما تباطأت، حتى تصل إلى أقصاها، وحافظ على خط المنتصف بالدواسات. أنزل العجلة الأمامية برفق، وانتبه لوضع الدواستين لحظة ملامستها، فهي تدير العجلة (الدرس P026). واستمر في وضع عجلة التحكم حسب الريح أثناء الدرج (الدرس P073).",
+   "text_en": "Keep the wing low during the flare and adjust the correction continuously: the wind may change near the ground, and the lower airspeed needs larger control movements for the same effect. The upwind main wheel touches first, then the other, then the nosewheel. What matters at the moment of touchdown: no sideways drift, and the airplane's longitudinal axis parallel to the runway.\n\nAfter touchdown do not let go of the control wheel: increase the deflection into the wind gradually as you slow down, until it reaches full travel, and keep the centerline with the pedals. Lower the nosewheel gently, and watch where your pedals are at the moment it touches, because they steer the nosewheel (lesson P026). Keep positioning the control wheel for the wind during the rollout (lesson P073)."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيحات ودفة الاتجاه والقلابات وجهاز الهبوط",
+   "label_en": "Show on the airplane: the ailerons, the rudder, the flaps and the landing gear",
    "parts": [
     "aileron",
     "rudder",
@@ -65,6 +85,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم وذراع القلابات وشريط السرعة ومؤشر الموقف",
+   "label_en": "Show in the cockpit: the control wheel, flap lever, airspeed tape and attitude indicator",
    "panel": "nxi",
    "hotspots": [
     "control_wheel",
@@ -77,22 +98,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "حين لا يكفي التصحيح",
-   "text": "إن ضغطت الدواسة حتى نهايتها ولم تستطع إبقاء المحور موازياً للمدرج، أو أدرت الجنيحات كثيراً وما زالت الطائرة تنجرف، فالريح أقوى مما تستطيع الطائرة أو تستطيعه أنت تصحيحه: أعد المحاولة (Go-around) واختر مدرجاً يواجه الريح أكثر أو مطاراً بديلاً. ولا تلمس المدرج والطائرة تنجرف جانباً، فالحمل الجانبي قد يضر جهاز الهبوط ويقود إلى فقد السيطرة على المدرج."
+   "title_en": "When the correction is not enough",
+   "text": "إن ضغطت الدواسة حتى نهايتها ولم تستطع إبقاء المحور موازياً للمدرج، أو أدرت الجنيحات كثيراً وما زالت الطائرة تنجرف، فالريح أقوى مما تستطيع الطائرة أو تستطيعه أنت تصحيحه: أعد المحاولة (Go-around) واختر مدرجاً يواجه الريح أكثر أو مطاراً بديلاً. ولا تلمس المدرج والطائرة تنجرف جانباً، فالحمل الجانبي قد يضر جهاز الهبوط ويقود إلى فقد السيطرة على المدرج.",
+   "text_en": "If you have pressed the pedal to its stop and still cannot keep the longitudinal axis parallel to the runway, or you have a large aileron deflection and the airplane is still drifting, the wind is stronger than the airplane, or you, can correct for: go around and choose a runway more closely aligned with the wind or an alternate airport. Do not touch down while the airplane is drifting sideways: the side load can damage the landing gear and lead to a loss of control on the runway."
   },
   {
    "type": "check",
    "q_ar": "اقتربت بطريقة زاوية التصحيح وريح من اليسار، ونسيت إزالة الزاوية قبل الملامسة. ماذا يحدث؟",
-   "a_ar": "تلمس العجلات المدرج والمحور غير موازٍ لاتجاه الحركة، فيقع حمل جانبي على جهاز الهبوط (Side load) وتنحرف الطائرة. كان يجب أن أوازي المحور بالدواسة وأُميل الجناح الأيسر نحو الريح قبل الملامسة."
+   "q_en": "You flew the approach using the crab method with the wind from the left, and forgot to remove the crab angle before touchdown. What happens?",
+   "a_ar": "تلمس العجلات المدرج والمحور غير موازٍ لاتجاه الحركة، فيقع حمل جانبي على جهاز الهبوط (Side load) وتنحرف الطائرة. كان يجب أن أوازي المحور بالدواسة وأُميل الجناح الأيسر نحو الريح قبل الملامسة.",
+   "a_en": "The wheels touch the runway with the longitudinal axis not parallel to the direction of travel, so a side load falls on the landing gear and the airplane veers. I should have aligned the axis with the rudder and lowered the left wing into the wind before touchdown."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "ترك الجنيحات في الوسط في بداية درج الإقلاع. ورفع الطائرة عن الأرض بتردد فتعود وتلمسه وهي تنجرف. وإبقاء زاوية التصحيح حتى الملامسة. وتقليل الجنيح بعد الملامسة بدل زيادته. والاقتراب بسرعة زائدة كثيراً بلا سبب فيطول الطفو. وحساب سرعة الريح دون زاويتها. والإصرار على الهبوط بعد أن نفد التصحيح."
+   "heading_en": "Common errors",
+   "text": "ترك الجنيحات في الوسط في بداية درج الإقلاع. ورفع الطائرة عن الأرض بتردد فتعود وتلمسه وهي تنجرف. وإبقاء زاوية التصحيح حتى الملامسة. وتقليل الجنيح بعد الملامسة بدل زيادته. والاقتراب بسرعة زائدة كثيراً بلا سبب فيطول الطفو. وحساب سرعة الريح دون زاويتها. والإصرار على الهبوط بعد أن نفد التصحيح.",
+   "text_en": "Leaving the ailerons neutral at the start of the takeoff roll. Lifting the airplane off hesitantly, so it settles back onto the runway while drifting. Keeping the crab angle all the way to touchdown. Reducing aileron after touchdown instead of increasing it. Approaching much too fast for no reason, so the float is long. Considering the wind speed but not its angle. Insisting on landing after running out of correction."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "قرر على الأرض هل الريح ضمن حدودك، والقيمة المثبتة ليست حداً. في الإقلاع: الجنيح كاملاً نحو الريح ثم تقليله مع السرعة، ومغادرة الأرض بحزم، ثم زاوية التصحيح. في الاقتراب: زاوية التصحيح أو الجناح المنخفض أو الجمع بينهما. في الملامسة: لا انجراف والمحور موازٍ للمدرج، ثم زيادة الجنيح نحو الريح حتى تتوقف. وإن نفد التصحيح فأعد المحاولة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "قرر على الأرض هل الريح ضمن حدودك، والقيمة المثبتة ليست حداً. في الإقلاع: الجنيح كاملاً نحو الريح ثم تقليله مع السرعة، ومغادرة الأرض بحزم، ثم زاوية التصحيح. في الاقتراب: زاوية التصحيح أو الجناح المنخفض أو الجمع بينهما. في الملامسة: لا انجراف والمحور موازٍ للمدرج، ثم زيادة الجنيح نحو الريح حتى تتوقف. وإن نفد التصحيح فأعد المحاولة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Decide on the ground whether the wind is within your limits; the demonstrated value is not a limit. On takeoff: full aileron into the wind, reduced as speed builds, a positive liftoff, then a wind correction angle. On the approach: crab, wing-low, or a combination of the two. At touchdown: no drift and the longitudinal axis parallel to the runway, then increase aileron into the wind until you stop. If you run out of correction, go around. Your references are your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -134,58 +163,98 @@
  "quiz": [
   {
    "q_ar": "تبدأ درج الإقلاع والريح المستعرضة من اليسار. كيف تضع عجلة التحكم في البداية؟",
+   "q_en": "You begin the takeoff roll with a crosswind from the left. How do you position the control wheel at the start?",
    "choices_ar": [
     "في الوسط، لأن الجنيحات لا أثر لها على الأرض",
     "مدارة كاملة إلى اليسار نحو الريح، ثم تقلل الإدارة تدريجياً مع ازدياد السرعة",
     "مدارة كاملة إلى اليمين بعيداً عن الريح",
     "مدارة إلى اليسار، وتزيدها تدريجياً مع ازدياد السرعة"
    ],
+   "choices_en": [
+    "Neutral, because the ailerons have no effect on the ground",
+    "Turned fully to the left, into the wind, then reduce the deflection gradually as speed increases",
+    "Turned fully to the right, away from the wind",
+    "Turned to the left, and increased gradually as speed increases"
+   ],
    "answer": 1,
-   "explain_ar": "في بداية الدرج تكون السرعة قليلة والجنيحات ضعيفة الأثر، فتحتاج إدارتها كاملة نحو الريح حتى لا ترفع الريح الجناح الأيسر. ومع ازدياد السرعة يقوى أثرها، فتقلل الإدارة حتى لا تميل الطائرة نحو الريح."
+   "explain_ar": "في بداية الدرج تكون السرعة قليلة والجنيحات ضعيفة الأثر، فتحتاج إدارتها كاملة نحو الريح حتى لا ترفع الريح الجناح الأيسر. ومع ازدياد السرعة يقوى أثرها، فتقلل الإدارة حتى لا تميل الطائرة نحو الريح.",
+   "explain_en": "At the start of the roll the speed is low and the ailerons are not very effective, so you need full deflection into the wind to keep the wind from lifting the left wing. As speed increases they become more effective, so you reduce the deflection to keep the airplane from banking into the wind."
   },
   {
    "q_ar": "لماذا تُترك الطائرة تتسارع قليلاً فوق المعتاد ثم تُرفع بحزم في الإقلاع مع ريح مستعرضة قوية؟",
+   "q_en": "Why is the airplane allowed to accelerate a little beyond the usual speed and then lifted off positively in a strong crosswind takeoff?",
    "choices_ar": [
     "لتوفير الوقود في الصعود",
     "لأن الريح المستعرضة تزيد سرعة الانهيار دائماً",
     "حتى لا تغادر الأرض بتردد ثم تنجرف وتلمسه ثانية، فيقع حمل جانبي على جهاز الهبوط",
     "لأن القلابات لا تعمل في الريح المستعرضة"
    ],
+   "choices_en": [
+    "To save fuel in the climb",
+    "Because a crosswind always increases the stall speed",
+    "So that it does not leave the ground hesitantly, then drift and touch down again, putting a side load on the landing gear",
+    "Because the flaps do not work in a crosswind"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة التي تغادر الأرض بتردد قد تبدأ بالانجراف مع الريح ثم تلمس المدرج ثانية وهي تتحرك جانباً، فيقع حمل جانبي على العجلات وقد تفقد الاتجاه. الخيارات الأخرى لا أساس لها."
+   "explain_ar": "الطائرة التي تغادر الأرض بتردد قد تبدأ بالانجراف مع الريح ثم تلمس المدرج ثانية وهي تتحرك جانباً، فيقع حمل جانبي على العجلات وقد تفقد الاتجاه. الخيارات الأخرى لا أساس لها.",
+   "explain_en": "An airplane that leaves the ground hesitantly may start drifting with the wind and then touch the runway again while moving sideways, putting a side load on the wheels, and you may lose directional control. The other choices have no basis."
   },
   {
    "q_ar": "في الاقتراب بطريقة الجناح المنخفض والريح من اليمين، أي عجلة تلمس المدرج أولاً؟",
+   "q_en": "On a wing-low approach with the wind from the right, which wheel touches the runway first?",
    "choices_ar": [
     "العجلة الرئيسية اليمنى",
     "العجلة الرئيسية اليسرى",
     "العجلة الأمامية",
     "العجلات الثلاث معاً"
    ],
+   "choices_en": [
+    "The right main wheel",
+    "The left main wheel",
+    "The nosewheel",
+    "All three wheels together"
+   ],
    "answer": 0,
-   "explain_ar": "الجناح المواجه للريح، وهو الأيمن هنا، يكون منخفضاً، فتلمس عجلته الرئيسية المدرج أولاً، ثم اليسرى، ثم الأمامية. ملامسة العجلة الأمامية أولاً خطأ في أي هبوط."
+   "explain_ar": "الجناح المواجه للريح، وهو الأيمن هنا، يكون منخفضاً، فتلمس عجلته الرئيسية المدرج أولاً، ثم اليسرى، ثم الأمامية. ملامسة العجلة الأمامية أولاً خطأ في أي هبوط.",
+   "explain_en": "The upwind wing, the right one here, is low, so its main wheel touches the runway first, then the left one, then the nosewheel. Touching down on the nosewheel first is wrong in any landing."
   },
   {
    "q_ar": "بعد الملامسة والريح المستعرضة مستمرة، ماذا تفعل بعجلة التحكم كلما تباطأت الطائرة؟",
+   "q_en": "After touchdown, with the crosswind still blowing, what do you do with the control wheel as the airplane slows down?",
    "choices_ar": [
     "تعيدها إلى الوسط لأن الطائرة على الأرض",
     "تديرها بعيداً عن الريح لتوازن الطائرة",
     "تدفعها إلى الأمام بقوة لتضغط العجلة الأمامية",
     "تزيد إدارتها نحو الريح تدريجياً حتى أقصاها"
    ],
+   "choices_en": [
+    "Return it to neutral, because the airplane is on the ground",
+    "Turn it away from the wind to balance the airplane",
+    "Push it forward hard to load the nosewheel",
+    "Gradually increase its deflection into the wind, up to full travel"
+   ],
    "answer": 3,
-   "explain_ar": "مع التباطؤ يضعف أثر الجنيحات، والريح ما زالت تحاول رفع الجناح المواجه لها، فتحتاج إدارة أكبر نحو الريح. إعادتها إلى الوسط أو إدارتها بعيداً عن الريح يسمح للريح برفع الجناح."
+   "explain_ar": "مع التباطؤ يضعف أثر الجنيحات، والريح ما زالت تحاول رفع الجناح المواجه لها، فتحتاج إدارة أكبر نحو الريح. إعادتها إلى الوسط أو إدارتها بعيداً عن الريح يسمح للريح برفع الجناح.",
+   "explain_en": "As you slow down the ailerons lose effectiveness, while the wind is still trying to lift the upwind wing, so you need more deflection into the wind. Returning the wheel to neutral or turning it away from the wind lets the wind lift the wing."
   },
   {
    "q_ar": "في الاقتراب النهائي ضغطت الدواسة حتى نهايتها ولم تستطع إبقاء المحور موازياً للمدرج. ما القرار؟",
+   "q_en": "On final approach you pressed the pedal to its stop and could not keep the longitudinal axis parallel to the runway. What is the decision?",
    "choices_ar": [
     "تزيد السرعة كثيراً لتقوى الدواسة ثم تهبط",
     "تهبط بزاوية التصحيح كما هي",
     "تعيد المحاولة وتختار مدرجاً يواجه الريح أكثر أو مطاراً بديلاً",
     "تُنزل القلابات كاملة لتقل الريح"
    ],
+   "choices_en": [
+    "Increase the airspeed a lot so the rudder becomes stronger, then land",
+    "Land with the crab angle as it is",
+    "Go around and choose a runway more closely aligned with the wind or an alternate airport",
+    "Extend full flaps so the wind decreases"
+   ],
    "answer": 2,
-   "explain_ar": "الدواسة الكاملة دون محاذاة تعني أن الريح تجاوزت قدرة التصحيح المتاحة. الهبوط بزاوية تصحيح يضع حملاً جانبياً على جهاز الهبوط، والسرعة الزائدة تطيل الطفو ولا تضمن المحاذاة، والقلابات لا تغير الريح."
+   "explain_ar": "الدواسة الكاملة دون محاذاة تعني أن الريح تجاوزت قدرة التصحيح المتاحة. الهبوط بزاوية تصحيح يضع حملاً جانبياً على جهاز الهبوط، والسرعة الزائدة تطيل الطفو ولا تضمن المحاذاة، والقلابات لا تغير الريح.",
+   "explain_en": "Full rudder without alignment means the wind has exceeded the available correction. Landing in a crab puts a side load on the landing gear, excess airspeed lengthens the float and does not guarantee alignment, and the flaps do not change the wind."
   }
  ],
  "sources": [

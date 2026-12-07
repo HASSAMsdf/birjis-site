@@ -6,7 +6,9 @@
  "order": 77,
  "title_ar": "الاقتراب والهبوط العادي",
  "title_en": "Normal approach and landing",
- "acs": ["IV.B"],
+ "acs": [
+  "IV.B"
+ ],
  "level": "intermediate",
  "duration_min": 15,
  "objectives_ar": [
@@ -16,166 +18,332 @@
   "أن يطبّق التسوية والملامسة على العجلتين الرئيسيتين ويحافظ على الاتجاه أثناء الدرج بعد الهبوط.",
   "أن يقرر إعادة المحاولة في وقتها عند اقتراب غير مستقر أو انتفاخ أو ارتداد كبير."
  ],
+ "objectives_en": [
+  "Explain the concept of a stabilized approach and how attitude and power work together to control the glidepath and the airspeed.",
+  "Identify the approach speeds and flap configuration for the 172S, and know that their only reference is the POH for one's own airplane.",
+  "Distinguish the aiming point from the touchdown point, and use the movement of the aiming point in the windshield to correct the path.",
+  "Perform the flare and the touchdown on the main wheels, and maintain directional control during the landing roll.",
+  "Decide on a timely go-around after an unstabilized approach, a balloon or a large bounce."
+ ],
  "summary_ar": "كيف تقترب وتهبط بالطائرة 172S هبوطاً عادياً: من دائرة المطار إلى الاقتراب المستقر ونقطة التصويب، ثم التسوية والملامسة على العجلتين الرئيسيتين، مع الأخطاء الشائعة ومتى تعيد المحاولة.",
+ "summary_en": "How to fly a normal approach and landing in the 172S: from the traffic pattern to a stabilized approach and the aiming point, then the flare and the touchdown on the main wheels, with the common errors and when to go around.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "تخيّل أنك في الضلع الأخير من دائرة المطار (Traffic pattern)، والمدرج أمامك، ومدربك صامت ينتظر قرارك. السرعة منخفضة والارتفاع قليل ومجال الخطأ ضيق. الهبوط الجيد يبدأ قبل المدرج بكثير، حين تضبط السرعة والتهيئة والارتفاع.\n\nنشرح هنا الهبوط العادي في 172S كما تصفه مهمة ACS (Area IV, Task B) وكتاب AFH، بكلماتنا. ما يقيسه الفاحص: الاقتراب المستقر (Stabilized approach)، والملامسة (Touchdown) الهادئة عند النقطة المختارة أو بعدها بقليل، بلا انجراف جانبي وعلى خط منتصف المدرج، وإعادة المحاولة (Go-around) في وقتها إن لم يتحقق ذلك."
+   "heading_en": "Why does this lesson matter?",
+   "text": "تخيّل أنك في الضلع الأخير من دائرة المطار (Traffic pattern)، والمدرج أمامك، ومدربك صامت ينتظر قرارك. السرعة منخفضة والارتفاع قليل ومجال الخطأ ضيق. الهبوط الجيد يبدأ قبل المدرج بكثير، حين تضبط السرعة والتهيئة والارتفاع.\n\nنشرح هنا الهبوط العادي في 172S كما تصفه مهمة ACS (Area IV, Task B) وكتاب AFH، بكلماتنا. ما يقيسه الفاحص: الاقتراب المستقر (Stabilized approach)، والملامسة (Touchdown) الهادئة عند النقطة المختارة أو بعدها بقليل، بلا انجراف جانبي وعلى خط منتصف المدرج، وإعادة المحاولة (Go-around) في وقتها إن لم يتحقق ذلك.",
+   "text_en": "Imagine you are on the last leg of the traffic pattern, the runway is ahead of you, and your instructor is silent, waiting for your decision. The airspeed is low, the altitude is low and the margin for error is narrow. A good landing begins long before the runway, when you set the airspeed, the configuration and the altitude.\n\nHere we explain the normal landing in the 172S as the ACS task (Area IV, Task B) and the AFH describe it, in our own words. What the examiner measures: a stabilized approach, a smooth touchdown at or slightly beyond the chosen point, with no sideways drift and on the runway centerline, and a timely go-around if that is not achieved."
   },
   {
    "type": "text",
    "heading": "من دائرة المطار إلى الاقتراب النهائي",
-   "text": "في الضلع الموازي للمدرج (Downwind) أكمل قائمة ما قبل الهبوط والاتصال اللاسلكي. عند محاذاة نقطة الملامسة تقريباً خفّض القدرة وابدأ النزول، وأنزل القلّابات (Flaps, ATA 27) على مراحل، ولا تُنزل أي مرحلة فوق حدّ سرعتها. كثير من المدارس توزّع المراحل على الضلع الموازي والضلع الأساسي (Base) والاقتراب النهائي (Final approach)؛ اتبع إجراء مدرستك. بعد كل تغيير في القدرة أو القلّابات اضبط لسان الموازنة (Trim tab, ATA 27). وانعطف إلى الاقتراب النهائي في وقته وبميل معتدل، مع حساب أثر الريح.\n\nملاحظة عن الطراز: محرك 172S من نوع IO-360-L2A بحقن الوقود، فلا تسخين للكاربوريتر في قائمته. أما 172N/P فمحركها بكاربوريتر وقد تطلب قائمتها تسخينه، وهذا قيد التحقق؛ ارجع إلى POH طرازك."
+   "heading_en": "From the traffic pattern to final approach",
+   "text": "في الضلع الموازي للمدرج (Downwind) أكمل قائمة ما قبل الهبوط والاتصال اللاسلكي. عند محاذاة نقطة الملامسة تقريباً خفّض القدرة وابدأ النزول، وأنزل القلّابات (Flaps, ATA 27) على مراحل، ولا تُنزل أي مرحلة فوق حدّ سرعتها. كثير من المدارس توزّع المراحل على الضلع الموازي والضلع الأساسي (Base) والاقتراب النهائي (Final approach)؛ اتبع إجراء مدرستك. بعد كل تغيير في القدرة أو القلّابات اضبط لسان الموازنة (Trim tab, ATA 27). وانعطف إلى الاقتراب النهائي في وقته وبميل معتدل، مع حساب أثر الريح.\n\nملاحظة عن الطراز: محرك 172S من نوع IO-360-L2A بحقن الوقود، فلا تسخين للكاربوريتر في قائمته. أما 172N/P فمحركها بكاربوريتر وقد تطلب قائمتها تسخينه، وهذا قيد التحقق؛ ارجع إلى POH طرازك.",
+   "text_en": "On the downwind leg, complete the before-landing checklist and the radio call. When roughly abeam the touchdown point, reduce power and begin the descent, and extend the flaps (ATA 27) in stages, never extending any stage above its speed limit. Many schools spread the stages over the downwind leg, the base leg and the final approach; follow your school's procedure. After every change in power or flaps, adjust the trim tab (ATA 27). Turn onto final approach on time and with a moderate bank, allowing for the effect of the wind.\n\nA note on the model: the 172S engine is a fuel-injected IO-360-L2A, so there is no carburetor heat in its checklist. The 172N/P has a carbureted engine and its checklist may call for carburetor heat; this is still being verified, so refer to the POH for your model."
   },
   {
    "type": "diagram",
    "diagram": "traffic_pattern",
-   "caption": "دائرة المطار: الضلع الموازي ثم الضلع الأساسي ثم الاقتراب النهائي نحو المدرج."
+   "caption": "دائرة المطار: الضلع الموازي ثم الضلع الأساسي ثم الاقتراب النهائي نحو المدرج.",
+   "caption_en": "The traffic pattern: the downwind leg, then the base leg, then the final approach to the runway."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "السرعات والقلّابات في 172S",
-   "text": "حسب دليل المعلومات IM (إصدار 2004): سرعة الاقتراب العادي بلا قلّابات {{fact:speed.approach_noflap}}، وبالقلّابات الكاملة {{fact:speed.approach_flaps30}}. أوضاع القلّابات {{fact:flaps.settings}}، وأقصاها {{fact:flaps.max}}. الوضع الأول لا يُنزل فوق {{fact:speed.vfe_10}}، وما بعده لا يُنزل فوق {{fact:speed.vfe_10_30}}، وهو الحد الأعلى للقوس الأبيض {{fact:speed.arc_white}} على شريط السرعة. هذه الأرقام للتدريب فقط: تحقق دائماً من POH طائرتك، خصوصاً طائرات G1000 NXi."
+   "title_en": "Speeds and flaps in the 172S",
+   "text": "حسب دليل المعلومات IM (إصدار 2004): سرعة الاقتراب العادي بلا قلّابات {{fact:speed.approach_noflap}}، وبالقلّابات الكاملة {{fact:speed.approach_flaps30}}. أوضاع القلّابات {{fact:flaps.settings}}، وأقصاها {{fact:flaps.max}}. الوضع الأول لا يُنزل فوق {{fact:speed.vfe_10}}، وما بعده لا يُنزل فوق {{fact:speed.vfe_10_30}}، وهو الحد الأعلى للقوس الأبيض {{fact:speed.arc_white}} على شريط السرعة. هذه الأرقام للتدريب فقط: تحقق دائماً من POH طائرتك، خصوصاً طائرات G1000 NXi.",
+   "text_en": "According to the Information Manual (IM, 2004 edition): the normal approach speed is {{fact:speed.approach_noflap}} with flaps up and {{fact:speed.approach_flaps30}} with full flaps. The flap settings are {{fact:flaps.settings}}, with a maximum of {{fact:flaps.max}}. The first setting must not be extended above {{fact:speed.vfe_10}}, and the settings after it must not be extended above {{fact:speed.vfe_10_30}}, which is the upper end of the white arc, {{fact:speed.arc_white}}, on the airspeed tape. These numbers are for training only: always check your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "steps",
    "title": "غاية قائمة ما قبل الهبوط (استعمل قائمة POH الفعلية لطائرتك)",
+   "title_en": "The purpose of the before-landing checklist (use the actual POH checklist for your airplane)",
    "items": [
     "المقاعد والأحزمة مثبتة تحسباً لأي حركة مفاجئة.",
     "منتقي الوقود كما تطلب القائمة حتى لا ينقطع الوقود عن المحرك.",
     "الخليط كما تطلب القائمة لتتوفر القدرة الكاملة لإعادة المحاولة.",
     "أضواء الهبوط تعمل لتراك الطائرات الأخرى.",
     "الطيار الآلي، إن وُجد، مفصول في الوقت الذي تحدده القائمة."
+   ],
+   "items_en": [
+    "Seats and seat belts secured in case of any sudden movement.",
+    "Fuel selector as the checklist requires, so the fuel supply to the engine is not interrupted.",
+    "Mixture as the checklist requires, so full power is available for a go-around.",
+    "Landing lights on, so other aircraft can see you.",
+    "Autopilot, if installed, disengaged at the point the checklist specifies."
    ]
   },
   {
    "type": "text",
    "heading": "الاقتراب المستقر ونقطة التصويب",
-   "text": "الاقتراب المستقر يعني أن الطائرة في الاقتراب النهائي على مسار انحدار ثابت نحو نقطة محددة، بسرعة ومعدل نزول ثابتين، وبتهيئة الهبوط النهائية، والتصحيحات صغيرة. اتفق مع مدربك على «بوابة»: ارتفاع يجب أن تكون عنده مستقراً، وإلا فالقرار إعادة المحاولة لا الإصلاح المتأخر. إدارة الطاقة بالتفصيل في الدرس P085.\n\nنقطة التصويب (Aiming point) هي النقطة التي يلتقي فيها مسار انحدارك بالمدرج لو لم تقم بالتسوية (Round out / Flare)، أما الملامسة فتحدث بعدها بقليل. وهذه علامة بصرية يشرحها AFH: إن بقيت نقطة التصويب ثابتة في الزجاج الأمامي فأنت على المسار. وإن صعدت في الزجاج فأنت تنخفض وستلمس الأرض قبلها. وإن نزلت في الزجاج فأنت عالٍ وستتجاوزها.\n\nالوضع والقدرة يعملان معاً: إن كنت عالياً فقلّل القدرة وأخفض الأنف قليلاً. وإن كنت منخفضاً فزد القدرة وارفع الأنف قليلاً. وإن كانت السرعة زائدة والمسار صحيحاً فقلّل القدرة وارفع الأنف قليلاً. وفي الريح العاصفة يذكر AFH إضافة نصف فرق العصف إلى سرعة الاقتراب العادية."
+   "heading_en": "The stabilized approach and the aiming point",
+   "text": "الاقتراب المستقر يعني أن الطائرة في الاقتراب النهائي على مسار انحدار ثابت نحو نقطة محددة، بسرعة ومعدل نزول ثابتين، وبتهيئة الهبوط النهائية، والتصحيحات صغيرة. اتفق مع مدربك على «بوابة»: ارتفاع يجب أن تكون عنده مستقراً، وإلا فالقرار إعادة المحاولة لا الإصلاح المتأخر. إدارة الطاقة بالتفصيل في الدرس P085.\n\nنقطة التصويب (Aiming point) هي النقطة التي يلتقي فيها مسار انحدارك بالمدرج لو لم تقم بالتسوية (Round out / Flare)، أما الملامسة فتحدث بعدها بقليل. وهذه علامة بصرية يشرحها AFH: إن بقيت نقطة التصويب ثابتة في الزجاج الأمامي فأنت على المسار. وإن صعدت في الزجاج فأنت تنخفض وستلمس الأرض قبلها. وإن نزلت في الزجاج فأنت عالٍ وستتجاوزها.\n\nالوضع والقدرة يعملان معاً: إن كنت عالياً فقلّل القدرة وأخفض الأنف قليلاً. وإن كنت منخفضاً فزد القدرة وارفع الأنف قليلاً. وإن كانت السرعة زائدة والمسار صحيحاً فقلّل القدرة وارفع الأنف قليلاً. وفي الريح العاصفة يذكر AFH إضافة نصف فرق العصف إلى سرعة الاقتراب العادية.",
+   "text_en": "A stabilized approach means that on final approach the airplane is on a constant glidepath toward a specific point, at a constant airspeed and rate of descent, in the final landing configuration, with only small corrections. Agree with your instructor on a “gate”: an altitude at which you must be stabilized; otherwise the decision is a go-around, not a late fix. Energy management is covered in detail in lesson P085.\n\nThe aiming point is the point where your glidepath would meet the runway if you did not round out (flare); the touchdown happens a little beyond it. Here is a visual cue the AFH explains: if the aiming point stays fixed in the windshield, you are on the glidepath. If it rises in the windshield, you are getting low and will touch down short of it. If it moves down in the windshield, you are high and will overshoot it.\n\nAttitude and power work together: if you are high, reduce power and lower the nose slightly. If you are low, add power and raise the nose slightly. If the airspeed is high and the path is correct, reduce power and raise the nose slightly. In gusty wind, the AFH mentions adding half the gust factor to the normal approach speed."
   },
   {
    "type": "check",
    "q_ar": "في الاقتراب النهائي ترى نقطة التصويب تنزل تدريجياً نحو أسفل الزجاج الأمامي. ماذا يعني ذلك؟",
-   "a_ar": "أنك أعلى من المسار وستتجاوز النقطة: قلّل القدرة وأخفض الأنف قليلاً مع مراقبة السرعة، أو أعد المحاولة."
+   "q_en": "On final approach you see the aiming point gradually moving down toward the bottom of the windshield. What does that mean?",
+   "a_ar": "أنك أعلى من المسار وستتجاوز النقطة: قلّل القدرة وأخفض الأنف قليلاً مع مراقبة السرعة، أو أعد المحاولة.",
+   "a_en": "You are above the glidepath and will overshoot the point: reduce power and lower the nose slightly while watching the airspeed, or go around."
   },
   {
    "type": "text",
    "heading": "التسوية والملامسة والدرج",
-   "text": "قرب المدرج تبدأ التسوية: ترفع الأنف تدريجياً بدفة الارتفاع (Elevator, ATA 27) لتقليل معدل النزول، وتسحب القدرة إلى الحد الأدنى بهدوء. انقل نظرك نحو الطرف البعيد من المدرج لتقدّر الارتفاع. ويجب أن يناسب رفعُ الأنف معدلَ النزول: الرفع السريع يجعل الطائرة تنتفخ إلى الأعلى، والبطيء يجعلها تصطدم بالأرض.\n\nقرب السطح يظهر التأثير الأرضي (Ground effect): تقل المقاومة المستحثة للجناح، فتطفو الطائرة إن كانت سرعتها زائدة. لا تدفع المقود لتجبرها على النزول، بل حافظ على الوضع وزد السحب تدريجياً.\n\nاجعل الخانق في أدناه لحظة الملامسة، ودع العجلتين الرئيسيتين تسبقان والأنف ما زال مرفوعاً. بهذا الوضع تبلغ الطائرة المدرج في أبطأ ما يمكن، فيقصر الدرج ولا تحتاج إلى فرملة قوية. ولا تستعجل العجلة الأمامية: يبقيها المقود المسحوب في الهواء حتى تهدأ السرعة، ثم أنزلها برفق، فلا يتلقى جهاز الهبوط (Landing gear, ATA 32) في المقدمة ضربة يمكن تجنبها.\n\nبعدها حافظ على خط المنتصف بدواسات دفة الاتجاه (Rudder, ATA 27) والمقود ما زال مسحوباً، واستعمل الفرامل بالقدر اللازم فقط. هذا هو الدرج بعد الهبوط (Landing roll)، وينتهي بالخروج من المدرج وعبور خط الانتظار (انظر الدرس P075)."
+   "heading_en": "Flare, touchdown and rollout",
+   "text": "قرب المدرج تبدأ التسوية: ترفع الأنف تدريجياً بدفة الارتفاع (Elevator, ATA 27) لتقليل معدل النزول، وتسحب القدرة إلى الحد الأدنى بهدوء. انقل نظرك نحو الطرف البعيد من المدرج لتقدّر الارتفاع. ويجب أن يناسب رفعُ الأنف معدلَ النزول: الرفع السريع يجعل الطائرة تنتفخ إلى الأعلى، والبطيء يجعلها تصطدم بالأرض.\n\nقرب السطح يظهر التأثير الأرضي (Ground effect): تقل المقاومة المستحثة للجناح، فتطفو الطائرة إن كانت سرعتها زائدة. لا تدفع المقود لتجبرها على النزول، بل حافظ على الوضع وزد السحب تدريجياً.\n\nاجعل الخانق في أدناه لحظة الملامسة، ودع العجلتين الرئيسيتين تسبقان والأنف ما زال مرفوعاً. بهذا الوضع تبلغ الطائرة المدرج في أبطأ ما يمكن، فيقصر الدرج ولا تحتاج إلى فرملة قوية. ولا تستعجل العجلة الأمامية: يبقيها المقود المسحوب في الهواء حتى تهدأ السرعة، ثم أنزلها برفق، فلا يتلقى جهاز الهبوط (Landing gear, ATA 32) في المقدمة ضربة يمكن تجنبها.\n\nبعدها حافظ على خط المنتصف بدواسات دفة الاتجاه (Rudder, ATA 27) والمقود ما زال مسحوباً، واستعمل الفرامل بالقدر اللازم فقط. هذا هو الدرج بعد الهبوط (Landing roll)، وينتهي بالخروج من المدرج وعبور خط الانتظار (انظر الدرس P075).",
+   "text_en": "Close to the runway the flare begins: you raise the nose gradually with the elevator (ATA 27) to reduce the rate of descent, and smoothly bring the power back to idle. Shift your gaze toward the far end of the runway to judge your height. The rate at which you raise the nose must match the rate of descent: raising it too quickly makes the airplane balloon upward, and too slowly makes it strike the ground.\n\nClose to the surface, ground effect appears: the wing's induced drag decreases, so the airplane floats if its airspeed is too high. Do not push the yoke to force it down; hold the attitude and gradually increase the back pressure.\n\nHave the throttle at idle at the moment of touchdown, and let the two main wheels touch first while the nose is still up. In this attitude the airplane reaches the runway at the slowest possible speed, so the rollout is shorter and you do not need heavy braking. Do not rush the nosewheel: back pressure on the yoke keeps it off the ground until the airspeed decays; then lower it gently, so the nose landing gear (ATA 32) does not take a blow that could be avoided.\n\nAfter that, keep the centerline with the rudder pedals (ATA 27) while the yoke is still held back, and use the brakes only as much as needed. This is the landing roll, and it ends when you exit the runway and cross the holding line (see lesson P075)."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلّابات ودفة الارتفاع ولسان موازنتها وجهاز الهبوط",
-   "parts": ["wing_flaps", "elevator", "elevator_trim_tab", "main_gear_strut", "nose_gear_strut"],
+   "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, and the landing gear",
+   "parts": [
+    "wing_flaps",
+    "elevator",
+    "elevator_trim_tab",
+    "main_gear_strut",
+    "nose_gear_strut"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة وذراع القلّابات والخانق وعجلة الموازنة ومؤشر زاوية الهجوم",
+   "label_en": "Show in the cockpit: the airspeed tape, flap lever, throttle, trim wheel and angle of attack indicator",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "flap_lever_indicator", "throttle", "trim_wheel_indicator", "aoa_indicator"]
+   "hotspots": [
+    "airspeed_tape",
+    "flap_lever_indicator",
+    "throttle",
+    "trim_wheel_indicator",
+    "aoa_indicator"
+   ]
   },
   {
    "type": "callout",
    "tone": "tip",
    "title": "مؤشر زاوية الهجوم والريح",
-   "text": "في طائرات 172S منذ {{fact:cockpit.aoa_since}} مؤشر زاوية الهجوم (Angle of attack) استشاري: يريك الهامش قبل الانهيار الهوائي (Stall)، لكن سرعة الاقتراب تُؤخذ من POH وتُتابَع على شريط السرعة. ويذكر IM أن أقصى ريح مستعرضة مُثبتة {{fact:wind.max_demo_xwind}}، وحدودك الشخصية كطالب قد تكون أقل. تقنية الريح المستعرضة في الدرس P078."
+   "title_en": "The angle of attack indicator and the wind",
+   "text": "في طائرات 172S منذ {{fact:cockpit.aoa_since}} مؤشر زاوية الهجوم (Angle of attack) استشاري: يريك الهامش قبل الانهيار الهوائي (Stall)، لكن سرعة الاقتراب تُؤخذ من POH وتُتابَع على شريط السرعة. ويذكر IM أن أقصى ريح مستعرضة مُثبتة {{fact:wind.max_demo_xwind}}، وحدودك الشخصية كطالب قد تكون أقل. تقنية الريح المستعرضة في الدرس P078.",
+   "text_en": "In 172S airplanes since {{fact:cockpit.aoa_since}}, the angle of attack indicator is advisory: it shows you the margin before a stall, but the approach speed is taken from the POH and followed on the airspeed tape. The IM gives the maximum demonstrated crosswind as {{fact:wind.max_demo_xwind}}, and your personal limits as a student may be lower. Crosswind technique is in lesson P078."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة وتصحيحها",
-   "text": "اقتراب عالٍ أو منخفض: تكشفه حركة نقطة التصويب. صحّح مبكراً بالقدرة والوضع، لا بغوص حاد قرب الأرض.\n\nسرعة زائدة: طفو طويل وملامسة بعيدة. سرعة ناقصة: نزول سريع وهبوط قاسٍ واقتراب من الانهيار الهوائي.\n\nالانتفاخ (Ballooning): رفع الأنف بسرعة أثناء التسوية فتصعد الطائرة. إن كان بسيطاً فثبّت الوضع ودعها تنزل، مع قليل من القدرة إن لزم. وإن كان كبيراً فأعد المحاولة.\n\nالارتداد (Bouncing): ملامسة قاسية ترمي الطائرة إلى الأعلى؛ الكبير منه علاجه إعادة المحاولة فوراً.\n\nالتأرجح الطولي (Porpoising): ملامسة على العجلة الأمامية تتبعها ارتدادات متزايدة، وسببها غالباً سرعة زائدة ووضع منخفض. لا تلاحقها بالمقود؛ أعد المحاولة."
+   "heading_en": "Common errors and how to correct them",
+   "text": "اقتراب عالٍ أو منخفض: تكشفه حركة نقطة التصويب. صحّح مبكراً بالقدرة والوضع، لا بغوص حاد قرب الأرض.\n\nسرعة زائدة: طفو طويل وملامسة بعيدة. سرعة ناقصة: نزول سريع وهبوط قاسٍ واقتراب من الانهيار الهوائي.\n\nالانتفاخ (Ballooning): رفع الأنف بسرعة أثناء التسوية فتصعد الطائرة. إن كان بسيطاً فثبّت الوضع ودعها تنزل، مع قليل من القدرة إن لزم. وإن كان كبيراً فأعد المحاولة.\n\nالارتداد (Bouncing): ملامسة قاسية ترمي الطائرة إلى الأعلى؛ الكبير منه علاجه إعادة المحاولة فوراً.\n\nالتأرجح الطولي (Porpoising): ملامسة على العجلة الأمامية تتبعها ارتدادات متزايدة، وسببها غالباً سرعة زائدة ووضع منخفض. لا تلاحقها بالمقود؛ أعد المحاولة.",
+   "text_en": "A high or low approach: the movement of the aiming point reveals it. Correct early with power and attitude, not with a steep dive close to the ground.\n\nExcess airspeed: a long float and a touchdown far down the runway. Too little airspeed: a rapid descent, a hard landing and getting close to a stall.\n\nBallooning: raising the nose too quickly during the flare, so the airplane climbs. If it is slight, hold the attitude and let the airplane settle, with a little power if needed. If it is large, go around.\n\nBouncing: a hard touchdown that throws the airplane upward; the cure for a large bounce is an immediate go-around.\n\nPorpoising: a touchdown on the nosewheel followed by growing bounces, usually caused by excess airspeed and a low nose attitude. Do not chase it with the yoke; go around."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "إعادة المحاولة خيار دائم",
-   "text": "إعادة المحاولة ليست فشلاً. إن لم يستقر الاقتراب عند البوابة، أو ارتدت الطائرة بقوة، أو ظهر عائق على المدرج، فأعد المحاولة: القدرة الكاملة فوراً؛ ثم القلّابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}؛ ثم القلّابات إلى {{fact:flaps.setting_10}} وتبقى عليه حتى تتجاوز العوائق؛ ثم سحبها كاملة بعد بلوغ ارتفاع آمن وسرعة كافية. التفاصيل في الدرس P084 وقائمة POH لطائرتك. وإن تجاوزت خط المدرج في الانعطاف الأخير فلا تشدّه بدفة الاتجاه: الانعطاف متقاطع الأوامر قرب الأرض وبسرعة منخفضة مقدمة للانهيار الهوائي ثم الدوران اللولبي غير المقصود. صحّح بلطف أو أعد المحاولة."
+   "title_en": "A go-around is always an option",
+   "text": "إعادة المحاولة ليست فشلاً. إن لم يستقر الاقتراب عند البوابة، أو ارتدت الطائرة بقوة، أو ظهر عائق على المدرج، فأعد المحاولة: القدرة الكاملة فوراً؛ ثم القلّابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}؛ ثم القلّابات إلى {{fact:flaps.setting_10}} وتبقى عليه حتى تتجاوز العوائق؛ ثم سحبها كاملة بعد بلوغ ارتفاع آمن وسرعة كافية. التفاصيل في الدرس P084 وقائمة POH لطائرتك. وإن تجاوزت خط المدرج في الانعطاف الأخير فلا تشدّه بدفة الاتجاه: الانعطاف متقاطع الأوامر قرب الأرض وبسرعة منخفضة مقدمة للانهيار الهوائي ثم الدوران اللولبي غير المقصود. صحّح بلطف أو أعد المحاولة.",
+   "text_en": "A go-around is not a failure. If the approach is not stabilized at the gate, or the airplane bounces hard, or an obstruction appears on the runway, go around: full power immediately; then flaps to {{fact:flaps.setting_20}} and climb at {{fact:speed.balked_landing}}; then flaps to {{fact:flaps.setting_10}}, keeping them there until you clear the obstacles; then retract them fully after reaching a safe altitude and sufficient airspeed. The details are in lesson P084 and your airplane's POH checklist. If you overshoot the runway centerline in the final turn, do not tighten the turn with rudder: a cross-controlled turn close to the ground at low airspeed is the prelude to a stall and then an inadvertent spin. Correct gently or go around."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الهبوط الجيد ثمرة اقتراب جيد: تهيئة في وقتها، وسرعة من POH، ونقطة تصويب ثابتة، ثم تسوية متدرجة، وملامسة بلا قدرة على العجلتين الرئيسيتين، وتحكم في الاتجاه حتى تخرج من المدرج. وإن اختل شيء فأعد المحاولة. المرجع دائماً مدربك وPOH طائرتك وأنظمة سلطة الطيران في بلدك."
+   "heading_en": "Summary",
+   "text": "الهبوط الجيد ثمرة اقتراب جيد: تهيئة في وقتها، وسرعة من POH، ونقطة تصويب ثابتة، ثم تسوية متدرجة، وملامسة بلا قدرة على العجلتين الرئيسيتين، وتحكم في الاتجاه حتى تخرج من المدرج. وإن اختل شيء فأعد المحاولة. المرجع دائماً مدربك وPOH طائرتك وأنظمة سلطة الطيران في بلدك.",
+   "text_en": "A good landing is the result of a good approach: timely configuration, an airspeed from the POH, a steady aiming point, then a gradual flare, a power-off touchdown on the main wheels, and directional control until you exit the runway. If anything goes wrong, go around. Your references are always your instructor, your airplane's POH and the regulations of your country's aviation authority."
   }
  ],
- "key_terms": ["final_approach", "stabilized_approach", "aiming_point", "flare", "touchdown", "ground_effect", "landing_roll", "flaps", "trim_tab", "go_around", "stall", "traffic_pattern"],
- "facts_used": ["speed.approach_noflap", "speed.approach_flaps30", "flaps.settings", "flaps.max", "speed.vfe_10", "speed.vfe_10_30", "speed.arc_white", "speed.balked_landing", "flaps.setting_20", "flaps.setting_10", "wind.max_demo_xwind", "cockpit.aoa_since"],
- "parts": ["wing_flaps", "flap_switch_indicator", "elevator", "elevator_trim_tab", "trim_wheel_indicator", "control_wheel", "rudder_pedals", "main_gear_strut", "nose_gear_strut", "disc_brake"],
- "cockpit": ["airspeed_tape", "flap_lever_indicator", "throttle", "mixture", "fuel_selector", "trim_wheel_indicator", "aoa_indicator"],
+ "key_terms": [
+  "final_approach",
+  "stabilized_approach",
+  "aiming_point",
+  "flare",
+  "touchdown",
+  "ground_effect",
+  "landing_roll",
+  "flaps",
+  "trim_tab",
+  "go_around",
+  "stall",
+  "traffic_pattern"
+ ],
+ "facts_used": [
+  "speed.approach_noflap",
+  "speed.approach_flaps30",
+  "flaps.settings",
+  "flaps.max",
+  "speed.vfe_10",
+  "speed.vfe_10_30",
+  "speed.arc_white",
+  "speed.balked_landing",
+  "flaps.setting_20",
+  "flaps.setting_10",
+  "wind.max_demo_xwind",
+  "cockpit.aoa_since"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_switch_indicator",
+  "elevator",
+  "elevator_trim_tab",
+  "trim_wheel_indicator",
+  "control_wheel",
+  "rudder_pedals",
+  "main_gear_strut",
+  "nose_gear_strut",
+  "disc_brake"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "flap_lever_indicator",
+  "throttle",
+  "mixture",
+  "fuel_selector",
+  "trim_wheel_indicator",
+  "aoa_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "في الاقتراب النهائي تلاحظ أن نقطة التصويب تصعد تدريجياً في الزجاج الأمامي. ما معنى ذلك وما التصحيح؟",
+   "q_en": "On final approach you notice the aiming point gradually rising in the windshield. What does that mean, and what is the correction?",
    "choices_ar": [
     "أنت أعلى من المسار؛ قلّل القدرة وأخفض الأنف",
     "أنت منخفض وستلمس الأرض قبل النقطة؛ زد القدرة وارفع الأنف قليلاً",
     "سرعتك زائدة فقط؛ أنزل القلّابات الكاملة فوراً مهما كانت السرعة",
     "لا معنى لها؛ حركة النقطة طبيعية في كل اقتراب"
    ],
+   "choices_en": [
+    "You are above the glidepath; reduce power and lower the nose",
+    "You are low and will touch down short of the point; add power and raise the nose slightly",
+    "Your airspeed is simply too high; extend full flaps immediately, whatever the airspeed",
+    "It means nothing; the point moves on every approach"
+   ],
    "answer": 1,
-   "explain_ar": "النقطة الثابتة في الزجاج تعني أنك على المسار. صعودها يعني أن مسارك الفعلي يلتقي الأرض قبلها، أي أنك تنخفض، فتزيد القدرة وترفع الأنف قليلاً لتحافظ على السرعة. أما إنزال القلّابات فوق حد سرعتها فخطأ في كل الأحوال."
+   "explain_ar": "النقطة الثابتة في الزجاج تعني أنك على المسار. صعودها يعني أن مسارك الفعلي يلتقي الأرض قبلها، أي أنك تنخفض، فتزيد القدرة وترفع الأنف قليلاً لتحافظ على السرعة. أما إنزال القلّابات فوق حد سرعتها فخطأ في كل الأحوال.",
+   "explain_en": "A point that stays fixed in the windshield means you are on the glidepath. If it rises, your actual path meets the ground short of it, which means you are getting low, so you add power and raise the nose slightly to maintain the airspeed. Extending the flaps above their speed limit is wrong in any case."
   },
   {
    "q_ar": "اقتربت بسرعة أعلى من سرعة الاقتراب المحددة وبدأت التسوية فوق المدرج. ما النتيجة المتوقعة؟",
+   "q_en": "You approached faster than the specified approach speed and began the flare over the runway. What is the expected result?",
    "choices_ar": [
     "ملامسة مبكرة قبل نقطة التصويب",
     "انهيار هوائي مفاجئ فوق المدرج",
     "لا فرق، لأن القلّابات تمتص أي سرعة زائدة",
     "طفو طويل في التأثير الأرضي وملامسة بعيدة عن النقطة المختارة"
    ],
+   "choices_en": [
+    "An early touchdown short of the aiming point",
+    "A sudden stall over the runway",
+    "No difference, because the flaps absorb any excess airspeed",
+    "A long float in ground effect and a touchdown far beyond the chosen point"
+   ],
    "answer": 3,
-   "explain_ar": "الطاقة الزائدة يجب أن تُستهلك قبل الملامسة، والتأثير الأرضي يقلل المقاومة المستحثة فتطفو الطائرة. وإن دفعت المقود لتجبرها على النزول فقد تلمس العجلة الأمامية أولاً وتبدأ سلسلة ارتدادات."
+   "explain_ar": "الطاقة الزائدة يجب أن تُستهلك قبل الملامسة، والتأثير الأرضي يقلل المقاومة المستحثة فتطفو الطائرة. وإن دفعت المقود لتجبرها على النزول فقد تلمس العجلة الأمامية أولاً وتبدأ سلسلة ارتدادات.",
+   "explain_en": "The excess energy must be dissipated before touchdown, and ground effect reduces induced drag, so the airplane floats. If you push the yoke to force it down, the nosewheel may touch first and start a series of bounces."
   },
   {
    "q_ar": "لماذا تكون الملامسة العادية في 172S على العجلتين الرئيسيتين أولاً والأنف مرتفع؟",
+   "q_en": "Why is a normal touchdown in the 172S made on the main wheels first, with the nose up?",
    "choices_ar": [
     "لأن الطائرة تبلغ المدرج في أبطأ ما يمكن، فيقصر الدرج وتخف الفرملة، ولا تتلقى العجلة الأمامية الضربة الأولى",
     "لأن العجلة الأمامية لا تتحمل أي وزن على الأرض",
     "لأن الأنف المرتفع يزيد السرعة على المدرج فيسهل التوجيه",
     "لأن الأنف المرتفع يعطي رؤية أوضح للمدرج أمامك"
    ],
+   "choices_en": [
+    "Because the airplane reaches the runway at the slowest possible speed, so the rollout is shorter, less braking is needed, and the nosewheel does not take the first impact",
+    "Because the nosewheel cannot carry any weight on the ground",
+    "Because a high nose increases the speed on the runway, which makes steering easier",
+    "Because a high nose gives a clearer view of the runway ahead"
+   ],
    "answer": 0,
-   "explain_ar": "بالأنف المرتفع والخانق في أدناه تلمس الطائرة المدرج في أبطأ ما يمكن، فيقصر الدرج وتقل الفرملة، ثم تُنزل العجلة الأمامية برفق حين تهدأ السرعة. أما بقية الخيارات فخاطئة: العجلة الأمامية تحمل جزءاً من الوزن على الأرض عادةً، والأنف المرتفع يحجب شيئاً من الرؤية الأمامية ولا يزيد السرعة."
+   "explain_ar": "بالأنف المرتفع والخانق في أدناه تلمس الطائرة المدرج في أبطأ ما يمكن، فيقصر الدرج وتقل الفرملة، ثم تُنزل العجلة الأمامية برفق حين تهدأ السرعة. أما بقية الخيارات فخاطئة: العجلة الأمامية تحمل جزءاً من الوزن على الأرض عادةً، والأنف المرتفع يحجب شيئاً من الرؤية الأمامية ولا يزيد السرعة.",
+   "explain_en": "With the nose up and the throttle at idle, the airplane touches down at the slowest possible speed, so the rollout is shorter and less braking is needed; then the nosewheel is lowered gently once the airspeed decays. The other choices are wrong: the nosewheel normally carries part of the weight on the ground, and a high nose blocks some of the forward view and does not increase speed."
   },
   {
    "q_ar": "بعد ملامسة قاسية ارتدت الطائرة عالياً ولست متأكداً من ارتفاعك. ما التصرف الأسلم؟",
+   "q_en": "After a hard touchdown the airplane bounced high and you are not sure of your height. What is the safest action?",
    "choices_ar": [
     "دفع المقود إلى الأمام لإعادة العجلات إلى المدرج بسرعة",
     "سحب المقود بقوة لمنع الملامسة الثانية",
     "إعادة المحاولة فوراً بالقدرة الكاملة وضبط الوضع",
     "سحب القدرة كلها وانتظار الملامسة التالية"
    ],
+   "choices_en": [
+    "Push the yoke forward to get the wheels back on the runway quickly",
+    "Pull the yoke back hard to prevent a second touchdown",
+    "Go around immediately with full power and set the attitude",
+    "Pull off all the power and wait for the next touchdown"
+   ],
    "answer": 2,
-   "explain_ar": "الارتداد الكبير يضع الطائرة بسرعة منخفضة وعلى ارتفاع غير معروف. دفع المقود يقود إلى التأرجح الطولي، وسحبه بقوة يقرّب الانهيار الهوائي، وسحب القدرة يزيد الملامسة قسوة. القدرة الكاملة وإعادة المحاولة تعيدان لك الطاقة والوقت."
+   "explain_ar": "الارتداد الكبير يضع الطائرة بسرعة منخفضة وعلى ارتفاع غير معروف. دفع المقود يقود إلى التأرجح الطولي، وسحبه بقوة يقرّب الانهيار الهوائي، وسحب القدرة يزيد الملامسة قسوة. القدرة الكاملة وإعادة المحاولة تعيدان لك الطاقة والوقت.",
+   "explain_en": "A large bounce leaves the airplane at low airspeed and at an unknown height. Pushing the yoke leads to porpoising, pulling it back hard brings you closer to a stall, and pulling off the power makes the touchdown harder. Full power and a go-around give you back energy and time."
   },
   {
    "q_ar": "من أين تأخذ سرعة الاقتراب الصحيحة لطائرتك التي تتدرب عليها؟",
+   "q_en": "Where do you get the correct approach speed for the airplane you are training in?",
    "choices_ar": [
     "من هذا الدرس، لأن أرقامه واحدة لكل طائرات 172",
     "من ذاكرة مدرب سابق طار على طراز آخر",
     "من بداية القوس الأخضر على شريط السرعة",
     "من POH الخاص بطائرتك بعينها، مع إجراءات مدرستك"
    ],
+   "choices_en": [
+    "From this lesson, because its numbers are the same for all 172 airplanes",
+    "From the memory of a former instructor who flew another model",
+    "From the bottom of the green arc on the airspeed tape",
+    "From the POH for your specific airplane, together with your school's procedures"
+   ],
    "answer": 3,
-   "explain_ar": "أرقام الدرس مأخوذة من IM إصدار 2004 للتدريب فقط، وقد يختلف دليل الطائرات الأحدث مثل NXi. بداية القوس الأخضر ليست سرعة اقتراب، والمرجع المعتمد هو POH طائرتك بعينها."
+   "explain_ar": "أرقام الدرس مأخوذة من IM إصدار 2004 للتدريب فقط، وقد يختلف دليل الطائرات الأحدث مثل NXi. بداية القوس الأخضر ليست سرعة اقتراب، والمرجع المعتمد هو POH طائرتك بعينها.",
+   "explain_en": "The lesson's numbers come from the 2004 edition of the IM and are for training only, and the manual for newer airplanes such as the NXi may differ. The bottom of the green arc is not an approach speed, and the approved reference is the POH for your specific airplane."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area IV, Task B"},
-  {"id": "AFH", "loc": "Chapter 8"},
-  {"id": "AFH", "loc": "Chapter 9"},
-  {"id": "IM", "loc": "Sections 2, 4"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "ACS",
+   "loc": "Area IV, Task B"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "IM",
+   "loc": "Sections 2, 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {"claim_ar": "إضافة نصف فرق العصف إلى سرعة الاقتراب العادية في الريح العاصفة", "reason": "منسوبة إلى AFH؛ تحقق من النص وموضعه في FAA-H-8083-3C الفصل 9"},
-  {"claim_ar": "سرعات الاقتراب وحدود سرعة إنزال القلّابات وسرعة إعادة المحاولة مأخوذة من IM إصدار 2004", "reason": "تحقق من مطابقتها لـPOH طائرات 172S الحالية بنظام G1000 NXi"},
-  {"claim_ar": "إعادة المحاولة: القدرة الكاملة، ثم القلّابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} حتى تجاوز العوائق، ثم سحبها كاملة بعد بلوغ ارتفاع آمن وسرعة كافية", "reason": "ملخّص بكلماتنا لإجراء الهبوط المرفوض في IM القسم 4؛ يُطابَق مع قائمة POH الحالية (ومنها السرعة المطلوبة قبل السحب الكامل) ومع الدرس P084"},
-  {"claim_ar": "طرازات 172N/P تعمل بمحرك بكاربوريتر، وقد تطلب قائمة ما قبل الهبوط فيها تسخين الكاربوريتر", "reason": "كل ادعاء عن 172N/P needs_review حسب دليل الأسلوب؛ تحقق من POH الطرازين قبل النشر. (طراز محرك 172S مكتوب باسمه، وهذا مسموح)"}
+  {
+   "claim_ar": "إضافة نصف فرق العصف إلى سرعة الاقتراب العادية في الريح العاصفة",
+   "reason": "منسوبة إلى AFH؛ تحقق من النص وموضعه في FAA-H-8083-3C الفصل 9"
+  },
+  {
+   "claim_ar": "سرعات الاقتراب وحدود سرعة إنزال القلّابات وسرعة إعادة المحاولة مأخوذة من IM إصدار 2004",
+   "reason": "تحقق من مطابقتها لـPOH طائرات 172S الحالية بنظام G1000 NXi"
+  },
+  {
+   "claim_ar": "إعادة المحاولة: القدرة الكاملة، ثم القلّابات إلى {{fact:flaps.setting_20}} والصعود بسرعة {{fact:speed.balked_landing}}، ثم إلى {{fact:flaps.setting_10}} حتى تجاوز العوائق، ثم سحبها كاملة بعد بلوغ ارتفاع آمن وسرعة كافية",
+   "reason": "ملخّص بكلماتنا لإجراء الهبوط المرفوض في IM القسم 4؛ يُطابَق مع قائمة POH الحالية (ومنها السرعة المطلوبة قبل السحب الكامل) ومع الدرس P084"
+  },
+  {
+   "claim_ar": "طرازات 172N/P تعمل بمحرك بكاربوريتر، وقد تطلب قائمة ما قبل الهبوط فيها تسخين الكاربوريتر",
+   "reason": "كل ادعاء عن 172N/P needs_review حسب دليل الأسلوب؛ تحقق من POH الطرازين قبل النشر. (طراز محرك 172S مكتوب باسمه، وهذا مسموح)"
+  }
  ],
  "reviewed_by": null,
  "updated": "2026-11-30"
