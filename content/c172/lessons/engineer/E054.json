@@ -75,12 +75,12 @@
     "افحص النير من الداخل والخارج بحثاً عن التآكل حسب نشرة الصانع إن انطبقت على رقم طائرتك، وطبّق نشرات الصانع وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
    ],
    "items_en": [
-    "Turn, push and pull the wheel to the ends of its travel: the movement is smooth, with no friction or binding points, and both wheels move together.",
+    "Turn, push and pull the wheel to the ends of its travel: the movement is smooth, with no rubbing or binding points, and both wheels move together.",
     "Hold the wheel centered and gently move it in every direction, looking for excessive free play (ATA 27) in the bearings or the linkages.",
     "Inspect the tube where it enters the panel: chafing marks, deep scratches or corrosion.",
     "From behind the panel, where accessible: inspect the attachment points, welds and joints for cracks, and inspect the chains and sprockets if fitted.",
     "Make sure the wires of the wheel switches do not chafe or get pulled tight at full travel.",
-    "Inspect the yoke inside and out for corrosion according to the manufacturer's bulletin if it applies to your airplane's serial number, and apply the manufacturer's bulletins and the airworthiness directives that apply to your airplane's serial number."
+    "Inspect the yoke inside and out for corrosion according to the manufacturer's bulletin if it applies to your airplane's serial number, and comply with the manufacturer's bulletins and the airworthiness directives that apply to your airplane's serial number."
    ]
   },
   {
@@ -88,7 +88,7 @@
    "heading": "قفل أدوات التحكم",
    "heading_en": "The control lock",
    "text": "الريح القوية تضرب الأسطح على مصدّاتها حين تكون الطائرة واقفة، فتتلف المصدّات والمفصلات. يصف دليل المعلومات قفلاً بسيطاً: قضيب فولاذي مشكّل يحمل علماً أحمر. يُدخل القضيب في ثقبين متطابقين، أحدهما في أنبوب عجلة الطيار والآخر في الإطار المثبت على اللوحة، فيقفل الدوران والدفع والسحب معاً.\n\nالقفل الداخلي يمسك الجنيحين ودفة الارتفاع فقط. دفة الاتجاه لا تُقفل به؛ في الرياح القوية يُركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) الخارجي. أما العلم فوظيفته أن يُرى: يحمل تحذيراً بإزالة القفل قبل تشغيل المحرك، ويُوضع بحيث يلفت نظر الطيار عند مفتاح الإشعال.",
-   "text_en": "Strong wind slams the surfaces against their stops while the airplane is parked, damaging the stops and the hinges. The Information Manual describes a simple lock: a shaped steel rod carrying a red flag. The rod is inserted through two aligned holes, one in the tube of the pilot's control wheel and the other in the frame fixed to the panel, locking rotation and push-pull together.\n\nThe internal lock holds only the ailerons and the elevator. The rudder is not locked by it; in strong winds, the external rudder gust lock (ATA 10) is installed. As for the flag, its job is to be seen: it carries a warning to remove the lock before starting the engine, and it is placed so that it catches the pilot's eye at the ignition switch."
+   "text_en": "Strong wind slams the surfaces against their stops while the airplane is parked, damaging the stops and the hinges. The Information Manual describes a simple lock: a shaped steel rod carrying a red flag. The rod is inserted through two aligned holes, one in the tube of the pilot's control wheel and the other in the shaft collar fixed to the panel, locking rotation and push-pull together.\n\nThe internal lock holds only the ailerons and the elevator. The rudder is not locked by it; in strong winds, the external rudder gust lock (ATA 10) is installed. As for the flag, its job is to be seen: it carries a warning to remove the lock before starting the engine, and it is placed so that it catches the pilot's eye at the ignition switch."
   },
   {
    "type": "callout",
@@ -103,7 +103,7 @@
    "heading": "فحص القفل نفسه",
    "heading_en": "Inspecting the lock itself",
    "text": "القفل قطعة من الطائرة تُفحص أيضاً: القضيب مستقيم غير منحنٍ، والعلم موجود وكتابته مقروءة، والثقبان في الأنبوب والإطار غير متسعين. الثقب المتسع يسمح للأسطح بالتحرك والضرب رغم القفل. والقفل البديل غير الأصلي قد لا يمسك الأسطح في الوضع الصحيح.",
-   "text_en": "The lock is a part of the airplane and is inspected too: the rod is straight, not bent; the flag is present and its lettering is legible; and the two holes in the tube and the frame are not elongated. An elongated hole lets the surfaces move and slam despite the lock. A non-original substitute lock may not hold the surfaces in the correct position."
+   "text_en": "The lock is a part of the airplane and is inspected too: the rod is straight, not bent; the flag is present and its lettering is legible; and the two holes in the tube and the collar are not elongated. An elongated hole lets the surfaces move and slam despite the lock. A non-original substitute lock may not hold the surfaces in the correct position."
   },
   {
    "type": "check",
@@ -187,7 +187,7 @@
   },
   {
    "q_ar": "وجدت أن الثقب في الإطار الذي يدخله القفل متسع بوضوح. ما المشكلة؟",
-   "q_en": "You found that the hole in the frame that the lock goes into is clearly elongated. What is the problem?",
+   "q_en": "You found that the hole in the collar that the lock goes into is clearly elongated. What is the problem?",
    "choices_ar": [
     "لا مشكلة لأن العلم ظاهر",
     "يصبح القفل صعب الإزالة فقط",
