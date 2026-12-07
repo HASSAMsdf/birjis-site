@@ -222,6 +222,13 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       const plain = ROOT + '/dist/aircraft-atlas.html', trips = [...files.map((f) => ['dist/app/' + f, app[f]]), ...(fs.existsSync(plain) ? [['dist/aircraft-atlas.html', fs.readFileSync(plain, 'utf8')]] : [])]
         .flatMap(([f, t]) => LEAK.tripHits(t).map((h) => `${f}: ${h}`));
       ok(fs.existsSync(plain) && !trips.length, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key (${LEAK.PAID_FIELDS.join(', ')}) in dist/app or dist/aircraft-atlas.html ${trips.slice(0, 3).join(' | ')}`);
+      // the paragraphs above come from the Arabic review book: the English of every kind is probed too (tests/lib/en_probes.cjs: each *_en
+      // sentence of the lessons, the free ones included since this copy carries no lesson text, of the part cards and of the cockpit modes),
+      // in each file as it is, its payloads opened, and its text without tags
+      { const EP = require('./lib/en_probes.cjs')({ free: true }), ET = EP.probes.map((p) => p[2]), raws = [...files.map((f) => ['dist/app/' + f, app[f]]), ...(fs.existsSync(plain) ? [['dist/aircraft-atlas.html', fs.readFileSync(plain, 'utf8')]] : [])];
+        const texts = raws.flatMap(([f, t]) => { const x = LEAK.expand(t); return [[f, x], [f + ' (text)', flat(x)]]; }), hits = LEAK.probeHits(texts.map((x) => x[1]), ET);
+        ok(ET.length > 15000 && ['text_en', 'items_en', 'q_en', 'choices_en', 'explain_en', 'objectives_en', 'description_en', 'inspection_en', 'step_en'].every((k) => EP.kinds.includes(k)) && !hits.length,
+          `dist/app and dist/aircraft-atlas.html hold no paid Cessna English (${ET.length} sentences of ${EP.kinds.length} *_en kinds) ${hits.slice(0, 3).map(([pi, ti]) => `${EP.probes[pi][0]} ${EP.probes[pi][1]} in ${texts[ti][0]}: «${ET[pi].slice(0, 40)}»`).join(' | ')}`); }
       // the markup of the two new pages (their styles hold the site's .badge-draft class, unused), and the app's links
       const markup = (h) => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '');
       const bad = [...['c172.html', 'lessons.html'].filter((f) => /نسخة المراجعة|مسودة|قيد المراجعة|class="badge-draft"|href="index\.html#|href="atlas\.html"/.test(markup(app[f]))),

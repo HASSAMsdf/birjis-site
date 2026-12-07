@@ -2,6 +2,7 @@
 // In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
 import crypto from "node:crypto"; import fs from "node:fs"; import zlib from "node:zlib"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import LEAK from "./lib/leak.cjs";   // the leak tripwires (PLAN 0.1), shared with review_book_test and c172_gen_test
+import enProbes from "./lib/en_probes.cjs";   // the paid English of the Cessna content, every *_en kind, as probes (shared with review_book_test)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
@@ -899,6 +900,15 @@ const ckProbes = []; { const f = path.join(ROOT, "content/c172/cockpit-modes.jso
 { const enL = lessonFiles.filter((lf) => !free.has(path.basename(lf, ".json")) && /"text_en"/.test(fs.readFileSync(lf, "utf8"))).length;
   ok(lessonEnProbes === enL || lessonEnProbes >= enL - 2, `English probes: ${lessonEnProbes} paid lessons with English give a probe sentence (${enL} paid lessons have text_en; the probes run with the Arabic ones below)`); }
 ok(ckProbes.length >= 25, `cockpit mode texts: ${ckProbes.length} probes from content/c172/cockpit-modes.json`);
+// the paid English of every kind, not one first sentence per lesson: each *_en text of the paid lessons (objectives, body texts, headings,
+// lists, labels, captions, checks, quiz questions, choices and explanations), of the part cards' paid sections and of the cockpit modes, cut
+// at its fact tokens and sentence ends (30+ characters, the public ones left out: tests/lib/en_probes.cjs), searched in every file at once
+const EN_P = enProbes(), EN_T = EN_P.probes.map((p) => p[2]);
+{ const want = ["objectives_en", "text_en", "heading_en", "items_en", "title_en", "caption_en", "label_en", "q_en", "a_en", "choices_en", "explain_en", "description_en", "location_en", "inspection_en", "pilot_notes_en", "step_en", "effect_en"];
+  const pr = EN_T.find((t) => t.length > 60 && !/["\\]/.test(t)) || "", inner = JSON.stringify({ x: pr }), pl = `var Q={n:${Buffer.byteLength(inner)},z:"${zlib.deflateRawSync(Buffer.from(inner, "utf8")).toString("base64")}"};`;
+  const hp = LEAK.probeHits(["a free page of the app", LEAK.expand(pl)], EN_T), miss = want.filter((k) => !EN_P.kinds.includes(k));
+  ok(!miss.length && !EN_P.kinds.includes("summary_en") && EN_T.length > 10000 && hp.length >= 1 && hp.every(([, ti]) => ti === 1) && hp.some(([pi]) => EN_T[pi] === pr),
+    `paid English probes: ${EN_T.length} sentences of ${EN_P.kinds.length} kinds (${EN_P.kinds.join(", ")}), every paid kind among them${miss.length ? " (MISSING " + miss.join(", ") + ")" : ""}; one planted inside a compressed payload is found, a free page is clean`); }
 // the tripwire and the lesson, part and cockpit probes over a set of files; returns their expanded texts
 const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 }, pages = files.map((f) => LEAK.expand(fs.readFileSync(f, "utf8"), st)), rel = (i) => path.relative(ROOT, files[i]);
   let trips = 0, leaks = 0, pleaks = 0;
@@ -907,6 +917,8 @@ const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 
   for (const [id, probe] of partProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", id, "in", rel(i)); } });
   let cleaks = 0; for (const probe of ckProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { cleaks++; console.log("LEAK cockpit mode text in", rel(i) + ":", probe.slice(0, 40)); } });
   ok(cleaks === 0, `no paid cockpit-mode text (checklist steps, simulation and failure explanations) in ${where} (${ckProbes.length} probes, ${files.length} files)`);
+  const eh = LEAK.probeHits(pages, EN_T); eh.slice(0, 5).forEach(([pi, ti]) => console.log("LEAK paid English", EN_P.probes[pi][0], EN_P.probes[pi][1], "in", rel(ti) + ":", EN_T[pi].slice(0, 50)));
+  ok(!eh.length, `no paid Cessna English in ${where} (${EN_T.length} sentences of every *_en kind, ${files.length} files)`);
   ok(!trips && !st.failed && st.opened >= minPayloads, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key in ${where} (${files.length} files, ${st.opened} compressed payloads opened${st.failed ? ", " + st.failed + " UNREADABLE" : ""})`);
   ok(pleaks === 0, `no paid part-card text in ${where} (${partProbes.length} probes)`);
   ok(leaks === 0, `no paid lesson text in ${where} (${lessonProbes.length} lessons probed, ${files.length} files)`);
