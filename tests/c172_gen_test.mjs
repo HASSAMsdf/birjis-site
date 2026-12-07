@@ -102,7 +102,7 @@ if (DATA) {
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
   const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours", "hotspots_en"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
-  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "title_en", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
+  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "value_en", "unit_en", "status", "source_id", "title", "title_en", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
   const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots|hotspots_en)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
@@ -116,7 +116,8 @@ if (DATA) {
     ok(same(D.hotspots_en, Object.fromEntries(H.map((h) => [h.id, h.name_en]))), `C7D.hotspots_en = their English names (${Object.keys(D.hotspots_en).length})`); }
   ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]))) && SRC.filter((s) => /[\u0600-\u06FF]/.test(s.title)).every((s) => s.title_en && !/[\u0600-\u06FF]/.test(s.title_en)),
     "C7D.sources = content/sources.json (title, url, license), as site-data.js publishes them; every Arabic title has its English (title_en) for the app's English mode");
-  ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]))), `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, status, source)`);
+  ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, ...(f.value_en != null ? { value_en: f.value_en } : {}), ...(f.unit_en != null ? { unit_en: f.unit_en } : {}), status: f.status, source_id: f.source_id }]))),
+    `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, their English where a fact has it, status, source)`);
   // every number that is not geometry is a facts-map entry: a JSON number only in the geometry or the facts map; a digit in a text only
   // in the catalog/source texts above, or written out from a verified fact (spec values, {{fact:key}} in a function)
   const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots|hotspots_en|tours\.\d+\.([1-3]|5\.\d+\.1))(\.|$)/;   /* a tour's lesson id, titles («IO-360») and catalog part ids */
@@ -165,6 +166,12 @@ if (DATA) {
       `factText: the ${yrs.length} year facts keep their four digits (${out.map(([k, a]) => k + "=" + a).join(", ")}); other numbers keep their grouping`);
     const e1 = C7R.lessonBody(rd("content/c172/lessons/engineer/E001.json"), ctxOf(new Set(), ""));
     ok(/data-k="nxi\.since"[^>]*>2017<\/bdi>/.test(e1) && yrs.every(([k]) => !new RegExp(`data-k="${k.replace(/\./g, "\\.")}"[^>]*>\\d,\\d{3}<`).test(e1)), "E001 shows the year nxi.since as «2017», not «2,017»"); }
+  // a fact whose value is words (esp.introduced «2019 أو 2020», cited by P034's English) reads its value_en in an English text, its Arabic
+  // value in an Arabic one; the app's data carries value_en (an English sentence printed «since 2019 أو 2020» once the fact is verified)
+  { const f = { value: "2019 أو 2020", unit: "", value_en: "2019 or 2020", status: "verified", source_id: "CAP172S" }, F1 = { "esp.introduced": f }, t = "since {{fact:esp.introduced}}";
+    const en = [inline(t, F1, true), C7R.inline(t, F1, true)], ar = [inline(t, F1), C7R.inline(t, F1)];
+    ok(en.every((h) => />2019 or 2020<\/bdi>/.test(h) && !/[؀-ۿ]/.test(h)) && ar.every((h) => />2019 أو 2020<\/bdi>/.test(h)) && FM["esp.introduced"]?.value_en === "2019 or 2020" && C7R.factText({ value: 3, unit: "قدم", unit_en: "ft" }, true) === "3 ft",
+      `factText in English: a worded value reads its value_en (render.mjs and C7R), Arabic keeps the value, the app's facts carry it ${JSON.stringify([en[0], ar[0]])}`); }
 }
 
 // ---- 9: the cockpit file (BIRJIS_CK172), when that target exists

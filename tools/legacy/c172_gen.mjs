@@ -78,7 +78,7 @@
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { factText } from "../../site/v2/render.mjs";
-import { loadFacts, freeLessonIds } from "../pages/paid.mjs";
+import { loadFacts, freeLessonIds, factOut } from "../pages/paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 
@@ -248,7 +248,7 @@ function views(geo, PCAT) {
 }
 async function dataCode() {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], free = freeLessonIds();
-  const FL = loadFacts(), FACTS = Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]));
+  const FL = loadFacts(), FACTS = Object.fromEntries(FL.map((f) => [f.key, factOut(f)]));
   const SRC = rd("content/sources.json"), SOURCES = Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]));
   const card = (id) => { const f = `content/c172/parts/${id}.json`; if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`data: ${f} missing`); return rd(f); };
   const resolve = (t, where) => String(t || "").replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = FACTS[k];

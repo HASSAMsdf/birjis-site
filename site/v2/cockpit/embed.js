@@ -56,8 +56,9 @@ export function mountCockpit(root, opts = {}) {
   const rpmMarks = RED ? [{ v: RED }] : [], turnOf = (rate) => (STD ? rate / STD : 0);
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // {{fact:key}} → «value unit»; a fact still under review shows «قيد التحقق» and no number; an unknown key «؟» (validate:content refuses it).
-  // en: an English text (the English mode's), whose held fact reads "being checked"
-  const factTxt = (s, en) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; if (f) return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
+  // en: an English text (the English mode's), whose held fact reads "being checked" and whose worded value is its English (value_en, unit_en)
+  const factTxt = (s, en) => esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = F[k]; if (f) { const v = en && f.value_en != null ? f.value_en : f.value, u = en && f.unit_en != null ? f.unit_en : f.unit;
+    return `<bdi class="fact">${esc(v)}${u ? (/^°|^%/.test(u) ? "" : " ") + esc(u) : ""}</bdi>`; }
     return FA[k] ? (en ? `<span class="nr" data-k="${esc(k)}" title="This value is being checked against a published source">being checked</span>` : `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>`) : "؟"; });
   // a content text in the language on screen: [html of its English, or of its Arabic, the attributes that mark an Arabic one]
   const ptx = (o, k) => { const [v, a] = pick(o, k); return [factTxt(v, EN && !a), a ? AR : "", a]; };

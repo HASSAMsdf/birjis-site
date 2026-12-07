@@ -113,17 +113,21 @@ if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cock
 // sources stay Arabic) the English is X with its trailing _ar replaced by _en, or X + "_en" (heading -> heading_en, items -> items_en);
 // title_ar / name_ar are not compared: their English (title_en, name_en) is the catalog's, required by the schemas and checked above.
 // Missing: a warning (an error with --en-required). Present: the same list length, the same {{fact:key}} tokens, no Arabic letter, every
-// number in it also in the Arabic (outside the tokens), no TODO / ??? placeholder.
+// number in it also in the Arabic (outside the tokens), no TODO / ??? placeholder, and no token of a fact whose value or unit is Arabic words
+// (esp.introduced «2019 أو 2020») unless the fact gives their English (value_en / unit_en, which render.mjs shows in English).
 const AR_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/, EN_SKIP = new Set(["needs_review", "reviewed_by", "note", "sources", "_comment", "title_ar", "name_ar"]);
 const enKey = (k) => (k.endsWith("_ar") ? k.slice(0, -3) + "_en" : k + "_en");
 const enToks = (s) => (s.match(/\{\{[^}]+\}\}/g) || []).sort().join("|");
 const enNums = (s) => (s.replace(/\{\{[^}]+\}\}/g, "").replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).match(/\d+(?:[.,]\d+)?/g) || []);
 let enMissing = 0, enFields = 0;
-function enParity(doc, where, { err: E = err, warn: W = warn, required = EN_REQUIRED, count = true } = {}) {
+const arFact = (f) => !!f && ((AR_RE.test(String(f.value)) && f.value_en == null) || (AR_RE.test(String(f.unit || "")) && f.unit_en == null));
+for (const f of FACTS) for (const k of ["value_en", "unit_en"]) if (f[k] != null && AR_RE.test(String(f[k]))) err("facts", `${f.key}: ${k} has Arabic letters`);
+function enParity(doc, where, { err: E = err, warn: W = warn, required = EN_REQUIRED, count = true, facts = FK } = {}) {
   const missing = []; let fields = 0; const err = E;
   const one = (p, ar, en) => { fields++;
     if (typeof en !== "string" || !en.trim()) return missing.push(p);
     if (AR_RE.test(en)) err(where, `English with Arabic letters at ${p}: «${en.slice(0, 60)}»`);
+    for (const m of en.matchAll(/\{\{fact:([^}]+)\}\}/g)) if (arFact(facts.get(m[1]))) err(where, `English at ${p} cites {{fact:${m[1]}}}, whose value is Arabic words («${String(facts.get(m[1]).value).slice(0, 30)}»): give the fact value_en / unit_en`);
     if (enToks(ar) !== enToks(en)) err(where, `English fact tokens differ at ${p}: ar[${enToks(ar)}] en[${enToks(en)}]`);
     const arN = new Set(enNums(ar)); for (const n of enNums(en)) if (!arN.has(n)) err(where, `English number ${n} at ${p} is not in the Arabic`);
     if (/TODO|\?\?\?/.test(en)) err(where, `English placeholder left at ${p}`); };
@@ -150,7 +154,11 @@ function enParity(doc, where, { err: E = err, warn: W = warn, required = EN_REQU
   const miss = (required) => { const r = []; enParity({ step_ar: "خطوة" }, "self-test", { err: (w, m) => r.push("E"), warn: (w, m) => r.push("W"), required, count: false }); return r.join(""); };
   if (miss(false) !== "W" || miss(true) !== "E") err("validate-content self-test", "a missing English must be a warning, and an error with --en-required");
   const ok = []; enParity({ q_ar: "كم {{fact:a}} في 100 ساعة؟", q_en: "How much {{fact:a}} in 100 hours?" }, "self-test", { err: (w, m) => ok.push(m), warn: (w, m) => ok.push(m), count: false });
-  if (ok.length) err("validate-content self-test", "the English check flagged a correct translation: " + ok[0]); }
+  if (ok.length) err("validate-content self-test", "the English check flagged a correct translation: " + ok[0]);
+  // a fact whose value is Arabic words, cited in an English text: an error, unless the fact has its English
+  const wf = (f) => { const r = []; enParity({ text: "منذ {{fact:x.y}}", text_en: "Since {{fact:x.y}}" }, "self-test", { err: (w, m) => r.push(m), warn: (w, m) => r.push(m), count: false, facts: new Map([["x.y", f]]) }); return r; };
+  if (!wf({ value: "2019 أو 2020", unit: "" }).some((m) => /value is Arabic words/.test(m)) || wf({ value: "2019 أو 2020", unit: "", value_en: "2019 or 2020" }).length || !wf({ value: 5, unit: "قدم" }).length)
+    err("validate-content self-test", "the English check must refuse a cited fact whose value or unit is Arabic words, and accept it with value_en / unit_en"); }
 if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cockpit.json").hotspots) enParity(h, `c172/cockpit.json ${h.id}`);
 
 // ---- lessons

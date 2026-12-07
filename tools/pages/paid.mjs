@@ -9,6 +9,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const ls = (d) => (fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".json")).sort() : []);
 export function publishDrafts(e = process.env) { return e.PUBLISH_DRAFTS === "true" || ["deploy-preview", "branch-deploy"].includes(e.CONTEXT || ""); }
+// a fact as the bundles carry it (the content function, the app's data, the cockpit): its value and unit, with their English when the value
+// or unit is words (value_en / unit_en: render.mjs factText in English), its status and source
+export const factOut = (f) => ({ value: f.value, unit: f.unit, ...(f.value_en != null ? { value_en: f.value_en } : {}), ...(f.unit_en != null ? { unit_en: f.unit_en } : {}), status: f.status, source_id: f.source_id });
 export function loadFacts() { let F = rd("content/facts/c172s.json"); for (const f of ls("content/facts.d")) for (const x of rd("content/facts.d/" + f)) if (!F.some((y) => y.key === x.key)) F = [...F, x]; return F; }
 export function loadGlossary() { let G = rd("content/glossary.json"); for (const f of ls("content/glossary.d")) for (const x of rd("content/glossary.d/" + f)) if (!G.some((y) => y.id === x.id)) G = [...G, x]; return G; }
 export function loadLessons() { const out = []; for (const t of ["engineer", "pilot"]) for (const f of ls(`content/c172/lessons/${t}`)) out.push(rd(`content/c172/lessons/${t}/${f}`)); return out; }
@@ -34,7 +37,7 @@ export function build(e = process.env) {
   const legacy = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? rd("build/paid/legacy.json") : { sections: [2, 3], hand: {} };
   const ck = loadCockpitModes(), cockpit_modes = cockpitModesPayload(ck);   // lessons and part cards travel whole: their *_en with them
   const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {}, parts: legacy.parts || {}, parts_en: legacy.parts_en || {} },
-    facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
+    facts: Object.fromEntries(facts.map((f) => [f.key, factOut(f)])),
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),
     sources: Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }])) };   // public (C7D, site-data.js); /api/lesson/1 sends the lesson's own
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });

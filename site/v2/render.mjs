@@ -4,8 +4,11 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });   // one number style site-wide: Western digits
 // a year (a whole number from 1900 to 2100 with no unit: nxi.since, cockpit.aoa_since, …) keeps its four digits, never «2,017»
 const isYear = (f) => !f.unit && Number.isInteger(f.value) && f.value >= 1900 && f.value <= 2100;
-export function factText(f) {
+// en: the English text's value (inline's third argument). A fact whose value or unit is words, not a number (esp.introduced «2019 أو
+// 2020»), carries its English as value_en / unit_en (content/facts, validate:content requires them where an English text cites it)
+export function factText(f, en = false) {
   if (!f) return "؟";
+  if (en && (f.value_en != null || f.unit_en != null)) f = { ...f, value: f.value_en ?? f.value, unit: f.unit_en ?? f.unit };
   const v = typeof f.value === "number" ? (isYear(f) ? String(f.value) : NF.format(f.value).replace(/^-/, "−")) : String(f.value);
   if (!f.unit) return v;
   return /^°|^%/.test(f.unit) ? v + f.unit : `${v} ${f.unit}`;
@@ -24,7 +27,7 @@ export function inline(text, facts = {}, en = false) {
   let out = ""; let last = 0;
   for (const m of String(text).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)) {
     out += bidi(text.slice(last, m.index), en); const f = facts[m[1]];
-    out += `<bdi class="fact${f && f.status !== "verified" ? " unverified" : ""}" data-k="${esc(m[1])}" title="${f ? esc(f.source_id) : ""}">${esc(factText(f))}</bdi>`;
+    out += `<bdi class="fact${f && f.status !== "verified" ? " unverified" : ""}" data-k="${esc(m[1])}" title="${f ? esc(f.source_id) : ""}">${esc(factText(f, en))}</bdi>`;
     if (f && f.status === "needs_review") out += en ? `<span class="nr" title="${EN.nrTitle}">${EN.nr}</span>` : `<span class="nr" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>`;
     last = m.index + m[0].length;
   }

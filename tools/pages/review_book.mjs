@@ -20,7 +20,7 @@
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
-import { loadFacts, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
+import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
@@ -262,7 +262,7 @@ const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
 // raw-deflate + base64 payload (n = the JSON's byte count, opened once by the app's dlrUnz), the form tests/lib/leak.cjs opens, so the
 // tripwires would see it if it ever reached a public copy.
 const usedFacts = (docs) => { const k = new Set(); for (const m of JSON.stringify(docs).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)) k.add(m[1]);
-  return Object.fromEntries([...k].filter((x) => FACTS[x]).sort().map((x) => [x, { value: FACTS[x].value, unit: FACTS[x].unit, status: FACTS[x].status, source_id: FACTS[x].source_id }])); };
+  return Object.fromEntries([...k].filter((x) => FACTS[x]).sort().map((x) => [x, factOut(FACTS[x])])); };
 const zpay = (o) => { const raw = Buffer.from(JSON.stringify(o), "utf8"); return { n: raw.length, z: zlib.deflateRawSync(raw, { level: 9 }).toString("base64") }; };
 const RV_LESSONS = {}; for (const t of ["engineer", "pilot"]) for (const c of CAT[t]) { const L = LESSONS[c.id]; if (!L) continue; const { reviewed_by, updated, disclaimer, ...rest } = L; RV_LESSONS[c.id] = rest; }
 const rvTerms = new Set(Object.values(RV_LESSONS).flatMap((L) => L.key_terms || [])), rvSrc = new Set(Object.values(RV_LESSONS).flatMap((L) => (L.sources || []).map((x) => x.id)));
