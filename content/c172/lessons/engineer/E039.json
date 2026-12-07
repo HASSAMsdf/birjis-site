@@ -6,7 +6,9 @@
  "order": 39,
  "title_ar": "هيكل الجناح: العوارض والأضلاع والقشرة",
  "title_en": "Wing structure: spars, ribs, skin (ATA 57)",
- "ata": ["57"],
+ "ata": [
+  "57"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,47 +17,75 @@
   "أن يشرح دور الأضلاع والقشرة والمقويات الطولية وصندوق الالتواء في الجناح.",
   "أن يطبّق تسلسلاً منظماً لفحص الجناح مع مراعاة الخزان المدمج."
  ],
+ "objectives_en": [
+  "Explain the difference between a cantilever wing and a strut-braced wing, and where the 172 wing falls between them.",
+  "Describe the parts of the spar (the two caps and the web) and the load each part carries.",
+  "Explain the role of the ribs, the skin, the stringers and the torque box in the wing.",
+  "Apply an organized sequence for inspecting the wing, taking the integral tank into account."
+ ],
  "summary_ar": "ما داخل جناح سيسنا 172: العارضتان الأمامية والخلفية بشفتيهما وجسدهما، والأضلاع وفتحات التخفيف، والقشرة والمقويات التي تكوّن صندوق الالتواء، والخزان المدمج، وكيف يفحص المهندس الجناح ويقيّم انبعاجاً في حافته الأمامية.",
+ "summary_en": "What is inside the Cessna 172 wing: the front and rear spars with their caps and webs, the ribs and lightening holes, the skin and stringers that form the torque box, and the integral fuel tank, and how the engineer inspects the wing and assesses a dent in its leading edge.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد عاصفة برد جاءتك طائرة 172S وعلى الحافة الأمامية (Leading edge, ATA 57) لجناحيها انبعاجات صغيرة كثيرة. يسأل المالك: هل هي تجميلية؟ لتجيب يجب أن تعرف ما تحت القشرة: أين العوارض، وأين الأضلاع، وما الذي يحمل الحمل في هذه المنطقة. الجناح (Wing, ATA 57) يولّد الرفع، ويحمل الوقود، وتُعلّق عليه أسطح التحكم، وكل ذلك في بنية رقيقة نسبياً."
+   "heading_en": "Why does it matter?",
+   "text": "بعد عاصفة برد جاءتك طائرة 172S وعلى الحافة الأمامية (Leading edge, ATA 57) لجناحيها انبعاجات صغيرة كثيرة. يسأل المالك: هل هي تجميلية؟ لتجيب يجب أن تعرف ما تحت القشرة: أين العوارض، وأين الأضلاع، وما الذي يحمل الحمل في هذه المنطقة. الجناح (Wing, ATA 57) يولّد الرفع، ويحمل الوقود، وتُعلّق عليه أسطح التحكم، وكل ذلك في بنية رقيقة نسبياً.",
+   "text_en": "After a hailstorm, a 172S comes to you with many small dents on the leading edge (ATA 57) of both wings. The owner asks: are they cosmetic? To answer, you must know what is under the skin: where the spars are, where the ribs are, and what carries the load in this area. The wing (ATA 57) produces lift, carries the fuel and holds the control surfaces, all within a relatively thin structure."
   },
   {
    "type": "text",
    "heading": "الجناح المدعوم",
-   "text": "الجناح الكابولي (Cantilever wing, ATA 57) ينقل كل أحماله إلى الجسم عبر جذره، فيحتاج عوارض قوية عند الجذر. أما الجناح المدعوم (Strut-braced wing, ATA 57) فتشاركه دعامة خارجية بين الجناح وأسفل الجسم، فتخف أحمال الانحناء عند الجذر ويمكن أن تكون العوارض أخف.\n\nجناح 172 علوي مدعوم: تُثبت عوارضه عند جذره بالجسم في سقف المقصورة، وتمتد الدعامة من نقطة على الجناح إلى نقطة أسفل الجسم. تفاصيل الوصلات والعارضة العابرة في E040. ويذكر دليل المعلومات أن حمل الجناح، أي الوزن الأقصى مقسوماً على مساحة الجناح، يبلغ {{fact:loading.wing}}."
+   "heading_en": "The strut-braced wing",
+   "text": "الجناح الكابولي (Cantilever wing, ATA 57) ينقل كل أحماله إلى الجسم عبر جذره، فيحتاج عوارض قوية عند الجذر. أما الجناح المدعوم (Strut-braced wing, ATA 57) فتشاركه دعامة خارجية بين الجناح وأسفل الجسم، فتخف أحمال الانحناء عند الجذر ويمكن أن تكون العوارض أخف.\n\nجناح 172 علوي مدعوم: تُثبت عوارضه عند جذره بالجسم في سقف المقصورة، وتمتد الدعامة من نقطة على الجناح إلى نقطة أسفل الجسم. تفاصيل الوصلات والعارضة العابرة في E040. ويذكر دليل المعلومات أن حمل الجناح، أي الوزن الأقصى مقسوماً على مساحة الجناح، يبلغ {{fact:loading.wing}}.",
+   "text_en": "A cantilever wing (ATA 57) transfers all its loads to the fuselage through its root, so it needs strong spars at the root. A strut-braced wing (ATA 57), on the other hand, shares its load with an external strut between the wing and the lower fuselage, so the bending loads at the root are reduced and the spars can be lighter.\n\nThe 172 wing is a strut-braced high wing: its spars are attached at the root to the fuselage in the cabin roof, and the strut runs from a point on the wing to a point on the lower fuselage. The details of the attach fittings and the carry-through spar are in E040. The Information Manual states that the wing loading, that is, the maximum weight divided by the wing area, is {{fact:loading.wing}}."
   },
   {
    "type": "text",
    "heading": "العوارض",
-   "text": "العارضة الرئيسية (Spar, ATA 57) هي العمود الفقري للجناح، تمتد من الجذر نحو الطرف وتحمل الانحناء والقص. تتكون عادة من شفتين، عليا وسفلى، يصل بينهما جسد رقيق. شفة العارضة (Spar cap, ATA 57) تحمل الشد والضغط الناتجين عن الانحناء، وجسد العارضة (Spar web, ATA 57) يحمل القص.\n\nفي جناح 172 عارضتان: العارضة الأمامية خلف الحافة الأمامية، والعارضة الخلفية أمام القلّابات (Flaps, ATA 27) والجُنيح (Aileron, ATA 27). وتُثبت هذه الأسطح بمفصلات وحوامل، فتنتقل أحمالها إلى الهيكل عند العارضة الخلفية."
+   "heading_en": "The spars",
+   "text": "العارضة الرئيسية (Spar, ATA 57) هي العمود الفقري للجناح، تمتد من الجذر نحو الطرف وتحمل الانحناء والقص. تتكون عادة من شفتين، عليا وسفلى، يصل بينهما جسد رقيق. شفة العارضة (Spar cap, ATA 57) تحمل الشد والضغط الناتجين عن الانحناء، وجسد العارضة (Spar web, ATA 57) يحمل القص.\n\nفي جناح 172 عارضتان: العارضة الأمامية خلف الحافة الأمامية، والعارضة الخلفية أمام القلّابات (Flaps, ATA 27) والجُنيح (Aileron, ATA 27). وتُثبت هذه الأسطح بمفصلات وحوامل، فتنتقل أحمالها إلى الهيكل عند العارضة الخلفية.",
+   "text_en": "The spar (ATA 57) is the backbone of the wing: it runs from the root toward the tip and carries bending and shear. It usually consists of two caps, an upper and a lower, joined by a thin web. The spar cap (ATA 57) carries the tension and compression produced by bending, and the spar web (ATA 57) carries the shear.\n\nThe 172 wing has two spars: the front spar behind the leading edge, and the rear spar forward of the flaps (ATA 27) and the aileron (ATA 27). These surfaces are attached with hinges and brackets, so their loads pass into the structure at the rear spar."
   },
   {
    "type": "text",
    "heading": "الأضلاع",
-   "text": "الضلع (Rib, ATA 57) يعطي الجناح شكل المقطع الانسيابي (Airfoil)، ويسند القشرة، وينقل أحمال الهواء منها إلى العوارض. في الجناح أضلاع أمامية صغيرة أمام العارضة الأمامية تشكّل الحافة الأمامية، وأضلاع بين العارضتين، وأضلاع خلفية.\n\nوفي كثير من الأضلاع فتحات تخفيف (Lightening hole, ATA 51) بحواف مثنية: الفتحة تزيل وزناً لا يحتاجه الضلع، والحافة المثنية تعيد إليه صلابته. لا تكبّر فتحة تخفيف ولا تثقب ضلعاً لتمرير سلك دون بيانات."
+   "heading_en": "The ribs",
+   "text": "الضلع (Rib, ATA 57) يعطي الجناح شكل المقطع الانسيابي (Airfoil)، ويسند القشرة، وينقل أحمال الهواء منها إلى العوارض. في الجناح أضلاع أمامية صغيرة أمام العارضة الأمامية تشكّل الحافة الأمامية، وأضلاع بين العارضتين، وأضلاع خلفية.\n\nوفي كثير من الأضلاع فتحات تخفيف (Lightening hole, ATA 51) بحواف مثنية: الفتحة تزيل وزناً لا يحتاجه الضلع، والحافة المثنية تعيد إليه صلابته. لا تكبّر فتحة تخفيف ولا تثقب ضلعاً لتمرير سلك دون بيانات.",
+   "text_en": "The rib (ATA 57) gives the wing its airfoil shape, supports the skin, and transfers air loads from the skin to the spars. The wing has small nose ribs forward of the front spar that form the leading edge, ribs between the two spars, and trailing-edge ribs.\n\nMany ribs have lightening holes (ATA 51) with flanged edges: the hole removes weight the rib does not need, and the flanged edge gives it back its stiffness. Do not enlarge a lightening hole or drill a rib to route a wire without data."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العارضتان والأضلاع والقشرة وطرف الجناح",
-   "parts": ["wing", "front_spar", "rear_spar", "wing_rib", "wing_skin", "wingtip"],
+   "label_en": "Show on the aircraft: the two spars, the ribs, the skin and the wing tip",
+   "parts": [
+    "wing",
+    "front_spar",
+    "rear_spar",
+    "wing_rib",
+    "wing_skin",
+    "wingtip"
+   ],
    "mode": "explode"
   },
   {
    "type": "text",
    "heading": "القشرة والمقويات",
-   "text": "قشرة الجناح صفائح من سبائك الألومنيوم مبرشمة بالعوارض والأضلاع والمقويات الطولية (Stringer, ATA 57). القشرة مع العارضتين تكوّن بنية مغلقة تسمى صندوق الالتواء (Torque box, ATA 57)، تقاوم فتل الجناح. والمقوّي الطولي يمنع القشرة الرقيقة من التجعد تحت الضغط.\n\nلذلك انبعاجات البرد على الحافة الأمامية ليست كلها تجميلية: الحافة جزء من شكل المقطع الذي يولّد الرفع، والانبعاج فوق ضلع أو عارضة قد يخفي ضرراً تحته. يُقاس الضرر ويُقارن بحدود دليل الصيانة الإنشائي، ولا نذكر الحدود هنا."
+   "heading_en": "The skin and stringers",
+   "text": "قشرة الجناح صفائح من سبائك الألومنيوم مبرشمة بالعوارض والأضلاع والمقويات الطولية (Stringer, ATA 57). القشرة مع العارضتين تكوّن بنية مغلقة تسمى صندوق الالتواء (Torque box, ATA 57)، تقاوم فتل الجناح. والمقوّي الطولي يمنع القشرة الرقيقة من التجعد تحت الضغط.\n\nلذلك انبعاجات البرد على الحافة الأمامية ليست كلها تجميلية: الحافة جزء من شكل المقطع الذي يولّد الرفع، والانبعاج فوق ضلع أو عارضة قد يخفي ضرراً تحته. يُقاس الضرر ويُقارن بحدود دليل الصيانة الإنشائي، ولا نذكر الحدود هنا.",
+   "text_en": "The wing skin is aluminum-alloy sheet riveted to the spars, the ribs and the stringers (ATA 57). The skin together with the two spars forms a closed structure called the torque box (ATA 57), which resists twisting of the wing. The stringer keeps the thin skin from wrinkling under compression.\n\nThat is why hail dents on the leading edge are not all cosmetic: the leading edge is part of the airfoil shape that produces lift, and a dent over a rib or a spar may hide damage beneath it. The damage is measured and compared with the limits in the structural repair manual; we do not give the limits here."
   },
   {
    "type": "text",
    "heading": "الوقود داخل الجناح",
-   "text": "في 172S خزان الوقود المدمج (Integral fuel tank, ATA 28) جزء من بنية الجناح نفسها: حيّز بين العوارض والأضلاع مختوم بمانع تسرب، سعته {{fact:fuel.per_tank}} في كل جناح. أي عمل إنشائي في هذه المنطقة يمس الخزان، فيحتاج تفريغ الوقود والتهوية وإعادة الختم حسب الدليل. والبقعة الزرقاء الجافة تحت الجناح قد تدل على تسرب، لأن وقود الطيران منخفض الرصاص مصبوغ بالأزرق.\n\nأما طرف الجناح (Wingtip) فغطاء غير حامل يُثبت بمسامير، وفيه ضوء الموقع (Position light) وضوء الوميض (Strobe light). أما ضوءا الهبوط والدرج فهما في الحافة الأمامية للجناح الأيسر، والمنارة (Beacon) على الزعنفة. يتضرر كثيراً بالاحتكاك في الهنجر، وإصلاحه في E045."
+   "heading_en": "Fuel inside the wing",
+   "text": "في 172S خزان الوقود المدمج (Integral fuel tank, ATA 28) جزء من بنية الجناح نفسها: حيّز بين العوارض والأضلاع مختوم بمانع تسرب، سعته {{fact:fuel.per_tank}} في كل جناح. أي عمل إنشائي في هذه المنطقة يمس الخزان، فيحتاج تفريغ الوقود والتهوية وإعادة الختم حسب الدليل. والبقعة الزرقاء الجافة تحت الجناح قد تدل على تسرب، لأن وقود الطيران منخفض الرصاص مصبوغ بالأزرق.\n\nأما طرف الجناح (Wingtip) فغطاء غير حامل يُثبت بمسامير، وفيه ضوء الموقع (Position light) وضوء الوميض (Strobe light). أما ضوءا الهبوط والدرج فهما في الحافة الأمامية للجناح الأيسر، والمنارة (Beacon) على الزعنفة. يتضرر كثيراً بالاحتكاك في الهنجر، وإصلاحه في E045.",
+   "text_en": "In the 172S, the integral fuel tank (ATA 28) is part of the wing structure itself: a space between the spars and ribs sealed with sealant, with a capacity of {{fact:fuel.per_tank}} in each wing. Any structural work in this area involves the tank, so it requires defueling, ventilation and resealing according to the manual. A dry blue stain under the wing may indicate a leak, because low-lead aviation fuel is dyed blue.\n\nThe wingtip is a non-load-carrying cover attached with screws, and it holds the position light and the strobe light. The landing and taxi lights are in the leading edge of the left wing, and the beacon is on the fin. The wingtip is often damaged by rubbing in the hangar; its repair is covered in E045."
   },
   {
    "type": "steps",
    "title": "تسلسل فحص الجناح",
+   "title_en": "Wing inspection sequence",
    "items": [
     "انظر إلى القشرة العليا والسفلى من زاوية منخفضة مع ضوء مائل، فالتجعد والانبعاج يظهران بالظل.",
     "افحص صفوف البرشام فوق العوارض بحثاً عن البرشام المتحرك والشقوق حول الرؤوس.",
@@ -63,28 +93,44 @@
     "أزل ألواح الوصول التي تحددها قائمة الفحص، وانظر إلى العوارض والأضلاع وحوامل المفصلات بحثاً عن الشقوق والتآكل.",
     "تأكد أن فتحات التصريف مفتوحة، وابحث عن آثار وقود حول الخزان.",
     "سجّل كل ضرر بموقعه، ثم قيّمه بدليل الصيانة الإنشائي."
+   ],
+   "items_en": [
+    "Look at the upper and lower skin from a low angle with oblique light; wrinkles and dents show up as shadows.",
+    "Inspect the rivet rows over the spars for working rivets and for cracks around the heads.",
+    "Inspect the leading edge for hail and impact dents, and locate each dent relative to the ribs.",
+    "Remove the access panels called for by the inspection checklist, and examine the spars, ribs and hinge brackets for cracks and corrosion.",
+    "Make sure the drain holes are open, and look for traces of fuel around the tank.",
+    "Record each damage with its location, then assess it with the structural repair manual."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الجناح خزان وقود",
-   "text": "لا تثقب ولا تسخّن ولا تبرشم قرب الخزان قبل تفريغه وتهويته حسب الدليل؛ بخار الوقود قابل للانفجار. استعمل سلماً أو منصة ثابتة، ولا تتكئ على الحافة الأمامية أو طرف الجناح. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "The wing is a fuel tank",
+   "text": "لا تثقب ولا تسخّن ولا تبرشم قرب الخزان قبل تفريغه وتهويته حسب الدليل؛ بخار الوقود قابل للانفجار. استعمل سلماً أو منصة ثابتة، ولا تتكئ على الحافة الأمامية أو طرف الجناح. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Do not drill, heat or rivet near the tank before it has been defueled and ventilated according to the manual; fuel vapor is explosive. Use a ladder or a stable platform, and do not lean on the leading edge or the wing tip. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "انبعاج صغير في الحافة الأمامية يقع تماماً فوق ضلع أمامي. هل تحكم عليه كما تحكم على انبعاج بالحجم نفسه بين ضلعين؟",
-   "a_ar": "لا. الانبعاج فوق الضلع قد يعني أن الضلع نفسه انثنى أو تشقق. أفحص ما تحته، وأقيس الضرر مقابل حدود الدليل لهذا الموقع."
+   "q_en": "A small dent in the leading edge sits exactly over a nose rib. Do you judge it the same way as a dent of the same size between two ribs?",
+   "a_ar": "لا. الانبعاج فوق الضلع قد يعني أن الضلع نفسه انثنى أو تشقق. أفحص ما تحته، وأقيس الضرر مقابل حدود الدليل لهذا الموقع.",
+   "a_en": "No. A dent over the rib may mean that the rib itself has bent or cracked. I inspect what is underneath and measure the damage against the manual's limits for that location."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار كل انبعاج في الحافة الأمامية تجميلياً.\n\nثانياً: الفحص من الخارج دون فتح ألواح الوصول.\n\nثالثاً: الثقب في منطقة الخزان دون تفريغ وتهوية.\n\nرابعاً: إهمال حوامل مفصلات الجنيح والقلابات، وهي التي تنقل أحمال الأسطح إلى الهيكل."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار كل انبعاج في الحافة الأمامية تجميلياً.\n\nثانياً: الفحص من الخارج دون فتح ألواح الوصول.\n\nثالثاً: الثقب في منطقة الخزان دون تفريغ وتهوية.\n\nرابعاً: إهمال حوامل مفصلات الجنيح والقلابات، وهي التي تنقل أحمال الأسطح إلى الهيكل.",
+   "text_en": "First: treating every dent in the leading edge as cosmetic.\n\nSecond: inspecting from the outside without opening the access panels.\n\nThird: drilling in the tank area without defueling and ventilating.\n\nFourth: ignoring the aileron and flap hinge brackets, which are what transfer the surface loads to the structure."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "جناح 172 مدعوم بدعامة، وفيه عارضتان تحملان الانحناء بشفتيهما والقص بجسديهما، وأضلاع تعطي الشكل وتنقل الحمل، وقشرة ومقويات تكوّن مع العارضتين صندوق الالتواء. وفي داخله خزان مدمج. افحصه بالضوء المائل ومن ألواح الوصول، وقيّم كل ضرر بموقعه وببيانات الصانع."
+   "heading_en": "Summary",
+   "text": "جناح 172 مدعوم بدعامة، وفيه عارضتان تحملان الانحناء بشفتيهما والقص بجسديهما، وأضلاع تعطي الشكل وتنقل الحمل، وقشرة ومقويات تكوّن مع العارضتين صندوق الالتواء. وفي داخله خزان مدمج. افحصه بالضوء المائل ومن ألواح الوصول، وقيّم كل ضرر بموقعه وببيانات الصانع.",
+   "text_en": "The 172 wing is braced by a strut. It has two spars that carry bending in their caps and shear in their webs, ribs that give the shape and transfer the load, and a skin and stringers that form the torque box together with the two spars. Inside it is an integral tank. Inspect it with oblique light and through the access panels, and assess each damage by its location and with the manufacturer's data."
   }
  ],
  "key_terms": [
@@ -105,69 +151,129 @@
   "loading.wing",
   "fuel.per_tank"
  ],
- "parts": ["wing", "front_spar", "rear_spar", "wing_rib", "wing_skin", "wingtip", "wing_strut", "fuel_tank", "aileron", "wing_flaps"],
+ "parts": [
+  "wing",
+  "front_spar",
+  "rear_spar",
+  "wing_rib",
+  "wing_skin",
+  "wingtip",
+  "wing_strut",
+  "fuel_tank",
+  "aileron",
+  "wing_flaps"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "في عارضة الجناح، أي جزء يحمل أساساً الشد والضغط الناتجين عن الانحناء؟",
+   "q_en": "In a wing spar, which part mainly carries the tension and compression produced by bending?",
    "choices_ar": [
     "جسد العارضة",
     "شفتا العارضة",
     "فتحات التخفيف في الأضلاع",
     "مانع التسرب في الخزان"
    ],
+   "choices_en": [
+    "The spar web",
+    "The spar caps",
+    "The lightening holes in the ribs",
+    "The sealant in the tank"
+   ],
    "answer": 1,
-   "explain_ar": "الانحناء يشد إحدى الشفتين ويضغط الأخرى، أما الجسد الذي يصل بينهما فيحمل القص."
+   "explain_ar": "الانحناء يشد إحدى الشفتين ويضغط الأخرى، أما الجسد الذي يصل بينهما فيحمل القص.",
+   "explain_en": "Bending puts one cap in tension and the other in compression, while the web that joins them carries the shear."
   },
   {
    "q_ar": "ما فائدة الحافة المثنية حول فتحة التخفيف في الضلع؟",
+   "q_en": "What is the purpose of the flanged edge around a lightening hole in a rib?",
    "choices_ar": [
     "تعيد للضلع صلابته بعد إزالة المعدن",
     "تمنع الوقود من المرور بين أجزاء الخزان",
     "تزيد وزن الضلع لموازنة الجناح",
     "تحمي الأسلاك المارة من الاحتكاك"
    ],
+   "choices_en": [
+    "It restores the rib's stiffness after the metal is removed",
+    "It keeps fuel from passing between the parts of the tank",
+    "It adds weight to the rib to balance the wing",
+    "It protects wires passing through from chafing"
+   ],
    "answer": 0,
-   "explain_ar": "الفتحة تخفف الوزن، والحافة المثنية تعيد الصلابة التي فقدها الضلع. ولا يعني وجود الفتحة أنها مخصصة لتمرير الأسلاك، فذلك يحتاج بيانات."
+   "explain_ar": "الفتحة تخفف الوزن، والحافة المثنية تعيد الصلابة التي فقدها الضلع. ولا يعني وجود الفتحة أنها مخصصة لتمرير الأسلاك، فذلك يحتاج بيانات.",
+   "explain_en": "The hole saves weight, and the flanged edge restores the stiffness the rib lost. The hole does not mean it is intended for routing wires; that requires data."
   },
   {
    "q_ar": "لماذا يمكن أن تكون عوارض جناح 172 المدعوم أخف من عوارض جناح كابولي مماثل؟",
+   "q_en": "Why can the spars of the strut-braced 172 wing be lighter than those of a similar cantilever wing?",
    "choices_ar": [
     "لأن الجناح المدعوم لا يحمل وقوداً",
     "لأن الأضلاع تحمل كل الانحناء بدل العوارض",
     "لأن الدعامة تشارك في حمل الجناح فتخف أحمال الانحناء عند الجذر",
     "لأن القشرة فيه لا تحمل أي حمل"
    ],
+   "choices_en": [
+    "Because the strut-braced wing carries no fuel",
+    "Because the ribs carry all the bending instead of the spars",
+    "Because the strut shares the wing load, so the bending loads at the root are reduced",
+    "Because its skin carries no load at all"
+   ],
    "answer": 2,
-   "explain_ar": "الدعامة تنقل جزءاً من حمل الجناح مباشرة إلى أسفل الجسم، فلا يتحمل الجذر وحده كل الانحناء كما في الجناح الكابولي."
+   "explain_ar": "الدعامة تنقل جزءاً من حمل الجناح مباشرة إلى أسفل الجسم، فلا يتحمل الجذر وحده كل الانحناء كما في الجناح الكابولي.",
+   "explain_en": "The strut transfers part of the wing load directly to the lower fuselage, so the root does not carry all the bending by itself as in a cantilever wing."
   },
   {
    "q_ar": "تريد إصلاح شق في ضلع داخل منطقة الخزان المدمج. ما الخطوة التي لا تُتجاوز قبل الثقب؟",
+   "q_en": "You want to repair a crack in a rib inside the integral tank area. Which step must not be skipped before drilling?",
    "choices_ar": [
     "طلاء المنطقة بطلاء أساسي",
     "فك الجنيح من الجناح",
     "ملء الخزان لطرد الهواء منه",
     "تفريغ الوقود وتهوية الخزان حسب الدليل"
    ],
+   "choices_en": [
+    "Painting the area with primer",
+    "Removing the aileron from the wing",
+    "Filling the tank to drive the air out of it",
+    "Defueling and ventilating the tank according to the manual"
+   ],
    "answer": 3,
-   "explain_ar": "بخار الوقود في خزان فارغ أو ممتلئ جزئياً قابل للانفجار، والثقب والبرشمة يولّدان حرارة وشرراً. التفريغ والتهوية حسب الدليل يسبقان أي عمل."
+   "explain_ar": "بخار الوقود في خزان فارغ أو ممتلئ جزئياً قابل للانفجار، والثقب والبرشمة يولّدان حرارة وشرراً. التفريغ والتهوية حسب الدليل يسبقان أي عمل.",
+   "explain_en": "Fuel vapor in an empty or partly full tank is explosive, and drilling and riveting produce heat and sparks. Defueling and ventilation according to the manual come before any work."
   },
   {
    "q_ar": "ما المقصود بصندوق الالتواء في الجناح؟",
+   "q_en": "What is meant by the torque box of the wing?",
    "choices_ar": [
     "صندوق أدوات يُحفظ في الجناح",
     "البنية المغلقة من القشرة والعارضتين التي تقاوم فتل الجناح",
     "الغطاء الانسيابي على طرف الجناح",
     "الحيّز الذي تُثبت فيه أضواء الطائرة"
    ],
+   "choices_en": [
+    "A toolbox kept in the wing",
+    "The closed structure of skin and the two spars that resists twisting of the wing",
+    "The fairing on the wing tip",
+    "The space where the aircraft lights are mounted"
+   ],
    "answer": 1,
-   "explain_ar": "القشرة المبرشمة بالعارضتين تكوّن مقطعاً مغلقاً صلباً ضد الالتواء، ولهذا فالضرر في القشرة يؤثر في صلابة الجناح كله."
+   "explain_ar": "القشرة المبرشمة بالعارضتين تكوّن مقطعاً مغلقاً صلباً ضد الالتواء، ولهذا فالضرر في القشرة يؤثر في صلابة الجناح كله.",
+   "explain_en": "The skin riveted to the two spars forms a closed section that is stiff in torsion, which is why damage to the skin affects the stiffness of the whole wing."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "AC43.13", "loc": "Chapter 4"},
-  {"id": "IM", "loc": "Section 1, Section 7"}
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

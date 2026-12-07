@@ -6,7 +6,9 @@
  "order": 41,
  "title_ar": "جسم الطائرة والحواجز ومخروط الذيل",
  "title_en": "Fuselage, bulkheads and tailcone (ATA 53)",
- "ata": ["53"],
+ "ata": [
+  "53"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -15,42 +17,69 @@
   "أن يميّز أثر الفتحات والثقوب على القشرة الحاملة، ودور ألواح التقوية.",
   "أن يطبّق تسلسلاً لفحص الجسم ومخروط الذيل، خصوصاً بعد اصطدام الذيل بالأرض."
  ],
+ "objectives_en": [
+  "Describe the sections of the 172 fuselage from the firewall to the tailcone, and locate positions on it by stations.",
+  "Explain the role of the bulkheads, formers and stringers in the tailcone, and why the aft bulkheads are critical.",
+  "Recognize the effect of cutouts and holes on the stressed skin, and the role of doublers.",
+  "Apply a sequence for inspecting the fuselage and the tailcone, especially after a tail strike."
+ ],
  "summary_ar": "بنية جسم سيسنا 172: حجرة المحرك والمقصورة ومخروط الذيل، والحواجز التي تحمل أحمال الذيل والمقويات الطولية والقشرة، والفتحات وألواح التقوية، ومناطق التآكل في البطن، وكيف يفحص المهندس الجسم بعد اصطدام الذيل بالمدرج.",
+ "summary_en": "The structure of the Cessna 172 fuselage: the engine compartment, the cabin and the tailcone, the bulkheads that carry the tail loads, the stringers and the skin, the cutouts and doublers, and the corrosion areas in the belly, and how the engineer inspects the fuselage after the tail strikes the runway.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في تدريب على الهبوط رفع طالب الأنف كثيراً في التسوية، فلمس أسفل الذيل المدرج. لم يسمع إلا صوتاً خفيفاً، ورأى خدشاً تحت مخروط الذيل (Tailcone, ATA 53). لكن الصدمة قد تنتقل إلى حواجز داخلية لا تُرى من الخارج، وهذه الحواجز تحمل المثبتين وأسطح الذيل. فهم جسم الطائرة يعلّمك أين تنظر بعد حادث كهذا."
+   "heading_en": "Why does it matter?",
+   "text": "في تدريب على الهبوط رفع طالب الأنف كثيراً في التسوية، فلمس أسفل الذيل المدرج. لم يسمع إلا صوتاً خفيفاً، ورأى خدشاً تحت مخروط الذيل (Tailcone, ATA 53). لكن الصدمة قد تنتقل إلى حواجز داخلية لا تُرى من الخارج، وهذه الحواجز تحمل المثبتين وأسطح الذيل. فهم جسم الطائرة يعلّمك أين تنظر بعد حادث كهذا.",
+   "text_en": "During landing practice, a student raised the nose too much in the flare, and the underside of the tail touched the runway. He heard only a light noise and saw a scrape under the tailcone (ATA 53). But the impact may travel to internal bulkheads that cannot be seen from the outside, and these bulkheads carry the two stabilizers and the tail surfaces. Understanding the fuselage teaches you where to look after an incident like this."
   },
   {
    "type": "text",
    "heading": "أقسام جسم 172",
-   "text": "جسم الطائرة (Fuselage, ATA 53) في 172S شبه أحادي القشرة، ويمكن تقسيمه إلى ثلاثة أجزاء. في الأمام حجرة المحرك، يفصلها عن المقصورة الجدار الناري (Firewall, ATA 53) الذي تُثبت عليه قاعدة المحرك. ثم المقصورة بأبوابها ونوافذها ومقاعدها وأرضيتها وحجرة الأمتعة. ثم مخروط الذيل الذي يضيق نحو الخلف ويحمل مجموعة الذيل (Empennage, ATA 55).\n\nتُعرّف المواقع على طول الجسم بالمحطة (Station, ATA 06) كما في E020. مثلاً يذكر دليل المعلومات أن منطقة الأمتعة الأولى بين المحطتين {{fact:bag.area1_stations}} وحدها {{fact:bag.area1_max}}، والثانية بين المحطتين {{fact:bag.area2_stations}} وحدها {{fact:bag.area2_max}}، ومجموعهما لا يتجاوز {{fact:bag.total_max}}. هذه الحدود لا تخص مركز الثقل وحده، بل تعكس أيضاً ما تتحمله الأرضية وبنيتها."
+   "heading_en": "Sections of the 172 fuselage",
+   "text": "جسم الطائرة (Fuselage, ATA 53) في 172S شبه أحادي القشرة، ويمكن تقسيمه إلى ثلاثة أجزاء. في الأمام حجرة المحرك، يفصلها عن المقصورة الجدار الناري (Firewall, ATA 53) الذي تُثبت عليه قاعدة المحرك. ثم المقصورة بأبوابها ونوافذها ومقاعدها وأرضيتها وحجرة الأمتعة. ثم مخروط الذيل الذي يضيق نحو الخلف ويحمل مجموعة الذيل (Empennage, ATA 55).\n\nتُعرّف المواقع على طول الجسم بالمحطة (Station, ATA 06) كما في E020. مثلاً يذكر دليل المعلومات أن منطقة الأمتعة الأولى بين المحطتين {{fact:bag.area1_stations}} وحدها {{fact:bag.area1_max}}، والثانية بين المحطتين {{fact:bag.area2_stations}} وحدها {{fact:bag.area2_max}}، ومجموعهما لا يتجاوز {{fact:bag.total_max}}. هذه الحدود لا تخص مركز الثقل وحده، بل تعكس أيضاً ما تتحمله الأرضية وبنيتها.",
+   "text_en": "The fuselage (ATA 53) of the 172S is semi-monocoque and can be divided into three parts. At the front is the engine compartment, separated from the cabin by the firewall (ATA 53), to which the engine mount is attached. Then comes the cabin, with its doors, windows, seats, floor and baggage compartment. Then the tailcone, which tapers toward the rear and carries the empennage (ATA 55).\n\nPositions along the fuselage are defined by station (ATA 06), as in E020. For example, the Information Manual states that the first baggage area is between stations {{fact:bag.area1_stations}} with a limit of {{fact:bag.area1_max}}, and the second is between stations {{fact:bag.area2_stations}} with a limit of {{fact:bag.area2_max}}, and the two together must not exceed {{fact:bag.total_max}}. These limits are not only about the center of gravity; they also reflect what the floor and its structure can bear."
   },
   {
    "type": "text",
    "heading": "الحواجز والإطارات",
-   "text": "في المقصورة تحمل الحواجز (Bulkhead, ATA 53) والإطارات المشكِّلة (Former, ATA 53) أحمالاً مركّزة: الجدار الناري في الأمام، وقوائم الأبواب القريبة من وصلات الجناح، وبنية الأرضية فوق جهاز الهبوط الرئيسي.\n\nوفي مخروط الذيل تتتابع حواجز يصغر مقطعها نحو الخلف، تربط بينها المقويات الطولية (Stringer, ATA 53) والقشرة. الحواجز الخلفية أقواها، لأن عليها نقاط تثبيت المثبت الأفقي (Horizontal stabilizer, ATA 55) والمثبت العمودي (Vertical stabilizer, ATA 55)، ومنها تدخل أحمال الذيل إلى الجسم.\n\nوداخل مخروط الذيل تمر كابلات دفتي الارتفاع والاتجاه ولسان الموازنة على بكرات وأدلة. لذلك قد يمس الضرر في حاجز (Bulkhead) خلفي هذه الكابلات أيضاً."
+   "heading_en": "Bulkheads and formers",
+   "text": "في المقصورة تحمل الحواجز (Bulkhead, ATA 53) والإطارات المشكِّلة (Former, ATA 53) أحمالاً مركّزة: الجدار الناري في الأمام، وقوائم الأبواب القريبة من وصلات الجناح، وبنية الأرضية فوق جهاز الهبوط الرئيسي.\n\nوفي مخروط الذيل تتتابع حواجز يصغر مقطعها نحو الخلف، تربط بينها المقويات الطولية (Stringer, ATA 53) والقشرة. الحواجز الخلفية أقواها، لأن عليها نقاط تثبيت المثبت الأفقي (Horizontal stabilizer, ATA 55) والمثبت العمودي (Vertical stabilizer, ATA 55)، ومنها تدخل أحمال الذيل إلى الجسم.\n\nوداخل مخروط الذيل تمر كابلات دفتي الارتفاع والاتجاه ولسان الموازنة على بكرات وأدلة. لذلك قد يمس الضرر في حاجز (Bulkhead) خلفي هذه الكابلات أيضاً.",
+   "text_en": "In the cabin, the bulkheads (ATA 53) and formers (ATA 53) carry concentrated loads: the firewall at the front, the door posts near the wing attachments, and the floor structure above the main landing gear.\n\nIn the tailcone, a series of bulkheads becomes smaller in section toward the rear, tied together by the stringers (ATA 53) and the skin. The aft bulkheads are the strongest, because they carry the attach points of the horizontal stabilizer (ATA 55) and the vertical stabilizer (ATA 55), and through them the tail loads enter the fuselage.\n\nInside the tailcone, the elevator, rudder and trim tab cables run over pulleys and fairleads. That is why damage to an aft bulkhead may also affect these cables."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جسم الطائرة ومخروط الذيل بحواجزه ومقوياته، وحجرة الأمتعة، ونقاط اتصال المثبتين",
-   "parts": ["fuselage", "tailcone_bulkhead", "stringer", "baggage_compartment", "firewall", "horizontal_stabilizer", "vertical_stabilizer"],
+   "label_en": "Show on the aircraft: the fuselage and the tailcone with its bulkheads and stringers, the baggage compartment, and the attach points of the two stabilizers",
+   "parts": [
+    "fuselage",
+    "tailcone_bulkhead",
+    "stringer",
+    "baggage_compartment",
+    "firewall",
+    "horizontal_stabilizer",
+    "vertical_stabilizer"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "الفتحات وألواح التقوية",
-   "text": "كل فتحة في الجسم تقطع مسار الحمل: الأبواب والنوافذ وباب الأمتعة وثقوب الهوائيات. لذلك تُقوّى حوافها بأطر وألواح تقوية (Doubler) تعيد المتانة، وتُدوَّر زواياها لأن الزاوية الحادة تركّز الإجهاد. إن رأيت هوائياً أُضيف على البطن بلا لوح تقوية (Doubler, ATA 51) أو بلا سجل تعديل، فهذه مشكلة مطابقة وهيكل معاً.\n\nوانتبه لتموّج القشرة (Oil canning, ATA 51): لوح رقيق ينقلب للداخل والخارج تحت ضغط اليد. بعض الألواح تفعل ذلك قليلاً بطبيعتها، لكن التموج الجديد أو المتزايد، خصوصاً مع برشام متحرك حوله، يحتاج تقييماً بالدليل."
+   "heading_en": "Cutouts and doublers",
+   "text": "كل فتحة في الجسم تقطع مسار الحمل: الأبواب والنوافذ وباب الأمتعة وثقوب الهوائيات. لذلك تُقوّى حوافها بأطر وألواح تقوية (Doubler) تعيد المتانة، وتُدوَّر زواياها لأن الزاوية الحادة تركّز الإجهاد. إن رأيت هوائياً أُضيف على البطن بلا لوح تقوية (Doubler, ATA 51) أو بلا سجل تعديل، فهذه مشكلة مطابقة وهيكل معاً.\n\nوانتبه لتموّج القشرة (Oil canning, ATA 51): لوح رقيق ينقلب للداخل والخارج تحت ضغط اليد. بعض الألواح تفعل ذلك قليلاً بطبيعتها، لكن التموج الجديد أو المتزايد، خصوصاً مع برشام متحرك حوله، يحتاج تقييماً بالدليل.",
+   "text_en": "Every opening in the fuselage interrupts the load path: the doors, the windows, the baggage door and the antenna holes. That is why their edges are reinforced with frames and doublers that restore the strength, and their corners are rounded, because a sharp corner concentrates stress. If you see an antenna added on the belly without a doubler (ATA 51) or without a record of the alteration, that is both a conformity problem and a structural problem.\n\nWatch for oil canning (ATA 51): a thin panel that pops in and out under hand pressure. Some panels do this slightly by nature, but new or increasing oil canning, especially with working rivets around it, needs an assessment with the manual."
   },
   {
    "type": "text",
    "heading": "البطن ومخروط الذيل والتآكل",
-   "text": "أسفل الجسم من أكثر المناطق تعرضاً للتآكل: غازات العادم تمر على البطن وتترك رواسب، والماء والسوائل تتجمع تحت الأرضية. لذلك يجب أن تبقى فتحات التصريف (Drain hole, ATA 51) في البطن مفتوحة. وفي مخروط الذيل يتجمع الغبار والرطوبة، ويتكرر تحت حلقة ربط الذيل ضرر الاحتكاك بالأرض."
+   "heading_en": "The belly, the tailcone and corrosion",
+   "text": "أسفل الجسم من أكثر المناطق تعرضاً للتآكل: غازات العادم تمر على البطن وتترك رواسب، والماء والسوائل تتجمع تحت الأرضية. لذلك يجب أن تبقى فتحات التصريف (Drain hole, ATA 51) في البطن مفتوحة. وفي مخروط الذيل يتجمع الغبار والرطوبة، ويتكرر تحت حلقة ربط الذيل ضرر الاحتكاك بالأرض.",
+   "text_en": "The lower fuselage is one of the areas most exposed to corrosion: exhaust gases pass over the belly and leave deposits, and water and fluids collect under the floor. That is why the drain holes (ATA 51) in the belly must stay open. In the tailcone, dust and moisture collect, and damage from scraping on the ground recurs under the tail tie-down ring."
   },
   {
    "type": "steps",
    "title": "تسلسل فحص الجسم ومخروط الذيل",
+   "title_en": "Fuselage and tailcone inspection sequence",
    "items": [
     "انظر إلى القشرة على طولها بضوء مائل بحثاً عن الانبعاج والتجعد والبرشام المتحرك والتموج.",
     "افحص حواف الأبواب والنوافذ وباب الأمتعة وأطرها، وحول كل هوائي ومنفذ.",
@@ -58,28 +87,44 @@
     "افتح ألواح الوصول التي يحددها الدليل، وانظر إلى الحواجز الخلفية ونقاط تثبيت المثبتين والكابلات والبكرات.",
     "افحص البطن وفتحات التصريف ورواسب العادم، وتحت الأرضية حيث يسمح الوصول.",
     "سجّل كل ضرر بالمحطة، وقيّمه بدليل الصيانة الإنشائي."
+   ],
+   "items_en": [
+    "Look along the skin with oblique light for dents, wrinkles, working rivets and oil canning.",
+    "Inspect the edges and frames of the doors, windows and baggage door, and around every antenna and opening.",
+    "Inspect the underside of the tailcone and the tie-down ring for signs of scraping on the runway.",
+    "Open the access panels the manual specifies, and examine the aft bulkheads, the attach points of the two stabilizers, the cables and the pulleys.",
+    "Inspect the belly, the drain holes and the exhaust deposits, and under the floor where access allows.",
+    "Record each damage by station, and assess it with the structural repair manual."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "بعد اصطدام الذيل بالأرض",
-   "text": "أي اصطدام لأسفل الذيل بالمدرج يستوجب فحص الحواجز الخلفية ونقاط تثبيت المثبتين والكابلات حسب الدليل قبل الطيران التالي، ولو كان الخدش الخارجي صغيراً. وعند إسناد الذيل استعمل حامل الذيل (Tail stand, ATA 07) والنقاط التي يحددها الدليل، لا أطراف المثبت. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "After a tail strike",
+   "text": "أي اصطدام لأسفل الذيل بالمدرج يستوجب فحص الحواجز الخلفية ونقاط تثبيت المثبتين والكابلات حسب الدليل قبل الطيران التالي، ولو كان الخدش الخارجي صغيراً. وعند إسناد الذيل استعمل حامل الذيل (Tail stand, ATA 07) والنقاط التي يحددها الدليل، لا أطراف المثبت. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Any strike of the underside of the tail on the runway requires inspecting the aft bulkheads, the attach points of the two stabilizers and the cables according to the manual before the next flight, even if the external scrape is small. When supporting the tail, use a tail stand (ATA 07) and the points the manual specifies, not the tips of the stabilizer. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "مالك أضاف هوائياً جديداً على بطن الطائرة بثقب القشرة وتثبيته بمسامير، دون لوح تقوية. ما ملاحظاتك؟",
-   "a_ar": "الثقب في قشرة حاملة يركّز الإجهاد، والتركيب دون لوح تقوية ودون بيانات أو سجل تعديل لا يطابق التصميم. أطلب البيانات المقبولة أو المعتمدة للتركيب، ويُقيَّم كتعديل ويُسجَّل."
+   "q_en": "An owner added a new antenna on the belly of the aircraft by drilling the skin and fastening it with screws, without a doubler. What are your remarks?",
+   "a_ar": "الثقب في قشرة حاملة يركّز الإجهاد، والتركيب دون لوح تقوية ودون بيانات أو سجل تعديل لا يطابق التصميم. أطلب البيانات المقبولة أو المعتمدة للتركيب، ويُقيَّم كتعديل ويُسجَّل.",
+   "a_en": "A hole in a stressed skin concentrates stress, and an installation without a doubler and without data or a record of the alteration does not conform to the design. I ask for the acceptable or approved data for the installation, and it is assessed as an alteration and recorded."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاكتفاء بالخدش الخارجي بعد اصطدام الذيل.\n\nثانياً: إهمال فتحات التصريف في البطن.\n\nثالثاً: إضافة ثقوب للهوائيات أو الأسلاك دون تقوية أو بيانات.\n\nرابعاً: تحميل حجرة الأمتعة فوق حدها بحجة أن مركز الثقل ما زال ضمن المدى."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاكتفاء بالخدش الخارجي بعد اصطدام الذيل.\n\nثانياً: إهمال فتحات التصريف في البطن.\n\nثالثاً: إضافة ثقوب للهوائيات أو الأسلاك دون تقوية أو بيانات.\n\nرابعاً: تحميل حجرة الأمتعة فوق حدها بحجة أن مركز الثقل ما زال ضمن المدى.",
+   "text_en": "First: looking only at the external scrape after a tail strike.\n\nSecond: neglecting the drain holes in the belly.\n\nThird: adding holes for antennas or wires without reinforcement or data.\n\nFourth: loading the baggage compartment above its limit on the grounds that the center of gravity is still within range."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "جسم 172 شبه أحادي القشرة: حجرة محرك خلفها الجدار الناري، ثم المقصورة، ثم مخروط الذيل الذي تحمل حواجزه الخلفية أحمال الذيل. الفتحات تُقوّى، والبطن يتآكل، وحدود الأمتعة إنشائية أيضاً. وبعد أي اصطدام للذيل افحص ما تحت القشرة لا الخدش وحده."
+   "heading_en": "Summary",
+   "text": "جسم 172 شبه أحادي القشرة: حجرة محرك خلفها الجدار الناري، ثم المقصورة، ثم مخروط الذيل الذي تحمل حواجزه الخلفية أحمال الذيل. الفتحات تُقوّى، والبطن يتآكل، وحدود الأمتعة إنشائية أيضاً. وبعد أي اصطدام للذيل افحص ما تحت القشرة لا الخدش وحده.",
+   "text_en": "The 172 fuselage is semi-monocoque: an engine compartment with the firewall behind it, then the cabin, then the tailcone, whose aft bulkheads carry the tail loads. Cutouts are reinforced, the belly corrodes, and the baggage limits are structural too. After any tail strike, inspect what is under the skin, not just the scrape."
   }
  ],
  "key_terms": [
@@ -103,69 +148,130 @@
   "bag.area2_max",
   "bag.total_max"
  ],
- "parts": ["fuselage", "tailcone_bulkhead", "stringer", "baggage_compartment", "firewall", "engine_mount", "horizontal_stabilizer", "vertical_stabilizer", "control_cable", "pulley", "cabin_door"],
+ "parts": [
+  "fuselage",
+  "tailcone_bulkhead",
+  "stringer",
+  "baggage_compartment",
+  "firewall",
+  "engine_mount",
+  "horizontal_stabilizer",
+  "vertical_stabilizer",
+  "control_cable",
+  "pulley",
+  "cabin_door"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "لماذا تُعد الحواجز الخلفية في مخروط الذيل من أهم أجزاء الجسم؟",
+   "q_en": "Why are the aft bulkheads in the tailcone among the most important parts of the fuselage?",
    "choices_ar": [
     "لأنها تحمل خزان الوقود",
     "لأن عليها نقاط تثبيت المثبتين ومنها تدخل أحمال الذيل إلى الجسم",
     "لأنها تفصل المحرك عن المقصورة",
     "لأنها تحمل جهاز الهبوط الرئيسي"
    ],
+   "choices_en": [
+    "Because they carry the fuel tank",
+    "Because they carry the attach points of the two stabilizers, and the tail loads enter the fuselage through them",
+    "Because they separate the engine from the cabin",
+    "Because they carry the main landing gear"
+   ],
    "answer": 1,
-   "explain_ar": "أحمال المثبت الأفقي والعمودي ودفتيهما تدخل الجسم عبر الحواجز الخلفية. الجدار الناري هو الذي يفصل المحرك، وجهاز الهبوط الرئيسي تحمله بنية تحت المقصورة."
+   "explain_ar": "أحمال المثبت الأفقي والعمودي ودفتيهما تدخل الجسم عبر الحواجز الخلفية. الجدار الناري هو الذي يفصل المحرك، وجهاز الهبوط الرئيسي تحمله بنية تحت المقصورة.",
+   "explain_en": "The loads of the horizontal and vertical stabilizers and their control surfaces enter the fuselage through the aft bulkheads. The firewall is what separates the engine, and the main landing gear is carried by structure under the cabin."
   },
   {
    "q_ar": "لامس أسفل الذيل المدرج في هبوط تدريبي، والخدش الخارجي صغير. ما الصحيح؟",
+   "q_en": "The underside of the tail touched the runway during a training landing, and the external scrape is small. What is correct?",
    "choices_ar": [
     "يُطلى الخدش وتستمر الطائرة في الطيران",
     "يُكتفى بأن يراقب الطيار الطائرة في الرحلة التالية",
     "تُفحص الحواجز الخلفية ونقاط تثبيت المثبتين والكابلات حسب الدليل قبل الطيران",
     "يُستبدل مخروط الذيل كاملاً دون فحص"
    ],
+   "choices_en": [
+    "Paint over the scrape and keep the aircraft flying",
+    "It is enough for the pilot to keep an eye on the aircraft on the next flight",
+    "Inspect the aft bulkheads, the attach points of the two stabilizers and the cables according to the manual before flight",
+    "Replace the whole tailcone without an inspection"
+   ],
    "answer": 2,
-   "explain_ar": "الصدمة قد تنتقل إلى الحواجز والكابلات داخل مخروط الذيل دون أثر خارجي كبير. الفحص حسب الدليل يحدد الضرر، ولا يُستبدل شيء قبل معرفة ما تضرر."
+   "explain_ar": "الصدمة قد تنتقل إلى الحواجز والكابلات داخل مخروط الذيل دون أثر خارجي كبير. الفحص حسب الدليل يحدد الضرر، ولا يُستبدل شيء قبل معرفة ما تضرر.",
+   "explain_en": "The impact may travel to the bulkheads and cables inside the tailcone without a large external mark. The inspection according to the manual determines the damage, and nothing is replaced before you know what was damaged."
   },
   {
    "q_ar": "لماذا تُدوَّر زوايا فتحات الأبواب والنوافذ في جسم الطائرة؟",
+   "q_en": "Why are the corners of door and window cutouts in the fuselage rounded?",
    "choices_ar": [
     "لأن الزاوية الحادة تركّز الإجهاد ويبدأ منها الشق",
     "لتسهيل تنظيف الإطار",
     "لتخفيف الوزن فقط",
     "لتحسين الرؤية من المقصورة"
    ],
+   "choices_en": [
+    "Because a sharp corner concentrates stress and a crack starts from it",
+    "To make the frame easier to clean",
+    "Only to save weight",
+    "To improve visibility from the cabin"
+   ],
    "answer": 0,
-   "explain_ar": "القشرة حاملة، والفتحة تقطع مسار الحمل فيتجمع الإجهاد حول حوافها، وأشده في الزوايا الحادة. التدوير وألواح التقوية يوزعانه."
+   "explain_ar": "القشرة حاملة، والفتحة تقطع مسار الحمل فيتجمع الإجهاد حول حوافها، وأشده في الزوايا الحادة. التدوير وألواح التقوية يوزعانه.",
+   "explain_en": "The skin carries load, and a cutout interrupts the load path, so stress gathers around its edges, most severely at sharp corners. Rounding and doublers spread it out."
   },
   {
    "q_ar": "حدود الوزن لكل منطقة أمتعة في دليل المعلومات تتعلق بماذا؟",
+   "q_en": "What do the weight limits for each baggage area in the Information Manual relate to?",
    "choices_ar": [
     "بمركز الثقل وحده",
     "بحجم الحقائب وحده",
     "بالسرعة القصوى للطائرة",
     "بمركز الثقل وبما تتحمله الأرضية وبنيتها معاً"
    ],
+   "choices_en": [
+    "The center of gravity only",
+    "The size of the bags only",
+    "The maximum speed of the aircraft",
+    "Both the center of gravity and what the floor and its structure can bear"
+   ],
    "answer": 3,
-   "explain_ar": "قد يبقى مركز الثقل ضمن المدى والحمولة فوق حد المنطقة، فتتحمل الأرضية ووصلاتها أكثر مما صُممت له. لذلك يُحترم حد كل منطقة والحد الكلي معاً."
+   "explain_ar": "قد يبقى مركز الثقل ضمن المدى والحمولة فوق حد المنطقة، فتتحمل الأرضية ووصلاتها أكثر مما صُممت له. لذلك يُحترم حد كل منطقة والحد الكلي معاً.",
+   "explain_en": "The center of gravity may stay within range while the load is above the area's limit, so the floor and its attachments carry more than they were designed for. That is why both the limit of each area and the total limit are respected."
   },
   {
    "q_ar": "أي منطقة من جسم 172 تحتاج انتباهاً خاصاً للتآكل؟",
+   "q_en": "Which area of the 172 fuselage needs special attention for corrosion?",
    "choices_ar": [
     "السطح العلوي لسقف المقصورة من الخارج فقط",
     "البطن، حيث رواسب العادم والماء المتجمع تحت الأرضية",
     "لوحة العدادات",
     "أغطية المقاعد"
    ],
+   "choices_en": [
+    "Only the outer upper surface of the cabin roof",
+    "The belly, where there are exhaust deposits and water collecting under the floor",
+    "The instrument panel",
+    "The seat covers"
+   ],
    "answer": 1,
-   "explain_ar": "غازات العادم تترك رواسب على البطن، والماء والسوائل تتجمع تحت الأرضية، فإن انسدت فتحات التصريف تسارع التآكل."
+   "explain_ar": "غازات العادم تترك رواسب على البطن، والماء والسوائل تتجمع تحت الأرضية، فإن انسدت فتحات التصريف تسارع التآكل.",
+   "explain_en": "Exhaust gases leave deposits on the belly, and water and fluids collect under the floor; if the drain holes are blocked, corrosion accelerates."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "AC43.13", "loc": "Chapter 6"},
-  {"id": "IM", "loc": "Section 6"}
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -19,37 +19,60 @@
   "أن يقيّم الخدوش والتشقق الشعري والشقوق والتشوه البصري، ويعرف حدود ثقب إيقاف الشق.",
   "أن يفحص الباب ومفصلاته ومزلاجه ومانع تسربه."
  ],
+ "objectives_en": [
+  "Explain what the cabin inspection in Appendix D requires regarding the windows and the windshield.",
+  "Describe the properties of transparent plastic and why it crazes.",
+  "Apply the correct cleaning method and recognize the prohibited materials.",
+  "Assess scratches, crazing, cracks and optical distortion, and know the limits of stop drilling.",
+  "Inspect the door, its hinges, its latch and its seal."
+ ],
  "summary_ar": "الزجاج الأمامي والنوافذ والأبواب في سيسنا 172: البلاستيك الشفاف وخصائصه، والتنظيف الصحيح والمواد الممنوعة، وتقييم الخدوش والتشقق الشعري والشقوق، ومبادئ التركيب، وفحص مفصلات الأبواب ومزاليجها وموانع تسربها.",
+ "summary_en": "The windshield, windows and doors of the Cessna 172: transparent plastic and its properties, correct cleaning and prohibited materials, assessing scratches, crazing and cracks, installation principles, and inspecting the door hinges, latches and seals.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "عامل في المطار نظّف الزجاج الأمامي (Windshield, ATA 56) لطائرة 172S بمنظف زجاج منزلي ومنشفة ورقية. بعد أسابيع لاحظ الطيار، في اقتراب نحو الشمس، شبكة من الشقوق الدقيقة تلمع أمام عينيه، فلم يعد يرى المدرج جيداً. هذا التشقق الشعري (Crazing, ATA 56) لا يُزال بالتلميع غالباً. الزجاج الأمامي والنوافذ والأبواب أجزاء بسيطة في ظاهرها، لكن رؤية الطيار وإحكام المقصورة يعتمدان عليها."
+   "heading_en": "Why does it matter?",
+   "text": "عامل في المطار نظّف الزجاج الأمامي (Windshield, ATA 56) لطائرة 172S بمنظف زجاج منزلي ومنشفة ورقية. بعد أسابيع لاحظ الطيار، في اقتراب نحو الشمس، شبكة من الشقوق الدقيقة تلمع أمام عينيه، فلم يعد يرى المدرج جيداً. هذا التشقق الشعري (Crazing, ATA 56) لا يُزال بالتلميع غالباً. الزجاج الأمامي والنوافذ والأبواب أجزاء بسيطة في ظاهرها، لكن رؤية الطيار وإحكام المقصورة يعتمدان عليها.",
+   "text_en": "An airport worker cleaned the windshield (ATA 56) of a 172S with a household glass cleaner and a paper towel. Weeks later, on an approach into the sun, the pilot noticed a network of fine cracks glinting in front of his eyes, and he could no longer see the runway well. This crazing (ATA 56) usually cannot be removed by polishing. The windshield, windows and doors look like simple parts, but the pilot's view and the sealing of the cabin depend on them."
   },
   {
    "type": "text",
    "heading": "ماذا يطلب الفحص؟",
-   "text": "في نموذج FAA تطلب الفقرة (c) من الملحق D في Part 43، ضمن مجموعة المقصورة، فحص النوافذ والزجاج الأمامي بحثاً عن التدهور والكسر، إلى جانب الحالة العامة للمقصورة وأنظمتها وإحكام تثبيتها. والأبواب تدخل في فحص الجسم وأنظمته. واللوائح هنا نموذج مرجعي، والملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية."
+   "heading_en": "What does the inspection require?",
+   "text": "في نموذج FAA تطلب الفقرة (c) من الملحق D في Part 43، ضمن مجموعة المقصورة، فحص النوافذ والزجاج الأمامي بحثاً عن التدهور والكسر، إلى جانب الحالة العامة للمقصورة وأنظمتها وإحكام تثبيتها. والأبواب تدخل في فحص الجسم وأنظمته. واللوائح هنا نموذج مرجعي، والملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية.",
+   "text_en": "In the FAA model, paragraph (c) of Appendix D to Part 43, under the cabin group, requires the windows and windshield to be inspected for deterioration and breakage, along with the general condition of the cabin and its systems and the security of their installation. The doors are covered by the inspection of the fuselage and its systems. The regulations here are a reference model; what is binding is the rules of the local authority, such as the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "مادة الزجاج",
-   "text": "الزجاج الأمامي ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic, ATA 56) من نوع الأكريليك (Acrylic, ATA 56) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة (Static electricity)."
+   "heading_en": "The windshield material",
+   "text": "الزجاج الأمامي ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic, ATA 56) من نوع الأكريليك (Acrylic, ATA 56) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة (Static electricity).",
+   "text_en": "The windshield and windows of the 172 are not real glass but transparent plastic (ATA 56), usually acrylic (ATA 56). The Airframe handbook in its seventh chapter, and AC 43.13 in its third chapter, explain the properties of this material: it is lighter than glass and less brittle, but softer, so it scratches easily; it is affected by solvents, which cause it to craze; it expands with heat more than aluminum; and it attracts dust through static electricity."
   },
   {
    "type": "steps",
    "title": "التنظيف الصحيح",
+   "title_en": "Correct cleaning",
    "items": [
     "اغسل بكثير من الماء وصابون معتدل، وأزل الغبار باليد أو بقطعة قماش ناعمة نظيفة قبل أي مسح.",
     "لا تمسح البلاستيك وهو جاف؛ حبيبات الغبار تخدشه.",
     "بعد الغسل استعمل منظف البلاستيك أو الملمّع الذي يسمح به الصانع، بقطعة قماش ناعمة.",
     "لا تستعمل الوقود أو الكحول أو الأسيتون أو مرققات الطلاء أو بخاخات تنظيف الزجاج المنزلية؛ هذه تسبب التشقق الشعري.",
     "غطِّ الزجاج عند الطلاء أو استعمال المذيبات قربه، واحمه بغطاء حين تقف الطائرة في الشمس."
+   ],
+   "items_en": [
+    "Wash with plenty of water and mild soap, and remove the dust by hand or with a clean, soft cloth before any wiping.",
+    "Do not wipe the plastic while it is dry; dust particles scratch it.",
+    "After washing, use the plastic cleaner or polish the manufacturer allows, with a soft cloth.",
+    "Do not use fuel, alcohol, acetone, paint thinners or household glass-cleaner sprays; these cause crazing.",
+    "Cover the windshield when painting or using solvents near it, and protect it with a cover when the aircraft is parked in the sun."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزجاج الأمامي وباب المقصورة وفتحات إزالة الضباب تحت الزجاج",
+   "label_en": "Show on the aircraft: the windshield, the cabin door and the defrost outlets under the windshield",
    "parts": [
     "windshield",
     "cabin_door",
@@ -61,38 +84,52 @@
   {
    "type": "text",
    "heading": "العيوب وتقييمها",
-   "text": "الخدوش الخفيفة قد تُزال بالتلميع بطرق ومواد معتمدة، بشرط ألا يُحدث التلميع تشوهاً بصرياً. والتشقق الشعري العميق لا يُزال عادة، فيُستبدل الجزء إن أثّر في الرؤية أو المتانة.\n\nوالشق الحقيقي يبدأ غالباً من ثقوب المسامير أو من حواف الإطار حيث يُضغط البلاستيك. يذكر AC 43.13 ثقب إيقاف الشق (Stop drilling, ATA 51) عند طرفه لمنع امتداده، لكنه حل محدود المواضع، والشق في مجال رؤية الطيار يعني الاستبدال غالباً.\n\nوافحص التشوه البصري: انظر عبر الزجاج إلى خطوط مستقيمة، فإن تموجت فالزجاج مشوَّه."
+   "heading_en": "Defects and their assessment",
+   "text": "الخدوش الخفيفة قد تُزال بالتلميع بطرق ومواد معتمدة، بشرط ألا يُحدث التلميع تشوهاً بصرياً. والتشقق الشعري العميق لا يُزال عادة، فيُستبدل الجزء إن أثّر في الرؤية أو المتانة.\n\nوالشق الحقيقي يبدأ غالباً من ثقوب المسامير أو من حواف الإطار حيث يُضغط البلاستيك. يذكر AC 43.13 ثقب إيقاف الشق (Stop drilling, ATA 51) عند طرفه لمنع امتداده، لكنه حل محدود المواضع، والشق في مجال رؤية الطيار يعني الاستبدال غالباً.\n\nوافحص التشوه البصري: انظر عبر الزجاج إلى خطوط مستقيمة، فإن تموجت فالزجاج مشوَّه.",
+   "text_en": "Light scratches may be removed by polishing with approved methods and materials, provided the polishing does not cause optical distortion. Deep crazing usually cannot be removed, so the part is replaced if it affects visibility or strength.\n\nA real crack usually starts at screw holes or at the edges of the frame, where the plastic is under pressure. AC 43.13 describes stop drilling (ATA 51) at its end to keep it from spreading, but it is a solution limited to certain locations, and a crack in the pilot's field of view usually means replacement.\n\nCheck for optical distortion: look through the windshield at straight lines; if they appear wavy, the windshield is distorted."
   },
   {
    "type": "text",
    "heading": "الاستبدال والتركيب",
-   "text": "البلاستيك الشفاف يتمدد وينكمش أكثر من الإطار المعدني، لذلك يُركّب بخلوص يسمح بالحركة، وتكون ثقوبه أوسع قليلاً من المسامير، ولا تُشد المسامير بقوة تضغطه. ويُثقب بمثاقب مناسبة للبلاستيك، ويبقى عليه الورق الواقي حتى آخر خطوة، ويُستعمل المانع أو الشريط الذي يحدده الدليل.\n\nوفي نموذج FAA قد يُعد استبدال النوافذ الجانبية صيانة وقائية (Preventive maintenance) إن لم يمس الهيكل أو الأنظمة، أما الزجاج الأمامي فليس من هذه القائمة."
+   "heading_en": "Replacement and installation",
+   "text": "البلاستيك الشفاف يتمدد وينكمش أكثر من الإطار المعدني، لذلك يُركّب بخلوص يسمح بالحركة، وتكون ثقوبه أوسع قليلاً من المسامير، ولا تُشد المسامير بقوة تضغطه. ويُثقب بمثاقب مناسبة للبلاستيك، ويبقى عليه الورق الواقي حتى آخر خطوة، ويُستعمل المانع أو الشريط الذي يحدده الدليل.\n\nوفي نموذج FAA قد يُعد استبدال النوافذ الجانبية صيانة وقائية (Preventive maintenance) إن لم يمس الهيكل أو الأنظمة، أما الزجاج الأمامي فليس من هذه القائمة.",
+   "text_en": "Transparent plastic expands and contracts more than the metal frame, so it is installed with a clearance that allows movement, its holes are slightly larger than the screws, and the screws are not tightened hard enough to squeeze it. It is drilled with drills suited to plastic, the protective paper stays on it until the last step, and the sealant or tape the manual specifies is used.\n\nIn the FAA model, replacing the side windows may count as preventive maintenance if it does not affect the structure or the systems, but the windshield is not on this list."
   },
   {
    "type": "text",
    "heading": "الأبواب",
-   "text": "باب المقصورة (Cabin door, ATA 52) في 172 على جانبي الطائرة، له مفصلات، ومزلاج (Door latch) يُحكم إغلاقه، ومانع تسرب (Door seal) حول حافته، وفيه نافذة تُفتح. ويسمح دليل المعلومات بفتح هذه النوافذ حتى {{fact:speed.windows_open_max}}.\n\nافحص المفصلات ودبابيسها بحثاً عن الارتخاء، وتأكد أن المزلاج يدخل كاملاً ويقفل، وأن المانع سليم غير متشقق. الباب الذي لا يُحكم قد ينفتح بعد الإقلاع فيشتت الطيار، والمانع التالف يُدخل الماء الذي رأينا أثره على العارضة العابرة في E040. وافحص باب الأمتعة وقفله بالطريقة نفسها."
+   "heading_en": "The doors",
+   "text": "باب المقصورة (Cabin door, ATA 52) في 172 على جانبي الطائرة، له مفصلات، ومزلاج (Door latch) يُحكم إغلاقه، ومانع تسرب (Door seal) حول حافته، وفيه نافذة تُفتح. ويسمح دليل المعلومات بفتح هذه النوافذ حتى {{fact:speed.windows_open_max}}.\n\nافحص المفصلات ودبابيسها بحثاً عن الارتخاء، وتأكد أن المزلاج يدخل كاملاً ويقفل، وأن المانع سليم غير متشقق. الباب الذي لا يُحكم قد ينفتح بعد الإقلاع فيشتت الطيار، والمانع التالف يُدخل الماء الذي رأينا أثره على العارضة العابرة في E040. وافحص باب الأمتعة وقفله بالطريقة نفسها.",
+   "text_en": "The 172 has a cabin door (ATA 52) on each side of the aircraft, with hinges, a latch that secures it closed, a seal around its edge, and a window that opens. The Information Manual allows these windows to be open up to {{fact:speed.windows_open_max}}.\n\nInspect the hinges and their pins for looseness, and make sure the latch engages fully and locks, and that the seal is undamaged and not cracked. A door that does not close securely may open after takeoff and distract the pilot, and a damaged seal lets in the water whose effect on the carry-through spar we saw in E040. Inspect the baggage door and its lock in the same way."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الرؤية أولاً",
-   "text": "لا تعِد الطائرة إلى الخدمة وفي الزجاج الأمامي شق يمتد، أو تشقق شعري أو تشوه يحجب رؤية الطيار، أو زجاج غير محكم التثبيت. وأبعد مذيبات التنظيف والطلاء عن البلاستيك. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Visibility first",
+   "text": "لا تعِد الطائرة إلى الخدمة وفي الزجاج الأمامي شق يمتد، أو تشقق شعري أو تشوه يحجب رؤية الطيار، أو زجاج غير محكم التثبيت. وأبعد مذيبات التنظيف والطلاء عن البلاستيك. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Do not return the aircraft to service with a spreading crack in the windshield, crazing or distortion that blocks the pilot's view, or a windshield that is not securely installed. Keep cleaning solvents and paint away from the plastic. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "طلب منك المالك تلميع خدوش الزجاج الأمامي بمعجون تلميع السيارات وآلة دوّارة سريعة. ما رأيك؟",
-   "a_ar": "لا أستعمل إلا مواد وطرقاً يسمح بها الصانع أو المرجع. الحرارة والمواد غير المناسبة قد تسبب تشققاً شعرياً أو تشوهاً بصرياً أسوأ من الخدوش."
+   "q_en": "The owner asked you to polish the scratches out of the windshield with automotive polishing compound and a high-speed rotary machine. What do you think?",
+   "a_ar": "لا أستعمل إلا مواد وطرقاً يسمح بها الصانع أو المرجع. الحرارة والمواد غير المناسبة قد تسبب تشققاً شعرياً أو تشوهاً بصرياً أسوأ من الخدوش.",
+   "a_en": "I use only materials and methods the manufacturer or the reference allows. Heat and unsuitable materials may cause crazing or optical distortion worse than the scratches."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: التنظيف بالمذيبات أو منظف الزجاج المنزلي.\n\nثانياً: المسح الجاف بمنشفة ورقية.\n\nثالثاً: شد مسامير الزجاج بقوة فتبدأ الشقوق من الثقوب.\n\nرابعاً: تجاهل مانع تسرب الباب لأنه «مطاط فقط»."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: التنظيف بالمذيبات أو منظف الزجاج المنزلي.\n\nثانياً: المسح الجاف بمنشفة ورقية.\n\nثالثاً: شد مسامير الزجاج بقوة فتبدأ الشقوق من الثقوب.\n\nرابعاً: تجاهل مانع تسرب الباب لأنه «مطاط فقط».",
+   "text_en": "First: cleaning with solvents or household glass cleaner.\n\nSecond: dry wiping with a paper towel.\n\nThird: tightening the windshield screws hard, so cracks start from the holes.\n\nFourth: ignoring the door seal because it is “just rubber”."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الزجاج الأمامي والنوافذ بلاستيك شفاف يُخدش ويتشقق بالمذيبات ويتمدد بالحرارة، فيُنظف بالماء والصابون والمواد المسموحة، ويُركّب بخلوص، ويُقيَّم كل خدش وشق وتشوه بالدليل. والأبواب تُفحص بمفصلاتها ومزاليجها وموانع تسربها، لأنها تحمي المقصورة والهيكل معاً."
+   "heading_en": "Summary",
+   "text": "الزجاج الأمامي والنوافذ بلاستيك شفاف يُخدش ويتشقق بالمذيبات ويتمدد بالحرارة، فيُنظف بالماء والصابون والمواد المسموحة، ويُركّب بخلوص، ويُقيَّم كل خدش وشق وتشوه بالدليل. والأبواب تُفحص بمفصلاتها ومزاليجها وموانع تسربها، لأنها تحمي المقصورة والهيكل معاً.",
+   "text_en": "The windshield and windows are transparent plastic that scratches, crazes with solvents and expands with heat, so it is cleaned with water, soap and the permitted materials, installed with clearance, and every scratch, crack and distortion is assessed with the manual. The doors are inspected with their hinges, latches and seals, because they protect both the cabin and the structure."
   }
  ],
  "key_terms": [
@@ -120,58 +157,98 @@
  "quiz": [
   {
    "q_ar": "لماذا لا يُستعمل منظف الزجاج المنزلي أو الوقود على الزجاج الأمامي؟",
+   "q_en": "Why are household glass cleaner and fuel not used on the windshield?",
    "choices_ar": [
     "لأنها تترك رائحة في المقصورة",
     "لأنها مذيبات تسبب التشقق الشعري في البلاستيك الشفاف",
     "لأنها تزيد الكهرباء الساكنة فقط",
     "لأنها أغلى من الماء والصابون"
    ],
+   "choices_en": [
+    "Because they leave a smell in the cabin",
+    "Because they are solvents that cause crazing in transparent plastic",
+    "Only because they increase static electricity",
+    "Because they are more expensive than soap and water"
+   ],
    "answer": 1,
-   "explain_ar": "البلاستيك الشفاف حساس للمذيبات، فتصنع فيه شبكة شقوق دقيقة لا تُزال بالتلميع غالباً. لذلك يُكتفى بالماء والصابون والمواد التي يسمح بها الصانع."
+   "explain_ar": "البلاستيك الشفاف حساس للمذيبات، فتصنع فيه شبكة شقوق دقيقة لا تُزال بالتلميع غالباً. لذلك يُكتفى بالماء والصابون والمواد التي يسمح بها الصانع.",
+   "explain_en": "Transparent plastic is sensitive to solvents, which create a network of fine cracks in it that usually cannot be polished out. That is why only water, soap and the materials the manufacturer allows are used."
   },
   {
    "q_ar": "لماذا تكون ثقوب تثبيت الزجاج الأمامي أوسع قليلاً من المسامير؟",
+   "q_en": "Why are the windshield mounting holes slightly larger than the screws?",
    "choices_ar": [
     "لأن البلاستيك يتمدد وينكمش بالحرارة أكثر من الإطار المعدني",
     "لتسهيل الفك فقط",
     "لتصريف الماء إلى الخارج",
     "لتقليل الوزن"
    ],
+   "choices_en": [
+    "Because the plastic expands and contracts with heat more than the metal frame",
+    "Only to make removal easier",
+    "To drain water to the outside",
+    "To reduce weight"
+   ],
    "answer": 0,
-   "explain_ar": "إن لم يجد البلاستيك مجالاً للحركة مع الحرارة، ضغطته المسامير فبدأت الشقوق من حواف الثقوب."
+   "explain_ar": "إن لم يجد البلاستيك مجالاً للحركة مع الحرارة، ضغطته المسامير فبدأت الشقوق من حواف الثقوب.",
+   "explain_en": "If the plastic has no room to move with heat, the screws squeeze it and cracks start from the edges of the holes."
   },
   {
    "q_ar": "شق صغير بدأ من ثقب مسمار في زاوية الزجاج الأمامي. ما الصحيح؟",
+   "q_en": "A small crack has started from a screw hole in the corner of the windshield. What is correct?",
    "choices_ar": [
     "يُلصق بشريط شفاف ويستمر الطيران",
     "يُلمَّع حتى يختفي",
     "يُقيَّم بالدليل وAC 43.13؛ ثقب إيقاف الشق حل محدود، والشق في مجال الرؤية يعني الاستبدال غالباً",
     "يُترك لأنه في الزاوية بعيداً عن الطيار"
    ],
+   "choices_en": [
+    "Tape it with clear tape and keep flying",
+    "Polish it until it disappears",
+    "Assess it with the manual and AC 43.13; stop drilling is a limited solution, and a crack in the field of view usually means replacement",
+    "Leave it, because it is in the corner, away from the pilot"
+   ],
    "answer": 2,
-   "explain_ar": "الشق قد يمتد مع الاهتزاز والحرارة. التقييم بالمرجع يحدد هل يكفي ثقب الإيقاف أو يلزم الاستبدال، والشريط والتلميع لا يوقفان الشق."
+   "explain_ar": "الشق قد يمتد مع الاهتزاز والحرارة. التقييم بالمرجع يحدد هل يكفي ثقب الإيقاف أو يلزم الاستبدال، والشريط والتلميع لا يوقفان الشق.",
+   "explain_en": "The crack may spread with vibration and heat. Assessment against the reference determines whether stop drilling is enough or replacement is required; tape and polishing do not stop a crack."
   },
   {
    "q_ar": "كيف تكشف التشوه البصري في الزجاج الأمامي؟",
+   "q_en": "How do you detect optical distortion in the windshield?",
    "choices_ar": [
     "تقيس سماكته بالمسطرة",
     "تطرقه بقطعة نقود",
     "تضغطه باليد",
     "تنظر عبره إلى خطوط مستقيمة وترى هل تتموج"
    ],
+   "choices_en": [
+    "Measure its thickness with a ruler",
+    "Tap it with a coin",
+    "Press on it by hand",
+    "Look through it at straight lines and see whether they appear wavy"
+   ],
    "answer": 3,
-   "explain_ar": "التشوه يظهر حين تبدو الخطوط المستقيمة خلف الزجاج متموجة. هذا يهم الطيار في الاقتراب والهبوط، وقد يسببه تلميع خاطئ أو حرارة."
+   "explain_ar": "التشوه يظهر حين تبدو الخطوط المستقيمة خلف الزجاج متموجة. هذا يهم الطيار في الاقتراب والهبوط، وقد يسببه تلميع خاطئ أو حرارة.",
+   "explain_en": "Distortion shows when straight lines behind the windshield look wavy. This matters to the pilot on approach and landing, and it can be caused by incorrect polishing or by heat."
   },
   {
    "q_ar": "باب المقصورة يُغلق، لكن المزلاج لا يدخل كاملاً. ما الخطر؟",
+   "q_en": "The cabin door closes, but the latch does not engage fully. What is the danger?",
    "choices_ar": [
     "لا خطر ما دام الباب مغلقاً في الظاهر",
     "قد ينفتح الباب بعد الإقلاع فيشتت الطيار، وقد يُدخل الماء إلى المقصورة",
     "يزيد وزن الطائرة الفارغ",
     "يعطل فتحات إزالة الضباب"
    ],
+   "choices_en": [
+    "There is no danger as long as the door looks closed",
+    "The door may open after takeoff and distract the pilot, and it may let water into the cabin",
+    "It increases the empty weight of the aircraft",
+    "It disables the defrost outlets"
+   ],
    "answer": 1,
-   "explain_ar": "المزلاج غير المحكم يسمح للباب بالانفتاح في الطيران، وهذا مشتت خطير وقت الإقلاع، ويترك فجوة تُدخل الماء الذي يسبب التآكل."
+   "explain_ar": "المزلاج غير المحكم يسمح للباب بالانفتاح في الطيران، وهذا مشتت خطير وقت الإقلاع، ويترك فجوة تُدخل الماء الذي يسبب التآكل.",
+   "explain_en": "A latch that is not secure allows the door to open in flight, which is a dangerous distraction during takeoff, and it leaves a gap that lets in water, which causes corrosion."
   }
  ],
  "sources": [

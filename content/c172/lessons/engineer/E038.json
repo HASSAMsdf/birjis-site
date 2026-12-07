@@ -6,7 +6,11 @@
  "order": 38,
  "title_ar": "الهيكل شبه الأحادي القشرة للطائرة 172",
  "title_en": "Semi-monocoque structure of the 172",
- "ata": ["51", "53", "57"],
+ "ata": [
+  "51",
+  "53",
+  "57"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,74 +19,113 @@
   "أن يصف دور الحاجز والإطار المشكِّل والمقوّي الطولي والقشرة الحاملة في نقل الحمل.",
   "أن يميّز الهيكل الأساسي من الثانوي، وأن يطبّق ذلك عند تقييم ضرر في القشرة."
  ],
+ "objectives_en": [
+  "Distinguish between truss, monocoque and semi-monocoque structures.",
+  "Explain the five stresses and where each one appears in the wing and fuselage of the 172.",
+  "Describe the role of the bulkhead, the former, the stringer and the stressed skin in transferring loads.",
+  "Distinguish primary from secondary structure, and apply this when assessing skin damage."
+ ],
  "summary_ar": "كيف بُني هيكل سيسنا 172: البنية شبه الأحادية القشرة التي تتقاسم فيها القشرة والحواجز والمقويات الطولية الأحمال، والإجهادات الخمسة، والهيكل الأساسي والثانوي، وما يعنيه ذلك لمهندس يفحص انبعاجاً أو شقاً.",
+ "summary_en": "How the Cessna 172 airframe is built: the semi-monocoque structure in which the skin, bulkheads and stringers share the loads, the five stresses, primary and secondary structure, and what this means for an engineer inspecting a dent or a crack.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "جاءت طائرة 172S إلى الهنجر وفي قشرة مخروط الذيل انبعاج صغير سببته عربة دُفعت نحوها. يقول المالك: «هذا غطاء فقط». في طائرة من أنابيب مغطاة بالقماش قد يكون كلامه قريباً من الصحة، أما في 172 فالقشرة جزء من الهيكل نفسه وتحمل نصيبها من الأحمال. الانبعاج قد يغيّر مسار الحمل ويضعف المنطقة. لهذا يجب أن تفهم البنية شبه الأحادية القشرة (Semi-monocoque structure, ATA 53) قبل أن تحكم على أي ضرر."
+   "heading_en": "Why does it matter?",
+   "text": "جاءت طائرة 172S إلى الهنجر وفي قشرة مخروط الذيل انبعاج صغير سببته عربة دُفعت نحوها. يقول المالك: «هذا غطاء فقط». في طائرة من أنابيب مغطاة بالقماش قد يكون كلامه قريباً من الصحة، أما في 172 فالقشرة جزء من الهيكل نفسه وتحمل نصيبها من الأحمال. الانبعاج قد يغيّر مسار الحمل ويضعف المنطقة. لهذا يجب أن تفهم البنية شبه الأحادية القشرة (Semi-monocoque structure, ATA 53) قبل أن تحكم على أي ضرر.",
+   "text_en": "A 172S came into the hangar with a small dent in the tailcone skin, caused by a cart pushed into it. The owner says: “That's just a cover.” On an aircraft built of fabric-covered tubing he might be close to right, but on the 172 the skin is part of the structure itself and carries its share of the loads. The dent can change the load path and weaken the area. That is why you must understand semi-monocoque structure (ATA 53) before you judge any damage."
   },
   {
    "type": "text",
    "heading": "ثلاث طرق لبناء الهيكل",
-   "text": "يشرح كتاب هيكل الطائرة لفنيي الصيانة في فصله الأول ثلاثة أساليب.\n\nالبنية الجملونية (Truss structure, ATA 51): إطار من أنابيب أو قضبان مثبتة على شكل مثلثات، يحمل الأحمال كلها، وفوقه غطاء من قماش أو صفائح لا يحمل شيئاً يُذكر.\n\nالبنية الأحادية القشرة (Monocoque, ATA 51): القشرة وحدها تحمل الأحمال، وتساعدها حواجز تحفظ الشكل، مثل قشرة البيضة. أي انبعاج فيها يضعف الهيكل كله، فتحتاج قشرة سميكة ثقيلة.\n\nالبنية شبه الأحادية القشرة: تجمع الفكرتين. القشرة تحمل جزءاً من الأحمال، ويدعمها هيكل داخلي من حواجز وإطارات ومقويات طولية. هذا أسلوب معظم الطائرات المعدنية الحديثة، ومنها جسم 172 وجناحها."
+   "heading_en": "Three ways to build a structure",
+   "text": "يشرح كتاب هيكل الطائرة لفنيي الصيانة في فصله الأول ثلاثة أساليب.\n\nالبنية الجملونية (Truss structure, ATA 51): إطار من أنابيب أو قضبان مثبتة على شكل مثلثات، يحمل الأحمال كلها، وفوقه غطاء من قماش أو صفائح لا يحمل شيئاً يُذكر.\n\nالبنية الأحادية القشرة (Monocoque, ATA 51): القشرة وحدها تحمل الأحمال، وتساعدها حواجز تحفظ الشكل، مثل قشرة البيضة. أي انبعاج فيها يضعف الهيكل كله، فتحتاج قشرة سميكة ثقيلة.\n\nالبنية شبه الأحادية القشرة: تجمع الفكرتين. القشرة تحمل جزءاً من الأحمال، ويدعمها هيكل داخلي من حواجز وإطارات ومقويات طولية. هذا أسلوب معظم الطائرات المعدنية الحديثة، ومنها جسم 172 وجناحها.",
+   "text_en": "The Aviation Maintenance Technician Handbook – Airframe explains three methods in its first chapter.\n\nTruss structure (ATA 51): a framework of tubes or rods fixed together in triangles that carries all the loads, with a covering of fabric or sheet over it that carries almost nothing.\n\nMonocoque structure (ATA 51): the skin alone carries the loads, helped by bulkheads that keep the shape, like an eggshell. Any dent in it weakens the whole structure, so it needs a thick, heavy skin.\n\nSemi-monocoque structure: it combines the two ideas. The skin carries part of the loads and is supported by an internal structure of bulkheads, formers and stringers. This is the method of most modern metal aircraft, including the fuselage and wing of the 172."
   },
   {
    "type": "diagram",
    "diagram": "semi_monocoque",
-   "caption": "البنية شبه الأحادية القشرة: حواجز وإطارات تحفظ المقطع، ومقويات طولية تمتد بينها، وقشرة مبرشمة فوقها تتقاسم معها الأحمال."
+   "caption": "البنية شبه الأحادية القشرة: حواجز وإطارات تحفظ المقطع، ومقويات طولية تمتد بينها، وقشرة مبرشمة فوقها تتقاسم معها الأحمال.",
+   "caption_en": "Semi-monocoque structure: bulkheads and formers that keep the cross-section, stringers running between them, and a riveted skin over them that shares the loads with them."
   },
   {
    "type": "text",
    "heading": "الإجهادات الخمسة",
-   "text": "كل قطعة في الهيكل تتعرض لواحد أو أكثر من خمسة إجهادات. الشد يحاول إطالة القطعة، والضغط يحاول تقصيرها، والالتواء يحاول فتلها، والقص يحاول أن يزلق جزءاً منها على جزء مجاور، والانحناء مزيج من شد في جهة وضغط في الجهة المقابلة.\n\nفي الجناح الكابولي الذي لا دعامة له، يحني الرفع الجناح إلى الأعلى فتنضغط قشرته العليا وتُشد السفلى. أما جناح 172 فمدعوم، يتقاسم حمله جذر الجناح ودعامة الجناح (Wing strut)، فتكون الدعامة مشدودة في الطيران بمعامل حمل موجب، ومضغوطة والطائرة واقفة على الأرض تحمل وزن الجناح ووقوده. ويحاول الرفع أيضاً فتل الجناح، فتقاومه القشرة مع العوارض كصندوق مغلق. ومخروط الذيل ينحني ويلتوي بقوى الذيل حين تتحرك دفتا الارتفاع والاتجاه."
+   "heading_en": "The five stresses",
+   "text": "كل قطعة في الهيكل تتعرض لواحد أو أكثر من خمسة إجهادات. الشد يحاول إطالة القطعة، والضغط يحاول تقصيرها، والالتواء يحاول فتلها، والقص يحاول أن يزلق جزءاً منها على جزء مجاور، والانحناء مزيج من شد في جهة وضغط في الجهة المقابلة.\n\nفي الجناح الكابولي الذي لا دعامة له، يحني الرفع الجناح إلى الأعلى فتنضغط قشرته العليا وتُشد السفلى. أما جناح 172 فمدعوم، يتقاسم حمله جذر الجناح ودعامة الجناح (Wing strut)، فتكون الدعامة مشدودة في الطيران بمعامل حمل موجب، ومضغوطة والطائرة واقفة على الأرض تحمل وزن الجناح ووقوده. ويحاول الرفع أيضاً فتل الجناح، فتقاومه القشرة مع العوارض كصندوق مغلق. ومخروط الذيل ينحني ويلتوي بقوى الذيل حين تتحرك دفتا الارتفاع والاتجاه.",
+   "text_en": "Every part of the structure is subject to one or more of five stresses. Tension tries to lengthen the part, compression tries to shorten it, torsion tries to twist it, shear tries to slide one portion of it over the adjacent portion, and bending is a combination of tension on one side and compression on the opposite side.\n\nIn a cantilever wing, which has no strut, lift bends the wing upward, so its upper skin is compressed and its lower skin is put in tension. The 172 wing, however, is strut-braced: its load is shared between the wing root and the wing strut, so the strut is in tension in flight at a positive load factor, and in compression when the aircraft is standing on the ground carrying the weight of the wing and its fuel. Lift also tries to twist the wing, and the skin resists this together with the spars as a closed box. The tailcone bends and twists under the tail forces when the elevator and rudder move."
   },
   {
    "type": "text",
    "heading": "كيف تتقاسم الأجزاء الحمل",
-   "text": "في جسم الطائرة (Fuselage, ATA 53) يحفظ الإطار المشكِّل (Former, ATA 53) الشكل المقطعي، وهو خفيف. أما الحاجز (Bulkhead, ATA 53) فأقوى، ويوضع حيث تدخل أحمال مركّزة: الجدار الناري (Firewall, ATA 53) الذي تُثبت عليه قاعدة المحرك، ونقاط تثبيت الجناح ودعاماته، ونقاط جهاز الهبوط، ونقاط تثبيت الذيل.\n\nوالمقوّي الطولي (Stringer, ATA 53) يمتد بطول الجسم أو الجناح، فيقوّي القشرة ضد التجعد ويحمل جزءاً من الأحمال المحورية. والرافدة الطولية (Longeron, ATA 53) عضو طولي أثقل يُستعمل حيث يحتاج التصميم إلى حمل أكبر.\n\nأما القشرة الحاملة للإجهاد (Stressed skin, ATA 51) فتحمل القص والالتواء، وتنقل الحمل إلى الهيكل الداخلي عبر صفوف البرشام. لذلك فالبرشام جزء من مسار الحمل، لا مجرد وسيلة تثبيت."
+   "heading_en": "How the parts share the load",
+   "text": "في جسم الطائرة (Fuselage, ATA 53) يحفظ الإطار المشكِّل (Former, ATA 53) الشكل المقطعي، وهو خفيف. أما الحاجز (Bulkhead, ATA 53) فأقوى، ويوضع حيث تدخل أحمال مركّزة: الجدار الناري (Firewall, ATA 53) الذي تُثبت عليه قاعدة المحرك، ونقاط تثبيت الجناح ودعاماته، ونقاط جهاز الهبوط، ونقاط تثبيت الذيل.\n\nوالمقوّي الطولي (Stringer, ATA 53) يمتد بطول الجسم أو الجناح، فيقوّي القشرة ضد التجعد ويحمل جزءاً من الأحمال المحورية. والرافدة الطولية (Longeron, ATA 53) عضو طولي أثقل يُستعمل حيث يحتاج التصميم إلى حمل أكبر.\n\nأما القشرة الحاملة للإجهاد (Stressed skin, ATA 51) فتحمل القص والالتواء، وتنقل الحمل إلى الهيكل الداخلي عبر صفوف البرشام. لذلك فالبرشام جزء من مسار الحمل، لا مجرد وسيلة تثبيت.",
+   "text_en": "In the fuselage (ATA 53), the former (ATA 53) keeps the cross-sectional shape and is light. The bulkhead (ATA 53) is stronger and is placed where concentrated loads come in: the firewall (ATA 53), to which the engine mount is attached, the attach points of the wing and its struts, the landing gear points, and the tail attach points.\n\nThe stringer (ATA 53) runs along the length of the fuselage or wing, stiffening the skin against wrinkling and carrying part of the axial loads. The longeron (ATA 53) is a heavier longitudinal member used where the design needs to carry a greater load.\n\nThe stressed skin (ATA 51) carries shear and torsion and transfers the load to the internal structure through the rows of rivets. That is why the rivets are part of the load path, not just a means of fastening."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جسم الطائرة بحواجزه ومقوياته الطولية، والجدار الناري وقاعدة المحرك، وقشرة الجناح ودعامته",
-   "parts": ["fuselage", "stringer", "tailcone_bulkhead", "firewall", "engine_mount", "wing_skin", "wing_strut"],
+   "label_en": "Show on the aircraft: the fuselage with its bulkheads and stringers, the firewall and engine mount, and the wing skin and strut",
+   "parts": [
+    "fuselage",
+    "stringer",
+    "tailcone_bulkhead",
+    "firewall",
+    "engine_mount",
+    "wing_skin",
+    "wing_strut"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "هيكل 172 والأحمال المعتمدة",
-   "text": "172S طائرة معدنية في أغلب هيكلها، من سبائك الألومنيوم، بجناح علوي مدعوم بدعامة لكل جناح، وجسم شبه أحادي القشرة. قاعدة المحرك (Engine mount, ATA 71) من أنابيب فولاذية تُثبت على الجدار الناري، وأرجل جهاز الهبوط الرئيسي من فولاذ نابضي تُثبت ببنية أسفل الجسم.\n\nصُمم هذا الهيكل لمعامل الحمل الحدّي (Limit load factor) الذي يذكره دليل المعلومات: في الفئة العادية بين {{fact:load.normal_neg_flaps_up}} و{{fact:load.normal_pos_flaps_up}} والقلّابات مرفوعة، وحتى {{fact:load.normal_pos_flaps_down}} والقلّابات منزلة. وفي فئة utility يرتفع الحد الموجب إلى {{fact:load.utility_pos_flaps_up}} بشروط وزن وتحميل محددة. فوق الحد الحدّي يضيف أساس الاعتماد هامش أمان قبل الانهيار، لكن الهيكل الذي تجاوز الحد الحدّي قد يتشوه تشوهاً دائماً."
+   "heading_en": "The 172 structure and certified loads",
+   "text": "172S طائرة معدنية في أغلب هيكلها، من سبائك الألومنيوم، بجناح علوي مدعوم بدعامة لكل جناح، وجسم شبه أحادي القشرة. قاعدة المحرك (Engine mount, ATA 71) من أنابيب فولاذية تُثبت على الجدار الناري، وأرجل جهاز الهبوط الرئيسي من فولاذ نابضي تُثبت ببنية أسفل الجسم.\n\nصُمم هذا الهيكل لمعامل الحمل الحدّي (Limit load factor) الذي يذكره دليل المعلومات: في الفئة العادية بين {{fact:load.normal_neg_flaps_up}} و{{fact:load.normal_pos_flaps_up}} والقلّابات مرفوعة، وحتى {{fact:load.normal_pos_flaps_down}} والقلّابات منزلة. وفي فئة utility يرتفع الحد الموجب إلى {{fact:load.utility_pos_flaps_up}} بشروط وزن وتحميل محددة. فوق الحد الحدّي يضيف أساس الاعتماد هامش أمان قبل الانهيار، لكن الهيكل الذي تجاوز الحد الحدّي قد يتشوه تشوهاً دائماً.",
+   "text_en": "The 172S is a mostly metal aircraft, built of aluminum alloys, with a high wing braced by one strut per wing and a semi-monocoque fuselage. The engine mount (ATA 71) is made of steel tubing attached to the firewall, and the main landing gear legs are spring steel attached to structure in the lower fuselage.\n\nThis structure was designed for the limit load factor given in the Information Manual: in the normal category, between {{fact:load.normal_neg_flaps_up}} and {{fact:load.normal_pos_flaps_up}} with the flaps up, and up to {{fact:load.normal_pos_flaps_down}} with the flaps down. In the utility category the positive limit rises to {{fact:load.utility_pos_flaps_up}} under specific weight and loading conditions. Beyond the limit load, the certification basis adds a safety margin before failure, but a structure that has exceeded the limit load may be permanently deformed."
   },
   {
    "type": "text",
    "heading": "الهيكل الأساسي والثانوي",
-   "text": "الهيكل الأساسي (Primary structure, ATA 51) هو ما يعرّض فشله سلامة الطائرة للخطر: العوارض، والعارضة العابرة، ووصلات الجناح والدعامات، والحواجز عند نقاط الأحمال، وقشرة الأجزاء الحاملة. أما الهيكل الثانوي (Secondary structure, ATA 51) فأجزاء مثل أغطية العجلات الانسيابية وأطراف الجناح والأغطية الانسيابية الصغيرة.\n\nالتمييز مهم: الضرر في الهيكل الأساسي يحتاج تقييماً أدق وبيانات إصلاح أدق، وكثيراً ما يكون إصلاحاً كبيراً (Major repair) كما في E007 وE044."
+   "heading_en": "Primary and secondary structure",
+   "text": "الهيكل الأساسي (Primary structure, ATA 51) هو ما يعرّض فشله سلامة الطائرة للخطر: العوارض، والعارضة العابرة، ووصلات الجناح والدعامات، والحواجز عند نقاط الأحمال، وقشرة الأجزاء الحاملة. أما الهيكل الثانوي (Secondary structure, ATA 51) فأجزاء مثل أغطية العجلات الانسيابية وأطراف الجناح والأغطية الانسيابية الصغيرة.\n\nالتمييز مهم: الضرر في الهيكل الأساسي يحتاج تقييماً أدق وبيانات إصلاح أدق، وكثيراً ما يكون إصلاحاً كبيراً (Major repair) كما في E007 وE044.",
+   "text_en": "Primary structure (ATA 51) is structure whose failure endangers the safety of the aircraft: the spars, the carry-through spar, the wing and strut attachments, the bulkheads at load points, and the skin of load-carrying parts. Secondary structure (ATA 51) is parts such as the wheel fairings, the wing tips and small fairings.\n\nThe distinction matters: damage to primary structure needs a more careful assessment and more precise repair data, and it is often a major repair, as in E007 and E044."
   },
   {
    "type": "text",
    "heading": "ماذا يعني ذلك في الفحص؟",
-   "text": "انظر إلى القشرة كجزء حامل. التجعد المائل بين المقويات قد يدل على حمل قص أو التواء زائد. والتموج الذي يطقطق تحت ضغط اليد قد يعني ضعف التثبيت أو حملاً سابقاً زائداً. والبرشامة المتحركة (Working rivet, ATA 51) تقول إن الوصلة تعمل أكثر مما يجب.\n\nوالشقوق تبدأ غالباً من حواف الثقوب وزوايا الفتحات، لأن الإجهاد يتركز عندها. لذلك تُقوّى الفتحات في التصميم بألواح إضافية، ولا يُثقب ثقب جديد لهوائي أو جهاز إلا ببيانات تحدد تقويته."
+   "heading_en": "What does this mean during inspection?",
+   "text": "انظر إلى القشرة كجزء حامل. التجعد المائل بين المقويات قد يدل على حمل قص أو التواء زائد. والتموج الذي يطقطق تحت ضغط اليد قد يعني ضعف التثبيت أو حملاً سابقاً زائداً. والبرشامة المتحركة (Working rivet, ATA 51) تقول إن الوصلة تعمل أكثر مما يجب.\n\nوالشقوق تبدأ غالباً من حواف الثقوب وزوايا الفتحات، لأن الإجهاد يتركز عندها. لذلك تُقوّى الفتحات في التصميم بألواح إضافية، ولا يُثقب ثقب جديد لهوائي أو جهاز إلا ببيانات تحدد تقويته.",
+   "text_en": "Look at the skin as a load-carrying part. Diagonal wrinkling between the stringers may indicate excessive shear or torsion load. Waviness that pops under hand pressure may mean weak attachment or an earlier overload. A working rivet (ATA 51) tells you that the joint is working more than it should.\n\nCracks usually start at the edges of holes and the corners of cutouts, because stress concentrates there. That is why cutouts are reinforced in the design with extra plates, and no new hole is drilled for an antenna or a piece of equipment without data that specifies its reinforcement."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الحمل الزائد لا يُرى دائماً",
-   "text": "بعد هبوط قاسٍ أو اضطراب شديد أو تجاوز معامل الحمل، افحص الهيكل حسب دليل الصيانة ولو بدت الطائرة سليمة. لا تقف على الأسطح، ولا تدفع الطائرة من القشرة أو الأسطح المتحركة إلا من النقاط المسموحة. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Overload is not always visible",
+   "text": "بعد هبوط قاسٍ أو اضطراب شديد أو تجاوز معامل الحمل، افحص الهيكل حسب دليل الصيانة ولو بدت الطائرة سليمة. لا تقف على الأسطح، ولا تدفع الطائرة من القشرة أو الأسطح المتحركة إلا من النقاط المسموحة. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "After a hard landing, severe turbulence or an exceeded load factor, inspect the structure according to the maintenance manual even if the aircraft looks undamaged. Do not stand on the surfaces, and do not push the aircraft by its skin or its movable surfaces; push only at the permitted points. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "وجدت ثقباً قديماً في قشرة جانب الجسم، يبدو أن أحدهم ركّب فيه هوائياً ثم أزاله دون إصلاح. لماذا يهمك ذلك؟",
-   "a_ar": "لأن القشرة تحمل جزءاً من الأحمال، والثقب يركّز الإجهاد ويبدأ منه الشق. يُقيَّم ويُصلح ببيانات مقبولة أو معتمدة، ويُبحث في السجلات عن التعديل الأصلي."
+   "q_en": "You found an old hole in the side skin of the fuselage; it seems someone installed an antenna there and then removed it without a repair. Why does this matter to you?",
+   "a_ar": "لأن القشرة تحمل جزءاً من الأحمال، والثقب يركّز الإجهاد ويبدأ منه الشق. يُقيَّم ويُصلح ببيانات مقبولة أو معتمدة، ويُبحث في السجلات عن التعديل الأصلي.",
+   "a_en": "Because the skin carries part of the loads, and the hole concentrates stress and a crack starts from it. It is assessed and repaired with acceptable or approved data, and the records are searched for the original modification."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار القشرة غطاءً لا يحمل شيئاً.\n\nثانياً: الحكم على الانبعاج بحجمه وحده دون موقعه؛ الانبعاج قرب حاجز أو صف برشام أخطر.\n\nثالثاً: إهمال البرشام المتحرك مع أن الحمل يمر عبره.\n\nرابعاً: ثقب القشرة أو قطع مقوٍّ لتمرير سلك دون بيانات."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار القشرة غطاءً لا يحمل شيئاً.\n\nثانياً: الحكم على الانبعاج بحجمه وحده دون موقعه؛ الانبعاج قرب حاجز أو صف برشام أخطر.\n\nثالثاً: إهمال البرشام المتحرك مع أن الحمل يمر عبره.\n\nرابعاً: ثقب القشرة أو قطع مقوٍّ لتمرير سلك دون بيانات.",
+   "text_en": "First: treating the skin as a cover that carries nothing.\n\nSecond: judging a dent by its size alone, without its location; a dent near a bulkhead or a rivet row is more serious.\n\nThird: ignoring working rivets even though the load passes through them.\n\nFourth: drilling the skin or cutting a stringer to route a wire without data."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في البنية شبه الأحادية القشرة تتقاسم القشرة والحواجز والإطارات والمقويات الطولية الأحمال، ويربطها البرشام. هيكل 172 مصمم لمعاملات حمل محددة، والضرر في الهيكل الأساسي يُقيَّم ببيانات الصانع. انظر إلى كل انبعاج وثقب وبرشامة كجزء من مسار الحمل."
+   "heading_en": "Summary",
+   "text": "في البنية شبه الأحادية القشرة تتقاسم القشرة والحواجز والإطارات والمقويات الطولية الأحمال، ويربطها البرشام. هيكل 172 مصمم لمعاملات حمل محددة، والضرر في الهيكل الأساسي يُقيَّم ببيانات الصانع. انظر إلى كل انبعاج وثقب وبرشامة كجزء من مسار الحمل.",
+   "text_en": "In semi-monocoque structure, the skin, bulkheads, formers and stringers share the loads, and the rivets tie them together. The 172 structure is designed for specific load factors, and damage to primary structure is assessed with the manufacturer's data. Look at every dent, hole and rivet as part of the load path."
   }
  ],
  "key_terms": [
@@ -105,69 +148,128 @@
   "load.normal_pos_flaps_down",
   "load.utility_pos_flaps_up"
  ],
- "parts": ["fuselage", "stringer", "tailcone_bulkhead", "firewall", "engine_mount", "wing", "wing_skin", "wing_strut", "main_gear_strut"],
+ "parts": [
+  "fuselage",
+  "stringer",
+  "tailcone_bulkhead",
+  "firewall",
+  "engine_mount",
+  "wing",
+  "wing_skin",
+  "wing_strut",
+  "main_gear_strut"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "ما الذي يميّز البنية شبه الأحادية القشرة عن البنية الجملونية؟",
+   "q_en": "What distinguishes semi-monocoque structure from truss structure?",
    "choices_ar": [
     "القشرة فيها تحمل جزءاً من الأحمال مع هيكل داخلي من حواجز ومقويات",
     "لا تحتوي على أي هيكل داخلي",
     "مصنوعة دائماً من أنابيب فولاذية مغطاة بالقماش",
     "القشرة فيها تحمل الأحمال كلها وحدها دون مقويات"
    ],
+   "choices_en": [
+    "The skin carries part of the loads, together with an internal structure of bulkheads and stringers",
+    "It contains no internal structure at all",
+    "It is always made of fabric-covered steel tubing",
+    "The skin carries all the loads by itself, without stiffeners"
+   ],
    "answer": 0,
-   "explain_ar": "في البنية الجملونية يحمل الإطار الأحمال والغطاء لا يحمل شيئاً يُذكر، وفي الأحادية القشرة تحمل القشرة كل شيء. أما شبه الأحادية فتتقاسم فيها القشرة والهيكل الداخلي الأحمال."
+   "explain_ar": "في البنية الجملونية يحمل الإطار الأحمال والغطاء لا يحمل شيئاً يُذكر، وفي الأحادية القشرة تحمل القشرة كل شيء. أما شبه الأحادية فتتقاسم فيها القشرة والهيكل الداخلي الأحمال.",
+   "explain_en": "In truss structure the framework carries the loads and the covering carries almost nothing, and in monocoque structure the skin carries everything. In semi-monocoque structure, the skin and the internal structure share the loads."
   },
   {
    "q_ar": "لماذا تُعد دعامة جناح 172 مثالاً واضحاً على تغيّر نوع الإجهاد في القطعة نفسها؟",
+   "q_en": "Why is the 172 wing strut a clear example of the type of stress changing in the same part?",
    "choices_ar": [
     "لأنها غطاء انسيابي لا يحمل أي حمل",
     "لأنها مضغوطة دائماً في كل الظروف",
     "لأنها مشدودة في الطيران بمعامل حمل موجب ومضغوطة والطائرة على الأرض",
     "لأنها تحمل الالتواء وحده دون شد أو ضغط"
    ],
+   "choices_en": [
+    "Because it is a fairing that carries no load",
+    "Because it is always in compression under all conditions",
+    "Because it is in tension in flight at a positive load factor and in compression when the aircraft is on the ground",
+    "Because it carries torsion alone, without tension or compression"
+   ],
    "answer": 2,
-   "explain_ar": "في الطيران يرفع الجناح نفسه فتمسكه الدعامة من الأسفل وهي مشدودة. وعلى الأرض يتدلى وزن الجناح ووقوده فتدفعه الدعامة إلى الأعلى وهي مضغوطة."
+   "explain_ar": "في الطيران يرفع الجناح نفسه فتمسكه الدعامة من الأسفل وهي مشدودة. وعلى الأرض يتدلى وزن الجناح ووقوده فتدفعه الدعامة إلى الأعلى وهي مضغوطة.",
+   "explain_en": "In flight the wing lifts itself, and the strut holds it from below while in tension. On the ground the weight of the wing and its fuel hangs down, and the strut pushes it upward while in compression."
   },
   {
    "q_ar": "أين يبدأ الشق في قشرة الطائرة غالباً؟",
+   "q_en": "Where does a crack in aircraft skin usually start?",
    "choices_ar": [
     "في منتصف لوح أملس بعيد عن أي ثقب",
     "عند حواف الثقوب وزوايا الفتحات حيث يتركز الإجهاد",
     "في طبقة الطلاء وحدها دون المعدن",
     "في الأغطية البلاستيكية دون المعدنية"
    ],
+   "choices_en": [
+    "In the middle of a smooth panel, far from any hole",
+    "At the edges of holes and the corners of cutouts, where stress concentrates",
+    "In the paint layer only, not in the metal",
+    "In plastic covers rather than metal ones"
+   ],
    "answer": 1,
-   "explain_ar": "الثقوب والزوايا الحادة تركّز الإجهاد، فيبدأ التعب المعدني منها. لذلك تُقوّى الفتحات في التصميم ولا يُثقب ثقب جديد دون بيانات."
+   "explain_ar": "الثقوب والزوايا الحادة تركّز الإجهاد، فيبدأ التعب المعدني منها. لذلك تُقوّى الفتحات في التصميم ولا يُثقب ثقب جديد دون بيانات.",
+   "explain_en": "Holes and sharp corners concentrate stress, so metal fatigue starts from them. That is why cutouts are reinforced in the design and no new hole is drilled without data."
   },
   {
    "q_ar": "أي مما يلي يُعد من الهيكل الأساسي؟",
+   "q_en": "Which of the following is primary structure?",
    "choices_ar": [
     "غطاء العجلة الانسيابي",
     "غطاء انسيابي صغير فوق مفصلة",
     "حاجز تُثبت عليه نقاط تثبيت الذيل",
     "غطاء بلاستيكي لمصباح"
    ],
+   "choices_en": [
+    "The wheel fairing",
+    "A small fairing over a hinge",
+    "A bulkhead that carries the tail attach points",
+    "A plastic light cover"
+   ],
    "answer": 2,
-   "explain_ar": "الحاجز الذي يستقبل أحمال الذيل جزء من مسار الحمل، وفشله يعرّض الطائرة للخطر. أما الأغطية الانسيابية فهيكل ثانوي."
+   "explain_ar": "الحاجز الذي يستقبل أحمال الذيل جزء من مسار الحمل، وفشله يعرّض الطائرة للخطر. أما الأغطية الانسيابية فهيكل ثانوي.",
+   "explain_en": "The bulkhead that receives the tail loads is part of the load path, and its failure endangers the aircraft. Fairings are secondary structure."
   },
   {
    "q_ar": "تجاوز طيار معامل الحمل الحدّي في مناورة، ثم قال إن الطائرة تبدو سليمة. ما الصحيح؟",
+   "q_en": "A pilot exceeded the limit load factor in a maneuver, then said the aircraft looks fine. What is correct?",
    "choices_ar": [
     "لا حاجة لفحص ما دام لا يوجد كسر ظاهر",
     "يُفحص الهيكل حسب دليل الصيانة لأن تجاوز الحد الحدّي قد يسبب تشوهاً دائماً",
     "تكفي رحلة اختبار قصيرة للحكم",
     "تكفي كتابة ملاحظة للطيار التالي دون فحص"
    ],
+   "choices_en": [
+    "No inspection is needed as long as there is no visible fracture",
+    "The structure is inspected according to the maintenance manual, because exceeding the limit load may cause permanent deformation",
+    "A short test flight is enough to decide",
+    "A note for the next pilot is enough, without an inspection"
+   ],
    "answer": 1,
-   "explain_ar": "هامش الأمان فوق الحد الحدّي يمنع الانهيار المباشر، لكنه لا يمنع التشوه الدائم أو الشقوق المخفية. الفحص حسب الدليل هو الذي يحكم."
+   "explain_ar": "هامش الأمان فوق الحد الحدّي يمنع الانهيار المباشر، لكنه لا يمنع التشوه الدائم أو الشقوق المخفية. الفحص حسب الدليل هو الذي يحكم.",
+   "explain_en": "The safety margin above the limit load prevents immediate failure, but it does not prevent permanent deformation or hidden cracks. The inspection according to the manual is what decides."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "PHAK", "loc": "Chapter 3"},
-  {"id": "IM", "loc": "Section 2"}
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
