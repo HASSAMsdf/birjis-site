@@ -19,7 +19,8 @@ description: Writes or revises Birjis Cessna 172 part cards (content/c172/parts/
 - `related[]`: معرفات قطع موجودة. `lessons[]`: معرفات دروس من الكتالوجين (E/P) ذات صلة فعلية.
 - `facts_used[]`، `sources[]` (≥1 مع الفصل/القسم)، `status`: `"draft"`، أو `"needs_review"` للقطع المعلَّمة verify بالكتالوج. `needs_review[]`: كل ادعاء غير مؤكد.
 - **لا أرقام قطع P/N أبداً.**
+- **الإنجليزي مع العربي** (وضع التطبيق الإنجليزي يعرضه): `function_en` (عام مثل `function_ar`)، `description_en`، `location_en`، `inspection_en[]`، `pilot_notes_en[]`، و`materials_en[]`/`fasteners_en[]` إن وُجد العربي. القوائم بنفس طول العربي وترتيبه، ونفس رموز `{{fact:key}}` بالضبط، بلا حرف عربي وبلا رقم غير موجود بالعربي. `needs_review` و`sources` لا تُترجم، و`name_en` من الكتالوج.
 
 ## بعد الكتابة
-`node tools/content/fill_part_geometry.mjs <id...>` ثم `node scripts/validate-content.mjs --partial --only=<id> --warn` حتى `errors=0`.
+`node tools/content/fill_part_geometry.mjs <id...>` ثم `node scripts/validate-content.mjs --partial --only=<id> --warn --en-required` حتى `errors=0`.
 بعدها `node tools/legacy/c172_gen.mjs` حتى تتحدّث ملفات السيسنا داخل التطبيق (`src/js/*.gen.js`)، وإلا `./check.sh` يفشل.

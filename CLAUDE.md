@@ -20,7 +20,7 @@
 | `./check.sh` | بالترتيب: `c172_gen --check` ← البناء ← c172_gen_test + fly_phys_test ← validate:content ← الأسرار ← html-validate ← الروابط ← smoke ← no3d ← ai_function ← account ← acct_page ← c172 ← c172_app ← `review_book.mjs` + c172_labs ← ai ← fly_c172_d8 ← fly_c172_d9 ← regression ← security ← zaincash_v2 ← v2_ui ← check:3d. اختبارات الإطارات حساسة للمعالج: لا تشغّل اختبارين بـPlaywright في الوقت نفسه |
 | `npm run test:fly` | فيزياء الطيران بلا متصفح: الطائرات الكبيرة مطابقة بالبت للّقطات، ومعايرة السيسنا. `--update`/`--update-cover` لتغيير مقصود في الطائرات الكبيرة فقط، و`--update-c172` للسيسنا |
 | `npm run review:book` | نسخة المراجعة الخاصة `dist/review` (فيها نص سيسنا المدفوع؛ لا تُنشر إلا خاصة) والنسخة العامة `dist/app`، ثم `review_book_test` (لا شيء مدفوع في `dist/app`). `npm run test:labs` = هي + مختبرات الدروس الـ200 |
-| `npm run validate:content` | المخطط، 100/100/100، المراجع، لا أرقام حرة، مصدر حكومي لكل درس. `--partial` أثناء العمل، `--only=E001,P030`، `--warn` |
+| `npm run validate:content` | المخطط، 100/100/100، المراجع، لا أرقام حرة، مصدر حكومي لكل درس، وتطابق الإنجليزي (`*_en`) مع العربي. `--partial` أثناء العمل، `--only=E001,P030`، `--warn`، `--en-required` (أو `EN_REQUIRED=1`: الإنجليزي الناقص خطأ؛ مطفأ في check.sh حتى تكتمل الترجمات) |
 | `npm run test:security` | 401/402، عزل الأقسام، انتهاء الصلاحية، webhook مزوّر/مكرر، الأكواد، التسرب إلى `dist/site` |
 | `npm run test:zaincash` | محوّل زين كاش v2 مقابل بوابة وهمية محلية (OAuth2، init، inquiry، reverse، JWT العودة، webhook). الحقول `FIELDS` غير مؤكدة بعد مقابل وثائقهم |
 | `npm run check:3d` | مثلثات/draw calls للعارض + يكتب `content/c172/model-nodes.json` |
@@ -51,6 +51,7 @@
 - كل رقم بوحدة في درس أو قطعة = `{{fact:key}}` (يُعرض «القيمة الوحدة»). لا مفتاح بلا مصدر. المقترح الجديد في `content/facts.d/<ID>.json` بحالة `needs_review` فقط.
 - وثائق FAA/eCFR تُترجم وتُكيَّف مع ذكر المصدر؛ وثائق Cessna/Garmin/Lycoming حقائق فقط بكلماتنا. لا P/N ولا عزوم ولا توترات.
 - الدروس المولَّدة `draft` حتى مراجعة بشرية؛ الإنتاج لا يعرض المسودات (`PUBLISH_DRAFTS`).
+- **الإنجليزي (`*_en`)**: لكل نص عربي X في درس أو قطعة أو `cockpit.json` أو `cockpit-modes.json` أخ إنجليزي في نفس الملف: `_ar` ← `_en` (`summary_en`، `description_en`، `step_en`) أو `X_en` إذا ما بيه `_ar` (`text_en`، `items_en`، `checklist_steps_en`). القوائم بنفس الطول، ونفس رموز `{{fact:key}}`، بلا حرف عربي ولا رقم غير موجود بالعربي؛ `needs_review` و`sources` و`note` لا تُترجم، و`title_en`/`name_en` من الكتالوج. كل `*_en` مدفوع أو عام مثل عربيه بالضبط (`paid.mjs`، `c172_gen`، `leak.cjs`). التطبيق بالإنجليزي يعرضه، والنص بلا إنجليزي يبقى عربياً (`lang="ar" dir="rtl"`) مع سطر «Arabic only for now» فقط عند وجوده. validate:content يحسب `en_missing` (تحذير) ويرفض الإنجليزي المخالف (خطأ)؛ `--en-required` يجعل الناقص خطأ.
 - الكتابة: skills `authoring-lessons` و`authoring-parts`؛ التدقيق: `fact-checking-content` بسياق نظيف؛ التقارير في `docs/factcheck/`.
 
 ## قواعد الأمان
