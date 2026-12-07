@@ -19,7 +19,7 @@
  ],
  "objectives_en": [
   "Explain what the GFA charts show and why the pilot needs them between airports.",
-  "Distinguish the three types of AIRMET from the SIGMET and the convective SIGMET in terms of the phenomena they cover and their intensity.",
+  "Distinguish among the three types of AIRMET, the SIGMET and the convective SIGMET in terms of the phenomena they cover and their intensity.",
   "Decode a made-up pilot report (PIREP), and know when to file a report yourself.",
   "Apply a logical order for gathering weather information before a flight, as the ACS task on weather information expects."
  ],
@@ -121,7 +121,7 @@
    "title": "التحذير ليس اقتراحاً",
    "title_en": "A warning is not a suggestion",
    "text": "تحذير SIGMET أو SIGMET الحملي على مسارك يعني لطائرة صغيرة: لا تطر هناك. وتنبيه AIRMET ليس إذناً بالطيران لأنه «أخف»؛ هو مكتوب لطائرات مثل طائرتك. وطبقات الطقس على الشاشة في الجو متأخرة عن الواقع، فلا تعتمد عليها للمناورة قرب الطقس الخطر.",
-   "text_en": "A SIGMET or a convective SIGMET on your route means, for a small airplane: do not fly there. And an AIRMET is not permission to fly just because it is the “lighter” advisory; it is written for airplanes like yours. Weather layers on the display in flight lag behind reality, so do not rely on them for maneuvering near hazardous weather."
+   "text_en": "A SIGMET or a convective SIGMET on your route means, for a small airplane: do not fly there. And do not treat an AIRMET as permission to fly just because it is the “lighter” advisory; it is written for airplanes like yours. Weather layers on the display in flight lag behind reality, so do not rely on them for maneuvering near hazardous weather."
   },
   {
    "type": "check",

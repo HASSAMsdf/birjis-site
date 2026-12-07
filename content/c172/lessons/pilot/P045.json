@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تقلع من مطار ضغطه مرتفع، وتطير ساعة نحو منطقة منخفض جوي، ولا تحدّث ضغط مقياس الارتفاع. يبقى الرقم على الشاشة كما هو، لكن الطائرة في الحقيقة تنزل تدريجياً نحو الأرض. ليلاً أو فوق تلال، قد لا تكتشف ذلك إلا متأخراً.\n\nالطقس كله، من الريح إلى الغيوم، يبدأ من الحرارة والضغط. يشرح PHAK في الفصل الثاني عشر هذه الأسس، وهي ما تحتاجه لتفهم الدروس التالية عن الرياح والغيوم والعواصف.",
-   "text_en": "You take off from an airport under high pressure, fly for an hour toward a low-pressure area, and never update the altimeter setting. The number on the display stays the same, but the airplane is actually descending gradually toward the ground. At night or over hills, you may not discover this until late.\n\nAll weather, from wind to clouds, starts with temperature and pressure. The PHAK explains these fundamentals in its twelfth chapter, and they are what you need to understand the following lessons on winds, clouds and storms."
+   "text_en": "You take off from an airport under high pressure, fly for an hour toward a low-pressure area, and never update the altimeter setting. The number on the display stays the same, but the airplane is actually descending gradually toward the ground. At night or over hills, you may not discover this until it is too late.\n\nAll weather, from wind to clouds, starts with temperature and pressure. The PHAK explains these fundamentals in its twelfth chapter, and they are what you need to understand the following lessons on winds, clouds and storms."
   },
   {
    "type": "text",
@@ -191,7 +191,7 @@
    ],
    "answer": 2,
    "explain_ar": "المطار المرتفع يقيس دائماً ضغطاً أقل. التصحيح إلى مستوى البحر يلغي أثر ارتفاع المحطة، فتظهر مناطق الضغط الحقيقية. ومن التحويل نفسه بطريقة الجو القياسي يأتي ضغط ضبط مقياس الارتفاع.",
-   "explain_en": "A high-elevation airport always measures lower pressure. Correcting to sea level removes the effect of the station's elevation, so the real pressure systems show up. The same conversion, done the standard-atmosphere way, gives the altimeter setting."
+   "explain_en": "A high-elevation airport always measures lower pressure. Correcting to sea level removes the effect of the station's elevation, so the real pressure systems show up. The same conversion, done using the standard atmosphere, gives the altimeter setting."
   },
   {
    "q_ar": "أي وصف يناسب منطقة الضغط المنخفض عادة؟",

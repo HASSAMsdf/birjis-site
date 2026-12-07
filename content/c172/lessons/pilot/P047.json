@@ -19,7 +19,7 @@
   "Explain how clouds and fog form when air cools to its dew point or gains moisture.",
   "Distinguish stable from unstable air by the shape of the clouds, the kind of visibility and the turbulence.",
   "Classify clouds by the height of their bases and their shape, and recognize the clouds that signal danger.",
-  "Distinguish the types of fog and the causes of poor visibility, and apply an early decision to avoid entering clouds."
+  "Distinguish the types of fog and the causes of poor visibility, and make an early decision to avoid entering clouds."
  ],
  "summary_ar": "كيف يتكاثف بخار الماء إلى غيوم وضباب، وماذا يقول لك الفرق بين الحرارة ونقطة الندى، وكيف تقرأ الاستقرار من شكل الغيوم، وما أنواع الضباب وأسباب ضعف الرؤية، ولماذا يبقى دخول الغيوم دون تأهيل من أخطر ما يواجه طيار الرؤية.",
  "summary_en": "How water vapor condenses into clouds and fog, what the temperature–dew point spread tells you, how to read stability from the shape of the clouds, what the types of fog and the causes of poor visibility are, and why entering clouds without an instrument rating remains one of the gravest dangers a VFR pilot faces.",
@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "دخول طيار الرؤية إلى غيوم أو رؤية متدنية دون تأهيل للطيران بالأجهزة من أكثر أسباب الحوادث المميتة في الطيران العام. يحدث غالباً تدريجياً: سقف (Ceiling) ينخفض، ورؤية تضيق، وطيار يقول «سأتابع قليلاً بعد».\n\nإذا فهمت كيف تتكون الغيوم والضباب فستتوقع متى تسوء الرؤية قبل أن تحاصرك. يشرح PHAK في الفصل الثاني عشر الرطوبة (Humidity) والاستقرار والغيوم والضباب.",
-   "text_en": "A VFR pilot flying into clouds or low visibility without an instrument rating is one of the most common causes of fatal accidents in general aviation. It usually happens gradually: a ceiling that lowers, visibility that narrows, and a pilot who says, “I'll keep going just a little longer.”\n\nIf you understand how clouds and fog form, you will anticipate when visibility will deteriorate before it closes in on you. The twelfth chapter of the PHAK explains humidity, stability, clouds and fog."
+   "text_en": "A VFR pilot flying into clouds or low visibility without an instrument rating is one of the most common causes of fatal accidents in general aviation. It usually happens gradually: a ceiling that lowers, visibility that drops, and a pilot who says, “I'll keep going just a little longer.”\n\nIf you understand how clouds and fog form, you will anticipate when visibility will deteriorate before it closes in on you. The twelfth chapter of the PHAK explains humidity, stability, clouds and fog."
   },
   {
    "type": "text",
@@ -81,7 +81,7 @@
    "title": "استدر قبل أن تدخل",
    "title_en": "Turn around before you go in",
    "text": "حين ترى السقف ينخفض أو الرؤية تضيق أمامك، استدر عائداً نحو الطقس الجيد مبكراً، ما دمت ترى الأفق. وإن دخلت الغيوم دون قصد فلا تذعر: انظر إلى مؤشر الموقف، وثبّت الجناحين، ونفّذ استدارة عكسية بميلان خفيف، واطلب مساعدة المراقبة الجوية. التوهان المكاني (Spatial disorientation) يبدأ خلال وقت قصير جداً بعد فقد الأفق.",
-   "text_en": "When you see the ceiling lowering or the visibility narrowing ahead, turn back toward good weather early, while you can still see the horizon. If you enter clouds inadvertently, do not panic: look at the attitude indicator, level the wings, make a shallow-banked turn to reverse course, and ask air traffic control for help. Spatial disorientation sets in within a very short time after you lose the horizon."
+   "text_en": "When you see the ceiling lowering or the visibility dropping ahead, turn back toward good weather early, while you can still see the horizon. If you enter clouds inadvertently, do not panic: look at the attitude indicator, level the wings, make a shallow-banked turn to reverse course, and ask air traffic control for help. Spatial disorientation sets in within a very short time after you lose the horizon."
   },
   {
    "type": "text",
