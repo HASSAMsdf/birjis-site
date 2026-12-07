@@ -390,24 +390,27 @@ function c7CardHTML(p,F,state){
   let arN=0;
   const pick=k=>{ const v=p[k]; if(!en||v==null) return [v,false]; const e=c7EnObj({[k]:v,[c7EnKey(k)]:p[c7EnKey(k)]}); if(e) return [e[k],false]; arN++; return [v,true]; };
   const I=(t,ar)=>en&&!ar?c7Inline(t,FE,true):c7Inline(t,FV), li=(a,ar)=>(a||[]).map(x=>`<li>${I(x,ar)}</li>`).join(""), sk=(x,ar)=>`<div data-il-skip${en?ar?' lang="ar" dir="rtl"':' lang="en" dir="ltr"':""}>${x}</div>`;   /* dir: the card itself is direction:rtl */
+  /* the headings and the chip rows (related parts, lessons) in English: left to right as well (the page dictionary writes their English);
+     in Arabic they carry no attribute, as before */
+  const LTR=en?' dir="ltr" lang="en"':"", H=k=>`<h3${LTR}>${T(k)}</h3>`;
   const [ds,dA]=pick("description_ar"), [lc,lA]=pick("location_ar"), [ins,iA]=pick("inspection_ar"), [pn,pA]=pick("pilot_notes_ar");
   let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
   /* said once per card, when something on it has no English: under the function line (c7ArNote, placed before this block is drawn) or else here */
   if(en&&arN&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
   const d=String(ds||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-  if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x,dA)}</p>`).join(""),dA);
-  if(lc) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(lc,lA)}</p>`,lA);
-  if(ins&&ins.length) h+=`<h3>${T("insp")}</h3>`+sk(`<ul>${li(ins,iA)}</ul>`,iA);
-  if(pn&&pn.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(pn,pA)}</ul>`,pA);
+  if(d.length) h+=H("desc")+sk(d.map(x=>`<p>${I(x,dA)}</p>`).join(""),dA);
+  if(lc) h+=H("loc")+sk(`<p>${I(lc,lA)}</p>`,lA);
+  if(ins&&ins.length) h+=H("insp")+sk(`<ul>${li(ins,iA)}</ul>`,iA);
+  if(pn&&pn.length) h+=H("pil")+sk(`<ul>${li(pn,pA)}</ul>`,pA);
   const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
-  if(rel.length) h+=`<h3>${T("rel")}</h3><div class="c7chips">${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
+  if(rel.length) h+=`${H("rel")}<div class="c7chips"${LTR}>${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
   /* the lessons that show this part: each opens in the Lessons tab (c7OpenLesson, 186l), in its own state there; on the website the link
      keeps the lesson page's address for a new tab */
   const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
-  if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
+  if(ls.length) h+=`${H("les")}<div class="c7chips" data-il-skip${LTR}>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
     return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x.toLowerCase()}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
   /* the reviewers' claims have no English (needs_review stays Arabic, CLAUDE.md): in English the section says how many points are checked */
-  if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+(en?sk(`<p>${p.needs_review.length===1?"One point of this card is":p.needs_review.length+" points of this card are"} still being checked against published sources.</p>`)
+  if(p.needs_review&&p.needs_review.length) h+=H("nr")+(en?sk(`<p>${p.needs_review.length===1?"One point of this card is":p.needs_review.length+" points of this card are"} still being checked against published sources.</p>`)
     :sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`));
   return h;
 }
