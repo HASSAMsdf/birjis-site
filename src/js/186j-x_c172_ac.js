@@ -55,7 +55,7 @@ function c7Merge(){
     const id=r[0], k="c7_"+id, internal=!!r[5], cam=r[8];
     /* the system colour and filter: flight controls for every ATA 27 part (the elevator, rudder and trim tab sit in the tail group C,
        the control lock in the cabin group B), otherwise from the catalog group; the library still groups by the catalog letter */
-    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
+    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",sumEn:r[10]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
     C7_IDS.push(k);
     /* the part's camera (v2 axes) as the app's [azimuth, elevation] */
     if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
@@ -68,6 +68,8 @@ function c7Merge(){
   SPECS.c172=(C7D.specs||[]).map(r=>[r[0],r[1],r[2]]);   /* label, value (verified fact), source */
   MATS.c172={};
   try{ c7Extra(C7D.parts.map(r=>[r[1],r[2]]).concat((C7D.specs||[]).map(r=>[r[0],r[4]]))); }catch(e){}
+  /* the free function line (#cSum, 180) in English: the card's function_en (r[10], its facts written in like r[7]) where it has one */
+  try{ c7Extra(C7D.parts.filter(r=>r[7]&&r[10]).map(r=>[r[7],r[10]]),true); }catch(e){}
 })();
 
 /* motions: the hinge ranges and the propeller speed are the airliners' own values (copied, not new numbers); the flaps stop at the
@@ -359,20 +361,44 @@ const C7C_TXT={
 c7Extra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
 /* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
    the same text with the facts written in, still escaped */
-function c7Inline(t,F){ try{ return C7R.inline(t,F||{}); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }
+function c7Inline(t,F,en){ try{ return C7R.inline(t,F||{},!!en); }catch(e){ return esc(String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText((F||{})[k]))); } }
+/* ---- the Cessna's texts in English (the app's English mode). Each Arabic text X of a lesson, a part card, a cockpit hotspot or the cockpit
+   modes has its English in X with _ar replaced by _en, or in X+"_en" (summary_ar → summary_en, text → text_en, items → items_en: the
+   content files' model, CLAUDE.md, checked by validate:content). c7EnObj(o): a copy of o whose every Arabic text (a string, or a list of
+   strings) is its English, under the same key, so the code that draws the Arabic draws the English unchanged; null when one of them has
+   no English yet (the caller then shows that unit in Arabic, marked lang="ar" dir="rtl", with the «Arabic only for now» note). needs_review,
+   notes and sources stay Arabic; a text with no Arabic letter (a formula, a code) is kept as it is. */
+const C7_ARX=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/, C7_ENSKIP={needs_review:1,reviewed_by:1,note:1,sources:1,_comment:1,title_ar:1,name_ar:1};
+function c7En(){ return typeof IL!=="undefined"&&IL.lang==="en"; }
+function c7EnKey(k){ return /_ar$/.test(k)?k.slice(0,-3)+"_en":k+"_en"; }
+function c7EnObj(o){
+  if(!o||typeof o!=="object") return o; const r=Object.assign({},o);
+  for(const k of Object.keys(o)){ if(C7_ENSKIP[k]||/_en$/.test(k)) continue; const v=o[k], e=o[c7EnKey(k)];
+    if(typeof v==="string"){ if(!C7_ARX.test(v)) continue; if(typeof e!=="string"||!e.trim()) return null; r[k]=e; }
+    else if(Array.isArray(v)&&v.length&&v.every(x=>typeof x==="string")){ if(!v.some(x=>C7_ARX.test(x))) continue;
+      if(!Array.isArray(e)||e.length!==v.length||e.some(x=>typeof x!=="string"||!x.trim())) return null; r[k]=e.slice(); } }
+  return r;
+}
 /* AMENDMENTS B1 in the app: a number shown to the student comes from a VERIFIED fact. The card's text (from /api/part/1, or the
    review copy's inline data) may cite a fact still under review; its value is never written out: that spot reads «قيد التحقق» */
-function c7Shown(F){ const o={}; Object.keys(F||{}).forEach(k=>{ const f=F[k]; o[k]=f&&f.status==="verified"?f:{value:"قيد التحقق",unit:"",status:"withheld",source_id:f&&f.source_id||""}; }); return o; }
+function c7Shown(F,ar){ const w=c7En()&&!ar?"being checked":"قيد التحقق", o={};   /* ar: for a text left in Arabic in English mode */ Object.keys(F||{}).forEach(k=>{ const f=F[k]; o[k]=f&&f.status==="verified"?f:{value:w,unit:"",status:"withheld",source_id:f&&f.source_id||""}; }); return o; }
+/* the detailed card in the language on screen: in English each section (description, location, inspection points, pilot notes) is its
+   English (description_en, …: c7EnObj) when the card has it, else its Arabic marked lang="ar" dir="rtl" with one «Arabic only for now»
+   line; a fact not verified reads "being checked" in an English text. Arabic: as before, byte for byte. */
 function c7CardHTML(p,F,state){
-  const FV=c7Shown(F), T=k=>C7C_TXT[k][0], I=t=>c7Inline(t,FV), li=a=>(a||[]).map(x=>`<li>${I(x)}</li>`).join(""), sk=x=>`<div data-il-skip>${x}</div>`;
+  const en=c7En(), FV=c7Shown(F,true), FE=en?c7Shown(F):FV, T=k=>C7C_TXT[k][0];
+  let arN=0;
+  const pick=k=>{ const v=p[k]; if(!en||v==null) return [v,false]; const e=c7EnObj({[k]:v,[c7EnKey(k)]:p[c7EnKey(k)]}); if(e) return [e[k],false]; arN++; return [v,true]; };
+  const I=(t,ar)=>en&&!ar?c7Inline(t,FE,true):c7Inline(t,FV), li=(a,ar)=>(a||[]).map(x=>`<li>${I(x,ar)}</li>`).join(""), sk=(x,ar)=>`<div data-il-skip${en?ar?' lang="ar" dir="rtl"':' lang="en" dir="ltr"':""}>${x}</div>`;   /* dir: the card itself is direction:rtl */
+  const [ds,dA]=pick("description_ar"), [lc,lA]=pick("location_ar"), [ins,iA]=pick("inspection_ar"), [pn,pA]=pick("pilot_notes_ar");
   let h=p.status!=="published"&&p.status!=="reviewed"?`<p><span class="uiBadge">${T("draft")}</span></p>`:"";
-  /* said once per card: under the function line (c7ArNote, placed before this block is drawn) or else here */
-  if(IL.lang==="en"&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
-  const d=String(p.description_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-  if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x)}</p>`).join(""));
-  if(p.location_ar) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(p.location_ar)}</p>`);
-  if(p.inspection_ar&&p.inspection_ar.length) h+=`<h3>${T("insp")}</h3>`+sk(`<ul>${li(p.inspection_ar)}</ul>`);
-  if(p.pilot_notes_ar&&p.pilot_notes_ar.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(p.pilot_notes_ar)}</ul>`);
+  /* said once per card, when something on it has no English: under the function line (c7ArNote, placed before this block is drawn) or else here */
+  if(en&&arN&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
+  const d=String(ds||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(d.length) h+=`<h3>${T("desc")}</h3>`+sk(d.map(x=>`<p>${I(x,dA)}</p>`).join(""),dA);
+  if(lc) h+=`<h3>${T("loc")}</h3>`+sk(`<p>${I(lc,lA)}</p>`,lA);
+  if(ins&&ins.length) h+=`<h3>${T("insp")}</h3>`+sk(`<ul>${li(ins,iA)}</ul>`,iA);
+  if(pn&&pn.length) h+=`<h3>${T("pil")}</h3>`+sk(`<ul>${li(pn,pA)}</ul>`,pA);
   const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
   if(rel.length) h+=`<h3>${T("rel")}</h3><div class="c7chips">${rel.map(k=>`<button type="button" class="uiRel" data-uirel="${esc(k)}"><i class="uiDot" style="--c:var(--${PARTS[k].sys})"></i>${esc(PARTS[k].ar)}</button>`).join("")}</div>`;
   /* the lessons that show this part: each opens in the Lessons tab (c7OpenLesson, 186l), in its own state there; on the website the link
@@ -380,7 +406,9 @@ function c7CardHTML(p,F,state){
   const ls=(p.lessons||[]).filter(x=>/^[EP]\d{3}$/.test(x)).map(x=>[x,((typeof C7D!=="undefined"&&C7D.lessons)||[]).find(r=>r[0]===x)]);
   if(ls.length) h+=`<h3>${T("les")}</h3><div class="c7chips" data-il-skip>${ls.map(([x,r])=>{ const t=`<bdi>${x}</bdi> ${esc(r?ilTA(r[3],r[4]):"")}`;
     return state==="fetch"?`<a data-c7lesson="${x}" href="/c172/lessons/${x[0]==="E"?"engineer":"pilot"}/${x.toLowerCase()}/">${t}</a>`:`<button type="button" data-c7lesson="${x}">${t}</button>`; }).join("")}</div>`;
-  if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`);
+  /* the reviewers' claims have no English (needs_review stays Arabic, CLAUDE.md): in English the section says how many points are checked */
+  if(p.needs_review&&p.needs_review.length) h+=`<h3>${T("nr")}</h3>`+(en?sk(`<p>${p.needs_review.length===1?"One point of this card is":p.needs_review.length+" points of this card are"} still being checked against published sources.</p>`)
+    :sk(`<ul>${p.needs_review.map(n=>`<li>${I(n.claim_ar)}</li>`).join("")}</ul>`));
   return h;
 }
 /* the review copy's detailed cards: C7_INLINE.parts, written by tools/pages/review_book.mjs alone, opened once (again if it is replaced).
@@ -409,7 +437,7 @@ function c7Card(id){
     const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
     if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
-  c7ArNote(IL.lang==="en"&&!!p.sum);   /* the free function line is Arabic only: say so in English (PLAN 3.7) */
+  c7ArNote(IL.lang==="en"&&!!p.sum&&!p.sumEn);   /* a free function line without its English (function_en) stays Arabic: say so in English (PLAN 3.7) */
   if(card) card.classList.remove("acLocked"); box.hidden=false;
   if(st==="absent"){ box.innerHTML=c7Note(c7LinkOwner()?"own":"site"); return; }
   if(st==="review"){ box.innerHTML=c7Note("rev"); return; }

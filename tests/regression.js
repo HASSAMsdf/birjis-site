@@ -408,7 +408,9 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // 404 → «قيد المراجعة» (never «أعد المحاولة»); 401 → sign in; no answer → «أعد المحاولة». The answers mimic content.mjs. The lesson's lab
       // (its canvas) shows only with the text, after a 200.
       { const LF = require('./lib/c7fixture.cjs')(['E001', 'E002']), FREE = { E001: true, E002: false }, S1 = { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } };
-        const ans = (id) => { const L = LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
+        // E002 as the section-1 subscriber gets it: with its English (*_en, synthetic where the file has none yet: tests/lib/c7fixture.cjs)
+        const LFE = { E002: require('./lib/c7fixture.cjs').enFill(LF.lessons.E002) };
+        const ans = (id, en) => { const L = (en && LFE[id]) || LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
           return { lesson: { ...L, free: FREE[id] }, facts: Object.fromEntries([...used].filter((k) => LF.facts[k]).map((k) => [k, LF.facts[k]])), glossary: Object.fromEntries((L.key_terms || []).filter((t) => LF.glossary[t]).map((t) => [t, LF.glossary[t]])),
             sources: Object.fromEntries((L.sources || []).filter((x) => LF.sources[x.id]).map((x) => [x.id, LF.sources[x.id]])), draft: L.status === 'draft' }; };
         const INJL = PAGE.replace('<meta name="birjis-c7l" content="">', '<meta name="birjis-c7l" content="E001,E002">');
@@ -432,7 +434,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           await pg.route('**/api/auth/me', (r) => { me++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }); });
           await pg.route('**/api/lesson/**', (r) => { const id = r.request().url().split('/').pop(); asked.push(id); const a = A[id] ?? 404;
             if (a === 'down') return r.abort('failed');
-            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id)) });
+            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id, who === 'section 1')) });
             r.fulfill({ status: a, contentType: 'application/json', body: a === 404 ? '{"error":"not_found"}' : a === 402 ? '{"error":"subscribers_only","section":1}' : '{"error":"signin"}' }); });
           // settled: no request on the way and no loading skeleton (the answers are mocked, but the page can be slow under load)
           const settle = async (also = 'true') => { await pg.waitForTimeout(250); await pg.waitForFunction(`!Object.keys(C7L_NET.busy).length&&!document.querySelector("#lArt .c7skel")&&(${also})`, null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(250); };
@@ -450,6 +452,16 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
               const z = await open(2); ok(z.st === 'review' && /الدرس قيد المراجعة/.test(z.t) && !z.buy && !z.lock && z.pill && z.pill.rv && !z.cv && !z.lcv && asked.join() === 'E001', `${T}: E003 (not in the meta) is «قيد المراجعة», no buy button, no lab, never asked for ${asked.join(' ')}`);
             } else if (who === 'section 1') {
               const x = await open(1); ok(body(x, 'E002') && asked.join() === 'E002', `${T}: E002 comes from /api/lesson/1/E002 and is shown (${x.body} chars) ${asked.join(' ')}`);
+              // the paid lesson in English: the API's answer carries its English; English mode shows it (no second request, no «Arabic only»
+              // line), then Arabic again
+              await pg.evaluate('ilSetLang("en",{save:false})'); await settle('LRN.i===1&&!!document.querySelector("#lArt .c7l[lang=en]")');
+              const xe = await pg.evaluate((D) => { const a = document.getElementById('lArt'), c = a.querySelector('.c7l'), L = LESSONS.c7e[1], R = L._R, tx = (e) => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+                const en = (t) => { const d = document.createElement('div'); d.innerHTML = C7R.inline(t, L._ctx.facts, true); return tx(d); }, held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !R[m[1]] || R[m[1]].status !== 'verified');
+                const k = D.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held)), cl = c ? c.cloneNode(true) : null; if (cl) cl.querySelectorAll('.terms [lang=ar]').forEach((e) => e.remove());
+                return { lang: c && c.getAttribute('lang'), note: a.querySelectorAll('.c7lar').length, intro: !!c && tx(a.querySelector('.lintro')) === en(D.summary_en), q: !!k.length && tx(a.querySelector('.lquiz .lq p')) === en(k[0].q_en),
+                  ar: cl ? (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) : ['no .c7l'] }; }, LFE.E002);
+              ok(xe.lang === 'en' && !xe.note && xe.intro && xe.q && !xe.ar.length && asked.join() === 'E002', `${T}: in English the paid E002 from /api/lesson/1 shows its own English, no «Arabic only» line, no second request ${JSON.stringify(xe)} ${asked.join(' ')}`);
+              await pg.evaluate('ilSetLang("ar",{save:false})'); await settle('!document.querySelector("#lArt .c7l[lang]")');
               await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
               // C6: the lesson's links act inside the app (186l c7lLinks + the one click listener): E001's «اعرض على الطائرة» (engine and
               // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»

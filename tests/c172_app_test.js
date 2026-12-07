@@ -592,6 +592,22 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('(()=>{ const n=document.getElementById("c7ArNote"); return !!n&&n.previousElementSibling===document.getElementById("cSum")&&/Arabic only/.test(n.textContent); })()'), 'English Cessna card: «Arabic only for now» under the Arabic function line');
     // with the detailed card shown (as /api/part/1 or the review copy draw it), the card still says it once
     ok(await pg.evaluate('(()=>{ document.getElementById("c7Det").innerHTML=c7CardHTML({status:"published",description_ar:"وصف"},{},"fetch"); return document.getElementById("card").textContent.split("Arabic only for now").length-1; })()') === 1, 'English Cessna card with its detailed block: «Arabic only for now» once');
+    // a translated card (its *_en fields, synthetic here: tests/lib/c7fixture.cjs enFill): the function line (function_en → C7D.parts r[10],
+    // the page dictionary) and every section in English (lang="en"), no Arabic, no note; a section without its English stays Arabic, marked
+    // lang="ar" dir="rtl", with the note once. The reviewers' claims (needs_review, never translated): in English, how many points are checked.
+    { const CF = require('./lib/c7fixture.cjs'), PC = CF.enFill(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/parts/propeller.json'), 'utf8'))), FF = CF(['E001']).facts;
+      const PCa = JSON.parse(JSON.stringify(PC)); delete PCa.location_en;
+      await pg.evaluate(() => { const P = PARTS.c7_propeller, fn = 'Synthetic English function of the propeller.'; c7Extra([[P.sum, fn]], true); P.sumEn = fn; select('c7_propeller'); }); await pg.waitForTimeout(600);
+      const cd = await pg.evaluate((o) => { window.__cd = { sum: document.getElementById('cSum').textContent, noteFn: !!document.getElementById('c7ArNote') }; document.getElementById('c7Det').innerHTML = c7CardHTML(o.PC, o.FF, 'fetch'); }, { PC, FF })
+        .then(() => pg.waitForTimeout(400)).then(() => pg.evaluate((nrN) => { const box = document.getElementById('c7Det'), cl = box.cloneNode(true); cl.querySelectorAll('[lang=ar]').forEach((e) => e.remove());
+          return Object.assign(window.__cd, { en: box.querySelectorAll('[data-il-skip][lang=en]').length, ar: (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5), note: document.getElementById('card').textContent.split('Arabic only for now').length - 1,
+            nr: box.querySelectorAll('[lang=ar][dir=rtl]').length, nrN, nrT: box.textContent, desc: ((box.querySelector('[data-il-skip][lang=en] p') || {}).textContent || '').trim(), dir: getComputedStyle(box.querySelector('[data-il-skip][lang=en]')).direction }); }, (PC.needs_review || []).length));
+      Object.assign(cd, await pg.evaluate((o) => { const box = document.getElementById('c7Det'), nr = box.querySelectorAll('[lang=ar][dir=rtl]').length; box.innerHTML = c7CardHTML(o.PCa, o.FF, 'fetch');
+        return { note2: document.getElementById('card').textContent.split('Arabic only for now').length - 1, loc: box.querySelectorAll('[data-il-skip][lang=ar][dir=rtl]').length - nr }; }, { PCa, FF }));
+      ok(cd.sum === 'Synthetic English function of the propeller.' && !cd.noteFn, 'English card: the function line in its English (function_en), no note under it ' + JSON.stringify([cd.sum, cd.noteFn]));
+      ok(cd.en === 4 + (cd.nrN ? 1 : 0) && !cd.ar.length && !cd.note && !cd.nr && (!cd.nrN || cd.nrT.includes(cd.nrN + ' points of this card are still being checked')) && /^Synthetic English/.test(cd.desc) && cd.dir === 'ltr', 'English card (its English given): description, location, inspection and pilot notes in English, left to right, no Arabic, no note ' + JSON.stringify(cd));
+      ok(cd.note2 === 1 && cd.loc === 1, 'English card without its location\'s English: that section in Arabic (marked), the note once ' + JSON.stringify([cd.note2, cd.loc]));
+      await pg.evaluate(() => { PARTS.c7_propeller.sumEn = ''; }); }
     // the card's group badge and a lock box read in the language's own direction inside the RTL card
     await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(600);
     const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);
@@ -702,6 +718,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         ok(rv0 > rv.ih && rv.at === 2 && rv.top >= rv.tabs - 1 && rv.top <= rv.ih * 0.6, `1280px: a click on pill 3 of the long index brings its lesson into view, below the tab bar (article top ${rv0} before) ` + JSON.stringify(rv));
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.setViewportSize(vp); await pg.waitForTimeout(200);
+        // E001 in Arabic as drawn before it has any English: the same bytes once its English is there (below)
+        const ar0 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML]);
         // English: titles in English, the module line in English, and one «Arabic only for now» line above the Arabic text
         await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900);
         const en = await pg.evaluate(() => { const art = document.getElementById('lArt'); return { h3: (art.querySelector('.lhd h3') || {}).textContent || '', want: C7D.lessons[0][4], meta: (art.querySelector('.c7lmeta') || {}).textContent || '',
@@ -719,10 +737,55 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const pm = await pg.evaluate(() => ({ meta: (document.querySelector('#lArt .c7lmeta') || {}).textContent || '', sep: (document.querySelector('#lIdx .c7mh') || {}).textContent || '' }));
         ok(/^Module P1: Pilot systems and documents/.test(pm.meta) && pm.sep === 'Module P1: Pilot systems and documents', 'English: the pilot module P1 is named in English ' + JSON.stringify(pm));
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
-        ok(en.ar.length === 1 && en.ar[0] === 'This is available in Arabic only for now.', 'English: «This is available in Arabic only for now.» once ' + JSON.stringify(en.ar));
+        ok(en.ar.length === 1 && en.ar[0] === 'This is available in Arabic only for now.', 'English, a lesson without its English yet: «This is available in Arabic only for now.» once ' + JSON.stringify(en.ar));
         ok(en.badge === 'Draft under review' && /^For education only/.test(en.disc), 'English: the draft badge and the notice in English ' + JSON.stringify([en.badge, en.disc]));
+        // the lesson's own English (its *_en fields, CLAUDE.md; synthetic where the file has none yet: tests/lib/c7fixture.cjs enFill). E001 all
+        // English; E002 none (Arabic, marked, with the note); E023 all but its summary and first text block (only those two in Arabic, the note)
+        const { enFill, enStrip } = require('./lib/c7fixture.cjs');
+        const E1 = enFill(FIX.lessons.E001), E2 = enStrip(FIX.lessons.E002), E23 = enFill(FIX.lessons.E023), t23 = E23.body.findIndex((b) => b.type === 'text');
+        delete E23.summary_en; Object.keys(E23.body[t23]).filter((k) => k.endsWith('_en')).forEach((k) => delete E23.body[t23][k]);
+        await pg.evaluate((o) => { for (const [id, b, i, d] of o) { C7L_IN.lessons[id] = d; c7lFill(LESSONS[b][i], c7lInline(id)); } }, [['E001', 'c7e', 0, E1], ['E002', 'c7e', 1, E2], ['E023', 'c7e', 22, E23]]);
+        await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(400);
+        const e1 = await pg.evaluate((D) => { const art = document.getElementById('lArt'), c = art.querySelector('.c7l'), L = LESSONS.c7e[0], F = L._ctx.facts, R = L._R;
+          const tx = (e) => (e ? e.textContent : '').replace(/\s+/g, ' ').trim(), en = (t) => { const d = document.createElement('div'); d.innerHTML = C7R.inline(t, F, true); return tx(d); };
+          const held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !R[m[1]] || R[m[1]].status !== 'verified'), kept = D.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held));
+          const cl = c.cloneNode(true); cl.querySelectorAll('.terms [lang=ar], .review').forEach((e) => e.remove());
+          const qs = [...art.querySelectorAll('.lquiz .lq')];
+          return { lang: c.getAttribute('lang'), skip: c.hasAttribute('data-il-skip'), dir: getComputedStyle(c).direction, note: art.querySelectorAll('.c7lar').length,
+            ar: (cl.textContent + qs.map(tx).join(' ')).match(/\S*[\u0600-\u06FF]\S*/g) || [], marked: art.querySelectorAll('.c7l .lintro[lang], .c7l .lbody [lang=ar], .lq [lang]').length,
+            intro: tx(art.querySelector('.lintro')) === en(D.summary_en), obj: [...c.querySelectorAll('.objectives li')].map(tx).join('|') === D.objectives_en.map(en).join('|'),
+            h2: [...c.querySelectorAll('.lbody h2')].map(tx).join('|') === D.body.filter((b) => b.type === 'text' && b.heading).map((b) => en(b.heading_en)).join('|'),
+            quiz: JSON.stringify(qs.map((e) => [tx(e.querySelector('p')), [...e.querySelectorAll('.lqo button')].map(tx)])) === JSON.stringify(kept.map((q) => [en(q.q_en), q.choices_en.map(en)])),
+            a: L.quiz.map((q) => q.a), why: kept.map((q) => String(q.explain_en).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (m, k) => C7R.factText(F[k]))), lwhy: L.quiz.map((q) => q.why), intro0: L.intro[0] || '' }; }, E1);
+        ok(e1.lang === 'en' && e1.skip && e1.dir === 'ltr' && !e1.note && !e1.ar.length && !e1.marked, 'English E001 (its English given): the lesson reads in English, left to right, no Arabic word, no «Arabic only» line ' + JSON.stringify([e1.lang, e1.skip, e1.dir, e1.note, e1.ar.slice(0, 5), e1.marked]));
+        ok(e1.intro && e1.obj && e1.h2 && e1.quiz, 'English E001: the summary, objectives, headings, quiz questions and choices are its English ' + JSON.stringify([e1.intro, e1.obj, e1.h2, e1.quiz]));
+        ok(JSON.stringify(e1.a) === JSON.stringify(ans) && JSON.stringify(e1.lwhy) === JSON.stringify(e1.why) && !/[\u0600-\u06FF]/.test(e1.intro0), 'English E001: the right answers where the Arabic has them; the explanations, search and tutor text in English ' + JSON.stringify([e1.a, ans]));
+        await pg.click(`#lArt .lquiz [data-q="0"][data-o="${ans[0] === 0 ? 1 : 0}"]`); await pg.waitForTimeout(150);
+        const w0 = await pg.evaluate('document.getElementById("lqa0").textContent');
+        await pg.click(`#lArt .lquiz [data-q="0"][data-o="${ans[0]}"]`); await pg.waitForTimeout(150);
+        const r0 = await pg.evaluate('document.getElementById("lqa0").textContent');
+        ok(w0 === 'Not quite. ' + e1.why[0] && r0 === 'Correct. ' + e1.why[0], 'English E001: the answer line reads «Not quite. » / «Correct. » and the English explanation ' + JSON.stringify([w0, r0]));
+        // spaced review asks the same question in English and answers in English
+        await pg.evaluate('setTab("review"); REV.q=["c7e:0:0"]; REV.i=0; REV.ok=0; REV.done=false; revLoad(); renderTab()'); await pg.waitForTimeout(300);
+        const rv1 = await pg.evaluate(() => { const b = [...document.querySelectorAll('.rev [data-ro]')].find((x) => REV.perm[+x.dataset.ro] === REV.cur.q.a); const q = (document.querySelector('.rev .rq p') || {}).textContent || ''; if (b) b.click(); return [q, (document.getElementById('rqa') || {}).textContent || '']; });
+        ok(rv1[0] && !/[\u0600-\u06FF]/.test(rv1[0] + rv1[1]) && rv1[1] === 'Correct. ' + e1.why[0], 'English spaced review: the Cessna question and its answer line in English ' + JSON.stringify(rv1));
+        await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(400);
+        await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(400);
+        const e2 = await pg.evaluate((n) => { const art = document.getElementById('lArt'), c = art.querySelector('.c7l');
+          return { note: [...art.querySelectorAll('.c7lar')].map((e) => e.textContent), intro: !!c.querySelector('.lintro[lang=ar][dir=rtl]'), body: c.querySelectorAll('.lbody > div[lang=ar][dir=rtl]').length, n,
+            obj: !!c.querySelector('.objectives ul[lang=ar][dir=rtl]'), lq: [...art.querySelectorAll('.lq')].filter((e) => e.querySelectorAll('p[data-il-skip][lang=ar][dir=rtl], .lqo[data-il-skip][lang=ar][dir=rtl]').length === 3).length, nq: art.querySelectorAll('.lq').length, introAr: /[\u0600-\u06FF]/.test((c.querySelector('.lintro') || {}).textContent || '') }; }, E2.body.length);
+        ok(e2.note.length === 1 && e2.note[0] === 'This is available in Arabic only for now.' && e2.intro && e2.introAr && e2.body === e2.n && e2.obj && e2.lq === e2.nq && e2.nq > 0, 'English E002 (no English): every unit in Arabic, marked lang="ar" dir="rtl", and the note once ' + JSON.stringify(e2));
+        await pg.evaluate('lrnOpen("c7e",22,false)'); await pg.waitForTimeout(400);
+        const e23 = await pg.evaluate(() => { const art = document.getElementById('lArt'), c = art.querySelector('.c7l'), cl = c.cloneNode(true);
+          cl.querySelectorAll('[lang=ar], .review').forEach((e) => e.remove());
+          return { note: art.querySelectorAll('.c7lar').length, intro: !!c.querySelector('.lintro[lang=ar]'), body: c.querySelectorAll('.lbody > div[lang=ar]').length, lq: art.querySelectorAll('.lq [lang=ar]').length, obj: !c.querySelector('.objectives ul[lang]'),
+            rest: (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) }; });
+        ok(e23.note === 1 && e23.intro && e23.body === 1 && !e23.lq && e23.obj && !e23.rest.length, 'English E023 without its summary\'s and first text block\'s English: those two in Arabic (marked), the rest English, the note once ' + JSON.stringify(e23));
+        await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
         ok(/الوحدة/.test(await pg.evaluate('(document.querySelector("#lArt .c7lmeta")||{}).textContent||""')), 'back to Arabic: the module line in Arabic again');
+        const ar1 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML, document.querySelectorAll('#lArt .c7lar, #lArt [lang=en]').length]);
+        ok(ar1[0] === ar0[0] && ar1[1] === ar0[1] && !ar1[2], 'back to Arabic: E001 with its English fields draws byte for byte what it drew without them ' + (ar1[0] === ar0[0] ? '' : ar1[0].slice(0, 200)));
       }
       errs.forEach((e) => ok(false, `lessons ${W}px: ` + e)); await ctx.close(); }
   }

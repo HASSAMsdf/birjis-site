@@ -180,6 +180,13 @@ function c7lV2Done(b,i){
 /* after the library's quiz click (lrnClick, on the Lessons tab's own element) has marked the lesson done */
 document.addEventListener("click",e=>{ const x=e.target&&e.target.closest&&e.target.closest("#lArt .lquiz [data-q]"); if(!x||!c7lBook(LRN.book)) return;
   if(LDONE.has(LRN.book+":"+LRN.i)) c7lV2Done(LRN.book,LRN.i); });
+/* the answer line in English: the library's quiz (lrnClick, 057) and spaced review (revMount, 176) write «صحيح. » / «ليس تماماً. »
+   before the explanation; a Cessna question shown in English (not one left in Arabic, _ar) reads "Correct. " / "Not quite. " */
+function c7lAnsEn(a){ if(a) a.textContent=a.textContent.replace(/^صحيح\. /,"Correct. ").replace(/^ليس تماماً\. /,"Not quite. "); }
+document.addEventListener("click",e=>{ if(!c7En()||!e.target||!e.target.closest) return;
+  const x=e.target.closest("#lArt .lquiz [data-q]"), w=x&&x.closest(".lq");
+  if(x&&c7lBook(LRN.book)){ const q=(LESSONS[LRN.book][LRN.i].quiz||[])[+x.dataset.q]; if(q&&!q._ar&&w) c7lAnsEn(w.querySelector(".lqa")); return; }
+  const r=e.target.closest(".rev [data-ro]"); if(r&&typeof REV!=="undefined"&&REV.cur&&c7lBook(REV.cur.b)&&!REV.cur.q._ar) c7lAnsEn(r.closest(".rev").querySelector("#rqa")); });
 /* ---- opening a Cessna lesson: the state first, then the lock, then its text ---- */
 function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]}</p>`; }
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }
@@ -234,15 +241,41 @@ function c7lInline(id){
    textContent). */
 function c7lHeld(t,R){ let h=false; String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>{ if(!R[k]||R[k].status!=="verified") h=true; return m; }); return h; }
 function c7lFill(l,d){
-  const D=d.lesson||{}, C=typeof C7D!=="undefined"?C7D:{}, R=Object.assign({},C.facts||{},d.facts||{}), F=c7Shown(R), I=t=>c7Inline(t,F);
-  const plain=t=>String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText(F[k]));
-  l._doc=D; l._draft=d.draft!=null?!!d.draft:!(D.status==="published"||D.status==="reviewed");
-  l._ctx={facts:F,glossary:d.glossary||{},sources:Object.assign({},C.sources||{},d.sources||{}),diagrams:new Set(),asset:d.asset||"",
+  const D=d.lesson||{}, C=typeof C7D!=="undefined"?C7D:{}, R=Object.assign({},C.facts||{},d.facts||{});
+  l._doc=D; l._R=R; l._draft=d.draft!=null?!!d.draft:!(D.status==="published"||D.status==="reviewed");
+  l._ctx={facts:{},glossary:d.glossary||{},sources:Object.assign({},C.sources||{},d.sources||{}),diagrams:new Set(),asset:d.asset||"",
     partName:p=>PARTS["c7_"+p]?PARTS["c7_"+p].ar:p, hotspotName:h=>(C.hotspots||{})[h]};   /* a cockpit link names its instruments (C7D.hotspots) */
-  l.intro=D.summary_ar?[I(D.summary_ar)]:[]; l.note=(D.objectives_ar||[]).map(I);
-  l.quiz=(D.quiz||[]).filter(q=>![q.q_ar].concat(q.choices_ar||[]).some(t=>c7lHeld(t,R))).map(q=>({q:I(q.q_ar),o:(q.choices_ar||[]).map(I),a:q.answer|0,why:plain(q.explain_ar)}));
+  c7lText(l);
+}
+/* ---- a lesson in English (IL.lang "en"): each unit that has its whole English (the summary, the objectives, a body block, a quiz
+   question: c7EnObj, 186j) is shown in English; a unit without it yet stays Arabic, marked lang="ar" dir="rtl", and the article says
+   «This is available in Arabic only for now.» (only then). c7lView(D) → {D: the lesson with each English unit's text under its Arabic keys
+   (render.mjs draws it unchanged), ar: the units left in Arabic}. Arabic mode: D as it is, nothing left. */
+function c7lView(D){
+  const ar={sum:false,obj:false,body:new Set(),quiz:new Set(),n:0}, V=Object.assign({},D||{});
+  if(!c7En()||!D) return {D:V,ar};
+  const one=(k,mark)=>{ if(D[k]==null) return; const e=c7EnObj({[k]:D[k],[c7EnKey(k)]:D[c7EnKey(k)]}); if(e) V[k]=e[k]; else { ar[mark]=true; ar.n++; } };
+  one("summary_ar","sum"); one("objectives_ar","obj");
+  V.body=(D.body||[]).map((b,i)=>{ const e=c7EnObj(b); if(e) return e; ar.body.add(i); ar.n++; return b; });
+  V.quiz=(D.quiz||[]).map((q,i)=>{ const e=c7EnObj(q); if(e) return e; ar.quiz.add(i); ar.n++; return q; });
+  return {D:V,ar};
+}
+/* the lesson's texts the library reads (search, Meyslon, spaced review, done-marking) in the language on screen: again on every language
+   change. The quiz keeps the questions the Arabic keeps (a fact under review, c7lHeld) in the same order in both languages, so the spaced
+   review's keys (question index) do not move. The facts: the copy's own (C7D, public) under the payload's, a value that is not VERIFIED
+   never written out (c7Shown: «قيد التحقق», "being checked" in English) */
+function c7lText(l){
+  const D=l._doc; if(!D) return; const R=l._R||{}, F=c7Shown(R), Fa=c7Shown(R,true), en=c7En(), v=c7lView(D), V=v.D;
+  l._ctx.facts=F; l._view=v;
+  const I=(t,ar)=>ar?c7Inline(t,Fa,false):c7Inline(t,F,en), plain=t=>String(t==null?"":t).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g,(m,k)=>C7R.factText(F[k]));
+  l.intro=V.summary_ar?[I(V.summary_ar,v.ar.sum)]:[]; l.note=(V.objectives_ar||[]).map(t=>I(t,v.ar.obj));
+  l.quiz=(D.quiz||[]).map((q,qi)=>[q,qi]).filter(([q])=>![q.q_ar].concat(q.choices_ar||[]).some(t=>c7lHeld(t,R))).map(([q,qi])=>{ const e=V.quiz[qi]||q, a=v.ar.quiz.has(qi);
+    const o={q:I(e.q_ar,a),o:(e.choices_ar||[]).map(t=>I(t,a)),a:q.answer|0,why:plain(e.explain_ar)}; if(a) o._ar=1; return o; });
   try{ LIDXC=null; }catch(e){}
 }
+/* the render.mjs context in English: its own words in English (ctx.lang), the parts and instruments by their English names */
+function c7lCtxEn(cx){ const C=typeof C7D!=="undefined"?C7D:{};
+  return Object.assign({},cx,{lang:"en",partName:p=>PARTS["c7_"+p]?PARTS["c7_"+p].en:p,hotspotName:h=>(C.hotspots_en||{})[h]||(C.hotspots||{})[h]}); }
 /* render.mjs's pieces (C7R.lessonParts); a browser without String.prototype.matchAll (before 2020) gets the same pieces as plain,
    escaped paragraphs (c7Inline's own fallback) */
 function c7lParts(D,cx){
@@ -253,6 +286,15 @@ function c7lParts(D,cx){
     return {objectives:`<section class="objectives"><ul>${(D.objectives_ar||[]).map(o=>`<li>${I(o)}</li>`).join("")}</ul></section>`,body:`<div class="lbody">${(D.body||[]).map(blk).join("")}</div>`,
       terms:"",quiz:"",review:"",sources:`<section class="sources"><ul>${(D.sources||[]).map(s=>`<li><bdi>${esc(((cx.sources||{})[s.id]||{}).title||s.id)}</bdi></li>`).join("")}</ul></section>`,
       disclaimer:`<p class="disclaimer" role="note">${esc(C7R.DISCLAIMER)}</p>`}; }
+}
+/* the pieces in the language on screen: in English, render.mjs's English context for the English units, a body block left in Arabic drawn
+   with the Arabic context inside <div lang="ar" dir="rtl">, objectives left in Arabic marked the same way */
+function c7lPartsView(l){
+  const D=l._doc, cx=l._ctx, v=l._view||c7lView(D); if(!c7En()) return {P:c7lParts(D,cx),ar:v.ar};
+  const ce=c7lCtxEn(cx), ca=Object.assign({},cx,{facts:c7Shown(l._R||{},true)}), P=c7lParts(v.D,ce);
+  if(v.ar.body.size) try{ P.body=`<div class="lbody">${v.D.body.map((b,i)=>v.ar.body.has(i)?`<div lang="ar" dir="rtl">${C7R.block(b,ca)}</div>`:C7R.block(b,ce)).join("\n")}</div>`; }catch(e){}
+  if(v.ar.obj) P.objectives=P.objectives.replace(/<ul>[\s\S]*<\/ul>/,`<ul lang="ar" dir="rtl">${(D.objectives_ar||[]).map(o=>`<li>${c7Inline(o,ca.facts,false)}</li>`).join("")}</ul>`);
+  return {P,ar:v.ar};
 }
 /* ---- links inside a lesson: render.mjs writes the /c172/ site addresses (show3d: /c172/?parts=a,b&mode=m#viewer; cockpit:
    /c172/cockpit/?hl=a,b&panel=p). In the app they act here: data-c7parts (+ data-c7mode) → c7ShowParts (186j: the Cessna, the Parts tab,
@@ -296,7 +338,8 @@ document.addEventListener("click",e=>{
 /* the article: the library lesson's header, star and navigation, the module, level and minutes, a draft badge, then the lesson's
    lab exactly as a library lesson draws it (lrnLabHTML / lrnEqHTML, 057: the canvas lrnLoop draws, the sliders, buttons and readouts
    that lrnClick / lrnInput / lrnSync drive; outside data-il-skip, so its labels are English in English), render.mjs's pieces but its
-   quiz (Arabic only: data-il-skip; its «قيد التحقق» list of reviewer notes only in the owner's private review copy, never for a
+   quiz (in the language on screen: c7lPartsView, the English from the lesson's *_en fields, never from the page dictionary: data-il-skip;
+   a unit without English yet stays Arabic, marked, with one «Arabic only for now» line; its «قيد التحقق» list of reviewer notes only in the owner's private review copy, never for a
    student: AMENDMENTS B1), then the LIBRARY quiz (data-q / data-o buttons: lrnClick marks the lesson done, records a wrong answer
    for spaced review, awards points and offers «اشرح لي أين أخطأت»), the tutor, the student's note, the sources and the
    learning-only notice. The library's lrnOpen (wrapped below) then points LRN.cv at the canvas and fills the readouts. */
@@ -304,14 +347,16 @@ document.addEventListener("click",e=>{
    the English layer turns it to ltr with its English pair), a formula line stays left to right */
 function c7lEqHTML(l){ return lrnEqHTML(l).replace('<section class="leq">','<section class="leq c7leq">').replace(/<div class="eq">([^<]*)<\/div>/g,(m,e)=>C7L_EQAR.test(e)?`<div class="eq" dir="rtl">${c7lEqBdi(e)}</div>`:m); }
 function c7lArt(){
-  const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, cx=l._ctx, P=c7lParts(D,cx), T=k=>C7L_TXT[k][0], rev=c7State("lesson",l.id)==="inline";
-  const q=l.quiz.map((q,qi)=>`<div class="lq"><p data-il-skip>${q.q}</p><div class="lqo" data-il-skip>${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite" data-il-skip></p></div>`).join("");
+  const b=LRN.book, i=LRN.i, L=LESSONS[b], l=L[i], D=l._doc, en=c7En(), pv=c7lPartsView(l), P=pv.P, T=k=>C7L_TXT[k][0], rev=c7State("lesson",l.id)==="inline";
+  const arQ=l.quiz.some(q=>q._ar), arN=pv.ar.n>0||arQ, AR=' lang="ar" dir="rtl"';
+  /* a question left in Arabic: its stem, choices and answer line marked (inside data-il-skip: the English layer turns a walked dir="rtl" to ltr) */
+  const q=l.quiz.map((q,qi)=>{ const m=q._ar?AR:""; return `<div class="lq"><p data-il-skip${m}>${q.q}</p><div class="lqo" data-il-skip${m}>${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite" data-il-skip${m}></p></div>`; }).join("");
   return `${c7lHead(b,i,true)}
     ${l._draft?`<p class="c7lbadge"><span class="uiBadge c7draft">${C7C_TXT.draft[0]}</span></p>`:""}
     ${l._lab?lrnLabHTML(l):""}
     ${l._lab&&(l.eq||[]).length?c7lEqHTML(l):""}
-    ${IL.lang==="en"?`<p class="status c7lar" data-il-skip>This is available in Arabic only for now.</p>`:""}
-    <div class="c7l" data-il-skip>${D.summary_ar?`<p class="lintro">${l.intro[0]}</p>`:""}${P.objectives}
+    ${en&&arN?`<p class="status c7lar" data-il-skip>This is available in Arabic only for now.</p>`:""}
+    <div class="c7l" data-il-skip${en?' lang="en" dir="ltr"':""}>${D.summary_ar?`<p class="lintro"${pv.ar.sum?AR:""}>${l.intro[0]}</p>`:""}${P.objectives}
 ${c7lLinks(P.body)}
 ${P.terms}
 ${rev?P.review:""}</div>
@@ -411,4 +456,4 @@ function c7lReveal(){ const a=LRN.el&&LRN.el.querySelector("#lArt"); if(!a||!a.g
 document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#lIdx [data-li]"); if(!x||!LRN.el||!LRN.el.contains(x)||!c7lBook(LRN.book)) return; setTimeout(c7lReveal,0); },true);
 /* the module line, picker and separators are written per language, and so is the canvas's alt text: draw the open Cessna lesson
    again when the language changes */
-document.addEventListener("il-lang",()=>{ try{ c7lAlt(); LIDXC=null; }catch(e){} try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });
+document.addEventListener("il-lang",()=>{ try{ c7lAlt(); ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach(l=>{ if(l._doc) c7lText(l); })); LIDXC=null; }catch(e){} try{ if(LRN.el&&c7lBook(LRN.book)) lrnOpen(LRN.book,LRN.i,false); }catch(e){} });
