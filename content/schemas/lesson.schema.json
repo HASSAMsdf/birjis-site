@@ -93,10 +93,21 @@
     "minLength": 1
    }
   },
+  "objectives_en": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
   "summary_ar": {
    "type": "string",
    "minLength": 40,
    "maxLength": 300
+  },
+  "summary_en": {
+   "type": "string",
+   "minLength": 1
   },
   "body": {
    "type": "array",
@@ -117,7 +128,15 @@
        "heading": {
         "type": "string"
        },
+       "heading_en": {
+        "type": "string",
+        "minLength": 1
+       },
        "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "text_en": {
         "type": "string",
         "minLength": 1
        }
@@ -146,7 +165,15 @@
        "title": {
         "type": "string"
        },
+       "title_en": {
+        "type": "string",
+        "minLength": 1
+       },
        "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "text_en": {
         "type": "string",
         "minLength": 1
        }
@@ -166,9 +193,20 @@
        "title": {
         "type": "string"
        },
+       "title_en": {
+        "type": "string",
+        "minLength": 1
+       },
        "items": {
         "type": "array",
         "minItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "items_en": {
+        "type": "array",
         "items": {
          "type": "string",
          "minLength": 1
@@ -225,6 +263,10 @@
        "caption": {
         "type": "string",
         "minLength": 1
+       },
+       "caption_en": {
+        "type": "string",
+        "minLength": 1
        }
       }
      },
@@ -241,6 +283,10 @@
        },
        "label": {
         "type": "string"
+       },
+       "label_en": {
+        "type": "string",
+        "minLength": 1
        },
        "parts": {
         "type": "array",
@@ -275,6 +321,10 @@
        "label": {
         "type": "string"
        },
+       "label_en": {
+        "type": "string",
+        "minLength": 1
+       },
        "panel": {
         "enum": [
          "nxi",
@@ -307,7 +357,15 @@
         "type": "string",
         "minLength": 1
        },
+       "q_en": {
+        "type": "string",
+        "minLength": 1
+       },
        "a_ar": {
+        "type": "string",
+        "minLength": 1
+       },
+       "a_en": {
         "type": "string",
         "minLength": 1
        }
@@ -361,10 +419,21 @@
       "type": "string",
       "minLength": 1
      },
+     "q_en": {
+      "type": "string",
+      "minLength": 1
+     },
      "choices_ar": {
       "type": "array",
       "minItems": 4,
       "maxItems": 4,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "choices_en": {
+      "type": "array",
       "items": {
        "type": "string",
        "minLength": 1
@@ -376,6 +445,10 @@
       "maximum": 3
      },
      "explain_ar": {
+      "type": "string",
+      "minLength": 1
+     },
+     "explain_en": {
       "type": "string",
       "minLength": 1
      }
