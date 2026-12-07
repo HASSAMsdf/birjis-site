@@ -33,14 +33,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "في الفحص السنوي يرفع الفني حزمة أسلاك (Wire bundle, ATA 20) خلف الجدار الناري فيجد عازل سلك قد تآكل حتى ظهر النحاس، في موضع كان يحتك فيه بحافة معدنية مع كل اهتزاز. لو لامس النحاس الهيكل في الطيران لفصل قاطع، أو لسخن السلك في مكان لا يراه أحد. معظم الحرائق الكهربائية في الطائرات الصغيرة تبدأ هكذا: سلك محتك أو طرف مرتخٍ. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، وAC 43.13-1B في الفصل الحادي عشر، والملحق D في Part 43، بكلماتنا.",
-   "text_en": "During the annual inspection, the technician lifts a wire bundle (ATA 20) behind the firewall and finds a wire whose insulation has worn through to bare copper, at a spot where it rubbed against a metal edge with every vibration. Had the copper touched the airframe in flight, a circuit breaker would have tripped, or the wire would have heated up in a place no one can see. Most electrical fires in small airplanes start this way: a chafed wire or a loose terminal. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), Chapter Nine, AC 43.13-1B, Chapter Eleven, and Appendix D to Part 43, in our own words."
+   "text_en": "During the annual inspection, the technician lifts a wire bundle (ATA 20) behind the firewall and finds a wire whose insulation has worn through to bare copper, at a spot where it rubbed against a metal edge with every vibration. Had the copper touched the airframe in flight, a circuit breaker would have tripped, or the wire would have heated up in a place no one can see. Most electrical fires in small airplanes start this way: a chafed wire or a loose terminal. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), Chapter Nine; AC 43.13-1B, Chapter Eleven; and Appendix D to Part 43, in our own words."
   },
   {
    "type": "text",
    "heading": "القاطع يحمي السلك",
    "heading_en": "The circuit breaker protects the wire",
    "text": "قاطع الدائرة (Circuit breaker, ATA 24) والمصهر (Fuse, ATA 24) يحميان السلك قبل الجهاز: إن مر تيار أكبر مما يتحمله السلك، بسبب قصر إلى الهيكل أو حمل زائد، فصلا الدائرة قبل أن يسخن العازل ويحترق. لذلك تُختار قيمة القاطع مع مقاس السلك وحمل الدائرة معاً، كما يشرح AC 43.13-1B. أمثلة من دليل المعلومات لنظام {{fact:elec.system}}: قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat}}، وقاطع القلابات {{fact:cb.flaps}}.\n\nالمصهر عنصر يذوب مرة واحدة ثم يُستبدل. والقاطع الحراري يفصل ويرتفع زره، ثم يمكن إعادته. والقاطع حر الفصل (Trip-free circuit breaker, ATA 24) يفصل داخلياً عند العطل حتى لو أمسك أحد زره مدفوعاً، فلا يمكن إجباره على حمل عطل. وفي بعض اللوحات التناظرية يجمع مفتاح الأضواء المفتاح والقاطع في قطعة واحدة.",
-   "text_en": "The circuit breaker (ATA 24) and the fuse (ATA 24) protect the wire before the equipment: if more current flows than the wire can carry, because of a short to the airframe or an overload, they open the circuit before the insulation heats up and burns. That is why the breaker rating is chosen together with the wire size and the circuit load, as AC 43.13-1B explains. Examples from the Information Manual for the {{fact:elec.system}} system: the pitot heat circuit breaker is {{fact:cb.pitot_heat}}, and the flaps circuit breaker is {{fact:cb.flaps}}.\n\nA fuse is an element that melts once and is then replaced. A thermal circuit breaker trips and its button pops out, and it can then be reset. A trip-free circuit breaker (ATA 24) opens internally on a fault even if someone holds its button pushed in, so it cannot be forced to carry a fault. On some analog panels, the light switch combines the switch and the circuit breaker in a single unit."
+   "text_en": "The circuit breaker (ATA 24) and the fuse (ATA 24) protect the wire before the equipment: if more current flows than the wire can carry, because of a short to the airframe or an overload, they open the circuit before the insulation heats up and burns. That is why the breaker rating is chosen together with the wire size and the circuit load, as AC 43.13-1B explains. Examples from the Information Manual for the {{fact:elec.system}} system: the pitot heat circuit breaker is {{fact:cb.pitot_heat}}, and the flaps circuit breaker is {{fact:cb.flaps}}.\n\nA fuse is an element that melts once and is then replaced. A thermal circuit breaker trips and its button pops out, and it can then be reset. A trip-free circuit breaker (ATA 24) opens internally on a fault even if someone holds its button pushed in, so it cannot be forced to carry a fault. On some analog panels, the light switches are switch-breakers: the switch and the circuit breaker combined in a single unit."
   },
   {
    "type": "callout",
@@ -216,7 +216,7 @@
    "choices_en": [
     "Replace it with a breaker of a higher rating",
     "Push it in several times until it stays in",
-    "Find the cause, a chafed wire touching the airframe or a binding mechanism drawing more current, before any reset",
+    "Find the cause before any reset: a chafed wire touching the airframe, or a binding mechanism drawing more current",
     "Tape its button in the pushed-in position"
    ],
    "answer": 2,

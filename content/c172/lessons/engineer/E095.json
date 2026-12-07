@@ -32,7 +32,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "في الهنجر طائرتان 172S: الأولى بعدادات تناظرية من منتصف العقد الأول من هذا القرن، والثانية بلوحة G1000 NXi-style مسلَّمة بعد {{fact:cockpit.gi275_after}}. المالك يسأل: لماذا تتضمن خطة صيانة الأولى مضخات ومرشحات، والثانية لا؟ الجواب في مصدر معلومات الموقف والاتجاه. الأولى تديرها مضخات فاكيوم (Vacuum pump, ATA 37) وجيروسكوبات دوارة تبلى، والثانية تحسبها مستشعرات إلكترونية بلا أجزاء متحركة. والفرق يغير طريقة الفحص وطريقة ظهور العطل. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا.",
-   "text_en": "In the hangar are two 172S airplanes: the first with analog gauges from the middle of the first decade of this century, and the second with a G1000 NXi-style panel delivered after {{fact:cockpit.gi275_after}}. The owner asks: why does the maintenance plan for the first include pumps and filters while the plan for the second does not? The answer lies in the source of attitude and heading information. In the first, it is driven by vacuum pumps (ATA 37) and spinning gyros that wear out; in the second, it is computed by electronic sensors with no moving parts. The difference changes how the systems are inspected and how faults show up. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on instrument systems, the PHAK, and the Information Manual (IM), in our own words."
+   "text_en": "In the hangar are two 172S airplanes: the first with analog gauges from the middle of the first decade of this century, and the second with a G1000 NXi-style panel delivered after {{fact:cockpit.gi275_after}}. The owner asks: why does the maintenance plan for the first include pumps and filters while the plan for the second does not? The answer lies in the source of attitude and heading information. In the first, it comes from spinning gyros driven by vacuum pumps (ATA 37), both of which wear out; in the second, it is computed by electronic sensors with no moving parts. The difference changes how the systems are inspected and how faults show up. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on instrument systems, the PHAK, and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
@@ -83,7 +83,7 @@
    "heading": "كيف يظهر العطل في كل نظام؟",
    "heading_en": "How does a fault show up in each system?",
    "text": "عطل الفاكيوم خبيث: حين يضعف الفاكيوم يتباطأ الجيروسكوب، فيميل مؤشر الموقف ببطء أو ينحرف مؤشر الاتجاه دون علم أو إنذار على الجهاز نفسه غالباً. الدليل الوحيد مقياس الفاكيوم والتنبيه ومقارنة الأجهزة. والمضخة الجافة قد تتعطل فجأة دون مقدمات حين تنكسر ريشها.\n\nأما نظام AHRS فيراقب نفسه: إن فقد بياناته أو شك فيها ظهرت علامة X حمراء (Red X, ATA 31) على الموقف أو الاتجاه، وقد يتعطل الاتجاه وحده إن فقد بيانات المقياس المغناطيسي. لكن الاتجاه قد يخطئ دون علامة إن تغيرت البيئة المغناطيسية حول المقياس، كقطعة فولاذية أو سلك جديد يحمل تياراً قريباً منه.",
-   "text_en": "A vacuum failure is insidious: when vacuum weakens, the gyro slows down, so the attitude indicator slowly tilts or the heading indicator drifts, usually without any flag or warning on the instrument itself. The only clues are the suction gauge, the annunciator and cross-checking the instruments. A dry pump can also fail suddenly, without warning, when its vanes break.\n\nThe AHRS, on the other hand, monitors itself: if it loses its data or doubts it, a red X (ATA 31) appears over the attitude or the heading, and heading alone may fail if it loses the magnetometer data. But heading can be wrong without any flag if the magnetic environment around the magnetometer changes, such as a steel part or a new current-carrying wire close to it."
+   "text_en": "A vacuum failure is insidious: when vacuum weakens, the gyro slows down, so the attitude indicator slowly tilts or the heading indicator drifts, usually without any flag or warning on the instrument itself. The only clues are the suction gauge, the annunciator and cross-checking the instruments. A dry pump can also fail suddenly, without warning, when its vanes break.\n\nThe AHRS, on the other hand, monitors itself: if it loses its data or judges it unreliable, a red X (ATA 31) appears over the attitude or the heading, and heading alone may fail if it loses the magnetometer data. But heading can be wrong without any flag if the magnetic environment around the magnetometer changes, such as a steel part or a new current-carrying wire close to it."
   },
   {
    "type": "steps",
@@ -271,7 +271,7 @@
     "Yes, the flags disappearing proves everything is sound",
     "Yes, if the pilot flies it on a short flight",
     "No, the standby instruments must be moved to vacuum",
-    "No, the calibration, configuration and post-installation tests required by the system's maintenance manual still remain, followed by the record entry"
+    "No, the calibration, configuration and post-installation tests required by the system's maintenance manual still have to be done, followed by the record entry"
    ],
    "answer": 3,
    "explain_ar": "الوحدة قد تعمل وتعطي موقفاً منحرفاً قليلاً إن لم تُعاير على محاور الطائرة. دليل صيانة النظام يحدد ما يلزم بعد الاستبدال، والإعادة إلى الخدمة تأتي بعده.",
