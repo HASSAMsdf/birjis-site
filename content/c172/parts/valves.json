@@ -7,8 +7,11 @@
  "name_ar": "صمامات السحب والعادم",
  "name_en": "Valves (intake and exhaust)",
  "function_ar": "صمامان في رأس كل أسطوانة: صمام السحب يُدخل الهواء والوقود، وصمام العادم يُخرج الغازات المحترقة، ويُغلقان غرفة الاحتراق بينهما.",
+ "function_en": "Two valves in each cylinder head: the intake valve admits the air and fuel, the exhaust valve lets the burned gases out, and between them they seal the combustion chamber.",
  "description_ar": "صمامات السحب والعادم (Valves, ATA 72-30) أبواب غرفة الاحتراق. في رأس كل أسطوانة صمامان: صمام السحب يُدخل الهواء والوقود في شوط السحب، وصمام العادم يُخرج الغازات المحترقة في شوط العادم، ويبقى الاثنان مغلقين بإحكام في شوطي الانضغاط والقدرة. يشرح كتاب محرك الطائرة في فصله الأول آلية تشغيلها: عمود الكامات يرفع الرافعة، والرافعة تدفع قضيب الدفع الذي يمر في أنبوب واقٍ، فيحرك الذراع المتأرجحة (Rocker arm) داخل صندوق الأذرع في الرأس، فتضغط على طرف ساق الصمام فيُفتح، ثم تغلقه نوابضه. ويجلس رأس الصمام على مقعد مقسّى، وتتحرك ساقه في دليل. وصمام العادم أسخن أجزاء الأسطوانة لأنه في مسار الغازات الحارة، ويتخلص من حرارته عبر مقعده ودليله، فحالتهما تحدد عمره. وفي نهاية شوط العادم وبداية شوط السحب يُفتح الصمامان معاً لحظة قصيرة، وهذا تراكب الصمامات (Valve overlap) الذي يساعد على طرد الغازات وإدخال الشحنة الجديدة. مثال من الهنجر: هواء يُسمع من أنبوب العادم في اختبار الانضغاط التفاضلي، ثم يُظهر المنظار حافة صمام العادم غير منتظمة.",
+ "description_en": "The intake and exhaust valves (ATA 72-30) are the doors of the combustion chamber. Each cylinder head has two valves: the intake valve admits the air and fuel on the intake stroke, the exhaust valve lets the burned gases out on the exhaust stroke, and both stay tightly closed on the compression and power strokes. The Powerplant Handbook, in its first chapter, explains how they are operated: the camshaft raises the lifter, the lifter pushes the pushrod, which runs inside a shroud tube, and the pushrod moves the rocker arm inside the rocker box in the head; the rocker arm presses on the tip of the valve stem and opens the valve, and then the valve springs close it. The valve head sits on a hardened seat, and its stem moves in a guide. The exhaust valve is the hottest part of the cylinder because it sits in the path of the hot gases, and it sheds its heat through its seat and guide, so their condition determines its life. At the end of the exhaust stroke and the start of the intake stroke both valves are open together for a short moment; this is valve overlap, which helps expel the burned gases and draw in the fresh charge. A hangar example: air is heard at the exhaust pipe during a differential compression test, and then the borescope shows an irregular edge on the exhaust valve.",
  "location_ar": "في رأس كل أسطوانة: صمام السحب جهة أنبوب السحب، وصمام العادم جهة أنبوب العادم، وآليتها تحت غطاء صندوق الأذرع.",
+ "location_en": "In each cylinder head: the intake valve on the intake pipe side, the exhaust valve on the exhaust pipe side, and their mechanism under the rocker box cover.",
  "mesh_nodes": [
   "valves"
  ],
@@ -36,10 +39,22 @@
   "مع غطاء صندوق الأذرع مفكوكاً افحص الأذرع المتأرجحة والنوابض وأطراف السيقان بحثاً عن الكسر والاهتراء، واتبع الصانع في أي قياس.",
   "إصلاح الصمامات ومقاعدها أو تبديلها عمل ورشة بأدوات ومعايير الصانع."
  ],
+ "inspection_en": [
+  "During the differential compression test, listen for where the air escapes: at the exhaust pipe it points to the exhaust valve, and at the air inlet it points to the intake valve.",
+  "Inspect the valves and their seats with a borescope: an irregular edge or uneven color on the exhaust valve head is a sign of burning or leakage.",
+  "A valve sticking in its guide causes roughness, especially when the engine is cold, and can bend the pushrod; the engine manufacturer has instructions for checking for this condition.",
+  "With the rocker box cover removed, inspect the rocker arms, the springs and the stem tips for breakage and wear, and follow the manufacturer for any measurement.",
+  "Repairing or replacing the valves and their seats is shop work done with the manufacturer's tools and standards."
+ ],
  "pilot_notes_ar": [
   "خشونة في المحرك عند التشغيل البارد تزول بعد التسخين قد تكون صماماً يلتصق؛ أبلغ الصيانة ولا تتجاهلها.",
   "ارتفاع حرارة غازات العادم أو الأسطوانة في أسطوانة واحدة، أو خشونة مع انخفاض في القدرة، يستدعي إبلاغ الصيانة.",
   "ضبط الخليط كما في POH يحمي صمامات العادم من الحرارة الزائدة."
+ ],
+ "pilot_notes_en": [
+  "Engine roughness on a cold start that goes away after warm-up may be a sticking valve; report it to maintenance and do not ignore it.",
+  "A rise in exhaust gas or cylinder head temperature on a single cylinder, or roughness with a loss of power, calls for a report to maintenance.",
+  "Setting the mixture as in the POH protects the exhaust valves from excessive heat."
  ],
  "related": [
   "cylinder_assembly",

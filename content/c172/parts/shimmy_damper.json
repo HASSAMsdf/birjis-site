@@ -7,8 +7,11 @@
  "name_ar": "مخمد الاهتزاز",
  "name_en": "Shimmy damper",
  "function_ar": "أسطوانة صغيرة على الدعامة الأمامية تقاوم تذبذب العجلة السريع يميناً ويساراً، وتسمح بالتوجيه البطيء.",
+ "function_en": "A small cylinder on the nose gear strut that resists rapid side-to-side oscillation of the wheel while allowing slow steering.",
  "description_ar": "مخمد الاهتزاز (Shimmy damper, ATA 32) قطعة صغيرة على الدعامة الأمامية تمنع اهتزاز العجلة الأمامية (Nosewheel shimmy)، أي تذبذبها السريع يميناً ويساراً حول محور الدعامة، فيُحس في الدواسات واللوحة كأن الطائرة تمر على حصى. يتناول كتاب هيكل الطائرة في فصله الثالث عشر ميل العجلة الأمامية الحرة الدوران إلى التذبذب: تنحرف قليلاً بقوة جانبية، فيعيدها الإطار، فتتجاوز الوسط إلى الجهة الأخرى، ويتكرر ذلك. والمخمد في صورته الشائعة أسطوانة مملوءة بالسائل فيها مكبس بفتحة ضيقة، يُثبت أحد طرفيها على جزء ثابت من الدعامة والآخر على الجزء الذي يدور مع العجلة. الحركة البطيئة في التوجيه تمر بسهولة، أما الحركة السريعة المتكررة فلا تترك للسائل وقتاً ليمر، فتنشأ مقاومة تبدد طاقة التذبذب. ويصف الكتاب أيضاً مخمدات بلا سائل تعتمد عنصراً مطاطياً. والمخمد لا يعالج كل اهتزاز: الخلوص في ذراع منع الدوران، وعدم اتزان العجلة، وضغط الإطار، والمحمل المرتخي أسباب شائعة أيضاً. مثال من الورشة: مخمد يُعاد ملؤه بعد بلاغ اهتزاز، فيعود الاهتزاز لأن السبب كان خلوصاً في ذراع منع الدوران.",
+ "description_en": "The shimmy damper (ATA 32) is a small unit on the nose gear strut that prevents nosewheel shimmy, a rapid oscillation of the wheel to the right and left about the strut axis that is felt in the pedals and the panel as if the airplane were rolling over gravel. The Airframe Handbook, in its thirteenth chapter, discusses the tendency of a free-swiveling nosewheel to oscillate: a side force deflects it slightly, the tire brings it back, it overshoots the center to the other side, and the cycle repeats. In its common form the damper is a fluid-filled cylinder containing a piston with a small orifice; one end is attached to a fixed part of the strut and the other to the part that turns with the wheel. Slow steering movement passes through easily, but rapid, repeated movement leaves the fluid no time to flow, creating resistance that dissipates the energy of the oscillation. The handbook also describes non-fluid dampers that rely on a rubber element. The damper does not cure every shimmy: play in the torque links, wheel imbalance, tire pressure and a loose bearing are also common causes. A shop example: a damper is refilled after a shimmy report, and the shimmy comes back because the cause was play in the torque links.",
  "location_ar": "على جانب الدعامة الأمامية تحت مقدمة الطائرة، بين الجزء الثابت من الدعامة والجزء الذي يدور مع العجلة.",
+ "location_en": "On the side of the nose gear strut under the nose of the airplane, between the fixed part of the strut and the part that turns with the wheel.",
  "mesh_nodes": [
   "shimmy_damper"
  ],
@@ -37,10 +40,23 @@
   "بعد اهتزاز عنيف افحص الشوكة ونقاط تثبيت الدعامة بحثاً عن شقوق قبل الإعادة إلى الخدمة.",
   "اخدم المخمد واملأه بالسائل والطريقة التي يحددها دليل الصيانة لنوعه، ولا تركّب مخمداً من نوع آخر دون التأكد من اعتماده للطائرة."
  ],
+ "inspection_en": [
+  "Test the damper the way the maintenance manual specifies (usually by disconnecting one end and moving its shaft by hand through its full stroke: even resistance with no free play or jumps), and do not judge it by turning the wheel with the strut extended, because the centering cam holds the wheel in that condition.",
+  "Inspect the damper: no leaks at the seal, no scratches on the piston rod, and no dents in the body.",
+  "Inspect the bolts at both ends of the damper and their safetying with cotter pins, and the mounting bushings; any looseness there makes the damper ineffective.",
+  "After a shimmy report, look for the whole cause: play in the torque links and the steering linkage, wheel balance, tire pressure and wear pattern, the wheel bearing, and the strut extension.",
+  "After violent shimmy, inspect the fork and the strut attachment points for cracks before returning the airplane to service.",
+  "Service and fill the damper with the fluid and by the method the maintenance manual specifies for its type, and do not install a damper of a different type without confirming that it is approved for the airplane."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى المخمد: مثبت من طرفيه، ولا سائل عليه أو تحته.",
   "لا تهبط على العجلة الأمامية أولاً؛ ذلك يحمّل الدعامة والشوكة ويزيد احتمال الاهتزاز.",
   "إن اهتزت العجلة الأمامية بعد الملامسة فخفف الحمل عنها بسحب عجلة التحكم وخفف السرعة، ثم أبلغ الصيانة ولا تتجاهل البلاغ."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the damper: attached at both ends, with no fluid on it or under it.",
+  "Do not land on the nosewheel first; that loads the strut and the fork and makes shimmy more likely.",
+  "If the nosewheel shimmies after touchdown, take the load off it by pulling back on the control wheel and slow down, then report it to maintenance; do not ignore it."
  ],
  "related": [
   "nose_gear_strut",

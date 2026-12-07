@@ -7,8 +7,11 @@
  "name_ar": "أحزمة الأمان وأحزمة الكتف",
  "name_en": "Safety belts and shoulder harnesses",
  "function_ar": "تثبّت الطيار والركاب في مقاعدهم، فتمنع الجسم والرأس من الاندفاع نحو اللوحة أو المقعد الأمامي في التوقف المفاجئ.",
+ "function_en": "They hold the pilot and passengers in their seats, keeping the body and head from being thrown toward the panel or the seat in front in a sudden stop.",
  "description_ar": "لكل مقعد من المقاعد الأربعة في 172S حزام مدمج: حزام أمان (Safety belt, ATA 25) يمر حول الحوض، وحزام كتف (Shoulder harness, ATA 25) يمر قطرياً على الصدر، ويُربطان معاً بإبزيم واحد. حزام الحوض يمسك الجسم في المقعد، وحزام الكتف يمنع الجزء العلوي والرأس من الاندفاع إلى الأمام والاصطدام باللوحة أو بظهر المقعد الأمامي، وهذه من أشيع إصابات الحوادث في الطائرات الصغيرة. ولحزام الكتف في كل مقعد بكرة قصور ذاتي (Inertia reel) في السقف تسمح بالحركة العادية وتقفل عند التباطؤ المفاجئ، ويُفهم أن بعض الطائرات مجهزة بأحزمة قابلة للنفخ. وفي نموذج FAA تتناول لوائح Part 91 وجود الأحزمة المعتمدة في الطائرة، وعلى قائد الطائرة أن يحيط الركاب بربطها وفكها، وأن يتأكد من أنه أبلغهم بربطها في الدرج والإقلاع والهبوط، وعلى كل راكب أن يكون مربوطاً في هذه المراحل؛ والملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية. وتطلب الفقرة (c) من الملحق D في Part 43 فحص المقاعد والأحزمة بحثاً عن سوء الحالة والعيوب الظاهرة. مثال من الهنجر: حزام بهت لونه من الشمس وتنسّلت حافته قد يبدو صالحاً، لكن النسيج المتضرر يفقد جزءاً من قوته.",
+ "description_en": "Each of the four seats in the 172S has an integrated restraint: a safety belt (ATA 25) that goes around the hips, and a shoulder harness (ATA 25) that crosses the chest diagonally, fastened together with a single buckle. The lap belt holds the body in the seat, and the shoulder harness keeps the upper body and head from being thrown forward into the panel or the back of the front seat, which is one of the most common injuries in small-airplane accidents. The shoulder harness at each seat has an inertia reel in the ceiling that allows normal movement and locks under sudden deceleration, and some airplanes are understood to be equipped with inflatable restraints. In the FAA model, the Part 91 regulations address the presence of approved belts in the airplane; the pilot in command must brief the passengers on how to fasten and unfasten them and make sure each one has been told to fasten them for taxi, takeoff and landing, and each passenger must be fastened in during these phases; what is binding, however, is the rules of the local authority, such as the Iraqi Civil Aviation Authority. Paragraph (c) of Part 43 Appendix D requires inspecting the seats and belts for poor condition and apparent defects. A hangar example: a belt faded by the sun with a frayed edge may look serviceable, but damaged webbing loses part of its strength.",
  "location_ar": "على كل مقعد من المقاعد الأربعة: حزام الحوض مثبت بالأرضية أو بهيكل المقعد، وحزام الكتف يخرج من بكرته في السقف فوق المقعد.",
+ "location_en": "On each of the four seats: the lap belt is attached to the floor or the seat structure, and the shoulder harness comes out of its reel in the ceiling above the seat.",
  "mesh_nodes": [
   "safety_belts"
  ],
@@ -36,11 +39,24 @@
   "افحص بكرة القصور الذاتي في كل مقعد: اسحب الحزام ببطء ثم بسرعة، فيجب أن يسحب بحرية ويرجع وحده ويقفل عند السحب المفاجئ.",
   "الأحزمة القابلة للنفخ تُفحص وتُصان حسب ملحق POH وتعليمات صانعها، بما فيها مواعيد استبدال أجزائها."
  ],
+ "inspection_en": [
+  "Inspect the webbing along its full length: wear at the edges, cuts, fraying, sun fading, and traces of chemicals or heat.",
+  "Try the buckle: it closes and opens easily and latches firmly, with no breaks or distortion in its metal parts.",
+  "Inspect the belt attachment points at the floor, the structure and the seat: the bolts are tight, with no corrosion or cracks around them.",
+  "Inspect the inertia reel at each seat: pull the belt out slowly and then quickly; it must pull out freely, retract by itself, and lock on a sudden pull.",
+  "Inflatable restraints are inspected and maintained according to the POH supplement and their manufacturer's instructions, including the replacement dates for their components."
+ ],
  "pilot_notes_ar": [
   "اربط حزام الحوض وحزام الكتف للدرج والإقلاع والهبوط، واضبطهما بحيث يثبتانك وتصل مع ذلك إلى كل أدوات التحكم.",
   "قبل التشغيل أحِط ركابك: كيف يربطون الأحزمة ويفكونها، وكيف تُفتح الأبواب. وقبل الدرج والإقلاع والهبوط بلّغهم أن يربطوها.",
   "ثبّت أحزمة المقاعد الفارغة حتى لا تتحرك فتضرب شيئاً أو تعلق في الباب أو أدوات التحكم.",
   "لا تترك الحزام خارج الباب عند إغلاقه، فقد يتلف المانع أو يمنع الإقفال."
+ ],
+ "pilot_notes_en": [
+  "Fasten the lap belt and the shoulder harness for taxi, takeoff and landing, and adjust them so they hold you securely while you can still reach all the controls.",
+  "Before engine start, brief your passengers: how to fasten and unfasten the belts and how to open the doors. Before taxi, takeoff and landing, tell them to fasten their belts.",
+  "Secure the belts of empty seats so they do not move around and strike something or get caught in the door or the controls.",
+  "Do not leave a belt outside the door when closing it, because it can damage the door seal or keep the door from latching."
  ],
  "related": [
   "seats_rails",

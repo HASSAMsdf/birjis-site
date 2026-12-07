@@ -7,8 +7,11 @@
  "name_ar": "شمعة الإشعال (البوجي)",
  "name_en": "Spark plug",
  "function_ar": "تُحدث الشرارة التي تشعل خليط الوقود والهواء داخل الأسطوانة، بجهد عالٍ يقفز بين قطبيها.",
+ "function_en": "It produces the spark that ignites the fuel-air mixture inside the cylinder, using a high voltage that jumps between its electrodes.",
  "description_ar": "شمعة الإشعال (Spark plug, ATA 74) تُلوى في رأس الأسطوانة، فيصل إليها الجهد العالي من سلك الإشعال، فيقفز شرارةً بين القطب المركزي والقطب الأرضي داخل غرفة الاحتراق فيشتعل الخليط. في محرك 172S لكل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، علوية وسفلية، يغذي كل مغناطيس واحدة منهما. والشمعة جسم معدني ملولب، وعازل من السيراميك، وأقطاب من سبيكة تتحمل الحرارة، وطرف مدرّع يتصل به السلك. ولكل محرك شمعات معتمدة بمدى حراري محدد: الشمعة الأسخن من اللازم قد تسبب اشتعالاً مبكراً، والأبرد من اللازم تتسخ بسرعة. يشرح كتاب محرك الطائرة في فصل الإشعال أن مظهر طرف الشمعة يحكي حال الأسطوانة: ترسبات رصاص من وقود الطيران المحتوي على الرصاص، أو كربون أسود من خليط غني في التشغيل البطيء، أو زيت من حلقات أو أدلة صمامات بالية. وتُنزع الشمعات وتُرتب في صينية مرقمة حسب موضعها، ثم تُفحص وتُنظف وتُضبط فجوتها وتُختبر، ويُبدَّل موضعها عند إعادتها حسب تعليمات الصانع لتوزيع التآكل. مثال من الهنجر: شمعة سفلية مسدودة بكرات رصاص تفسر هبوط الدورات في فحص المغانيط، فتُنظف بالطريقة المعتمدة ويُراجع أسلوب الإفقار على الأرض.",
+ "description_en": "The spark plug (ATA 74) screws into the cylinder head; high voltage reaches it through the ignition lead and jumps as a spark between the center electrode and the ground electrode inside the combustion chamber, igniting the mixture. In the 172S engine each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs, an upper one and a lower one, each fed by one magneto. The plug consists of a threaded metal shell, a ceramic insulator, electrodes of a heat-resistant alloy, and a shielded terminal to which the lead connects. Each engine has approved plugs with a specific heat range: a plug hotter than required can cause preignition, and one colder than required fouls quickly. The Powerplant Handbook, in its chapter on ignition, explains that the appearance of the plug's firing end tells the story of the cylinder: lead deposits from leaded aviation fuel, black carbon from a rich mixture at idle, or oil from worn rings or valve guides. The plugs are removed and placed in a numbered tray according to their position, then inspected, cleaned, gapped and tested, and their positions are rotated when they are reinstalled per the manufacturer's instructions to even out the wear. A hangar example: a lower plug bridged by lead balls explains an rpm drop during the magneto check; it is cleaned by the approved method, and the ground leaning technique is reviewed.",
  "location_ar": "في رأس كل أسطوانة، واحدة في الأعلى وواحدة في الأسفل، تحت غطاء المحرك، وتتصل بها أسلاك الإشعال.",
+ "location_en": "In each cylinder head, one at the top and one at the bottom, under the cowling, with the ignition leads connected to them.",
  "mesh_nodes": [
   "spark_plug"
  ],
@@ -36,10 +39,22 @@
   "الشمعة التي تسقط على أرض صلبة تُستبعد، فقد يتشقق عازلها من الداخل دون أن يظهر.",
   "عند التركيب: حشية جديدة، ومادة منع الالتصاق على اللولب حسب التعليمات، والشد بمفتاح عزم وقيمة الصانع، ثم السلك بلا ثني حاد."
  ],
+ "inspection_en": [
+  "Place the removed plugs in a numbered tray by cylinder and position, because the appearance of each plug is evidence of its cylinder's condition.",
+  "Inspect the firing end: electrode wear, insulator cracks, lead, carbon or oil deposits, and the condition of the threads, the gasket and the shielded terminal.",
+  "Use only the plugs approved for this engine, and clean, gap and test them with the tools and values specified by the spark plug manufacturer and the engine manufacturer.",
+  "A plug that has been dropped on a hard floor is discarded, because its insulator may crack inside without showing it.",
+  "On installation: a new gasket, anti-seize compound on the threads per the instructions, tightening with a torque wrench to the manufacturer's value, then the lead connected without sharp bends."
+ ],
  "pilot_notes_ar": [
   "هبوط دورات كبير أو خشونة على مغناطيس واحد في فحص ما قبل الإقلاع كثيراً ما يكون شمعة متسخة؛ قد يسمح POH بمحاولة تنظيفها بإجراء محدد ثم إعادة الفحص، وإلا فلا إقلاع.",
   "الإفقار على الأرض حسب POH يقلل ترسبات الرصاص في الشمعات، خصوصاً في التشغيل البطيء الطويل.",
   "إن بقي المحرك خشناً بعد فحص الإقلاع فأبلغ الصيانة، ولا تكرر محاولة التنظيف بلا نهاية."
+ ],
+ "pilot_notes_en": [
+  "A large rpm drop or roughness on one magneto during the pre-takeoff check is often a fouled plug; the POH may allow an attempt to clear it with a specific procedure followed by a recheck; otherwise, no takeoff.",
+  "Leaning on the ground per the POH reduces lead deposits in the plugs, especially during long periods at idle.",
+  "If the engine is still rough after the run-up check, report it to maintenance, and do not keep repeating the clearing attempt endlessly."
  ],
  "related": [
   "ignition_harness",

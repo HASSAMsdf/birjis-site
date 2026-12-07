@@ -7,8 +7,11 @@
  "name_ar": "البكرة",
  "name_en": "Pulley",
  "function_ar": "عجلة محززة يلتف عليها كابل التحكم ليغيّر اتجاهه داخل الهيكل، ويمنعه واقٍ من القفز خارج المجرى.",
+ "function_en": "A grooved wheel around which a control cable runs to change direction inside the structure, with a guard that keeps the cable from jumping out of the groove.",
  "description_ar": "البكرة (Pulley, ATA 27) عجلة صغيرة في محيطها مجرى يلتف عليه كابل التحكم (Control cable, ATA 27)، فتغيّر اتجاه الكابل حيث يلزم أن ينعطف: من عمود التحكم إلى ما تحت الأرضية، ومن الأرضية إلى الجناح، وعلى طول مخروط الذيل. تدور البكرة على محمل حول مسمار مثبت في حامل بالهيكل، ويحيط بها واقٍ أو مسمار حارس (Guard) يمنع الكابل من القفز خارج المجرى حين يرتخي. ويشرح كتاب هيكل الطائرة وAC 43.13 أن مجرى البكرة يحمل أثر ما يحدث للكابل: تآكل في جانب واحد من المجرى يدل على أن البكرة غير محاذية للكابل، ومجرى متآكل بشدة يأتي غالباً مع كابل مشدود أكثر من اللازم، وبكرة عالقة لا تدور تترك سطحاً مسطحاً في مجراها، فيحتك الكابل بها بدل أن يدور معها. لذلك لا يكفي استبدال كابل متآكل؛ يجب إصلاح البكرة أو المحاذاة التي أتلفته. مثال من الورشة: كابل جديد يتآكل خلال أشهر عند الموضع نفسه، لأن أحداً لم يلاحظ أن البكرة تحته لا تدور.",
+ "description_en": "The pulley (ATA 27) is a small wheel with a groove around its rim in which the control cable (ATA 27) runs, changing the cable's direction wherever it has to turn: from the control column down under the floor, from the floor up into the wing, and along the tailcone. The pulley turns on a bearing around a bolt held in a bracket on the structure, and it is surrounded by a guard or guard pin that keeps the cable from jumping out of the groove when it goes slack. The Airframe Handbook and AC 43.13 explain that the pulley groove records what happens to the cable: wear on one side of the groove shows that the pulley is out of alignment with the cable, a severely worn groove usually goes with a cable tensioned more than necessary, and a seized pulley that does not turn develops a flat spot in its groove, so the cable rubs against it instead of turning with it. That is why replacing a worn cable is not enough; the pulley or the misalignment that damaged it must be corrected. A shop example: a new cable wears out within months at the same spot, because no one noticed that the pulley under it does not turn.",
  "location_ar": "داخل الهيكل حيث ينعطف الكابل: خلف لوحة العدادات، وتحت الأرضية، وعند جذر الجناح، وفي مخروط الذيل. في المجسّم تظهر تخطيطياً.",
+ "location_en": "Inside the structure wherever the cable changes direction: behind the instrument panel, under the floor, at the wing root and in the tailcone. In the model they are shown schematically.",
  "mesh_nodes": [
   "pulley"
  ],
@@ -37,9 +40,20 @@
   "افحص البكرة نفسها بحثاً عن الشقوق والكسور، وحاملها ومسمارها وتأمينه، ولا ارتخاء زائد في المحمل.",
   "عند استبدال كابل متآكل أصلح البكرة أو المحاذاة التي أتلفته بإجراء الدليل، وإلا تلف الكابل الجديد بالطريقة نفسها."
  ],
+ "inspection_en": [
+  "Move the control and watch the pulley: it turns freely with the cable, and the cable stays in the groove throughout the range of travel.",
+  "Inspect the groove: wear on one side indicates misalignment, a flat spot indicates a seized pulley, and a severely worn groove may indicate excessive cable tension.",
+  "Make sure the guard or guard pin is in place and not bent, and that the cable cannot jump out of the groove.",
+  "Inspect the pulley itself for cracks and breaks, along with its bracket, its bolt and the bolt's safetying, and check that the bearing has no excessive play.",
+  "When replacing a worn cable, correct the pulley or the misalignment that damaged it using the manual's procedure; otherwise the new cable will be damaged the same way."
+ ],
  "pilot_notes_ar": [
   "لا ترى البكرات، لكن طقطقة أو احتكاكاً أو تعلقاً في أداة تحكم قد يعني كابلاً خرج عن مجراه؛ لا تطِر وأبلغ الصيانة.",
   "بعد أي صيانة في نظام التحكم افحص الحركة الحرة الكاملة لكل أداة في الاتجاه الصحيح قبل الإقلاع."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the pulleys, but a click, rubbing or catching in a flight control may mean a cable has left its groove; do not fly, and report it to maintenance.",
+  "After any maintenance on the flight control system, check the full and free movement of each control in the correct direction before takeoff."
  ],
  "related": [
   "control_cable",

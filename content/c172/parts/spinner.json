@@ -7,8 +7,11 @@
  "name_ar": "مخروط المروحة",
  "name_en": "Propeller spinner",
  "function_ar": "غطاء انسيابي على محور المروحة يقلل المقاومة ويوجه الهواء نحو فتحات التبريد في مقدمة غطاء المحرك.",
+ "function_en": "A streamlined cover on the propeller hub that reduces drag and guides air toward the cooling inlets at the front of the cowling.",
  "description_ar": "مخروط المروحة (Spinner, ATA 61) غطاء معدني رقيق على شكل قبة يُركّب على محور المروحة، فيغطي جذور الشفرتين ومسامير التثبيت. يجعل مقدمة الطائرة انسيابية فيقلل المقاومة، ويساعد على توجيه الهواء بسلاسة نحو فتحتي التبريد في مقدمة غطاء المحرك. ويُثبَّت عادةً على حاجز خلفي (Spinner bulkhead) يُشد مع المروحة على شفة عمود المرفق، وقد يكون في مقدمته حاجز أمامي يسند القبة، ثم تُربط القبة بالحواجز ببراغي صغيرة حول محيطها. يبدو المخروط قطعة تجميلية، لكنه يدور بسرعة المروحة نفسها، فهو جزء من كتلتها الدوارة ويؤثر في توازنها، والشق فيه يكبر بالاهتزاز. وإن انفصل جزء منه في الطيران فقد يضرب المروحة أو الغطاء أو الزجاج الأمامي. يشرح كتاب محرك الطائرة في فصل المراوح أن فحص المروحة يشمل المخروط وحواجزه، وأن الشقوق تبدأ عادةً حول ثقوب البراغي وعند حواف القطع لمرور الشفرات. مثال من الساحة: في الفحص الخارجي يلاحظ الطيار شقاً قصيراً يبدأ من ثقب برغي، فيُبلغ الصيانة، فيجد الفني الحاجز الخلفي متشققاً أيضاً، فيستبدل القطع حسب بيانات الصانع ويعيد فحص التوازن إن لزم.",
+ "description_en": "The spinner (ATA 61) is a thin, dome-shaped metal cover mounted on the propeller hub, covering the roots of the two blades and the mounting bolts. It streamlines the nose of the airplane to reduce drag, and helps guide the air smoothly toward the two cooling inlets at the front of the cowling. It is usually attached to a rear spinner bulkhead that is clamped together with the propeller onto the crankshaft flange, and there may be a front bulkhead that supports the dome; the dome is then fastened to the bulkheads with small screws around its circumference. The spinner looks like a cosmetic part, but it turns at the propeller's speed, so it is part of the rotating mass and affects its balance, and a crack in it grows with vibration. If a piece of it separates in flight, it can strike the propeller, the cowling or the windshield. The Powerplant Handbook, in its chapter on propellers, explains that the propeller inspection includes the spinner and its bulkheads, and that cracks usually start around the screw holes and at the edges of the blade cutouts. A ramp example: on the preflight inspection the pilot notices a short crack starting at a screw hole and reports it to maintenance; the technician finds the rear bulkhead cracked as well, replaces the parts per the manufacturer's data, and rechecks the balance if needed.",
  "location_ar": "في أقصى مقدمة الطائرة على محور المروحة، أمام غطاء المحرك وبين فتحتي هواء التبريد.",
+ "location_en": "At the very front of the airplane on the propeller hub, ahead of the cowling and between the two cooling air inlets.",
  "mesh_nodes": [
   "spinner"
  ],
@@ -36,10 +39,22 @@
   "أي استبدال أو إصلاح أو إضافة أوزان توازن يتم حسب بيانات صانع المروحة والطائرة، ثم يُراجع توازن المروحة إن لزم.",
   "فحص المخروط وحواجزه جزء من فحص مجموعة المروحة في الملحق D في Part 43."
  ],
+ "inspection_en": [
+  "Inspect the dome for cracks, dents and corrosion, especially around the screw holes and at the edges of the blade cutouts.",
+  "Make sure all the screws are present and tight, and that the dome does not move by hand or wobble on the bulkhead.",
+  "Remove the dome when the manual allows and inspect the front and rear bulkheads for cracks, and inspect the propeller bolts beneath it and their safetying.",
+  "Any replacement, repair or addition of balance weights is done per the propeller and airplane manufacturers' data, and the propeller balance is then checked if necessary.",
+  "Inspecting the spinner and its bulkheads is part of the propeller group inspection in Part 43 Appendix D."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى المخروط عن قرب: لا شقوق، ولا براغي مفقودة، ولا حركة عند لمسه بلطف.",
   "اهتزاز جديد في الطيران قد يأتي من المروحة أو مخروطها: خفف القدرة واتبع POH، وأبلغ الصيانة بعد الهبوط.",
   "لا تستعمل المخروط أو الشفرات مقبضاً لسحب الطائرة أو دفعها، واستعمل ذراع السحب المخصص."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the spinner closely: no cracks, no missing screws, and no movement when you touch it gently.",
+  "A new vibration in flight may come from the propeller or its spinner: reduce power and follow the POH, and report it to maintenance after landing.",
+  "Do not use the spinner or the blades as a handle to pull or push the airplane; use the proper tow bar."
  ],
  "related": [
   "propeller",

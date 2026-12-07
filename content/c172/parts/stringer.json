@@ -7,8 +7,11 @@
  "name_ar": "المقوّي الطولي",
  "name_en": "Stringer",
  "function_ar": "عضو طولي رفيع على طول الجسم يسند القشرة فلا تتجعد، ويحمل جزءاً من انحناء الجسم، ويربط الحواجز ببعضها.",
+ "function_en": "A slender longitudinal member along the fuselage that supports the skin against buckling, carries part of the fuselage bending, and ties the bulkheads together.",
  "description_ar": "المقوّي الطولي (Stringer, ATA 53) شريط معدني رفيع مشكّل يمتد على طول جسم الطائرة من الداخل، ويُبرشم بالقشرة وبالحواجز والإطارات التي يعبرها. في البنية شبه الأحادية القشرة (Semi-monocoque) لا تكفي القشرة الرقيقة وحدها لحمل الضغط، فهي تتجعد بسهولة، والمقوّي يقسّمها إلى ألواح أصغر فيرفع قدرتها على حمل الضغط ويحمل معها جزءاً من انحناء الجسم. ويصف كتاب هيكل الطائرة مقاطع شائعة للمقويات تُشكّل من صفائح سبائك الألومنيوم أو تُبثق، ويختار المصمم المقطع حسب الحمل. المقوّيات أكثر في المناطق التي تحمل أحمالاً أكبر أو حول الفتحات، وأقل حيث الحمل خفيف. ولأنها تمر في أسفل الجسم أيضاً، تتعرض هناك للماء المتجمع وتآكله. والإصلاح يكون عادة بقطعة وصل (Splice) تُبرشم على طرفي الجزء التالف، بطريقة يحددها الدليل أو AC 43.13. مثال من الورشة: تجعد في القشرة على شكل خطوط مائلة بين مقويين بعد هبوط قاسٍ يدل على أن القشرة حملت قصاً زائداً، فتُفتح الألواح ويُفحص المقوّي تحتها.",
+ "description_en": "The stringer (ATA 53) is a slender formed metal strip that runs lengthwise along the inside of the fuselage and is riveted to the skin and to the bulkheads and frames it passes through. In a semi-monocoque structure the thin skin alone cannot carry compression, because it buckles easily; the stringer divides it into smaller panels, raising their ability to carry compression, and carries part of the fuselage bending together with the skin. The Airframe Handbook describes common stringer sections that are formed from aluminum alloy sheet or extruded, and the designer chooses the section according to the load. Stringers are more numerous in areas that carry larger loads or around openings, and fewer where the load is light. Because they also run along the bottom of the fuselage, they are exposed there to collected water and the corrosion it causes. Repair is usually made with a splice riveted across both ends of the damaged section, by a method specified in the manual or in AC 43.13. A shop example: diagonal wrinkles in the skin between two stringers after a hard landing show that the skin carried excessive shear, so the panels are opened and the stringer beneath is inspected.",
  "location_ar": "داخل جسم الطائرة، تمتد مقويات متوازية على طوله تحت القشرة، من المقصورة حتى نهاية مخروط الذيل. في المجسم تظهر تخطيطياً داخل الجسم.",
+ "location_en": "Inside the fuselage: parallel stringers run along its length beneath the skin, from the cabin to the end of the tailcone. In the model they are shown schematically inside the fuselage.",
  "mesh_nodes": [
   "stringer"
  ],
@@ -36,8 +39,17 @@
   "افحص المقويات في أسفل الجسم وتحت الأرضية بحثاً عن التآكل، وتأكد أن فتحات التصريف مفتوحة.",
   "أي مقوٍّ مكسور أو متآكل يُصلح بقطعة وصل ببيانات الدليل أو AC 43.13، لا بلوح يُبرشم على القشرة فقط."
  ],
+ "inspection_en": [
+  "From the outside, look for skin wrinkles along the stringer lines and for working rivets in their rows, because these indicate excess load or movement in the joint.",
+  "Through the access panels, inspect the stringers where they pass through the bulkheads: cracks usually start at the holes and cutouts in the bulkhead.",
+  "Inspect the stringers along the bottom of the fuselage and under the floor for corrosion, and make sure the drain holes are open.",
+  "Any broken or corroded stringer is repaired with a splice using the manual's data or AC 43.13, not with a patch riveted to the skin alone."
+ ],
  "pilot_notes_ar": [
   "لا ترى المقويات، لكن خطوط تجعد مائلة على جانب الجسم أو على مخروط الذيل علامة حمل زائد تُبلَّغ قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the stringers, but diagonal wrinkle lines on the side of the fuselage or on the tailcone are a sign of excess load and must be reported before flight."
  ],
  "related": [
   "fuselage",

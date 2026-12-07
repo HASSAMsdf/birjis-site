@@ -7,8 +7,11 @@
  "name_ar": "المكبس والحلقات",
  "name_en": "Piston and rings",
  "function_ar": "مكبس من سبيكة ألمنيوم يتحرك في الأسطوانة، وحلقاته تحبس ضغط الاحتراق وتضبط الزيت على الجدار وتنقل الحرارة إليه.",
+ "function_en": "An aluminum-alloy piston that moves in the cylinder; its rings seal in the combustion pressure, control the oil on the cylinder wall and carry heat to it.",
  "description_ar": "المكبس (Piston, ATA 72-30) الجدار المتحرك لغرفة الاحتراق: يضغط الخليط في شوط الانضغاط، ويستقبل دفع الغازات المحترقة في شوط القدرة فينقله عبر مسمار المكبس إلى ذراع التوصيل. يشرح كتاب محرك الطائرة في فصله الأول أن مكابس محركات الطائرات تُصنع من سبائك ألمنيوم، وفي جوانبها أخاديد للحلقات. حلقات الانضغاط (Compression ring) في الأعلى تمنع غازات الاحتراق من التسرب إلى علبة المرفق، وحلقة التحكم بالزيت (Oil control ring) تحتها تنظم طبقة الزيت على جدار الأسطوانة، فيبقى مزيتاً دون أن يصعد الزيت فيحترق. والحلقات تنقل أيضاً جزءاً كبيراً من حرارة المكبس إلى الجدار ثم إلى هواء التبريد. ومن هنا تأتي علامات الأعطال: الحلقات المهترئة أو العالقة ترفع استهلاك الزيت وتُضعف الانضغاط، والاحتراق الانفجاري (Detonation) قد يحرق تاج المكبس أو يكسر الحواف بين الأخاديد. مثال من الهنجر: في اختبار الانضغاط التفاضلي يُسمع الهواء من فتحة تهوية علبة المرفق، فيشير ذلك إلى الحلقات لا إلى الصمامات.",
+ "description_en": "The piston (ATA 72-30) is the moving wall of the combustion chamber: it compresses the mixture on the compression stroke and receives the push of the burning gases on the power stroke, passing it through the piston pin to the connecting rod. The Powerplant Handbook, in its first chapter, explains that aircraft engine pistons are made of aluminum alloys and have grooves in their sides for the rings. The compression rings at the top keep the combustion gases from leaking into the crankcase, and the oil control ring below them regulates the oil film on the cylinder wall, so the wall stays lubricated without oil climbing up and burning. The rings also carry a large share of the piston's heat to the cylinder wall and from there to the cooling air. That is where the signs of failure come from: worn or stuck rings raise oil consumption and weaken compression, and detonation can burn the piston crown or break the lands between the ring grooves. A hangar example: during a differential compression test, air is heard at the crankcase breather, which points to the rings rather than the valves.",
  "location_ar": "داخل كل أسطوانة من أسطوانات المحرك، متصل بعمود المرفق عبر ذراع التوصيل، ولا يُرى إلا بالمنظار أو بخلع الأسطوانة.",
+ "location_en": "Inside each of the engine's cylinders, connected to the crankshaft through the connecting rod; it can be seen only with a borescope or by removing the cylinder.",
  "mesh_nodes": [
   "piston_rings"
  ],
@@ -36,9 +39,20 @@
   "عدد الحلقات وأنواعها وخلوصاتها، ونوع الحلقات المسموح مع سطح البرميل، كلها من وثائق الصانع.",
   "بعد تركيب حلقات أو أسطوانة جديدة اتبع إجراء التشغيل الأولي الذي يحدده الصانع لتستقر الحلقات."
  ],
+ "inspection_en": [
+  "Perform the differential compression test using the manufacturer's method and listen for where the air escapes: leakage at the crankcase breather points to the rings.",
+  "Track oil consumption over the hours; a gradual rise together with weak compression is a sign of worn or stuck rings.",
+  "Inspect the piston crown and the cylinder wall with a borescope: signs of burning, wear or lengthwise scoring on the wall must be evaluated against the manufacturer's criteria.",
+  "The number and types of rings, their clearances, and the ring types allowed with the cylinder barrel's surface all come from the manufacturer's documents.",
+  "After installing new rings or a new cylinder, follow the break-in procedure the manufacturer specifies so the rings seat."
+ ],
  "pilot_notes_ar": [
   "سجّل الزيت الذي تضيفه في كل رحلة؛ ارتفاع الاستهلاك أو دخان أزرق عند التشغيل يُبلَّغ عنه.",
   "اضبط الخليط كما في POH وراقب حرارة الأسطوانات؛ الخليط الفقير جداً بقدرة عالية يرفع خطر الاحتراق الانفجاري الذي يتلف المكابس."
+ ],
+ "pilot_notes_en": [
+  "Record the oil you add on every flight; rising consumption or blue smoke when the engine is running must be reported.",
+  "Set the mixture as in the POH and watch cylinder head temperatures; a very lean mixture at high power raises the risk of detonation, which damages the pistons."
  ],
  "related": [
   "cylinder_assembly",

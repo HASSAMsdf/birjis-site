@@ -7,8 +7,11 @@
  "name_ar": "المقاعد وسككها",
  "name_en": "Seats and seat rails",
  "function_ar": "مقاعد الطيار والركاب، والسكك التي ينزلق عليها المقعدان الأماميان ويُقفلان فيها بمسمار في ثقوبها.",
+ "function_en": "The pilot and passenger seats, and the rails on which the two front seats slide and are locked by a pin that engages the rail holes.",
  "description_ar": "في 172S مقعدان أماميان منفصلان للطيار والراكب الأمامي، ومقعد خلفي لراكبين. ينزلق كل مقعد أمامي إلى الأمام والخلف على سكة المقعد (Seat rail, ATA 25)، ولكل مقعد سكتان مثبتتان بأرضية المقصورة، فيضبط الطيار المسافة حتى يصل إلى الدواسات وأدوات التحكم كاملة. يثبّت المقعد مسمار قفل يدخل في ثقب من ثقوب السكة، وفي نهايات السكك مصدّات تمنع المقعد من الخروج منها. ولبعض المقاعد ضبط لظهرها أو لارتفاعها حسب الطراز. الخطر المعروف هنا بسيط وقاتل: إن لم يدخل المسمار جيداً، أو كانت ثقوب السكة متآكلة بيضاوية، فقد ينزلق مقعد الطيار إلى الخلف عند الإقلاع، حين يرتفع الأنف ويدفعه التسارع، فيمسك المقود ويشده دون قصد، فيرتفع الأنف أكثر والطائرة بطيئة قرب الأرض. لذلك صدرت توجيهات صلاحية ونشرات تخص فحص سكك مقاعد طائرات سيسنا، ونشرت سلطة الطيران الأسترالية تذكيراً بفحص القفل قبل كل طيران. مثال من الهنجر: الفني يقيس ثقوب السكة ويبحث عن الشقوق بين الثقوب، ويجرب القفل في كل موضع، لا في موضع الطيار المعتاد وحده.",
+ "description_en": "The 172S has two separate front seats for the pilot and the front passenger, and a rear seat for two passengers. Each front seat slides fore and aft on the seat rails (ATA 25), two rails per seat fixed to the cabin floor, so the pilot can adjust the distance to reach the pedals and all the controls. The seat is held by a locking pin that engages one of the holes in the rail, and stops at the ends of the rails keep the seat from coming off them. Some seats also have backrest or height adjustment, depending on the model. The known hazard here is simple and deadly: if the pin is not fully engaged, or the rail holes are worn oval, the pilot's seat can slide aft on takeoff, when the nose rises and acceleration pushes it back; the pilot grabs the control wheel and pulls it unintentionally, so the nose rises further while the airplane is slow and close to the ground. That is why airworthiness directives and bulletins have been issued on inspecting the seat rails of Cessna airplanes, and the Australian aviation authority has published a reminder to check the seat lock before every flight. A hangar example: the technician measures the rail holes, looks for cracks between the holes, and tries the lock in every position, not only in the pilot's usual one.",
  "location_ar": "على أرضية المقصورة: المقعدان الأماميان على سككهما خلف لوحة العدادات، والمقعد الخلفي أمام حجرة الأمتعة.",
+ "location_en": "On the cabin floor: the two front seats on their rails behind the instrument panel, and the rear seat in front of the baggage compartment.",
  "mesh_nodes": [
   "seats_rails"
  ],
@@ -36,11 +39,24 @@
   "افحص هيكل المقعد وآليات ضبط الظهر والارتفاع، ونقاط تثبيت الأحزمة به.",
   "ابحث عن التآكل حول السكك حيث يتجمع الماء والأوساخ، وطبّق توجيهات الصلاحية ونشرات الخدمة التي تنطبق على الرقم التسلسلي."
  ],
+ "inspection_en": [
+  "Inspect the rail holes: wear makes them oval and weakens the lock; look for cracks between the holes and at the points where the rails attach to the floor.",
+  "Make sure the locking pin and its spring are sound, and that the pin goes fully into the hole and locks firmly in every position.",
+  "Make sure the stops are present at the ends of the rails and securely attached, and check the condition of the seat rollers or slides.",
+  "Inspect the seat frame, the backrest and height adjustment mechanisms, and the belt attachment points on the seat.",
+  "Look for corrosion around the rails where water and dirt collect, and comply with the airworthiness directives and service bulletins that apply to the serial number."
+ ],
  "pilot_notes_ar": [
   "بعد ضبط مقعدك ادفعه بجسمك إلى الأمام والخلف لتتأكد أن مسمار القفل داخل في السكة.",
   "لا تستعمل المقود لتسحب نفسك إلى الأمام أو لتعدل جلستك؛ أمسك الإطار أو اللوحة بدلاً منه.",
   "إن شعرت أن المقعد يتحرك أو أن القفل لا يدخل بسهولة فأبلغ الصيانة ولا تطِر به.",
   "اضبط المقعد قبل التشغيل بحيث تصل إلى الدواسات كاملة والمكابح وأدوات التحكم دون أن تنحني."
+ ],
+ "pilot_notes_en": [
+  "After adjusting your seat, push against it with your body forward and back to make sure the locking pin is engaged in the rail.",
+  "Do not use the control wheel to pull yourself forward or to adjust your position; hold the frame or the panel instead.",
+  "If you feel the seat move, or the lock does not engage easily, report it to maintenance and do not fly with it.",
+  "Adjust the seat before engine start so you can reach full pedal travel, the brakes and the controls without leaning forward."
  ],
  "related": [
   "safety_belts",

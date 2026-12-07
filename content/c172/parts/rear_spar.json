@@ -7,8 +7,11 @@
  "name_ar": "العارضة الخلفية",
  "name_en": "Rear spar",
  "function_ar": "العضو الطولي الثاني في الجناح: يشارك في حمل الانحناء والقص ويقاوم الالتواء، وتُعلّق عليه حوامل الجنيح والقلابات.",
+ "function_en": "The second spanwise member of the wing: it shares the bending and shear loads, resists twisting, and carries the aileron and flap supports.",
  "description_ar": "العارضة الخلفية هي الثانية من عارضتي جناح 172، وتقع أمام الجنيح (Aileron, ATA 27) والقلّابات (Flaps, ATA 27) وتمتد من الجذر نحو الطرف. بنيتها كبنية العارضة الرئيسية (Spar, ATA 57): شفتان تحملان الشد والضغط، وجسد يحمل القص، لكنها أخف عادة من الأمامية لأن نصيبها من الحمل أصغر. دورها المهم الثاني أنها الحد الخلفي لصندوق الالتواء (Torque box) الذي تكوّنه القشرة مع العارضتين، فتمنع الجناح من الفتل حين يتحرك الجنيح أو تنزل القلابات. وعليها، أو على أضلاع قريبة منها، تُثبت حوامل مفصلات الجنيح وسكك القلابات، فتدخل أحمال هذه الأسطح إلى الهيكل من خلالها. وعند الجذر تتصل بوصلة تثبيت في سقف المقصورة. مثال من الورشة: حين يُفك الجنيح لإصلاح، يرى الفني حوامل المفصلات المثبتة قرب العارضة الخلفية؛ الشق الصغير عند ثقب حامل هنا أخطر من مثله في القشرة، لأن حمل السطح كله يمر فيه.",
+ "description_en": "The rear spar is the second of the two spars in the 172 wing; it lies ahead of the aileron (ATA 27) and the flaps (ATA 27) and runs from the root toward the tip. Its construction is like that of the main spar (ATA 57): two caps that carry tension and compression, and a web that carries shear, but it is usually lighter than the front spar because its share of the load is smaller. Its second important role is to form the rear boundary of the torque box that the skin makes together with the two spars, so it keeps the wing from twisting when the aileron moves or the flaps come down. The aileron hinge brackets and the flap tracks are attached to it, or to ribs close to it, so the loads from these surfaces enter the structure through it. At the root it connects to an attach fitting in the cabin roof. A shop example: when the aileron is removed for repair, the technician sees the hinge brackets attached near the rear spar; a small crack at a bracket hole here is more dangerous than the same crack in the skin, because the load of the whole surface passes through it.",
  "location_ar": "داخل الجناح أمام الجنيح والقلابات، تمتد من الجذر عند سقف المقصورة نحو الطرف. في المجسم تظهر تخطيطياً داخل الجناح.",
+ "location_en": "Inside the wing ahead of the aileron and the flaps, running from the root at the cabin roof toward the tip. In the model it is shown schematically inside the wing.",
  "mesh_nodes": [
   "rear_spar"
  ],
@@ -37,9 +40,20 @@
   "حرّك الجنيح والقلابات وراقب الحوامل: أي حركة في الحامل نفسه، لا في المفصلة، تعني ارتخاء في التثبيت.",
   "أي ضرر في العارضة أو حوامل الأسطح إصلاح إنشائي يحتاج بيانات معتمدة."
  ],
+ "inspection_en": [
+  "Inspect the aileron hinge brackets, the flap tracks and their attachment points for cracks, looseness and corrosion, because the repeated loads of the control surfaces concentrate there.",
+  "Through the access panels, inspect the spar caps and web, especially at the root and at the attach fitting in the cabin roof.",
+  "Look for corrosion where water collects at the bottom of the spar and near the trailing edge, and make sure the drain holes are open.",
+  "Move the aileron and the flaps and watch the brackets: any movement in the bracket itself, rather than in the hinge, means its attachment is loose.",
+  "Any damage to the spar or to the control surface brackets is a structural repair that requires approved data."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي، حرّك الجنيح بيدك برفق وانظر إلى مفصلاته وحوامله: ارتخاء ملحوظ أو صوت طقطقة يُبلَّغ للصيانة.",
   "افحص القلابات في وضعها المنخفض إن أنزلتها للفحص: السكك والبكرات والحوامل نظيفة غير منحنية."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, move the aileron gently by hand and look at its hinges and brackets: noticeable play or a clicking sound must be reported to maintenance.",
+  "If you lower the flaps for the inspection, check them in the extended position: the tracks, rollers and brackets should be clean and not bent."
  ],
  "related": [
   "wing",

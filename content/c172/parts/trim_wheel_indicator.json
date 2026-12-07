@@ -7,8 +7,11 @@
  "name_ar": "عجلة الموازنة ومؤشرها",
  "name_en": "Elevator trim control wheel and indicator",
  "function_ar": "عجلة في المنصة بين المقعدين تضبط لسان موازنة دفة الارتفاع، وبجانبها مؤشر عليه علامة للإقلاع.",
+ "function_en": "A wheel on the pedestal between the seats that adjusts the elevator trim tab, with an indicator beside it that carries a takeoff mark.",
  "description_ar": "عجلة الموازنة ومؤشرها (Elevator trim control wheel and indicator, ATA 27) في المنصة السفلى بين المقعدين الأماميين. يدير الطيار العجلة إلى الأمام لخفض الأنف وإلى الخلف لرفعه، فتنتقل الحركة بكابلات تمر على بكرات تحت الأرضية وفي مخروط الذيل حتى المشغّل اللولبي الذي يحرك لسان موازنة دفة الارتفاع (Elevator trim tab, ATA 27). وبجانب العجلة مؤشر يبيّن موضع اللسان، وعليه علامة لموضع الإقلاع. يشرح كتيب معارف الطيار أن الموازنة لا تقود الطائرة، بل تزيل الضغط المستمر عن يد الطيار: يضع الطيار الطائرة في الوضع الذي يريده بعجلة التحكم، ثم يدير عجلة الموازنة حتى يزول الضغط. وكل تغيير في السرعة أو القدرة أو القلابات يحتاج موازنة جديدة. وفي طائرات G1000 NXi-style المزودة بطيار آلي يحرك محرك موازنة كهربائي النظام نفسه فتدور العجلة وحدها، ويستطيع الطيار أن يغلبه بيده أو يفصله بزر على عجلة التحكم. مثال من المطار: طالب يقلع مباشرة بعد هبوط تدريبي ونسي الموازنة في وضع الهبوط، فيرتفع الأنف بقوة غير متوقعة ويحتاج دفعاً كبيراً على العجلة.",
+ "description_en": "The elevator trim control wheel and its indicator (ATA 27) are on the lower pedestal between the two front seats. The pilot turns the wheel forward to lower the nose and aft to raise it, and the motion travels through cables over pulleys under the floor and in the tailcone to the screw actuator that moves the elevator trim tab (ATA 27). Beside the wheel is an indicator that shows the tab position, with a mark for the takeoff setting. The Pilot's Handbook of Aeronautical Knowledge explains that trim does not fly the airplane; it removes the steady pressure from the pilot's hand: the pilot puts the airplane in the desired attitude with the control wheel, then turns the trim wheel until the pressure goes away. Every change in airspeed, power or flaps needs new trim. In G1000 NXi-style airplanes equipped with an autopilot, an electric trim motor moves the same system, so the wheel turns by itself, and the pilot can overpower it by hand or disconnect it with a button on the control wheel. An airport example: a student takes off right after a practice landing, having forgotten that the trim is still in the landing setting, so the nose rises with unexpected force and needs a lot of forward pressure on the control wheel.",
  "location_ar": "في المنصة السفلى بين المقعدين الأماميين تحت لوحة العدادات، والمؤشر بجانب العجلة.",
+ "location_en": "On the lower pedestal between the two front seats, under the instrument panel, with the indicator beside the wheel.",
  "mesh_nodes": [
   "trim_wheel_indicator"
  ],
@@ -36,11 +39,24 @@
   "افحص العجلة وغطاءها بحثاً عن الشقوق، وافحص الكابلات والبكرات تحت المنصة حيث يمكن الوصول: لا احتكاك ولا أسلاك مقطوعة.",
   "في الطائرات المزودة بمحرك موازنة كهربائي اختبر الموازنة الكهربائية وزر الفصل حسب الدليل، وتأكد أن العجلة تدور بحرية حين يعمل المحرك."
  ],
+ "inspection_en": [
+  "Turn the wheel from stop to stop: the motion is smooth with no binding points, the indicator moves with it, and the wheel stops at both stops without unusual noise.",
+  "Compare the indicator with the actual tab position at both ends and at the takeoff mark, and refer to the maintenance manual if they differ.",
+  "Make sure that turning the wheel toward nose-up moves the tab down, and toward nose-down moves it up; this check is never skipped after any work on the cables.",
+  "Inspect the wheel and its cover for cracks, and inspect the cables and pulleys under the pedestal where accessible: no rubbing and no broken wires.",
+  "In airplanes with an electric trim motor, test the electric trim and the disconnect button per the manual, and make sure the wheel turns freely when the motor is running."
+ ],
  "pilot_notes_ar": [
   "قبل الإقلاع اضبط العجلة على علامة الإقلاع في المؤشر، فهي من بنود القائمة التي لا تُترك.",
   "ضع الطائرة في الوضع الذي تريده بعجلة التحكم أولاً، ثم أدر عجلة الموازنة حتى يزول الضغط عن يدك.",
   "إن دارت العجلة وحدها دون أمر منك فأمسك عجلة التحكم بقوة، واضغط زر فصل الطيار الآلي والموازنة، ثم اتبع POH.",
   "بعد هبوط يتبعه إقلاع مباشر توقع أن يرتفع الأنف بقوة إن بقيت الموازنة في وضع الهبوط، فاستعد بالدفع ثم أعد الموازنة."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff, set the wheel to the takeoff mark on the indicator; it is a checklist item that is never skipped.",
+  "Put the airplane in the attitude you want with the control wheel first, then turn the trim wheel until the pressure on your hand goes away.",
+  "If the wheel turns by itself without your command, hold the control wheel firmly, press the autopilot and trim disconnect button, then follow the POH.",
+  "After a landing followed immediately by a takeoff, expect the nose to rise strongly if the trim is still in the landing setting, so be ready to push forward, then retrim."
  ],
  "related": [
   "elevator_trim_tab",

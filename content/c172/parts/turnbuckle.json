@@ -7,8 +7,11 @@
  "name_ar": "وصلة الشد",
  "name_en": "Turnbuckle",
  "function_ar": "أسطوانة بلولب يميني في طرف ويساري في الآخر تصل طرفي كابل، فيُضبط بإدارتها شده ثم تُؤمَّن.",
+ "function_en": "A barrel with a right-hand thread at one end and a left-hand thread at the other that joins two cable ends; turning it adjusts the cable tension, after which it is safetied.",
  "description_ar": "وصلة الشد (Turnbuckle, ATA 27) قطعة صغيرة تُركّب في مسار كابل التحكم (Control cable, ATA 27) لضبط طوله وشده. هي أسطوانة (Barrel) في أحد طرفيها لولب يميني وفي الآخر لولب يساري، تدخل في كل طرف ساق ملولبة متصلة بالكابل، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان معاً، فيتغير شد الكابل دون أن يدور الكابل نفسه. وتشرح AC 43.13 في فصلها السابع وكتاب هيكل الطائرة نقطتين بعد كل ضبط. الأولى دخول اللولب: يجب أن تدخل الساق في الأسطوانة بما يكفي من الجهتين، وألا يظهر من اللولب خارجها أكثر مما يسمح به المرجع. الثانية التأمين: تُؤمَّن الوصلة إما بسلك الأمان (Safety wire) بطريقة اللف التي يصفها المرجع، وإما بمشبك قفل (Locking clip) يدخل في مجرى الأسطوانة والساق معاً. والوصلة غير المؤمّنة قد تدور مع الاهتزاز فيرتخي الكابل. مثال من الورشة: بعد ساعات من ضبط الكابلات ينسى فني تأمين وصلة واحدة، ويكتشفها زميل في الفحص المستقل قبل إغلاق لوح الوصول.",
+ "description_en": "The turnbuckle (ATA 27) is a small fitting installed in the run of a control cable (ATA 27) to adjust its length and tension. It is a barrel with a right-hand thread at one end and a left-hand thread at the other; a threaded terminal attached to the cable screws into each end, and the barrel carries a mark that identifies the left-hand end. Turning the barrel draws both terminals in or pushes them out together, changing the cable tension without twisting the cable itself. AC 43.13, in its seventh chapter, and the Airframe Handbook explain two points to check after every adjustment. The first is thread engagement: each terminal must be screwed far enough into the barrel at both ends, and no more thread may show outside the barrel than the reference allows. The second is safetying: the turnbuckle is secured either with safety wire, wrapped in the way the reference describes, or with a locking clip that fits into the groove of the barrel and the terminal together. An unsafetied turnbuckle can turn with vibration and let the cable go slack. A shop example: after hours of adjusting cables, a technician forgets to safety one turnbuckle, and a colleague catches it during the independent inspection before the access panel is closed.",
  "location_ar": "في مسارات كابلات التحكم داخل الهيكل حيث يصل إليها الفني من ألواح الوصول: تحت الأرضية وفي الجناحين ومخروط الذيل. في المجسّم تظهر تخطيطياً.",
+ "location_en": "In the control cable runs inside the structure, where the technician reaches them through access panels: under the floor, in the wings and in the tailcone. In the model they are shown schematically.",
  "mesh_nodes": [
   "turnbuckle"
  ],
@@ -37,9 +40,20 @@
   "ابحث عن الشقوق والتآكل في الأسطوانة والساقين، وعن ساق منحنية، وعن احتكاك الوصلة بالهيكل أو بكابل آخر في مدى الحركة.",
   "بعد ضبط الشد افحص اتجاه حركة السطح ومداه، وسجّل العمل، واطلب الفحص المستقل حيث يطلبه الدليل أو نظام المشغّل."
  ],
+ "inspection_en": [
+  "Check thread engagement at both ends: no more thread showing outside the barrel than AC 43.13 and the maintenance manual allow.",
+  "Check the safetying: the safety wire is intact and wrapped correctly around both terminals, or the locking clip is fully seated.",
+  "Safety wire is never reused; after any adjustment, install new wire of the type the reference specifies.",
+  "Look for cracks and corrosion in the barrel and terminals, for a bent terminal, and for the turnbuckle rubbing against the structure or another cable through the range of motion.",
+  "After adjusting the tension, check the direction and range of the surface's movement, record the work, and request the independent inspection where the manual or the operator's system requires it."
+ ],
  "pilot_notes_ar": [
   "لا ترى وصلات الشد، لكن بعد أي صيانة في الكابلات افحص الحركة الحرة الكاملة في الاتجاه الصحيح بعناية خاصة.",
   "ارتخاء أو تأخر في استجابة سطح التحكم، بعد صيانة أو مع الوقت، يُبلَّغ قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the turnbuckles, but after any cable maintenance, check for full and free movement in the correct direction with special care.",
+  "Slack or delayed response in a control surface, whether after maintenance or over time, must be reported before flight."
  ],
  "related": [
   "control_cable",

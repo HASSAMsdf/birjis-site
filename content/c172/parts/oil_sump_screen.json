@@ -7,8 +7,11 @@
  "name_ar": "حوض الزيت ومصفاة الشفط",
  "name_en": "Oil sump and oil suction screen",
  "function_ar": "حوض في أسفل المحرك يخزن زيت التزييت، وفيه مصفاة تحجز القطع الكبيرة قبل أن تسحب المضخة الزيت.",
+ "function_en": "A sump at the bottom of the engine that stores the lubricating oil, with a screen that traps large particles before the pump draws the oil in.",
  "description_ar": "حوض الزيت (Oil sump, ATA 72-50) يُثبت في أسفل علبة المرفق، ويخزن زيت المحرك في نظام الحوض الرطب (Wet sump): الزيت يعيش داخل المحرك نفسه لا في خزان منفصل. حسب دليل المعلومات سعة الحوض {{fact:oil.sump}}، وسعة النظام كله {{fact:oil.total}}، ولا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد أن الزيت بعد أن يمر على المحامل والأجزاء المتحركة يعود بالجاذبية إلى الحوض، ومنه تسحبه المضخة من جديد. وعند فتحة السحب في الحوض مصفاة الشفط (Oil suction screen): شبكة معدنية تحجز القطع الكبيرة كي لا تدخل المضخة، أما الجسيمات الدقيقة فيحجزها مرشح الزيت بعد المضخة. ولهذا تُعد المصفاة نافذة الفني إلى داخل المحرك: تطلب الفقرة (d) من الملحق D في Part 43 فحص المصافي وسدادات تصريف الحوض بحثاً عن جسيمات معدنية أو مواد غريبة. وفي أسفل الحوض سدادة أو صمام لتصريف الزيت. مثال من الهنجر: قطع صغيرة من مانع تسرب مطاطي على المصفاة بعد عَمرة، تقود الفني إلى البحث عن مصدرها قبل الطيران التالي.",
+ "description_en": "The oil sump (ATA 72-50) is attached to the bottom of the crankcase and stores the engine oil in a wet-sump system: the oil lives inside the engine itself, not in a separate tank. According to the Information Manual, the sump capacity is {{fact:oil.sump}}, the total system capacity is {{fact:oil.total}}, and the engine must not be operated with less than {{fact:oil.min_operate}}. The Powerplant Handbook, in its chapter on lubrication and cooling, explains that after the oil passes over the bearings and moving parts it returns by gravity to the sump, where the pump draws it in again. At the suction opening in the sump sits the oil suction screen: a metal mesh that traps large particles so they do not enter the pump, while the fine particles are caught by the oil filter downstream of the pump. That is why the screen is the technician's window into the engine: paragraph (d) of Part 43 Appendix D requires inspecting the screens and the sump drain plugs for metal particles or foreign matter. At the bottom of the sump is a plug or valve for draining the oil. A hangar example: small pieces of a rubber seal on the screen after an overhaul lead the technician to search for their source before the next flight.",
  "location_ar": "في أسفل المحرك تحت علبة المرفق، تحت غطاء المحرك السفلي، والمصفاة داخل الحوض عند فتحة السحب.",
+ "location_en": "At the bottom of the engine below the crankcase, under the lower cowling; the screen is inside the sump at the suction opening.",
  "mesh_nodes": [
   "oil_sump_screen"
  ],
@@ -36,10 +39,22 @@
   "افحص الحوض من الخارج: الشقوق، والتسرب حول حشيته وسدادة التصريف، والضرر من أجسام ارتطمت به.",
   "صرّف الزيت والمحرك دافئ بعد التشغيل، فالزيت الدافئ يحمل معه الشوائب والماء."
  ],
+ "inspection_en": [
+  "At every oil change, remove the suction screen the way the manual specifies, inspect it under good lighting for metal particles and foreign debris, and record what you find.",
+  "If you find metal, identify its type and amount per the manufacturer's instructions, compare it with what is in the oil filter, and use oil analysis to help.",
+  "On reinstallation, use a new gasket or sealing ring of the approved type and secure the plug as the manual specifies, then run the engine and check for leaks.",
+  "Inspect the outside of the sump: cracks, leaks around its gasket and the drain plug, and damage from objects that have struck it.",
+  "Drain the oil while the engine is warm after a run, because warm oil carries the contaminants and water out with it."
+ ],
  "pilot_notes_ar": [
   "افحص مستوى الزيت بالمقياس في كل فحص خارجي، ولا تطِر بأقل من {{fact:oil.min_operate}}، وأغلق الغطاء جيداً بعد الفحص.",
   "زيت يقطر من أسفل المحرك أو آثار جديدة على الغطاء السفلي تُبلَّغ عنها قبل الطيران.",
   "سجّل الزيت الذي تضيفه؛ الاستهلاك المتزايد معلومة مهمة للصيانة."
+ ],
+ "pilot_notes_en": [
+  "Check the oil level with the dipstick on every preflight inspection, do not fly with less than {{fact:oil.min_operate}}, and close the cap securely after the check.",
+  "Oil dripping from under the engine, or fresh traces on the lower cowling, must be reported before flight.",
+  "Record the oil you add; rising oil consumption is important information for maintenance."
  ],
  "related": [
   "oil_pump",

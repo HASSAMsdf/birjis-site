@@ -7,8 +7,11 @@
  "name_ar": "المثبت العمودي (الزعنفة)",
  "name_en": "Vertical stabilizer (fin)",
  "function_ar": "سطح عمودي ثابت في الذيل يعطي الطائرة استقرارها الاتجاهي، وتُعلَّق على حافته الخلفية دفة الاتجاه.",
+ "function_en": "A fixed vertical surface in the tail that gives the airplane its directional stability, with the rudder hinged to its trailing edge.",
  "description_ar": "المثبت العمودي (Vertical stabilizer, ATA 55)، ويُسمى الزعنفة، سطح ثابت يقف فوق مخروط الذيل. وظيفته الأولى الاستقرار الاتجاهي (Directional stability): يشرح كتيب معارف الطيار أن مساحة الزعنفة وجانبي الجسم خلف مركز الثقل تعمل كدوارة الريح، فإذا انحرف الأنف يميناً أو يساراً ضغط الهواء على جانب الزعنفة وأعاد الأنف نحو الريح النسبية. ووظيفته الثانية أن يحمل دفة الاتجاه (Rudder, ATA 55/27) على مفصلات في حافته الخلفية. بنيته عوارض وأضلاع وقشرة مبرشمة، ويُثبت بحواجز مخروط الذيل، وأمامه عند الجذر غطاء انسيابي يمتد على ظهر الجسم. وفي أعلاه عادة المنارة الضوئية الوامضة. والزعنفة أعلى نقطة في الطائرة، فهي أول ما يصطدم بباب الهنجر أو سقفه. ويذكر دليل المعلومات أن الذيل يرتفع وينخفض مع حركة دعامة الأنف حين تُسحب الطائرة على أرض غير مستوية. مثال من الهنجر: فني يسحب الطائرة إلى الداخل فوق عتبة الباب، فيرتد الأنف وترتفع الزعنفة لحظة فتلمس حافة الباب، ويبقى أثر صغير في طرفها العلوي يحتاج فحصاً لا طلاءً فقط.",
+ "description_en": "The vertical stabilizer (ATA 55), also called the fin, is a fixed surface standing on top of the tailcone. Its first job is directional stability: the Pilot's Handbook of Aeronautical Knowledge explains that the area of the fin and of the fuselage sides behind the center of gravity acts like a weather vane, so if the nose swings right or left, the air pushes on the side of the fin and brings the nose back toward the relative wind. Its second job is to carry the rudder (ATA 55/27) on hinges along its trailing edge. Its structure is spars, ribs and riveted skin; it is attached to the tailcone bulkheads, and ahead of it at the root a fairing extends along the top of the fuselage. At its top there is usually the flashing beacon. The fin is the highest point of the airplane, so it is the first thing to hit the hangar door or ceiling. The Information Manual notes that the tail rises and falls with the movement of the nose strut when the airplane is towed over uneven ground. A hangar example: a technician tows the airplane in over the door threshold, the nose rebounds and the fin rises for a moment and touches the edge of the door, leaving a small mark on its upper tip that needs an inspection, not just paint.",
  "location_ar": "فوق مخروط الذيل في مؤخرة الطائرة، فوق المثبت الأفقي وأمام دفة الاتجاه.",
+ "location_en": "On top of the tailcone at the rear of the airplane, above the horizontal stabilizer and ahead of the rudder.",
  "mesh_nodes": [
   "vertical_stabilizer"
  ],
@@ -36,10 +39,22 @@
   "افحص الطرف العلوي وما يحمله من ضوء أو هوائي: التثبيت محكم، والأسلاك لا تحتك، والغطاء بلا شقوق.",
   "بعد أي اصطدام بالهنجر أو بعائق افحص الزعنفة ومخروط الذيل معاً حسب دليل الصيانة، ولا تكتفِ بإصلاح الانبعاج الظاهر."
  ],
+ "inspection_en": [
+  "Inspect the skin on both sides and at the root under oblique light: wrinkling and working rivets near the attachment points may indicate an impact or excessive side load.",
+  "Through the access holes, inspect the fin's attachment points to the tailcone and its bulkheads: bolts safetied, with no cracks and no corrosion.",
+  "Inspect the rudder hinge brackets on the trailing edge: no cracks or excessive play, and the bolts and cotter pins in place.",
+  "Inspect the upper tip and whatever light or antenna it carries: secure mounting, wires not chafing, and the cover free of cracks.",
+  "After any collision with a hangar or an obstacle, inspect the fin and the tailcone together per the maintenance manual, and do not stop at repairing the visible dent."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى الزعنفة من الجانبين: انبعاج في أعلاها أو في حافتها الأمامية قد يكون من باب الهنجر، فأبلغ عنه.",
   "عند سحب الطائرة إلى الهنجر راقب ارتفاع الذيل والمسافة بين الزعنفة وسقف الباب، خصوصاً فوق العتبات والحفر.",
   "لا تدفع الطائرة من الزعنفة أو من دفة الاتجاه؛ استعمل قضيب السحب ونقاط الدفع التي يذكرها دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the fin from both sides: a dent at its top or on its leading edge may be from a hangar door, so report it.",
+  "When towing the airplane into the hangar, watch the tail height and the clearance between the fin and the top of the door, especially over thresholds and potholes.",
+  "Do not push the airplane by the fin or the rudder; use the tow bar and the push points your airplane's manual lists."
  ],
  "related": [
   "rudder",

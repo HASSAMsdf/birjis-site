@@ -7,8 +7,11 @@
  "name_ar": "غطاء صندوق الأذرع المتأرجحة",
  "name_en": "Rocker box cover",
  "function_ar": "غطاء مثبت بحشية على رأس كل أسطوانة، يحفظ الزيت الذي يزيّت الأذرع المتأرجحة والصمامات ويحميها من الأوساخ.",
+ "function_en": "A gasketed cover on each cylinder head that keeps in the oil lubricating the rocker arms and valves and protects them from dirt.",
  "description_ar": "غطاء صندوق الأذرع المتأرجحة (Rocker box cover, ATA 72-30) غطاء على رأس كل أسطوانة يغلق الصندوق الذي تعمل فيه الأذرع المتأرجحة وأطراف سيقان الصمامات ونوابضها. يشرح كتاب محرك الطائرة في فصله الأول أن آلية الصمامات تحتاج تزييتاً مستمراً، وفي محركات لايكومنغ يصل الزيت إلى صندوق الأذرع عبر آلية الصمامات ثم يعود إلى الحوض. والغطاء يحفظ هذا الزيت داخل الصندوق ويمنع الغبار والماء من الدخول. يُثبت ببراغٍ على الرأس، وبينهما حشية (Gasket) تمنع التسرب. ويرفعه الفني كلما احتاج إلى الوصول للأذرع والصمامات، كفحص الصمام العالق أو فحص آلية الصمامات. والتسرب من حشية هذا الغطاء من أكثر تسربات المحركات المبرّدة بالهواء شيوعاً، لأن الحشية تتعرض للحرارة والاهتزاز وتتصلب مع الزمن، أو تُشد براغيها أكثر من اللازم فتتشوه. وزيت يسيل من هنا قد يصل إلى أنبوب العادم تحته فيدخن، ويُشم رائحته في المقصورة. مثال من الهنجر: رائحة زيت محترق بعد كل رحلة، مصدرها غطاء صندوق أذرع يسيل زيته على أنبوب العادم الصاعد.",
+ "description_en": "The rocker box cover (ATA 72-30) is a cover on each cylinder head that closes the box in which the rocker arms, the valve stem tips and the valve springs work. The Powerplant Handbook, in its first chapter, explains that the valve mechanism needs constant lubrication; in Lycoming engines the oil reaches the rocker box through the valve train and then returns to the sump. The cover keeps this oil inside the box and keeps dust and water out. It is attached to the head with screws, with a gasket between them to prevent leaks. The technician removes it whenever access to the rocker arms and valves is needed, for example to check for a sticking valve or to inspect the valve train. A leak at this cover's gasket is one of the most common leaks on air-cooled engines, because the gasket is exposed to heat and vibration and hardens over time, or its screws are overtightened and distort it. Oil running from here can reach the exhaust pipe below it and smoke, and the smell can reach the cabin. A hangar example: a smell of burning oil after every flight, traced to a rocker box cover whose oil was running onto the exhaust riser.",
  "location_ar": "على رأس كل أسطوانة تحت غطاء المحرك، في الجهة المقابلة لعلبة المرفق، ويظهر بفتح غطاء المحرك.",
+ "location_en": "On each cylinder head under the cowling, on the side away from the crankcase; it becomes visible when the cowling is opened.",
  "mesh_nodes": [
   "rocker_box_cover"
  ],
@@ -35,9 +38,19 @@
   "عند تركيب الغطاء استعمل حشية جديدة من النوع المعتمد، ونظّف السطحين، وشد البراغي بالترتيب والعزم المحددين في دليل الصانع؛ الشد الزائد يشوه الغطاء ويزيد التسرب.",
   "بعد أي عمل تحت الغطاء شغّل المحرك وأعد الفحص بحثاً عن تسرب قبل إعادة الطائرة إلى الخدمة."
  ],
+ "inspection_en": [
+  "Inspect the edges of the cover and the area below it for fresh oil, or for traces of burned oil on the nearby exhaust pipes.",
+  "Inspect the cover itself for cracks and distortion, and the screws for looseness or missing safetying.",
+  "When installing the cover, use a new gasket of the approved type, clean both surfaces, and tighten the screws in the sequence and to the torque specified in the manufacturer's manual; overtightening distorts the cover and makes leaks worse.",
+  "After any work under the cover, run the engine and inspect again for leaks before returning the airplane to service."
+ ],
  "pilot_notes_ar": [
   "رائحة زيت محترق في المقصورة أو دخان خفيف من فتحات الغطاء بعد الهبوط يُبلَّغ عنه؛ قد يكون زيتاً يسيل على العادم.",
   "في الفحص الخارجي زيت جديد على الغطاء السفلي أو تحت المحرك يستحق السؤال قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "A smell of burning oil in the cabin, or light smoke from the cowling openings after landing, must be reported; it may be oil running onto the exhaust.",
+  "On the preflight inspection, fresh oil on the lower cowling or under the engine is worth asking about before flight."
  ],
  "related": [
   "cylinder_assembly",

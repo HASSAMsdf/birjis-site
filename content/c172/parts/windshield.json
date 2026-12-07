@@ -7,8 +7,11 @@
  "name_ar": "الزجاج الأمامي",
  "name_en": "Windshield",
  "function_ar": "لوح بلاستيكي شفاف أمام الطيار يحميه من تيار الهواء ويعطيه الرؤية الأمامية، ويكمل إحكام المقصورة.",
+ "function_en": "A clear plastic panel in front of the pilot that shields the pilot from the airflow, provides the forward view, and completes the sealing of the cabin.",
  "description_ar": "الزجاج الأمامي (Windshield, ATA 56) في 172 ليس زجاجاً حقيقياً، بل بلاستيك شفاف من نوع الأكريليك عادة، مثبت في إطار معدني أمام المقصورة بين الجدار الناري وجذري الجناحين. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فيظهر فيها التشقق الشعري (Crazing)، وتتمدد بالحرارة أكثر من الإطار المعدني. لذلك يُركّب بخلوص يسمح بالحركة، وتكون ثقوبه أوسع قليلاً من مساميره، ولا تُشد المسامير بقوة تضغطه. وعند قاعدته فتحات إزالة الضباب التي تنفخ عليه هواء المقصورة الدافئ. مثال من المطار: عامل ينظّف الزجاج بمنظف زجاج منزلي ومنشفة ورقية، وبعد أسابيع يرى الطيار في اقتراب نحو الشمس شبكة شقوق دقيقة تلمع أمام عينيه. هذا تشقق شعري لا يُزال بالتلميع غالباً، وقد يعني استبدال الزجاج.",
+ "description_en": "The windshield (ATA 56) on the 172 is not real glass but clear plastic, usually acrylic, held in a metal frame at the front of the cabin between the firewall and the two wing roots. The Airframe Handbook, in its seventh chapter, and AC 43.13, in its third chapter, explain the properties of this material: it is lighter and less brittle than glass, but softer, so it scratches easily; solvents attack it and cause crazing; and it expands with heat more than the metal frame does. That is why it is installed with clearance that allows movement, its holes are slightly larger than its screws, and the screws are never tightened enough to squeeze it. At its base are the defrost outlets, which blow warm cabin air onto it. An airport example: a line worker cleans the windshield with household glass cleaner and a paper towel, and weeks later, on an approach into the sun, the pilot sees a network of fine cracks glittering in front of the pilot's eyes. That is crazing, which usually cannot be removed by polishing, and it may mean replacing the windshield.",
  "location_ar": "في مقدمة المقصورة فوق لوحة العدادات، بين غطاء المحرك وجذري الجناحين.",
+ "location_en": "At the front of the cabin above the instrument panel, between the engine cowling and the two wing roots.",
  "mesh_nodes": [
   "windshield"
  ],
@@ -37,11 +40,25 @@
   "عند الاستبدال اترك الخلوص الذي يحدده الدليل، واثقب بمثاقب مناسبة للبلاستيك، ولا تشد المسامير بقوة تضغطه.",
   "لا تعِد الطائرة إلى الخدمة وفي الزجاج شق يمتد، أو تشقق أو تشوه يحجب رؤية الطيار."
  ],
+ "inspection_en": [
+  "Inspect the windshield for cracks, especially those starting at the screw holes and the frame edges, where the plastic is squeezed.",
+  "Look for crazing and deep scratches in the pilot's field of view, and look through the windshield at straight lines: if they appear wavy, the windshield is distorted.",
+  "Inspect the seal around the frame: a damaged seal lets water into the cabin and into the structure above it.",
+  "A light scratch may be removed by polishing with approved materials if it does not create optical distortion; a stop-drill hole is a limited fix that is not acceptable in the field of view.",
+  "When replacing it, leave the clearance the manual specifies, drill with bits suited to plastic, and do not tighten the screws enough to squeeze it.",
+  "Do not return the airplane to service with a spreading crack in the windshield, or with crazing or distortion that obstructs the pilot's view."
+ ],
  "pilot_notes_ar": [
   "نظّف الزجاج بالماء وصابون معتدل أو بالمنظف الذي يسمح به دليل طائرتك وقطعة قماش ناعمة، ولا تمسحه جافاً.",
   "لا تستعمل الوقود أو الكحول أو منظفات الزجاج المنزلية عليه، فهي تسبب التشقق الشعري.",
   "قبل الطيران انظر عبر الزجاج نحو الشمس أو ضوء قوي: الخدوش والتشقق تظهر هكذا، وهي تزيد الوهج في الاقتراب وفي الليل.",
   "غطِّ الزجاج حين تقف الطائرة في الشمس طويلاً، ولا تضع على قاعدته أشياء تخدشه أو تسد فتحات إزالة الضباب."
+ ],
+ "pilot_notes_en": [
+  "Clean the windshield with water and mild soap, or with the cleaner your airplane's manual allows, using a soft cloth; do not wipe it dry.",
+  "Do not use fuel, alcohol or household glass cleaners on it, because they cause crazing.",
+  "Before flight, look through the windshield toward the sun or a bright light: scratches and crazing show up this way, and they increase glare on approach and at night.",
+  "Cover the windshield when the airplane is parked in the sun for a long time, and do not put things on its base that could scratch it or block the defrost outlets."
  ],
  "related": [
   "defroster_outlets",

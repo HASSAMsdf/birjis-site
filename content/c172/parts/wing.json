@@ -7,8 +7,11 @@
  "name_ar": "الجناح العلوي المدعوم",
  "name_en": "Wing (strut-braced high wing)",
  "function_ar": "يولّد الرفع الذي يحمل الطائرة، ويحمل خزانات الوقود والجنيحات والقلابات، ويثبت بالجسم عند جذره وبدعامة من أسفله.",
+ "function_en": "It produces the lift that carries the airplane, carries the fuel tanks, ailerons and flaps, and is attached to the fuselage at its root and braced by a strut from below.",
  "description_ar": "الجناح (Wing, ATA 57) في 172 جناح عالٍ مدعوم: يقع فوق المقصورة، وتسنده من كل جهة دعامة تمتد إلى أسفل جسم الطائرة، فتخف أحمال الانحناء عند الجذر وتكون بنيته أخف من جناح كابولي بالحجم نفسه. هيكله معدني من الداخل: عارضتان، أمامية وخلفية، تحملان الانحناء والقص، وأضلاع تعطيه شكل المقطع الانسيابي (Airfoil)، وقشرة مبرشمة تكوّن مع العارضتين صندوقاً يقاوم الالتواء. وفي القسم الداخلي من كل جناح خزان وقود مدمج، وعلى الحافة الخلفية الجُنيح (Aileron, ATA 27) والقلّابات (Flaps, ATA 27). يُثبت الجناح بالجسم بوصلات عند جذره في سقف المقصورة، وبوصلتي الدعامة. ويذكر دليل المعلومات أن حمل الجناح، أي الوزن الأقصى مقسوماً على مساحة الجناح، يبلغ {{fact:loading.wing}}. مثال من الورشة: انبعاج صغير في الحافة الأمامية بعد عاصفة برد لا يُعامل كخدش تجميلي إن وقع فوق ضلع أو قرب عارضة، بل يُقاس ويُقيَّم بدليل الصيانة الإنشائي.",
+ "description_en": "The wing (ATA 57) on the 172 is a strut-braced high wing: it sits above the cabin and is supported on each side by a strut that runs to the lower fuselage, which reduces the bending loads at the root and makes its structure lighter than a cantilever wing of the same size. Its internal structure is metal: two spars, front and rear, that carry bending and shear; ribs that give it its airfoil shape; and riveted skin that forms, together with the two spars, a box that resists twisting. In the inboard section of each wing is an integral fuel tank, and on the trailing edge are the aileron (ATA 27) and the flaps (ATA 27). The wing is attached to the fuselage by fittings at its root in the cabin roof and by the strut's two attach fittings. The Information Manual states that the wing loading, that is, the maximum weight divided by the wing area, is {{fact:loading.wing}}. A shop example: a small dent in the leading edge after a hailstorm is not treated as a cosmetic scratch if it lies over a rib or near a spar; it is measured and evaluated using the structural repair manual.",
  "location_ar": "فوق المقصورة على جانبي جسم الطائرة: جذره عند سقف المقصورة فوق البابين، وتمتد دعامته من سطحه السفلي إلى أسفل الجسم.",
+ "location_en": "Above the cabin on both sides of the fuselage: its root is at the cabin roof above the two doors, and its strut runs from its lower surface to the lower fuselage.",
  "mesh_nodes": [
   "wing"
  ],
@@ -37,10 +40,23 @@
   "افحص وصلات الجذر والعارضة العابرة في سقف المقصورة، وطبّق توجيهات الصلاحية ونشرات الفحص الإضافي التي تنطبق على الرقم التسلسلي.",
   "لا تثقب ولا تبرشم ولا تسخّن قرب الخزان قبل تفريغه وتهويته حسب الدليل، فبخار الوقود قابل للانفجار."
  ],
+ "inspection_en": [
+  "Inspect the upper and lower skin under oblique light for dents, wrinkles and waviness, especially at the root and around the strut attach point: new wrinkling may indicate a past overload.",
+  "Inspect the rivet rows over the two spars for working rivets (a dark ring around the head) and for cracks running from the holes.",
+  "Open the access panels the inspection checklist specifies, and inspect the spars, the ribs and the aileron and flap hinge brackets for cracks and corrosion.",
+  "Look for signs of fuel leaks around the integral tank, and make sure the drain holes are open.",
+  "Inspect the root fittings and the carry-through spar in the cabin roof, and comply with the airworthiness directives and supplemental inspection documents that apply to the serial number.",
+  "Do not drill, rivet or apply heat near the tank before it has been drained and ventilated per the manual, because fuel vapor is explosive."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر على طول الجناح من الجذر إلى الطرف: انبعاج أو تجعد أو برشام حوله أثر داكن يحتاج رأي الصيانة قبل الطيران.",
   "الجناح العالي يحجب جزءاً من المجال الجوي فوقك وفي جهة الانعطاف، فانظر جيداً قبل أن تميل، خصوصاً في دائرة المطار.",
   "لا تتكئ على الحافة الأمامية أو طرف الجناح عند دفع الطائرة أو الوقوف قربها؛ القشرة رقيقة وتنبعج بسهولة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look along the wing from root to tip: a dent, a wrinkle, or a rivet with a dark ring around it needs maintenance's opinion before flight.",
+  "The high wing blocks part of the airspace above you and on the side of the turn, so look carefully before you bank, especially in the traffic pattern.",
+  "Do not lean on the leading edge or the wingtip when pushing the airplane or standing near it; the skin is thin and dents easily."
  ],
  "related": [
   "front_spar",
