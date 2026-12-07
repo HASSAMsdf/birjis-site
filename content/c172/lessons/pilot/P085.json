@@ -19,7 +19,7 @@
  "objectives_en": [
   "Explain the airplane's energy on the approach as the sum of airspeed and altitude, and the role of the throttle, the elevator and the flaps in managing it.",
   "Recognize the four energy states on the approach (high or low, fast or slow) and choose the appropriate correction for each.",
-  "List the stabilized approach criteria, and set with the instructor a gate at which to decide between landing and going around.",
+  "List the stabilized approach criteria, and set a gate with your instructor at which to decide between landing and going around.",
   "Explain the region of reversed command and why pulling back on the yoke does not stretch the glidepath.",
   "Avoid common errors such as diving at the runway or flying a low approach at high power."
  ],
@@ -31,7 +31,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "كثير من حوادث الهبوط لا تبدأ عند المدرج، بل قبله بدقائق. طيار ينعطف إلى الاقتراب النهائي عالياً وسريعاً، فيدفع المقود ليصل إلى المدرج، فيطفو طويلاً ويلمس بعد منتصفه. وآخر يتأخر في القرار فيجد نفسه منخفضاً بطيئاً، فيسحب المقود ليمد المسار، فتنقص السرعة أكثر. المشكلة في الحالتين واحدة: طاقة الطائرة لم تُدَر في وقتها.\n\nيشرح AFH الفصل 4 إدارة الطاقة (Energy management)، ويشرح الفصل 9 الاقتراب المستقر (Stabilized approach). نجمعهما هنا لطائرة 172S، بكلماتنا.",
-   "text_en": "Many landing accidents do not begin at the runway, but minutes before it. One pilot turns onto final approach high and fast, pushes the yoke to get down to the runway, floats a long way, and touches down past the midpoint. Another decides late and finds himself low and slow, pulls back on the yoke to stretch the glidepath, and the airspeed decays even more. The problem in both cases is the same: the airplane's energy was not managed in time.\n\nAFH Chapter 4 explains energy management, and Chapter 9 explains the stabilized approach. We bring them together here for the 172S, in our own words."
+   "text_en": "Many landing accidents do not begin at the runway, but minutes before it. One pilot turns onto final approach high and fast, pushes the yoke to get down to the runway, floats a long way, and touches down past the midpoint. Another decides late and ends up low and slow, pulls back on the yoke to stretch the glidepath, and the airspeed decays even more. The problem in both cases is the same: the airplane's energy was not managed in time.\n\nAFH Chapter 4 explains energy management, and Chapter 9 explains the stabilized approach. We bring them together here for the 172S, in our own words."
   },
   {
    "type": "text",
@@ -67,13 +67,13 @@
    "title": "أرقام 172S المرجعية",
    "title_en": "172S reference numbers",
    "text": "حسب IM: الاقتراب بلا قلابات {{fact:speed.approach_noflap}}، وبالقلابات الكاملة {{fact:speed.approach_flaps30}}. لا تُنزل الوضع الأول فوق {{fact:speed.vfe_10}}، ولا ما بعده فوق {{fact:speed.vfe_10_30}}. وإن توقف المحرك فلا يبقى إلا تبادل الطاقة، وسرعة أفضل انزلاق {{fact:speed.best_glide}} (الدرس P095). هذه الأرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
-   "text_en": "According to the IM: the approach with flaps up is {{fact:speed.approach_noflap}}, and with full flaps {{fact:speed.approach_flaps30}}. Do not extend the first setting above {{fact:speed.vfe_10}}, or the settings after it above {{fact:speed.vfe_10_30}}. If the engine stops, all you have left is the energy exchange, and the best glide speed is {{fact:speed.best_glide}} (lesson P095). These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
+   "text_en": "According to the IM: the approach speed with flaps up is {{fact:speed.approach_noflap}}, and with full flaps {{fact:speed.approach_flaps30}}. Do not extend the first setting above {{fact:speed.vfe_10}}, or the settings after it above {{fact:speed.vfe_10_30}}. If the engine stops, all you have left is the energy exchange, and the best glide speed is {{fact:speed.best_glide}} (lesson P095). These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "diagram",
    "diagram": "traffic_pattern",
    "caption": "التهيئة في وقتها في دائرة المطار تجعل الاقتراب النهائي مستقراً قبل البوابة.",
-   "caption_en": "Configuring on time in the traffic pattern makes the final approach stabilized before the gate."
+   "caption_en": "Timely configuration in the traffic pattern gets the final approach stabilized before the gate."
   },
   {
    "type": "show3d",
@@ -108,7 +108,7 @@
    "title": "أدوات تساعدك في 172S",
    "title_en": "Tools that help you in the 172S",
    "text": "سهم الاتجاه (Trend vector) على شريط السرعة يريك أين ستصل السرعة بعد ثوانٍ، فتصحح قبل أن تبتعد. ومؤشر زاوية الهجوم (Angle of attack indicator) في الطائرات منذ {{fact:cockpit.aoa_since}} يريك الهامش قبل الانهيار، وهو استشاري. وإن كانت الطائرة موزونة جيداً بقيت السرعة ثابتة دون جهد، فلا تطارد إبرة السرعة بالمقود.",
-   "text_en": "The trend vector on the airspeed tape shows you where the airspeed will be in a few seconds, so you can correct before you drift away. The angle of attack indicator, in airplanes since {{fact:cockpit.aoa_since}}, shows you the margin before a stall, and it is advisory. If the airplane is well trimmed, the airspeed stays constant without effort, so do not chase the airspeed indication with the yoke."
+   "text_en": "The trend vector on the airspeed tape shows you where the airspeed will be in a few seconds, so you can correct before it wanders off. The angle of attack indicator, in airplanes since {{fact:cockpit.aoa_since}}, shows you the margin before a stall, and it is advisory. If the airplane is well trimmed, the airspeed stays constant without effort, so do not chase the airspeed indication with the yoke."
   },
   {
    "type": "callout",

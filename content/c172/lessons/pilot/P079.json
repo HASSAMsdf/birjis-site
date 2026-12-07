@@ -122,7 +122,7 @@
    "title": "حدود الأمان",
    "title_en": "Safety limits",
    "text": "رفع الأنف أكثر من اللازم يسبب ارتطام الذيل (Tail strike) ويزيد المقاومة فيطول الدرج. والطائرة التي غادرت الأرض بسرعة منخفضة قريبة من الانهيار الهوائي، فلا تشدّ المقود ولا تنعطف بحدة. حدد قبل الإقلاع نقطة على المدرج تلغي عندها الإقلاع إن لم تتسارع كما توقعت. وبعد الرحلة تفقد أغطية العجلات، فالطين المتراكم فيها يعيق دوران العجلات.",
-   "text_en": "Raising the nose more than necessary causes a tail strike and increases drag, so the ground roll gets longer. An airplane that has left the ground at a low airspeed is close to a stall, so do not yank the yoke back or turn steeply. Before takeoff, pick a point on the runway at which you will reject the takeoff if the airplane has not accelerated as you expected. After the flight, inspect the wheel fairings: mud packed inside them hinders the wheels from turning."
+   "text_en": "Raising the nose more than necessary causes a tail strike and increases drag, so the ground roll gets longer. An airplane that has left the ground at a low airspeed is close to a stall, so do not yank the yoke back or turn steeply. Before takeoff, pick a point on the runway at which you will reject the takeoff if the airplane has not accelerated as you expected. After the flight, inspect the wheel fairings: mud packed inside them hinders wheel rotation."
   },
   {
    "type": "check",
@@ -220,7 +220,7 @@
    ],
    "answer": 0,
    "explain_ar": "دفة الارتفاع المرفوعة تخفف الحمل عن العجلة الأمامية، فلا تغوص ولا تتضرر، وهي الأكثر عرضة للضرر على الأرض اللينة. السحب لا يزيد الحمل على الأمامية ولا يقلل مقاومة الجناح.",
-   "explain_en": "An up elevator relieves the load on the nosewheel, so it does not sink in or get damaged, and it is the part most exposed to damage on soft ground. Back pressure does not increase the load on the nosewheel, nor does it reduce the drag of the wing."
+   "explain_en": "Up elevator relieves the load on the nosewheel, the part most exposed to damage on soft ground, so it does not sink in or get damaged. Back pressure does not increase the load on the nosewheel, nor does it reduce the drag of the wing."
   },
   {
    "q_ar": "غادرت الطائرة الأرض اللينة بسرعة أقل من سرعة الصعود. ما الخطوة التالية؟",

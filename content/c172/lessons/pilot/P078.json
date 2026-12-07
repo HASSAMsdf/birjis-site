@@ -17,7 +17,7 @@
   "أن يعيد المحاولة حين لا تكفي أدوات التحكم لتصحيح الريح."
  ],
  "objectives_en": [
-  "Decide before takeoff or landing whether the crosswind is within one's own ability and the airplane's capability, and know that the maximum demonstrated crosswind is not an operating limit.",
+  "Decide before takeoff or landing whether the crosswind is within your own ability and the airplane's capability, and know that the maximum demonstrated crosswind is not an operating limit.",
   "Apply the crosswind takeoff technique: aileron into the wind, reduced as speed builds, then a positive liftoff and a wind correction angle.",
   "Distinguish the crab method from the wing-low method, and combine them on the approach.",
   "Touch down with no drift and the longitudinal axis parallel to the runway, and increase aileron into the wind during the landing roll.",
@@ -100,21 +100,21 @@
    "title": "حين لا يكفي التصحيح",
    "title_en": "When the correction is not enough",
    "text": "إن ضغطت الدواسة حتى نهايتها ولم تستطع إبقاء المحور موازياً للمدرج، أو أدرت الجنيحات كثيراً وما زالت الطائرة تنجرف، فالريح أقوى مما تستطيع الطائرة أو تستطيعه أنت تصحيحه: أعد المحاولة (Go-around) واختر مدرجاً يواجه الريح أكثر أو مطاراً بديلاً. ولا تلمس المدرج والطائرة تنجرف جانباً، فالحمل الجانبي قد يضر جهاز الهبوط ويقود إلى فقد السيطرة على المدرج.",
-   "text_en": "If you have pressed the pedal to its stop and still cannot keep the longitudinal axis parallel to the runway, or you have a large aileron deflection and the airplane is still drifting, the wind is stronger than the airplane, or you, can correct for: go around and choose a runway more closely aligned with the wind or an alternate airport. Do not touch down while the airplane is drifting sideways: the side load can damage the landing gear and lead to a loss of control on the runway."
+   "text_en": "If you have pressed the pedal to its stop and still cannot keep the longitudinal axis parallel to the runway, or you have a large aileron deflection and the airplane is still drifting, the wind is too strong for the airplane, or for you, to correct: go around and choose a runway more closely aligned with the wind or an alternate airport. Do not touch down while the airplane is drifting sideways: the side load can damage the landing gear and lead to a loss of control on the runway."
   },
   {
    "type": "check",
    "q_ar": "اقتربت بطريقة زاوية التصحيح وريح من اليسار، ونسيت إزالة الزاوية قبل الملامسة. ماذا يحدث؟",
    "q_en": "You flew the approach using the crab method with the wind from the left, and forgot to remove the crab angle before touchdown. What happens?",
    "a_ar": "تلمس العجلات المدرج والمحور غير موازٍ لاتجاه الحركة، فيقع حمل جانبي على جهاز الهبوط (Side load) وتنحرف الطائرة. كان يجب أن أوازي المحور بالدواسة وأُميل الجناح الأيسر نحو الريح قبل الملامسة.",
-   "a_en": "The wheels touch the runway with the longitudinal axis not parallel to the direction of travel, so a side load falls on the landing gear and the airplane veers. I should have aligned the axis with the rudder and lowered the left wing into the wind before touchdown."
+   "a_en": "The wheels touch the runway with the longitudinal axis not parallel to the direction of travel, so the landing gear takes a side load and the airplane veers. I should have aligned the axis with the rudder and lowered the left wing into the wind before touchdown."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common errors",
    "text": "ترك الجنيحات في الوسط في بداية درج الإقلاع. ورفع الطائرة عن الأرض بتردد فتعود وتلمسه وهي تنجرف. وإبقاء زاوية التصحيح حتى الملامسة. وتقليل الجنيح بعد الملامسة بدل زيادته. والاقتراب بسرعة زائدة كثيراً بلا سبب فيطول الطفو. وحساب سرعة الريح دون زاويتها. والإصرار على الهبوط بعد أن نفد التصحيح.",
-   "text_en": "Leaving the ailerons neutral at the start of the takeoff roll. Lifting the airplane off hesitantly, so it settles back onto the runway while drifting. Keeping the crab angle all the way to touchdown. Reducing aileron after touchdown instead of increasing it. Approaching much too fast for no reason, so the float is long. Considering the wind speed but not its angle. Insisting on landing after running out of correction."
+   "text_en": "Leaving the ailerons neutral at the start of the takeoff roll. Lifting the airplane off hesitantly, so it settles back onto the runway while drifting. Keeping the crab angle all the way to touchdown. Reducing aileron after touchdown instead of increasing it. Approaching much too fast for no reason, so the float is long. Accounting for the wind speed but not its angle to the runway. Insisting on landing after running out of correction."
   },
   {
    "type": "text",
@@ -172,7 +172,7 @@
    ],
    "choices_en": [
     "Neutral, because the ailerons have no effect on the ground",
-    "Turned fully to the left, into the wind, then reduce the deflection gradually as speed increases",
+    "Turned fully to the left, into the wind, then reduced gradually as speed increases",
     "Turned fully to the right, away from the wind",
     "Turned to the left, and increased gradually as speed increases"
    ],
@@ -247,7 +247,7 @@
     "تُنزل القلابات كاملة لتقل الريح"
    ],
    "choices_en": [
-    "Increase the airspeed a lot so the rudder becomes stronger, then land",
+    "Increase the airspeed a lot so the rudder becomes more effective, then land",
     "Land with the crab angle as it is",
     "Go around and choose a runway more closely aligned with the wind or an alternate airport",
     "Extend full flaps so the wind decreases"

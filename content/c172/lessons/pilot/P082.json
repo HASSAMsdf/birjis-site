@@ -33,7 +33,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "مدرج قصير، وأشجار قبل بدايته. إن اقتربت أعلى من اللازم أو أسرع قليلاً طفوت فوق نصف المدرج، وإن اقتربت أبطأ من اللازم نزلت بقوة قبله. الهبوط على مدرج قصير (Short-field landing) يعني اقتراباً دقيقاً فوق العائق، وملامسة (Touchdown) على نقطة اخترتها، ثم توقفاً في أقصر مسافة آمنة.\n\nمهمة ACS (Area IV, Task F) تنتظر منك السرعة الموصى بها والتهيئة الصحيحة واقتراباً مستقراً، وملامسة على النقطة المحددة أو بعدها بمسافة قصيرة تحددها، بلا انجراف، ثم فرملة تتوقف بها في أقصر مسافة آمنة. نشرح ذلك من AFH وIM، بكلماتنا.",
-   "text_en": "A short runway, with trees before its threshold. If you approach higher than necessary or a little too fast, you float over half the runway; if you approach slower than necessary, you come down hard before it. A short-field landing means a precise approach over the obstacle, a touchdown on a point you have chosen, and then a stop in the shortest safe distance.\n\nThe ACS task (Area IV, Task F) expects the recommended airspeed, the correct configuration and a stabilized approach, a touchdown at the specified point or within a short distance beyond it that the task specifies, with no drift, and then braking that stops you in the shortest safe distance. We explain this from the AFH and the IM, in our own words."
+   "text_en": "A short runway, with trees before its threshold. If you approach higher than necessary or a little too fast, you float over half the runway; if you approach slower than necessary, you come down hard short of it. A short-field landing means a precise approach over the obstacle, a touchdown on a point you have chosen, and then a stop in the shortest safe distance.\n\nThe ACS task (Area IV, Task F) expects the recommended airspeed, the correct configuration and a stabilized approach, a touchdown on the specified point or within a short distance beyond it set by the task, with no drift, and then braking that stops you in the shortest safe distance. We explain this from the AFH and the IM, in our own words."
   },
   {
    "type": "text",
@@ -47,7 +47,7 @@
    "heading": "الاقتراب",
    "heading_en": "The approach",
    "text": "هيّئ الطائرة مبكراً: أنزل القلابات (Flaps) على مراحل حتى {{fact:flaps.setting_30}}، واستقر على سرعة الاقتراب القصير في POH قبل العائق بمسافة كافية، واضبط الموازنة. القلابات الكاملة تسمح بمسار أشد انحداراً دون زيادة السرعة، فتعبر العائق وتصل إلى بداية المدرج دون طفو طويل.\n\nاختر نقطة تصويب (Aiming point) تجعل الملامسة على النقطة التي تريدها، واستعمل الوضع والقدرة معاً لتبقى عليها كما في الهبوط العادي (الدرس P077). الدقة في السرعة هنا أهم من أي هبوط آخر: كل زيادة طفو أطول، وكل نقص هبوط أسرع وهامش أقل من الانهيار الهوائي (Stall). ومع الهبّات زِد السرعة بجزء من فرق الهبّات (Gust factor) كما يشرح AFH، واعلم أن المسافة ستطول.\n\nبعد تجاوز العائق تُقلَّل القدرة إلى الخمول حسب POH، فتبدأ التسوية (Round out) من سرعة دقيقة لا تترك طاقة زائدة.",
-   "text_en": "Configure the airplane early: extend the flaps in stages to {{fact:flaps.setting_30}}, settle on the POH short-field approach speed well before the obstacle, and trim. Full flaps allow a steeper path without increasing the airspeed, so you cross the obstacle and reach the start of the runway without a long float.\n\nChoose an aiming point that puts the touchdown on the point you want, and use attitude and power together to stay on it, as in the normal landing (lesson P077). Airspeed precision matters here more than in any other landing: any excess means a longer float, and any shortfall means a faster descent and less margin from a stall. In gusts, add a portion of the gust factor to the airspeed, as the AFH explains, and know that the distance will be longer.\n\nAfter clearing the obstacle, the power is reduced to idle according to the POH, so the round out begins from a precise airspeed that leaves no excess energy."
+   "text_en": "Configure the airplane early: extend the flaps in stages to {{fact:flaps.setting_30}}, settle on the POH short-field approach speed well before the obstacle, and trim. Full flaps allow a steeper path without increasing the airspeed, so you cross the obstacle and reach the start of the runway without a long float.\n\nChoose an aiming point that puts the touchdown on the point you want, and use attitude and power together to stay on it, as in the normal landing (lesson P077). Airspeed precision matters here more than in any other landing: any excess means a longer float, and any shortfall means a faster descent and less margin above the stall. In gusts, add a portion of the gust factor to the airspeed, as the AFH explains, and know that the distance will be longer.\n\nAfter clearing the obstacle, the power is reduced to idle according to the POH, so the round out begins from a precise airspeed that leaves no excess energy."
   },
   {
    "type": "callout",
@@ -55,14 +55,14 @@
    "title": "السرعات في 172S",
    "title_en": "Speeds in the 172S",
    "text": "حسب IM: الاقتراب قبل القلابات الكاملة {{fact:speed.approach_noflap}}، وسرعة الاقتراب القصير بالقلابات الكاملة {{fact:speed.short_approach}} حتى التسوية. هذه أرقام للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
-   "text_en": "According to the IM: the approach before full flaps is {{fact:speed.approach_noflap}}, and the short-field approach speed with full flaps is {{fact:speed.short_approach}} down to the flare. These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
+   "text_en": "According to the IM: the approach speed before full flaps is {{fact:speed.approach_noflap}}, and the short-field approach speed with full flaps is {{fact:speed.short_approach}} down to the flare. These numbers are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "text",
    "heading": "التسوية والملامسة والتوقف",
    "heading_en": "Flare, touchdown and stopping",
    "text": "التسوية (Flare) قصيرة، فالسرعة لا تترك مجالاً لطفو طويل. المس المدرج على العجلتين الرئيسيتين بلا قدرة، وبأقل سرعة تتحكم فيها، على النقطة المختارة. لا تحاول أن «تضع» الطائرة على النقطة بدفع المقود؛ إن طفوت بعدها فالقرار إعادة المحاولة (Go-around)، لا الضغط على الأرض.\n\nبعد الملامسة أنزل العجلة الأمامية برفق وافرمل بقوة. يذكر IM سحب القلابات بعد الملامسة، فيقل رفع الجناح ويزيد الحمل على العجلات فتتحسن الفرملة؛ تأكد أنك تمسك ذراع القلابات قبل أن تحركه. وأبقِ المقود مسحوباً أثناء الفرملة، وحافظ على خط المنتصف بالدواسات. افرمل بقوة دون أن تقفل العجلات: العجلة المقفلة تنزلق فتقل فعالية الفرملة ويتلف الإطار، وعلى المدرج المبتل قد يحدث الانزلاق المائي (Hydroplaning).",
-   "text_en": "The flare is short, because the airspeed leaves no room for a long float. Touch down on the main wheels with power off, at the lowest airspeed you can control, on the chosen point. Do not try to “plant” the airplane on the point by pushing the yoke; if you float past it, the decision is a go-around, not forcing it onto the ground.\n\nAfter touchdown, lower the nosewheel gently and brake heavily. The IM calls for retracting the flaps after touchdown, which reduces the wing's lift and puts more weight on the wheels, so braking improves; make sure you have hold of the flap lever before you move it. Keep the yoke back while braking, and keep the centerline with the pedals. Brake hard without locking the wheels: a locked wheel skids, so braking becomes less effective and the tire is damaged, and on a wet runway hydroplaning can occur."
+   "text_en": "The flare is short, because the airspeed leaves no room for a long float. Touch down on the main wheels with power off, at the lowest airspeed you can control, on the chosen point. Do not try to “plant” the airplane on the point by pushing the yoke; if you float past it, the decision is a go-around, not forcing it onto the ground.\n\nAfter touchdown, lower the nosewheel gently and brake heavily. The IM calls for retracting the flaps after touchdown, which reduces the wing's lift and puts more weight on the wheels, so braking improves; make sure it is the flap lever in your hand before you move it. Keep the yoke back while braking, and keep the centerline with the pedals. Brake hard without locking the wheels: a locked wheel skids, so braking becomes less effective and the tire is damaged, and on a wet runway hydroplaning can occur."
   },
   {
    "type": "show3d",
@@ -246,7 +246,7 @@
   },
   {
    "q_ar": "يقترب طالب أبطأ من سرعة الاقتراب القصير ظناً أنه سيتوقف أسرع. ما الخطر؟",
-   "q_en": "A student approaches slower than the short-field approach speed, thinking he will stop sooner. What is the danger?",
+   "q_en": "A student flies the approach slower than the short-field approach speed, thinking this will stop the airplane sooner. What is the danger?",
    "choices_ar": [
     "نزول أسرع وهامش أقل من الانهيار الهوائي، وتسوية لا تكفي فيأتي الهبوط قاسياً",
     "لا خطر، فكل نقص في السرعة يقصّر المسافة",
@@ -254,7 +254,7 @@
     "تلف القلابات من السرعة المنخفضة"
    ],
    "choices_en": [
-    "A faster descent and less margin from a stall, and a flare that is not enough, so the landing is hard",
+    "A faster descent and less margin above the stall, and a flare that is not enough, so the landing is hard",
     "No danger, since every reduction in airspeed shortens the distance",
     "More floating over the runway",
     "Damage to the flaps from the low airspeed"

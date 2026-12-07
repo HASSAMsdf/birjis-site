@@ -244,7 +244,7 @@
   },
   {
    "q_ar": "يظن طالب أنه كلما صعد أبطأ من سرعة تجاوز العائق صار مساره أشد انحداراً. ما الصحيح؟",
-   "q_en": "A student thinks that the slower he climbs below the obstacle clearance speed, the steeper his path becomes. What is correct?",
+   "q_en": "A student believes that the further below the obstacle clearance speed they climb, the steeper the climb path becomes. What is correct?",
    "choices_ar": [
     "صحيح دائماً، فالسرعة الأقل تعني زاوية أكبر",
     "صحيح ما دام منبه الانهيار صامتاً",
@@ -255,7 +255,7 @@
     "It is always true: a lower airspeed means a steeper angle",
     "It is true as long as the stall warning is silent",
     "It is true only with full flaps",
-    "It is wrong: below this speed drag increases, so the path gets worse and the margin from a stall shrinks"
+    "It is wrong: below this speed drag increases, so the path gets worse and the margin above the stall shrinks"
    ],
    "answer": 3,
    "explain_ar": "سرعة أفضل زاوية صعود تعطي أكبر فائض للدفع على المقاومة، أي أكبر ارتفاع لكل مسافة. تحتها تزيد المقاومة المستحثة فيقل هذا الفائض، فيصير المسار أسوأ وتقترب من الانهيار الهوائي قرب الأرض.",
