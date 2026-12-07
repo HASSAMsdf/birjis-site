@@ -50,7 +50,7 @@
   "بعد الرحلة أطفئ مفتاح الإلكترونيات ثم المفتاح الرئيسي، وتأكد أن كل المفاتيح مطفأة قبل مغادرة الطائرة."
  ],
  "pilot_notes_en": [
-  "Sequence the switches by the checklist: avionics master off before engine start, then the master switch, then the start, then the avionics once the engine has settled.",
+  "Sequence the switches per the checklist: avionics master off before engine start, then the master switch, then engine start, then the avionics once the engine has settled.",
   "If the alternator fails, follow the POH checklist: turn off the ALT half, check the ALT FIELD circuit breaker, then turn ALT on once, then shed loads if the low-voltage annunciation remains; do not turn off BAT in flight unless a POH procedure calls for it.",
   "After the flight, turn off the avionics master switch and then the master switch, and make sure all switches are off before leaving the airplane."
  ],

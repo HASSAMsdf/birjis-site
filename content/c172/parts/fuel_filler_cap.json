@@ -53,7 +53,7 @@
  ],
  "pilot_notes_en": [
   "After looking into the tank or refueling, close and lock the cap and test it by hand; an unlocked cap can draw fuel out of the tank in flight.",
-  "If you filled to the reduced-fuel mark, count {{fact:fuel.reduced_usable_per_tank}} usable in each tank, and set the fuel totalizer to {{fact:fuel.totalizer_preset_reduced}}, according to CAP.",
+  "If you filled to the reduced-fuel mark, count on {{fact:fuel.reduced_usable_per_tank}} of usable fuel in each tank, and set the fuel totalizer to {{fact:fuel.totalizer_preset_reduced}}, according to Civil Air Patrol (CAP) documents.",
   "When refueling, make sure the airplane is electrically grounded before opening the cap, and check the fuel grade written on the placard."
  ],
  "related": [

@@ -46,7 +46,7 @@
   "Inspect the belly: exhaust deposits and water trapped under the floor are causes of corrosion, and the drain holes must stay open.",
   "Inspect the underside of the tailcone for signs of runway strikes, and if you find any, inspect the aft bulkheads through the access panels.",
   "Look for any undocumented holes or alterations, and check them against the maintenance records and the alteration forms.",
-  "Record every damage by station, and assess it with the structural repair manual or with AC 43.13 methods where they apply."
+  "Record all damage by station, and assess it with the structural repair manual or with AC 43.13 methods where they apply."
  ],
  "pilot_notes_ar": [
   "في الفحص الخارجي امشِ حول الجسم وانظر إلى القشرة: تجعد جديد بعد هبوط قاسٍ يحتاج رأي الصيانة قبل الطيران.",
@@ -54,7 +54,7 @@
   "آثار زيت أو سخام كثيف على البطن تستحق السؤال قبل الطيران."
  ],
  "pilot_notes_en": [
-  "During the exterior preflight inspection, walk around the fuselage and look at the skin: new wrinkling after a hard landing needs maintenance's opinion before flight.",
+  "During the exterior preflight inspection, walk around the fuselage and look at the skin: new wrinkling after a hard landing must be looked at by maintenance before flight.",
   "Look under the tailcone: scrape marks from the runway mean the tail touched the ground, so report them even if they are small.",
   "Oil streaks or heavy soot on the belly are worth asking about before flight."
  ],

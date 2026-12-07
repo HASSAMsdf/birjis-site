@@ -52,7 +52,7 @@
   "في الطائرات بالإشعال الإلكتروني اتبع POH الخاص بها؛ مصدر الطاقة وطريقة الفحص قد يختلفان عن المغناطيس."
  ],
  "pilot_notes_en": [
-  "The magneto check in the before-takeoff check tests each magneto on its own and tests that it turns off; the RPM and the limits come from your airplane's POH checklist.",
+  "The magneto check during the before-takeoff checks tests each magneto on its own and confirms that it turns off; take the RPM and the limits from your airplane's POH checklist.",
   "No RPM drop on R or L is not an excellent result but a sign of a magneto that does not turn off or of a timing fault: do not take off.",
   "On airplanes with electronic ignition, follow their own POH; the power source and the check method may differ from those of magnetos."
  ],
