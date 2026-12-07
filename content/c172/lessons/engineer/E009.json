@@ -17,31 +17,47 @@
   "أن يميّز من يجري كل فحص، ولماذا يغني السنوي عن فحص 100 ساعة ولا يصح العكس.",
   "أن يطبّق خطوات تشغيل المحرك والتعامل مع العيوب قبل الإعادة إلى الخدمة."
  ],
+ "objectives_en": [
+  "Determine when the annual inspection is required and when the 100-hour inspection is required under 91.409.",
+  "Calculate when the annual inspection is due by calendar month, and when the 100-hour inspection is due after the overfly allowance has been used.",
+  "Tell who performs each inspection, and why an annual inspection can take the place of a 100-hour inspection but not the other way around.",
+  "Apply the steps for the engine run and for handling discrepancies before approval for return to service."
+ ],
  "summary_ar": "الفحص السنوي وفحص 100 ساعة لطائرة سيسنا 172S: متى يلزم كلٌّ منهما، وكيف تُحسب مواعيدهما ومهلة التجاوز، ومن يجريهما، ولماذا نطاقهما واحد، وماذا يحدث حين يجد الفاحص عيوباً.",
+ "summary_en": "The annual inspection and the 100-hour inspection for the Cessna 172S: when each one is required, how their due dates and the overfly allowance are calculated, who performs them, why their scope is the same, and what happens when the inspector finds discrepancies.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "في المطار طائرتان 172S. الأولى تملكها مدرسة تطير بها للتدريب بأجر كل يوم تقريباً، والثانية يملكها طيار خاص ويطير بها في العطلات. كلتاهما تحتاج الفحص السنوي (Annual inspection)، لكن الأولى تحتاج أيضاً فحص 100 ساعة (100-hour inspection). الفحصان متطابقان في النطاق، ومختلفان في سبب اللزوم وفي من يجريهما. هذا الدرس يفرّق بينهما."
+   "heading_en": "Why does this matter?",
+   "text": "في المطار طائرتان 172S. الأولى تملكها مدرسة تطير بها للتدريب بأجر كل يوم تقريباً، والثانية يملكها طيار خاص ويطير بها في العطلات. كلتاهما تحتاج الفحص السنوي (Annual inspection)، لكن الأولى تحتاج أيضاً فحص 100 ساعة (100-hour inspection). الفحصان متطابقان في النطاق، ومختلفان في سبب اللزوم وفي من يجريهما. هذا الدرس يفرّق بينهما.",
+   "text_en": "At the airport there are two 172S airplanes. The first is owned by a school that flies it for paid training almost every day; the second is owned by a private pilot who flies it on days off. Both need an annual inspection, but the first also needs a 100-hour inspection. The two inspections are identical in scope, and differ in why they are required and in who performs them. This lesson tells them apart."
   },
   {
    "type": "text",
    "heading": "الفحص السنوي",
-   "text": "تشترط الفقرة 91.409(a) ألا تُشغَّل الطائرة ما لم تجتز خلال {{fact:reg.annual_months}} الماضية فحصاً سنوياً وفق Part 43، وأعادها إلى الخدمة شخص مخوّل. والعد بالشهر التقويمي (Calendar month): فحص أُنجز في منتصف آذار يبقى سارياً حتى آخر يوم من آذار في السنة التالية، لا حتى اليوم نفسه.\n\nيجري الفحص السنوي حامل تفويض الفحص (Inspection Authorization)، أو محطة إصلاح مخوّلة، أو المصنّع. ولا يلزم هذا الشرط مثلاً طائرة تطير بتصريح طيران خاص (Special flight permit)، ولا طائرة على برنامج فحص تدريجي أو برنامج معتمد آخر (الدرس E010)."
+   "heading_en": "The annual inspection",
+   "text": "تشترط الفقرة 91.409(a) ألا تُشغَّل الطائرة ما لم تجتز خلال {{fact:reg.annual_months}} الماضية فحصاً سنوياً وفق Part 43، وأعادها إلى الخدمة شخص مخوّل. والعد بالشهر التقويمي (Calendar month): فحص أُنجز في منتصف آذار يبقى سارياً حتى آخر يوم من آذار في السنة التالية، لا حتى اليوم نفسه.\n\nيجري الفحص السنوي حامل تفويض الفحص (Inspection Authorization)، أو محطة إصلاح مخوّلة، أو المصنّع. ولا يلزم هذا الشرط مثلاً طائرة تطير بتصريح طيران خاص (Special flight permit)، ولا طائرة على برنامج فحص تدريجي أو برنامج معتمد آخر (الدرس E010).",
+   "text_en": "Section 91.409(a) requires that an aircraft not be operated unless, within the preceding {{fact:reg.annual_months}}, it has had an annual inspection in accordance with Part 43 and has been approved for return to service by an authorized person. The count is by calendar month: an inspection completed in mid-March remains valid until the last day of March of the following year, not until the same date.\n\nThe annual inspection is performed by the holder of an Inspection Authorization (IA), an authorized repair station, or the manufacturer. This requirement does not apply, for example, to an aircraft flying under a special flight permit, or to an aircraft on a progressive inspection program or another approved program (lesson E010)."
   },
   {
    "type": "text",
    "heading": "فحص 100 ساعة",
-   "text": "تضيف الفقرة 91.409(b) شرطاً حين تحمل الطائرة أحداً غير الطاقم بأجر، أو يقدّم فيها مدرّب تدريباً بأجر في طائرة يوفّرها هو: يجب أن تكون قد اجتازت فحصاً سنوياً أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة (Time in service). ويجريه فني صيانة (Mechanic) يحمل تأهيلي الهيكل والمحرك، أو محطة إصلاح مخوّلة.\n\nويجوز تجاوز الحد بما لا يزيد على {{fact:reg.hundred_hour_overfly}}، للوصول فقط إلى مكان يمكن إجراء الفحص فيه. والوقت المتجاوز يُخصم من الفترة التالية."
+   "heading_en": "The 100-hour inspection",
+   "text": "تضيف الفقرة 91.409(b) شرطاً حين تحمل الطائرة أحداً غير الطاقم بأجر، أو يقدّم فيها مدرّب تدريباً بأجر في طائرة يوفّرها هو: يجب أن تكون قد اجتازت فحصاً سنوياً أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة (Time in service). ويجريه فني صيانة (Mechanic) يحمل تأهيلي الهيكل والمحرك، أو محطة إصلاح مخوّلة.\n\nويجوز تجاوز الحد بما لا يزيد على {{fact:reg.hundred_hour_overfly}}، للوصول فقط إلى مكان يمكن إجراء الفحص فيه. والوقت المتجاوز يُخصم من الفترة التالية.",
+   "text_en": "Section 91.409(b) adds a requirement when the aircraft carries any person other than a crewmember for hire, or when an instructor gives flight instruction for hire in an aircraft that the instructor provides: within the preceding {{fact:reg.hundred_hour}} of time in service, it must have passed an annual inspection or a 100-hour inspection. This inspection is performed by a mechanic holding both the airframe and powerplant ratings, or by an authorized repair station.\n\nThe limit may be exceeded by no more than {{fact:reg.hundred_hour_overfly}}, and only to reach a place where the inspection can be done. The time flown past the limit is deducted from the next interval."
   },
   {
    "type": "text",
    "heading": "مثال على الحساب",
-   "text": "طائرة تدريب استحق فحصها عند قراءة معينة للعداد، ولم يكن في المطار فني، فطارت إلى مطار فيه ورشة ووصلت بعد تجاوز الموعد بجزء من المهلة. الموعد التالي يُحسب من الموعد الأصلي مضافاً إليه {{fact:reg.hundred_hour}}، لا من قراءة العداد يوم الفحص. وإن أُجري الفحص قبل موعده، فالموعد التالي يُحسب من وقت إجرائه، فلا تُرحَّل الساعات المتبقية. والمهلة للوصول إلى مكان الفحص، لا لإكمال يوم التدريب."
+   "heading_en": "A worked example",
+   "text": "طائرة تدريب استحق فحصها عند قراءة معينة للعداد، ولم يكن في المطار فني، فطارت إلى مطار فيه ورشة ووصلت بعد تجاوز الموعد بجزء من المهلة. الموعد التالي يُحسب من الموعد الأصلي مضافاً إليه {{fact:reg.hundred_hour}}، لا من قراءة العداد يوم الفحص. وإن أُجري الفحص قبل موعده، فالموعد التالي يُحسب من وقت إجرائه، فلا تُرحَّل الساعات المتبقية. والمهلة للوصول إلى مكان الفحص، لا لإكمال يوم التدريب.",
+   "text_en": "A training aircraft's inspection came due at a certain hour meter reading, and there was no mechanic at the airport, so it flew to an airport with a shop and arrived past the due point, having used part of the allowance. The next due point is calculated from the original due point plus {{fact:reg.hundred_hour}}, not from the hour meter reading on the day of the inspection. If the inspection is done before it is due, the next due point is calculated from when it was done, so the remaining hours are not carried forward. The allowance is for reaching the place of inspection, not for finishing the day's training."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عداد ساعات التشغيل لمتابعة الفترات، وشريط مؤشرات المحرك الذي تُقرأ عليه نتائج تشغيل المحرك بعد الفحص",
+   "label_en": "Show in the cockpit: the hour meter for tracking intervals, and the engine indication strip where the results of the engine run are read after the inspection",
    "panel": "nxi",
    "hotspots": [
     "hour_meter",
@@ -51,21 +67,27 @@
   {
    "type": "text",
    "heading": "النطاق واحد، والفرق في من يوقّع",
-   "text": "الفحصان بالنطاق والتفصيل نفسيهما الواردين في Appendix D من Part 43، ومن يجري أياً منهما يستعمل قائمة فحص تغطي هذا النطاق على الأقل. الفرق في من يجريه: الفحص السنوي لحامل تفويض الفحص، وفحص 100 ساعة لفني بالتأهيلين. لذلك يُحسب الفحص السنوي فحص 100 ساعة، ولا يصح العكس. وكثير من المدارس تجعل حامل تفويض يجري الفحص السنوي في موعد أحد فحوص المئة ساعة، فتجمع الشرطين في زيارة واحدة.\n\nوقبل الإعادة إلى الخدمة (Approval for return to service) يشغّل الفاحص المحرك ليتأكد من أدائه حسب توصيات المصنّع: القدرة بدورات الثبات والخمول، والمغناطيسان (Magneto)، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ودورات الثبات بكامل الخانق لطائرة 172S في دليل المعلومات {{fact:engine.static_rpm}}."
+   "heading_en": "Same scope; the difference is who signs",
+   "text": "الفحصان بالنطاق والتفصيل نفسيهما الواردين في Appendix D من Part 43، ومن يجري أياً منهما يستعمل قائمة فحص تغطي هذا النطاق على الأقل. الفرق في من يجريه: الفحص السنوي لحامل تفويض الفحص، وفحص 100 ساعة لفني بالتأهيلين. لذلك يُحسب الفحص السنوي فحص 100 ساعة، ولا يصح العكس. وكثير من المدارس تجعل حامل تفويض يجري الفحص السنوي في موعد أحد فحوص المئة ساعة، فتجمع الشرطين في زيارة واحدة.\n\nوقبل الإعادة إلى الخدمة (Approval for return to service) يشغّل الفاحص المحرك ليتأكد من أدائه حسب توصيات المصنّع: القدرة بدورات الثبات والخمول، والمغناطيسان (Magneto)، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ودورات الثبات بكامل الخانق لطائرة 172S في دليل المعلومات {{fact:engine.static_rpm}}.",
+   "text_en": "Both inspections have the same scope and detail, given in Appendix D of Part 43, and whoever performs either one uses a checklist that covers at least that scope. The difference is who performs it: the annual inspection belongs to the holder of an Inspection Authorization, and the 100-hour inspection to a mechanic with both ratings. That is why an annual inspection counts as a 100-hour inspection, but not the other way around. Many schools have an IA perform the annual inspection when one of the 100-hour inspections falls due, meeting both requirements in a single visit.\n\nBefore approval for return to service, the inspector runs the engine to confirm its performance according to the manufacturer's recommendations: power at static and idle rpm, the magnetos, fuel and oil pressure, and cylinder and oil temperatures. The full-throttle static rpm for the 172S in the Information Manual is {{fact:engine.static_rpm}}."
   },
   {
    "type": "diagram",
    "diagram": "inspection_groups",
-   "caption": "مجموعات الفحص في Appendix D من Part 43: نطاق واحد يغطيه الفحص السنوي وفحص 100 ساعة."
+   "caption": "مجموعات الفحص في Appendix D من Part 43: نطاق واحد يغطيه الفحص السنوي وفحص 100 ساعة.",
+   "caption_en": "The inspection groups in Appendix D of Part 43: one scope, covered by both the annual inspection and the 100-hour inspection."
   },
   {
    "type": "text",
    "heading": "عندما يجد الفاحص عيوباً",
-   "text": "في الفحص السنوي، إن وجد حامل التفويض عيوباً لا يعيد الطائرة إلى الخدمة، بل يدوّن ذلك ويسلّم المالك قائمة العيوب (Discrepancy list) (الدرس E005). ويجوز للمالك أن يكلّف فني صيانة مؤهلاً بإصلاحها، فيوقّع الفني الإعادة إلى الخدمة لإصلاحاته، دون إعادة الفحص السنوي كله. وإن احتاجت الطائرة الطيران إلى ورشة أخرى، فبتصريح طيران خاص."
+   "heading_en": "When the inspector finds discrepancies",
+   "text": "في الفحص السنوي، إن وجد حامل التفويض عيوباً لا يعيد الطائرة إلى الخدمة، بل يدوّن ذلك ويسلّم المالك قائمة العيوب (Discrepancy list) (الدرس E005). ويجوز للمالك أن يكلّف فني صيانة مؤهلاً بإصلاحها، فيوقّع الفني الإعادة إلى الخدمة لإصلاحاته، دون إعادة الفحص السنوي كله. وإن احتاجت الطائرة الطيران إلى ورشة أخرى، فبتصريح طيران خاص.",
+   "text_en": "In an annual inspection, if the IA finds discrepancies, the IA does not approve the aircraft for return to service, but records this and gives the owner a list of discrepancies (lesson E005). The owner may have a qualified mechanic repair them; the mechanic then signs the return to service for those repairs, without the whole annual inspection being repeated. If the aircraft has to be flown to another shop, that takes a special flight permit."
   },
   {
    "type": "steps",
    "title": "يوم الفحص باختصار",
+   "title_en": "Inspection day in brief",
    "items": [
     "راجع السجلات: العيوب السابقة، وحالة التوجيهات، والقطع محددة العمر، والتعديلات.",
     "حضّر الطائرة: افتح الأغطية وألواح الوصول ونظّفها (الدرس E011).",
@@ -73,34 +95,52 @@
     "شغّل المحرك وسجّل قراءاته.",
     "أصلح العيوب، أو سلّم قائمتها للمالك.",
     "دوّن قيد الفحص بنوعه والوقت الكلي في الخدمة ونتيجته."
+   ],
+   "items_en": [
+    "Review the records: previous discrepancies, airworthiness directive status, life-limited parts, and modifications.",
+    "Prepare the aircraft: open the cowling and access panels, and clean it (lesson E011).",
+    "Inspect each group against the checklist.",
+    "Run the engine and record its readings.",
+    "Repair the discrepancies, or give the owner a list of them.",
+    "Make the inspection entry with its type, the total time in service, and its result."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المهلة ليست رصيداً",
-   "text": "طائرة تجاوزت موعد فحصها لا تُشغَّل في الغرض الذي يتطلبه، ولو لم يتغير فيها شيء. ومهلة التجاوز في فحص 100 ساعة ليست رصيداً إضافياً؛ استعمالها لغير الوصول إلى مكان الفحص مخالفة، والطائرة التي تحتاج الفحص قد تحمل عيباً لم يُكتشف بعد."
+   "title_en": "The allowance is not a credit",
+   "text": "طائرة تجاوزت موعد فحصها لا تُشغَّل في الغرض الذي يتطلبه، ولو لم يتغير فيها شيء. ومهلة التجاوز في فحص 100 ساعة ليست رصيداً إضافياً؛ استعمالها لغير الوصول إلى مكان الفحص مخالفة، والطائرة التي تحتاج الفحص قد تحمل عيباً لم يُكتشف بعد.",
+   "text_en": "An aircraft that is past its inspection due point must not be operated for the purpose that requires that inspection, even if nothing about it has changed. The overfly allowance of the 100-hour inspection is not extra credit; using it for anything other than reaching the place of inspection is a violation, and an aircraft that needs its inspection may carry a defect that has not yet been found."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن فحص 100 ساعة يغني عن الفحص السنوي.\n\nثانياً: عدّ المدة السنوية من اليوم نفسه لا من نهاية الشهر.\n\nثالثاً: حساب الموعد التالي من يوم الفحص بعد استعمال المهلة.\n\nرابعاً: نسيان فحوص دورية أخرى منفصلة عن الفحص السنوي، مثل فحص جهاز المرسل المجيب وجهاز إرسال الطوارئ، ومقياس الارتفاع ونظام الضغط الساكن للطيران بقواعد الطيران الآلي."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن فحص 100 ساعة يغني عن الفحص السنوي.\n\nثانياً: عدّ المدة السنوية من اليوم نفسه لا من نهاية الشهر.\n\nثالثاً: حساب الموعد التالي من يوم الفحص بعد استعمال المهلة.\n\nرابعاً: نسيان فحوص دورية أخرى منفصلة عن الفحص السنوي، مثل فحص جهاز المرسل المجيب وجهاز إرسال الطوارئ، ومقياس الارتفاع ونظام الضغط الساكن للطيران بقواعد الطيران الآلي.",
+   "text_en": "First: believing that a 100-hour inspection can take the place of the annual inspection.\n\nSecond: counting the annual period from the same date rather than from the end of the month.\n\nThird: calculating the next due point from the day of the inspection after the allowance was used.\n\nFourth: forgetting other periodic checks that are separate from the annual inspection, such as the transponder and emergency locator transmitter checks, and the altimeter and static system checks for flight under instrument flight rules."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "مدد الفحص ومن يجريه هنا من نموذج FAA. سلطة الطيران المدني العراقية قد تفرض برنامج صيانة معتمداً لكل طائرة أو مدداً وصلاحيات مختلفة، فارجع إلى أنظمتها."
+   "title_en": "Outside the United States",
+   "text": "مدد الفحص ومن يجريه هنا من نموذج FAA. سلطة الطيران المدني العراقية قد تفرض برنامج صيانة معتمداً لكل طائرة أو مدداً وصلاحيات مختلفة، فارجع إلى أنظمتها.",
+   "text_en": "The inspection intervals and who performs the inspections here follow the FAA model. The Iraqi Civil Aviation Authority may require an approved maintenance program for each aircraft, or set different intervals and privileges, so refer to its regulations."
   },
   {
    "type": "check",
    "q_ar": "طائرة 172S خاصة لا تُستعمل للأجرة، أجرى لها فني بالتأهيلين فحصاً بنطاق Appendix D كاملاً. هل يغني عن الفحص السنوي؟",
-   "a_ar": "لا. النطاق صحيح، لكن الفحص السنوي يجريه حامل تفويض الفحص أو جهة مخوّلة. ما أجراه الفني فحص 100 ساعة، وهو لا يلزم هذه الطائرة أصلاً."
+   "q_en": "A private 172S that is not used for hire was given an inspection with the full Appendix D scope by a mechanic with both ratings. Does it take the place of the annual inspection?",
+   "a_ar": "لا. النطاق صحيح، لكن الفحص السنوي يجريه حامل تفويض الفحص أو جهة مخوّلة. ما أجراه الفني فحص 100 ساعة، وهو لا يلزم هذه الطائرة أصلاً.",
+   "a_en": "No. The scope is right, but the annual inspection is performed by the holder of an Inspection Authorization or an authorized organization. What the mechanic performed is a 100-hour inspection, which this aircraft is not even required to have."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "كل طائرة تحتاج فحصاً سنوياً بالشهر التقويمي يجريه حامل تفويض الفحص. والطائرة التي تعمل بأجر تحتاج أيضاً فحص 100 ساعة يجريه فني بالتأهيلين، بمهلة تجاوز محدودة للوصول إلى الورشة فقط تُخصم من الفترة التالية. النطاق واحد، فالسنوي يغني عن فحص 100 ساعة، ولا يصح العكس."
+   "heading_en": "Summary",
+   "text": "كل طائرة تحتاج فحصاً سنوياً بالشهر التقويمي يجريه حامل تفويض الفحص. والطائرة التي تعمل بأجر تحتاج أيضاً فحص 100 ساعة يجريه فني بالتأهيلين، بمهلة تجاوز محدودة للوصول إلى الورشة فقط تُخصم من الفترة التالية. النطاق واحد، فالسنوي يغني عن فحص 100 ساعة، ولا يصح العكس.",
+   "text_en": "Every aircraft needs an annual inspection, counted by calendar month and performed by the holder of an Inspection Authorization. An aircraft that operates for hire also needs a 100-hour inspection performed by a mechanic with both ratings, with a limited overfly allowance, only for reaching the shop, that is deducted from the next interval. The scope is the same, so the annual inspection takes the place of the 100-hour inspection, but not the other way around."
   }
  ],
  "key_terms": [
@@ -133,58 +173,98 @@
  "quiz": [
   {
    "q_ar": "أُنجز الفحص السنوي لطائرة 172S في العاشر من نيسان. حتى متى يبقى سارياً؟",
+   "q_en": "A 172S's annual inspection was completed on the tenth of April. Until when does it remain valid?",
    "choices_ar": [
     "حتى العاشر من نيسان في السنة التالية",
     "حتى آخر يوم من آذار في السنة التالية",
     "حتى آخر يوم من نيسان في السنة التالية",
     "حتى تطير الطائرة {{fact:reg.hundred_hour}}"
    ],
+   "choices_en": [
+    "Until the tenth of April of the following year",
+    "Until the last day of March of the following year",
+    "Until the last day of April of the following year",
+    "Until the aircraft has flown {{fact:reg.hundred_hour}}"
+   ],
    "answer": 2,
-   "explain_ar": "المدة بالأشهر التقويمية، فتنتهي بآخر يوم من الشهر الثاني عشر بعد شهر الفحص، أي آخر يوم من نيسان في السنة التالية. والفحص السنوي لا يرتبط بساعات الطيران."
+   "explain_ar": "المدة بالأشهر التقويمية، فتنتهي بآخر يوم من الشهر الثاني عشر بعد شهر الفحص، أي آخر يوم من نيسان في السنة التالية. والفحص السنوي لا يرتبط بساعات الطيران.",
+   "explain_en": "The period is counted in calendar months, so it ends on the last day of the twelfth month after the month of the inspection, that is, the last day of April of the following year. The annual inspection is not tied to flight hours."
   },
   {
    "q_ar": "أي العبارات التالية صحيحة؟",
+   "q_en": "Which of the following statements is true?",
    "choices_ar": [
     "الفحص السنوي يُحسب فحص 100 ساعة، والعكس لا يصح",
     "فحص 100 ساعة يُحسب فحصاً سنوياً، والعكس لا يصح",
     "كل منهما يغني عن الآخر",
     "لا يغني أي منهما عن الآخر"
    ],
+   "choices_en": [
+    "An annual inspection counts as a 100-hour inspection, but not the other way around",
+    "A 100-hour inspection counts as an annual inspection, but not the other way around",
+    "Each one can take the place of the other",
+    "Neither one can take the place of the other"
+   ],
    "answer": 0,
-   "explain_ar": "النطاق واحد، والفرق في من يجري الفحص. حامل تفويض الفحص يملك صلاحية الاثنين، أما الفني بالتأهيلين فلا يجري الفحص السنوي."
+   "explain_ar": "النطاق واحد، والفرق في من يجري الفحص. حامل تفويض الفحص يملك صلاحية الاثنين، أما الفني بالتأهيلين فلا يجري الفحص السنوي.",
+   "explain_en": "The scope is the same; the difference is who performs the inspection. The holder of an Inspection Authorization may perform both, while a mechanic with both ratings may not perform the annual inspection."
   },
   {
    "q_ar": "طائرة تدريب تجاوزت موعد فحص 100 ساعة ضمن مهلة {{fact:reg.hundred_hour_overfly}} لتصل إلى الورشة. من أين يُحسب الموعد التالي؟",
+   "q_en": "A training aircraft went past its 100-hour inspection due point, within the {{fact:reg.hundred_hour_overfly}} allowance, to reach the shop. From what point is the next due point calculated?",
    "choices_ar": [
     "من قراءة العداد يوم الفحص",
     "من تاريخ آخر فحص سنوي",
     "لا يُحسب، لأن التجاوز يلغي الفحص",
     "من الموعد الأصلي، فيُخصم الوقت المتجاوز من الفترة التالية"
    ],
+   "choices_en": [
+    "From the hour meter reading on the day of the inspection",
+    "From the date of the last annual inspection",
+    "It is not calculated, because going past the limit cancels the inspection",
+    "From the original due point, so the time flown past it is deducted from the next interval"
+   ],
    "answer": 3,
-   "explain_ar": "الفقرة 91.409(b) تجعل الوقت المتجاوز جزءاً من الفترة التالية، فلا تكسب الطائرة ساعات إضافية باستعمال المهلة."
+   "explain_ar": "الفقرة 91.409(b) تجعل الوقت المتجاوز جزءاً من الفترة التالية، فلا تكسب الطائرة ساعات إضافية باستعمال المهلة.",
+   "explain_en": "Section 91.409(b) makes the time flown past the limit part of the next interval, so the aircraft gains no extra hours by using the allowance."
   },
   {
    "q_ar": "طائرة 172S خاصة لا تُستعمل للأجرة ولا لتدريب بأجر، وليست على برنامج فحص آخر. أي فحص دوري تلزمها به 91.409؟",
+   "q_en": "A private 172S is not used for hire or for paid instruction, and is not on another inspection program. Which periodic inspection does 91.409 require for it?",
    "choices_ar": [
     "فحص 100 ساعة فقط",
     "الفحص السنوي فقط",
     "الفحصان معاً",
     "لا يلزمها فحص"
    ],
+   "choices_en": [
+    "The 100-hour inspection only",
+    "The annual inspection only",
+    "Both inspections",
+    "No inspection is required"
+   ],
    "answer": 1,
-   "explain_ar": "فحص 100 ساعة يلزم عند حمل أحد بأجر أو التدريب بأجر في طائرة يوفّرها المدرّب. الطائرة الخاصة تحتاج الفحص السنوي وحده."
+   "explain_ar": "فحص 100 ساعة يلزم عند حمل أحد بأجر أو التدريب بأجر في طائرة يوفّرها المدرّب. الطائرة الخاصة تحتاج الفحص السنوي وحده.",
+   "explain_en": "The 100-hour inspection is required when carrying anyone for hire, or when giving paid instruction in an aircraft the instructor provides. A private aircraft needs the annual inspection alone."
   },
   {
    "q_ar": "ما الذي يتحقق منه الفاحص بتشغيل المحرك قبل الإعادة إلى الخدمة بعد الفحص؟",
+   "q_en": "What does the inspector confirm by running the engine before return to service after the inspection?",
    "choices_ar": [
     "السرعة القصوى للطائرة في الجو",
     "عمل أضواء المقصورة فقط",
     "القدرة بدورات الثبات والخمول، والمغناطيسين، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت",
     "استهلاك الوقود في رحلة كاملة"
    ],
+   "choices_en": [
+    "The aircraft's maximum speed in flight",
+    "Only that the cabin lights work",
+    "Power at static and idle rpm, the magnetos, fuel and oil pressure, and cylinder and oil temperatures",
+    "Fuel consumption over a complete flight"
+   ],
    "answer": 2,
-   "explain_ar": "تشغيل المحرك على الأرض جزء من الفحص، ويغطي هذه البنود حسب توصيات المصنّع. السرعة في الجو واستهلاك رحلة كاملة لا يُقاسان في هذا التشغيل."
+   "explain_ar": "تشغيل المحرك على الأرض جزء من الفحص، ويغطي هذه البنود حسب توصيات المصنّع. السرعة في الجو واستهلاك رحلة كاملة لا يُقاسان في هذا التشغيل.",
+   "explain_en": "Running the engine on the ground is part of the inspection, and it covers these items according to the manufacturer's recommendations. Speed in flight and the fuel used on a complete flight are not measured in this run."
   }
  ],
  "sources": [

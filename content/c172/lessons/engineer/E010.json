@@ -6,7 +6,9 @@
  "order": 10,
  "title_ar": "برامج الفحص التدريجي وبرنامج المصنّع",
  "title_en": "Progressive and manufacturer inspection programs",
- "ata": ["05"],
+ "ata": [
+  "05"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,58 +17,88 @@
   "أن يميّز الفحص الروتيني من التفصيلي، والمرحلة من الفحص الكامل.",
   "أن يحسب موعد الفحص السنوي وفحص 100 ساعة بعد الخروج من البرنامج."
  ],
+ "objectives_en": [
+  "Explain where the progressive inspection and the programs of paragraphs (e) and (f) sit in 91.409, and why (f) does not apply directly to the 172S.",
+  "List the conditions of a progressive inspection: the supervisor, the manual, the schedule, the facilities, and the complete cycle.",
+  "Distinguish a routine inspection from a detailed inspection, and a phase from a complete inspection.",
+  "Calculate when the annual inspection and the 100-hour inspection are due after leaving the program."
+ ],
  "summary_ar": "كيف يحل الفحص التدريجي محل الفحص السنوي وفحص 100 ساعة لطائرات سيسنا 172S كثيرة الطيران، وما شروطه، والفرق بين الفحص الروتيني والتفصيلي، وموقع برنامج المصنّع وبرامج 91.409(f)، وماذا يحدث عند الخروج من البرنامج.",
+ "summary_en": "How a progressive inspection takes the place of the annual and 100-hour inspections for high-utilization Cessna 172S aircraft, what its conditions are, the difference between routine and detailed inspections, where the manufacturer's program and the programs of 91.409(f) fit, and what happens when the program is discontinued.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "مدرسة طيران تشغّل أسطولاً من طائرات 172S، وكل طائرة تبلغ موعد فحص 100 ساعة (100-hour inspection) كل بضعة أسابيع، وكل فحص كامل يوقفها أياماً. الحل الذي تتيحه اللوائح: تقسيم الفحص نفسه إلى أجزاء أصغر تُجرى في زيارات قصيرة متكررة، بشرط أن تكتمل الدورة في مدة محددة. هذا هو الفحص التدريجي (Progressive inspection, ATA 05)."
+   "heading_en": "Why does this matter?",
+   "text": "مدرسة طيران تشغّل أسطولاً من طائرات 172S، وكل طائرة تبلغ موعد فحص 100 ساعة (100-hour inspection) كل بضعة أسابيع، وكل فحص كامل يوقفها أياماً. الحل الذي تتيحه اللوائح: تقسيم الفحص نفسه إلى أجزاء أصغر تُجرى في زيارات قصيرة متكررة، بشرط أن تكتمل الدورة في مدة محددة. هذا هو الفحص التدريجي (Progressive inspection, ATA 05).",
+   "text_en": "A flight school operates a fleet of 172S aircraft, every aircraft reaches its 100-hour inspection every few weeks, and every full inspection grounds it for days. The solution the regulations allow is to divide the same inspection into smaller parts done in short, repeated visits, provided the cycle is completed within a set period. This is the progressive inspection (ATA 05)."
   },
   {
    "type": "text",
    "heading": "موقع البرامج في 91.409",
-   "text": "الفقرة 91.409 مبنية طبقات: (a) للفحص السنوي (Annual inspection)، و(b) لفحص 100 ساعة. ثم تقول (c) إن هذين الشرطين لا يلزمان طائرة تُفحص وفق (d) أو (e). و(d) هي الفحص التدريجي، ويجوز لأي مالك أن يختاره إن استوفى شروطه.\n\nأما (e) فتخص الطائرات الكبيرة، والطائرات متعددة المحركات النفاثة أو التوربينية المروحية، والمروحيات التوربينية، وتلزمها باختيار برنامج فحص (Inspection program, ATA 05) من خيارات (f): برنامج فحص مستمر يستعمله مشغّل تجاري، أو برنامج معتمد لمشغّل تحت Part 135، أو برنامج الفحص الحالي الذي يوصي به المصنّع، أو برنامج يضعه المالك وتعتمده السلطة. لذلك لا تنطبق (e) و(f) مباشرة على طائرة 172S ذات المحرك المكبسي الواحد."
+   "heading_en": "Where the programs sit in 91.409",
+   "text": "الفقرة 91.409 مبنية طبقات: (a) للفحص السنوي (Annual inspection)، و(b) لفحص 100 ساعة. ثم تقول (c) إن هذين الشرطين لا يلزمان طائرة تُفحص وفق (d) أو (e). و(d) هي الفحص التدريجي، ويجوز لأي مالك أن يختاره إن استوفى شروطه.\n\nأما (e) فتخص الطائرات الكبيرة، والطائرات متعددة المحركات النفاثة أو التوربينية المروحية، والمروحيات التوربينية، وتلزمها باختيار برنامج فحص (Inspection program, ATA 05) من خيارات (f): برنامج فحص مستمر يستعمله مشغّل تجاري، أو برنامج معتمد لمشغّل تحت Part 135، أو برنامج الفحص الحالي الذي يوصي به المصنّع، أو برنامج يضعه المالك وتعتمده السلطة. لذلك لا تنطبق (e) و(f) مباشرة على طائرة 172S ذات المحرك المكبسي الواحد.",
+   "text_en": "Section 91.409 is built in layers: (a) covers the annual inspection, and (b) the 100-hour inspection. Then (c) says these two requirements do not apply to an aircraft inspected under (d) or (e). Paragraph (d) is the progressive inspection, and any owner may choose it if its conditions are met.\n\nParagraph (e), on the other hand, covers large airplanes, turbojet and turbopropeller multiengine airplanes, and turbine-powered rotorcraft, and requires them to select an inspection program (ATA 05) from the options in (f): a continuous airworthiness inspection program used by a commercial operator, an approved program of an operator under Part 135, the current inspection program recommended by the manufacturer, or a program the owner develops and the authority approves. That is why (e) and (f) do not apply directly to the single-engine piston 172S."
   },
   {
    "type": "text",
    "heading": "شروط الفحص التدريجي",
-   "text": "يطلب المالك أو المشغّل البرنامج كتابةً من مكتب السلطة المحلي، ويوفّر:\n\nمشرفاً على الفحص أو منفّذاً له: حامل تفويض الفحص (Inspection Authorization)، أو محطة إصلاح هياكل معتمدة، أو المصنّع.\n\nدليل إجراءات فحص حالياً ومفهوماً للطيارين والفنيين، فيه شرح البرنامج واستمرارية المسؤولية والتقارير والسجلات والمراجع الفنية، وجدول يحدد فترات الفحوص بالساعات أو بالأيام مع تعليمات لتجاوز الموعد بمهلة محدودة في الطريق إلى مكان الفحص ولتعديل الفترات حسب الخبرة، ونماذج للفحص والتقارير والسجلات.\n\nمكاناً ومعدات كافية للفك والفحص، ومعلومات فنية حالية للطائرة.\n\nويجب أن يغطي البرنامج فحصاً كاملاً للطائرة خلال كل {{fact:reg.progressive_cycle_months}}، منسجماً مع توصيات المصنّع وخبرة التشغيل ونوعه، وأن تبقى الطائرة في كل وقت صالحة للطيران ومطابقة لصحيفة بيانات شهادة النوع (TCDS) وتوجيهات الصلاحية (Airworthiness Directive)."
+   "heading_en": "Conditions of a progressive inspection",
+   "text": "يطلب المالك أو المشغّل البرنامج كتابةً من مكتب السلطة المحلي، ويوفّر:\n\nمشرفاً على الفحص أو منفّذاً له: حامل تفويض الفحص (Inspection Authorization)، أو محطة إصلاح هياكل معتمدة، أو المصنّع.\n\nدليل إجراءات فحص حالياً ومفهوماً للطيارين والفنيين، فيه شرح البرنامج واستمرارية المسؤولية والتقارير والسجلات والمراجع الفنية، وجدول يحدد فترات الفحوص بالساعات أو بالأيام مع تعليمات لتجاوز الموعد بمهلة محدودة في الطريق إلى مكان الفحص ولتعديل الفترات حسب الخبرة، ونماذج للفحص والتقارير والسجلات.\n\nمكاناً ومعدات كافية للفك والفحص، ومعلومات فنية حالية للطائرة.\n\nويجب أن يغطي البرنامج فحصاً كاملاً للطائرة خلال كل {{fact:reg.progressive_cycle_months}}، منسجماً مع توصيات المصنّع وخبرة التشغيل ونوعه، وأن تبقى الطائرة في كل وقت صالحة للطيران ومطابقة لصحيفة بيانات شهادة النوع (TCDS) وتوجيهات الصلاحية (Airworthiness Directive).",
+   "text_en": "The owner or operator requests the program in writing from the local office of the authority, and provides:\n\nA supervisor or performer of the inspection: the holder of an Inspection Authorization, a certificated airframe repair station, or the manufacturer.\n\nA current inspection procedures manual that pilots and mechanics can readily understand, containing an explanation of the program, the continuity of responsibility, reports and records, and technical references; a schedule that sets the inspection intervals in hours or days, with instructions for exceeding an interval by a limited allowance on the way to the place of inspection and for adjusting intervals based on experience; and the forms for inspections, reports and records.\n\nEnough facilities and equipment for disassembly and inspection, and current technical information for the aircraft.\n\nThe program must cover a complete inspection of the aircraft within each {{fact:reg.progressive_cycle_months}}, consistent with the manufacturer's recommendations, operating experience and the kind of operation, and the aircraft must remain airworthy at all times and conform to its type certificate data sheet (TCDS) and the applicable airworthiness directives."
   },
   {
    "type": "text",
    "heading": "روتيني وتفصيلي",
-   "text": "عند بدء البرنامج تُفحص الطائرة فحصاً كاملاً، ثم تتوالى الفحوص حسب الجدول. الفحص الروتيني (Routine inspection, ATA 05) نظر وفحص للطائرة وأجهزتها ومكوناتها وأنظمتها بلا فك قدر الإمكان. والفحص التفصيلي (Detailed inspection, ATA 05) فحص شامل مع الفك اللازم، وعَمرة المكوّن تُعد فحصاً تفصيلياً له. وإن كانت الطائرة بعيدة عن قاعدتها، فيجوز لفني مؤهل أو محطة إصلاح أو المصنّع إجراء الفحص بإجراءات البرنامج ونماذجه."
+   "heading_en": "Routine and detailed",
+   "text": "عند بدء البرنامج تُفحص الطائرة فحصاً كاملاً، ثم تتوالى الفحوص حسب الجدول. الفحص الروتيني (Routine inspection, ATA 05) نظر وفحص للطائرة وأجهزتها ومكوناتها وأنظمتها بلا فك قدر الإمكان. والفحص التفصيلي (Detailed inspection, ATA 05) فحص شامل مع الفك اللازم، وعَمرة المكوّن تُعد فحصاً تفصيلياً له. وإن كانت الطائرة بعيدة عن قاعدتها، فيجوز لفني مؤهل أو محطة إصلاح أو المصنّع إجراء الفحص بإجراءات البرنامج ونماذجه.",
+   "text_en": "When the program begins, the aircraft is given a complete inspection, and inspections then follow one another according to the schedule. A routine inspection (ATA 05) is a visual examination and check of the aircraft, its appliances, components and systems, with as little disassembly as practicable. A detailed inspection (ATA 05) is a thorough examination with whatever disassembly is necessary, and an overhaul of a component counts as a detailed inspection of that component. If the aircraft is away from its base, a qualified mechanic, a repair station or the manufacturer may perform the inspection using the program's procedures and forms."
   },
   {
    "type": "diagram",
    "diagram": "inspection_groups",
-   "caption": "البرنامج التدريجي يوزّع مجموعات الفحص نفسها على زيارات أقصر، وتكتمل الدورة بفحص كل المجموعات."
+   "caption": "البرنامج التدريجي يوزّع مجموعات الفحص نفسها على زيارات أقصر، وتكتمل الدورة بفحص كل المجموعات.",
+   "caption_en": "A progressive program spreads the same inspection groups across shorter visits, and the cycle is complete once every group has been inspected."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مناطق قد يوزّعها البرنامج على مراحل مختلفة",
-   "parts": ["wing", "fuselage", "engine_io360", "main_gear_strut"],
+   "label_en": "Show on the aircraft: areas the program may spread across different phases",
+   "parts": [
+    "wing",
+    "fuselage",
+    "engine_io360",
+    "main_gear_strut"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "برنامج المصنّع لطائرة 172",
-   "text": "يقترح دليل الصيانة (Maintenance Manual, ATA 05) من المصنّع لطائرات 172 خيارات للفحص، منها الفحص السنوي وفحص 100 ساعة التقليديان، وبرنامج تدريجي يقسّم العمل إلى عمليات تتكرر بفترات ثابتة حتى تكتمل الدورة. واستعمال هذا البرنامج لطائرة تُشغَّل تحت Part 91 لا يعفي من شروط (d): الطلب الكتابي، والمشرف المؤهل، والدليل والسجلات. وفترات العمليات تُؤخذ من المراجعة الحالية للدليل، لا من الذاكرة."
+   "heading_en": "The manufacturer's program for the 172",
+   "text": "يقترح دليل الصيانة (Maintenance Manual, ATA 05) من المصنّع لطائرات 172 خيارات للفحص، منها الفحص السنوي وفحص 100 ساعة التقليديان، وبرنامج تدريجي يقسّم العمل إلى عمليات تتكرر بفترات ثابتة حتى تكتمل الدورة. واستعمال هذا البرنامج لطائرة تُشغَّل تحت Part 91 لا يعفي من شروط (d): الطلب الكتابي، والمشرف المؤهل، والدليل والسجلات. وفترات العمليات تُؤخذ من المراجعة الحالية للدليل، لا من الذاكرة.",
+   "text_en": "The manufacturer's Maintenance Manual (ATA 05) for the 172 offers inspection options, among them the traditional annual and 100-hour inspections, and a progressive program that divides the work into operations repeated at fixed intervals until the cycle is complete. Using this program for an aircraft operated under Part 91 does not exempt it from the conditions of (d): the written request, the qualified supervisor, and the manual and records. The operation intervals are taken from the current revision of the manual, not from memory."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عداد ساعات التشغيل الذي تُتابع به فترات مراحل البرنامج",
+   "label_en": "Show in the cockpit: the hour meter used to track the program's phase intervals",
    "panel": "nxi",
-   "hotspots": ["hour_meter"]
+   "hotspots": [
+    "hour_meter"
+   ]
   },
   {
    "type": "text",
    "heading": "الخروج من البرنامج",
-   "text": "إن أوقف المالك البرنامج يبلّغ مكتب السلطة كتابةً فوراً. بعدها يستحق الفحص السنوي خلال {{fact:reg.annual_months}} من آخر فحص كامل للطائرة ضمن البرنامج، ويستحق فحص 100 ساعة، إن لزم، خلال {{fact:reg.hundred_hour}} من ذلك الفحص الكامل. والفحص الكامل فحص تفصيلي للطائرة وكل مكوناتها وفق البرنامج؛ أما فحص روتيني مع فحص تفصيلي لبعض المكونات فليس فحصاً كاملاً."
+   "heading_en": "Leaving the program",
+   "text": "إن أوقف المالك البرنامج يبلّغ مكتب السلطة كتابةً فوراً. بعدها يستحق الفحص السنوي خلال {{fact:reg.annual_months}} من آخر فحص كامل للطائرة ضمن البرنامج، ويستحق فحص 100 ساعة، إن لزم، خلال {{fact:reg.hundred_hour}} من ذلك الفحص الكامل. والفحص الكامل فحص تفصيلي للطائرة وكل مكوناتها وفق البرنامج؛ أما فحص روتيني مع فحص تفصيلي لبعض المكونات فليس فحصاً كاملاً.",
+   "text_en": "If the owner discontinues the program, the owner notifies the authority's office in writing immediately. After that, the annual inspection is due within {{fact:reg.annual_months}} after the aircraft's last complete inspection under the program, and the 100-hour inspection, if required, is due within {{fact:reg.hundred_hour}} after that complete inspection. A complete inspection is a detailed inspection of the aircraft and all its components under the program; a routine inspection together with a detailed inspection of some components is not a complete inspection."
   },
   {
    "type": "steps",
    "title": "إعداد برنامج تدريجي لأسطول مدرسة",
+   "title_en": "Setting up a progressive program for a school fleet",
    "items": [
     "اتخذ برنامج المصنّع الحالي أساساً، وكيّفه مع نوع التشغيل.",
     "عيّن مشرفاً يحمل تفويض الفحص أو محطة إصلاح مؤهلة.",
@@ -74,34 +106,52 @@
     "قدّم الطلب الكتابي للسلطة.",
     "ابدأ بفحص كامل لكل طائرة.",
     "تابع المراحل بالعداد والتقويم، ودوّن كل مرحلة بقيد فحص، وعدّل الفترات عبر الإجراء المكتوب فقط."
+   ],
+   "items_en": [
+    "Take the manufacturer's current program as the basis, and adapt it to the kind of operation.",
+    "Appoint a supervisor who holds an Inspection Authorization, or a qualified repair station.",
+    "Write the procedures manual, the schedule and the forms.",
+    "Submit the written request to the authority.",
+    "Start with a complete inspection of each aircraft.",
+    "Track the phases by hour meter and calendar, record each phase with an inspection entry, and change intervals only through the written procedure."
    ]
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "المرحلة ليست فحصاً سنوياً",
-   "text": "لا تُوصف طائرة بأنها «خرجت من فحص سنوي» لأنها أنهت مرحلة. وعند بيع طائرة من برنامج تدريجي إلى مالك لا يتابعه، تتحدد مواعيد الفحص من آخر فحص كامل، فقد يكون الفحص السنوي أقرب مما يظن المشتري."
+   "title_en": "A phase is not an annual inspection",
+   "text": "لا تُوصف طائرة بأنها «خرجت من فحص سنوي» لأنها أنهت مرحلة. وعند بيع طائرة من برنامج تدريجي إلى مالك لا يتابعه، تتحدد مواعيد الفحص من آخر فحص كامل، فقد يكون الفحص السنوي أقرب مما يظن المشتري.",
+   "text_en": "An aircraft is not described as \"fresh out of an annual\" because it has finished a phase. And when an aircraft on a progressive program is sold to an owner who does not continue it, the inspection due dates are set from the last complete inspection, so the annual inspection may be closer than the buyer thinks."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن طائرة 172S تختار برنامج المصنّع بموجب (f) دون شروط (d).\n\nثانياً: بدء البرنامج دون فحص كامل أولي.\n\nثالثاً: تعديل فترات المراحل دون إجراء مكتوب.\n\nرابعاً: حساب الفحص السنوي بعد الخروج من البرنامج من آخر مرحلة روتينية."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن طائرة 172S تختار برنامج المصنّع بموجب (f) دون شروط (d).\n\nثانياً: بدء البرنامج دون فحص كامل أولي.\n\nثالثاً: تعديل فترات المراحل دون إجراء مكتوب.\n\nرابعاً: حساب الفحص السنوي بعد الخروج من البرنامج من آخر مرحلة روتينية.",
+   "text_en": "First: believing that a 172S can choose the manufacturer's program under (f) without the conditions of (d).\n\nSecond: starting the program without an initial complete inspection.\n\nThird: changing phase intervals without a written procedure.\n\nFourth: counting the annual inspection after leaving the program from the last routine phase."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "الفحص التدريجي وبرامج 91.409 من نموذج FAA. سلطة الطيران المدني العراقية قد تطلب برنامج صيانة تعتمده هي لكل طائرة أو مشغّل، فارجع إلى أنظمتها قبل اعتماد أي برنامج."
+   "title_en": "Outside the United States",
+   "text": "الفحص التدريجي وبرامج 91.409 من نموذج FAA. سلطة الطيران المدني العراقية قد تطلب برنامج صيانة تعتمده هي لكل طائرة أو مشغّل، فارجع إلى أنظمتها قبل اعتماد أي برنامج.",
+   "text_en": "The progressive inspection and the programs of 91.409 follow the FAA model. The Iraqi Civil Aviation Authority may require a maintenance program that it approves itself for each aircraft or operator, so refer to its regulations before adopting any program."
   },
   {
    "type": "check",
    "q_ar": "طائرة في برنامج تدريجي أُجري لها فحص روتيني وفحص تفصيلي لمحركها فقط، ثم أوقف المالك البرنامج. من أي فحص يُحسب الفحص السنوي التالي؟",
-   "a_ar": "من آخر فحص كامل للطائرة ضمن البرنامج، لا من هذه المرحلة، لأن فحصاً روتينياً مع فحص تفصيلي لبعض المكونات ليس فحصاً كاملاً."
+   "q_en": "An aircraft on a progressive program was given a routine inspection and a detailed inspection of its engine only, and then the owner discontinued the program. From which inspection is the next annual inspection counted?",
+   "a_ar": "من آخر فحص كامل للطائرة ضمن البرنامج، لا من هذه المرحلة، لأن فحصاً روتينياً مع فحص تفصيلي لبعض المكونات ليس فحصاً كاملاً.",
+   "a_en": "From the aircraft's last complete inspection under the program, not from this phase, because a routine inspection together with a detailed inspection of some components is not a complete inspection."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفحص التدريجي يوزّع الفحص على مراحل بشرط مشرف مؤهل ودليل وجدول وطلب كتابي ودورة كاملة في المدة المحددة. وبرامج (e) و(f) للطائرات الكبيرة والتوربينية، أما 172S فتستعمل برنامج مصنّعها من خلال (d). وعند الخروج من البرنامج تُحسب المواعيد من آخر فحص كامل."
+   "heading_en": "Summary",
+   "text": "الفحص التدريجي يوزّع الفحص على مراحل بشرط مشرف مؤهل ودليل وجدول وطلب كتابي ودورة كاملة في المدة المحددة. وبرامج (e) و(f) للطائرات الكبيرة والتوربينية، أما 172S فتستعمل برنامج مصنّعها من خلال (d). وعند الخروج من البرنامج تُحسب المواعيد من آخر فحص كامل.",
+   "text_en": "A progressive inspection spreads the inspection over phases, provided there is a qualified supervisor, a manual, a schedule, a written request, and a complete cycle within the set period. The programs of (e) and (f) are for large and turbine aircraft, while the 172S uses its manufacturer's program through (d). When the program is discontinued, the due dates are counted from the last complete inspection."
   }
  ],
  "key_terms": [
@@ -121,68 +171,121 @@
   "reg.annual_months",
   "reg.hundred_hour"
  ],
- "parts": ["wing", "fuselage", "engine_io360", "main_gear_strut"],
- "cockpit": ["hour_meter"],
+ "parts": [
+  "wing",
+  "fuselage",
+  "engine_io360",
+  "main_gear_strut"
+ ],
+ "cockpit": [
+  "hour_meter"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا لا تنطبق الفقرة 91.409(f) مباشرة على طائرة 172S خاصة؟",
+   "q_en": "Why does section 91.409(f) not apply directly to a private 172S?",
    "choices_ar": [
     "لأن 172S لا تحتاج أي فحص دوري",
     "لأن (f) تخص الطائرات التجريبية فقط",
     "لأن (f) تخص الطائرات المستعملة في التدريب فقط",
     "لأن (e) و(f) تخصان الطائرات الكبيرة ومتعددة المحركات التوربينية والمروحيات التوربينية"
    ],
+   "choices_en": [
+    "Because the 172S does not need any periodic inspection",
+    "Because (f) covers experimental aircraft only",
+    "Because (f) covers aircraft used for training only",
+    "Because (e) and (f) cover large airplanes, turbine multiengine airplanes and turbine-powered rotorcraft"
+   ],
    "answer": 3,
-   "explain_ar": "خيارات (f) لمن تلزمه (e)، وهي لا تشمل طائرة بمحرك مكبسي واحد. لذلك يُستعمل برنامج المصنّع التدريجي لطائرة 172S من خلال (d)."
+   "explain_ar": "خيارات (f) لمن تلزمه (e)، وهي لا تشمل طائرة بمحرك مكبسي واحد. لذلك يُستعمل برنامج المصنّع التدريجي لطائرة 172S من خلال (d).",
+   "explain_en": "The options of (f) are for those that (e) applies to, and these do not include a single-engine piston airplane. That is why the manufacturer's progressive program is used for the 172S through (d)."
   },
   {
    "q_ar": "من يجوز له الإشراف على الفحص التدريجي أو إجراؤه؟",
+   "q_en": "Who may supervise or perform a progressive inspection?",
    "choices_ar": [
     "حامل تفويض فحص، أو محطة إصلاح هياكل معتمدة، أو المصنّع",
     "أي طيار يملك الطائرة",
     "فني صيانة بتأهيل المحرك وحده",
     "مدرّب الطيران في المدرسة"
    ],
+   "choices_en": [
+    "The holder of an Inspection Authorization, a certificated airframe repair station, or the manufacturer",
+    "Any pilot who owns the aircraft",
+    "A mechanic with only the powerplant rating",
+    "The school's flight instructor"
+   ],
    "answer": 0,
-   "explain_ar": "الفقرة 91.409(d) تحدد هذه الجهات الثلاث فقط للإشراف على البرنامج أو إجرائه."
+   "explain_ar": "الفقرة 91.409(d) تحدد هذه الجهات الثلاث فقط للإشراف على البرنامج أو إجرائه.",
+   "explain_en": "Section 91.409(d) names only these three to supervise or perform the program."
   },
   {
    "q_ar": "ما الفرق بين الفحص الروتيني والفحص التفصيلي في البرنامج التدريجي؟",
+   "q_en": "What is the difference between a routine inspection and a detailed inspection in a progressive program?",
    "choices_ar": [
     "الروتيني يجريه الطيار والتفصيلي يجريه الفني",
     "الروتيني للمحرك فقط والتفصيلي للهيكل فقط",
     "الروتيني نظر وفحص بلا فك قدر الإمكان، والتفصيلي فحص شامل مع الفك اللازم",
     "لا فرق إلا في طول المدة"
    ],
+   "choices_en": [
+    "The routine inspection is done by the pilot and the detailed one by the mechanic",
+    "The routine inspection is for the engine only and the detailed one for the airframe only",
+    "The routine inspection is a visual examination and check with as little disassembly as practicable; the detailed inspection is a thorough examination with the necessary disassembly",
+    "There is no difference except in how long it takes"
+   ],
    "answer": 2,
-   "explain_ar": "التعريفان يفرّقان بعمق الفحص ودرجة الفك، لا بمن يجريه ولا بنوع القطعة."
+   "explain_ar": "التعريفان يفرّقان بعمق الفحص ودرجة الفك، لا بمن يجريه ولا بنوع القطعة.",
+   "explain_en": "The two definitions differ in the depth of the inspection and the degree of disassembly, not in who performs it or the kind of part."
   },
   {
    "q_ar": "أوقف المشغّل البرنامج التدريجي لطائرته. متى يستحق الفحص السنوي؟",
+   "q_en": "The operator discontinued the progressive program for their aircraft. When is the annual inspection due?",
    "choices_ar": [
     "فوراً قبل أي رحلة",
     "خلال {{fact:reg.annual_months}} من آخر فحص كامل للطائرة ضمن البرنامج",
     "خلال {{fact:reg.annual_months}} من آخر مرحلة روتينية",
     "لا يستحق ما دامت المراحل مسجلة"
    ],
+   "choices_en": [
+    "Immediately, before any flight",
+    "Within {{fact:reg.annual_months}} after the aircraft's last complete inspection under the program",
+    "Within {{fact:reg.annual_months}} after the last routine phase",
+    "It is not due as long as the phases are recorded"
+   ],
    "answer": 1,
-   "explain_ar": "المرجع هو آخر فحص كامل، لأن المراحل وحدها لا تغطي الطائرة كلها."
+   "explain_ar": "المرجع هو آخر فحص كامل، لأن المراحل وحدها لا تغطي الطائرة كلها.",
+   "explain_en": "The reference is the last complete inspection, because the phases alone do not cover the whole aircraft."
   },
   {
    "q_ar": "خلال أي مدة يجب أن يكتمل الفحص الكامل للطائرة في البرنامج التدريجي حسب 91.409(d)؟",
+   "q_en": "Within what period must the complete inspection of the aircraft be completed in a progressive program under 91.409(d)?",
    "choices_ar": [
     "خلال كل {{fact:reg.hundred_hour}} من الوقت في الخدمة فقط",
     "حسب ما يختاره المالك",
     "لا حد ما دامت المراحل تتوالى",
     "خلال كل {{fact:reg.progressive_cycle_months}}"
    ],
+   "choices_en": [
+    "Within each {{fact:reg.hundred_hour}} of time in service only",
+    "Whatever the owner chooses",
+    "There is no limit as long as the phases keep following one another",
+    "Within each {{fact:reg.progressive_cycle_months}}"
+   ],
    "answer": 3,
-   "explain_ar": "اللائحة تشترط اكتمال الفحص الكامل خلال هذه المدة. وقد يضيف برنامج المصنّع حداً بالساعات، لكن الحد التقويمي في اللائحة قائم دائماً."
+   "explain_ar": "اللائحة تشترط اكتمال الفحص الكامل خلال هذه المدة. وقد يضيف برنامج المصنّع حداً بالساعات، لكن الحد التقويمي في اللائحة قائم دائماً.",
+   "explain_en": "The regulation requires the complete inspection to be completed within this period. The manufacturer's program may add a limit in hours, but the calendar limit in the regulation always applies."
   }
  ],
  "sources": [
-  {"id": "91.409", "loc": "(c)(d)(e)(f)"},
-  {"id": "GEN", "loc": "Chapter 10"}
+  {
+   "id": "91.409",
+   "loc": "(c)(d)(e)(f)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

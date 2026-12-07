@@ -6,7 +6,10 @@
  "order": 14,
  "title_ar": "مجموعة جهاز الهبوط",
  "title_en": "Landing gear group",
- "ata": ["05", "32"],
+ "ata": [
+  "05",
+  "32"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,26 +18,39 @@
   "أن يطبّق فحص العجلات ومحاملها والإطارات والمكابح باستخدام قيم دليل المعلومات.",
   "أن يتبع احتياطات السلامة عند فك العجلات وخدمة الإطارات والدعامة الأمامية."
  ],
+ "objectives_en": [
+  "List the items of the landing gear group in Appendix D of Part 43 and identify those that do not apply to the 172S.",
+  "Apply the inspection of the main gear struts, the nose strut, the fork and the shimmy damper.",
+  "Apply the inspection of the wheels and their bearings, the tires and the brakes using the Information Manual values.",
+  "Follow the safety precautions when removing wheels and servicing the tires and the nose strut."
+ ],
  "summary_ar": "ما الذي تطلبه الفقرة (e) من الملحق D لفحص جهاز الهبوط في الفحص السنوي وفحص 100 ساعة، وكيف يطبّقه المهندس على جهاز هبوط سيسنا 172S الثابت: الدعامات، والدعامة الأمامية، والتوجيه، والعجلات، والإطارات، والمكابح.",
+ "summary_en": "What paragraph (e) of Appendix D requires for inspecting the landing gear in an annual or 100-hour inspection, and how the engineer applies it to the fixed landing gear of the Cessna 172S: the struts, the nose strut, steering, wheels, tires and brakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم جهاز الهبوط؟",
-   "text": "طائرة التدريب تهبط مرات كثيرة في اليوم، وبعض هذه الهبوطات قاسٍ. كل هبوط يحمّل جهاز الهبوط (Landing gear, ATA 32) حملاً جديداً، والشق الذي يبدأ صغيراً عند نقطة تثبيت دعامة أو في شوكة العجلة الأمامية قد يكبر حتى تنهار الدعامة على المدرج. لذلك خُصصت له مجموعة كاملة في الفحص السنوي (Annual inspection) وفحص 100 ساعة."
+   "heading_en": "Why does the landing gear matter?",
+   "text": "طائرة التدريب تهبط مرات كثيرة في اليوم، وبعض هذه الهبوطات قاسٍ. كل هبوط يحمّل جهاز الهبوط (Landing gear, ATA 32) حملاً جديداً، والشق الذي يبدأ صغيراً عند نقطة تثبيت دعامة أو في شوكة العجلة الأمامية قد يكبر حتى تنهار الدعامة على المدرج. لذلك خُصصت له مجموعة كاملة في الفحص السنوي (Annual inspection) وفحص 100 ساعة.",
+   "text_en": "A training aircraft lands many times a day, and some of those landings are hard. Every landing puts a new load on the landing gear (ATA 32), and a crack that starts small at a strut attachment point or in the nose wheel fork can grow until the strut collapses on the runway. That is why it has a whole group of its own in the annual inspection and the 100-hour inspection."
   },
   {
    "type": "text",
    "heading": "جهاز هبوط 172S باختصار",
-   "text": "جهاز هبوط 172S ثابت بثلاث عجلات. العجلتان الرئيسيتان على دعامتين من فولاذ نابضي تمتصان الصدمة بانثنائهما. والعجلة الأمامية على دعامة ممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والزيت.\n\nتوجيه العجلة الأمامية يأتي من الدواسات عبر نابض التوجيه (Steering bungee, ATA 32)، نحو {{fact:steer.bungee_deg}} لكل جهة، ويصل حتى {{fact:steer.diff_brake_deg}} بالفرملة التفاضلية. ومعه مخمد الاهتزاز (Shimmy damper, ATA 32) الذي يمنع العجلة من الاهتزاز السريع يميناً ويساراً. أما المكبح القرصي (Disc brake, ATA 32) فيعمل بسائل هيدروليكي تدفعه أسطوانات رئيسية يضغطها الطيار بأعلى الدواسات."
+   "heading_en": "The 172S landing gear in brief",
+   "text": "جهاز هبوط 172S ثابت بثلاث عجلات. العجلتان الرئيسيتان على دعامتين من فولاذ نابضي تمتصان الصدمة بانثنائهما. والعجلة الأمامية على دعامة ممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والزيت.\n\nتوجيه العجلة الأمامية يأتي من الدواسات عبر نابض التوجيه (Steering bungee, ATA 32)، نحو {{fact:steer.bungee_deg}} لكل جهة، ويصل حتى {{fact:steer.diff_brake_deg}} بالفرملة التفاضلية. ومعه مخمد الاهتزاز (Shimmy damper, ATA 32) الذي يمنع العجلة من الاهتزاز السريع يميناً ويساراً. أما المكبح القرصي (Disc brake, ATA 32) فيعمل بسائل هيدروليكي تدفعه أسطوانات رئيسية يضغطها الطيار بأعلى الدواسات.",
+   "text_en": "The 172S has fixed tricycle landing gear. The two main wheels are on spring-steel struts that absorb shock by flexing. The nose wheel is on an air-oil shock strut (ATA 32).\n\nNose wheel steering comes from the rudder pedals through the steering bungee (ATA 32), about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} with differential braking. With it is the shimmy damper (ATA 32), which keeps the wheel from oscillating rapidly left and right. The disc brakes (ATA 32) work with hydraulic fluid pushed by master cylinders that the pilot presses with the tops of the pedals."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
-   "caption": "جهاز هبوط 172S الثابت: دعامتان رئيسيتان نابضيتان، ودعامة أمامية بالهواء والزيت، والتوجيه والمكابح."
+   "caption": "جهاز هبوط 172S الثابت: دعامتان رئيسيتان نابضيتان، ودعامة أمامية بالهواء والزيت، والتوجيه والمكابح.",
+   "caption_en": "The fixed landing gear of the 172S: two spring main struts, an air-oil nose strut, steering and brakes."
   },
   {
    "type": "steps",
    "title": "بنود الفقرة (e) بصياغة مكيّفة",
+   "title_en": "The items of paragraph (e), in adapted wording",
    "items": [
     "كل الوحدات: سوء الحالة وضعف التثبيت.",
     "أجهزة امتصاص الصدمات: مستوى السائل غير الصحيح.",
@@ -46,54 +62,92 @@
     "الإطارات: الاهتراء والقطوع.",
     "المكابح: الضبط غير الصحيح.",
     "العوامات والزلاجات: ضعف التثبيت والعيوب الظاهرة."
+   ],
+   "items_en": [
+    "All units: poor condition and insecurity of attachment.",
+    "Shock absorbing devices: improper fluid level.",
+    "Linkages, trusses and members: undue or excessive wear, fatigue and distortion.",
+    "Retracting and locking mechanism: improper operation.",
+    "Hydraulic lines: leakage.",
+    "Electrical system: chafing of wiring and improper operation of switches.",
+    "Wheels: cracks, defects and condition of bearings.",
+    "Tires: wear and cuts.",
+    "Brakes: improper adjustment.",
+    "Floats and skis: insecure attachment and obvious or apparent defects."
    ]
   },
   {
    "type": "text",
-   "text": "عبارة «حيث ينطبق» تُسقط في 172S آلية السحب والقفل، لأن جهاز الهبوط ثابت، وتُسقط العوامات والزلاجات إلا إن رُكّبت بتعديل معتمد. والبند الكهربائي ينطبق على أي أسلاك تمر في منطقة جهاز الهبوط. أما البقية فتنطبق كلها. ولوائح FAA هنا نموذج مرجعي، والملزم أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية."
+   "text": "عبارة «حيث ينطبق» تُسقط في 172S آلية السحب والقفل، لأن جهاز الهبوط ثابت، وتُسقط العوامات والزلاجات إلا إن رُكّبت بتعديل معتمد. والبند الكهربائي ينطبق على أي أسلاك تمر في منطقة جهاز الهبوط. أما البقية فتنطبق كلها. ولوائح FAA هنا نموذج مرجعي، والملزم أنظمة سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية.",
+   "text_en": "On the 172S, the phrase \"as applicable\" drops the retracting and locking mechanism, because the landing gear is fixed, and drops floats and skis unless they have been installed under an approved alteration. The electrical item applies to any wiring that runs through the landing gear area. All the rest apply. The FAA regulations here are a reference model; what is binding are the regulations of the local aviation authority, such as the Iraqi Civil Aviation Authority."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدعامات والشوكة ونابض التوجيه ومخمد الاهتزاز والعجلات والمكابح",
-   "parts": ["main_gear_strut", "nose_gear_strut", "nose_gear_fork", "steering_bungee", "shimmy_damper", "main_wheel_tire", "nose_wheel_tire", "disc_brake"],
+   "label_en": "Show on the aircraft: the struts, the fork, the steering bungee, the shimmy damper, the wheels and the brakes",
+   "parts": [
+    "main_gear_strut",
+    "nose_gear_strut",
+    "nose_gear_fork",
+    "steering_bungee",
+    "shimmy_damper",
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "disc_brake"
+   ],
    "mode": "explode"
   },
   {
    "type": "text",
    "heading": "الدعامات والشوكة",
-   "text": "افحص الدعامتين الرئيسيتين على طولهما، وخصوصاً عند نقاط تثبيتهما بالجسم وعند المحور: الشقوق، والتآكل تحت الطلاء، والصدأ عند الحواف. وقد نشرت سلطة أستراليا نشرات عن تآكل وتشقق مجموعات جهاز الهبوط الرئيسي في طائرات سيسنا، وعن شوكات العجلة الأمامية. ومن علامات الهبوط القاسي تجعّد القشرة قرب نقاط التثبيت، واهتراء الإطار غير المتساوي الذي يدل على اختلال المحاذاة. قيم المحاذاة من دليل الصيانة.\n\nفي الدعامة الأمامية افحص الجزء المصقول من الأسطوانة الداخلية: الخدوش والتآكل والتسرب عند الحشوات. تُخدم بسائل {{fact:fluid.hydraulic}} وبالهواء، وضغطها حسب دليل المعلومات {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية، ومستوى السائل يُفحص بالطريقة التي يحددها دليل الصيانة. ثم افحص الشوكة ووصلات التوجيه ومخمد الاهتزاز: التسرب، والارتخاء، والحركة الحرة الزائدة."
+   "heading_en": "Struts and fork",
+   "text": "افحص الدعامتين الرئيسيتين على طولهما، وخصوصاً عند نقاط تثبيتهما بالجسم وعند المحور: الشقوق، والتآكل تحت الطلاء، والصدأ عند الحواف. وقد نشرت سلطة أستراليا نشرات عن تآكل وتشقق مجموعات جهاز الهبوط الرئيسي في طائرات سيسنا، وعن شوكات العجلة الأمامية. ومن علامات الهبوط القاسي تجعّد القشرة قرب نقاط التثبيت، واهتراء الإطار غير المتساوي الذي يدل على اختلال المحاذاة. قيم المحاذاة من دليل الصيانة.\n\nفي الدعامة الأمامية افحص الجزء المصقول من الأسطوانة الداخلية: الخدوش والتآكل والتسرب عند الحشوات. تُخدم بسائل {{fact:fluid.hydraulic}} وبالهواء، وضغطها حسب دليل المعلومات {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية، ومستوى السائل يُفحص بالطريقة التي يحددها دليل الصيانة. ثم افحص الشوكة ووصلات التوجيه ومخمد الاهتزاز: التسرب، والارتخاء، والحركة الحرة الزائدة.",
+   "text_en": "Inspect both main struts along their length, especially at their attachment points on the fuselage and at the axle: cracks, corrosion under the paint, and rust at the edges. Australia's aviation authority has published bulletins on corrosion and cracking of main landing gear assemblies on Cessna aircraft, and on nose wheel forks. Signs of a hard landing include wrinkled skin near the attachment points, and uneven tire wear that points to misalignment. Alignment values come from the Maintenance Manual.\n\nOn the nose strut, inspect the polished section of the inner cylinder for scratches, corrosion, and leaks at the seals. It is serviced with {{fact:fluid.hydraulic}} fluid and with air; according to the Information Manual its pressure is {{fact:strut.nose_pressure}} with no load on the nose wheel, and the fluid level is checked by the method the Maintenance Manual specifies. Then inspect the fork, the steering linkages and the shimmy damper for leaks, looseness and excessive free play."
   },
   {
    "type": "text",
    "heading": "العجلات والإطارات والمكابح",
-   "text": "حسب دليل المعلومات، الإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، والرئيسي مقاسه {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}. قس الضغط والإطار بارد. وافحص الإطارات: الاهتراء، والقطوع، والانتفاخات، والبقع المسطحة التي يتركها انزلاق العجلة وهي مفرملة.\n\nفي العجلات ابحث عن الشقوق في نصفي العجلة، وافحص محمل العجلة (Wheel bearing, ATA 32): يُنظّف ويُفحص بحثاً عن الحفر وتغيّر اللون من الحرارة، ثم يُشحّم حسب دليل الصيانة.\n\nوفي المكابح قارن سماكة البطانات والقرص بالحدود في الدليل، وابحث عن تشوه القرص وتآكله، وعن التسرب عند الكالبر والأسطوانات الرئيسية وخطوطها. وأزل أغطية العجلات الانسيابية، فقد تخفي طيناً أو حجارة أو شقوقاً."
+   "heading_en": "Wheels, tires and brakes",
+   "text": "حسب دليل المعلومات، الإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، والرئيسي مقاسه {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}. قس الضغط والإطار بارد. وافحص الإطارات: الاهتراء، والقطوع، والانتفاخات، والبقع المسطحة التي يتركها انزلاق العجلة وهي مفرملة.\n\nفي العجلات ابحث عن الشقوق في نصفي العجلة، وافحص محمل العجلة (Wheel bearing, ATA 32): يُنظّف ويُفحص بحثاً عن الحفر وتغيّر اللون من الحرارة، ثم يُشحّم حسب دليل الصيانة.\n\nوفي المكابح قارن سماكة البطانات والقرص بالحدود في الدليل، وابحث عن تشوه القرص وتآكله، وعن التسرب عند الكالبر والأسطوانات الرئيسية وخطوطها. وأزل أغطية العجلات الانسيابية، فقد تخفي طيناً أو حجارة أو شقوقاً.",
+   "text_en": "According to the Information Manual, the nose tire size is {{fact:tire.nose_size}} with a pressure of {{fact:tire.nose_pressure}}, and the main tire size is {{fact:tire.main_size}} with a pressure of {{fact:tire.main_pressure}}. Measure the pressure with the tire cold. Inspect the tires for wear, cuts, bulges, and the flat spots left when a wheel skids with the brake locked.\n\nOn the wheels, look for cracks in the two wheel halves, and inspect the wheel bearing (ATA 32): it is cleaned and examined for pitting and heat discoloration, then greased according to the Maintenance Manual.\n\nOn the brakes, compare the thickness of the linings and the disc with the limits in the manual, look for warping and corrosion of the disc, and for leaks at the caliper, the master cylinders and their lines. And remove the wheel fairings, because they may hide mud, stones or cracks."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض فرامل الوقوف الذي يُجرَّب مع فحص المكابح",
+   "label_en": "Show in the cockpit: the parking brake handle, which is tried along with the brake inspection",
    "panel": "nxi",
-   "hotspots": ["parking_brake"]
+   "hotspots": [
+    "parking_brake"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "فرّغ الإطار قبل فك العجلة",
-   "text": "العجلة المكوّنة من نصفين قد تنفصل بعنف إن فُكّت براغيها والإطار منفوخ. فرّغ الإطار تماماً قبل فك البراغي، ولا تقف في خط الإطار أثناء نفخه. وفرّغ ضغط الدعامة الأمامية قبل فك أي جزء منها. وارفع الطائرة فقط بالطريقة التي يحددها الدليل (انظر الدرس E021). هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد."
+   "title_en": "Deflate the tire before splitting the wheel",
+   "text": "العجلة المكوّنة من نصفين قد تنفصل بعنف إن فُكّت براغيها والإطار منفوخ. فرّغ الإطار تماماً قبل فك البراغي، ولا تقف في خط الإطار أثناء نفخه. وفرّغ ضغط الدعامة الأمامية قبل فك أي جزء منها. وارفع الطائرة فقط بالطريقة التي يحددها الدليل (انظر الدرس E021). هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
+   "text_en": "A two-piece wheel can separate violently if its bolts are removed while the tire is inflated. Deflate the tire completely before removing the bolts, and do not stand in line with the tire while inflating it. Release the pressure in the nose strut before removing any part of it. And jack the aircraft only by the method the manual specifies (see lesson E021). This lesson is for educational use; follow the approved Maintenance Manual."
   },
   {
    "type": "check",
    "q_ar": "الإطار الرئيسي الأيمن مهترئ على حافته الداخلية أكثر من الخارجية، والأيسر سليم. ماذا تستنتج؟",
-   "a_ar": "الاهتراء غير المتساوي قد يدل على اختلال محاذاة العجلة، وقد يكون أثراً لهبوط قاسٍ ثنى الدعامة. أفحص الدعامة ونقاط تثبيتها وأقيس المحاذاة بقيم دليل الصيانة، ولا أكتفي باستبدال الإطار."
+   "q_en": "The right main tire is worn more on its inner edge than on its outer edge, and the left one is fine. What do you conclude?",
+   "a_ar": "الاهتراء غير المتساوي قد يدل على اختلال محاذاة العجلة، وقد يكون أثراً لهبوط قاسٍ ثنى الدعامة. أفحص الدعامة ونقاط تثبيتها وأقيس المحاذاة بقيم دليل الصيانة، ولا أكتفي باستبدال الإطار.",
+   "a_en": "Uneven wear may point to wheel misalignment, and may be the result of a hard landing that bent the strut. I inspect the strut and its attachment points and measure the alignment against the Maintenance Manual values, and I do not just replace the tire."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: نفخ الإطار أو قياس ضغطه مباشرة بعد التاكسي والإطار ساخن.\n\nثانياً: الاكتفاء بالنظر إلى الدعامة الأمامية مضغوطة دون التحقق من مستوى السائل.\n\nثالثاً: فحص الدعامات من الخارج دون إزالة أغطية العجلات والنظر إلى نقاط التثبيت.\n\nرابعاً: استبدال إطار مهترئ دون البحث عن سبب اهترائه."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: نفخ الإطار أو قياس ضغطه مباشرة بعد التاكسي والإطار ساخن.\n\nثانياً: الاكتفاء بالنظر إلى الدعامة الأمامية مضغوطة دون التحقق من مستوى السائل.\n\nثالثاً: فحص الدعامات من الخارج دون إزالة أغطية العجلات والنظر إلى نقاط التثبيت.\n\nرابعاً: استبدال إطار مهترئ دون البحث عن سبب اهترائه.",
+   "text_en": "First: inflating a tire or measuring its pressure right after taxiing, while the tire is hot.\n\nSecond: settling for looking at the nose strut under pressure without checking the fluid level.\n\nThird: inspecting the struts from the outside without removing the wheel fairings and looking at the attachment points.\n\nFourth: replacing a worn tire without looking for the cause of its wear."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مجموعة جهاز الهبوط في 172S تعني دعامتين نابضيتين ودعامة أمامية بالهواء والزيت، وتوجيهاً ومخمداً، وعجلات ومحامل، وإطارات بضغوط محددة، ومكابح قرصية. افحص كل وحدة بحثاً عن الشقوق والتآكل والتسرب والاهتراء، وابحث عن سبب كل عيب، واعمل بقائمة تغطي الفقرة (e) على الأقل وبقيم دليل الصيانة."
+   "heading_en": "Summary",
+   "text": "مجموعة جهاز الهبوط في 172S تعني دعامتين نابضيتين ودعامة أمامية بالهواء والزيت، وتوجيهاً ومخمداً، وعجلات ومحامل، وإطارات بضغوط محددة، ومكابح قرصية. افحص كل وحدة بحثاً عن الشقوق والتآكل والتسرب والاهتراء، وابحث عن سبب كل عيب، واعمل بقائمة تغطي الفقرة (e) على الأقل وبقيم دليل الصيانة.",
+   "text_en": "The landing gear group on the 172S means two spring struts and an air-oil nose strut, steering and a damper, wheels and bearings, tires at specified pressures, and disc brakes. Inspect every unit for cracks, corrosion, leaks and wear, look for the cause of every defect, and work from a checklist that covers at least paragraph (e) and from the Maintenance Manual values."
   }
  ],
  "key_terms": [
@@ -134,66 +188,121 @@
  "quiz": [
   {
    "q_ar": "أي بند من بنود الفقرة (e) لا ينطبق على 172S بتجهيزها القياسي؟",
+   "q_en": "Which item of paragraph (e) does not apply to a 172S in its standard configuration?",
    "choices_ar": [
     "حالة محامل العجلات",
     "مستوى السائل في الدعامة الممتصة للصدمات",
     "آلية سحب جهاز الهبوط وقفله",
     "ضبط المكابح"
    ],
+   "choices_en": [
+    "Condition of the wheel bearings",
+    "Fluid level in the shock strut",
+    "The landing gear retracting and locking mechanism",
+    "Brake adjustment"
+   ],
    "answer": 2,
-   "explain_ar": "جهاز هبوط 172S ثابت لا يُسحب، فبند آلية السحب والقفل لا ينطبق. أما المحامل ومستوى سائل الدعامة الأمامية والمكابح فموجودة وتُفحص."
+   "explain_ar": "جهاز هبوط 172S ثابت لا يُسحب، فبند آلية السحب والقفل لا ينطبق. أما المحامل ومستوى سائل الدعامة الأمامية والمكابح فموجودة وتُفحص.",
+   "explain_en": "The 172S landing gear is fixed and does not retract, so the retracting and locking mechanism item does not apply. The bearings, the nose strut fluid level and the brakes are all present and are inspected."
   },
   {
    "q_ar": "متى تقيس ضغط الإطار لتقارنه بقيمة دليل المعلومات؟",
+   "q_en": "When do you measure tire pressure to compare it with the Information Manual value?",
    "choices_ar": [
     "والإطار بارد قبل التاكسي أو بعد أن يبرد",
     "مباشرة بعد الهبوط",
     "بعد التاكسي إلى الهنجر مباشرة",
     "في أي وقت، فالحرارة لا تؤثر في الضغط"
    ],
+   "choices_en": [
+    "With the tire cold, before taxiing or after it has cooled down",
+    "Right after landing",
+    "Right after taxiing to the hangar",
+    "At any time, because temperature does not affect pressure"
+   ],
    "answer": 0,
-   "explain_ar": "الهواء الساخن يتمدد فيرتفع الضغط. القياس على إطار ساخن يعطي قراءة أعلى من الحقيقة، وقد يدفعك لتفريغ إطار ضغطه صحيح."
+   "explain_ar": "الهواء الساخن يتمدد فيرتفع الضغط. القياس على إطار ساخن يعطي قراءة أعلى من الحقيقة، وقد يدفعك لتفريغ إطار ضغطه صحيح.",
+   "explain_en": "Hot air expands, so the pressure rises. Measuring a hot tire gives a reading higher than the real one, and may lead you to let air out of a tire whose pressure is correct."
   },
   {
    "q_ar": "ما وظيفة مخمد الاهتزاز في العجلة الأمامية؟",
+   "q_en": "What is the function of the shimmy damper on the nose wheel?",
    "choices_ar": [
     "امتصاص صدمة الهبوط الرأسية",
     "توجيه العجلة بالدواسات",
     "تبريد المكابح",
     "منع العجلة من الاهتزاز السريع يميناً ويساراً أثناء الدرج"
    ],
+   "choices_en": [
+    "Absorbing the vertical landing shock",
+    "Steering the wheel with the pedals",
+    "Cooling the brakes",
+    "Keeping the wheel from oscillating rapidly left and right while rolling"
+   ],
    "answer": 3,
-   "explain_ar": "صدمة الهبوط تمتصها الدعامة بالهواء والزيت، والتوجيه يأتي عبر نابض التوجيه. المخمد يقاوم التذبذب الجانبي السريع للعجلة الأمامية."
+   "explain_ar": "صدمة الهبوط تمتصها الدعامة بالهواء والزيت، والتوجيه يأتي عبر نابض التوجيه. المخمد يقاوم التذبذب الجانبي السريع للعجلة الأمامية.",
+   "explain_en": "The landing shock is absorbed by the air-oil strut, and steering comes through the steering bungee. The damper resists rapid side-to-side oscillation of the nose wheel."
   },
   {
    "q_ar": "تريد فك نصفي عجلة رئيسية لاستبدال الإطار. ما الخطوة التي يجب أن تسبق فك البراغي؟",
+   "q_en": "You want to split the two halves of a main wheel to replace the tire. Which step must come before removing the bolts?",
    "choices_ar": [
     "تشحيم المحمل",
     "تفريغ الإطار تماماً من الهواء",
     "فحص ضغط الدعامة الأمامية",
     "قياس سماكة بطانة المكبح"
    ],
+   "choices_en": [
+    "Greasing the bearing",
+    "Letting all the air out of the tire",
+    "Checking the nose strut pressure",
+    "Measuring the brake lining thickness"
+   ],
    "answer": 1,
-   "explain_ar": "ضغط الهواء داخل الإطار يدفع نصفي العجلة. فك البراغي والإطار منفوخ قد يجعلهما ينفصلان بعنف ويصيبان من حولهما."
+   "explain_ar": "ضغط الهواء داخل الإطار يدفع نصفي العجلة. فك البراغي والإطار منفوخ قد يجعلهما ينفصلان بعنف ويصيبان من حولهما.",
+   "explain_en": "The air pressure inside the tire pushes the two wheel halves apart. Removing the bolts with the tire inflated can make them separate violently and injure anyone nearby."
   },
   {
    "q_ar": "حسب دليل المعلومات، في أي حالة يُعطى ضغط الدعامة الأمامية في 172S؟",
+   "q_en": "According to the Information Manual, in what condition is the 172S nose strut pressure given?",
    "choices_ar": [
     "والطائرة محمّلة بأقصى وزن",
     "والمحرك يعمل",
     "دون حمل على العجلة الأمامية",
     "والعجلة الأمامية مدارة إلى أقصى اليمين"
    ],
+   "choices_en": [
+    "With the aircraft loaded to maximum weight",
+    "With the engine running",
+    "With no load on the nose wheel",
+    "With the nose wheel turned fully to the right"
+   ],
    "answer": 2,
-   "explain_ar": "قيمة الضغط المذكورة للدعامة الأمامية تخص الدعامة دون حمل، ولذلك تحتاج الخدمة رفع مقدمة الطائرة أو إزالة الحمل عنها بالطريقة التي يحددها دليل الصيانة."
+   "explain_ar": "قيمة الضغط المذكورة للدعامة الأمامية تخص الدعامة دون حمل، ولذلك تحتاج الخدمة رفع مقدمة الطائرة أو إزالة الحمل عنها بالطريقة التي يحددها دليل الصيانة.",
+   "explain_en": "The stated nose strut pressure is for the strut with no load on it, which is why servicing requires raising the nose of the aircraft or taking the load off it by the method the Maintenance Manual specifies."
   }
  ],
  "sources": [
-  {"id": "P43D", "loc": "(e)"},
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "IM", "loc": "Section 7, Section 8"},
-  {"id": "CASA-51", "loc": ""},
-  {"id": "CASA-NLG", "loc": ""}
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Section 8"
+  },
+  {
+   "id": "CASA-51",
+   "loc": ""
+  },
+  {
+   "id": "CASA-NLG",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

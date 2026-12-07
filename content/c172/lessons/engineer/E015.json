@@ -6,7 +6,12 @@
  "order": 15,
  "title_ar": "الجناح والقسم الأوسط والذيل",
  "title_en": "Wing, center section and empennage",
- "ata": ["05", "55", "57", "27"],
+ "ata": [
+  "05",
+  "55",
+  "57",
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,71 +20,120 @@
   "أن يميّز علامات الخلل في الهيكل: التجعّد، والبرشام المتخلخل، والشقوق، والتآكل، وآثار الوقود.",
   "أن يطبّق فحص مجموعة الذيل وأسطحها المتحركة ولسان الموازنة دون تقدير قيم الضبط من الذاكرة."
  ],
+ "objectives_en": [
+  "Explain what paragraphs (f) and (g) of Appendix D require, and what the second adds to the first.",
+  "Describe the structure of the strut-braced 172 wing and where the center section sits in the cabin roof.",
+  "Recognize the signs of structural trouble: wrinkling, working rivets, cracks, corrosion, and fuel stains.",
+  "Apply the inspection of the empennage, its movable surfaces and the trim tab without estimating rigging values from memory."
+ ],
  "summary_ar": "ما الذي تطلبه الفقرتان (f) و(g) من الملحق D لفحص الجناح والقسم الأوسط ومجموعة الذيل في الفحص السنوي وفحص 100 ساعة، وكيف يقرأ المهندس علامات التعب والتآكل في هيكل سيسنا 172S.",
+ "summary_en": "What paragraphs (f) and (g) of Appendix D require for inspecting the wing, the center section and the empennage in an annual or 100-hour inspection, and how the engineer reads the signs of fatigue and corrosion in the Cessna 172S structure.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "الجناح والذيل يحملان الطائرة ويوجهانها، والخلل فيهما لا يظهر عادة في أداء الطائرة حتى يكبر. شق عند وصلة دعامة الجناح أو تآكل داخل دفة الارتفاع (Elevator, ATA 27) لا يشعر به الطيار، لكنه يأكل هامش المتانة الذي صُممت عليه الطائرة.\n\nحسب دليل المعلومات، صُمم هيكل 172S في الفئة العادية لمعامل حمل حدّي بين {{fact:load.normal_neg_flaps_up}} و{{fact:load.normal_pos_flaps_up}} والقلابات (Flaps, ATA 27) مرفوعة، وحتى {{fact:load.normal_pos_flaps_down}} والقلابات منزلة. الفحص الدوري يحفظ هذه الهوامش."
+   "heading_en": "Why does it matter?",
+   "text": "الجناح والذيل يحملان الطائرة ويوجهانها، والخلل فيهما لا يظهر عادة في أداء الطائرة حتى يكبر. شق عند وصلة دعامة الجناح أو تآكل داخل دفة الارتفاع (Elevator, ATA 27) لا يشعر به الطيار، لكنه يأكل هامش المتانة الذي صُممت عليه الطائرة.\n\nحسب دليل المعلومات، صُمم هيكل 172S في الفئة العادية لمعامل حمل حدّي بين {{fact:load.normal_neg_flaps_up}} و{{fact:load.normal_pos_flaps_up}} والقلابات (Flaps, ATA 27) مرفوعة، وحتى {{fact:load.normal_pos_flaps_down}} والقلابات منزلة. الفحص الدوري يحفظ هذه الهوامش.",
+   "text_en": "The wing and the tail carry the aircraft and steer it, and trouble in them does not usually show in the aircraft's performance until it has grown. A crack at a wing strut fitting or corrosion inside the elevator (ATA 27) is not felt by the pilot, but it eats into the strength margin the aircraft was designed with.\n\nAccording to the Information Manual, the 172S structure in the normal category was designed for a limit load factor between {{fact:load.normal_neg_flaps_up}} and {{fact:load.normal_pos_flaps_up}} with the flaps (ATA 27) up, and up to {{fact:load.normal_pos_flaps_down}} with the flaps down. Periodic inspection preserves these margins."
   },
   {
    "type": "text",
    "heading": "الفقرتان (f) و(g)",
-   "text": "في نموذج FAA تطلب الفقرة (f) من الملحق D في Part 43 فحص كل مكونات الجناح والقسم الأوسط (Center section, ATA 57) بحثاً عن: سوء الحالة العامة، وتلف القماش أو القشرة، والتشوه، وأدلة الانهيار، وضعف التثبيت.\n\nوتطلب الفقرة (g) فحص كل مكونات وأنظمة مجموعة الذيل (Empennage, ATA 55) بحثاً عن البنود نفسها، وتضيف إليها التركيب غير الصحيح للمكونات وعملها غير الصحيح. السبب أن الذيل يضم أسطحاً متحركة وأنظمة موازنة. ولا يعني ذلك ترك جنيحات (Aileron, ATA 27) الجناح وقلاباته، فهي داخلة في بند أدوات التحكم بالطيران في مجموعة المقصورة وفي كل قائمة فحص جيدة. واللوائح هنا نموذج مرجعي؛ الملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية."
+   "heading_en": "Paragraphs (f) and (g)",
+   "text": "في نموذج FAA تطلب الفقرة (f) من الملحق D في Part 43 فحص كل مكونات الجناح والقسم الأوسط (Center section, ATA 57) بحثاً عن: سوء الحالة العامة، وتلف القماش أو القشرة، والتشوه، وأدلة الانهيار، وضعف التثبيت.\n\nوتطلب الفقرة (g) فحص كل مكونات وأنظمة مجموعة الذيل (Empennage, ATA 55) بحثاً عن البنود نفسها، وتضيف إليها التركيب غير الصحيح للمكونات وعملها غير الصحيح. السبب أن الذيل يضم أسطحاً متحركة وأنظمة موازنة. ولا يعني ذلك ترك جنيحات (Aileron, ATA 27) الجناح وقلاباته، فهي داخلة في بند أدوات التحكم بالطيران في مجموعة المقصورة وفي كل قائمة فحص جيدة. واللوائح هنا نموذج مرجعي؛ الملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية.",
+   "text_en": "In the FAA model, paragraph (f) of Appendix D to Part 43 requires inspecting all components of the wing and center section (ATA 57) for poor general condition, deterioration of fabric or skin, distortion, evidence of failure, and insecure attachment.\n\nParagraph (g) requires inspecting all components and systems of the empennage (ATA 55) for the same items, and adds improper installation and improper operation of components. The reason is that the tail contains movable surfaces and trim systems. This does not mean leaving out the wing's ailerons (ATA 27) and flaps, which are covered by the flight controls item in the cabin group and by every good checklist. The regulations here are a reference model; what is binding are the regulations of the local authority, such as the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "بنية جناح 172",
-   "text": "جناح 172 علوي مدعوم: تسنده من الأسفل دعامة الجناح المثبتة بالجسم. داخله العارضة الرئيسية (Spar, ATA 57) الأمامية والخلفية، والضلع (Rib, ATA 57) الذي يعطي المقطع شكله، والمقوّي الطولي (Stringer, ATA 57)، وفوقها قشرة معدنية تحمل جزءاً من الأحمال. وفي كل جناح خزان وقود مدمج سعته {{fact:fuel.per_tank}}.\n\nفي الطائرة ذات الجناح العلوي يقع القسم الأوسط في سقف المقصورة، حيث تربط العارضة العابرة (Carry-through spar, ATA 57) الجناحين ببعضهما وبالجسم. وعلى الجناح الجُنيح والقلّابات."
+   "heading_en": "The structure of the 172 wing",
+   "text": "جناح 172 علوي مدعوم: تسنده من الأسفل دعامة الجناح المثبتة بالجسم. داخله العارضة الرئيسية (Spar, ATA 57) الأمامية والخلفية، والضلع (Rib, ATA 57) الذي يعطي المقطع شكله، والمقوّي الطولي (Stringer, ATA 57)، وفوقها قشرة معدنية تحمل جزءاً من الأحمال. وفي كل جناح خزان وقود مدمج سعته {{fact:fuel.per_tank}}.\n\nفي الطائرة ذات الجناح العلوي يقع القسم الأوسط في سقف المقصورة، حيث تربط العارضة العابرة (Carry-through spar, ATA 57) الجناحين ببعضهما وبالجسم. وعلى الجناح الجُنيح والقلّابات.",
+   "text_en": "The 172 wing is a strut-braced high wing: it is supported from below by the wing strut attached to the fuselage. Inside it are the front and rear spars (ATA 57), the ribs (ATA 57) that give the airfoil its shape, and the stringers (ATA 57), covered by a metal skin that carries part of the loads. Each wing has an integral fuel tank with a capacity of {{fact:fuel.per_tank}}.\n\nIn a high-wing aircraft the center section is in the cabin roof, where the carry-through spar (ATA 57) joins the two wings to each other and to the fuselage. The aileron and the flaps are on the wing."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: بنية الجناح ودعامته والجنيح والقلابات",
-   "parts": ["wing", "front_spar", "rear_spar", "wing_rib", "wing_skin", "wing_strut", "wingtip", "aileron", "wing_flaps"],
+   "label_en": "Show on the aircraft: the wing structure and its strut, the aileron and the flaps",
+   "parts": [
+    "wing",
+    "front_spar",
+    "rear_spar",
+    "wing_rib",
+    "wing_skin",
+    "wing_strut",
+    "wingtip",
+    "aileron",
+    "wing_flaps"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "ماذا تبحث عنه في الجناح والقسم الأوسط؟",
-   "text": "أزل لوحات الفحص التي تحددها قائمتك، ثم ابحث عن:\n\nالتجعّد والانبعاج في القشرة، خصوصاً قرب وصلات الدعامة والعارضة؛ التجعّد قد يعني أن الهيكل تعرّض لحمل زائد.\n\nالبرشام المتخلخل: أثر داكن حول رأس البرشام على السطح المطلي، يتكوّن من مسحوق الألومنيوم حين يتحرك البرشام في ثقبه.\n\nالشقوق عند حواف الفتحات ونقاط التثبيت وثقوب البراغي، والتآكل عند وصلات الدعامة والعارضة وفي العارضة العابرة. وقد نشرت سلطة أستراليا نشرة عن تآكل العارضة العابرة في 172.\n\nآثار الوقود: بقعة زرقاء جافة تحت الجناح قد تدل على تسرب من الخزان المدمج، لأن وقود الطيران منخفض الرصاص مصبوغ بالأزرق.\n\nوأخيراً مفصلات الجنيحات والقلابات ومحاملها وقضبانها وكابلاتها خلف لوحات الفحص، وفتحات التصريف التي يجب أن تبقى مفتوحة."
+   "heading_en": "What do you look for in the wing and center section?",
+   "text": "أزل لوحات الفحص التي تحددها قائمتك، ثم ابحث عن:\n\nالتجعّد والانبعاج في القشرة، خصوصاً قرب وصلات الدعامة والعارضة؛ التجعّد قد يعني أن الهيكل تعرّض لحمل زائد.\n\nالبرشام المتخلخل: أثر داكن حول رأس البرشام على السطح المطلي، يتكوّن من مسحوق الألومنيوم حين يتحرك البرشام في ثقبه.\n\nالشقوق عند حواف الفتحات ونقاط التثبيت وثقوب البراغي، والتآكل عند وصلات الدعامة والعارضة وفي العارضة العابرة. وقد نشرت سلطة أستراليا نشرة عن تآكل العارضة العابرة في 172.\n\nآثار الوقود: بقعة زرقاء جافة تحت الجناح قد تدل على تسرب من الخزان المدمج، لأن وقود الطيران منخفض الرصاص مصبوغ بالأزرق.\n\nوأخيراً مفصلات الجنيحات والقلابات ومحاملها وقضبانها وكابلاتها خلف لوحات الفحص، وفتحات التصريف التي يجب أن تبقى مفتوحة.",
+   "text_en": "Remove the inspection panels your checklist specifies, then look for:\n\nWrinkling and dents in the skin, especially near the strut and spar fittings; wrinkling may mean the structure has been overloaded.\n\nWorking rivets: a dark trace around the rivet head on the painted surface, formed from aluminum powder as the rivet moves in its hole.\n\nCracks at the edges of openings, attachment points and bolt holes, and corrosion at the strut and spar fittings and in the carry-through spar. Australia's aviation authority has published a bulletin on carry-through spar corrosion in the 172.\n\nFuel stains: a dry blue stain under the wing may indicate a leak from the integral tank, because low-lead aviation gasoline is dyed blue.\n\nFinally, the hinges of the ailerons and flaps, their bearings, rods and cables behind the inspection panels, and the drain holes, which must stay open."
   },
   {
    "type": "text",
    "heading": "مجموعة الذيل",
-   "text": "تضم مجموعة الذيل المثبت الأفقي (Horizontal stabilizer, ATA 55) ودفة الارتفاع ولسان الموازنة (Trim tab, ATA 27)، والمثبت العمودي (Vertical stabilizer, ATA 55) ودفة الاتجاه (Rudder, ATA 27).\n\nافحص وصلات المثبتين بمخروط الذيل، والمفصلات، والارتخاء في الأسطح المتحركة. لسان الموازنة يحتاج انتباهاً خاصاً: الارتخاء الزائد في وصلاته قد يسمح بالرفرفة (flutter)، وحدوده في دليل الصيانة. وقد نشرت سلطة أستراليا نشرة عن تآكل دفة الارتفاع في 172، فانظر داخلها عبر الفتحات حيث يسمح الدليل، وتأكد أن فتحات تصريفها مفتوحة.\n\nثم حرّك الأسطح من القمرة وزميلك يراقب: الاتجاه الصحيح، والوصول إلى المصدّات، وتطابق حركة عجلة الموازنة مع حركة اللسان ومؤشره. مدى الحركة بالدرجات وشد الكابلات قيم في صحيفة البيانات ودليل الصيانة، ولا نذكرها هنا."
+   "heading_en": "The empennage",
+   "text": "تضم مجموعة الذيل المثبت الأفقي (Horizontal stabilizer, ATA 55) ودفة الارتفاع ولسان الموازنة (Trim tab, ATA 27)، والمثبت العمودي (Vertical stabilizer, ATA 55) ودفة الاتجاه (Rudder, ATA 27).\n\nافحص وصلات المثبتين بمخروط الذيل، والمفصلات، والارتخاء في الأسطح المتحركة. لسان الموازنة يحتاج انتباهاً خاصاً: الارتخاء الزائد في وصلاته قد يسمح بالرفرفة (flutter)، وحدوده في دليل الصيانة. وقد نشرت سلطة أستراليا نشرة عن تآكل دفة الارتفاع في 172، فانظر داخلها عبر الفتحات حيث يسمح الدليل، وتأكد أن فتحات تصريفها مفتوحة.\n\nثم حرّك الأسطح من القمرة وزميلك يراقب: الاتجاه الصحيح، والوصول إلى المصدّات، وتطابق حركة عجلة الموازنة مع حركة اللسان ومؤشره. مدى الحركة بالدرجات وشد الكابلات قيم في صحيفة البيانات ودليل الصيانة، ولا نذكرها هنا.",
+   "text_en": "The empennage includes the horizontal stabilizer (ATA 55), the elevator and the trim tab (ATA 27), and the vertical stabilizer (ATA 55) and the rudder (ATA 27).\n\nInspect the attachments of both stabilizers to the tailcone, the hinges, and the free play in the movable surfaces. The trim tab needs special attention: excessive free play in its linkage can allow flutter, and its limits are in the Maintenance Manual. Australia's aviation authority has published a bulletin on elevator corrosion in the 172, so look inside the elevator through the openings where the manual allows, and make sure its drain holes are open.\n\nThen move the surfaces from the cockpit while a colleague watches: the correct direction, reaching the stops, and the trim wheel movement matching the movement of the tab and its indicator. Travel in degrees and cable tension are values in the data sheet and the Maintenance Manual, and we do not give them here."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المثبتان والدفتان ولسان الموازنة وحاجز مخروط الذيل",
-   "parts": ["horizontal_stabilizer", "elevator", "elevator_trim_tab", "vertical_stabilizer", "rudder", "tailcone_bulkhead"],
+   "label_en": "Show on the aircraft: the two stabilizers, the elevator and rudder, the trim tab and the tailcone bulkhead",
+   "parts": [
+    "horizontal_stabilizer",
+    "elevator",
+    "elevator_trim_tab",
+    "vertical_stabilizer",
+    "rudder",
+    "tailcone_bulkhead"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: أدوات تحريك الأسطح أثناء فحص الجناح والذيل",
+   "label_en": "Show in the cockpit: the controls that move the surfaces during the wing and tail inspection",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "flap_lever_indicator", "trim_wheel_indicator"]
+   "hotspots": [
+    "control_wheel",
+    "flap_lever_indicator",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الهيكل الأساسي لا يُقدَّر بالعين وحدها",
-   "text": "لا تدفع الطائرة في الهنجر من الأسطح المتحركة أو من أطراف المثبت الأفقي؛ استعمل نقاط الدفع التي يحددها الدليل. وأي تجعّد أو شق في هيكل أساسي يمنع إعادة الطائرة للخدمة حتى يقيّمه شخص مؤهل حسب دليل الصيانة وبيانات الإصلاح المعتمدة. هذا الدرس تعليمي."
+   "title_en": "Primary structure is not judged by eye alone",
+   "text": "لا تدفع الطائرة في الهنجر من الأسطح المتحركة أو من أطراف المثبت الأفقي؛ استعمل نقاط الدفع التي يحددها الدليل. وأي تجعّد أو شق في هيكل أساسي يمنع إعادة الطائرة للخدمة حتى يقيّمه شخص مؤهل حسب دليل الصيانة وبيانات الإصلاح المعتمدة. هذا الدرس تعليمي.",
+   "text_en": "Do not push the aircraft around the hangar by its movable surfaces or by the tips of the horizontal stabilizer; use the push points the manual specifies. Any wrinkle or crack in primary structure prevents returning the aircraft to service until a qualified person has assessed it according to the Maintenance Manual and approved repair data. This lesson is for educational use."
   },
   {
    "type": "check",
    "q_ar": "بعد رحلة في اضطراب شديد وجدت تجعّداً خفيفاً في قشرة الجناح قرب وصلة الدعامة. هل يكفي تسجيله في السجل؟",
-   "a_ar": "لا. التجعّد قد يدل على أن الهيكل تجاوز حمله الحدي. يُفحص ما تحته بالتفصيل حسب دليل الصيانة، ويُقيَّم قبل أي إعادة للخدمة."
+   "q_en": "After a flight in severe turbulence you find slight wrinkling in the wing skin near the strut fitting. Is it enough to note it in the record?",
+   "a_ar": "لا. التجعّد قد يدل على أن الهيكل تجاوز حمله الحدي. يُفحص ما تحته بالتفصيل حسب دليل الصيانة، ويُقيَّم قبل أي إعادة للخدمة.",
+   "a_en": "No. Wrinkling may indicate that the structure exceeded its limit load. What is underneath is inspected in detail according to the Maintenance Manual, and assessed before any return to service."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: فحص الجناح من الخارج فقط دون إزالة لوحات الفحص.\n\nثانياً: مسح الأثر الداكن حول البرشام بقطعة قماش واعتباره اتساخاً.\n\nثالثاً: نسيان سقف المقصورة لأنه «داخل الطائرة» مع أنه القسم الأوسط.\n\nرابعاً: ضبط مدى حركة الأسطح أو ارتخاء لسان الموازنة بالتقدير بدل قيم الدليل."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: فحص الجناح من الخارج فقط دون إزالة لوحات الفحص.\n\nثانياً: مسح الأثر الداكن حول البرشام بقطعة قماش واعتباره اتساخاً.\n\nثالثاً: نسيان سقف المقصورة لأنه «داخل الطائرة» مع أنه القسم الأوسط.\n\nرابعاً: ضبط مدى حركة الأسطح أو ارتخاء لسان الموازنة بالتقدير بدل قيم الدليل.",
+   "text_en": "First: inspecting the wing only from the outside without removing the inspection panels.\n\nSecond: wiping the dark trace around a rivet with a rag and treating it as dirt.\n\nThird: forgetting the cabin roof because it is \"inside the aircraft\", even though it is the center section.\n\nFourth: setting surface travel or trim tab free play by estimate instead of the manual's values."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفقرة (f) تطلب البحث عن الحالة العامة والتلف والتشوه وأدلة الانهيار وضعف التثبيت في الجناح والقسم الأوسط، والفقرة (g) تطلب الشيء نفسه في الذيل وتضيف التركيب والعمل. في 172 تذكّر أن القسم الأوسط في سقف المقصورة، وأن الوقود داخل الجناح، وأن لسان الموازنة يحتاج عناية خاصة. وكل قيمة ضبط تأتي من الدليل المعتمد."
+   "heading_en": "Summary",
+   "text": "الفقرة (f) تطلب البحث عن الحالة العامة والتلف والتشوه وأدلة الانهيار وضعف التثبيت في الجناح والقسم الأوسط، والفقرة (g) تطلب الشيء نفسه في الذيل وتضيف التركيب والعمل. في 172 تذكّر أن القسم الأوسط في سقف المقصورة، وأن الوقود داخل الجناح، وأن لسان الموازنة يحتاج عناية خاصة. وكل قيمة ضبط تأتي من الدليل المعتمد.",
+   "text_en": "Paragraph (f) requires looking for general condition, deterioration, distortion, evidence of failure and insecure attachment in the wing and center section, and paragraph (g) requires the same for the tail and adds installation and operation. On the 172, remember that the center section is in the cabin roof, that the fuel is inside the wing, and that the trim tab needs special care. Every rigging value comes from the approved manual."
   }
  ],
  "key_terms": [
@@ -131,68 +185,129 @@
  "quiz": [
   {
    "q_ar": "ما الذي تضيفه الفقرة (g) الخاصة بالذيل على ما في الفقرة (f) الخاصة بالجناح؟",
+   "q_en": "What does paragraph (g), for the tail, add to what is in paragraph (f), for the wing?",
    "choices_ar": [
     "قياس سماكة الطلاء",
     "وزن كل سطح متحرك",
     "التركيب غير الصحيح للمكونات وعملها غير الصحيح",
     "اختبار الانضغاط"
    ],
+   "choices_en": [
+    "Measuring paint thickness",
+    "Weighing each movable surface",
+    "Improper installation of components and their improper operation",
+    "A compression test"
+   ],
    "answer": 2,
-   "explain_ar": "الفقرتان تطلبان الحالة العامة والتلف والتشوه وأدلة الانهيار والتثبيت، والفقرة (g) تضيف التركيب والعمل لأن الذيل يضم أسطحاً متحركة وأنظمة موازنة."
+   "explain_ar": "الفقرتان تطلبان الحالة العامة والتلف والتشوه وأدلة الانهيار والتثبيت، والفقرة (g) تضيف التركيب والعمل لأن الذيل يضم أسطحاً متحركة وأنظمة موازنة.",
+   "explain_en": "Both paragraphs require general condition, deterioration, distortion, evidence of failure and attachment, and paragraph (g) adds installation and operation because the tail contains movable surfaces and trim systems."
   },
   {
    "q_ar": "رأيت أثراً داكناً حول رؤوس عدة برشامات على قشرة الجناح. ماذا يعني على الأرجح؟",
+   "q_en": "You see a dark trace around the heads of several rivets on the wing skin. What does it most likely mean?",
    "choices_ar": [
     "أن البرشامات تتحرك في ثقوبها فيحتك المعدن",
     "أن الطلاء جديد",
     "أن الوقود يتسرب من كل برشام",
     "أن الطائرة غُسلت بماء عسر"
    ],
+   "choices_en": [
+    "That the rivets are moving in their holes, so the metal is rubbing",
+    "That the paint is new",
+    "That fuel is leaking from every rivet",
+    "That the aircraft was washed with hard water"
+   ],
    "answer": 0,
-   "explain_ar": "البرشام المتخلخل يتحرك مع الأحمال، فيتكوّن مسحوق ألومنيوم داكن حوله. هو علامة على ضعف الوصلة وتحتاج فحصاً لا مسحاً."
+   "explain_ar": "البرشام المتخلخل يتحرك مع الأحمال، فيتكوّن مسحوق ألومنيوم داكن حوله. هو علامة على ضعف الوصلة وتحتاج فحصاً لا مسحاً.",
+   "explain_en": "A working rivet moves with the loads, and a dark aluminum powder forms around it. It is a sign of a weakened joint and needs inspection, not wiping."
   },
   {
    "q_ar": "أين يقع القسم الأوسط في طائرة ذات جناح علوي مثل 172؟",
+   "q_en": "Where is the center section in a high-wing aircraft such as the 172?",
    "choices_ar": [
     "تحت أرضية المقصورة",
     "في مخروط الذيل",
     "أمام الجدار الناري",
     "في سقف المقصورة حيث تربط العارضة العابرة الجناحين"
    ],
+   "choices_en": [
+    "Under the cabin floor",
+    "In the tailcone",
+    "Ahead of the firewall",
+    "In the cabin roof, where the carry-through spar joins the two wings"
+   ],
    "answer": 3,
-   "explain_ar": "في الجناح العلوي تمر العارضة العابرة في سقف المقصورة وتربط الجناحين بالجسم، ولذلك يدخل سقف المقصورة في فحص الفقرة (f)."
+   "explain_ar": "في الجناح العلوي تمر العارضة العابرة في سقف المقصورة وتربط الجناحين بالجسم، ولذلك يدخل سقف المقصورة في فحص الفقرة (f).",
+   "explain_en": "In a high wing, the carry-through spar runs through the cabin roof and joins the wings to the fuselage, which is why the cabin roof is part of the paragraph (f) inspection."
   },
   {
    "q_ar": "لماذا يهتم المهندس بالارتخاء في وصلات لسان الموازنة؟",
+   "q_en": "Why does the engineer care about free play in the trim tab linkage?",
    "choices_ar": [
     "لأنه يغيّر سعة خزان الوقود",
     "لأن الارتخاء الزائد قد يسمح بالرفرفة، وهي اهتزاز خطير للسطح",
     "لأنه يزيد ضغط الإطارات",
     "لأنه يُطفئ مؤشر القلابات"
    ],
+   "choices_en": [
+    "Because it changes the fuel tank capacity",
+    "Because excessive free play can allow flutter, a dangerous vibration of the surface",
+    "Because it raises tire pressure",
+    "Because it turns off the flap indicator"
+   ],
    "answer": 1,
-   "explain_ar": "السطح الصغير المرتخي قد يدخل في اهتزاز متزايد بفعل الهواء يسمى الرفرفة، وقد يتلف الذيل. حدود الارتخاء المسموح في دليل الصيانة."
+   "explain_ar": "السطح الصغير المرتخي قد يدخل في اهتزاز متزايد بفعل الهواء يسمى الرفرفة، وقد يتلف الذيل. حدود الارتخاء المسموح في دليل الصيانة.",
+   "explain_en": "A small loose surface can enter a growing, air-driven vibration called flutter, which can damage the tail. The limits of allowable free play are in the Maintenance Manual."
   },
   {
    "q_ar": "وجدت بقعة زرقاء جافة على القشرة السفلى للجناح الأيسر. ما أول ما تشك فيه؟",
+   "q_en": "You find a dry blue stain on the lower skin of the left wing. What do you suspect first?",
    "choices_ar": [
     "تسرب سائل المكابح",
     "تسرب زيت المحرك",
     "أثر طلاء قديم",
     "تسرب وقود من الخزان المدمج في الجناح"
    ],
+   "choices_en": [
+    "A brake fluid leak",
+    "An engine oil leak",
+    "Old paint residue",
+    "A fuel leak from the integral tank in the wing"
+   ],
    "answer": 3,
-   "explain_ar": "وقود الطيران منخفض الرصاص مصبوغ بالأزرق، والخزان مدمج في الجناح. البقعة الزرقاء الجافة علامة معروفة على تسرب الوقود."
+   "explain_ar": "وقود الطيران منخفض الرصاص مصبوغ بالأزرق، والخزان مدمج في الجناح. البقعة الزرقاء الجافة علامة معروفة على تسرب الوقود.",
+   "explain_en": "Low-lead aviation gasoline is dyed blue, and the tank is integral to the wing. A dry blue stain is a well-known sign of a fuel leak."
   }
  ],
  "sources": [
-  {"id": "P43D", "loc": "(a)(f)(g)"},
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "GEN", "loc": "Chapter 10"},
-  {"id": "IM", "loc": "Section 1, Section 2"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, current revision on FAA DRS"},
-  {"id": "CASA-57", "loc": ""},
-  {"id": "CASA-53", "loc": ""}
+  {
+   "id": "P43D",
+   "loc": "(a)(f)(g)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Section 2"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, current revision on FAA DRS"
+  },
+  {
+   "id": "CASA-57",
+   "loc": ""
+  },
+  {
+   "id": "CASA-53",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

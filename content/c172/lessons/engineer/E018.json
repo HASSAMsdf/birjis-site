@@ -18,36 +18,53 @@
   "أن يميّز أنواع التآكل الرئيسية وأماكن البحث عنها في 172.",
   "أن يحدد وضع هذه البرامج من حيث الإلزام في نموذج FAA، ويرجع إلى السلطة المحلية."
  ],
+ "objectives_en": [
+  "Explain why aging aircraft need additional structural inspections on top of the annual inspection.",
+  "Describe the components of a Supplemental Inspection Document item: the area, the method, the initial inspection time, the repeat interval, and the type of usage.",
+  "Distinguish the main types of corrosion and where to look for them on the 172.",
+  "Determine how binding these programs are in the FAA model, and refer to the local authority."
+ ],
  "summary_ar": "لماذا أصدرت سيسنا وثائق فحص إضافي وبرنامجاً لمنع التآكل والسيطرة عليه لطائراتها المكبسية المتقادمة، وما الذي يحتويه كل بند، وأنواع التآكل وأماكنها، ومتى تكون هذه البرامج ملزمة، وكيف يخطط المهندس لتنفيذها مع الفحص السنوي.",
+ "summary_en": "Why Cessna issued supplemental inspection documents and a corrosion prevention and control program for its aging piston aircraft, what each item contains, the types of corrosion and where they occur, when these programs are mandatory, and how the engineer plans to carry them out together with the annual inspection.",
  "body": [
   {
    "type": "text",
    "heading": "طائرة أكبر عمراً من مهندسها",
-   "text": "كثير من طائرات 172 في الخدمة اليوم صُنعت قبل عقود. الفحص السنوي (Annual inspection) وفحص 100 ساعة صُمما لكشف العيوب الظاهرة، لكن التعب المعدني (Metal fatigue, ATA 51) والتآكل (Corrosion, ATA 51) يبدآن غالباً في أماكن مخفية لا تصلها قائمة الفحص العادية: داخل عارضة، أو تحت أرضية، أو خلف وصلة. لهذا أصدرت سيسنا برامج فحص إضافية لطائراتها المكبسية المتقادمة."
+   "heading_en": "An aircraft older than its engineer",
+   "text": "كثير من طائرات 172 في الخدمة اليوم صُنعت قبل عقود. الفحص السنوي (Annual inspection) وفحص 100 ساعة صُمما لكشف العيوب الظاهرة، لكن التعب المعدني (Metal fatigue, ATA 51) والتآكل (Corrosion, ATA 51) يبدآن غالباً في أماكن مخفية لا تصلها قائمة الفحص العادية: داخل عارضة، أو تحت أرضية، أو خلف وصلة. لهذا أصدرت سيسنا برامج فحص إضافية لطائراتها المكبسية المتقادمة.",
+   "text_en": "Many 172s in service today were built decades ago. The annual inspection and the 100-hour inspection were designed to find visible defects, but metal fatigue (ATA 51) and corrosion (ATA 51) often start in hidden places that the ordinary checklist does not reach: inside a spar, under a floor, or behind a joint. That is why Cessna issued supplemental inspection programs for its aging piston aircraft."
   },
   {
    "type": "text",
    "heading": "وثيقة الفحص الإضافي",
-   "text": "وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) مجموعة بنود فحص هيكلية تستهدف المناطق المعرّضة للتعب والتآكل مع تقدم عمر الطائرة. لكل بند: المنطقة، وطريقة الفحص (بصري تفصيلي، أو بالسوائل النافذة، أو بالتيارات الدوامية وغيرها)، وموعد أول فحص، وتكرار الفحص بعده.\n\nوتختلف المواعيد حسب الاستعمال: عادي، أو شديد مثل التدريب المكثف بهبوطات كثيرة أو العمل في بيئة مالحة ورطبة. وقد تُقاس بساعات الطيران أو بالعمر التقويمي، أيهما يأتي أولاً.\n\nوحسب ما نعرفه، أدمجت سيسنا هذه البنود في فصل الفحوص من دليل الصيانة (Maintenance Manual, ATA 05) للطراز، ومعها برنامج منع التآكل. قيم المواعيد والبنود في الدليل المدفوع، فلا ننقلها هنا."
+   "heading_en": "The Supplemental Inspection Document",
+   "text": "وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) مجموعة بنود فحص هيكلية تستهدف المناطق المعرّضة للتعب والتآكل مع تقدم عمر الطائرة. لكل بند: المنطقة، وطريقة الفحص (بصري تفصيلي، أو بالسوائل النافذة، أو بالتيارات الدوامية وغيرها)، وموعد أول فحص، وتكرار الفحص بعده.\n\nوتختلف المواعيد حسب الاستعمال: عادي، أو شديد مثل التدريب المكثف بهبوطات كثيرة أو العمل في بيئة مالحة ورطبة. وقد تُقاس بساعات الطيران أو بالعمر التقويمي، أيهما يأتي أولاً.\n\nوحسب ما نعرفه، أدمجت سيسنا هذه البنود في فصل الفحوص من دليل الصيانة (Maintenance Manual, ATA 05) للطراز، ومعها برنامج منع التآكل. قيم المواعيد والبنود في الدليل المدفوع، فلا ننقلها هنا.",
+   "text_en": "The Supplemental Inspection Document (SID, ATA 05) is a set of structural inspection items aimed at the areas exposed to fatigue and corrosion as the aircraft ages. Each item has: the area, the inspection method (detailed visual, liquid penetrant, eddy current, and others), the initial inspection time, and the repeat interval after it.\n\nThe times differ with usage: normal, or severe, such as intensive training with many landings or operation in a salty, humid environment. They may be measured in flight hours or in calendar age, whichever comes first.\n\nAs far as we know, Cessna incorporated these items into the inspection chapter of the model's Maintenance Manual (ATA 05), together with the corrosion program. The times and items are in the paid manual, so we do not reproduce them here."
   },
   {
    "type": "text",
    "heading": "برنامج منع التآكل والسيطرة عليه",
-   "text": "برنامج منع التآكل والسيطرة عليه (Corrosion Prevention and Control Program, CPCP, ATA 05) يقسّم الطائرة إلى مناطق، ويحدد لكل منطقة فحص تآكل دورياً، وما يُفعل عند وجوده: الإزالة، والمعالجة، وإعادة الحماية، والتسجيل. الهدف إبقاء التآكل عند مستوى لا يحتاج إصلاحاً هيكلياً. فإن تكرر في المنطقة نفسها، فالمنطق أن تُقصَّر الفترة أو تُحسَّن الحماية."
+   "heading_en": "The Corrosion Prevention and Control Program",
+   "text": "برنامج منع التآكل والسيطرة عليه (Corrosion Prevention and Control Program, CPCP, ATA 05) يقسّم الطائرة إلى مناطق، ويحدد لكل منطقة فحص تآكل دورياً، وما يُفعل عند وجوده: الإزالة، والمعالجة، وإعادة الحماية، والتسجيل. الهدف إبقاء التآكل عند مستوى لا يحتاج إصلاحاً هيكلياً. فإن تكرر في المنطقة نفسها، فالمنطق أن تُقصَّر الفترة أو تُحسَّن الحماية.",
+   "text_en": "The Corrosion Prevention and Control Program (CPCP, ATA 05) divides the aircraft into zones, and sets for each zone a periodic corrosion inspection and what is done when corrosion is found: removal, treatment, restoring the protection, and recording. The goal is to keep corrosion at a level that does not require a structural repair. If it recurs in the same zone, the logic is to shorten the interval or improve the protection."
   },
   {
    "type": "diagram",
    "diagram": "corrosion_types",
-   "caption": "أنواع التآكل الشائعة في الهياكل المعدنية: السطحي، والنقري، وبين الحبيبات، والتقشري، والخيطي تحت الطلاء، والغلفاني بين معدنين مختلفين."
+   "caption": "أنواع التآكل الشائعة في الهياكل المعدنية: السطحي، والنقري، وبين الحبيبات، والتقشري، والخيطي تحت الطلاء، والغلفاني بين معدنين مختلفين.",
+   "caption_en": "Common types of corrosion in metal structures: uniform surface, pitting, intergranular, exfoliation, filiform under the paint, and galvanic between two dissimilar metals."
   },
   {
    "type": "text",
    "heading": "أنواع التآكل وأين تبحث",
-   "text": "يصف كتاب المهندس العام من FAA أنواعاً عدة للتآكل. أهمها في 172: التآكل السطحي والنقري على الألومنيوم، والخيطي الذي يزحف تحت الطلاء، والتقشري الذي ينفخ طبقات المعدن، والتآكل الغلفاني (Galvanic corrosion, ATA 51) حين يتلامس معدنان مختلفان بوجود الرطوبة.\n\nأين تبحث؟ حيث يتجمع الماء أو تنسد فتحات التصريف، وفي مجرى غازات العادم تحت الجسم، وحول البطارية، وعند نقاط تثبيت جهاز الهبوط ودعامات الجناح، وفي الوصلات بين أجزاء من معادن مختلفة. وقد نشرت سلطة أستراليا نشرات عن مناطق بعينها في 172، منها العارضة العابرة (Carry-through spar, ATA 57) في سقف المقصورة ودفة الارتفاع."
+   "heading_en": "Types of corrosion and where to look",
+   "text": "يصف كتاب المهندس العام من FAA أنواعاً عدة للتآكل. أهمها في 172: التآكل السطحي والنقري على الألومنيوم، والخيطي الذي يزحف تحت الطلاء، والتقشري الذي ينفخ طبقات المعدن، والتآكل الغلفاني (Galvanic corrosion, ATA 51) حين يتلامس معدنان مختلفان بوجود الرطوبة.\n\nأين تبحث؟ حيث يتجمع الماء أو تنسد فتحات التصريف، وفي مجرى غازات العادم تحت الجسم، وحول البطارية، وعند نقاط تثبيت جهاز الهبوط ودعامات الجناح، وفي الوصلات بين أجزاء من معادن مختلفة. وقد نشرت سلطة أستراليا نشرات عن مناطق بعينها في 172، منها العارضة العابرة (Carry-through spar, ATA 57) في سقف المقصورة ودفة الارتفاع.",
+   "text_en": "The FAA's general handbook for maintenance technicians describes several types of corrosion. The most important on the 172 are: surface and pitting corrosion on aluminum, filiform corrosion that creeps under the paint, exfoliation corrosion that swells the layers of the metal, and galvanic corrosion (ATA 51) when two dissimilar metals are in contact in the presence of moisture.\n\nWhere do you look? Where water collects or drain holes get blocked, in the path of the exhaust gases under the fuselage, around the battery, at the landing gear and wing strut attachment points, and in joints between parts made of different metals. Australia's aviation authority has published bulletins on specific areas of the 172, among them the carry-through spar (ATA 57) in the cabin roof and the elevator."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مناطق تتكرر فيها بنود التعب والتآكل في الهياكل المتقادمة",
+   "label_en": "Show on the aircraft: areas where fatigue and corrosion items recur in aging structures",
    "parts": [
     "wing",
     "wing_strut",
@@ -62,11 +79,14 @@
   {
    "type": "text",
    "heading": "هل هي إلزامية؟",
-   "text": "في نموذج FAA، الوثيقة والبرنامج جزء من تعليمات الصانع، والمالك الذي يشغّل طائرته وفق Part 91 بفحص سنوي لا يلزمه نصّها بذاته ما لم يفرضه توجيه صلاحية الطيران (Airworthiness Directive) أو برنامج صيانة معتمد. لكن المهندس الذي يحكم على صلاحية طائرة عمرها عقود يحتاجها مرجعاً، وتجاهلها لا يغيّر حالة الهيكل.\n\nوسلطات أخرى قد تأخذ موقفاً مختلفاً؛ سلطة أستراليا مثلاً نشرت نشرة صلاحية عن الالتزام بوثائق SID من سيسنا. فارجع إلى أنظمة سلطتك، مثل سلطة الطيران المدني العراقية، لتعرف موقفها."
+   "heading_en": "Are they mandatory?",
+   "text": "في نموذج FAA، الوثيقة والبرنامج جزء من تعليمات الصانع، والمالك الذي يشغّل طائرته وفق Part 91 بفحص سنوي لا يلزمه نصّها بذاته ما لم يفرضه توجيه صلاحية الطيران (Airworthiness Directive) أو برنامج صيانة معتمد. لكن المهندس الذي يحكم على صلاحية طائرة عمرها عقود يحتاجها مرجعاً، وتجاهلها لا يغيّر حالة الهيكل.\n\nوسلطات أخرى قد تأخذ موقفاً مختلفاً؛ سلطة أستراليا مثلاً نشرت نشرة صلاحية عن الالتزام بوثائق SID من سيسنا. فارجع إلى أنظمة سلطتك، مثل سلطة الطيران المدني العراقية، لتعرف موقفها.",
+   "text_en": "In the FAA model, the document and the program are part of the manufacturer's instructions, and an owner operating the aircraft under Part 91 with an annual inspection is not bound by their text in itself unless an airworthiness directive or an approved maintenance program imposes it. But an engineer judging the airworthiness of a decades-old aircraft needs them as a reference, and ignoring them does not change the condition of the structure.\n\nOther authorities may take a different position; Australia's authority, for example, has published an airworthiness bulletin on compliance with Cessna SIDs. So refer to the regulations of your authority, such as the Iraqi Civil Aviation Authority, to know its position."
   },
   {
    "type": "steps",
    "title": "تطبيق عملي",
+   "title_en": "Practical application",
    "items": [
     "اعرف الطراز والرقم التسلسلي والعمر التقويمي وساعات الطيران.",
     "حدد نوع الاستعمال بصدق: التدريب المكثف والبيئة المالحة يغيّران المواعيد.",
@@ -74,28 +94,44 @@
     "خطط البنود المستحقة مع الفحص السنوي حتى لا تفتح الطائرة مرتين.",
     "نفّذ كل بند بالطريقة المحددة له، ولا تبدّل طريقة بأخرى دون موافقة.",
     "عالج التآكل، وسجّل مكانه ودرجته، وأبلغ الجهة التي تحددها الوثيقة إن طلبت ذلك."
+   ],
+   "items_en": [
+    "Know the model, the serial number, the calendar age and the flight hours.",
+    "Determine the type of usage honestly: intensive training and a salty environment change the times.",
+    "Review the records: which SID and CPCP items have been done, and when?",
+    "Plan the items that are due together with the annual inspection, so the aircraft is not opened up twice.",
+    "Carry out each item with the method specified for it, and do not substitute one method for another without approval.",
+    "Treat the corrosion, record its location and severity, and report to the party the document specifies if it requires that."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "التآكل الخفي في هيكل أساسي",
-   "text": "تآكل في العارضة العابرة أو في وصلات الدعامة قد يُضعف الجناح دون أي علامة في الطيران. لا تعِد طائرة للخدمة وفيها تآكل هيكلي تجاوز الحدود قبل تقييمه وإصلاحه ببيانات معتمدة. واحمِ عينيك وجلدك وتنفسك عند إزالة التآكل بالمواد الكيميائية أو الكشط. هذا الدرس تعليمي."
+   "title_en": "Hidden corrosion in primary structure",
+   "text": "تآكل في العارضة العابرة أو في وصلات الدعامة قد يُضعف الجناح دون أي علامة في الطيران. لا تعِد طائرة للخدمة وفيها تآكل هيكلي تجاوز الحدود قبل تقييمه وإصلاحه ببيانات معتمدة. واحمِ عينيك وجلدك وتنفسك عند إزالة التآكل بالمواد الكيميائية أو الكشط. هذا الدرس تعليمي.",
+   "text_en": "Corrosion in the carry-through spar or in the strut fittings can weaken the wing without any sign in flight. Do not return an aircraft to service with structural corrosion beyond the limits before it has been assessed and repaired with approved data. And protect your eyes, skin and breathing when removing corrosion with chemicals or abrasion. This lesson is for educational use."
   },
   {
    "type": "check",
    "q_ar": "طائرة 172 للتدريب في مدينة ساحلية رطبة، تطير كثيراً بهبوطات متكررة. هل تخطط بنود SID لها بمواعيد الاستعمال العادي؟",
-   "a_ar": "لا. التدريب المكثف والبيئة المالحة الرطبة من صور الاستعمال الشديد، فتُطبَّق المواعيد الأقصر كما يحددها دليل الصانع."
+   "q_en": "A 172 used for training in a humid coastal city flies a lot, with frequent landings. Do you plan its SID items on the normal-usage times?",
+   "a_ar": "لا. التدريب المكثف والبيئة المالحة الرطبة من صور الاستعمال الشديد، فتُطبَّق المواعيد الأقصر كما يحددها دليل الصانع.",
+   "a_en": "No. Intensive training and a salty, humid environment are forms of severe usage, so the shorter times apply, as specified in the manufacturer's manual."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار نجاح الفحص السنوي دليلاً على سلامة المناطق المخفية.\n\nثانياً: تصنيف الاستعمال «عادياً» لتأجيل البنود.\n\nثالثاً: إزالة التآكل ثم إعادة الطلاء دون تسجيل المكان والدرجة، فيضيع تاريخ المنطقة.\n\nرابعاً: الحكم على الإلزام بالذاكرة بدل الرجوع إلى أنظمة السلطة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار نجاح الفحص السنوي دليلاً على سلامة المناطق المخفية.\n\nثانياً: تصنيف الاستعمال «عادياً» لتأجيل البنود.\n\nثالثاً: إزالة التآكل ثم إعادة الطلاء دون تسجيل المكان والدرجة، فيضيع تاريخ المنطقة.\n\nرابعاً: الحكم على الإلزام بالذاكرة بدل الرجوع إلى أنظمة السلطة.",
+   "text_en": "First: taking a passed annual inspection as proof that the hidden areas are sound.\n\nSecond: classifying the usage as \"normal\" to postpone items.\n\nThird: removing corrosion and repainting without recording the location and severity, so the history of the area is lost.\n\nFourth: deciding what is mandatory from memory instead of referring to the authority's regulations."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "وثيقة الفحص الإضافي وبرنامج منع التآكل يكملان الفحص السنوي في الطائرات المتقادمة: بنود هيكلية بمواعيد تتبع الساعات والعمر ونوع الاستعمال، وفحص تآكل دوري بالمناطق. موقفها من الإلزام يختلف بين السلطات، لكن قيمتها الهندسية ثابتة."
+   "heading_en": "Summary",
+   "text": "وثيقة الفحص الإضافي وبرنامج منع التآكل يكملان الفحص السنوي في الطائرات المتقادمة: بنود هيكلية بمواعيد تتبع الساعات والعمر ونوع الاستعمال، وفحص تآكل دوري بالمناطق. موقفها من الإلزام يختلف بين السلطات، لكن قيمتها الهندسية ثابتة.",
+   "text_en": "The Supplemental Inspection Document and the corrosion prevention program complement the annual inspection on aging aircraft: structural items with times that follow hours, age and type of usage, and a periodic corrosion inspection by zone. Whether they are mandatory differs between authorities, but their engineering value does not change."
   }
  ],
  "key_terms": [
@@ -124,58 +160,98 @@
  "quiz": [
   {
    "q_ar": "ما الغرض الرئيسي من وثيقة الفحص الإضافي (SID)؟",
+   "q_en": "What is the main purpose of the Supplemental Inspection Document (SID)?",
    "choices_ar": [
     "استبدال الفحص السنوي",
     "تحديد ضغط الإطارات",
     "فحص مناطق هيكلية معرّضة للتعب والتآكل مع تقدم عمر الطائرة",
     "تسجيل ساعات الطيار"
    ],
+   "choices_en": [
+    "Replacing the annual inspection",
+    "Setting tire pressure",
+    "Inspecting structural areas exposed to fatigue and corrosion as the aircraft ages",
+    "Recording the pilot's hours"
+   ],
    "answer": 2,
-   "explain_ar": "الوثيقة تضيف بنوداً هيكلية بمواعيد خاصة لمناطق قد لا تصلها قائمة الفحص العادية، ولا تحل محل الفحص السنوي."
+   "explain_ar": "الوثيقة تضيف بنوداً هيكلية بمواعيد خاصة لمناطق قد لا تصلها قائمة الفحص العادية، ولا تحل محل الفحص السنوي.",
+   "explain_en": "The document adds structural items, with their own times, for areas the ordinary checklist may not reach, and it does not take the place of the annual inspection."
   },
   {
    "q_ar": "أي مثال يُعد استعمالاً شديداً يقصّر مواعيد بنود الوثيقة؟",
+   "q_en": "Which example counts as severe usage that shortens the times of the document's items?",
    "choices_ar": [
     "تدريب مكثف بهبوطات كثيرة في بيئة مالحة رطبة",
     "طيران خاص قليل في مناخ جاف",
     "طائرة محفوظة في هنجر مكيّف",
     "رحلات طويلة متباعدة"
    ],
+   "choices_en": [
+    "Intensive training with many landings in a salty, humid environment",
+    "Light private flying in a dry climate",
+    "An aircraft kept in an air-conditioned hangar",
+    "Long flights spaced far apart"
+   ],
    "answer": 0,
-   "explain_ar": "الهبوطات الكثيرة تزيد دورات الأحمال، والملح والرطوبة يسرّعان التآكل، فتطبَّق المواعيد الأقصر."
+   "explain_ar": "الهبوطات الكثيرة تزيد دورات الأحمال، والملح والرطوبة يسرّعان التآكل، فتطبَّق المواعيد الأقصر.",
+   "explain_en": "Many landings increase the load cycles, and salt and humidity speed up corrosion, so the shorter times apply."
   },
   {
    "q_ar": "متى يحدث التآكل الغلفاني؟",
+   "q_en": "When does galvanic corrosion occur?",
    "choices_ar": [
     "حين يتعرض الطلاء لأشعة الشمس فقط",
     "حين ترتفع حرارة المحرك",
     "حين ينخفض ضغط الإطارات",
     "حين يتلامس معدنان مختلفان بوجود الرطوبة"
    ],
+   "choices_en": [
+    "Only when the paint is exposed to sunlight",
+    "When the engine temperature rises",
+    "When tire pressure drops",
+    "When two dissimilar metals are in contact in the presence of moisture"
+   ],
    "answer": 3,
-   "explain_ar": "المعدنان المختلفان مع الرطوبة يكوّنان خلية كهروكيميائية، فيتآكل المعدن الأقل نبلاً."
+   "explain_ar": "المعدنان المختلفان مع الرطوبة يكوّنان خلية كهروكيميائية، فيتآكل المعدن الأقل نبلاً.",
+   "explain_en": "Two dissimilar metals with moisture form an electrochemical cell, and the less noble metal corrodes."
   },
   {
    "q_ar": "في نموذج FAA، ما وضع وثيقة الفحص الإضافي لمالك يشغّل طائرته وفق Part 91 بفحص سنوي؟",
+   "q_en": "In the FAA model, what is the status of the Supplemental Inspection Document for an owner operating the aircraft under Part 91 with an annual inspection?",
    "choices_ar": [
     "ملزمة بنصها في كل الأحوال",
     "تعليمات من الصانع لا يلزم نصها بذاته ما لم يفرضها توجيه صلاحية أو برنامج معتمد، والسلطة المحلية قد تختلف",
     "ممنوع تطبيقها",
     "تطبَّق فقط على الطائرات الجديدة"
    ],
+   "choices_en": [
+    "Its text is binding in every case",
+    "Manufacturer's instructions whose text is not binding in itself unless an airworthiness directive or an approved program imposes it, and the local authority may differ",
+    "Applying it is prohibited",
+    "It applies only to new aircraft"
+   ],
    "answer": 1,
-   "explain_ar": "الإلزام يأتي من وثيقة ملزمة أو من السلطة. ومع ذلك تبقى الوثيقة مرجعاً هندسياً مهماً للحكم على صلاحية طائرة متقادمة."
+   "explain_ar": "الإلزام يأتي من وثيقة ملزمة أو من السلطة. ومع ذلك تبقى الوثيقة مرجعاً هندسياً مهماً للحكم على صلاحية طائرة متقادمة.",
+   "explain_en": "The obligation comes from a binding document or from the authority. Even so, the document remains an important engineering reference for judging the airworthiness of an aging aircraft."
   },
   {
    "q_ar": "وجدت تآكلاً في المنطقة نفسها في فحصين متتاليين ضمن برنامج منع التآكل. ما المنطق الصحيح؟",
+   "q_en": "You found corrosion in the same zone in two consecutive inspections under the corrosion prevention program. What is the right logic?",
    "choices_ar": [
     "تجاهله لأنه عولج سابقاً",
     "إعادة طلائه فقط دون تسجيل",
     "تقصير فترة الفحص أو تحسين الحماية في تلك المنطقة",
     "نقل البند إلى مجموعة المروحة"
    ],
+   "choices_en": [
+    "Ignore it because it was treated before",
+    "Just repaint it without recording it",
+    "Shorten the inspection interval or improve the protection in that zone",
+    "Move the item to the propeller group"
+   ],
    "answer": 2,
-   "explain_ar": "تكرار التآكل يعني أن الحماية أو الفترة لا تكفيان. البرنامج يهدف إلى إبقاء التآكل عند مستوى لا يحتاج إصلاحاً هيكلياً."
+   "explain_ar": "تكرار التآكل يعني أن الحماية أو الفترة لا تكفيان. البرنامج يهدف إلى إبقاء التآكل عند مستوى لا يحتاج إصلاحاً هيكلياً.",
+   "explain_en": "Recurring corrosion means the protection or the interval is not enough. The program aims to keep corrosion at a level that does not require a structural repair."
   }
  ],
  "sources": [
