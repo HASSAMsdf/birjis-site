@@ -12,9 +12,10 @@
        "inline" the owner's private review copy (BIRJIS_C172.full): C7_INLINE.ckmodes (186j), when tools/pages/review_book.mjs puts it there;
        "absent" the Claude copies: never asked; those modes say «نصوص هذا الوضع على موقع بيرجس للمشتركين».
    - It follows the app's theme (data-theme on <html>) and the app's language: in English it is mounted with lang "en" (embed.js: its
-     words in English, each hotspot's and mode's text from its *_en sibling) and mounted again on a language change, on the same panel and
-     mode; while it shows a text that has no English yet (marked lang="ar" dir="rtl" there) one «Arabic only for now» line stands above
-     it (onArabic → ck7ArSync). Its panel is dir="ltr" (embed.js).
+     words in English, each hotspot's and mode's text from its *_en sibling) and mounted again on a language change with what it showed
+     (the panel and variant, the mode with its checklist step or quiz, the open card, the lit hotspots, the sliders and failures, the
+     zoom: getState/setState); while it shows a text that has no English yet (marked lang="ar" dir="rtl" there) one «Arabic only for now»
+     line stands above it (onArabic → ck7ArSync). Its panel is dir="ltr" (embed.js).
    - Leaving the tab (renderTab calls ckStop first), another aircraft or a re-render unmounts it: the animation loop stops and the shadow
      root is emptied (a host that leaves the page without that stops its loop by itself). Without BIRJIS_CK172, or if it cannot start in
      this browser, the tab says so in one line: never the A380 for the Cessna.
@@ -80,17 +81,21 @@ function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT
   /* the Cessna's cockpit is unmounted first (its loop stops, its shadow root is emptied), then the airliners' loop as before */
   ckStop=function(){ const m=CK7.m; CK7.m=null; CK7.ar=false; if(m) try{ m.unmount(); }catch(e){} oS(); };
   document.addEventListener("acct",()=>{ try{ if(acLocked("cockpit","check")) CK7.modes=null; if(CK7.m) CK7.m.setPaid(!acLocked("cockpit","quiz")); }catch(e){} });
-  /* a language change: the open cockpit is mounted again in the new language, on the panel and mode it showed */
+  /* a language change: the open cockpit is mounted again in the new language with what it showed (embed.js getState/setState): the panel
+     and variant, the mode, the checklist step or the quiz, the open card, the lit hotspots, the sliders and failures, the zoom */
   document.addEventListener("il-lang",()=>{ try{ const m=CK7.m, host=document.getElementById("ck7Host");
-      if(m&&host){ const pn=m.panel, md=m.mode; CK7.m=null; CK7.ar=false; try{ m.unmount(); }catch(e){} if(!ck7Open(host,pn,"")){ const w=document.querySelector("#tp .ck7"); if(w) w.innerHTML=ck7Miss(); } else if(md&&md!=="explore") CK7.m.setMode(md); }
+      if(m&&host){ let st=null; try{ st=m.getState(); }catch(e){} const pn=m.panel, md=m.mode; CK7.m=null; CK7.ar=false; try{ m.unmount(); }catch(e){}
+        if(!ck7Open(host,pn,"",st)){ const w=document.querySelector("#tp .ck7"); if(w) w.innerHTML=ck7Miss(); } else if(!st&&md&&md!=="explore") CK7.m.setMode(md); }
       ck7ArSync(); const l=document.getElementById("ck7Lock"); if(l&&l.firstChild) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); }catch(e){} });
 })();
-/* the mount itself, in the language on screen (opts.lang; onArabic: whether a text without English is on screen, for ck7ArSync) */
-function ck7Open(host,panel,hl){
+/* the mount itself, in the language on screen (opts.lang; onArabic: whether a text without English is on screen, for ck7ArSync).
+   st: the getState() of the cockpit this one replaces (a language change): its variant goes to the mount, the rest to setState */
+function ck7Open(host,panel,hl,st){
   try{
     CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),note:false,panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
-      theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts,
+      theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts,variant:st?st.variant:undefined,
       lang:IL.lang==="en"?"en":"ar",onArabic:on=>{ CK7.ar=!!on; try{ ck7ArSync(); }catch(e){} }});
+    if(st&&typeof CK7.m.setState==="function") try{ CK7.m.setState(st); }catch(e){ console.error(e); }
     return true;
   }catch(e){ CK7.m=null; console.error(e); return false; }
 }

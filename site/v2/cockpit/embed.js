@@ -5,7 +5,9 @@
 // verified facts (opts.facts), with no typed fallback.
 //
 // mountCockpit(root, opts) draws the whole cockpit inside `root` (an element: #cockpit on /c172/cockpit/, or the .cockpit-app div inside
-// the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, spots, S, paid}.
+// the app's shadow root) and returns a handle {unmount, setPaid, setMode, highlight, setModesData, setTheme, getState, setState, spots, S, paid}.
+// getState() / setState(st): what the user has on screen (mode, checklist step, quiz, open card, lit hotspots, sliders and failures, zoom),
+// so a host that mounts the cockpit again (the app's language switch, 186k) puts it back; panel and variant go to the new mount's opts.
 // opts: paid (bool) · panel ("nxi"|"classic") · variant ("2017-2022"|"2023+", else the saved choice) · highlight (ids, array or "a,b":
 //       lit, the first one's card open, panned to on a zoomed panel and scrolled into view when the cockpit opens)
 //       facts ({key:{value,unit,status}}, verified values only are shown) · lockHTML(mode) (the box shown for a paid mode while !paid) · storage ({get(k),set(k,v)})
@@ -96,7 +98,7 @@ export function mountCockpit(root, opts = {}) {
     try { tapAreas(hits); } catch {}
     if (matchMedia("(max-width: 720px)").matches && vb[2] === 1600) vb = [0, 60, 860, 483.75];   // phones start zoomed in (drag to pan, pinch to zoom)
     svg.setAttribute("viewBox", vb.join(" "));
-    list(); highlight(HL.filter((x) => spots[x])); zoomInit();
+    list(); highlight(HL.filter((x) => spots[x])); zoomInit(); failLook();
   }
   // ---- tap areas. A hotspot takes a tap on its own drawing (the browser hits no clipped-away pixel), so a device drawn above another
   // (the tapes on the attitude, a knob on the PFD bezel) wins there by itself. Two kinds of invisible rects add to that, both measured
@@ -245,8 +247,9 @@ export function mountCockpit(root, opts = {}) {
   // ---- cards, list, highlight
   // a tap answers the quiz only while one runs (QZ, paid); under the locked quiz it opens the card, as in explore
   function tap(id) { if (modeName === "quiz" && PAID && QZ) return quizAnswer(id); showCard(id); }
+  let cardId = null;   // the hotspot whose card is open (getState)
   function showCard(id) { const h = HS[id]; if (!h) return; Object.values(spots).forEach((s) => s.classList.remove("sel")); spots[id]?.classList.add("sel");
-    cardBox.hidden = false;
+    cardBox.hidden = false; cardId = id;
     // English: the English name, description and checklist steps (an Arabic one marked); the reviewers' claims (needs_review, never
     // translated) as how many points are checked
     if (EN) { const [d, da, dA] = ptx(h, "desc_ar"), [cs, cA] = pick(h, "checklist_steps"), n = h.needs_review?.length || 0;
@@ -281,6 +284,8 @@ export function mountCockpit(root, opts = {}) {
 
   // ---- simulation state (no physics: the sliders set what the instruments show)
   const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, hiDrift: 0, alt_static: false, vac: false, backup: false, t: 0, pulse: 0 };
+  // DISPLAY BACKUP pressed: the MFD goes dark (drawn again by build(): a panel change, a restored state)
+  function failLook() { if (S.backup) { inst.mfdScr?.setAttribute("fill", "#000"); inst.mfdMap?.setAttribute("visibility", "hidden"); } }
   // the loop: `want` = a moving mode is open; a frame is drawn only while the root is in the document and the page is visible
   let raf = 0, lastT = 0, want = false;
   function step(t) { const dt = Math.min(0.1, (t - (lastT || t)) / 1000); lastT = t; S.t += dt;
@@ -308,8 +313,12 @@ export function mountCockpit(root, opts = {}) {
   document.addEventListener("visibilitychange", onVisible);
 
   // ---- modes
+  // stepNext / quizNext: a restored checklist step or quiz (setState), taken by the next checkStart / quizStart (vbNext: the restored
+  // zoom, put back after that step is shown, which pans to its device); chkAt: the step on screen
+  let stepNext = 0, quizNext = null, vbNext = null, chkAt = -1;
+  const setVb = (v) => { vb = [Math.min(1600 - v[2], Math.max(0, v[0])), Math.min(900 - v[3], Math.max(0, v[1])), v[2], v[3]]; svg.setAttribute("viewBox", vb.map((x) => x.toFixed(1)).join(" ")); };
   function setMode(m) { if (dead) return; modeName = m; root.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === m))); stopLoop(); Object.values(spots).forEach((s) => s.classList.remove("ok", "no", "step"));
-    arSet("eff", false); arSet("mode", false);
+    arSet("eff", false); arSet("mode", false); chkAt = -1; if (m !== "check") { stepNext = 0; vbNext = null; } if (m !== "quiz") quizNext = null;
     if (m !== "explore" && !PAID) { modeBox.innerHTML = lockHTML(m); return; }
     if (m === "explore") { modeBox.innerHTML = `<p class="muted">${t("اضغط أي جهاز أو مفتاح لتعرف ما هو وماذا يفعل الطيار به. كبّر باصبعين على الهاتف.", "Tap any instrument or switch to learn what it is and what the pilot does with it. Pinch with two fingers to zoom on a phone.")}</p>`; runLoop(); }
     if (m === "quiz") quizStart();
@@ -317,7 +326,8 @@ export function mountCockpit(root, opts = {}) {
     if (m === "sim" || m === "fail") simUI(m); }
   // «أين الجهاز؟»
   let QZ = null;
-  function quizStart() { const ids = Object.keys(spots).filter((i) => HS[i]).sort(() => Math.random() - 0.5).slice(0, 10); QZ = { ids, i: 0, score: 0 }; quizAsk(); }
+  function quizStart() { if (quizNext) { QZ = quizNext; quizNext = null; return quizAsk(); }
+    const ids = Object.keys(spots).filter((i) => HS[i]).sort(() => Math.random() - 0.5).slice(0, 10); QZ = { ids, i: 0, score: 0 }; quizAsk(); }
   function quizAsk() { if (dead || modeName !== "quiz") return;
     if (QZ.i >= QZ.ids.length) { modeBox.innerHTML = EN ? `<h3>Score: ${QZ.score} of ${QZ.ids.length}</h3><button class="btn" id="qzAgain">Again</button>` : `<h3>النتيجة: <bdi>${QZ.score}</bdi> من <bdi>${QZ.ids.length}</bdi></h3><button class="btn" id="qzAgain">مرة ثانية</button>`; root.querySelector("#qzAgain").onclick = quizStart;
       if (QZ.score >= 9) try { const p = JSON.parse(store.get("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] }; if (!p.badges.includes("cockpit_master")) { p.badges.push("cockpit_master"); store.set("birjis-v2-progress", JSON.stringify(p)); } } catch {}
@@ -330,12 +340,14 @@ export function mountCockpit(root, opts = {}) {
   const texts = () => { if (MODES && typeof MODES === "object") return MODES; if (MODES === undefined && PAID && typeof opts.loadModes === "function") loadModes(); return null; };
   const waitBox = (m) => (MODES === "loading" ? `<p class="muted" id="ckWait">${t("جارٍ تحميل نصوص هذا الوضع…", "Loading this mode's texts…")}</p>` : noTexts(m));
   function checkStart() { const T = texts(); if (!T) { modeBox.innerHTML = waitBox("check"); return; }
-    let i = 0; const STEPS = T.checklist.filter((s) => (s.panels || []).includes(panel)).map((s) => [(s.hotspots || {})[panel] || "", ...(EN ? [pick(s, "phase_ar"), ptx(s, "step_ar")] : [s.phase_ar, s.step_ar])]); if (!STEPS.length) { modeBox.innerHTML = noTexts("check"); return; }
-    const show = () => { Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); centre(id); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
+    const STEPS = T.checklist.filter((s) => (s.panels || []).includes(panel)).map((s) => [(s.hotspots || {})[panel] || "", ...(EN ? [pick(s, "phase_ar"), ptx(s, "step_ar")] : [s.phase_ar, s.step_ar])]); if (!STEPS.length) { modeBox.innerHTML = noTexts("check"); return; }
+    let i = Math.min(STEPS.length - 1, stepNext); stepNext = 0;
+    const show = () => { chkAt = i; Object.values(spots).forEach((s) => s.classList.remove("step")); const [id, phase, t] = STEPS[i]; if (id && spots[id]) { spots[id].classList.add("step"); centre(id); if (id === "flap_lever_indicator") inst.flap?.setAttribute("y", 606); spots[id].querySelectorAll(".sw").forEach((s) => s.classList.add("on")); }
       if (EN) { const [[ph, phA], [st, sa, sA]] = [phase, t]; arSet("mode", phA || sA);
         modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">For learning only</strong>Always use your aircraft's actual POH checklist. These steps are in our own words, to understand the logic.</p><p class="muted">${phA ? `<span${AR}>${esc(ph)}</span>` : esc(ph)} · step ${i + 1} of ${STEPS.length}</p><p style="font-size:18px"${sa}>${st}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>Previous</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "Next" : "From the start"}</button></div>`; }
       else modeBox.innerHTML = `<p class="callout warn" style="margin-top:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p><p class="muted">${esc(phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${STEPS.length}</bdi></p><p style="font-size:18px">${factTxt(t)}</p><div class="toolbar"><button class="btn ghost" id="ckPrev" ${i ? "" : "disabled"}>السابق</button><button class="btn" id="ckNext">${i < STEPS.length - 1 ? "التالي" : "من البداية"}</button></div>`;
-      root.querySelector("#ckPrev").onclick = () => { i = Math.max(0, i - 1); show(); }; root.querySelector("#ckNext").onclick = () => { i = (i + 1) % STEPS.length; show(); }; }; show(); }
+      root.querySelector("#ckPrev").onclick = () => { i = Math.max(0, i - 1); show(); }; root.querySelector("#ckNext").onclick = () => { i = (i + 1) % STEPS.length; show(); }; }; show();
+    if (vbNext) { setVb(vbNext); vbNext = null; } }
   // sim and fail: the sliders and failure buttons work without the texts; the explanations come with them
   const effect = (f) => { const T = texts(), x = T && T.failures ? T.failures[f] : null; if (!x) return ""; if (!EN) return factTxt(x.effect_ar);
     const [h, a, A] = ptx(x, "effect_ar"); arSet("eff", A); return A ? `<span${a}>${h}</span>` : h; };
@@ -354,7 +366,11 @@ export function mountCockpit(root, opts = {}) {
       if (f === "alt_static") { if (S[f]) S.pulse = 500; }
       if (f === "vac") S.t = 0;
       if (f === "backup") { inst.mfdScr?.setAttribute("fill", S[f] ? "#000" : "#0b1626"); inst.mfdMap?.setAttribute("visibility", S[f] ? "hidden" : "visible"); }
-      o.innerHTML = S[f] ? effect(f) : ""; if (!S[f]) arSet("eff", false); })); }
+      if (S[f]) failLast = f; o.innerHTML = S[f] ? effect(f) : ""; if (!S[f]) arSet("eff", false); }));
+    // the failures box drawn again with a failure still on (a restored state, a panel change, the texts arriving): its explanation is back
+    if (m === "fail") { const on = ["alt_static", panel === "classic" ? "vac" : "backup"].filter((f) => S[f]), f = on.includes(failLast) ? failLast : on[0], o = modeBox.querySelector("#failOut");
+      if (f && o) o.innerHTML = effect(f); } }
+  let failLast = "";   // the failure turned on last: its explanation is the one shown
   // the texts arrive (or turn out to be unavailable): an open check, sim or fail mode is drawn again with them
   function loadModes() { MODES = "loading"; Promise.resolve().then(() => opts.loadModes()).then((d) => d, () => null).then((d) => { if (!dead && MODES === "loading") setModesData(d); }); }
   function setModesData(d) { if (dead) return; MODES = d && typeof d === "object" && Array.isArray(d.checklist) ? d : null; if (["check", "sim", "fail"].includes(modeName)) setMode(modeName); }
@@ -378,6 +394,24 @@ export function mountCockpit(root, opts = {}) {
       if (PAID && MODES === undefined && typeof opts.loadModes === "function") loadModes(); if (was !== PAID) setMode(modeName); },
     highlight(h) { if (dead) return; HL = ids(h); highlight(HL.filter((x) => spots[x])); },
     setModesData,
+    // what is on screen, for a host that mounts the cockpit again (186k's language switch): pass panel and variant to the new mount's opts,
+    // the rest to its setState
+    getState() { return { panel, variant, mode: modeName, step: chkAt >= 0 ? chkAt : stepNext, quiz: modeName === "quiz" && QZ ? { ids: QZ.ids.slice(), i: QZ.i, score: QZ.score } : null,
+      card: cardBox.hidden ? null : cardId, hl: HL.slice(), sim: { ...S }, fail: failLast, vb: vb.slice() }; },
+    // puts back a getState() of another mount: the sliders and failures, the lit hotspots, the mode with its checklist step or quiz, the
+    // open card and the zoom. It does not scroll the page (a mount with opts.highlight does) and asks the server for nothing new.
+    setState(st) { if (dead || !st || typeof st !== "object") return;
+      if (st.sim && typeof st.sim === "object") for (const k of Object.keys(S)) if (typeof st.sim[k] === typeof S[k] && (typeof S[k] !== "number" || Number.isFinite(st.sim[k]))) S[k] = st.sim[k];
+      failLook(); if (["alt_static", "vac", "backup"].includes(st.fail)) failLast = st.fail;
+      if (Array.isArray(st.hl)) { HL = ids(st.hl); Object.values(spots).forEach((s) => s.classList.remove("hl")); HL.forEach((i) => spots[i]?.classList.add("hl")); }
+      const m = ["explore", "quiz", "check", "sim", "fail"].includes(st.mode) ? st.mode : "explore", q = st.quiz, whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+      // (kept by setMode for their own mode, so a checklist whose texts are still on the way opens on that step when they arrive)
+      stepNext = m === "check" && whole(st.step, 1e4) ? st.step : 0;
+      quizNext = m === "quiz" && q && Array.isArray(q.ids) && q.ids.length && q.ids.every((x) => HS[x] && spots[x]) && whole(q.i, q.ids.length) && whole(q.score, q.i) ? { ids: q.ids.slice(), i: q.i, score: q.score } : null;
+      setMode(m);
+      if (st.card && HS[st.card] && spots[st.card]) showCard(st.card);
+      if (svg && Array.isArray(st.vb) && st.vb.length === 4 && st.vb.every(Number.isFinite) && st.vb[2] >= 300 && st.vb[2] <= 1600 && st.vb[3] > 0) {
+        setVb(st.vb); if (m === "check" && chkAt < 0) vbNext = st.vb.slice(); } },
     unmount() { if (dead) return; stopLoop(); dead = true; detach(); root.innerHTML = ""; root.removeAttribute("data-theme"); },
   };
 }
