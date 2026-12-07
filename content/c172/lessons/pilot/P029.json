@@ -20,11 +20,11 @@
   "Explain the two properties of a gyroscope and how the classic panel instruments use them together with the vacuum system.",
   "Explain how the AHRS computes attitude, and where heading comes from in the G1000 NXi cockpit.",
   "Distinguish the errors of the magnetic compass (deviation, turning error and acceleration error) and correct for them.",
-  "Identify the standby instruments in NXi airplanes before and after the GI 275, and apply the comparison of them before takeoff.",
-  "Apply the logic of what to do when the attitude indicator is lost, while avoiding spatial disorientation."
+  "Identify the standby instruments in NXi airplanes before and after the GI 275, and carry out the comparison with them before takeoff.",
+  "Apply the right course of action when the attitude indicator fails, while avoiding spatial disorientation."
  ],
  "summary_ar": "من أين تأتي معلومات الموقف والاتجاه في سيسنا 172S: الجيروسكوبات ونظام الفاكيوم في اللوحة الكلاسيكية، ونظام AHRS والمقياس المغناطيسي في نمط G1000 NXi، وأخطاء البوصلة، والأجهزة الاحتياطية، وماذا تفعل إذا فقدت الموقف.",
- "summary_en": "Where attitude and heading information comes from in the Cessna 172S: the gyroscopes and the vacuum system in the classic panel, the AHRS and the magnetometer in the G1000 NXi cockpit, compass errors, the standby instruments, and what to do if you lose attitude.",
+ "summary_en": "Where attitude and heading information comes from in the Cessna 172S: the gyroscopes and the vacuum system in the classic panel, the AHRS and the magnetometer in the G1000 NXi cockpit, compass errors, the standby instruments, and what to do if you lose attitude information.",
  "body": [
   {
    "type": "text",
@@ -38,14 +38,14 @@
    "heading": "الجيروسكوب: الفكرة الأساسية",
    "heading_en": "The gyroscope: the basic idea",
    "text": "الجيروسكوب عجلة تدور بسرعة عالية، ولها خاصيتان. الأولى الصلابة في الفراغ (Rigidity in space): تحافظ العجلة على اتجاه محورها مهما تحرك الإطار حولها، وعليها يقوم مؤشر الموقف ومؤشر الاتجاه (Heading indicator). والثانية المبادرة الجيروسكوبية (Gyroscopic precession): القوة المؤثرة على العجلة يظهر أثرها في نقطة متقدمة عليها في اتجاه الدوران، وعليها يقوم منسق الانعطاف (Turn coordinator)، وهي أيضاً سبب انحراف مؤشر الاتجاه مع الوقت بفعل الاحتكاك.",
-   "text_en": "A gyroscope is a wheel spinning at high speed, and it has two properties. The first is rigidity in space: the wheel keeps its axis pointing in the same direction however the frame around it moves, and the attitude indicator and the heading indicator are built on it. The second is gyroscopic precession: the effect of a force applied to the wheel appears at a point ahead of it in the direction of rotation. The turn coordinator is built on it, and it is also why the heading indicator drifts over time because of friction."
+   "text_en": "A gyroscope is a wheel spinning at high speed, and it has two properties. The first is rigidity in space: the wheel keeps its axis pointing in the same direction however the frame around it moves, and the attitude indicator and the heading indicator rely on it. The second is gyroscopic precession: a force applied to the wheel takes effect at a point ahead of where it was applied, in the direction of rotation. The turn coordinator relies on precession, and precession caused by friction is also why the heading indicator drifts over time."
   },
   {
    "type": "text",
    "heading": "اللوحة الكلاسيكية والفاكيوم",
    "heading_en": "The classic panel and the vacuum system",
    "text": "في 172S ذات العدادات التناظرية يدير نظام الفاكيوم (Vacuum system, ATA 37) جيروسكوبي مؤشر الموقف ومؤشر الاتجاه: مضختان يحركهما المحرك تسحبان الهواء عبر الجهازين فيدير تياره العجلتين، وتكفي إحداهما عادة إن تعطلت الأخرى. يجب أن يبقى الضغط ضمن {{fact:vac.normal}}، ويضيء تنبيه الفاكيوم (L VAC أو VAC R) إذا انخفض تحت {{fact:vac.low_annunciation}}. أما منسق الانعطاف فجيروسكوبه كهربائي، فيبقى عاملاً إذا تعطل نظام الفاكيوم كله، ويصير مرجعك لاتجاه الانعطاف.\n\nمؤشر الاتجاه لا يعرف الشمال بنفسه؛ تضبطه على البوصلة المغناطيسية قبل الإقلاع، ثم تعيد ضبطه نحو كل {{fact:phak.hi_realign}} لأنه ينحرف. وهبوط الفاكيوم تحت مداه خبيث: الجهاز يميل ببطء دون علامة واضحة، فقارن دائماً بين الأجهزة.",
-   "text_en": "In a 172S with analog gauges, the vacuum system (ATA 37) drives the gyroscopes of the attitude indicator and the heading indicator: two engine-driven pumps draw air through the two instruments, and the airflow spins their wheels; one pump is usually enough if the other fails. The suction must stay within {{fact:vac.normal}}, and the vacuum annunciation (L VAC or VAC R) comes on if it drops below {{fact:vac.low_annunciation}}. The turn coordinator, however, has an electric gyroscope, so it keeps working if the whole vacuum system fails and becomes your reference for the direction of turn.\n\nThe heading indicator does not know where north is on its own; you set it to the magnetic compass before takeoff and then reset it about every {{fact:phak.hi_realign}}, because it drifts. And vacuum falling below its range is insidious: the instrument tilts slowly with no clear sign, so always cross-check the instruments."
+   "text_en": "In a 172S with analog gauges, the vacuum system (ATA 37) drives the gyroscopes of the attitude indicator and the heading indicator: two engine-driven pumps draw air through the two instruments, and the airflow spins their wheels; one pump is usually enough if the other fails. The suction must stay within {{fact:vac.normal}}, and the vacuum annunciation (L VAC or VAC R) comes on if it drops below {{fact:vac.low_annunciation}}. The turn coordinator, however, has an electric gyroscope, so it keeps working if the whole vacuum system fails and becomes your reference for the direction of turn.\n\nThe heading indicator does not know where north is on its own; you set it to the magnetic compass before takeoff and then reset it about every {{fact:phak.hi_realign}}, because it drifts. A drop in vacuum below its range is insidious: the instrument drifts slowly with no clear warning, so always cross-check the instruments."
   },
   {
    "type": "diagram",
@@ -70,7 +70,7 @@
    "heading": "AHRS: موقف بلا عجلات دوارة",
    "heading_en": "AHRS: attitude without spinning wheels",
    "text": "في نمط G1000 NXi لا يوجد جيروسكوب دوّار خلف الشاشة. نظام مرجع الموقف والاتجاه يستعمل مستشعرات إلكترونية صغيرة تقيس معدل الدوران حول المحاور الثلاثة والتسارع على امتدادها، ويحسب منها الموقف ومعدل الانعطاف باستمرار، ويستعين ببيانات أخرى مثل السرعة الجوية من حاسوب بيانات الهواء ليصحح أخطاءه. والاتجاه يأتيه من مقياس مغناطيسي (Magnetometer) مركّب بعيداً عن مصادر المغناطيسية في الطائرة، فلا يحتاج إعادة ضبط على البوصلة كمؤشر الاتجاه الفراغي.\n\nعند تشغيل الإلكترونيات يحتاج النظام وقتاً قصيراً ليبدأ، وترى علامات X حمراء على الموقف والاتجاه حتى يكتمل ذلك؛ لا تبدأ التدرج قبل أن تختفي إلا إذا سمح POH بغير ذلك. وقد يتعطل الاتجاه وحده إذا فقد النظام بيانات المقياس المغناطيسي، بينما يبقى الموقف سليماً.",
-   "text_en": "In the G1000 NXi cockpit there is no spinning gyroscope behind the display. The Attitude and Heading Reference System uses small electronic sensors that measure the rate of rotation about the three axes and the acceleration along them, continuously computes attitude and rate of turn from them, and uses other data, such as airspeed from the air data computer, to correct its errors. Heading comes from a magnetometer mounted away from the magnetic sources in the airplane, so it does not need resetting to the compass like the vacuum-driven heading indicator.\n\nWhen the avionics are switched on, the system needs a short time to start, and you see red X flags on attitude and heading until it finishes; do not begin taxiing before they disappear unless the POH allows otherwise. Heading alone can fail if the system loses the magnetometer data, while attitude remains sound."
+   "text_en": "In the G1000 NXi cockpit there is no spinning gyroscope behind the display. The Attitude and Heading Reference System uses small electronic sensors that measure the rate of rotation about the three axes and the acceleration along them, continuously computes attitude and rate of turn from them, and uses other data, such as airspeed from the air data computer, to correct its errors. Heading comes from a magnetometer mounted away from the magnetic sources in the airplane, so it does not need resetting to the compass like the vacuum-driven heading indicator.\n\nWhen the avionics are switched on, the system needs a short time to start, and you see red X flags on attitude and heading until it finishes; do not begin taxiing before they disappear unless the POH allows otherwise. Heading alone can fail if the system loses the magnetometer data, while attitude remains intact."
   },
   {
    "type": "show3d",
@@ -99,14 +99,14 @@
    "heading": "البوصلة المغناطيسية",
    "heading_en": "The magnetic compass",
    "text": "البوصلة السائلة أعلى الزجاج الأمامي تعمل دون كهرباء أو فاكيوم، وهي آخر مرجع للاتجاه. لكن لها أخطاء. الاختلاف بين الشمال الحقيقي والمغناطيسي تأخذه من الخريطة. وانحراف البوصلة (Compass deviation) سببه مغناطيسية الطائرة وأجهزتها، ويُكتب تصحيحه على بطاقة تحتها.\n\nوفي نصف الكرة الشمالي، والعراق منه، تخطئ البوصلة في الانعطاف: تتأخر عند الانعطاف نحو الشمال وتسبق عند الانعطاف نحو الجنوب، فأوقف الانعطاف قبل أن تقرأ الشمال وبعد أن تتجاوز الجنوب. وفي الاتجاهين الشرقي والغربي يظهر التسارع انعطافاً كاذباً نحو الشمال، والتباطؤ نحو الجنوب. لذلك اقرأها في طيران مستقيم ثابت فقط.",
-   "text_en": "The liquid compass at the top of the windshield works without electricity or vacuum, and it is your last reference for heading. But it has errors. You take the variation between true north and magnetic north from the chart. Compass deviation is caused by the magnetism of the airplane and its equipment, and its correction is written on a card beneath the compass.\n\nIn the Northern Hemisphere, which includes Iraq, the compass errs in turns: it lags when you turn toward north and leads when you turn toward south, so stop the turn before it reads north and after it passes south. On east and west headings, acceleration shows a false turn toward north, and deceleration a false turn toward south. So read it only in straight, steady flight."
+   "text_en": "The liquid compass at the top of the windshield works without electricity or vacuum, and it is your last-resort heading reference. But it has errors. Magnetic variation, the difference between true north and magnetic north, comes from the chart. Compass deviation is caused by the magnetism of the airplane and its equipment, and its corrections are written on the compass correction card beneath it.\n\nIn the Northern Hemisphere, which includes Iraq, the compass has a turning error: it lags when you turn toward north and leads when you turn toward south, so stop the turn before it reads north and after it passes south. On east and west headings, acceleration shows a false turn toward north, and deceleration a false turn toward south. So read it only in straight, steady flight."
   },
   {
    "type": "text",
    "heading": "الأجهزة الاحتياطية",
    "heading_en": "The standby instruments",
    "text": "طائرات NXi المسلَّمة من {{fact:nxi.since}} حتى {{fact:cockpit.gi275_after}} تحمل ثلاثة أجهزة احتياطية (Standby instruments) تقليدية: سرعة وموقف وارتفاع، تعمل مستقلة عن الشاشات. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ محلها جهاز إلكتروني واحد من نوع GI 275، وأُلغي معه نظام الفاكيوم. لهذا الجهاز بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل، فيبقى يعمل إذا انقطعت كهرباء الطائرة. وتختلف وظائفه المعروضة حسب التركيب، فتعرّف عليها في ملحق POH لطائرتك.",
-   "text_en": "NXi airplanes delivered from {{fact:nxi.since}} until {{fact:cockpit.gi275_after}} carry three conventional standby instruments: airspeed, attitude and altitude, working independently of the displays. In airplanes delivered after {{fact:cockpit.gi275_after}}, a single GI 275 electronic instrument replaced them, and the vacuum system was removed along with them. This instrument has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}, so it keeps working if the airplane's electrical power fails. The functions it displays vary with the installation, so learn them from the POH supplement for your airplane."
+   "text_en": "NXi airplanes delivered from {{fact:nxi.since}} through {{fact:cockpit.gi275_after}} carry three conventional standby instruments: airspeed, attitude and altitude, working independently of the displays. In airplanes delivered after {{fact:cockpit.gi275_after}}, a single GI 275 electronic instrument replaced them, and the vacuum system was eliminated at the same time. This instrument has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}, so it keeps working if the airplane's electrical power fails. The functions it displays vary with the installation, so learn them from the POH supplement for your airplane."
   },
   {
    "type": "steps",
@@ -133,7 +133,7 @@
    "title": "إذا فقدت الموقف",
    "title_en": "If you lose attitude",
    "text": "إذا ظهرت علامة X حمراء على الموقف أو اختلف عن الجهاز الاحتياطي، انتقل فوراً إلى الجهاز الاحتياطي وإلى الأفق الخارجي إن كان ظاهراً، وثبّت الجناحين وقدرة معروفة. تجنب المناورات الحادة، واتجه إلى ظروف رؤية أفضل، واهبط في أقرب مطار مناسب. التوهان المكاني (Spatial disorientation) يصيب أي طيار يفقد مرجعه البصري؛ صدّق الأجهزة السليمة لا إحساس جسمك، واتبع قائمة POH لطائرتك.",
-   "text_en": "If a red X appears over attitude, or attitude disagrees with the standby instrument, move immediately to the standby instrument and to the outside horizon if it is visible, and hold the wings level and a known power setting. Avoid abrupt maneuvers, head for better visibility, and land at the nearest suitable airport. Spatial disorientation affects any pilot who loses visual reference; believe the working instruments, not your body's sensations, and follow the POH checklist for your airplane."
+   "text_en": "If a red X appears over attitude, or attitude disagrees with the standby instrument, transition immediately to the standby instrument and to the outside horizon if it is visible, and hold the wings level and a known power setting. Avoid abrupt maneuvers, head for better visibility, and land at the nearest suitable airport. Spatial disorientation affects any pilot who loses visual reference; believe the working instruments, not your body's sensations, and follow the POH checklist for your airplane."
   },
   {
    "type": "text",
@@ -154,7 +154,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "في اللوحة الكلاسيكية يدير الفاكيوم مؤشري الموقف والاتجاه، ومنسق الانعطاف كهربائي. وفي نمط NXi يحسب نظام AHRS الموقف بمستشعرات إلكترونية، ويأخذ الاتجاه من مقياس مغناطيسي. البوصلة مرجع لا يحتاج كهرباء، لكن لها أخطاء معروفة. ووراء ذلك أجهزة احتياطية: تقليدية حتى {{fact:cockpit.gi275_after}}، وGI 275 بعدها. قارن دائماً، وإذا اختلفت الأجهزة فطِر بالسليم منها.",
-   "text_en": "In the classic panel, the vacuum system drives the attitude and heading indicators, and the turn coordinator is electric. In the NXi cockpit, the AHRS computes attitude with electronic sensors and takes heading from a magnetometer. The compass is a reference that needs no electricity, but it has known errors. Behind all this are the standby instruments: conventional ones until {{fact:cockpit.gi275_after}}, and the GI 275 after that. Always cross-check, and if the instruments disagree, fly by the ones that are working."
+   "text_en": "In the classic panel, the vacuum system drives the attitude and heading indicators, and the turn coordinator is electric. In the NXi cockpit, the AHRS computes attitude with electronic sensors and takes heading from a magnetometer. The compass is a reference that needs no electricity, but it has known errors. Behind all this are the standby instruments: conventional ones through {{fact:cockpit.gi275_after}}, and the GI 275 after that. Always cross-check, and if the instruments disagree, fly by the ones that are working."
   }
  ],
  "key_terms": [
@@ -253,7 +253,7 @@
   },
   {
    "q_ar": "ظهرت علامة X حمراء على الاتجاه فقط في شاشة الطيران الرئيسية، والموقف سليم. ما التفسير الأرجح؟",
-   "q_en": "A red X has appeared over heading only on the primary flight display, and attitude is sound. What is the most likely explanation?",
+   "q_en": "A red X has appeared over heading only on the primary flight display, while attitude is intact. What is the most likely explanation?",
    "choices_ar": [
     "تعطل نظام الفاكيوم",
     "فقد النظام بيانات الاتجاه المغناطيسي بينما بقي حساب الموقف سليماً",
@@ -262,7 +262,7 @@
    ],
    "choices_en": [
     "The vacuum system has failed",
-    "The system has lost its magnetic heading data while the attitude computation remains sound",
+    "The system has lost its magnetic heading data while the attitude computation remains intact",
     "The pitot tube is blocked",
     "The standby instrument's battery is depleted"
    ],

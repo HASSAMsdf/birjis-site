@@ -54,14 +54,14 @@
    "heading": "علامة X الحمراء: فقدت المعلومة لا الطائرة",
    "heading_en": "The red X: you have lost the information, not the airplane",
    "text": "علامة X الحمراء (Red X) فوق جهاز تعني أن الشاشة لم تعد تثق ببيانات مصدره. اربطها بالمصدر:\n\nحاسوب بيانات الهواء (Air Data Computer, ADC): تختفي السرعة والارتفاع والسرعة العمودية وحرارة الهواء معاً. نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS): يختفي الموقف والاتجاه، وقد يُفصل الطيار الآلي لأنه يعتمد عليهما. وحدة بيانات المحرك: تظهر العلامة على شريط المحرك. وفقد إشارة GPS يظهر برسائل ملاحة، والأجهزة الأخرى سليمة.\n\nفي كل حالة تطير بما بقي: الموقف السليم مع قدرة معروفة إن فقدت السرعة والارتفاع، والجهاز الاحتياطي والأفق الخارجي إن فقدت الموقف. هذا هو الطيران بأجهزة ناقصة (Partial-panel flight).",
-   "text_en": "A red X over an instrument means the display no longer trusts the data from its source. Link it to the source:\n\nAir data computer (ADC): airspeed, altitude, vertical speed and air temperature disappear together. Attitude and Heading Reference System (AHRS): attitude and heading disappear, and the autopilot may disconnect because it depends on them. Engine data unit: the X appears on the engine strip. And loss of the GPS signal shows up as navigation messages, with the other instruments intact.\n\nIn every case, you fly with what remains: the working attitude indicator with a known power setting if you have lost airspeed and altitude, and the standby instrument and the outside horizon if you have lost attitude. This is partial-panel flight."
+   "text_en": "A red X over an instrument means the display no longer trusts the data from its source. Match it to its source:\n\nAir data computer (ADC): airspeed, altitude, vertical speed and air temperature disappear together. Attitude and Heading Reference System (AHRS): attitude and heading disappear, and the autopilot may disconnect because it depends on them. Engine data unit: the X appears on the engine strip. And loss of the GPS signal shows up as navigation messages, with the other instruments intact.\n\nIn every case, you fly with what remains: the working attitude indicator with a known power setting if you have lost airspeed and altitude, and the standby instrument and the outside horizon if you have lost attitude. This is partial-panel flight."
   },
   {
    "type": "text",
    "heading": "إذا تعطلت شاشة",
    "heading_en": "If a display fails",
    "text": "إذا تعطلت إحدى الشاشتين، تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرض ذلك بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. قد تفقد بعض الصفحات، كالخريطة الكبيرة، فاعتمد على الخريطة الصغيرة وعلى خريطتك.\n\nوإذا تعطلت الشاشتان، فالأجهزة الاحتياطية مرجعك: الأجهزة الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، وجهاز GI 275 الإلكتروني بعدها، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل.",
-   "text_en": "If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine strip together; you can force this with the red DISPLAY BACKUP button on the audio panel. You may lose some pages, such as the large map, so rely on the small inset map and on your own chart.\n\nIf both displays fail, the standby instruments are your reference: the mechanical instruments in airplanes delivered up to {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument after that, which has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
+   "text_en": "If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine strip together; you can force this with the red DISPLAY BACKUP button on the audio panel. You may lose some pages, such as the large map, so rely on the small inset map and on your own chart.\n\nIf both displays fail, the standby instruments are your reference: the mechanical instruments in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument after that, which has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
   },
   {
    "type": "cockpit",
@@ -80,7 +80,7 @@
    "heading": "الأعطال الكهربائية في الطائرة الزجاجية",
    "heading_en": "Electrical failures in a glass-cockpit airplane",
    "text": "الشاشات تعيش على الكهرباء، فعطل الشحن أخطر عليك هنا منه في اللوحة الكلاسيكية. تحذير الجهد المنخفض مع تيار بطارية سالب يعني أن البطارية تُفرَّغ. اتبع قائمة POH، وخفّف الأحمال، وخطط للهبوط قريباً. وإذا انقطعت الطاقة الرئيسية تغذي البطارية الاحتياطية الناقل الأساسي (Essential bus)، ومنه شاشة الطيران الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل، بشرط أن يكون مفتاحها على ARM. لذلك تختبرها قبل كل رحلة. التفاصيل في درس النظام الكهربائي.",
-   "text_en": "The displays live on electricity, so a charging failure is more dangerous for you here than in the classic panel. A low-voltage warning with a negative battery current means the battery is discharging. Follow the POH checklist, shed electrical load, and plan to land soon. If main power is lost, the standby battery powers the essential bus, and with it the primary flight display, for at least {{fact:elec.stby_batt_min}}, provided its switch is in ARM. That is why you test it before every flight. The details are in the electrical system lesson."
+   "text_en": "The displays depend on electrical power, so a charging failure is more dangerous for you here than in the classic panel. A low-voltage warning with a negative battery current means the battery is discharging. Follow the POH checklist, shed electrical load, and plan to land soon. If main power is lost, the standby battery powers the essential bus, and with it the primary flight display, for at least {{fact:elec.stby_batt_min}}, provided its switch is in ARM. That is why you test it before every flight. The details are in the electrical system lesson."
   },
   {
    "type": "show3d",
@@ -121,7 +121,7 @@
     "Fly the airplane: a known attitude and power setting, with your eyes outside or on the standby instrument.",
     "Read the alert and acknowledge it, and open the alerts window if you need the details.",
     "Confirm with a second indication: does the voltage agree with the current? Does oil pressure agree with oil temperature and the sound of the engine?",
-    "Carry out the POH checklist and the system supplement, and do nothing from memory except the immediate-action items.",
+    "Carry out the POH checklist and the system supplement, and perform only the immediate-action items from memory.",
     "Decide: continue, divert or land at the nearest suitable airport, and inform ATC.",
     "After landing, record the failure for maintenance."
    ]
@@ -146,7 +146,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "الاعتراف بالتنبيه دون قراءته؛ والتشخيص ورأسك منخفض والطائرة تطير وحدها؛ وعدّ علامة X عطلاً في الطائرة كلها، أو تجاهلها؛ وترك البطارية الاحتياطية دون اختبار؛ وتكرار دفع القواطع؛ وعدم التدرب على الأجهزة الاحتياطية قبل الحاجة إليها.",
-   "text_en": "Acknowledging an alert without reading it; diagnosing head-down while the airplane flies itself; treating a red X as a failure of the whole airplane, or ignoring it; leaving the standby battery untested; repeatedly resetting circuit breakers; and not practicing on the standby instruments before you need them."
+   "text_en": "Acknowledging an alert without reading it; diagnosing head-down while the airplane is left to fly itself; treating a red X as a failure of the whole airplane, or ignoring it; leaving the standby battery untested; repeatedly resetting circuit breakers; and not practicing on the standby instruments before you need them."
   },
   {
    "type": "check",
@@ -306,7 +306,7 @@
    ],
    "answer": 1,
    "explain_ar": "ضغط زيت منخفض مع حرارة طبيعية ومحرك سلس قد يكون عطل مستشعر، ومع حرارة مرتفعة وخشونة فهو خطر حقيقي. التأكيد لا يعني التأخير؛ تبقى جاداً وتتبع POH.",
-   "explain_en": "Low oil pressure with normal temperature and a smooth engine may be a sensor failure, while with high temperature and roughness it is a real danger. Confirming does not mean delaying; you stay serious and follow the POH."
+   "explain_en": "Low oil pressure with normal temperature and a smooth engine may be a sensor failure, while with high temperature and roughness it is a real danger. Confirming does not mean delaying; you still treat it seriously and follow the POH."
   }
  ],
  "sources": [

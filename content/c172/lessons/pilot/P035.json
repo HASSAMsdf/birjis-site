@@ -36,7 +36,7 @@
    "heading": "ثلاث طبقات ومصادرها",
    "heading_en": "Three layers and their sources",
    "text": "تعرض الشاشة متعددة الوظائف (Multi-Function Display, MFD) ثلاث طبقات فوق الخريطة المتحركة (Moving map) وفي صفحات خاصة: التضاريس والحركة الجوية والطقس، ويمكن إظهار بعضها في خريطة صغيرة داخل شاشة الطيران الرئيسية.\n\nالتضاريس تأتي من قاعدة بيانات في النظام تُقارَن بموقعك وارتفاعك. والحركة الجوية تأتي من مستقبل البث التلقائي المعتمد للمراقبة (ADS-B) إن كان مركّباً، ومن خدمة معلومات الحركة بالبث (Traffic Information Service–Broadcast, TIS-B) التي ترسلها محطات أرضية في نظام FAA. والطقس يأتي عبر وصلة البيانات (Datalink weather)، إما من خدمة معلومات الطيران بالبث (Flight Information Service–Broadcast, FIS-B) وإما من خدمة اشتراك بالأقمار الصناعية، حسب التجهيز.",
-   "text_en": "The multi-function display (MFD) shows three layers over the moving map and on dedicated pages: terrain, traffic and weather, and some of them can be shown on a small inset map within the primary flight display.\n\nTerrain comes from a database in the system that is compared with your position and altitude. Traffic comes from the Automatic Dependent Surveillance–Broadcast (ADS-B) receiver if one is installed, and from the Traffic Information Service–Broadcast (TIS-B), which ground stations transmit in the FAA system. Weather comes by datalink, either from the Flight Information Service–Broadcast (FIS-B) or from a satellite subscription service, depending on the equipment."
+   "text_en": "The multi-function display (MFD) shows three layers over the moving map and on dedicated pages: terrain, traffic and weather, and some of them can be shown on a small inset map within the primary flight display.\n\nTerrain comes from a database in the system that is compared with your position and altitude. Traffic comes from the Automatic Dependent Surveillance–Broadcast (ADS-B) receiver if one is installed, and from the Traffic Information Service–Broadcast (TIS-B), which ground stations in the FAA system transmit. Weather comes by datalink, either from the Flight Information Service–Broadcast (FIS-B) or from a satellite subscription service, depending on the equipment."
   },
   {
    "type": "callout",
@@ -51,7 +51,7 @@
    "heading": "التضاريس",
    "heading_en": "Terrain",
    "text": "تُلوَّن التضاريس والعوائق بالنسبة إلى ارتفاعك لا إلى سطح البحر: الأحمر لما هو عند ارتفاعك أو أعلى منه أو قريب منه، والأصفر لما هو أدنى منك بقليل، وما بعد ذلك بلا لون تحذيري. فالجبل نفسه قد يتغير لونه وأنت تصعد أو تنزل. وإذا رُكّب نظام التنبيه والتحذير من التضاريس (Terrain Awareness and Warning System, TAWS) أضاف تنبيهات صوتية ومكتوبة عند الاقتراب الخطر.\n\nوقد تُركَّب الرؤية الاصطناعية (Synthetic vision) فتعرض الأرض مجسمة على شاشة الطيران الرئيسية. كلها من قاعدة بيانات، والقاعدة قد لا تحتوي برجاً جديداً أو سلكاً ممدوداً.",
-   "text_en": "Terrain and obstacles are colored relative to your altitude, not to sea level: red for what is at, above or close to your altitude, yellow for what is a little below you, and anything further below with no warning color. So the same mountain can change color as you climb or descend. If a Terrain Awareness and Warning System (TAWS) is installed, it adds aural and written alerts when you get dangerously close.\n\nSynthetic vision may also be installed, showing the ground in three dimensions on the primary flight display. All of this comes from a database, and the database may not contain a new tower or a newly strung wire."
+   "text_en": "Terrain and obstacles are colored relative to your altitude, not to sea level: red for what is at, above or close to your altitude, yellow for what is a little below you, and anything farther below has no warning color. So the same mountain can change color as you climb or descend. If a Terrain Awareness and Warning System (TAWS) is installed, it adds aural and text alerts when you get dangerously close.\n\nSynthetic vision may also be installed, showing the ground in three dimensions on the primary flight display. All of this comes from a database, and the database may not contain a new tower or a newly strung wire."
   },
   {
    "type": "show3d",
@@ -67,7 +67,7 @@
    "heading": "الحركة الجوية",
    "heading_en": "Traffic",
    "text": "تظهر الطائرات القريبة رموزاً حول رمز طائرتك. الرمز العادي للحركة البعيدة، ورمز ممتلئ للحركة القريبة، ورمز أصفر لتنبيه الحركة الجوية (Traffic advisory) حين يقدّر النظام أن الطائرة قد تقترب منك كثيراً، ومعه تنبيه صوتي. بجانب كل رمز رقم يبيّن فرق الارتفاع عنك بمئات الأقدام، بإشارة موجبة إن كانت أعلى منك وسالبة إن كانت أدنى، وسهم إن كانت تصعد أو تنزل.\n\nالشاشة لا ترى إلا الطائرات التي تبث، أو التي تلتقطها رادارات المراقبة وتعيد بثها في منطقة التغطية. الطائرة بلا جهاز بث لا تظهر أبداً. لذلك تقول AIM إن هذه المعلومات لا تعفيك من الرؤية والتجنب (See and avoid).",
-   "text_en": "Nearby aircraft appear as symbols around your own airplane symbol. A plain symbol is for distant traffic, a filled symbol for nearby traffic, and a yellow symbol for a traffic advisory when the system estimates that the aircraft may come very close to you, together with an aural alert. Next to each symbol is a number showing the altitude difference from you in hundreds of feet, with a plus sign if it is above you and a minus sign if it is below, and an arrow if it is climbing or descending.\n\nThe display sees only aircraft that transmit, or those that surveillance radars pick up and rebroadcast within the coverage area. An aircraft with no transmitting equipment never appears. That is why the AIM says this information does not relieve you of see and avoid."
+   "text_en": "Nearby aircraft appear as symbols around your own airplane symbol. A plain symbol is for distant traffic, a filled symbol for nearby traffic, and a yellow symbol for a traffic advisory when the system estimates that the aircraft may come very close to you, together with an aural alert. Next to each symbol is a number showing the altitude difference from you in hundreds of feet, with a plus sign if it is above you and a minus sign if it is below, and an arrow if it is climbing or descending.\n\nThe display sees only aircraft that transmit, or those that surveillance radars pick up and rebroadcast within the coverage area. An aircraft with no transmitting equipment never appears. That is why the AIM says this information does not relieve you of your see-and-avoid responsibility."
   },
   {
    "type": "cockpit",
@@ -86,7 +86,7 @@
    "heading": "الطقس عبر وصلة البيانات",
    "heading_en": "Weather by datalink",
    "text": "أشهر المنتجات صورة رادار الطقس المركّبة (NEXRAD)، وتقارير المطارات، والقيود المؤقتة، والرياح العليا. لكل منتج طابع وقت يبيّن عمره. صورة الرادار تُجمع وتُعالج وتُبث قبل أن تصلك، فهي دائماً متأخرة بعض الدقائق عن الواقع، والعاصفة تتحرك وتنمو في هذا الوقت.\n\nوالألوان تبيّن شدة الهطول لا شدة الاضطراب. وغياب اللون قد يعني غياب البيانات لا غياب الطقس، كأن تكون خارج التغطية.",
-   "text_en": "The best-known products are composite weather radar imagery (NEXRAD), airport reports, temporary restrictions and winds aloft. Each product has a time stamp showing its age. The radar image is collected, processed and broadcast before it reaches you, so it is always several minutes behind reality, and the storm moves and grows during that time.\n\nThe colors show precipitation intensity, not turbulence intensity. And the absence of color can mean an absence of data, not an absence of weather, for example when you are outside the coverage."
+   "text_en": "The best-known products are composite weather radar imagery (NEXRAD), airport reports, temporary flight restrictions and winds aloft. Each product has a time stamp showing its age. The radar image is collected, processed and broadcast before it reaches you, so it is always several minutes behind reality, and the storm moves and grows during that time.\n\nThe colors show precipitation intensity, not turbulence intensity. And the absence of color can mean an absence of data, not an absence of weather, for example when you are outside coverage."
   },
   {
    "type": "callout",
@@ -120,12 +120,12 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "عدّ الشاشة الخالية دليلاً على سماء خالية؛ والتحديق في الشاشة بدل المسح البصري (Visual scanning)؛ والاعتماد على صورة رادار قديمة للمرور بين الخلايا؛ ونسيان أن ألوان التضاريس نسبية لارتفاعك؛ والظن أن قاعدة البيانات تعرف كل العوائق؛ وقراءة إشارة فرق الارتفاع معكوسة.",
-   "text_en": "Taking an empty display as proof of an empty sky; staring at the display instead of visual scanning; relying on an old radar image to pass between cells; forgetting that terrain colors are relative to your altitude; assuming the database knows every obstacle; and reading the sign of the altitude difference backward."
+   "text_en": "Taking an empty display as proof of an empty sky; staring at the display instead of scanning visually outside; relying on an old radar image to pass between cells; forgetting that terrain colors are relative to your altitude; assuming the database knows every obstacle; and reading the sign of the altitude difference backward."
   },
   {
    "type": "check",
    "q_ar": "ظهر رمز حركة أصفر بجانبه رقم بإشارة سالبة وسهم إلى الأعلى. ماذا يعني، وماذا تفعل؟",
-   "q_en": "A yellow traffic symbol has appeared, with a number with a minus sign next to it and an upward arrow. What does it mean, and what do you do?",
+   "q_en": "A yellow traffic symbol has appeared; next to it are a number with a minus sign and an upward arrow. What does it mean, and what do you do?",
    "a_ar": "تنبيه حركة: طائرة قريبة أدنى منك بالفرق الذي يبينه الرقم، وهي تصعد. انظر إلى الخارج في اتجاهها، واستعد لتجنبها حين تراها، واطلب معلومات من المراقبة إن كنت على اتصال بها.",
    "a_en": "A traffic advisory: a nearby aircraft below you by the difference the number shows, and it is climbing. Look outside in its direction, be ready to avoid it when you see it, and ask ATC for information if you are in contact with them."
   },
@@ -142,7 +142,7 @@
    "heading": "خلاصة",
    "heading_en": "Summary",
    "text": "التضاريس من قاعدة بيانات وألوانها نسبية لارتفاعك، والحركة الجوية تُظهر من يبث فقط، والطقس عبر وصلة البيانات (Datalink weather) متأخر دائماً. استعمل هذه العروض للتخطيط المبكر والوعي بالموقف، وأبقِ عينيك إلى الخارج وقراراتك محافظة.",
-   "text_en": "Terrain comes from a database and its colors are relative to your altitude, traffic shows only those who transmit, and datalink weather is always delayed. Use these displays for early planning and situational awareness, and keep your eyes outside and your decisions conservative."
+   "text_en": "Terrain comes from a database and its colors are relative to your altitude, the traffic display shows only aircraft that transmit, and datalink weather is always delayed. Use these displays for early planning and situational awareness, and keep your eyes outside and your decisions conservative."
   }
  ],
  "key_terms": [
@@ -246,7 +246,7 @@
    ],
    "answer": 3,
    "explain_ar": "التنبيه يدلك أين تبحث. الرؤية تؤكد الخطر وتحدد المناورة الصحيحة، والمناورة بناءً على الشاشة وحدها قد تقودك إلى طائرة أخرى لا تظهر.",
-   "explain_en": "The alert tells you where to look. Seeing the traffic confirms the danger and determines the correct maneuver, while maneuvering on the display alone could lead you into another aircraft that does not appear."
+   "explain_en": "The alert tells you where to look. Seeing the traffic confirms the danger and determines the correct maneuver, while maneuvering based on the display alone could lead you into another aircraft that does not appear."
   },
   {
    "q_ar": "لماذا لا تعتمد على عرض التضاريس وحده في الطيران المنخفض قرب الأبراج والأسلاك؟",

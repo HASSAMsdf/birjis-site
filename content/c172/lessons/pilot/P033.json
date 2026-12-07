@@ -29,19 +29,19 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "أنت في رحلة عبر البلاد، ويطلب منك المراقب أن تتوجه مباشرة إلى نقطة في مسارك، أو ترى سحباً أمامك فتقرر التحويل إلى مطار قريب. الطيار الذي يعرف صفحة الخطة ومفتاح التوجه المباشر ينجز ذلك في ثوانٍ وعيناه إلى الخارج أغلب الوقت. والطيار الذي لا يعرفهما يحني رأسه فوق الشاشة ويضغط أزراراً كثيرة، والطائرة تطير وحدها.\n\nلكن تذكّر من البداية: الشاشة تنفذ خطتك، ولا تضعها عنك.",
-   "text_en": "You are on a cross-country flight, and the controller asks you to proceed direct to a waypoint on your route, or you see clouds ahead and decide to divert to a nearby airport. A pilot who knows the flight plan page and the Direct-To key does this in seconds, with eyes outside most of the time. A pilot who does not know them bends over the display pressing many buttons while the airplane flies itself.\n\nBut remember from the start: the display carries out your plan; it does not make it for you."
+   "text_en": "You are on a cross-country flight, and the controller asks you to proceed direct to a waypoint on your route, or you see clouds ahead and decide to divert to a nearby airport. A pilot who knows the flight plan page and the Direct-To key does this in seconds, with eyes outside most of the time. A pilot who does not know them bends over the display pressing many buttons while the airplane is left to fly itself.\n\nBut remember from the start: the display carries out your plan; it does not make it for you."
   },
   {
    "type": "text",
    "heading": "الخطة تبدأ على الخريطة",
    "heading_en": "The plan starts on the chart",
    "text": "التخطيط كما يشرحه PHAK في فصل الملاحة يبدأ بالخريطة: تختار المسار، وتحدد نقاط التفتيش المرئية، وتراجع المجالات الجوية والتضاريس والطقس، وتحسب الوقود من الوقود القابل للاستعمال {{fact:fuel.usable}} لا من السعة الكلية، وتملأ سجل الملاحة.\n\nبعدها تنقل المسار إلى نظام الملاحة. خطة الرحلة (Flight plan) فيه قائمة مرتبة من نقاط الطريق (Waypoint): مطارات، ومحطات VOR، وتقاطعات، ونقاط يصنعها المستخدم. يرسم النظام خطاً بين كل نقطتين على الخريطة المتحركة (Moving map)، ويلوّن الجزء النشط من المسار (Active leg) بالأرجواني، ويعرض لكل جزء المسار المطلوب (Desired track, DTK) والمسافة والزمن المقدر.\n\nالنقاط كلها من قاعدة بيانات الملاحة (Navigation database)، ولها فترة صلاحية. عند تشغيل الأجهزة تعرض الشاشة متعددة الوظائف (Multi-Function Display, MFD) صفحة القاعدة، فتراجع تواريخها قبل أن تضغط ENT. ونظام تحديد الموقع الذي يحسب موقعك هو النظام العالمي لتحديد المواقع (Global Positioning System, GPS, ATA 34).",
-   "text_en": "Planning, as the PHAK explains it in its navigation chapter, starts with the chart: you choose the route, mark visual checkpoints, review the airspace, terrain and weather, calculate fuel from the usable fuel {{fact:fuel.usable}}, not from the total capacity, and fill in the navigation log.\n\nThen you transfer the route to the navigation system. A flight plan in the system is an ordered list of waypoints: airports, VOR stations, intersections and user-defined points. The system draws a line between each pair of waypoints on the moving map, colors the active leg magenta, and shows the desired track (DTK), distance and estimated time for each leg.\n\nAll the waypoints come from the navigation database, which has a validity period. When the avionics are switched on, the multi-function display (MFD) shows the database page, so you review its dates before you press ENT. The positioning system that computes your position is the Global Positioning System (GPS, ATA 34)."
+   "text_en": "Planning, as the PHAK explains it in its navigation chapter, starts with the chart: you choose the route, mark visual checkpoints, review the airspace, terrain and weather, base the fuel calculation on the usable fuel, {{fact:fuel.usable}}, not on the total capacity, and fill in the navigation log.\n\nThen you transfer the route to the navigation system. A flight plan in the system is an ordered list of waypoints: airports, VOR stations, intersections and user-defined points. The system draws a line between each pair of waypoints on the moving map, colors the active leg magenta, and shows the desired track (DTK), distance and estimated time for each leg.\n\nAll the waypoints come from the navigation database, which has a validity period. When the avionics are switched on, the multi-function display (MFD) shows the database page, so check its dates before you press ENT. Your position is computed by the Global Positioning System (GPS, ATA 34)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الخطة ومقبض إدارة الرحلة",
-   "label_en": "Show in the cockpit: the flight plan keys and the flight management knob",
+   "label_en": "Show in the cockpit: the flight plan keys and the FMS knob",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -67,11 +67,11 @@
    ],
    "items_en": [
     "Press FPL to open the active flight plan page.",
-    "Press the small knob of the FMS knob to show the cursor on the first empty line.",
-    "Type the identifier of the departure point: the small knob changes the character, and the large knob moves you to the next position.",
+    "Press the small FMS knob to show the cursor on the first empty line.",
+    "Enter the identifier of the departure point: the small knob changes the character, and the large knob moves you to the next position.",
     "Check the waypoint's name and location in the window, then press ENT, and enter the rest of the waypoints in order.",
     "To delete a wrong waypoint, place the cursor on it, press CLR, then confirm the deletion.",
-    "Match the tracks and distances against the navigation log, and check the line on the map.",
+    "Compare the tracks and distances with the navigation log, and check the line on the map.",
     "Press the small knob again to hide the cursor."
    ]
   },
@@ -80,14 +80,14 @@
    "heading": "راجع ما أدخلت",
    "heading_en": "Review what you entered",
    "text": "أشهر الأخطاء معرّف متشابه لنقطة في منطقة أخرى، فيقفز الخط فجأة عبر الخريطة. راجع اسم كل نقطة لا رمزها فقط. ثم انظر إلى الخط كاملاً: هل يمر في منطقة مقيدة، أو قيد طيران مؤقت، أو فوق تضاريس أعلى من ارتفاعك المخطط؟\n\nوتذكّر أن الخطة في الشاشة ليست خطة الرحلة المقدَّمة للمراقبة الجوية؛ هما شيئان منفصلان وإن تشابه الاسم.",
-   "text_en": "The most common mistake is a similar identifier for a waypoint in another region, so the line suddenly jumps across the map. Check the name of each waypoint, not just its identifier. Then look at the whole line: does it pass through a restricted area or a temporary flight restriction, or over terrain higher than your planned altitude?\n\nAnd remember that the flight plan in the display is not the flight plan filed with air traffic control; they are two separate things even though the name is similar."
+   "text_en": "The most common mistake is a similar identifier for a waypoint in another region, so the line suddenly jumps across the map. Check the name of each waypoint, not just its identifier. Then look at the whole line: does it pass through a restricted area or a temporary flight restriction, or over terrain higher than your planned altitude?\n\nAnd remember that the flight plan in the display is not the flight plan filed with air traffic control; they are two separate things even though they share a name."
   },
   {
    "type": "text",
    "heading": "التوجه المباشر",
    "heading_en": "Direct-To",
    "text": "مفتاح التوجه المباشر (Direct-To) يحمل حرف D وسهماً. تضغطه فتفتح نافذة فيها معرّف مقترح، غالباً النقطة النشطة أو النقطة التي اخترتها على الخريطة. تكتب المعرّف الذي تريده أو تقبل المقترح، ثم ENT، ثم ENT مرة ثانية للتفعيل. يرسم النظام خطاً أرجوانياً من موقعك الحالي إلى النقطة، ويوجّه مؤشر انحراف المسار (Course Deviation Indicator, CDI) نحوها.\n\nإذا كانت النقطة جزءاً من خطتك فظلّلها في صفحة الخطة واضغط المفتاح، فتطير إليها مباشرة وتبقى النقاط بعدها كما هي. وللتحويل السريع افتح قائمة المطارات القريبة من المفتاح الوظيفي (Softkey) Nearest، واختر مطاراً، ثم توجّه إليه مباشرة.",
-   "text_en": "The Direct-To key carries the letter D and an arrow. Press it and a window opens with a suggested identifier, usually the active waypoint or the point you selected on the map. Type the identifier you want or accept the suggestion, then press ENT, then ENT a second time to activate. The system draws a magenta line from your present position to the waypoint and steers the course deviation indicator (CDI) toward it.\n\nIf the waypoint is part of your plan, highlight it on the flight plan page and press the key; you fly directly to it, and the waypoints after it stay as they are. For a quick diversion, open the list of nearby airports with the Nearest softkey, choose an airport, then go direct to it."
+   "text_en": "The Direct-To key is marked with the letter D and an arrow. Press it and a window opens with a suggested identifier, usually the active waypoint or the point you selected on the map. Type the identifier you want or accept the suggestion, then press ENT, then ENT a second time to activate. The system draws a magenta line from your present position to the waypoint and drives the course deviation indicator (CDI) to guide you to it.\n\nIf the waypoint is part of your plan, highlight it on the flight plan page and press the key; you fly directly to it, and the waypoints after it stay as they are. For a quick diversion, open the list of nearby airports with the Nearest softkey, choose an airport, then go direct to it."
   },
   {
    "type": "cockpit",
@@ -123,7 +123,7 @@
    "title": "الخط المستقيم ليس طريقاً آمناً دائماً",
    "title_en": "A straight line is not always a safe route",
    "text": "التوجه المباشر يرسم أقصر خط، ولا يعرف السحب ولا العوائق ولا المناطق المقيدة. قبل أن تتبعه راجع الخريطة المتحركة والخريطة الورقية، وحافظ على البعد عن السحب وعلى الارتفاع الآمن. وإذا احتاج إدخال ما أكثر من لحظات، فطِر بالطائرة أولاً وانظر إلى الخارج، ثم أكمل الإدخال على مراحل.",
-   "text_en": "Direct-To draws the shortest line, and it knows nothing about clouds, obstacles or restricted areas. Before you follow it, check the moving map and the paper chart, and keep your distance from clouds and a safe altitude. If an entry needs more than a few moments, fly the airplane first and look outside, then finish the entry in stages."
+   "text_en": "Direct-To draws the shortest line, and it knows nothing about clouds, obstacles or restricted areas. Before you follow it, check the moving map and the paper chart, and maintain cloud clearance and a safe altitude. If an entry needs more than a few moments, fly the airplane first and look outside, then finish the entry in stages."
   },
   {
    "type": "text",

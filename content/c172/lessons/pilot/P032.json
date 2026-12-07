@@ -17,7 +17,7 @@
  ],
  "objectives_en": [
   "Explain how the audio panel selects the transmitting radio, the radios you hear and the intercom.",
-  "Set a communication or navigation frequency in the standby field and transfer it to the active field with the bezel knobs.",
+  "Set a communication or navigation frequency in the standby field with the bezel knobs, and transfer it to the active field.",
   "Distinguish the transponder modes and know when the IDENT key is used.",
   "Apply a structured check when communication is lost before treating it as a two-way radio communications failure."
  ],
@@ -36,7 +36,7 @@
    "heading": "لوحة الصوت: أين يذهب صوتك وماذا تسمع",
    "heading_en": "The audio panel: where your voice goes and what you hear",
    "text": "لوحة الصوت شريط عمودي بين الشاشتين. تذكر المراجع أنها من طراز {{fact:cockpit.audio_panel}}، وقد يختلف شكلها في الطائرات المسلَّمة من نحو {{fact:audio.newer_style_approx}}، لكن وظائفها متشابهة.\n\nمفاتيح الميكروفون تحدد جهاز الاتصال الذي يبث عليه صوتك حين تضغط مفتاح الإرسال (Push-to-talk) على مقبض عجلة التحكم. الإرسال يكون على جهاز واحد في كل مرة.\n\nمفاتيح الاستماع تحدد ما تسمعه في السماعة: جهاز الاتصال الأول أو الثاني، وأجهزة الملاحة، وغيرها. يمكنك أن تسمع أكثر من جهاز معاً، فتتابع البرج وتستمع إلى نشرة المطار الآلية على الجهاز الثاني.\n\nوفي اللوحة أيضاً التحكم بالاتصال الداخلي (Intercom) بين المقاعد، ومفتاح لتحويل الصوت إلى سماعة المقصورة، وفي أسفلها زر DISPLAY BACKUP الأحمر الذي نشرحه في درس التشغيل غير الطبيعي.",
-   "text_en": "The audio panel is a vertical strip between the two displays. References state that it is the {{fact:cockpit.audio_panel}}, and its appearance may differ in airplanes delivered from about {{fact:audio.newer_style_approx}}, but its functions are similar.\n\nThe microphone keys select the communication radio your voice is broadcast on when you press the push-to-talk switch on the control wheel grip. You transmit on one radio at a time.\n\nThe listen keys select what you hear in the headset: the first or second communication radio, the navigation radios, and others. You can hear more than one radio at the same time, so you can monitor the tower while listening to the airport's automated broadcast on the second radio.\n\nThe panel also has the intercom control between the seats, a key that routes audio to the cabin speaker, and, at its bottom, the red DISPLAY BACKUP button, which we explain in the lesson on abnormal operation."
+   "text_en": "The audio panel is a vertical strip between the two displays. References state that it is the {{fact:cockpit.audio_panel}}, and its appearance may differ in airplanes delivered from about {{fact:audio.newer_style_approx}}, but its functions are similar.\n\nThe microphone keys select which communication radio transmits your voice when you press the push-to-talk switch on the control wheel grip. You transmit on one radio at a time.\n\nThe listen keys select what you hear in the headset: the first or second communication radio, the navigation radios, and others. You can hear more than one radio at the same time, so you can monitor the tower while listening to the airport's automated broadcast on the second radio.\n\nThe panel also has the intercom controls for talking between the seats, a key that routes audio to the cabin speaker, and, at its bottom, the red DISPLAY BACKUP button, which we explain in the lesson on abnormal operation."
   },
   {
    "type": "cockpit",
@@ -54,7 +54,7 @@
    "heading": "التردد النشط والتردد الاحتياطي",
    "heading_en": "The active frequency and the standby frequency",
    "text": "لكل جهاز اتصال وملاحة تردد نشط (Active frequency) يعمل عليه الآن، وتردد احتياطي (Standby frequency) تجهّزه للخطوة التالية. تظهر الترددات في الشريط العلوي للشاشة: الملاحة يساراً والاتصال يميناً، ومربع الضبط الملوّن يبيّن الجهاز الذي تغيّره المقابض الآن.\n\nلضبط تردد اتصال أدر الحلقة الكبيرة في مقبض COM لتغيير الجزء الصحيح، والحلقة الصغيرة للكسور، واضغط الحلقة الصغيرة لنقل مربع الضبط بين الجهازين. ثم اضغط مفتاح التبديل ذا السهمين فيصير التردد المجهَّز نشطاً. والضغط المطوّل على هذا المفتاح يضع جهاز الاتصال الأول على تردد الطوارئ مباشرة.\n\nمقبض COM VOL يضبط الصوت، والضغط عليه يوقف كاتم الضجيج (Squelch) فتسمع الهسيس وتتأكد أن الصوت كافٍ. والملاحة بالطريقة نفسها بمقابض NAV؛ وبعد ضبط محطة VOR اضغط مقبض NAV VOL لتسمع رمز مورس، ولا تعتمد على محطة لم تتعرف على رمزها.",
-   "text_en": "Each communication and navigation radio has an active frequency that it is working on now, and a standby frequency that you prepare for the next step. The frequencies appear in the top bar of the display: navigation on the left and communication on the right, and the colored tuning box shows which radio the knobs are changing now.\n\nTo set a communication frequency, turn the large ring of the COM knob to change the whole-number part and the small ring for the decimals, and press the small ring to move the tuning box between the two radios. Then press the double-arrow transfer key, and the prepared frequency becomes active. Pressing and holding this key puts the first communication radio directly on the emergency frequency.\n\nThe COM VOL knob sets the volume, and pressing it turns off the squelch so you hear the hiss and can confirm the volume is adequate. Navigation works the same way with the NAV knobs; after tuning a VOR station, press the NAV VOL knob to hear its Morse code identifier, and do not rely on a station you have not identified."
+   "text_en": "Each communication and navigation radio has an active frequency that it is working on now, and a standby frequency that you prepare for the next step. The frequencies appear in the top bar of the display: navigation on the left and communication on the right, and the colored tuning box shows which radio the knobs are changing now.\n\nTo set a communication frequency, turn the large COM knob to change the whole-number part and the small COM knob for the decimals, and press the small knob to move the tuning box between the two radios. Then press the double-arrow transfer key, and the prepared frequency becomes active. Pressing and holding this key puts the first communication radio directly on the emergency frequency.\n\nThe COM VOL knob sets the volume, and pressing it turns off the squelch so you hear the hiss and can confirm the volume is adequate. Navigation works the same way with the NAV knobs; after tuning a VOR station, press the NAV VOL knob to hear its Morse code identifier, and do not rely on a station you have not identified."
   },
   {
    "type": "cockpit",
@@ -82,9 +82,9 @@
     "اضغط مفتاح الإرسال وتكلم بعبارة قصيرة واضحة بالصيغة التي تشرحها AIM، ثم ارفع إصبعك فوراً."
    ],
    "items_en": [
-    "Set the tower frequency in the standby field of the radio you will use, and match it against the chart or the database.",
+    "Set the tower frequency in the standby field of the radio you will use, and check it against the chart or the database.",
     "Move it to the active field with the transfer key.",
-    "On the audio panel, confirm that the microphone key is on the same radio and that listening to it is on.",
+    "On the audio panel, confirm that the microphone key is selected for the same radio and that you are listening to it.",
     "Listen for a moment to make sure the frequency is not busy.",
     "Press the push-to-talk switch and speak in a short, clear phrase in the format the AIM explains, then release it immediately."
    ]
@@ -94,7 +94,7 @@
    "heading": "جهاز المرسل المجيب",
    "heading_en": "The transponder",
    "text": "جهاز المرسل المجيب، أو الترانسبوندر، يرد على نبضات رادار المراقبة الجوية برمز من أربعة أرقام تختاره أنت أو يعطيك إياه المراقب، هو رمز المرسل المجيب (Squawk code)، ويضيف إليه ارتفاع الضغط في وضع الارتفاع.\n\nفي هذا النمط تتحكم به من المفاتيح الوظيفية أسفل شاشة الطيران الرئيسية: مفتاح XPDR يعرض الأوضاع، ومفتاح CODE لإدخال الرمز، ومفتاح IDENT للتعريف (IDENT). أهم الأوضاع: STBY والجهاز يعمل لكنه لا يرد، وON ويرد بالرمز دون الارتفاع، وALT ويرد بالرمز والارتفاع وهو المعتاد في الطيران. وتنتقل بعض التجهيزات تلقائياً إلى وضع أرضي أثناء التدرج ثم إلى ALT بعد الإقلاع، فارجع إلى دليل نظامك. وتطلب AIM تشغيله بوضع يرسل الارتفاع قبل التحرك على أرض المطار ما لم تطلب المراقبة غير ذلك.\n\nمفتاح التعريف يُبرز إشارتك على شاشة المراقب لثوانٍ قليلة، فلا تضغطه إلا إذا طلب المراقب ذلك. وفي طائرات كثيرة يعمل المرسل المجيب مع البث التلقائي المعتمد للمراقبة (ADS-B) فيبث موقعك المحسوب من GPS أيضاً.",
-   "text_en": "The transponder replies to air traffic control radar pulses with a four-digit code that you choose or the controller assigns you, called the squawk code, and in altitude mode it adds pressure altitude.\n\nIn this cockpit, you control it with the softkeys at the bottom of the primary flight display: the XPDR key shows the modes, the CODE key is for entering the code, and the IDENT key is for identification (IDENT). The main modes are: STBY, where the unit is on but does not reply; ON, where it replies with the code but no altitude; and ALT, where it replies with the code and altitude, which is normal in flight. Some installations switch automatically to a ground mode while taxiing and then to ALT after takeoff, so refer to the guide for your system. The AIM calls for operating it in a mode that transmits altitude before moving on the airport surface, unless ATC instructs otherwise.\n\nThe IDENT key makes your return stand out on the controller's screen for a few seconds, so press it only when the controller asks you to. In many airplanes, the transponder works with Automatic Dependent Surveillance–Broadcast (ADS-B), so it also broadcasts your position computed from GPS."
+   "text_en": "The transponder replies to air traffic control radar pulses with a four-digit code that you choose or the controller assigns you, called the squawk code, and in altitude mode it adds pressure altitude.\n\nIn this cockpit, you control it with the softkeys at the bottom of the primary flight display: the XPDR key shows the modes, the CODE key is for entering the code, and the IDENT key activates the ident function. The main modes are: STBY, where the unit is on but does not reply; ON, where it replies with the code but no altitude; and ALT, where it replies with the code and altitude, which is normal in flight. Some installations switch automatically to a ground mode while taxiing and then to ALT after takeoff, so refer to the guide for your system. The AIM calls for operating it in a mode that transmits altitude before moving on the airport surface, unless ATC instructs otherwise.\n\nThe IDENT key makes your return stand out on the controller's screen for a few seconds, so press it only when the controller asks you to. In many airplanes, the transponder works with Automatic Dependent Surveillance–Broadcast (ADS-B), so it also broadcasts your position computed from GPS."
   },
   {
    "type": "cockpit",
@@ -111,7 +111,7 @@
    "title": "الرموز الخاصة",
    "title_en": "Special codes",
    "text": "هناك رموز مخصصة للطيران بالرؤية دون رمز من المراقبة، وللطوارئ، ولفقد الاتصال، وللتدخل غير المشروع. أرقامها منشورة في AIM الفصل 4 والفصل 6، وتعليمات سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف، فاحفظها من مصدرها الرسمي.",
-   "text_en": "There are codes set aside for VFR flight without a code from ATC, for emergencies, for lost communications, and for unlawful interference. Their numbers are published in the AIM, Chapter 4 and Chapter 6, and the instructions of the local aviation authority, such as the Iraqi Civil Aviation Authority, may differ, so learn them from their official source."
+   "text_en": "There are codes reserved for VFR flight when ATC has not assigned a code, for emergencies, for lost communications, and for unlawful interference. Their numbers are published in the AIM, Chapter 4 and Chapter 6, and the instructions of the local aviation authority, such as the Iraqi Civil Aviation Authority, may differ, so learn them from the official source."
   },
   {
    "type": "show3d",
@@ -136,7 +136,7 @@
    "title": "مفتاح إرسال عالق",
    "title_en": "A stuck push-to-talk switch",
    "text": "إذا علق مفتاح الإرسال يبث جهازك فيحجب التردد عن غيرك، ومنهم البرج، ولا تسمع أحداً وهو يبث. في نمط G1000 NXi يتوقف الإرسال وحده بعد مدة، وتظهر رسالة تنبيه ويومض مفتاح الميكروفون في لوحة الصوت؛ فإذا رأيت ذلك، أو صمت التردد فجأة بعد إرسالك، فحرّكه وافحص قابس الميكروفون، أو اختر الجهاز الآخر للإرسال.",
-   "text_en": "If the push-to-talk switch sticks, your radio keeps transmitting and blocks the frequency for everyone else, including the tower, and you hear no one while it transmits. In the G1000 NXi, transmission stops by itself after a while, an alert message appears and the microphone key on the audio panel flashes; if you see this, or if the frequency suddenly goes silent after you transmit, work the switch and check the microphone plug, or select the other radio for transmitting."
+   "text_en": "If the push-to-talk switch sticks, your radio keeps transmitting and blocks the frequency for everyone else, including the tower, and you hear no one while it transmits. In the G1000 NXi, transmission stops by itself after a while, an alert message appears and the microphone key on the audio panel flashes; if you see this, or if the frequency suddenly goes silent after you transmit, cycle the switch and check the microphone plug, or select the other radio for transmitting."
   },
   {
    "type": "text",
@@ -297,7 +297,7 @@
    ],
    "answer": 1,
    "explain_ar": "أكثر حالات الصمت أخطاء ضبط يكشفها فحص سريع. إطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية ويطفئ أحمال الناقل الرئيسي، فتبقى شاشة الطيران الرئيسية على البطارية الاحتياطية لوقت محدود، ولا يصلح شيئاً في الراديو، وDISPLAY BACKUP يخص عرض الشاشات لا الراديو. إن بقي الاتصال مقطوعاً بعد الفحص فاتبع إجراء AIM وسلطتك المحلية.",
-   "explain_en": "Most silences are setup mistakes that a quick check reveals. Turning off the master switch disconnects the alternator and the main battery and switches off the main bus loads, leaving the primary flight display on the standby battery for a limited time, and it fixes nothing in the radio; DISPLAY BACKUP concerns the display presentation, not the radio. If communication is still lost after the check, follow the procedure in the AIM and from your local authority."
+   "explain_en": "Most silences are setup mistakes that a quick check reveals. Turning off the master switch disconnects the alternator and the main battery and switches off the main bus loads, leaving the primary flight display on the standby battery for a limited time, and it fixes nothing in the radio; DISPLAY BACKUP concerns the display presentation, not the radio. If communication is still lost after the check, follow the AIM procedure and your local authority's instructions."
   }
  ],
  "sources": [
