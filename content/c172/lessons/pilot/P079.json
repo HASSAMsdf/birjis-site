@@ -129,7 +129,7 @@
    "q_ar": "غادرت الأرض اللينة بسرعة منخفضة، فسحبت المقود فوراً لتصعد بزاوية كبيرة. ماذا تتوقع؟",
    "q_en": "You left the soft ground at a low airspeed and immediately pulled the yoke back to climb at a steep angle. What do you expect?",
    "a_ar": "أن تخرج من التأثير الأرضي قبل أن تبلغ سرعة كافية، فتزيد المقاومة وتعود الطائرة إلى الأرض أو تقترب من الانهيار الهوائي. الصحيح أن أبقى قريباً من الأرض حتى أتسارع إلى سرعة الصعود.",
-   "a_en": "That I will leave ground effect before reaching sufficient airspeed, so the drag increases and the airplane settles back to the ground or approaches a stall. The correct action is to stay close to the ground until I accelerate to climb speed."
+   "a_en": "I will leave ground effect before reaching sufficient airspeed, so the drag increases and the airplane settles back to the ground or approaches a stall. The correct action is to stay close to the ground until I accelerate to climb speed."
   },
   {
    "type": "text",

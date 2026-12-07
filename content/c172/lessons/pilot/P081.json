@@ -123,7 +123,7 @@
    "q_ar": "تجاوزت الأشجار في نهاية المدرج بقليل، والسرعة ما زالت سرعة تجاوز العائق. ما الخطوتان التاليتان؟",
    "q_en": "You have just cleared the trees at the end of the runway, and the airspeed is still the obstacle clearance speed. What are the next two steps?",
    "a_ar": "أخفض الأنف قليلاً لأتسارع إلى سرعة أفضل معدل صعود، ثم أسحب القلابات ببطء بعد السرعة التي يحددها POH، مع ضبط الموازنة.",
-   "a_en": "Lower the nose slightly to accelerate to the best rate-of-climb speed, then retract the flaps slowly after the airspeed the POH specifies, while adjusting the trim."
+   "a_en": "Lower the nose slightly to accelerate to the best rate-of-climb speed, then retract the flaps slowly once past the airspeed the POH specifies, while adjusting the trim."
   },
   {
    "type": "text",
@@ -234,13 +234,13 @@
    ],
    "choices_en": [
     "Retract the flaps fully at once, then accelerate",
-    "Lower the nose slightly to accelerate to the best rate-of-climb speed, then retract the flaps slowly once past their speed",
+    "Lower the nose slightly to accelerate to the best rate-of-climb speed, then retract the flaps slowly once past the flap retraction speed",
     "Continue at the obstacle clearance speed all the way to cruising altitude",
     "Reduce power to cool the engine"
    ],
    "answer": 1,
    "explain_ar": "بعد العائق لا حاجة إلى الزاوية الكبيرة، فتتسارع إلى سرعة أفضل معدل صعود لهامش أفضل وتبريد أفضل، ثم تسحب القلابات ببطء بعد السرعة التي يحددها POH. سحبها فوراً وبسرعة منخفضة يُفقد الجناح رفعاً قرب الأرض.",
-   "explain_en": "After the obstacle there is no need for the steep angle, so you accelerate to the best rate-of-climb speed for a better margin and better cooling, then retract the flaps slowly after the airspeed the POH specifies. Retracting them at once, at a low airspeed, costs the wing lift close to the ground."
+   "explain_en": "After the obstacle there is no need for the steep angle, so you accelerate to the best rate-of-climb speed for a better margin and better cooling, then retract the flaps slowly once past the airspeed the POH specifies. Retracting them at once, at a low airspeed, costs the wing lift close to the ground."
   },
   {
    "q_ar": "يظن طالب أنه كلما صعد أبطأ من سرعة تجاوز العائق صار مساره أشد انحداراً. ما الصحيح؟",

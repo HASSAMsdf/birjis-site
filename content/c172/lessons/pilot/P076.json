@@ -252,7 +252,7 @@
    ],
    "answer": 3,
    "explain_ar": "قرب الأرض تقل المقاومة المستحثة، فقد تطير الطائرة بسرعة لا تكفيها خارج التأثير الأرضي، فتهبط ثانية على المدرج أو تقترب من الانهيار الهوائي. الوقود والشاشات والقلابات لا علاقة لها بذلك.",
-   "explain_en": "Close to the ground, induced drag is reduced, so the airplane may fly at an airspeed that is not enough for it outside ground effect; it then settles back onto the runway or approaches a stall. Fuel, the displays and the flaps have nothing to do with it."
+   "explain_en": "Close to the ground, induced drag is reduced, so the airplane may become airborne at an airspeed too low to keep it flying outside ground effect; it then settles back onto the runway or approaches a stall. Fuel, the displays and the flaps have nothing to do with it."
   },
   {
    "q_ar": "تعطل المحرك على ارتفاع منخفض بعد الإقلاع بقليل. ما التصرف الأسلم في الغالب؟",
