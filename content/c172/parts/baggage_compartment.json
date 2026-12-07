@@ -54,7 +54,7 @@
  ],
  "pilot_notes_en": [
   "Weigh the baggage and put each item in its area within that area's limit: the first {{fact:bag.area1_max}}, the second {{fact:bag.area2_max}}, and the total may not exceed {{fact:bag.total_max}}.",
-  "Include the baggage in the weight and balance calculation, because the rear area moves the center of gravity far aft.",
+  "Include the baggage in the weight and balance calculation, because weight in the rear area moves the center of gravity a long way aft.",
   "Secure the baggage to the tie-down points, and do not leave any loose item that could shift toward the flight controls.",
   "Before takeoff, make sure the baggage door is closed and locked."
  ],

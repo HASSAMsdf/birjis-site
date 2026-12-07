@@ -41,7 +41,7 @@
  ],
  "inspection_en": [
   "Move the lever between the positions: it settles firmly in each position and does not move by itself with vibration.",
-  "In each position, compare the indicator reading with the actual flap position; the cause of any mismatch is looked for in the follow-up mechanism or the wiring per the manual.",
+  "In each position, compare the indicator reading with the actual flap position; look for the cause of any mismatch in the follow-up mechanism or the wiring per the manual.",
   "Make sure the motor stops at the selected position in both directions and does not keep running to the end of travel; running on points to a fault in the follow-up mechanism or the limit switches.",
   "Inspect behind the panel where the manual allows: the wiring, the connections and the switch mounting, with no chafing and no exposed wires.",
   "If the circuit breaker trips, do not reset it again and again; look for the cause in the motor, the wiring or a binding mechanism before flight."

@@ -42,11 +42,11 @@
  ],
  "inspection_en": [
   "Before any work, read the engine data plate and logbook: the full model designation and the serial number determine which limits, parts, service bulletins and airworthiness directives apply.",
-  "During the engine group inspection per paragraph (d) of Part 43 Appendix D, look for signs of oil or fuel leaks, for loose or defective studs and nuts, and for damaged lines, hoses and clamps.",
+  "During the engine and nacelle group inspection per paragraph (d) of Part 43 Appendix D, look for signs of oil or fuel leaks, for loose or defective studs and nuts, and for damaged lines, hoses and clamps.",
   "Check the internal condition by indirect methods: a differential compression test on each cylinder, inspection of the suction screen and the oil filter for metal, and a borescope inspection when in doubt.",
   "Follow trends over the hours, not a single reading: oil consumption, oil pressure and temperature, and cylinder head and exhaust gas temperatures.",
   "Inspect the baffles and fins, the engine mount and its isolators, and the throttle and mixture controls; then run the engine and compare its performance with the Information Manual.",
-  "Every limit, torque and clearance is taken from Lycoming's documents and the airplane maintenance manual, and is never estimated."
+  "Take every limit, torque and clearance from Lycoming's documents and the airplane maintenance manual; never estimate them."
  ],
  "pilot_notes_ar": [
   "في الفحص الخارجي افحص مستوى الزيت، وانظر من فتحات الغطاء إلى المحرك: لا زيت أو وقود متسرب، ولا أجسام غريبة، ولا أعشاش طيور.",
@@ -55,7 +55,7 @@
  ],
  "pilot_notes_en": [
   "On the preflight inspection, check the oil level and look at the engine through the cowling openings: no oil or fuel leaks, no foreign objects and no bird nests.",
-  "During the pre-takeoff check and in flight, watch the rpm, oil pressure and temperature, fuel flow, and exhaust and cylinder temperatures on the engine display, and do not exceed {{fact:engine.tach_redline}}.",
+  "During the before-takeoff check and in flight, watch the rpm, oil pressure and temperature, fuel flow, and exhaust and cylinder temperatures on the engine display, and do not exceed {{fact:engine.tach_redline}}.",
   "Lower-than-usual rpm at full throttle at the start of the takeoff, new roughness or vibration are reasons to abort the takeoff and report to maintenance."
  ],
  "related": [

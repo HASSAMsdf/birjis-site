@@ -46,7 +46,7 @@
   "Press both pedals and compare them: a spongy pedal means air in the system, and excessive travel means worn linings or low fluid.",
   "Make sure each pedal returns freely to the end of its stroke, because a piston that does not return keeps the compensating port closed and makes the brake drag.",
   "Inspect the cylinder's connections to the pedal, their bolts and safetying, and the parking brake linkage, and make sure the brakes release fully after the handle is released.",
-  "Repairing the cylinder or replacing its seals follows the maintenance manual; then the air is bled out and the brake is tested on the ground."
+  "Repair the cylinder or replace its seals in accordance with the maintenance manual, then bleed the air out and test the brake on the ground."
  ],
  "pilot_notes_ar": [
   "المكابح تعمل بالضغط على أعلى الدواسات فقط؛ ضع كعبيك على الأرضية أثناء الدرج حتى لا تفرمل دون قصد.",
@@ -56,7 +56,7 @@
  "pilot_notes_en": [
   "The brakes work only by pressing the top of the pedals; keep your heels on the floor while taxiing so that you do not brake unintentionally.",
   "A soft pedal, a pedal that goes deeper than usual, or fluid on the cabin floor means no takeoff until maintenance has looked at it.",
-  "To set the parking brake, press both pedals first and then pull the handle as in the POH, and before taxiing make sure it has fully released."
+  "To set the parking brake, press both pedals first and then pull the handle as the POH describes, and before taxiing make sure it has fully released."
  ],
  "related": [
   "disc_brake",

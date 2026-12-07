@@ -52,7 +52,7 @@
   "أطفئ المفتاح الرئيسي بعد الرحلة؛ تركه مشغلاً يفرغ البطارية ويضرها."
  ],
  "pilot_notes_en": [
-  "After engine start, expect a positive charging current for the main battery that decreases as it fills; a negative current in flight means the battery is discharging and feeding all or some of the loads, because the alternator has stopped or is not keeping up (a slipping belt or low rpm); follow the POH.",
+  "After engine start, expect a positive charging current for the main battery that decreases as the battery recharges; a negative current in flight means the battery is discharging and feeding all or some of the loads, because the alternator has stopped or is not keeping up (a slipping belt or low rpm); follow the POH.",
   "Do not try to start the engine by hand-propping if the battery is dead; call maintenance or follow the external power procedure in the POH.",
   "Turn off the master switch after the flight; leaving it on runs the battery down and damages it."
  ],

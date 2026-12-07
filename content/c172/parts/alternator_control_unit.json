@@ -42,7 +42,7 @@
   "Inspect the unit's mounting, connectors, wiring and ground: a loose terminal or a weak ground causes fluctuating voltage or nuisance trips.",
   "For a complaint of high or low voltage or repeated tripping, check in the order the maintenance manual specifies: the belt, the alternator, the wiring and the circuit breaker, then the unit.",
   "Measure the bus voltage with the engine running using a calibrated meter, and compare it with what the engine display shows and with the maintenance manual limits.",
-  "Replace or adjust the unit only according to the airplane manufacturer's data; its settings are not altered on the flight line."
+  "Replace or adjust the unit only in accordance with the airplane manufacturer's data; do not alter its settings on the flight line."
  ],
  "pilot_notes_ar": [
   "تنبيه الجهد المنخفض علامة على أن المولد لا يشحن، والجهد المرتفع قبل فصل المولد علامة على عطل في التنظيم؛ اتبع قائمة POH.",
