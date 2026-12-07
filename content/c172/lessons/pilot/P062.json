@@ -59,7 +59,7 @@
    "title": "أنواع اللوحات وألوانها",
    "title_en": "Sign types and their colors",
    "items": [
-    "لوحة التعليمات الإلزامية (Mandatory instruction sign): أرضية حمراء وكتابة بيضاء، مثل أرقام المدرج عند موقع الانتظار أو لوحة منع الدخول. لا تتجاوزها دون تصريح.",
+    "لوحة التعليمات الإلزامية (Mandatory instruction sign): أرضية حمراء وكتابة بيضاء، مثل أرقام المدرج عند موقع الانتظار أو لوحة منع الدخول. لا تتجاوز لوحة المدرج دون تصريح، ولا تدخل أبداً حيث لوحة منع الدخول.",
     "لوحة الموقع (Location sign): أرضية سوداء وكتابة صفراء بإطار أصفر، تقول لك على أي ممر أو مدرج أنت الآن. ومنها لوحة صفراء عليها رسم خطوط الانتظار تراها وأنت خارج من المدرج، وتجاوزها يعني أنك خرجت من منطقته.",
     "لوحة الاتجاه (Direction sign): أرضية صفراء وكتابة سوداء مع أسهم، تبيّن الممرات المتقاطعة واتجاه كل منها.",
     "لوحة الوجهة (Destination sign): صفراء بكتابة سوداء وسهم، تدلك على مكان مثل الساحة أو مدرج معين.",
@@ -67,7 +67,7 @@
     "لوحة المسافة المتبقية: سوداء برقم أبيض على جانب المدرج، تبيّن ما بقي منه بالآلاف من الأقدام."
    ],
    "items_en": [
-    "Mandatory instruction sign: red background with white lettering, such as the runway numbers at a holding position or a no-entry sign. Do not go past it without a clearance.",
+    "Mandatory instruction sign: red background with white lettering, such as the runway numbers at a holding position or a no-entry sign. Do not go past a runway holding position sign without a clearance, and never enter where a no-entry sign is posted.",
     "Location sign: black background with yellow lettering and a yellow border; it tells you which taxiway or runway you are on right now. This group also includes a yellow sign that depicts the holding position lines, which you see as you exit the runway; passing it means you have left the runway area.",
     "Direction sign: yellow background with black lettering and arrows; it shows the intersecting taxiways and the direction of each.",
     "Destination sign: yellow with black lettering and an arrow; it points you to a place such as the ramp or a particular runway.",
@@ -86,8 +86,8 @@
    "type": "text",
    "heading": "إنارة المطار ليلاً",
    "heading_en": "Airport lighting at night",
-   "text": "منارة المطار (Airport beacon) تومض بالأبيض والأخضر بالتناوب في المطار المدني البري المضاء. وتشغيلها نهاراً في مطار داخل مجال خاضع للمراقبة قد يعني أن الطقس دون الحد الأساسي للطيران بالرؤية، لكنه ليس دليلاً ملزماً، فاعتمد على تقرير الطقس.\n\nأضواء حافة المدرج بيضاء، وفي المدرجات المجهزة للاقتراب الآلي يصير جزؤها الأخير أصفر تنبيهاً لقرب النهاية. أضواء العتبة خضراء لمن يقترب للهبوط، وأضواء نهاية المدرج حمراء لمن هو عليه. وأضواء تعريف طرف المدرج (REIL) ومضات بيضاء متزامنة على جانبي العتبة. أما الممرات فأضواء حافتها زرقاء، وأضواء منتصفها خضراء إن وُجدت. وزوج من الأضواء الصفراء الوامضة عند موقع الانتظار ينبهك أنك تقترب من مدرج.",
-   "text_en": "The airport beacon flashes white and green alternately at a lighted civil land airport. If it is on in daytime at an airport inside controlled airspace, that may mean the weather is below basic VFR minimums, but it is not conclusive, so rely on the weather report.\n\nRunway edge lights are white, and on runways equipped for instrument approaches the last part turns yellow to warn that the end is near. Threshold lights are green to an aircraft approaching to land, and runway end lights are red to an aircraft on the runway. Runway end identifier lights (REIL) are synchronized flashing white lights on each side of the threshold. Taxiway edge lights are blue, and taxiway centerline lights, where installed, are green. A pair of flashing yellow lights at the holding position warns you that you are approaching a runway."
+   "text": "منارة المطار (Airport beacon) تومض بالأبيض والأخضر بالتناوب في المطار المدني البري المضاء. وتشغيلها نهاراً في مطار ضمن المنطقة السطحية لمجال خاضع للمراقبة قد يعني أن الطقس دون الحد الأساسي للطيران بالرؤية، لكنه ليس دليلاً ملزماً، فاعتمد على تقرير الطقس.\n\nأضواء حافة المدرج بيضاء، وفي المدرجات المجهزة للاقتراب الآلي يصير جزؤها الأخير أصفر تنبيهاً لقرب النهاية. أضواء العتبة خضراء لمن يقترب للهبوط، وأضواء نهاية المدرج حمراء لمن هو عليه. وأضواء تعريف طرف المدرج (REIL) ومضات بيضاء متزامنة على جانبي العتبة. أما الممرات فأضواء حافتها زرقاء، وأضواء منتصفها خضراء إن وُجدت. وزوج من الأضواء الصفراء الوامضة عند موقع الانتظار ينبهك أنك تقترب من مدرج.",
+   "text_en": "The airport beacon flashes white and green alternately at a lighted civil land airport. If it is on in daytime at an airport within the surface area of controlled airspace, that may mean the weather is below basic VFR minimums, but it is not conclusive, so rely on the weather report.\n\nRunway edge lights are white, and on runways equipped for instrument approaches the last part turns yellow to warn that the end is near. Threshold lights are green to an aircraft approaching to land, and runway end lights are red to an aircraft on the runway. Runway end identifier lights (REIL) are synchronized flashing white lights on each side of the threshold. Taxiway edge lights are blue, and taxiway centerline lights, where installed, are green. A pair of flashing yellow lights at the holding position warns you that you are approaching a runway."
   },
   {
    "type": "text",

@@ -115,8 +115,8 @@
    "type": "check",
    "q_ar": "وصلت إلى نقطة المراجعة على المسار تماماً، لكن متأخراً عن الوقت المقدر. ماذا تستنتج وماذا تفعل؟",
    "q_en": "You reached the checkpoint exactly on course, but later than the estimated time. What do you conclude, and what do you do?",
-   "a_ar": "زاوية التصحيح مناسبة، لكن السرعة الأرضية أقل من المقدر، أي أن الريح الأمامية أقوى من التنبؤ. أحسب السرعة الأرضية الفعلية من المسافة والزمن، وأعدّل أزمنة النقاط التالية والوقود.",
-   "a_en": "The correction angle is right, but the groundspeed is lower than estimated, which means the headwind is stronger than forecast. I compute the actual groundspeed from the distance and the time, and adjust the times for the following checkpoints and the fuel."
+   "a_ar": "زاوية التصحيح مناسبة، لكن السرعة الأرضية أقل من المقدر، أي أن مكوّن الريح الأمامي أقوى من التنبؤ أو الخلفي أضعف منه. أحسب السرعة الأرضية الفعلية من المسافة والزمن، وأعدّل أزمنة النقاط التالية والوقود.",
+   "a_en": "The correction angle is right, but the groundspeed is lower than estimated, which means the headwind component is stronger than forecast, or the tailwind component weaker. I compute the actual groundspeed from the distance and the time, and adjust the times for the following checkpoints and the fuel."
   },
   {
    "type": "text",

@@ -151,8 +151,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "اعتبار غياب الهبوط نتيجة ممتازة؛ والانتقال من R إلى L مباشرة دون العودة إلى BOTH؛ وتجاوز BOTH إلى OFF بالخطأ أثناء الفحص؛ ونسيان المفتاح على مغناطيس واحد بعد الفحص؛ والاقتراب من المروحة لأن المفتاح على OFF.",
-   "text_en": "Taking the absence of a drop as an excellent result; going from R to L directly without returning to BOTH; turning the switch from BOTH all the way to OFF by mistake during the check; leaving the switch on a single magneto after the check; and approaching the propeller because the switch is OFF."
+   "text": "اعتبار غياب الهبوط نتيجة ممتازة؛ والانتقال من R إلى L مباشرة دون العودة إلى BOTH؛ وتجاوز R إلى OFF بالخطأ أثناء الفحص؛ ونسيان المفتاح على مغناطيس واحد بعد الفحص؛ والاقتراب من المروحة لأن المفتاح على OFF.",
+   "text_en": "Taking the absence of a drop as an excellent result; going from R to L directly without returning to BOTH; turning past R to OFF by mistake during the check; leaving the switch on a single magneto after the check; and approaching the propeller because the switch is OFF."
   },
   {
    "type": "check",

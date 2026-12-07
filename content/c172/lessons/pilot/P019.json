@@ -106,8 +106,8 @@
    "type": "text",
    "heading": "الهواء البديل",
    "heading_en": "Alternate air",
-   "text": "يدخل هواء المحرك من مرشح في مقدمة غطاء المحرك إلى صندوق الهواء. إن انسد المرشح، بالجليد مثلاً، ينفتح باب الهواء البديل (Alternate air door) في صندوق الهواء بفعل الشفط، فيدخل هواء من داخل غطاء المحرك. يذكر IM أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}}، وقد تعوضها بالخانق.\n\nلا يوجد في 172S كاربوريتر، فلا جليد كاربوريتر ولا ذراع لتسخينه. أما 172N/P الأقدم فمحركها بكاربوريتر، ولها إجراءاتها في POH الخاص بها.",
-   "text_en": "Engine air enters through a filter at the front of the cowling and flows into the air box. If the filter becomes blocked, by ice for example, the alternate air door in the air box opens by suction and lets in air from inside the cowling. The IM states that power then drops by about {{fact:induction.alt_air_power_loss}}, which you may be able to make up with the throttle.\n\nThe 172S has no carburetor, so there is no carburetor ice and no carburetor heat control. The older 172N/P, however, have carbureted engines, and their procedures are in their own POH."
+   "text": "يدخل هواء المحرك من مرشح في مقدمة غطاء المحرك إلى صندوق الهواء. إن انسد المرشح، بالجليد مثلاً، ينفتح باب الهواء البديل (Alternate air door) في صندوق الهواء بفعل الشفط، فيدخل هواء من داخل غطاء المحرك. يذكر IM أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق.\n\nلا يوجد في 172S كاربوريتر، فلا جليد كاربوريتر ولا ذراع لتسخينه. أما 172N/P الأقدم فمحركها بكاربوريتر، ولها إجراءاتها في POH الخاص بها.",
+   "text_en": "Engine air enters through a filter at the front of the cowling and flows into the air box. If the filter becomes blocked, by ice for example, the alternate air door in the air box opens by suction and lets in air from inside the cowling. The IM states that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle.\n\nThe 172S has no carburetor, so there is no carburetor ice and no carburetor heat control. The older 172N/P, however, have carbureted engines, and their procedures are in their own POH."
   },
   {
    "type": "cockpit",

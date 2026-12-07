@@ -80,8 +80,8 @@
   },
   {
    "type": "cockpit",
-   "label": "اعرض في القمرة: مؤشر الموقف ومثلث الانزلاق تحته",
-   "label_en": "Show in the cockpit: the attitude indicator and the slip/skid indicator beneath it",
+   "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الانزلاق تحت مثلث الميلان في أعلاه",
+   "label_en": "Show in the cockpit: the attitude indicator and the slip/skid indicator under the roll pointer at its top",
    "panel": "nxi",
    "hotspots": [
     "attitude"
@@ -106,9 +106,9 @@
   },
   {
    "type": "check",
-   "q_ar": "تصعد بالقدرة الكاملة وسرعة منخفضة، ومثلث الانزلاق منحرف إلى اليمين. ماذا تفعل؟",
+   "q_ar": "تصعد بالقدرة الكاملة وسرعة منخفضة، ومؤشر الانزلاق منحرف إلى اليمين. ماذا تفعل؟",
    "q_en": "You are climbing at full power and low airspeed, and the slip/skid indicator is displaced to the right. What do you do?",
-   "a_ar": "أضغط الدواسة اليمنى حتى يعود المثلث إلى الوسط. الانحراف ناتج عن ميول الانعطاف لليسار، والقاعدة أن تضغط الدواسة في جهة انحراف المؤشر.",
+   "a_ar": "أضغط الدواسة اليمنى حتى يعود المؤشر إلى الوسط. الانحراف ناتج عن ميول الانعطاف لليسار، والقاعدة أن تضغط الدواسة في جهة انحراف المؤشر.",
    "a_en": "Press the right pedal until the indicator is centered again. The displacement comes from the left-turning tendencies, and the rule is to press the pedal on the side toward which the indicator is displaced."
   },
   {
@@ -186,7 +186,7 @@
     "It raises the right wing directly"
    ],
    "answer": 0,
-   "explain_ar": "الهواء الملتف حول الجسم يصعد ويضرب الجهة اليسرى للمثبت العمودي، فيتحرك الذيل إلى اليمين والأنف إلى اليسار. ضغط الإطار الأيسر أثر رد فعل العزم، وتغيّر زاوية الشفرة أثر الحمل غير المتماثل.",
+   "explain_ar": "الهواء الملتف حول الجسم يصعد ويضرب الجهة اليسرى للمثبت العمودي، فيتحرك الذيل إلى اليمين والأنف إلى اليسار. ضغط الإطار الأيسر أثر رد فعل العزم، وتغيّر زاوية هجوم الشفرة النازلة أثر الحمل غير المتماثل.",
    "explain_en": "The air wrapping around the fuselage rises and strikes the left side of the vertical stabilizer, so the tail moves to the right and the nose to the left. Pressure on the left tire is an effect of torque reaction, and the change in the descending blade's angle of attack is an effect of asymmetric loading."
   },
   {

@@ -243,8 +243,8 @@
    },
    "phase_ar": "بعد التشغيل",
    "phase_en": "After starting engine",
-   "step_ar": "الإلكترونيات تشغيل، ثم راجع قاعدة البيانات على الشاشة متعددة الوظائف.",
-   "step_en": "Turn the avionics on, then review the database on the multi-function display."
+   "step_ar": "الإلكترونيات تشغيل، ثم راجع قاعدة البيانات على الشاشة متعددة الوظائف (في لوحة NXi).",
+   "step_en": "Turn the avionics on, then review the database on the multi-function display (NXi panel)."
   },
   {
    "panels": [
@@ -257,8 +257,8 @@
    },
    "phase_ar": "بعد التشغيل",
    "phase_en": "After starting engine",
-   "step_ar": "اضبط مقياس الارتفاع (والاحتياطي) على الضغط المحلي.",
-   "step_en": "Set the altimeter (and the standby altimeter) to the local altimeter setting."
+   "step_ar": "اضبط مقياس الارتفاع (والاحتياطي في لوحة NXi) على الضغط المحلي.",
+   "step_en": "Set the altimeter (and the standby altimeter on the NXi panel) to the local altimeter setting."
   },
   {
    "panels": [

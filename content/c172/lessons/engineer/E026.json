@@ -107,8 +107,8 @@
    "type": "check",
    "q_ar": "نفخ زميلك الدعامة الأمامية إلى القيمة المكتوبة في الدليل والطائرة واقفة على عجلاتها. ما المشكلة؟",
    "q_en": "A colleague inflated the nose strut to the value written in the manual with the aircraft standing on its wheels. What is the problem?",
-   "a_ar": "القيمة في الدليل للدعامة والعجلة الأمامية مرفوعة بلا حمل. نفخها تحت الحمل إلى الضغط نفسه يعطي دعامة ممتدة أكثر من اللازم وصلبة، فتتغير وضعية الطائرة وامتصاص الصدمات. تُرفع العجلة ثم تُنفخ.",
-   "a_en": "The value in the manual is for the strut with the nosewheel raised and unloaded. Inflating it under load to the same pressure gives a strut that is over-extended and stiff, so the aircraft's attitude and the shock absorption change. The wheel is raised first, then the strut is inflated."
+   "a_ar": "القيمة في الدليل للدعامة والعجلة الأمامية مرفوعة بلا حمل. وتحت الحمل يكون ضغط الدعامة أعلى من ذلك بكثير، فنفخها والطائرة على عجلاتها إلى القيمة نفسها يترك فيها هواءً أقل من اللازم: ينخفض الأنف وقد تنضغط الدعامة إلى آخرها، فتتغير وضعية الطائرة وامتصاص الصدمات. تُرفع العجلة ثم تُنفخ.",
+   "a_en": "The value in the manual is for the strut with the nosewheel raised and unloaded. Under load the pressure in the strut is much higher than that, so inflating it to the same value with the aircraft on its wheels leaves too little air in it: the nose sits low and the strut may bottom out, so the aircraft's attitude and the shock absorption change. The wheel is raised first, then the strut is inflated."
   },
   {
    "type": "text",
@@ -183,8 +183,8 @@
     "Only with the tanks empty"
    ],
    "answer": 2,
-   "explain_ar": "القيمة في الدليل للدعامة الممتدة بلا حمل. النفخ تحت الحمل إلى الضغط نفسه يعطي دعامة ممتدة وصلبة أكثر من اللازم.",
-   "explain_en": "The value in the manual is for the strut extended and unloaded. Inflating under load to the same pressure gives a strut that is over-extended and stiffer than it should be."
+   "explain_ar": "القيمة في الدليل للدعامة الممتدة بلا حمل. وتحت الحمل يكون ضغط الدعامة أعلى من ذلك بكثير، فالنفخ والطائرة على عجلاتها إلى القيمة نفسها يترك فيها هواءً أقل من اللازم وينخفض الأنف.",
+   "explain_en": "The value in the manual is for the strut extended and unloaded. Under load the strut pressure is much higher than that, so inflating to the same value with the aircraft on its wheels leaves too little air in it, and the nose sits low."
   },
   {
    "q_ar": "وجدت ماءً في قاع كأس العينة من إحدى نقاط التصريف. ما التصرف الصحيح؟",

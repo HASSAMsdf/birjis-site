@@ -193,13 +193,13 @@
    "q_ar": "قال المدرب: You have the flight controls. ما التصرف الصحيح؟",
    "q_en": "The instructor says: “You have the flight controls.” What is the correct action?",
    "choices_ar": [
-    "ترد: I have the flight controls، ثم ينتظر المدرب أن يكرر: You have the flight controls، ويتأكد بنظره",
+    "ترد: I have the flight controls، ثم تنتظر المدرب حتى يكرر: You have the flight controls، ويتأكد بنظره",
     "تأخذ المقود دون أن تقول شيئاً",
     "ترد بكلمة Roger",
     "تنتظر حتى يترك المدرب المقود ثم تمسكه"
    ],
    "choices_en": [
-    "You reply “I have the flight controls,” then the instructor repeats “You have the flight controls” and confirms visually that you have taken them",
+    "You reply “I have the flight controls,” then wait for the instructor to repeat “You have the flight controls” and confirm visually that you have taken them",
     "You take the controls without saying anything",
     "You reply with the word “Roger”",
     "You wait until the instructor lets go of the controls, then take hold of them"

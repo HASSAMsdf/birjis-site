@@ -144,8 +144,8 @@
    "type": "check",
    "q_ar": "أنت مرتفع قليلاً في الضلع الأخير نحو الحقل المختار. كيف تصحح؟",
    "q_en": "You are slightly high on final toward the chosen field. How do you correct?",
-   "a_ar": "بالقلابات أو الانزلاق الأمامي أو بتوسيع الدائرة قبل الانعطاف الأخير، مع الحفاظ على السرعة. الارتفاع الزائد يُصحح، والناقص لا يُصحح.",
-   "a_en": "With the flaps, a forward slip, or by widening the pattern before the final turn, while maintaining airspeed. Excess altitude can be corrected; too little cannot."
+   "a_ar": "بالقلابات أو الانزلاق الأمامي، مع الحفاظ على السرعة. الارتفاع الزائد يُصحح، والناقص لا يُصحح.",
+   "a_en": "With the flaps or a forward slip, while maintaining airspeed. Excess altitude can be corrected; too little cannot."
   },
   {
    "type": "text",

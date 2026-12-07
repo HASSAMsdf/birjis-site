@@ -332,8 +332,8 @@
     "Because it supplies the static pressure instruments"
    ],
    "answer": 1,
-   "explain_ar": "هواء التدفئة يُسخَّن بالمرور حول كاتم صوت العادم. شق في الكاتم أو الغلاف قد ينقل غازات العادم، ومنها أول أكسيد الكربون، إلى المقصورة.",
-   "explain_en": "Heating air is warmed by passing around the exhaust muffler. A crack in the muffler or its shroud can carry exhaust gases, including carbon monoxide, into the cabin."
+   "explain_ar": "هواء التدفئة يُسخَّن بالمرور حول كاتم صوت العادم داخل غلاف التسخين. شق في الكاتم قد ينقل غازات العادم، ومنها أول أكسيد الكربون، إلى المقصورة.",
+   "explain_en": "Heating air is warmed by passing around the exhaust muffler inside the heat shroud. A crack in the muffler can carry exhaust gases, including carbon monoxide, into the cabin."
   }
  ],
  "sources": [

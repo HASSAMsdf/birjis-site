@@ -112,8 +112,8 @@
   },
   {
    "type": "cockpit",
-   "label": "اعرض في القمرة: مقبضا التدفئة والهواء اللذان يغلقهما الطيار عند الشك في أول أكسيد الكربون",
-   "label_en": "Show in the cockpit: the cabin heat and cabin air knobs that the pilot closes when carbon monoxide is suspected",
+   "label": "اعرض في القمرة: مقبض التدفئة الذي يغلقه الطيار ومقبض الهواء الذي يفتحه عند الشك في أول أكسيد الكربون",
+   "label_en": "Show in the cockpit: the cabin heat knob that the pilot closes and the cabin air knob that the pilot opens when carbon monoxide is suspected",
    "panel": "nxi",
    "hotspots": [
     "cabin_heat",

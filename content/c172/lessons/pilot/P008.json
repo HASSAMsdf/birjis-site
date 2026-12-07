@@ -35,8 +35,8 @@
    "type": "text",
    "heading": "الرؤية والبعد عن السحب",
    "heading_en": "Visibility and cloud clearance",
-   "text": "الرؤية أثناء الطيران (Flight visibility) هي المسافة التي ترى فيها الأجسام البارزة من القمرة. أما الرؤية الأرضية فهي ما يقيسه المطار ويبلغه في النشرة. وعند الإقلاع والهبوط في مطارات المجال المراقب تُعتمد الرؤية الأرضية إن كانت مُبلغة.\n\nوالبعد عن السحب (Cloud clearance) ثلاثة أبعاد: تحتها، وفوقها، وأفقياً عنها. وعبارة «خالياً من السحب» تعني ألا تدخل أي سحابة، دون مسافة محددة.",
-   "text_en": "Flight visibility is the distance at which you can see prominent objects from the cockpit. Ground visibility is what the airport measures and reports in the weather report. For takeoff and landing at airports in controlled airspace, ground visibility is used if it is reported.\n\nCloud clearance has three dimensions: below the clouds, above them, and horizontally from them. The phrase \"clear of clouds\" means not entering any cloud, with no specified distance."
+   "text": "الرؤية أثناء الطيران (Flight visibility) هي المسافة التي ترى فيها الأجسام البارزة من القمرة. أما الرؤية الأرضية فهي ما يقيسه المطار ويبلغه في النشرة. وعند الإقلاع والهبوط في المنطقة السطحية للمجال المراقب تُعتمد الرؤية الأرضية إن كانت مُبلغة.\n\nوالبعد عن السحب (Cloud clearance) ثلاثة أبعاد: تحتها، وفوقها، وأفقياً عنها. وعبارة «خالياً من السحب» تعني ألا تدخل أي سحابة، دون مسافة محددة.",
+   "text_en": "Flight visibility is the distance at which you can see prominent objects from the cockpit. Ground visibility is what the airport measures and reports in the weather report. For takeoff and landing within the surface area of controlled airspace, ground visibility is used if it is reported.\n\nCloud clearance has three dimensions: below the clouds, above them, and horizontally from them. The phrase \"clear of clouds\" means not entering any cloud, with no specified distance."
   },
   {
    "type": "steps",

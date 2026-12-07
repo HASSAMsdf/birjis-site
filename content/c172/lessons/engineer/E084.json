@@ -114,7 +114,7 @@
   },
   {
    "type": "check",
-   "q_ar": "الشمعتان السفليتان في أسطوانة واحدة مبتلتان بزيت أسود في كل فحص، والبقية طبيعية. ماذا يعني هذا؟",
+   "q_ar": "الشمعة السفلية في أسطوانة واحدة مبتلة بزيت أسود في كل فحص، والبقية طبيعية. ماذا يعني هذا؟",
    "q_en": "At every inspection, the bottom spark plug of one cylinder comes out wet with black oil, while all the others are normal. What does this mean?",
    "a_ar": "الشمعة تبلّغ عن مشكلة في الأسطوانة: زيت يتجاوز الحلقات أو أدلة الصمامات. افحص انضغاطها وافحصها بالمنظار بدل الاكتفاء بتنظيف الشمعات.",
    "a_en": "The spark plug is reporting a problem in the cylinder: oil getting past the rings or the valve guides. Check that cylinder's compression and inspect it with a borescope instead of just cleaning the spark plugs."

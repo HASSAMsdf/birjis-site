@@ -126,8 +126,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "استعمال جدول الإقلاع العادي لمدرج قصير؛ وتجاهل ملاحظات التصحيح، خصوصاً العشب والريح الخلفية؛ وإدخال الجدول بالارتفاع الكثافي بدل الارتفاع الضغطي والحرارة؛ والاستيفاء نحو القيمة الأفضل؛ ورفع المقدمة مبكراً قبل السرعة الصحيحة؛ وبدء الدرج قبل أن يصل الخانق إلى كامله؛ ونسيان العوائق بعد نهاية المدرج.",
-   "text_en": "Using the normal takeoff chart for a short runway; ignoring the correction notes, especially for grass and tailwind; entering the chart with density altitude instead of pressure altitude and temperature; interpolating toward the better value; raising the nose too early, before the correct speed; starting the takeoff roll before the throttle reaches full; and forgetting the obstacles beyond the end of the runway."
+   "text": "استعمال أرقام الجدول دون أسلوب الإقلاع القصير الذي يفترضه؛ وتجاهل ملاحظات التصحيح، خصوصاً العشب والريح الخلفية؛ وإدخال الجدول بالارتفاع الكثافي بدل الارتفاع الضغطي والحرارة؛ والاستيفاء نحو القيمة الأفضل؛ ورفع المقدمة مبكراً قبل السرعة الصحيحة؛ وبدء الدرج قبل أن يصل الخانق إلى كامله؛ ونسيان العوائق بعد نهاية المدرج.",
+   "text_en": "Using the chart's numbers without the short-field technique it assumes; ignoring the correction notes, especially for grass and tailwind; entering the chart with density altitude instead of pressure altitude and temperature; interpolating toward the better value; raising the nose too early, before the correct speed; starting the takeoff roll before the throttle reaches full; and forgetting the obstacles beyond the end of the runway."
   },
   {
    "type": "check",

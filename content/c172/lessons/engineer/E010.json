@@ -216,8 +216,8 @@
     "The school's flight instructor"
    ],
    "answer": 0,
-   "explain_ar": "الفقرة 91.409(d) تحدد هذه الجهات الثلاث فقط للإشراف على البرنامج أو إجرائه.",
-   "explain_en": "Section 91.409(d) names only these three to supervise or perform the program."
+   "explain_ar": "الفقرة 91.409(d) تحدد هذه الجهات الثلاث للإشراف على البرنامج أو إجرائه. وإن كانت الطائرة بعيدة عن قاعدتها، فيجوز لفني مؤهل أو محطة إصلاح أو المصنّع إجراء الفحص بإجراءات البرنامج ونماذجه.",
+   "explain_en": "Section 91.409(d) names these three to supervise or conduct the program. If the aircraft is away from its base, a qualified mechanic, a repair station or the manufacturer may perform the inspection using the program's procedures and forms."
   },
   {
    "q_ar": "ما الفرق بين الفحص الروتيني والفحص التفصيلي في البرنامج التدريجي؟",

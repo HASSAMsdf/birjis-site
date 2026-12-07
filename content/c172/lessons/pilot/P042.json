@@ -114,8 +114,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "مقارنة مسافة الدرج وحدها بطول المدرج ونسيان المسافة الكلية فوق العائق. واستعمال أرقام الجدول مع اقتراب سريع أو قلابات مختلفة عن شروطه. وتجاهل الريح الخلفية الخفيفة. ونسيان أن المدرج المبتل لا تصحيح له في الجدول. والإصرار على الهبوط بعد تجاوز نقطة القرار. وحساب الوزن عند الإقلاع لا عند الوصول، والصحيح استعمال وزن الوصول المتوقع، وإن شككت فاستعمل الأثقل.",
-   "text_en": "Comparing only the landing roll with the runway length and forgetting the total distance over the obstacle. Using the chart's numbers with a fast approach or with flaps different from its conditions. Ignoring a light tailwind. Forgetting that the chart has no correction for a wet runway. Insisting on landing after passing the decision point. And calculating the weight at takeoff rather than on arrival: the right way is to use the expected arrival weight, and if in doubt, use the heavier one."
+   "text": "مقارنة مسافة الدرج وحدها بطول المدرج ونسيان المسافة الكلية فوق العائق. واستعمال أرقام الجدول مع اقتراب سريع أو قلابات مختلفة عن شروطه. وتجاهل الريح الخلفية الخفيفة. ونسيان أن المدرج المبتل لا تصحيح له في الجدول. والإصرار على الهبوط بعد تجاوز نقطة القرار. وافتراض وزن وصول أخف مما سيكون فعلاً، وإن شككت فاستعمل الأثقل.",
+   "text_en": "Comparing only the landing roll with the runway length and forgetting the total distance over the obstacle. Using the chart's numbers with a fast approach or with flaps different from its conditions. Ignoring a light tailwind. Forgetting that the chart has no correction for a wet runway. Insisting on landing after passing the decision point. And assuming a lighter arrival weight than you will actually have; if in doubt, use the heavier one."
   },
   {
    "type": "check",

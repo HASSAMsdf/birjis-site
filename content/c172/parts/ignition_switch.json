@@ -46,12 +46,12 @@
  ],
  "pilot_notes_ar": [
   "قبل التشغيل نادِ بخلو منطقة المروحة، ثم START حتى يدور المحرك، واترك المفتاح وتأكد أنه عاد إلى BOTH.",
-  "في فحص المغانيط عُد إلى BOTH بين R وL، ولا تتجاوز BOTH إلى OFF بالخطأ، ولا تنسَ المفتاح على مغناطيس واحد.",
+  "في فحص المغانيط عُد إلى BOTH بين R وL، ولا تتجاوز R إلى OFF بالخطأ، ولا تنسَ المفتاح على مغناطيس واحد.",
   "بعد إطفاء المحرك ضع المفتاح على OFF وانزع المفتاح المعدني، ومع ذلك عامل المروحة كأنها حية."
  ],
  "pilot_notes_en": [
   "Before starting, call out that the propeller area is clear, then turn to START until the engine runs, release the key, and make sure it has returned to BOTH.",
-  "During the magneto check, return to BOTH between R and L, do not go past BOTH to OFF by mistake, and do not leave the switch on a single magneto.",
+  "During the magneto check, return to BOTH between R and L, do not turn past R to OFF by mistake, and do not leave the switch on a single magneto.",
   "After shutting down the engine, set the switch to OFF and remove the key, and even so treat the propeller as if it were live."
  ],
  "related": [

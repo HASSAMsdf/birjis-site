@@ -54,17 +54,17 @@
    "title": "التحضير والفحص (بكلماتنا؛ المرجع POH طائرتك ومدربك)",
    "title_en": "Preparation and preflight (in our own words; your references are your airplane's POH and your instructor)",
    "items": [
-    "الحداثة (Recent flight experience): لحمل ركاب ليلاً تحتاج {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات حتى التوقف الكامل في الفترة الليلية التي تبدأ بعد الغروب بمدة {{fact:reg.night_currency_offset}} (الدرس P002).",
+    "الحداثة (Recent flight experience): لحمل ركاب ليلاً تحتاج {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات حتى التوقف الكامل في آخر {{fact:reg.pax_currency_days}}، في الفترة الليلية التي تبدأ بعد الغروب بمدة {{fact:reg.night_currency_offset}} وتنتهي قبل الشروق بالمدة نفسها (الدرس P002).",
     "الوقود: احتياطي الطيران بالرؤية ليلاً في نموذج FAA أكبر منه نهاراً: {{fact:reg.vfr_reserve_night}}.",
-    "الطقس: الغيم لا يُرى ليلاً، والضباب يتكوّن حين يقترب الفرق بين الحرارة ونقطة الندى. ارفع حدودك الشخصية.",
+    "الطقس: الغيم يصعب رؤيته ليلاً، والضباب يتكوّن حين يقترب الفرق بين الحرارة ونقطة الندى. ارفع حدودك الشخصية.",
     "مصباحان يدويان على الأقل، واحد بضوء أبيض وأحمر، وبطاريات احتياطية، في متناول يدك.",
     "الفحص الخارجي بالمصباح، وتشغيل كل الأضواء الخارجية والتأكد منها: أضواء الموقع (Position lights)، والمنارة، والوميض، وأضواء الهبوط والتدرج.",
     "في المقصورة: اعرف مواضع المفاتيح باللمس، ورتّب الخرائط، وخفّض الإضاءة."
    ],
    "items_en": [
-    "Recent flight experience: to carry passengers at night you need {{fact:reg.pax_currency_landings}} takeoffs and landings to a full stop during the night period that begins {{fact:reg.night_currency_offset}} after sunset (lesson P002).",
+    "Recent flight experience: to carry passengers at night you need {{fact:reg.pax_currency_landings}} takeoffs and landings to a full stop within the preceding {{fact:reg.pax_currency_days}}, during the night period that begins {{fact:reg.night_currency_offset}} after sunset and ends the same amount of time before sunrise (lesson P002).",
     "Fuel: under the FAA rules we use as our model, the VFR fuel reserve at night is larger than during the day: {{fact:reg.vfr_reserve_night}}.",
-    "Weather: clouds cannot be seen at night, and fog forms as the temperature/dew point spread narrows. Raise your personal minimums.",
+    "Weather: clouds are hard to see at night, and fog forms as the temperature/dew point spread narrows. Raise your personal minimums.",
     "At least two flashlights, one of them with white and red light, and spare batteries, within reach.",
     "Do the exterior inspection with a flashlight, and turn on and check all the exterior lights: the position lights, the beacon, the strobes, and the landing and taxi lights.",
     "In the cabin: know where the switches are by touch, organize your charts, and dim the lighting."
@@ -82,8 +82,8 @@
    "tone": "safety",
    "title": "الطوارئ ليلاً",
    "title_en": "Emergencies at night",
-   "text": "عطل المحرك ليلاً: السرعة {{fact:speed.best_glide}}، واتجه نحو مطار وابتعد عن المناطق المأهولة. وإن كنت تعرف الأرض فخطط للهبوط على جزء غير مضاء منها، فالأضواء تدل غالباً على مبانٍ وعوائق. استعمل ضوء الهبوط (Landing light) في الاقتراب الأخير إن كان يعمل، واتبع قائمة POH. لذلك طِر أعلى ليلاً لتكسب مسافة انزلاق أكبر. والعطل الكهربائي أخطر ليلاً: مصباحك جاهز، وشاشة الطيران الرئيسية تبقى على البطارية الاحتياطية مدة لا تقل عن {{fact:elec.stby_batt_min}} إن كان مفتاحها على ARM، والقلابات كهربائية فاستعد لهبوط بلا قلابات (الدرس P097).",
-   "text_en": "Engine failure at night: establish {{fact:speed.best_glide}}, and head toward an airport, away from populated areas. If you know the terrain, plan to land on an unlit part of it, because lights usually indicate buildings and obstacles. Use the landing light on final approach if it works, and follow the POH checklist. That is also why you fly higher at night: to gain a longer glide distance. An electrical failure is more dangerous at night: have your flashlight ready; the primary flight display stays powered by the standby battery for at least {{fact:elec.stby_batt_min}} if the standby battery switch is in ARM; and the flaps are electric, so be ready for a no-flap landing (lesson P097)."
+   "text": "عطل المحرك ليلاً: السرعة {{fact:speed.best_glide}}، واتجه نحو مطار وابتعد عن المناطق المأهولة؛ ولذلك طِر أعلى ليلاً لتكسب مسافة انزلاق أكبر. وإن كنت تعرف الأرض فخطط للهبوط على جزء غير مضاء منها، فالأضواء تدل غالباً على مبانٍ وعوائق. استعمل ضوء الهبوط (Landing light) في الاقتراب الأخير إن كان يعمل، واتبع قائمة POH. والعطل الكهربائي أخطر ليلاً: مصباحك جاهز، وشاشة الطيران الرئيسية تبقى على البطارية الاحتياطية مدة لا تقل عن {{fact:elec.stby_batt_min}} إن كان مفتاحها على ARM، والقلابات كهربائية فاستعد لهبوط بلا قلابات (الدرس P097).",
+   "text_en": "Engine failure at night: establish {{fact:speed.best_glide}}, and head toward an airport, away from populated areas; that is why you fly higher at night, to gain a longer glide distance. If you know the terrain, plan to land on an unlit part of it, because lights usually indicate buildings and obstacles. Use the landing light on final approach if it works, and follow the POH checklist. An electrical failure is more dangerous at night: have your flashlight ready; the primary flight display stays powered by the standby battery for at least {{fact:elec.stby_batt_min}} if the standby battery switch is in ARM; and the flaps are electric, so be ready for a no-flap landing (lesson P097)."
   },
   {
    "type": "cockpit",
@@ -144,6 +144,7 @@
   "vision.dark_adaptation_min",
   "aeromed.night_vision_hypoxia_alt",
   "reg.pax_currency_landings",
+  "reg.pax_currency_days",
   "reg.night_currency_offset",
   "reg.vfr_reserve_night",
   "cockpit.light_switch_since",
