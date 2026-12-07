@@ -15,52 +15,79 @@
   "أن يميّز بين المدى والتحمّل، ويشرح لماذا تؤثر الريح في الأول دون الثاني.",
   "أن يطبّق خطة وقود كاملة تشمل التشغيل والصعود والطيران المستوي والاحتياطي، وأن يراقبها أثناء الرحلة."
  ],
+ "objectives_en": [
+  "Read the time, fuel and distance to climb chart, subtracting the values for the departure elevation from the values for the cruise altitude.",
+  "Extract from the cruise performance chart the percent power, true airspeed and fuel flow for a given altitude, temperature and RPM.",
+  "Distinguish range from endurance, and explain why wind affects the first but not the second.",
+  "Apply a complete fuel plan that covers start, climb, cruise and reserve, and monitor it during the flight."
+ ],
  "summary_ar": "كيف تخطط الصعود والطيران المستوي والوقود في سيسنا 172S: قراءة جدول الصعود وجدول أداء الطيران المستوي، والفرق بين المدى والتحمّل، وبناء خطة وقود باحتياطي، ومراقبة مجمّع الوقود والعدادات أثناء الرحلة.",
+ "summary_en": "How to plan the climb, the cruise and the fuel in a Cessna 172S: reading the climb chart and the cruise performance chart, the difference between range and endurance, building a fuel plan with a reserve, and monitoring the fuel totalizer and the gauges during the flight.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "تتوقف محركات طائرات سليمة تماماً كل عام لسبب واحد: نفد الوقود، أو انقطع عن المحرك وفي الخزان وقود. في الحالتين تقريباً لم يكن هناك عطل، بل خطة ناقصة أو مراقبة غائبة.\n\nيشرح PHAK في الفصل الحادي عشر كيف تُقرأ جداول الصعود والطيران المستوي. وهذه الجداول، مع خطة وقود أمينة، هي ما يجعلك تهبط وفي خزاناتك احتياطي حقيقي، لا تقدير متفائل."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تتوقف محركات طائرات سليمة تماماً كل عام لسبب واحد: نفد الوقود، أو انقطع عن المحرك وفي الخزان وقود. في الحالتين تقريباً لم يكن هناك عطل، بل خطة ناقصة أو مراقبة غائبة.\n\nيشرح PHAK في الفصل الحادي عشر كيف تُقرأ جداول الصعود والطيران المستوي. وهذه الجداول، مع خطة وقود أمينة، هي ما يجعلك تهبط وفي خزاناتك احتياطي حقيقي، لا تقدير متفائل.",
+   "text_en": "Every year, the engines of perfectly sound airplanes stop for one reason: the fuel ran out, or it stopped reaching the engine while there was still fuel in the tank. In almost both cases there was no failure, only an incomplete plan or monitoring that was missing.\n\nThe PHAK explains in its eleventh chapter how to read the climb and cruise charts. These charts, together with an honest fuel plan, are what let you land with a real reserve in your tanks, not an optimistic estimate."
   },
   {
    "type": "text",
    "heading": "الصعود",
-   "text": "في دليل المعلومات سرعتان مرجعيتان للصعود. سرعة أفضل معدل صعود (VY) تعطي أكبر ارتفاع في أقل زمن، وهي {{fact:speed.vy_sl}} عند مستوى البحر وتنخفض مع الارتفاع إلى نحو {{fact:speed.vy_10000}}. وسرعة أفضل زاوية صعود (VX) تعطي أكبر ارتفاع في أقصر مسافة، وهي {{fact:speed.vx_sl}} عند مستوى البحر. أما الصعود العادي في الرحلة فيكون عادة بين {{fact:speed.climb_normal}}، لأنه يبرّد المحرك أفضل ويكشف ما أمامك من المقدمة.\n\nمع ارتفاع الارتفاع الكثافي (Density altitude) يقل فائض القدرة، فيقل معدل الصعود ويطول زمن الوصول إلى الارتفاع المختار، ويزيد الوقود المصروف فيه."
+   "heading_en": "The climb",
+   "text": "في دليل المعلومات سرعتان مرجعيتان للصعود. سرعة أفضل معدل صعود (VY) تعطي أكبر ارتفاع في أقل زمن، وهي {{fact:speed.vy_sl}} عند مستوى البحر وتنخفض مع الارتفاع إلى نحو {{fact:speed.vy_10000}}. وسرعة أفضل زاوية صعود (VX) تعطي أكبر ارتفاع في أقصر مسافة، وهي {{fact:speed.vx_sl}} عند مستوى البحر. أما الصعود العادي في الرحلة فيكون عادة بين {{fact:speed.climb_normal}}، لأنه يبرّد المحرك أفضل ويكشف ما أمامك من المقدمة.\n\nمع ارتفاع الارتفاع الكثافي (Density altitude) يقل فائض القدرة، فيقل معدل الصعود ويطول زمن الوصول إلى الارتفاع المختار، ويزيد الوقود المصروف فيه.",
+   "text_en": "The Information Manual gives two reference climb speeds. The best rate-of-climb speed (VY) gives the most altitude in the least time; it is {{fact:speed.vy_sl}} at sea level and decreases with altitude to about {{fact:speed.vy_10000}}. The best angle-of-climb speed (VX) gives the most altitude in the shortest distance; it is {{fact:speed.vx_sl}} at sea level. A normal en route climb is usually flown at {{fact:speed.climb_normal}}, because it cools the engine better and gives you a better view ahead over the nose.\n\nAs density altitude rises, excess power decreases, so the rate of climb drops, the time to reach the chosen altitude gets longer, and the fuel used for it increases."
   },
   {
    "type": "steps",
    "title": "قراءة جدول الزمن والوقود والمسافة للصعود",
+   "title_en": "Reading the time, fuel and distance to climb chart",
    "items": [
     "ادخل الجدول بالارتفاع الضغطي (Pressure altitude) لارتفاع الطيران المستوي (الجدول مبني على الحرارة القياسية)، واقرأ الزمن والوقود والمسافة من مستوى البحر.",
     "اقرأ القيم نفسها لارتفاع المطار.",
     "اطرح قيم المطار من قيم ارتفاع الطيران المستوي؛ الفرق هو ما يكلفه صعودك فعلاً.",
     "أضف وقود التشغيل والدرج والإقلاع كما تذكره ملاحظة الجدول.",
     "طبّق ملاحظات الحرارة الأعلى من القياسية، وإن وقعت بين قيمتين فاستوفِ نحو الأسوأ."
+   ],
+   "items_en": [
+    "Enter the chart with the pressure altitude of your cruise altitude (the chart is based on standard temperature), and read the time, fuel and distance from sea level.",
+    "Read the same values for the airport elevation.",
+    "Subtract the airport values from the cruise altitude values; the difference is what your climb actually costs.",
+    "Add the fuel for engine start, taxi and takeoff as stated in the chart's note.",
+    "Apply the notes for temperatures above standard, and if a value falls between two entries, interpolate toward the worse one."
    ]
   },
   {
    "type": "text",
    "heading": "جدول أداء الطيران المستوي",
-   "text": "جدول الطيران المستوي في القسم 5 مرتب حسب الارتفاع الضغطي، وفيه أعمدة لحرارة أبرد من الجو القياسي (Standard atmosphere) وللقياسية ولأحرّ منها. تختار عدد الدورات، فيعطيك الجدول ثلاث قيم: نسبة القدرة من القدرة القصوى، والسرعة الجوية الحقيقية (True airspeed)، وتدفق الوقود (Fuel flow).\n\nالأرقام تفترض أن الخليط مضبوط بالإفقار (Leaning) كما يوصي الدليل. إن طرت بخليط غني فسيكون تدفقك الفعلي أعلى من الجدول. ولاحظ المقايضة: قدرة أعلى تعني سرعة أكبر واستهلاكاً أعلى في الساعة، وقدرة أقل تعني سرعة أبطأ لكن بقاء أطول في الجو."
+   "heading_en": "The cruise performance chart",
+   "text": "جدول الطيران المستوي في القسم 5 مرتب حسب الارتفاع الضغطي، وفيه أعمدة لحرارة أبرد من الجو القياسي (Standard atmosphere) وللقياسية ولأحرّ منها. تختار عدد الدورات، فيعطيك الجدول ثلاث قيم: نسبة القدرة من القدرة القصوى، والسرعة الجوية الحقيقية (True airspeed)، وتدفق الوقود (Fuel flow).\n\nالأرقام تفترض أن الخليط مضبوط بالإفقار (Leaning) كما يوصي الدليل. إن طرت بخليط غني فسيكون تدفقك الفعلي أعلى من الجدول. ولاحظ المقايضة: قدرة أعلى تعني سرعة أكبر واستهلاكاً أعلى في الساعة، وقدرة أقل تعني سرعة أبطأ لكن بقاء أطول في الجو.",
+   "text_en": "The cruise chart in Section 5 is arranged by pressure altitude, with columns for temperatures colder than the standard atmosphere, for standard, and for warmer. You choose the RPM, and the chart gives you three values: percent of maximum power, true airspeed, and fuel flow.\n\nThe numbers assume the mixture is leaned as the manual recommends. If you fly with a rich mixture, your actual fuel flow will be higher than the chart. And note the trade-off: more power means more speed and a higher fuel burn per hour, while less power means a slower speed but a longer time aloft."
   },
   {
    "type": "text",
    "heading": "المدى والتحمّل",
-   "text": "التحمّل (Endurance) هو أطول زمن تبقى فيه في الجو بالوقود المتاح، ويتحقق بقدرة منخفضة. والمدى (Range) هو أطول مسافة تقطعها، ويتحقق بسرعة أعلى قليلاً من سرعة أقصى تحمّل.\n\nالريح لا تغيّر التحمّل، لأن المحرك يحرق الوقود بالمعدل نفسه أياً كانت الريح. لكنها تغيّر المدى، لأن المسافة تُقطع بالسرعة الأرضية. مع ريح أمامية قوية قد يطول زمن الرحلة كثيراً، فيأكل الاحتياطي الذي ظننته كافياً."
+   "heading_en": "Range and endurance",
+   "text": "التحمّل (Endurance) هو أطول زمن تبقى فيه في الجو بالوقود المتاح، ويتحقق بقدرة منخفضة. والمدى (Range) هو أطول مسافة تقطعها، ويتحقق بسرعة أعلى قليلاً من سرعة أقصى تحمّل.\n\nالريح لا تغيّر التحمّل، لأن المحرك يحرق الوقود بالمعدل نفسه أياً كانت الريح. لكنها تغيّر المدى، لأن المسافة تُقطع بالسرعة الأرضية. مع ريح أمامية قوية قد يطول زمن الرحلة كثيراً، فيأكل الاحتياطي الذي ظننته كافياً.",
+   "text_en": "Endurance is the longest time you can stay in the air on the available fuel, and it is achieved at low power. Range is the longest distance you can cover, and it is achieved at a speed slightly higher than the maximum endurance speed.\n\nWind does not change endurance, because the engine burns fuel at the same rate whatever the wind. But it does change range, because distance is covered at the groundspeed. With a strong headwind the flight time can get much longer, eating up the reserve you thought was enough."
   },
   {
    "type": "diagram",
    "diagram": "wind_triangle",
-   "caption": "مثلث الريح: السرعة الحقيقية والريح تعطيان السرعة الأرضية التي تحدد زمن كل جزء من الرحلة ووقوده."
+   "caption": "مثلث الريح: السرعة الحقيقية والريح تعطيان السرعة الأرضية التي تحدد زمن كل جزء من الرحلة ووقوده.",
+   "caption_en": "The wind triangle: true airspeed and wind give the groundspeed, which determines the time and the fuel for each leg of the flight."
   },
   {
    "type": "text",
    "heading": "بناء خطة الوقود",
-   "text": "ابدأ من الوقود القابل للاستعمال (Usable fuel)، لا من السعة الكلية. في 172S السعة الكلية {{fact:fuel.total}}، منها {{fact:fuel.unusable}} غير قابلة للاستعمال، فيبقى {{fact:fuel.usable}}. وإن كانت التعبئة إلى العلامة المخفضة فالقابل للاستعمال {{fact:fuel.reduced_usable_per_tank}} لكل خزان.\n\nثم اجمع: وقود التشغيل والدرج والإقلاع، ووقود الصعود من الجدول، ووقود الطيران المستوي (زمن كل جزء بالسرعة الأرضية مضروباً في تدفق الوقود)، ثم الاحتياطي. في نموذج FAA لا يقل الاحتياطي للطيران بالرؤية عن {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً بسرعة الطيران المستوي العادية. هذا حد قانوني أدنى، والطيار الحكيم يضع فوقه احتياطاً شخصياً. وأنظمة سلطة الطيران المحلية قد تختلف."
+   "heading_en": "Building the fuel plan",
+   "text": "ابدأ من الوقود القابل للاستعمال (Usable fuel)، لا من السعة الكلية. في 172S السعة الكلية {{fact:fuel.total}}، منها {{fact:fuel.unusable}} غير قابلة للاستعمال، فيبقى {{fact:fuel.usable}}. وإن كانت التعبئة إلى العلامة المخفضة فالقابل للاستعمال {{fact:fuel.reduced_usable_per_tank}} لكل خزان.\n\nثم اجمع: وقود التشغيل والدرج والإقلاع، ووقود الصعود من الجدول، ووقود الطيران المستوي (زمن كل جزء بالسرعة الأرضية مضروباً في تدفق الوقود)، ثم الاحتياطي. في نموذج FAA لا يقل الاحتياطي للطيران بالرؤية عن {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً بسرعة الطيران المستوي العادية. هذا حد قانوني أدنى، والطيار الحكيم يضع فوقه احتياطاً شخصياً. وأنظمة سلطة الطيران المحلية قد تختلف.",
+   "text_en": "Start from the usable fuel, not the total capacity. In the 172S the total capacity is {{fact:fuel.total}}, of which {{fact:fuel.unusable}} is unusable, leaving {{fact:fuel.usable}}. If the tanks are filled to the reduced mark, the usable fuel is {{fact:fuel.reduced_usable_per_tank}} per tank.\n\nThen add up: the fuel for engine start, taxi and takeoff; the climb fuel from the chart; the cruise fuel (the time for each leg at its groundspeed multiplied by the fuel flow); and then the reserve. Under the FAA model, the reserve for VFR flight is no less than {{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night at normal cruising speed. This is a legal minimum, and a wise pilot adds a personal reserve on top of it. Local civil aviation authority rules may differ."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الجناح ومنتقي الوقود ووحدة الحقن",
+   "label_en": "Show on the airplane: the wing tanks, the fuel selector and the fuel injection unit",
    "parts": [
     "fuel_tank",
     "fuel_selector_valve",
@@ -71,11 +98,14 @@
   {
    "type": "text",
    "heading": "المراقبة أثناء الرحلة",
-   "text": "مجمّع الوقود (Fuel totalizer) في لوحة G1000 NXi-style لا يقيس ما في الخزانات؛ إنه يحسب المصروف من تدفق الوقود ويطرحه من الرقم الذي أدخلته أنت. فإن أدخلت رقماً خاطئاً كان كل ما يعرضه خاطئاً. لذلك تحقق من الوقود بعينك وبالمقياس قبل الرحلة، ثم اضبط المجمّع على الكمية الفعلية؛ للإعدادين الجاهزين قيمتان: {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة.\n\nأثناء الرحلة قارن ثلاثة أشياء عند كل نقطة مراجعة: الزمن الفعلي مقابل المخطط، والوقود الذي يعرضه المجمّع، وعدادات الخزانين."
+   "heading_en": "Monitoring during the flight",
+   "text": "مجمّع الوقود (Fuel totalizer) في لوحة G1000 NXi-style لا يقيس ما في الخزانات؛ إنه يحسب المصروف من تدفق الوقود ويطرحه من الرقم الذي أدخلته أنت. فإن أدخلت رقماً خاطئاً كان كل ما يعرضه خاطئاً. لذلك تحقق من الوقود بعينك وبالمقياس قبل الرحلة، ثم اضبط المجمّع على الكمية الفعلية؛ للإعدادين الجاهزين قيمتان: {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة.\n\nأثناء الرحلة قارن ثلاثة أشياء عند كل نقطة مراجعة: الزمن الفعلي مقابل المخطط، والوقود الذي يعرضه المجمّع، وعدادات الخزانين.",
+   "text_en": "The fuel totalizer on the G1000 NXi-style panel does not measure what is in the tanks; it calculates the fuel used from the fuel flow and subtracts it from the number you entered yourself. If you entered a wrong number, everything it displays is wrong. So verify the fuel visually and with a gauge before the flight, then set the totalizer to the actual quantity; the two ready-made presets have two values: {{fact:fuel.totalizer_preset_full}} for full fuel and {{fact:fuel.totalizer_preset_reduced}} for the reduced level.\n\nDuring the flight, compare three things at every checkpoint: the actual time against the planned time, the fuel the totalizer shows, and the two tank gauges."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخليط وشريط المحرك والشاشة متعددة الوظائف ومنتقي الوقود",
+   "label_en": "Show in the cockpit: the mixture, the engine indication strip, the multi-function display and the fuel selector",
    "panel": "nxi",
    "hotspots": [
     "mixture",
@@ -88,22 +118,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قرار التحويل المبكر",
-   "text": "إذا وصلت نقطة مراجعة متأخراً عن الخطة، أو كان الاستهلاك أعلى من المخطط، فأعد الحساب فوراً. إن لم تصل إلى وجهتك بالاحتياطي كاملاً فحوّل إلى مطار قريب للتزود بالوقود. الهبوط للتزود قرار رخيص؛ نفاد الوقود فوق أرض لا تعرفها قرار لا رجعة فيه."
+   "title_en": "The early diversion decision",
+   "text": "إذا وصلت نقطة مراجعة متأخراً عن الخطة، أو كان الاستهلاك أعلى من المخطط، فأعد الحساب فوراً. إن لم تصل إلى وجهتك بالاحتياطي كاملاً فحوّل إلى مطار قريب للتزود بالوقود. الهبوط للتزود قرار رخيص؛ نفاد الوقود فوق أرض لا تعرفها قرار لا رجعة فيه.",
+   "text_en": "If you reach a checkpoint later than planned, or the fuel burn is higher than planned, recalculate immediately. If you cannot reach your destination with the full reserve intact, divert to a nearby airport to refuel. Landing to refuel is a cheap decision; running out of fuel over unfamiliar terrain is a decision with no way back."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التخطيط بالسعة الكلية بدل القابلة للاستعمال. ونسيان وقود الدرج والصعود. واستعمال السرعة الحقيقية بدل الأرضية في حساب الزمن. والطيران بخليط غني مع التخطيط بأرقام الإفقار. والوثوق بمجمّع الوقود دون التحقق من الخزانات قبل الإقلاع. واعتبار الحد القانوني للاحتياطي هدفاً بدل أن يكون أدنى ما يُقبل."
+   "heading_en": "Common mistakes",
+   "text": "التخطيط بالسعة الكلية بدل القابلة للاستعمال. ونسيان وقود الدرج والصعود. واستعمال السرعة الحقيقية بدل الأرضية في حساب الزمن. والطيران بخليط غني مع التخطيط بأرقام الإفقار. والوثوق بمجمّع الوقود دون التحقق من الخزانات قبل الإقلاع. واعتبار الحد القانوني للاحتياطي هدفاً بدل أن يكون أدنى ما يُقبل.",
+   "text_en": "Planning with the total capacity instead of the usable fuel. Forgetting the taxi and climb fuel. Using true airspeed instead of groundspeed to calculate time. Flying with a rich mixture while planning with leaned numbers. Trusting the fuel totalizer without verifying the tanks before takeoff. And treating the legal reserve as a target instead of the lowest acceptable amount."
   },
   {
    "type": "check",
    "q_ar": "خطتك تعطيك وقوداً يكفي بالاحتياطي القانوني بالضبط مع ريح أمامية متوقعة. في الطريق تجد الريح أقوى من التوقع. ما أول ما تفعله؟",
-   "a_ar": "أعيد حساب السرعة الأرضية والزمن الباقي والوقود اللازم. إن لم يبقَ الاحتياطي سليماً حتى الوجهة فأحوّل مبكراً إلى مطار للتزود بالوقود."
+   "q_en": "Your plan gives you exactly enough fuel for the legal reserve with an expected headwind. En route, you find the wind stronger than forecast. What is the first thing you do?",
+   "a_ar": "أعيد حساب السرعة الأرضية والزمن الباقي والوقود اللازم. إن لم يبقَ الاحتياطي سليماً حتى الوجهة فأحوّل مبكراً إلى مطار للتزود بالوقود.",
+   "a_en": "I recalculate the groundspeed, the remaining time and the fuel required. If the reserve will not remain intact all the way to the destination, I divert early to an airport to refuel."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "اطرح قيم المطار من قيم ارتفاعك في جدول الصعود، واقرأ جدول الطيران المستوي بالارتفاع والحرارة والدورات، وتذكّر أن أرقامه تفترض الإفقار الصحيح. الريح تغيّر المدى لا التحمّل. ابنِ الخطة من الوقود القابل للاستعمال، وأضف الاحتياطي، وراقب الوقود فعلاً لا على الورق."
+   "heading_en": "Summary",
+   "text": "اطرح قيم المطار من قيم ارتفاعك في جدول الصعود، واقرأ جدول الطيران المستوي بالارتفاع والحرارة والدورات، وتذكّر أن أرقامه تفترض الإفقار الصحيح. الريح تغيّر المدى لا التحمّل. ابنِ الخطة من الوقود القابل للاستعمال، وأضف الاحتياطي، وراقب الوقود فعلاً لا على الورق.",
+   "text_en": "Subtract the airport values from your altitude values in the climb chart, read the cruise chart with altitude, temperature and RPM, and remember that its numbers assume correct leaning. Wind changes range, not endurance. Build the plan from the usable fuel, add the reserve, and monitor the fuel in reality, not on paper."
   }
  ],
  "key_terms": [
@@ -151,58 +189,98 @@
  "quiz": [
   {
    "q_ar": "المطار على ارتفاع متوسط، وستطير مستوياً أعلى منه. كيف تحسب وقود الصعود من جدول الزمن والوقود والمسافة؟",
+   "q_en": "The airport is at a moderate elevation, and you will cruise above it. How do you calculate the climb fuel from the time, fuel and distance to climb chart?",
    "choices_ar": [
     "تقرأ قيمة ارتفاع الطيران المستوي وحدها",
     "تقرأ قيمة ارتفاع المطار وحدها",
     "تطرح قيمة ارتفاع المطار من قيمة ارتفاع الطيران المستوي، ثم تضيف وقود التشغيل والدرج والإقلاع",
     "تجمع القيمتين لأن الصعود يبدأ من مستوى البحر"
    ],
+   "choices_en": [
+    "You read the value for the cruise altitude alone",
+    "You read the value for the airport elevation alone",
+    "You subtract the airport elevation value from the cruise altitude value, then add the fuel for engine start, taxi and takeoff",
+    "You add the two values, because the climb starts at sea level"
+   ],
    "answer": 2,
-   "explain_ar": "الجدول يعطي القيم من مستوى البحر. ما دمت تبدأ من ارتفاع المطار فإن ما تصرفه فعلاً هو الفرق بين القيمتين، ثم تضيف بدل التشغيل والدرج كما تذكره ملاحظة الجدول."
+   "explain_ar": "الجدول يعطي القيم من مستوى البحر. ما دمت تبدأ من ارتفاع المطار فإن ما تصرفه فعلاً هو الفرق بين القيمتين، ثم تضيف بدل التشغيل والدرج كما تذكره ملاحظة الجدول.",
+   "explain_en": "The chart gives values from sea level. Since you start from the airport elevation, what you actually use is the difference between the two values, and then you add the start and taxi allowance as stated in the chart's note."
   },
   {
    "q_ar": "ريح أمامية قوية على كامل مسارك. ما أثرها؟",
+   "q_en": "There is a strong headwind along your entire route. What is its effect?",
    "choices_ar": [
     "تنقص التحمّل والمدى معاً",
     "تنقص المدى ولا تغيّر التحمّل",
     "تنقص التحمّل ولا تغيّر المدى",
     "لا أثر لها إن ثبّتّ القدرة"
    ],
+   "choices_en": [
+    "It reduces both endurance and range",
+    "It reduces range and does not change endurance",
+    "It reduces endurance and does not change range",
+    "It has no effect if you hold the power constant"
+   ],
    "answer": 1,
-   "explain_ar": "المحرك يحرق الوقود بمعدل لا تغيّره الريح، فالزمن الممكن في الجو ثابت. لكن السرعة الأرضية تقل، فتقل المسافة التي تقطعها بالوقود نفسه."
+   "explain_ar": "المحرك يحرق الوقود بمعدل لا تغيّره الريح، فالزمن الممكن في الجو ثابت. لكن السرعة الأرضية تقل، فتقل المسافة التي تقطعها بالوقود نفسه.",
+   "explain_en": "The engine burns fuel at a rate the wind does not change, so the possible time in the air stays the same. But the groundspeed decreases, so the distance you cover on the same fuel decreases."
   },
   {
    "q_ar": "طرت بخليط غني طوال الرحلة، وخططت بأرقام جدول الطيران المستوي. ما النتيجة المتوقعة؟",
+   "q_en": "You flew with a rich mixture for the whole flight, and you planned with the cruise chart's numbers. What is the expected result?",
    "choices_ar": [
     "استهلاك أعلى من المخطط لأن الجدول يفترض الإفقار حسب الدليل",
     "استهلاك أقل من المخطط لأن الخليط الغني يبرّد المحرك",
     "استهلاك مطابق تماماً لأن الجدول لا يتأثر بالخليط",
     "سرعة أعلى بكثير مما في الجدول"
    ],
+   "choices_en": [
+    "A higher fuel burn than planned, because the chart assumes leaning according to the manual",
+    "A lower fuel burn than planned, because a rich mixture cools the engine",
+    "A fuel burn that matches exactly, because the chart is not affected by the mixture",
+    "A much higher speed than the chart shows"
+   ],
    "answer": 0,
-   "explain_ar": "أرقام تدفق الوقود في الجدول مبنية على خليط مضبوط بالإفقار. الخليط الغني يحرق وقوداً أكثر، فيتآكل الاحتياطي دون أن تشعر."
+   "explain_ar": "أرقام تدفق الوقود في الجدول مبنية على خليط مضبوط بالإفقار. الخليط الغني يحرق وقوداً أكثر، فيتآكل الاحتياطي دون أن تشعر.",
+   "explain_en": "The fuel flow numbers in the chart are based on a leaned mixture. A rich mixture burns more fuel, so the reserve erodes without you noticing."
   },
   {
    "q_ar": "أدخلت في مجمّع الوقود إعداد التعبئة الكاملة، لكن الخزانات كانت معبأة إلى العلامة المخفضة. ما الخطر؟",
+   "q_en": "You entered the full-fuel preset in the fuel totalizer, but the tanks were filled to the reduced mark. What is the danger?",
    "choices_ar": [
     "لا خطر لأن المجمّع يقيس الخزانات مباشرة",
     "سيتوقف المجمّع عن العمل",
     "ستعرض عدادات الخزانات قيمة الإعداد نفسه",
     "سيعرض المجمّع وقوداً باقياً أكثر من الموجود فعلاً"
    ],
+   "choices_en": [
+    "There is no danger, because the totalizer measures the tanks directly",
+    "The totalizer will stop working",
+    "The tank gauges will show the same value as the preset",
+    "The totalizer will show more fuel remaining than is actually there"
+   ],
    "answer": 3,
-   "explain_ar": "المجمّع يطرح المصروف من الرقم الذي أدخلته، فإن بدأ برقم أعلى من الحقيقة بقي متفائلاً طوال الرحلة. لذلك يُضبط على الكمية التي تحققت منها بعينك."
+   "explain_ar": "المجمّع يطرح المصروف من الرقم الذي أدخلته، فإن بدأ برقم أعلى من الحقيقة بقي متفائلاً طوال الرحلة. لذلك يُضبط على الكمية التي تحققت منها بعينك.",
+   "explain_en": "The totalizer subtracts the fuel used from the number you entered, so if it starts from a number higher than the truth, it stays optimistic for the whole flight. That is why it is set to the quantity you have verified with your own eyes."
   },
   {
    "q_ar": "ما الوصف الصحيح للاحتياطي القانوني للطيران بالرؤية في نموذج FAA؟",
+   "q_en": "What is the correct description of the legal VFR fuel reserve under the FAA model?",
    "choices_ar": [
     "كمية تكفي للعودة إلى مطار الإقلاع",
     "حد أدنى بالزمن بسرعة الطيران المستوي العادية بعد الوصول إلى أول نقطة هبوط مقصودة، أطول ليلاً منه نهاراً",
     "نسبة ثابتة من سعة الخزانات",
     "غير مطلوب في الرحلات القصيرة"
    ],
+   "choices_en": [
+    "An amount enough to return to the departure airport",
+    "A minimum expressed in time at normal cruising speed after reaching the first point of intended landing, longer at night than by day",
+    "A fixed percentage of the tank capacity",
+    "Not required on short flights"
+   ],
    "answer": 1,
-   "explain_ar": "اللائحة تحدد الاحتياطي زمناً بعد الوصول إلى أول نقطة هبوط مقصودة، وتجعله أطول ليلاً. وهو حد أدنى؛ الاحتياط الشخصي يضاف فوقه، والأنظمة المحلية قد تختلف."
+   "explain_ar": "اللائحة تحدد الاحتياطي زمناً بعد الوصول إلى أول نقطة هبوط مقصودة، وتجعله أطول ليلاً. وهو حد أدنى؛ الاحتياط الشخصي يضاف فوقه، والأنظمة المحلية قد تختلف.",
+   "explain_en": "The regulation defines the reserve as a time after reaching the first point of intended landing, and makes it longer at night. It is a minimum; a personal reserve is added on top of it, and local rules may differ."
   }
  ],
  "sources": [

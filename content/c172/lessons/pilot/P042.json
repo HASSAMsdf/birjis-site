@@ -15,42 +15,66 @@
   "أن يشرح لماذا تطيل السرعة الزائدة فوق العتبة مسافة الهبوط أكثر مما يتوقعه الطيار.",
   "أن يطبّق قراراً مسبقاً لإعادة المحاولة حين لا يكون الاقتراب مستقراً أو تفوت نقطة الملامسة."
  ],
+ "objectives_en": [
+  "List the factors that lengthen or shorten the landing distance: weight, density altitude, wind, surface, slope and technique.",
+  "Read the landing performance chart in the airplane's manual with its conditions and correction notes, and interpolate conservatively.",
+  "Explain why excess speed over the threshold lengthens the landing distance more than the pilot expects.",
+  "Apply a go-around decision made in advance when the approach is not stabilized or the touchdown point is missed."
+ ],
  "summary_ar": "كيف تحسب المسافة التي تحتاجها سيسنا 172S لتهبط وتتوقف: العوامل المؤثرة، وقراءة جدول الهبوط في دليل الطائرة وشروطه، وأثر السرعة الزائدة والمدرج المبتل والعشبي، ومتى تعيد المحاولة بدل أن تجبر الهبوط.",
+ "summary_en": "How to calculate the distance a Cessna 172S needs to land and stop: the factors involved, reading the landing chart in the airplane's manual and its conditions, the effect of excess speed and of wet and grass runways, and when to go around instead of forcing the landing.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "تقترب من مدرج قصير في يوم حار، والريح خفيفة من الخلف، وأنت أسرع قليلاً من السرعة المطلوبة. تبدو العتبة قريبة، فتقرر أن «تهبط على أي حال». تطفو الطائرة فوق المدرج، وتلمس الأرض بعد ثلثه، ثم يقترب السياج في نهايته بسرعة.\n\nكثير من حوادث الهبوط لا يسببها عطل، بل حساب لم يُعمل أو قرار تأخر. يشرح PHAK في فصل أداء الطائرة (الفصل 11) أن مسافة الهبوط تُحسب مسبقاً من جداول الدليل، ثم يحميها الأسلوب الصحيح في الجو."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تقترب من مدرج قصير في يوم حار، والريح خفيفة من الخلف، وأنت أسرع قليلاً من السرعة المطلوبة. تبدو العتبة قريبة، فتقرر أن «تهبط على أي حال». تطفو الطائرة فوق المدرج، وتلمس الأرض بعد ثلثه، ثم يقترب السياج في نهايته بسرعة.\n\nكثير من حوادث الهبوط لا يسببها عطل، بل حساب لم يُعمل أو قرار تأخر. يشرح PHAK في فصل أداء الطائرة (الفصل 11) أن مسافة الهبوط تُحسب مسبقاً من جداول الدليل، ثم يحميها الأسلوب الصحيح في الجو.",
+   "text_en": "You are approaching a short runway on a hot day, with a light wind from behind, and you are a little faster than the required speed. The threshold looks close, so you decide to “land anyway.” The airplane floats down the runway, touches down a third of the way along it, and then the fence at the far end approaches fast.\n\nMany landing accidents are not caused by a failure but by a calculation that was never done or a decision that came too late. The PHAK explains in its chapter on aircraft performance (Chapter 11) that the landing distance is calculated in advance from the manual's charts, and then protected by the right technique in the air."
   },
   {
    "type": "text",
    "heading": "ما الذي يحدد مسافة الهبوط؟",
-   "text": "الوزن: الطائرة الأثقل تقترب بطاقة حركة أكبر، فتحتاج مسافة أطول لتتوقف، وتحمل الفرامل عبئاً أكبر.\n\nالارتفاع الكثافي (Density altitude): في الهواء الرقيق تكون السرعة الحقيقية عند السرعة المبينة نفسها أعلى، فتلمس الأرض بسرعة أرضية أكبر ويطول الدرج.\n\nالريح: مكوّن الرياح الأمامية (Headwind component) ينقص السرعة الأرضية فيقصّر المسافة، والريح الخلفية تطيلها كثيراً.\n\nالسطح والانحدار: العشب والمدرج المبتل يضعفان الفرملة. والمدرج الصاعد يساعد على التوقف، والهابط يطيل المسافة.\n\nالأسلوب: سرعة زائدة فوق العتبة، أو طفو طويل، أو ملامسة متأخرة، كلها تأكل المدرج قبل أن تبدأ الفرملة أصلاً."
+   "heading_en": "What determines the landing distance?",
+   "text": "الوزن: الطائرة الأثقل تقترب بطاقة حركة أكبر، فتحتاج مسافة أطول لتتوقف، وتحمل الفرامل عبئاً أكبر.\n\nالارتفاع الكثافي (Density altitude): في الهواء الرقيق تكون السرعة الحقيقية عند السرعة المبينة نفسها أعلى، فتلمس الأرض بسرعة أرضية أكبر ويطول الدرج.\n\nالريح: مكوّن الرياح الأمامية (Headwind component) ينقص السرعة الأرضية فيقصّر المسافة، والريح الخلفية تطيلها كثيراً.\n\nالسطح والانحدار: العشب والمدرج المبتل يضعفان الفرملة. والمدرج الصاعد يساعد على التوقف، والهابط يطيل المسافة.\n\nالأسلوب: سرعة زائدة فوق العتبة، أو طفو طويل، أو ملامسة متأخرة، كلها تأكل المدرج قبل أن تبدأ الفرملة أصلاً.",
+   "text_en": "Weight: a heavier airplane approaches with more kinetic energy, so it needs a longer distance to stop, and the brakes carry a greater load.\n\nDensity altitude: in thin air the true airspeed is higher at the same indicated airspeed, so you touch down at a higher groundspeed and the landing roll gets longer.\n\nWind: the headwind component reduces the groundspeed and so shortens the distance, while a tailwind lengthens it a lot.\n\nSurface and slope: grass and a wet runway weaken braking. An upslope runway helps you stop, and a downslope one lengthens the distance.\n\nTechnique: excess speed over the threshold, a long float, or a late touchdown all eat up runway before braking has even begun."
   },
   {
    "type": "text",
    "heading": "جدول الهبوط: ماذا يقول وماذا يفترض",
-   "text": "في القسم 5 من دليل المعلومات جدول أداء (Performance chart) للهبوط القصير. صفوفه للارتفاع الضغطي (Pressure altitude) وأعمدته لدرجة الحرارة، وفي كل خانة رقمان: الدرج بعد الهبوط (Landing roll) على الأرض، ومسافة الهبوط الكلية (Total landing distance) من لحظة عبور عائق مرجعي يحدده الجدول حتى التوقف التام.\n\nالأرقام صحيحة فقط بشروط الجدول المكتوبة فوقه وتحته. في 172S يفترض الجدول عادة: أسلوب الهبوط القصير، والقلابات على {{fact:flaps.setting_30}}، وإغلاق القدرة، وفرملة قوية، ومدرجاً معبّداً مستوياً جافاً بلا ريح، والوزن الأقصى للهبوط {{fact:weight.max_takeoff_landing}}. وتحت الجدول ملاحظات تصحيح للريح الأمامية والخلفية والمدرج العشبي الجاف. طبّقها كما هي، ولا تخترع نسباً من عندك.\n\nلاحظ أن الجدول لا يعطيك تصحيحاً للمدرج المبتل. هنا يتوقف الجدول ويبدأ حكمك أنت."
+   "heading_en": "The landing chart: what it says and what it assumes",
+   "text": "في القسم 5 من دليل المعلومات جدول أداء (Performance chart) للهبوط القصير. صفوفه للارتفاع الضغطي (Pressure altitude) وأعمدته لدرجة الحرارة، وفي كل خانة رقمان: الدرج بعد الهبوط (Landing roll) على الأرض، ومسافة الهبوط الكلية (Total landing distance) من لحظة عبور عائق مرجعي يحدده الجدول حتى التوقف التام.\n\nالأرقام صحيحة فقط بشروط الجدول المكتوبة فوقه وتحته. في 172S يفترض الجدول عادة: أسلوب الهبوط القصير، والقلابات على {{fact:flaps.setting_30}}، وإغلاق القدرة، وفرملة قوية، ومدرجاً معبّداً مستوياً جافاً بلا ريح، والوزن الأقصى للهبوط {{fact:weight.max_takeoff_landing}}. وتحت الجدول ملاحظات تصحيح للريح الأمامية والخلفية والمدرج العشبي الجاف. طبّقها كما هي، ولا تخترع نسباً من عندك.\n\nلاحظ أن الجدول لا يعطيك تصحيحاً للمدرج المبتل. هنا يتوقف الجدول ويبدأ حكمك أنت.",
+   "text_en": "Section 5 of the Information Manual contains a performance chart for short-field landing. Its rows are for pressure altitude and its columns for temperature, and each cell holds two numbers: the landing roll on the ground, and the total landing distance from the moment you cross a reference obstacle that the chart specifies until a full stop.\n\nThe numbers are valid only under the chart's conditions written above and below it. In the 172S the chart typically assumes: the short-field landing technique, flaps at {{fact:flaps.setting_30}}, power off, maximum braking, a paved, level, dry runway with no wind, and the maximum landing weight of {{fact:weight.max_takeoff_landing}}. Below the chart are correction notes for headwind, tailwind and a dry grass runway. Apply them exactly as written, and do not invent percentages of your own.\n\nNote that the chart gives you no correction for a wet runway. This is where the chart stops and your own judgment begins."
   },
   {
    "type": "steps",
    "title": "قراءة جدول الهبوط",
+   "title_en": "Reading the landing chart",
    "items": [
     "اجمع المدخلات: الارتفاع الضغطي للمطار، والحرارة، والوزن المتوقع عند الوصول، والريح على المدرج، ونوع السطح وحالته.",
     "تأكد أن الجدول الذي تقرؤه للأسلوب الذي ستستعمله فعلاً، وأن وزنك لا يتجاوز وزن الجدول.",
     "إن وقعت قيمك بين صفين أو عمودين فاستعمل الاستيفاء (Interpolation)، أو خذ القيمة الأسوأ.",
     "طبّق ملاحظات التصحيح للريح والعشب كما وردت تحت الجدول.",
     "قارن مسافة الهبوط الكلية بطول المدرج المتاح بعد العتبة، لا بطوله المكتوب فقط، ثم أضف هامشك الشخصي."
+   ],
+   "items_en": [
+    "Gather the inputs: the airport's pressure altitude, the temperature, the expected weight on arrival, the wind on the runway, and the type and condition of the surface.",
+    "Make sure the chart you are reading is for the technique you will actually use, and that your weight does not exceed the chart's weight.",
+    "If your values fall between two rows or two columns, interpolate, or use the worse value.",
+    "Apply the correction notes for wind and grass exactly as they appear below the chart.",
+    "Compare the total landing distance with the runway length available beyond the threshold, not just its published length, and then add your personal margin."
    ]
   },
   {
    "type": "text",
    "heading": "السرعة الزائدة عدوّ خفي",
-   "text": "طاقة الحركة تزداد مع مربع السرعة. فالزيادة الصغيرة في سرعة الملامسة تعني زيادة أكبر منها نسبياً في الطاقة التي يجب أن تبددها الفرامل والطفو. ويبيّن PHAK أن عبور العتبة أسرع من المطلوب أو أعلى منه يطيل المسافة بوضوح، لأن الطائرة تطفو في التأثير الأرضي (Ground effect) قبل أن تلمس.\n\nلذلك يحدد الدليل سرعة اقتراب واضحة. للاقتراب العادي بقلابات {{fact:flaps.setting_30}} المدى {{fact:speed.approach_flaps30}}، وللهبوط القصير سرعة واحدة {{fact:speed.short_approach}}. ثبّت السرعة على الاقتراب النهائي، واجعل نقطة التصويب (Aiming point) قريبة من العتبة بقدر يسمح به الأمان."
+   "heading_en": "Excess speed is a hidden enemy",
+   "text": "طاقة الحركة تزداد مع مربع السرعة. فالزيادة الصغيرة في سرعة الملامسة تعني زيادة أكبر منها نسبياً في الطاقة التي يجب أن تبددها الفرامل والطفو. ويبيّن PHAK أن عبور العتبة أسرع من المطلوب أو أعلى منه يطيل المسافة بوضوح، لأن الطائرة تطفو في التأثير الأرضي (Ground effect) قبل أن تلمس.\n\nلذلك يحدد الدليل سرعة اقتراب واضحة. للاقتراب العادي بقلابات {{fact:flaps.setting_30}} المدى {{fact:speed.approach_flaps30}}، وللهبوط القصير سرعة واحدة {{fact:speed.short_approach}}. ثبّت السرعة على الاقتراب النهائي، واجعل نقطة التصويب (Aiming point) قريبة من العتبة بقدر يسمح به الأمان.",
+   "text_en": "Kinetic energy increases with the square of the speed. So a small increase in touchdown speed means a proportionally larger increase in the energy that the brakes and the float must dissipate. The PHAK shows that crossing the threshold faster or higher than required clearly lengthens the distance, because the airplane floats in ground effect before it touches down.\n\nThat is why the manual specifies a clear approach speed. For a normal approach with flaps at {{fact:flaps.setting_30}} the range is {{fact:speed.approach_flaps30}}, and for a short-field landing there is a single speed, {{fact:speed.short_approach}}. Hold the speed steady on final approach, and put the aiming point as close to the threshold as safety allows."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات والمكابح والعجلات الرئيسية",
+   "label_en": "Show on the airplane: the flaps, the brakes and the main wheels",
    "parts": [
     "wing_flaps",
     "disc_brake",
@@ -62,11 +86,14 @@
   {
    "type": "text",
    "heading": "المدرج المبتل والعشبي والفرملة",
-   "text": "على العشب الطويل أو المبلل، أو على مدرج معبّد عليه ماء، تقل قوة الاحتكاك بين الإطار والسطح فتضعف الفرملة. وفي ماء كافٍ قد يحدث انزلاق مائي (Hydroplaning)، فتركب العجلة طبقة الماء وتفقد الفرامل والتوجيه تقريباً.\n\nفي 172S يتحقق أقصى أثر للفرامل بعد أن تستقر العجلات على الأرض: ارفع القلابات بعد الملامسة إن سمح الإجراء، وشدّ عجلة التحكم إلى الخلف لنقل الوزن إلى العجلات الرئيسية، ثم افرمل بقوة متصاعدة دون أن تقفل العجلات. العجلة المقفلة على سطح مبلل تنزلق ولا تتوقف أسرع."
+   "heading_en": "Wet and grass runways and braking",
+   "text": "على العشب الطويل أو المبلل، أو على مدرج معبّد عليه ماء، تقل قوة الاحتكاك بين الإطار والسطح فتضعف الفرملة. وفي ماء كافٍ قد يحدث انزلاق مائي (Hydroplaning)، فتركب العجلة طبقة الماء وتفقد الفرامل والتوجيه تقريباً.\n\nفي 172S يتحقق أقصى أثر للفرامل بعد أن تستقر العجلات على الأرض: ارفع القلابات بعد الملامسة إن سمح الإجراء، وشدّ عجلة التحكم إلى الخلف لنقل الوزن إلى العجلات الرئيسية، ثم افرمل بقوة متصاعدة دون أن تقفل العجلات. العجلة المقفلة على سطح مبلل تنزلق ولا تتوقف أسرع.",
+   "text_en": "On long or wet grass, or on a paved runway with water on it, the friction between the tire and the surface decreases, so braking weakens. With enough water, hydroplaning can occur: the wheel rides on a layer of water and the brakes and steering are almost lost.\n\nIn the 172S, the brakes have their greatest effect once the wheels are firmly on the ground: retract the flaps after touchdown if the procedure allows, pull the control wheel back to transfer weight to the main wheels, then brake with increasing force without locking the wheels. A locked wheel on a wet surface skids and does not stop any sooner."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات وشريط السرعة والخانق والموازنة",
+   "label_en": "Show in the cockpit: the flap lever, the airspeed tape, the throttle and the trim",
    "panel": "nxi",
    "hotspots": [
     "flap_lever_indicator",
@@ -79,22 +106,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قرر قبل أن تحتاج القرار",
-   "text": "حدد قبل الاقتراب نقطة على المدرج: إن لم تلمس الأرض قبلها بالسرعة الصحيحة فأعد المحاولة (Go-around) فوراً بكامل القدرة، ثم خفف القلابات تدريجياً حسب الدليل. سرعة الهبوط المرفوض في دليل المعلومات {{fact:speed.balked_landing}}. إعادة المحاولة (Go-around) المبكرة قرار ناجح، لا فشل. ولا تهبط بريح مستعرضة تفوق قدرتك، وتذكّر أن أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind velocity) {{fact:wind.max_demo_xwind}} ليست حداً بل قيمة اختُبرت."
+   "title_en": "Decide before you need the decision",
+   "text": "حدد قبل الاقتراب نقطة على المدرج: إن لم تلمس الأرض قبلها بالسرعة الصحيحة فأعد المحاولة (Go-around) فوراً بكامل القدرة، ثم خفف القلابات تدريجياً حسب الدليل. سرعة الهبوط المرفوض في دليل المعلومات {{fact:speed.balked_landing}}. إعادة المحاولة (Go-around) المبكرة قرار ناجح، لا فشل. ولا تهبط بريح مستعرضة تفوق قدرتك، وتذكّر أن أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind velocity) {{fact:wind.max_demo_xwind}} ليست حداً بل قيمة اختُبرت.",
+   "text_en": "Before the approach, pick a point on the runway: if you have not touched down before it at the correct speed, go around immediately at full power, then retract the flaps gradually according to the manual. The balked landing speed in the Information Manual is {{fact:speed.balked_landing}}. An early go-around is a successful decision, not a failure. And do not land in a crosswind beyond your ability; remember that the maximum demonstrated crosswind velocity of {{fact:wind.max_demo_xwind}} is not a limit but a tested value."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "مقارنة مسافة الدرج وحدها بطول المدرج ونسيان المسافة الكلية فوق العائق. واستعمال أرقام الجدول مع اقتراب سريع أو قلابات مختلفة عن شروطه. وتجاهل الريح الخلفية الخفيفة. ونسيان أن المدرج المبتل لا تصحيح له في الجدول. والإصرار على الهبوط بعد تجاوز نقطة القرار. وحساب الوزن عند الإقلاع لا عند الوصول، والصحيح استعمال وزن الوصول المتوقع، وإن شككت فاستعمل الأثقل."
+   "heading_en": "Common mistakes",
+   "text": "مقارنة مسافة الدرج وحدها بطول المدرج ونسيان المسافة الكلية فوق العائق. واستعمال أرقام الجدول مع اقتراب سريع أو قلابات مختلفة عن شروطه. وتجاهل الريح الخلفية الخفيفة. ونسيان أن المدرج المبتل لا تصحيح له في الجدول. والإصرار على الهبوط بعد تجاوز نقطة القرار. وحساب الوزن عند الإقلاع لا عند الوصول، والصحيح استعمال وزن الوصول المتوقع، وإن شككت فاستعمل الأثقل.",
+   "text_en": "Comparing only the landing roll with the runway length and forgetting the total distance over the obstacle. Using the chart's numbers with a fast approach or with flaps different from its conditions. Ignoring a light tailwind. Forgetting that the chart has no correction for a wet runway. Insisting on landing after passing the decision point. And calculating the weight at takeoff rather than on arrival: the correct approach is to use the expected arrival weight, and if in doubt, use the heavier one."
   },
   {
    "type": "check",
    "q_ar": "الجدول يعطي مسافة هبوط كلية مريحة، لكنك تتوقع ريحاً خلفية خفيفة ومدرجاً عشبياً مبللاً. ما الذي تفعله؟",
-   "a_ar": "أطبّق تصحيح الريح الخلفية والعشب من ملاحظات الجدول، ثم أضيف هامشاً إضافياً لأن البلل لا تصحيح له. والأفضل أن أختار مدرجاً آخر يواجه الريح، أو مطاراً بديلاً إن ضاق الهامش."
+   "q_en": "The chart gives a comfortable total landing distance, but you expect a light tailwind and a wet grass runway. What do you do?",
+   "a_ar": "أطبّق تصحيح الريح الخلفية والعشب من ملاحظات الجدول، ثم أضيف هامشاً إضافياً لأن البلل لا تصحيح له. والأفضل أن أختار مدرجاً آخر يواجه الريح، أو مطاراً بديلاً إن ضاق الهامش.",
+   "a_en": "I apply the tailwind and grass corrections from the chart's notes, then add an extra margin because the wet surface has no correction. Better still, I choose another runway that faces into the wind, or an alternate airport if the margin is tight."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "مسافة الهبوط يحددها الوزن والارتفاع الكثافي والريح والسطح والانحدار، ثم يحميها الأسلوب. اقرأ جدول الهبوط بشروطه، وطبّق تصحيحاته، واستوفِ بتحفظ، وأضف هامشاً. ثبّت سرعة الاقتراب، واجعل لنفسك نقطة قرار لإعادة المحاولة، والتزم بها."
+   "heading_en": "Summary",
+   "text": "مسافة الهبوط يحددها الوزن والارتفاع الكثافي والريح والسطح والانحدار، ثم يحميها الأسلوب. اقرأ جدول الهبوط بشروطه، وطبّق تصحيحاته، واستوفِ بتحفظ، وأضف هامشاً. ثبّت سرعة الاقتراب، واجعل لنفسك نقطة قرار لإعادة المحاولة، والتزم بها.",
+   "text_en": "The landing distance is determined by weight, density altitude, wind, surface and slope, and then protected by technique. Read the landing chart with its conditions, apply its corrections, interpolate conservatively, and add a margin. Hold the approach speed steady, set yourself a decision point for a go-around, and stick to it."
   }
  ],
  "key_terms": [
@@ -134,58 +169,98 @@
  "quiz": [
   {
    "q_ar": "مع بقاء كل العوامل الأخرى ثابتة، أي تغيير يطيل مسافة الهبوط؟",
+   "q_en": "With all other factors held constant, which change lengthens the landing distance?",
    "choices_ar": [
     "ريح أمامية أقوى على المدرج",
     "وزن أخف بعد استهلاك الوقود",
     "ارتفاع كثافي أعلى في يوم حار",
     "مدرج صاعد قليلاً في اتجاه الهبوط"
    ],
+   "choices_en": [
+    "A stronger headwind on the runway",
+    "A lighter weight after burning fuel",
+    "A higher density altitude on a hot day",
+    "A runway sloping slightly upward in the landing direction"
+   ],
    "answer": 2,
-   "explain_ar": "الارتفاع الكثافي الأعلى يرفع السرعة الحقيقية والسرعة الأرضية عند السرعة المبينة نفسها، فتطول المسافة. أما الريح الأمامية والوزن الأخف والمدرج الصاعد فكلها تقصّرها."
+   "explain_ar": "الارتفاع الكثافي الأعلى يرفع السرعة الحقيقية والسرعة الأرضية عند السرعة المبينة نفسها، فتطول المسافة. أما الريح الأمامية والوزن الأخف والمدرج الصاعد فكلها تقصّرها.",
+   "explain_en": "A higher density altitude raises the true airspeed and the groundspeed at the same indicated airspeed, so the distance gets longer. A headwind, a lighter weight and an upslope runway all shorten it."
   },
   {
    "q_ar": "لماذا تطيل سرعة الملامسة الزائدة قليلاً مسافة الهبوط بقدر ملحوظ؟",
+   "q_en": "Why does a slightly excessive touchdown speed lengthen the landing distance noticeably?",
    "choices_ar": [
     "لأن طاقة الحركة تزداد مع مربع السرعة، والطائرة تطفو في التأثير الأرضي قبل الملامسة",
     "لأن الفرامل لا تعمل فوق سرعة معينة",
     "لأن القلابات ترتفع تلقائياً مع السرعة",
     "لأن الجدول مكتوب بالسرعة الحقيقية لا المبينة"
    ],
+   "choices_en": [
+    "Because kinetic energy increases with the square of the speed, and the airplane floats in ground effect before touchdown",
+    "Because the brakes do not work above a certain speed",
+    "Because the flaps retract automatically with speed",
+    "Because the chart is written in true airspeed, not indicated airspeed"
+   ],
    "answer": 0,
-   "explain_ar": "الطاقة التي يجب تبديدها تكبر أسرع من السرعة نفسها، والسرعة الزائدة تعني طفواً أطول قبل أن تلمس العجلات، فيضيع جزء من المدرج قبل بدء الفرملة."
+   "explain_ar": "الطاقة التي يجب تبديدها تكبر أسرع من السرعة نفسها، والسرعة الزائدة تعني طفواً أطول قبل أن تلمس العجلات، فيضيع جزء من المدرج قبل بدء الفرملة.",
+   "explain_en": "The energy that must be dissipated grows faster than the speed itself, and excess speed means a longer float before the wheels touch, so part of the runway is lost before braking begins."
   },
   {
    "q_ar": "تقارن نتيجة جدول الهبوط بطول المدرج. أي رقم تقارن، وبأي طول؟",
+   "q_en": "You compare the landing chart's result with the runway length. Which number do you compare, and with which length?",
    "choices_ar": [
     "الدرج على الأرض بطول المدرج الكامل المكتوب",
     "الدرج على الأرض بنصف طول المدرج",
     "المسافة الكلية بطول المدرج الكامل حتى لو كانت العتبة مزاحة",
     "المسافة الكلية بالطول المتاح للهبوط بعد العتبة، مع هامش إضافي"
    ],
+   "choices_en": [
+    "The ground roll, with the full published runway length",
+    "The ground roll, with half the runway length",
+    "The total distance, with the full runway length even if the threshold is displaced",
+    "The total distance, with the length available for landing beyond the threshold, plus an extra margin"
+   ],
    "answer": 3,
-   "explain_ar": "المسافة الكلية تشمل عبور العائق والطفو والدرج، وهي ما يلزمك فعلاً. والمهم الطول المتاح للهبوط من العتبة، ثم تضيف هامشاً لأن الواقع أسوأ عادة من شروط الجدول."
+   "explain_ar": "المسافة الكلية تشمل عبور العائق والطفو والدرج، وهي ما يلزمك فعلاً. والمهم الطول المتاح للهبوط من العتبة، ثم تضيف هامشاً لأن الواقع أسوأ عادة من شروط الجدول.",
+   "explain_en": "The total distance includes clearing the obstacle, the float and the roll, and it is what you actually need. What matters is the length available for landing from the threshold, and then you add a margin because reality is usually worse than the chart's conditions."
   },
   {
    "q_ar": "المدرج معبّد لكنه مبلل بالماء بعد المطر. ما الصحيح بشأن جدول الهبوط؟",
+   "q_en": "The runway is paved but wet after rain. What is correct regarding the landing chart?",
    "choices_ar": [
     "تطبّق تصحيح العشب لأنه الأقرب",
     "الجدول لا يعطي تصحيحاً للبلل، فتضيف هامشاً بحكمك وتتوقع فرملة أضعف",
     "لا تأثير للبلل على المدرج المعبّد",
     "تقلل سرعة الاقتراب تحت سرعة الدليل لتعوّض"
    ],
+   "choices_en": [
+    "You apply the grass correction because it is the closest",
+    "The chart gives no correction for a wet surface, so you add a margin based on your judgment and expect weaker braking",
+    "Water has no effect on a paved runway",
+    "You reduce the approach speed below the manual's speed to compensate"
+   ],
    "answer": 1,
-   "explain_ar": "الجدول للمدرج الجاف، ولا تذكر ملاحظاته أي تصحيح للمدرج المبتل. البلل يضعف الاحتكاك وقد يسبب انزلاقاً مائياً، فالقرار هنا قرار الطيار بهامش إضافي. وخفض السرعة تحت سرعة الدليل يقرّبك من الانهيار الهوائي."
+   "explain_ar": "الجدول للمدرج الجاف، ولا تذكر ملاحظاته أي تصحيح للمدرج المبتل. البلل يضعف الاحتكاك وقد يسبب انزلاقاً مائياً، فالقرار هنا قرار الطيار بهامش إضافي. وخفض السرعة تحت سرعة الدليل يقرّبك من الانهيار الهوائي.",
+   "explain_en": "The chart is for a dry runway, and its notes give no correction for a wet runway. Water weakens friction and can cause hydroplaning, so the decision here is the pilot's, with an extra margin. And reducing speed below the manual's speed brings you closer to a stall."
   },
   {
    "q_ar": "تجاوزت نقطة القرار التي حددتها على المدرج والطائرة ما زالت تطفو. ما التصرف الصحيح؟",
+   "q_en": "You have passed the decision point you set on the runway and the airplane is still floating. What is the right action?",
    "choices_ar": [
     "أدفع المقدمة إلى الأسفل لأجبر العجلات على الملامسة",
     "أطفئ الخليط لأنقص الدفع",
     "أعيد المحاولة بكامل القدرة وأخفف القلابات تدريجياً حسب الدليل",
     "أفرمل في الهواء لأستعد للملامسة"
    ],
+   "choices_en": [
+    "Push the nose down to force the wheels onto the runway",
+    "Pull the mixture to idle cutoff to reduce thrust",
+    "Go around at full power and retract the flaps gradually according to the manual",
+    "Apply the brakes in the air to prepare for touchdown"
+   ],
    "answer": 2,
-   "explain_ar": "نقطة القرار وُضعت لتمنع التردد. دفع المقدمة يسبب ملامسة على العجلة الأمامية وارتداداً خطيراً، والحل الآمن إعادة المحاولة فوراً."
+   "explain_ar": "نقطة القرار وُضعت لتمنع التردد. دفع المقدمة يسبب ملامسة على العجلة الأمامية وارتداداً خطيراً، والحل الآمن إعادة المحاولة فوراً.",
+   "explain_en": "The decision point was set to prevent hesitation. Pushing the nose down causes a touchdown on the nosewheel and a dangerous bounce; the safe solution is to go around immediately."
   }
  ],
  "sources": [

@@ -15,36 +15,53 @@
   "أن يربط الارتفاع الكثافي العالي بنقص قدرة المحرك ودفع المروحة ورفع الجناح.",
   "أن يطبّق خطوات تقدير الارتفاع الكثافي وقرار الإقلاع في يوم حار."
  ],
+ "objectives_en": [
+  "Distinguish pressure altitude from density altitude and explain how both relate to the standard atmosphere.",
+  "Explain the effect of altitude, temperature and humidity on air density.",
+  "Relate a high density altitude to reduced engine power, propeller thrust and wing lift.",
+  "Apply the steps for estimating density altitude and making the takeoff decision on a hot day."
+ ],
  "summary_ar": "ما الارتفاع الكثافي ولماذا تتصرف سيسنا 172S في يوم حار أو مطار مرتفع كأنها أعلى مما هي: الارتفاع الضغطي والجو القياسي، وأثر الحرارة والرطوبة، وما يحدث للمحرك والمروحة والجناح، وكيف تقدّره وتتخذ قرار الإقلاع.",
+ "summary_en": "What density altitude is and why a Cessna 172S on a hot day or at a high-elevation airport behaves as if it were higher than it is: pressure altitude and the standard atmosphere, the effect of temperature and humidity, what happens to the engine, propeller and wing, and how to estimate it and make the takeoff decision.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في صباح شتوي تقلع الطائرة نفسها من المطار نفسه بسهولة. وفي ظهيرة صيفية حارة، بالحمل نفسه، تأخذ جزءاً أكبر بكثير من المدرج، وتصعد ببطء فوق الأشجار في نهايته. المدرج لم يتغير؛ الهواء هو الذي تغيّر.\n\nالمفهوم الذي يفسر ذلك هو الارتفاع الكثافي (Density altitude). يشرحه PHAK في فصل أداء الطائرة، وهو من أهم أسباب حوادث الإقلاع في الأيام الحارة والمطارات المرتفعة."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "في صباح شتوي تقلع الطائرة نفسها من المطار نفسه بسهولة. وفي ظهيرة صيفية حارة، بالحمل نفسه، تأخذ جزءاً أكبر بكثير من المدرج، وتصعد ببطء فوق الأشجار في نهايته. المدرج لم يتغير؛ الهواء هو الذي تغيّر.\n\nالمفهوم الذي يفسر ذلك هو الارتفاع الكثافي (Density altitude). يشرحه PHAK في فصل أداء الطائرة، وهو من أهم أسباب حوادث الإقلاع في الأيام الحارة والمطارات المرتفعة.",
+   "text_en": "On a winter morning, the same airplane takes off easily from the same airport. On a hot summer afternoon, with the same load, it uses a much larger part of the runway and climbs slowly over the trees at the far end. The runway has not changed; the air has.\n\nThe concept that explains this is density altitude. The PHAK covers it in the chapter on aircraft performance, and it is one of the main causes of takeoff accidents on hot days and at high-elevation airports."
   },
   {
    "type": "text",
    "heading": "الجو القياسي والارتفاع الضغطي",
-   "text": "الجو القياسي (Standard atmosphere) نموذج مرجعي يحدد ضغطاً وحرارة عند سطح البحر، ومعدلاً ينقصان به مع الارتفاع. قيمه في PHAK، وعليه تُبنى الأجهزة وجداول الأداء.\n\nالارتفاع الضغطي (Pressure altitude) هو الارتفاع الذي يقابل الضغط الحالي في الجو القياسي. تقرؤه على مقياس الارتفاع إذا ضبطته على الضغط القياسي، أو تحسبه من ارتفاع المطار وضغط ضبط مقياس الارتفاع (Altimeter setting) في تقرير الطقس.\n\nأما الارتفاع الكثافي فهو الارتفاع الضغطي مصححاً لاختلاف الحرارة عن القياسية: الارتفاع الذي يكون فيه الهواء القياسي بكثافة الهواء (Air density) حولك الآن. إنه الارتفاع الذي «تشعر» به الطائرة."
+   "heading_en": "The standard atmosphere and pressure altitude",
+   "text": "الجو القياسي (Standard atmosphere) نموذج مرجعي يحدد ضغطاً وحرارة عند سطح البحر، ومعدلاً ينقصان به مع الارتفاع. قيمه في PHAK، وعليه تُبنى الأجهزة وجداول الأداء.\n\nالارتفاع الضغطي (Pressure altitude) هو الارتفاع الذي يقابل الضغط الحالي في الجو القياسي. تقرؤه على مقياس الارتفاع إذا ضبطته على الضغط القياسي، أو تحسبه من ارتفاع المطار وضغط ضبط مقياس الارتفاع (Altimeter setting) في تقرير الطقس.\n\nأما الارتفاع الكثافي فهو الارتفاع الضغطي مصححاً لاختلاف الحرارة عن القياسية: الارتفاع الذي يكون فيه الهواء القياسي بكثافة الهواء (Air density) حولك الآن. إنه الارتفاع الذي «تشعر» به الطائرة.",
+   "text_en": "The standard atmosphere is a reference model that defines a pressure and a temperature at sea level and a rate at which both decrease with altitude. Its values are in the PHAK, and instruments and performance charts are built on it.\n\nPressure altitude is the altitude that corresponds to the current pressure in the standard atmosphere. You read it on the altimeter when you set it to standard pressure, or you calculate it from the airport elevation and the altimeter setting in the weather report.\n\nDensity altitude is pressure altitude corrected for the difference between the actual and the standard temperature: the altitude at which the standard atmosphere has the same air density as the air around you now. It is the altitude the airplane “feels.”"
   },
   {
    "type": "diagram",
    "diagram": "density_altitude",
-   "caption": "كلما ارتفعت الحرارة فوق القياسية عند الارتفاع الضغطي نفسه، ارتفع الارتفاع الكثافي ونقص أداء الطائرة."
+   "caption": "كلما ارتفعت الحرارة فوق القياسية عند الارتفاع الضغطي نفسه، ارتفع الارتفاع الكثافي ونقص أداء الطائرة.",
+   "caption_en": "The more the temperature rises above standard at the same pressure altitude, the higher the density altitude and the poorer the airplane's performance."
   },
   {
    "type": "text",
    "heading": "ما الذي يرفع الارتفاع الكثافي؟",
-   "text": "ثلاثة عوامل تنقص كثافة الهواء. الارتفاع: الضغط أقل كلما صعدت. والحرارة: الهواء الحار يتمدد فتقل كتلته في الحجم نفسه. والرطوبة (Humidity): بخار الماء أخف من الهواء الجاف الذي يحل محله، فالهواء الرطب أقل كثافة قليلاً.\n\nتذكّرها هكذا: مرتفع، وحار، ورطب، يعني أداءً أسوأ. ومطار منخفض في حر شديد قد يتصرف كمطار أعلى بكثير."
+   "heading_en": "What raises density altitude?",
+   "text": "ثلاثة عوامل تنقص كثافة الهواء. الارتفاع: الضغط أقل كلما صعدت. والحرارة: الهواء الحار يتمدد فتقل كتلته في الحجم نفسه. والرطوبة (Humidity): بخار الماء أخف من الهواء الجاف الذي يحل محله، فالهواء الرطب أقل كثافة قليلاً.\n\nتذكّرها هكذا: مرتفع، وحار، ورطب، يعني أداءً أسوأ. ومطار منخفض في حر شديد قد يتصرف كمطار أعلى بكثير.",
+   "text_en": "Three factors reduce air density. Altitude: the pressure is lower the higher you go. Temperature: hot air expands, so there is less mass in the same volume. Humidity: water vapor is lighter than the dry air it replaces, so humid air is slightly less dense.\n\nRemember it this way: high, hot and humid means poorer performance. And a low-elevation airport in extreme heat can behave like a much higher one."
   },
   {
    "type": "text",
    "heading": "ماذا يحدث للطائرة؟",
-   "text": "المحرك {{fact:engine.model}} يسحب الهواء دون شاحن، وقدرته المقنّنة {{fact:engine.power}} محسوبة للظروف القياسية عند سطح البحر. في الهواء الرقيق تدخل الأسطوانات كتلة هواء أقل، فتنقص القدرة. والمروحة تدفع كتلة هواء أقل، فينقص الدفع. والجناح يحتاج سرعة حقيقية أعلى ليولد الرفع نفسه.\n\nالنتيجة: تقلع وتهبط بالسرعة الجوية المبينة (Indicated airspeed) المعتادة، لكن السرعة الجوية الحقيقية (True airspeed) والسرعة الأرضية أعلى، فيطول الدرج، ويقل معدل الصعود وزاويته.\n\nوتتغير سرعات الصعود المبينة مع الارتفاع: سرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}} عند سطح البحر و{{fact:speed.vx_10000}} في الارتفاع الأعلى الذي يذكره الدليل، وسرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} ثم {{fact:speed.vy_10000}}. تقترب الاثنتان كلما صعدت."
+   "heading_en": "What happens to the airplane?",
+   "text": "المحرك {{fact:engine.model}} يسحب الهواء دون شاحن، وقدرته المقنّنة {{fact:engine.power}} محسوبة للظروف القياسية عند سطح البحر. في الهواء الرقيق تدخل الأسطوانات كتلة هواء أقل، فتنقص القدرة. والمروحة تدفع كتلة هواء أقل، فينقص الدفع. والجناح يحتاج سرعة حقيقية أعلى ليولد الرفع نفسه.\n\nالنتيجة: تقلع وتهبط بالسرعة الجوية المبينة (Indicated airspeed) المعتادة، لكن السرعة الجوية الحقيقية (True airspeed) والسرعة الأرضية أعلى، فيطول الدرج، ويقل معدل الصعود وزاويته.\n\nوتتغير سرعات الصعود المبينة مع الارتفاع: سرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}} عند سطح البحر و{{fact:speed.vx_10000}} في الارتفاع الأعلى الذي يذكره الدليل، وسرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} ثم {{fact:speed.vy_10000}}. تقترب الاثنتان كلما صعدت.",
+   "text_en": "The {{fact:engine.model}} engine is normally aspirated, with no supercharger, and its rated power of {{fact:engine.power}} applies to standard sea-level conditions. In thin air, a smaller mass of air enters the cylinders, so power decreases. The propeller moves a smaller mass of air, so thrust decreases. And the wing needs a higher true airspeed to produce the same lift.\n\nThe result: you take off and land at the usual indicated airspeed, but the true airspeed and the groundspeed are higher, so the ground roll is longer and the climb rate and climb angle are reduced.\n\nThe indicated climb speeds also change with altitude: the best angle-of-climb speed (VX) is {{fact:speed.vx_sl}} at sea level and {{fact:speed.vx_10000}} at the higher altitude the manual lists, and the best rate-of-climb speed (VY) is {{fact:speed.vy_sl}}, then {{fact:speed.vy_10000}}. The two get closer the higher you climb."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة والجناح، وكلها تتأثر بالهواء الرقيق",
+   "label_en": "Show on the airplane: the engine, the propeller and the wing, all affected by thin air",
    "parts": [
     "engine_io360",
     "propeller",
@@ -55,11 +72,14 @@
   {
    "type": "text",
    "heading": "كيف تقدّره؟",
-   "text": "في PHAK مخطط للارتفاع الكثافي تدخله بالحرارة والارتفاع الضغطي. وتعطي حاسبة الطيران (Flight computer) النتيجة نفسها، وكذلك تطبيقات كثيرة.\n\nلكن انتبه: جداول أداء 172S في القسم 5 من الدليل تُدخل عادةً بالارتفاع الضغطي والحرارة مباشرة، لا بالارتفاع الكثافي. فالارتفاع الكثافي يعطيك صورة سريعة عن حجم المشكلة، والجداول تعطيك المسافات."
+   "heading_en": "How do you estimate it?",
+   "text": "في PHAK مخطط للارتفاع الكثافي تدخله بالحرارة والارتفاع الضغطي. وتعطي حاسبة الطيران (Flight computer) النتيجة نفسها، وكذلك تطبيقات كثيرة.\n\nلكن انتبه: جداول أداء 172S في القسم 5 من الدليل تُدخل عادةً بالارتفاع الضغطي والحرارة مباشرة، لا بالارتفاع الكثافي. فالارتفاع الكثافي يعطيك صورة سريعة عن حجم المشكلة، والجداول تعطيك المسافات.",
+   "text_en": "The PHAK has a density altitude chart that you enter with the temperature and the pressure altitude. A flight computer gives the same result, and so do many apps.\n\nBut note: the 172S performance charts in Section 5 of the manual are usually entered directly with pressure altitude and temperature, not with density altitude. Density altitude gives you a quick picture of how big the problem is, and the charts give you the distances."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضبط الضغط وشريطا الارتفاع والسرعة والخليط وشريط المحرك",
+   "label_en": "Show in the cockpit: the barometric setting, the altitude and airspeed tapes, the mixture and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "crs_baro",
@@ -72,17 +92,22 @@
   {
    "type": "text",
    "heading": "الخليط في الهواء الرقيق",
-   "text": "الخليط الغني جداً في هواء رقيق يهدر جزءاً من القدرة. لذلك يطلب دليل 172S، عند الإقلاع من مطار مرتفع، ضبط الخليط قبل الإقلاع للحصول على أعلى دورات بالخانق كاملاً. هذا هو الإفقار (Leaning) للإقلاع، فاتبع نص POH وشروطه بالضبط، وراقب شريط المحرك."
+   "heading_en": "The mixture in thin air",
+   "text": "الخليط الغني جداً في هواء رقيق يهدر جزءاً من القدرة. لذلك يطلب دليل 172S، عند الإقلاع من مطار مرتفع، ضبط الخليط قبل الإقلاع للحصول على أعلى دورات بالخانق كاملاً. هذا هو الإفقار (Leaning) للإقلاع، فاتبع نص POH وشروطه بالضبط، وراقب شريط المحرك.",
+   "text_en": "An overly rich mixture in thin air wastes part of the power. That is why the 172S manual, for a takeoff from a high-elevation airport, calls for setting the mixture before takeoff to obtain maximum RPM at full throttle. This is leaning for takeoff, so follow the POH text and its conditions exactly, and watch the engine indication strip."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "يوم حار ومدرج قصير",
-   "text": "قرر قبل أن تبدأ الإقلاع لا أثناءه. احسب المسافات من الجداول، وأضف هامشاً، وحدد نقطة على المدرج تلغي عندها الإقلاع إن لم تبلغ السرعة المتوقعة. وإذا ضاق الهامش فأنقص الوزن، أو أجّل الرحلة إلى الصباح الباكر حين يبرد الهواء."
+   "title_en": "A hot day and a short runway",
+   "text": "قرر قبل أن تبدأ الإقلاع لا أثناءه. احسب المسافات من الجداول، وأضف هامشاً، وحدد نقطة على المدرج تلغي عندها الإقلاع إن لم تبلغ السرعة المتوقعة. وإذا ضاق الهامش فأنقص الوزن، أو أجّل الرحلة إلى الصباح الباكر حين يبرد الهواء.",
+   "text_en": "Decide before you begin the takeoff, not during it. Calculate the distances from the charts, add a margin, and pick a point on the runway where you will abort the takeoff if you have not reached the expected speed. If the margin is tight, reduce the weight, or postpone the flight to the early morning when the air is cooler."
   },
   {
    "type": "steps",
    "title": "قبل الإقلاع في يوم حار",
+   "title_en": "Before takeoff on a hot day",
    "items": [
     "خذ الحرارة وضغط الضبط من تقرير الطقس للمطار.",
     "احسب الارتفاع الضغطي، أو اقرأه بضبط مقياس الارتفاع على الضغط القياسي ثم أعده إلى ضغط المطار.",
@@ -90,22 +115,36 @@
     "ادخل جداول الأداء بالارتفاع الضغطي والحرارة، وأضف هامشاً.",
     "أنقص الوزن أو أجّل إن لم يكفِ الهامش.",
     "اضبط الخليط حسب POH قبل الإقلاع."
+   ],
+   "items_en": [
+    "Get the temperature and the altimeter setting from the airport's weather report.",
+    "Calculate the pressure altitude, or read it by setting the altimeter to standard pressure and then setting it back to the airport's pressure.",
+    "Estimate the density altitude with the chart or a flight computer.",
+    "Enter the performance charts with pressure altitude and temperature, and add a margin.",
+    "Reduce the weight or postpone the flight if the margin is not enough.",
+    "Set the mixture according to the POH before takeoff."
    ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الخلط بين الارتفاع الكثافي والارتفاع الذي يعرضه مقياس الارتفاع؛ والظن أن المطار المنخفض آمن مهما اشتد الحر؛ والاستغراب من السرعة الأرضية العالية فيسحب الطيار المقود مبكراً؛ ونسيان الإفقار في المطارات المرتفعة؛ وإدخال جداول الأداء بالارتفاع الكثافي حين تطلب الارتفاع الضغطي والحرارة."
+   "heading_en": "Common mistakes",
+   "text": "الخلط بين الارتفاع الكثافي والارتفاع الذي يعرضه مقياس الارتفاع؛ والظن أن المطار المنخفض آمن مهما اشتد الحر؛ والاستغراب من السرعة الأرضية العالية فيسحب الطيار المقود مبكراً؛ ونسيان الإفقار في المطارات المرتفعة؛ وإدخال جداول الأداء بالارتفاع الكثافي حين تطلب الارتفاع الضغطي والحرارة.",
+   "text_en": "Confusing density altitude with the altitude shown on the altimeter; assuming a low-elevation airport is safe no matter how hot it gets; being surprised by the high groundspeed and pulling back on the control wheel too early; forgetting to lean at high-elevation airports; and entering the performance charts with density altitude when they call for pressure altitude and temperature."
   },
   {
    "type": "check",
    "q_ar": "مطار منخفض الارتفاع، لكن الحرارة بعد الظهر مرتفعة جداً. هل يمكن أن يكون الارتفاع الكثافي عالياً؟",
-   "a_ar": "نعم. الحرارة وحدها ترفع الارتفاع الكثافي كثيراً، فتتصرف الطائرة كأنها في مطار أعلى بكثير. احسب الأداء ولا تعتمد على ارتفاع المطار وحده."
+   "q_en": "An airport is at low elevation, but the afternoon temperature is very high. Can the density altitude be high?",
+   "a_ar": "نعم. الحرارة وحدها ترفع الارتفاع الكثافي كثيراً، فتتصرف الطائرة كأنها في مطار أعلى بكثير. احسب الأداء ولا تعتمد على ارتفاع المطار وحده.",
+   "a_en": "Yes. Temperature alone raises density altitude a lot, so the airplane behaves as if it were at a much higher airport. Calculate the performance and do not rely on the airport elevation alone."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الارتفاع الكثافي هو الارتفاع الضغطي مصححاً للحرارة، والحرارة والارتفاع والرطوبة ترفعه. في الهواء الرقيق تنقص قدرة المحرك ودفع المروحة، ويحتاج الجناح سرعة حقيقية أعلى، فيطول الإقلاع ويضعف الصعود. قدّره، وادخل الجداول، وأضف هامشاً، وقرر على الأرض."
+   "heading_en": "Summary",
+   "text": "الارتفاع الكثافي هو الارتفاع الضغطي مصححاً للحرارة، والحرارة والارتفاع والرطوبة ترفعه. في الهواء الرقيق تنقص قدرة المحرك ودفع المروحة، ويحتاج الجناح سرعة حقيقية أعلى، فيطول الإقلاع ويضعف الصعود. قدّره، وادخل الجداول، وأضف هامشاً، وقرر على الأرض.",
+   "text_en": "Density altitude is pressure altitude corrected for temperature, and heat, altitude and humidity raise it. In thin air, engine power and propeller thrust decrease and the wing needs a higher true airspeed, so the takeoff gets longer and the climb weaker. Estimate it, enter the charts, add a margin, and decide on the ground."
   }
  ],
  "key_terms": [
@@ -145,58 +184,98 @@
  "quiz": [
   {
    "q_ar": "ما الارتفاع الكثافي؟",
+   "q_en": "What is density altitude?",
    "choices_ar": [
     "ارتفاع الطائرة فوق سطح الأرض",
     "الارتفاع الذي يعرضه مقياس الارتفاع مضبوطاً على ضغط المطار",
     "الارتفاع الضغطي مصححاً لاختلاف الحرارة عن القياسية",
     "ارتفاع المطار المنشور فوق سطح البحر"
    ],
+   "choices_en": [
+    "The airplane's height above the ground",
+    "The altitude shown on the altimeter when it is set to the airport's pressure",
+    "Pressure altitude corrected for the difference between the actual and the standard temperature",
+    "The airport's published elevation above sea level"
+   ],
    "answer": 2,
-   "explain_ar": "الارتفاع الكثافي هو الارتفاع في الجو القياسي الذي يكون فيه الهواء بكثافة الهواء الحالي، أي الارتفاع الضغطي بعد تصحيحه للحرارة. ولهذا يحدد أداء الطائرة."
+   "explain_ar": "الارتفاع الكثافي هو الارتفاع في الجو القياسي الذي يكون فيه الهواء بكثافة الهواء الحالي، أي الارتفاع الضغطي بعد تصحيحه للحرارة. ولهذا يحدد أداء الطائرة.",
+   "explain_en": "Density altitude is the altitude in the standard atmosphere where the air has the same density as the current air, that is, pressure altitude after correcting it for temperature. That is why it determines the airplane's performance."
   },
   {
    "q_ar": "أي مجموعة ظروف تعطي أعلى ارتفاع كثافي؟",
+   "q_en": "Which set of conditions gives the highest density altitude?",
    "choices_ar": [
     "مطار منخفض، ويوم بارد، وهواء جاف",
     "مطار مرتفع، ويوم حار، وهواء رطب",
     "مطار مرتفع، ويوم بارد، وهواء جاف",
     "مطار منخفض، ويوم حار، وهواء جاف"
    ],
+   "choices_en": [
+    "A low-elevation airport, a cold day and dry air",
+    "A high-elevation airport, a hot day and humid air",
+    "A high-elevation airport, a cold day and dry air",
+    "A low-elevation airport, a hot day and dry air"
+   ],
    "answer": 1,
-   "explain_ar": "الارتفاع والحرارة والرطوبة كلها تنقص كثافة الهواء، فاجتماعها يعطي أعلى ارتفاع كثافي وأسوأ أداء."
+   "explain_ar": "الارتفاع والحرارة والرطوبة كلها تنقص كثافة الهواء، فاجتماعها يعطي أعلى ارتفاع كثافي وأسوأ أداء.",
+   "explain_en": "Altitude, temperature and humidity all reduce air density, so their combination gives the highest density altitude and the poorest performance."
   },
   {
    "q_ar": "في ارتفاع كثافي عالٍ تقلع بالسرعة المبينة المعتادة نفسها. ماذا تلاحظ؟",
+   "q_en": "At a high density altitude, you take off at the same usual indicated airspeed. What do you notice?",
    "choices_ar": [
     "سرعة أرضية أعلى عند الإقلاع ودرجاً أطول",
     "سرعة أرضية أقل ودرجاً أقصر",
     "أنك تحتاج سرعة مبينة أعلى بكثير للإقلاع",
     "لا فرق، لأن السرعة المبينة هي نفسها"
    ],
+   "choices_en": [
+    "A higher groundspeed at takeoff and a longer ground roll",
+    "A lower groundspeed and a shorter ground roll",
+    "That you need a much higher indicated airspeed to take off",
+    "No difference, because the indicated airspeed is the same"
+   ],
    "answer": 0,
-   "explain_ar": "الجناح يحتاج السرعة المبينة نفسها، لكنها تقابل سرعة حقيقية وسرعة أرضية أعلى في الهواء الرقيق، ومع قدرة ودفع أقل يطول الدرج."
+   "explain_ar": "الجناح يحتاج السرعة المبينة نفسها، لكنها تقابل سرعة حقيقية وسرعة أرضية أعلى في الهواء الرقيق، ومع قدرة ودفع أقل يطول الدرج.",
+   "explain_en": "The wing needs the same indicated airspeed, but in thin air it corresponds to a higher true airspeed and groundspeed, and with less power and thrust the ground roll gets longer."
   },
   {
    "q_ar": "لماذا تنقص قدرة المحرك في الارتفاع الكثافي العالي؟",
+   "q_en": "Why does engine power decrease at a high density altitude?",
    "choices_ar": [
     "لأن الوقود يتبخر أسرع في الخزانات",
     "لأن المروحة تدور أسرع في الهواء الرقيق",
     "لأن الزيت يسخن أكثر",
     "لأن الهواء الأقل كثافة يُدخل إلى الأسطوانات كتلة أقل في كل شوط سحب"
    ],
+   "choices_en": [
+    "Because the fuel evaporates faster in the tanks",
+    "Because the propeller turns faster in thin air",
+    "Because the oil gets hotter",
+    "Because less dense air brings a smaller mass into the cylinders on each intake stroke"
+   ],
    "answer": 3,
-   "explain_ar": "المحرك بلا شاحن يحرق ما تسمح به كتلة الهواء الداخلة، فإذا قلت الكثافة قلت الكتلة وقلت القدرة."
+   "explain_ar": "المحرك بلا شاحن يحرق ما تسمح به كتلة الهواء الداخلة، فإذا قلت الكثافة قلت الكتلة وقلت القدرة.",
+   "explain_en": "A normally aspirated engine burns what the incoming mass of air allows, so when the density decreases, the mass decreases and the power decreases."
   },
   {
    "q_ar": "بماذا تُدخل عادةً جداول أداء الإقلاع في دليل 172S؟",
+   "q_en": "What are the takeoff performance charts in the 172S manual usually entered with?",
    "choices_ar": [
     "بالارتفاع الكثافي وحده",
     "بالارتفاع الضغطي ودرجة الحرارة",
     "بارتفاع المطار المنشور وحده",
     "بالسرعة الأرضية المتوقعة"
    ],
+   "choices_en": [
+    "Density altitude alone",
+    "Pressure altitude and temperature",
+    "The published airport elevation alone",
+    "The expected groundspeed"
+   ],
    "answer": 1,
-   "explain_ar": "الجداول تضم أثر الحرارة بنفسها، فتدخلها بالارتفاع الضغطي والحرارة. الارتفاع الكثافي مفيد لتقدير حجم المشكلة بسرعة."
+   "explain_ar": "الجداول تضم أثر الحرارة بنفسها، فتدخلها بالارتفاع الضغطي والحرارة. الارتفاع الكثافي مفيد لتقدير حجم المشكلة بسرعة.",
+   "explain_en": "The charts already include the effect of temperature, so you enter them with pressure altitude and temperature. Density altitude is useful for quickly estimating how big the problem is."
   }
  ],
  "sources": [

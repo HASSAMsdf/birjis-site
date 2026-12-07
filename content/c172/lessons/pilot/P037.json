@@ -17,41 +17,60 @@
   "أن يقارن الفئة العادية بفئة المنفعة من حيث الوزن ومعاملات الحمل الحدّية وشروط التحميل.",
   "أن يطبّق فحص الوزن قبل الرحلة ويختار الحل الصحيح حين يزيد الحمل على الحد."
  ],
+ "objectives_en": [
+  "Distinguish the components of the airplane's weight: basic empty weight, useful load and payload.",
+  "Explain the maximum ramp, takeoff and landing weights of the 172S and why they differ.",
+  "Compare the normal category with the utility category in terms of weight, limit load factors and loading conditions.",
+  "Apply the preflight weight check and choose the right solution when the load exceeds the limit."
+ ],
  "summary_ar": "ما الذي يتكون منه وزن سيسنا 172S، وما الأوزان القصوى على الساحة وفي الإقلاع والهبوط، وكيف تختلف الفئة العادية عن فئة المنفعة في الوزن ومعاملات الحمل، ولماذا لا يُقبل الوزن الزائد أبداً، وكيف تحل المشكلة قبل الرحلة.",
+ "summary_en": "What makes up the weight of a Cessna 172S; its maximum ramp, takeoff and landing weights; how the normal category differs from the utility category in weight and load factors; why excess weight is never acceptable; and how to solve the problem before the flight.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "صباح صيفي، وأربعة أشخاص بالغين وحقائبهم ينتظرون رحلة نهاية الأسبوع، والخزانان ممتلئان. كل شيء يدخل الطائرة والأبواب تُغلق. لكن «يدخل» لا تعني «مسموح». سيسنا 172S طائرة بأربعة مقاعد، لكنها نادراً ما تحمل أربعة بالغين وخزانين ممتلئين وأمتعة معاً دون أن تتجاوز وزنها الأقصى.\n\nهذا الدرس، المبني على فصل الوزن والاتزان في PHAK وعلى دليل المعلومات IM، يشرح حدود الوزن وفئات الاعتماد. والقيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "صباح صيفي، وأربعة أشخاص بالغين وحقائبهم ينتظرون رحلة نهاية الأسبوع، والخزانان ممتلئان. كل شيء يدخل الطائرة والأبواب تُغلق. لكن «يدخل» لا تعني «مسموح». سيسنا 172S طائرة بأربعة مقاعد، لكنها نادراً ما تحمل أربعة بالغين وخزانين ممتلئين وأمتعة معاً دون أن تتجاوز وزنها الأقصى.\n\nهذا الدرس، المبني على فصل الوزن والاتزان في PHAK وعلى دليل المعلومات IM، يشرح حدود الوزن وفئات الاعتماد. والقيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك.",
+   "text_en": "A summer morning: four adults and their bags are waiting for a weekend trip, and both tanks are full. Everything fits in the airplane and the doors close. But “fits” does not mean “allowed.” The Cessna 172S is a four-seat airplane, but it can rarely carry four adults, full tanks and baggage together without exceeding its maximum weight.\n\nThis lesson, based on the weight and balance chapter of the PHAK and on the Information Manual (IM), explains weight limits and certification categories. The values come from the older 172S manual and are for training only; check them against your airplane's POH."
   },
   {
    "type": "text",
    "heading": "مكونات الوزن",
-   "text": "الوزن الفارغ الأساسي (Basic empty weight) وزن الطائرة بهيكلها ومحركها ومعداتها المركّبة، ومعه الوقود غير القابل للاستعمال (Unusable fuel) {{fact:fuel.unusable}} والزيت والسوائل حسب طريقة التسجيل. تأخذه من سجل الوزن والاتزان لطائرتك نفسها، لأنه يتغير مع كل تعديل.\n\nالحمولة المفيدة (Useful load) هي الفرق بين الوزن الأقصى والوزن الفارغ الأساسي: الطيار والركاب والأمتعة والوقود القابل للاستعمال (Usable fuel). وحمولة الركاب والأمتعة (Payload) هي ما يبقى منها بعد الطاقم والوقود.\n\nالمعادلة واضحة: كل غالون إضافي من الوقود القابل للاستعمال، وسعته الكاملة {{fact:fuel.usable}}، ينقص مما يمكنك حمله من ركاب وأمتعة."
+   "heading_en": "Components of weight",
+   "text": "الوزن الفارغ الأساسي (Basic empty weight) وزن الطائرة بهيكلها ومحركها ومعداتها المركّبة، ومعه الوقود غير القابل للاستعمال (Unusable fuel) {{fact:fuel.unusable}} والزيت والسوائل حسب طريقة التسجيل. تأخذه من سجل الوزن والاتزان لطائرتك نفسها، لأنه يتغير مع كل تعديل.\n\nالحمولة المفيدة (Useful load) هي الفرق بين الوزن الأقصى والوزن الفارغ الأساسي: الطيار والركاب والأمتعة والوقود القابل للاستعمال (Usable fuel). وحمولة الركاب والأمتعة (Payload) هي ما يبقى منها بعد الطاقم والوقود.\n\nالمعادلة واضحة: كل غالون إضافي من الوقود القابل للاستعمال، وسعته الكاملة {{fact:fuel.usable}}، ينقص مما يمكنك حمله من ركاب وأمتعة.",
+   "text_en": "Basic empty weight is the weight of the airplane with its airframe, engine and installed equipment, plus the unusable fuel ({{fact:fuel.unusable}}) and the oil and fluids, depending on how it was recorded. Take it from your own airplane's weight and balance record, because it changes with every modification.\n\nUseful load is the difference between the maximum weight and the basic empty weight: the pilot, passengers, baggage and usable fuel. Payload is what remains of it after the crew and the fuel.\n\nThe equation is simple: every extra gallon of usable fuel, whose full capacity is {{fact:fuel.usable}}, comes out of what you can carry in passengers and baggage."
   },
   {
    "type": "text",
    "heading": "الأوزان القصوى في 172S",
-   "text": "الوزن الأقصى على الساحة (Maximum ramp weight) {{fact:weight.ramp}}، وهو الحد للتشغيل والتدرج وفحص المحرك. والوزن الأقصى للإقلاع (Maximum takeoff weight) والوزن الأقصى للهبوط (Maximum landing weight) متساويان في الفئة العادية (Normal category): {{fact:weight.max_takeoff_landing}}. الفرق الصغير بين الساحة والإقلاع وقود يُستهلك قبل أن تبدأ الإقلاع.\n\nوعند الوزن الأقصى يبلغ حمل الجناح {{fact:loading.wing}}، وحمل القدرة {{fact:loading.power}}. كلما زاد الوزن زادت هاتان القيمتان، وساء الأداء."
+   "heading_en": "Maximum weights of the 172S",
+   "text": "الوزن الأقصى على الساحة (Maximum ramp weight) {{fact:weight.ramp}}، وهو الحد للتشغيل والتدرج وفحص المحرك. والوزن الأقصى للإقلاع (Maximum takeoff weight) والوزن الأقصى للهبوط (Maximum landing weight) متساويان في الفئة العادية (Normal category): {{fact:weight.max_takeoff_landing}}. الفرق الصغير بين الساحة والإقلاع وقود يُستهلك قبل أن تبدأ الإقلاع.\n\nوعند الوزن الأقصى يبلغ حمل الجناح {{fact:loading.wing}}، وحمل القدرة {{fact:loading.power}}. كلما زاد الوزن زادت هاتان القيمتان، وساء الأداء.",
+   "text_en": "The maximum ramp weight is {{fact:weight.ramp}}; it is the limit for engine start, taxi and the run-up. The maximum takeoff weight and the maximum landing weight are equal in the normal category: {{fact:weight.max_takeoff_landing}}. The small difference between ramp and takeoff weight is fuel that is burned before you begin the takeoff.\n\nAt maximum weight, the wing loading is {{fact:loading.wing}} and the power loading is {{fact:loading.power}}. The greater the weight, the higher both values, and the worse the performance."
   },
   {
    "type": "text",
    "heading": "الفئة العادية وفئة المنفعة",
-   "text": "اعتُمدت 172S في فئتين. في الفئة العادية معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته."
+   "heading_en": "The normal and utility categories",
+   "text": "اعتُمدت 172S في فئتين. في الفئة العادية معاملات الحمل الحدّية (Limit load factor) والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}} و{{fact:load.normal_neg_flaps_up}}، ومع القلابات مبسوطة {{fact:load.normal_pos_flaps_down}}.\n\nوفي فئة المنفعة (Utility category) تتحمل الطائرة أحمالاً أكبر: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} والقلابات مرفوعة، و{{fact:load.utility_pos_flaps_down}} مع القلابات مبسوطة. لكن بشروط: وزن إقلاع لا يتجاوز {{fact:weight.utility_takeoff}} ووزن على الساحة لا يتجاوز {{fact:weight.utility_ramp}}، ومنطقة أمتعة فارغة، ومقعد خلفي خالٍ، ومركز ثقل ضمن مدى هذه الفئة. وتسمح فئة المنفعة بمناورات محددة يذكرها دليل الطائرة، فلا تفترض أكثر مما في قائمته.",
+   "text_en": "The 172S is certificated in two categories. In the normal category, the limit load factors with flaps up are {{fact:load.normal_pos_flaps_up}} and {{fact:load.normal_neg_flaps_up}}, and with flaps extended {{fact:load.normal_pos_flaps_down}}.\n\nIn the utility category, the airplane can withstand greater loads: {{fact:load.utility_pos_flaps_up}} and {{fact:load.utility_neg_flaps_up}} with flaps up, and {{fact:load.utility_pos_flaps_down}} with flaps extended. But only under conditions: a takeoff weight not exceeding {{fact:weight.utility_takeoff}} and a ramp weight not exceeding {{fact:weight.utility_ramp}}, an empty baggage area, an unoccupied rear seat, and a center of gravity within this category's range. The utility category permits specific maneuvers listed in the airplane's manual, so do not assume more than its list allows."
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "معامل الحمل: نسبة الحمل على الجناح إلى وزن الطائرة. الطائرة الثقيلة تقترب أكثر من حدها الإنشائي عند الحمل نفسه."
+   "caption": "معامل الحمل: نسبة الحمل على الجناح إلى وزن الطائرة. الطائرة الثقيلة تقترب أكثر من حدها الإنشائي عند الحمل نفسه.",
+   "caption_en": "Load factor: the ratio of the load on the wing to the airplane's weight. A heavy airplane comes closer to its structural limit under the same load."
   },
   {
    "type": "text",
    "heading": "لماذا يضر الوزن الزائد؟",
-   "text": "يعدد PHAK آثار الوزن الزائد: إقلاع أطول بسرعة أعلى، وصعود أبطأ وبزاوية أصغر، وسقف أدنى، ومدى أقصر، وسرعة انهيار هوائي أعلى، واقتراب أسرع ودرج أطول بعد الهبوط. والأخطر أن الهيكل صُمّم لمعامل حمل محدد عند الوزن الأقصى؛ فإذا زاد الوزن صار الحمل نفسه في هواء مضطرب أو انعطاف حاد قوة أكبر على الجناح.\n\nوتتغير سرعة المناورة (Maneuvering speed) مع الوزن: {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}. الطائرة الأخف تتسارع أكثر بالهبّة نفسها، فتنخفض سرعة مناورتها."
+   "heading_en": "Why is excess weight harmful?",
+   "text": "يعدد PHAK آثار الوزن الزائد: إقلاع أطول بسرعة أعلى، وصعود أبطأ وبزاوية أصغر، وسقف أدنى، ومدى أقصر، وسرعة انهيار هوائي أعلى، واقتراب أسرع ودرج أطول بعد الهبوط. والأخطر أن الهيكل صُمّم لمعامل حمل محدد عند الوزن الأقصى؛ فإذا زاد الوزن صار الحمل نفسه في هواء مضطرب أو انعطاف حاد قوة أكبر على الجناح.\n\nوتتغير سرعة المناورة (Maneuvering speed) مع الوزن: {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}. الطائرة الأخف تتسارع أكثر بالهبّة نفسها، فتنخفض سرعة مناورتها.",
+   "text_en": "The PHAK lists the effects of excess weight: a longer takeoff at a higher speed, a slower and shallower climb, a lower ceiling, a shorter range, a higher stall speed, and a faster approach with a longer landing roll. Most serious of all, the structure was designed for a specific load factor at maximum weight; if the weight is greater, the same load in turbulent air or a steep turn becomes a greater force on the wing.\n\nManeuvering speed changes with weight: {{fact:speed.va_2550}} at {{fact:weight.max_takeoff_landing}}, and {{fact:speed.va_1900}} at {{fact:weight.va_table_low}}. A lighter airplane accelerates more from the same gust, so its maneuvering speed is lower."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: حجرة الأمتعة والمقاعد وخزانات الوقود",
+   "label_en": "Show on the airplane: the baggage compartment, the seats and the fuel tanks",
    "parts": [
     "baggage_compartment",
     "seats_rails",
@@ -62,22 +81,29 @@
   {
    "type": "text",
    "heading": "حدود الأمتعة",
-   "text": "لحجرة الأمتعة منطقتان. حد المنطقة 1 {{fact:bag.area1_max}}، وحد المنطقة 2 {{fact:bag.area2_max}}، والمجموع فيهما معاً لا يتجاوز {{fact:bag.total_max}}. هذه حدود إنشائية لقوة الأرضية ونقاط الربط، مستقلة عن حساب مركز الثقل: يجب أن تحترمها حتى لو كان الوزن الكلي ومركز الثقل ضمن الحدود. واربط الأمتعة حتى لا تتحرك في الهواء المضطرب."
+   "heading_en": "Baggage limits",
+   "text": "لحجرة الأمتعة منطقتان. حد المنطقة 1 {{fact:bag.area1_max}}، وحد المنطقة 2 {{fact:bag.area2_max}}، والمجموع فيهما معاً لا يتجاوز {{fact:bag.total_max}}. هذه حدود إنشائية لقوة الأرضية ونقاط الربط، مستقلة عن حساب مركز الثقل: يجب أن تحترمها حتى لو كان الوزن الكلي ومركز الثقل ضمن الحدود. واربط الأمتعة حتى لا تتحرك في الهواء المضطرب.",
+   "text_en": "The baggage compartment has two areas. The limit for Area 1 is {{fact:bag.area1_max}}, the limit for Area 2 is {{fact:bag.area2_max}}, and the total in both together must not exceed {{fact:bag.total_max}}. These are structural limits for the strength of the floor and the tie-down points, independent of the center of gravity calculation: you must respect them even when the total weight and the center of gravity are within limits. And secure the baggage so it cannot shift in turbulent air."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الوزن الزائد لا يُرى",
-   "text": "قد تقلع طائرة زائدة الوزن من مدرج طويل في صباح بارد دون أن تلاحظ شيئاً، لكن هوامش الأمان كلها نقصت، وقد يتضرر الهيكل دون علامة ظاهرة. لا يوجد «قليل فوق الحد». إذا زاد الحمل فانقص الوقود أو الأمتعة أو الركاب قبل الرحلة."
+   "title_en": "Excess weight cannot be seen",
+   "text": "قد تقلع طائرة زائدة الوزن من مدرج طويل في صباح بارد دون أن تلاحظ شيئاً، لكن هوامش الأمان كلها نقصت، وقد يتضرر الهيكل دون علامة ظاهرة. لا يوجد «قليل فوق الحد». إذا زاد الحمل فانقص الوقود أو الأمتعة أو الركاب قبل الرحلة.",
+   "text_en": "An overweight airplane may take off from a long runway on a cold morning without you noticing anything, but every safety margin has shrunk, and the structure may be damaged without any visible sign. There is no such thing as “a little over the limit.” If the load is too high, reduce the fuel, the baggage or the passengers before the flight."
   },
   {
    "type": "text",
    "heading": "حين لا يتسع الوزن",
-   "text": "في 172S يمكن تعبئة الخزانين إلى مستوى مخفض، فيكون الوقود القابل للاستعمال في كل خزان {{fact:fuel.reduced_usable_per_tank}}، ويُضبط مجمّع الوقود عندها على {{fact:fuel.totalizer_preset_reduced}}. هذا يتيح حمل راكب أو أمتعة أكثر، لكنه يقصّر المدى، فخطط لمحطة تزود واحتياطي كافٍ."
+   "heading_en": "When the weight does not fit",
+   "text": "في 172S يمكن تعبئة الخزانين إلى مستوى مخفض، فيكون الوقود القابل للاستعمال في كل خزان {{fact:fuel.reduced_usable_per_tank}}، ويُضبط مجمّع الوقود عندها على {{fact:fuel.totalizer_preset_reduced}}. هذا يتيح حمل راكب أو أمتعة أكثر، لكنه يقصّر المدى، فخطط لمحطة تزود واحتياطي كافٍ.",
+   "text_en": "In the 172S, the tanks can be filled to a reduced level, giving {{fact:fuel.reduced_usable_per_tank}} of usable fuel in each tank, and the fuel totalizer is then set to {{fact:fuel.totalizer_preset_reduced}}. This lets you carry an additional passenger or more baggage, but it shortens the range, so plan a fuel stop and an adequate reserve."
   },
   {
    "type": "steps",
    "title": "فحص الوزن قبل كل رحلة",
+   "title_en": "Weight check before every flight",
    "items": [
     "خذ الوزن الفارغ الأساسي من سجل الوزن والاتزان لطائرتك، لا من دليل عام.",
     "اجمع الأوزان الفعلية للطيار والركاب والأمتعة، ولا تخمّنها.",
@@ -85,22 +111,36 @@
     "قارن المجموع بالوزن الأقصى للإقلاع، وأمتعة كل منطقة بحدها.",
     "إذا قصدت فئة المنفعة فتحقق من كل شروطها.",
     "ثم احسب مركز الثقل، وهو موضوع الدرس التالي."
+   ],
+   "items_en": [
+    "Take the basic empty weight from your airplane's weight and balance record, not from a generic manual.",
+    "Add up the actual weights of the pilot, passengers and baggage; do not guess them.",
+    "Add the weight of the planned usable fuel.",
+    "Compare the total with the maximum takeoff weight, and the baggage in each area with that area's limit.",
+    "If you intend to fly in the utility category, verify every one of its conditions.",
+    "Then calculate the center of gravity, the subject of the next lesson."
    ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "استعمال وزن فارغ من دليل عام أو من طائرة أخرى؛ وتقدير أوزان الركاب تخميناً؛ ونسيان الأمتعة الصغيرة والمعدات؛ وتجاهل حد كل منطقة أمتعة لأن المجموع ضمن الحد؛ وافتراض شروط فئة المنفعة متحققة دون فحص."
+   "heading_en": "Common mistakes",
+   "text": "استعمال وزن فارغ من دليل عام أو من طائرة أخرى؛ وتقدير أوزان الركاب تخميناً؛ ونسيان الأمتعة الصغيرة والمعدات؛ وتجاهل حد كل منطقة أمتعة لأن المجموع ضمن الحد؛ وافتراض شروط فئة المنفعة متحققة دون فحص.",
+   "text_en": "Using an empty weight from a generic manual or from another airplane; estimating passenger weights by guesswork; forgetting small items of baggage and equipment; ignoring the limit of each baggage area because the total is within limits; and assuming the utility category conditions are met without checking."
   },
   {
    "type": "check",
    "q_ar": "طالب ومدربه يخططان لرحلة في فئة المنفعة، ومعهما حقيبة صغيرة في منطقة الأمتعة، والوزن ضمن حد الفئة. هل الشروط متحققة؟",
-   "a_ar": "لا. فئة المنفعة تتطلب منطقة أمتعة فارغة ومقعداً خلفياً خالياً، مع الوزن ومركز الثقل ضمن مداها. أخرجا الحقيبة، ثم تحققا من مركز الثقل."
+   "q_en": "A student and their instructor are planning a flight in the utility category, with a small bag in the baggage area, and the weight is within the category's limit. Are the conditions met?",
+   "a_ar": "لا. فئة المنفعة تتطلب منطقة أمتعة فارغة ومقعداً خلفياً خالياً، مع الوزن ومركز الثقل ضمن مداها. أخرجا الحقيبة، ثم تحققا من مركز الثقل.",
+   "a_en": "No. The utility category requires an empty baggage area and an unoccupied rear seat, with the weight and center of gravity within its range. Take the bag out, then check the center of gravity."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الوزن الفارغ الأساسي من سجل طائرتك، والحمولة المفيدة تتقاسمها الركاب والأمتعة والوقود. لا تتجاوز الوزن الأقصى على الساحة ولا للإقلاع ولا حد أي منطقة أمتعة. وفئة المنفعة تعطي معاملات حمل أعلى بشروط صارمة."
+   "heading_en": "Summary",
+   "text": "الوزن الفارغ الأساسي من سجل طائرتك، والحمولة المفيدة تتقاسمها الركاب والأمتعة والوقود. لا تتجاوز الوزن الأقصى على الساحة ولا للإقلاع ولا حد أي منطقة أمتعة. وفئة المنفعة تعطي معاملات حمل أعلى بشروط صارمة.",
+   "text_en": "The basic empty weight comes from your own airplane's record, and the useful load is shared among passengers, baggage and fuel. Do not exceed the maximum ramp weight, the maximum takeoff weight, or the limit of any baggage area. The utility category gives higher load factors under strict conditions."
   }
  ],
  "key_terms": [
@@ -150,58 +190,98 @@
  "quiz": [
   {
    "q_ar": "أي مما يلي جزء من الوزن الفارغ الأساسي؟",
+   "q_en": "Which of the following is part of the basic empty weight?",
    "choices_ar": [
     "الوقود غير القابل للاستعمال",
     "وزن الطيار",
     "الأمتعة في المنطقة 1",
     "الوقود القابل للاستعمال"
    ],
+   "choices_en": [
+    "Unusable fuel",
+    "The pilot's weight",
+    "The baggage in Area 1",
+    "Usable fuel"
+   ],
    "answer": 0,
-   "explain_ar": "الوقود غير القابل للاستعمال يبقى في الطائرة دائماً، فهو جزء من وزنها الفارغ الأساسي. أما الطيار والأمتعة والوقود القابل للاستعمال فمن الحمولة المفيدة."
+   "explain_ar": "الوقود غير القابل للاستعمال يبقى في الطائرة دائماً، فهو جزء من وزنها الفارغ الأساسي. أما الطيار والأمتعة والوقود القابل للاستعمال فمن الحمولة المفيدة.",
+   "explain_en": "Unusable fuel always stays in the airplane, so it is part of its basic empty weight. The pilot, the baggage and the usable fuel belong to the useful load."
   },
   {
    "q_ar": "لماذا يكون الوزن الأقصى على الساحة أكبر قليلاً من الوزن الأقصى للإقلاع؟",
+   "q_en": "Why is the maximum ramp weight slightly greater than the maximum takeoff weight?",
    "choices_ar": [
     "لأن الطائرة على الأرض لا تحتاج قوة رفع",
     "لأن الإطارات تتحمل أكثر من الجناح",
     "لأن الفرق وقود يُستهلك في التشغيل والتدرج وفحص المحرك قبل الإقلاع",
     "لأن الإقلاع فوق الحد مسموح في الطقس البارد"
    ],
+   "choices_en": [
+    "Because the airplane on the ground needs no lift",
+    "Because the tires can carry more than the wing",
+    "Because the difference is fuel burned during engine start, taxi and the run-up before takeoff",
+    "Because taking off over the limit is allowed in cold weather"
+   ],
    "answer": 2,
-   "explain_ar": "الحد على الساحة يسمح بوقود يُحرق قبل بدء الإقلاع، فتصل إلى بداية المدرج بوزن لا يتجاوز الوزن الأقصى للإقلاع. ولا يوجد استثناء للطقس البارد."
+   "explain_ar": "الحد على الساحة يسمح بوقود يُحرق قبل بدء الإقلاع، فتصل إلى بداية المدرج بوزن لا يتجاوز الوزن الأقصى للإقلاع. ولا يوجد استثناء للطقس البارد.",
+   "explain_en": "The ramp limit allows for fuel that is burned before the takeoff begins, so you reach the start of the runway at a weight that does not exceed the maximum takeoff weight. There is no exception for cold weather."
   },
   {
    "q_ar": "تريد الطيران في فئة المنفعة. أي مجموعة شروط يطلبها دليل الطائرة؟",
+   "q_en": "You want to fly in the utility category. Which set of conditions does the airplane's manual require?",
    "choices_ar": [
     "خزانان ممتلئان تماماً ومقعد خلفي مشغول",
     "منطقة أمتعة فارغة ومقعد خلفي خالٍ، مع وزن ومركز ثقل ضمن حدود هذه الفئة",
     "راكبان في المقعد الخلفي لموازنة الطائرة",
     "قلابات مبسوطة طوال الرحلة"
    ],
+   "choices_en": [
+    "Completely full tanks and an occupied rear seat",
+    "An empty baggage area and an unoccupied rear seat, with the weight and center of gravity within this category's limits",
+    "Two passengers in the rear seat to balance the airplane",
+    "Flaps extended for the whole flight"
+   ],
    "answer": 1,
-   "explain_ar": "فئة المنفعة تعطي معاملات حمل أعلى لأن الوزن أقل ومركز الثقل في مدى محدد، ولهذا تشترط منطقة أمتعة فارغة ومقعداً خلفياً خالياً."
+   "explain_ar": "فئة المنفعة تعطي معاملات حمل أعلى لأن الوزن أقل ومركز الثقل في مدى محدد، ولهذا تشترط منطقة أمتعة فارغة ومقعداً خلفياً خالياً.",
+   "explain_en": "The utility category gives higher load factors because the weight is lower and the center of gravity is within a specific range; that is why it requires an empty baggage area and an unoccupied rear seat."
   },
   {
    "q_ar": "سرعة المناورة في 172S عند الوزن الأقصى أعلى منها عند وزن أقل. ماذا يعني ذلك وأنت خفيف في هواء مضطرب؟",
+   "q_en": "In the 172S, the maneuvering speed at maximum weight is higher than at a lower weight. What does this mean when you are light in turbulent air?",
    "choices_ar": [
     "تستعمل القيمة الأعلى لأنها أكثر أماناً",
     "السرعة لا تتأثر بالوزن فلا فرق",
     "تزيد السرعة لتعوّض قلة الوزن",
     "تطير بسرعة أدنى، لأن سرعة المناورة تنخفض مع انخفاض الوزن"
    ],
+   "choices_en": [
+    "You use the higher value because it is safer",
+    "Speed is not affected by weight, so it makes no difference",
+    "You increase speed to make up for the lower weight",
+    "You fly at a lower speed, because maneuvering speed decreases as weight decreases"
+   ],
    "answer": 3,
-   "explain_ar": "الطائرة الأخف تتسارع أكثر بالهبّة نفسها فتبلغ معامل الحمل الحدّي أسرع، لذلك تنخفض سرعة المناورة مع الوزن، واستعمال القيمة الأعلى وأنت خفيف قد يعرّض الهيكل لحمل زائد."
+   "explain_ar": "الطائرة الأخف تتسارع أكثر بالهبّة نفسها فتبلغ معامل الحمل الحدّي أسرع، لذلك تنخفض سرعة المناورة مع الوزن، واستعمال القيمة الأعلى وأنت خفيف قد يعرّض الهيكل لحمل زائد.",
+   "explain_en": "A lighter airplane accelerates more from the same gust and so reaches the limit load factor sooner; that is why maneuvering speed decreases with weight, and using the higher value when you are light can overload the structure."
   },
   {
    "q_ar": "وضعت في المنطقة 2 أمتعة تزيد على حدها، والوزن الكلي ومركز الثقل ضمن الحدود. هل الحمل مقبول؟",
+   "q_en": "You put baggage in Area 2 that exceeds its limit, while the total weight and center of gravity are within limits. Is the loading acceptable?",
    "choices_ar": [
     "نعم، ما دام الوزن الكلي ومركز الثقل ضمن الحدود",
     "نعم، إذا ربطت الأمتعة جيداً بالحبال",
     "لا، لأن حد كل منطقة حد إنشائي مستقل يجب احترامه",
     "لا، لأن المنطقة 2 ممنوع استعمالها في الفئة العادية"
    ],
+   "choices_en": [
+    "Yes, as long as the total weight and center of gravity are within limits",
+    "Yes, if you tie the baggage down well with ropes",
+    "No, because each area's limit is a separate structural limit that must be respected",
+    "No, because Area 2 may not be used in the normal category"
+   ],
    "answer": 2,
-   "explain_ar": "حد المنطقة يحمي أرضيتها ونقاط ربطها، وهو مستقل عن حساب مركز الثقل. والمنطقة 2 مسموح استعمالها في الفئة العادية ضمن حدها."
+   "explain_ar": "حد المنطقة يحمي أرضيتها ونقاط ربطها، وهو مستقل عن حساب مركز الثقل. والمنطقة 2 مسموح استعمالها في الفئة العادية ضمن حدها.",
+   "explain_en": "An area's limit protects its floor and tie-down points, and it is independent of the center of gravity calculation. Area 2 may be used in the normal category within its limit."
   }
  ],
  "sources": [
