@@ -27,7 +27,7 @@ const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغ
 const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
 const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
 const LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));
-const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]));
+const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]));
 const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
 const ctx = { facts: FACTS, glossary: GLOSS, sources: SOURCES, diagrams: new Set(), asset: "", partName: (p) => partName[p] };
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };

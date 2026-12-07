@@ -15,6 +15,6 @@ module.exports = function c7fixture(ids) {
     lessons,
     facts: Object.fromEntries(F.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
     glossary: Object.fromEntries(G.map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),
-    sources: Object.fromEntries(rd('content/sources.json').map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])),
+    sources: Object.fromEntries(rd('content/sources.json').map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }])),
   };
 };

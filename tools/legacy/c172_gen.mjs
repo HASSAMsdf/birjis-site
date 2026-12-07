@@ -16,12 +16,13 @@
 //          private review copy: review_book.mjs; the public link: never). Built from content/catalog/*.json, content/c172/parts/*.json
 //          (function_ar, camera, explode only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
 //          three r128 for the 2D views), site/v2/viewer/tours.js and site/v2/render.mjs. C7D fields (arrays keep the page small):
-//            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode],
-//                     catalog order; function_ar with every {{fact:key}} written out as render.mjs factText does (verified facts only)
+//            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode, function_en],
+//                     catalog order; function_ar with every {{fact:key}} written out as render.mjs factText does (verified facts only);
+//                     function_en the card's English of it, written out the same way ("" while the card has none): public as function_ar is
 //            groups   {A: group_title_ar, …}      modules {E1: module_title_ar, …}
 //            lessons  [id, track, module, title_ar, title_en, free], catalog order (engineer then pilot); free = the first lesson of
 //                     each module (paid.mjs freeLessonIds, the server's own rule)
-//            sources  {id: {title, url, license}} (as site-data.js publishes them)
+//            sources  {id: {title, url, license, title_en?}} (as site-data.js publishes them; title_en where the title is Arabic)
 //            facts    {key: {value, unit, status, source_id}} (facts + facts.d, as paid.mjs loadFacts merges them)
 //            specs    [label_ar, value, source, fact key, label_en]: the spec tab, from VERIFIED facts only (value = factText)
 //            diagrams the lesson diagram ids that exist as files (site/v2/diagrams, none today). The asset base differs per copy: the
@@ -32,6 +33,7 @@
 //                     400×400 / 400×176 frames as the airliners' planView/sideView. r = [id, "ext"|"int", "x,y x,y …", …] per part
 //            hotspots {id: name_ar}: the cockpit hotspots' names (content/c172/cockpit.json, public: the cockpit bundle has them too), so
 //                     a lesson's «اعرض في القمرة» link names the instruments it lights (render.mjs ctx.hotspotName), not their ids
+//            hotspots_en {id: name_en}: the same in English, for the app's English mode
 //            tours    the /c172/ viewer's guided tours (site/v2/viewer/tours.js, unchanged) for the app's viewer (186p-x_c172_3dx.js):
 //                     [id, lesson, title_ar, title_en, "flow"|"lab"|"", [[mode, [part ids], text_ar, text_en], …]], the English of
 //                     TOUR_EN below; every part and lesson must be in the catalog, a mode normal, lab or system:<one of model.js SYS>,
@@ -247,13 +249,14 @@ function views(geo, PCAT) {
 async function dataCode() {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], free = freeLessonIds();
   const FL = loadFacts(), FACTS = Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]));
-  const SRC = rd("content/sources.json"), SOURCES = Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]));
+  const SRC = rd("content/sources.json"), SOURCES = Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]));
   const card = (id) => { const f = `content/c172/parts/${id}.json`; if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`data: ${f} missing`); return rd(f); };
   const resolve = (t, where) => String(t || "").replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => { const f = FACTS[k];
     if (!f || f.status !== "verified") throw new Error(`data: ${where} uses {{fact:${k}}}, which is ${f ? f.status : "not a fact"}: only verified facts are written into the public data`); return factText(f); });
   const geo = JSON.parse(await modelPoints());
   const parts = PC.map((c) => { const P = card(c.id), cam = P.camera || {}; if (!geo[c.id]) throw new Error(`data: part ${c.id} not built by the model`);
-    return [c.id, c.name_ar, c.name_en, c.ata, c.group, geo[c.id].internal, !!c.schematic, resolve(P.function_ar, `parts/${c.id}.json function_ar`), [cam.pos || [], cam.target || []], P.explode || [0, 0, 0]]; });
+    return [c.id, c.name_ar, c.name_en, c.ata, c.group, geo[c.id].internal, !!c.schematic, resolve(P.function_ar, `parts/${c.id}.json function_ar`), [cam.pos || [], cam.target || []], P.explode || [0, 0, 0],
+      resolve(P.function_en, `parts/${c.id}.json function_en`)]; });
   const specs = SPEC_ROWS.map(([k, ar, en]) => { const f = FL.find((x) => x.key === k);
     if (!f || f.status !== "verified") throw new Error(`data: spec row ${k} is ${f ? f.status : "not a fact"}: the spec tab shows verified facts only`);
     if (/\d/.test(ar + en)) throw new Error(`data: spec label of ${k} holds a number`);
@@ -262,10 +265,11 @@ async function dataCode() {
   const C7D = { parts, groups: Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar])), lessons: CAT.map((c) => [c.id, c.track, c.module, c.title_ar, c.title_en, free.has(c.id)]),
     modules: Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar])), sources: SOURCES, facts: FACTS, specs,
     diagrams: fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort() : [],
-    views: views(geo, PC), hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])), tours: await toursData(PC, CAT) };
+    views: views(geo, PC), hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])), tours: await toursData(PC, CAT),
+    hotspots_en: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_en])) };
   // JSON is a JS literal once U+2028/2029 are escaped (an ES2018 string may not hold them); "<" too, so no markup can form in the page
   const json = JSON.stringify(C7D).replace(/[\u2028\u2029<]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-  return header("data", "content/catalog, content/c172/parts (function, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js, site/v2/viewer/tours.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
+  return header("data", "content/catalog, content/c172/parts (function and its English, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js, site/v2/viewer/tours.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
     + `var C7D=${json};\n` + await iife("C7R", 'export * from "./site/v2/render.mjs";');
 }
 

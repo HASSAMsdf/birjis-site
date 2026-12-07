@@ -36,7 +36,7 @@ export function build(e = process.env) {
   const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {}, parts: legacy.parts || {}, parts_en: legacy.parts_en || {} },
     facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),
-    sources: Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])) };   // public (C7D, site-data.js); /api/lesson/1 sends the lesson's own
+    sources: Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }])) };   // public (C7D, site-data.js); /api/lesson/1 sends the lesson's own
   fs.mkdirSync(path.join(ROOT, "build/paid"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "build/paid/content.json"), JSON.stringify(out));
   fs.writeFileSync(path.join(ROOT, "build/paid/ready.json"), JSON.stringify(summarize(out)));   // counts only, read by checkout and /api/sections (R080)
