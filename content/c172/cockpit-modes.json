@@ -139,7 +139,7 @@
    "phase_ar": "التشغيل",
    "phase_en": "Starting engine",
    "step_ar": "الخليط على القطع الكامل في البداية.",
-   "step_en": "Start with the mixture at full idle cutoff."
+   "step_en": "To begin, set the mixture to idle cutoff (pulled all the way out)."
   },
   {
    "panels": [
@@ -163,7 +163,7 @@
    "phase_ar": "التشغيل",
    "phase_en": "Starting engine",
    "step_ar": "لا علامات X حمراء على مؤشرات المحرك، وقراءات النواقل والبطارية ضمن ما تطلبه قائمة POH.",
-   "step_en": "Check that there are no red X marks on the engine indications, and that the bus and battery readings are within what the POH checklist requires."
+   "step_en": "Check that there are no red X marks on the engine indications and that the bus and battery readings are within the values the POH checklist calls for."
   },
   {
    "panels": [
@@ -258,7 +258,7 @@
    "phase_ar": "بعد التشغيل",
    "phase_en": "After starting engine",
    "step_ar": "اضبط مقياس الارتفاع (والاحتياطي) على الضغط المحلي.",
-   "step_en": "Set the altimeter (and the standby altimeter) to the local pressure setting."
+   "step_en": "Set the altimeter (and the standby altimeter) to the local altimeter setting."
   },
   {
    "panels": [
@@ -298,7 +298,7 @@
  "failures": {
   "alt_static": {
    "effect_ar": "مع المصدر البديل (هواء المقصورة أقل ضغطاً): مقياس الارتفاع يقرأ أعلى قليلاً، والسرعة أعلى قليلاً، والـVSI يُظهر صعوداً لحظياً ثم يستقر.",
-   "effect_en": "With the alternate source (cabin air is at a slightly lower pressure): the altimeter reads slightly high, the airspeed reads slightly high, and the VSI shows a momentary climb, then settles."
+   "effect_en": "With the alternate source (cabin air is at a lower pressure): the altimeter reads slightly high, the airspeed reads slightly high, and the VSI shows a momentary climb, then settles."
   },
   "vac": {
    "effect_ar": "فشل الفاكيوم: مؤشر الشفط ينخفض ويظهر تنبيه الفاكيوم، ومؤشرا الموقف والاتجاه يفقدان دقتهما تدريجياً. اعتمد على منسق الانعطاف (كهربائي) والبوصلة والأجهزة الهوائية.",
