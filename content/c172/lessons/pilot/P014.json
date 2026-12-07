@@ -29,7 +29,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "في أول إقلاع للطالب تتجه الطائرة نحو يسار خط المنتصف ما إن يدفع الخانق إلى الأمام. وفي الصعود يرى المدرب مؤشر الانزلاق (Slip/skid indicator) منحرفاً ويقول: «رِجلك اليمنى». ليس في الطائرة عطل؛ هذه ميول طبيعية تنتج عن المروحة (Propeller, ATA 61) وهي تدور بقدرة عالية.\n\nيشرح PHAK في الفصل 5 أربعة أسباب لهذا الميل، نعرضها هنا بكلماتنا ونطبقها على 172S التي يدور محركها {{fact:engine.model}} مروحتها باتجاه عقارب الساعة كما يراها الطيار من مقعده.",
-   "text_en": "On a student's first takeoff, the airplane heads to the left of the centerline as soon as the throttle goes forward. In the climb, the instructor sees the slip/skid indicator off center and says: “Right foot.” Nothing is wrong with the airplane; these are normal tendencies produced by the propeller (ATA 61) turning at high power.\n\nChapter 5 of the PHAK explains four causes of this tendency. We present them here in our own words and apply them to the 172S, whose {{fact:engine.model}} engine turns its propeller clockwise as the pilot sees it from the seat."
+   "text_en": "On a student's first takeoff, the airplane heads to the left of the centerline as soon as the throttle goes forward. In the climb, the instructor sees the slip/skid indicator off center and says: “Right rudder.” Nothing is wrong with the airplane; these are normal tendencies produced by the propeller (ATA 61) turning at high power.\n\nChapter 5 of the PHAK explains four causes of this tendency. We present them here in our own words and apply them to the 172S, whose {{fact:engine.model}} engine turns its propeller clockwise as the pilot sees it from the seat."
   },
   {
    "type": "text",
@@ -187,7 +187,7 @@
    ],
    "answer": 0,
    "explain_ar": "الهواء الملتف حول الجسم يصعد ويضرب الجهة اليسرى للمثبت العمودي، فيتحرك الذيل إلى اليمين والأنف إلى اليسار. ضغط الإطار الأيسر أثر رد فعل العزم، وتغيّر زاوية الشفرة أثر الحمل غير المتماثل.",
-   "explain_en": "The air wrapping around the fuselage rises and strikes the left side of the vertical stabilizer, so the tail moves to the right and the nose to the left. Pressure on the left tire is an effect of torque reaction, and the change in blade angle is an effect of asymmetric loading."
+   "explain_en": "The air wrapping around the fuselage rises and strikes the left side of the vertical stabilizer, so the tail moves to the right and the nose to the left. Pressure on the left tire is an effect of torque reaction, and the change in the descending blade's angle of attack is an effect of asymmetric loading."
   },
   {
    "q_ar": "في أي حالة تكون ميول الانعطاف لليسار في أقل حالاتها؟",

@@ -101,7 +101,7 @@
    "title": "في الهواء المضطرب",
    "title_en": "In turbulent air",
    "text": "إن توقعت اضطراباً شديداً فأبطئ إلى سرعة المناورة المناسبة لوزنك أو أقل منها قليلاً، دون أن تقترب من الانهيار. ثبّت الوضع ودع الارتفاع يتغير قليلاً بدل أن تطارده بحركات كبيرة. القوس الأصفر {{fact:speed.arc_yellow}} فوق {{fact:speed.vno}} للهواء الهادئ فقط، ولا تتجاوز {{fact:speed.vne}} أبداً. وإن وجدت نفسك في نزول حلزوني سريع فخفف القدرة وسوِّ الجناحين أولاً، ثم اسحب بلطف.",
-   "text_en": "If you expect severe turbulence, slow to the maneuvering speed for your weight or slightly below it, without getting close to a stall. Hold the attitude and let the altitude vary a little rather than chasing it with large control movements. The yellow arc, {{fact:speed.arc_yellow}}, above {{fact:speed.vno}}, is for smooth air only; never exceed {{fact:speed.vne}}. If you find yourself in a fast spiral dive, reduce power and level the wings first, then pull back gently."
+   "text_en": "If you expect severe turbulence, slow to the maneuvering speed for your weight or slightly below it, without getting close to a stall. Hold the attitude and let the altitude vary a little rather than chasing it with large control movements. Airspeeds in the yellow arc, {{fact:speed.arc_yellow}}, that is, above {{fact:speed.vno}}, are for smooth air only; never exceed {{fact:speed.vne}}. If you find yourself in a fast spiral dive, reduce power and level the wings first, then pull back gently."
   },
   {
    "type": "check",
