@@ -18,36 +18,54 @@
   "أن يشرح منطق الاستعادة العام وترتيب خطواته ويحيل إلى إجراء POH لطائرته.",
   "أن يطبّق عادات الوقاية: التناسق، والانتباه لزاوية الهجوم، وإعادة المحاولة بدل الشد."
  ],
+ "objectives_en": [
+  "Explain the two conditions required for a spin: a stall and yaw.",
+  "Distinguish a spin from a spiral dive by their signs.",
+  "Recognize the flight situations that lead to a spin, especially the skidding turn near the ground.",
+  "Explain the general recovery logic and the order of its steps, and refer to the procedure in the airplane's own POH.",
+  "Apply the habits of prevention: coordination, attention to the angle of attack, and a go-around instead of pulling harder."
+ ],
  "summary_ar": "ما الدوران اللولبي ولماذا لا يحدث بلا انهيار هوائي وانعراج معاً، وما المواقف التي تقود إليه في دائرة المطار، وكيف يختلف عن النزول الحلزوني، وما منطق الاستعادة العام، مع الإحالة إلى إجراء POH لطائرتك.",
+ "summary_en": "What a spin is and why it cannot happen without a stall and yaw together, which situations in the traffic pattern lead to it, how it differs from a spiral dive, and the general recovery logic, with a reference to the procedure in your airplane's POH.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "الطالب في الضلع الأساسي، والريح تدفعه، فيتأخر الانعطاف ويتجاوز خط المدرج. لا يريد ميلاناً حاداً قرب الأرض، فيضغط دواسة الداخل ليدير الأنف أسرع، ويمسك الجناح بالمقود حتى لا يزيد الميلان، ويسحب قليلاً ليحافظ على الارتفاع. في ثوانٍ قليلة ينهار الجناح الداخلي وتنقلب الطائرة نحوه. على هذا الارتفاع لا يبقى مجال للاستعادة.\n\nلذلك يركز هذا الدرس على الوعي والوقاية قبل الاستعادة. وهو يقابل مهمة الوعي بالدوران اللولبي (Spin) في ACS (Area VII, Task D)، ونعتمد فيه AFH الفصل 5 بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "الطالب في الضلع الأساسي، والريح تدفعه، فيتأخر الانعطاف ويتجاوز خط المدرج. لا يريد ميلاناً حاداً قرب الأرض، فيضغط دواسة الداخل ليدير الأنف أسرع، ويمسك الجناح بالمقود حتى لا يزيد الميلان، ويسحب قليلاً ليحافظ على الارتفاع. في ثوانٍ قليلة ينهار الجناح الداخلي وتنقلب الطائرة نحوه. على هذا الارتفاع لا يبقى مجال للاستعادة.\n\nلذلك يركز هذا الدرس على الوعي والوقاية قبل الاستعادة. وهو يقابل مهمة الوعي بالدوران اللولبي (Spin) في ACS (Area VII, Task D)، ونعتمد فيه AFH الفصل 5 بكلماتنا.",
+   "text_en": "The student is on base leg with the wind pushing the airplane, so the turn starts late and overshoots the runway centerline. Not wanting a steep bank near the ground, the student presses the inside pedal to bring the nose around faster, holds the wing with the control wheel so the bank does not increase, and pulls back a little to hold altitude. Within a few seconds the inside wing stalls and the airplane rolls over toward it. At this height there is no room left to recover.\n\nThat is why this lesson focuses on awareness and prevention before recovery. It corresponds to the spin awareness task in the ACS (Area VII, Task D), and we follow Chapter 5 of the AFH, in our own words."
   },
   {
    "type": "text",
    "heading": "ما الدوران اللولبي؟",
-   "text": "الدوران اللولبي انهيار هوائي (Stall) متفاقم يتحول إلى دوران ذاتي (Autorotation): تنزل الطائرة في مسار لولبي حاد، والجناحان كلاهما منهاران لكن أحدهما أعمق انهياراً من الآخر. الجناح الأعمق انهياراً يصنع رفعاً أقل ومقاومة أكبر، فيبقى هابطاً ومتأخراً، ويستمر الدوران ما لم يتدخل الطيار.\n\nيحتاج الدوران اللولبي شرطين معاً: زاوية هجوم (Angle of attack) فوق الحرجة، وانعراج يجعل أحد الجناحين أعمق انهياراً. لا انهيار يعني لا دوران لولبياً. ولهذا فإن الطيران المتناسق (Coordinated flight) وإبقاء زاوية الهجوم (Angle of attack) تحت الحرجة هما الوقاية الأساسية."
+   "heading_en": "What is a spin?",
+   "text": "الدوران اللولبي انهيار هوائي (Stall) متفاقم يتحول إلى دوران ذاتي (Autorotation): تنزل الطائرة في مسار لولبي حاد، والجناحان كلاهما منهاران لكن أحدهما أعمق انهياراً من الآخر. الجناح الأعمق انهياراً يصنع رفعاً أقل ومقاومة أكبر، فيبقى هابطاً ومتأخراً، ويستمر الدوران ما لم يتدخل الطيار.\n\nيحتاج الدوران اللولبي شرطين معاً: زاوية هجوم (Angle of attack) فوق الحرجة، وانعراج يجعل أحد الجناحين أعمق انهياراً. لا انهيار يعني لا دوران لولبياً. ولهذا فإن الطيران المتناسق (Coordinated flight) وإبقاء زاوية الهجوم (Angle of attack) تحت الحرجة هما الوقاية الأساسية.",
+   "text_en": "A spin is an aggravated stall that turns into autorotation: the airplane descends in a steep corkscrew path, with both wings stalled but one more deeply stalled than the other. The more deeply stalled wing produces less lift and more drag, so it stays down and lags behind, and the rotation continues unless the pilot intervenes.\n\nA spin needs two conditions together: an angle of attack above the critical angle, and yaw that makes one wing more deeply stalled. No stall means no spin. That is why coordinated flight and keeping the angle of attack below the critical angle are the basic prevention."
   },
   {
    "type": "text",
    "heading": "مراحله وتمييزه من النزول الحلزوني",
-   "text": "يقسم AFH الدوران اللولبي إلى مراحل: الدخول حين يجتمع الانهيار والانعراج، ثم مرحلة البداية التي لم يستقر فيها الدوران بعد، ثم المرحلة المتطورة التي يستقر فيها معدل الدوران والسرعة ومعدل النزول، ثم الاستعادة. الاستعادة أسهل وأسرع كلما بدأت مبكراً، وأفضل منها ألا تصل إليه أصلاً.\n\nلا تخلط بينه وبين النزول الحلزوني (Spiral dive). في النزول الحلزوني الجناح غير منهار، والطائرة في انعطاف حاد بأنف منخفض، والسرعة ترتفع بسرعة نحو الخط الأحمر. أما في الدوران اللولبي فالسرعة تبقى منخفضة قرب سرعة الانهيار. علاج النزول الحلزوني تخفيف القدرة وتسوية الجناحين ثم السحب بلطف، وهذا مختلف عن علاج الدوران اللولبي."
+   "heading_en": "Its phases, and how to tell it from a spiral dive",
+   "text": "يقسم AFH الدوران اللولبي إلى مراحل: الدخول حين يجتمع الانهيار والانعراج، ثم مرحلة البداية التي لم يستقر فيها الدوران بعد، ثم المرحلة المتطورة التي يستقر فيها معدل الدوران والسرعة ومعدل النزول، ثم الاستعادة. الاستعادة أسهل وأسرع كلما بدأت مبكراً، وأفضل منها ألا تصل إليه أصلاً.\n\nلا تخلط بينه وبين النزول الحلزوني (Spiral dive). في النزول الحلزوني الجناح غير منهار، والطائرة في انعطاف حاد بأنف منخفض، والسرعة ترتفع بسرعة نحو الخط الأحمر. أما في الدوران اللولبي فالسرعة تبقى منخفضة قرب سرعة الانهيار. علاج النزول الحلزوني تخفيف القدرة وتسوية الجناحين ثم السحب بلطف، وهذا مختلف عن علاج الدوران اللولبي.",
+   "text_en": "The AFH divides the spin into phases: the entry, when the stall and the yaw come together; then the incipient phase, in which the rotation has not yet stabilized; then the developed phase, in which the rotation rate, the airspeed and the descent rate stabilize; and then the recovery. The earlier the recovery begins, the easier and quicker it is, and better still is never getting there at all.\n\nDo not confuse it with a spiral dive. In a spiral dive the wing is not stalled: the airplane is in a steep turn with the nose low, and the airspeed rises quickly toward the red line. In a spin, by contrast, the airspeed stays low, near the stall speed. The cure for a spiral dive is to reduce power, level the wings and then pull back gently, which is different from the cure for a spin."
   },
   {
    "type": "text",
    "heading": "المواقف التي تقود إليه",
-   "text": "الانعطاف المنزلق نحو الخارج (Skid) قرب الأرض: دواسة زائدة في جهة الانعطاف، ومقود معاكس يمنع زيادة الميلان، وسحب للمقود. الانهيار في هذه الحالة انهيار متقاطع الأوامر (Cross-controlled stall)، وفيه ينهار الجناح الداخلي أولاً فتنقلب الطائرة نحو داخل الانعطاف بسرعة. أما الانزلاق نحو الداخل (Slip) قرب الانهيار، بدواسة معاكسة لجهة الميلان، فيذكر AFH أنه يميل إلى قلب الطائرة نحو الجناح العلوي بعنف أقل، لكنه ليس آمناً أيضاً.\n\nومن المواقف الأخرى: الانعطاف أثناء الصعود بعد الإقلاع بدواسة يمنى غير كافية، وإعادة المحاولة (Go-around) بالقدرة الكاملة والأنف يرتفع دون تصحيح الانعراج (الدرس P014)، وتشتت الانتباه بالنظر إلى طائرة أخرى أو هدف على الأرض أو بالراديو. ويزيد الخطر مركز ثقل (Center of gravity) خلفي، لأنه يجعل الاستعادة أصعب (الدرس P012)."
+   "heading_en": "Situations that lead to it",
+   "text": "الانعطاف المنزلق نحو الخارج (Skid) قرب الأرض: دواسة زائدة في جهة الانعطاف، ومقود معاكس يمنع زيادة الميلان، وسحب للمقود. الانهيار في هذه الحالة انهيار متقاطع الأوامر (Cross-controlled stall)، وفيه ينهار الجناح الداخلي أولاً فتنقلب الطائرة نحو داخل الانعطاف بسرعة. أما الانزلاق نحو الداخل (Slip) قرب الانهيار، بدواسة معاكسة لجهة الميلان، فيذكر AFH أنه يميل إلى قلب الطائرة نحو الجناح العلوي بعنف أقل، لكنه ليس آمناً أيضاً.\n\nومن المواقف الأخرى: الانعطاف أثناء الصعود بعد الإقلاع بدواسة يمنى غير كافية، وإعادة المحاولة (Go-around) بالقدرة الكاملة والأنف يرتفع دون تصحيح الانعراج (الدرس P014)، وتشتت الانتباه بالنظر إلى طائرة أخرى أو هدف على الأرض أو بالراديو. ويزيد الخطر مركز ثقل (Center of gravity) خلفي، لأنه يجعل الاستعادة أصعب (الدرس P012).",
+   "text_en": "The skidding turn near the ground: too much rudder in the direction of the turn, opposite aileron to stop the bank from increasing, and back pressure on the control wheel. A stall in this condition is a cross-controlled stall, in which the inside wing stalls first and the airplane rolls quickly toward the inside of the turn. As for a slip near the stall, with rudder opposite to the bank, the AFH notes that it tends to roll the airplane toward the high wing, less violently, but it is not safe either.\n\nOther situations: a climbing turn after takeoff with not enough right rudder; a go-around at full power with the nose rising and the yaw left uncorrected (lesson P014); and distraction, from looking at another airplane or a target on the ground, or from the radio. An aft center of gravity increases the risk, because it makes recovery harder (lesson P012)."
   },
   {
    "type": "diagram",
    "diagram": "turn_coordinator",
-   "caption": "منسّق الانعطاف: الطائرة الرمزية تدل على جهة الدوران، أما الكرة فقد لا تدل عليها في الدوران اللولبي."
+   "caption": "منسّق الانعطاف: الطائرة الرمزية تدل على جهة الدوران، أما الكرة فقد لا تدل عليها في الدوران اللولبي.",
+   "caption_en": "Turn coordinator: the miniature airplane shows the direction of rotation, but the ball may not show it in a spin."
   },
   {
    "type": "steps",
    "title": "منطق الاستعادة العام (اتبع إجراء POH لطائرتك ومدربك)",
+   "title_en": "General recovery logic (follow your airplane's POH procedure and your instructor)",
    "items": [
     "الخانق إلى الحد الأدنى: القدرة قد تجعل الدوران أكثر استواءً وأصعب استعادة.",
     "الجنيحان في الوسط: حركتهما في الدوران قد تزيده سوءاً.",
@@ -55,16 +73,27 @@
     "دفع المقود بحزم إلى ما بعد الوسط لكسر الانهيار، أي لتقليل زاوية الهجوم.",
     "حين يتوقف الدوران أعد الدواسات إلى الوسط.",
     "اسحب بلطف للخروج من النزول، دون أن تتجاوز حد معامل الحمل (الدرس P015) أو {{fact:speed.vne}}."
+   ],
+   "items_en": [
+    "Throttle to idle: power can flatten the spin and make recovery harder.",
+    "Ailerons neutral: moving them during the spin can make it worse.",
+    "Full rudder opposite to the direction of rotation, and hold it.",
+    "Move the control wheel briskly forward past neutral to break the stall, that is, to reduce the angle of attack.",
+    "When the rotation stops, neutralize the rudder pedals.",
+    "Pull back gently to recover from the dive, without exceeding the load factor limit (lesson P015) or {{fact:speed.vne}}."
    ]
   },
   {
    "type": "text",
    "heading": "جهة الدوران والأدوات في القمرة",
-   "text": "تحتاج جهة الدوران لتختار الدواسة الصحيحة. يذكر AFH أن الطائرة الرمزية في منسّق الانعطاف أو إبرة الانعطاف تدل على الجهة، أما الكرة فقد تشير إلى أي جهة حسب موقع الجهاز في الطائرة، فلا تعتمد عليها. وفي شاشة الطيران بنظام G1000 NXi-style يظهر مؤشر معدل الانعطاف أعلى مؤشر الوضع الأفقي، ومع ذلك انظر أيضاً إلى دوران الأرض أمامك.\n\nوفي الوقاية استعمل ما يعطيك إنذاراً مبكراً: منبّه الانهيار، ومؤشر زاوية الهجوم في الطائرات منذ {{fact:cockpit.aoa_since}}، ومؤشر الانزلاق (Slip/skid indicator) في الوسط."
+   "heading_en": "Direction of rotation and the cockpit instruments",
+   "text": "تحتاج جهة الدوران لتختار الدواسة الصحيحة. يذكر AFH أن الطائرة الرمزية في منسّق الانعطاف أو إبرة الانعطاف تدل على الجهة، أما الكرة فقد تشير إلى أي جهة حسب موقع الجهاز في الطائرة، فلا تعتمد عليها. وفي شاشة الطيران بنظام G1000 NXi-style يظهر مؤشر معدل الانعطاف أعلى مؤشر الوضع الأفقي، ومع ذلك انظر أيضاً إلى دوران الأرض أمامك.\n\nوفي الوقاية استعمل ما يعطيك إنذاراً مبكراً: منبّه الانهيار، ومؤشر زاوية الهجوم في الطائرات منذ {{fact:cockpit.aoa_since}}، ومؤشر الانزلاق (Slip/skid indicator) في الوسط.",
+   "text_en": "You need the direction of rotation to choose the correct pedal. The AFH notes that the miniature airplane of the turn coordinator, or the turn needle, shows the direction, whereas the ball may point either way depending on where the instrument is installed in the airplane, so do not rely on it. On a G1000 NXi-style primary flight display, the turn rate indicator appears at the top of the horizontal situation indicator; even so, also look at the ground rotating in front of you.\n\nFor prevention, use whatever gives you an early warning: the stall warning, the angle of attack indicator in airplanes since {{fact:cockpit.aoa_since}}, and the slip/skid indicator kept centered."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الوضع الأفقي ومؤشر زاوية الهجوم والخانق",
+   "label_en": "Show in the cockpit: the attitude indicator, the horizontal situation indicator, the angle of attack indicator and the throttle",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -76,6 +105,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: منسّق الانعطاف",
+   "label_en": "On the analog panel: the turn coordinator",
    "panel": "classic",
    "hotspots": [
     "turn_coordinator"
@@ -84,6 +114,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دفة الاتجاه ودفة الارتفاع والجنيحان",
+   "label_en": "Show on the airplane: the rudder, the elevator and the ailerons",
    "parts": [
     "rudder",
     "elevator",
@@ -95,17 +126,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "هذا درس وعي لا تدريب على الدخول",
-   "text": "لا تحاول دخول دوران لولبي للتجربة بناءً على هذا الدرس. أي تدريب عملي يكون مع مدرب مؤهل وفق تعليماته وأنظمة سلطة الطيران في بلدك. وفي دائرة المطار القاعدة واحدة: إن تجاوزت خط المدرج فلا تشد الانعطاف بالدواسة ولا تسحب المقود؛ صحّح بلطف أو أعد المحاولة (Go-around)."
+   "title_en": "This is an awareness lesson, not training in spin entry",
+   "text": "لا تحاول دخول دوران لولبي للتجربة بناءً على هذا الدرس. أي تدريب عملي يكون مع مدرب مؤهل وفق تعليماته وأنظمة سلطة الطيران في بلدك. وفي دائرة المطار القاعدة واحدة: إن تجاوزت خط المدرج فلا تشد الانعطاف بالدواسة ولا تسحب المقود؛ صحّح بلطف أو أعد المحاولة (Go-around).",
+   "text_en": "Do not try to enter a spin as an experiment based on this lesson. Any practical training is done with a qualified instructor, according to their instructions and the regulations of your country's civil aviation authority. In the traffic pattern the rule is the same: if you overshoot the runway centerline, do not tighten the turn with rudder and do not pull the control wheel back; correct gently or go around."
   },
   {
    "type": "check",
    "q_ar": "طائرتك تدور وتنزل بسرعة، وشريط السرعة يرتفع بسرعة نحو القوس الأصفر. هل هذا دوران لولبي؟",
-   "a_ar": "على الأرجح لا؛ ارتفاع السرعة علامة النزول الحلزوني لأن الجناح غير منهار. العلاج: خفف القدرة، وسوِّ الجناحين، ثم اسحب بلطف دون تجاوز الحدود."
+   "q_en": "Your airplane is rotating and descending fast, and the airspeed tape is rising quickly toward the yellow arc. Is this a spin?",
+   "a_ar": "على الأرجح لا؛ ارتفاع السرعة علامة النزول الحلزوني لأن الجناح غير منهار. العلاج: خفف القدرة، وسوِّ الجناحين، ثم اسحب بلطف دون تجاوز الحدود.",
+   "a_en": "Most likely not; rising airspeed is the sign of a spiral dive, because the wing is not stalled. The cure: reduce power, level the wings, then pull back gently without exceeding the limits."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الدوران اللولبي يحتاج انهياراً وانعراجاً معاً، وأخطره ما يبدأ من انعطاف منزلق قرب الأرض. الوقاية أسهل بكثير من الاستعادة: طيران متناسق، وزاوية هجوم تحت الحرجة، وإعادة محاولة بدل الشد. وإن حدث فالمنطق العام: القدرة إلى الحد الأدنى، والجنيحان في الوسط، ودواسة كاملة عكس الدوران، والمقود إلى الأمام، ثم خروج لطيف. والإجراء الخاص بطائرتك تجده في POH."
+   "heading_en": "Summary",
+   "text": "الدوران اللولبي يحتاج انهياراً وانعراجاً معاً، وأخطره ما يبدأ من انعطاف منزلق قرب الأرض. الوقاية أسهل بكثير من الاستعادة: طيران متناسق، وزاوية هجوم تحت الحرجة، وإعادة محاولة بدل الشد. وإن حدث فالمنطق العام: القدرة إلى الحد الأدنى، والجنيحان في الوسط، ودواسة كاملة عكس الدوران، والمقود إلى الأمام، ثم خروج لطيف. والإجراء الخاص بطائرتك تجده في POH.",
+   "text_en": "A spin needs a stall and yaw together, and the most dangerous ones start from a skidding turn near the ground. Prevention is much easier than recovery: coordinated flight, an angle of attack below the critical angle, and a go-around instead of pulling harder. If a spin does happen, the general logic is: power to idle, ailerons neutral, full rudder opposite to the rotation, control wheel forward, then a gentle recovery from the dive. The procedure for your specific airplane is in its POH."
   }
  ],
  "key_terms": [
@@ -142,58 +179,98 @@
  "quiz": [
   {
    "q_ar": "ما الشرطان اللازمان معاً لحدوث الدوران اللولبي؟",
+   "q_en": "What two conditions together are required for a spin?",
    "choices_ar": [
     "سرعة عالية وميلان حاد",
     "قدرة كاملة وقلّابات نازلة",
     "انهيار هوائي وانعراج يجعل أحد الجناحين أعمق انهياراً",
     "مركز ثقل أمامي ووزن كبير"
    ],
+   "choices_en": [
+    "High airspeed and a steep bank",
+    "Full power and extended flaps",
+    "A stall, and yaw that makes one wing more deeply stalled",
+    "A forward center of gravity and a high weight"
+   ],
    "answer": 2,
-   "explain_ar": "الدوران اللولبي انهيار متفاقم يتحول إلى دوران ذاتي، ولا يحدث بلا انهيار. والانعراج يجعل جناحاً أعمق انهياراً من الآخر فيبدأ الدوران. السرعة العالية والميلان الحاد أقرب إلى النزول الحلزوني."
+   "explain_ar": "الدوران اللولبي انهيار متفاقم يتحول إلى دوران ذاتي، ولا يحدث بلا انهيار. والانعراج يجعل جناحاً أعمق انهياراً من الآخر فيبدأ الدوران. السرعة العالية والميلان الحاد أقرب إلى النزول الحلزوني.",
+   "explain_en": "A spin is an aggravated stall that turns into autorotation, and it cannot happen without a stall. Yaw makes one wing more deeply stalled than the other, and the rotation begins. High airspeed and a steep bank point more toward a spiral dive."
   },
   {
    "q_ar": "طائرتك تدور وتنزل، والسرعة منخفضة قرب سرعة الانهيار وتبقى كذلك. ما الأرجح؟",
+   "q_en": "Your airplane is rotating and descending, and the airspeed is low, near the stall speed, and stays there. What is most likely?",
    "choices_ar": [
     "دوران لولبي",
     "نزول حلزوني",
     "انعطاف متناسق عادي",
     "انزلاق أمامي للهبوط"
    ],
+   "choices_en": [
+    "A spin",
+    "A spiral dive",
+    "A normal coordinated turn",
+    "A forward slip for landing"
+   ],
    "answer": 0,
-   "explain_ar": "في الدوران اللولبي تبقى السرعة منخفضة لأن الجناح منهار. في النزول الحلزوني ترتفع السرعة بسرعة، وفي الانعطاف المتناسق والانزلاق الأمامي لا يوجد دوران ذاتي."
+   "explain_ar": "في الدوران اللولبي تبقى السرعة منخفضة لأن الجناح منهار. في النزول الحلزوني ترتفع السرعة بسرعة، وفي الانعطاف المتناسق والانزلاق الأمامي لا يوجد دوران ذاتي.",
+   "explain_en": "In a spin the airspeed stays low because the wing is stalled. In a spiral dive the airspeed rises quickly, and in a coordinated turn or a forward slip there is no autorotation."
   },
   {
    "q_ar": "في الانعطاف من الضلع الأساسي إلى الاقتراب النهائي تجاوزت خط المدرج. أي تصرف يقود مباشرة إلى انهيار متقاطع الأوامر؟",
+   "q_en": "In the turn from base leg to final approach, you overshot the runway centerline. Which action leads directly to a cross-controlled stall?",
    "choices_ar": [
     "زيادة الميلان قليلاً مع التناسق ومراقبة السرعة",
     "إعادة المحاولة والدخول من جديد",
     "قبول التجاوز والتصحيح بلطف بعد الانعطاف",
     "ضغط دواسة الداخل بقوة مع مقود معاكس وسحب المقود"
    ],
+   "choices_en": [
+    "Increasing the bank slightly while staying coordinated and watching the airspeed",
+    "Going around and setting up again",
+    "Accepting the overshoot and correcting gently after the turn",
+    "Pressing the inside pedal hard with opposite aileron and back pressure on the control wheel"
+   ],
    "answer": 3,
-   "explain_ar": "الدواسة الزائدة في جهة الانعطاف مع المقود المعاكس والسحب تصنع انعطافاً منزلقاً بزاوية هجوم مرتفعة، فينهار الجناح الداخلي أولاً وتنقلب الطائرة نحوه. الخيارات الأخرى تحافظ على التناسق أو تزيل الخطر."
+   "explain_ar": "الدواسة الزائدة في جهة الانعطاف مع المقود المعاكس والسحب تصنع انعطافاً منزلقاً بزاوية هجوم مرتفعة، فينهار الجناح الداخلي أولاً وتنقلب الطائرة نحوه. الخيارات الأخرى تحافظ على التناسق أو تزيل الخطر.",
+   "explain_en": "Too much rudder toward the turn, with opposite aileron and back pressure, creates a skidding turn at a high angle of attack, so the inside wing stalls first and the airplane rolls toward it. The other choices keep the airplane coordinated or remove the danger."
   },
   {
    "q_ar": "في منطق الاستعادة العام، لماذا يُدفع المقود إلى ما بعد الوسط بعد دواسة دفة الاتجاه المعاكسة؟",
+   "q_en": "In the general recovery logic, why is the control wheel moved forward past neutral after the opposite rudder?",
    "choices_ar": [
     "لزيادة السرعة فوق الخط الأحمر بسرعة",
     "لتقليل زاوية الهجوم تحت الحرجة فيعود الجناحان إلى الطيران",
     "لرفع الجناح الهابط مباشرة",
     "لتشغيل منبّه الانهيار"
    ],
+   "choices_en": [
+    "To get the airspeed above the red line quickly",
+    "To reduce the angle of attack below the critical angle so both wings fly again",
+    "To raise the dropping wing directly",
+    "To activate the stall warning"
+   ],
    "answer": 1,
-   "explain_ar": "الدواسة المعاكسة توقف الانعراج الذي يغذي الدوران، ودفع المقود يكسر الانهيار بتقليل زاوية الهجوم. وبعد توقف الدوران تخرج من النزول بلطف دون تجاوز الحدود."
+   "explain_ar": "الدواسة المعاكسة توقف الانعراج الذي يغذي الدوران، ودفع المقود يكسر الانهيار بتقليل زاوية الهجوم. وبعد توقف الدوران تخرج من النزول بلطف دون تجاوز الحدود.",
+   "explain_en": "The opposite rudder stops the yaw that feeds the rotation, and moving the control wheel forward breaks the stall by reducing the angle of attack. After the rotation stops, you recover from the dive gently without exceeding the limits."
   },
   {
    "q_ar": "كيف تحدد جهة الدوران اللولبي لتختار الدواسة الصحيحة؟",
+   "q_en": "How do you determine the direction of a spin so you can choose the correct pedal?",
    "choices_ar": [
     "من كرة الانزلاق: تضغط الدواسة في جهتها",
     "من مؤشر السرعة",
     "من مقياس الارتفاع",
     "من الطائرة الرمزية في منسّق الانعطاف أو مؤشر معدل الانعطاف ومن دوران الأرض أمامك"
    ],
+   "choices_en": [
+    "From the ball: press the pedal on its side",
+    "From the airspeed indicator",
+    "From the altimeter",
+    "From the miniature airplane of the turn coordinator or the turn rate indicator, and from the ground rotating in front of you"
+   ],
    "answer": 3,
-   "explain_ar": "الطائرة الرمزية أو إبرة الانعطاف ومؤشر معدل الانعطاف تدل على جهة الدوران، وكذلك منظر الأرض. أما الكرة فقد تشير إلى أي جهة في الدوران اللولبي حسب موقع الجهاز، فلا يُعتمد عليها هنا."
+   "explain_ar": "الطائرة الرمزية أو إبرة الانعطاف ومؤشر معدل الانعطاف تدل على جهة الدوران، وكذلك منظر الأرض. أما الكرة فقد تشير إلى أي جهة في الدوران اللولبي حسب موقع الجهاز، فلا يُعتمد عليها هنا.",
+   "explain_en": "The miniature airplane or the turn needle, and the turn rate indicator, show the direction of rotation, and so does the view of the ground. The ball, however, may point either way in a spin depending on where the instrument is installed, so it is not relied on here."
   }
  ],
  "sources": [

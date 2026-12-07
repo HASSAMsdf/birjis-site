@@ -16,157 +16,290 @@
   "أن يتعرّف على علامات اقتراب الانهيار في 172S: المنبّه ومؤشر زاوية الهجوم وارتخاء الأوامر.",
   "أن يطبّق منطق الاستعادة الذي يبدأ دائماً بتقليل زاوية الهجوم."
  ],
+ "objectives_en": [
+  "Define the angle of attack and distinguish it from the pitch attitude and from the flight path angle.",
+  "Explain how lift changes with the angle of attack, the airspeed and the air density.",
+  "Explain why a stall happens at a critical angle of attack, at any airspeed and in any pitch attitude.",
+  "Recognize the signs of an approaching stall in the 172S: the stall warning, the angle of attack indicator and mushy controls.",
+  "Apply the recovery logic, which always begins by reducing the angle of attack."
+ ],
  "summary_ar": "ما زاوية الهجوم وكيف تصنع الرفع، ولماذا ينهار الجناح عند زاوية حرجة بأي سرعة أو وضع، وكيف تتعرف في سيسنا 172S على اقتراب الانهيار الهوائي وتستعيد منه بتقليل زاوية الهجوم أولاً.",
+ "summary_en": "What the angle of attack is and how it creates lift, why the wing stalls at a critical angle at any airspeed or attitude, and how to recognize an approaching stall in the Cessna 172S and recover from it by reducing the angle of attack first.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في الانعطاف الأخير نحو المدرج، بسرعة منخفضة وقريباً من الأرض، يسحب الطيار المقود قليلاً حتى لا يتجاوز خط المنتصف. الأنف لا يبدو مرتفعاً، والسرعة ليست أقل كثيراً من المعتاد، ومع ذلك يهتز الجناح فجأة ويميل. ما حدث ليس «نقص سرعة» فقط، بل تجاوز لزاوية الهجوم الحرجة (Critical angle of attack).\n\nفهم زاوية الهجوم (Angle of attack) هو مفتاح فهم الانهيار الهوائي (Stall). نبني هنا على القوى الأربع في الدرس P010، ونعتمد شرح كتاب PHAK في الفصلين 4 و5 بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الانعطاف الأخير نحو المدرج، بسرعة منخفضة وقريباً من الأرض، يسحب الطيار المقود قليلاً حتى لا يتجاوز خط المنتصف. الأنف لا يبدو مرتفعاً، والسرعة ليست أقل كثيراً من المعتاد، ومع ذلك يهتز الجناح فجأة ويميل. ما حدث ليس «نقص سرعة» فقط، بل تجاوز لزاوية الهجوم الحرجة (Critical angle of attack).\n\nفهم زاوية الهجوم (Angle of attack) هو مفتاح فهم الانهيار الهوائي (Stall). نبني هنا على القوى الأربع في الدرس P010، ونعتمد شرح كتاب PHAK في الفصلين 4 و5 بكلماتنا.",
+   "text_en": "In the final turn toward the runway, at low airspeed and close to the ground, the pilot pulls the control wheel back a little so as not to overshoot the centerline. The nose does not look high, and the airspeed is not much lower than usual, yet the wing suddenly shudders and drops. What happened is not just “too little airspeed”: the critical angle of attack was exceeded.\n\nUnderstanding the angle of attack is the key to understanding the stall. Here we build on the four forces of lesson P010, and we follow the explanation in Chapters 4 and 5 of the PHAK, in our own words."
   },
   {
    "type": "text",
    "heading": "ما زاوية الهجوم؟",
-   "text": "خط الوتر (Chord line) خط مستقيم وهمي يصل الحافة الأمامية للجناح بحافته الخلفية. والريح النسبية (Relative wind) هي تيار الهواء كما يراه الجناح: موازية لمسار الطيران ومعاكسة له في الاتجاه. وزاوية الهجوم هي الزاوية بين خط الوتر والريح النسبية.\n\nلا تخلط بينها وبين وضع الأنف الذي تراه على الأفق. في الصعود قد يكون الأنف مرتفعاً وزاوية الهجوم معتدلة، لأن المسار نفسه يتجه إلى الأعلى. وفي النزول البطيء قد يكون الأنف قريباً من الأفق وزاوية الهجوم كبيرة، لأن الطائرة تهبط فتأتي الريح النسبية من الأسفل. لذلك يمكن أن يحدث الانهيار بأي وضع للأنف."
+   "heading_en": "What is the angle of attack?",
+   "text": "خط الوتر (Chord line) خط مستقيم وهمي يصل الحافة الأمامية للجناح بحافته الخلفية. والريح النسبية (Relative wind) هي تيار الهواء كما يراه الجناح: موازية لمسار الطيران ومعاكسة له في الاتجاه. وزاوية الهجوم هي الزاوية بين خط الوتر والريح النسبية.\n\nلا تخلط بينها وبين وضع الأنف الذي تراه على الأفق. في الصعود قد يكون الأنف مرتفعاً وزاوية الهجوم معتدلة، لأن المسار نفسه يتجه إلى الأعلى. وفي النزول البطيء قد يكون الأنف قريباً من الأفق وزاوية الهجوم كبيرة، لأن الطائرة تهبط فتأتي الريح النسبية من الأسفل. لذلك يمكن أن يحدث الانهيار بأي وضع للأنف.",
+   "text_en": "The chord line is an imaginary straight line joining the leading edge of the wing to its trailing edge. The relative wind is the airflow as the wing meets it: parallel to the flight path and opposite to it in direction. The angle of attack is the angle between the chord line and the relative wind.\n\nDo not confuse it with the pitch attitude, the position of the nose you see against the horizon. In a climb the nose may be high while the angle of attack is moderate, because the flight path itself points upward. In a slow descent the nose may be close to the horizon while the angle of attack is large, because the airplane is sinking and the relative wind comes from below. That is why a stall can happen in any pitch attitude."
   },
   {
    "type": "diagram",
    "diagram": "airfoil_aoa",
-   "caption": "مقطع الجناح: خط الوتر والريح النسبية، وزاوية الهجوم بينهما."
+   "caption": "مقطع الجناح: خط الوتر والريح النسبية، وزاوية الهجوم بينهما.",
+   "caption_en": "Wing section: the chord line and the relative wind, with the angle of attack between them."
   },
   {
    "type": "text",
    "heading": "كيف يصنع الجناح الرفع؟",
-   "text": "تنشأ قوة الرفع (Lift) من فرق الضغط بين سطحي الجناح ومن توجيهه للهواء نحو الأسفل. ويشرح PHAK أنها تعتمد على كثافة الهواء، ومساحة الجناح، ومربع السرعة، ومعامل الرفع الذي تحدده زاوية الهجوم وشكل المقطع والقلّابات (Flaps, ATA 27). معنى «مربع السرعة»: إذا تضاعفت السرعة صار الرفع أربعة أضعاف عند زاوية الهجوم نفسها.\n\nفي الطيران المستوي يساوي الرفع الوزن تقريباً. فإذا أبطأت عوّضت نقص السرعة بزيادة زاوية الهجوم: تسحب المقود قليلاً فيرتفع معامل الرفع. وإذا أسرعت احتجت زاوية أصغر. هكذا ترتبط السرعة بزاوية الهجوم: لكل سرعة، بوزن معين وفي طيران مستوٍ، زاوية هجوم مناسبة."
+   "heading_en": "How does the wing create lift?",
+   "text": "تنشأ قوة الرفع (Lift) من فرق الضغط بين سطحي الجناح ومن توجيهه للهواء نحو الأسفل. ويشرح PHAK أنها تعتمد على كثافة الهواء، ومساحة الجناح، ومربع السرعة، ومعامل الرفع الذي تحدده زاوية الهجوم وشكل المقطع والقلّابات (Flaps, ATA 27). معنى «مربع السرعة»: إذا تضاعفت السرعة صار الرفع أربعة أضعاف عند زاوية الهجوم نفسها.\n\nفي الطيران المستوي يساوي الرفع الوزن تقريباً. فإذا أبطأت عوّضت نقص السرعة بزيادة زاوية الهجوم: تسحب المقود قليلاً فيرتفع معامل الرفع. وإذا أسرعت احتجت زاوية أصغر. هكذا ترتبط السرعة بزاوية الهجوم: لكل سرعة، بوزن معين وفي طيران مستوٍ، زاوية هجوم مناسبة.",
+   "text_en": "Lift comes from the pressure difference between the two surfaces of the wing and from the wing turning the air downward. The PHAK explains that it depends on air density, wing area, the square of the airspeed and the lift coefficient, which is set by the angle of attack, the shape of the airfoil and the flaps (ATA 27). “The square of the airspeed” means that if the airspeed doubles, lift becomes four times as great at the same angle of attack.\n\nIn level flight, lift roughly equals weight. So if you slow down, you make up for the lost airspeed with a higher angle of attack: you ease the control wheel back and the lift coefficient rises. If you speed up, you need a smaller angle. This is how airspeed is tied to the angle of attack: for each airspeed, at a given weight and in level flight, there is a matching angle of attack."
   },
   {
    "type": "text",
    "heading": "الزاوية الحرجة والانهيار",
-   "text": "يزداد معامل الرفع مع زاوية الهجوم حتى حدّ اسمه زاوية الهجوم الحرجة (Critical angle of attack). بعده لا يبقى الهواء ملتصقاً بالسطح العلوي، فينفصل ويضطرب، فينخفض الرفع بسرعة وتزداد المقاومة. هذا هو الانهيار الهوائي.\n\nالنقطة الأهم: للجناح بتهيئة معينة زاوية حرجة واحدة، لا سرعة انهيار واحدة. السرعة التي يحدث عندها الانهيار تتغير مع الوزن، ومعامل الحمل في الانعطاف، وموقع مركز الثقل (Center of gravity)، ووضع القلّابات، والقدرة. فقد تنهار الطائرة بسرعة أعلى من المكتوب في الدليل إن كانت في انعطاف حاد أو ثقيلة، وقد تنهار والأنف منخفض.\n\nوكثير من أجنحة طائرات التدريب مصمم بحيث يبدأ الانفصال قرب جذر الجناح ثم يتقدم نحو الطرف، فيبقى الجُنيح (Aileron, ATA 27) فعالاً في بداية الانهيار. لكن هذا لا يمنع جناحاً من أن ينهار قبل الآخر إن كانت الطائرة غير متناسقة."
+   "heading_en": "The critical angle and the stall",
+   "text": "يزداد معامل الرفع مع زاوية الهجوم حتى حدّ اسمه زاوية الهجوم الحرجة (Critical angle of attack). بعده لا يبقى الهواء ملتصقاً بالسطح العلوي، فينفصل ويضطرب، فينخفض الرفع بسرعة وتزداد المقاومة. هذا هو الانهيار الهوائي.\n\nالنقطة الأهم: للجناح بتهيئة معينة زاوية حرجة واحدة، لا سرعة انهيار واحدة. السرعة التي يحدث عندها الانهيار تتغير مع الوزن، ومعامل الحمل في الانعطاف، وموقع مركز الثقل (Center of gravity)، ووضع القلّابات، والقدرة. فقد تنهار الطائرة بسرعة أعلى من المكتوب في الدليل إن كانت في انعطاف حاد أو ثقيلة، وقد تنهار والأنف منخفض.\n\nوكثير من أجنحة طائرات التدريب مصمم بحيث يبدأ الانفصال قرب جذر الجناح ثم يتقدم نحو الطرف، فيبقى الجُنيح (Aileron, ATA 27) فعالاً في بداية الانهيار. لكن هذا لا يمنع جناحاً من أن ينهار قبل الآخر إن كانت الطائرة غير متناسقة.",
+   "text_en": "The lift coefficient increases with the angle of attack up to a limit called the critical angle of attack. Beyond it, the air no longer stays attached to the upper surface; it separates and becomes turbulent, so lift drops quickly and drag increases. This is the stall.\n\nThe key point: a wing in a given configuration has one critical angle, not one stall speed. The airspeed at which the stall happens changes with weight, with the load factor in a turn, with the position of the center of gravity, with the flap setting and with power. So the airplane can stall at an airspeed higher than the one written in the manual if it is in a steep turn or heavy, and it can stall with the nose low.\n\nThe wings of many training airplanes are designed so that the separation begins near the wing root and then moves toward the tip, so the aileron (ATA 27) stays effective at the start of the stall. But this does not prevent one wing from stalling before the other if the airplane is uncoordinated."
   },
   {
    "type": "diagram",
    "diagram": "stall_progression",
-   "caption": "تقدّم الانهيار: انفصال الهواء يبدأ قرب الجذر ثم يمتد نحو الطرف كلما زادت زاوية الهجوم."
+   "caption": "تقدّم الانهيار: انفصال الهواء يبدأ قرب الجذر ثم يمتد نحو الطرف كلما زادت زاوية الهجوم.",
+   "caption_en": "Stall progression: airflow separation begins near the root and spreads toward the tip as the angle of attack increases."
   },
   {
    "type": "text",
    "heading": "علامات اقتراب الانهيار في 172S",
-   "text": "في 172S منبّه انهيار يعمل بالهواء: فتحة صغيرة في الحافة الأمامية للجناح الأيسر تتصل ببوق قرب أعلى الزجاج الأمامي، فيصدر صوتاً حين تقترب زاوية الهجوم من الحرجة. وفي الطائرات منذ {{fact:cockpit.aoa_since}} مؤشر زاوية هجوم استشاري يريك الهامش الباقي. وتفصيل المنبّه في الدرس P025.\n\nلا تنتظر المنبّه وحده. العلامات الأخرى: أوامر رخوة تحتاج حركة أكبر للأثر نفسه، وصوت ريح أهدأ، واهتزاز في الهيكل قبيل الانهيار، وسرعة تقترب من بداية القوسين على شريط السرعة. القوس الأبيض {{fact:speed.arc_white}} يبدأ عند سرعة الانهيار بالقلّابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} يبدأ عند سرعة الانهيار بلا قلّابات. وهذه البدايات تخص طيراناً مستوياً بلا تسارع؛ في الانعطاف أو السحب المفاجئ يحدث الانهيار فوقها."
+   "heading_en": "Signs of an approaching stall in the 172S",
+   "text": "في 172S منبّه انهيار يعمل بالهواء: فتحة صغيرة في الحافة الأمامية للجناح الأيسر تتصل ببوق قرب أعلى الزجاج الأمامي، فيصدر صوتاً حين تقترب زاوية الهجوم من الحرجة. وفي الطائرات منذ {{fact:cockpit.aoa_since}} مؤشر زاوية هجوم استشاري يريك الهامش الباقي. وتفصيل المنبّه في الدرس P025.\n\nلا تنتظر المنبّه وحده. العلامات الأخرى: أوامر رخوة تحتاج حركة أكبر للأثر نفسه، وصوت ريح أهدأ، واهتزاز في الهيكل قبيل الانهيار، وسرعة تقترب من بداية القوسين على شريط السرعة. القوس الأبيض {{fact:speed.arc_white}} يبدأ عند سرعة الانهيار بالقلّابات الكاملة والوزن الأقصى، والقوس الأخضر {{fact:speed.arc_green}} يبدأ عند سرعة الانهيار بلا قلّابات. وهذه البدايات تخص طيراناً مستوياً بلا تسارع؛ في الانعطاف أو السحب المفاجئ يحدث الانهيار فوقها.",
+   "text_en": "The 172S has an air-operated stall warning: a small opening in the leading edge of the left wing is connected to a horn near the top of the windshield, and it sounds as the angle of attack approaches the critical angle. Airplanes since {{fact:cockpit.aoa_since}} also have an advisory angle of attack indicator that shows you the margin left. The stall warning is covered in detail in lesson P025.\n\nDo not wait for the warning alone. The other signs are soft controls that need more movement for the same effect, a quieter wind noise, buffeting of the airframe just before the stall, and an airspeed approaching the start of the two arcs on the airspeed tape. The white arc, {{fact:speed.arc_white}}, begins at the stall speed with full flaps at maximum weight, and the green arc, {{fact:speed.arc_green}}, begins at the stall speed without flaps. These starting points apply to level, unaccelerated flight; in a turn or a sudden pull, the stall happens above them."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والجُنيحان والقلّابات",
-   "parts": ["wing", "aileron", "wing_flaps"],
+   "label_en": "Show on the airplane: the wing, the two ailerons and the flaps",
+   "parts": [
+    "wing",
+    "aileron",
+    "wing_flaps"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة ومؤشر الموقف",
+   "label_en": "Show in the cockpit: the angle of attack indicator, the airspeed tape and the attitude indicator",
    "panel": "nxi",
-   "hotspots": ["aoa_indicator", "airspeed_tape", "attitude"]
+   "hotspots": [
+    "aoa_indicator",
+    "airspeed_tape",
+    "attitude"
+   ]
   },
   {
    "type": "steps",
    "title": "منطق الاستعادة (الإجراء المعتمد في POH طائرتك ومع مدربك)",
+   "title_en": "Recovery logic (the approved procedure is the one in your airplane's POH, flown with your instructor)",
    "items": [
     "إن كان الطيار الآلي يعمل فافصله.",
     "قلّل زاوية الهجوم: خفّف الضغط الخلفي أو ادفع المقود إلى الأمام بالقدر اللازم حتى يعود الجناح يطير. هذه الخطوة قبل أي شيء آخر.",
     "سوِّ الجناحين بالجُنيحين بعد أن يعود الجناح يطير، وامنع الانعراج بدواسات دفة الاتجاه (Rudder, ATA 27).",
     "أضف القدرة حسب الحاجة لتقليل فقدان الارتفاع.",
     "عد إلى المسار المطلوب بلطف، دون سحب قوي يسبب انهياراً ثانياً."
+   ],
+   "items_en": [
+    "If the autopilot is engaged, disconnect it.",
+    "Reduce the angle of attack: relax the back pressure or push the control wheel forward as much as needed until the wing is flying again. This step comes before anything else.",
+    "Once the wing is flying again, level the wings with the ailerons, and prevent yaw with the rudder pedals.",
+    "Add power as needed to minimize the loss of altitude.",
+    "Return smoothly to the desired flight path, without a hard pull that causes a secondary stall."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الانهيار قرب الأرض",
-   "text": "كثير من حوادث فقدان السيطرة يقع قرب الأرض: بعد الإقلاع، وفي الانعطاف من الضلع الأساسي إلى الاقتراب النهائي، وفي إعادة المحاولة. هناك قد لا يكفي الارتفاع للاستعادة. لا تسحب المقود لتمدد انزلاقاً أو لتصحح انعطافاً متأخراً؛ أعد المحاولة. وإن سمعت المنبّه فقلّل زاوية الهجوم فوراً حتى لو بدا الأنف منخفضاً."
+   "title_en": "Stalls near the ground",
+   "text": "كثير من حوادث فقدان السيطرة يقع قرب الأرض: بعد الإقلاع، وفي الانعطاف من الضلع الأساسي إلى الاقتراب النهائي، وفي إعادة المحاولة. هناك قد لا يكفي الارتفاع للاستعادة. لا تسحب المقود لتمدد انزلاقاً أو لتصحح انعطافاً متأخراً؛ أعد المحاولة. وإن سمعت المنبّه فقلّل زاوية الهجوم فوراً حتى لو بدا الأنف منخفضاً.",
+   "text_en": "Many loss-of-control accidents happen near the ground: after takeoff, in the turn from base leg to final approach, and during a go-around. There, the altitude may not be enough to recover. Do not pull the control wheel back to stretch a glide or to correct a late turn; go around. And if you hear the stall warning, reduce the angle of attack immediately, even if the nose seems low."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن الانهيار يحدث عند سرعة ثابتة. الذي يحدده زاوية الهجوم، والسرعة تتغير مع الظروف.\n\nثانياً: ربط الانهيار بالأنف المرتفع وحده.\n\nثالثاً: محاولة رفع الجناح الهابط بالجُنيح والجناح منهار. الجُنيح النازل يزيد زاوية هجوم ذلك الجناح فقد يعمّق انهياره.\n\nرابعاً: السحب بقوة بعد الاستعادة فيعود الجناح إلى الانهيار."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن الانهيار يحدث عند سرعة ثابتة. الذي يحدده زاوية الهجوم، والسرعة تتغير مع الظروف.\n\nثانياً: ربط الانهيار بالأنف المرتفع وحده.\n\nثالثاً: محاولة رفع الجناح الهابط بالجُنيح والجناح منهار. الجُنيح النازل يزيد زاوية هجوم ذلك الجناح فقد يعمّق انهياره.\n\nرابعاً: السحب بقوة بعد الاستعادة فيعود الجناح إلى الانهيار.",
+   "text_en": "First: believing the stall happens at a fixed airspeed. What determines it is the angle of attack, and the airspeed changes with the conditions.\n\nSecond: associating the stall only with a high nose.\n\nThird: trying to raise a dropping wing with aileron while the wing is stalled. The lowered aileron increases that wing's angle of attack and may deepen its stall.\n\nFourth: pulling hard after the recovery, so the wing stalls again."
   },
   {
    "type": "check",
    "q_ar": "تطير مستوياً بسرعة أعلى بكثير من بداية القوس الأخضر، ثم تسحب المقود بقوة وفجأة. هل يمكن أن ينهار الجناح؟",
-   "a_ar": "نعم. السحب المفاجئ يرفع زاوية الهجوم بسرعة، فقد تتجاوز الحرجة بسرعة أعلى من سرعة الانهيار المعتادة. هذا هو الانهيار المتسارع (Accelerated stall)، ويشرحه الدرس P015."
+   "q_en": "You are flying level at an airspeed well above the start of the green arc, then you pull the control wheel back hard and suddenly. Can the wing stall?",
+   "a_ar": "نعم. السحب المفاجئ يرفع زاوية الهجوم بسرعة، فقد تتجاوز الحرجة بسرعة أعلى من سرعة الانهيار المعتادة. هذا هو الانهيار المتسارع (Accelerated stall)، ويشرحه الدرس P015.",
+   "a_en": "Yes. A sudden pull raises the angle of attack quickly, so it can exceed the critical angle at an airspeed above the usual stall speed. This is the accelerated stall, which lesson P015 explains."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "زاوية الهجوم هي ما يقرر هل يطير الجناح أم ينهار، لا السرعة وحدها ولا وضع الأنف. السرعة دليل مفيد في طيران مستوٍ بلا تسارع، لكن الانهيار يحدث عند الزاوية الحرجة بأي سرعة. اعرف علامات الاقتراب منه، وتذكّر أن الاستعادة تبدأ دائماً بتقليل زاوية الهجوم. المرجع العملي هو POH طائرتك ومدربك وأنظمة سلطة الطيران في بلدك."
+   "heading_en": "Summary",
+   "text": "زاوية الهجوم هي ما يقرر هل يطير الجناح أم ينهار، لا السرعة وحدها ولا وضع الأنف. السرعة دليل مفيد في طيران مستوٍ بلا تسارع، لكن الانهيار يحدث عند الزاوية الحرجة بأي سرعة. اعرف علامات الاقتراب منه، وتذكّر أن الاستعادة تبدأ دائماً بتقليل زاوية الهجوم. المرجع العملي هو POH طائرتك ومدربك وأنظمة سلطة الطيران في بلدك.",
+   "text_en": "The angle of attack is what decides whether the wing flies or stalls, not the airspeed alone and not the pitch attitude. Airspeed is a useful guide in level, unaccelerated flight, but the stall happens at the critical angle at any airspeed. Know the signs that a stall is approaching, and remember that recovery always begins by reducing the angle of attack. Your practical references are your airplane's POH, your instructor and the regulations of your country's civil aviation authority."
   }
  ],
- "key_terms": ["angle_of_attack", "stall", "lift", "chord_line", "relative_wind", "critical_angle_of_attack", "accelerated_stall", "center_of_gravity", "flaps", "aileron", "rudder"],
- "facts_used": ["cockpit.aoa_since", "speed.arc_white", "speed.arc_green"],
- "parts": ["wing", "aileron", "wing_flaps", "control_wheel", "rudder_pedals"],
- "cockpit": ["aoa_indicator", "airspeed_tape", "attitude"],
+ "key_terms": [
+  "angle_of_attack",
+  "stall",
+  "lift",
+  "chord_line",
+  "relative_wind",
+  "critical_angle_of_attack",
+  "accelerated_stall",
+  "center_of_gravity",
+  "flaps",
+  "aileron",
+  "rudder"
+ ],
+ "facts_used": [
+  "cockpit.aoa_since",
+  "speed.arc_white",
+  "speed.arc_green"
+ ],
+ "parts": [
+  "wing",
+  "aileron",
+  "wing_flaps",
+  "control_wheel",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "aoa_indicator",
+  "airspeed_tape",
+  "attitude"
+ ],
  "quiz": [
   {
    "q_ar": "ما زاوية الهجوم؟",
+   "q_en": "What is the angle of attack?",
    "choices_ar": [
     "الزاوية بين محور الطائرة الطولي والأفق",
     "الزاوية بين خط الوتر والريح النسبية",
     "الزاوية الثابتة بين الجناح وجسم الطائرة",
     "الزاوية بين مسار الطيران والأفق"
    ],
+   "choices_en": [
+    "The angle between the airplane's longitudinal axis and the horizon",
+    "The angle between the chord line and the relative wind",
+    "The fixed angle between the wing and the fuselage",
+    "The angle between the flight path and the horizon"
+   ],
    "answer": 1,
-   "explain_ar": "زاوية الهجوم تقاس بين خط الوتر والريح النسبية. الخيار الأول هو وضع الأنف، والثالث زاوية تركيب الجناح، والرابع زاوية المسار؛ وكلها قد تختلف عن زاوية الهجوم."
+   "explain_ar": "زاوية الهجوم تقاس بين خط الوتر والريح النسبية. الخيار الأول هو وضع الأنف، والثالث زاوية تركيب الجناح، والرابع زاوية المسار؛ وكلها قد تختلف عن زاوية الهجوم.",
+   "explain_en": "The angle of attack is measured between the chord line and the relative wind. The first choice is the pitch attitude, the third is the angle of incidence of the wing, and the fourth is the flight path angle; all of them can differ from the angle of attack."
   },
   {
    "q_ar": "ما الذي يسبب الانهيار الهوائي دائماً، مهما كانت السرعة أو وضع الأنف؟",
+   "q_en": "What always causes a stall, whatever the airspeed or pitch attitude?",
    "choices_ar": [
     "انخفاض السرعة تحت بداية القوس الأخضر",
     "رفع الأنف فوق الأفق بقدر كبير",
     "تجاوز زاوية الهجوم الحرجة",
     "تقليل القدرة إلى الحد الأدنى"
    ],
+   "choices_en": [
+    "Airspeed falling below the start of the green arc",
+    "Raising the nose well above the horizon",
+    "Exceeding the critical angle of attack",
+    "Reducing power to idle"
+   ],
    "answer": 2,
-   "explain_ar": "الانهيار يحدث حين تتجاوز زاوية الهجوم الحرجة فينفصل الهواء عن السطح العلوي. قد يحدث بسرعة أعلى من بداية القوس الأخضر في الانعطاف، أو والأنف منخفض، أو بالقدرة الكاملة."
+   "explain_ar": "الانهيار يحدث حين تتجاوز زاوية الهجوم الحرجة فينفصل الهواء عن السطح العلوي. قد يحدث بسرعة أعلى من بداية القوس الأخضر في الانعطاف، أو والأنف منخفض، أو بالقدرة الكاملة.",
+   "explain_en": "A stall happens when the critical angle of attack is exceeded and the air separates from the upper surface. It can happen at an airspeed above the start of the green arc in a turn, with the nose low, or at full power."
   },
   {
    "q_ar": "مع بقاء الطائرة نفسها والتهيئة نفسها، في أي حالة يحدث الانهيار بسرعة أعلى من بداية القوس الأخضر؟",
+   "q_en": "With the same airplane in the same configuration, in which case does the stall happen at an airspeed above the start of the green arc?",
    "choices_ar": [
     "طيران مستقيم مستوٍ بوزن أخف من الأقصى",
     "طيران مستقيم مستوٍ بالوزن الأقصى نفسه",
     "نزول مستقيم بلا قدرة وبلا تسارع",
     "انعطاف مستوٍ بميلان حاد"
    ],
+   "choices_en": [
+    "Straight-and-level flight at a weight below the maximum",
+    "Straight-and-level flight at that same maximum weight",
+    "A straight, power-off, unaccelerated descent",
+    "A level turn at a steep bank angle"
+   ],
    "answer": 3,
-   "explain_ar": "في الانعطاف المستوي يجب أن يحمل الجناح أكثر من الوزن، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الزاوية الحرجة بسرعة أعلى. الوزن الأخف يخفض سرعة الانهيار، وبداية القوس الأخضر تخص الطيران المستقيم بالوزن الأقصى بلا قلّابات."
+   "explain_ar": "في الانعطاف المستوي يجب أن يحمل الجناح أكثر من الوزن، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الزاوية الحرجة بسرعة أعلى. الوزن الأخف يخفض سرعة الانهيار، وبداية القوس الأخضر تخص الطيران المستقيم بالوزن الأقصى بلا قلّابات.",
+   "explain_en": "In a level turn the wing must carry more than the weight, so it needs a higher angle of attack at the same airspeed and reaches the critical angle at a higher airspeed. A lighter weight lowers the stall speed, and the start of the green arc applies to straight flight at maximum weight without flaps."
   },
   {
    "q_ar": "في انهيار بلا قدرة بدأ الجناح الأيسر يهبط. ما أول إجراء صحيح؟",
+   "q_en": "In a power-off stall, the left wing begins to drop. What is the correct first action?",
    "choices_ar": [
     "تقليل زاوية الهجوم بتخفيف الضغط الخلفي أو دفع المقود إلى الأمام",
     "لفّ المقود بقوة إلى اليمين لرفع الجناح الهابط فوراً",
     "إضافة القدرة الكاملة مع إبقاء المقود مسحوباً",
     "إنزال القلّابات الكاملة لزيادة الرفع"
    ],
+   "choices_en": [
+    "Reduce the angle of attack by relaxing the back pressure or pushing the control wheel forward",
+    "Turn the control wheel hard to the right to raise the dropping wing at once",
+    "Add full power while keeping the control wheel pulled back",
+    "Extend full flaps to increase lift"
+   ],
    "answer": 0,
-   "explain_ar": "الجناح المنهار لا يستجيب جيداً للجُنيح، والجُنيح النازل قد يعمّق انهياره. أولاً تعيد الجناح إلى الطيران بتقليل زاوية الهجوم، ثم تسوي الجناحين وتمنع الانعراج بدفة الاتجاه، ثم تضيف القدرة حسب الحاجة."
+   "explain_ar": "الجناح المنهار لا يستجيب جيداً للجُنيح، والجُنيح النازل قد يعمّق انهياره. أولاً تعيد الجناح إلى الطيران بتقليل زاوية الهجوم، ثم تسوي الجناحين وتمنع الانعراج بدفة الاتجاه، ثم تضيف القدرة حسب الحاجة.",
+   "explain_en": "A stalled wing does not respond well to aileron, and the lowered aileron may deepen its stall. First you get the wing flying again by reducing the angle of attack, then you level the wings and prevent yaw with the rudder, then you add power as needed."
   },
   {
    "q_ar": "لماذا تحتاج زاوية هجوم أكبر حين تبطئ وأنت تحافظ على طيران مستوٍ؟",
+   "q_en": "Why do you need a higher angle of attack when you slow down while holding level flight?",
    "choices_ar": [
     "لأن وزن الطائرة يزيد حين تبطئ",
     "لأن كثافة الهواء تقل حين تبطئ",
     "لأن الرفع يعتمد على مربع السرعة، فتعوض نقصها بمعامل رفع أعلى",
     "لأن القلّابات تنسحب تلقائياً عند السرعات المنخفضة"
    ],
+   "choices_en": [
+    "Because the airplane's weight increases when you slow down",
+    "Because the air density decreases when you slow down",
+    "Because lift depends on the square of the airspeed, so you make up for the lost airspeed with a higher lift coefficient",
+    "Because the flaps retract automatically at low airspeeds"
+   ],
    "answer": 2,
-   "explain_ar": "ليبقى الرفع مساوياً للوزن، يجب أن يعوّض معامل الرفع نقص السرعة، ومعامل الرفع يرتفع بزيادة زاوية الهجوم حتى الحرجة. الوزن والكثافة لا يتغيران بتغير السرعة، والقلّابات لا تتحرك إلا بأمر الطيار."
+   "explain_ar": "ليبقى الرفع مساوياً للوزن، يجب أن يعوّض معامل الرفع نقص السرعة، ومعامل الرفع يرتفع بزيادة زاوية الهجوم حتى الحرجة. الوزن والكثافة لا يتغيران بتغير السرعة، والقلّابات لا تتحرك إلا بأمر الطيار.",
+   "explain_en": "To keep lift equal to weight, the lift coefficient must make up for the lost airspeed, and the lift coefficient rises as the angle of attack increases, up to the critical angle. Weight and density do not change with airspeed, and the flaps move only when the pilot commands them."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 4"},
-  {"id": "PHAK", "loc": "Chapter 5"},
-  {"id": "AFH", "loc": "Chapter 5"},
-  {"id": "PHAK8", "loc": "Chapter 8"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAP172S", "loc": "AoA indicator"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

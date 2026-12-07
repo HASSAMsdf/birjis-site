@@ -16,143 +16,264 @@
   "أن يقارن أثر مركز الثقل الأمامي والخلفي على السرعة والانهيار وقوة الأوامر والهبوط.",
   "أن يطبّق قاعدة التحميل داخل حدود الوزن ومركز الثقل في POH قبل كل رحلة."
  ],
+ "objectives_en": [
+  "Distinguish static stability from dynamic stability, and positive stability from neutral and negative stability.",
+  "Explain how the horizontal stabilizer maintains longitudinal stability when the center of gravity lies ahead of the center of lift.",
+  "Describe what creates directional and lateral stability in the 172S.",
+  "Compare the effects of a forward and an aft center of gravity on airspeed, the stall, control forces and the landing.",
+  "Apply the rule of loading within the weight and center of gravity limits of the POH before every flight."
+ ],
  "summary_ar": "لماذا تعود الطائرة المستقرة وحدها إلى وضعها بعد الاضطراب، وكيف يصنع الذيل الاستقرار الطولي، وكيف يغيّر موقع مركز الثقل سلوك سيسنا 172S في الإقلاع والانهيار والهبوط، ولماذا لا تطير خارج حدوده أبداً.",
+ "summary_en": "Why a stable airplane returns to its attitude by itself after a disturbance, how the tail creates longitudinal stability, how the position of the center of gravity changes the behavior of the Cessna 172S on takeoff, in the stall and on landing, and why you never fly outside its limits.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "طالب يحمل معه صديقين وحقائب ثقيلة في الخلف. في الإقلاع يرتفع الأنف أسهل من المعتاد، وفي الطيران يشعر أن المقود «خفيف» يحتاج انتباهاً دائماً. في رحلة أخرى، بمدرب ثقيل في المقعد الأمامي وخزانات ممتلئة ولا شيء في الخلف، يحتاج في التسوية سحباً أقوى ليرفع الأنف. الطائرة نفسها، لكن موقع مركز الثقل (Center of gravity) مختلف، فاختلف سلوكها.\n\nيشرح هذا الدرس الاستقرار كما في PHAK الفصل 5، وأثر مركز الثقل كما في الفصل 10، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "طالب يحمل معه صديقين وحقائب ثقيلة في الخلف. في الإقلاع يرتفع الأنف أسهل من المعتاد، وفي الطيران يشعر أن المقود «خفيف» يحتاج انتباهاً دائماً. في رحلة أخرى، بمدرب ثقيل في المقعد الأمامي وخزانات ممتلئة ولا شيء في الخلف، يحتاج في التسوية سحباً أقوى ليرفع الأنف. الطائرة نفسها، لكن موقع مركز الثقل (Center of gravity) مختلف، فاختلف سلوكها.\n\nيشرح هذا الدرس الاستقرار كما في PHAK الفصل 5، وأثر مركز الثقل كما في الفصل 10، بكلماتنا.",
+   "text_en": "A student takes two friends along, with heavy bags in the back. On takeoff the nose comes up more easily than usual, and in flight the control wheel feels “light” and needs constant attention. On another flight, with a heavy instructor in the front seat, full tanks and nothing in the back, the student needs a stronger pull in the flare to raise the nose. Same airplane, but the center of gravity is in a different place, so the airplane behaves differently.\n\nThis lesson explains stability as in Chapter 5 of the PHAK, and the effect of the center of gravity as in Chapter 10, in our own words."
   },
   {
    "type": "text",
    "heading": "الاستقرار الساكن والديناميكي",
-   "text": "الاستقرار الساكن (Static stability) هو الميل الأول للطائرة بعد اضطراب، كهبّة ريح ترفع الأنف. إن مالت للعودة إلى وضعها فاستقرارها إيجابي، وإن بقيت في الوضع الجديد فمحايد، وإن ابتعدت أكثر فسلبي.\n\nالاستقرار الديناميكي (Dynamic stability) هو سلوكها مع الوقت. الطائرة ذات الاستقرار الساكن الإيجابي تتجاوز وضعها الأصلي قليلاً ثم تعود في تأرجحات. إن صغرت التأرجحات حتى تتلاشى فالاستقرار الديناميكي إيجابي، وإن ثبتت فمحايد، وإن كبرت فسلبي. طائرة التدريب الجيدة إيجابية في الاثنين: تعود وحدها بهدوء، وتقاوم الأوامر بقدر يجعلها سهلة القيادة."
+   "heading_en": "Static and dynamic stability",
+   "text": "الاستقرار الساكن (Static stability) هو الميل الأول للطائرة بعد اضطراب، كهبّة ريح ترفع الأنف. إن مالت للعودة إلى وضعها فاستقرارها إيجابي، وإن بقيت في الوضع الجديد فمحايد، وإن ابتعدت أكثر فسلبي.\n\nالاستقرار الديناميكي (Dynamic stability) هو سلوكها مع الوقت. الطائرة ذات الاستقرار الساكن الإيجابي تتجاوز وضعها الأصلي قليلاً ثم تعود في تأرجحات. إن صغرت التأرجحات حتى تتلاشى فالاستقرار الديناميكي إيجابي، وإن ثبتت فمحايد، وإن كبرت فسلبي. طائرة التدريب الجيدة إيجابية في الاثنين: تعود وحدها بهدوء، وتقاوم الأوامر بقدر يجعلها سهلة القيادة.",
+   "text_en": "Static stability is the airplane's initial tendency after a disturbance, such as a gust that raises the nose. If it tends to return to its original attitude, its stability is positive; if it stays in the new attitude, neutral; and if it moves further away, negative.\n\nDynamic stability is its behavior over time. An airplane with positive static stability overshoots its original attitude slightly and then returns in oscillations. If the oscillations get smaller until they die out, the dynamic stability is positive; if they stay the same, neutral; and if they grow, negative. A good training airplane is positive in both: it returns smoothly by itself, and it resists the controls just enough to make it easy to fly."
   },
   {
    "type": "text",
    "heading": "الاستقرار الطولي ودور الذيل",
-   "text": "الاستقرار الطولي (Longitudinal stability) هو الاستقرار في الميل حول المحور العرضي، وهو الأهم للطيار. في 172S، كما في أغلب الطائرات، يقع مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الهبوط. يعادل ذلك المثبت الأفقي (Horizontal stabilizer, ATA 55) الذي يدفع الذيل إلى الأسفل بقوة صغيرة.\n\nإن انخفضت السرعة ضعف تيار الهواء على الذيل فقلّت قوته الهابطة، فينخفض الأنف وتعود السرعة. وإن زادت السرعة زادت قوة الذيل فيرتفع الأنف وتنقص السرعة. لهذا تحافظ الطائرة الموزونة بلسان الموازنة (Trim tab) على سرعتها تقريباً. والقدرة تؤثر أيضاً: تيار المروحة على الذيل يقوى حين تزيد القدرة، فيميل الأنف إلى الارتفاع، ويضعف حين تقللها فيميل إلى الهبوط."
+   "heading_en": "Longitudinal stability and the role of the tail",
+   "text": "الاستقرار الطولي (Longitudinal stability) هو الاستقرار في الميل حول المحور العرضي، وهو الأهم للطيار. في 172S، كما في أغلب الطائرات، يقع مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الهبوط. يعادل ذلك المثبت الأفقي (Horizontal stabilizer, ATA 55) الذي يدفع الذيل إلى الأسفل بقوة صغيرة.\n\nإن انخفضت السرعة ضعف تيار الهواء على الذيل فقلّت قوته الهابطة، فينخفض الأنف وتعود السرعة. وإن زادت السرعة زادت قوة الذيل فيرتفع الأنف وتنقص السرعة. لهذا تحافظ الطائرة الموزونة بلسان الموازنة (Trim tab) على سرعتها تقريباً. والقدرة تؤثر أيضاً: تيار المروحة على الذيل يقوى حين تزيد القدرة، فيميل الأنف إلى الارتفاع، ويضعف حين تقللها فيميل إلى الهبوط.",
+   "text_en": "Longitudinal stability is stability in pitch, about the lateral axis, and it matters most to the pilot. In the 172S, as in most airplanes, the center of gravity lies ahead of the center of lift, so the nose tends to drop. This is balanced by the horizontal stabilizer (ATA 55), which pushes the tail down with a small force.\n\nIf the airspeed decreases, the airflow over the tail weakens and its downward force decreases, so the nose drops and the airspeed comes back. If the airspeed increases, the tail force increases, so the nose rises and the airspeed decreases. This is why an airplane trimmed with the trim tab holds its airspeed approximately. Power has an effect too: the propeller slipstream over the tail gets stronger when you add power, so the nose tends to rise, and weaker when you reduce power, so the nose tends to drop."
   },
   {
    "type": "text",
    "heading": "الاستقرار الاتجاهي والجانبي",
-   "text": "الاستقرار الاتجاهي (Directional stability) حول المحور العمودي يصنعه أساساً المثبت العمودي (Vertical stabilizer, ATA 55) وجسم الطائرة خلف مركز الثقل، فتعيد الريح الجانبية الأنف إلى اتجاه المسار كما تدور دوارة الريح.\n\nالاستقرار الجانبي (Lateral stability) حول المحور الطولي يأتي من الزاوية الزوجية للجناح (Dihedral): يرتفع جناحا 172 قليلاً من الجذر نحو الطرف. وحين تميل الطائرة وتنزلق جانبياً يصنع الجناح المنخفض رفعاً أكبر فيعيد الجناحين نحو الاستواء. ويذكر PHAK أن الجناح العالي وتوزيع الوزن تحته يساعدان أيضاً. هذا الاستقرار معتدل عمداً، فلا يمنعك من الانعطاف."
+   "heading_en": "Directional and lateral stability",
+   "text": "الاستقرار الاتجاهي (Directional stability) حول المحور العمودي يصنعه أساساً المثبت العمودي (Vertical stabilizer, ATA 55) وجسم الطائرة خلف مركز الثقل، فتعيد الريح الجانبية الأنف إلى اتجاه المسار كما تدور دوارة الريح.\n\nالاستقرار الجانبي (Lateral stability) حول المحور الطولي يأتي من الزاوية الزوجية للجناح (Dihedral): يرتفع جناحا 172 قليلاً من الجذر نحو الطرف. وحين تميل الطائرة وتنزلق جانبياً يصنع الجناح المنخفض رفعاً أكبر فيعيد الجناحين نحو الاستواء. ويذكر PHAK أن الجناح العالي وتوزيع الوزن تحته يساعدان أيضاً. هذا الاستقرار معتدل عمداً، فلا يمنعك من الانعطاف.",
+   "text_en": "Directional stability, about the vertical axis, comes mainly from the vertical stabilizer (ATA 55) and the part of the fuselage behind the center of gravity: a sideways airflow turns the nose back to the direction of the flight path, the way a weather vane turns into the wind.\n\nLateral stability, about the longitudinal axis, comes from the wing dihedral: the wings of the 172 rise slightly from root to tip. When the airplane banks and slips sideways, the lower wing produces more lift and brings the wings back toward level. The PHAK notes that a high wing, with the weight distributed below it, also helps. This stability is deliberately moderate, so it does not stop you from turning."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المثبتان ودفة الارتفاع ولسان موازنتها",
-   "parts": ["horizontal_stabilizer", "elevator", "elevator_trim_tab", "vertical_stabilizer"],
+   "label_en": "Show on the airplane: the two stabilizers, the elevator and its trim tab",
+   "parts": [
+    "horizontal_stabilizer",
+    "elevator",
+    "elevator_trim_tab",
+    "vertical_stabilizer"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "مركز الثقل: أين يقع ولماذا يتحرك؟",
-   "text": "مركز الثقل نقطة يمكن اعتبار وزن الطائرة كله مركّزاً فيها. يحسبه الوزن والاتزان (Weight and balance): لكل حمل ذراع (Arm) هي بعده عن نقطة الإسناد (Datum)، والعزم (Moment) هو الوزن مضروباً في الذراع، ومركز الثقل مجموع العزوم مقسوماً على الوزن الكلي. الحساب التفصيلي في الدرس P038.\n\nحدود 172S الأساسية في دليل المعلومات: أقصى وزن للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، وأقصى وزن على الأرض قبل التشغيل {{fact:weight.ramp}}. ولمنطقة الأمتعة الأولى حد {{fact:bag.area1_max}}، وللثانية {{fact:bag.area2_max}}، وللمنطقتين معاً {{fact:bag.total_max}}. أما مدى مركز الثقل المسموح فتجده في مخطط الحدود في POH طائرتك."
+   "heading_en": "The center of gravity: where is it, and why does it move?",
+   "text": "مركز الثقل نقطة يمكن اعتبار وزن الطائرة كله مركّزاً فيها. يحسبه الوزن والاتزان (Weight and balance): لكل حمل ذراع (Arm) هي بعده عن نقطة الإسناد (Datum)، والعزم (Moment) هو الوزن مضروباً في الذراع، ومركز الثقل مجموع العزوم مقسوماً على الوزن الكلي. الحساب التفصيلي في الدرس P038.\n\nحدود 172S الأساسية في دليل المعلومات: أقصى وزن للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، وأقصى وزن على الأرض قبل التشغيل {{fact:weight.ramp}}. ولمنطقة الأمتعة الأولى حد {{fact:bag.area1_max}}، وللثانية {{fact:bag.area2_max}}، وللمنطقتين معاً {{fact:bag.total_max}}. أما مدى مركز الثقل المسموح فتجده في مخطط الحدود في POH طائرتك.",
+   "text_en": "The center of gravity is the point at which the whole weight of the airplane can be considered to be concentrated. Weight and balance calculates it: each load has an arm, its distance from the datum; the moment is the weight multiplied by the arm; and the center of gravity is the sum of the moments divided by the total weight. The detailed calculation is in lesson P038.\n\nThe basic 172S limits in the Information Manual: maximum weight for takeoff and landing {{fact:weight.max_takeoff_landing}}, and maximum ramp weight, on the ground before engine start, {{fact:weight.ramp}}. The first baggage area has a limit of {{fact:bag.area1_max}}, the second a limit of {{fact:bag.area2_max}}, and the two areas together a limit of {{fact:bag.total_max}}. The allowed center of gravity range is in the limits chart of your airplane's POH."
   },
   {
    "type": "diagram",
    "diagram": "weight_balance_cg",
-   "caption": "مركز الثقل: الأذرع تُقاس من نقطة الإسناد، والعزوم تحدد موقع النقطة التي يتوازن عندها الوزن."
+   "caption": "مركز الثقل: الأذرع تُقاس من نقطة الإسناد، والعزوم تحدد موقع النقطة التي يتوازن عندها الوزن.",
+   "caption_en": "Center of gravity: the arms are measured from the datum, and the moments fix the location of the point at which the weight balances."
   },
   {
    "type": "text",
    "heading": "مركز ثقل أمامي أم خلفي؟",
-   "text": "مركز الثقل الأمامي يزيد الاستقرار ويثقّل قوى المقود. ويحتاج الذيل قوة هابطة أكبر، فيحمل الجناح ما يعادلها زيادة على الوزن، فترتفع سرعة الانهيار وتنقص سرعة الطيران المستوي قليلاً. وفي التسوية قد يصعب رفع الأنف، وخارج الحد الأمامي قد لا تكفي دفة الارتفاع (Elevator, ATA 27) لرفعه أصلاً.\n\nمركز الثقل الخلفي يقلل الاستقرار ويخفف قوى المقود، فيسهل الإفراط في الأوامر. تنخفض سرعة الانهيار قليلاً، لكن الاستعادة من الانهيار تصبح أصعب. وخارج الحد الخلفي قد تصبح الطائرة غير مستقرة، وقد يتعذر الخروج من الانهيار أو الدوران اللولبي."
+   "heading_en": "Forward or aft center of gravity?",
+   "text": "مركز الثقل الأمامي يزيد الاستقرار ويثقّل قوى المقود. ويحتاج الذيل قوة هابطة أكبر، فيحمل الجناح ما يعادلها زيادة على الوزن، فترتفع سرعة الانهيار وتنقص سرعة الطيران المستوي قليلاً. وفي التسوية قد يصعب رفع الأنف، وخارج الحد الأمامي قد لا تكفي دفة الارتفاع (Elevator, ATA 27) لرفعه أصلاً.\n\nمركز الثقل الخلفي يقلل الاستقرار ويخفف قوى المقود، فيسهل الإفراط في الأوامر. تنخفض سرعة الانهيار قليلاً، لكن الاستعادة من الانهيار تصبح أصعب. وخارج الحد الخلفي قد تصبح الطائرة غير مستقرة، وقد يتعذر الخروج من الانهيار أو الدوران اللولبي.",
+   "text_en": "A forward center of gravity increases stability and makes the control forces heavier. The tail needs a greater downward force, and the wing carries an equal extra load on top of the weight, so the stall speed rises and the airspeed in level flight drops slightly. In the flare the nose may be hard to raise, and beyond the forward limit the elevator (ATA 27) may not be able to raise it at all.\n\nAn aft center of gravity reduces stability and lightens the control forces, so overcontrolling becomes easy. The stall speed drops slightly, but stall recovery becomes harder. Beyond the aft limit the airplane may become unstable, and recovery from a stall or a spin may be impossible."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "داخل الحدود في كل لحظة",
-   "text": "احسب الوزن ومركز الثقل قبل كل رحلة، للإقلاع وللهبوط بالوقود المتوقع، وثبّت الأمتعة حتى لا تتحرك. لا تطير خارج الحدود حتى «لرحلة قصيرة»: سلوك الطائرة خارجها لم يُختبر. الأرقام هنا من IM إصدار 2004 للتدريب فقط، والمرجع هو POH طائرتك وسجل وزنها الفعلي."
+   "title_en": "Within the limits at every moment",
+   "text": "احسب الوزن ومركز الثقل قبل كل رحلة، للإقلاع وللهبوط بالوقود المتوقع، وثبّت الأمتعة حتى لا تتحرك. لا تطير خارج الحدود حتى «لرحلة قصيرة»: سلوك الطائرة خارجها لم يُختبر. الأرقام هنا من IM إصدار 2004 للتدريب فقط، والمرجع هو POH طائرتك وسجل وزنها الفعلي.",
+   "text_en": "Calculate weight and center of gravity before every flight, for takeoff and for landing with the expected fuel, and secure the baggage so it cannot shift. Do not fly outside the limits, not even “for a short flight”: the airplane's behavior outside them has not been tested. The numbers here are from the 2004 edition of the IM, for training only; the reference is your airplane's POH and its actual weight record."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة الموازنة ومؤشرها",
+   "label_en": "Show in the cockpit: the trim wheel and its indicator",
    "panel": "nxi",
-   "hotspots": ["trim_wheel_indicator"]
+   "hotspots": [
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاكتفاء بالوزن الكلي. قد يكون الوزن تحت الحد ومركز الثقل خارج حدوده.\n\nثانياً: نسيان حد كل منطقة أمتعة. لكل منطقة حد وزن يحدده المصنّع وتتحقق منه منفصلاً، والأمتعة في الخلف تحرك مركز الثقل إلى الخلف أكثر فتدخل في حساب الاتزان.\n\nثالثاً: الحساب للإقلاع وحده؛ احرق الوقود في حسابك وتحقق من الهبوط أيضاً.\n\nرابعاً: الخلط بين مركز الثقل ومركز الرفع. الأول يحدده التحميل، والثاني يتحرك مع زاوية الهجوم."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاكتفاء بالوزن الكلي. قد يكون الوزن تحت الحد ومركز الثقل خارج حدوده.\n\nثانياً: نسيان حد كل منطقة أمتعة. لكل منطقة حد وزن يحدده المصنّع وتتحقق منه منفصلاً، والأمتعة في الخلف تحرك مركز الثقل إلى الخلف أكثر فتدخل في حساب الاتزان.\n\nثالثاً: الحساب للإقلاع وحده؛ احرق الوقود في حسابك وتحقق من الهبوط أيضاً.\n\nرابعاً: الخلط بين مركز الثقل ومركز الرفع. الأول يحدده التحميل، والثاني يتحرك مع زاوية الهجوم.",
+   "text_en": "First: checking only the total weight. The weight can be under the limit while the center of gravity is outside its limits.\n\nSecond: forgetting the limit of each baggage area. Each area has a weight limit set by the manufacturer that you check separately, and baggage in the back moves the center of gravity further aft, so it goes into the balance calculation.\n\nThird: calculating for takeoff only; burn off the fuel in your calculation and check the landing too.\n\nFourth: confusing the center of gravity with the center of lift. The first is set by the loading; the second moves with the angle of attack."
   },
   {
    "type": "check",
    "q_ar": "مع طيار ومدرب ثقيلين وخزانات ممتلئة ولا أحمال في الخلف، ماذا تتوقع في التسوية قبل الملامسة؟",
-   "a_ar": "مركز ثقل أمامياً نسبياً، فتحتاج سحباً أقوى لرفع الأنف وموازنة أكثر نحو رفع الأنف، مع خطر لمس العجلة الأمامية أولاً إن لم تكمل التسوية."
+   "q_en": "With a heavy pilot and a heavy instructor, full tanks and no load in the back, what do you expect in the flare before touchdown?",
+   "a_ar": "مركز ثقل أمامياً نسبياً، فتحتاج سحباً أقوى لرفع الأنف وموازنة أكثر نحو رفع الأنف، مع خطر لمس العجلة الأمامية أولاً إن لم تكمل التسوية.",
+   "a_en": "A relatively forward center of gravity: you need a stronger pull to raise the nose and more nose-up trim, with the risk of touching the nose wheel first if you do not complete the flare."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الطائرة المستقرة تعود وحدها إلى وضعها، وفي الميل يحفظ الذيل ذلك ما دام مركز الثقل في مكانه الصحيح. الأمامي يجعل الطائرة ثقيلة الأوامر وأعلى سرعة انهيار، والخلفي يجعلها خفيفة وأقل استقراراً وأصعب استعادة. لذلك يبدأ كل طيران بحساب الوزن والاتزان من POH طائرتك."
+   "heading_en": "Summary",
+   "text": "الطائرة المستقرة تعود وحدها إلى وضعها، وفي الميل يحفظ الذيل ذلك ما دام مركز الثقل في مكانه الصحيح. الأمامي يجعل الطائرة ثقيلة الأوامر وأعلى سرعة انهيار، والخلفي يجعلها خفيفة وأقل استقراراً وأصعب استعادة. لذلك يبدأ كل طيران بحساب الوزن والاتزان من POH طائرتك.",
+   "text_en": "A stable airplane returns to its attitude by itself, and in pitch the tail keeps it that way as long as the center of gravity is in the right place. A forward center of gravity makes the airplane heavy on the controls with a higher stall speed; an aft one makes it light, less stable and harder to recover. That is why every flight begins with a weight and balance calculation from your airplane's POH."
   }
  ],
- "key_terms": ["static_stability", "dynamic_stability", "longitudinal_stability", "directional_stability", "lateral_stability", "dihedral", "center_of_gravity", "weight_and_balance", "datum", "arm", "moment", "horizontal_stabilizer", "vertical_stabilizer", "trim_tab"],
- "facts_used": ["weight.max_takeoff_landing", "weight.ramp", "bag.area1_max", "bag.area2_max", "bag.total_max"],
- "parts": ["horizontal_stabilizer", "elevator", "elevator_trim_tab", "vertical_stabilizer", "baggage_compartment", "seats_rails", "trim_wheel_indicator"],
- "cockpit": ["trim_wheel_indicator"],
+ "key_terms": [
+  "static_stability",
+  "dynamic_stability",
+  "longitudinal_stability",
+  "directional_stability",
+  "lateral_stability",
+  "dihedral",
+  "center_of_gravity",
+  "weight_and_balance",
+  "datum",
+  "arm",
+  "moment",
+  "horizontal_stabilizer",
+  "vertical_stabilizer",
+  "trim_tab"
+ ],
+ "facts_used": [
+  "weight.max_takeoff_landing",
+  "weight.ramp",
+  "bag.area1_max",
+  "bag.area2_max",
+  "bag.total_max"
+ ],
+ "parts": [
+  "horizontal_stabilizer",
+  "elevator",
+  "elevator_trim_tab",
+  "vertical_stabilizer",
+  "baggage_compartment",
+  "seats_rails",
+  "trim_wheel_indicator"
+ ],
+ "cockpit": [
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "رفعت هبّة ريح أنف الطائرة ثم تركت المقود، فعاد الأنف نحو وضعه وتجاوزه قليلاً ثم عاد في تأرجحات تصغر حتى تلاشت. كيف تصف استقرارها؟",
+   "q_en": "A gust raised the airplane's nose and you let go of the control wheel. The nose returned toward its attitude, overshot it slightly, then came back in oscillations that grew smaller until they died out. How do you describe its stability?",
    "choices_ar": [
     "ساكن سلبي وديناميكي إيجابي",
     "ساكن محايد وديناميكي محايد",
     "ساكن إيجابي وديناميكي إيجابي",
     "ساكن إيجابي وديناميكي سلبي"
    ],
+   "choices_en": [
+    "Negative static and positive dynamic",
+    "Neutral static and neutral dynamic",
+    "Positive static and positive dynamic",
+    "Positive static and negative dynamic"
+   ],
    "answer": 2,
-   "explain_ar": "الميل الأول إلى العودة يعني استقراراً ساكناً إيجابياً، والتأرجحات التي تصغر حتى تتلاشى تعني استقراراً ديناميكياً إيجابياً. لو كبرت التأرجحات لكان الديناميكي سلبياً."
+   "explain_ar": "الميل الأول إلى العودة يعني استقراراً ساكناً إيجابياً، والتأرجحات التي تصغر حتى تتلاشى تعني استقراراً ديناميكياً إيجابياً. لو كبرت التأرجحات لكان الديناميكي سلبياً.",
+   "explain_en": "The initial tendency to return means positive static stability, and oscillations that get smaller until they die out mean positive dynamic stability. Had the oscillations grown, the dynamic stability would be negative."
   },
   {
    "q_ar": "في 172S يقع مركز الثقل أمام مركز الرفع. ما الذي يمنع الأنف من الهبوط باستمرار؟",
+   "q_en": "In the 172S the center of gravity lies ahead of the center of lift. What keeps the nose from dropping continuously?",
    "choices_ar": [
     "قوة صغيرة يدفع بها المثبت الأفقي الذيل إلى الأسفل",
     "الزاوية الزوجية للجناح",
     "المثبت العمودي ودفة الاتجاه",
     "عزم المروحة حول المحور الطولي"
    ],
+   "choices_en": [
+    "A small force with which the horizontal stabilizer pushes the tail down",
+    "The wing dihedral",
+    "The vertical stabilizer and the rudder",
+    "The propeller torque about the longitudinal axis"
+   ],
    "answer": 0,
-   "explain_ar": "الذيل يعادل ميل الأنف إلى الهبوط بقوة هابطة صغيرة، وهذه القوة تتغير مع السرعة فتصنع الاستقرار الطولي. الزاوية الزوجية للاستقرار الجانبي، والمثبت العمودي للاستقرار الاتجاهي."
+   "explain_ar": "الذيل يعادل ميل الأنف إلى الهبوط بقوة هابطة صغيرة، وهذه القوة تتغير مع السرعة فتصنع الاستقرار الطولي. الزاوية الزوجية للاستقرار الجانبي، والمثبت العمودي للاستقرار الاتجاهي.",
+   "explain_en": "The tail balances the nose-down tendency with a small downward force, and this force changes with airspeed, which creates longitudinal stability. Dihedral is for lateral stability, and the vertical stabilizer is for directional stability."
   },
   {
    "q_ar": "مقارنة بمركز ثقل خلفي داخل الحدود، ماذا يحدث حين يكون مركز الثقل أمامياً داخل الحدود؟",
+   "q_en": "Compared with an aft center of gravity within the limits, what happens when the center of gravity is forward within the limits?",
    "choices_ar": [
     "تنخفض سرعة الانهيار وتخف قوى المقود",
     "تقل قوة الذيل الهابطة فتزيد السرعة",
     "يقل الاستقرار ويسهل الإفراط في الأوامر",
     "ترتفع سرعة الانهيار وتثقل قوى المقود"
    ],
+   "choices_en": [
+    "The stall speed drops and the control forces get lighter",
+    "The downward tail force decreases, so the airspeed increases",
+    "Stability decreases and overcontrolling becomes easy",
+    "The stall speed rises and the control forces get heavier"
+   ],
    "answer": 3,
-   "explain_ar": "مع مركز ثقل أمامي يحتاج الذيل قوة هابطة أكبر، فيحمل الجناح حملاً إضافياً فترتفع سرعة الانهيار، ويزيد الاستقرار فتثقل قوى المقود. الخيارات الأخرى تصف مركز الثقل الخلفي."
+   "explain_ar": "مع مركز ثقل أمامي يحتاج الذيل قوة هابطة أكبر، فيحمل الجناح حملاً إضافياً فترتفع سرعة الانهيار، ويزيد الاستقرار فتثقل قوى المقود. الخيارات الأخرى تصف مركز الثقل الخلفي.",
+   "explain_en": "With a forward center of gravity the tail needs a greater downward force, so the wing carries an extra load and the stall speed rises; stability increases, so the control forces get heavier. The other choices describe an aft center of gravity."
   },
   {
    "q_ar": "وزن طائرتك الكلي أقل من الحد الأقصى، لكن مركز الثقل خلف الحد الخلفي. ما الحكم؟",
+   "q_en": "Your airplane's total weight is below the maximum, but the center of gravity is behind the aft limit. What is the decision?",
    "choices_ar": [
     "تطير، لأن الوزن تحت الحد وهو الأهم",
     "لا تطير حتى تعيد التحميل فيعود مركز الثقل داخل الحدود",
     "تطير بشرط أن تقلع بقدرة منخفضة",
     "تطير وتستعمل الموازنة لتعويض الفرق"
    ],
+   "choices_en": [
+    "Fly, because the weight is under the limit and that is what matters most",
+    "Do not fly until you reload the airplane so the center of gravity is back within the limits",
+    "Fly, provided you take off at reduced power",
+    "Fly, and use trim to make up the difference"
+   ],
    "answer": 1,
-   "explain_ar": "الوزن ومركز الثقل حدّان مستقلان، ويجب احترامهما معاً. خارج الحد الخلفي قد تصبح الطائرة غير مستقرة ويتعذر الخروج من الانهيار، والموازنة لا تغيّر موقع مركز الثقل."
+   "explain_ar": "الوزن ومركز الثقل حدّان مستقلان، ويجب احترامهما معاً. خارج الحد الخلفي قد تصبح الطائرة غير مستقرة ويتعذر الخروج من الانهيار، والموازنة لا تغيّر موقع مركز الثقل.",
+   "explain_en": "Weight and center of gravity are separate limits, and both must be respected. Beyond the aft limit the airplane may become unstable and stall recovery may be impossible, and trim does not change the position of the center of gravity."
   },
   {
    "q_ar": "ستضع حقيبة في منطقة الأمتعة الخلفية في 172S. ما الذي تتحقق منه قبل الطيران؟",
+   "q_en": "You are going to put a bag in the rear baggage area of the 172S. What do you check before flight?",
    "choices_ar": [
     "الوزن الكلي للطائرة فقط، فهو الحد الوحيد المهم",
     "حد المنطقة الأمامية فقط، لأن الخلفية تتبعها",
     "لا شيء ما دامت الحقيبة أخف من راكب",
     "حد المنطقة الخلفية الخاص، والحد المجموع للمنطقتين، وأثرها على مركز الثقل"
    ],
+   "choices_en": [
+    "Only the airplane's total weight, since it is the only limit that matters",
+    "Only the limit of the forward area, because the rear area follows it",
+    "Nothing, as long as the bag is lighter than a passenger",
+    "The rear area's own limit, the combined limit of the two areas, and the bag's effect on the center of gravity"
+   ],
    "answer": 3,
-   "explain_ar": "لكل منطقة أمتعة حد وزن خاص بها، وللمنطقتين معاً حد مجموع، والأمتعة في الخلف تحرك مركز الثقل إلى الخلف فتدخل في حساب الاتزان. الوزن الكلي وحده لا يكفي، وحد منطقة لا يغني عن حد الأخرى."
+   "explain_ar": "لكل منطقة أمتعة حد وزن خاص بها، وللمنطقتين معاً حد مجموع، والأمتعة في الخلف تحرك مركز الثقل إلى الخلف فتدخل في حساب الاتزان. الوزن الكلي وحده لا يكفي، وحد منطقة لا يغني عن حد الأخرى.",
+   "explain_en": "Each baggage area has its own weight limit, and the two areas together have a combined limit; baggage in the back moves the center of gravity aft, so it goes into the balance calculation. The total weight alone is not enough, and the limit of one area does not replace the limit of the other."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 5"},
-  {"id": "PHAK", "loc": "Chapter 10"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 6"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

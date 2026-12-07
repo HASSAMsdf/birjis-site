@@ -15,75 +15,114 @@
   "أن يميّز المقاومة الطفيلية من المقاومة المستحثة وتغيّر كل منهما مع السرعة.",
   "أن يطبّق فهم القوى على قرارات عملية في 172S، كسرعة أفضل انزلاق والاقتراب البطيء."
  ],
+ "objectives_en": [
+  "Identify the direction of each of the four forces and the point where it acts.",
+  "Explain the balance of forces in steady flight, and why an airplane climbs on excess power, not excess lift.",
+  "Distinguish parasite drag from induced drag, and how each changes with airspeed.",
+  "Apply an understanding of the forces to practical decisions in the 172S, such as best glide speed and the slow approach."
+ ],
  "summary_ar": "الرفع والوزن والدفع والمقاومة: اتجاه كل قوة ومصدرها، وتوازنها في الطيران الثابت، ولماذا تصعد الطائرة بفائض القدرة، ونوعا المقاومة وسرعة أفضل انزلاق، مع أمثلة من سيسنا 172S.",
+ "summary_en": "Lift, weight, thrust and drag: the direction and source of each force, their balance in steady flight, why an airplane climbs on excess power, the two kinds of drag and best glide speed, with examples from the Cessna 172S.",
  "body": [
   {
    "type": "text",
    "heading": "على المدرج",
-   "text": "تقف بطائرة 172S على بداية المدرج وتدفع الخانق إلى الأمام. تتسارع الطائرة، ثم يرتفع الأنف قليلاً وتغادر الأرض. ما الذي حدث؟ أربع قوى تعمل على الطائرة طوال الرحلة: الرفع والوزن (Weight) والدفع والمقاومة (Drag). وكل ما تفعله بأدوات التحكم والخانق تغيير للتوازن بينها. ومن يفهمها يفهم لماذا تصعد الطائرة، ولماذا تبطئ، ولماذا تنهار."
+   "heading_en": "On the runway",
+   "text": "تقف بطائرة 172S على بداية المدرج وتدفع الخانق إلى الأمام. تتسارع الطائرة، ثم يرتفع الأنف قليلاً وتغادر الأرض. ما الذي حدث؟ أربع قوى تعمل على الطائرة طوال الرحلة: الرفع والوزن (Weight) والدفع والمقاومة (Drag). وكل ما تفعله بأدوات التحكم والخانق تغيير للتوازن بينها. ومن يفهمها يفهم لماذا تصعد الطائرة، ولماذا تبطئ، ولماذا تنهار.",
+   "text_en": "You are at the start of the runway in a 172S and you push the throttle forward. The airplane accelerates, then the nose rises slightly and it leaves the ground. What happened? Four forces act on the airplane throughout the flight: lift, weight, thrust and drag. Everything you do with the flight controls and the throttle changes the balance between them. Understand them, and you understand why the airplane climbs, why it slows down and why it stalls."
   },
   {
    "type": "text",
    "heading": "القوى الأربع واتجاهاتها",
-   "text": "قوة الرفع (Lift) تعمل عمودياً على الريح النسبية (Relative wind)، أي على اتجاه مرور الهواء بالنسبة للجناح، وتمر عبر مركز الرفع. والوزن يتجه دائماً نحو مركز الأرض ويمر عبر مركز الثقل (Center of gravity). وقوة الدفع (Thrust) تدفع الطائرة إلى الأمام، وتنتجها المروحة. والمقاومة تعمل إلى الخلف موازية للريح النسبية، وتعاكس الحركة.\n\nفي الطيران الثابت غير المتسارع، مستقيماً مستوياً أو صاعداً أو هابطاً بسرعة ثابتة، تتوازن القوى: مجموع ما يتجه إلى الأعلى يساوي مجموع ما يتجه إلى الأسفل، ومجموع ما يتجه إلى الأمام يساوي مجموع ما يتجه إلى الخلف. والتوازن لا يعني أن الطائرة ساكنة، بل أنها لا تتسارع."
+   "heading_en": "The four forces and their directions",
+   "text": "قوة الرفع (Lift) تعمل عمودياً على الريح النسبية (Relative wind)، أي على اتجاه مرور الهواء بالنسبة للجناح، وتمر عبر مركز الرفع. والوزن يتجه دائماً نحو مركز الأرض ويمر عبر مركز الثقل (Center of gravity). وقوة الدفع (Thrust) تدفع الطائرة إلى الأمام، وتنتجها المروحة. والمقاومة تعمل إلى الخلف موازية للريح النسبية، وتعاكس الحركة.\n\nفي الطيران الثابت غير المتسارع، مستقيماً مستوياً أو صاعداً أو هابطاً بسرعة ثابتة، تتوازن القوى: مجموع ما يتجه إلى الأعلى يساوي مجموع ما يتجه إلى الأسفل، ومجموع ما يتجه إلى الأمام يساوي مجموع ما يتجه إلى الخلف. والتوازن لا يعني أن الطائرة ساكنة، بل أنها لا تتسارع.",
+   "text_en": "Lift acts perpendicular to the relative wind, that is, to the direction of the airflow relative to the wing, and passes through the center of lift. Weight always points toward the center of the earth and passes through the center of gravity. Thrust pushes the airplane forward and is produced by the propeller. Drag acts rearward, parallel to the relative wind, and opposes the motion.\n\nIn steady, unaccelerated flight, whether straight and level or climbing or descending at a constant airspeed, the forces are in balance: the sum of the upward forces equals the sum of the downward forces, and the sum of the forward forces equals the sum of the rearward forces. Balance does not mean the airplane is standing still; it means it is not accelerating."
   },
   {
    "type": "diagram",
    "diagram": "four_forces",
-   "caption": "القوى الأربع على الطائرة: الرفع عمودي على الريح النسبية، والوزن نحو مركز الأرض، والدفع إلى الأمام، والمقاومة إلى الخلف."
+   "caption": "القوى الأربع على الطائرة: الرفع عمودي على الريح النسبية، والوزن نحو مركز الأرض، والدفع إلى الأمام، والمقاومة إلى الخلف.",
+   "caption_en": "The four forces on the airplane: lift perpendicular to the relative wind, weight toward the center of the earth, thrust forward and drag rearward."
   },
   {
    "type": "text",
    "heading": "الرفع",
-   "text": "ينتج الرفع حين يمر الهواء بالمقطع الانسيابي (Airfoil) للجناح بزاوية هجوم (Angle of attack) مناسبة، فيقل الضغط فوقه ويزيد تحته، وينحرف الهواء إلى الأسفل خلفه. ومقداره يتوقف على كثافة الهواء، ومساحة الجناح، ومعامل الرفع الذي تحدده زاوية الهجوم وشكل المقطع، ومربع السرعة: إن تضاعفت السرعة صار الرفع أربعة أضعاف.\n\nلذلك يتحكم الطيار في الرفع بأمرين: زاوية الهجوم عبر دفة الارتفاع، والسرعة عبر القدرة والوضع. والقلابات تزيد انحناء المقطع فترفع معامل الرفع عند السرعات المنخفضة. وحمل الجناح في 172S عند الوزن الأقصى {{fact:loading.wing}}."
+   "heading_en": "Lift",
+   "text": "ينتج الرفع حين يمر الهواء بالمقطع الانسيابي (Airfoil) للجناح بزاوية هجوم (Angle of attack) مناسبة، فيقل الضغط فوقه ويزيد تحته، وينحرف الهواء إلى الأسفل خلفه. ومقداره يتوقف على كثافة الهواء، ومساحة الجناح، ومعامل الرفع الذي تحدده زاوية الهجوم وشكل المقطع، ومربع السرعة: إن تضاعفت السرعة صار الرفع أربعة أضعاف.\n\nلذلك يتحكم الطيار في الرفع بأمرين: زاوية الهجوم عبر دفة الارتفاع، والسرعة عبر القدرة والوضع. والقلابات تزيد انحناء المقطع فترفع معامل الرفع عند السرعات المنخفضة. وحمل الجناح في 172S عند الوزن الأقصى {{fact:loading.wing}}.",
+   "text_en": "Lift is produced when air flows past the wing's airfoil at a suitable angle of attack: pressure drops above the wing and rises below it, and the air is deflected downward behind it. How much lift depends on air density, wing area, the lift coefficient (set by the angle of attack and the shape of the airfoil) and the square of the airspeed: if the airspeed doubles, lift becomes four times as great.\n\nSo the pilot controls lift in two ways: the angle of attack, through the elevator, and the airspeed, through power and attitude. The flaps increase the camber of the airfoil and so raise the lift coefficient at low airspeeds. The wing loading of the 172S at maximum weight is {{fact:loading.wing}}."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات التي تغيّر الرفع، والمثبت الأفقي الذي يوازن الطائرة، والمروحة التي تنتج الدفع",
-   "parts": ["wing", "wing_flaps", "horizontal_stabilizer", "propeller"],
+   "label_en": "Show on the airplane: the wing and flaps that change lift, the horizontal stabilizer that balances the airplane, and the propeller that produces thrust",
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "horizontal_stabilizer",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "الوزن",
-   "text": "الوزن مجموع وزن الطائرة والوقود والركاب والأمتعة، وأقصاه في 172S للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، ويقل أثناء الرحلة مع احتراق الوقود. وفي المنعطف يجب أن يحمل الجناح أكثر من الوزن، لأن جزءاً من الرفع يميل إلى الجانب؛ وهذا معامل الحمل (Load factor) الذي ندرسه لاحقاً.\n\nوفي أغلب الطائرات يقع مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الأسفل، ويوازنه المثبت الأفقي بقوة إلى الأسفل في الذيل. هذه القوة تضاف عملياً إلى ما يحمله الجناح، ولذلك يرفع مركز الثقل الأمامي سرعة الانهيار قليلاً."
+   "heading_en": "Weight",
+   "text": "الوزن مجموع وزن الطائرة والوقود والركاب والأمتعة، وأقصاه في 172S للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، ويقل أثناء الرحلة مع احتراق الوقود. وفي المنعطف يجب أن يحمل الجناح أكثر من الوزن، لأن جزءاً من الرفع يميل إلى الجانب؛ وهذا معامل الحمل (Load factor) الذي ندرسه لاحقاً.\n\nوفي أغلب الطائرات يقع مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الأسفل، ويوازنه المثبت الأفقي بقوة إلى الأسفل في الذيل. هذه القوة تضاف عملياً إلى ما يحمله الجناح، ولذلك يرفع مركز الثقل الأمامي سرعة الانهيار قليلاً.",
+   "text_en": "Weight is the total of the airplane, fuel, passengers and baggage. The 172S maximum for takeoff and landing is {{fact:weight.max_takeoff_landing}}, and weight decreases during the flight as fuel burns. In a turn the wing must carry more than the weight, because part of the lift is tilted to the side; this is the load factor, which we study later.\n\nIn most airplanes the center of gravity lies ahead of the center of lift, so the nose tends to pitch down, and the horizontal stabilizer balances this with a downward force on the tail. In effect, this force adds to what the wing must carry, which is why a forward center of gravity raises the stall speed slightly."
   },
   {
    "type": "text",
    "heading": "الدفع",
-   "text": "في 172S ينتج الدفع مروحة (Propeller) عدد شفراتها {{fact:prop.blades}} وقطرها {{fact:prop.diameter}}، يديرها محرك قدرته {{fact:engine.power}}، وحمل القدرة في الطائرة {{fact:loading.power}}. حين يزيد الدفع على المقاومة تتسارع الطائرة أو تصعد، وحين يقل عنها تتباطأ أو تهبط.\n\nوفي الصعود الثابت يميل جزء من الوزن إلى الخلف فيضاف إلى المقاومة، فتحتاج الطائرة دفعاً أكبر، لا رفعاً أكبر. فالطائرة تصعد بفائض القدرة، لا بفائض الرفع."
+   "heading_en": "Thrust",
+   "text": "في 172S ينتج الدفع مروحة (Propeller) عدد شفراتها {{fact:prop.blades}} وقطرها {{fact:prop.diameter}}، يديرها محرك قدرته {{fact:engine.power}}، وحمل القدرة في الطائرة {{fact:loading.power}}. حين يزيد الدفع على المقاومة تتسارع الطائرة أو تصعد، وحين يقل عنها تتباطأ أو تهبط.\n\nوفي الصعود الثابت يميل جزء من الوزن إلى الخلف فيضاف إلى المقاومة، فتحتاج الطائرة دفعاً أكبر، لا رفعاً أكبر. فالطائرة تصعد بفائض القدرة، لا بفائض الرفع.",
+   "text_en": "In the 172S, thrust is produced by a propeller with {{fact:prop.blades}} blades and a diameter of {{fact:prop.diameter}}, turned by an engine rated at {{fact:engine.power}}; the airplane's power loading is {{fact:loading.power}}. When thrust exceeds drag, the airplane accelerates or climbs; when thrust is less than drag, it slows down or descends.\n\nIn a steady climb, part of the weight acts rearward and adds to drag, so the airplane needs more thrust, not more lift. An airplane climbs on excess power, not on excess lift."
   },
   {
    "type": "text",
    "heading": "المقاومة",
-   "text": "للمقاومة نوعان. المقاومة الطفيلية (Parasite drag) تأتي من شكل الطائرة واحتكاك الهواء بسطحها وتداخل أجزائها، كدعامات الجناح والعجلات الثابتة، وتزيد بسرعة مع السرعة. والمقاومة المستحثة (Induced drag) ثمن إنتاج الرفع، تنتج من دوامات أطراف الجناح، وتكبر عند السرعات المنخفضة وزوايا الهجوم الكبيرة.\n\nومجموعهما منحنى له أدنى نقطة عند سرعة معينة، حيث تبلغ نسبة الرفع إلى المقاومة (Lift-to-drag ratio) أفضل قيمها. وقريباً منها تقع سرعة أفضل انزلاق في 172S، {{fact:speed.best_glide}} عند الوزن الأقصى: إن توقف المحرك فهي السرعة التي تقطع بها أبعد مسافة."
+   "heading_en": "Drag",
+   "text": "للمقاومة نوعان. المقاومة الطفيلية (Parasite drag) تأتي من شكل الطائرة واحتكاك الهواء بسطحها وتداخل أجزائها، كدعامات الجناح والعجلات الثابتة، وتزيد بسرعة مع السرعة. والمقاومة المستحثة (Induced drag) ثمن إنتاج الرفع، تنتج من دوامات أطراف الجناح، وتكبر عند السرعات المنخفضة وزوايا الهجوم الكبيرة.\n\nومجموعهما منحنى له أدنى نقطة عند سرعة معينة، حيث تبلغ نسبة الرفع إلى المقاومة (Lift-to-drag ratio) أفضل قيمها. وقريباً منها تقع سرعة أفضل انزلاق في 172S، {{fact:speed.best_glide}} عند الوزن الأقصى: إن توقف المحرك فهي السرعة التي تقطع بها أبعد مسافة.",
+   "text_en": "Drag comes in two kinds. Parasite drag comes from the airplane's shape, from the friction of the air over its surface and from interference between its parts, such as the wing struts and the fixed landing gear, and it rises quickly with airspeed. Induced drag is the price of producing lift: it comes from the wingtip vortices, and it grows at low airspeeds and high angles of attack.\n\nAdded together they form a curve with a lowest point at a particular airspeed, where the lift-to-drag ratio reaches its best value. Close to that point lies the best glide speed of the 172S, {{fact:speed.best_glide}} at maximum weight: if the engine quits, it is the speed at which you cover the greatest distance."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق يغيّر الدفع، وشريط السرعة يُظهر النتيجة، وعجلة الموازنة تثبّت زاوية الهجوم المطلوبة",
+   "label_en": "Show in the cockpit: the throttle changes thrust, the airspeed tape shows the result, and the trim wheel holds the angle of attack you want",
    "panel": "nxi",
-   "hotspots": ["throttle", "airspeed_tape", "trim_wheel_indicator"]
+   "hotspots": [
+    "throttle",
+    "airspeed_tape",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حين تبطئ قرب الأرض تكبر المقاومة",
-   "text": "في الاقتراب البطيء جداً تكبر المقاومة المستحثة، فتحتاج قدرة أكبر لتحافظ على الارتفاع، لا أقل. والطيار الذي يرفع الأنف ليمدّ الانزلاق دون قدرة يزيد المقاومة ويقترب من الانهيار. حافظ على سرعة الاقتراب المحددة في دليل طائرتك، وأضف القدرة حين تحتاج ارتفاعاً."
+   "title_en": "Slow down near the ground and drag grows",
+   "text": "في الاقتراب البطيء جداً تكبر المقاومة المستحثة، فتحتاج قدرة أكبر لتحافظ على الارتفاع، لا أقل. والطيار الذي يرفع الأنف ليمدّ الانزلاق دون قدرة يزيد المقاومة ويقترب من الانهيار. حافظ على سرعة الاقتراب المحددة في دليل طائرتك، وأضف القدرة حين تحتاج ارتفاعاً.",
+   "text_en": "On a very slow approach, induced drag grows, so you need more power to hold altitude, not less. A pilot who raises the nose to stretch the glide without adding power increases drag and moves closer to a stall. Hold the approach speed specified in your airplane's manual, and add power when you need altitude."
   },
   {
    "type": "check",
    "q_ar": "في صعود ثابت بسرعة ثابتة، هل الرفع أكبر من الوزن؟",
-   "a_ar": "لا. في الصعود الثابت القوى متوازنة، والرفع في الحقيقة أقل قليلاً من الوزن، لأن جزءاً من الوزن يعمل إلى الخلف مع المقاومة ويوازنه الدفع. الطائرة تصعد بفائض القدرة."
+   "q_en": "In a steady climb at a constant airspeed, is lift greater than weight?",
+   "a_ar": "لا. في الصعود الثابت القوى متوازنة، والرفع في الحقيقة أقل قليلاً من الوزن، لأن جزءاً من الوزن يعمل إلى الخلف مع المقاومة ويوازنه الدفع. الطائرة تصعد بفائض القدرة.",
+   "a_en": "No. In a steady climb the forces are balanced, and lift is actually slightly less than weight, because part of the weight acts rearward along with drag and is balanced by thrust. The airplane climbs on excess power."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن الطائرة تصعد لأن الرفع أكبر من الوزن.\n\nثانياً: الظن أن المقاومة تقل دائماً حين تبطئ؛ المستحثة تزيد.\n\nثالثاً: نسيان أن قوة الذيل إلى الأسفل تضاف إلى ما يحمله الجناح.\n\nرابعاً: رفع الأنف لمدّ الانزلاق بعد توقف المحرك، بدل الثبات على سرعة أفضل انزلاق."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن الطائرة تصعد لأن الرفع أكبر من الوزن.\n\nثانياً: الظن أن المقاومة تقل دائماً حين تبطئ؛ المستحثة تزيد.\n\nثالثاً: نسيان أن قوة الذيل إلى الأسفل تضاف إلى ما يحمله الجناح.\n\nرابعاً: رفع الأنف لمدّ الانزلاق بعد توقف المحرك، بدل الثبات على سرعة أفضل انزلاق.",
+   "text_en": "First: believing the airplane climbs because lift is greater than weight.\n\nSecond: believing drag always decreases when you slow down; induced drag increases.\n\nThird: forgetting that the downward tail force adds to what the wing must carry.\n\nFourth: raising the nose to stretch the glide after an engine failure, instead of holding best glide speed."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "أربع قوى: الرفع عمودي على الريح النسبية، والوزن نحو الأرض، والدفع إلى الأمام، والمقاومة إلى الخلف. في الطيران الثابت تتوازن، وتغيير الخانق أو زاوية الهجوم يكسر التوازن فتتسارع الطائرة أو تصعد أو تهبط. والمقاومة طفيلية تزيد مع السرعة ومستحثة تزيد حين تبطئ، وبينهما سرعة أفضل انزلاق."
+   "heading_en": "Summary",
+   "text": "أربع قوى: الرفع عمودي على الريح النسبية، والوزن نحو الأرض، والدفع إلى الأمام، والمقاومة إلى الخلف. في الطيران الثابت تتوازن، وتغيير الخانق أو زاوية الهجوم يكسر التوازن فتتسارع الطائرة أو تصعد أو تهبط. والمقاومة طفيلية تزيد مع السرعة ومستحثة تزيد حين تبطئ، وبينهما سرعة أفضل انزلاق.",
+   "text_en": "Four forces: lift perpendicular to the relative wind, weight toward the earth, thrust forward and drag rearward. In steady flight they balance, and changing the throttle or the angle of attack breaks the balance, so the airplane accelerates, climbs or descends. Drag is either parasite drag, which increases with airspeed, or induced drag, which increases as you slow down, and between the two lies best glide speed."
   }
  ],
  "key_terms": [
@@ -109,68 +148,123 @@
   "loading.power",
   "speed.best_glide"
  ],
- "parts": ["wing", "wing_flaps", "horizontal_stabilizer", "propeller"],
- "cockpit": ["throttle", "airspeed_tape", "trim_wheel_indicator"],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "horizontal_stabilizer",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "airspeed_tape",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "في طيران مستقيم مستوٍ بسرعة ثابتة، أي عبارة صحيحة؟",
+   "q_en": "In straight-and-level flight at a constant airspeed, which statement is correct?",
    "choices_ar": [
     "الدفع أكبر من المقاومة",
     "القوى متوازنة: ما يتجه إلى الأعلى يساوي ما يتجه إلى الأسفل، وما يتجه إلى الأمام يساوي ما يتجه إلى الخلف",
     "الرفع أكبر من الوزن",
     "لا تعمل أي قوة على الطائرة"
    ],
+   "choices_en": [
+    "Thrust is greater than drag",
+    "The forces are balanced: what acts upward equals what acts downward, and what acts forward equals what acts rearward",
+    "Lift is greater than weight",
+    "No force acts on the airplane"
+   ],
    "answer": 1,
-   "explain_ar": "السرعة الثابتة والمسار الثابت يعنيان أن الطائرة لا تتسارع، فالقوى متوازنة. والقوى الأربع تعمل كلها، لكن محصلتها صفر."
+   "explain_ar": "السرعة الثابتة والمسار الثابت يعنيان أن الطائرة لا تتسارع، فالقوى متوازنة. والقوى الأربع تعمل كلها، لكن محصلتها صفر.",
+   "explain_en": "A constant airspeed and a constant flight path mean the airplane is not accelerating, so the forces are balanced. All four forces are acting, but their resultant is zero."
   },
   {
    "q_ar": "إن تضاعفت السرعة مع بقاء زاوية الهجوم وكثافة الهواء كما هما، فماذا يحدث للرفع؟",
+   "q_en": "If the airspeed doubles while the angle of attack and the air density stay the same, what happens to lift?",
    "choices_ar": [
     "يبقى كما هو",
     "يصبح ضعفين",
     "يقل إلى النصف",
     "يصبح أربعة أضعاف"
    ],
+   "choices_en": [
+    "It stays the same",
+    "It doubles",
+    "It drops to half",
+    "It becomes four times as great"
+   ],
    "answer": 3,
-   "explain_ar": "الرفع يتناسب مع مربع السرعة، فمضاعفة السرعة تجعله أربعة أضعاف ما دامت زاوية الهجوم والكثافة ثابتتين."
+   "explain_ar": "الرفع يتناسب مع مربع السرعة، فمضاعفة السرعة تجعله أربعة أضعاف ما دامت زاوية الهجوم والكثافة ثابتتين.",
+   "explain_en": "Lift is proportional to the square of the airspeed, so doubling the airspeed makes it four times as great, as long as the angle of attack and the density stay constant."
   },
   {
    "q_ar": "أي نوع من المقاومة يكبر حين تبطئ الطائرة بزاوية هجوم كبيرة؟",
+   "q_en": "Which type of drag grows when the airplane slows down at a high angle of attack?",
    "choices_ar": [
     "المقاومة المستحثة",
     "مقاومة الاحتكاك",
     "مقاومة الشكل",
     "مقاومة التداخل"
    ],
+   "choices_en": [
+    "Induced drag",
+    "Skin friction drag",
+    "Form drag",
+    "Interference drag"
+   ],
    "answer": 0,
-   "explain_ar": "المقاومة المستحثة ثمن إنتاج الرفع، وتكبر مع زاوية الهجوم عند السرعات المنخفضة. أما الاحتكاك والشكل والتداخل فمن أنواع المقاومة الطفيلية، وتقل حين تبطئ."
+   "explain_ar": "المقاومة المستحثة ثمن إنتاج الرفع، وتكبر مع زاوية الهجوم عند السرعات المنخفضة. أما الاحتكاك والشكل والتداخل فمن أنواع المقاومة الطفيلية، وتقل حين تبطئ.",
+   "explain_en": "Induced drag is the price of producing lift, and it grows with the angle of attack at low airspeeds. Skin friction, form and interference drag are kinds of parasite drag, and they decrease as you slow down."
   },
   {
    "q_ar": "توقف المحرك على ارتفاع، وتريد أن تقطع أبعد مسافة منزلقاً. ماذا تفعل؟",
+   "q_en": "The engine quits at altitude and you want to glide the greatest possible distance. What do you do?",
    "choices_ar": [
     "ترفع الأنف لتبطئ قدر الإمكان",
     "تخفض الأنف لتزيد السرعة كثيراً",
     "تثبّت سرعة أفضل انزلاق {{fact:speed.best_glide}} حسب دليل طائرتك",
     "تنزل القلابات كاملة"
    ],
+   "choices_en": [
+    "Raise the nose to slow down as much as possible",
+    "Lower the nose to increase airspeed a lot",
+    "Hold best glide speed, {{fact:speed.best_glide}}, as given in your airplane's manual",
+    "Extend full flaps"
+   ],
    "answer": 2,
-   "explain_ar": "سرعة أفضل انزلاق قريبة من أفضل نسبة للرفع إلى المقاومة، فتقطع بها أبعد مسافة. الإبطاء يزيد المقاومة المستحثة، والإسراع يزيد الطفيلية، والقلابات تزيد المقاومة."
+   "explain_ar": "سرعة أفضل انزلاق قريبة من أفضل نسبة للرفع إلى المقاومة، فتقطع بها أبعد مسافة. الإبطاء يزيد المقاومة المستحثة، والإسراع يزيد الطفيلية، والقلابات تزيد المقاومة.",
+   "explain_en": "Best glide speed is close to the best lift-to-drag ratio, so it gives you the greatest distance. Slowing down increases induced drag, speeding up increases parasite drag, and the flaps add drag."
   },
   {
    "q_ar": "لماذا يرفع مركز الثقل الأمامي سرعة الانهيار قليلاً؟",
+   "q_en": "Why does a forward center of gravity raise the stall speed slightly?",
    "choices_ar": [
     "لأن المحرك يفقد قدرته",
     "لأن الذيل يحتاج قوة أكبر إلى الأسفل، فيحمل الجناح حملاً أكبر",
     "لأن الوزن الكلي للطائرة يزيد",
     "لأن المقاومة الطفيلية تختفي"
    ],
+   "choices_en": [
+    "Because the engine loses power",
+    "Because the tail needs a greater downward force, so the wing carries a greater load",
+    "Because the airplane's total weight increases",
+    "Because parasite drag disappears"
+   ],
    "answer": 1,
-   "explain_ar": "مركز الثقل الأمامي يزيد ميل الأنف إلى الأسفل، فيوازنه الذيل بقوة أكبر إلى الأسفل. هذه القوة يحملها الجناح فوق الوزن، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الزاوية الحرجة عند سرعة أعلى."
+   "explain_ar": "مركز الثقل الأمامي يزيد ميل الأنف إلى الأسفل، فيوازنه الذيل بقوة أكبر إلى الأسفل. هذه القوة يحملها الجناح فوق الوزن، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الزاوية الحرجة عند سرعة أعلى.",
+   "explain_en": "A forward center of gravity increases the nose-down tendency, which the tail balances with a greater downward force. The wing carries this force on top of the weight, so it needs a higher angle of attack at the same airspeed and reaches the critical angle at a higher airspeed."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 4; Chapter 5"},
-  {"id": "IM", "loc": "Section 1; Section 3"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4; Chapter 5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1; Section 3"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

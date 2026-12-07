@@ -15,36 +15,54 @@
   "أن يطبّق تصحيحها بدواسة دفة الاتجاه اليمنى مع إبقاء مؤشر الانزلاق في الوسط.",
   "أن يميّز خطر الانعطاف غير المتناسق عند السرعة المنخفضة والقدرة العالية."
  ],
+ "objectives_en": [
+  "List the four causes of the airplane's tendency to turn left, and explain each one.",
+  "Identify the phases of flight in which these tendencies are strongest, and why.",
+  "Apply the correction with the right rudder pedal while keeping the slip/skid indicator centered.",
+  "Recognize the danger of an uncoordinated turn at low airspeed and high power."
+ ],
  "summary_ar": "لماذا تتجه سيسنا 172S إلى اليسار في الإقلاع والصعود وإعادة المحاولة: رد فعل العزم، والتيار الحلزوني، والحمل غير المتماثل للمروحة، والمبادرة الجيروسكوبية، وكيف تصححها بدواسة دفة الاتجاه اليمنى.",
+ "summary_en": "Why the Cessna 172S turns to the left on takeoff, in the climb and in a go-around: torque reaction, the spiraling slipstream, asymmetric propeller loading (P-factor) and gyroscopic precession, and how to correct with the right rudder pedal.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في أول إقلاع للطالب تتجه الطائرة نحو يسار خط المنتصف ما إن يدفع الخانق إلى الأمام. وفي الصعود يرى المدرب مؤشر الانزلاق (Slip/skid indicator) منحرفاً ويقول: «رِجلك اليمنى». ليس في الطائرة عطل؛ هذه ميول طبيعية تنتج عن المروحة (Propeller, ATA 61) وهي تدور بقدرة عالية.\n\nيشرح PHAK في الفصل 5 أربعة أسباب لهذا الميل، نعرضها هنا بكلماتنا ونطبقها على 172S التي يدور محركها {{fact:engine.model}} مروحتها باتجاه عقارب الساعة كما يراها الطيار من مقعده."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في أول إقلاع للطالب تتجه الطائرة نحو يسار خط المنتصف ما إن يدفع الخانق إلى الأمام. وفي الصعود يرى المدرب مؤشر الانزلاق (Slip/skid indicator) منحرفاً ويقول: «رِجلك اليمنى». ليس في الطائرة عطل؛ هذه ميول طبيعية تنتج عن المروحة (Propeller, ATA 61) وهي تدور بقدرة عالية.\n\nيشرح PHAK في الفصل 5 أربعة أسباب لهذا الميل، نعرضها هنا بكلماتنا ونطبقها على 172S التي يدور محركها {{fact:engine.model}} مروحتها باتجاه عقارب الساعة كما يراها الطيار من مقعده.",
+   "text_en": "On a student's first takeoff, the airplane heads to the left of the centerline as soon as the throttle goes forward. In the climb, the instructor sees the slip/skid indicator off center and says: “Right foot.” Nothing is wrong with the airplane; these are normal tendencies produced by the propeller (ATA 61) turning at high power.\n\nChapter 5 of the PHAK explains four causes of this tendency. We present them here in our own words and apply them to the 172S, whose {{fact:engine.model}} engine turns its propeller clockwise as the pilot sees it from the seat."
   },
   {
    "type": "text",
    "heading": "رد فعل العزم",
-   "text": "رد فعل العزم (Torque reaction) تطبيق لقانون نيوتن الثالث: المحرك يدير المروحة باتجاه عقارب الساعة، فتميل الطائرة إلى الدوران بالعكس حول محورها الطولي، أي أن يهبط جناحها الأيسر. في الطيران يظهر ذلك ميلاً إلى اليسار تصححه بالجنيحين وبما صممه المصنّع.\n\nوعلى الأرض في بداية الإقلاع يضغط هذا الميل الإطار الأيسر على المدرج أكثر من الأيمن، فيزيد احتكاكه ويشد الأنف قليلاً إلى اليسار."
+   "heading_en": "Torque reaction",
+   "text": "رد فعل العزم (Torque reaction) تطبيق لقانون نيوتن الثالث: المحرك يدير المروحة باتجاه عقارب الساعة، فتميل الطائرة إلى الدوران بالعكس حول محورها الطولي، أي أن يهبط جناحها الأيسر. في الطيران يظهر ذلك ميلاً إلى اليسار تصححه بالجنيحين وبما صممه المصنّع.\n\nوعلى الأرض في بداية الإقلاع يضغط هذا الميل الإطار الأيسر على المدرج أكثر من الأيمن، فيزيد احتكاكه ويشد الأنف قليلاً إلى اليسار.",
+   "text_en": "Torque reaction is an application of Newton's third law: the engine turns the propeller clockwise, so the airplane tends to rotate the opposite way about its longitudinal axis, that is, to drop its left wing. In flight this shows up as a tendency to the left, which is corrected with the ailerons and by what the manufacturer built into the design.\n\nOn the ground, at the start of the takeoff roll, this tendency presses the left tire against the runway harder than the right one, which increases its friction and pulls the nose slightly to the left."
   },
   {
    "type": "text",
    "heading": "التيار الحلزوني",
-   "text": "الهواء الذي تدفعه المروحة إلى الخلف لا يسير مستقيماً، بل يلتف حول جسم الطائرة في حلزون باتجاه دوران المروحة. هذا التيار الحلزوني (Spiraling slipstream) يصعد من تحت الجسم ويضرب المثبت العمودي (Vertical stabilizer) من جهته اليسرى، فيدفع الذيل إلى اليمين والأنف إلى اليسار.\n\nيشتد أثره حين تكون القدرة عالية والسرعة منخفضة، لأن الحلزون يكون أضيق والتفافه أشد. وفي السرعات العالية يتمدد الحلزون فيقل أثره."
+   "heading_en": "Spiraling slipstream",
+   "text": "الهواء الذي تدفعه المروحة إلى الخلف لا يسير مستقيماً، بل يلتف حول جسم الطائرة في حلزون باتجاه دوران المروحة. هذا التيار الحلزوني (Spiraling slipstream) يصعد من تحت الجسم ويضرب المثبت العمودي (Vertical stabilizer) من جهته اليسرى، فيدفع الذيل إلى اليمين والأنف إلى اليسار.\n\nيشتد أثره حين تكون القدرة عالية والسرعة منخفضة، لأن الحلزون يكون أضيق والتفافه أشد. وفي السرعات العالية يتمدد الحلزون فيقل أثره.",
+   "text_en": "The air the propeller pushes backward does not travel straight: it wraps around the fuselage in a spiral, in the direction the propeller turns. This spiraling slipstream rises from under the fuselage and strikes the left side of the vertical stabilizer, pushing the tail to the right and the nose to the left.\n\nIts effect is strongest at high power and low airspeed, because the spiral is tighter and wraps around more sharply. At high airspeeds the spiral stretches out and its effect decreases."
   },
   {
    "type": "text",
    "heading": "الحمل غير المتماثل للمروحة",
-   "text": "حين يرتفع الأنف وتكبر زاوية الهجوم (Angle of attack)، لا يلقى الهواء شفرتي المروحة بالطريقة نفسها. الشفرة النازلة في الجهة اليمنى تلقى الهواء بزاوية هجوم أكبر من الشفرة الصاعدة في الجهة اليسرى، فتصنع دفعاً أكبر. يصبح مركز الدفع إلى يمين محور المروحة، فينعرج الأنف إلى اليسار. هذا هو الحمل غير المتماثل للمروحة (P-factor).\n\nيظهر بوضوح في الصعود والطيران البطيء بالقدرة العالية، ويكاد يختفي في الطيران المستوي السريع لأن زاوية الهجوم صغيرة."
+   "heading_en": "Asymmetric propeller loading (P-factor)",
+   "text": "حين يرتفع الأنف وتكبر زاوية الهجوم (Angle of attack)، لا يلقى الهواء شفرتي المروحة بالطريقة نفسها. الشفرة النازلة في الجهة اليمنى تلقى الهواء بزاوية هجوم أكبر من الشفرة الصاعدة في الجهة اليسرى، فتصنع دفعاً أكبر. يصبح مركز الدفع إلى يمين محور المروحة، فينعرج الأنف إلى اليسار. هذا هو الحمل غير المتماثل للمروحة (P-factor).\n\nيظهر بوضوح في الصعود والطيران البطيء بالقدرة العالية، ويكاد يختفي في الطيران المستوي السريع لأن زاوية الهجوم صغيرة.",
+   "text_en": "When the nose rises and the angle of attack increases, the air does not meet the two propeller blades in the same way. The descending blade on the right side meets the air at a greater angle of attack than the ascending blade on the left side, so it produces more thrust. The center of thrust shifts to the right of the propeller axis, and the nose yaws to the left. This is asymmetric propeller loading, or P-factor.\n\nIt shows clearly in the climb and in slow flight at high power, and it almost disappears in fast level flight, because the angle of attack is small."
   },
   {
    "type": "text",
    "heading": "المبادرة الجيروسكوبية",
-   "text": "المروحة الدوّارة تتصرف كجيروسكوب. إن دفعتها لتغير اتجاه محورها ظهر أثر الدفع بعد ربع دورة في اتجاه الدوران. هذه المبادرة الجيروسكوبية (Gyroscopic precession). فحين ينخفض الأنف بسرعة ينعرج إلى اليسار، وحين ينعرج إلى اليمين يميل الأنف إلى الأسفل.\n\nأثرها أوضح في الطائرات ذات العجلة الخلفية حين يرفع الطيار ذيلها في الإقلاع. أما في 172S بعجلتها الأمامية فتغيرات الميل في الإقلاع هادئة، فيكون أثرها صغيراً، لكنه يظهر مع الحركات السريعة للمقود."
+   "heading_en": "Gyroscopic precession",
+   "text": "المروحة الدوّارة تتصرف كجيروسكوب. إن دفعتها لتغير اتجاه محورها ظهر أثر الدفع بعد ربع دورة في اتجاه الدوران. هذه المبادرة الجيروسكوبية (Gyroscopic precession). فحين ينخفض الأنف بسرعة ينعرج إلى اليسار، وحين ينعرج إلى اليمين يميل الأنف إلى الأسفل.\n\nأثرها أوضح في الطائرات ذات العجلة الخلفية حين يرفع الطيار ذيلها في الإقلاع. أما في 172S بعجلتها الأمامية فتغيرات الميل في الإقلاع هادئة، فيكون أثرها صغيراً، لكنه يظهر مع الحركات السريعة للمقود.",
+   "text_en": "A spinning propeller behaves like a gyroscope. If you push on it to change the direction of its axis, the effect of the push appears a quarter turn later, in the direction of rotation. This is gyroscopic precession. So when the nose pitches down quickly it yaws to the left, and when the nose yaws to the right it tends to pitch down.\n\nIts effect is most noticeable in tailwheel airplanes, when the pilot raises the tail on takeoff. In the 172S, with its nose wheel, the pitch changes on takeoff are gentle, so the effect is small, but it does show up with rapid control wheel movements."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة ومخروطها والمثبت العمودي ودفة الاتجاه",
+   "label_en": "Show on the airplane: the propeller and its spinner, the vertical stabilizer and the rudder",
    "parts": [
     "propeller",
     "spinner",
@@ -56,11 +74,14 @@
   {
    "type": "text",
    "heading": "متى تشتد ومتى تخف؟",
-   "text": "تجتمع الأسباب الأربعة حين تكون القدرة عالية والسرعة منخفضة وزاوية الهجوم كبيرة: الإقلاع، والصعود بسرعة {{fact:speed.vy_sl}} أو {{fact:speed.vx_sl}} عند مستوى البحر، والطيران البطيء، والانهيار مع القدرة، وإعادة المحاولة (Go-around). يذكر PHAK أن المصممين يضبطون الطائرة عادة لتكون متوازنة في طيران الإبحار، فيبقى على الطيار أن يصحح في المراحل الأخرى.\n\nالتصحيح الأساسي دواسة دفة الاتجاه (Rudder, ATA 27) اليمنى، بقدر يبقي مؤشر الانزلاق في الوسط والأنف على الاتجاه المطلوب. في الإقلاع زد الضغط تدريجياً مع زيادة القدرة والسرعة، ثم حافظ عليه في الصعود. وحين تخفض القدرة للنزول تقل الحاجة إليه، فخففه أيضاً."
+   "heading_en": "When are they strongest, and when do they fade?",
+   "text": "تجتمع الأسباب الأربعة حين تكون القدرة عالية والسرعة منخفضة وزاوية الهجوم كبيرة: الإقلاع، والصعود بسرعة {{fact:speed.vy_sl}} أو {{fact:speed.vx_sl}} عند مستوى البحر، والطيران البطيء، والانهيار مع القدرة، وإعادة المحاولة (Go-around). يذكر PHAK أن المصممين يضبطون الطائرة عادة لتكون متوازنة في طيران الإبحار، فيبقى على الطيار أن يصحح في المراحل الأخرى.\n\nالتصحيح الأساسي دواسة دفة الاتجاه (Rudder, ATA 27) اليمنى، بقدر يبقي مؤشر الانزلاق في الوسط والأنف على الاتجاه المطلوب. في الإقلاع زد الضغط تدريجياً مع زيادة القدرة والسرعة، ثم حافظ عليه في الصعود. وحين تخفض القدرة للنزول تقل الحاجة إليه، فخففه أيضاً.",
+   "text_en": "The four causes add up when power is high, airspeed is low and the angle of attack is large: on takeoff, in the climb at {{fact:speed.vy_sl}} or {{fact:speed.vx_sl}} at sea level, in slow flight, in a power-on stall and in a go-around. The PHAK notes that designers usually rig the airplane to be balanced in cruise flight, which leaves the pilot to correct in the other phases.\n\nThe basic correction is the right rudder (ATA 27) pedal, applied just enough to keep the slip/skid indicator centered and the nose on the desired heading. On takeoff, increase the pressure gradually as power and airspeed increase, then hold it in the climb. When you reduce power to descend, less of it is needed, so ease it off as well."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف ومثلث الانزلاق تحته",
+   "label_en": "Show in the cockpit: the attitude indicator and the slip/skid indicator beneath it",
    "panel": "nxi",
    "hotspots": [
     "attitude"
@@ -69,6 +90,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: منسّق الانعطاف وكرة الانزلاق",
+   "label_en": "On the analog panel: the turn coordinator and its slip/skid ball",
    "panel": "classic",
    "hotspots": [
     "turn_coordinator"
@@ -78,17 +100,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "القدرة الكاملة عند السرعة المنخفضة",
-   "text": "في إعادة المحاولة تضيف القدرة الكاملة والسرعة منخفضة والقلّابات نازلة، فيرتفع الأنف وينعرج إلى اليسار بقوة. إن لم تضغط الدواسة اليمنى وتمنع الأنف من الارتفاع الزائد صارت الطائرة غير متناسقة قرب زاوية الهجوم الحرجة، وهذه بداية الانهيار ثم الدوران اللولبي. توقّع الميل قبل أن يحدث: القدرة إلى الأمام، والدواسة اليمنى معها، والأنف في الوضع الصحيح."
+   "title_en": "Full power at low airspeed",
+   "text": "في إعادة المحاولة تضيف القدرة الكاملة والسرعة منخفضة والقلّابات نازلة، فيرتفع الأنف وينعرج إلى اليسار بقوة. إن لم تضغط الدواسة اليمنى وتمنع الأنف من الارتفاع الزائد صارت الطائرة غير متناسقة قرب زاوية الهجوم الحرجة، وهذه بداية الانهيار ثم الدوران اللولبي. توقّع الميل قبل أن يحدث: القدرة إلى الأمام، والدواسة اليمنى معها، والأنف في الوضع الصحيح.",
+   "text_en": "In a go-around you add full power at low airspeed with the flaps extended, so the nose rises and yaws strongly to the left. If you do not press the right pedal and stop the nose from rising too far, the airplane becomes uncoordinated near the critical angle of attack, and that is how a stall, and then a spin, begins. Anticipate the tendency before it happens: power forward, right pedal with it, and the nose in the correct attitude."
   },
   {
    "type": "check",
    "q_ar": "تصعد بالقدرة الكاملة وسرعة منخفضة، ومثلث الانزلاق منحرف إلى اليمين. ماذا تفعل؟",
-   "a_ar": "أضغط الدواسة اليمنى حتى يعود المثلث إلى الوسط. الانحراف ناتج عن ميول الانعطاف لليسار، والقاعدة أن تضغط الدواسة في جهة انحراف المؤشر."
+   "q_en": "You are climbing at full power and low airspeed, and the slip/skid indicator is displaced to the right. What do you do?",
+   "a_ar": "أضغط الدواسة اليمنى حتى يعود المثلث إلى الوسط. الانحراف ناتج عن ميول الانعطاف لليسار، والقاعدة أن تضغط الدواسة في جهة انحراف المؤشر.",
+   "a_en": "Press the right pedal until the indicator is centered again. The displacement comes from the left-turning tendencies, and the rule is to press the pedal on the side toward which the indicator is displaced."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة وخلاصة",
-   "text": "من الأخطاء: تصحيح الاتجاه بالجنيحين وحدهما فتطير الطائرة منزلقة، وترك الدواسة اليمنى فجأة بعد الإقلاع، ونسيان أن الحاجة إليها تتغير مع كل تغيير في القدرة أو السرعة.\n\nالخلاصة: رد فعل العزم والتيار الحلزوني والحمل غير المتماثل والمبادرة الجيروسكوبية تدفع الأنف إلى اليسار، وأشدها عند القدرة العالية والسرعة المنخفضة. تصحيحها دواسة يمنى بقدر يبقي مؤشر الانزلاق في الوسط. والمرجع العملي مدربك وPOH طائرتك."
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: تصحيح الاتجاه بالجنيحين وحدهما فتطير الطائرة منزلقة، وترك الدواسة اليمنى فجأة بعد الإقلاع، ونسيان أن الحاجة إليها تتغير مع كل تغيير في القدرة أو السرعة.\n\nالخلاصة: رد فعل العزم والتيار الحلزوني والحمل غير المتماثل والمبادرة الجيروسكوبية تدفع الأنف إلى اليسار، وأشدها عند القدرة العالية والسرعة المنخفضة. تصحيحها دواسة يمنى بقدر يبقي مؤشر الانزلاق في الوسط. والمرجع العملي مدربك وPOH طائرتك.",
+   "text_en": "Common mistakes: correcting the heading with the ailerons alone, so the airplane flies in a slip; releasing the right pedal suddenly after takeoff; and forgetting that the amount needed changes with every change of power or airspeed.\n\nIn summary: torque reaction, the spiraling slipstream, asymmetric propeller loading and gyroscopic precession push the nose to the left, and they are strongest at high power and low airspeed. The correction is right pedal, just enough to keep the slip/skid indicator centered. Your practical references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -125,58 +153,98 @@
  "quiz": [
   {
    "q_ar": "في الصعود بقدرة عالية وزاوية هجوم كبيرة، أي شفرة من المروحة تصنع دفعاً أكبر في 172S؟",
+   "q_en": "In a climb at high power and a large angle of attack, which propeller blade produces more thrust in the 172S?",
    "choices_ar": [
     "الشفرة الصاعدة في الجهة اليسرى",
     "الشفرتان بالتساوي دائماً",
     "الشفرة العليا فقط",
     "الشفرة النازلة في الجهة اليمنى"
    ],
+   "choices_en": [
+    "The ascending blade on the left side",
+    "Both blades equally, always",
+    "Only the upper blade",
+    "The descending blade on the right side"
+   ],
    "answer": 3,
-   "explain_ar": "مع زاوية الهجوم الكبيرة تلقى الشفرة النازلة في الجهة اليمنى الهواء بزاوية أكبر فتصنع دفعاً أكبر، فينعرج الأنف إلى اليسار. هذا هو الحمل غير المتماثل للمروحة."
+   "explain_ar": "مع زاوية الهجوم الكبيرة تلقى الشفرة النازلة في الجهة اليمنى الهواء بزاوية أكبر فتصنع دفعاً أكبر، فينعرج الأنف إلى اليسار. هذا هو الحمل غير المتماثل للمروحة.",
+   "explain_en": "At a large angle of attack, the descending blade on the right side meets the air at a greater angle, so it produces more thrust and the nose yaws to the left. This is asymmetric propeller loading (P-factor)."
   },
   {
    "q_ar": "كيف يسبب التيار الحلزوني انعراج الأنف إلى اليسار؟",
+   "q_en": "How does the spiraling slipstream make the nose yaw to the left?",
    "choices_ar": [
     "يضرب المثبت العمودي من جهته اليسرى فيدفع الذيل إلى اليمين",
     "يضغط الإطار الأيسر على المدرج",
     "يغيّر زاوية هجوم الشفرة النازلة",
     "يرفع الجناح الأيمن مباشرة"
    ],
+   "choices_en": [
+    "It strikes the left side of the vertical stabilizer, pushing the tail to the right",
+    "It presses the left tire against the runway",
+    "It changes the angle of attack of the descending blade",
+    "It raises the right wing directly"
+   ],
    "answer": 0,
-   "explain_ar": "الهواء الملتف حول الجسم يصعد ويضرب الجهة اليسرى للمثبت العمودي، فيتحرك الذيل إلى اليمين والأنف إلى اليسار. ضغط الإطار الأيسر أثر رد فعل العزم، وتغيّر زاوية الشفرة أثر الحمل غير المتماثل."
+   "explain_ar": "الهواء الملتف حول الجسم يصعد ويضرب الجهة اليسرى للمثبت العمودي، فيتحرك الذيل إلى اليمين والأنف إلى اليسار. ضغط الإطار الأيسر أثر رد فعل العزم، وتغيّر زاوية الشفرة أثر الحمل غير المتماثل.",
+   "explain_en": "The air wrapping around the fuselage rises and strikes the left side of the vertical stabilizer, so the tail moves to the right and the nose to the left. Pressure on the left tire is an effect of torque reaction, and the change in blade angle is an effect of asymmetric loading."
   },
   {
    "q_ar": "في أي حالة تكون ميول الانعطاف لليسار في أقل حالاتها؟",
+   "q_en": "In which situation are the left-turning tendencies at their weakest?",
    "choices_ar": [
     "الإقلاع بالقدرة الكاملة",
     "إعادة المحاولة بالقلّابات النازلة",
     "الطيران المستوي بسرعة الإبحار",
     "الصعود بسرعة أفضل زاوية صعود"
    ],
+   "choices_en": [
+    "Takeoff at full power",
+    "A go-around with the flaps extended",
+    "Level flight at cruise airspeed",
+    "A climb at the best angle-of-climb speed"
+   ],
    "answer": 2,
-   "explain_ar": "في الإبحار تكون السرعة عالية وزاوية الهجوم صغيرة، والطائرة مضبوطة عادة لتكون متوازنة في هذه الحالة. الحالات الأخرى تجمع القدرة العالية والسرعة المنخفضة."
+   "explain_ar": "في الإبحار تكون السرعة عالية وزاوية الهجوم صغيرة، والطائرة مضبوطة عادة لتكون متوازنة في هذه الحالة. الحالات الأخرى تجمع القدرة العالية والسرعة المنخفضة.",
+   "explain_en": "In cruise the airspeed is high and the angle of attack small, and the airplane is usually rigged to be balanced in this condition. The other situations combine high power with low airspeed."
   },
   {
    "q_ar": "ما التصحيح الصحيح لميول الانعطاف لليسار في الصعود؟",
+   "q_en": "What is the correct correction for the left-turning tendencies in a climb?",
    "choices_ar": [
     "إدارة المقود إلى اليمين حتى يستوي الجناحان فقط",
     "ضغط الدواسة اليمنى حتى يعود مؤشر الانزلاق إلى الوسط",
     "تقليل القدرة إلى النصف في كل صعود",
     "ضغط الدواسة اليسرى لموازنة رد فعل العزم"
    ],
+   "choices_en": [
+    "Turning the control wheel to the right until the wings are level, and nothing else",
+    "Pressing the right pedal until the slip/skid indicator is centered again",
+    "Reducing power by half in every climb",
+    "Pressing the left pedal to balance torque reaction"
+   ],
    "answer": 1,
-   "explain_ar": "الميل انعراج حول المحور العمودي، وتصحيحه بدفة الاتجاه. الجنيحان وحدهما يتركان الطائرة منزلقة، وتقليل القدرة يضيّع أداء الصعود، والدواسة اليسرى تزيد الانعراج."
+   "explain_ar": "الميل انعراج حول المحور العمودي، وتصحيحه بدفة الاتجاه. الجنيحان وحدهما يتركان الطائرة منزلقة، وتقليل القدرة يضيّع أداء الصعود، والدواسة اليسرى تزيد الانعراج.",
+   "explain_en": "The tendency is a yaw about the vertical axis, and it is corrected with the rudder. The ailerons alone leave the airplane slipping, reducing power wastes climb performance, and the left pedal increases the yaw."
   },
   {
    "q_ar": "لماذا يكون أثر المبادرة الجيروسكوبية في إقلاع 172S أصغر منه في طائرة ذات عجلة خلفية؟",
+   "q_en": "Why is the effect of gyroscopic precession smaller on a 172S takeoff than in a tailwheel airplane?",
    "choices_ar": [
     "لأن مروحة 172S لا تتصرف كجيروسكوب",
     "لأن 172S لا تستعمل القدرة الكاملة في الإقلاع",
     "لأن دفة الاتجاه في 172S أكبر",
     "لأن 172S لا يرفع الطيار ذيلها في الإقلاع، فتغيرات الميل هادئة"
    ],
+   "choices_en": [
+    "Because the 172S propeller does not behave like a gyroscope",
+    "Because the 172S does not use full power for takeoff",
+    "Because the 172S rudder is larger",
+    "Because in the 172S the pilot does not raise the tail on takeoff, so the pitch changes are gentle"
+   ],
    "answer": 3,
-   "explain_ar": "المبادرة تظهر حين يتغير اتجاه محور المروحة بسرعة. في الطائرة ذات العجلة الخلفية يرفع الطيار الذيل فينخفض الأنف بسرعة، أما في 172S فالأنف يرتفع بهدوء عند الإقلاع. المروحة تبقى جيروسكوباً في الحالتين."
+   "explain_ar": "المبادرة تظهر حين يتغير اتجاه محور المروحة بسرعة. في الطائرة ذات العجلة الخلفية يرفع الطيار الذيل فينخفض الأنف بسرعة، أما في 172S فالأنف يرتفع بهدوء عند الإقلاع. المروحة تبقى جيروسكوباً في الحالتين.",
+   "explain_en": "Precession appears when the direction of the propeller axis changes quickly. In a tailwheel airplane the pilot raises the tail, so the nose drops quickly, whereas in the 172S the nose rises gently on takeoff. The propeller remains a gyroscope in both cases."
   }
  ],
  "sources": [
