@@ -629,9 +629,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
           const rel = box.querySelector('.c7chips .uiRel'), rb = rel && rel.parentElement.getBoundingClientRect(), rr = rel && rel.getBoundingClientRect();
           res({ h: hs.length, hl: hs.every((x) => x.getAttribute('dir') === 'ltr' && x.getAttribute('lang') === 'en' && getComputedStyle(x).direction === 'ltr'), c: ch.length,
             cl: ch.every((x) => x.getAttribute('dir') === 'ltr' && x.getAttribute('lang') === 'en' && getComputedStyle(x).direction === 'ltr'), idLeft: !!(b && b.getBoundingClientRect().right <= r.getBoundingClientRect().left + 1),
-            relStart: !!rr && Math.abs(rr.left - rb.left) < 2, chip: lb ? lb.textContent : '', ar: ((hs.map((x) => x.textContent).join(' ') + ' ' + ch.map((x) => x.textContent).join(' ')).match(/\S*[؀-ۿ]\S*/g) || []).slice(0, 3) }); }, 300)); }, { PC, FF });
+            relStart: !!rr && Math.abs(rr.left - rb.left) < 2, chip: lb ? lb.textContent : '', gap: lb ? Math.round(r.getBoundingClientRect().left - b.getBoundingClientRect().right) : -1, ar: ((hs.map((x) => x.textContent).join(' ') + ' ' + ch.map((x) => x.textContent).join(' ')).match(/\S*[؀-ۿ]\S*/g) || []).slice(0, 3) }); }, 300)); }, { PC, FF });
       ok(cw.h >= 5 && cw.hl && cw.c === 2 && cw.cl && cw.idLeft && cw.relStart && /^E089 \S/.test(cw.chip) && !cw.ar.length, 'English card: its headings and chip rows read left to right, the lesson chip «E089 …» with its id on the left ' + JSON.stringify(cw));
-      const arCard = await pg.evaluate((o) => { ilSetLang('ar'); const h = c7CardHTML(o.PC, o.FF, 'fetch'); ilSetLang('en'); return h; }, { PC, FF }); await pg.waitForTimeout(600);
+      // (and the lesson chip keeps a gap between its id and its title, in both languages: the chip is a flex box, which drops the space)
+      ok(cw.gap >= 4, 'English card: the lesson chip «E089 …» has a gap between its id and its title ' + JSON.stringify([cw.chip, cw.gap]));
+      const arCard = await pg.evaluate((o) => { ilSetLang('ar'); const h = c7CardHTML(o.PC, o.FF, 'fetch'), box = document.getElementById('c7Det'); box.innerHTML = h;
+        const lb = box.querySelector('.c7chips [data-c7lesson]'), b = lb && lb.querySelector('bdi'), r = document.createRange(); if (lb) { r.setStartAfter(b); r.setEnd(lb, lb.childNodes.length); }
+        window.__arGap = lb ? Math.round(b.getBoundingClientRect().left - r.getBoundingClientRect().right) : -1; ilSetLang('en'); return h; }, { PC, FF }); await pg.waitForTimeout(600);
+      ok(await pg.evaluate('window.__arGap') >= 4, 'Arabic card: the lesson chip keeps a gap between its id and its title ' + await pg.evaluate('window.__arGap'));
       ok(!/ dir="ltr"| lang="en"/.test(arCard) && (arCard.match(/<h3>/g) || []).length >= 5 && arCard.includes('<div class="c7chips">') && arCard.includes('<div class="c7chips" data-il-skip>'), 'Arabic card: its headings and chip rows carry no dir or lang (as before) ' + arCard.slice(0, 120));
       await pg.evaluate(() => { PARTS.c7_propeller.sumEn = ''; }); }
     // the card's group badge and a lock box read in the language's own direction inside the RTL card
