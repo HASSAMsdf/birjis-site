@@ -6,7 +6,9 @@
  "order": 61,
  "title_ar": "خدمات الرادار ومتابعة الرحلة",
  "title_en": "Radar services and flight following",
- "acs": ["VI.B"],
+ "acs": [
+  "VI.B"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,21 +17,33 @@
   "أن يفسّر تنبيهات الحركة بمواقع الساعة ويرد عليها بالعبارات الصحيحة.",
   "أن يرفض توجيهاً رادارياً يدخله الغيوم، ويعرف ماذا يفعل حين تنتهي الخدمة."
  ],
+ "objectives_en": [
+  "Explain what radar services provide for VFR flight and what they do not.",
+  "Request flight following with organized phrasing, and use the transponder as instructed.",
+  "Interpret traffic advisories given by clock position and respond to them with the correct phrasing.",
+  "Refuse a radar vector that would take you into the clouds, and know what to do when the service ends."
+ ],
  "summary_ar": "ما هي متابعة الرحلة للطيران بالرؤية وكيف تطلبها، وكيف تفهم تنبيهات الحركة بمواقع الساعة مع تصحيح الريح، وما تنبيهات السلامة والتوجيه الراداري، ولماذا تبقى مسؤولاً عن الرؤية والتجنب وعن البقاء خارج الغيوم مهما قال الرادار.",
+ "summary_en": "What VFR flight following is and how to request it, how to understand traffic advisories by clock position with wind correction, what safety alerts and radar vectors are, and why you remain responsible for seeing and avoiding and for staying out of the clouds whatever the radar says.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "الرادار يرى طائرات لا تراها أنت: خلفك، أو تحتك، أو في الوهج. متابعة الرحلة (VFR flight following) خدمة يقدمها المراقب للطيار الذي يطير بالرؤية، فيخبره بالحركة القريبة منه، وتعرف المراقبة الجوية مكانه إن احتاج مساعدة. تتوقع مهمة أنظمة الملاحة وخدمات الرادار في ACS (المنطقة السادسة، المهمة B) أن تعرف هذه الخدمات وكيف تستعملها."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "الرادار يرى طائرات لا تراها أنت: خلفك، أو تحتك، أو في الوهج. متابعة الرحلة (VFR flight following) خدمة يقدمها المراقب للطيار الذي يطير بالرؤية، فيخبره بالحركة القريبة منه، وتعرف المراقبة الجوية مكانه إن احتاج مساعدة. تتوقع مهمة أنظمة الملاحة وخدمات الرادار في ACS (المنطقة السادسة، المهمة B) أن تعرف هذه الخدمات وكيف تستعملها.",
+   "text_en": "Radar sees aircraft that you do not: behind you, below you, or in the glare. VFR flight following is a service the controller provides to a pilot flying VFR: the controller tells the pilot about nearby traffic, and air traffic control knows where the pilot is if help is needed. The navigation systems and radar services task in the ACS (Area of Operation VI, Task B) expects you to know these services and how to use them."
   },
   {
    "type": "text",
    "heading": "ماذا تقدم الخدمة، وماذا لا تقدم؟",
-   "text": "في نموذج FAA يقدم المراقب للطائرة التي تطير بالرؤية خدمة رادارية أساسية تشمل: تنبيهات الحركة (Traffic advisories)، وتنبيهات السلامة (Safety alert) إن رأى أنك قريب جداً من التضاريس أو العوائق أو من طائرة أخرى، وتوجيهاً رادارياً (Radar vector) محدوداً عند الطلب. وكل ذلك حسب انشغال المراقب: قد يرفض طلبك أو يوقف الخدمة إن ازداد عمله.\n\nوما لا تقدمه: الفصل عن الطائرات الأخرى خارج المجالات التي تنص قواعدها على ذلك، ولا تغطية كاملة، فالرادار قد لا يرى طائرة بلا مرسل مجيب أو منخفضة خلف تضاريس. لذلك تبقى مسؤولية الرؤية والتجنب (P068) عليك كاملة."
+   "heading_en": "What does the service provide, and what does it not?",
+   "text": "في نموذج FAA يقدم المراقب للطائرة التي تطير بالرؤية خدمة رادارية أساسية تشمل: تنبيهات الحركة (Traffic advisories)، وتنبيهات السلامة (Safety alert) إن رأى أنك قريب جداً من التضاريس أو العوائق أو من طائرة أخرى، وتوجيهاً رادارياً (Radar vector) محدوداً عند الطلب. وكل ذلك حسب انشغال المراقب: قد يرفض طلبك أو يوقف الخدمة إن ازداد عمله.\n\nوما لا تقدمه: الفصل عن الطائرات الأخرى خارج المجالات التي تنص قواعدها على ذلك، ولا تغطية كاملة، فالرادار قد لا يرى طائرة بلا مرسل مجيب أو منخفضة خلف تضاريس. لذلك تبقى مسؤولية الرؤية والتجنب (P068) عليك كاملة.",
+   "text_en": "In the FAA model, the controller provides an aircraft flying VFR with basic radar service that includes: traffic advisories, a safety alert if the controller sees that you are too close to terrain, obstructions or another aircraft, and limited radar vectoring on request. All of this depends on the controller's workload: your request may be refused, or the service may be terminated if the workload increases.\n\nWhat it does not provide: separation from other aircraft outside the airspace whose rules call for it, nor complete coverage, because radar may not see an aircraft without a transponder or one that is low behind terrain. So the responsibility to see and avoid (P068) remains entirely yours."
   },
   {
    "type": "steps",
    "title": "طلب متابعة الرحلة",
+   "title_en": "Requesting flight following",
    "items": [
     "اعرف التردد: مراقبة الاقتراب (Approach control) قرب المطارات الكبيرة، أو مركز مراقبة الطرق الجوية (ARTCC) خارجها، من دليل المطارات أو الخريطة.",
     "استمع قبل أن تتكلم، ثم نادِ باختصار: الجهة، ونداء طائرتك، وطلب متابعة الرحلة.",
@@ -37,56 +51,88 @@
     "اضبط رمز المرسل المجيب (Transponder code) الذي يعطيك إياه، واضغط IDENT فقط إن طلبه.",
     "انتظر عبارة الاتصال الراداري (Radar contact): الآن أنت معروف على الشاشة.",
     "أبلغ قبل أي تغيير في الارتفاع أو المسار، وأخبر المراقب إن انشغلت بتردد آخر."
+   ],
+   "items_en": [
+    "Know the frequency: approach control near large airports, or the Air Route Traffic Control Center (ARTCC) away from them, from the Chart Supplement or the chart.",
+    "Listen before you talk, then call briefly: the facility, your aircraft call sign, and a request for flight following.",
+    "When the controller answers, give: the aircraft type, your position, your altitude and your destination.",
+    "Set the transponder code the controller gives you, and press IDENT only if asked.",
+    "Wait for the words \"radar contact\": now you are identified on the screen.",
+    "Advise before any change in altitude or route, and tell the controller if you will be busy on another frequency."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض تردد الاتصال ومفتاح التبديل ولوحة الصوت، ومفاتيح المرسل المجيب بين المفاتيح البرمجية",
+   "label_en": "Show in the cockpit: the COM frequency knob, the transfer key and the audio panel, and the transponder keys among the softkeys",
    "panel": "nxi",
-   "hotspots": ["com_knob", "com_ff_transfer", "audio_panel", "pfd_softkeys"]
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "audio_panel",
+    "pfd_softkeys"
+   ]
   },
   {
    "type": "text",
    "heading": "تنبيهات الحركة بمواقع الساعة",
-   "text": "يقول المراقب مثلاً: حركة في موقع الساعة كذا، على مسافة كذا، متجهة إلى كذا، وارتفاعها كذا. موقع الساعة يُحسب من مسارك الأرضي (P055) الذي يراه على الرادار، لا من مقدمة طائرتك. فإن كنت تصحح لريح جانبية والمقدمة مائلة نحو الريح، فالحركة ستظهر لك منحرفة نحو الجانب المعاكس لميل المقدمة، فوسّع البحث هناك.\n\nابحث بالمسح المنظم (P068)، ثم رد: إن رأيتها قل إنها في مرمى بصرك، وإن لم ترها قل إنك تبحث، وإن مرت دون أن تراها قل ذلك بوضوح. ولا تفترض أن الطائرة التي رأيتها هي التي يقصدها المراقب؛ قد تكون غيرها."
+   "heading_en": "Traffic advisories by clock position",
+   "text": "يقول المراقب مثلاً: حركة في موقع الساعة كذا، على مسافة كذا، متجهة إلى كذا، وارتفاعها كذا. موقع الساعة يُحسب من مسارك الأرضي (P055) الذي يراه على الرادار، لا من مقدمة طائرتك. فإن كنت تصحح لريح جانبية والمقدمة مائلة نحو الريح، فالحركة ستظهر لك منحرفة نحو الجانب المعاكس لميل المقدمة، فوسّع البحث هناك.\n\nابحث بالمسح المنظم (P068)، ثم رد: إن رأيتها قل إنها في مرمى بصرك، وإن لم ترها قل إنك تبحث، وإن مرت دون أن تراها قل ذلك بوضوح. ولا تفترض أن الطائرة التي رأيتها هي التي يقصدها المراقب؛ قد تكون غيرها.",
+   "text_en": "For example, the controller says: traffic at such-and-such o'clock, so many miles, heading in such-and-such direction, at such-and-such altitude. The clock position is measured from your ground track (P055), which the controller sees on the radar, not from your airplane's nose. So if you are correcting for a crosswind with the nose angled into the wind, the traffic will appear to you shifted toward the side opposite to the nose's angle, so widen your search there.\n\nSearch with an organized scan (P068), then respond: if you see it, say you have it in sight; if you do not see it, say you are looking; and if it passes without your seeing it, say so clearly. And do not assume the aircraft you saw is the one the controller means; it may be a different one."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "أنت قائد الطائرة، لا الرادار",
-   "text": "إن أعطاك المراقب اتجاهاً أو ارتفاعاً سيدخلك الغيوم أو يخالف قواعد الطيران بالرؤية فقل بوضوح إنك غير قادر وأعطه السبب. اللائحة 91.3 في نموذج FAA تجعل قائد الطائرة المسؤول الأول والسلطة النهائية في تشغيلها. وتنبيهات الحركة لا تعني أن كل الحركة قد بُلّغت."
+   "title_en": "You are the pilot in command, not the radar",
+   "text": "إن أعطاك المراقب اتجاهاً أو ارتفاعاً سيدخلك الغيوم أو يخالف قواعد الطيران بالرؤية فقل بوضوح إنك غير قادر وأعطه السبب. اللائحة 91.3 في نموذج FAA تجعل قائد الطائرة المسؤول الأول والسلطة النهائية في تشغيلها. وتنبيهات الحركة لا تعني أن كل الحركة قد بُلّغت.",
+   "text_en": "If the controller gives you a heading or an altitude that would take you into the clouds or break VFR rules, say clearly that you are unable and give the reason. In the FAA model, regulation 91.3 makes the pilot in command directly responsible for, and the final authority as to, the operation of the aircraft. And traffic advisories do not mean that all traffic has been reported."
   },
   {
    "type": "text",
    "heading": "المرسل المجيب والمجال الجوي",
-   "text": "المرسل المجيب (Transponder) هو ما يجعلك نقطة واضحة بارتفاعها على شاشة المراقب. في نموذج FAA يُطلب مرسل مجيب يبلّغ الارتفاع داخل دائرة نصف قطرها {{fact:airspace.mode_c_veil}} حول المطار الرئيسي في المجال الجوي من الفئة B، وفي مجالات أخرى تحددها اللائحة 91.215، مع متطلبات ADS-B Out في اللائحة 91.225.\n\nحين تنتهي الخدمة يقول المراقب إن الخدمة الرادارية انتهت ويطلب رمز الطيران بالرؤية، فاضبط {{fact:xpdr.vfr_code}} وابقَ على نمط تبليغ الارتفاع. وإن نسيك المراقب وابتعدت عن تغطيته فاسأله قبل أن تغير التردد."
+   "heading_en": "The transponder and airspace",
+   "text": "المرسل المجيب (Transponder) هو ما يجعلك نقطة واضحة بارتفاعها على شاشة المراقب. في نموذج FAA يُطلب مرسل مجيب يبلّغ الارتفاع داخل دائرة نصف قطرها {{fact:airspace.mode_c_veil}} حول المطار الرئيسي في المجال الجوي من الفئة B، وفي مجالات أخرى تحددها اللائحة 91.215، مع متطلبات ADS-B Out في اللائحة 91.225.\n\nحين تنتهي الخدمة يقول المراقب إن الخدمة الرادارية انتهت ويطلب رمز الطيران بالرؤية، فاضبط {{fact:xpdr.vfr_code}} وابقَ على نمط تبليغ الارتفاع. وإن نسيك المراقب وابتعدت عن تغطيته فاسأله قبل أن تغير التردد.",
+   "text_en": "The transponder is what makes you a clear target, with your altitude, on the controller's screen. In the FAA model, an altitude-reporting transponder is required within a circle with a radius of {{fact:airspace.mode_c_veil}} around the primary airport of Class B airspace, and in other airspace defined by regulation 91.215, along with the ADS-B Out requirements of regulation 91.225.\n\nWhen the service ends, the controller says that radar service is terminated and asks you to squawk the VFR code, so set {{fact:xpdr.vfr_code}} and stay in the altitude-reporting mode. And if the controller forgets you and you move out of their coverage, ask before you change frequency."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: عجلة التحكم حيث زر التحدث عادة، ومفاتيح الإلكترونيات التي تشغّل أجهزة الاتصال",
-   "parts": ["control_wheel", "master_avionics_switches"],
+   "label_en": "Show on the airplane: the control wheel, where the push-to-talk switch usually is, and the avionics switches that power the communication radios",
+   "parts": [
+    "control_wheel",
+    "master_avionics_switches"
+   ],
    "mode": "focus"
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "تصنيف الخدمات الرادارية وأسماؤها ورمز الطيران بالرؤية وتغطية الرادار تختلف بين الدول؛ كثير منها يتبع ICAO ويقدم خدمة المعلومات الجوية للطيران بالرؤية. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية لما هو متاح وما هو إلزامي."
+   "title_en": "Outside the United States",
+   "text": "تصنيف الخدمات الرادارية وأسماؤها ورمز الطيران بالرؤية وتغطية الرادار تختلف بين الدول؛ كثير منها يتبع ICAO ويقدم خدمة المعلومات الجوية للطيران بالرؤية. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية لما هو متاح وما هو إلزامي.",
+   "text_en": "The classification and names of radar services, the VFR code and radar coverage differ between countries; many follow ICAO and provide flight information service to VFR flights. Refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority for what is available and what is mandatory."
   },
   {
    "type": "check",
    "q_ar": "قال المراقب إن الحركة في موقع الساعة الثانية عشرة، وأنت تصحح لريح من اليمين فالمقدمة مائلة إلى اليمين. أين توسّع بحثك؟",
-   "a_ar": "إلى يسار المقدمة قليلاً، لأن موقع الساعة يُحسب من المسار الأرضي (Ground track, TRK)، والمسار هنا إلى يسار المقدمة."
+   "q_en": "The controller says the traffic is at twelve o'clock, and you are correcting for a wind from the right, so the nose is angled to the right. Where do you widen your search?",
+   "a_ar": "إلى يسار المقدمة قليلاً، لأن موقع الساعة يُحسب من المسار الأرضي (Ground track, TRK)، والمسار هنا إلى يسار المقدمة.",
+   "a_en": "A little to the left of the nose, because the clock position is measured from the ground track (TRK), and the track here is to the left of the nose."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاعتقاد بأن متابعة الرحلة تفصلك عن كل الطائرات فتقل المراقبة الخارجية. وقبول اتجاه يدخلك الغيوم. وقياس موقع الساعة من المقدمة في ريح جانبية. وتغيير الارتفاع دون إبلاغ. وضغط IDENT دون طلب. ونسيان رمز الطيران بالرؤية بعد انتهاء الخدمة. وطلب طويل مرتبك على تردد مزدحم."
+   "heading_en": "Common mistakes",
+   "text": "الاعتقاد بأن متابعة الرحلة تفصلك عن كل الطائرات فتقل المراقبة الخارجية. وقبول اتجاه يدخلك الغيوم. وقياس موقع الساعة من المقدمة في ريح جانبية. وتغيير الارتفاع دون إبلاغ. وضغط IDENT دون طلب. ونسيان رمز الطيران بالرؤية بعد انتهاء الخدمة. وطلب طويل مرتبك على تردد مزدحم.",
+   "text_en": "Believing that flight following separates you from all aircraft, so your outside watch slackens. Accepting a heading that takes you into the clouds. Measuring the clock position from the nose in a crosswind. Changing altitude without advising. Pressing IDENT without being asked. Forgetting the VFR code after the service ends. A long, confused request on a busy frequency."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "متابعة الرحلة عين إضافية لا تغني عن عينيك: اطلبها بعبارات قصيرة، واضبط الرمز، وافهم مواقع الساعة من مسارك الأرضي، ورد بوضوح. ارفض ما يدخلك الغيوم، واضبط رمز الطيران بالرؤية حين تنتهي الخدمة."
+   "heading_en": "Summary",
+   "text": "متابعة الرحلة عين إضافية لا تغني عن عينيك: اطلبها بعبارات قصيرة، واضبط الرمز، وافهم مواقع الساعة من مسارك الأرضي، ورد بوضوح. ارفض ما يدخلك الغيوم، واضبط رمز الطيران بالرؤية حين تنتهي الخدمة.",
+   "text_en": "Flight following is an extra pair of eyes that does not replace yours: request it with short phrasing, set the code, understand clock positions from your ground track, and respond clearly. Refuse anything that takes you into the clouds, and set the VFR code when the service ends."
   }
  ],
  "key_terms": [
@@ -109,70 +155,130 @@
   "airspace.mode_c_veil",
   "xpdr.vfr_code"
  ],
- "parts": ["control_wheel", "master_avionics_switches"],
- "cockpit": ["com_knob", "com_ff_transfer", "audio_panel", "pfd_softkeys"],
+ "parts": [
+  "control_wheel",
+  "master_avionics_switches"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "audio_panel",
+  "pfd_softkeys"
+ ],
  "quiz": [
   {
    "q_ar": "تحصل على متابعة الرحلة وأنت تطير بالرؤية. من المسؤول عن رؤية الطائرات الأخرى وتجنبها؟",
+   "q_en": "You are receiving flight following while flying VFR. Who is responsible for seeing and avoiding other aircraft?",
    "choices_ar": [
     "المراقب وحده",
     "أنت، فالخدمة مساعدة ولا تنقل المسؤولية",
     "نظام التحذير في الطائرة وحده",
     "لا أحد، لأن الرادار يمنع التصادم"
    ],
+   "choices_en": [
+    "The controller alone",
+    "You, because the service is an aid and does not transfer the responsibility",
+    "The airplane's warning system alone",
+    "No one, because the radar prevents collisions"
+   ],
    "answer": 1,
-   "explain_ar": "متابعة الرحلة تقدم تنبيهات حسب انشغال المراقب، والرادار لا يرى كل شيء. الرؤية والتجنب مسؤولية الطيار."
+   "explain_ar": "متابعة الرحلة تقدم تنبيهات حسب انشغال المراقب، والرادار لا يرى كل شيء. الرؤية والتجنب مسؤولية الطيار.",
+   "explain_en": "Flight following provides advisories depending on the controller's workload, and the radar does not see everything. Seeing and avoiding is the pilot's responsibility."
   },
   {
    "q_ar": "من أين يُحسب موقع الساعة في تنبيه الحركة؟",
+   "q_en": "What is the clock position in a traffic advisory measured from?",
    "choices_ar": [
     "من مقدمة الطائرة دائماً",
     "من الشمال الحقيقي",
     "من المسار الأرضي للطائرة كما يظهر على الرادار",
     "من اتجاه المدرج في المطار القريب"
    ],
+   "choices_en": [
+    "Always from the airplane's nose",
+    "From true north",
+    "From the airplane's ground track as it appears on the radar",
+    "From the runway heading at the nearby airport"
+   ],
    "answer": 2,
-   "explain_ar": "المراقب يرى مسارك الأرضي لا مقدمتك. في ريح جانبية تختلف المقدمة عن المسار، فتوسّع البحث نحو الجانب المعاكس لميلها."
+   "explain_ar": "المراقب يرى مسارك الأرضي لا مقدمتك. في ريح جانبية تختلف المقدمة عن المسار، فتوسّع البحث نحو الجانب المعاكس لميلها.",
+   "explain_en": "The controller sees your ground track, not your nose. In a crosswind the nose differs from the track, so you widen the search toward the side opposite to the nose's angle."
   },
   {
    "q_ar": "أعطاك المراقب اتجاهاً سيدخلك غيمة أمامك. ماذا تفعل؟",
+   "q_en": "The controller gives you a heading that would take you into a cloud ahead of you. What do you do?",
    "choices_ar": [
     "تنفذه لأن تعليمات المراقب ملزمة دائماً",
     "تنفذه وتبلغ بعد الهبوط",
     "تطفئ المرسل المجيب",
     "تقول إنك غير قادر وتذكر السبب، وتبقى خارج الغيوم"
    ],
+   "choices_en": [
+    "Comply, because the controller's instructions are always binding",
+    "Comply and report after landing",
+    "Turn off the transponder",
+    "Say you are unable and give the reason, and stay out of the clouds"
+   ],
    "answer": 3,
-   "explain_ar": "قائد الطائرة هو السلطة النهائية في تشغيلها، وعليه البقاء ضمن قواعد الطيران بالرؤية. يقول إنه غير قادر ويقترح بديلاً."
+   "explain_ar": "قائد الطائرة هو السلطة النهائية في تشغيلها، وعليه البقاء ضمن قواعد الطيران بالرؤية. يقول إنه غير قادر ويقترح بديلاً.",
+   "explain_en": "The pilot in command is the final authority as to the operation of the aircraft, and must stay within VFR rules. The pilot says they are unable and suggests an alternative."
   },
   {
    "q_ar": "قال المراقب إن الخدمة الرادارية انتهت. ماذا تضبط على المرسل المجيب في نموذج FAA؟",
+   "q_en": "The controller says radar service is terminated. What do you set on the transponder in the FAA model?",
    "choices_ar": [
     "رمز الطيران بالرؤية، مع إبقاء تبليغ الارتفاع",
     "رمز الطوارئ",
     "تطفئه نهائياً",
     "تُبقي الرمز المخصص حتى الهبوط"
    ],
+   "choices_en": [
+    "The VFR code, keeping altitude reporting on",
+    "The emergency code",
+    "Turn it off completely",
+    "Keep the assigned code until landing"
+   ],
    "answer": 0,
-   "explain_ar": "انتهاء الخدمة يعني العودة إلى رمز الطيران بالرؤية، والمرسل المجيب يبقى يعمل ويبلّغ الارتفاع."
+   "explain_ar": "انتهاء الخدمة يعني العودة إلى رمز الطيران بالرؤية، والمرسل المجيب يبقى يعمل ويبلّغ الارتفاع.",
+   "explain_en": "The end of the service means returning to the VFR code, and the transponder stays on and keeps reporting altitude."
   },
   {
    "q_ar": "متى تضغط IDENT على المرسل المجيب؟",
+   "q_en": "When do you press IDENT on the transponder?",
    "choices_ar": [
     "كل بضع دقائق لتذكير المراقب",
     "حين يطلب المراقب ذلك فقط",
     "عند كل تغيير في الارتفاع",
     "قبل كل نداء على التردد"
    ],
+   "choices_en": [
+    "Every few minutes to remind the controller",
+    "Only when the controller asks for it",
+    "At every change of altitude",
+    "Before every call on the frequency"
+   ],
    "answer": 1,
-   "explain_ar": "IDENT يميز طائرتك على شاشة المراقب، ويُضغط فقط عند الطلب حتى لا يربك الشاشة."
+   "explain_ar": "IDENT يميز طائرتك على شاشة المراقب، ويُضغط فقط عند الطلب حتى لا يربك الشاشة.",
+   "explain_en": "IDENT makes your airplane stand out on the controller's screen, and it is pressed only when requested so as not to clutter the screen."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area VI, Task B (Navigation Systems and Radar Services)"},
-  {"id": "AIM", "loc": "Chapter 4, Section 1 (radar traffic information service; transponder operation) and Section 2 (radio communications phraseology) (verify paragraphs)"},
-  {"id": "PHAK", "loc": "Chapter 14 (Airport operations: radar services, transponder, ATC communications)"},
-  {"id": "CFR91", "loc": "91.3; 91.215; 91.225"}
+  {
+   "id": "ACS",
+   "loc": "Area VI, Task B (Navigation Systems and Radar Services)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, Section 1 (radar traffic information service; transponder operation) and Section 2 (radio communications phraseology) (verify paragraphs)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport operations: radar services, transponder, ATC communications)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.3; 91.215; 91.225"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

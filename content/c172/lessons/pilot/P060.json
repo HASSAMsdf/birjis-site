@@ -17,42 +17,66 @@
   "أن يحدد موقعه بتقاطع شعاعين من محطتي VOR أو بنظام الملاحة.",
   "أن يطلب المساعدة على التردد المناسب، ويعرف متى يختار الهبوط الاحترازي."
  ],
+ "objectives_en": [
+  "Admit early that you do not know your position, and follow organized steps instead of wandering.",
+  "Define the circle of uncertainty and use line features to return to a known position.",
+  "Fix position by the intersection of two radials from two VOR stations or with the navigation system.",
+  "Ask for help on the appropriate frequency, and know when to choose a precautionary landing."
+ ],
  "summary_ar": "ماذا تفعل حين لا تعرف أين أنت: لا تتجول، بل اتبع قاعدة Cs الخمس، وارسم دائرة الشك، واتجه إلى معلم خطي، وحدد موقعك بشعاعين من محطتي VOR أو بالخريطة، واطلب المساعدة مبكراً، واهبط احترازياً قبل أن ينفد الوقود أو النهار.",
+ "summary_en": "What to do when you do not know where you are: do not wander, but follow the five Cs, draw the circle of uncertainty, head for a line feature, fix your position with two radials from two VOR stations or with the chart, ask for help early, and make a precautionary landing before the fuel or the daylight runs out.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "حتى الطيار المنظم قد يفقد موقعه: ريح غير متوقعة، أو نقطة مراجعة لم تظهر، أو شاشة تعطلت، أو انشغال بالطقس. الضياع ليس الخطر الحقيقي، بل ما يفعله الطيار بعده: التجوال بلا خطة حتى ينفد الوقود. تتوقع مهمة إجراءات الضياع في ACS (المنطقة السادسة، المهمة D) أن تختار أفضل تصرف، وتحافظ على الارتفاع والاتجاه، وتطلب المساعدة، وتعرف متى تهبط احترازياً."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "حتى الطيار المنظم قد يفقد موقعه: ريح غير متوقعة، أو نقطة مراجعة لم تظهر، أو شاشة تعطلت، أو انشغال بالطقس. الضياع ليس الخطر الحقيقي، بل ما يفعله الطيار بعده: التجوال بلا خطة حتى ينفد الوقود. تتوقع مهمة إجراءات الضياع في ACS (المنطقة السادسة، المهمة D) أن تختار أفضل تصرف، وتحافظ على الارتفاع والاتجاه، وتطلب المساعدة، وتعرف متى تهبط احترازياً.",
+   "text_en": "Even an organized pilot can lose track of position: an unexpected wind, a checkpoint that did not appear, a display that failed, or being busy with the weather. Being lost is not the real danger; what the pilot does next is: wandering with no plan until the fuel runs out. The lost procedures task in the ACS (Area of Operation VI, Task D) expects you to choose the best course of action, maintain altitude and heading, ask for help, and know when to make a precautionary landing."
   },
   {
    "type": "text",
    "heading": "اعترف أولاً",
-   "text": "أول علامة: نقطة المراجعة لم تظهر في وقتها، أو ما تراه لا يطابق الخريطة. هنا يبدأ الخطأ الأشهر: أن تقنع نفسك بأن هذا الطريق هو الطريق الذي على الخريطة. توقف عن تفسير الأرض على هوى الخريطة، واعترف لنفسك: لا أعرف موقعي بدقة. ثم حافظ على الاتجاه الذي أنت عليه ولا تبدأ بالدوران العشوائي، فكل دوران يوسّع المنطقة التي قد تكون فيها."
+   "heading_en": "Admit it first",
+   "text": "أول علامة: نقطة المراجعة لم تظهر في وقتها، أو ما تراه لا يطابق الخريطة. هنا يبدأ الخطأ الأشهر: أن تقنع نفسك بأن هذا الطريق هو الطريق الذي على الخريطة. توقف عن تفسير الأرض على هوى الخريطة، واعترف لنفسك: لا أعرف موقعي بدقة. ثم حافظ على الاتجاه الذي أنت عليه ولا تبدأ بالدوران العشوائي، فكل دوران يوسّع المنطقة التي قد تكون فيها.",
+   "text_en": "The first sign: the checkpoint did not appear on time, or what you see does not match the chart. This is where the best-known mistake begins: convincing yourself that this road is the road on the chart. Stop interpreting the ground to suit the chart, and admit to yourself: I do not know my position precisely. Then hold the heading you are on and do not start circling at random, because every turn widens the area you might be in."
   },
   {
    "type": "steps",
    "title": "قاعدة Cs الخمس",
+   "title_en": "The five Cs",
    "items": [
     "اصعد (Climb): إن سمح الطقس والمجال الجوي، فالارتفاع يوسّع مدى الرؤية ومدى الراديو. ابقَ بعيداً عن الغيوم.",
     "اتصل (Communicate): بالمراقبة الجوية أو محطة خدمات الطيران على التردد الذي معك أو تردد المنطقة.",
     "اعترف (Confess): قل بوضوح إنك لا تعرف موقعك، وأعطِ آخر موقع مؤكد ووقته واتجاهك وارتفاعك ووقودك.",
     "اتبع (Comply): نفّذ تعليمات المراقبة الجوية، ومنها رمز المرسل المجيب (Transponder code) الذي تعطيك إياه.",
     "وفّر (Conserve): خفّض القدرة وأفقر الخليط حسب دليل الطائرة لتطيل التحمّل (Endurance)، فالوقت أهم موارد الطيار الضائع."
+   ],
+   "items_en": [
+    "Climb: if the weather and airspace allow, because altitude extends your range of vision and your radio range. Stay clear of the clouds.",
+    "Communicate: with air traffic control or a Flight Service Station, on the frequency you have or the area frequency.",
+    "Confess: say clearly that you do not know your position, and give your last confirmed position and its time, your heading, your altitude and your fuel.",
+    "Comply: follow air traffic control's instructions, including the transponder code they give you.",
+    "Conserve: reduce power and lean the mixture according to the airplane's manual to extend your endurance, because time is the lost pilot's most important resource."
    ]
   },
   {
    "type": "text",
    "heading": "دائرة الشك والمعلم الخطي",
-   "text": "ارسم على الخريطة دائرة الشك (Circle of uncertainty): مركزها موقعك المقدر من آخر موقع مؤكد والزمن منذ ذلك والسرعة الأرضية والاتجاه، ونصف قطرها يكبر مع الزمن. ابحث داخلها عن معالم كبيرة: بحيرة، أو مدينة، أو تقاطع طرق رئيسية، أو جبل مميز. قارن من الكبير إلى الصغير، لا العكس.\n\nإن لم تجد شيئاً فاختر معلماً خطياً (Line feature) لا يمكن تفويته، كنهر كبير أو طريق سريع أو سكة حديد أو ساحل، واتجه إليه عمودياً تقريباً. حين تصل إليه تعرف أنك على خط معروف، ثم تتبعه إلى مدينة أو مطار. ومن الذكاء أن تتعمد الانحراف قليلاً إلى جانب واحد، فتعرف عند وصولك إلى أي اتجاه تستدير."
+   "heading_en": "The circle of uncertainty and the line feature",
+   "text": "ارسم على الخريطة دائرة الشك (Circle of uncertainty): مركزها موقعك المقدر من آخر موقع مؤكد والزمن منذ ذلك والسرعة الأرضية والاتجاه، ونصف قطرها يكبر مع الزمن. ابحث داخلها عن معالم كبيرة: بحيرة، أو مدينة، أو تقاطع طرق رئيسية، أو جبل مميز. قارن من الكبير إلى الصغير، لا العكس.\n\nإن لم تجد شيئاً فاختر معلماً خطياً (Line feature) لا يمكن تفويته، كنهر كبير أو طريق سريع أو سكة حديد أو ساحل، واتجه إليه عمودياً تقريباً. حين تصل إليه تعرف أنك على خط معروف، ثم تتبعه إلى مدينة أو مطار. ومن الذكاء أن تتعمد الانحراف قليلاً إلى جانب واحد، فتعرف عند وصولك إلى أي اتجاه تستدير.",
+   "text_en": "Draw on the chart a circle of uncertainty: its center is your estimated position from the last confirmed position, the time since then, the groundspeed and the heading, and its radius grows with time. Search inside it for large landmarks: a lake, a city, a junction of major roads or a distinctive mountain. Compare from large to small, not the other way around.\n\nIf you find nothing, choose a line feature that cannot be missed, such as a large river, a highway, a railroad or a coastline, and head for it at roughly a right angle. When you reach it you know you are on a known line, and then you follow it to a city or an airport. It is smart to aim deliberately a little to one side, so that when you reach it you know which way to turn."
   },
   {
    "type": "text",
    "heading": "تحديد الموقع بالأجهزة",
-   "text": "إن كان معك جهاز VOR (P056) فاضبط محطة أولى، وأدر محدد المسار (Omnibearing Selector, OBS) حتى تتوسط الإبرة مع إشارة FROM، فتعرف الشعاع (Radial, VOR) الذي أنت عليه. افعل الشيء نفسه مع محطة ثانية، ثم ارسم الشعاعين من المحطتين على الخريطة: تقاطعهما هو موقعك (Position fix). محطة واحدة مع قياس المسافة DME تعطي موقعاً أيضاً.\n\nوإن كان نظام الملاحة بالأقمار الصناعية يعمل فالخريطة تعرض موقعك مباشرة، وصفحة المطارات الأقرب تعطيك الاتجاه إلى أقرب مطار (P059). لكن الضياع غالباً يحدث بالضبط حين يتعطل هذا النظام أو تُشوَّش إشاراته (P057)، فلا تجعل خطتك الوحيدة شاشة."
+   "heading_en": "Fixing position with the instruments",
+   "text": "إن كان معك جهاز VOR (P056) فاضبط محطة أولى، وأدر محدد المسار (Omnibearing Selector, OBS) حتى تتوسط الإبرة مع إشارة FROM، فتعرف الشعاع (Radial, VOR) الذي أنت عليه. افعل الشيء نفسه مع محطة ثانية، ثم ارسم الشعاعين من المحطتين على الخريطة: تقاطعهما هو موقعك (Position fix). محطة واحدة مع قياس المسافة DME تعطي موقعاً أيضاً.\n\nوإن كان نظام الملاحة بالأقمار الصناعية يعمل فالخريطة تعرض موقعك مباشرة، وصفحة المطارات الأقرب تعطيك الاتجاه إلى أقرب مطار (P059). لكن الضياع غالباً يحدث بالضبط حين يتعطل هذا النظام أو تُشوَّش إشاراته (P057)، فلا تجعل خطتك الوحيدة شاشة.",
+   "text_en": "If you have a VOR receiver (P056), tune a first station and turn the omnibearing selector (OBS) until the needle centers with a FROM indication, so you know the radial you are on. Do the same with a second station, then draw the two radials from the two stations on the chart: their intersection is your position fix. A single station with DME distance also gives a position.\n\nIf the satellite navigation system is working, the map shows your position directly, and the nearest airports page gives you the bearing to the nearest airport (P059). But getting lost often happens exactly when this system fails or its signals are jammed (P057), so do not make a display your only plan."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: تردد الاتصال ومفتاح التبديل للاستغاثة، ومقبض تردد الملاحة لضبط محطتين، والخريطة، ومقبض الخليط لتوفير الوقود",
+   "label_en": "Show in the cockpit: the COM frequency and the transfer key for a distress call, the NAV frequency knob for tuning two stations, the map, and the mixture control for saving fuel",
    "panel": "nxi",
    "hotspots": [
     "com_knob",
@@ -66,11 +90,14 @@
   {
    "type": "text",
    "heading": "طلب المساعدة",
-   "text": "اطلب المساعدة مبكراً، لا حين يقترب الوقود من الاحتياطي. إن لم تجد أحداً على تردد المنطقة فاستعمل تردد الطوارئ (Emergency frequency) {{fact:com.emergency_vhf}}، الذي تراقبه محطات المراقبة الجوية وكثير من الطائرات. وفي نموذج FAA، إن صار الوضع طارئاً ولم تكن على رمز مخصص من المراقبة الجوية فاختر رمز الطوارئ {{fact:xpdr.emergency_code}} على المرسل المجيب. وإن كنت على رمز مخصص فابقَ عليه إلا إذا طُلب منك غير ذلك. لا تدع الحرج يؤخرك: إعلان الحالة الطارئة مبكراً يجلب المساعدة ويعطيك الأولوية."
+   "heading_en": "Asking for help",
+   "text": "اطلب المساعدة مبكراً، لا حين يقترب الوقود من الاحتياطي. إن لم تجد أحداً على تردد المنطقة فاستعمل تردد الطوارئ (Emergency frequency) {{fact:com.emergency_vhf}}، الذي تراقبه محطات المراقبة الجوية وكثير من الطائرات. وفي نموذج FAA، إن صار الوضع طارئاً ولم تكن على رمز مخصص من المراقبة الجوية فاختر رمز الطوارئ {{fact:xpdr.emergency_code}} على المرسل المجيب. وإن كنت على رمز مخصص فابقَ عليه إلا إذا طُلب منك غير ذلك. لا تدع الحرج يؤخرك: إعلان الحالة الطارئة مبكراً يجلب المساعدة ويعطيك الأولوية.",
+   "text_en": "Ask for help early, not when the fuel is nearing the reserve. If you find no one on the area frequency, use the emergency frequency {{fact:com.emergency_vhf}}, which air traffic control facilities and many aircraft monitor. In the FAA model, if the situation becomes an emergency and you are not on a code assigned by air traffic control, select the emergency code {{fact:xpdr.emergency_code}} on the transponder. If you are on an assigned code, stay on it unless told otherwise. Do not let embarrassment delay you: declaring an emergency early brings help and gives you priority."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز إرسال تحديد الموقع في الطوارئ، الذي يساعد فرق البحث إن انتهى الأمر بهبوط خارج المطار",
+   "label_en": "Show on the airplane: the emergency locator transmitter, which helps search teams if things end in a landing away from an airport",
    "parts": [
     "elt"
    ],
@@ -80,28 +107,38 @@
    "type": "callout",
    "tone": "safety",
    "title": "الهبوط الاحترازي قبل فوات الأوان",
-   "text": "إن اقترب الوقود من الاحتياطي، أو اقترب الظلام، أو ساء الطقس ولم تحدد موقعك بعد، فالهبوط الاحترازي (Precautionary landing) في حقل مناسب والمحرك يعمل أفضل بكثير من هبوط اضطراري بلا محرك أو في الظلام. اختر الحقل وافحصه بتمريرة منخفضة آمنة قبل الهبوط، حسب ما تدربت عليه مع مدربك."
+   "title_en": "A precautionary landing before it is too late",
+   "text": "إن اقترب الوقود من الاحتياطي، أو اقترب الظلام، أو ساء الطقس ولم تحدد موقعك بعد، فالهبوط الاحترازي (Precautionary landing) في حقل مناسب والمحرك يعمل أفضل بكثير من هبوط اضطراري بلا محرك أو في الظلام. اختر الحقل وافحصه بتمريرة منخفضة آمنة قبل الهبوط، حسب ما تدربت عليه مع مدربك.",
+   "text_en": "If the fuel is nearing the reserve, darkness is approaching, or the weather is deteriorating and you have still not fixed your position, a precautionary landing in a suitable field with the engine running is far better than a forced landing with no engine or in the dark. Choose the field and inspect it with a safe low pass before landing, as you practiced with your instructor."
   },
   {
    "type": "check",
    "q_ar": "نقطة المراجعة لم تظهر، والخريطة لا تطابق ما تراه. ما الخطوة الأولى الصحيحة؟",
-   "a_ar": "أن تعترف بأنك لا تعرف موقعك، وتحافظ على الاتجاه والارتفاع دون دوران عشوائي، ثم تبدأ بقاعدة Cs الخمس (The five Cs) ودائرة الشك."
+   "q_en": "The checkpoint did not appear, and the chart does not match what you see. What is the correct first step?",
+   "a_ar": "أن تعترف بأنك لا تعرف موقعك، وتحافظ على الاتجاه والارتفاع دون دوران عشوائي، ثم تبدأ بقاعدة Cs الخمس (The five Cs) ودائرة الشك.",
+   "a_en": "Admit that you do not know your position, and maintain the heading and altitude without random circling, then start with the five Cs and the circle of uncertainty."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "تفسير الأرض لتطابق الخريطة بدل العكس. والدوران العشوائي بحثاً عن شيء مألوف. وتأخير طلب المساعدة بسبب الحرج. ونسيان توفير الوقود. والصعود إلى الغيوم أو إلى مجال مقيد. وتجاهل الهبوط الاحترازي حتى لا يبقى وقود أو ضوء."
+   "heading_en": "Common mistakes",
+   "text": "تفسير الأرض لتطابق الخريطة بدل العكس. والدوران العشوائي بحثاً عن شيء مألوف. وتأخير طلب المساعدة بسبب الحرج. ونسيان توفير الوقود. والصعود إلى الغيوم أو إلى مجال مقيد. وتجاهل الهبوط الاحترازي حتى لا يبقى وقود أو ضوء.",
+   "text_en": "Interpreting the ground to match the chart instead of the other way around. Circling at random in search of something familiar. Delaying a call for help out of embarrassment. Forgetting to conserve fuel. Climbing into the clouds or into restricted airspace. Ignoring a precautionary landing until no fuel or daylight is left."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "إجراءات الطوارئ والترددات ومن يراقبها تتبع قواعد ICAO في كثير من الدول، لكن التفاصيل المحلية تختلف. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية."
+   "title_en": "Outside the United States",
+   "text": "إجراءات الطوارئ والترددات ومن يراقبها تتبع قواعد ICAO في كثير من الدول، لكن التفاصيل المحلية تختلف. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية.",
+   "text_en": "Emergency procedures, frequencies and who monitors them follow ICAO rules in many countries, but the local details differ. Refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الضياع موقف يُدار بخطوات: اعترف، وحافظ على الاتجاه، واصعد واتصل واعترف واتبع ووفّر، وارسم دائرة الشك واتجه إلى معلم خطي (Line feature)، وحدد موقعك بشعاعين أو بالشاشة. واطلب المساعدة مبكراً، واهبط احترازياً إن نفد الوقت."
+   "heading_en": "Summary",
+   "text": "الضياع موقف يُدار بخطوات: اعترف، وحافظ على الاتجاه، واصعد واتصل واعترف واتبع ووفّر، وارسم دائرة الشك واتجه إلى معلم خطي (Line feature)، وحدد موقعك بشعاعين أو بالشاشة. واطلب المساعدة مبكراً، واهبط احترازياً إن نفد الوقت.",
+   "text_en": "Being lost is a situation managed in steps: admit it, hold the heading, then climb, communicate, confess, comply and conserve, draw the circle of uncertainty and head for a line feature, and fix your position with two radials or with the display. Ask for help early, and make a precautionary landing if time runs out."
   }
  ],
  "key_terms": [
@@ -138,58 +175,98 @@
  "quiz": [
   {
    "q_ar": "ما الخطأ الأشهر الذي يقع فيه الطيار حين يبدأ بفقد موقعه؟",
+   "q_en": "What is the best-known mistake a pilot makes when beginning to lose track of position?",
    "choices_ar": [
     "تفسير ما يراه على الأرض ليطابق الخريطة بدل الاعتراف بالضياع",
     "الطيران بسرعة الطيران المستوي العادية",
     "مراقبة مؤشرات المحرك",
     "استعمال الخريطة الورقية"
    ],
+   "choices_en": [
+    "Interpreting what is seen on the ground to match the chart instead of admitting being lost",
+    "Flying at normal cruising speed",
+    "Monitoring the engine instruments",
+    "Using the paper chart"
+   ],
    "answer": 0,
-   "explain_ar": "الإصرار على أن الطريق الذي تراه هو الطريق الذي على الخريطة يؤخر الاعتراف ويزيد الضياع. اعترف أولاً ثم ابدأ الخطوات."
+   "explain_ar": "الإصرار على أن الطريق الذي تراه هو الطريق الذي على الخريطة يؤخر الاعتراف ويزيد الضياع. اعترف أولاً ثم ابدأ الخطوات.",
+   "explain_en": "Insisting that the road you see is the road on the chart delays admitting it and makes you more lost. Admit it first, then start the steps."
   },
   {
    "q_ar": "لماذا يفيد الصعود عند الضياع إن سمح الطقس والمجال الجوي؟",
+   "q_en": "Why is climbing useful when lost, if the weather and airspace allow?",
    "choices_ar": [
     "لأنه يزيد السرعة الأرضية دائماً",
     "لأنه يقلل استهلاك الوقود في كل الأحوال",
     "لأنه يجعل البوصلة أدق",
     "لأنه يوسّع مدى الرؤية ومدى استقبال الراديو"
    ],
+   "choices_en": [
+    "Because it always increases groundspeed",
+    "Because it reduces fuel consumption in all cases",
+    "Because it makes the compass more accurate",
+    "Because it extends the range of vision and the range of radio reception"
+   ],
    "answer": 3,
-   "explain_ar": "من ارتفاع أعلى ترى معالم أبعد، وتصل إلى محطات راديو وملاحة أبعد، بشرط ألا تدخل الغيوم أو مجالاً مقيداً."
+   "explain_ar": "من ارتفاع أعلى ترى معالم أبعد، وتصل إلى محطات راديو وملاحة أبعد، بشرط ألا تدخل الغيوم أو مجالاً مقيداً.",
+   "explain_en": "From a higher altitude you see landmarks farther away and reach more distant radio and navigation stations, provided you do not enter the clouds or restricted airspace."
   },
   {
    "q_ar": "ما فائدة الاتجاه إلى معلم خطي كنهر كبير أو طريق سريع؟",
+   "q_en": "What is the benefit of heading for a line feature such as a large river or a highway?",
    "choices_ar": [
     "أنه دائماً أقصر طريق إلى المطار",
     "أنه يلغي الحاجة إلى الاتصال",
     "أنه معلم لا يمكن تفويته، ويضعك على خط معروف تتبعه",
     "أن الطيران فوقه إلزامي"
    ],
+   "choices_en": [
+    "It is always the shortest way to the airport",
+    "It removes the need to communicate",
+    "It is a landmark that cannot be missed, and it puts you on a known line to follow",
+    "Flying over it is mandatory"
+   ],
    "answer": 2,
-   "explain_ar": "المعلم الخطي الطويل يصعب تفويته، وحين تصل إليه تحصر موقعك على خط معروف، ثم تتبعه إلى مدينة أو مطار."
+   "explain_ar": "المعلم الخطي الطويل يصعب تفويته، وحين تصل إليه تحصر موقعك على خط معروف، ثم تتبعه إلى مدينة أو مطار.",
+   "explain_en": "A long line feature is hard to miss, and when you reach it you narrow your position down to a known line, then follow it to a city or an airport."
   },
   {
    "q_ar": "كيف تحدد موقعك بجهازي VOR؟",
+   "q_en": "How do you fix your position with two VOR receivers?",
    "choices_ar": [
     "بضبط المحطتين على التردد نفسه",
     "بإيجاد الشعاع الذي أنت عليه من كل محطة ورسم الشعاعين على الخريطة؛ التقاطع هو موقعك",
     "بقراءة السرعة الأرضية من كل محطة",
     "بضبط محطة واحدة وتجاهل إشارة TO/FROM"
    ],
+   "choices_en": [
+    "By tuning both stations to the same frequency",
+    "By finding the radial you are on from each station and drawing the two radials on the chart; the intersection is your position",
+    "By reading the groundspeed from each station",
+    "By tuning one station and ignoring the TO/FROM indication"
+   ],
    "answer": 1,
-   "explain_ar": "كل محطة تعطي خطاً تقع عليه الطائرة (شعاعاً مع إشارة FROM)، وتقاطع خطين يعطي نقطة: موقعك."
+   "explain_ar": "كل محطة تعطي خطاً تقع عليه الطائرة (شعاعاً مع إشارة FROM)، وتقاطع خطين يعطي نقطة: موقعك.",
+   "explain_en": "Each station gives a line the airplane lies on (a radial with a FROM indication), and the intersection of two lines gives a point: your position."
   },
   {
    "q_ar": "الوقود يقترب من الاحتياطي والنهار ينتهي ولم تحدد موقعك. ما الخيار الأسلم؟",
+   "q_en": "The fuel is nearing the reserve, daylight is ending, and you have not fixed your position. What is the safest option?",
    "choices_ar": [
     "الاستمرار في البحث عن المطار حتى آخر قطرة",
     "الصعود إلى الغيوم للحصول على رؤية أفضل",
     "إطفاء الراديو للتركيز",
     "هبوط احترازي في حقل مناسب والمحرك ما زال يعمل"
    ],
+   "choices_en": [
+    "Keep searching for the airport until the last drop",
+    "Climb into the clouds to get a better view",
+    "Turn off the radio to concentrate",
+    "A precautionary landing in a suitable field while the engine is still running"
+   ],
    "answer": 3,
-   "explain_ar": "الهبوط الاحترازي بقدرة ووقت للفحص أسلم بكثير من هبوط اضطراري بلا محرك أو في الظلام."
+   "explain_ar": "الهبوط الاحترازي بقدرة ووقت للفحص أسلم بكثير من هبوط اضطراري بلا محرك أو في الظلام.",
+   "explain_en": "A precautionary landing with power and time to inspect the field is far safer than a forced landing with no engine or in the dark."
   }
  ],
  "sources": [

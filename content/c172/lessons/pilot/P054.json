@@ -17,42 +17,66 @@
   "أن يطبّق خطوات التحويل من المسار الحقيقي إلى اتجاه البوصلة بالإشارات الصحيحة.",
   "أن يستعمل سجل الملاحة في الجو لمقارنة الأزمنة الفعلية بالمقدرة وتصحيح الاتجاه والتقديرات."
  ],
+ "objectives_en": [
+  "Choose suitable checkpoints on the chart, and read from the chart to the ground in flight.",
+  "Explain the principle of dead reckoning and the relationship between distance, groundspeed and time.",
+  "Apply the steps from true course to compass heading with the correct signs.",
+  "Use the navigation log in flight to compare actual times with estimated ones and to correct the heading and the estimates."
+ ],
  "summary_ar": "الملاحة دون أقمار صناعية: اختيار نقاط المراجعة والقراءة من الخريطة إلى الأرض، ومبدأ الحساب الميت، والتحويل من المسار الحقيقي إلى اتجاه البوصلة، وسجل الملاحة وتصحيح الاتجاه والأزمنة في الجو.",
+ "summary_en": "Navigating without satellites: choosing checkpoints and reading from the chart to the ground, the principle of dead reckoning, converting true course to compass heading, and the navigation log with heading and time corrections in flight.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "الشاشة تعرض خطاً أرجوانياً وطائرة صغيرة عليه، فلماذا تتعلم الملاحة بالخريطة والساعة؟ لأن إشارة الأقمار الصناعية قد تنقطع أو تُشوَّش، والشاشة قد تتعطل، وقاعدة البيانات قد تخطئ. وفي أجزاء من منطقتنا يُبلَّغ عن التشويش على هذه الإشارات كثيراً. ولهذا تطلب مهمة الملاحة في ACS (المنطقة السادسة، المهمة A) أن تطير بالمعالم وبالحساب الميت (Dead reckoning)، وتصل إلى نقاط المراجعة في أوقاتها المقدرة.\n\nيشرح PHAK في الفصل السادس عشر الطريقتين. والطيار الماهر يجمعهما: الحساب يتنبأ، والمعالم تؤكد."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "الشاشة تعرض خطاً أرجوانياً وطائرة صغيرة عليه، فلماذا تتعلم الملاحة بالخريطة والساعة؟ لأن إشارة الأقمار الصناعية قد تنقطع أو تُشوَّش، والشاشة قد تتعطل، وقاعدة البيانات قد تخطئ. وفي أجزاء من منطقتنا يُبلَّغ عن التشويش على هذه الإشارات كثيراً. ولهذا تطلب مهمة الملاحة في ACS (المنطقة السادسة، المهمة A) أن تطير بالمعالم وبالحساب الميت (Dead reckoning)، وتصل إلى نقاط المراجعة في أوقاتها المقدرة.\n\nيشرح PHAK في الفصل السادس عشر الطريقتين. والطيار الماهر يجمعهما: الحساب يتنبأ، والمعالم تؤكد.",
+   "text_en": "The display shows a magenta line with a small airplane on it, so why learn to navigate with a chart and a clock? Because the satellite signal can be lost or jammed, the display can fail, and the database can be wrong. In parts of our region, jamming of these signals is reported often. That is why the navigation task in the ACS (Area of Operation VI, Task A) requires you to fly by landmarks and by dead reckoning, and to reach the checkpoints at their estimated times.\n\nThe PHAK explains both methods in its sixteenth chapter. A skilled pilot combines them: the calculation predicts, and the landmarks confirm."
   },
   {
    "type": "text",
    "heading": "الملاحة بالمعالم",
-   "text": "الملاحة بالمعالم (Pilotage) هي أن تطير بالنظر إلى معالم على الأرض تعرفها على الخريطة. سرّها في اختيار نقاط المراجعة (Checkpoint): معالم فريدة تُرى من ارتفاعك ولا تُخلط بغيرها، مثل تقاطع طريق سريع مع سكة حديد، أو منعطف حاد لنهر، أو سد، أو بحيرة بشكل مميز، أو مدينة لها علامة واضحة. أما الطرق الترابية الصغيرة والقرى المتشابهة فمصدر خطأ.\n\nاختر نقاط المراجعة على مسافات منتظمة، واختر معها معالم كبيرة على جانبي المسار تحصر الطائرة بينها، ومعلماً خطياً كبيراً بعد الوجهة ينبهك إن تجاوزتها. وفي الجو أدر الخريطة حتى يتجه المسار عليها إلى الأمام، واقرأ من الخريطة إلى الأرض: انظر ما يجب أن يظهر بعد قليل، ثم ابحث عنه. القراءة العكسية، من الأرض إلى الخريطة، تجعلك تجد على الخريطة ما يشبه ما تراه، ولو كان في مكان آخر."
+   "heading_en": "Pilotage",
+   "text": "الملاحة بالمعالم (Pilotage) هي أن تطير بالنظر إلى معالم على الأرض تعرفها على الخريطة. سرّها في اختيار نقاط المراجعة (Checkpoint): معالم فريدة تُرى من ارتفاعك ولا تُخلط بغيرها، مثل تقاطع طريق سريع مع سكة حديد، أو منعطف حاد لنهر، أو سد، أو بحيرة بشكل مميز، أو مدينة لها علامة واضحة. أما الطرق الترابية الصغيرة والقرى المتشابهة فمصدر خطأ.\n\nاختر نقاط المراجعة على مسافات منتظمة، واختر معها معالم كبيرة على جانبي المسار تحصر الطائرة بينها، ومعلماً خطياً كبيراً بعد الوجهة ينبهك إن تجاوزتها. وفي الجو أدر الخريطة حتى يتجه المسار عليها إلى الأمام، واقرأ من الخريطة إلى الأرض: انظر ما يجب أن يظهر بعد قليل، ثم ابحث عنه. القراءة العكسية، من الأرض إلى الخريطة، تجعلك تجد على الخريطة ما يشبه ما تراه، ولو كان في مكان آخر.",
+   "text_en": "Pilotage means flying by looking at landmarks on the ground that you recognize on the chart. Its secret is in choosing checkpoints: unique landmarks that can be seen from your altitude and cannot be confused with anything else, such as a highway crossing a railroad, a sharp bend in a river, a dam, a distinctively shaped lake, or a city with a clear feature. Small dirt roads and look-alike villages are a source of error.\n\nChoose checkpoints at regular intervals, and along with them choose large landmarks on both sides of the course that box the airplane in between them, and a large line feature beyond the destination that warns you if you overfly it. In flight, turn the chart so the course on it points ahead, and read from the chart to the ground: look at what should appear shortly, then search for it. Reading the other way, from the ground to the chart, makes you find on the chart something that looks like what you see, even if it is somewhere else."
   },
   {
    "type": "text",
    "heading": "الحساب الميت",
-   "text": "الحساب الميت أن تحسب موقعك من اتجاه طيرانك وسرعتك والزمن والريح. أساسه علاقة بسيطة: المسافة تساوي السرعة الأرضية (Groundspeed) مضروبة في الزمن. فإن عرفت المسار وسرعتك الأرضية وطرت الاتجاه الصحيح، عرفت أين ستكون بعد زمن معلوم.\n\nيبدأ الحساب من المسار الحقيقي (True course) الذي تقيسه على الخريطة. الريح تدفع الطائرة جانباً، فتضيف أو تطرح زاوية تصحيح الريح (Wind correction angle) لتحصل على الاتجاه الحقيقي (True heading). ثم تطبق الاختلاف المغناطيسي (Magnetic variation) المكتوب على الخريطة: الشرقي يُطرح والغربي يُضاف، فتحصل على الاتجاه المغناطيسي (Magnetic heading). وأخيراً تطبق انحراف البوصلة (Compass deviation) من البطاقة تحتها، فتحصل على اتجاه البوصلة (Compass heading) الذي تطيره فعلاً.\n\nأما المسار المغناطيسي (Magnetic course) فهو المسار الحقيقي بعد تطبيق الاختلاف وحده، وتحتاجه لاختيار ارتفاع الطيران المستوي. وزاوية التصحيح والسرعة الأرضية تأتيان من مثلث الرياح، وهو موضوع الدرس التالي."
+   "heading_en": "Dead reckoning",
+   "text": "الحساب الميت أن تحسب موقعك من اتجاه طيرانك وسرعتك والزمن والريح. أساسه علاقة بسيطة: المسافة تساوي السرعة الأرضية (Groundspeed) مضروبة في الزمن. فإن عرفت المسار وسرعتك الأرضية وطرت الاتجاه الصحيح، عرفت أين ستكون بعد زمن معلوم.\n\nيبدأ الحساب من المسار الحقيقي (True course) الذي تقيسه على الخريطة. الريح تدفع الطائرة جانباً، فتضيف أو تطرح زاوية تصحيح الريح (Wind correction angle) لتحصل على الاتجاه الحقيقي (True heading). ثم تطبق الاختلاف المغناطيسي (Magnetic variation) المكتوب على الخريطة: الشرقي يُطرح والغربي يُضاف، فتحصل على الاتجاه المغناطيسي (Magnetic heading). وأخيراً تطبق انحراف البوصلة (Compass deviation) من البطاقة تحتها، فتحصل على اتجاه البوصلة (Compass heading) الذي تطيره فعلاً.\n\nأما المسار المغناطيسي (Magnetic course) فهو المسار الحقيقي بعد تطبيق الاختلاف وحده، وتحتاجه لاختيار ارتفاع الطيران المستوي. وزاوية التصحيح والسرعة الأرضية تأتيان من مثلث الرياح، وهو موضوع الدرس التالي.",
+   "text_en": "Dead reckoning is computing your position from your heading, your speed, the time and the wind. It rests on a simple relationship: distance equals groundspeed multiplied by time. So if you know the course and your groundspeed and you fly the correct heading, you know where you will be after a known time.\n\nThe calculation starts from the true course, which you measure on the chart. The wind pushes the airplane sideways, so you add or subtract the wind correction angle to get the true heading. Then you apply the magnetic variation printed on the chart: east is subtracted and west is added, which gives the magnetic heading. Finally, you apply the compass deviation from the card under the compass, which gives the compass heading you actually fly.\n\nThe magnetic course is the true course after applying the variation alone, and you need it to choose a cruising altitude. The correction angle and the groundspeed come from the wind triangle, the subject of the next lesson."
   },
   {
    "type": "steps",
    "title": "من الخريطة إلى البوصلة",
+   "title_en": "From the chart to the compass",
    "items": [
     "قس المسار الحقيقي على الخريطة.",
     "أضف زاوية تصحيح الريح إن كانت الريح من يمين المسار، واطرحها إن كانت من يساره: الناتج الاتجاه الحقيقي.",
     "اطرح الاختلاف الشرقي أو أضف الغربي: الناتج الاتجاه المغناطيسي.",
     "طبّق انحراف البوصلة من بطاقتها: الناتج اتجاه البوصلة.",
     "احسب زمن كل جزء من المسافة والسرعة الأرضية، ثم الوقود من الزمن وتدفق الوقود."
+   ],
+   "items_en": [
+    "Measure the true course on the chart.",
+    "Add the wind correction angle if the wind is from the right of the course, and subtract it if it is from the left: the result is the true heading.",
+    "Subtract easterly variation or add westerly: the result is the magnetic heading.",
+    "Apply the compass deviation from its card: the result is the compass heading.",
+    "Compute the time for each leg from the distance and the groundspeed, then the fuel from the time and the fuel flow."
    ]
   },
   {
    "type": "text",
    "heading": "سجل الملاحة",
-   "text": "تجمع هذه الأرقام في سجل الملاحة (Navigation log): سطر لكل جزء بين نقطتي مراجعة (Checkpoint)، فيه المسار والاتجاهات والمسافة والسرعة الأرضية المقدرة والزمن والوقود، وخانات فارغة للوقت الفعلي فوق كل نقطة وللسرعة الأرضية الفعلية.\n\nفي الجو ابدأ التوقيت فوق نقطة مغادرة معروفة بعد أن تستقر على اتجاهك وسرعتك، لا لحظة الإقلاع. وعند كل نقطة مراجعة سجّل الوقت. إن وصلت متأخراً فسرعتك الأرضية أقل من المقدر، فأعد حساب أزمنة النقاط التالية والوقود. وإن وجدت نفسك جانب المسار فالريح ليست كما توقعت: صحّح نحو المسار، ثم اتخذ اتجاهاً جديداً يزيد التصحيح نحو الجهة التي انجرفت عنها."
+   "heading_en": "The navigation log",
+   "text": "تجمع هذه الأرقام في سجل الملاحة (Navigation log): سطر لكل جزء بين نقطتي مراجعة (Checkpoint)، فيه المسار والاتجاهات والمسافة والسرعة الأرضية المقدرة والزمن والوقود، وخانات فارغة للوقت الفعلي فوق كل نقطة وللسرعة الأرضية الفعلية.\n\nفي الجو ابدأ التوقيت فوق نقطة مغادرة معروفة بعد أن تستقر على اتجاهك وسرعتك، لا لحظة الإقلاع. وعند كل نقطة مراجعة سجّل الوقت. إن وصلت متأخراً فسرعتك الأرضية أقل من المقدر، فأعد حساب أزمنة النقاط التالية والوقود. وإن وجدت نفسك جانب المسار فالريح ليست كما توقعت: صحّح نحو المسار، ثم اتخذ اتجاهاً جديداً يزيد التصحيح نحو الجهة التي انجرفت عنها.",
+   "text_en": "These numbers come together in the navigation log: a line for each leg between two checkpoints, with the course, the headings, the distance, the estimated groundspeed, the time and the fuel, plus empty boxes for the actual time over each checkpoint and for the actual groundspeed.\n\nIn flight, start the timing over a known departure point after you have settled on your heading and speed, not at the moment of takeoff. At every checkpoint, write down the time. If you arrive late, your groundspeed is lower than estimated, so recompute the times for the following checkpoints and the fuel. If you find yourself off to the side of the course, the wind is not what you expected: correct back toward the course, then take up a new heading that increases the correction toward the side you drifted away from."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي ومقبض علامة الاتجاه، والبوصلة المغناطيسية، والمؤقت من مفتاح TMR/REF",
+   "label_en": "Show in the cockpit: the HSI and the heading bug knob, the magnetic compass, and the timer from the TMR/REF softkey",
    "panel": "nxi",
    "hotspots": [
     "hsi",
@@ -64,6 +88,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التقليدية: مؤشر الاتجاه الذي تعيد ضبطه على البوصلة، والساعة ومؤقتها",
+   "label_en": "On the classic panel: the heading indicator you realign with the compass, and the clock and its timer",
    "panel": "classic",
    "hotspots": [
     "heading_indicator",
@@ -74,28 +99,38 @@
   {
    "type": "text",
    "heading": "الاتجاه الدقيق أساس الحساب",
-   "text": "الحساب الميت لا يعمل إلا إذا طرت الاتجاه الذي حسبته. خطأ صغير في الاتجاه يكبر مع المسافة، فيبعدك عن المسار أكثر كلما طال الجزء. ثبّت الاتجاه بعلامة الاتجاه، ووازن الطائرة جيداً حتى لا تنجرف وأنت تنظر إلى الخريطة. وفي اللوحة التقليدية ينحرف مؤشر الاتجاه مع الوقت، فأعد ضبطه على البوصلة المغناطيسية في طيران مستقيم ثابت نحو كل {{fact:phak.hi_realign}}. أما في لوحة G1000 NXi-style فالاتجاه يأتي من نظام مرجع الموقف والاتجاه ومقياسه المغناطيسي، لكن قارنه بالبوصلة بين حين وآخر."
+   "heading_en": "An accurate heading is the basis of the calculation",
+   "text": "الحساب الميت لا يعمل إلا إذا طرت الاتجاه الذي حسبته. خطأ صغير في الاتجاه يكبر مع المسافة، فيبعدك عن المسار أكثر كلما طال الجزء. ثبّت الاتجاه بعلامة الاتجاه، ووازن الطائرة جيداً حتى لا تنجرف وأنت تنظر إلى الخريطة. وفي اللوحة التقليدية ينحرف مؤشر الاتجاه مع الوقت، فأعد ضبطه على البوصلة المغناطيسية في طيران مستقيم ثابت نحو كل {{fact:phak.hi_realign}}. أما في لوحة G1000 NXi-style فالاتجاه يأتي من نظام مرجع الموقف والاتجاه ومقياسه المغناطيسي، لكن قارنه بالبوصلة بين حين وآخر.",
+   "text_en": "Dead reckoning works only if you fly the heading you calculated. A small heading error grows with distance, taking you farther from the course the longer the leg. Hold the heading with the heading bug, and trim the airplane well so it does not wander while you look at the chart. On the classic panel the heading indicator drifts over time, so realign it with the magnetic compass in steady straight-and-level flight about every {{fact:phak.hi_realign}}. On the G1000 NXi-style panel the heading comes from the attitude and heading reference system (AHRS) and its magnetometer, but compare it with the compass from time to time."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "العين إلى الخارج",
-   "text": "الخريطة والسجل والساعة كلها داخل الطائرة، والمخاطر خارجها. حضّر السجل على الأرض حتى لا تحسب في الجو إلا القليل، واطوِ الخريطة على المسار. ولا تنخفض لتقرأ اسم مدينة أو لافتة؛ هذا طريق مختصر إلى الأسلاك والتضاريس. وإن لم تظهر نقطة المراجعة في وقتها فلا تطارد معالم عشوائية: ثبّت اتجاهك، وانتقل إلى إجراءات الضياع (P060) إن طال الشك."
+   "title_en": "Eyes outside",
+   "text": "الخريطة والسجل والساعة كلها داخل الطائرة، والمخاطر خارجها. حضّر السجل على الأرض حتى لا تحسب في الجو إلا القليل، واطوِ الخريطة على المسار. ولا تنخفض لتقرأ اسم مدينة أو لافتة؛ هذا طريق مختصر إلى الأسلاك والتضاريس. وإن لم تظهر نقطة المراجعة في وقتها فلا تطارد معالم عشوائية: ثبّت اتجاهك، وانتقل إلى إجراءات الضياع (P060) إن طال الشك.",
+   "text_en": "The chart, the log and the clock are all inside the airplane, and the hazards are outside it. Prepare the log on the ground so that you calculate very little in the air, and fold the chart along the route. Do not descend to read the name of a town or a sign; that is a shortcut into wires and terrain. If the checkpoint does not appear on time, do not chase random landmarks: hold your heading, and move to the lost procedures (P060) if the doubt lasts."
   },
   {
    "type": "check",
    "q_ar": "وصلت إلى نقطة المراجعة على المسار تماماً، لكن متأخراً عن الوقت المقدر. ماذا تستنتج وماذا تفعل؟",
-   "a_ar": "زاوية التصحيح مناسبة، لكن السرعة الأرضية أقل من المقدر، أي أن الريح الأمامية أقوى من التنبؤ. أحسب السرعة الأرضية الفعلية من المسافة والزمن، وأعدّل أزمنة النقاط التالية والوقود."
+   "q_en": "You reached the checkpoint exactly on course, but later than the estimated time. What do you conclude, and what do you do?",
+   "a_ar": "زاوية التصحيح مناسبة، لكن السرعة الأرضية أقل من المقدر، أي أن الريح الأمامية أقوى من التنبؤ. أحسب السرعة الأرضية الفعلية من المسافة والزمن، وأعدّل أزمنة النقاط التالية والوقود.",
+   "a_en": "The correction angle is right, but the groundspeed is lower than estimated, which means the headwind is stronger than forecast. I compute the actual groundspeed from the distance and the time, and adjust the times for the following checkpoints and the fuel."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قراءة الأرض أولاً ثم البحث عنها في الخريطة. والخطأ في إشارة الاختلاف المغناطيسي، فيبتعد الاتجاه عن الصحيح بضعف قيمته. واستعمال السرعة الحقيقية بدل الأرضية في حساب الزمن. ونسيان بدء التوقيت. والاكتفاء بمعلم واحد لتأكيد الموقع. وترك الاتجاه ينجرف أثناء قراءة الخريطة."
+   "heading_en": "Common mistakes",
+   "text": "قراءة الأرض أولاً ثم البحث عنها في الخريطة. والخطأ في إشارة الاختلاف المغناطيسي، فيبتعد الاتجاه عن الصحيح بضعف قيمته. واستعمال السرعة الحقيقية بدل الأرضية في حساب الزمن. ونسيان بدء التوقيت. والاكتفاء بمعلم واحد لتأكيد الموقع. وترك الاتجاه ينجرف أثناء قراءة الخريطة.",
+   "text_en": "Reading the ground first and then searching for it on the chart. Getting the sign of the magnetic variation wrong, so the heading is off from the correct one by twice its value. Using true airspeed instead of groundspeed to compute time. Forgetting to start the timing. Relying on a single landmark to confirm your position. Letting the heading wander while reading the chart."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الملاحة بالمعالم تؤكد موقعك بالنظر، والحساب الميت يتنبأ به من الاتجاه والسرعة الأرضية والزمن. من المسار الحقيقي إلى اتجاه البوصلة ثلاثة تصحيحات بالترتيب: الريح، ثم الاختلاف، ثم الانحراف. سجّل الوقت عند كل نقطة، وأعد الحساب حين يختلف الواقع عن الخطة، وأبقِ عينيك في الخارج."
+   "heading_en": "Summary",
+   "text": "الملاحة بالمعالم تؤكد موقعك بالنظر، والحساب الميت يتنبأ به من الاتجاه والسرعة الأرضية والزمن. من المسار الحقيقي إلى اتجاه البوصلة ثلاثة تصحيحات بالترتيب: الريح، ثم الاختلاف، ثم الانحراف. سجّل الوقت عند كل نقطة، وأعد الحساب حين يختلف الواقع عن الخطة، وأبقِ عينيك في الخارج.",
+   "text_en": "Pilotage confirms your position by sight, and dead reckoning predicts it from heading, groundspeed and time. From true course to compass heading there are three corrections, in order: wind, then variation, then deviation. Write down the time at every checkpoint, recompute when reality differs from the plan, and keep your eyes outside."
   }
  ],
  "key_terms": [
@@ -128,58 +163,98 @@
  "quiz": [
   {
    "q_ar": "ما الحساب الميت؟",
+   "q_en": "What is dead reckoning?",
    "choices_ar": [
     "الطيران بمتابعة خط أرجواني على الشاشة",
     "تحديد الموقع من الاتجاه والسرعة الأرضية والزمن والريح",
     "الطيران بالنظر إلى المعالم وحدها",
     "تتبع شعاع محطة VOR"
    ],
+   "choices_en": [
+    "Flying by following a magenta line on the display",
+    "Determining position from heading, groundspeed, time and wind",
+    "Flying by looking at landmarks alone",
+    "Tracking a radial of a VOR station"
+   ],
    "answer": 1,
-   "explain_ar": "الحساب الميت يتنبأ بموقعك من معلومات معروفة: الاتجاه الذي تطيره، وسرعتك الأرضية، والزمن المنقضي، والريح. والملاحة بالمعالم تؤكد هذا التنبؤ بالنظر."
+   "explain_ar": "الحساب الميت يتنبأ بموقعك من معلومات معروفة: الاتجاه الذي تطيره، وسرعتك الأرضية، والزمن المنقضي، والريح. والملاحة بالمعالم تؤكد هذا التنبؤ بالنظر.",
+   "explain_en": "Dead reckoning predicts your position from known information: the heading you fly, your groundspeed, the elapsed time and the wind. Pilotage confirms this prediction by sight."
   },
   {
    "q_ar": "الاتجاه الحقيقي معروف، والاختلاف المغناطيسي في المنطقة شرقي. كيف تحصل على الاتجاه المغناطيسي؟",
+   "q_en": "The true heading is known, and the magnetic variation in the area is easterly. How do you get the magnetic heading?",
    "choices_ar": [
     "تضيف الاختلاف",
     "تطرح ضعف الاختلاف",
     "تطرح الاختلاف",
     "لا تغيّر شيئاً لأن الاختلاف يخص المسار لا الاتجاه"
    ],
+   "choices_en": [
+    "Add the variation",
+    "Subtract twice the variation",
+    "Subtract the variation",
+    "Change nothing, because variation applies to the course, not the heading"
+   ],
    "answer": 2,
-   "explain_ar": "الاختلاف الشرقي يُطرح والغربي يُضاف. والخطأ في الإشارة يبعدك عن الاتجاه الصحيح بضعف قيمة الاختلاف."
+   "explain_ar": "الاختلاف الشرقي يُطرح والغربي يُضاف. والخطأ في الإشارة يبعدك عن الاتجاه الصحيح بضعف قيمة الاختلاف.",
+   "explain_en": "Easterly variation is subtracted and westerly is added. Getting the sign wrong takes you off the correct heading by twice the value of the variation."
   },
   {
    "q_ar": "أي هذه أفضل نقطة مراجعة للملاحة بالمعالم؟",
+   "q_en": "Which of these is the best checkpoint for pilotage?",
    "choices_ar": [
     "طريق ترابي صغير وسط حقول متشابهة",
     "قرية صغيرة من عدة قرى متشابهة",
     "تقاطع طريق سريع مع سكة حديد قرب منعطف نهر",
     "غيمة منفردة فوق المسار"
    ],
+   "choices_en": [
+    "A small dirt road among look-alike fields",
+    "A small village among several look-alike villages",
+    "A highway crossing a railroad near a bend in a river",
+    "A lone cloud over the course"
+   ],
    "answer": 2,
-   "explain_ar": "نقطة المراجعة الجيدة فريدة وكبيرة وثابتة، ويصعب خلطها بغيرها. التقاطع قرب منعطف نهر يجمع أكثر من معلم في مكان واحد، أما الغيمة فتتحرك وتتغير."
+   "explain_ar": "نقطة المراجعة الجيدة فريدة وكبيرة وثابتة، ويصعب خلطها بغيرها. التقاطع قرب منعطف نهر يجمع أكثر من معلم في مكان واحد، أما الغيمة فتتحرك وتتغير.",
+   "explain_en": "A good checkpoint is unique, large and fixed, and hard to confuse with anything else. A crossing near a river bend combines more than one landmark in one place, whereas a cloud moves and changes."
   },
   {
    "q_ar": "ما الذي تحصل عليه بعد تطبيق زاوية تصحيح الريح على المسار الحقيقي؟",
+   "q_en": "What do you get after applying the wind correction angle to the true course?",
    "choices_ar": [
     "الاتجاه الحقيقي",
     "المسار المغناطيسي",
     "اتجاه البوصلة",
     "السرعة الأرضية"
    ],
+   "choices_en": [
+    "The true heading",
+    "The magnetic course",
+    "The compass heading",
+    "The groundspeed"
+   ],
    "answer": 0,
-   "explain_ar": "المسار الحقيقي مع زاوية تصحيح الريح يعطي الاتجاه الحقيقي. والمسار المغناطيسي هو المسار الحقيقي مع الاختلاف وحده، واتجاه البوصلة يأتي بعد تطبيق الاختلاف والانحراف."
+   "explain_ar": "المسار الحقيقي مع زاوية تصحيح الريح يعطي الاتجاه الحقيقي. والمسار المغناطيسي هو المسار الحقيقي مع الاختلاف وحده، واتجاه البوصلة يأتي بعد تطبيق الاختلاف والانحراف.",
+   "explain_en": "The true course with the wind correction angle gives the true heading. The magnetic course is the true course with the variation alone, and the compass heading comes after applying the variation and the deviation."
   },
   {
    "q_ar": "وجدت نفسك يسار المسار عند نقطة مراجعة، ووقتك مطابق للخطة. ما التصحيح المناسب؟",
+   "q_en": "You find yourself left of course at a checkpoint, and your time matches the plan. What is the right correction?",
    "choices_ar": [
     "أطير الاتجاه نفسه لأن الوقت صحيح",
     "أعود نحو المسار، ثم أطير اتجاهاً يزيد التصحيح نحو اليمين عما كان",
     "أعود نحو المسار، ثم أطير الاتجاه القديم نفسه",
     "أنخفض لأرى المعالم بوضوح"
    ],
+   "choices_en": [
+    "Fly the same heading, because the time is right",
+    "Return toward the course, then fly a heading that increases the correction to the right compared with before",
+    "Return toward the course, then fly the same old heading",
+    "Descend to see the landmarks clearly"
+   ],
    "answer": 1,
-   "explain_ar": "الانجراف إلى اليسار يعني أن التصحيح نحو اليمين لم يكن كافياً للريح الفعلية. بعد العودة إلى المسار تحتاج اتجاهاً يميل إلى اليمين أكثر مما كان، وإلا عاد الانجراف."
+   "explain_ar": "الانجراف إلى اليسار يعني أن التصحيح نحو اليمين لم يكن كافياً للريح الفعلية. بعد العودة إلى المسار تحتاج اتجاهاً يميل إلى اليمين أكثر مما كان، وإلا عاد الانجراف.",
+   "explain_en": "Drifting to the left means the correction to the right was not enough for the actual wind. After returning to the course, you need a heading that points further right than before, or the drift will come back."
   }
  ],
  "sources": [
