@@ -32,7 +32,7 @@
    "heading": "شق لا تراه العين",
    "heading_en": "A crack the eye cannot see",
    "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل (Corrosion, ATA 51) قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) للبند.",
-   "text_en": "Metal fatigue (ATA 51) usually begins with a small crack at a bolt hole or a sharp corner, and it may stay hidden under the paint until it grows. And corrosion (ATA 51) may thin a wall of which you see only the outer face. Nondestructive inspection (ATA 51) detects these defects without damaging the part or changing its airworthiness.\n\nNo method detects everything. The choice depends on the material, the type of defect (surface or internal), access, and above all on what the manufacturer's manual or the Supplemental Inspection Document (SID, ATA 05) specifies for the item."
+   "text_en": "Metal fatigue (ATA 51) usually begins with a small crack at a bolt hole or a sharp corner, and it may stay hidden under the paint until it grows. Corrosion (ATA 51) may thin a wall of which you see only the outer face. Nondestructive inspection (ATA 51) detects these defects without damaging the part or affecting its serviceability.\n\nNo method detects everything. The choice depends on the material, the type of defect (surface or internal), access, and above all on what the manufacturer's manual or the Supplemental Inspection Document (SID, ATA 05) specifies for the item."
   },
   {
    "type": "text",
@@ -88,7 +88,7 @@
   {
    "type": "text",
    "heading": "الموجات فوق الصوتية والأشعة",
-   "heading_en": "Ultrasound and radiography",
+   "heading_en": "Ultrasonic and radiographic inspection",
    "text": "الفحص بالموجات فوق الصوتية (Ultrasonic inspection, ATA 51) يرسل نبضات صوت عالية التردد عبر وسط رابط مثل الجل، ويقرأ صداها من الجدار الخلفي ومن العيوب. يقيس سماكة الجدار المتبقية من جهة واحدة، ويكشف العيوب الداخلية والانفصال في المواد المركبة.\n\nالفحص بالأشعة (Radiographic inspection, ATA 51) يمرر أشعة سينية أو غاما عبر القطعة إلى فيلم أو كاشف، فيُظهر العيوب الداخلية والتآكل المخفي والأجسام الغريبة. لكنه خطر إشعاعي، ويحتاج مشغلين مرخصين وإخلاء المنطقة.\n\nوللمواد المركبة والأجزاء الملصقة، يكشف الفحص بالنقر الخفيف المناطق المنفصلة بتغير الصوت.",
    "text_en": "Ultrasonic inspection (ATA 51) sends high-frequency sound pulses through a couplant such as gel, and reads their echoes from the back wall and from defects. It measures the remaining wall thickness from one side, and detects internal defects and disbonds in composite materials.\n\nRadiographic inspection (ATA 51) passes X-rays or gamma rays through the part onto film or a detector, revealing internal defects, hidden corrosion and foreign objects. But it is a radiation hazard, and needs licensed operators and clearing of the area.\n\nFor composite materials and bonded parts, tap testing detects disbonded areas by the change in sound."
   },
@@ -109,7 +109,7 @@
    "heading": "الإشارة ليست عيباً بعد",
    "heading_en": "An indication is not yet a defect",
    "text": "ما يظهر في الفحص إشارة، وقد تكون عيباً حقيقياً، أو أثراً من شكل القطعة كحافة أو تغير سماكة. التفسير والقبول يأتيان من الإجراء المعتمد: الطريقة، والجهاز، والمعيار المرجعي، وحدود القبول، وكلها من دليل الصانع أو وثيقة الفحص الإضافي، والإطار العام في AC 43.13. لا ينشر هذا الدرس حدود قبول.\n\nونتيجة الفحص بقدر مهارة من يجريه. لذلك تُجرى الطرق الأكثر تخصصاً بيد أشخاص مدربين ومؤهلين حسب معيار معترف به، وتلتزم أنظمة السلطة المحلية، مثل سلطة الطيران المدني العراقية. وسجّل دائماً الطريقة والجهاز والمعيار والنتيجة.",
-   "text_en": "What shows up in an inspection is an indication, and it may be a real defect, or an effect of the part's shape, such as an edge or a change in thickness. Interpretation and acceptance come from the approved procedure: the method, the instrument, the reference standard and the acceptance limits, all from the manufacturer's manual or the Supplemental Inspection Document, with the general framework in AC 43.13. This lesson does not publish acceptance limits.\n\nAn inspection result is only as good as the skill of the person who performs it. That is why the more specialized methods are performed by people trained and qualified to a recognized standard, in compliance with the regulations of the local authority, such as the Iraqi Civil Aviation Authority. And always record the method, the instrument, the standard and the result."
+   "text_en": "What shows up in an inspection is an indication, and it may be a real defect, or an effect of the part's shape, such as an edge or a change in thickness. Interpretation and acceptance come from the approved procedure: the method, the instrument, the reference standard and the acceptance limits, all from the manufacturer's manual or the Supplemental Inspection Document, with the general framework in AC 43.13. This lesson does not publish acceptance limits.\n\nAn inspection result is only as good as the skill of the person who performs it. That is why the more specialized methods are performed by people trained and qualified to a recognized standard, in compliance with the regulations of the local authority, such as the Iraqi Civil Aviation Authority. Always record the method, the instrument, the standard and the result."
   },
   {
    "type": "callout",
@@ -117,7 +117,7 @@
    "title": "مواد وطاقات خطرة",
    "title_en": "Hazardous materials and energies",
    "text": "سوائل الفحص النافذ ومذيباتها قابلة للاشتعال، فاعمل بتهوية وبعيداً عن الشرر. احمِ عينيك من الأشعة فوق البنفسجية، وابتعد عن منطقة التصوير الإشعاعي ما لم تكن مؤهلاً. وشق في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُعالج ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط.",
-   "text_en": "Penetrant inspection fluids and their solvents are flammable, so work with ventilation and away from sparks. Protect your eyes from ultraviolet light, and stay away from the radiography area unless you are qualified. And a crack in primary structure prevents return to service until a qualified person evaluates it and it is dealt with using approved data. This lesson is for educational use only."
+   "text_en": "Penetrant inspection fluids and their solvents are flammable, so work with ventilation and away from sparks. Protect your eyes from ultraviolet light, and stay away from the radiography area unless you are qualified. A crack in primary structure prevents return to service until a qualified person evaluates it and it is dealt with using approved data. This lesson is for educational use only."
   },
   {
    "type": "check",
@@ -138,7 +138,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الفحص البصري أولاً، ثم الطريقة التي تناسب المادة والعيب: السائل النافذ للشقوق المفتوحة على السطح، والجسيمات المغناطيسية للفولاذ، والتيارات الدوامية للمعادن الموصلة وحول الثقوب، والموجات فوق الصوتية للسماكة والعيوب الداخلية، والأشعة لما في الداخل. والتفسير والقبول من الإجراء المعتمد وبيد شخص مؤهل.",
-   "text_en": "Visual inspection first, then the method that suits the material and the defect: liquid penetrant for cracks open to the surface, magnetic particle for steel, eddy current for conductive metals and around holes, ultrasound for thickness and internal defects, and radiography for what is inside. Interpretation and acceptance come from the approved procedure and are in the hands of a qualified person."
+   "text_en": "Visual inspection first, then the method that suits the material and the defect: liquid penetrant for cracks open to the surface, magnetic particle for steel, eddy current for conductive metals and around holes, ultrasonic inspection for thickness and internal defects, and radiography for what is inside. Interpretation and acceptance come from the approved procedure and are in the hands of a qualified person."
   }
  ],
  "key_terms": [
@@ -224,7 +224,7 @@
   },
   {
    "q_ar": "ظهرت إشارة في الفحص بالتيارات الدوامية عند حافة لوح. ما الموقف الصحيح؟",
-   "q_en": "An indication appeared in an eddy current inspection at the edge of a panel. What is the correct position?",
+   "q_en": "An indication appeared in an eddy current inspection at the edge of a panel. What is the correct response?",
    "choices_ar": [
     "أعلنها شقاً وأوقف الطائرة دون تفسير",
     "أتجاهلها لأنها عند الحافة",

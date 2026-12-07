@@ -32,35 +32,35 @@
    "heading": "الخريطة قبل الطريق",
    "heading_en": "The map before the road",
    "text": "في الفحص قبل الطيران، يكتشف الطالب أن أنبوب بيتو لا يسخن. يمكنك أن تفك نصف لوحة العدادات بحثاً عن السبب، أو أن تفتح مخطط الأسلاك (Wiring diagram, ATA 24) وتتبع الدائرة في دقائق. الرسومات والمخططات لغة التصميم: بها تُصنع القطعة، وتُركّب، وتُصلح. وهي جزء من تصميم النوع (Type design) الذي عرفته في E001، فقراءتها بدقة جزء من الحفاظ على مطابقة الطائرة له.",
-   "text_en": "During the preflight inspection, the student discovers that the pitot tube does not heat. You could take apart half of the instrument panel looking for the cause, or open the wiring diagram (ATA 24) and trace the circuit in minutes. Drawings and diagrams are the language of design: through them the part is made, installed and repaired. And they are part of the type design you learned about in E001, so reading them accurately is part of keeping the aircraft in conformity with it."
+   "text_en": "During the preflight inspection, the student discovers that the pitot tube does not heat. You could take apart half of the instrument panel looking for the cause, or open the wiring diagram (ATA 24) and trace the circuit in minutes. Drawings and diagrams are the language of design: through them the part is made, installed and repaired. They are also part of the type design you learned about in E001, so reading them accurately is part of keeping the aircraft in conformity with it."
   },
   {
    "type": "text",
    "heading": "أنواع الرسومات",
    "heading_en": "Types of drawings",
    "text": "رسم التفصيل يصف قطعة واحدة بكل ما يلزم لصنعها: الشكل والأبعاد والمادة والمعالجة. رسم التجميع يُظهر كيف تجتمع القطع في وحدة. ورسم التركيب يُظهر أين تُركّب الوحدة في الطائرة وبماذا تُثبت.\n\nوفيها مساقط متعامدة للقطعة، ومقاطع تُظهر داخلها كأنها قُطعت بمستوى، ومناظر مفككة توضح ترتيب القطع كما في كتالوج القطع المصوّر (IPC).",
-   "text_en": "A detail drawing describes a single part with everything needed to make it: shape, dimensions, material and treatment. An assembly drawing shows how parts come together in a unit. And an installation drawing shows where the unit is installed in the aircraft and what it is secured with.\n\nThey contain orthographic views of the part, sections that show its interior as if it had been cut by a plane, and exploded views that clarify the order of the parts, as in the illustrated parts catalog (IPC)."
+   "text_en": "A detail drawing describes a single part with everything needed to make it: shape, dimensions, material and treatment. An assembly drawing shows how parts come together in a unit. An installation drawing shows where the unit is installed in the aircraft and what it is secured with.\n\nThey contain orthographic views of the part, sections that show its interior as if it had been cut by a plane, and exploded views that clarify the order of the parts, as in the illustrated parts catalog (IPC)."
   },
   {
    "type": "text",
    "heading": "اقرأ الإطار قبل الرسم",
    "heading_en": "Read the frame before the drawing",
    "text": "في زاوية كل رسم جدول العنوان (Title block, ATA 20): رقم الرسم، واسمه، والمقياس، والمادة، والتفاوت العام، ومن رسم وراجع واعتمد. وبجانبه جدول المراجعات: حرف أو رقم كل مراجعة ووصف التغيير وتاريخه. اعمل دائماً بالمراجعة الحالية.\n\nثم قابلية التطبيق (Effectivity, ATA 20): أي طرازات وأرقام تسلسلية وتعديلات ينطبق عليها الرسم. رسم صحيح لطائرة أخرى خطأ على طائرتك. وأخيراً اقرأ الملاحظات وقائمة المواد؛ الملاحظة قد تغيّر ما يبدو واضحاً في الرسم. وفي الرسومات الكبيرة أرقام مناطق على الإطار، كشبكة الخريطة، لتجد التفصيل بسرعة.",
-   "text_en": "In the corner of every drawing is the title block (ATA 20): the drawing number, its name, the scale, the material, the general tolerance, and who drew, checked and approved it. Next to it is the revision block: the letter or number of each revision, a description of the change and its date. Always work to the current revision.\n\nThen the effectivity (ATA 20): which models, serial numbers and modifications the drawing applies to. A drawing that is correct for another aircraft is wrong for yours. Finally, read the notes and the list of materials; a note may change what seems clear in the drawing. And large drawings have zone numbers on the border, like a map grid, so that you can find a detail quickly."
+   "text_en": "In the corner of every drawing is the title block (ATA 20): the drawing number, its name, the scale, the material, the general tolerance, and who drew, checked and approved it. Next to it is the revision block: the letter or number of each revision, a description of the change and its date. Always work to the current revision.\n\nThen the effectivity (ATA 20): which models, serial numbers and modifications the drawing applies to. A drawing that is correct for another aircraft is wrong for yours. Finally, read the notes and the bill of materials; a note may change what seems clear in the drawing. Large drawings have zone numbers on the border, like a map grid, so that you can find a detail quickly."
   },
   {
    "type": "text",
    "heading": "الخطوط والأبعاد",
    "heading_en": "Lines and dimensions",
    "text": "الخط المتصل السميك حافة مرئية، والشرطات القصيرة حافة مخفية خلف سطح آخر، والخط الطويل القصير المتناوب خط مركز. وهناك خطوط الأبعاد وامتدادها، والخطوط الدالة التي تشير إلى ملاحظة، وخط القطع الذي يحدد مستوى المقطع، والتظليل المائل في المقطع.\n\nكل بُعد يأتي مع التفاوت المسموح (Tolerance, ATA 20)، أي المدى الذي تُقبل فيه القطعة. وإن لم يُكتب تفاوت عند البعد، فالتفاوت العام في جدول العنوان. ولا تقِس على الورقة أبداً لتستنتج بعداً غير مكتوب؛ الورق يتمدد والنسخ يغيّر المقياس. ومواقع القطع في الطائرة تُعطى بالمحطة (Station, ATA 06) والخط الجانبي وخط المنسوب كما في E020.",
-   "text_en": "A thick solid line is a visible edge, short dashes are an edge hidden behind another surface, and an alternating long-and-short line is a centerline. There are also dimension lines and their extension lines, leader lines that point to a note, the cutting-plane line that defines the plane of a section, and the diagonal hatching in a section.\n\nEvery dimension comes with a tolerance (ATA 20), the range within which the part is accepted. If no tolerance is written at the dimension, the general tolerance in the title block applies. And never measure on the paper to deduce a dimension that is not written; paper stretches and copying changes the scale. The locations of parts on the aircraft are given by station (ATA 06), buttock line and waterline, as in E020."
+   "text_en": "A thick solid line is a visible edge, short dashes are an edge hidden behind another surface, and an alternating long-and-short line is a centerline. There are also dimension lines and their extension lines, leader lines that point to a note, the cutting-plane line that defines the plane of a section, and the diagonal hatching in a section.\n\nEvery dimension comes with a tolerance (ATA 20), the range within which the part is accepted. If no tolerance is written at the dimension, the general tolerance in the title block applies. Never measure on the paper to deduce a dimension that is not written; paper stretches and copying changes the scale. The locations of parts on the aircraft are given by station (ATA 06), buttock line and waterline, as in E020."
   },
   {
    "type": "text",
    "heading": "المخططات",
    "heading_en": "Diagrams",
    "text": "المخطط الصندوقي (Block diagram, ATA 20) يرسم كل وحدة صندوقاً، ويُظهر تدفق الإشارة أو الطاقة بينها، دون تفاصيل داخلية. المخطط التخطيطي (Schematic diagram, ATA 20) يشرح كيف تعمل الدائرة بالرموز، ولا يُظهر أماكن القطع الحقيقية. ومخطط الأسلاك يُظهر كل سلك وموصل ودبوس ووصلة وأرضي، وعليه رمز كل سلك المطبوع على عازله عادة.\n\nمن الرموز التي ستراها كثيراً: البطارية بخطوط متوازية طويلة وقصيرة، والأرضي، وقاطع الدائرة (Circuit breaker, ATA 24)، والمفتاح، والمرحّل، والموصل بأرقام دبابيسه، والسلك المدرّع.",
-   "text_en": "A block diagram (ATA 20) draws each unit as a box and shows the flow of signal or power between them, without internal detail. A schematic diagram (ATA 20) explains how the circuit works using symbols, and does not show the real locations of the parts. And a wiring diagram shows every wire, connector, pin, splice and ground, along with each wire's code, which is usually printed on its insulation.\n\nAmong the symbols you will see often: the battery as long and short parallel lines, ground, the circuit breaker (ATA 24), the switch, the relay, the connector with its pin numbers, and the shielded wire."
+   "text_en": "A block diagram (ATA 20) draws each unit as a box and shows the flow of signal or power between them, without internal detail. A schematic diagram (ATA 20) explains how the circuit works using symbols, and does not show the real locations of the parts. A wiring diagram shows every wire, connector, pin, splice and ground, along with each wire's code, which is usually printed on its insulation.\n\nAmong the symbols you will see often: the battery as long and short parallel lines, ground, the circuit breaker (ATA 24), the switch, the relay, the connector with its pin numbers, and the shielded wire."
   },
   {
    "type": "diagram",
@@ -78,7 +78,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الأضواء وتسخين أنبوب بيتو، والمفتاح الرئيسي",
-   "label_en": "Show in the cockpit: the light switches and the pitot heat switch, and the master switch",
+   "label_en": "Show in the cockpit: the light switches, the pitot heat switch and the master switch",
    "panel": "nxi",
    "hotspots": [
     "electrical_switches",
@@ -122,9 +122,9 @@
    "type": "callout",
    "tone": "safety",
    "title": "افصل قبل أن تفك",
-   "title_en": "Disconnect before you take apart",
+   "title_en": "Isolate power before you disconnect",
    "text": "اتبع إجراء عزل الطاقة في الدليل قبل فك الموصلات، فبعض الدوائر قد تبقى موصولة بالبطارية مباشرة، وللبطارية الاحتياطية دائرتها الخاصة. ولا تعدّل مسار سلك أو تضف حملاً دون بيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط؛ المخطط الملزم هو مخطط طائرتك في دليل الصانع.",
-   "text_en": "Follow the power isolation procedure in the manual before disconnecting connectors, because some circuits may remain connected directly to the battery, and the standby battery has its own circuit. And do not change a wire's routing or add a load without approved data. This lesson is for educational use only; the binding diagram is the one for your aircraft in the manufacturer's manual."
+   "text_en": "Follow the power isolation procedure in the manual before disconnecting connectors, because some circuits may remain connected directly to the battery, and the standby battery has its own circuit. Do not change a wire's routing or add a load without approved data. This lesson is for educational use only; the binding diagram is the one for your aircraft in the manufacturer's manual."
   },
   {
    "type": "check",
@@ -138,14 +138,14 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: القياس على الورقة لاستنتاج بعد غير مكتوب.\n\nثانياً: العمل بمراجعة قديمة، أو بمخطط لرقم تسلسلي آخر.\n\nثالثاً: تجاهل الملاحظات وقائمة المواد.\n\nرابعاً: البحث عن القطعة في المكان الذي يظهر في المخطط التخطيطي، وهو لا يُظهر الأماكن الحقيقية.",
-   "text_en": "First: measuring on the paper to deduce a dimension that is not written.\n\nSecond: working to an old revision, or with a diagram for another serial number.\n\nThird: ignoring the notes and the list of materials.\n\nFourth: looking for the part in the place where it appears on the schematic diagram, which does not show the real locations."
+   "text_en": "First: measuring on the paper to deduce a dimension that is not written.\n\nSecond: working to an old revision, or with a diagram for another serial number.\n\nThird: ignoring the notes and the bill of materials.\n\nFourth: looking for the part in the place where it appears on the schematic diagram, which does not show the real locations."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "اقرأ الإطار قبل الرسم: العنوان، والمراجعة، وقابلية التطبيق، والملاحظات. افهم الخطوط والأبعاد والتفاوت، ولا تقِس على الورقة. واستعمل كل مخطط لما صُنع له: الصندوقي للفكرة، والتخطيطي للعمل، ومخطط الأسلاك للسلك والدبوس. وتتبع الدائرة من المصدر إلى الحمل إلى الأرضي.",
-   "text_en": "Read the frame before the drawing: the title, the revision, the effectivity and the notes. Understand lines, dimensions and tolerances, and do not measure on the paper. Use each diagram for what it was made for: the block diagram for the idea, the schematic for how it works, and the wiring diagram for the wire and the pin. And trace the circuit from the source to the load to ground."
+   "text_en": "Read the frame before the drawing: the title, the revision, the effectivity and the notes. Understand lines, dimensions and tolerances, and do not measure on the paper. Use each diagram for what it was made for: the block diagram for the idea, the schematic for how it works, and the wiring diagram for the wire and the pin. Trace the circuit from the source to the load to ground."
   }
  ],
  "key_terms": [

@@ -25,7 +25,7 @@
   "Apply the treatment sequence: cleaning, removal, measuring against the limits, protection and recording."
  ],
  "summary_ar": "كيف يحدث التآكل في هيكل الطائرة المعدني، وكيف تميّز أشكاله من النقري إلى التقشري والخيطي والغلفاني، وأين تبحث عنه في سيسنا 172S، وكيف يُزال ويُقاس ويُعالج ويُمنع وفق كتاب المهندس العام وAC 43.13.",
- "summary_en": "How corrosion occurs in a metal airframe, how to tell its forms apart, from pitting to exfoliation, filiform and galvanic, where to look for it on the Cessna 172S, and how it is removed, measured, treated and prevented according to the FAA's general handbook for maintenance technicians and AC 43.13.",
+ "summary_en": "How corrosion occurs in a metal airframe, how to tell its forms apart, from pitting to exfoliation, filiform and galvanic, where to look for it on the Cessna 172S, and how it is removed, measured, treated and prevented according to the Aviation Maintenance Technician Handbook—General and AC 43.13.",
  "body": [
   {
    "type": "text",
@@ -52,14 +52,14 @@
    "heading": "الأشكال التي ستراها",
    "heading_en": "The forms you will see",
    "text": "التآكل السطحي: بهتان أو تنقّش في السطح، مع مسحوق أبيض أو رمادي على الألومنيوم، وصدأ أحمر على الفولاذ.\n\nالتآكل النقري (Pitting corrosion, ATA 51): نقاط صغيرة يعلوها مسحوق أبيض، وتحت الفتحة الصغيرة قد تكون حفرة أعمق مما تتوقع.\n\nالتآكل الغلفاني (Galvanic corrosion, ATA 51): حين يتلامس معدنان مختلفان بوجود رطوبة، كبرغي فولاذي في لوح ألومنيوم بلا عزل، فيُستهلك المعدن الأنشط. ويقاربه تآكل الفجوات تحت الحلقات وبين الألواح المتراكبة، حيث يختلف تركيز الأكسجين.\n\nالتآكل بين الحبيبي (Intergranular corrosion, ATA 51): يسير على حدود حبيبات المعدن، وسببه غالباً معالجة حرارية غير صحيحة. لا يُرى بالعين في بدايته، ويحتاج فحصاً غير إتلافي.\n\nالتآكل التقشري (Exfoliation corrosion, ATA 51): صورة متقدمة منه في المعدن المشكّل بالدرفلة أو البثق؛ طبقات ترتفع وتنتفخ عند الحواف وحول البراغي.\n\nالتآكل الخيطي (Filiform corrosion, ATA 51): خيوط متعرجة تزحف تحت الطلاء، وسببه غالباً تحضير سطح سيئ قبل الطلاء.\n\nوأخطرها التشقق بالتآكل الإجهادي في القطع المشدودة دائماً، مثل الوصلات وأرجل جهاز الهبوط.",
-   "text_en": "Surface corrosion: dulling or etching of the surface, with a white or gray powder on aluminum, and red rust on steel.\n\nPitting corrosion (ATA 51): small spots topped with white powder, and beneath the small opening there may be a pit deeper than you expect.\n\nGalvanic corrosion (ATA 51): when two dissimilar metals touch in the presence of moisture, such as a steel bolt in an aluminum panel without insulation, the more active metal is consumed. Closely related is crevice corrosion under washers and between overlapping panels, where the oxygen concentration differs.\n\nIntergranular corrosion (ATA 51): it runs along the grain boundaries of the metal, and is usually caused by improper heat treatment. It cannot be seen with the eye in its early stage, and needs nondestructive inspection.\n\nExfoliation corrosion (ATA 51): an advanced form of it in metal formed by rolling or extrusion; layers lift and swell at the edges and around bolts.\n\nFiliform corrosion (ATA 51): winding threads that creep under the paint, usually caused by poor surface preparation before painting.\n\nThe most dangerous is stress corrosion cracking in parts under constant tension, such as joints and the landing gear legs."
+   "text_en": "Surface corrosion: dulling or etching of the surface, with a white or gray powder on aluminum, and red rust on steel.\n\nPitting corrosion (ATA 51): small spots topped with white powder, and beneath the small opening there may be a pit deeper than you expect.\n\nGalvanic corrosion (ATA 51): when two dissimilar metals touch in the presence of moisture, such as a steel bolt in an aluminum panel without insulation, the more active metal is consumed. Closely related is crevice corrosion under washers and between overlapping panels, where the oxygen concentration differs.\n\nIntergranular corrosion (ATA 51): it runs along the grain boundaries of the metal, and is usually caused by improper heat treatment. It cannot be seen with the eye in its early stage, and needs nondestructive inspection.\n\nExfoliation corrosion (ATA 51): an advanced form of intergranular corrosion in metal formed by rolling or extrusion; layers lift and swell at the edges and around bolts.\n\nFiliform corrosion (ATA 51): winding threads that creep under the paint, usually caused by poor surface preparation before painting.\n\nThe most dangerous is stress corrosion cracking in parts under constant tension, such as joints and the landing gear legs."
   },
   {
    "type": "text",
    "heading": "أين تبحث في 172S؟",
    "heading_en": "Where to look on the 172S?",
    "text": "ابحث حيث يتجمع الماء أو المواد الكيميائية: حول البطارية وصندوقها، وفي مجرى غازات العادم تحت البطن، وتحت أرضية المقصورة وعند فتحات التصريف، وحول سكك المقاعد، وفي أسفل الأبواب وإطارات النوافذ، وفي مفصلات الأسطح المتحركة وكابلاتها.\n\nوفي الهيكل الأساسي: وصلات دعامات الجناح، والعارضة العابرة في سقف المقصورة، وداخل دفة الارتفاع، وأرجل جهاز الهبوط الرئيسي ووصلاتها. وقد نشرت سلطة الطيران الأسترالية نشرات صلاحية عن تآكل العارضة العابرة ودفة الارتفاع في طائرات C172، وعن تآكل وتشقق أرجل جهاز الهبوط الرئيسي في طائرات سيسنا، حسب بحث سابق قيد التحقق.",
-   "text_en": "Look where water or chemicals collect: around the battery and its box, in the exhaust gas path under the belly, under the cabin floor and at the drain holes, around the seat rails, at the bottom of the doors and the window frames, and in the hinges of the movable surfaces and their cables.\n\nAnd in the primary structure: the wing strut attachments, the carry-through spar in the cabin roof, the inside of the elevator, and the main landing gear legs and their attachments. The Australian civil aviation authority has published airworthiness bulletins on corrosion of the carry-through spar and the elevator in C172 aircraft, and on corrosion and cracking of the main landing gear legs in Cessna aircraft, according to earlier research that is still being verified."
+   "text_en": "Look where water or chemicals collect: around the battery and its box, in the exhaust gas path under the belly, under the cabin floor and at the drain holes, around the seat rails, at the bottom of the doors and the window frames, and in the hinges of the movable surfaces and their cables.\n\nIn the primary structure: the wing strut attachments, the carry-through spar in the cabin roof, the inside of the elevator, and the main landing gear legs and their attachments. The Australian civil aviation authority has published airworthiness bulletins on corrosion of the carry-through spar and the elevator in C172 aircraft, and on corrosion and cracking of the main landing gear legs in Cessna aircraft, according to earlier research that is still being verified."
   },
   {
    "type": "show3d",
@@ -89,7 +89,7 @@
    ],
    "items_en": [
     "Clean the area, and remove the surrounding paint by a method the manual allows, until you can see the full extent of the corrosion.",
-    "Remove all the corrosion products: on aluminum with nonmetallic abrasive pads or aluminum wool, and on steel with suitable brushes or abrasives. Do not use steel wool or a steel brush on aluminum, because its particles remain and start galvanic corrosion.",
+    "Remove all the corrosion products: on aluminum with nonmetallic abrasive pads or aluminum wool, and on steel with suitable brushes or abrasives. Do not use steel wool or a steel brush on aluminum, because steel particles stay behind and start galvanic corrosion.",
     "Blend the edges of the pit smoothly so that it does not become a stress concentration point.",
     "Measure the depth and area of the damage after cleaning, and compare them with the limits of the manual or AC 43.13. Anything beyond the limit is a structural repair with approved data.",
     "Apply a chemical conversion coating (ATA 51) to aluminum, then primer and topcoat, or a corrosion-preventive compound where the manual calls for it.",
@@ -101,7 +101,7 @@
    "heading": "ملاحظات على المعالجة",
    "heading_en": "Notes on treatment",
    "text": "كثير من ألواح الألومنيوم مكسوة بطبقة رقيقة من ألومنيوم نقي تحميها. الكشط الزائد يزيل هذه الطبقة ويترك السبيكة مكشوفة، فاعمل بأقل إزالة تكفي.\n\nطلاء التحويل الكيميائي طبقة كيميائية رقيقة تحمي الألومنيوم وتساعد الطلاء على الالتصاق، ولا تغني عنه. واستعمل المواد التي يحددها الدليل فقط، واتبع تعليمات صانعها في الخلط والزمن والشطف.",
-   "text_en": "Many aluminum sheets are clad with a thin layer of pure aluminum that protects them. Excessive abrasion removes this layer and leaves the alloy exposed, so remove no more than is enough.\n\nA chemical conversion coating is a thin chemical layer that protects aluminum and helps the paint adhere, but it does not replace the paint. Use only the materials the manual specifies, and follow their manufacturer's instructions for mixing, time and rinsing."
+   "text_en": "Many aluminum sheets are clad with a thin layer of pure aluminum that protects them. Excessive abrasion removes this layer and leaves the alloy exposed, so remove only as much as necessary.\n\nA chemical conversion coating is a thin chemical layer that protects aluminum and helps the paint adhere, but it does not replace the paint. Use only the materials the manual specifies, and follow their manufacturer's instructions for mixing, time and rinsing."
   },
   {
    "type": "text",
@@ -116,7 +116,7 @@
    "title": "المواد والهيكل",
    "title_en": "Materials and structure",
    "text": "مزيلات الطلاء والتآكل مواد خطرة: استعمل نظارات وقفازات وكمامة مناسبة، وتهوية جيدة، ولا تخلط مواد لم يُسمح بخلطها. والتآكل الذي تجاوز الحدود في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُصلح ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط.",
-   "text_en": "Paint and corrosion removers are hazardous materials: use goggles, gloves and a suitable respirator, and good ventilation, and do not mix materials that are not approved for mixing. Corrosion beyond the limits in primary structure prevents return to service until a qualified person evaluates it and it is repaired with approved data. This lesson is for educational use only."
+   "text_en": "Paint and corrosion removers are hazardous materials: use goggles, gloves, a suitable respirator and good ventilation, and do not mix materials that are not approved for mixing. Corrosion beyond the limits in primary structure prevents return to service until a qualified person evaluates it and it is repaired with approved data. This lesson is for educational use only."
   },
   {
    "type": "check",
@@ -184,7 +184,7 @@
   },
   {
    "q_ar": "أي وسيلة لا تستعملها لإزالة التآكل عن لوح ألومنيوم؟",
-   "q_en": "Which means do you not use to remove corrosion from an aluminum panel?",
+   "q_en": "Which of these do you NOT use to remove corrosion from an aluminum panel?",
    "choices_ar": [
     "صوف الفولاذ",
     "وسادة كشط غير معدنية",
@@ -232,7 +232,7 @@
    "choices_en": [
     "I fill it with filler, then paint it",
     "I blend it out further until the pit disappears",
-    "I settle for chemical conversion coating and paint",
+    "I apply only chemical conversion coating and paint",
     "I treat it as a structural repair with approved data before return to service"
    ],
    "answer": 3,

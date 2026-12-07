@@ -33,21 +33,21 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "مساء الخميس في الهنجر. فني الصيانة (Mechanic) أنهى تغيير زيت طائرة 172S، والمالك يريدها صباح الغد. يرن الهاتف فيترك العمل قليلاً، ثم يعود ويغلق غطاء المحرك (Cowling, ATA 71). في الصباح يرى الطيار زيتاً على الزجاج الأمامي: غطاء تعبئة الزيت لم يُقفل.\n\nهذا الفني ليس جاهلاً ولا مهملاً في العادة. اجتمع عليه ضغط الوقت والمقاطعة وتعب آخر النهار. هذا ما يدرسه علم العوامل البشرية (Human factors): كيف تؤثر قدرات الإنسان وحدوده في عمله، وكيف نصمم العمل حتى يقل الخطأ ويُكشف قبل أن تطير الطائرة.",
-   "text_en": "Thursday evening in the hangar. The mechanic has finished an oil change on a 172S, and the owner wants the aircraft tomorrow morning. The phone rings, so he leaves the job for a moment, then comes back and closes the cowling (ATA 71). In the morning the pilot sees oil on the windshield: the oil filler cap was not secured.\n\nThis mechanic is not ignorant, nor is he usually careless. Time pressure, an interruption and end-of-day tiredness all came together on him. This is what the study of human factors examines: how human abilities and limitations affect a person's work, and how we design the work so that errors are fewer and are caught before the aircraft flies."
+   "text_en": "Thursday evening in the hangar. The mechanic has finished an oil change on a 172S, and the owner wants the aircraft tomorrow morning. The phone rings, so he leaves the job for a moment, then comes back and closes the cowling (ATA 71). In the morning the pilot sees oil on the windshield: the oil filler cap was not secured.\n\nThis mechanic is not ignorant, nor is he usually careless. Time pressure, an interruption and end-of-day fatigue all came together. This is what the study of human factors examines: how human abilities and limitations affect a person's work, and how we design the work so that errors are fewer and are caught before the aircraft flies."
   },
   {
    "type": "text",
    "heading": "الخطأ جزء من طبيعة الإنسان",
    "heading_en": "Error is part of human nature",
    "text": "يبدأ كتاب المهندس العام في فصله عن العوامل البشرية من حقيقة بسيطة: البشر يخطئون مهما كانت خبرتهم، والتوبيخ وحده لا يمنع الخطأ التالي. المطلوب نظام يجعل الخطأ أصعب، ويكشفه إن وقع.\n\nميّز أنواع الخطأ لأن علاجها يختلف. الهفوة: تعرف ما تريد لكن يدك تفعل غيره، كأن تفك صامولة غير المقصودة. والسهو: تنسى خطوة، كقفل غطاء الزيت. والخطأ في القرار: تختار طريقة خاطئة لأنك لا تعرف أو أسأت الفهم. أما المخالفة فقرار متعمد بتجاوز الإجراء، كالعمل من الذاكرة بدل دليل الصيانة. السهو تعالجه القوائم والتحقق، والجهل يعالجه التدريب، والمخالفة تعالجها القيادة وثقافة الورشة.\n\nويُشرح تراكم الأسباب غالباً بنموذج «شرائح الجبن»: كل طبقة دفاع فيها ثغرات، والحادث يقع حين تصطف الثغرات معاً، مثل إجراء غامض، وفني متعب، وفحص ثانٍ لم يُجرَ.",
-   "text_en": "The general handbook for maintenance technicians begins its chapter on human factors with a simple fact: humans make errors however experienced they are, and reprimand alone does not prevent the next error. What is needed is a system that makes error harder and catches it if it happens.\n\nDistinguish the types of error, because their remedies differ. A slip: you know what you want, but your hand does something else, such as removing the wrong nut. A lapse: you forget a step, such as securing the oil cap. A mistake in decision: you choose a wrong method because you do not know or have misunderstood. A violation, on the other hand, is a deliberate decision to bypass the procedure, such as working from memory instead of the maintenance manual. Lapses are addressed by checklists and verification, lack of knowledge by training, and violations by leadership and shop culture.\n\nThe buildup of causes is often explained with the “Swiss cheese” model: every layer of defense has holes, and an accident happens when the holes line up, such as a vague procedure, a tired technician and a second inspection that was not done."
+   "text_en": "The Aviation Maintenance Technician Handbook—General begins its chapter on human factors with a simple fact: humans make errors however experienced they are, and reprimand alone does not prevent the next error. What is needed is a system that makes error harder and catches it if it happens.\n\nDistinguish the types of error, because their remedies differ. A slip: you know what you want, but your hand does something else, such as removing the wrong nut. A lapse: you forget a step, such as securing the oil cap. A mistake in decision: you choose a wrong method because you do not know or have misunderstood. A violation, on the other hand, is a deliberate decision to bypass the procedure, such as working from memory instead of the maintenance manual. Lapses are addressed by checklists and verification, lack of knowledge by training, and violations by leadership and shop culture.\n\nThe buildup of causes is often explained with the “Swiss cheese” model: every layer of defense has holes, and an accident happens when the holes line up, such as a vague procedure, a tired technician and a second inspection that was not done."
   },
   {
    "type": "text",
    "heading": "نموذج PEAR",
    "heading_en": "The PEAR model",
    "text": "نموذج PEAR (PEAR model) يرتب العوامل في أربع مجموعات تُعرف بحروفها الإنجليزية:\n\nالناس (People): حالة الفني الجسدية والنفسية، كالتعب والمرض والهمّ، ومهاراته وخبرته.\n\nالبيئة (Environment): البيئة المادية كالإضاءة والحرارة والضجيج والعمل في العراء صيفاً، والبيئة التنظيمية كعدد العاملين وثقافة الورشة.\n\nالأفعال (Actions): خطوات المهمة نفسها، والوثائق التي تصفها، وصعوبة الوصول إلى القطعة.\n\nالموارد (Resources): العدد والقطع والأدلة المحدّثة والتدريب والأشخاص المتاحون.\n\nقبل أي مهمة حساسة مرّ على الحروف الأربعة: هل أنا مرتاح؟ هل الإضاءة كافية؟ هل خطوات المهمة واضحة أمامي؟ هل معي آخر مراجعة من الدليل والعدة الصحيحة؟",
-   "text_en": "The PEAR model arranges the factors into four groups known by their English initials:\n\nPeople: the technician's physical and mental condition, such as fatigue, illness and worry, and his skills and experience.\n\nEnvironment: the physical environment, such as lighting, heat, noise and working outdoors in summer, and the organizational environment, such as the number of staff and the shop culture.\n\nActions: the steps of the task itself, the documents that describe them, and the difficulty of reaching the part.\n\nResources: the tools, parts, current manuals, training and people available.\n\nBefore any critical task, go through the four letters: Am I rested? Is the lighting adequate? Are the steps of the task clearly in front of me? Do I have the latest revision of the manual and the correct tools?"
+   "text_en": "The PEAR model arranges the factors into four groups named by their initials:\n\nPeople: the technician's physical and mental condition, such as fatigue, illness and worry, and his skills and experience.\n\nEnvironment: the physical environment, such as lighting, heat, noise and working outdoors in summer, and the organizational environment, such as the number of staff and the shop culture.\n\nActions: the steps of the task itself, the documents that describe them, and the difficulty of reaching the part.\n\nResources: the tools, parts, current manuals, training and people available.\n\nBefore any critical task, go through the four letters: Am I rested? Is the lighting adequate? Are the steps of the task clearly in front of me? Do I have the latest revision of the manual and the correct tools?"
   },
   {
    "type": "steps",
@@ -70,7 +70,7 @@
    "items_en": [
     "Lack of communication: write things down instead of relying on talk, and make sure the receiver has understood.",
     "Complacency: a repetitive task tempts you to take shortcuts; inspect as if you were seeing the aircraft for the first time.",
-    "Lack of knowledge: do not work on a system you have not been trained on, and ask.",
+    "Lack of knowledge: do not work on a system you have not been trained on; ask.",
     "Distraction: if you are interrupted, go back a few steps before you continue, and put a mark where you stopped.",
     "Lack of teamwork: agree on who does the work and who checks it.",
     "Fatigue: know its signs in yourself and your colleagues, and do not perform a critical task when you are exhausted.",
@@ -118,14 +118,14 @@
    "title": "افحص الاتجاه لا الحرية فقط",
    "title_en": "Check the direction, not just the freedom",
    "text": "بعد أي فك أو ضبط في أدوات التحكم، حرّك كل سطح من القمرة وزميلك يراقبه من الخارج. وكثير من الورش تطلب فحصاً ثانياً مستقلاً يجريه شخص لم ينجز العمل، حتى حيث لا تفرضه اللوائح. هذا الدرس للاستخدام التعليمي فقط، والإجراء الملزم في دليل الصيانة وأنظمة السلطة المحلية.",
-   "text_en": "After any removal or adjustment in the flight controls, move each surface from the cockpit while your colleague watches it from outside. And many shops require an independent second inspection by a person who did not do the work, even where the regulations do not mandate it. This lesson is for educational use only, and the binding procedure is in the maintenance manual and the regulations of the local authority."
+   "text_en": "After any removal or adjustment in the flight controls, move each surface from the cockpit while your colleague watches it from outside. Many shops require an independent second inspection by a person who did not do the work, even where the regulations do not mandate it. This lesson is for educational use only, and the binding procedure is in the maintenance manual and the regulations of the local authority."
   },
   {
    "type": "text",
    "heading": "تسليم العمل وضبط العدد",
    "heading_en": "Work handover and tool control",
    "text": "المهمة التي يبدأها فني ويكملها آخر من أخطر المواقف. تسليم المناوبة (Shift turnover) يكون مكتوباً: ما أُنجز، وما بقي، وما الخطوة التالية، وأين وُضعت القطع المفكوكة. وضع بطاقة على عجلة التحكم أو المفتاح الرئيسي تقول إن الطائرة تحت الصيانة.\n\nوالعدد تُحصى قبل إغلاق أي غطاء: لوحة ظلال تُظهر مكان الأداة الناقصة، أو صندوق يُعدّ محتواه. الأداة المفقودة تمنع الإغلاق حتى توجد.\n\nوالتوقيع في سجل الصيانة (Maintenance record) ليس إجراءً شكلياً: أنت تشهد أن العمل أُنجز حسب البيانات الصحيحة. لا توقّع على عمل لم تره.",
-   "text_en": "A task that one technician starts and another finishes is one of the most dangerous situations. A shift turnover is written: what was done, what remains, what the next step is, and where the removed parts were put. And put a tag on the control wheel or the master switch saying that the aircraft is under maintenance.\n\nTools are counted before any cover is closed: a shadow board that shows where a missing tool belongs, or a box whose contents are counted. A missing tool prevents closing until it is found.\n\nAnd a signature in the maintenance record is not a formality: you are attesting that the work was done according to the correct data. Do not sign for work you have not seen."
+   "text_en": "A task that one technician starts and another finishes is one of the most dangerous situations. A shift turnover is done in writing: what was done, what remains, what the next step is, and where the removed parts were put. Put a tag on the control wheel or the master switch saying that the aircraft is under maintenance.\n\nTools are counted before any cover is closed: a shadow board that shows where a missing tool belongs, or a box whose contents are counted. A missing tool prevents closing until it is found.\n\nA signature in the maintenance record is not a formality: you are attesting that the work was done according to the correct data. Do not sign for work you have not seen."
   },
   {
    "type": "text",
@@ -185,7 +185,7 @@
  "quiz": [
   {
    "q_ar": "عاد فني إلى عمله بعد مكالمة هاتفية قطعت تركيب سلك أمان. ما التصرف الأصح؟",
-   "q_en": "A technician returned to his work after a phone call interrupted the installation of safety wire. What is the most correct action?",
+   "q_en": "A technician returned to his work after a phone call interrupted the installation of safety wire. What is the best action?",
    "choices_ar": [
     "يكمل من النقطة التي يتذكر أنه توقف عندها",
     "يرجع خطوات إلى الوراء ويتحقق مما أُنجز قبل أن يكمل",
@@ -261,7 +261,7 @@
   },
   {
    "q_ar": "أنت متأخر عن موعد تسليم الطائرة، وزميلك يطلب توقيعك على عمل لم تره. ما العامل الأوضح والرد الصحيح؟",
-   "q_en": "You are behind the aircraft's delivery deadline, and your colleague asks you to sign for work you have not seen. What is the most obvious factor, and what is the correct response?",
+   "q_en": "You are running late for the aircraft's delivery deadline, and your colleague asks you to sign for work you have not seen. What is the most obvious factor, and what is the correct response?",
    "choices_ar": [
     "نقص المعرفة، والرد أن تسأل المالك",
     "الإرهاق، والرد أن توقّع ثم تستريح",

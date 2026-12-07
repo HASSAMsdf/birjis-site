@@ -39,21 +39,21 @@
    "heading": "ماذا يريد المصمم من المادة؟",
    "heading_en": "What does the designer want from a material?",
    "text": "يصف كتاب المهندس العام خصائص يوازن بينها المصمم: المتانة في الشد والضغط والقص، والصلادة أي مقاومة الخدش والتشوه، والمطيلية أي قابلية التشكيل دون تشقق، والمرونة أي العودة إلى الشكل بعد زوال الحمل، والمتانة أمام الصدمة، ومقاومة التعب المعدني (Metal fatigue, ATA 51) تحت الأحمال المتكررة، والموصلية، والوزن. لا توجد مادة تجمعها كلها، فيختار المصمم لكل قطعة ما يناسب حملها وبيئتها.",
-   "text_en": "The general handbook for maintenance technicians describes properties the designer balances: strength in tension, compression and shear; hardness, meaning resistance to scratching and deformation; ductility, meaning the ability to be formed without cracking; elasticity, meaning the return to shape once the load is removed; toughness against impact; resistance to metal fatigue (ATA 51) under repeated loads; conductivity; and weight. No material combines them all, so the designer chooses for each part what suits its load and environment."
+   "text_en": "The Aviation Maintenance Technician Handbook—General describes properties the designer balances: strength in tension, compression and shear; hardness, meaning resistance to scratching and deformation; ductility, meaning the ability to be formed without cracking; elasticity, meaning the return to shape once the load is removed; toughness against impact; resistance to metal fatigue (ATA 51) under repeated loads; conductivity; and weight. No material combines them all, so the designer chooses for each part what suits its load and environment."
   },
   {
    "type": "text",
    "heading": "سبائك الألومنيوم",
    "heading_en": "Aluminum alloys",
    "text": "سبيكة الألومنيوم (Aluminum alloy, ATA 51) هي المادة الأساسية في هيكل 172S. تُسمى السبائك المشكّلة بأربعة أرقام، أولها يدل على العنصر الرئيسي المضاف: 1xxx ألومنيوم نقي، و2xxx نحاس مثل 2024 القوية المقاومة للتعب والضعيفة أمام التآكل، و3xxx منغنيز، و4xxx سيليكون، و5xxx مغنيسيوم، و6xxx مغنيسيوم وسيليكون مثل 6061 القابلة للحام، و7xxx زنك مثل 7075 الأقوى.\n\nبعد الرقم شرطة ورمز حالة المعالجة (Temper designation, ATA 51): O للمادة الملدّنة اللينة، وH للمقسّاة بالتشغيل على البارد، وT للمعالجة حرارياً بأرقام تفصّل الطريقة. مثلاً 2024-T3 معالجة بالمحلول ثم مشغّلة على البارد، و6061-T6 معالجة بالمحلول ثم مُعتّقة صناعياً.\n\nوالألومنيوم المكسو (Alclad, ATA 51) سبيكة قوية على وجهيها طبقة رقيقة من ألومنيوم نقي تقاوم التآكل. لذلك لا تكشطها بلا داعٍ، كما رأيت في E033.",
-   "text_en": "Aluminum alloy (ATA 51) is the basic material of the 172S structure. Wrought alloys are designated by four digits, the first of which indicates the main added element: 1xxx pure aluminum; 2xxx copper, such as 2024, strong and fatigue-resistant but weak against corrosion; 3xxx manganese; 4xxx silicon; 5xxx magnesium; 6xxx magnesium and silicon, such as the weldable 6061; and 7xxx zinc, such as 7075, the strongest.\n\nAfter the number come a dash and the temper designation (ATA 51): O for annealed, soft material; H for strain-hardened by cold working; and T for heat-treated, with digits that detail the method. For example, 2024-T3 is solution heat-treated and then cold-worked, and 6061-T6 is solution heat-treated and then artificially aged.\n\nClad aluminum, known as Alclad (ATA 51), is a strong alloy with a thin layer of pure aluminum on both faces that resists corrosion. So do not abrade it unnecessarily, as you saw in E033."
+   "text_en": "Aluminum alloy (ATA 51) is the basic material of the 172S structure. Wrought alloys are designated by four digits, the first of which indicates the main added element: 1xxx pure aluminum; 2xxx copper, such as 2024, strong and fatigue-resistant but with poor corrosion resistance; 3xxx manganese; 4xxx silicon; 5xxx magnesium; 6xxx magnesium and silicon, such as the weldable 6061; and 7xxx zinc, such as 7075, the strongest.\n\nAfter the number come a dash and the temper designation (ATA 51): O for annealed, soft material; H for strain-hardened by cold working; and T for heat-treated, with digits that detail the method. For example, 2024-T3 is solution heat-treated and then cold-worked, and 6061-T6 is solution heat-treated and then artificially aged.\n\nClad aluminum, known as Alclad (ATA 51), is a strong alloy with a thin layer of pure aluminum on both faces that resists corrosion. So do not abrade it unnecessarily, as you saw in E033."
   },
   {
    "type": "text",
    "heading": "الفولاذ والمعادن الأخرى",
    "heading_en": "Steel and other metals",
    "text": "يُسمى الفولاذ أيضاً بأرقام يدل أولها على نوعه، وسلسلة 41xx من فولاذ الكروم والموليبدنوم شائعة في الأنابيب الملحومة، كقواعد المحركات، وفي الوصلات. وأرجل جهاز الهبوط الرئيسي في 172S من فولاذ نابضي. والفولاذ المقاوم للصدأ حيث الحرارة والتآكل.\n\nوالتيتانيوم قوي خفيف يتحمل الحرارة. والمغنيسيوم خفيف جداً لكنه سريع التآكل وقابل للاشتعال على شكل برادة. والنحاس وسبائكه للأسلاك والجلب والمحامل.",
-   "text_en": "Steel is also designated by numbers, the first of which indicates its type, and the 41xx series of chromium-molybdenum steel is common in welded tubing, such as engine mounts, and in fittings. The main landing gear legs of the 172S are spring steel. And stainless steel is used where there is heat and corrosion.\n\nTitanium is strong, light and tolerates heat. Magnesium is very light, but it corrodes quickly and is flammable in the form of filings. And copper and its alloys are used for wires, bushings and bearings."
+   "text_en": "Steel is also designated by numbers, the first of which indicates its type, and the 41xx series of chromium-molybdenum steel is common in welded tubing, such as engine mounts, and in fittings. The main landing gear legs of the 172S are spring steel. Stainless steel is used where there is heat and corrosion.\n\nTitanium is strong, light and tolerates heat. Magnesium is very light, but it corrodes quickly and is flammable in the form of filings. Copper and its alloys are used for wires, bushings and bearings."
   },
   {
    "type": "text",
@@ -67,7 +67,7 @@
    "heading": "المواد المركبة والبلاستيك والمطاط",
    "heading_en": "Composites, plastics and rubber",
    "text": "المادة المركبة (Composite material, ATA 51) ألياف، من الزجاج أو الكربون أو غيرهما، في راتنج يربطها. في 172S تظهر في أجزاء غير حاملة مثل أغطية العجلات الانسيابية. عيبها الشائع الانفصال بين الطبقات والتشقق، ويُكشف بالنظر والنقر الخفيف.\n\nالزجاج الأمامي (Windshield, ATA 56) من بلاستيك شفاف يتأثر بالمذيبات والحرارة فيصيبه التشقق الشعري (Crazing, ATA 56)؛ نظّفه بالمواد المسموحة فقط. والمطاط في الموانع والخراطيم يتقادم، ويجب أن يناسب السائل الذي يلامسه.",
-   "text_en": "A composite material (ATA 51) is fibers, of glass, carbon or others, in a resin that binds them. On the 172S it appears in nonstructural parts such as the streamlined wheel fairings. Its common defects are delamination and cracking, detected by looking and by tap testing.\n\nThe windshield (ATA 56) is made of a transparent plastic that is affected by solvents and heat, which cause crazing (ATA 56); clean it only with the permitted materials. And the rubber in seals and hoses ages, and must suit the fluid it contacts."
+   "text_en": "A composite material (ATA 51) is fibers, of glass, carbon or others, in a resin that binds them. On the 172S it appears in nonstructural parts such as the streamlined wheel fairings. Its common defects are delamination and cracking, detected by visual inspection and tap testing.\n\nThe windshield (ATA 56) is made of a transparent plastic that is affected by solvents and heat, which cause crazing (ATA 56); clean it only with the permitted materials. The rubber in seals and hoses ages, and must suit the fluid it contacts."
   },
   {
    "type": "show3d",
@@ -95,7 +95,7 @@
    "title": "يبدو مثله ليس دليلاً",
    "title_en": "“Looks the same” is not proof",
    "text": "لا تصنع ولا تركّب من مادة لا تعرف سبيكتها وحالتها ومصدرها. وتعامل بحذر مع برادة المغنيسيوم، فهي قابلة للاشتعال ولها مطفأة خاصة. هذا الدرس للاستخدام التعليمي فقط؛ مواد طائرتك وبدائلها المسموحة في دليل الصانع وكتالوج قطعها.",
-   "text_en": "Do not fabricate or install anything from a material whose alloy, condition and source you do not know. And handle magnesium filings with care, because they are flammable and need a special extinguisher. This lesson is for educational use only; your aircraft's materials and their permitted substitutes are in the manufacturer's manual and parts catalog."
+   "text_en": "Do not fabricate or install anything from a material whose alloy, condition and source you do not know. Handle magnesium filings with care, because they are flammable and need a special extinguisher. This lesson is for educational use only; your aircraft's materials and their permitted substitutes are in the manufacturer's manual and parts catalog."
   },
   {
    "type": "check",
@@ -116,7 +116,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "المادة تُختار لخصائصها وتُعرف بمواصفتها. اقرأ تسمية سبيكة الألومنيوم وحالة معالجتها، واحترم الطبقة الواقية في المكسو، وتذكّر أن الحرارة تغيّر المعدن دون أن يظهر ذلك. ولا تستعمل مادة أو قطعة دون مواصفة ومصدر موثق وبيانات تسمح بها.",
-   "text_en": "A material is chosen for its properties and identified by its specification. Read the aluminum alloy designation and its temper, respect the protective layer on clad sheet, and remember that heat changes a metal without it showing. And do not use a material or part without a specification, a documented source and data that allows it."
+   "text_en": "A material is chosen for its properties and identified by its specification. Read the aluminum alloy designation and its temper, respect the protective layer on clad sheet, and remember that heat changes a metal without it showing. Do not use a material or part without a specification, a documented source and data that allows it."
   }
  ],
  "key_terms": [
@@ -160,7 +160,7 @@
    ],
    "answer": 1,
    "explain_ar": "الرقم الأول يحدد السلسلة حسب العنصر الرئيسي المضاف، كالنحاس في سلسلة 2024. أما حالة المعالجة فتأتي في الرمز بعد الشرطة.",
-   "explain_en": "The first digit defines the series according to the main added element, such as copper in the 2024 series. The temper comes in the code after the dash."
+   "explain_en": "The first digit defines the series according to the main added element, such as copper in alloy 2024. The temper comes in the code after the dash."
   },
   {
    "q_ar": "في التسمية 2024-T3، علامَ يدل الجزء بعد الشرطة؟",
@@ -198,7 +198,7 @@
    ],
    "answer": 2,
    "explain_ar": "سبائك النحاس قوية لكنها ضعيفة أمام التآكل، والألومنيوم النقي يقاومه. لذلك تُحمى السبيكة بطبقة نقية، ولا تُكشط هذه الطبقة بلا داعٍ.",
-   "explain_en": "Copper alloys are strong but weak against corrosion, and pure aluminum resists it. That is why the alloy is protected by a pure layer, and this layer is not abraded unnecessarily."
+   "explain_en": "Aluminum-copper alloys are strong but have poor corrosion resistance, and pure aluminum resists it. That is why the alloy is protected by a pure layer, and this layer is not abraded unnecessarily."
   },
   {
    "q_ar": "فني يريد تقويم قطعة ألومنيوم معالجة حرارياً بتسخينها بالشعلة. ما المشكلة؟",

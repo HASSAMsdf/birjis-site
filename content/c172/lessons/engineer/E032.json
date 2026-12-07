@@ -76,7 +76,7 @@
    "heading": "اعرف الخط قبل أن تفكه",
    "heading_en": "Know the line before you disconnect it",
    "text": "في الطائرات التي تتبع المواصفات العسكرية والصناعية، يُلف على الخط شريط تعريف فيه اسم السائل ولون ورمز، وسهم لاتجاه الجريان. وحيث لا توجد أشرطة، اعرف كل خط من مخطط النظام في الدليل: وقود، أم زيت، أم سائل المكابح. السائل الهيدروليكي (Hydraulic fluid, ATA 29) في مكابح 172S ودعامة الأنف من نوع {{fact:fluid.hydraulic}}، ولا يوضع مكانه سائل مكابح السيارات، لأن السائل غير المطابق قد يتلف الموانع المطاطية.",
-   "text_en": "On aircraft that follow military and industry specifications, an identification tape is wrapped around the line with the name of the fluid, a color and a symbol, and an arrow for the direction of flow. Where there are no tapes, identify each line from the system diagram in the manual: fuel, oil or brake fluid. The hydraulic fluid (ATA 29) in the 172S brakes and nose gear strut is {{fact:fluid.hydraulic}}, and automotive brake fluid is not put in its place, because a fluid that does not match can damage the rubber seals."
+   "text_en": "On aircraft that follow military and industry specifications, an identification tape is wrapped around the line with the name of the fluid, a color and a symbol, and an arrow for the direction of flow. Where there are no tapes, identify each line from the system diagram in the manual: fuel, oil or brake fluid. The hydraulic fluid (ATA 29) in the 172S brakes and nose gear strut is {{fact:fluid.hydraulic}}, and automotive brake fluid must not be used in its place, because a fluid that does not match can damage the rubber seals."
   },
   {
    "type": "steps",
@@ -92,7 +92,7 @@
     "سجّل العمل والقطعة ومصدرها."
    ],
    "items_en": [
-    "Relieve the pressure, and drain the fluid or plug the line as the manual specifies before disconnecting, and beware of fuel and its vapors.",
+    "Relieve the pressure, drain the fluid or plug the line as the manual specifies before disconnecting, and beware of fuel and its vapors.",
     "Cap every opening immediately with a suitable cap, not with adhesive tape that leaves residue inside the line.",
     "Inspect the tube: dents, scratches, corrosion, and chafing at the clamps and pass-through points.",
     "Inspect the hose: cracking, hardening or softening, bulging, external wear, the lay line, and leaks at the fittings.",
@@ -114,7 +114,7 @@
    "q_ar": "بعد تركيب خرطوم زيت جديد، لاحظت أن الخط المطبوع عليه يلتف حوله. ماذا يعني ذلك وماذا تفعل؟",
    "q_en": "After installing a new oil hose, you notice that the line printed on it winds around it. What does this mean, and what do you do?",
    "a_ar": "الخرطوم ملتوٍ، والالتواء يضعفه تحت الضغط وقد يفك وصلته. أفك إحدى الوصلتين وأعيد التركيب حتى يستقيم الخط، ثم أشد بالعزم المحدد وأختبر التسرب.",
-   "a_en": "The hose is twisted, and the twist weakens it under pressure and may loosen its fitting. I disconnect one of the two fittings and reinstall it until the line is straight, then tighten to the specified torque and check for leaks."
+   "a_en": "The hose is twisted, and the twist weakens it under pressure and may loosen its fitting. I loosen one of the two fittings and reinstall the hose until the line is straight, then tighten to the specified torque and check for leaks."
   },
   {
    "type": "text",
@@ -128,7 +128,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الأنبوب الصلب للمسارات الثابتة، والخرطوم المرن حيث الحركة والاهتزاز. الوصلة المبوّقة تحتاج بوقاً سليماً بزاوية الطائرات، وتُشد بمفتاحين وبالعزم المحدد. والخرطوم يُركّب بلا التواء، مع ارتخاء وانحناء صحيحين، بعيداً عن الاحتكاك والحرارة. وكل تسرب في حجرة المحرك يُعامل كخطر حريق حتى يُعرف مصدره ويُصلح.",
-   "text_en": "Rigid tubing is for fixed runs, and flexible hose for places with movement and vibration. A flared fitting needs a sound flare at the aircraft angle, and is tightened with two wrenches to the specified torque. A hose is installed without twist, with the correct slack and bend, away from chafing and heat. And every leak in the engine compartment is treated as a fire hazard until its source is found and repaired."
+   "text_en": "Rigid tubing is for fixed runs, and flexible hose for places with movement and vibration. A flared fitting needs a sound flare at the aircraft angle, and is tightened with two wrenches to the specified torque. A hose is installed without twist, with the correct slack and bend, away from chafing and heat. Every leak in the engine compartment is treated as a fire hazard until its source is found and repaired."
   }
  ],
  "key_terms": [
@@ -170,7 +170,7 @@
    ],
    "choices_en": [
     "To double the torque reaching the nut",
-    "So that one holds the body of the fitting and the tube does not twist or the fitting turn",
+    "So that one holds the body of the fitting, keeping the tube from twisting and the fitting from turning",
     "Because a single wrench does not fit aircraft nuts",
     "So that the torque wrench is no longer needed"
    ],

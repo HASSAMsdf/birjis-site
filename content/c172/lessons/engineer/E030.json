@@ -31,7 +31,7 @@
    "heading": "الاهتزاز لا ينام",
    "heading_en": "Vibration never sleeps",
    "text": "المحرك المكبسي يهز كل ما حوله باستمرار، وأسطح التحكم تتحرك آلاف المرات في كل رحلة. صامولة مشدودة جيداً قد تنفك ببطء تحت هذا الاهتزاز إن لم يمنعها شيء. وتخيّل مرشح زيت ينفك قليلاً في الجو، أو صامولة تسقط من وصلة ذراع تحكم.\n\nلذلك تحتاج وصلات كثيرة قفلاً ميكانيكياً إيجابياً. عرفت في E028 الصواميل ذاتية القفل، وهنا وسيلتان أخريان: سلك الأمان (Safety wire, ATA 20) والمسمار الفاصل (Cotter pin, ATA 20).",
-   "text_en": "A piston engine constantly shakes everything around it, and the control surfaces move thousands of times on every flight. A well-tightened nut can slowly work loose under this vibration if nothing stops it. Imagine an oil filter backing off a little in flight, or a nut falling out of a control lever joint.\n\nThat is why many joints need a positive mechanical lock. In E028 you learned about self-locking nuts; here are two other means: safety wire (ATA 20) and the cotter pin (ATA 20)."
+   "text_en": "A piston engine constantly shakes everything around it, and the control surfaces move thousands of times on every flight. A well-tightened nut can slowly work loose under this vibration if nothing stops it. Imagine an oil filter backing off a little in flight, or a nut falling off a control lever joint.\n\nThat is why many joints need a positive mechanical lock. In E028 you learned about self-locking nuts; here are two other means: safety wire (ATA 20) and the cotter pin (ATA 20)."
   },
   {
    "type": "text",
@@ -81,12 +81,12 @@
    "heading": "المسمار الفاصل",
    "heading_en": "The cotter pin",
    "text": "المسمار الفاصل يمر عبر ثقب في البرغي أو المسمار المحوري ومن شقوق الصامولة التاجية (Castle nut, ATA 20)، فيمنع الصامولة من الدوران. يُختار بقطر يملأ الثقب تقريباً، فالمسمار الرفيع جداً يتحرك ويُقص.\n\nيُشد رأسه في الشق جيداً، ثم يُثنى طرفاه. الطريقة المفضلة في المراجع: طرف يُثنى فوق نهاية البرغي، والآخر إلى أسفل على وجه الصامولة. وهناك طريقة بديلة يُثنى فيها الطرفان حول جانبي الصامولة حين يعيق شيء الطريقة الأولى. يُقص الطرف الزائد حتى لا يبرز أو يحتك بما حوله، ويُثنى بلطف دون أن ينكسر.\n\nوإن لم يتحاذ الشق مع الثقب بعد الشد إلى الحد الأدنى للعزم، تابع الشد ضمن مدى العزم حتى أقرب شق. لا تفك الصامولة لتحاذيها أبداً. وإن لم يتحاذ الشق ضمن المدى فالحل من الدليل، مثل حلقة مختلفة السماكة. والمسمار الفاصل لا يُعاد استعماله.",
-   "text_en": "A cotter pin passes through a hole in the bolt or clevis pin and through the slots of the castle nut (ATA 20), preventing the nut from turning. It is chosen with a diameter that nearly fills the hole, because a pin that is too thin moves and gets sheared.\n\nIts head is seated firmly in the slot, then its two prongs are bent. The method preferred in the references: one prong bent over the end of the bolt, and the other down against the face of the nut. There is an alternative method in which both prongs are bent around the sides of the nut when something obstructs the first method. The excess prong is cut off so that it does not stick out or chafe against its surroundings, and it is bent gently without breaking.\n\nIf the slot does not line up with the hole after tightening to the minimum torque, continue tightening within the torque range to the nearest slot. Never back off the nut to align it. If the slot does not line up within the range, the remedy comes from the manual, such as a washer of a different thickness. A cotter pin is not reused."
+   "text_en": "A cotter pin passes through a hole in the bolt or clevis pin and through the slots of the castle nut (ATA 20), preventing the nut from turning. It is chosen with a diameter that nearly fills the hole, because a pin that is too thin moves and gets sheared.\n\nIts head is seated firmly in the slot, then its two prongs are bent. The method preferred in the references: one prong bent over the end of the bolt, and the other down against the face of the nut. There is an alternative method in which both prongs are bent around the sides of the nut when something obstructs the first method. Any excess length is cut off so that it does not stick out or chafe against its surroundings, and the prongs are bent gently so that they do not break.\n\nIf the slot does not line up with the hole after tightening to the minimum torque, continue tightening within the torque range to the next slot. Never back off the nut to align it. If the slot does not line up within the range, the remedy comes from the manual, such as a washer of a different thickness. A cotter pin is not reused."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: وصلات الشد في كابلات التحكم والأذرع الزاوية والبكرات، ومرشح الزيت، وهي مواضع للقفل الميكانيكي",
-   "label_en": "Show on the aircraft: the control cable turnbuckles, the bellcranks and pulleys, and the oil filter, which are places for mechanical locking",
+   "label_en": "Show on the aircraft: the control cable turnbuckles, the bellcranks and pulleys, and the oil filter, all places that use mechanical locking",
    "parts": [
     "turnbuckle",
     "control_cable",
@@ -109,7 +109,7 @@
    "q_ar": "بعد شد صامولة تاجية إلى الحد الأدنى للعزم، وجدت أن الشق تجاوز الثقب قليلاً. ماذا تفعل؟",
    "q_en": "After tightening a castle nut to the minimum torque, you find that the slot has gone slightly past the hole. What do you do?",
    "a_ar": "لا أفك الصامولة. أتابع الشد ضمن مدى العزم المسموح حتى يتحاذى الشق التالي. وإن وصلت إلى الحد الأعلى دون محاذاة، أرجع إلى الدليل لحل مثل حلقة بسماكة مختلفة.",
-   "a_en": "I do not back off the nut. I continue tightening within the allowed torque range until the next slot lines up. And if I reach the upper limit without alignment, I go back to the manual for a remedy, such as a washer of a different thickness."
+   "a_en": "I do not back off the nut. I continue tightening within the allowed torque range until the next slot lines up. If I reach the upper limit without alignment, I go back to the manual for a remedy, such as a washer of a different thickness."
   },
   {
    "type": "text",
