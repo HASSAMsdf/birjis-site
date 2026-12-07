@@ -19,21 +19,33 @@
   "أن يرتّب خطوات الخدمة العامة: تفريغ الهواء، والتعبئة بالسائل، وإخراج الهواء المحبوس، والنفخ.",
   "أن يميّز أعراض نقص الهواء أو السائل وزيادة الضغط، وأثرها على المروحة والتوجيه."
  ],
+ "objectives_en": [
+  "Explain how the air/oil strut absorbs a shock: the oil dissipates the energy and the air carries the weight.",
+  "State the approved fluid and pressure for the 172S strut from the information manual, and when the pressure is measured.",
+  "Put the general servicing steps in order: releasing the air, filling with fluid, bleeding out trapped air, and inflating.",
+  "Recognize the symptoms of low air or low fluid and of excess pressure, and their effect on the propeller and the steering."
+ ],
  "summary_ar": "كيف تعمل دعامة العجلة الأمامية الهوائية الزيتية في سيسنا 172S، وما السائل والضغط المعتمدان، وخطوات خدمتها العامة من كتاب هيكل الطائرة، وأخطاؤها الشائعة ومخاطرها، مع الإحالة إلى دليل الصيانة للإجراء الدقيق.",
+ "summary_en": "How the air/oil nose gear strut of the Cessna 172S works, which fluid and pressure are approved, its general servicing steps from the Airframe Handbook, and its common mistakes and hazards, with reference to the maintenance manual for the exact procedure.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الفحص قبل الرحلة لاحظ طيار أن أنف الطائرة أخفض من المعتاد، والجزء اللامع من الدعامة الأمامية بالكاد يظهر. دعامة هابطة تقرّب المروحة من الأرض، وتجعل كل حفرة في الممر صدمة تصل إلى الهيكل. خدمة الدعامة الممتصة للصدمات (Shock strut, ATA 32) عمل بسيط، لكن ترتيبه مهم، وخطؤه قد يؤذي الفني نفسه."
+   "heading_en": "Why it matters",
+   "text": "في الفحص قبل الرحلة لاحظ طيار أن أنف الطائرة أخفض من المعتاد، والجزء اللامع من الدعامة الأمامية بالكاد يظهر. دعامة هابطة تقرّب المروحة من الأرض، وتجعل كل حفرة في الممر صدمة تصل إلى الهيكل. خدمة الدعامة الممتصة للصدمات (Shock strut, ATA 32) عمل بسيط، لكن ترتيبه مهم، وخطؤه قد يؤذي الفني نفسه.",
+   "text_en": "During the preflight inspection, a pilot noticed that the nose of the airplane sat lower than usual and the shiny part of the nose strut barely showed. A low strut brings the propeller closer to the ground and turns every hole in the runway into a shock that reaches the structure. Servicing the shock strut (ATA 32) is simple work, but the order of the steps matters, and a mistake can injure the technician."
   },
   {
    "type": "text",
    "heading": "كيف تعمل",
-   "text": "يشرح كتاب هيكل الطائرة في فصله الثالث عشر الدعامة الهوائية الزيتية: أسطوانة عليا مثبتة في الطائرة، ومكبس سفلي ينزلق داخلها ويحمل العجلة. في الداخل حجرتان بينهما فتحة ضيقة، وقد تضبط إبرة المعايرة (Metering pin, ATA 32) مساحتها مع الحركة.\n\nعند الملامسة ينضغط المكبس فيُدفع السائل عبر الفتحة الضيقة. هذه المقاومة تحوّل جزءاً كبيراً من طاقة الصدمة إلى حرارة، فلا ترتد الطائرة. وفي الوقت نفسه ينضغط الهواء فوق السائل ويعمل كنابض يحمل وزن الأنف. لذلك نحتاج الاثنين بالكمية الصحيحة: السائل لتبديد الطاقة، والهواء لحمل الوزن وتحديد امتداد الدعامة (Strut extension, ATA 32).\n\nوفي دعامات سيسنا الأمامية تعيد حدبة التوسيط العجلة إلى الوسط حين تمتد الدعامة، ويثبّت ذراع منع الدوران (Torque link, ATA 32) العجلة في اتجاه الدعامة، ويُربط بها مخمد الاهتزاز (Shimmy damper, ATA 32) ونابض التوجيه (Steering bungee, ATA 32)."
+   "heading_en": "How it works",
+   "text": "يشرح كتاب هيكل الطائرة في فصله الثالث عشر الدعامة الهوائية الزيتية: أسطوانة عليا مثبتة في الطائرة، ومكبس سفلي ينزلق داخلها ويحمل العجلة. في الداخل حجرتان بينهما فتحة ضيقة، وقد تضبط إبرة المعايرة (Metering pin, ATA 32) مساحتها مع الحركة.\n\nعند الملامسة ينضغط المكبس فيُدفع السائل عبر الفتحة الضيقة. هذه المقاومة تحوّل جزءاً كبيراً من طاقة الصدمة إلى حرارة، فلا ترتد الطائرة. وفي الوقت نفسه ينضغط الهواء فوق السائل ويعمل كنابض يحمل وزن الأنف. لذلك نحتاج الاثنين بالكمية الصحيحة: السائل لتبديد الطاقة، والهواء لحمل الوزن وتحديد امتداد الدعامة (Strut extension, ATA 32).\n\nوفي دعامات سيسنا الأمامية تعيد حدبة التوسيط العجلة إلى الوسط حين تمتد الدعامة، ويثبّت ذراع منع الدوران (Torque link, ATA 32) العجلة في اتجاه الدعامة، ويُربط بها مخمد الاهتزاز (Shimmy damper, ATA 32) ونابض التوجيه (Steering bungee, ATA 32).",
+   "text_en": "The thirteenth chapter of the Airframe Handbook explains the air/oil strut: an upper cylinder fixed to the airplane, and a lower piston that slides inside it and carries the wheel. Inside are two chambers with a narrow orifice between them, and a metering pin (ATA 32) may adjust the size of that opening as the strut moves.\n\nAt touchdown the piston is compressed and the fluid is forced through the narrow orifice. This resistance turns a large part of the shock energy into heat, so the airplane does not bounce. At the same time the air above the fluid is compressed and acts as a spring that carries the weight of the nose. That is why we need both in the correct quantity: the fluid to dissipate the energy, and the air to carry the weight and set the strut extension (ATA 32).\n\nIn Cessna nose struts, a centering cam returns the wheel to center when the strut extends, a torque link (ATA 32) holds the wheel aligned with the strut, and the shimmy damper (ATA 32) and the steering bungee (ATA 32) are attached to the strut."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة العجلة الأمامية والعجلة ومخمد الاهتزاز",
+   "label_en": "Show on the airplane: the nose gear strut, the wheel and the shimmy damper",
    "parts": [
     "nose_gear_strut",
     "nose_wheel_tire",
@@ -45,11 +57,14 @@
   {
    "type": "text",
    "heading": "القيم المعتمدة في 172S",
-   "text": "حسب دليل المعلومات تُملأ الدعامة بالسائل الهيدروليكي (Hydraulic fluid, ATA 12) {{fact:fluid.hydraulic}}، ويُضبط ضغط الهواء على {{fact:strut.nose_pressure}} والدعامة بلا حمل، أي ممتدة بالكامل وليس عليها وزن الطائرة. السائل نفسه يُستعمل في المكابح. وللإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، فلا تخلط بين ضغط الإطار وضغط الدعامة. الضغط المذكور لا يُقاس والطائرة واقفة على عجلتها الأمامية؛ القراءة حينها أعلى ولا تُقارن بالقيمة."
+   "heading_en": "Approved values for the 172S",
+   "text": "حسب دليل المعلومات تُملأ الدعامة بالسائل الهيدروليكي (Hydraulic fluid, ATA 12) {{fact:fluid.hydraulic}}، ويُضبط ضغط الهواء على {{fact:strut.nose_pressure}} والدعامة بلا حمل، أي ممتدة بالكامل وليس عليها وزن الطائرة. السائل نفسه يُستعمل في المكابح. وللإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، فلا تخلط بين ضغط الإطار وضغط الدعامة. الضغط المذكور لا يُقاس والطائرة واقفة على عجلتها الأمامية؛ القراءة حينها أعلى ولا تُقارن بالقيمة.",
+   "text_en": "According to the information manual, the strut is filled with hydraulic fluid (ATA 12) {{fact:fluid.hydraulic}}, and the air pressure is set to {{fact:strut.nose_pressure}} with the strut unloaded, that is, fully extended with none of the airplane's weight on it. The same fluid is used in the brakes. The nose tire has size {{fact:tire.nose_size}} and pressure {{fact:tire.nose_pressure}}, so do not confuse the tire pressure with the strut pressure. The stated pressure is not measured with the airplane standing on its nosewheel; the reading then is higher and cannot be compared with the value."
   },
   {
    "type": "steps",
    "title": "خطوات الخدمة العامة (للفهم، والإجراء الدقيق من دليل الصيانة)",
+   "title_en": "General servicing steps (for understanding; the exact procedure comes from the maintenance manual)",
    "items": [
     "ضع حواجز العجلات، وارفع وزن الطائرة عن العجلة الأمامية بالطريقة التي يحددها دليل الصيانة.",
     "افتح صمام الهواء ببطء وأفرغ الضغط كله، ووجهك بعيد عن الصمام. لا تفك جسم الصمام قبل أن يفرغ الضغط تماماً.",
@@ -57,28 +72,44 @@
     "أخرج الهواء المحبوس بتحريك الدعامة امتداداً وانضغاطاً حسب الدليل، ثم أكمل السائل.",
     "ركّب الصمام بمانع تسرب جديد إن طلب الدليل، وانفخ بالغاز المسموح حتى الضغط المعتمد والدعامة ممتدة بلا حمل.",
     "أنزل الطائرة، وافحص التسرب والامتداد، ونظّف المكبس اللامع، وسجّل الخدمة."
+   ],
+   "items_en": [
+    "Place the wheel chocks, and take the airplane's weight off the nosewheel using the method the maintenance manual specifies.",
+    "Open the air valve slowly and release all the pressure, keeping your face away from the valve. Do not remove the valve body until the pressure is completely released.",
+    "With the strut fully compressed, remove the valve and fill with the approved fluid to the level the manual specifies.",
+    "Bleed out the trapped air by extending and compressing the strut as the manual describes, then top up the fluid.",
+    "Install the valve, with a new seal if the manual calls for one, and inflate with the permitted gas to the approved pressure with the strut extended and unloaded.",
+    "Lower the airplane, check for leaks and the extension, clean the shiny piston, and record the servicing."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الضغط المخزن",
-   "text": "الدعامة المضغوطة تخزن طاقة كبيرة. فك صمام أو وصلة تحت الضغط قد يقذف القطعة والسائل في وجهك. أفرغ الهواء أولاً وببطء، وارتدِ نظارات واقية، وتوقع أن الدعامة قد تتحرك حين يتغير الضغط، فأبعد يديك عن المسافة بين الشوكة والهيكل."
+   "title_en": "Stored pressure",
+   "text": "الدعامة المضغوطة تخزن طاقة كبيرة. فك صمام أو وصلة تحت الضغط قد يقذف القطعة والسائل في وجهك. أفرغ الهواء أولاً وببطء، وارتدِ نظارات واقية، وتوقع أن الدعامة قد تتحرك حين يتغير الضغط، فأبعد يديك عن المسافة بين الشوكة والهيكل.",
+   "text_en": "A pressurized strut stores a great deal of energy. Removing a valve or a fitting under pressure can blow the part and the fluid into your face. Release the air first, and slowly, wear safety glasses, and expect the strut to move when the pressure changes, so keep your hands out of the gap between the fork and the structure."
   },
   {
    "type": "text",
    "heading": "أعراض وأخطاء شائعة",
-   "text": "الدعامة الهابطة تعني غالباً نقص هواء أو تسرباً من موانع التسرب؛ ابحث عن سائل على المكبس. والدعامة التي ترتد بقوة أو تهبط إلى نهايتها عند كل صدمة قد ينقصها السائل حتى لو كان الضغط صحيحاً. أما الضغط الزائد فيرفع الأنف، وقد يجعل التوجيه على الأرض صعباً لأن الدعامة تقترب من الامتداد الذي تعمل عنده حدبة التوسيط.\n\nمن الأخطاء: نفخ الهواء فقط دون فحص السائل، وقياس الضغط والطائرة على عجلتها، واستعمال سائل غير معتمد أو خلط أنواع مختلفة، وترك المكبس اللامع متسخاً فيخدش موانع التسرب."
+   "heading_en": "Symptoms and common mistakes",
+   "text": "الدعامة الهابطة تعني غالباً نقص هواء أو تسرباً من موانع التسرب؛ ابحث عن سائل على المكبس. والدعامة التي ترتد بقوة أو تهبط إلى نهايتها عند كل صدمة قد ينقصها السائل حتى لو كان الضغط صحيحاً. أما الضغط الزائد فيرفع الأنف، وقد يجعل التوجيه على الأرض صعباً لأن الدعامة تقترب من الامتداد الذي تعمل عنده حدبة التوسيط.\n\nمن الأخطاء: نفخ الهواء فقط دون فحص السائل، وقياس الضغط والطائرة على عجلتها، واستعمال سائل غير معتمد أو خلط أنواع مختلفة، وترك المكبس اللامع متسخاً فيخدش موانع التسرب.",
+   "text_en": "A low strut usually means low air or a leak past the seals; look for fluid on the piston. A strut that rebounds hard, or bottoms out on every bump, may be low on fluid even if the pressure is correct. Excess pressure, on the other hand, raises the nose and can make ground steering difficult, because the strut comes close to the extension at which the centering cam engages.\n\nCommon mistakes: adding air only without checking the fluid, measuring the pressure with the airplane on its wheel, using an unapproved fluid or mixing different types, and leaving the shiny piston dirty so that it scratches the seals."
   },
   {
    "type": "check",
    "q_ar": "نفخ فني الدعامة الهابطة حتى عاد الأنف إلى ارتفاعه، لكنها هبطت مرة أخرى بعد يومين. ما الأرجح؟",
-   "a_ar": "تسرب من موانع التسرب أو من الصمام، أو نقص في السائل. يُفحص المكبس بحثاً عن سائل، ويُخدم كاملاً بالسائل والهواء حسب الدليل، وتُستبدل الموانع إن لزم."
+   "q_en": "A technician inflated a low strut until the nose returned to its normal height, but two days later it was low again. What is most likely?",
+   "a_ar": "تسرب من موانع التسرب أو من الصمام، أو نقص في السائل. يُفحص المكبس بحثاً عن سائل، ويُخدم كاملاً بالسائل والهواء حسب الدليل، وتُستبدل الموانع إن لزم.",
+   "a_en": "A leak past the seals or from the valve, or a shortage of fluid. The piston is inspected for fluid, the strut is fully serviced with fluid and air according to the manual, and the seals are replaced if needed."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في الدعامة الهوائية الزيتية يبدد السائل الطاقة ويحمل الهواء الوزن. في 172S السائل والضغط المعتمدان من دليل المعلومات، والضغط يُقاس والدعامة ممتدة بلا حمل. الخدمة تبدأ بتفريغ الهواء بأمان، ثم السائل وإخراج الهواء المحبوس، ثم النفخ، وتنتهي بفحص التسرب والتسجيل."
+   "heading_en": "Summary",
+   "text": "في الدعامة الهوائية الزيتية يبدد السائل الطاقة ويحمل الهواء الوزن. في 172S السائل والضغط المعتمدان من دليل المعلومات، والضغط يُقاس والدعامة ممتدة بلا حمل. الخدمة تبدأ بتفريغ الهواء بأمان، ثم السائل وإخراج الهواء المحبوس، ثم النفخ، وتنتهي بفحص التسرب والتسجيل.",
+   "text_en": "In an air/oil strut, the fluid dissipates the energy and the air carries the weight. For the 172S, the approved fluid and pressure come from the information manual, and the pressure is measured with the strut extended and unloaded. Servicing begins with releasing the air safely, then the fluid and bleeding the trapped air, then inflating, and it ends with a leak check and a record entry."
   }
  ],
  "key_terms": [
@@ -111,47 +142,79 @@
  "quiz": [
   {
    "q_ar": "في الدعامة الهوائية الزيتية، ما الذي يبدد معظم طاقة الصدمة؟",
+   "q_en": "In an air/oil strut, what dissipates most of the shock energy?",
    "choices_ar": [
     "مرور السائل عبر الفتحة الضيقة",
     "انضغاط الهواء",
     "الإطار الأمامي",
     "نابض التوجيه"
    ],
+   "choices_en": [
+    "The fluid passing through the narrow orifice",
+    "The compression of the air",
+    "The nose tire",
+    "The steering bungee"
+   ],
    "answer": 0,
-   "explain_ar": "مقاومة السائل للمرور عبر الفتحة تحوّل الطاقة إلى حرارة. الهواء يعمل كنابض يحمل الوزن ويعيد الطاقة."
+   "explain_ar": "مقاومة السائل للمرور عبر الفتحة تحوّل الطاقة إلى حرارة. الهواء يعمل كنابض يحمل الوزن ويعيد الطاقة.",
+   "explain_en": "The fluid's resistance to flowing through the orifice turns the energy into heat. The air acts as a spring that carries the weight and gives the energy back."
   },
   {
    "q_ar": "متى يُقاس ضغط هواء الدعامة الأمامية ليُقارن بقيمة دليل المعلومات؟",
+   "q_en": "When is the nose strut air pressure measured for comparison with the information manual value?",
    "choices_ar": [
     "والطائرة واقفة بكامل وزنها",
     "بعد الرحلة مباشرة والدعامة ساخنة",
     "والدعامة ممتدة بلا حمل",
     "والدعامة مضغوطة إلى نهايتها"
    ],
+   "choices_en": [
+    "With the airplane standing at its full weight",
+    "Right after the flight, while the strut is hot",
+    "With the strut extended and unloaded",
+    "With the strut fully compressed"
+   ],
    "answer": 2,
-   "explain_ar": "القيمة المعتمدة للدعامة بلا حمل. مع وزن الطائرة ينضغط الهواء فترتفع القراءة ولا تصلح للمقارنة."
+   "explain_ar": "القيمة المعتمدة للدعامة بلا حمل. مع وزن الطائرة ينضغط الهواء فترتفع القراءة ولا تصلح للمقارنة.",
+   "explain_en": "The approved value is for the unloaded strut. With the airplane's weight on it, the air is compressed, so the reading rises and is not valid for comparison."
   },
   {
    "q_ar": "ما أول خطوة آمنة قبل فك صمام الدعامة لإضافة السائل؟",
+   "q_en": "What is the first safe step before removing the strut valve to add fluid?",
    "choices_ar": [
     "نفخ الدعامة إلى ضغط أعلى",
     "فك الصمام بسرعة لتوفير الوقت",
     "إضافة السائل من فتحة المكبس",
     "تفريغ الهواء ببطء حتى يزول الضغط كله"
    ],
+   "choices_en": [
+    "Inflate the strut to a higher pressure",
+    "Remove the valve quickly to save time",
+    "Add fluid through an opening in the piston",
+    "Release the air slowly until all the pressure is gone"
+   ],
    "answer": 3,
-   "explain_ar": "فك الصمام تحت الضغط قد يقذفه مع السائل بقوة. التفريغ البطيء أولاً هو الخطوة الآمنة."
+   "explain_ar": "فك الصمام تحت الضغط قد يقذفه مع السائل بقوة. التفريغ البطيء أولاً هو الخطوة الآمنة.",
+   "explain_en": "Removing the valve under pressure can blow it out forcefully together with the fluid. Releasing the air slowly first is the safe step."
   },
   {
    "q_ar": "دعامة ضغطها صحيح لكنها تهبط إلى نهايتها مع كل حفرة في الممر. ما الأرجح؟",
+   "q_en": "A strut has the correct pressure but bottoms out on every hole in the runway. What is most likely?",
    "choices_ar": [
     "ضغط الإطار الأمامي مرتفع",
     "نقص السائل في الدعامة",
     "شد كابل دفة الاتجاه زائد",
     "مخروط المروحة مرتخٍ"
    ],
+   "choices_en": [
+    "The nose tire pressure is high",
+    "The strut is low on fluid",
+    "The rudder cable tension is too high",
+    "The propeller spinner is loose"
+   ],
    "answer": 1,
-   "explain_ar": "بلا سائل كافٍ لا يوجد ما يبدد الطاقة، فتنضغط الدعامة إلى نهايتها رغم صحة ضغط الهواء. الخدمة الكاملة تبدأ من السائل."
+   "explain_ar": "بلا سائل كافٍ لا يوجد ما يبدد الطاقة، فتنضغط الدعامة إلى نهايتها رغم صحة ضغط الهواء. الخدمة الكاملة تبدأ من السائل.",
+   "explain_en": "Without enough fluid there is nothing to dissipate the energy, so the strut compresses to its end even though the air pressure is correct. Complete servicing starts with the fluid."
   }
  ],
  "sources": [

@@ -19,21 +19,33 @@
   "أن يشرح كيف يقاوم مخمد الاهتزاز الحركة السريعة ويسمح بالحركة البطيئة.",
   "أن يطبّق فحصاً منهجياً للتوجيه والمخمد، ويبحث عن السبب الجذري لكل بلاغ اهتزاز قبل إعادة الطائرة للخدمة."
  ],
+ "objectives_en": [
+  "Explain how pedal movement reaches the nosewheel through the steering bungee, and why the nosewheel is released from steering in flight.",
+  "Explain nosewheel shimmy and list its common mechanical causes.",
+  "Explain how the shimmy damper resists rapid movement and allows slow movement.",
+  "Apply a systematic inspection of the steering and the damper, and look for the root cause of every shimmy report before returning the airplane to service."
+ ],
  "summary_ar": "كيف توجَّه العجلة الأمامية في سيسنا 172S من الدواسات عبر نابض التوجيه، وما ظاهرة اهتزاز العجلة الأمامية وأسبابها، وكيف يعمل مخمد الاهتزاز وكيف يُفحص، مع الإحالة إلى دليل الصيانة للإجراء الدقيق.",
+ "summary_en": "How the nosewheel of the Cessna 172S is steered from the pedals through the steering bungee, what nosewheel shimmy is and what causes it, and how the shimmy damper works and is inspected, with reference to the maintenance manual for the exact procedure.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد أن لامست العجلة الأمامية المدرج شعر الطيار باهتزاز عنيف في الدواسات وفي لوحة العدادات، كأن الطائرة تمر على حصى. هذا هو اهتزاز العجلة الأمامية (Nosewheel shimmy, ATA 32): تذبذب سريع للعجلة يميناً ويساراً حول محور الدعامة. قد يتوقف وحده حين تنخفض السرعة، لكنه يحمّل الشوكة والدعامة ونقاط تثبيتها أحمالاً متكررة كبيرة، وقد يكسر قطعة. والمهندس الذي يتلقى البلاغ لا يكفيه أن يعيد تعبئة المخمد؛ عليه أن يعرف لماذا اهتزت العجلة."
+   "heading_en": "Why it matters",
+   "text": "بعد أن لامست العجلة الأمامية المدرج شعر الطيار باهتزاز عنيف في الدواسات وفي لوحة العدادات، كأن الطائرة تمر على حصى. هذا هو اهتزاز العجلة الأمامية (Nosewheel shimmy, ATA 32): تذبذب سريع للعجلة يميناً ويساراً حول محور الدعامة. قد يتوقف وحده حين تنخفض السرعة، لكنه يحمّل الشوكة والدعامة ونقاط تثبيتها أحمالاً متكررة كبيرة، وقد يكسر قطعة. والمهندس الذي يتلقى البلاغ لا يكفيه أن يعيد تعبئة المخمد؛ عليه أن يعرف لماذا اهتزت العجلة.",
+   "text_en": "After the nosewheel touched the runway, the pilot felt a violent vibration in the pedals and the instrument panel, as if the airplane were rolling over gravel. This is nosewheel shimmy (ATA 32): a rapid oscillation of the wheel to the right and left about the strut's axis. It may stop by itself as the speed drops, but it puts large repeated loads on the fork, the strut and their attachment points, and it can break a part. The engineer who receives the report cannot just refill the damper; the engineer must find out why the wheel shimmied."
   },
   {
    "type": "text",
    "heading": "كيف توجَّه العجلة الأمامية",
-   "text": "في 172S لا يوجد مقود منفصل للعجلة الأمامية. الدواسات التي تحرك دفة الاتجاه ترتبط أيضاً بذراع التوجيه (Steering arm, ATA 32) في الدعامة الأمامية، عبر نابض التوجيه (Steering bungee, ATA 32) لا عبر قضيب صلب. حسب دليل المعلومات تدير الدواسات وحدها العجلة نحو {{fact:steer.bungee_deg}} على كل جانب، ومع الفرملة التفاضلية (Differential braking, ATA 32) يزداد الانعطاف حتى {{fact:steer.diff_brake_deg}} على كل جانب. النابض هو ما يسمح بهذا الفرق: تدور العجلة أكثر مما تأمر به الدواسات، ولا تصل صدمات الأرض كلها إلى قدمي الطيار.\n\nوحين ترتفع الطائرة وتمتد الدعامة الممتصة للصدمات (Shock strut, ATA 32)، تعيد حدبة توسيط العجلة الأمامية (Centering cam, ATA 32) العجلة إلى الوسط وتمسكها، فتتحرك الدواسات والدفة بحرية ويطول النابض أو يقصر. لذلك تلامس العجلة الأرض مستقيمة، ولذلك يجب أن تكون الدواسات في الوسط قبل إنزال الأنف."
+   "heading_en": "How the nosewheel is steered",
+   "text": "في 172S لا يوجد مقود منفصل للعجلة الأمامية. الدواسات التي تحرك دفة الاتجاه ترتبط أيضاً بذراع التوجيه (Steering arm, ATA 32) في الدعامة الأمامية، عبر نابض التوجيه (Steering bungee, ATA 32) لا عبر قضيب صلب. حسب دليل المعلومات تدير الدواسات وحدها العجلة نحو {{fact:steer.bungee_deg}} على كل جانب، ومع الفرملة التفاضلية (Differential braking, ATA 32) يزداد الانعطاف حتى {{fact:steer.diff_brake_deg}} على كل جانب. النابض هو ما يسمح بهذا الفرق: تدور العجلة أكثر مما تأمر به الدواسات، ولا تصل صدمات الأرض كلها إلى قدمي الطيار.\n\nوحين ترتفع الطائرة وتمتد الدعامة الممتصة للصدمات (Shock strut, ATA 32)، تعيد حدبة توسيط العجلة الأمامية (Centering cam, ATA 32) العجلة إلى الوسط وتمسكها، فتتحرك الدواسات والدفة بحرية ويطول النابض أو يقصر. لذلك تلامس العجلة الأرض مستقيمة، ولذلك يجب أن تكون الدواسات في الوسط قبل إنزال الأنف.",
+   "text_en": "The 172S has no separate tiller for the nosewheel. The pedals that move the rudder are also connected to the steering arm (ATA 32) on the nose strut, through the steering bungee (ATA 32) rather than a rigid rod. According to the information manual, the pedals alone turn the wheel about {{fact:steer.bungee_deg}} to each side, and with differential braking (ATA 32) the turn increases up to {{fact:steer.diff_brake_deg}} to each side. The bungee is what allows this difference: the wheel turns further than the pedals command, and not all of the ground shocks reach the pilot's feet.\n\nWhen the airplane lifts off and the shock strut (ATA 32) extends, the nose gear centering cam (ATA 32) returns the wheel to center and holds it there, so the pedals and the rudder move freely while the bungee lengthens or shortens. That is why the wheel touches down straight, and why the pedals must be centered before the nose is lowered."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: نابض التوجيه والدعامة الأمامية ومخمد الاهتزاز والشوكة والعجلة",
+   "label_en": "Show on the airplane: the steering bungee, the nose strut, the shimmy damper, the fork and the wheel",
    "parts": [
     "steering_bungee",
     "nose_gear_strut",
@@ -46,21 +58,27 @@
   {
    "type": "text",
    "heading": "لماذا تهتز العجلة؟",
-   "text": "يتناول كتاب هيكل الطائرة في فصله الثالث عشر ميل العجلة الأمامية الحرة الدوران إلى التذبذب. تنحرف العجلة قليلاً بسبب قوة جانبية صغيرة، فيعيدها الإطار والدعامة، فتتجاوز الوسط إلى الجهة الأخرى، ويتكرر ذلك بسرعة. ويزداد الميل كلما زاد الخلوص في الوصلات وقلّ ما يبدد الطاقة.\n\nومن الأسباب الشائعة: خلوص زائد في ذراع منع الدوران (Torque link, ATA 32) أو في وصلات التوجيه، ومخمد فارغ من السائل أو مرتخٍ في تثبيته، وعجلة غير متزنة، وإطار ضغطه غير صحيح أو اهتراؤه غير منتظم، ومحمل عجلة مرتخٍ، وامتداد دعامة غير صحيح. وكثيراً ما يكون السبب مزيجاً من عاملين أو أكثر."
+   "heading_en": "Why does the wheel shimmy?",
+   "text": "يتناول كتاب هيكل الطائرة في فصله الثالث عشر ميل العجلة الأمامية الحرة الدوران إلى التذبذب. تنحرف العجلة قليلاً بسبب قوة جانبية صغيرة، فيعيدها الإطار والدعامة، فتتجاوز الوسط إلى الجهة الأخرى، ويتكرر ذلك بسرعة. ويزداد الميل كلما زاد الخلوص في الوصلات وقلّ ما يبدد الطاقة.\n\nومن الأسباب الشائعة: خلوص زائد في ذراع منع الدوران (Torque link, ATA 32) أو في وصلات التوجيه، ومخمد فارغ من السائل أو مرتخٍ في تثبيته، وعجلة غير متزنة، وإطار ضغطه غير صحيح أو اهتراؤه غير منتظم، ومحمل عجلة مرتخٍ، وامتداد دعامة غير صحيح. وكثيراً ما يكون السبب مزيجاً من عاملين أو أكثر.",
+   "text_en": "The thirteenth chapter of the Airframe Handbook covers the tendency of a free-swiveling nosewheel to oscillate. A small side force deflects the wheel slightly, the tire and the strut push it back, it overshoots center to the other side, and this repeats rapidly. The tendency grows as the play in the joints increases and as there is less to dissipate the energy.\n\nCommon causes include: excessive play in the torque link (ATA 32) or in the steering linkage, a damper that is empty of fluid or loose in its mounting, an unbalanced wheel, a tire with incorrect pressure or uneven wear, a loose wheel bearing, and incorrect strut extension. The cause is often a combination of two or more factors."
   },
   {
    "type": "text",
    "heading": "كيف يعمل مخمد الاهتزاز",
-   "text": "مخمد الاهتزاز (Shimmy damper, ATA 32) في صورته الشائعة أسطوانة صغيرة مملوءة بالسائل، داخلها مكبس فيه فتحة ضيقة. يُثبت طرفه على جزء ثابت من الدعامة، وطرفه الآخر على الجزء الذي يدور مع العجلة. حين تدور العجلة ببطء يمر السائل عبر الفتحة بسهولة فلا تكاد تشعر بمقاومة. أما الحركة السريعة المتكررة فلا تترك للسائل وقتاً ليمر، فتنشأ مقاومة كبيرة تبدد طاقة التذبذب وتوقفه. الفكرة نفسها في الدعامة الهوائية الزيتية: سائل يمر في فتحة ضيقة فيحوّل الحركة إلى حرارة.\n\nويصف كتاب هيكل الطائرة أيضاً مخمدات بلا سائل تعتمد عنصراً مطاطياً يحتك بجدار الأسطوانة، وتُركّب على بعض الطائرات الخفيفة بديلاً معتمداً. والمخمد الهيدروليكي في طائرات سيسنا يُملأ عادة بالسائل {{fact:fluid.hydraulic}} نفسه المستعمل في المكابح والدعامة الأمامية، وهذا قيد التحقق. نوع المخمد في طائرتك وطريقة خدمته تؤخذ من دليل الصيانة وكتالوج القطع."
+   "heading_en": "How the shimmy damper works",
+   "text": "مخمد الاهتزاز (Shimmy damper, ATA 32) في صورته الشائعة أسطوانة صغيرة مملوءة بالسائل، داخلها مكبس فيه فتحة ضيقة. يُثبت طرفه على جزء ثابت من الدعامة، وطرفه الآخر على الجزء الذي يدور مع العجلة. حين تدور العجلة ببطء يمر السائل عبر الفتحة بسهولة فلا تكاد تشعر بمقاومة. أما الحركة السريعة المتكررة فلا تترك للسائل وقتاً ليمر، فتنشأ مقاومة كبيرة تبدد طاقة التذبذب وتوقفه. الفكرة نفسها في الدعامة الهوائية الزيتية: سائل يمر في فتحة ضيقة فيحوّل الحركة إلى حرارة.\n\nويصف كتاب هيكل الطائرة أيضاً مخمدات بلا سائل تعتمد عنصراً مطاطياً يحتك بجدار الأسطوانة، وتُركّب على بعض الطائرات الخفيفة بديلاً معتمداً. والمخمد الهيدروليكي في طائرات سيسنا يُملأ عادة بالسائل {{fact:fluid.hydraulic}} نفسه المستعمل في المكابح والدعامة الأمامية، وهذا قيد التحقق. نوع المخمد في طائرتك وطريقة خدمته تؤخذ من دليل الصيانة وكتالوج القطع.",
+   "text_en": "In its common form, the shimmy damper (ATA 32) is a small cylinder filled with fluid, with a piston inside that has a narrow orifice. One end is attached to a fixed part of the strut and the other end to the part that turns with the wheel. When the wheel turns slowly, the fluid passes easily through the orifice and you hardly feel any resistance. Rapid, repeated movement, however, leaves the fluid no time to pass, so a large resistance builds up that dissipates the energy of the oscillation and stops it. It is the same idea as in the air/oil strut: fluid passing through a narrow orifice turns motion into heat.\n\nThe Airframe Handbook also describes fluid-free dampers that rely on a rubber element rubbing against the cylinder wall; they are installed on some light airplanes as an approved alternative. The hydraulic damper on Cessna airplanes is usually filled with the same {{fact:fluid.hydraulic}} fluid used in the brakes and the nose strut, and this is still being verified. The type of damper on your airplane and how to service it are taken from the maintenance manual and the parts catalog."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
-   "caption": "جهاز الهبوط الثلاثي في 172: الدعامة الأمامية تحمل نابض التوجيه ومخمد الاهتزاز وشوكة العجلة."
+   "caption": "جهاز الهبوط الثلاثي في 172: الدعامة الأمامية تحمل نابض التوجيه ومخمد الاهتزاز وشوكة العجلة.",
+   "caption_en": "The 172's tricycle landing gear: the nose strut carries the steering bungee, the shimmy damper and the wheel fork."
   },
   {
    "type": "steps",
    "title": "فحص التوجيه والمخمد (للفهم، والإجراء الدقيق من دليل الصيانة)",
+   "title_en": "Inspecting the steering and the damper (for understanding; the exact procedure comes from the maintenance manual)",
    "items": [
     "ارفع العجلة الأمامية عن الأرض بالطريقة التي يحددها دليل الصيانة، ثم حرّكها بين نهايتيها: الحركة سلسة وتصل إلى المصدّات دون احتكاك أو قفز.",
     "حرّك العجلة يميناً ويساراً حركة سريعة قصيرة: يجب أن تشعر بمقاومة المخمد. حركة حرة بلا مقاومة تعني مخمداً فارغاً أو تالفاً.",
@@ -69,28 +87,45 @@
     "افحص نابض التوجيه: التثبيت، والارتخاء الزائد، والغطاء المطاطي إن وُجد.",
     "افحص الإطار والعجلة: الضغط، ونمط الاهتراء، والاتزان، ومحمل العجلة، ثم امتداد الدعامة.",
     "مع الدواسات في الوسط تأكد أن العجلة مستقيمة تقريباً، وأي اختلاف يُضبط بإجراء الدليل."
+   ],
+   "items_en": [
+    "Raise the nosewheel off the ground using the method the maintenance manual specifies, then move it between its two limits: the movement is smooth and reaches the stops without binding or jumping.",
+    "Move the wheel right and left in short, rapid movements: you should feel the damper's resistance. Free movement without resistance means an empty or damaged damper.",
+    "Inspect the damper: leakage at the seal, scratches on the piston rod, and the tightness of the bolts at both ends and their securing with cotter pins.",
+    "Hold the wheel and try to move it in every direction to reveal play in the torque link and the steering linkage, and compare what you find with the limits in the manual.",
+    "Inspect the steering bungee: its attachment, excessive slack, and the rubber boot if there is one.",
+    "Inspect the tire and the wheel: pressure, wear pattern, balance and the wheel bearing, then the strut extension.",
+    "With the pedals centered, make sure the wheel is approximately straight; any difference is adjusted by the manual's procedure."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الاهتزاز ليس إزعاجاً فقط",
-   "text": "الاهتزاز العنيف قد يكسر الشوكة أو ذراع منع الدوران، أو يتلف نقاط تثبيت الدعامة، وانهيار العجلة الأمامية قد يضرب المروحة بالأرض. لا تُعِد الطائرة للخدمة بعد بلاغ اهتزاز قبل أن تجد السبب وتصلحه، وافحص الشوكة ونقاط التثبيت بحثاً عن شقوق. وعند السحب بمركبة لا تتجاوز حد انعطاف العجلة الأمامية الذي يذكره دليل المعلومات، ويُذكر أنه {{fact:tow.nose_turn_limit}} على كل جانب، وهذه القيمة قيد التحقق. وفي التحريك اليدوي بقضيب السحب (Tow bar, ATA 09) لا تدفع العجلة إلى ما بعد مصدّات التوجيه. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد."
+   "title_en": "Shimmy is not just a nuisance",
+   "text": "الاهتزاز العنيف قد يكسر الشوكة أو ذراع منع الدوران، أو يتلف نقاط تثبيت الدعامة، وانهيار العجلة الأمامية قد يضرب المروحة بالأرض. لا تُعِد الطائرة للخدمة بعد بلاغ اهتزاز قبل أن تجد السبب وتصلحه، وافحص الشوكة ونقاط التثبيت بحثاً عن شقوق. وعند السحب بمركبة لا تتجاوز حد انعطاف العجلة الأمامية الذي يذكره دليل المعلومات، ويُذكر أنه {{fact:tow.nose_turn_limit}} على كل جانب، وهذه القيمة قيد التحقق. وفي التحريك اليدوي بقضيب السحب (Tow bar, ATA 09) لا تدفع العجلة إلى ما بعد مصدّات التوجيه. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
+   "text_en": "Violent shimmy can break the fork or the torque link, or damage the strut's attachment points, and a collapse of the nosewheel can strike the propeller on the ground. Do not return the airplane to service after a shimmy report before you find the cause and fix it, and inspect the fork and the attachment points for cracks. When towing with a vehicle, do not exceed the nosewheel turn limit given in the information manual, reported as {{fact:tow.nose_turn_limit}} to each side; this value is still being verified. When moving the airplane by hand with a tow bar (ATA 09), do not push the wheel past the steering stops. This lesson is for education; follow the approved maintenance manual."
   },
   {
    "type": "check",
    "q_ar": "بعد بلاغ اهتزاز وجد فني المخمد فارغاً تقريباً، فعبّأه وأعاد الطائرة للخدمة. ما الذي ينقص عمله؟",
-   "a_ar": "السائل لم يختفِ وحده: يجب العثور على مكان التسرب وإصلاحه، ثم فحص بقية الأسباب كخلوص ذراع منع الدوران ووصلات التوجيه، واتزان العجلة وضغط الإطار، وفحص الشوكة ونقاط التثبيت بحثاً عن ضرر سببه الاهتزاز."
+   "q_en": "After a shimmy report, a technician found the damper almost empty, refilled it and returned the airplane to service. What work is missing?",
+   "a_ar": "السائل لم يختفِ وحده: يجب العثور على مكان التسرب وإصلاحه، ثم فحص بقية الأسباب كخلوص ذراع منع الدوران ووصلات التوجيه، واتزان العجلة وضغط الإطار، وفحص الشوكة ونقاط التثبيت بحثاً عن ضرر سببه الاهتزاز.",
+   "a_en": "The fluid did not disappear on its own: the leak must be found and repaired, then the other causes checked, such as play in the torque link and the steering linkage, wheel balance and tire pressure, and the fork and attachment points inspected for damage caused by the shimmy."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: معالجة العَرَض بالمخمد وحده وإهمال الخلوص في الوصلات.\n\nثانياً: تعبئة المخمد بسائل غير معتمد أو خلط نوعين مختلفين.\n\nثالثاً: تركيب مخمد من نوع آخر دون التأكد من اعتماده لهذه الطائرة.\n\nرابعاً: إهمال الاتزان وضغط الإطار، وهما سببان بسيطان وشائعان.\n\nخامساً: سحب الطائرة بمركبة بزاوية تتجاوز الحد ثم عدم فحص التوجيه."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: معالجة العَرَض بالمخمد وحده وإهمال الخلوص في الوصلات.\n\nثانياً: تعبئة المخمد بسائل غير معتمد أو خلط نوعين مختلفين.\n\nثالثاً: تركيب مخمد من نوع آخر دون التأكد من اعتماده لهذه الطائرة.\n\nرابعاً: إهمال الاتزان وضغط الإطار، وهما سببان بسيطان وشائعان.\n\nخامساً: سحب الطائرة بمركبة بزاوية تتجاوز الحد ثم عدم فحص التوجيه.",
+   "text_en": "First: treating the symptom with the damper alone and ignoring the play in the joints.\n\nSecond: filling the damper with an unapproved fluid or mixing two different types.\n\nThird: installing a damper of another type without confirming it is approved for this airplane.\n\nFourth: neglecting wheel balance and tire pressure, two simple and common causes.\n\nFifth: towing the airplane with a vehicle at an angle beyond the limit and then not inspecting the steering."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الدواسات توجّه العجلة الأمامية عبر نابض التوجيه في حدود معينة، وتزيدها الفرملة التفاضلية، وحدبة التوسيط تعيد العجلة إلى الوسط في الجو. والمخمد يقاوم الحركة السريعة ويسمح بالبطيئة. وكل بلاغ اهتزاز بحث عن سبب: السائل والتسرب، والخلوص، والاتزان، والضغط، ثم فحص ما قد يكون الاهتزاز أتلفه."
+   "heading_en": "Summary",
+   "text": "الدواسات توجّه العجلة الأمامية عبر نابض التوجيه في حدود معينة، وتزيدها الفرملة التفاضلية، وحدبة التوسيط تعيد العجلة إلى الوسط في الجو. والمخمد يقاوم الحركة السريعة ويسمح بالبطيئة. وكل بلاغ اهتزاز بحث عن سبب: السائل والتسرب، والخلوص، والاتزان، والضغط، ثم فحص ما قد يكون الاهتزاز أتلفه.",
+   "text_en": "The pedals steer the nosewheel through the steering bungee within set limits, differential braking increases the turn, and the centering cam returns the wheel to center in flight. The damper resists rapid movement and allows slow movement. Every shimmy report is a search for a cause: the fluid and leaks, play, balance and pressure, then an inspection of whatever the shimmy may have damaged."
   }
  ],
  "key_terms": [
@@ -124,58 +159,98 @@
  "quiz": [
   {
    "q_ar": "لماذا تربط 172S الدواسات بالعجلة الأمامية عبر نابض التوجيه لا عبر قضيب صلب؟",
+   "q_en": "Why does the 172S connect the pedals to the nosewheel through the steering bungee rather than a rigid rod?",
    "choices_ar": [
     "حتى تدور العجلة أكثر مما تأمر به الدواسات عند الفرملة التفاضلية، وتخف الصدمات الواصلة إلى الدواسات",
     "لأن النابض يمتص صدمة الهبوط الرأسية بدل الدعامة",
     "لأن النابض يمنع اهتزاز العجلة فلا حاجة إلى مخمد",
     "لأن القضيب الصلب لا يمكن تركيبه في مقدمة الطائرة"
    ],
+   "choices_en": [
+    "So the wheel can turn further than the pedals command during differential braking, and fewer shocks reach the pedals",
+    "Because the bungee absorbs the vertical landing shock instead of the strut",
+    "Because the bungee prevents wheel shimmy, so no damper is needed",
+    "Because a rigid rod cannot be installed in the nose of the airplane"
+   ],
    "answer": 0,
-   "explain_ar": "النابض يسمح بأن يطول الرابط ويقصر، فتدور العجلة أبعد مع الفرملة التفاضلية ولا تنتقل كل الصدمات إلى الدواسات. امتصاص الصدمة الرأسية عمل الدعامة، ومنع الاهتزاز عمل المخمد."
+   "explain_ar": "النابض يسمح بأن يطول الرابط ويقصر، فتدور العجلة أبعد مع الفرملة التفاضلية ولا تنتقل كل الصدمات إلى الدواسات. امتصاص الصدمة الرأسية عمل الدعامة، ومنع الاهتزاز عمل المخمد.",
+   "explain_en": "The bungee lets the link lengthen and shorten, so the wheel turns further with differential braking and not all shocks are passed to the pedals. Absorbing the vertical shock is the strut's job, and preventing shimmy is the damper's job."
   },
   {
    "q_ar": "ماذا يحدث للعجلة الأمامية حين تمتد الدعامة الأمامية بعد الإقلاع؟",
+   "q_en": "What happens to the nosewheel when the nose strut extends after takeoff?",
    "choices_ar": [
     "تبقى مرتبطة بالدواسات ارتباطاً صلباً فتُقفل دفة الاتجاه",
     "تتحرر وتدور بحرية مع الريح",
     "تعيدها حدبة التوسيط إلى الوسط، فتتحرك الدواسات والدفة دون أن تديرها",
     "تُسحب إلى داخل جسم الطائرة"
    ],
+   "choices_en": [
+    "It stays rigidly connected to the pedals, so the rudder is locked",
+    "It is released and swivels freely with the wind",
+    "The centering cam returns it to center, so the pedals and the rudder move without turning it",
+    "It retracts into the fuselage"
+   ],
    "answer": 2,
-   "explain_ar": "حدبة التوسيط تمسك العجلة في الوسط والدعامة ممتدة، ونابض التوجيه يطول أو يقصر، فتبقى الدفة حرة وتلامس العجلة الأرض مستقيمة. جهاز الهبوط في 172S ثابت لا يُسحب."
+   "explain_ar": "حدبة التوسيط تمسك العجلة في الوسط والدعامة ممتدة، ونابض التوجيه يطول أو يقصر، فتبقى الدفة حرة وتلامس العجلة الأرض مستقيمة. جهاز الهبوط في 172S ثابت لا يُسحب.",
+   "explain_en": "The centering cam holds the wheel centered while the strut is extended, and the steering bungee lengthens or shortens, so the rudder stays free and the wheel touches down straight. The landing gear of the 172S is fixed and does not retract."
   },
   {
    "q_ar": "كيف يفرّق مخمد الاهتزاز الهيدروليكي بين توجيه الطيار والاهتزاز؟",
+   "q_en": "How does a hydraulic shimmy damper tell the pilot's steering apart from shimmy?",
    "choices_ar": [
     "يقفل العجلة كلما تجاوزت سرعة الدرج حداً معيناً",
     "يقاوم الحركة السريعة المتكررة لأن السائل يمر ببطء عبر فتحة ضيقة، ويسمح بالحركة البطيئة",
     "يستشعر ضغط الدواسات كهربائياً ويوقف الاهتزاز",
     "يرفع ضغط الإطار الأمامي أثناء الاهتزاز"
    ],
+   "choices_en": [
+    "It locks the wheel whenever the taxi speed exceeds a certain limit",
+    "It resists rapid, repeated movement because the fluid passes slowly through a narrow orifice, and it allows slow movement",
+    "It senses pedal pressure electrically and stops the shimmy",
+    "It raises the nose tire pressure during shimmy"
+   ],
    "answer": 1,
-   "explain_ar": "المقاومة تتعلق بسرعة الحركة: الدوران البطيء للتوجيه يمر فيه السائل بسهولة، والتذبذب السريع يواجه مقاومة كبيرة تبدد طاقته."
+   "explain_ar": "المقاومة تتعلق بسرعة الحركة: الدوران البطيء للتوجيه يمر فيه السائل بسهولة، والتذبذب السريع يواجه مقاومة كبيرة تبدد طاقته.",
+   "explain_en": "The resistance depends on the speed of the movement: in the slow turning of steering the fluid passes easily, while the rapid oscillation meets a large resistance that dissipates its energy."
   },
   {
    "q_ar": "تكرر اهتزاز العجلة الأمامية في طائرة رغم أن المخمد ممتلئ وسليم. ما الأولى بالفحص بعده؟",
+   "q_en": "Nosewheel shimmy keeps recurring on an airplane even though the damper is full and in good condition. What should be checked next?",
    "choices_ar": [
     "شد كابلات الجنيحات",
     "ضغط زيت المحرك",
     "شحن البطارية",
     "خلوص ذراع منع الدوران ووصلات التوجيه، واتزان العجلة وضغط الإطار"
    ],
+   "choices_en": [
+    "The tension of the aileron cables",
+    "The engine oil pressure",
+    "The battery charge",
+    "Play in the torque link and the steering linkage, wheel balance and tire pressure"
+   ],
    "answer": 3,
-   "explain_ar": "الاهتزاز ينشأ من الخلوص وعدم الاتزان والضغط غير الصحيح، والمخمد السليم لا يعوّض كل ذلك. الخيارات الأخرى لا علاقة لها بتذبذب العجلة."
+   "explain_ar": "الاهتزاز ينشأ من الخلوص وعدم الاتزان والضغط غير الصحيح، والمخمد السليم لا يعوّض كل ذلك. الخيارات الأخرى لا علاقة لها بتذبذب العجلة.",
+   "explain_en": "Shimmy arises from play, imbalance and incorrect pressure, and a sound damper does not make up for all of that. The other choices have nothing to do with wheel oscillation."
   },
   {
    "q_ar": "سُحبت الطائرة بمركبة بزاوية تجاوزت حد الانعطاف. ما التصرف الصحيح قبل الرحلة التالية؟",
+   "q_en": "The airplane was towed by a vehicle at an angle beyond the turn limit. What is the correct action before the next flight?",
    "choices_ar": [
     "لا شيء ما دامت العجلة تبدو مستقيمة",
     "فحص التوجيه ومصدّاته ونابض التوجيه والشوكة بحثاً عن ضرر",
     "رفع ضغط الإطار الأمامي",
     "استبدال مخمد الاهتزاز دون فحص بقية الأجزاء"
    ],
+   "choices_en": [
+    "Nothing, as long as the wheel looks straight",
+    "Inspect the steering, its stops, the steering bungee and the fork for damage",
+    "Raise the nose tire pressure",
+    "Replace the shimmy damper without inspecting the other parts"
+   ],
    "answer": 1,
-   "explain_ar": "تجاوز الحد قد يتلف أجزاء التوجيه ومصدّاته والشوكة دون علامة ظاهرة من بعيد، فتُفحص قبل الطيران. استبدال المخمد وحده لا يكشف الضرر."
+   "explain_ar": "تجاوز الحد قد يتلف أجزاء التوجيه ومصدّاته والشوكة دون علامة ظاهرة من بعيد، فتُفحص قبل الطيران. استبدال المخمد وحده لا يكشف الضرر.",
+   "explain_en": "Exceeding the limit can damage the steering parts, their stops and the fork without a sign visible from a distance, so they are inspected before flight. Replacing the damper alone does not reveal the damage."
   }
  ],
  "sources": [
