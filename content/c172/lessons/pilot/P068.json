@@ -19,7 +19,7 @@
   "Explain the limits of the human eye that make other aircraft hard to see.",
   "Apply systematic visual scanning using either of its two methods, with short instrument checks.",
   "Recognize the sign of a collision course and act decisively when you see it.",
-  "Compensate for the blind spots of the 172S with clearing turns and by raising the wing, and use the means of being seen."
+  "Compensate for the blind spots of the 172S with clearing turns and by raising the wing, and use the means of making yourself seen."
  ],
  "summary_ar": "لماذا لا نرى الطائرة التي ستصطدم بنا، وكيف نمسح السماء بحركات عين قصيرة منتظمة، وعلامة مسار التصادم، ونقاط الجناح العالي العمياء ومنعطفات الاستطلاع، والأضواء وشاشة الحركة، ولماذا لا تغني أي شاشة عن العين.",
  "summary_en": "Why we do not see the airplane that is about to collide with us, how to scan the sky with short, regular eye movements, the sign of a collision course, the blind spots of the high wing and clearing turns, lights and the traffic display, and why no display can replace the eye.",
@@ -36,7 +36,7 @@
    "heading": "حدود العين",
    "heading_en": "The limits of the eye",
    "text": "العين ترى التفاصيل بوضوح في مجال ضيق جداً حول مركز النظر فقط. أما الرؤية المحيطية (Peripheral vision) فضعيفة في التفاصيل، لكنها حساسة للحركة. والمشكلة أن الطائرة التي على مسار تصادم معك لا تتحرك في زجاجك؛ تبقى نقطة ثابتة صغيرة، ثم تكبر فجأة في اللحظات الأخيرة.\n\nوالعين وهي تتحرك لا تلتقط الأجسام الصغيرة؛ تحتاج أن تتوقف. وحين تنظر إلى سماء فارغة بلا معالم تميل العين إلى التركيز على مسافة قريبة، فلا ترى طائرة بعيدة حتى لو كانت أمامك. هذا قِصر النظر في الفراغ (Empty-field myopia). ويضاف إليه الزجاج المتسخ، ووهج الشمس، والضباب الخفيف، والتعب ونقص الأكسجين.",
-   "text_en": "The eye sees detail clearly only in a very narrow field around the center of vision. Peripheral vision is poor at detail, but it is sensitive to movement. The problem is that an airplane on a collision course with you does not move across your windshield; it stays a small, fixed dot, then suddenly grows in the last moments.\n\nWhile the eye is moving, it does not pick up small objects; it needs to stop. And when you look at an empty sky with no features, the eye tends to focus at a short distance, so you do not see a distant airplane even if it is right in front of you. This is empty-field myopia. Add to it a dirty windshield, sun glare, light haze, fatigue and lack of oxygen."
+   "text_en": "The eye sees detail clearly only in a very narrow field around the center of vision. Peripheral vision is poor at detail, but it is sensitive to movement. The problem is that an airplane on a collision course with you does not move across your windshield; it stays a small, fixed dot, then suddenly grows in the last moments.\n\nWhile the eye is moving, it does not pick up small objects; it needs to stop. And when you look at an empty sky with no features, the eye tends to focus at a short distance, so you do not see a distant airplane even if it is right in front of you. This is empty-field myopia. Add to this a dirty windshield, sun glare, light haze, fatigue and hypoxia."
   },
   {
    "type": "text",
@@ -74,7 +74,7 @@
    "heading": "النقاط العمياء في 172S",
    "heading_en": "Blind spots in the 172S",
    "text": "جناح 172S العالي يحجب ما فوقك، ويحجب جهة الانعطاف حين تميل. لذلك ارفع الجناح الذي في جهة الانعطاف لحظة وانظر تحته قبل أن تبدأ الانعطاف. وقبل أي مناورة تدريبية أجرِ منعطفات الاستطلاع (Clearing turn) لتتأكد أن المنطقة حولك وتحتك خالية.\n\nفي الصعود يرتفع الأنف فيحجب ما أمامك، فاخفض الأنف لحظات أو انعطف قليلاً يميناً ويساراً لترى. وتذكّر أن الطائرة ذات الجناح المنخفض فوقك لا ترى ما تحتها، وأنت لا ترى ما فوقك، فلا يرى أحدكما الآخر.",
-   "text_en": "The high wing of the 172S blocks what is above you, and it blocks the direction of the turn when you bank. So raise the wing on the side of the turn for a moment and look under it before you start the turn. Before any training maneuver, make clearing turns to be sure the area around and below you is clear.\n\nIn the climb, the nose rises and blocks what is ahead of you, so lower the nose for a few moments or turn slightly left and right to see. And remember that a low-wing airplane above you cannot see below it, and you cannot see above you, so neither of you sees the other."
+   "text_en": "The high wing of the 172S blocks your view above you, and when you bank it blocks your view in the direction of the turn. So raise the wing on the side of the turn for a moment and look under it before you start the turn. Before any training maneuver, perform clearing turns to be sure the area around and below you is clear.\n\nIn the climb, the nose rises and blocks what is ahead of you, so lower the nose for a few moments or turn slightly left and right to see. And remember that a low-wing airplane above you cannot see below it, and you cannot see above you, so neither of you sees the other."
   },
   {
    "type": "show3d",
@@ -99,7 +99,7 @@
    "heading": "أن تُرى، وأن تعرف",
    "heading_en": "Being seen, and being informed",
    "text": "أبقِ أضواء منع التصادم (Anticollision lights) تعمل، وشغّل أضواء الهبوط قرب المطارات. وأبقِ المرسل المجيب يبلّغ الارتفاع، وأعلن موقعك على التردد المشترك، واطلب متابعة الرحلة (VFR flight following) (P061).\n\nإن كانت طائرتك مجهزة بعرض الحركة على الشاشة متعددة الوظائف فهو عون كبير، لكنه لا يعرض الطائرة التي لا تبث موقعها أو لا تراها المحطة، وقد يتأخر. استعمله ليقول لك أين تنظر، لا ليغنيك عن النظر.",
-   "text_en": "Keep the anticollision lights on, and turn on the landing lights near airports. Keep the transponder reporting altitude, announce your position on the common frequency, and ask for VFR flight following (P061).\n\nIf your airplane is equipped to show traffic on the multi-function display, it is a great help, but it does not show an airplane that does not broadcast its position or that the ground station does not see, and it may lag. Use it to tell you where to look, not to spare you from looking."
+   "text_en": "Keep the anticollision lights on, and turn on the landing lights near airports. Keep the transponder reporting altitude, announce your position on the common frequency, and ask for VFR flight following (lesson P061).\n\nIf your airplane is equipped to show traffic on the multi-function display, it is a great help, but it does not show an airplane that does not broadcast its position or that the ground station does not see, and it may lag. Use it to tell you where to look, not as a substitute for looking."
   },
   {
    "type": "cockpit",
@@ -117,7 +117,7 @@
    "title": "رأسك خارج الطائرة",
    "title_en": "Keep your head outside the airplane",
    "text": "شاشات G1000 NXi جذابة، وبرمجتها تأخذ انتباهك. برمج ما تستطيع قبل الإقلاع، وفي الجو اجعل كل نظرة إلى الداخل قصيرة. اطلب من الراكب أن يخبرك بأي طائرة يراها بموقع الساعة، وفي التدريب اتفق مع مدربك على من يراقب الخارج حين ينشغل الآخر.",
-   "text_en": "The G1000 NXi displays are attractive, and programming them takes your attention. Program what you can before takeoff, and in flight keep every look inside short. Ask your passenger to tell you about any airplane they see, using clock positions, and in training agree with your instructor on who watches outside when the other is busy."
+   "text_en": "The G1000 NXi displays are captivating, and programming them absorbs your attention. Program what you can before takeoff, and in flight keep every glance inside short. Ask your passenger to tell you about any airplane they see, using clock positions, and in training agree with your instructor on who watches outside when the other is busy."
   },
   {
    "type": "text",

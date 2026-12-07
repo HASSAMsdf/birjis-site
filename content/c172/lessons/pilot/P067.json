@@ -29,19 +29,19 @@
    "heading": "هواء صافٍ يقلب طائرة",
    "heading_en": "Clear air that can roll an airplane over",
    "text": "تهبط بطائرتك 172S خلف طائرة ركاب هبطت قبلك بقليل. الهواء يبدو هادئاً تماماً، ثم فجأة يميل جناحك بقوة لا يكفي المقود لمقاومتها، وأنت على ارتفاع منخفض. هذا هو الاضطراب الناتج عن الأجنحة (Wake turbulence). لا تراه، لكنه قد يبقى في مكانه دقائق بعد مرور الطائرة. يشرحه PHAK في فصل عمليات المطار، وAIM في فصل سلامة الطيران.",
-   "text_en": "You are landing your 172S behind an airliner that landed shortly before you. The air seems completely calm, then suddenly your wing drops with a force the control wheel cannot counter, while you are at a low altitude. This is wake turbulence. You cannot see it, but it can stay in place for minutes after the airplane has passed. The PHAK explains it in its chapter on airport operations, and the AIM in its chapter on flight safety."
+   "text_en": "You are landing your 172S behind an airliner that landed shortly before you. The air seems completely calm, then suddenly your wing drops with a force the control wheel cannot counter, while you are at a low altitude. This is wake turbulence. You cannot see it, but it can stay in place for minutes after the airplane has passed. The PHAK explains it in its chapter on airport operations, and the AIM in its Safety of Flight chapter."
   },
   {
    "type": "text",
    "heading": "من أين تأتي الدوامات؟",
    "heading_en": "Where do the vortices come from?",
    "text": "الجناح الذي يولد الرفع يكون الضغط تحته أعلى منه فوقه. عند طرفي الجناح يلتف الهواء من الأسفل إلى الأعلى، فتتكون خلف الطائرة دوامتان أسطوانيتان تدوران باتجاهين متعاكسين: دوامات أطراف الجناح (Wingtip vortices). الطائرة تولدها ما دامت تولد الرفع: من لحظة رفع الأنف للإقلاع حتى تلمس العجلة الأمامية الأرض بعد الهبوط.\n\nقوة الدوامات تعتمد على وزن الطائرة وسرعتها وشكل جناحها، وتكون في أقوى حالاتها حين تكون الطائرة ثقيلة، ونظيفة التهيئة بلا قلابات ولا عجلات ممدودة، وبطيئة. لذلك أخطرها ما تتركه طائرة كبيرة في الإقلاع والصعود والاقتراب.",
-   "text_en": "A wing that produces lift has higher pressure below it than above it. At the two wingtips the air curls from the bottom to the top, so two cylindrical vortices rotating in opposite directions form behind the airplane: the wingtip vortices. An airplane generates them as long as it produces lift: from the moment the nose is raised for takeoff until the nose wheel touches the ground after landing.\n\nThe strength of the vortices depends on the airplane's weight, speed and wing shape, and they are strongest when the airplane is heavy, in a clean configuration with no flaps or gear extended, and slow. That is why the most dangerous are those left by a large airplane during takeoff, climb and approach."
+   "text_en": "A wing that produces lift has higher pressure below it than above it. At the wingtips the air curls around from below the wing to above it, so two cylindrical vortices rotating in opposite directions form behind the airplane: the wingtip vortices. An airplane generates them as long as it produces lift: from the moment the nose is raised for takeoff until the nose wheel touches the ground after landing.\n\nThe strength of the vortices depends on the airplane's weight, speed and wing shape, and they are strongest when the airplane is heavy, in a clean configuration with flaps and gear retracted, and slow. That is why the most dangerous are those left by a large airplane during takeoff, climb and approach."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وطرفاه، حيث يلتف الهواء من الأسفل إلى الأعلى فتتكون الدوامتان",
-   "label_en": "Show on the airplane: the wing and its two tips, where the air curls from the bottom to the top and forms the two vortices",
+   "label_en": "Show on the airplane: the wing and its two tips, where the air curls from below the wing to above it and forms the two vortices",
    "parts": [
     "wing",
     "wingtip"
@@ -60,7 +60,7 @@
    "heading": "ماذا يحدث لطائرة تدخل دوامة؟",
    "heading_en": "What happens to an airplane that enters a vortex?",
    "text": "الخطر الأكبر الدوران المستحث (Induced roll): الدوامة تفرض على طائرتك ميلاناً قد يفوق قدرة الجنيحين على مقاومته، خاصة في طائرة صغيرة جناحها أقصر من قطر الدوامة. وقرب الأرض في الاقتراب أو بعد الإقلاع لا يبقى ارتفاع كافٍ للخروج من هذا الوضع. لذلك القاعدة في الاضطراب الناتج عن الأجنحة هي التجنب، لا الاعتماد على مهارة الخروج منه.",
-   "text_en": "The greatest danger is induced roll: the vortex forces a bank on your airplane that may exceed the ability of the ailerons to counter it, especially in a small airplane whose wingspan is shorter than the diameter of the vortex. Close to the ground, on the approach or after takeoff, there is not enough altitude left to recover from this situation. That is why the rule for wake turbulence is avoidance, not reliance on the skill to recover from it."
+   "text_en": "The greatest danger is vortex-induced roll: the vortex imposes a bank on your airplane that may exceed the ability of the ailerons to counter it, especially in a small airplane whose wingspan is shorter than the diameter of the vortex. Close to the ground, on the approach or after takeoff, there is not enough altitude left to recover from this situation. That is why the rule for wake turbulence is avoidance, not reliance on the skill to recover from it."
   },
   {
    "type": "steps",
@@ -78,7 +78,7 @@
     "Landing behind a larger airplane that landed on the same runway: stay at or above its approach path, note its touchdown point, and touch down beyond it.",
     "Landing on a runway that crosses its path: cross above its flight path.",
     "Landing behind a larger airplane taking off from the same runway: note its rotation point, and touch down well before it.",
-    "Taking off behind a larger airplane that took off from the same runway: rotate before its rotation point, and climb above its climb path until you turn away from it, avoiding headings that take you below and behind it.",
+    "Taking off behind a larger airplane that took off from the same runway: rotate before its rotation point, and climb above its climb path until you turn away from it, and avoid headings that would cross below and behind it.",
     "After a low approach or a touch-and-go by a large airplane: wait at least {{fact:wake.low_approach_interval}} before you take off or land.",
     "In flight: avoid flying below and behind a large airplane, and if you see one above you on your own track, move off to the side, preferably upwind."
    ]
@@ -95,7 +95,7 @@
    "heading": "المراقبة الجوية ومسؤوليتك",
    "heading_en": "ATC and your responsibility",
    "text": "تطبق المراقبة فواصل للاضطراب في حالات معينة، وقد تنبهك بعبارة تحذير من الاضطراب. لكن يذكر AIM أن الطيار حين يقبل معلومات عن طائرة أمامه، أو تعليمات بأن يتبعها، أو تصريح اقتراب بصري، يتحمل هو مسؤولية الفصل عن اضطرابها. فإن رأيت أن المسافة لا تكفي فاطلب مزيداً منها، أو مداراً إضافياً، أو أعد المحاولة.",
-   "text_en": "ATC applies wake turbulence separation in certain cases, and may alert you with a wake turbulence caution. But the AIM notes that when a pilot accepts traffic information about an airplane ahead, instructions to follow it, or a visual approach clearance, the pilot takes on responsibility for wake turbulence separation. If you see that the spacing is not enough, ask for more spacing or for an extra orbit, or go around."
+   "text_en": "ATC applies wake turbulence separation in certain cases, and may alert you with a wake turbulence caution. But the AIM notes that when a pilot accepts traffic information about an airplane ahead, instructions to follow it, or a visual approach clearance, the pilot takes on responsibility for wake turbulence separation. If you judge that the spacing is not enough, ask for more spacing or for an extra orbit, or go around."
   },
   {
    "type": "callout",
@@ -103,7 +103,7 @@
    "title": "على الأرض أيضاً",
    "title_en": "On the ground too",
    "text": "خلف محرك نفاث أو مروحة يعمل على الأرض تيار هواء قوي، هو نفث المحركات (Jet blast)، قد يقلب طائرة خفيفة أو يرمي الحصى عليها. ابتعد عن مؤخرة الطائرات الكبيرة في الساحة والممرات، وانتبه أيضاً للمروحيات: الهواء الذي تدفعه إلى الأسفل وهي تحوم أو تدرج في الجو خطر على الطائرات الصغيرة القريبة.",
-   "text_en": "Behind a jet engine or a propeller running on the ground there is a strong stream of air, known as jet blast or propeller wash, that can overturn a light airplane or throw gravel at it. Stay away from the rear of large airplanes on the ramp and the taxiways, and watch out for helicopters too: the air they push downward while hovering or air-taxiing is a hazard to small airplanes nearby."
+   "text_en": "Behind a jet engine or a propeller running on the ground there is a strong stream of air, known as jet blast or propeller wash, that can overturn a light airplane or throw gravel at it. Stay clear of the area behind large airplanes on the ramp and taxiways, and watch out for helicopters too: the air they push downward while hovering or air-taxiing is a hazard to small airplanes nearby."
   },
   {
    "type": "cockpit",
@@ -135,7 +135,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "كل جناح يولد رفعاً يترك دوامتين، وأقواهما من الطائرة الثقيلة النظيفة البطيئة. تنزلان تحت مسارها، وتتحركان مع الريح، وتبقيان أطول في الهواء الساكن. خلف طائرة أكبر: ابقَ فوق مسارها، والمس الأرض بعد ملامستها أو قبل نقطة رفع أنفها، واصعد فوق مسار صعودها، واترك فاصلاً كافياً. وحين تقبل أن تتبعها فالمسؤولية عليك.",
-   "text_en": "Every wing that produces lift leaves two vortices, and the strongest come from a heavy, clean, slow airplane. They sink below its path, drift with the wind, and last longer in calm air. Behind a larger airplane: stay above its path, touch down beyond its touchdown point or before its rotation point, climb above its climb path, and leave enough spacing. And when you accept to follow it, the responsibility is yours."
+   "text_en": "Every wing that produces lift leaves two vortices, and the strongest come from a heavy, clean, slow airplane. They sink below its path, drift with the wind, and last longer in calm air. Behind a larger airplane: stay above its path, touch down beyond its touchdown point or before its rotation point, climb above its climb path, and leave enough spacing. And once you accept an instruction to follow it, the responsibility is yours."
   }
  ],
  "key_terms": [

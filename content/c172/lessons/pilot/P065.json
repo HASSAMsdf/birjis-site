@@ -31,7 +31,7 @@
    "heading": "حين يصمت الراديو",
    "heading_en": "When the radio goes silent",
    "text": "تقترب من مطار ذي برج، وتنادي فلا يرد أحد. تكرر النداء، والصمت نفسه. ماذا تفعل؟ أول قاعدة: الطائرة ما زالت تطير، فطِر بها أولاً، ثم ابحث عن السبب. تتوقع مهمة ACS في المنطقة الثالثة (المهمة A) أن تعرف إشارات الضوء وإجراءات فقد الاتصال، ويشرحها PHAK وAIM في نموذج FAA.",
-   "text_en": "You are approaching a towered airport, and you call, but no one answers. You call again, and the same silence. What do you do? The first rule: the airplane is still flying, so fly it first, then look for the cause. ACS Area of Operation III (Task A) expects you to know light signals and lost communications procedures, and the PHAK and the AIM explain them in the FAA model."
+   "text_en": "You are approaching a towered airport, and you call, but no one answers. You call again, and get the same silence. What do you do? The first rule: the airplane is still flying, so fly it first, then look for the cause. ACS Area of Operation III (Task A) expects you to know light signals and lost communications procedures, and the PHAK and the AIM explain them in the FAA model."
   },
   {
    "type": "steps",
@@ -46,7 +46,7 @@
     "إن صمتت أجهزة أخرى معه فقد يكون السبب كهربائياً: اتبع قائمة POH لأعطال الكهرباء (الدرس P097)."
    ],
    "items_en": [
-    "Volume and squelch: turn up the volume and push its knob to hear the background hiss.",
+    "Volume and squelch: turn up the volume and press the volume knob to hear the background static.",
     "Audio panel: is the microphone selector on the same radio you are listening to?",
     "Frequency: is it in the active window, and is it the correct frequency?",
     "Headset: the plug is fully seated, and the push-to-talk (PTT) switch is not stuck.",
@@ -73,14 +73,14 @@
    "heading": "إن بقي الاتصال مقطوعاً",
    "heading_en": "If communication stays lost",
    "text": "اضبط المرسل المجيب على رمز فقد الاتصال {{fact:xpdr.lost_comm_code}}، فيعرف المراقب على الشاشة أن طائرتك لا تسمعه أو لا يسمعها. ابقَ في الظروف الجوية للطيران بالرؤية.\n\nفي نموذج FAA تُلزم اللائحة 91.185(b) الرحلة الآلية (IFR) التي تفقد الاتصال في ظروف الرؤية، أو تصل إليها بعده، بأن تواصل بالرؤية وتهبط حين يكون ذلك عملياً (As soon as practicable). ولا توجد قاعدة مماثلة لرحلة الرؤية، لكنها نصيحة جيدة لك أيضاً. هذه العبارة لا تعني أقرب مطار مهما كان، ولا الهبوط فوراً. تعني أن تختار مطاراً مناسباً تصل إليه بأمان، دون أن تطيل الرحلة بلا داعٍ. وقد يكون الأنسب مطاراً بلا برج بعيداً عن المجالات المزدحمة، أو مطار وجهتك إن كان قريباً ومناسباً.",
-   "text_en": "Set the transponder to the lost communications code {{fact:xpdr.lost_comm_code}}, so the controller knows from the screen that your airplane cannot hear them, or that they cannot hear you. Stay in VFR conditions.\n\nIn the FAA model, regulation 91.185(b) requires an IFR flight that loses communication in VFR conditions, or encounters VFR conditions after the failure, to continue under VFR and land as soon as practicable. There is no equivalent rule for a VFR flight, but it is good advice for you too. This phrase does not mean the nearest airport whatever it is, nor landing immediately. It means choosing a suitable airport you can reach safely, without prolonging the flight unnecessarily. The best choice may be an airport without a tower, away from busy airspace, or your destination airport if it is close and suitable."
+   "text_en": "Set the transponder to the lost communications code {{fact:xpdr.lost_comm_code}}, so the controller sees on the radar display that you cannot hear them or they cannot hear you. Stay in VFR conditions.\n\nIn the FAA model, section 91.185(b) requires an IFR flight that loses communication in VFR conditions, or encounters VFR conditions after the failure, to continue under VFR and land as soon as practicable. There is no equivalent rule for a VFR flight, but it is good advice for you too. \"As soon as practicable\" does not mean the nearest airport, whatever it is, nor an immediate landing. It means choosing a suitable airport you can reach safely, without prolonging the flight unnecessarily. The best choice may be an airport without a tower, away from busy airspace, or your destination airport if it is close and suitable."
   },
   {
    "type": "text",
    "heading": "إشارات المصباح الضوئي",
    "heading_en": "Light gun signals",
    "text": "في البرج مصباح قوي يوجهه المراقب نحو طائرة معينة، بألوان ثابتة أو وامضة. معنى الإشارة يختلف بين طائرة في الجو وطائرة على الأرض. الجدول التالي مترجم ومكيّف من AIM واللائحة 91.125:",
-   "text_en": "The tower has a powerful lamp that the controller aims at a particular aircraft, in steady or flashing colors. The meaning of a signal differs between an aircraft in flight and an aircraft on the ground. The following table is translated and adapted from the AIM and regulation 91.125:"
+   "text_en": "The tower has a powerful light gun that the controller aims at a particular aircraft, showing steady or flashing colors. The meaning of a signal differs between an aircraft in flight and an aircraft on the ground. The following table is translated and adapted from the AIM and section 91.125:"
   },
   {
    "type": "steps",
@@ -108,7 +108,7 @@
    "heading": "كيف تقول للبرج إنك رأيت؟",
    "heading_en": "How do you tell the tower you have seen the signal?",
    "text": "في الجو نهاراً: هزّ الجناحين. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع (Position lights) وأشعلها. وعلى الأرض نهاراً: حرّك الجنيحين أو دفة الاتجاه. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع وأشعلها.\n\nتذكّر أن الإشارة الضوئية لا تخبرك بالمدرج ولا بالريح ولا بالحركة الأخرى. أنت من يجب أن يعرف ذلك من كيس الريح والدائرة المقسّمة والطائرات التي يراها.",
-   "text_en": "In flight by day: rock the wings. At night: flash the landing lights or the position lights off and on. On the ground by day: move the ailerons or the rudder. At night: flash the landing lights or the position lights off and on.\n\nRemember that a light signal does not tell you the runway, the wind or the other traffic. You are the one who must know these from the wind sock, the segmented circle and the aircraft you can see."
+   "text_en": "In flight by day: rock the wings. At night: flash the landing lights or the position lights off and on. On the ground by day: move the ailerons or the rudder. At night: flash the landing lights or the position lights off and on.\n\nRemember that a light signal does not tell you the runway, the wind or the other traffic. You must determine these yourself from the wind sock, the segmented circle and the aircraft you can see."
   },
   {
    "type": "show3d",
@@ -138,9 +138,9 @@
     "Set the lost communications code, and stay in VFR conditions.",
     "Stay outside or above the surface area of the airspace until you know the runway in use and the direction of traffic.",
     "If the receiver works, listen to the ATIS and the tower frequency; the tower may give you instructions by voice, which you acknowledge by rocking the wings.",
-    "If the transmitter works but the receiver has failed, report your position and intention to the tower and ask for light signals, and repeat the report in the pattern.",
+    "If the transmitter works but the receiver has failed, report your position and intentions to the tower and request light gun signals, and repeat the report in the pattern.",
     "Enter the traffic pattern, keep the tower in sight, and watch for light signals.",
-    "Do not land before a steady green, and telephone the tower after landing."
+    "Do not land until you receive a steady green, then telephone the tower after landing."
    ]
   },
   {
@@ -149,14 +149,14 @@
    "title": "الطيران أولاً",
    "title_en": "Fly first",
    "text": "كثير من الطيارين انشغلوا بالراديو حتى فقدوا الارتفاع أو دخلوا الغيوم أو مجالاً محظوراً. ثبّت الطائرة، وابقَ بعيداً عن المجالات التي تتطلب اتصالاً، واحتفظ بظروف الرؤية، ثم افحص. وإن تعطل الراديو قبل الإقلاع فلا تقلع، إلا بترتيب مسبق مع البرج بالهاتف وموافقته.",
-   "text_en": "Many pilots have become so absorbed with the radio that they lost altitude, flew into clouds or entered prohibited airspace. Stabilize the airplane, stay clear of airspace that requires communication, keep VFR conditions, and then troubleshoot. If the radio fails before takeoff, do not take off, unless you have made prior arrangements with the tower by telephone and it has approved."
+   "text_en": "Many pilots have become so absorbed in the radio that they lost altitude, flew into clouds or entered prohibited airspace. Stabilize the airplane, stay clear of airspace that requires communication, remain in VFR conditions, and then troubleshoot. If the radio fails before takeoff, do not take off, unless you have made prior arrangements with the tower by telephone and received its approval."
   },
   {
    "type": "check",
    "q_ar": "تدور قرب مطار ذي برج وراديوك معطل، وترى أخضر وامضاً موجهاً إليك. ماذا تفعل؟",
    "q_en": "You are circling near a towered airport with your radio inoperative, and you see a flashing green light aimed at you. What do you do?",
    "a_ar": "أؤكد الاستلام بهز الجناحين نهاراً، ثم أدخل الدائرة استعداداً للهبوط، ولا ألمس المدرج قبل أن أرى الأخضر الثابت.",
-   "a_en": "I acknowledge by rocking the wings in daytime, then enter the pattern to prepare for landing, and I do not touch the runway until I see a steady green."
+   "a_en": "I acknowledge by rocking the wings in daytime, then enter the pattern to prepare for landing, and I do not touch down until I see a steady green."
   },
   {
    "type": "text",

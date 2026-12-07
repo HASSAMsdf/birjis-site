@@ -31,14 +31,14 @@
    "heading": "لماذا نطير مساراً ثابتاً حول المطار؟",
    "heading_en": "Why do we fly a fixed path around the airport?",
    "text": "قرب المطار تجتمع طائرات كثيرة في مساحة صغيرة وعلى ارتفاعات منخفضة. لو جاء كل طيار من حيث يشاء لصار التصادم مسألة وقت. دائرة المطار (Traffic pattern) مسار متفق عليه، يعرف كل طيار فيه أين يبحث عن الآخرين وأين سيكونون بعد قليل. تطلب مهمة ACS في المنطقة الثالثة (المهمة B) أن تطيرها بدقة، ويشرحها AFH وPHAK وAIM في نموذج FAA.",
-   "text_en": "Near an airport, many aircraft come together in a small space and at low altitudes. If every pilot came in from wherever they liked, a collision would only be a matter of time. The traffic pattern is an agreed path in which every pilot knows where to look for the others and where they will be a moment later. ACS Area of Operation III (Task B) requires you to fly it accurately, and the AFH, PHAK and AIM explain it in the FAA model."
+   "text_en": "Near an airport, many aircraft come together in a small space and at low altitudes. If every pilot came in from wherever they liked, a collision would only be a matter of time. The traffic pattern is an agreed path in which every pilot knows where to look for the others and where they will be a moment later. ACS Area of Operation III (Task B) requires you to fly it accurately, and the AFH, the PHAK and the AIM describe it in the FAA model."
   },
   {
    "type": "text",
    "heading": "أضلاع الدائرة",
    "heading_en": "The legs of the pattern",
    "text": "بعد الإقلاع تطير ضلع المغادرة (Departure leg) مستقيماً على امتداد خط منتصف المدرج. ثم تنعطف إلى الضلع المستعرض (Crosswind leg) العمودي على المدرج، ثم إلى الضلع الموازي (Downwind leg) الذي يوازي المدرج بعكس اتجاه الهبوط. بعد أن تتجاوز طرف المدرج تنعطف إلى الضلع الأساسي (Base leg)، ثم إلى الاقتراب النهائي (Final approach) على خط المدرج.\n\nوهناك ضلع عكسي (Upwind leg) يوازي المدرج باتجاه الهبوط إلى جانبه، تطيره مثلاً حين تبتعد عن طائرة تحتك بعد إعادة المحاولة.",
-   "text_en": "After takeoff you fly the departure leg straight ahead along the extended runway centerline. Then you turn onto the crosswind leg, perpendicular to the runway, and then onto the downwind leg, which parallels the runway opposite to the landing direction. After you pass the end of the runway, you turn onto the base leg, and then onto final approach in line with the runway.\n\nThere is also an upwind leg, parallel to the runway in the landing direction and off to its side. You fly it, for example, when you move away from an airplane below you after a go-around."
+   "text_en": "After takeoff you fly the departure leg straight ahead along the extended runway centerline. Then you turn onto the crosswind leg, perpendicular to the runway, and then onto the downwind leg, which parallels the runway opposite to the landing direction. After you pass the end of the runway, you turn onto the base leg, and then onto final approach in line with the runway.\n\nThere is also an upwind leg, parallel to the runway in the landing direction and off to its side. You fly it, for example, after a go-around, when you move off to the side to stay clear of an airplane below you."
   },
   {
    "type": "diagram",
@@ -51,14 +51,14 @@
    "heading": "الاتجاه والارتفاع",
    "heading_en": "Direction and altitude",
    "text": "الدائرة القياسية في نموذج FAA بانعطافات إلى اليسار، إلا إذا نشر المطار دائرة إلى اليمين لمدرج معين بسبب عوائق أو أحياء سكنية أو مدرج موازٍ. تجد ذلك في دليل المطارات (Chart Supplement)، وعلى الخريطة القطاعية، وعلى الأرض في الدائرة المقسّمة (Segmented circle): دائرة حول كيس الريح (Wind sock) عليها مؤشرات بشكل حرف L تبيّن اتجاه الانعطاف من الضلع الأساسي إلى النهائي.\n\nالارتفاع المعتاد للدائرة للطائرات الخفيفة {{fact:pattern.altitude_typical}}، ما لم يُنشر للمطار ارتفاع آخر. وكيس الريح يمتلئ ويشير إلى الجهة التي تهب نحوها الريح، فالهبوط يكون باتجاه الجهة التي يأتي منها.",
-   "text_en": "In the FAA model the standard pattern uses left turns, unless the airport publishes a right-hand pattern for a particular runway because of obstacles, residential areas or a parallel runway. You find this in the Chart Supplement, on the sectional chart, and on the ground in the segmented circle: a circle around the wind sock with L-shaped indicators that show the direction of the turn from base to final.\n\nThe typical pattern altitude for light airplanes is {{fact:pattern.altitude_typical}}, unless another altitude is published for the airport. The wind sock fills and points toward where the wind is blowing to, so you land toward the direction it is coming from."
+   "text_en": "In the FAA model the standard pattern uses left turns, unless the airport publishes a right-hand pattern for a particular runway because of obstacles, residential areas or a parallel runway. You find this in the Chart Supplement, on the sectional chart, and on the ground in the segmented circle: a circle around the wind sock with L-shaped indicators that show the direction of the turn from base to final.\n\nThe typical pattern altitude for light airplanes is {{fact:pattern.altitude_typical}}, unless another altitude is published for the airport. The wind sock fills with air and points in the direction the wind is blowing toward, so you land toward the direction the wind is coming from, that is, into the wind."
   },
   {
    "type": "text",
    "heading": "الدخول إلى الدائرة في مطار بلا برج",
    "heading_en": "Entering the pattern at an airport without a tower",
    "text": "قبل الوصول استمع إلى نشرة الطقس الآلية والتردد المشترك لإعلان الحركة (CTAF) لتعرف المدرج المستعمل. ابقَ بعيداً عن الدائرة حتى تحدد مكان الطائرات فيها.\n\nالطريقة الموصى بها: تدخل الضلع الموازي بزاوية {{fact:pattern.entry_angle}} عند منتصفه، وأنت على ارتفاع الدائرة. فإن جئت من الجهة الأخرى للمطار فاعبر فوقه بارتفاع أعلى من الدائرة بوضوح، ثم انزل بعيداً عنها وارجع لتدخل بالزاوية نفسها. لا تنزل من فوق الدائرة مباشرة إلى الضلع الموازي: طيار الطائرة العالية الجناح مثل 172S لا يرى ما فوقه، وطيار الطائرة المنخفضة الجناح لا يرى ما تحته، فقد تنزل على طائرة لا تراك ولا تراها.\n\nأعلن على التردد المشترك: اسم المطار، ونداء طائرتك، وموقعك وارتفاعك، ونيتك، ثم اسم المطار مرة أخرى. وكرر الإعلان في كل ضلع.",
-   "text_en": "Before you arrive, listen to the automated weather broadcast and the Common Traffic Advisory Frequency (CTAF) to learn the runway in use. Stay clear of the pattern until you have located the aircraft in it.\n\nThe recommended method: enter the downwind leg at a {{fact:pattern.entry_angle}} angle at its midpoint, at pattern altitude. If you come from the other side of the airport, cross over it well above pattern altitude, then descend away from the pattern and come back to enter at the same angle. Do not descend from above the pattern directly onto the downwind leg: the pilot of a high-wing airplane like the 172S cannot see above, and the pilot of a low-wing airplane cannot see below, so you may descend onto an airplane that does not see you and that you do not see.\n\nAnnounce on the common frequency: the airport name, your aircraft's call sign, your position and altitude, and your intention, then the airport name again. Repeat the announcement on each leg."
+   "text_en": "Before you arrive, listen to the automated weather broadcast and the Common Traffic Advisory Frequency (CTAF) to learn the runway in use. Stay clear of the pattern until you have located the aircraft in it.\n\nThe recommended method: enter the downwind leg at a {{fact:pattern.entry_angle}} angle at its midpoint, at pattern altitude. If you come from the other side of the airport, cross over it well above pattern altitude, then descend away from the pattern and come back to enter at the same angle. Do not descend from above the pattern directly onto the downwind leg: the pilot of a high-wing airplane like the 172S cannot see what is above, and the pilot of a low-wing airplane cannot see what is below, so you may descend onto an airplane that does not see you and that you do not see.\n\nAnnounce on the common frequency: the airport name, your aircraft's call sign, your position and altitude, and your intentions, then the airport name again. Repeat the announcement on each leg."
   },
   {
    "type": "steps",
@@ -75,10 +75,10 @@
    "items_en": [
     "Downwind leg: about {{fact:pattern.downwind_offset}} from the runway, as the AFH describes, at pattern altitude. Complete the before-landing checklist and watch for traffic.",
     "Abeam the touchdown point: reduce power and start the descent, and lower the flaps to {{fact:flaps.setting_10}} below {{fact:speed.vfe_10}}.",
-    "Base leg: turn when you see the runway behind you at a suitable angle, look for any aircraft on final approach, and add flaps below {{fact:speed.vfe_10_30}}.",
+    "Base leg: turn when the runway is at a suitable angle behind you, look for any aircraft on final approach, and add flaps below {{fact:speed.vfe_10_30}}.",
     "Final approach: turn with a moderate bank to line up with the runway, and stabilize with full flaps at {{fact:speed.approach_flaps30}}. Details are in lesson P077.",
     "After takeoff: climb on the departure leg at about {{fact:speed.vy_sl}}. If you are staying in the pattern, turn onto the crosswind leg after passing the end of the runway and once you are within {{fact:pattern.crosswind_turn_within}} of pattern altitude.",
-    "To leave the pattern: continue straight out, or make a {{fact:pattern.exit_angle}} turn toward the pattern side after passing the end of the runway and reaching pattern altitude."
+    "To leave the pattern: continue straight out, or make a {{fact:pattern.exit_angle}} turn in the direction of the pattern turns after passing the end of the runway and reaching pattern altitude."
    ]
   },
   {
@@ -109,7 +109,7 @@
    "heading": "في المطار ذي البرج",
    "heading_en": "At an airport with a tower",
    "text": "البرج يحدد المدرج ويعطيك تعليمات الدخول، وقد يطلب منك الدخول مباشرة إلى الضلع الأساسي أو الاقتراب النهائي، أو أن تبلغ عند منتصف الضلع الموازي، أو أن تمد الضلع الموازي، أو أن تتبع طائرة معينة. نفّذ ما يُطلب وأعد قراءة التعليمات المهمة. وإن لم تفهم فاسأل؛ وإن كانت التعليمات ستدخلك الغيوم أو خطراً فقل إنك غير قادر.",
-   "text_en": "The tower assigns the runway and gives you entry instructions. It may ask you to enter directly on base or on final approach, to report midfield downwind, to extend your downwind leg, or to follow a particular airplane. Do what is requested and read back the important instructions. If you do not understand, ask; and if the instructions would take you into clouds or into danger, say that you are unable."
+   "text_en": "The tower assigns the runway and gives you entry instructions. It may ask you to enter directly on base or straight in on final approach, to report midfield downwind, to extend your downwind leg, or to follow a particular airplane. Do what is requested and read back the important instructions. If you do not understand, ask; and if the instructions would take you into clouds or into danger, say that you are unable."
   },
   {
    "type": "callout",
@@ -117,7 +117,7 @@
    "title": "الانعطاف الأخير قرب الأرض",
    "title_en": "The final turn close to the ground",
    "text": "إن رأيت أنك ستتجاوز خط المدرج في الانعطاف من الضلع الأساسي إلى النهائي فلا تشدّه بدفة الاتجاه مع إبقاء الميلان قليلاً. هذا انعطاف متقاطع الأوامر بسرعة منخفضة قرب الأرض، وهو مقدمة معروفة للانهيار الهوائي ثم الدوران اللولبي. صحّح بميلان معتدل، أو أعد المحاولة. وتجاوز خط المدرج قد يدخلك مسار مدرج موازٍ.",
-   "text_en": "If you see that you are going to overshoot the runway centerline in the turn from base to final, do not tighten the turn with the rudder while keeping the bank shallow. That is a cross-controlled turn at low airspeed close to the ground, a well-known prelude to a stall followed by a spin. Correct with a moderate bank, or go around. Overshooting the centerline may also put you in the path of a parallel runway."
+   "text_en": "If you see that you are going to overshoot the runway centerline in the turn from base to final, do not tighten the turn with the rudder while keeping the bank shallow. That is a cross-controlled turn at low airspeed close to the ground, a well-known prelude to a stall followed by a spin. Correct with a moderate bank, or go around. Overshooting the centerline may also take you into the path of traffic on a parallel runway."
   },
   {
    "type": "check",
@@ -131,7 +131,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "الدخول إلى الضلع الأساسي أو الاقتراب النهائي دون إعلان. والدائرة الواسعة جداً التي تبعدك عن المدرج وتربك الطائرة التي خلفك. والانعطاف إلى الضلع المستعرض وأنت منخفض قريب من الأرض. والنزول على الضلع الموازي قبل محاذاة نقطة الملامسة. ونسيان قائمة ما قبل الهبوط. والاقتراب المباشر من بعيد دون أن تفسح لمن هو في الدائرة.",
-   "text_en": "Entering on base or final approach without announcing. A pattern that is too wide, which takes you far from the runway and confuses the airplane behind you. Turning onto the crosswind leg while low and close to the ground. Descending on the downwind leg before you are abeam the touchdown point. Forgetting the before-landing checklist. Flying a straight-in approach from far out without giving way to those in the pattern."
+   "text_en": "Entering on base or final approach without announcing. A pattern that is too wide, which takes you far from the runway and confuses the airplane behind you. Turning onto the crosswind leg while low and close to the ground. Descending on the downwind leg before you are abeam the touchdown point. Forgetting the before-landing checklist. Flying a straight-in approach from far out without yielding to traffic in the pattern."
   },
   {
    "type": "callout",
