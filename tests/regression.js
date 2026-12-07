@@ -432,6 +432,10 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             const he = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl',
               en: !!d && !d.hasAttribute('lang') && d.textContent.trim().length > 10 && !/[\u0600-\u06FF]/.test(d.textContent) }; });
             ok(he.h === await pg.evaluate('C7D.hotspots_en.fuel_selector') && (FS_EN ? he.n === 0 && he.en : he.n === 1 && he.ar), `${T}: in English the fuel selector's card: the English name, ${FS_EN ? 'its English description, no «Arabic only» line' : 'without its English the Arabic description marked, the «Arabic only» line once'} ${JSON.stringify(he)}`);
+            // a device card in English: its checklist steps are whole sentences one after the other, never joined by commas («…then press ENT.,
+            // Set the fuel totalizer…» on the MFD's card)
+            const ms = await pg.evaluate(() => { const r = CK7.m.root; r.querySelector('.hs[data-id="mfd"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return [...r.querySelectorAll('#ckCard p')].map((p) => p.textContent).find((t) => /^In the checklist: /.test(t)) || ''; });
+            ok(/^In the checklist: \S.*\. [A-Z]/.test(ms) && !/[.!?],/.test(ms), `${T}: in English the MFD card's checklist steps follow one another as sentences ${JSON.stringify(ms)}`);
             await pg.evaluate('CK7.m.setMode("check")'); await pg.waitForTimeout(300); await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200);
             const ca = await ck(); ok(ca.mode === 'check' && ca.lang === 'ar' && /الخطوة 1 من/.test(ca.t) && ca.t.includes(s0.phase_ar) && !ca.n, `${T}: back in Arabic the checklist is Arabic again, no note ${JSON.stringify(ca).slice(0, 200)}`);
             // a language change keeps what the cockpit showed (embed.js getState/setState, 186k): the checklist step, the open card, the lit

@@ -250,11 +250,12 @@ export function mountCockpit(root, opts = {}) {
   let cardId = null;   // the hotspot whose card is open (getState)
   function showCard(id) { const h = HS[id]; if (!h) return; Object.values(spots).forEach((s) => s.classList.remove("sel")); spots[id]?.classList.add("sel");
     cardBox.hidden = false; cardId = id;
-    // English: the English name, description and checklist steps (an Arabic one marked); the reviewers' claims (needs_review, never
+    // English: the English name, description and checklist steps (an Arabic one marked; the English steps are whole sentences, so they
+    // follow one another as sentences, never joined by commas: «…press ENT., Set the fuel…»); the reviewers' claims (needs_review, never
     // translated) as how many points are checked
     if (EN) { const [d, da, dA] = ptx(h, "desc_ar"), [cs, cA] = pick(h, "checklist_steps"), n = h.needs_review?.length || 0;
       cardBox.innerHTML = `<h3 style="margin-top:0">${esc(h.name_en)}</h3><p${da}>${d}</p>
-    ${cs?.length ? `<p class="muted">In the checklist: ${cA ? `<span${AR}>${cs.map(esc).join("، ")}</span>` : cs.map(esc).join(", ")}</p>` : ""}${n ? `<p class="chip draft">Being checked: ${n === 1 ? "one point of this card" : n + " points of this card"} against published sources</p>` : ""}`;
+    ${cs?.length ? `<p class="muted">In the checklist: ${cA ? `<span${AR}>${cs.map(esc).join("، ")}</span>` : cs.map((x) => esc(/[.!?]$/.test(String(x).trim()) ? String(x).trim() : String(x).trim() + ".")).join(" ")}</p>` : ""}${n ? `<p class="chip draft">Being checked: ${n === 1 ? "one point of this card" : n + " points of this card"} against published sources</p>` : ""}`;
       arSet("card", dA || (cs?.length && cA)); return; }
     cardBox.innerHTML = `<h3 style="margin-top:0">${esc(h.name_ar)}</h3><p class="muted" dir="ltr" style="text-align:end">${esc(h.name_en)}</p><p>${factTxt(h.desc_ar)}</p>
     ${h.checklist_steps?.length ? `<p class="muted">في قائمة الفحص: ${h.checklist_steps.map(esc).join("، ")}</p>` : ""}${h.needs_review?.length ? `<p class="chip draft">قيد التحقق: ${h.needs_review.map((n) => esc(n.claim_ar)).join(" · ")}</p>` : ""}`; }
