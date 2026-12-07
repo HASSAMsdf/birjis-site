@@ -34,7 +34,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "عامل في المطار نظّف الزجاج الأمامي (Windshield, ATA 56) لطائرة 172S بمنظف زجاج منزلي ومنشفة ورقية. بعد أسابيع لاحظ الطيار، في اقتراب نحو الشمس، شبكة من الشقوق الدقيقة تلمع أمام عينيه، فلم يعد يرى المدرج جيداً. هذا التشقق الشعري (Crazing, ATA 56) لا يُزال بالتلميع غالباً. الزجاج الأمامي والنوافذ والأبواب أجزاء بسيطة في ظاهرها، لكن رؤية الطيار وإحكام المقصورة يعتمدان عليها.",
-   "text_en": "An airport worker cleaned the windshield (ATA 56) of a 172S with a household glass cleaner and a paper towel. Weeks later, on an approach into the sun, the pilot noticed a network of fine cracks glinting in front of his eyes, and he could no longer see the runway well. This crazing (ATA 56) usually cannot be removed by polishing. The windshield, windows and doors look like simple parts, but the pilot's view and the sealing of the cabin depend on them."
+   "text_en": "An airport worker cleaned the windshield (ATA 56) of a 172S with a household glass cleaner and a paper towel. Weeks later, on an approach into the sun, the pilot noticed a network of fine cracks glinting in front of his eyes, and he could no longer see the runway well. This crazing usually cannot be removed by polishing. The windshield, windows and doors look like simple parts, but the pilot's view and the sealing of the cabin depend on them."
   },
   {
    "type": "text",
@@ -48,7 +48,7 @@
    "heading": "مادة الزجاج",
    "heading_en": "Windshield and window material",
    "text": "الزجاج الأمامي ونوافذ 172 ليست زجاجاً حقيقياً، بل بلاستيك شفاف (Transparent plastic, ATA 56) من نوع الأكريليك (Acrylic, ATA 56) عادة. يشرح كتاب هيكل الطائرة في فصله السابع، وAC 43.13 في فصله الثالث، خصائص هذه المادة: أخف من الزجاج وأقل هشاشة، لكنها ألين فتُخدش بسهولة، وتتأثر بالمذيبات فتتشقق تشققاً شعرياً، وتتمدد بالحرارة أكثر من الألومنيوم، وتجذب الغبار بالكهرباء الساكنة (Static electricity).",
-   "text_en": "The windshield and windows of the 172 are not real glass but transparent plastic (ATA 56), usually acrylic (ATA 56). The Aviation Maintenance Technician Handbook—Airframe, in its seventh chapter, and AC 43.13, in its third chapter, explain the properties of this material: it is lighter than glass and less brittle, but softer, so it scratches easily; it is affected by solvents, which cause it to craze; it expands with heat more than aluminum; and it attracts dust through static electricity."
+   "text_en": "The windshield and windows of the 172 are not real glass but transparent plastic, usually acrylic. The Aviation Maintenance Technician Handbook—Airframe, in its seventh chapter, and AC 43.13, in its third chapter, explain the properties of this material: it is lighter than glass and less brittle, but softer, so it scratches easily; it is affected by solvents, which cause it to craze; it expands with heat more than aluminum; and it attracts dust through static electricity."
   },
   {
    "type": "steps",

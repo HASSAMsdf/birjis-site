@@ -40,7 +40,7 @@
    "heading": "الشوكة وما حولها",
    "heading_en": "The fork and its surroundings",
    "text": "تُثبت العجلة الأمامية على محور بين ذراعي الشوكة، والشوكة في أسفل الجزء المنزلق من الدعامة الممتصة للصدمات (Shock strut, ATA 32). يصلها ذراع منع الدوران (Torque link, ATA 32) بالجزء العلوي فيُبقيها في اتجاه الدعامة وينقل إليها التوجيه، ومعها نابض التوجيه ومخمد الاهتزاز كما في الدرس E057.\n\nالأحمال على الشوكة ثلاثة: رأسي من الوزن والهبوط، وجانبي من الانعطاف والرياح المستعرضة والسحب، ومتكرر من الاهتزاز والحفر. الحمل المتكرر هو ما يصنع التعب المعدني (Metal fatigue, ATA 51): شق صغير يبدأ عند تركيز إجهاد، كزاوية حادة أو حفرة تآكل أو خدش، ثم ينمو مع كل تحميل حتى ينكسر ما بقي من المعدن. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن فحص جهاز الهبوط يركّز على هذه الشقوق والتآكل والتشوه.",
-   "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link (ATA 32) connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and potholes. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
+   "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and potholes. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
   },
   {
    "type": "show3d",
@@ -87,7 +87,7 @@
     "Find out whether an airworthiness directive or a manufacturer's service bulletin has been issued on the subject, because those carry the approved procedure and limits.",
     "Plan the inspection by the method the document or the manual specifies: cleaning, a visual check with a magnifying glass and good lighting, then the nondestructive inspection (NDI, ATA 51) suited to the part's material.",
     "Record in the maintenance record what you inspected and the result, or the reason the document does not apply.",
-    "Report any defect you find through the channel approved by your authority and the manufacturer; the service difficulty report (ATA 05) is what future alerts are built on."
+    "Report any defect you find through the channel approved by your authority and the manufacturer; the service difficulty report is what future alerts are built on."
    ]
   },
   {
@@ -103,7 +103,7 @@
    "title": "لا تصلح ما لا تعرف حدوده",
    "title_en": "Do not repair what you do not know the limits of",
    "text": "الشوكة قطعة رئيسية في جهاز الهبوط. لا تجلخ شقاً لتخفيه، ولا تلحمه، ولا تستعمل ثقب إيقاف الشق (Stop drilling, ATA 51) إلا بإجراء معتمد يسمح بذلك؛ الشوكة المتشققة تُستبدل عادة بقطعة معتمدة. ولا ترفع الطائرة أو تفك الشوكة إلا بطريقة الدليل، فوزن الأنف كله عليها. هذا الدرس تعليمي؛ اتبع دليل الصيانة والوثائق المعتمدة.",
-   "text_en": "The fork is a primary part of the landing gear. Do not grind a crack to hide it, do not weld it, and do not stop-drill it (ATA 51) unless an approved procedure allows it; a cracked fork is usually replaced with an approved part. Do not jack the airplane or remove the fork except by the manual's method, because the whole weight of the nose rests on it. This lesson is for educational use only; follow the maintenance manual and the approved documents."
+   "text_en": "The fork is a primary part of the landing gear. Do not grind a crack to hide it, do not weld it, and do not stop-drill it unless an approved procedure allows it; a cracked fork is usually replaced with an approved part. Do not jack the airplane or remove the fork except by the manual's method, because the whole weight of the nose rests on it. This lesson is for educational use only; follow the maintenance manual and the approved documents."
   },
   {
    "type": "check",

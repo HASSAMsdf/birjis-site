@@ -38,7 +38,7 @@
    "heading": "عمود التحكم",
    "heading_en": "The control column",
    "text": "أمام كل مقعد أمامي عجلة تحكم مثبتة على أنبوب يدخل في اللوحة ويتحرك داخل محامل. نسمي هذه المجموعة عمود التحكم (Control column, ATA 27). للعمود حركتان مستقلتان:\n\nالدوران: إدارة العجلة تدير الأنبوب، وخلف اللوحة آلية تحوّل الدوران إلى سحب في كابلات الجنيحين. يذكر بحث سابق أن هذه الآلية في 172 تعتمد سلاسل وتروساً مسننة؛ تحقق من ذلك في دليل الصيانة لطرازك.\n\nالدفع والسحب: الأنبوب ينزلق إلى الأمام والخلف، ويحرك في الأسفل ذراعاً أو أنبوب التواء (Torque tube, ATA 27) متصلاً بكابلات دفة الارتفاع.\n\nالعجلتان مربوطتان معاً فتتحركان سوية. وعلى عجلة الطيار مفاتيح كهربائية، منها مفتاح الإرسال (Push-to-talk switch, ATA 23) وزر فصل الطيار الآلي (Autopilot, ATA 22) والموازنة، فتمر أسلاكها مع العمود المتحرك.",
-   "text_en": "In front of each front seat is a control wheel mounted on a tube that enters the instrument panel and moves inside bearings. We call this assembly the control column (ATA 27). The column has two independent movements:\n\nRotation: turning the wheel turns the tube, and behind the panel a mechanism converts the rotation into a pull on the aileron cables. Earlier research says that in the 172 this mechanism uses chains and sprockets; verify this in the maintenance manual for your model.\n\nPush and pull: the tube slides forward and aft, and lower down it moves an arm or a torque tube (ATA 27) connected to the elevator cables.\n\nThe two wheels are linked, so they move together. The pilot's wheel carries electrical switches, including the push-to-talk switch (ATA 23) and the autopilot and trim disconnect button (ATA 22), so their wires run with the moving column."
+   "text_en": "In front of each front seat is a control wheel mounted on a tube that enters the instrument panel and moves inside bearings. We call this assembly the control column. The column has two independent movements:\n\nRotation: turning the wheel turns the tube, and behind the panel a mechanism converts the rotation into a pull on the aileron cables. Earlier research says that in the 172 this mechanism uses chains and sprockets; verify this in the maintenance manual for your model.\n\nPush and pull: the tube slides forward and aft, and lower down it moves an arm or a torque tube connected to the elevator cables.\n\nThe two wheels are linked, so they move together. The pilot's wheel carries electrical switches, including the push-to-talk switch (ATA 23) and the autopilot and trim disconnect button (ATA 22), so their wires run with the moving column."
   },
   {
    "type": "show3d",
@@ -76,7 +76,7 @@
    ],
    "items_en": [
     "Turn, push and pull the wheel to the ends of its travel: the movement is smooth, with no rubbing or binding points, and both wheels move together.",
-    "Hold the wheel centered and gently move it in every direction, looking for excessive free play (ATA 27) in the bearings or the linkages.",
+    "Hold the wheel centered and gently move it in every direction, looking for excessive free play in the bearings or the linkages.",
     "Inspect the tube where it enters the panel: chafing marks, deep scratches or corrosion.",
     "From behind the panel, where accessible: inspect the attachment points, welds and joints for cracks, and inspect the chains and sprockets if fitted.",
     "Make sure the wires of the wheel switches do not chafe or get pulled tight at full travel.",
@@ -96,7 +96,7 @@
    "title": "القفل يُزال، ثم يُفحص التحكم",
    "title_en": "Remove the lock, then check the controls",
    "text": "لا تشغّل المحرك والقفل مركّب، ولا تُعِد الطائرة إلى الخدمة قبل التأكد من إزالته. بعد إزالة القفل، وبعد أي صيانة في نظام التحكم، نفّذ فحص الحرية والاتجاه الصحيح (Free and correct check, ATA 27): كل أداة تتحرك إلى نهايتيها بحرية، وكل سطح يتحرك في الاتجاه الصحيح. هذا الفحص يكشف القفل المنسي والسطح المعكوس معاً.",
-   "text_en": "Do not start the engine with the lock installed, and do not return the airplane to service before making sure it has been removed. After removing the lock, and after any maintenance on the control system, perform the free and correct check (ATA 27): every control moves freely to both ends of its travel, and every surface moves in the correct direction. This check catches both a forgotten lock and a reversed surface."
+   "text_en": "Do not start the engine with the lock installed, and do not return the airplane to service before making sure it has been removed. After removing the lock, and after any maintenance on the control system, perform the free and correct check: every control moves freely to both ends of its travel, and every surface moves in the correct direction. This check catches both a forgotten lock and a reversed surface."
   },
   {
    "type": "text",

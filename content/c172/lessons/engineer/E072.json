@@ -87,7 +87,7 @@
    "heading": "والمحرك خارج الطائرة",
    "heading_en": "With the engine out of the airplane",
    "text": "هذه فرصة نادرة. افحص قاعدة المحرك (Engine mount, ATA 71) ولحاماتها كما في الدرس E069، والجدار الناري وموانع الثقوب فيه، والخراطيم والأسلاك التي يصعب الوصول إليها عادة. واستبدل ما بلغ عمره أو ساءت حالته حسب الصانع. وغطِّ كل فتحة مكشوفة في المحرك والطائرة حتى لا تدخلها أجسام غريبة.",
-   "text_en": "This is a rare opportunity. Inspect the engine mount (ATA 71) and its welds as in lesson E069, the firewall and the seals of the openings in it, and the hoses and wires that are usually hard to reach. Replace whatever has reached its life limit or is in poor condition, according to the manufacturer. Cover every exposed opening in the engine and the airplane so that no foreign objects get in."
+   "text_en": "This is a rare opportunity. Inspect the engine mount and its welds as in lesson E069, the firewall and the seals of the openings in it, and the hoses and wires that are usually hard to reach. Replace whatever has reached its life limit or is in poor condition, according to the manufacturer. Cover every exposed opening in the engine and the airplane so that no foreign objects get in."
   },
   {
    "type": "text",
@@ -120,10 +120,10 @@
    ],
    "items_en": [
     "Fill the engine with the oil type the manufacturer specifies for the break-in period; according to the Information Manual, the sump capacity is {{fact:oil.sump}}.",
-    "Perform pre-oiling (ATA 79) if the manufacturer requires it, so the bearings do not turn dry on the first start.",
+    "Perform pre-oiling if the manufacturer requires it, so the bearings do not turn dry on the first start.",
     "Inspect the fuel system for leaks before the run, then run the engine and check it as in lesson E071.",
     "Shut down the engine and inspect every connection for leaks, and confirm the safetying.",
-    "Follow the engine break-in (ATA 71) procedure the manufacturer specifies on the first flight.",
+    "Follow the engine break-in procedure the manufacturer specifies on the first flight.",
     "Record the work in the maintenance record, update the weight and balance if it changed, and make sure the engine logbook goes with the engine."
    ]
   },

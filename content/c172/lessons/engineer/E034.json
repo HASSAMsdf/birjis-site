@@ -32,14 +32,14 @@
    "heading": "شق لا تراه العين",
    "heading_en": "A crack the eye cannot see",
    "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل (Corrosion, ATA 51) قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) للبند.",
-   "text_en": "Metal fatigue (ATA 51) usually begins with a small crack at a bolt hole or a sharp corner, and it may stay hidden under the paint until it grows. Corrosion (ATA 51) may thin a wall of which you see only the outer face. Nondestructive inspection (ATA 51) detects these defects without damaging the part or affecting its serviceability.\n\nNo method detects everything. The choice depends on the material, the type of defect (surface or internal), access, and above all on what the manufacturer's manual or the Supplemental Inspection Document (SID, ATA 05) specifies for the item."
+   "text_en": "Metal fatigue (ATA 51) usually begins with a small crack at a bolt hole or a sharp corner, and it may stay hidden under the paint until it grows. Corrosion may thin a wall of which you see only the outer face. Nondestructive inspection detects these defects without damaging the part or affecting its serviceability.\n\nNo method detects everything. The choice depends on the material, the type of defect (surface or internal), access, and above all on what the manufacturer's manual or the Supplemental Inspection Document (SID, ATA 05) specifies for the item."
   },
   {
    "type": "text",
    "heading": "الفحص البصري أولاً",
    "heading_en": "Visual inspection first",
    "text": "الفحص البصري أكثر الطرق استعمالاً، وأساس كل الطرق الأخرى. يحتاج سطحاً نظيفاً، وإضاءة جيدة، ومصباحاً يُمال على السطح ليُظهر الظلال، وعدسة مكبرة، ومرآة. وللأماكن المغلقة، كداخل الأسطوانة أو خلف لوح، يُستعمل المنظار الداخلي (Borescope, ATA 51). ما يجده البصر يؤكده عادة فحص آخر.",
-   "text_en": "Visual inspection is the most widely used method, and the foundation of all the others. It needs a clean surface, good lighting, a flashlight held at a low angle to the surface to bring out shadows, a magnifying glass and a mirror. For enclosed places, such as the inside of a cylinder or behind a panel, a borescope (ATA 51) is used. What the eye finds is usually confirmed by another inspection."
+   "text_en": "Visual inspection is the most widely used method, and the foundation of all the others. It needs a clean surface, good lighting, a flashlight held at a low angle to the surface to bring out shadows, a magnifying glass and a mirror. For enclosed places, such as the inside of a cylinder or behind a panel, a borescope is used. What the eye finds is usually confirmed by another inspection."
   },
   {
    "type": "steps",
@@ -54,7 +54,7 @@
     "افحص وسجّل، ثم نظّف القطعة من بقايا المواد."
    ],
    "items_en": [
-    "Use: liquid penetrant inspection (ATA 51) detects defects open to the surface in nonporous materials, such as aluminum and steel.",
+    "Use: liquid penetrant inspection detects defects open to the surface in nonporous materials, such as aluminum and steel.",
     "Clean the surface thoroughly and remove paint and oil. Do not sand or sandblast before the inspection without a procedure that allows it, because smeared metal can close the mouth of the crack.",
     "Apply the penetrant and leave it for the dwell time the procedure specifies.",
     "Remove the excess from the surface carefully, without washing it out of the cracks.",
@@ -67,7 +67,7 @@
    "heading": "الجسيمات المغناطيسية",
    "heading_en": "Magnetic particles",
    "text": "الفحص بالجسيمات المغناطيسية (Magnetic particle inspection, ATA 51) للمواد المغناطيسية فقط، كأغلب أنواع الفولاذ، ولا يعمل على الألومنيوم. تُمغنط القطعة، فإن قطع شقٌ خطوط المجال تسرّب المجال عنده وجذب جسيمات حديدية دقيقة، جافة أو معلقة في سائل، فتظهر الشق. الشق الموازي للمجال لا يظهر، لذلك تُمغنط القطعة في اتجاهين.\n\nيكشف الشقوق السطحية والقريبة من السطح. وبعده تجب إزالة المغنطة، لأن المغنطة المتبقية تجذب البرادة، وقد تؤثر في البوصلة إن كانت القطعة قريبة منها.",
-   "text_en": "Magnetic particle inspection (ATA 51) is for magnetic materials only, such as most types of steel, and does not work on aluminum. The part is magnetized, and if a crack cuts across the lines of the field, the field leaks at it and attracts fine iron particles, dry or suspended in a liquid, which reveal the crack. A crack parallel to the field does not show, so the part is magnetized in two directions.\n\nIt detects surface and near-surface cracks. Afterward the part must be demagnetized, because residual magnetism attracts filings and may affect the compass if the part is near it."
+   "text_en": "Magnetic particle inspection is for magnetic materials only, such as most types of steel, and does not work on aluminum. The part is magnetized, and if a crack cuts across the lines of the field, the field leaks at it and attracts fine iron particles, dry or suspended in a liquid, which reveal the crack. A crack parallel to the field does not show, so the part is magnetized in two directions.\n\nIt detects surface and near-surface cracks. Afterward the part must be demagnetized, because residual magnetism attracts filings and may affect the compass if the part is near it."
   },
   {
    "type": "cockpit",
@@ -83,14 +83,14 @@
    "heading": "التيارات الدوامية",
    "heading_en": "Eddy currents",
    "text": "في الفحص بالتيارات الدوامية (Eddy current inspection, ATA 51) يولّد مجس فيه ملف تيارات صغيرة دوارة في المعدن الموصل. الشق أو ترقق الجدار أو تغيّر الموصلية يغيّر هذه التيارات، فيظهر التغيير على الجهاز. يكشف الشقوق السطحية والقريبة من السطح، وكثيراً ما يعمل عبر طلاء رقيق، وله مجسات خاصة لثقوب البراغي. ويُستعمل أيضاً لقياس الموصلية للتحقق من المعالجة الحرارية. يحتاج معياراً مرجعياً فيه عيوب معروفة لضبط الجهاز، وخبرة في قراءة الإشارة. وكثير من بنود الفحص الإضافي في الطائرات المتقادمة تطلبه.",
-   "text_en": "In eddy current inspection (ATA 51), a probe containing a coil induces small circulating currents in the conductive metal. A crack, wall thinning or a change in conductivity changes these currents, and the change shows on the instrument. It detects surface and near-surface cracks, often works through a thin coat of paint, and has special probes for bolt holes. It is also used to measure conductivity to verify heat treatment. It needs a reference standard with known defects to set up the instrument, and experience in reading the signal. Many supplemental inspection items on aging aircraft call for it."
+   "text_en": "In eddy current inspection, a probe containing a coil induces small circulating currents in the conductive metal. A crack, wall thinning or a change in conductivity changes these currents, and the change shows on the instrument. It detects surface and near-surface cracks, often works through a thin coat of paint, and has special probes for bolt holes. It is also used to measure conductivity to verify heat treatment. It needs a reference standard with known defects to set up the instrument, and experience in reading the signal. Many supplemental inspection items on aging aircraft call for it."
   },
   {
    "type": "text",
    "heading": "الموجات فوق الصوتية والأشعة",
    "heading_en": "Ultrasonic and radiographic inspection",
    "text": "الفحص بالموجات فوق الصوتية (Ultrasonic inspection, ATA 51) يرسل نبضات صوت عالية التردد عبر وسط رابط مثل الجل، ويقرأ صداها من الجدار الخلفي ومن العيوب. يقيس سماكة الجدار المتبقية من جهة واحدة، ويكشف العيوب الداخلية والانفصال في المواد المركبة.\n\nالفحص بالأشعة (Radiographic inspection, ATA 51) يمرر أشعة سينية أو غاما عبر القطعة إلى فيلم أو كاشف، فيُظهر العيوب الداخلية والتآكل المخفي والأجسام الغريبة. لكنه خطر إشعاعي، ويحتاج مشغلين مرخصين وإخلاء المنطقة.\n\nوللمواد المركبة والأجزاء الملصقة، يكشف الفحص بالنقر الخفيف المناطق المنفصلة بتغير الصوت.",
-   "text_en": "Ultrasonic inspection (ATA 51) sends high-frequency sound pulses through a couplant such as gel, and reads their echoes from the back wall and from defects. It measures the remaining wall thickness from one side, and detects internal defects and disbonds in composite materials.\n\nRadiographic inspection (ATA 51) passes X-rays or gamma rays through the part onto film or a detector, revealing internal defects, hidden corrosion and foreign objects. But it is a radiation hazard, and needs licensed operators and clearing of the area.\n\nFor composite materials and bonded parts, tap testing detects disbonded areas by the change in sound."
+   "text_en": "Ultrasonic inspection sends high-frequency sound pulses through a couplant such as gel, and reads their echoes from the back wall and from defects. It measures the remaining wall thickness from one side, and detects internal defects and disbonds in composite materials.\n\nRadiographic inspection passes X-rays or gamma rays through the part onto film or a detector, revealing internal defects, hidden corrosion and foreign objects. But it is a radiation hazard, and needs licensed operators and clearing of the area.\n\nFor composite materials and bonded parts, tap testing detects disbonded areas by the change in sound."
   },
   {
    "type": "show3d",

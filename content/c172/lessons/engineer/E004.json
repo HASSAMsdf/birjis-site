@@ -73,7 +73,7 @@
    "heading": "ما ليس صيانة وقائية",
    "heading_en": "What is not preventive maintenance",
    "text": "أعمال شائعة على 172S تقع خارج القائمة: فك المغناطيس (Magneto, ATA 74) أو ضبط توقيته، وضبط كابلات أدوات التحكم أو توترها، واستبدال وصلات الخراطيم الهيدروليكية مثل خراطيم المكابح، واستبدال عجلات يتطلب حساب وزن واتزان، وأي عمل يحتاج فك المروحة أو فصل أدوات التحكم، وأي إصلاح في الهيكل الرئيسي. هذه كلها لفني الصيانة.",
-   "text_en": "Common tasks on a 172S that fall outside the list: removing a magneto (ATA 74) or setting its timing, adjusting control cables or their tension, replacing hydraulic hose connections such as brake hoses, replacing wheels where a weight and balance computation is required, any task that requires removing the propeller or disconnecting the flight controls, and any repair to primary structure. All of these are for a mechanic."
+   "text_en": "Common tasks on a 172S that fall outside the list: removing a magneto or setting its timing, adjusting control cables or their tension, replacing hydraulic hose connections such as brake hoses, replacing wheels where a weight and balance computation is required, any task that requires removing the propeller or disconnecting the flight controls, and any repair to primary structure. All of these are for a mechanic."
   },
   {
    "type": "text",

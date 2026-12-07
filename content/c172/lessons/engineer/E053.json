@@ -31,14 +31,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "بعد استبدال كابل الجنيح ضبط فني الشد «بالإحساس» وأغلق الألواح. الطائرة طارت، لكن الطيار احتاج إلى ضغط مستمر على العجلة، وكان أحد الجنيحين لا يصل إلى مداه الكامل. ضبط أسطح التحكم (Rigging, ATA 27) ليس شد كابل (Cable tension, ATA 27) فقط؛ هو سلسلة خطوات تضمن أن كل سطح في وضعه المحايد الصحيح، ويتحرك المدى المعتمد، ويصل إلى مصدّاته، والكابلات مشدودة بالقيمة الصحيحة.",
-   "text_en": "After replacing an aileron cable, a technician set the tension \"by feel\" and closed the panels. The airplane flew, but the pilot needed constant pressure on the wheel, and one of the ailerons did not reach its full travel. Rigging the control surfaces (ATA 27) is not just setting the cable tension (ATA 27); it is a sequence of steps that ensures every surface is at its correct neutral position, moves through the approved travel and reaches its stops, and that the cables are tensioned to the correct value."
+   "text_en": "After replacing an aileron cable, a technician set the tension \"by feel\" and closed the panels. The airplane flew, but the pilot needed constant pressure on the wheel, and one of the ailerons did not reach its full travel. Rigging the control surfaces (ATA 27) is not just setting the cable tension; it is a sequence of steps that ensures every surface is at its correct neutral position, moves through the approved travel and reaches its stops, and that the cables are tensioned to the correct value."
   },
   {
    "type": "text",
    "heading": "من أين تأتي القيم؟",
    "heading_en": "Where do the values come from?",
    "text": "مدى حركة سطح التحكم (Control surface travel, ATA 27) المعتمد لكل طراز مذكور في صحيفة بيانات شهادة النوع (TCDS)، وفي دليل الصيانة (Maintenance Manual, ATA 05) مع قيم شد الكابلات وطريقة الضبط والأدوات. لطائرات 172 الصحيفة {{fact:airframe.tcds}} حسب بحث سابق قيد التحقق. هذه القيم في وثائق تتغير مراجعاتها، وبعضها مدفوع، فلا ننشرها هنا. خذها دائماً من أحدث مراجعة للرقم التسلسلي لطائرتك.",
-   "text_en": "The approved control surface travel (ATA 27) for each model is given in the type certificate data sheet (TCDS), and in the maintenance manual (ATA 05) together with the cable tension values, the rigging method and the tools. For 172 airplanes, the data sheet is {{fact:airframe.tcds}}, according to earlier research that is still being verified. These values are in documents that are revised from time to time, and some of those documents must be purchased, so we do not publish the values here. Always take them from the latest revision for your airplane's serial number."
+   "text_en": "The approved control surface travel for each model is given in the type certificate data sheet (TCDS), and in the maintenance manual (ATA 05) together with the cable tension values, the rigging method and the tools. For 172 airplanes, the data sheet is {{fact:airframe.tcds}}, according to earlier research that is still being verified. These values are in documents that are revised from time to time, and some of those documents must be purchased, so we do not publish the values here. Always take them from the latest revision for your airplane's serial number."
   },
   {
    "type": "steps",
@@ -57,7 +57,7 @@
    "items_en": [
     "Level the airplane using the leveling means (ATA 08) given in the data sheet if the procedure calls for it, because some measurements are taken relative to the horizontal.",
     "Lock the cockpit control and the surface in the neutral position with rigging pins or the tools the manual specifies.",
-    "Adjust the cable lengths with the turnbuckles (ATA 27) until the surface is neutral, then set the tension with the cable tensiometer (ATA 27) and the temperature chart.",
+    "Adjust the cable lengths with the turnbuckles until the surface is neutral, then set the tension with the cable tensiometer and the temperature chart.",
     "Adjust the lengths of the push-pull rods, and use the inspection hole to make sure the threaded end is screwed in far enough.",
     "Remove the pins and measure the travel in each direction with the specified measuring tool, then adjust the stops until the travel matches the approved values.",
     "Secure all turnbuckles, nuts and cotter pins.",
@@ -70,7 +70,7 @@
    "heading": "أدوات قياس المدى",
    "heading_en": "Travel measuring tools",
    "text": "يصف كتاب هيكل الطائرة عدة طرق. منقلة قياس مدى الحركة (Travel protractor, ATA 27) تُوضع على السطح أو تُثبت عليه، فتُصفَّر في الوضع المحايد ثم تقرأ الزاوية عند كل نهاية؛ والمقاييس الرقمية للميل تعمل بالمبدأ نفسه. وقد يستعمل الدليل قوالب مصنوعة لشكل السطح، أو مسطرة تقيس إزاحة الحافة الخلفية من نقطة مرجعية. المهم أن تستعمل الطريقة التي تُعطى بها القيمة: إذا كانت القيمة زاوية فقِس زاوية، وإذا كانت إزاحة فقِس إزاحة من النقطة المحددة.\n\nولا تنسَ الصفر. منقلة صُفّرت والسطح غير محايد تعطي مدى خاطئاً في الاتجاهين.",
-   "text_en": "The Airframe Handbook describes several methods. A travel protractor (ATA 27) is placed on or clamped to the surface, zeroed in the neutral position, and then used to read the angle at each end of travel; digital inclinometers work on the same principle. The manual may also specify templates made to the shape of the surface, or a ruler that measures the displacement of the trailing edge from a reference point. What matters is that you measure the way the value is given: if the value is an angle, measure an angle; if it is a displacement, measure the displacement from the specified point.\n\nDo not forget the zero. A protractor zeroed while the surface is not neutral gives a wrong travel in both directions."
+   "text_en": "The Airframe Handbook describes several methods. A travel protractor is placed on or clamped to the surface, zeroed in the neutral position, and then used to read the angle at each end of travel; digital inclinometers work on the same principle. The manual may also specify templates made to the shape of the surface, or a ruler that measures the displacement of the trailing edge from a reference point. What matters is that you measure the way the value is given: if the value is an angle, measure an angle; if it is a displacement, measure the displacement from the specified point.\n\nDo not forget the zero. A protractor zeroed while the surface is not neutral gives a wrong travel in both directions."
   },
   {
    "type": "show3d",
@@ -90,7 +90,7 @@
    "heading": "المصدّات",
    "heading_en": "The stops",
    "text": "مصدّات الحركة (Control stops, ATA 27) هي التي تحدد المدى، لا الكابلات. في كثير من الطائرات توجد مصدّات عند السطح وأخرى عند أداة التحكم في القمرة، ويُضبط النظام بحيث يلمس السطح مصدّاته أولاً، فلا تتحمل الكابلات حمل إيقاف الحركة. افحص المصدّات بحثاً عن آثار اصطدام قوي أو ارتخاء، فهي تدل على ضبط خاطئ أو على ريح حركت سطحاً غير مقفل.",
-   "text_en": "The control stops (ATA 27), not the cables, are what limit the travel. In many airplanes there are stops at the surface and others at the control in the cockpit, and the system is rigged so that the surface touches its stops first, so the cables do not carry the load of stopping the movement. Inspect the stops for signs of hard impact or looseness; these indicate incorrect rigging, or wind that moved an unlocked surface."
+   "text_en": "The control stops, not the cables, are what limit the travel. In many airplanes there are stops at the surface and others at the control in the cockpit, and the system is rigged so that the surface touches its stops first, so the cables do not carry the load of stopping the movement. Inspect the stops for signs of hard impact or looseness; these indicate incorrect rigging, or wind that moved an unlocked surface."
   },
   {
    "type": "callout",

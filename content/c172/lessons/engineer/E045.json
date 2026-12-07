@@ -40,7 +40,7 @@
    "heading": "ما هذه المواد؟",
    "heading_en": "What are these materials?",
    "text": "المادة المركبة (Composite material, ATA 51) ألياف قوية يربطها راتنج (Resin, ATA 51). الألياف الزجاجية (Fiberglass, ATA 51) أشيعها في الطيران الخفيف، ومعها ألياف الكربون والأراميد في تطبيقات أخرى. تُبنى القطعة من طبقات (Ply, ATA 51) من القماش المشرّب بالراتنج، واتجاه الألياف في كل طبقة يحدد اتجاه تحملها للحمل.\n\nوالمواد من حيث السلوك نوعان: اللدائن المتصلدة حرارياً (Thermoset) مثل الإيبوكسي والبوليستر، تتصلب بتفاعل كيميائي ولا تلين بعده بالتسخين. واللدائن الحرارية (Thermoplastic, ATA 51) تلين بالحرارة وتتصلب بالتبريد، وتُصنع منها بعض الأغطية والقطع الداخلية. معرفة النوع تحدد طريقة الإصلاح.\n\nفي 172S تظهر هذه المواد غالباً في أجزاء غير حاملة، مثل أغطية العجلات الانسيابية وطرف الجناح وبعض الأغطية الصغيرة.",
-   "text_en": "A composite material (ATA 51) consists of strong fibers bound together by a resin (ATA 51). Fiberglass (ATA 51) is the most common in light aviation, and carbon and aramid fibers are used in other applications. The part is built of plies (ATA 51) of resin-impregnated cloth, and the fiber direction in each ply determines the direction in which it carries load.\n\nIn terms of behavior, the materials are of two kinds. Thermosets, such as epoxy and polyester, harden by a chemical reaction and do not soften with heat afterward. Thermoplastics (ATA 51) soften with heat and harden when cooled, and some fairings and interior parts are made of them. Knowing the type determines the repair method.\n\nOn the 172S these materials mostly appear in non-load-carrying parts, such as the wheel fairings, the wingtip and some small fairings."
+   "text_en": "A composite material (ATA 51) consists of strong fibers bound together by a resin. Fiberglass is the most common in light aviation, and carbon and aramid fibers are used in other applications. The part is built of plies of resin-impregnated cloth, and the fiber direction in each ply determines the direction in which it carries load.\n\nIn terms of behavior, the materials are of two kinds. Thermosets, such as epoxy and polyester, harden by a chemical reaction and do not soften with heat afterward. Thermoplastics soften with heat and harden when cooled, and some fairings and interior parts are made of them. Knowing the type determines the repair method.\n\nOn the 172S these materials mostly appear in non-load-carrying parts, such as the wheel fairings, the wingtip and some small fairings."
   },
   {
    "type": "show3d",
@@ -59,14 +59,14 @@
    "heading": "العيوب الشائعة",
    "heading_en": "Common defects",
    "text": "الشقوق: تبدأ غالباً حول ثقوب المسامير وحواف التثبيت، حيث يتركز الإجهاد والاهتزاز.\n\nالانفصال بين الطبقات (Delamination, ATA 51): تنفصل طبقتان فتفقد القطعة صلابتها، وقد لا يظهر على السطح إلا انتفاخ خفيف أو لا شيء.\n\nضرر الصدمة: ضربة صغيرة على السطح قد تخفي ضرراً داخلياً أوسع، لأن الطبقات الداخلية تتكسر وتنفصل.\n\nوأيضاً: تآكل الحواف الأمامية بالاحتكاك والحصى، وتلف الراتنج بالشمس إذا تلف الطلاء الواقي، وتلفه بالحرارة قرب مصادرها.",
-   "text_en": "Cracks: they usually start around screw holes and attachment edges, where stress and vibration concentrate.\n\nDelamination (ATA 51): two plies separate and the part loses its stiffness, and the surface may show only a slight bulge or nothing at all.\n\nImpact damage: a small blow on the surface may hide wider internal damage, because the inner plies break and separate.\n\nAlso: erosion of the leading edges by rubbing and gravel, degradation of the resin by sunlight if the protective paint is damaged, and heat damage to it near heat sources."
+   "text_en": "Cracks: they usually start around screw holes and attachment edges, where stress and vibration concentrate.\n\nDelamination: two plies separate and the part loses its stiffness, and the surface may show only a slight bulge or nothing at all.\n\nImpact damage: a small blow on the surface may hide wider internal damage, because the inner plies break and separate.\n\nAlso: erosion of the leading edges by rubbing and gravel, degradation of the resin by sunlight if the protective paint is damaged, and heat damage to it near heat sources."
   },
   {
    "type": "text",
    "heading": "الفحص",
    "heading_en": "Inspection",
    "text": "ابدأ بالنظر بضوء مائل: شقوق، وانتفاخ، وتغيّر لون، وألياف ظاهرة. ثم فحص النقر (Tap test, ATA 51): انقر السطح بقطعة نقود أو مطرقة خفيفة وقارن الصوت. الصوت الحاد الصافي يدل على طبقات ملتصقة، والصوت المكتوم يدل غالباً على انفصال تحته. هذا فحص غير إتلافي (Nondestructive inspection, ATA 51) بسيط، والحالات الأدق تحتاج طرقاً أخرى كما في E034.\n\nوفي غطاء العجلة افحص الداخل أيضاً: الطين والحصى، والخلوص بين الغطاء والإطار، وحوامل التثبيت المعدنية وشقوقها.",
-   "text_en": "Start with a visual inspection using oblique light: cracks, bulges, discoloration and exposed fibers. Then do a tap test (ATA 51): tap the surface with a coin or a light hammer and compare the sound. A sharp, clear sound indicates bonded plies, and a dull sound usually indicates a separation underneath. This is a simple nondestructive inspection (ATA 51), and more demanding cases need other methods, as in E034.\n\nOn a wheel fairing, inspect the inside too: the mud and gravel, the clearance between the fairing and the tire, and the metal mounting brackets and any cracks in them."
+   "text_en": "Start with a visual inspection using oblique light: cracks, bulges, discoloration and exposed fibers. Then do a tap test: tap the surface with a coin or a light hammer and compare the sound. A sharp, clear sound indicates bonded plies, and a dull sound usually indicates a separation underneath. This is a simple nondestructive inspection, and more demanding cases need other methods, as in E034.\n\nOn a wheel fairing, inspect the inside too: the mud and gravel, the clearance between the fairing and the tire, and the metal mounting brackets and any cracks in them."
   },
   {
    "type": "steps",
@@ -84,7 +84,7 @@
    "items_en": [
     "Confirm the data: the manufacturer's manual first, then AC 43.13 where it is accepted for a non-load-carrying part.",
     "Determine the extent of the damage by visual inspection and tap testing, and remove the paint around it.",
-    "Remove all the damaged material, then sand the edges of the area to a gradual taper; this is the basis of the scarf repair (ATA 51).",
+    "Remove all the damaged material, then sand the edges of the area to a gradual taper; this is the basis of the scarf repair.",
     "Cut plies of the same cloth, matching the number of original plies and their fiber direction, in stepped sizes that cover the taper.",
     "Mix the resin according to its manufacturer's instructions for ratio and time, wet out the plies, and lay them up without air bubbles.",
     "Let the repair cure under the conditions the resin manufacturer specifies, then sand it flush with the original contour, and paint it.",

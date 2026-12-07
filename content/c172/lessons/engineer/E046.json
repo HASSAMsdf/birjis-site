@@ -41,7 +41,7 @@
    "heading": "نظام التشطيب",
    "heading_en": "The finishing system",
    "text": "يشرح كتاب هيكل الطائرة في فصله الثامن التشطيب كنظام من طبقات متتالية لكل منها وظيفة. على الألومنيوم يأتي أولاً طلاء التحويل الكيميائي (Conversion coating, ATA 51) الذي رأيته في E033. ثم الطلاء الأساسي (Primer, ATA 51) الذي يلتصق بالسطح المعالَج ويحميه من التآكل ويمسك الطبقة التالية. ثم الطلاء النهائي (Topcoat, ATA 51) الذي يقاوم الشمس والسوائل والاحتكاك ويعطي اللون.\n\nأي طبقة ضعيفة تُسقط النظام كله: الطلاء النهائي فوق سطح غير مُعدّ يتقشر، ويبدأ تحته التآكل الخيطي (Filiform corrosion, ATA 51).",
-   "text_en": "The Aviation Maintenance Technician Handbook—Airframe, in its eighth chapter, explains finishing as a system of successive layers, each with a function. On aluminum, the chemical conversion coating (ATA 51), which you saw in E033, comes first. Then the primer (ATA 51), which bonds to the treated surface, protects it from corrosion and holds the next layer. Then the topcoat (ATA 51), which resists sunlight, fluids and abrasion and gives the color.\n\nAny weak layer brings down the whole system: a topcoat over an unprepared surface peels, and filiform corrosion (ATA 51) begins under it."
+   "text_en": "The Aviation Maintenance Technician Handbook—Airframe, in its eighth chapter, explains finishing as a system of successive layers, each with a function. On aluminum, the chemical conversion coating (ATA 51), which you saw in E033, comes first. Then the primer, which bonds to the treated surface, protects it from corrosion and holds the next layer. Then the topcoat, which resists sunlight, fluids and abrasion and gives the color.\n\nAny weak layer brings down the whole system: a topcoat over an unprepared surface peels, and filiform corrosion begins under it."
   },
   {
    "type": "steps",
@@ -60,7 +60,7 @@
     "Know the paint system the manufacturer or the supplier specifies, and do not mix materials from different systems.",
     "Protect whatever is not painted and cannot tolerate the stripper: the plastic windows, the composite parts, the rubber seals, and the static ports and the pitot tube.",
     "Remove the old paint by the method the manual allows, and keep the stripper from seeping into joints and gaps.",
-    "Treat any corrosion that appears, and do not sand away the protective cladding of Alclad (ATA 51) sheet.",
+    "Treat any corrosion that appears, and do not sand away the protective cladding of Alclad sheet.",
     "Clean and degrease, then apply the conversion coating and the primer within the time the supplier specifies.",
     "Apply the topcoat at suitable temperature and humidity, then the markings.",
     "After painting, make sure the drain holes are open and that the required placards and markings are in place."
@@ -85,7 +85,7 @@
    "heading": "موازنة أسطح التحكم",
    "heading_en": "Control surface balance",
    "text": "الموازنة الساكنة (Static balance, ATA 27) تصف ميل سطح التحكم حين يُسند عند خط المفصلة فقط. إن مالت حافته الخلفية إلى الأسفل فهو ناقص الموازنة، أي ثقيل الحافة الخلفية، وإن مالت حافته الأمامية فهو زائد الموازنة. السطح الثقيل الحافة الخلفية أكثر عرضة للرفرفة، ولهذا تُوضع أثقال الموازنة (Balance weight) أمام المفصلة كما في E042.\n\nبعد طلاء سطح تحكم أو إصلاحه يُفحص بالطريقة التي يحددها دليل الصيانة: يُسند السطح عند خط مفصلته على حامل أو حواف ارتكاز، ويُقاس العزم اللازم لموازنته، ويُقارن بالحدود. إن خرج عنها صُحّح بالطريقة التي يسمح بها الدليل، كتعديل الأثقال أو إزالة الطلاء (Paint stripping, ATA 51) الزائد. لا نذكر هنا حدوداً ولا أوزاناً؛ هي في دليل الصيانة.",
-   "text_en": "Static balance (ATA 27) describes how a control surface tips when it is supported at the hinge line only. If its trailing edge tips down, it is underbalanced, that is, tail-heavy; if its leading edge tips down, it is overbalanced. A tail-heavy surface is more prone to flutter, which is why balance weights are placed ahead of the hinge, as in E042.\n\nAfter a control surface is painted or repaired, it is checked by the method the maintenance manual specifies: the surface is supported at its hinge line on a stand or knife edges, the moment needed to balance it is measured, and it is compared with the limits. If it is outside them, it is corrected by a method the manual allows, such as adjusting the weights or removing excess paint by paint stripping (ATA 51). We do not give limits or weights here; they are in the maintenance manual."
+   "text_en": "Static balance describes how a control surface tips when it is supported at the hinge line only. If its trailing edge tips down, it is underbalanced, that is, tail-heavy; if its leading edge tips down, it is overbalanced. A tail-heavy surface is more prone to flutter, which is why balance weights are placed ahead of the hinge, as in E042.\n\nAfter a control surface is painted or repaired, it is checked by the method the maintenance manual specifies: the surface is supported at its hinge line on a stand or knife edges, the moment needed to balance it is measured, and it is compared with the limits. If it is outside them, it is corrected by a method the manual allows, such as adjusting the weights or removing excess paint by paint stripping. We do not give limits or weights here; they are in the maintenance manual."
   },
   {
    "type": "show3d",

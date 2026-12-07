@@ -31,14 +31,14 @@
    "heading": "الضرر الذي لا يحدث في الجو",
    "heading_en": "Damage that does not happen in the air",
    "text": "جزء كبير من أضرار الطائرات الصغيرة لا يقع في الطيران، بل في الهنجر وعلى الساحة: طرف جناح يحتك بباب الهنجر، أو ذيل يصطدم بسقف منخفض، أو عجلة أمامية تُلوى أكثر مما تحتمل. وهذه أضرار سببها في الغالب العجلة، أو فريق ناقص، أو انتباه ضائع.\n\nفصل السحب والدرج ATA 09 (Towing and Taxiing) يغطي تحريك الطائرة على الأرض، سحباً أو بمحركها. والمناولة الأرضية (Ground handling, ATA 09) تشمل معه كل ما يحدث للطائرة على الأرض من تحريك وتوجيه وإيقاف.",
-   "text_en": "A large share of the damage to small aircraft does not happen in flight but in the hangar and on the ramp: a wingtip rubbing against the hangar door, a tail striking a low ceiling, or a nosewheel twisted further than it can take. This damage is usually caused by haste, a short-handed team, or a lapse in attention.\n\nThe towing and taxiing chapter, ATA 09, covers moving the aircraft on the ground, either towed or under its own power. Alongside it, ground handling (ATA 09) covers everything done to the aircraft on the ground: moving, steering and parking."
+   "text_en": "A large share of the damage to small aircraft does not happen in flight but in the hangar and on the ramp: a wingtip rubbing against the hangar door, a tail striking a low ceiling, or a nosewheel twisted further than it can take. This damage is usually caused by haste, a short-handed team, or a lapse in attention.\n\nThe towing and taxiing chapter, ATA 09, covers moving the aircraft on the ground, either towed or under its own power. Alongside it, ground handling covers everything done to the aircraft on the ground: moving, steering and parking."
   },
   {
    "type": "text",
    "heading": "كيف تُحرَّك 172؟",
    "heading_en": "How is a 172 moved?",
    "text": "حسب دليل المعلومات، أسهل طريقة وأكثرها أماناً لتحريك 172 باليد هي قضيب السحب (Tow bar, ATA 09) مثبتاً على العجلة الأمامية. وفي الساحات الكبيرة تُسحب بمركبة سحب صغيرة عبر القضيب نفسه أو وصلة مناسبة.\n\nولا تدفع أبداً على أسطح التحكم أو المثبتات لتحريك الطائرة، ولا على أطراف شفرات المروحة. وإن احتجت إلى رفع الأنف لتدوير الطائرة في مكانها، فاضغط على مخروط الذيل عند الحاجز الذي يحدده الدليل، لا على المثبت الأفقي، كما رأيت في الدرس E021.\n\nوقبل أي سحب أزل قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) إن كان مركباً، لأن دفة الاتجاه مرتبطة بتوجيه العجلة الأمامية، والقفل يقاوم دوران العجلة فيتضرر هو أو الوصلات.",
-   "text_en": "According to the Information Manual, the easiest and safest way to move a 172 by hand is with a tow bar (ATA 09) attached to the nosewheel. On large ramps it is towed by a small tow vehicle through the same bar or a suitable adapter.\n\nNever push on the control surfaces or the stabilizers to move the aircraft, nor on the propeller blade tips. If you need to raise the nose to turn the aircraft in place, press down on the tailcone at the bulkhead the manual specifies, not on the horizontal stabilizer, as you saw in lesson E021.\n\nBefore any towing, remove the rudder gust lock (ATA 10) if it is installed, because the rudder is linked to the nosewheel steering: the lock resists the wheel as it turns, so the lock or the linkage gets damaged."
+   "text_en": "According to the Information Manual, the easiest and safest way to move a 172 by hand is with a tow bar attached to the nosewheel. On large ramps it is towed by a small tow vehicle through the same bar or a suitable adapter.\n\nNever push on the control surfaces or the stabilizers to move the aircraft, nor on the propeller blade tips. If you need to raise the nose to turn the aircraft in place, press down on the tailcone at the bulkhead the manual specifies, not on the horizontal stabilizer, as you saw in lesson E021.\n\nBefore any towing, remove the rudder gust lock (ATA 10) if it is installed, because the rudder is linked to the nosewheel steering: the lock resists the wheel as it turns, so the lock or the linkage gets damaged."
   },
   {
    "type": "text",
@@ -77,9 +77,9 @@
    ],
    "items_en": [
     "Appoint a single tow leader, and agree on the signals before starting; a stop signal from any member must be obeyed immediately.",
-    "Post a wing walker (ATA 09) at each wingtip, and a tail watcher in tight spaces.",
+    "Post a wing walker at each wingtip, and a tail watcher in tight spaces.",
     "A qualified person sits in the cabin to apply the brakes when asked, with the parking brake released.",
-    "Make sure the wheel chocks (ATA 09) are removed before moving, and that the team has them ready to secure the aircraft afterward.",
+    "Make sure the wheel chocks are removed before moving, and that the team has them ready to secure the aircraft afterward.",
     "Tow at walking speed; no one stands between the nosewheel and the vehicle, and no one rides on the bar.",
     "Watch the nosewheel turning limit in every turn.",
     "After stopping: place the chocks, set the parking brake or tie the aircraft down, then remove the tow bar immediately."
@@ -114,7 +114,7 @@
    "heading": "التحريك بالمحرك والإشارات",
    "heading_en": "Moving under power and signals",
    "text": "قد يحتاج فني الصيانة إلى تحريك الطائرة بمحركها لتجربة أو نقل، وهذا لا يجوز إلا لمن تخوّله منشأته ويعرف الطائرة وإجراءات المطار. وعلى الساحة يُستعمل التوجيه بالإشارات (Marshalling, ATA 09)، أي إشارات يد موحدة بين الموجّه على الأرض ومن في المقصورة، مثل التقدم والتوقف والانعطاف وقطع المحرك. تعلّمها من مرجعها، ولا تخترع إشارة جديدة؛ الإشارة غير المفهومة أسوأ من عدمها.",
-   "text_en": "A maintenance technician may need to move the aircraft under its own power for a test or a repositioning, and this is permitted only for someone authorized by their facility who knows the aircraft and the airport procedures. On the ramp, marshalling (ATA 09) is used: standard hand signals between the marshaller on the ground and the person in the cockpit, such as move ahead, stop, turn and cut the engine. Learn them from the reference that defines them, and do not invent a new signal; a signal that is not understood is worse than none."
+   "text_en": "A maintenance technician may need to move the aircraft under its own power for a test or a repositioning, and this is permitted only for someone authorized by their facility who knows the aircraft and the airport procedures. On the ramp, marshalling is used: standard hand signals between the marshaller on the ground and the person in the cockpit, such as move ahead, stop, turn and cut the engine. Learn them from the reference that defines them, and do not invent a new signal; a signal that is not understood is worse than none."
   },
   {
    "type": "check",

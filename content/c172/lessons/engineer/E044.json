@@ -71,12 +71,12 @@
    "items_en": [
     "Clean the area and determine the full extent of the damage, including the ribs and stringers under the skin.",
     "Cut out the damaged area to a regular shape with rounded corners, and stop any crack by stop drilling (ATA 51) or remove it by cutting.",
-    "Design the patch or doubler (ATA 51) from the data: the material, the thickness, the number and diameter of the rivets, the edge distance (ATA 20) and the rivet pitch (ATA 20). We do not give the values here.",
-    "Lay out the rivet rows, drill pilot holes, hold the pieces with Cleco temporary fasteners (ATA 51) as you drill, then enlarge the holes to the final diameter.",
+    "Design the patch or doubler from the data: the material, the thickness, the number and diameter of the rivets, the edge distance (ATA 20) and the rivet pitch. We do not give the values here.",
+    "Lay out the rivet rows, drill pilot holes, hold the pieces with Cleco temporary fasteners as you drill, then enlarge the holes to the final diameter.",
     "Deburr the edges of the holes, and remove the chips from between the sheets.",
-    "For flush rivets, use countersinking (ATA 51) in the thick sheet or dimpling (ATA 51) in the thin sheet, according to the reference.",
+    "For flush rivets, use countersinking in the thick sheet or dimpling in the thin sheet, according to the reference.",
     "Protect the faying surfaces with the conversion coating and primer the manual specifies.",
-    "Rivet with a rivet gun and a bucking bar (ATA 51), then inspect every shop head (ATA 20).",
+    "Rivet with a rivet gun and a bucking bar, then inspect every shop head.",
     "Record the repair in the maintenance record, and on the required form if it is a major repair."
    ]
   },
@@ -85,7 +85,7 @@
    "heading": "تشكيل القطع",
    "heading_en": "Forming the parts",
    "text": "إن احتاج الإصلاح زاوية أو قناة مثنية، فاحسب الشكل المسطح قبل القص. سماح الثني (Bend allowance, ATA 51) هو طول المعدن الذي يستهلكه الانحناء نفسه، ويعتمد على زاوية الثني ونصف قطره وسماكة المعدن. وأصغر نصف قطر للثني (Minimum bend radius, ATA 51) يحدده نوع السبيكة وحالتها وسماكتها؛ إن ثنيت أضيق منه تشقق المعدن على الحافة الخارجية، أحياناً دون أن يظهر الشق إلا لاحقاً. القيم في جداول المرجع.",
-   "text_en": "If the repair needs a bent angle or channel, calculate the flat pattern before cutting. Bend allowance (ATA 51) is the length of metal consumed by the bend itself, and it depends on the bend angle, the bend radius and the metal thickness. The minimum bend radius (ATA 51) is set by the type of alloy, its temper and its thickness; if you bend tighter than that, the metal cracks on the outside edge, sometimes without the crack showing until later. The values are in the reference tables."
+   "text_en": "If the repair needs a bent angle or channel, calculate the flat pattern before cutting. Bend allowance is the length of metal consumed by the bend itself, and it depends on the bend angle, the bend radius and the metal thickness. The minimum bend radius is set by the type of alloy, its temper and its thickness; if you bend tighter than that, the metal cracks on the outside edge, sometimes without the crack showing until later. The values are in the reference tables."
   },
   {
    "type": "show3d",

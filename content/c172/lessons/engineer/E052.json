@@ -31,14 +31,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "في الفحص السنوي مرّر فني قطعة قماش على كابل دفة الارتفاع في مخروط الذيل، فعلق القماش عند بكرة (Pulley, ATA 27). هناك وجد أسلاكاً رفيعة مقطوعة لا تُرى بالعين بسهولة. الكابل لا ينقطع فجأة عادة؛ يضعف سلكاً بعد سلك حيث ينثني ويحتك. فحص كابل التحكم (Control cable, ATA 27) بطريقة منظمة يكشف الضعف قبل أن يصير انقطاعاً.",
-   "text_en": "During the annual inspection, a technician ran a cloth along the elevator cable in the tailcone, and the cloth snagged at a pulley (ATA 27). There he found fine broken wires that are not easy to see with the eye. A cable does not usually break suddenly; it weakens wire by wire where it bends and rubs. Inspecting the control cable (ATA 27) in a systematic way finds the weakness before it becomes a break."
+   "text_en": "During the annual inspection, a technician ran a cloth along the elevator cable in the tailcone, and the cloth snagged at a pulley (ATA 27). There he found fine broken wires that are not easy to see with the eye. A cable does not usually break suddenly; it weakens wire by wire where it bends and rubs. Inspecting the control cable in a systematic way finds the weakness before it becomes a break."
   },
   {
    "type": "text",
    "heading": "المرجع",
    "heading_en": "The reference",
    "text": "تعطي النشرة الاستشارية AC 43.13-1B في فصلها السابع، في القسم الخاص بكابلات التحكم ووصلات الشد (Turnbuckle, ATA 27)، طرقاً مقبولة لفحص الكابلات والبكرات ووصلات الشد وتأمينها، ويكمّلها كتاب هيكل الطائرة في فصله الثاني. وهي بيانات مقبولة (Acceptable data) تُستعمل حين لا يعطي دليل الصيانة المعتمد للطائرة تعليمات أخرى. حدود رفض الكابل، أي عدد الأسلاك المقطوعة المسموح ومقدار التآكل، موجودة فيها وفي دليل الصيانة، فارجع إليها ولا تقدّر.",
-   "text_en": "Advisory Circular AC 43.13-1B, in its seventh chapter, in the section on control cables and turnbuckles (ATA 27), gives acceptable methods for inspecting cables, pulleys and turnbuckles and for safetying them, and the second chapter of the Airframe Handbook complements it. It is acceptable data, used when the airplane's approved maintenance manual gives no other instructions. The cable rejection limits, that is the permitted number of broken wires and the amount of wear, are in it and in the maintenance manual, so refer to them and do not estimate."
+   "text_en": "Advisory Circular AC 43.13-1B, in its seventh chapter, in the section on control cables and turnbuckles, gives acceptable methods for inspecting cables, pulleys and turnbuckles and for safetying them, and the second chapter of the Airframe Handbook complements it. It is acceptable data, used when the airplane's approved maintenance manual gives no other instructions. The cable rejection limits, that is the permitted number of broken wires and the amount of wear, are in it and in the maintenance manual, so refer to them and do not estimate."
   },
   {
    "type": "steps",
@@ -58,7 +58,7 @@
     "Gently bend the cable at suspect spots; bending exposes the ends of broken wires.",
     "Look for external wear: flattened, shiny wires where the cable rubs against a pulley, a fairlead or the structure.",
     "Look for corrosion, that is rust, especially in damp places such as the bottom of the tailcone. Internal rust can hide between the strands, so if in doubt, use the method the reference describes for checking the inside of the cable.",
-    "Inspect the swaged terminal (ATA 27): no cracks, no slipping of the cable out of it, and no rust where the cable enters it."
+    "Inspect the swaged terminal: no cracks, no slipping of the cable out of it, and no rust where the cable enters it."
    ]
   },
   {
@@ -84,7 +84,7 @@
    "heading": "وصلة الشد",
    "heading_en": "The turnbuckle",
    "text": "وصلة الشد أسطوانة بلولب يميني في طرف ويساري في الآخر، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان فيتغير شد الكابل (Cable tension).\n\nبعد الضبط تُفحص نقطتان. الأولى: دخول اللولب. يجب أن يدخل اللولب في الأسطوانة بما يكفي من الجهتين، وألا يظهر خارجها أكثر مما يسمح به المرجع. الثانية: التأمين. تُؤمَّن الوصلة إما بسلك الأمان (Safety wire, ATA 20) بطريقة اللف التي يصفها المرجع، مع لف الطرفين حول ساق الطرف الملولب، وإما بمشبك قفل وصلة الشد (Locking clip, ATA 27) يدخل في مجرى الأسطوانة والطرف معاً. سلك الأمان لا يُعاد استعماله، والمشبك يُفحص أنه داخل في مكانه كاملاً.",
-   "text_en": "A turnbuckle is a barrel with a right-hand thread at one end and a left-hand thread at the other, and the barrel carries a mark that identifies the left-hand end. Turning the barrel draws the two terminals together or moves them apart, which changes the cable tension.\n\nAfter adjustment, two points are checked. First: thread engagement. The threads must enter the barrel far enough at both ends, and no more thread may show outside it than the reference allows. Second: safetying. The turnbuckle is secured either with safety wire (ATA 20), using the wrapping method the reference describes, with both ends wrapped around the shank of the threaded terminal, or with a turnbuckle locking clip (ATA 27) that fits into the groove of the barrel and of the terminal together. Safety wire is never reused, and the clip is checked to be fully seated."
+   "text_en": "A turnbuckle is a barrel with a right-hand thread at one end and a left-hand thread at the other, and the barrel carries a mark that identifies the left-hand end. Turning the barrel draws the two terminals together or moves them apart, which changes the cable tension.\n\nAfter adjustment, two points are checked. First: thread engagement. The threads must enter the barrel far enough at both ends, and no more thread may show outside it than the reference allows. Second: safetying. The turnbuckle is secured either with safety wire (ATA 20), using the wrapping method the reference describes, with both ends wrapped around the shank of the threaded terminal, or with a turnbuckle locking clip that fits into the groove of the barrel and of the terminal together. Safety wire is never reused, and the clip is checked to be fully seated."
   },
   {
    "type": "callout",

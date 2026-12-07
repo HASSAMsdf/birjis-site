@@ -41,7 +41,7 @@
    "heading": "الأجزاء",
    "heading_en": "The parts",
    "text": "يخرج العادم من منفذ كل أسطوانة إلى أنبوب العادم الصاعد (Exhaust riser, ATA 78)، وتلتقي الأنابيب عند كاتم الصوت (Muffler) أسفل المحرك، ثم يخرج الغاز من أنبوب العادم الخلفي تحت غطاء المحرك. حول الكاتم غلاف التسخين: هواء خارجي يمر بين الغلاف وجدار الكاتم فيسخن، ثم يذهب إلى المقصورة، كما في الدرس E081.\n\nفي الوصلات حشيات ومشابك، وقد توجد وصلات منزلقة (Slip joint, ATA 78) تسمح للأنابيب بالتمدد مع الحرارة. وداخل الكاتم حواجز ومخاريط تكسر الصوت، وهي أيضاً تتعرض للحرارة والتعب.",
-   "text_en": "Exhaust leaves the port of each cylinder into an exhaust riser (ATA 78), and the risers meet at the muffler below the engine; the gas then exits through the exhaust tailpipe under the engine cowling. Around the muffler is the heat shroud: outside air passes between the shroud and the muffler wall, is heated, and then goes to the cabin, as in lesson E081.\n\nThe joints have gaskets and clamps, and there may be slip joints (ATA 78) that let the pipes expand with heat. Inside the muffler are baffles and cones that break up the sound, and they too are exposed to heat and fatigue."
+   "text_en": "Exhaust leaves the port of each cylinder into an exhaust riser, and the risers meet at the muffler below the engine; the gas then exits through the exhaust tailpipe under the engine cowling. Around the muffler is the heat shroud: outside air passes between the shroud and the muffler wall, is heated, and then goes to the cabin, as in lesson E081.\n\nThe joints have gaskets and clamps, and there may be slip joints that let the pipes expand with heat. Inside the muffler are baffles and cones that break up the sound, and they too are exposed to heat and fatigue."
   },
   {
    "type": "show3d",
@@ -91,7 +91,7 @@
     "Look for light gray deposits or soot around joints and flanges; they are the trace of escaping gas.",
     "Inspect the gaskets and nuts at the cylinder ports, the clamps and slip joints, and the mounting brackets.",
     "Look inside the muffler through the tailpipe with a light or a borescope for loose baffles.",
-    "If the manual calls for an exhaust system pressure leak test (ATA 78), its method and pressure come from the manual: low-pressure air is pushed into the system and the joints are coated with soap solution, so bubbles appear where there is a leak.",
+    "If the manual calls for an exhaust system pressure leak test, its method and pressure come from the manual: low-pressure air is pushed into the system and the joints are coated with soap solution, so bubbles appear where there is a leak.",
     "Inspect everything around the exhaust for signs of heat: the wiring, the hoses, the baffle seals and the engine cowling."
    ]
   },
