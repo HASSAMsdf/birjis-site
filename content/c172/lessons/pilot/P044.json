@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "يقرأ الطيار في نشرة المطار أن الريح ليست بعيدة عن اتجاه المدرج، فيطمئن. لكنها في الحقيقة تأتي بزاوية كبيرة، ومعها هبّات. على الاقتراب النهائي تنجرف الطائرة جانباً، وعند الملامسة تنحرف المقدمة نحو حافة المدرج.\n\nكثير من حوادث فقد السيطرة على المدرج سببها ريح مستعرضة لم تُحسب أو لم تُصحَّح. يشرح PHAK في الفصل الحادي عشر حساب مكوّنات الريح، ويشرح AFH في الفصل التاسع أسلوب الاقتراب والهبوط بها.",
-   "text_en": "The pilot reads in the airport report that the wind is not far from the runway heading, and feels reassured. But in reality it is coming at a large angle, with gusts. On final approach the airplane drifts sideways, and at touchdown the nose swings toward the edge of the runway.\n\nMany runway loss-of-control accidents are caused by a crosswind that was not calculated or not corrected for. The PHAK explains how to calculate wind components in its eleventh chapter, and the AFH explains crosswind approach and landing technique in its ninth chapter."
+   "text_en": "The pilot reads in the airport weather report that the wind is not far from the runway heading, and feels reassured. But in reality it is coming at a large angle, with gusts. On final approach the airplane drifts sideways, and at touchdown the nose swings toward the edge of the runway.\n\nMany runway loss-of-control accidents are caused by a crosswind that was not calculated or not corrected for. The PHAK explains how to calculate wind components in its eleventh chapter, and the AFH explains crosswind approach and landing technique in its ninth chapter."
   },
   {
    "type": "text",
@@ -56,7 +56,7 @@
    "heading": "على الأرض: الدرج والإقلاع",
    "heading_en": "On the ground: taxi and takeoff",
    "text": "الطائرة ذات الجناح العلوي تميل إلى أن تدير مقدمتها نحو الريح (Weathervaning) لأن مساحة الذيل الجانبية كبيرة، وقد ترفع الريح الجناح المواجه لها. في الدرج اضبط أدوات التحكم حسب جهة الريح: مع ريح أمامية جانبية أدر عجلة التحكم نحو الريح، ومع ريح خلفية جانبية أدرها بعيداً عن الريح وادفعها للأمام.\n\nفي بدء الإقلاع أدر الجنيحات (Aileron) كاملة نحو الريح، ثم أنقصها تدريجياً كلما زادت السرعة وصار للجنيحات أثر أكبر، واستعمل الدواسات لتبقى على خط الوسط. بعد مغادرة الأرض ستنجرف الطائرة مع الريح، فاتخذ زاوية تصحيح لتبقى على امتداد المدرج.",
-   "text_en": "A high-wing airplane tends to turn its nose into the wind (weathervaning) because the side area of the tail is large, and the wind can lift the wing that faces it. When taxiing, position the flight controls according to the wind's direction: with a quartering headwind, turn the control wheel into the wind; with a quartering tailwind, turn it away from the wind and push it forward.\n\nAt the start of the takeoff roll, turn the ailerons fully into the wind, then reduce the input gradually as the speed increases and the ailerons become more effective, and use the rudder pedals to stay on the centerline. After liftoff the airplane will drift with the wind, so set up a wind correction angle to stay aligned with the extended runway centerline."
+   "text_en": "A high-wing airplane tends to turn its nose into the wind (weathervaning) because the side area of the tail is large, and the wind can lift the upwind wing. When taxiing, position the flight controls according to the wind's direction: with a quartering headwind, turn the control wheel into the wind; with a quartering tailwind, turn it away from the wind and push it forward.\n\nAt the start of the takeoff roll, hold full aileron into the wind, then reduce it gradually as the speed increases and the ailerons become more effective, and use the rudder pedals to stay on the centerline. After liftoff the airplane will drift with the wind, so set up a wind correction angle to stay aligned with the extended runway centerline."
   },
   {
    "type": "show3d",
@@ -95,14 +95,14 @@
    "title": "الهبّات والحدود الشخصية",
    "title_en": "Gusts and personal limits",
    "text": "مع الهبّات يوصي AFH بزيادة سرعة الاقتراب بجزء من فرق الهبّات (Gust factor)، أي الفرق بين الهبّة والريح الثابتة، ويذكر كثير من المدربين نصف هذا الفرق. وفي ريح مستعرضة قوية يستعمل بعض الطيارين قلابات (Flaps) أقل من {{fact:flaps.setting_30}} ليحسّنوا التحكم، ويفضلون ما يوصي به دليل طائرتهم. ضع لنفسك حداً شخصياً للمكوّن المستعرض وللهبّات، ولا ترفعه إلا بعد تدريب مع مدرّب. وإذا تجاوزت الريح حدك فاختر مدرجاً آخر يواجهها أو مطاراً بديلاً قبل الإقلاع، لا على الاقتراب.",
-   "text_en": "With gusts, the AFH recommends increasing the approach speed by part of the gust factor, that is, the difference between the gust and the steady wind, and many instructors cite half of that difference. In a strong crosswind, some pilots use less flap than {{fact:flaps.setting_30}} to improve control, and favor what their airplane's manual recommends. Set yourself a personal limit for the crosswind component and for gusts, and raise it only after training with an instructor. If the wind exceeds your limit, choose another runway that faces into it or an alternate airport before takeoff, not on the approach."
+   "text_en": "With gusts, the AFH recommends increasing the approach speed by part of the gust factor, that is, the difference between the gust and the steady wind, and many instructors use half of that difference. In a strong crosswind, some pilots use a flap setting of less than {{fact:flaps.setting_30}} to improve control, while giving priority to what their airplane's manual recommends. Set yourself a personal limit for the crosswind component and for gusts, and raise it only after training with an instructor. If the wind exceeds your limit, choose another runway that faces into it or an alternate airport before takeoff, not on the approach."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "الاكتفاء بسرعة الريح دون حساب الزاوية. واعتبار القيمة المثبتة حداً آمناً لكل طيار. وإبقاء زاوية التصحيح حتى الملامسة. وترك إدارة الجنيحات بعد الملامسة فيرتفع الجناح المواجه للريح. وزيادة سرعة الاقتراب كثيراً دون سبب، فيطول الطفو وتطول مسافة الهبوط.",
-   "text_en": "Looking only at the wind speed without working out the angle. Treating the demonstrated value as a safe limit for every pilot. Holding the crab angle all the way to touchdown. Releasing the aileron input after touchdown so the upwind wing rises. And adding a lot of approach speed for no reason, so the float gets longer and the landing distance gets longer."
+   "text_en": "Looking only at the wind speed without working out the angle. Treating the demonstrated value as a safe limit for every pilot. Holding the crab angle all the way to touchdown. Releasing the aileron input after touchdown so the upwind wing rises. And adding a lot of approach speed for no reason, so the float and the landing distance both get longer."
   },
   {
    "type": "check",
@@ -181,7 +181,7 @@
    "choices_en": [
     "A legal limit above which landing is prohibited",
     "The maximum wind the airplane's structure can withstand",
-    "A value that test pilots flew safely during certification; it is not an operating limit",
+    "A value at which test pilots flew safely during certification; it is not an operating limit",
     "The value every student should train at on their first flight"
    ],
    "answer": 2,

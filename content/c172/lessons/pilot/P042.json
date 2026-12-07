@@ -43,7 +43,7 @@
    "heading": "جدول الهبوط: ماذا يقول وماذا يفترض",
    "heading_en": "The landing chart: what it says and what it assumes",
    "text": "في القسم 5 من دليل المعلومات جدول أداء (Performance chart) للهبوط القصير. صفوفه للارتفاع الضغطي (Pressure altitude) وأعمدته لدرجة الحرارة، وفي كل خانة رقمان: الدرج بعد الهبوط (Landing roll) على الأرض، ومسافة الهبوط الكلية (Total landing distance) من لحظة عبور عائق مرجعي يحدده الجدول حتى التوقف التام.\n\nالأرقام صحيحة فقط بشروط الجدول المكتوبة فوقه وتحته. في 172S يفترض الجدول عادة: أسلوب الهبوط القصير، والقلابات على {{fact:flaps.setting_30}}، وإغلاق القدرة، وفرملة قوية، ومدرجاً معبّداً مستوياً جافاً بلا ريح، والوزن الأقصى للهبوط {{fact:weight.max_takeoff_landing}}. وتحت الجدول ملاحظات تصحيح للريح الأمامية والخلفية والمدرج العشبي الجاف. طبّقها كما هي، ولا تخترع نسباً من عندك.\n\nلاحظ أن الجدول لا يعطيك تصحيحاً للمدرج المبتل. هنا يتوقف الجدول ويبدأ حكمك أنت.",
-   "text_en": "Section 5 of the Information Manual contains a performance chart for short-field landing. Its rows are for pressure altitude and its columns for temperature, and each cell holds two numbers: the landing roll on the ground, and the total landing distance from the moment you cross a reference obstacle that the chart specifies until a full stop.\n\nThe numbers are valid only under the chart's conditions written above and below it. In the 172S the chart typically assumes: the short-field landing technique, flaps at {{fact:flaps.setting_30}}, power off, maximum braking, a paved, level, dry runway with no wind, and the maximum landing weight of {{fact:weight.max_takeoff_landing}}. Below the chart are correction notes for headwind, tailwind and a dry grass runway. Apply them exactly as written, and do not invent percentages of your own.\n\nNote that the chart gives you no correction for a wet runway. This is where the chart stops and your own judgment begins."
+   "text_en": "Section 5 of the Information Manual contains a performance chart for short-field landing. Its rows are for pressure altitude and its columns for temperature, and each cell holds two numbers: the landing roll on the ground, and the total landing distance from the moment you cross a reference obstacle that the chart specifies until a full stop.\n\nThe numbers are valid only under the chart's conditions written above and below it. In the 172S the chart typically assumes: the short-field landing technique, flaps at {{fact:flaps.setting_30}}, power off, heavy braking, a paved, level, dry runway with no wind, and the maximum landing weight of {{fact:weight.max_takeoff_landing}}. Below the chart are correction notes for headwind, tailwind and a dry grass runway. Apply them exactly as written, and do not invent percentages of your own.\n\nNote that the chart gives you no correction for a wet runway. This is where the chart stops and your own judgment begins."
   },
   {
    "type": "steps",
@@ -108,14 +108,14 @@
    "title": "قرر قبل أن تحتاج القرار",
    "title_en": "Decide before you need the decision",
    "text": "حدد قبل الاقتراب نقطة على المدرج: إن لم تلمس الأرض قبلها بالسرعة الصحيحة فأعد المحاولة (Go-around) فوراً بكامل القدرة، ثم خفف القلابات تدريجياً حسب الدليل. سرعة الهبوط المرفوض في دليل المعلومات {{fact:speed.balked_landing}}. إعادة المحاولة (Go-around) المبكرة قرار ناجح، لا فشل. ولا تهبط بريح مستعرضة تفوق قدرتك، وتذكّر أن أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind velocity) {{fact:wind.max_demo_xwind}} ليست حداً بل قيمة اختُبرت.",
-   "text_en": "Before the approach, pick a point on the runway: if you have not touched down before it at the correct speed, go around immediately at full power, then retract the flaps gradually according to the manual. The balked landing speed in the Information Manual is {{fact:speed.balked_landing}}. An early go-around is a successful decision, not a failure. And do not land in a crosswind beyond your ability; remember that the maximum demonstrated crosswind velocity of {{fact:wind.max_demo_xwind}} is not a limit but a tested value."
+   "text_en": "Before the approach, pick a point on the runway: if you have not touched down before it at the correct speed, go around immediately at full power, then retract the flaps gradually according to the manual. The balked landing speed in the Information Manual is {{fact:speed.balked_landing}}. An early go-around is a successful decision, not a failure. And do not land in a crosswind beyond your ability; remember that the maximum demonstrated crosswind velocity of {{fact:wind.max_demo_xwind}} is not a limit but a value demonstrated in testing."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "مقارنة مسافة الدرج وحدها بطول المدرج ونسيان المسافة الكلية فوق العائق. واستعمال أرقام الجدول مع اقتراب سريع أو قلابات مختلفة عن شروطه. وتجاهل الريح الخلفية الخفيفة. ونسيان أن المدرج المبتل لا تصحيح له في الجدول. والإصرار على الهبوط بعد تجاوز نقطة القرار. وحساب الوزن عند الإقلاع لا عند الوصول، والصحيح استعمال وزن الوصول المتوقع، وإن شككت فاستعمل الأثقل.",
-   "text_en": "Comparing only the landing roll with the runway length and forgetting the total distance over the obstacle. Using the chart's numbers with a fast approach or with flaps different from its conditions. Ignoring a light tailwind. Forgetting that the chart has no correction for a wet runway. Insisting on landing after passing the decision point. And calculating the weight at takeoff rather than on arrival: the correct approach is to use the expected arrival weight, and if in doubt, use the heavier one."
+   "text_en": "Comparing only the landing roll with the runway length and forgetting the total distance over the obstacle. Using the chart's numbers with a fast approach or with flaps different from its conditions. Ignoring a light tailwind. Forgetting that the chart has no correction for a wet runway. Insisting on landing after passing the decision point. And calculating the weight at takeoff rather than on arrival: the right way is to use the expected arrival weight, and if in doubt, use the heavier one."
   },
   {
    "type": "check",
@@ -207,7 +207,7 @@
   },
   {
    "q_ar": "تقارن نتيجة جدول الهبوط بطول المدرج. أي رقم تقارن، وبأي طول؟",
-   "q_en": "You compare the landing chart's result with the runway length. Which number do you compare, and with which length?",
+   "q_en": "You compare the landing chart's result with the runway length. Which number do you compare, and against which length?",
    "choices_ar": [
     "الدرج على الأرض بطول المدرج الكامل المكتوب",
     "الدرج على الأرض بنصف طول المدرج",
@@ -215,10 +215,10 @@
     "المسافة الكلية بالطول المتاح للهبوط بعد العتبة، مع هامش إضافي"
    ],
    "choices_en": [
-    "The ground roll, with the full published runway length",
-    "The ground roll, with half the runway length",
-    "The total distance, with the full runway length even if the threshold is displaced",
-    "The total distance, with the length available for landing beyond the threshold, plus an extra margin"
+    "The ground roll, against the full published runway length",
+    "The ground roll, against half the runway length",
+    "The total distance, against the full runway length even if the threshold is displaced",
+    "The total distance, against the landing length available beyond the threshold, plus an extra margin"
    ],
    "answer": 3,
    "explain_ar": "المسافة الكلية تشمل عبور العائق والطفو والدرج، وهي ما يلزمك فعلاً. والمهم الطول المتاح للهبوط من العتبة، ثم تضيف هامشاً لأن الواقع أسوأ عادة من شروط الجدول.",

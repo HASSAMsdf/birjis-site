@@ -101,7 +101,7 @@
    "title": "داخل الحدود فقط",
    "title_en": "Within the limits only",
    "text": "حدود مركز الثقل (Center of gravity limits) ليست توصية. خارجها قد لا تكفي أدوات التحكم للخروج من موقف خطر، خصوصاً من الانهيار. وعلى الأرض، تحميل المقاعد الخلفية والأمتعة قبل الأمامية قد يُنزل الذيل إلى الأرض، فحمّل من الأمام أولاً.",
-   "text_en": "The center of gravity limits are not a recommendation. Outside them, the flight controls may not be enough to recover from a dangerous situation, especially a stall. And on the ground, loading the rear seats and the baggage before the front seats can tip the tail down onto the ground, so load from the front first."
+   "text_en": "The center of gravity limits are not a recommendation. Outside them, the flight controls may not be enough to recover from a dangerous situation, especially a stall. And on the ground, loading the rear seats and the baggage before the front seats can tip the airplane back onto its tail, so load from the front first."
   },
   {
    "type": "steps",
@@ -115,7 +115,7 @@
    ],
    "items_en": [
     "Calculate the center of gravity and see where it lies between the two limits, not just whether it is inside them.",
-    "Near the forward limit: expect a heavy nose in the flare, so hold the correct approach speed and enough trim.",
+    "Near the forward limit: expect a heavy nose in the flare, so hold the correct approach speed and use enough trim.",
     "Near the aft limit: expect light controls and a quick nose rise, so move the control wheel gently.",
     "In both cases, set the trim to the takeoff mark and watch your airspeed carefully near the stall."
    ]
@@ -224,8 +224,8 @@
    "choices_en": [
     "The nose rising very quickly",
     "Difficulty raising the nose enough, so the nosewheel touches the ground first",
-    "The airplane leaning to one side",
-    "The stall warning horn stopping working"
+    "The airplane rolling to one side",
+    "The stall warning horn ceasing to work"
    ],
    "answer": 1,
    "explain_ar": "مع مركز الثقل الأمامي والسرعة المنخفضة قد لا تكفي فاعلية دفة الارتفاع لرفع المقدمة إلى وضع التسوية الصحيح، فتهبط الطائرة على العجلة الأمامية.",

@@ -79,7 +79,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضبط الضغط وشريطا الارتفاع والسرعة والخليط وشريط المحرك",
-   "label_en": "Show in the cockpit: the barometric setting, the altitude and airspeed tapes, the mixture and the engine indication strip",
+   "label_en": "Show in the cockpit: the altimeter setting, the altitude and airspeed tapes, the mixture and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "crs_baro",
@@ -256,7 +256,7 @@
    ],
    "answer": 3,
    "explain_ar": "المحرك بلا شاحن يحرق ما تسمح به كتلة الهواء الداخلة، فإذا قلت الكثافة قلت الكتلة وقلت القدرة.",
-   "explain_en": "A normally aspirated engine burns what the incoming mass of air allows, so when the density decreases, the mass decreases and the power decreases."
+   "explain_en": "A normally aspirated engine can burn only as much fuel as the incoming mass of air allows, so when the density decreases, the air mass decreases and so does the power."
   },
   {
    "q_ar": "بماذا تُدخل عادةً جداول أداء الإقلاع في دليل 172S؟",

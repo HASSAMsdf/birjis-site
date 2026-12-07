@@ -79,14 +79,14 @@
    "heading": "الريح",
    "heading_en": "The wind",
    "text": "حلّل الريح بالنسبة إلى اتجاه المدرج. مكوّن الرياح الأمامية (Headwind component) يقصّر المسافة، والريح الخلفية تطيلها بسرعة، فتجنب الإقلاع معها إلا إذا لم يكن بد ودخلت تصحيحها. ومكوّن الرياح المستعرضة (Crosswind component) لا يقصّر المسافة، لكنه يحتاج تصحيحاً بالجنيحين ودفة الاتجاه.\n\nأقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) في دليل 172S هي {{fact:wind.max_demo_xwind}}. هذه قيمة اختُبرت بها الطائرة في الاعتماد، لا حد تشغيلي. ما فوقها يعتمد على مهارتك، فضع لنفسك حداً شخصياً أدنى منها ما دمت تتعلم.",
-   "text_en": "Resolve the wind relative to the runway direction. The headwind component shortens the distance, while a tailwind lengthens it quickly, so avoid taking off with one unless there is no alternative and you have applied its correction. The crosswind component does not shorten the distance, but it requires correction with the ailerons and rudder.\n\nThe maximum demonstrated crosswind velocity in the 172S manual is {{fact:wind.max_demo_xwind}}. This is a value the airplane was tested at during certification, not an operating limit. Above it, everything depends on your skill, so set yourself a lower personal limit while you are still learning."
+   "text_en": "Resolve the wind relative to the runway direction. The headwind component shortens the distance, while a tailwind lengthens it quickly, so avoid taking off with one unless there is no alternative and you have applied the chart's correction for it. The crosswind component does not shorten the distance, but it requires correction with the ailerons and rudder.\n\nThe maximum demonstrated crosswind velocity in the 172S manual is {{fact:wind.max_demo_xwind}}. This is the value at which the airplane was tested during certification, not an operating limit. Anything above it depends on your skill, so set yourself a lower personal limit while you are still learning."
   },
   {
    "type": "text",
    "heading": "الإقلاع من مدرج قصير",
    "heading_en": "Short-field takeoff",
    "text": "في الإقلاع من مدرج قصير (Short-field takeoff) يجب أن تحقق شروط الجدول لتحصل على أرقامه: القلابات على {{fact:flaps.setting_10}}، والفرامل مضغوطة، وكامل الخانق، والخليط حسب POH. قبل تحرير الفرامل راجع أن الدورات بكامل الخانق ضمن المدى الثابت {{fact:engine.static_rpm}}؛ فإن كانت أقل فالقدرة أقل مما يفترضه الجدول.\n\nارفع المقدمة بلطف عند سرعة الإقلاع التي يذكرها الدليل، واصعد بسرعة تجاوز العائق حتى تتجاوزه، ثم تسارع إلى سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} وارفع القلابات تدريجياً حسب POH. وللمقارنة، سرعة أفضل زاوية صعود بلا قلابات عند سطح البحر {{fact:speed.vx_sl}}، والصعود العادي {{fact:speed.climb_normal}}.",
-   "text_en": "In a short-field takeoff you must meet the chart's conditions to get its numbers: flaps at {{fact:flaps.setting_10}}, brakes held, full throttle, and the mixture set according to the POH. Before releasing the brakes, check that the full-throttle RPM is within the static range of {{fact:engine.static_rpm}}; if it is lower, the power is less than the chart assumes.\n\nRaise the nose gently at the takeoff speed that the manual states, and climb at the obstacle clearance speed until you clear the obstacle, then accelerate to the best rate-of-climb speed (VY), {{fact:speed.vy_sl}}, and retract the flaps gradually according to the POH. For comparison, the best angle-of-climb speed with flaps up at sea level is {{fact:speed.vx_sl}}, and a normal climb is {{fact:speed.climb_normal}}."
+   "text_en": "In a short-field takeoff you must meet the chart's conditions to get its numbers: flaps at {{fact:flaps.setting_10}}, brakes held, full throttle, and the mixture set according to the POH. Before releasing the brakes, check that the full-throttle RPM is within the static range of {{fact:engine.static_rpm}}; if it is lower, the power is less than the chart assumes.\n\nRaise the nose gently at the takeoff speed that the manual states, and climb at the obstacle clearance speed until you clear the obstacle, then accelerate to the best rate-of-climb speed (VY), {{fact:speed.vy_sl}}, and retract the flaps gradually according to the POH. For comparison, the best angle-of-climb speed with flaps up at sea level is {{fact:speed.vx_sl}}, and the normal climb speed is {{fact:speed.climb_normal}}."
   },
   {
    "type": "show3d",
@@ -232,7 +232,7 @@
    ],
    "choices_en": [
     "An operating limit that must never be exceeded under any conditions",
-    "The largest crosswind component the airplane was tested at during certification; it is not an operating limit",
+    "The largest crosswind component at which the airplane was tested during certification; it is not an operating limit",
     "The maximum total wind speed allowed for takeoff",
     "The maximum tailwind allowed"
    ],

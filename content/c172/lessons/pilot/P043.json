@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تتوقف محركات طائرات سليمة تماماً كل عام لسبب واحد: نفد الوقود، أو انقطع عن المحرك وفي الخزان وقود. في الحالتين تقريباً لم يكن هناك عطل، بل خطة ناقصة أو مراقبة غائبة.\n\nيشرح PHAK في الفصل الحادي عشر كيف تُقرأ جداول الصعود والطيران المستوي. وهذه الجداول، مع خطة وقود أمينة، هي ما يجعلك تهبط وفي خزاناتك احتياطي حقيقي، لا تقدير متفائل.",
-   "text_en": "Every year, the engines of perfectly sound airplanes stop for one reason: the fuel ran out, or it stopped reaching the engine while there was still fuel in the tank. In almost both cases there was no failure, only an incomplete plan or monitoring that was missing.\n\nThe PHAK explains in its eleventh chapter how to read the climb and cruise charts. These charts, together with an honest fuel plan, are what let you land with a real reserve in your tanks, not an optimistic estimate."
+   "text_en": "Every year, the engines of perfectly sound airplanes stop for one reason: the fuel ran out, or it stopped reaching the engine while there was still fuel in the tank. In both cases there was almost never a failure, only an incomplete plan or a lack of monitoring.\n\nThe PHAK explains in its eleventh chapter how to read the climb and cruise charts. These charts, together with an honest fuel plan, are what let you land with a real reserve in your tanks, not an optimistic estimate."
   },
   {
    "type": "text",
@@ -100,7 +100,7 @@
    "heading": "المراقبة أثناء الرحلة",
    "heading_en": "Monitoring during the flight",
    "text": "مجمّع الوقود (Fuel totalizer) في لوحة G1000 NXi-style لا يقيس ما في الخزانات؛ إنه يحسب المصروف من تدفق الوقود ويطرحه من الرقم الذي أدخلته أنت. فإن أدخلت رقماً خاطئاً كان كل ما يعرضه خاطئاً. لذلك تحقق من الوقود بعينك وبالمقياس قبل الرحلة، ثم اضبط المجمّع على الكمية الفعلية؛ للإعدادين الجاهزين قيمتان: {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة.\n\nأثناء الرحلة قارن ثلاثة أشياء عند كل نقطة مراجعة: الزمن الفعلي مقابل المخطط، والوقود الذي يعرضه المجمّع، وعدادات الخزانين.",
-   "text_en": "The fuel totalizer on the G1000 NXi-style panel does not measure what is in the tanks; it calculates the fuel used from the fuel flow and subtracts it from the number you entered yourself. If you entered a wrong number, everything it displays is wrong. So verify the fuel visually and with a gauge before the flight, then set the totalizer to the actual quantity; the two ready-made presets have two values: {{fact:fuel.totalizer_preset_full}} for full fuel and {{fact:fuel.totalizer_preset_reduced}} for the reduced level.\n\nDuring the flight, compare three things at every checkpoint: the actual time against the planned time, the fuel the totalizer shows, and the two tank gauges."
+   "text_en": "The fuel totalizer on the G1000 NXi-style panel does not measure what is in the tanks; it calculates the fuel used from the fuel flow and subtracts it from the number you entered yourself. If you entered a wrong number, everything it displays is wrong. So verify the fuel visually and with a gauge before the flight, then set the totalizer to the actual quantity; the two presets are {{fact:fuel.totalizer_preset_full}} for full fuel and {{fact:fuel.totalizer_preset_reduced}} for the reduced level.\n\nDuring the flight, compare three things at every checkpoint: the actual time against the planned time, the fuel the totalizer shows, and the two tank gauges."
   },
   {
    "type": "cockpit",
@@ -120,7 +120,7 @@
    "title": "قرار التحويل المبكر",
    "title_en": "The early diversion decision",
    "text": "إذا وصلت نقطة مراجعة متأخراً عن الخطة، أو كان الاستهلاك أعلى من المخطط، فأعد الحساب فوراً. إن لم تصل إلى وجهتك بالاحتياطي كاملاً فحوّل إلى مطار قريب للتزود بالوقود. الهبوط للتزود قرار رخيص؛ نفاد الوقود فوق أرض لا تعرفها قرار لا رجعة فيه.",
-   "text_en": "If you reach a checkpoint later than planned, or the fuel burn is higher than planned, recalculate immediately. If you cannot reach your destination with the full reserve intact, divert to a nearby airport to refuel. Landing to refuel is a cheap decision; running out of fuel over unfamiliar terrain is a decision with no way back."
+   "text_en": "If you reach a checkpoint later than planned, or the fuel burn is higher than planned, recalculate immediately. If you cannot reach your destination with the full reserve intact, divert to a nearby airport to refuel. Landing to refuel is a cheap decision; running out of fuel over unfamiliar terrain is a decision you cannot undo."
   },
   {
    "type": "text",
@@ -132,7 +132,7 @@
   {
    "type": "check",
    "q_ar": "خطتك تعطيك وقوداً يكفي بالاحتياطي القانوني بالضبط مع ريح أمامية متوقعة. في الطريق تجد الريح أقوى من التوقع. ما أول ما تفعله؟",
-   "q_en": "Your plan gives you exactly enough fuel for the legal reserve with an expected headwind. En route, you find the wind stronger than forecast. What is the first thing you do?",
+   "q_en": "Your plan, which accounts for a forecast headwind, gives you just enough fuel, with exactly the legal reserve. En route, you find the wind stronger than forecast. What is the first thing you do?",
    "a_ar": "أعيد حساب السرعة الأرضية والزمن الباقي والوقود اللازم. إن لم يبقَ الاحتياطي سليماً حتى الوجهة فأحوّل مبكراً إلى مطار للتزود بالوقود.",
    "a_en": "I recalculate the groundspeed, the remaining time and the fuel required. If the reserve will not remain intact all the way to the destination, I divert early to an airport to refuel."
   },
@@ -261,7 +261,7 @@
    ],
    "answer": 3,
    "explain_ar": "المجمّع يطرح المصروف من الرقم الذي أدخلته، فإن بدأ برقم أعلى من الحقيقة بقي متفائلاً طوال الرحلة. لذلك يُضبط على الكمية التي تحققت منها بعينك.",
-   "explain_en": "The totalizer subtracts the fuel used from the number you entered, so if it starts from a number higher than the truth, it stays optimistic for the whole flight. That is why it is set to the quantity you have verified with your own eyes."
+   "explain_en": "The totalizer subtracts the fuel used from the number you entered, so if it starts from a number higher than the actual quantity, it stays optimistic for the whole flight. That is why it is set to the quantity you have verified with your own eyes."
   },
   {
    "q_ar": "ما الوصف الصحيح للاحتياطي القانوني للطيران بالرؤية في نموذج FAA؟",
