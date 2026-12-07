@@ -6,7 +6,11 @@
  "order": 74,
  "title_ar": "مخطط نظام الوقود في 172S",
  "title_en": "172S fuel system layout",
- "ata": ["28", "28-10", "28-20"],
+ "ata": [
+  "28",
+  "28-10",
+  "28-20"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -15,48 +19,84 @@
   "أن يميّز بين الوقود الكلي والقابل للاستعمال وغير القابل، وبين الكمية المقيسة والكمية المحسوبة.",
   "أن يطبّق نقاط الفحص على طول المسار ويربط كل عرض بموضعه المحتمل."
  ],
+ "objectives_en": [
+  "Trace the fuel path in the 172S, in order, from the two wing tanks to the injection nozzles.",
+  "Explain the function of each component: the selector, the reservoir tank, the two pumps, the shutoff valve, the strainer and the vents.",
+  "Distinguish total, usable and unusable fuel, and a measured quantity from a calculated one.",
+  "Apply the inspection points along the path and link each symptom to its likely location."
+ ],
  "summary_ar": "خريطة نظام الوقود في سيسنا 172S للمهندس: الخزانان المدمجان والتهوية، والمسار عبر المنتقي والخزان الاحتياطي والمضخة الإضافية وصمام القطع والمصفاة ومضخة المحرك إلى وحدة الحقن والفوهات، ونقاط الفحص على الطريق.",
+ "summary_en": "A map of the Cessna 172S fuel system for the engineer: the two integral tanks and their venting, the path through the selector, the reservoir tank, the auxiliary pump, the shutoff valve, the strainer and the engine-driven pump to the injection unit and the nozzles, and the inspection points along the way.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا تحتاج الخريطة؟",
-   "text": "اشتكى طيار أن المحرك تعثر لحظة بعد الإقلاع ثم عاد. قد يكون الماء، أو تهوية مسدودة، أو منتقٍ لا يستقر في موضعه، أو مضخة تضعف. لا يستطيع المهندس أن يبحث في كل مكان معاً؛ يحتاج خريطة النظام في ذهنه ليعرف أين يبدأ. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر أنظمة الوقود عموماً، ويصف دليل المعلومات في القسم السابع نظام 172S، ونرتبهما هنا بكلماتنا."
+   "heading_en": "Why do you need the map?",
+   "text": "اشتكى طيار أن المحرك تعثر لحظة بعد الإقلاع ثم عاد. قد يكون الماء، أو تهوية مسدودة، أو منتقٍ لا يستقر في موضعه، أو مضخة تضعف. لا يستطيع المهندس أن يبحث في كل مكان معاً؛ يحتاج خريطة النظام في ذهنه ليعرف أين يبدأ. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر أنظمة الوقود عموماً، ويصف دليل المعلومات في القسم السابع نظام 172S، ونرتبهما هنا بكلماتنا.",
+   "text_en": "A pilot reported that the engine stumbled for a moment after takeoff and then recovered. It could be water, a blocked vent, a selector that does not settle in its position, or a weakening pump. The engineer cannot search everywhere at once; he needs the system map in his head to know where to start. Chapter Fourteen of the Airframe Handbook explains fuel systems in general, Section Seven of the Information Manual describes the 172S system, and here we put the two together in our own words."
   },
   {
    "type": "text",
    "heading": "الخزانان والتهوية",
-   "text": "في كل جناح خزان وقود مدمج (Integral fuel tank, ATA 28-10)، أي أن بنية الجناح نفسها مع مادة الإحكام تشكل الخزان. سعة كل خزان {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال. فالمجموع {{fact:fuel.total}}، والقابل للاستعمال {{fact:fuel.usable}}، ويبقى {{fact:fuel.unusable}} غير قابل للاستعمال (Unusable fuel) لا يصل إلى المحرك في كل الأوضاع. وفي فتحة التعبئة علامة للتعبئة المخفضة تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان.\n\nكل لتر يخرج من الخزان يجب أن يحل محله هواء. لذلك تهوية خزان الوقود (Fuel tank vent, ATA 28) جزء أساسي من النظام: أغطية تعبئة مهوّاة، وخط تهوية يبرز تحت الجناح الأيسر فيه صمام عدم رجوع، حسب الدرس P020. تهوية مسدودة بحشرة أو طين تُضعف التدفق حتى ينقطع."
+   "heading_en": "The two tanks and the vents",
+   "text": "في كل جناح خزان وقود مدمج (Integral fuel tank, ATA 28-10)، أي أن بنية الجناح نفسها مع مادة الإحكام تشكل الخزان. سعة كل خزان {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال. فالمجموع {{fact:fuel.total}}، والقابل للاستعمال {{fact:fuel.usable}}، ويبقى {{fact:fuel.unusable}} غير قابل للاستعمال (Unusable fuel) لا يصل إلى المحرك في كل الأوضاع. وفي فتحة التعبئة علامة للتعبئة المخفضة تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان.\n\nكل لتر يخرج من الخزان يجب أن يحل محله هواء. لذلك تهوية خزان الوقود (Fuel tank vent, ATA 28) جزء أساسي من النظام: أغطية تعبئة مهوّاة، وخط تهوية يبرز تحت الجناح الأيسر فيه صمام عدم رجوع، حسب الدرس P020. تهوية مسدودة بحشرة أو طين تُضعف التدفق حتى ينقطع.",
+   "text_en": "Each wing has an integral fuel tank (ATA 28-10): the wing structure itself, together with sealant, forms the tank. Each tank holds {{fact:fuel.per_tank}}, of which {{fact:fuel.usable_per_tank}} is usable. The total is therefore {{fact:fuel.total}}, the usable fuel is {{fact:fuel.usable}}, and {{fact:fuel.unusable}} remains as unusable fuel that does not reach the engine in every attitude. The filler opening also has a reduced-fuel mark that gives {{fact:fuel.reduced_usable_per_tank}} usable in each tank.\n\nEvery liter that leaves the tank must be replaced by air. That is why the fuel tank vent (ATA 28) is an essential part of the system: vented filler caps, and a vent line that protrudes under the left wing with a check valve in it, according to lesson P020. A vent blocked by an insect or mud weakens the flow until it stops."
   },
   {
    "type": "diagram",
    "diagram": "fuel_system_172s",
-   "caption": "مسار الوقود في 172S: من الخزانين إلى المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة التحكم بالوقود والهواء، فصمام التوزيع، فالفوهات."
+   "caption": "مسار الوقود في 172S: من الخزانين إلى المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة التحكم بالوقود والهواء، فصمام التوزيع، فالفوهات.",
+   "caption_en": "The 172S fuel path: from the two tanks to the selector, then the reservoir tank, the auxiliary pump, the shutoff valve, the strainer, the engine-driven pump, the fuel-air control unit, the distribution valve, and the nozzles."
   },
   {
    "type": "text",
    "heading": "المسار خطوة خطوة",
-   "text": "ينزل الوقود بالجاذبية من الخزانين إلى صمام انتقاء خزان الوقود (Fuel selector valve, ATA 28) بمواضعه الثلاثة: الأيسر والأيمن والاثنان معاً. ومنه إلى الخزان الاحتياطي الصغير (Fuel reservoir tank, ATA 28) تحت الأرضية، الذي يبقي المضخات مغمورة بالوقود.\n\nبعده المضخة الإضافية الكهربائية، ثم صمام قطع الوقود (Fuel shutoff valve, ATA 28) الذي يتحكم به مقبض أحمر في المنصة، ثم مصفاة الوقود (Fuel strainer, ATA 28) على الجدار الناري، وفيها شبكة تحجز الشوائب وحوض يجمع الماء وله صمام تصريف.\n\nثم المضخة التي يديرها المحرك، فوحدة التحكم بالوقود والهواء التي تقيس الوقود حسب الخانق والخليط، فصمام التوزيع فوق المحرك، ومنه خط إلى فوهة في كل أسطوانة. تفصيل المضخات في الدرس E076، والحقن في الدرس E077."
+   "heading_en": "The path step by step",
+   "text": "ينزل الوقود بالجاذبية من الخزانين إلى صمام انتقاء خزان الوقود (Fuel selector valve, ATA 28) بمواضعه الثلاثة: الأيسر والأيمن والاثنان معاً. ومنه إلى الخزان الاحتياطي الصغير (Fuel reservoir tank, ATA 28) تحت الأرضية، الذي يبقي المضخات مغمورة بالوقود.\n\nبعده المضخة الإضافية الكهربائية، ثم صمام قطع الوقود (Fuel shutoff valve, ATA 28) الذي يتحكم به مقبض أحمر في المنصة، ثم مصفاة الوقود (Fuel strainer, ATA 28) على الجدار الناري، وفيها شبكة تحجز الشوائب وحوض يجمع الماء وله صمام تصريف.\n\nثم المضخة التي يديرها المحرك، فوحدة التحكم بالوقود والهواء التي تقيس الوقود حسب الخانق والخليط، فصمام التوزيع فوق المحرك، ومنه خط إلى فوهة في كل أسطوانة. تفصيل المضخات في الدرس E076، والحقن في الدرس E077.",
+   "text_en": "Fuel flows by gravity from the two tanks to the fuel selector valve (ATA 28) with its three positions: LEFT, RIGHT and BOTH. From there it goes to the small fuel reservoir tank (ATA 28) under the floor, which keeps the pumps flooded with fuel.\n\nAfter it comes the electric auxiliary pump, then the fuel shutoff valve (ATA 28), controlled by a red knob on the pedestal, then the fuel strainer (ATA 28) on the firewall, which has a screen that traps contaminants and a bowl that collects water, with its own drain valve.\n\nThen comes the engine-driven pump, then the fuel-air control unit, which meters fuel according to throttle and mixture, then the distribution valve on top of the engine, and from it a line to a nozzle in each cylinder. The pumps are covered in detail in lesson E076, and injection in lesson E077."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: نظام الوقود كاملاً من الخزانين إلى الفوهات",
-   "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_selector_valve", "fuel_reservoir_tank", "aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"],
+   "label_en": "Show on the airplane: the complete fuel system from the two tanks to the nozzles",
+   "parts": [
+    "fuel_tank",
+    "fuel_filler_cap",
+    "fuel_vent_line",
+    "fuel_selector_valve",
+    "fuel_reservoir_tank",
+    "aux_fuel_pump",
+    "fuel_shutoff_valve",
+    "fuel_strainer",
+    "engine_fuel_pump",
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "المقيس والمحسوب",
-   "text": "في كل خزان مرسل كمية الوقود (Fuel quantity transmitter, ATA 28) يرسل إشارة إلى شريط مؤشرات المحرك فيعرض كمية كل خزان. هذه قراءة مقيسة لكنها تتأثر بوضع الطائرة. وفي خط الوقود مجس تدفق يعطي تدفق الوقود (Fuel flow, ATA 73). أما مجمّع الوقود (Fuel totalizer) فلا يقيس ما في الخزانين، بل يطرح المستهلك من رقم يُدخله الطيار. لذلك إن اشتكى طيار أن الكمية المعروضة لا توافق ما يراه، فالمشتبه مختلف: مرسل أو أسلاك أو معايرة للكمية، ومجس تدفق أو إدخال خاطئ للمجمّع."
+   "heading_en": "Measured and calculated",
+   "text": "في كل خزان مرسل كمية الوقود (Fuel quantity transmitter, ATA 28) يرسل إشارة إلى شريط مؤشرات المحرك فيعرض كمية كل خزان. هذه قراءة مقيسة لكنها تتأثر بوضع الطائرة. وفي خط الوقود مجس تدفق يعطي تدفق الوقود (Fuel flow, ATA 73). أما مجمّع الوقود (Fuel totalizer) فلا يقيس ما في الخزانين، بل يطرح المستهلك من رقم يُدخله الطيار. لذلك إن اشتكى طيار أن الكمية المعروضة لا توافق ما يراه، فالمشتبه مختلف: مرسل أو أسلاك أو معايرة للكمية، ومجس تدفق أو إدخال خاطئ للمجمّع.",
+   "text_en": "Each tank has a fuel quantity transmitter (ATA 28) that sends a signal to the engine indication strip, which displays the quantity in each tank. This is a measured reading, but it is affected by the airplane's attitude. A flow transducer in the fuel line provides fuel flow (ATA 73). The fuel totalizer, however, does not measure what is in the two tanks; it subtracts the fuel used from a number the pilot enters. So if a pilot complains that the displayed quantity does not match what he sees, the suspects are different: a transmitter, wiring or calibration for the quantity, and the flow transducer or a wrong entry for the totalizer."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: منتقي الوقود وصمام القطع وكمية الوقود وتدفقه في شريط المؤشرات",
+   "label_en": "Show in the cockpit: the fuel selector, the shutoff valve, and fuel quantity and fuel flow on the indication strip",
    "panel": "nxi",
-   "hotspots": ["fuel_selector", "fuel_shutoff_valve", "eis_strip"]
+   "hotspots": [
+    "fuel_selector",
+    "fuel_shutoff_valve",
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
    "title": "نقاط الفحص على طول المسار",
+   "title_en": "Inspection points along the path",
    "items": [
     "الخزانان: ابحث عن بقع زرقاء جافة عند البراشيم والوصلات تحت الجناح، فصبغة البنزين الجوي تبقى بعد تبخره وتدل على تسرب.",
     "الأغطية: حالة موانع التسرب وإحكام الإغلاق، فالغطاء المتسرب يُدخل ماء المطر.",
@@ -64,93 +104,204 @@
     "المنتقي وصمام القطع: حركة سلسة، ومواضع واضحة يستقر فيها المقبض، ولوحات إرشادية مقروءة.",
     "الخطوط والخراطيم: الاحتكاك والتشقق والتسرب عند الوصلات، والمسافة عن العادم.",
     "المصفاة: تُفتح وتُنظف شبكتها حسب جدول الصيانة، وتُعاد بحشوة جديدة ويُفحص تسربها."
+   ],
+   "items_en": [
+    "Tanks: look for dry blue stains at rivets and seams under the wing; the avgas dye remains after the fuel evaporates and indicates a leak.",
+    "Caps: the condition of the seals and a tight closure; a leaking cap lets rainwater in.",
+    "Vent: the line opening is open, clean and pointing in the correct direction.",
+    "Selector and shutoff valve: smooth movement, clear positions where the handle settles, and legible placards.",
+    "Lines and hoses: chafing, cracking and leaks at the fittings, and the clearance from the exhaust.",
+    "Strainer: opened and its screen cleaned according to the maintenance schedule, then reinstalled with a new gasket and checked for leaks."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "البخار أخطر من السائل",
-   "text": "قبل فتح أي جزء من النظام: المفتاح الرئيسي مطفأ، ولا شرر ولا لهب، والطائرة مؤرَّضة، ومطفأة قريبة، ووعاء لجمع الوقود. والعمل داخل الخزان المدمج أو إعادة إحكامه له إجراءات خاصة في دليل الصيانة، منها تفريغ الخزان وتهويته من البخار؛ لا تدخل يدك أو أداة كهربائية إليه بلا إجراء."
+   "title_en": "Vapor is more dangerous than liquid",
+   "text": "قبل فتح أي جزء من النظام: المفتاح الرئيسي مطفأ، ولا شرر ولا لهب، والطائرة مؤرَّضة، ومطفأة قريبة، ووعاء لجمع الوقود. والعمل داخل الخزان المدمج أو إعادة إحكامه له إجراءات خاصة في دليل الصيانة، منها تفريغ الخزان وتهويته من البخار؛ لا تدخل يدك أو أداة كهربائية إليه بلا إجراء.",
+   "text_en": "Before opening any part of the system: the master switch off, no sparks and no flames, the airplane grounded, a fire extinguisher nearby, and a container to catch the fuel. Working inside the integral tank or resealing it has special procedures in the maintenance manual, including draining the tank and purging it of vapor; do not put your hand or an electric tool inside it without a procedure."
   },
   {
    "type": "check",
    "q_ar": "المحرك تعثر في الطيران والمنتقي على BOTH، ولم يُعثر على ماء في العينات. أي جزأين في الخريطة تفحصهما مبكراً؟",
-   "a_ar": "تهوية الخزانين، لأن انسدادها يضعف التدفق رغم وجود الوقود، والمنتقي نفسه، لأنه قد لا يستقر في موضعه. ثم أتابع المسار نحو المضخات والمصفاة."
+   "q_en": "The engine stumbled in flight with the selector on BOTH, and no water was found in the samples. Which two parts of the map do you check first?",
+   "a_ar": "تهوية الخزانين، لأن انسدادها يضعف التدفق رغم وجود الوقود، والمنتقي نفسه، لأنه قد لا يستقر في موضعه. ثم أتابع المسار نحو المضخات والمصفاة.",
+   "a_en": "The tank vents, because a blockage weakens the flow even though fuel is present, and the selector itself, because it may not settle in its position. Then I follow the path toward the pumps and the strainer."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نظام الوقود في 172S خزانان مدمجان مهوّيان، ومسار ثابت الترتيب: المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة الحقن والتوزيع والفوهات. الكمية في الشاشة مقيسة بالمرسلات، والمجمّع حساب. احفظ هذه الخريطة، فهي نقطة البداية لكل عطل في الوقود."
+   "heading_en": "Summary",
+   "text": "نظام الوقود في 172S خزانان مدمجان مهوّيان، ومسار ثابت الترتيب: المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة الحقن والتوزيع والفوهات. الكمية في الشاشة مقيسة بالمرسلات، والمجمّع حساب. احفظ هذه الخريطة، فهي نقطة البداية لكل عطل في الوقود.",
+   "text_en": "The 172S fuel system is two vented integral tanks and a path in a fixed order: the selector, then the reservoir tank, the auxiliary pump, the shutoff valve, the strainer, the engine-driven pump, and then the injection unit, the distribution valve and the nozzles. The quantity on the display is measured by the transmitters; the totalizer is a calculation. Keep this map in mind: it is the starting point for every fuel fault."
   }
  ],
- "key_terms": ["integral_fuel_tank", "fuel_vent", "fuel_selector_valve", "fuel_reservoir_tank", "fuel_shutoff_valve", "fuel_strainer", "fuel_quantity_transmitter", "fuel_flow", "fuel_totalizer", "usable_fuel", "unusable_fuel", "fuel_starvation"],
- "facts_used": ["fuel.per_tank", "fuel.usable_per_tank", "fuel.total", "fuel.usable", "fuel.unusable", "fuel.reduced_usable_per_tank"],
- "parts": ["fuel_tank", "fuel_filler_cap", "fuel_vent_line", "fuel_sampler_drain", "fuel_selector_valve", "fuel_reservoir_tank", "aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer", "engine_fuel_pump", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"],
- "cockpit": ["fuel_selector", "fuel_shutoff_valve", "eis_strip", "fuel_qty_l_r"],
+ "key_terms": [
+  "integral_fuel_tank",
+  "fuel_vent",
+  "fuel_selector_valve",
+  "fuel_reservoir_tank",
+  "fuel_shutoff_valve",
+  "fuel_strainer",
+  "fuel_quantity_transmitter",
+  "fuel_flow",
+  "fuel_totalizer",
+  "usable_fuel",
+  "unusable_fuel",
+  "fuel_starvation"
+ ],
+ "facts_used": [
+  "fuel.per_tank",
+  "fuel.usable_per_tank",
+  "fuel.total",
+  "fuel.usable",
+  "fuel.unusable",
+  "fuel.reduced_usable_per_tank"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "fuel_vent_line",
+  "fuel_sampler_drain",
+  "fuel_selector_valve",
+  "fuel_reservoir_tank",
+  "aux_fuel_pump",
+  "fuel_shutoff_valve",
+  "fuel_strainer",
+  "engine_fuel_pump",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle"
+ ],
+ "cockpit": [
+  "fuel_selector",
+  "fuel_shutoff_valve",
+  "eis_strip",
+  "fuel_qty_l_r"
+ ],
  "quiz": [
   {
    "q_ar": "ما الترتيب الصحيح بعد صمام انتقاء الخزان في 172S؟",
+   "q_en": "What is the correct order after the fuel selector valve in the 172S?",
    "choices_ar": [
     "المصفاة، ثم صمام القطع، ثم الخزان الاحتياطي، ثم المضخة الإضافية",
     "مضخة المحرك، ثم الخزان الاحتياطي، ثم المصفاة",
     "الخزان الاحتياطي، ثم المضخة الإضافية، ثم صمام القطع، ثم المصفاة، ثم مضخة المحرك",
     "صمام التوزيع، ثم وحدة التحكم، ثم المصفاة"
    ],
+   "choices_en": [
+    "The strainer, then the shutoff valve, then the reservoir tank, then the auxiliary pump",
+    "The engine-driven pump, then the reservoir tank, then the strainer",
+    "The reservoir tank, then the auxiliary pump, then the shutoff valve, then the strainer, then the engine-driven pump",
+    "The distribution valve, then the control unit, then the strainer"
+   ],
    "answer": 2,
-   "explain_ar": "حسب دليل المعلومات: المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة التحكم، فصمام التوزيع، فالفوهات."
+   "explain_ar": "حسب دليل المعلومات: المنتقي، فالخزان الاحتياطي، فالمضخة الإضافية، فصمام القطع، فالمصفاة، فمضخة المحرك، فوحدة التحكم، فصمام التوزيع، فالفوهات.",
+   "explain_en": "According to the Information Manual: the selector, then the reservoir tank, the auxiliary pump, the shutoff valve, the strainer, the engine-driven pump, the control unit, the distribution valve, and the nozzles."
   },
   {
    "q_ar": "لماذا تُعد التهوية جزءاً أساسياً من نظام يعمل بالجاذبية؟",
+   "q_en": "Why is venting an essential part of a system that works by gravity?",
    "choices_ar": [
     "لأن الهواء يجب أن يدخل مكان الوقود الخارج، وإلا ضعف التدفق حتى ينقطع",
     "لأنها تبرّد الوقود",
     "لأنها تمنع الماء من الوصول إلى المصفاة",
     "لأنها تزيد ضغط مضخة المحرك"
    ],
+   "choices_en": [
+    "Because air must take the place of the fuel that leaves, or the flow weakens until it stops",
+    "Because it cools the fuel",
+    "Because it keeps water from reaching the strainer",
+    "Because it raises the pressure of the engine-driven pump"
+   ],
    "answer": 0,
-   "explain_ar": "خروج الوقود دون دخول هواء يخفض الضغط في الخزان فيقاوم التدفق. لذلك تُفحص فتحة خط التهوية والأغطية المهوّاة."
+   "explain_ar": "خروج الوقود دون دخول هواء يخفض الضغط في الخزان فيقاوم التدفق. لذلك تُفحص فتحة خط التهوية والأغطية المهوّاة.",
+   "explain_en": "Fuel leaving without air entering lowers the pressure in the tank, which then resists the flow. That is why the vent line opening and the vented caps are inspected."
   },
   {
    "q_ar": "ما الفرق بين كمية الوقود المعروضة ورقم مجمّع الوقود؟",
+   "q_en": "What is the difference between the displayed fuel quantity and the fuel totalizer figure?",
    "choices_ar": [
     "لا فرق، كلاهما يقيس الوقود في الخزانين",
     "الكمية يحسبها الطيار، والمجمّع يقيسها مرسل في الخزان",
     "كلاهما يُحسب من تدفق الوقود",
     "الكمية تأتي من مرسلات في الخزانين، والمجمّع يحسب المستهلك من تدفق الوقود ويطرحه من رقم مُدخل"
    ],
+   "choices_en": [
+    "There is no difference; both measure the fuel in the two tanks",
+    "The pilot calculates the quantity, and a transmitter in the tank measures the totalizer figure",
+    "Both are calculated from fuel flow",
+    "The quantity comes from transmitters in the two tanks, and the totalizer calculates the fuel used from fuel flow and subtracts it from an entered number"
+   ],
    "answer": 3,
-   "explain_ar": "المرسلات تقيس ما في الخزانين، والمجمّع حساب يعتمد على مجس التدفق وعلى صحة الرقم الذي أُدخل بعد التعبئة."
+   "explain_ar": "المرسلات تقيس ما في الخزانين، والمجمّع حساب يعتمد على مجس التدفق وعلى صحة الرقم الذي أُدخل بعد التعبئة.",
+   "explain_en": "The transmitters measure what is in the two tanks; the totalizer is a calculation that depends on the flow transducer and on the correctness of the number entered after refueling."
   },
   {
    "q_ar": "رأيت تحت الجناح بقعة زرقاء جافة عند خط من البراشيم. ماذا تعني غالباً؟",
+   "q_en": "Under the wing you see a dry blue stain along a row of rivets. What does it most likely mean?",
    "choices_ar": [
     "أثر طلاء قديم",
     "تسرب وقود من الخزان المدمج، فالصبغة تبقى بعد تبخر الوقود",
     "تآكل غلفاني",
     "تسرب زيت من المحرك"
    ],
+   "choices_en": [
+    "Traces of old paint",
+    "A fuel leak from the integral tank; the dye remains after the fuel evaporates",
+    "Galvanic corrosion",
+    "An oil leak from the engine"
+   ],
    "answer": 1,
-   "explain_ar": "البنزين الجوي المصبوغ بالأزرق يتبخر ويترك صبغته، فالبقعة الزرقاء عند الوصلات علامة تسرب تحتاج تقييماً حسب دليل الصيانة."
+   "explain_ar": "البنزين الجوي المصبوغ بالأزرق يتبخر ويترك صبغته، فالبقعة الزرقاء عند الوصلات علامة تسرب تحتاج تقييماً حسب دليل الصيانة.",
+   "explain_en": "Blue-dyed avgas evaporates and leaves its dye behind, so a blue stain at the seams is a sign of a leak that needs evaluation according to the maintenance manual."
   },
   {
    "q_ar": "كم من وقود 172S يمكن أن تحسبه للتخطيط من الخزانين الممتلئين؟",
+   "q_en": "How much of the 172S fuel can you count on for planning from two full tanks?",
    "choices_ar": [
     "السعة الكلية كلها",
     "السعة الكلية مضافاً إليها الخزان الاحتياطي",
     "الوقود القابل للاستعمال فقط، لا الكلي",
     "نصف السعة الكلية فقط"
    ],
+   "choices_en": [
+    "The entire total capacity",
+    "The total capacity plus the reservoir tank",
+    "Only the usable fuel, not the total",
+    "Only half of the total capacity"
+   ],
    "answer": 2,
-   "explain_ar": "جزء من الوقود غير قابل للاستعمال لا يصل إلى المحرك في كل الأوضاع، فالتخطيط بالقابل للاستعمال وحده."
+   "explain_ar": "جزء من الوقود غير قابل للاستعمال لا يصل إلى المحرك في كل الأوضاع، فالتخطيط بالقابل للاستعمال وحده.",
+   "explain_en": "Part of the fuel is unusable and does not reach the engine in every attitude, so planning uses the usable fuel alone."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 14"},
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "CAP172S", "loc": "Fuel system"}
+  {
+   "id": "AF",
+   "loc": "Chapter 14"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Fuel system"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

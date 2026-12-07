@@ -19,21 +19,33 @@
   "أن يفسّر كيف يمنع الهواء الدافئ الضباب على الزجاج، ولماذا لا يُعد ذلك حماية من الجليد.",
   "أن يطبّق فحص النظام ويشخّص أعطاله الشائعة: لا تدفئة، وتدفئة لا تنقطع، ورائحة في المقصورة."
  ],
+ "objectives_en": [
+  "Explain the path of heating and ventilation air in the 172S from the heat shroud and the air inlets to the cabin outlets and the windshield.",
+  "Describe the role of the cabin heat and cabin air knobs, the cabin heat valve at the firewall and the valves of the two defrost outlets, and why the heat valve must close tightly.",
+  "Explain how warm air prevents fog on the windshield, and why this is not protection against ice.",
+  "Apply the inspection of the system and troubleshoot its common faults: no heat, heat that will not shut off, and a smell in the cabin."
+ ],
  "summary_ar": "تدفئة مقصورة سيسنا 172S وتهويتها وإزالة الضباب: غلاف التسخين حول الكاتم، ومقبضا التدفئة والهواء، وصمام الجدار الناري، والأنابيب المرنة، وفتحات الهواء النقي، وكيف يُفحص النظام وتُشخّص أعطاله.",
+ "summary_en": "Cabin heating, ventilation and defrosting in the Cessna 172S: the heat shroud around the muffler, the cabin heat and cabin air knobs, the firewall valve, the flexible ducts and the fresh-air vents, and how the system is inspected and its faults are diagnosed.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "اقتراب في صباح بارد رطب، والزجاج الأمامي يتغطى بالضباب من الداخل، والطيار يسحب مقبض التدفئة فلا يخرج إلا هواء فاتر. أو العكس: صيف حار والهواء الساخن لا ينقطع مهما دفع المقبض. كلاهما عطل في نظام التدفئة والتهوية (ATA 21)، وكلاهما يمس السلامة، لأن هذا النظام موصول بالعادم من جهة وبالمقصورة من جهة أخرى. نعتمد كتاب فنيي صيانة الهيكل في الفصل السادس عشر، ودليل المعلومات IM في القسم السابع، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "اقتراب في صباح بارد رطب، والزجاج الأمامي يتغطى بالضباب من الداخل، والطيار يسحب مقبض التدفئة فلا يخرج إلا هواء فاتر. أو العكس: صيف حار والهواء الساخن لا ينقطع مهما دفع المقبض. كلاهما عطل في نظام التدفئة والتهوية (ATA 21)، وكلاهما يمس السلامة، لأن هذا النظام موصول بالعادم من جهة وبالمقصورة من جهة أخرى. نعتمد كتاب فنيي صيانة الهيكل في الفصل السادس عشر، ودليل المعلومات IM في القسم السابع، بكلماتنا.",
+   "text_en": "An approach on a cold, humid morning: the windshield fogs up from the inside, and the pilot pulls the cabin heat knob, but only lukewarm air comes out. Or the opposite: a hot summer day, and the hot air will not shut off no matter how far the knob is pushed in. Both are failures in the heating and ventilation system (ATA 21), and both affect safety, because this system is connected to the exhaust on one side and to the cabin on the other. We draw on Chapter Sixteen of the Airframe Handbook and Section Seven of the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "التدفئة بغلاف العادم",
-   "text": "يصف كتاب فنيي صيانة الهيكل التدفئة بغلاف العادم (Exhaust shroud heater, ATA 21) بأنها أبسط أنواع التدفئة في الطائرات الصغيرة: لا سخان مستقل، بل غلاف معدني حول كاتم صوت العادم (Muffler, ATA 78) يمر فيه هواء خارجي فيسخن بملامسة جدار الكاتم. ويحذر الكتاب من أن هذا القرب من العادم هو مصدر خطر أول أكسيد الكربون، فيحتاج النظام إلى فحص دقيق، ويُنصح بكاشف أول أكسيد الكربون (Carbon monoxide detector).\n\nفي 172S يسير الهواء الساخن من الغلاف في أنبوب هواء مرن (Flexible air duct, ATA 21) إلى صمام التدفئة عند الجدار الناري (Cabin heat valve, ATA 21)، يفتحه مقبض التدفئة CABIN HT بقدر ما يُسحب، عبر كابل دفع وسحب. ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. يلتقي الهواءان في مجمّع خلف الجدار الناري، ثم يخرجان من فتحات قرب الأرضية ومن فتحات إزالة الضباب عند قاعدة الزجاج الأمامي."
+   "heading_en": "Exhaust shroud heating",
+   "text": "يصف كتاب فنيي صيانة الهيكل التدفئة بغلاف العادم (Exhaust shroud heater, ATA 21) بأنها أبسط أنواع التدفئة في الطائرات الصغيرة: لا سخان مستقل، بل غلاف معدني حول كاتم صوت العادم (Muffler, ATA 78) يمر فيه هواء خارجي فيسخن بملامسة جدار الكاتم. ويحذر الكتاب من أن هذا القرب من العادم هو مصدر خطر أول أكسيد الكربون، فيحتاج النظام إلى فحص دقيق، ويُنصح بكاشف أول أكسيد الكربون (Carbon monoxide detector).\n\nفي 172S يسير الهواء الساخن من الغلاف في أنبوب هواء مرن (Flexible air duct, ATA 21) إلى صمام التدفئة عند الجدار الناري (Cabin heat valve, ATA 21)، يفتحه مقبض التدفئة CABIN HT بقدر ما يُسحب، عبر كابل دفع وسحب. ومقبض الهواء CABIN AIR يُدخل هواءً خارجياً بارداً. يلتقي الهواءان في مجمّع خلف الجدار الناري، ثم يخرجان من فتحات قرب الأرضية ومن فتحات إزالة الضباب عند قاعدة الزجاج الأمامي.",
+   "text_en": "The Airframe Handbook describes the exhaust shroud heater (ATA 21) as the simplest type of heating in small airplanes: no separate heater, just a metal shroud around the exhaust muffler (ATA 78) through which outside air passes and is heated by contact with the muffler wall. The handbook warns that this closeness to the exhaust is the source of the carbon monoxide hazard, so the system needs careful inspection, and a carbon monoxide detector is recommended.\n\nIn the 172S, hot air from the shroud travels through a flexible air duct (ATA 21) to the cabin heat valve at the firewall (ATA 21), which the CABIN HT knob opens in proportion to how far it is pulled, through a push-pull cable. The CABIN AIR knob admits cold outside air. The two airflows meet in a manifold behind the firewall and then come out of outlets near the floor and of the defrost outlets at the base of the windshield."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكاتم وغلاف التسخين والجدار الناري ومقبضا التدفئة والهواء وفتحات الضباب",
+   "label_en": "Show on the airplane: the muffler and heat shroud, the firewall, the cabin heat and cabin air knobs, and the defrost outlets",
    "parts": [
     "muffler_heat_shroud",
     "firewall",
@@ -46,11 +58,14 @@
   {
    "type": "text",
    "heading": "التهوية وإزالة الضباب",
-   "text": "إلى جانب المقبضين توجد فتحات الهواء النقي القابلة للتوجيه (Fresh-air vent, ATA 21) قرب سقف المقصورة، تأخذ هواءها من مداخل في الجناحين، ويفتحها الراكب ويغلقها ويوجهها بيده، مستقلة عن التدفئة.\n\nأما إزالة الضباب فمبدؤها بسيط: الضباب على الزجاج من الداخل هو رطوبة هواء المقصورة تتكاثف على زجاج بارد، حين تكون حرارته دون نقطة الندى (Dew point) لذلك الهواء. مزيل الضباب (Defroster) يوجّه هواءً دافئاً إلى السطح الداخلي للزجاج فيرفع حرارته فوق نقطة الندى فيزول الضباب. لكنه لا يزيل الجليد عن السطح الخارجي، وليس نظاماً للطيران في ظروف التجمد.\n\nفي 172S يصل هواء المجمّع إلى فتحتي الضباب عند قاعدة الزجاج في أنبوبين، وعلى كل فتحة مقبض صغير يحرك صماماً منزلقاً يضبط كمية الهواء الخارج منها. أما حرارة هذا الهواء فيحددها مقبضا التدفئة والهواء. لذلك فالصمام المغلق يقطع الهواء عن الزجاج والتدفئة سليمة، فتأكد منه قبل أن تشك في النظام."
+   "heading_en": "Ventilation and defrosting",
+   "text": "إلى جانب المقبضين توجد فتحات الهواء النقي القابلة للتوجيه (Fresh-air vent, ATA 21) قرب سقف المقصورة، تأخذ هواءها من مداخل في الجناحين، ويفتحها الراكب ويغلقها ويوجهها بيده، مستقلة عن التدفئة.\n\nأما إزالة الضباب فمبدؤها بسيط: الضباب على الزجاج من الداخل هو رطوبة هواء المقصورة تتكاثف على زجاج بارد، حين تكون حرارته دون نقطة الندى (Dew point) لذلك الهواء. مزيل الضباب (Defroster) يوجّه هواءً دافئاً إلى السطح الداخلي للزجاج فيرفع حرارته فوق نقطة الندى فيزول الضباب. لكنه لا يزيل الجليد عن السطح الخارجي، وليس نظاماً للطيران في ظروف التجمد.\n\nفي 172S يصل هواء المجمّع إلى فتحتي الضباب عند قاعدة الزجاج في أنبوبين، وعلى كل فتحة مقبض صغير يحرك صماماً منزلقاً يضبط كمية الهواء الخارج منها. أما حرارة هذا الهواء فيحددها مقبضا التدفئة والهواء. لذلك فالصمام المغلق يقطع الهواء عن الزجاج والتدفئة سليمة، فتأكد منه قبل أن تشك في النظام.",
+   "text_en": "Besides the two knobs, there are adjustable fresh-air vents (ATA 21) near the cabin ceiling, which take their air from inlets in the wings; the occupant opens, closes and aims them by hand, independently of the heating.\n\nDefogging works on a simple principle: fog on the inside of the windshield is moisture in the cabin air condensing on cold glass, when the glass temperature is below the dew point of that air. The defroster directs warm air onto the inside surface of the windshield, raising its temperature above the dew point, so the fog clears. But it does not remove ice from the outside surface, and it is not a system for flight in icing conditions.\n\nIn the 172S, air from the manifold reaches the two defrost outlets at the base of the windshield through two ducts, and each outlet has a small knob that moves a sliding valve to adjust the amount of air coming out of it. The temperature of this air is set by the cabin heat and cabin air knobs. So a closed valve cuts off the air to the windshield even though the heating is working; check it before you suspect the system."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض التدفئة ومقبض الهواء",
+   "label_en": "Show in the cockpit: the cabin heat knob and the cabin air knob",
    "panel": "nxi",
    "hotspots": [
     "cabin_heat",
@@ -61,11 +76,14 @@
    "type": "callout",
    "tone": "safety",
    "title": "الصمام المغلق حاجز بين المحرك والمقصورة",
-   "text": "حين يُدفع مقبض التدفئة يجب أن يُغلق الصمام عند الجدار الناري بإحكام. الصمام الذي يبقى مفتوحاً قليلاً يُدخل هواء حجرة المحرك، وقد يحمل أبخرة أو عادماً، دون علم الطيار. ولهذا السبب نفسه يطلب الطيار عند حريق المحرك إغلاق التدفئة والهواء حسب قائمة POH. فأي صمام لا يُغلق يُصلح قبل الطيران."
+   "title_en": "A closed valve is a barrier between the engine and the cabin",
+   "text": "حين يُدفع مقبض التدفئة يجب أن يُغلق الصمام عند الجدار الناري بإحكام. الصمام الذي يبقى مفتوحاً قليلاً يُدخل هواء حجرة المحرك، وقد يحمل أبخرة أو عادماً، دون علم الطيار. ولهذا السبب نفسه يطلب الطيار عند حريق المحرك إغلاق التدفئة والهواء حسب قائمة POH. فأي صمام لا يُغلق يُصلح قبل الطيران.",
+   "text_en": "When the cabin heat knob is pushed in, the valve at the firewall must close tightly. A valve that stays slightly open lets in engine compartment air, which may carry fumes or exhaust, without the pilot knowing. For this same reason, in an engine fire the POH checklist calls for the pilot to shut off cabin heat and cabin air. So any valve that does not close is repaired before flight."
   },
   {
    "type": "steps",
    "title": "فحص النظام",
+   "title_en": "Inspecting the system",
    "items": [
     "حرّك كل مقبض إلى نهايتيه: الحركة حرة، والمقبض يبقى حيث تتركه، والصمام المقابل يفتح كاملاً ويُغلق كاملاً.",
     "افحص الكابلات وأغلفتها ومشابكها عند الجدار الناري: لا انثناء ولا انزلاق ولا احتكاك.",
@@ -75,22 +93,38 @@
     "افحص فتحات الهواء النقي في السقف: الحركة والإغلاق والمانعات، فالمانع التالف يُدخل الماء في المطر.",
     "تأكد أن فتحات الضباب والأرضية مفتوحة ولم يسقط فيها شيء، وحرّك صمام كل فتحة ضباب إلى نهايتيه: يفتح ويُغلق بحرية.",
     "في تشغيل أرضي افتح صمامي فتحتي الضباب واسحب التدفئة، وتأكد من هواء دافئ في المخارج والزجاج، ثم ادفعها وتأكد أنه انقطع."
+   ],
+   "items_en": [
+    "Move each knob to both ends of its travel: the movement is free, the knob stays where you leave it, and the corresponding valve opens fully and closes fully.",
+    "Inspect the cables, their housings and their clamps at the firewall: no kinks, no slipping and no chafing.",
+    "Inspect the flexible ducts and their clamps in the engine compartment: tears, collapse, heat damage and disconnection.",
+    "Inspect the muffler and the heat shroud (ATA 21) by the method given in lesson E080; this is the primary source of danger.",
+    "Make sure the air inlets and their screens are clean, with no bird nests, insects or accumulated dust.",
+    "Inspect the fresh-air vents in the ceiling: movement, closing and seals; a damaged seal lets water in when it rains.",
+    "Make sure the defrost and floor outlets are open and that nothing has fallen into them, and move the valve of each defrost outlet to both ends: it opens and closes freely.",
+    "In a ground run, open the valves of the two defrost outlets and pull the cabin heat knob, and make sure warm air reaches the outlets and the windshield; then push it in and make sure the warm air stops."
    ]
   },
   {
    "type": "text",
    "heading": "أعطال شائعة",
-   "text": "لا تدفئة أو تدفئة ضعيفة: أنبوب مرن مفصول أو ممزق، أو صمام لا يفتح لأن الكابل انزلق من مشبكه، أو مدخل مسدود.\n\nتدفئة لا تنقطع: الصمام لا يُغلق، والسبب غالباً في الكابل أو في الصمام نفسه. هذا ليس إزعاجاً صيفياً فقط، بل طريق مفتوح من حجرة المحرك.\n\nرائحة عادم في المقصورة أو إنذار من كاشف أول أكسيد الكربون: أوقف الطيران وافحص الكاتم والغلاف كما في الدرس E080.\n\nرائحة زيت أو وقود مع التدفئة: تسرب في حجرة المحرك قريب من مدخل هواء الغلاف، فابحث عن مصدره قبل أن يصبح دخاناً."
+   "heading_en": "Common faults",
+   "text": "لا تدفئة أو تدفئة ضعيفة: أنبوب مرن مفصول أو ممزق، أو صمام لا يفتح لأن الكابل انزلق من مشبكه، أو مدخل مسدود.\n\nتدفئة لا تنقطع: الصمام لا يُغلق، والسبب غالباً في الكابل أو في الصمام نفسه. هذا ليس إزعاجاً صيفياً فقط، بل طريق مفتوح من حجرة المحرك.\n\nرائحة عادم في المقصورة أو إنذار من كاشف أول أكسيد الكربون: أوقف الطيران وافحص الكاتم والغلاف كما في الدرس E080.\n\nرائحة زيت أو وقود مع التدفئة: تسرب في حجرة المحرك قريب من مدخل هواء الغلاف، فابحث عن مصدره قبل أن يصبح دخاناً.",
+   "text_en": "No heat or weak heat: a disconnected or torn flexible duct, a valve that does not open because the cable slipped from its clamp, or a blocked inlet.\n\nHeat that will not shut off: the valve does not close, usually because of the cable or the valve itself. This is not just a summer annoyance; it is an open path from the engine compartment.\n\nAn exhaust smell in the cabin or an alarm from the carbon monoxide detector: stop flying and inspect the muffler and the shroud as in lesson E080.\n\nAn oil or fuel smell with the heat on: a leak in the engine compartment close to the shroud's air inlet, so find its source before it turns into smoke."
   },
   {
    "type": "check",
    "q_ar": "طيار يقول إن الضباب يتكون على الزجاج في الاقتراب، والتدفئة تعمل جيداً في الأرضية. ماذا تفحص أولاً؟",
-   "a_ar": "صمامي فتحتي الضباب أولاً: هل يفتحان كاملاً؟ ثم الفتحات وأنابيبها خلف اللوحة: انسداد أو أنبوب مفصول يمنع الهواء الدافئ من الوصول إلى الزجاج، مع أن بقية النظام سليمة."
+   "q_en": "A pilot says fog forms on the windshield during the approach, while the heat works well at the floor. What do you check first?",
+   "a_ar": "صمامي فتحتي الضباب أولاً: هل يفتحان كاملاً؟ ثم الفتحات وأنابيبها خلف اللوحة: انسداد أو أنبوب مفصول يمنع الهواء الدافئ من الوصول إلى الزجاج، مع أن بقية النظام سليمة.",
+   "a_en": "The valves of the two defrost outlets first: do they open fully? Then the outlets and their ducts behind the panel: a blockage or a disconnected duct keeps the warm air from reaching the windshield, even though the rest of the system is sound."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "تدفئة 172S هواء يسخن حول كاتم العادم، يتحكم به صمام عند الجدار الناري ومقبض في القمرة، ويُمزج بهواء خارجي، ويخرج إلى الأرضية والزجاج، وكمية هواء الزجاج يضبطها صمام على كل فتحة ضباب. فتحات السقف تهوية مستقلة. والهواء الدافئ يزيل الضباب لا الجليد. افحص المقبضين والكابلات والصمامات والأنابيب والمداخل، وتأكد أن الصمام يُغلق بإحكام، ولا تنسَ أن فحص الكاتم وغلافه جزء من صلاحية التدفئة نفسها."
+   "heading_en": "Summary",
+   "text": "تدفئة 172S هواء يسخن حول كاتم العادم، يتحكم به صمام عند الجدار الناري ومقبض في القمرة، ويُمزج بهواء خارجي، ويخرج إلى الأرضية والزجاج، وكمية هواء الزجاج يضبطها صمام على كل فتحة ضباب. فتحات السقف تهوية مستقلة. والهواء الدافئ يزيل الضباب لا الجليد. افحص المقبضين والكابلات والصمامات والأنابيب والمداخل، وتأكد أن الصمام يُغلق بإحكام، ولا تنسَ أن فحص الكاتم وغلافه جزء من صلاحية التدفئة نفسها.",
+   "text_en": "Heat in the 172S is air warmed around the exhaust muffler, controlled by a valve at the firewall and a knob in the cockpit, mixed with outside air, and delivered to the floor and the windshield, with the amount of windshield air set by a valve on each defrost outlet. The ceiling vents are separate ventilation. Warm air clears fog, not ice. Inspect the knobs, cables, valves, ducts and inlets, make sure the valve closes tightly, and do not forget that inspecting the muffler and its shroud is part of the serviceability of the heating system itself."
   }
  ],
  "key_terms": [
@@ -123,58 +157,98 @@
  "quiz": [
   {
    "q_ar": "من أين يأتي الهواء الساخن لتدفئة مقصورة 172S؟",
+   "q_en": "Where does the hot air for heating the 172S cabin come from?",
    "choices_ar": [
     "من سخان كهربائي خلف لوحة العدادات",
     "من هواء خارجي يسخن بمروره حول كاتم صوت العادم",
     "من زيت المحرك عبر مبرّد الزيت",
     "من سخان يحرق الوقود تحت المقعد"
    ],
+   "choices_en": [
+    "From an electric heater behind the instrument panel",
+    "From outside air heated as it passes around the exhaust muffler",
+    "From engine oil through the oil cooler",
+    "From a fuel-burning heater under the seat"
+   ],
    "answer": 1,
-   "explain_ar": "172S تستعمل التدفئة بغلاف العادم: الهواء لا يختلط بالعادم بل يسخن بملامسة جدار الكاتم من الخارج."
+   "explain_ar": "172S تستعمل التدفئة بغلاف العادم: الهواء لا يختلط بالعادم بل يسخن بملامسة جدار الكاتم من الخارج.",
+   "explain_en": "The 172S uses an exhaust shroud heater: the air does not mix with the exhaust but is heated by contact with the outside of the muffler wall."
   },
   {
    "q_ar": "ما أهم ما يُفحص في صمام التدفئة عند الجدار الناري؟",
+   "q_en": "What is the most important thing to check in the cabin heat valve at the firewall?",
    "choices_ar": [
     "أنه يُغلق بإحكام حين يُدفع المقبض، فلا يدخل هواء حجرة المحرك إلى المقصورة",
     "أن لونه مطابق للوحة العدادات",
     "أنه يفتح وحده حين يبرد الجو",
     "أن مقبضه يتحرك دون أي احتكاك يثبته في مكانه"
    ],
+   "choices_en": [
+    "That it closes tightly when the knob is pushed in, so engine compartment air does not enter the cabin",
+    "That its color matches the instrument panel",
+    "That it opens by itself when the weather turns cold",
+    "That its knob moves without any friction holding it in place"
+   ],
    "answer": 0,
-   "explain_ar": "الصمام المغلق حاجز بين حجرة المحرك والمقصورة، فإن لم يُغلق دخل هواؤها وقد يحمل أبخرة أو عادماً."
+   "explain_ar": "الصمام المغلق حاجز بين حجرة المحرك والمقصورة، فإن لم يُغلق دخل هواؤها وقد يحمل أبخرة أو عادماً.",
+   "explain_en": "The closed valve is a barrier between the engine compartment and the cabin; if it does not close, that compartment's air gets in and may carry fumes or exhaust."
   },
   {
    "q_ar": "كيف تمنع فتحات إزالة الضباب التكاثف على الزجاج الأمامي من الداخل؟",
+   "q_en": "How do the defrost outlets prevent condensation on the inside of the windshield?",
    "choices_ar": [
     "تبرّد الزجاج حتى يجف",
     "ترش سائلاً مانعاً للضباب",
     "توجّه هواءً دافئاً إلى الزجاج فترفع حرارته فوق نقطة الندى لهواء المقصورة",
     "تزيل الجليد عن السطح الخارجي في ظروف التجمد"
    ],
+   "choices_en": [
+    "They cool the glass until it dries",
+    "They spray an anti-fog liquid",
+    "They direct warm air onto the glass, raising its temperature above the dew point of the cabin air",
+    "They remove ice from the outside surface in icing conditions"
+   ],
    "answer": 2,
-   "explain_ar": "الضباب تكاثف رطوبة المقصورة على زجاج بارد؛ تسخين الزجاج يمنعه. أما الجليد الخارجي فليس من عمل هذه الفتحات."
+   "explain_ar": "الضباب تكاثف رطوبة المقصورة على زجاج بارد؛ تسخين الزجاج يمنعه. أما الجليد الخارجي فليس من عمل هذه الفتحات.",
+   "explain_en": "Fog is cabin moisture condensing on cold glass; warming the glass prevents it. External ice is not the job of these outlets."
   },
   {
    "q_ar": "طيار يشكو أن الهواء الدافئ يستمر والمقبض مدفوع كاملاً. ما الأرجح وما القرار؟",
+   "q_en": "A pilot complains that warm air keeps coming with the knob pushed fully in. What is most likely, and what is the decision?",
    "choices_ar": [
     "أمر طبيعي في الشتاء، ولا إجراء",
     "مرشح هواء السحب مسدود، فيُستبدل",
     "الكاتم مسدود من الداخل، فيُنظف",
     "الصمام عند الجدار الناري لا يُغلق، غالباً بسبب الكابل، ويُصلح قبل الطيران"
    ],
+   "choices_en": [
+    "It is normal in winter, and no action is needed",
+    "The induction air filter is blocked, so it is replaced",
+    "The muffler is blocked inside, so it is cleaned",
+    "The valve at the firewall does not close, usually because of the cable, and it is repaired before flight"
+   ],
    "answer": 3,
-   "explain_ar": "الصمام الذي لا يُغلق طريق مفتوح من حجرة المحرك إلى المقصورة، فلا يُترك إلى الفحص القادم."
+   "explain_ar": "الصمام الذي لا يُغلق طريق مفتوح من حجرة المحرك إلى المقصورة، فلا يُترك إلى الفحص القادم.",
+   "explain_en": "A valve that does not close is an open path from the engine compartment to the cabin, so it is not left until the next inspection."
   },
   {
    "q_ar": "وجدت أنبوب الهواء المرن مفصولاً عن غلاف التسخين داخل حجرة المحرك. ما أثر ذلك؟",
+   "q_en": "You found the flexible air duct disconnected from the heat shroud inside the engine compartment. What is the effect?",
    "choices_ar": [
     "لا أثر، فالهواء يصل من طريق آخر",
     "تضعف التدفئة، وقد يدخل هواء حجرة المحرك بما فيه من أبخرة إلى المقصورة حين تُفتح التدفئة",
     "يرتفع ضغط الزيت",
     "تنقص قدرة المحرك بوضوح"
    ],
+   "choices_en": [
+    "No effect; the air arrives by another route",
+    "The heat weakens, and engine compartment air, with whatever fumes are in it, may enter the cabin when the heat is turned on",
+    "Oil pressure rises",
+    "Engine power drops noticeably"
+   ],
    "answer": 1,
-   "explain_ar": "الصمام يمرر ما يصل إليه، فإن انفصل الأنبوب صار مصدر الهواء حجرة المحرك نفسها بدل الغلاف."
+   "explain_ar": "الصمام يمرر ما يصل إليه، فإن انفصل الأنبوب صار مصدر الهواء حجرة المحرك نفسها بدل الغلاف.",
+   "explain_en": "The valve passes whatever reaches it, so if the duct is disconnected, the air source becomes the engine compartment itself instead of the shroud."
   }
  ],
  "sources": [

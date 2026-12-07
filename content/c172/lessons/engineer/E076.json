@@ -20,21 +20,33 @@
   "أن يصف استعمال المضخة الإضافية في التحضير للتشغيل البارد وخطر الإغراق.",
   "أن يطبّق فحص المضختين ويفسّر أعراض ضعف المضخة الميكانيكية أو تعطل الإضافية."
  ],
+ "objectives_en": [
+  "Explain why the fuel-injected engine in the 172S needs two pumps, and where each one sits in the path.",
+  "Distinguish positive-displacement pumps and the role of the pressure relief valve and the bypass valve.",
+  "Describe the use of the auxiliary pump for priming before a cold start, and the flooding hazard.",
+  "Apply the inspection of the two pumps and interpret the symptoms of a weak mechanical pump or a failed auxiliary pump."
+ ],
  "summary_ar": "مضختا الوقود في سيسنا 172S: المضخة الإضافية الكهربائية ومضخة المحرك الميكانيكية، وكيف تعمل مضخات الإزاحة الموجبة بصماماتها، واستعمال المضخة الإضافية في التحضير، وفحص المضختين وتشخيص أعطالهما.",
+ "summary_en": "The two fuel pumps of the Cessna 172S: the electric auxiliary pump and the mechanical engine-driven pump, how positive-displacement pumps and their valves work, using the auxiliary pump for priming, and inspecting the two pumps and troubleshooting their faults.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في 172N/P يصل الوقود إلى المكربن بالجاذبية، كما في الدرس E073. أما محرك {{fact:engine.model}} في 172S فيعمل بحقن الوقود (Fuel injection)، ووحدة الحقن تحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية. لذلك في النظام مضختان. وحين يشكو طيار أن تدفق الوقود (Fuel flow, ATA 73) يتذبذب في الصعود، أو أن المحرك البارد لا يقبل التحضير، يحتاج المهندس أن يعرف ما تفعله كل مضخة ومتى."
+   "heading_en": "Why does it matter?",
+   "text": "في 172N/P يصل الوقود إلى المكربن بالجاذبية، كما في الدرس E073. أما محرك {{fact:engine.model}} في 172S فيعمل بحقن الوقود (Fuel injection)، ووحدة الحقن تحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية. لذلك في النظام مضختان. وحين يشكو طيار أن تدفق الوقود (Fuel flow, ATA 73) يتذبذب في الصعود، أو أن المحرك البارد لا يقبل التحضير، يحتاج المهندس أن يعرف ما تفعله كل مضخة ومتى.",
+   "text_en": "In the 172N/P, fuel reaches the carburetor by gravity, as in lesson E073. The {{fact:engine.model}} engine in the 172S, however, works with fuel injection, and the injection unit needs fuel under a steady pressure that gravity cannot provide. That is why the system has two pumps. And when a pilot complains that fuel flow (ATA 73) fluctuates in the climb, or that the cold engine will not accept priming, the engineer needs to know what each pump does and when."
   },
   {
    "type": "text",
    "heading": "مضختان على خط واحد",
-   "text": "حسب دليل المعلومات وترتيب الدرس E074: بعد الخزان الاحتياطي تأتي مضخة الوقود الإضافية (Auxiliary fuel pump, ATA 28) الكهربائية، ثم صمام القطع والمصفاة، ثم مضخة الوقود التي يديرها المحرك (Engine-driven fuel pump, ATA 73) على علبة الملحقات خلف المحرك، ومنها إلى وحدة التحكم بالوقود والهواء.\n\nفي التشغيل العادي تكفي مضخة المحرك وحدها، والمضخة الإضافية مطفأة. وتُستعمل الإضافية في تحضير المحرك قبل تشغيله، وبديلاً إن تعطلت مضخة المحرك. ومفتاحها في اللوحة السفلى للقمرة، ويحميها قاطع دائرة (Circuit breaker)."
+   "heading_en": "Two pumps on one line",
+   "text": "حسب دليل المعلومات وترتيب الدرس E074: بعد الخزان الاحتياطي تأتي مضخة الوقود الإضافية (Auxiliary fuel pump, ATA 28) الكهربائية، ثم صمام القطع والمصفاة، ثم مضخة الوقود التي يديرها المحرك (Engine-driven fuel pump, ATA 73) على علبة الملحقات خلف المحرك، ومنها إلى وحدة التحكم بالوقود والهواء.\n\nفي التشغيل العادي تكفي مضخة المحرك وحدها، والمضخة الإضافية مطفأة. وتُستعمل الإضافية في تحضير المحرك قبل تشغيله، وبديلاً إن تعطلت مضخة المحرك. ومفتاحها في اللوحة السفلى للقمرة، ويحميها قاطع دائرة (Circuit breaker).",
+   "text_en": "According to the Information Manual and the order in lesson E074: after the reservoir tank comes the electric auxiliary fuel pump (ATA 28), then the shutoff valve and the strainer, then the engine-driven fuel pump (ATA 73) on the accessory case at the rear of the engine, and from there to the fuel-air control unit.\n\nIn normal operation the engine-driven pump alone is enough, and the auxiliary pump is off. The auxiliary pump is used to prime the engine before starting, and as a backup if the engine-driven pump fails. Its switch is on the lower panel of the cockpit, and it is protected by a circuit breaker."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضخة الإضافية ومضخة المحرك وما قبلهما وما بعدهما في المسار",
+   "label_en": "Show on the airplane: the auxiliary pump, the engine-driven pump, and what comes before and after them in the path",
    "parts": [
     "fuel_reservoir_tank",
     "aux_fuel_pump",
@@ -48,16 +60,21 @@
   {
    "type": "text",
    "heading": "كيف تعمل المضخة؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل الثاني، وكتاب فنيي صيانة الهيكل في الفصل الرابع عشر، أن مضخات الوقود في المحركات الصغيرة غالباً مضخات إزاحة موجبة (Positive-displacement pump, ATA 73): في كل دورة تنقل حجماً محدداً، كمضخة الريش الدوارة التي تدفع ريشها المنزلقة الوقود من المدخل إلى المخرج، أو مضخة الحجاب الحاجز التي يتحرك فيها غشاء مرن.\n\nمضخة كهذه تعطي وقوداً أكثر مما يحتاجه المحرك في معظم الأوقات، فلو أُغلق المخرج لارتفع الضغط بلا حد. لذلك فيها صمام تنفيس الضغط (Pressure relief valve, ATA 73) يعيد الزائد إلى جهة المدخل فيبقى الضغط في حدوده. وفي مضخة المحرك عادة صمام تجاوز (Bypass valve) يسمح للوقود القادم من المضخة الإضافية أن يمر حولها وهي متوقفة، كما في التحضير قبل التشغيل. نوع المضختين في 172S وضغوطهما من كتالوج القطع ودليل الصيانة، لا من هذا الدرس."
+   "heading_en": "How does the pump work?",
+   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل الثاني، وكتاب فنيي صيانة الهيكل في الفصل الرابع عشر، أن مضخات الوقود في المحركات الصغيرة غالباً مضخات إزاحة موجبة (Positive-displacement pump, ATA 73): في كل دورة تنقل حجماً محدداً، كمضخة الريش الدوارة التي تدفع ريشها المنزلقة الوقود من المدخل إلى المخرج، أو مضخة الحجاب الحاجز التي يتحرك فيها غشاء مرن.\n\nمضخة كهذه تعطي وقوداً أكثر مما يحتاجه المحرك في معظم الأوقات، فلو أُغلق المخرج لارتفع الضغط بلا حد. لذلك فيها صمام تنفيس الضغط (Pressure relief valve, ATA 73) يعيد الزائد إلى جهة المدخل فيبقى الضغط في حدوده. وفي مضخة المحرك عادة صمام تجاوز (Bypass valve) يسمح للوقود القادم من المضخة الإضافية أن يمر حولها وهي متوقفة، كما في التحضير قبل التشغيل. نوع المضختين في 172S وضغوطهما من كتالوج القطع ودليل الصيانة، لا من هذا الدرس.",
+   "text_en": "Chapter Two of the Powerplant Handbook and Chapter Fourteen of the Airframe Handbook explain that fuel pumps on small engines are usually positive-displacement pumps (ATA 73): each cycle moves a fixed volume, as in the rotary vane pump, whose sliding vanes push fuel from the inlet to the outlet, or the diaphragm pump, in which a flexible membrane moves.\n\nA pump like this delivers more fuel than the engine needs most of the time, so if the outlet were closed the pressure would rise without limit. That is why it has a pressure relief valve (ATA 73) that returns the excess to the inlet side so the pressure stays within its limits. The engine-driven pump also usually has a bypass valve that lets fuel coming from the auxiliary pump flow around it while it is stopped, as during priming before starting. The type of the two pumps in the 172S and their pressures come from the parts catalog and the maintenance manual, not from this lesson."
   },
   {
    "type": "text",
    "heading": "التحضير وخطر الإغراق",
-   "text": "في قائمة التشغيل للمحرك البارد، بصياغتنا: تشغيل المضخة الإضافية، ثم وضع الخليط (Mixture) على الغني لحظات حتى يستقر تدفق الوقود على شريط المؤشرات، ثم إرجاع الخليط إلى القطع وإطفاء المضخة، ثم التشغيل. هكذا يصل وقود محسوب إلى الفوهات. أما ترك المضخة تعمل والخليط غني والمحرك لا يدور فيغرق المحرك، وقد يتجمع وقود في مجرى السحب فيشتعل عند التشغيل. والمحرك الحار له إجراء مختلف في دليل الطائرة. ارجع دائماً إلى قائمة POH لطائرتك."
+   "heading_en": "Priming and the flooding hazard",
+   "text": "في قائمة التشغيل للمحرك البارد، بصياغتنا: تشغيل المضخة الإضافية، ثم وضع الخليط (Mixture) على الغني لحظات حتى يستقر تدفق الوقود على شريط المؤشرات، ثم إرجاع الخليط إلى القطع وإطفاء المضخة، ثم التشغيل. هكذا يصل وقود محسوب إلى الفوهات. أما ترك المضخة تعمل والخليط غني والمحرك لا يدور فيغرق المحرك، وقد يتجمع وقود في مجرى السحب فيشتعل عند التشغيل. والمحرك الحار له إجراء مختلف في دليل الطائرة. ارجع دائماً إلى قائمة POH لطائرتك.",
+   "text_en": "In the starting checklist for a cold engine, in our own words: turn on the auxiliary pump, then set the mixture to rich for a few moments until fuel flow stabilizes on the indication strip, then return the mixture to cutoff and turn off the pump, then start. This way a measured amount of fuel reaches the nozzles. Leaving the pump running with the mixture rich while the engine is not turning, however, floods the engine, and fuel may collect in the induction passage and ignite at start. A hot engine has a different procedure in the airplane's manual. Always refer to the POH checklist for your airplane."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخليط وتدفق الوقود الذي يُراقب أثناء التحضير",
+   "label_en": "Show in the cockpit: the mixture and the fuel flow that is watched during priming",
    "panel": "nxi",
    "hotspots": [
     "mixture",
@@ -67,6 +84,7 @@
   {
    "type": "steps",
    "title": "فحص المضختين",
+   "title_en": "Inspecting the two pumps",
    "items": [
     "افحص تثبيت المضختين، والوصلات والخراطيم بحثاً عن التسرب والاحتكاك، والمسافة عن العادم.",
     "افحص فتحة التصريف أو التهوية في مضخة المحرك إن وُجدت: وقود يخرج منها قد يدل على تلف مانع تسرب داخلي.",
@@ -74,28 +92,44 @@
     "شغّل المضخة الإضافية والمحرك متوقف لتسمع عملها، وتأكد من ظهور تدفق حين يُفتح الخليط لحظة، ثم أطفئ كل شيء.",
     "في التشغيل الأرضي والمضخة الإضافية مطفأة، راقب أن تدفق الوقود ثابت ومعقول على كل القدرات.",
     "إن طلب الدليل قياس ضغط المضخة بمقياس، فالطريقة والحدود منه."
+   ],
+   "items_en": [
+    "Inspect the mounting of both pumps, the fittings and hoses for leaks and chafing, and the clearance from the exhaust.",
+    "Inspect the drain or vent port on the engine-driven pump, if there is one: fuel coming out of it may indicate a damaged internal seal.",
+    "Inspect the auxiliary pump wiring, its connector, its ground and its circuit breaker.",
+    "Turn on the auxiliary pump with the engine stopped to hear it run, and make sure flow appears when the mixture is opened for a moment, then turn everything off.",
+    "In the ground run with the auxiliary pump off, check that fuel flow is steady and reasonable at all power settings.",
+    "If the manual calls for measuring pump pressure with a gauge, the method and the limits come from it."
    ]
   },
   {
    "type": "text",
    "heading": "أعراض وأسبابها",
-   "text": "المضخة الإضافية لا تعمل: ابدأ بالأبسط، قاطع الدائرة والمفتاح والأسلاك والتأريض، ثم المضخة نفسها.\n\nتدفق يتذبذب أو يهبط بالقدرة العالية ويتحسن حين تُشغَّل المضخة الإضافية: قد تكون مضخة المحرك ضعيفة، أو هواء يدخل من وصلة مرتخية قبلها، أو مصفاة شبه مسدودة. وفي الطقس الحار قد يتبخر الوقود في الخطوط فيحدث الانسداد البخاري (Vapor lock, ATA 28)، خصوصاً عند تشغيل محرك حار بعد وقوف قصير.\n\nكل استبدال لمضخة يُتبع بفحص تسرب وتشغيل، وبقيد في سجل الصيانة."
+   "heading_en": "Symptoms and their causes",
+   "text": "المضخة الإضافية لا تعمل: ابدأ بالأبسط، قاطع الدائرة والمفتاح والأسلاك والتأريض، ثم المضخة نفسها.\n\nتدفق يتذبذب أو يهبط بالقدرة العالية ويتحسن حين تُشغَّل المضخة الإضافية: قد تكون مضخة المحرك ضعيفة، أو هواء يدخل من وصلة مرتخية قبلها، أو مصفاة شبه مسدودة. وفي الطقس الحار قد يتبخر الوقود في الخطوط فيحدث الانسداد البخاري (Vapor lock, ATA 28)، خصوصاً عند تشغيل محرك حار بعد وقوف قصير.\n\nكل استبدال لمضخة يُتبع بفحص تسرب وتشغيل، وبقيد في سجل الصيانة.",
+   "text_en": "The auxiliary pump does not run: start with the simplest things, the circuit breaker, the switch, the wiring and the ground, and then the pump itself.\n\nFlow that fluctuates or drops at high power and improves when the auxiliary pump is turned on: the engine-driven pump may be weak, air may be entering through a loose fitting upstream of it, or the strainer may be partly clogged. In hot weather, fuel may vaporize in the lines and cause vapor lock (ATA 28), especially when starting a hot engine after a short stop.\n\nEvery pump replacement is followed by a leak check and an engine run, and by an entry in the maintenance record."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "وقود قرب العادم",
-   "text": "مضخة المحرك وخطوطها قريبة من أنابيب العادم الحارة، فأي تسرب هناك خطر حريق. لا تشغّل المضخة الإضافية وأي خط مفصول، فتضخ الوقود رذاذاً في الحجرة. والمفتاح الرئيسي مطفأ قبل فصل أسلاك المضخة، والطائرة مؤرَّضة، ومطفأة قريبة."
+   "title_en": "Fuel near the exhaust",
+   "text": "مضخة المحرك وخطوطها قريبة من أنابيب العادم الحارة، فأي تسرب هناك خطر حريق. لا تشغّل المضخة الإضافية وأي خط مفصول، فتضخ الوقود رذاذاً في الحجرة. والمفتاح الرئيسي مطفأ قبل فصل أسلاك المضخة، والطائرة مؤرَّضة، ومطفأة قريبة.",
+   "text_en": "The engine-driven pump and its lines are close to the hot exhaust pipes, so any leak there is a fire hazard. Do not run the auxiliary pump with any line disconnected, or it will spray fuel into the compartment. The master switch is off before the pump wiring is disconnected, the airplane is grounded, and a fire extinguisher is nearby."
   },
   {
    "type": "check",
    "q_ar": "طيار أبقى المضخة الإضافية تعمل والخليط على الغني أثناء محاولات تشغيل فاشلة. ما الخطر؟",
-   "a_ar": "إغراق المحرك بالوقود وتجمع وقود في مجرى السحب قد يشتعل عند التشغيل. المضخة للتحضير المحسوب فقط ثم تُطفأ حسب قائمة POH."
+   "q_en": "A pilot kept the auxiliary pump running with the mixture rich during failed start attempts. What is the hazard?",
+   "a_ar": "إغراق المحرك بالوقود وتجمع وقود في مجرى السحب قد يشتعل عند التشغيل. المضخة للتحضير المحسوب فقط ثم تُطفأ حسب قائمة POH.",
+   "a_en": "Flooding the engine with fuel, and fuel collecting in the induction passage that may ignite at start. The pump is only for measured priming and is then turned off, according to the POH checklist."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "محرك الحقن في 172S يحتاج ضغطاً لا تعطيه الجاذبية، فله مضختان: إضافية كهربائية للتحضير والاحتياط، ومضخة يديرها المحرك للتشغيل العادي. كلتاهما مضخة إزاحة موجبة، وصمام التنفيس يحد ضغطها، وصمام التجاوز يمرر الوقود حول مضخة المحرك المتوقفة. افحص التسربات والتثبيت والأسلاك، واقرأ تدفق الوقود، وخذ الأنواع والضغوط من دليل الصيانة."
+   "heading_en": "Summary",
+   "text": "محرك الحقن في 172S يحتاج ضغطاً لا تعطيه الجاذبية، فله مضختان: إضافية كهربائية للتحضير والاحتياط، ومضخة يديرها المحرك للتشغيل العادي. كلتاهما مضخة إزاحة موجبة، وصمام التنفيس يحد ضغطها، وصمام التجاوز يمرر الوقود حول مضخة المحرك المتوقفة. افحص التسربات والتثبيت والأسلاك، واقرأ تدفق الوقود، وخذ الأنواع والضغوط من دليل الصيانة.",
+   "text_en": "The fuel-injected engine in the 172S needs pressure that gravity cannot provide, so it has two pumps: an electric auxiliary pump for priming and backup, and an engine-driven pump for normal operation. Both are positive-displacement pumps; the relief valve limits their pressure, and the bypass valve passes fuel around the stopped engine-driven pump. Inspect for leaks, mounting and wiring, read the fuel flow, and take the types and pressures from the maintenance manual."
   }
  ],
  "key_terms": [
@@ -131,58 +165,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يحتاج محرك 172S إلى مضخة وقود بينما يعمل محرك 172N/P بالجاذبية؟",
+   "q_en": "Why does the 172S engine need a fuel pump while the 172N/P engine works by gravity?",
    "choices_ar": [
     "لأن خزانات 172S تحت المحرك",
     "لأن محرك 172S أثقل",
     "لأن نظام الحقن يحتاج وقوداً تحت ضغط ثابت لا تعطيه الجاذبية",
     "لأن وقود 172S أثقل من وقود 172N/P"
    ],
+   "choices_en": [
+    "Because the 172S tanks are below the engine",
+    "Because the 172S engine is heavier",
+    "Because the injection system needs fuel under a steady pressure that gravity cannot provide",
+    "Because 172S fuel is heavier than 172N/P fuel"
+   ],
    "answer": 2,
-   "explain_ar": "المكربن يكفيه وقود يصل بالجاذبية إلى حجرة العوامة، أما وحدة الحقن فتحتاج ضغطاً ثابتاً تعطيه المضخة."
+   "explain_ar": "المكربن يكفيه وقود يصل بالجاذبية إلى حجرة العوامة، أما وحدة الحقن فتحتاج ضغطاً ثابتاً تعطيه المضخة.",
+   "explain_en": "A carburetor needs only fuel that arrives by gravity at its float chamber, whereas the injection unit needs a steady pressure that the pump provides."
   },
   {
    "q_ar": "ما وظيفة صمام تنفيس الضغط في مضخة الإزاحة الموجبة؟",
+   "q_en": "What is the function of the pressure relief valve in a positive-displacement pump?",
    "choices_ar": [
     "إعادة الوقود الزائد إلى جهة المدخل حتى لا يرتفع الضغط بلا حد",
     "تصريف الماء من المضخة",
     "إيقاف المضخة حين يتوقف المحرك",
     "تسخين الوقود في الطقس البارد"
    ],
+   "choices_en": [
+    "To return excess fuel to the inlet side so the pressure does not rise without limit",
+    "To drain water from the pump",
+    "To stop the pump when the engine stops",
+    "To warm the fuel in cold weather"
+   ],
    "answer": 0,
-   "explain_ar": "المضخة تنقل حجماً ثابتاً في كل دورة، أكثر من حاجة المحرك غالباً، فيعيد الصمام الزائد ويحفظ الضغط في حدوده."
+   "explain_ar": "المضخة تنقل حجماً ثابتاً في كل دورة، أكثر من حاجة المحرك غالباً، فيعيد الصمام الزائد ويحفظ الضغط في حدوده.",
+   "explain_en": "The pump moves a fixed volume with each cycle, usually more than the engine needs, so the valve returns the excess and keeps the pressure within its limits."
   },
   {
    "q_ar": "كيف يصل الوقود من المضخة الإضافية إلى وحدة الحقن ومضخة المحرك متوقفة قبل التشغيل؟",
+   "q_en": "How does fuel from the auxiliary pump reach the injection unit while the engine-driven pump is stopped before starting?",
    "choices_ar": [
     "عبر خط منفصل يتجاوز المصفاة",
     "لا يصل، فالتحضير يتم بمضخة يدوية",
     "عبر خط التهوية",
     "عبر صمام التجاوز في مضخة المحرك"
    ],
+   "choices_en": [
+    "Through a separate line that bypasses the strainer",
+    "It does not; priming is done with a hand pump",
+    "Through the vent line",
+    "Through the bypass valve in the engine-driven pump"
+   ],
    "answer": 3,
-   "explain_ar": "صمام التجاوز يسمح للوقود المدفوع من المضخة الإضافية بالمرور حول مضخة المحرك المتوقفة."
+   "explain_ar": "صمام التجاوز يسمح للوقود المدفوع من المضخة الإضافية بالمرور حول مضخة المحرك المتوقفة.",
+   "explain_en": "The bypass valve lets the fuel pushed by the auxiliary pump flow around the stopped engine-driven pump."
   },
   {
    "q_ar": "تدفق الوقود يهبط ويتذبذب بالقدرة العالية ويتحسن بتشغيل المضخة الإضافية. ما المشتبه الأول؟",
+   "q_en": "Fuel flow drops and fluctuates at high power and improves when the auxiliary pump is turned on. What is the first suspect?",
    "choices_ar": [
     "مرسل كمية الوقود",
     "ضعف مضخة المحرك أو دخول هواء قبلها أو مصفاة شبه مسدودة",
     "قاطع دائرة المضخة الإضافية",
     "مجمّع الوقود غير مضبوط"
    ],
+   "choices_en": [
+    "The fuel quantity transmitter",
+    "A weak engine-driven pump, air entering upstream of it, or a partly clogged strainer",
+    "The auxiliary pump circuit breaker",
+    "An incorrectly set fuel totalizer"
+   ],
    "answer": 1,
-   "explain_ar": "تحسن الأعراض بالمضخة الإضافية يعني أن المشكلة في قدرة النظام على تزويد مضخة المحرك أو في المضخة نفسها، لا في الإشارة أو الحساب."
+   "explain_ar": "تحسن الأعراض بالمضخة الإضافية يعني أن المشكلة في قدرة النظام على تزويد مضخة المحرك أو في المضخة نفسها، لا في الإشارة أو الحساب.",
+   "explain_en": "Symptoms that improve with the auxiliary pump mean the problem lies in the system's ability to supply the engine-driven pump or in the pump itself, not in the indication or the calculation."
   },
   {
    "q_ar": "ما الخطر من تشغيل المضخة الإضافية وأحد خطوط الوقود مفصول في حجرة المحرك؟",
+   "q_en": "What is the hazard of running the auxiliary pump with one of the fuel lines disconnected in the engine compartment?",
    "choices_ar": [
     "تلف بطارية الطائرة",
     "تجمد الوقود في الخط",
     "ضخ الوقود رذاذاً في الحجرة قرب أجزاء ساخنة أو شرارة، فخطر حريق",
     "انخفاض ضغط الزيت"
    ],
+   "choices_en": [
+    "Damage to the airplane's battery",
+    "Fuel freezing in the line",
+    "Fuel sprayed into the compartment near hot parts or a spark, so a fire hazard",
+    "Low oil pressure"
+   ],
    "answer": 2,
-   "explain_ar": "المضخة تدفع الوقود بقوة، فالخط المفتوح يرشه في الحجرة. لذلك لا تُشغَّل إلا والنظام مغلق ومفحوص."
+   "explain_ar": "المضخة تدفع الوقود بقوة، فالخط المفتوح يرشه في الحجرة. لذلك لا تُشغَّل إلا والنظام مغلق ومفحوص.",
+   "explain_en": "The pump pushes fuel with force, so an open line sprays it into the compartment. That is why the pump is run only when the system is closed and inspected."
   }
  ],
  "sources": [

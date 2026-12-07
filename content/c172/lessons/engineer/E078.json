@@ -18,21 +18,33 @@
   "أن يطبّق خطوات فك الفوهة وتنظيفها وإعادة تركيبها بلا إتلاف لمعايرتها، حسب تعليمات الصانع.",
   "أن يصف احتياطات السلامة في أي فحص يُخرج الوقود من الفوهات خارج المحرك."
  ],
+ "objectives_en": [
+  "Explain how an air-bleed injection nozzle is built and the function of its calibrated restrictor.",
+  "Recognize the symptoms of a partly clogged nozzle and use exhaust temperature comparison and nozzle swapping to confirm it.",
+  "Apply the steps for removing, cleaning and reinstalling a nozzle without damaging its calibration, according to the manufacturer's instructions.",
+  "Describe the safety precautions for any check that releases fuel from the nozzles outside the engine."
+ ],
  "summary_ar": "خدمة فوهات حقن الوقود في محرك سيسنا 172S: تركيب الفوهة وفتحتها المعايَرة ومنفذ الهواء، وأعراض الانسداد الجزئي وتشخيصه، وخطوات الفك والتنظيف والتركيب الصحيحة، والأخطاء التي تُتلف المعايرة.",
+ "summary_en": "Servicing the fuel injection nozzles of the Cessna 172S engine: how the nozzle is built, its calibrated restrictor and air bleed, the symptoms of a partial blockage and how to diagnose it, the correct removal, cleaning and installation steps, and the mistakes that ruin the calibration.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد رحلة تدريبية كتب الطيار: «خمول خشن، وحرارة عادم الأسطوانة الثالثة أعلى من البقية». في محرك حقن مثل {{fact:engine.model}}، كثيراً ما يكون السبب فوهة حقن مسدودة جزئياً. الفوهة قطعة صغيرة رخيصة، لكن خدمتها الخاطئة قد تفسد معايرتها فتصنع المشكلة نفسها التي أردت إصلاحها. يشرح كتاب فنيي صيانة المحركات في الفصل الثاني فوهات الحقن وخدمتها، ونطبّق ذلك هنا على 172S بكلماتنا، والخطوات الملزمة من تعليمات صانع المحرك ونظام الحقن."
+   "heading_en": "Why does it matter?",
+   "text": "بعد رحلة تدريبية كتب الطيار: «خمول خشن، وحرارة عادم الأسطوانة الثالثة أعلى من البقية». في محرك حقن مثل {{fact:engine.model}}، كثيراً ما يكون السبب فوهة حقن مسدودة جزئياً. الفوهة قطعة صغيرة رخيصة، لكن خدمتها الخاطئة قد تفسد معايرتها فتصنع المشكلة نفسها التي أردت إصلاحها. يشرح كتاب فنيي صيانة المحركات في الفصل الثاني فوهات الحقن وخدمتها، ونطبّق ذلك هنا على 172S بكلماتنا، والخطوات الملزمة من تعليمات صانع المحرك ونظام الحقن.",
+   "text_en": "After a training flight the pilot wrote: “Rough idle, and the exhaust temperature of the third cylinder is higher than the rest.” In a fuel-injected engine like the {{fact:engine.model}}, the cause is often a partly clogged injection nozzle. The nozzle is a small, inexpensive part, but servicing it incorrectly can spoil its calibration and create the very problem you meant to fix. Chapter Two of the Powerplant Handbook explains injection nozzles and their service; here we apply it to the 172S in our own words, and the binding steps come from the instructions of the engine and injection system manufacturers."
   },
   {
    "type": "text",
    "heading": "تركيب الفوهة",
-   "text": "فوهة حقن الوقود (Fuel injection nozzle, ATA 73) تُثبت بلولبة في رأس الأسطوانة، ويصلها خط رفيع من صمام توزيع الوقود (Fuel distribution valve, ATA 73)، كما في الدرس E077. في داخلها فتحة الفوهة المعايَرة (Calibrated restrictor, ATA 73): ثقب دقيق بحجم محدد يضبط كمية الوقود التي تمر، فتتساوى الأسطوانات إذا تساوت الفوهات.\n\nوالشائع في المحركات غير المزودة بشاحن فوهة الحقن ذات منفذ الهواء (Air-bleed nozzle, ATA 73): في جسمها ثقوب صغيرة تحميها شبكة، تُدخل هواءً إلى داخل الفوهة. عند الخمول يكون ضغط مجرى السحب منخفضاً جداً، ولولا هذا الهواء لشفط الوقود من الفوهات بطريقة غير متساوية. والهواء يمتزج بالوقود أيضاً فيخرج رذاذاً أنعم. ولكل فوهة علامة تدل على معايرتها، والفوهات في المحرك الواحد يجب أن تكون من المعايرة التي يحددها كتالوج القطع."
+   "heading_en": "How the nozzle is built",
+   "text": "فوهة حقن الوقود (Fuel injection nozzle, ATA 73) تُثبت بلولبة في رأس الأسطوانة، ويصلها خط رفيع من صمام توزيع الوقود (Fuel distribution valve, ATA 73)، كما في الدرس E077. في داخلها فتحة الفوهة المعايَرة (Calibrated restrictor, ATA 73): ثقب دقيق بحجم محدد يضبط كمية الوقود التي تمر، فتتساوى الأسطوانات إذا تساوت الفوهات.\n\nوالشائع في المحركات غير المزودة بشاحن فوهة الحقن ذات منفذ الهواء (Air-bleed nozzle, ATA 73): في جسمها ثقوب صغيرة تحميها شبكة، تُدخل هواءً إلى داخل الفوهة. عند الخمول يكون ضغط مجرى السحب منخفضاً جداً، ولولا هذا الهواء لشفط الوقود من الفوهات بطريقة غير متساوية. والهواء يمتزج بالوقود أيضاً فيخرج رذاذاً أنعم. ولكل فوهة علامة تدل على معايرتها، والفوهات في المحرك الواحد يجب أن تكون من المعايرة التي يحددها كتالوج القطع.",
+   "text_en": "The fuel injection nozzle (ATA 73) screws into the cylinder head, and a thin line from the fuel distribution valve (ATA 73) connects to it, as in lesson E077. Inside it is the calibrated nozzle restrictor (ATA 73): a precise hole of a set size that controls how much fuel passes, so the cylinders are equal when the nozzles are equal.\n\nCommon on engines without a turbocharger or supercharger is the air-bleed injection nozzle (ATA 73): its body has small holes, protected by a screen, that let air into the inside of the nozzle. At idle the pressure in the induction passage is very low, and without this air the fuel would be drawn out of the nozzles unevenly. The air also mixes with the fuel, so it comes out as a finer spray. Each nozzle has a marking that indicates its calibration, and the nozzles in a single engine must be of the calibration the parts catalog specifies."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الفوهات في رؤوس الأسطوانات وخطوطها من صمام التوزيع",
+   "label_en": "Show on the airplane: the nozzles in the cylinder heads and their lines from the distribution valve",
    "parts": [
     "fuel_injection_nozzle",
     "fuel_distribution_valve",
@@ -43,11 +55,14 @@
   {
    "type": "text",
    "heading": "أعراض الانسداد الجزئي",
-   "text": "الأوساخ التي تفلت من المصافي، أو رواسب الوقود المتبخر في طائرة وقفت طويلاً، أو غبار دخل حين فُتح خط ولم يُغطَّ، كلها تضيّق الفتحة المعايَرة. فتأخذ تلك الأسطوانة وقوداً أقل من أخواتها فيصير خليطها أفقر: خشونة في الخمول أو عند قدرة معينة، وحرارة عادم وحرارة رأس أعلى في تلك الأسطوانة حين يكون الخليط على الجهة الغنية. وفي الأنظمة التي يُعرض فيها ضغط صمام التوزيع على أنه تدفق، يُظهر المؤشر تدفقاً أعلى من الحقيقي لأن الفوهة المسدودة ترفع الضغط. أما إن كان عرض حرارة العادم لكل أسطوانة متاحاً في شريط المؤشرات، فالمقارنة بين الأسطوانات أوضح دليل."
+   "heading_en": "Symptoms of a partial blockage",
+   "text": "الأوساخ التي تفلت من المصافي، أو رواسب الوقود المتبخر في طائرة وقفت طويلاً، أو غبار دخل حين فُتح خط ولم يُغطَّ، كلها تضيّق الفتحة المعايَرة. فتأخذ تلك الأسطوانة وقوداً أقل من أخواتها فيصير خليطها أفقر: خشونة في الخمول أو عند قدرة معينة، وحرارة عادم وحرارة رأس أعلى في تلك الأسطوانة حين يكون الخليط على الجهة الغنية. وفي الأنظمة التي يُعرض فيها ضغط صمام التوزيع على أنه تدفق، يُظهر المؤشر تدفقاً أعلى من الحقيقي لأن الفوهة المسدودة ترفع الضغط. أما إن كان عرض حرارة العادم لكل أسطوانة متاحاً في شريط المؤشرات، فالمقارنة بين الأسطوانات أوضح دليل.",
+   "text_en": "Dirt that gets past the strainers, deposits of evaporated fuel in an airplane that has sat for a long time, or dust that got in when a line was opened and not capped: all of these narrow the calibrated restrictor. That cylinder then receives less fuel than the others, so its mixture becomes leaner: roughness at idle or at a particular power, and a higher exhaust temperature and cylinder head temperature in that cylinder when the mixture is on the rich side. In systems where distribution valve pressure is displayed as flow, the indicator shows a higher flow than the real one, because the clogged nozzle raises the pressure. If a per-cylinder exhaust temperature display is available on the indication strip, however, comparing the cylinders is the clearest evidence."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: حرارة العادم وتدفق الوقود في شريط المؤشرات، والخليط",
+   "label_en": "Show in the cockpit: exhaust temperature and fuel flow on the indication strip, and the mixture",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -57,11 +72,14 @@
   {
    "type": "text",
    "heading": "تأكيد التشخيص",
-   "text": "لا تستبدل الفوهات كلها على الشك. سجّل حرارة العادم لكل أسطوانة عند قدرة ثابتة، ثم افحص أولاً تسربات السحب حول تلك الأسطوانة، لأنها تعطي العرض نفسه. وإن سمح دليل الصيانة، بدّل فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة وأعد التشغيل: إن انتقلت الحرارة العالية مع الفوهة فالعيب فيها، وإن بقيت في مكانها فابحث في السحب أو الصمامات أو الإشعال. وسجّل أي تبديل في سجل الصيانة (Maintenance record) حتى لا يضيع أثر الفوهة."
+   "heading_en": "Confirming the diagnosis",
+   "text": "لا تستبدل الفوهات كلها على الشك. سجّل حرارة العادم لكل أسطوانة عند قدرة ثابتة، ثم افحص أولاً تسربات السحب حول تلك الأسطوانة، لأنها تعطي العرض نفسه. وإن سمح دليل الصيانة، بدّل فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة وأعد التشغيل: إن انتقلت الحرارة العالية مع الفوهة فالعيب فيها، وإن بقيت في مكانها فابحث في السحب أو الصمامات أو الإشعال. وسجّل أي تبديل في سجل الصيانة (Maintenance record) حتى لا يضيع أثر الفوهة.",
+   "text_en": "Do not replace all the nozzles on a suspicion. Record the exhaust temperature of each cylinder at a steady power, then first check for induction leaks around that cylinder, because they produce the same symptom. If the maintenance manual allows it, swap the nozzle of the hot cylinder with the nozzle of a healthy cylinder and run the engine again: if the high temperature moves with the nozzle, the defect is in the nozzle; if it stays where it was, look at the induction, the valves or the ignition. Record any swap in the maintenance record so that the nozzle's history is not lost."
   },
   {
    "type": "steps",
    "title": "خطوات الخدمة",
+   "title_en": "Service steps",
    "items": [
     "اترك المحرك يبرد، وتأكد أن مفتاح الإشعال على OFF والمفتاح الرئيسي مطفأ والمضخة الإضافية مطفأة، وأغلق صمام قطع الوقود.",
     "فك خط الفوهة بمفتاحين: مفتاح الإسناد (Backup wrench) يمسك جسم الفوهة والآخر يفك الصامولة، حتى لا يلتوي الخط ولا تدور الفوهة.",
@@ -71,33 +89,53 @@
     "لا تُدخل سلكاً أو مثقاباً أو إبرة في الفتحة أبداً، ولا تفكك الفوهة إن قال الصانع إنها لا تُفكك.",
     "ركّب كل فوهة في أسطوانتها، بمادة اللولبة والعزم اللذين يحددهما الدليل، ثم الخط بمفتاح الإسناد، وأعد المشابك إلى أماكنها.",
     "شغّل المحرك وافحص التسرب، وقارن حرارة العادم بما سجلته قبل العمل، ثم سجّل العمل في سجل الصيانة."
+   ],
+   "items_en": [
+    "Let the engine cool, make sure the ignition switch is OFF, the master switch is off and the auxiliary pump is off, and close the fuel shutoff valve.",
+    "Disconnect the nozzle line with two wrenches: a backup wrench holds the nozzle body while the other loosens the nut, so the line does not twist and the nozzle does not turn.",
+    "Cover the end of the line and the nozzle opening with clean caps immediately, then remove the nozzle from the cylinder head and mark it with its cylinder number.",
+    "Inspect the threads, the screen and the air holes, and look for deposits or damage.",
+    "Clean the nozzle by soaking it in the solvent the manufacturer approves, then dry it with clean compressed air in the direction opposite to the flow.",
+    "Never push a wire, a drill or a needle into the orifice, and do not take the nozzle apart if the manufacturer says it is not to be disassembled.",
+    "Install each nozzle in its own cylinder with the thread compound and the torque the manual specifies, then the line using a backup wrench, and put the clamps back in place.",
+    "Run the engine and check for leaks, compare the exhaust temperature with what you recorded before the work, then record the work in the maintenance record."
    ]
   },
   {
    "type": "text",
    "heading": "فحص التدفق",
-   "text": "بعض تعليمات صانعي أنظمة الحقن تصف فحص تدفق الفوهات (Nozzle flow check, ATA 73): تُوصل الفوهات بخطوطها وهي خارج رؤوس الأسطوانات، فوق أوعية شفافة متماثلة، ويُدفع الوقود فيها مدة قصيرة، ثم تُقارن الكميات. الفرق الكبير يدل على فوهة مسدودة أو خط معيب. هذا الفحص يُخرج الوقود في الهواء الطلق قرب المحرك، فلا يُجرى إلا بالطريقة والحدود التي تحددها التعليمات المعتمدة، ولا تخمّن حدوده."
+   "heading_en": "Flow check",
+   "text": "بعض تعليمات صانعي أنظمة الحقن تصف فحص تدفق الفوهات (Nozzle flow check, ATA 73): تُوصل الفوهات بخطوطها وهي خارج رؤوس الأسطوانات، فوق أوعية شفافة متماثلة، ويُدفع الوقود فيها مدة قصيرة، ثم تُقارن الكميات. الفرق الكبير يدل على فوهة مسدودة أو خط معيب. هذا الفحص يُخرج الوقود في الهواء الطلق قرب المحرك، فلا يُجرى إلا بالطريقة والحدود التي تحددها التعليمات المعتمدة، ولا تخمّن حدوده.",
+   "text_en": "Some injection system manufacturers' instructions describe an injector nozzle flow check (ATA 73): the nozzles are connected to their lines while out of the cylinder heads, over identical transparent containers, fuel is pushed through them for a short time, and then the quantities are compared. A large difference indicates a clogged nozzle or a defective line. This check releases fuel into the open air near the engine, so it is performed only by the method and within the limits that the approved instructions specify; do not guess its limits."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "وقود مكشوف وحجرة محرك",
-   "text": "أي عمل يُخرج الوقود من الفوهات خارج الأسطوانات يعني بخاراً قابلاً للاشتعال قرب أجزاء ساخنة وأسلاك. الطائرة مؤرَّضة، والمكان مهوّى، ولا شرر ولا مصباح عادي قريب، ومطفأة جاهزة. وعامل المروحة دائماً على أنها حية، فالمغناطيس قد يشعل الشمعة إن تحركت المروحة."
+   "title_en": "Exposed fuel and an engine compartment",
+   "text": "أي عمل يُخرج الوقود من الفوهات خارج الأسطوانات يعني بخاراً قابلاً للاشتعال قرب أجزاء ساخنة وأسلاك. الطائرة مؤرَّضة، والمكان مهوّى، ولا شرر ولا مصباح عادي قريب، ومطفأة جاهزة. وعامل المروحة دائماً على أنها حية، فالمغناطيس قد يشعل الشمعة إن تحركت المروحة.",
+   "text_en": "Any work that releases fuel from the nozzles outside the cylinders means flammable vapor near hot parts and wiring. The airplane is grounded, the area is ventilated, there are no sparks and no ordinary lamp nearby, and a fire extinguisher is ready. And always treat the propeller as live: the magneto may fire the spark plug if the propeller is moved."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "تمرير سلك في الفتحة فيخدشها أو يوسعها فتتغير معايرتها للأبد. خلط فوهات من معايرات مختلفة. نسيان مشابك الخطوط فيتشقق الخط بالاهتزاز بعد ساعات. فك الخط بمفتاح واحد فيلتوي. ترك الفتحات مكشوفة. والشد الزائد في رأس الأسطوانة الألومنيوم فتتلف لولبته."
+   "heading_en": "Common mistakes",
+   "text": "تمرير سلك في الفتحة فيخدشها أو يوسعها فتتغير معايرتها للأبد. خلط فوهات من معايرات مختلفة. نسيان مشابك الخطوط فيتشقق الخط بالاهتزاز بعد ساعات. فك الخط بمفتاح واحد فيلتوي. ترك الفتحات مكشوفة. والشد الزائد في رأس الأسطوانة الألومنيوم فتتلف لولبته.",
+   "text_en": "Running a wire through the orifice, which scratches or enlarges it and changes its calibration forever. Mixing nozzles of different calibrations. Forgetting the line clamps, so the line cracks from vibration after a few hours. Loosening the line with a single wrench, so it twists. Leaving openings uncovered. And overtightening in the aluminum cylinder head, which damages its threads."
   },
   {
    "type": "check",
    "q_ar": "نظّفت فوهة ونفخت فيها هواءً في اتجاه التدفق العادي. ما الخطأ؟",
-   "a_ar": "النفخ يكون في عكس اتجاه التدفق، حتى تخرج الأوساخ من حيث دخلت بدل أن تُدفع أعمق نحو الفتحة المعايَرة."
+   "q_en": "You cleaned a nozzle and blew air through it in the direction of normal flow. What is the mistake?",
+   "a_ar": "النفخ يكون في عكس اتجاه التدفق، حتى تخرج الأوساخ من حيث دخلت بدل أن تُدفع أعمق نحو الفتحة المعايَرة.",
+   "a_en": "Air is blown in the direction opposite to the flow, so the dirt leaves the way it came in instead of being pushed deeper toward the calibrated restrictor."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفوهة تقيس نصيب أسطوانتها من الوقود بفتحة معايَرة، ومنفذ الهواء يساعد على رذاذ منتظم. انسدادها يُفقر أسطوانة واحدة فترتفع حرارتها. أكّد التشخيص بالمقارنة والتبديل، ونظّف بالمذيب والهواء في عكس التدفق، ولا تلمس الفتحة بسلك. وكل الخطوات والعزوم والحدود من تعليمات الصانع."
+   "heading_en": "Summary",
+   "text": "الفوهة تقيس نصيب أسطوانتها من الوقود بفتحة معايَرة، ومنفذ الهواء يساعد على رذاذ منتظم. انسدادها يُفقر أسطوانة واحدة فترتفع حرارتها. أكّد التشخيص بالمقارنة والتبديل، ونظّف بالمذيب والهواء في عكس التدفق، ولا تلمس الفتحة بسلك. وكل الخطوات والعزوم والحدود من تعليمات الصانع.",
+   "text_en": "The nozzle meters its cylinder's share of fuel through a calibrated restrictor, and the air bleed helps produce an even spray. A blockage leans one cylinder, so its temperature rises. Confirm the diagnosis by comparison and swapping, clean with solvent and with air blown against the flow, and do not touch the orifice with a wire. All the steps, torques and limits come from the manufacturer's instructions."
   }
  ],
  "key_terms": [
@@ -131,58 +169,98 @@
  "quiz": [
   {
    "q_ar": "لماذا لا تُنظف فتحة الفوهة بسلك أو مثقاب؟",
+   "q_en": "Why is the nozzle orifice not cleaned with a wire or a drill?",
    "choices_ar": [
     "لأن السلك يشحن الوقود بالكهرباء الساكنة",
     "لأنه يخدش الفتحة المعايَرة أو يوسعها فيتغير تدفقها",
     "لأن الفتحة لا تنسد أصلاً",
     "لأن ذلك يُدخل هواءً إلى خط الوقود"
    ],
+   "choices_en": [
+    "Because the wire charges the fuel with static electricity",
+    "Because it scratches or enlarges the calibrated restrictor, which changes its flow",
+    "Because the orifice never clogs in the first place",
+    "Because it lets air into the fuel line"
+   ],
    "answer": 1,
-   "explain_ar": "الفتحة ثقب بحجم محدد يضبط نصيب الأسطوانة من الوقود؛ أي خدش أو توسيع يغير معايرتها، فتصير الفوهة عيباً دائماً."
+   "explain_ar": "الفتحة ثقب بحجم محدد يضبط نصيب الأسطوانة من الوقود؛ أي خدش أو توسيع يغير معايرتها، فتصير الفوهة عيباً دائماً.",
+   "explain_en": "The orifice is a hole of a set size that controls the cylinder's share of fuel; any scratch or enlargement changes its calibration, and the nozzle becomes a permanent defect."
   },
   {
    "q_ar": "ما فائدة منفذ الهواء في فوهة الحقن؟",
+   "q_en": "What is the benefit of the air bleed in an injection nozzle?",
    "choices_ar": [
     "يكسر أثر الضغط المنخفض في مجرى السحب عند الخمول ويساعد على رذاذ أنعم",
     "يبرّد رأس الأسطوانة",
     "يصرّف الماء من الوقود",
     "يرفع ضغط الوقود قبل الفوهة"
    ],
+   "choices_en": [
+    "It breaks the effect of the low pressure in the induction passage at idle and helps produce a finer spray",
+    "It cools the cylinder head",
+    "It drains water from the fuel",
+    "It raises the fuel pressure upstream of the nozzle"
+   ],
    "answer": 0,
-   "explain_ar": "بلا هذا الهواء قد يشفط الضغط المنخفض عند الخمول الوقود من الفوهات بطريقة غير متساوية؛ والهواء الممزوج بالوقود يحسّن الرذاذ."
+   "explain_ar": "بلا هذا الهواء قد يشفط الضغط المنخفض عند الخمول الوقود من الفوهات بطريقة غير متساوية؛ والهواء الممزوج بالوقود يحسّن الرذاذ.",
+   "explain_en": "Without this air, the low pressure at idle could draw fuel out of the nozzles unevenly; and air mixed with the fuel improves the spray."
   },
   {
    "q_ar": "بُدّلت فوهة الأسطوانة الحارة مع فوهة أسطوانة سليمة، فانتقلت الحرارة العالية إلى الأسطوانة الأخرى. ماذا تستنتج؟",
+   "q_en": "The hot cylinder's nozzle was swapped with the nozzle of a healthy cylinder, and the high temperature moved to the other cylinder. What do you conclude?",
    "choices_ar": [
     "العيب في صمام السحب",
     "العيب في مجس الحرارة",
     "العيب في الفوهة نفسها",
     "العيب في مضخة الوقود"
    ],
+   "choices_en": [
+    "The defect is in the intake valve",
+    "The defect is in the temperature probe",
+    "The defect is in the nozzle itself",
+    "The defect is in the fuel pump"
+   ],
    "answer": 2,
-   "explain_ar": "العرض تبع الفوهة لا الأسطوانة، فالفوهة هي السبب. لو بقيت الحرارة في مكانها لبحثت في السحب أو الصمامات أو الإشعال."
+   "explain_ar": "العرض تبع الفوهة لا الأسطوانة، فالفوهة هي السبب. لو بقيت الحرارة في مكانها لبحثت في السحب أو الصمامات أو الإشعال.",
+   "explain_en": "The symptom followed the nozzle, not the cylinder, so the nozzle is the cause. Had the temperature stayed where it was, you would look at the induction, the valves or the ignition."
   },
   {
    "q_ar": "لماذا يُستعمل مفتاح إسناد يمسك جسم الفوهة عند فك خطها؟",
+   "q_en": "Why is a backup wrench used to hold the nozzle body when its line is disconnected?",
    "choices_ar": [
     "لتسريع العمل فقط",
     "لقياس العزم أثناء الفك",
     "لتأريض الخط قبل فكه",
     "حتى لا يلتوي الخط ولا تدور الفوهة في رأس الأسطوانة"
    ],
+   "choices_en": [
+    "Only to speed up the work",
+    "To measure torque during removal",
+    "To ground the line before disconnecting it",
+    "So the line does not twist and the nozzle does not turn in the cylinder head"
+   ],
    "answer": 3,
-   "explain_ar": "قوة الفك على صامولة الخط تنتقل إلى الفوهة والخط إن لم يُمسكا، فيلتوي الخط الرفيع أو تتحرك الفوهة."
+   "explain_ar": "قوة الفك على صامولة الخط تنتقل إلى الفوهة والخط إن لم يُمسكا، فيلتوي الخط الرفيع أو تتحرك الفوهة.",
+   "explain_en": "The loosening force on the line nut passes to the nozzle and the line if they are not held, so the thin line twists or the nozzle moves."
   },
   {
    "q_ar": "ما الخطوة الصحيحة بعد إعادة تركيب الفوهات وخطوطها؟",
+   "q_en": "What is the correct step after reinstalling the nozzles and their lines?",
    "choices_ar": [
     "فحص بصري فقط دون تشغيل",
     "تشغيل المحرك وفحص التسرب ومقارنة حرارة العادم ثم تسجيل العمل",
     "تعديل ضبط الخمول مباشرة إلى الأغنى",
     "استبدال صمام التوزيع احتياطاً"
    ],
+   "choices_en": [
+    "A visual inspection only, without running the engine",
+    "Run the engine, check for leaks, compare the exhaust temperature, then record the work",
+    "Adjust the idle setting straight to the richest position",
+    "Replace the distribution valve as a precaution"
+   ],
    "answer": 1,
-   "explain_ar": "التشغيل يكشف التسرب ويثبت أن الإصلاح نجح بمقارنة القراءات قبل العمل وبعده، والتسجيل جزء من العمل نفسه."
+   "explain_ar": "التشغيل يكشف التسرب ويثبت أن الإصلاح نجح بمقارنة القراءات قبل العمل وبعده، والتسجيل جزء من العمل نفسه.",
+   "explain_en": "The run reveals leaks and proves the repair succeeded by comparing the readings before and after the work, and recording is part of the work itself."
   }
  ],
  "sources": [

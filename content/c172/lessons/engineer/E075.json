@@ -18,26 +18,40 @@
   "أن يطبّق أخذ العينة وقراءتها: الماء والشوائب واللون والرائحة، والتكرار حتى يصفو الوقود.",
   "أن يتتبع مصدر الماء المتكرر ويقرر متى يحتاج النظام إلى تصريف وتنظيف."
  ],
+ "objectives_en": [
+  "Distinguish the types of fuel contamination: free and entrained water, solid contaminants, microbial growth, and the wrong fuel.",
+  "Identify the drain points in the 172S and when samples are taken.",
+  "Apply sampling and sample reading: water, contaminants, color and smell, repeating until the fuel is clean.",
+  "Trace the source of recurring water and decide when the system needs draining and cleaning."
+ ],
  "summary_ar": "كيف يتلوث وقود سيسنا 172S بالماء والشوائب والكائنات الدقيقة والوقود الخطأ، ومن أين وكيف تؤخذ العينات، وماذا تعني كل علامة في الكأس، وما الذي يفعله المهندس حين يتكرر الماء.",
+ "summary_en": "How Cessna 172S fuel becomes contaminated with water, solid contaminants, microorganisms and the wrong fuel, where and how samples are taken, what each sign in the cup means, and what the engineer does when water keeps coming back.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "طائرة وقفت ليلة ممطرة في الساحة. في الصباح أُخذت عينة واحدة سريعة من الجناح الأيسر وبدت نظيفة. بعد الإقلاع بقليل تعثر المحرك: ماء كان في الجناح الأيمن وفي المصفاة. أخذ عينة الوقود (Fuel sampling, ATA 12) آخر حاجز بين الماء والمحرك، ويعمل فقط إن أُخذ من كل النقاط وبالطريقة الصحيحة. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر تلوث الوقود (Fuel contamination) وكشفه، ونرتبه هنا لطائرة 172S."
+   "heading_en": "Why does it matter?",
+   "text": "طائرة وقفت ليلة ممطرة في الساحة. في الصباح أُخذت عينة واحدة سريعة من الجناح الأيسر وبدت نظيفة. بعد الإقلاع بقليل تعثر المحرك: ماء كان في الجناح الأيمن وفي المصفاة. أخذ عينة الوقود (Fuel sampling, ATA 12) آخر حاجز بين الماء والمحرك، ويعمل فقط إن أُخذ من كل النقاط وبالطريقة الصحيحة. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر تلوث الوقود (Fuel contamination) وكشفه، ونرتبه هنا لطائرة 172S.",
+   "text_en": "An airplane sat on the ramp through a rainy night. In the morning a single quick sample was taken from the left wing, and it looked clean. Shortly after takeoff the engine stumbled: there was water in the right wing and in the strainer. Fuel sampling (ATA 12) is the last barrier between water and the engine, and it works only if samples are taken from every point and in the correct way. Chapter Fourteen of the Airframe Handbook explains fuel contamination and how to detect it, and here we organize it for the 172S."
   },
   {
    "type": "text",
    "heading": "أنواع التلوث",
-   "text": "الماء أكثرها شيوعاً. الماء الحر (Free water, ATA 28) أثقل من الوقود فيستقر في أسفل الخزان وفي أسفل الكأس قطرات أو طبقة بحد واضح. والماء المعلّق (Entrained water, ATA 28) دقيق منتشر في الوقود يجعله عكراً، وقد ينفصل حين يبرد الوقود. يدخل الماء من التكثف في خزان نصف فارغ، ومن مطر يتسرب عبر غطاء موانعه تالفة، ومن وقود ملوث أصلاً.\n\nوالشوائب الصلبة: صدأ ورمل، وقشور من مادة إحكام الخزان، وفتات من الخراطيم. والنمو الميكروبي (Microbial growth) كائنات دقيقة تعيش عند حد الماء والوقود فتترك مادة لزجة داكنة تسد المصافي، وهو أشيع في الوقود النفاث لكنه ممكن حيث يبقى الماء طويلاً.\n\nوأخيراً الوقود الخطأ: درجة الوقود (Fuel grade, ATA 12) غير المعتمدة، أو وقود نفاث في محرك مكبسي، كما في الدرس E027."
+   "heading_en": "Types of contamination",
+   "text": "الماء أكثرها شيوعاً. الماء الحر (Free water, ATA 28) أثقل من الوقود فيستقر في أسفل الخزان وفي أسفل الكأس قطرات أو طبقة بحد واضح. والماء المعلّق (Entrained water, ATA 28) دقيق منتشر في الوقود يجعله عكراً، وقد ينفصل حين يبرد الوقود. يدخل الماء من التكثف في خزان نصف فارغ، ومن مطر يتسرب عبر غطاء موانعه تالفة، ومن وقود ملوث أصلاً.\n\nوالشوائب الصلبة: صدأ ورمل، وقشور من مادة إحكام الخزان، وفتات من الخراطيم. والنمو الميكروبي (Microbial growth) كائنات دقيقة تعيش عند حد الماء والوقود فتترك مادة لزجة داكنة تسد المصافي، وهو أشيع في الوقود النفاث لكنه ممكن حيث يبقى الماء طويلاً.\n\nوأخيراً الوقود الخطأ: درجة الوقود (Fuel grade, ATA 12) غير المعتمدة، أو وقود نفاث في محرك مكبسي، كما في الدرس E027.",
+   "text_en": "Water is the most common. Free water (ATA 28) is heavier than fuel, so it settles at the bottom of the tank, and at the bottom of the cup it shows as droplets or a layer with a clear boundary. Entrained water (ATA 28) is fine and dispersed through the fuel, making it cloudy, and it may separate out when the fuel cools. Water gets in through condensation in a half-empty tank, through rain seeping past a cap with damaged seals, and through fuel that was contaminated to begin with.\n\nThen there are solid contaminants: rust and sand, flakes of tank sealant, and particles from hoses. Microbial growth is microorganisms that live at the boundary between water and fuel and leave a dark, slimy substance that clogs strainers; it is more common in jet fuel, but it is possible wherever water stays for a long time.\n\nFinally, the wrong fuel: an unapproved fuel grade (ATA 12), or jet fuel in a reciprocating engine, as in lesson E027."
   },
   {
    "type": "text",
    "heading": "أين ومتى؟",
-   "text": "حسب دليل المعلومات تؤخذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف: صمامات التصريف السريع (Quick-drain valves, ATA 28) أسفل كل خزان في الجناحين، وصمام الخزان الاحتياطي أسفل الجسم، وصمام تصريف المصفاة. عدد نقاط الجناح يختلف بين الطائرات حسب رقمها التسلسلي، فاعرفه من دليل طائرتك ولا تكتفِ بواحدة.\n\nبعد التزود انتظر قليلاً حتى يستقر الماء والشوائب في الأسفل. وإن كانت الطائرة واقفة على أرض مائلة فقد يتجمع الماء بعيداً عن صمام التصريف، فلا تطمئن إلى عينة نظيفة واحدة."
+   "heading_en": "Where and when?",
+   "text": "حسب دليل المعلومات تؤخذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف: صمامات التصريف السريع (Quick-drain valves, ATA 28) أسفل كل خزان في الجناحين، وصمام الخزان الاحتياطي أسفل الجسم، وصمام تصريف المصفاة. عدد نقاط الجناح يختلف بين الطائرات حسب رقمها التسلسلي، فاعرفه من دليل طائرتك ولا تكتفِ بواحدة.\n\nبعد التزود انتظر قليلاً حتى يستقر الماء والشوائب في الأسفل. وإن كانت الطائرة واقفة على أرض مائلة فقد يتجمع الماء بعيداً عن صمام التصريف، فلا تطمئن إلى عينة نظيفة واحدة.",
+   "text_en": "According to the Information Manual, samples are taken before every flight and after every refueling, from all drain points: the quick-drain valves (ATA 28) under each tank in the wings, the reservoir tank valve under the fuselage, and the strainer drain valve. The number of wing drain points differs between airplanes according to their serial number, so find it in your airplane's manual and do not settle for one.\n\nAfter refueling, wait a little for the water and contaminants to settle to the bottom. And if the airplane is parked on sloping ground, water may collect away from the drain valve, so do not trust a single clean sample."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كأس العينة وصمامات التصريف في الخزانين والخزان الاحتياطي والمصفاة",
+   "label_en": "Show on the airplane: the sampling cup and the drain valves of the two tanks, the reservoir tank and the strainer",
    "parts": [
     "fuel_sampler_drain",
     "fuel_tank",
@@ -50,6 +64,7 @@
   {
    "type": "steps",
    "title": "أخذ العينة وقراءتها",
+   "title_en": "Taking and reading the sample",
    "items": [
     "استعمل كأساً شفافة نظيفة، واضغط بها على صمام التصريف حتى يمتلئ جزء منها، ثم اتركه وتأكد أنه أُغلق ولا يقطر.",
     "ارفع الكأس أمام ضوء أو خلفية بيضاء.",
@@ -58,34 +73,53 @@
     "تأكد من اللون الصحيح للدرجة المعتمدة، فالبنزين الجوي 100LL أزرق، ومن الرائحة.",
     "إن وجدت ماء أو شوائب فكرر من النقطة نفسها حتى تخرج عينة نظيفة تماماً، ثم أكمل بقية النقاط.",
     "تخلّص من العينات في الوعاء المخصص حسب أنظمة المطار، لا على الأرض."
+   ],
+   "items_en": [
+    "Use a clean, transparent cup and press it against the drain valve until it is partly filled, then release the valve and make sure it has closed and is not dripping.",
+    "Hold the cup up against a light or a white background.",
+    "Look at the bottom for water: droplets or a layer with a clear dividing line.",
+    "Look for contaminants, cloudiness and slimy material.",
+    "Confirm the correct color for the approved grade, since 100LL avgas is blue, and check the smell.",
+    "If you find water or contaminants, repeat from the same point until a completely clean sample comes out, then go on to the remaining points.",
+    "Dispose of the samples in the designated container according to airport regulations, not on the ground."
    ]
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "اللون وحده لا يكفي",
-   "text": "خليط من البنزين الجوي والوقود النفاث قد يبقى مائلاً إلى الزرقة فيخدع العين. إن شككت في الرائحة أو في سجل التزود فلا تعتمد على اللون؛ لا يُشغَّل المحرك حتى يُحسم الأمر حسب الدليل وإجراءات المطار."
+   "title_en": "Color alone is not enough",
+   "text": "خليط من البنزين الجوي والوقود النفاث قد يبقى مائلاً إلى الزرقة فيخدع العين. إن شككت في الرائحة أو في سجل التزود فلا تعتمد على اللون؛ لا يُشغَّل المحرك حتى يُحسم الأمر حسب الدليل وإجراءات المطار.",
+   "text_en": "A mixture of avgas and jet fuel may stay bluish and deceive the eye. If you have any doubt about the smell or the refueling record, do not rely on color; the engine is not run until the matter is settled according to the manual and the airport procedures."
   },
   {
    "type": "text",
    "heading": "حين يتكرر الماء",
-   "text": "عينة ماء واحدة بعد ليلة باردة قد تكون تكثفاً. أما الماء الذي يعود بعد كل مطر، أو الذي يكثر رغم التصريف، فله مصدر يجب أن يجده المهندس. ابدأ بأغطية التعبئة وموانعها وطريقة جلوسها، ثم بالتهوية، ثم بمصدر الوقود نفسه. وبعض الإرشادات توصي بتحريك الجناحين وخفض الذيل ليصل الماء المحبوس إلى نقاط التصريف، فاتبع ما يقوله دليل طائرتك.\n\nإن كان التلوث شديداً، أو ظهرت مادة ميكروبية، أو شُكّ في وقود خطأ، فالمطلوب أكبر من العينات: تصريف الخزانات والخطوط، وتنظيف المصفاة، وفحص النظام حسب دليل الصيانة، وتسجيل ما وُجد وما عُمل."
+   "heading_en": "When water keeps coming back",
+   "text": "عينة ماء واحدة بعد ليلة باردة قد تكون تكثفاً. أما الماء الذي يعود بعد كل مطر، أو الذي يكثر رغم التصريف، فله مصدر يجب أن يجده المهندس. ابدأ بأغطية التعبئة وموانعها وطريقة جلوسها، ثم بالتهوية، ثم بمصدر الوقود نفسه. وبعض الإرشادات توصي بتحريك الجناحين وخفض الذيل ليصل الماء المحبوس إلى نقاط التصريف، فاتبع ما يقوله دليل طائرتك.\n\nإن كان التلوث شديداً، أو ظهرت مادة ميكروبية، أو شُكّ في وقود خطأ، فالمطلوب أكبر من العينات: تصريف الخزانات والخطوط، وتنظيف المصفاة، وفحص النظام حسب دليل الصيانة، وتسجيل ما وُجد وما عُمل.",
+   "text_en": "A single water sample after a cold night may be condensation. But water that returns after every rain, or that keeps showing up in quantity despite draining, has a source that the engineer must find. Start with the filler caps, their seals and how they seat, then the vents, then the fuel source itself. Some guidance recommends rocking the wings and lowering the tail so that trapped water reaches the drain points; follow what your airplane's manual says.\n\nIf the contamination is severe, if microbial material appears, or if wrong fuel is suspected, more than sampling is required: draining the tanks and lines, cleaning the strainer, inspecting the system according to the maintenance manual, and recording what was found and what was done."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الوقود ليس ماءً",
-   "text": "البنزين الجوي سريع الاشتعال، وبخاره يشتعل بشرارة كهرباء ساكنة. لا تدخين ولا لهب قرب التصريف، والطائرة مؤرَّضة كما في التزود. وارتدِ قفازات ونظارة واقية، فالوقود يهيج الجلد والعينين، والبنزين الجوي الشائع يحتوي على الرصاص."
+   "title_en": "Fuel is not water",
+   "text": "البنزين الجوي سريع الاشتعال، وبخاره يشتعل بشرارة كهرباء ساكنة. لا تدخين ولا لهب قرب التصريف، والطائرة مؤرَّضة كما في التزود. وارتدِ قفازات ونظارة واقية، فالوقود يهيج الجلد والعينين، والبنزين الجوي الشائع يحتوي على الرصاص.",
+   "text_en": "Avgas is highly flammable, and its vapor ignites from a spark of static electricity. No smoking and no flames near the draining, and the airplane is grounded as it is for refueling. Wear gloves and safety glasses, because fuel irritates the skin and eyes, and common avgas contains lead."
   },
   {
    "type": "check",
    "q_ar": "أخذت عينة من المصفاة فوجدت ماء، وكانت عينات الجناحين نظيفة. هل تطمئن؟",
-   "a_ar": "لا. الماء وصل إلى المصفاة من مكان ما، وقد يبقى منه في الخزانين أو الخزان الاحتياطي. أكرر العينات من كل النقاط حتى تصفو، ثم أبحث عن المصدر."
+   "q_en": "You took a sample from the strainer and found water, while the wing samples were clean. Are you reassured?",
+   "a_ar": "لا. الماء وصل إلى المصفاة من مكان ما، وقد يبقى منه في الخزانين أو الخزان الاحتياطي. أكرر العينات من كل النقاط حتى تصفو، ثم أبحث عن المصدر.",
+   "a_en": "No. The water reached the strainer from somewhere, and some of it may still be in the tanks or the reservoir tank. I repeat the samples from all points until they are clean, then I look for the source."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الماء والشوائب والكائنات الدقيقة والوقود الخطأ أعداء المحرك. خذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف، بعد أن يستقر الوقود. اقرأ الكأس: الماء في الأسفل، والشوائب، واللون والرائحة، وكرر حتى يصفو. وإن تكرر الماء فابحث عن مصدره في الأغطية والتهوية والوقود، وإن اشتد التلوث فصرّف النظام ونظّفه حسب الدليل."
+   "heading_en": "Summary",
+   "text": "الماء والشوائب والكائنات الدقيقة والوقود الخطأ أعداء المحرك. خذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف، بعد أن يستقر الوقود. اقرأ الكأس: الماء في الأسفل، والشوائب، واللون والرائحة، وكرر حتى يصفو. وإن تكرر الماء فابحث عن مصدره في الأغطية والتهوية والوقود، وإن اشتد التلوث فصرّف النظام ونظّفه حسب الدليل.",
+   "text_en": "Water, solid contaminants, microorganisms and the wrong fuel are the engine's enemies. Take samples before every flight and after every refueling, from all drain points, after the fuel has settled. Read the cup: water at the bottom, contaminants, color and smell, and repeat until it is clean. If water keeps coming back, look for its source in the caps, the vents and the fuel; and if the contamination is severe, drain and clean the system according to the manual."
   }
  ],
  "key_terms": [
@@ -115,58 +149,98 @@
  "quiz": [
   {
    "q_ar": "كيف يظهر الماء الحر في كأس العينة؟",
+   "q_en": "How does free water appear in the sample cup?",
    "choices_ar": [
     "طبقة طافية فوق الوقود",
     "لون أزرق أغمق من المعتاد",
     "قطرات أو طبقة في أسفل الكأس بحد فاصل واضح",
     "رغوة بيضاء على السطح"
    ],
+   "choices_en": [
+    "A layer floating on top of the fuel",
+    "A darker blue than usual",
+    "Droplets or a layer at the bottom of the cup with a clear dividing line",
+    "White foam on the surface"
+   ],
    "answer": 2,
-   "explain_ar": "الماء أثقل من الوقود فيهبط إلى الأسفل، ويظهر حد واضح بين السائلين أو قطرات مستديرة في القاع."
+   "explain_ar": "الماء أثقل من الوقود فيهبط إلى الأسفل، ويظهر حد واضح بين السائلين أو قطرات مستديرة في القاع.",
+   "explain_en": "Water is heavier than fuel, so it sinks to the bottom, showing a clear boundary between the two liquids or round droplets at the bottom."
   },
   {
    "q_ar": "متى يطلب دليل المعلومات أخذ عينات الوقود؟",
+   "q_en": "When does the Information Manual call for fuel samples?",
    "choices_ar": [
     "قبل كل رحلة وبعد كل تزود",
     "في الفحص السنوي فقط",
     "حين يتعثر المحرك فقط",
     "مرة كل أسبوع"
    ],
+   "choices_en": [
+    "Before every flight and after every refueling",
+    "At the annual inspection only",
+    "Only when the engine stumbles",
+    "Once a week"
+   ],
    "answer": 0,
-   "explain_ar": "العينات قبل كل رحلة تكشف الماء الذي تجمع أثناء الوقوف، وبعد التزود تكشف الوقود الملوث أو الخطأ."
+   "explain_ar": "العينات قبل كل رحلة تكشف الماء الذي تجمع أثناء الوقوف، وبعد التزود تكشف الوقود الملوث أو الخطأ.",
+   "explain_en": "Samples before every flight reveal water that collected while the airplane was parked, and samples after refueling reveal contaminated or wrong fuel."
   },
   {
    "q_ar": "يعود الماء في عينات طائرة بعد كل مطر. ما أول ما يفحصه المهندس؟",
+   "q_en": "Water keeps returning in an airplane's samples after every rain. What does the engineer inspect first?",
    "choices_ar": [
     "مضخة الوقود الإضافية",
     "أغطية التعبئة وموانعها وطريقة جلوسها",
     "فوهات الحقن",
     "صمام التوزيع"
    ],
+   "choices_en": [
+    "The auxiliary fuel pump",
+    "The filler caps, their seals and how they seat",
+    "The injection nozzles",
+    "The distribution valve"
+   ],
    "answer": 1,
-   "explain_ar": "ارتباط الماء بالمطر يشير إلى مدخل من الأعلى، وأشهره غطاء تالف الموانع أو لا يجلس جيداً."
+   "explain_ar": "ارتباط الماء بالمطر يشير إلى مدخل من الأعلى، وأشهره غطاء تالف الموانع أو لا يجلس جيداً.",
+   "explain_en": "Water linked to rain points to an entry from above, most commonly a cap with damaged seals or one that does not seat properly."
   },
   {
    "q_ar": "لماذا لا يكفي اللون للحكم بأن الوقود ليس مخلوطاً بوقود نفاث؟",
+   "q_en": "Why is color not enough to conclude that the fuel is not mixed with jet fuel?",
    "choices_ar": [
     "لأن الوقود النفاث أزرق أيضاً",
     "لأن اللون يتغير مع الحرارة فقط",
     "لأن الكأس الشفافة تغير اللون",
     "لأن خليطاً من البنزين الجوي والوقود النفاث قد يبقى مائلاً إلى الزرقة"
    ],
+   "choices_en": [
+    "Because jet fuel is also blue",
+    "Because the color changes only with temperature",
+    "Because the transparent cup changes the color",
+    "Because a mixture of avgas and jet fuel may stay bluish"
+   ],
    "answer": 3,
-   "explain_ar": "الصبغة الزرقاء قد تبقى ظاهرة في الخليط، فالرائحة وسجل التزود والإجراءات تكمل الحكم، وعند الشك لا يُشغَّل المحرك."
+   "explain_ar": "الصبغة الزرقاء قد تبقى ظاهرة في الخليط، فالرائحة وسجل التزود والإجراءات تكمل الحكم، وعند الشك لا يُشغَّل المحرك.",
+   "explain_en": "The blue dye may remain visible in the mixture, so the smell, the refueling record and the procedures complete the judgment, and when in doubt the engine is not run."
   },
   {
    "q_ar": "وجدت في المصفاة مادة لزجة داكنة عند حد الماء. ما التصرف المناسب؟",
+   "q_en": "In the strainer you found a dark, slimy substance at the water boundary. What is the appropriate action?",
    "choices_ar": [
     "تكرار العينة حتى تختفي ثم الطيران",
     "إضافة وقود جديد لتخفيفها",
     "التعامل معها كتلوث ميكروبي محتمل: تصريف وفحص وتنظيف حسب دليل الصيانة قبل الطيران",
     "تجاهلها لأنها لا تحدث في البنزين الجوي"
    ],
+   "choices_en": [
+    "Repeat the sample until it disappears, then fly",
+    "Add fresh fuel to dilute it",
+    "Treat it as possible microbial contamination: drain, inspect and clean according to the maintenance manual before flight",
+    "Ignore it, because it does not occur in avgas"
+   ],
    "answer": 2,
-   "explain_ar": "النمو الميكروبي يعيش عند حد الماء والوقود ويسد المصافي، والعينات وحدها لا تزيله. يحتاج النظام تصريفاً وتنظيفاً وفحصاً."
+   "explain_ar": "النمو الميكروبي يعيش عند حد الماء والوقود ويسد المصافي، والعينات وحدها لا تزيله. يحتاج النظام تصريفاً وتنظيفاً وفحصاً.",
+   "explain_en": "Microbial growth lives at the boundary between water and fuel and clogs strainers, and sampling alone does not remove it. The system needs draining, cleaning and inspection."
   }
  ],
  "sources": [

@@ -20,21 +20,33 @@
   "أن يميّز وظيفتي صمام توزيع الوقود: التوزيع المتساوي على الأسطوانات والقطع النظيف عند الإيقاف.",
   "أن يطبّق نقاط فحص النظام ويربط الأعراض الشائعة، كصعوبة تشغيل المحرك الحار، بأسبابها المحتملة."
  ],
+ "objectives_en": [
+  "Explain the parts of the continuous-flow injection system on the 172S engine and the fuel path through it from the pump to the nozzles.",
+  "Describe how the fuel-air control unit meters fuel in proportion to the incoming air, and the role of the throttle and the mixture in this.",
+  "Distinguish the two functions of the fuel distribution valve: equal distribution to the cylinders and a clean cutoff at shutdown.",
+  "Apply the system's inspection points and link common symptoms, such as hard starting of a hot engine, to their likely causes."
+ ],
  "summary_ar": "نظام حقن الوقود في محرك سيسنا 172S: وحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات، وكيف يُقاس الوقود بنسبة الهواء، ومزايا الحقن وعيوبه كما يعددها PHAK، ونقاط فحص النظام وأعراض أعطاله.",
+ "summary_en": "The fuel injection system of the Cessna 172S engine: the fuel-air control unit, the distribution valve and the nozzles, how fuel is metered in proportion to air, the advantages and disadvantages of injection as the PHAK lists them, and the system's inspection points and fault symptoms.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "محرك 172S لا مكربن فيه. حين يكتب الطيار في سجل الأعطال «المحرك الحار لا يقبل التشغيل» أو «الخمول خشن والتدفق يتذبذب»، يحتاج المهندس أن يعرف كيف يصل الوقود إلى الأسطوانات في نظام حقن الوقود (Fuel injection, ATA 73)، وأين يمكن أن يتعطل. نشرح النظام هنا كما يصفه كتاب فنيي صيانة المحركات في الفصل الثاني، وكتاب معارف الطيار (PHAK) في الفصل السابع، ونطبّقه على محرك {{fact:engine.model}} بحقائق من دليل المعلومات وكتالوج القطع، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "محرك 172S لا مكربن فيه. حين يكتب الطيار في سجل الأعطال «المحرك الحار لا يقبل التشغيل» أو «الخمول خشن والتدفق يتذبذب»، يحتاج المهندس أن يعرف كيف يصل الوقود إلى الأسطوانات في نظام حقن الوقود (Fuel injection, ATA 73)، وأين يمكن أن يتعطل. نشرح النظام هنا كما يصفه كتاب فنيي صيانة المحركات في الفصل الثاني، وكتاب معارف الطيار (PHAK) في الفصل السابع، ونطبّقه على محرك {{fact:engine.model}} بحقائق من دليل المعلومات وكتالوج القطع، بكلماتنا.",
+   "text_en": "The 172S engine has no carburetor. When the pilot writes in the discrepancy log “the hot engine will not start” or “the idle is rough and the flow fluctuates,” the engineer needs to know how fuel reaches the cylinders in the fuel injection system (ATA 73), and where it can fail. Here we explain the system as Chapter Two of the Powerplant Handbook and Chapter Seven of the Pilot's Handbook of Aeronautical Knowledge (PHAK) describe it, and apply it to the {{fact:engine.model}} engine with facts from the Information Manual and the parts catalog, in our own words."
   },
   {
    "type": "text",
    "heading": "الأجزاء الأساسية",
-   "text": "يذكر PHAK أن نظام الحقن في الطائرات الصغيرة يتكون عادة من: مضخة وقود يديرها المحرك، ووحدة التحكم بالوقود والهواء (Fuel-air control unit, ATA 73)، وصمام توزيع الوقود (Fuel distribution valve, ATA 73)، وفوهات الحقن، ومضخة وقود إضافية، ومؤشر لضغط الوقود أو تدفقه. المضختان في الدرس E076، والمسار من الخزانين في الدرس E074.\n\nوحدة التحكم تحل محل المكربن: تقيس الوقود حسب وضع الخليط (Mixture)، وترسله بمعدل يتبع الخانق (Throttle) إلى صمام التوزيع فوق المحرك. ومن الصمام يخرج خط رفيع إلى كل أسطوانة من الأسطوانات الأربع، ينتهي بفوهة حقن الوقود (Fuel injection nozzle, ATA 73) في رأس الأسطوانة، ترش الوقود في منفذ السحب قرب صمام السحب. والحقن هنا مستمر التدفق (Continuous-flow injection): الفوهة ترش طوال الوقت لا مع فتح الصمام فقط، فيتجمع الوقود أمام الصمام المغلق ويدخل مع الهواء حين يفتح."
+   "heading_en": "The basic parts",
+   "text": "يذكر PHAK أن نظام الحقن في الطائرات الصغيرة يتكون عادة من: مضخة وقود يديرها المحرك، ووحدة التحكم بالوقود والهواء (Fuel-air control unit, ATA 73)، وصمام توزيع الوقود (Fuel distribution valve, ATA 73)، وفوهات الحقن، ومضخة وقود إضافية، ومؤشر لضغط الوقود أو تدفقه. المضختان في الدرس E076، والمسار من الخزانين في الدرس E074.\n\nوحدة التحكم تحل محل المكربن: تقيس الوقود حسب وضع الخليط (Mixture)، وترسله بمعدل يتبع الخانق (Throttle) إلى صمام التوزيع فوق المحرك. ومن الصمام يخرج خط رفيع إلى كل أسطوانة من الأسطوانات الأربع، ينتهي بفوهة حقن الوقود (Fuel injection nozzle, ATA 73) في رأس الأسطوانة، ترش الوقود في منفذ السحب قرب صمام السحب. والحقن هنا مستمر التدفق (Continuous-flow injection): الفوهة ترش طوال الوقت لا مع فتح الصمام فقط، فيتجمع الوقود أمام الصمام المغلق ويدخل مع الهواء حين يفتح.",
+   "text_en": "The PHAK states that the injection system in small airplanes usually consists of an engine-driven fuel pump, a fuel-air control unit (ATA 73), a fuel distribution valve (ATA 73), injection nozzles, an auxiliary fuel pump, and a fuel pressure or fuel flow indicator. The two pumps are covered in lesson E076, and the path from the two tanks in lesson E074.\n\nThe control unit takes the place of the carburetor: it meters fuel according to the mixture setting and sends it, at a rate that follows the throttle, to the distribution valve on top of the engine. From the valve a thin line runs to each of the four cylinders and ends in a fuel injection nozzle (ATA 73) in the cylinder head, which sprays fuel into the intake port near the intake valve. The injection here is continuous-flow: the nozzle sprays all the time, not only when the valve opens, so fuel collects in front of the closed valve and enters with the air when it opens."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مسار الوقود من مضخة المحرك إلى الوحدة وصمام التوزيع والفوهات",
+   "label_en": "Show on the airplane: the fuel path from the engine-driven pump to the unit, the distribution valve and the nozzles",
    "parts": [
     "engine_fuel_pump",
     "fuel_air_control_unit",
@@ -47,21 +59,28 @@
   {
    "type": "text",
    "heading": "كيف تقيس الوحدة الوقود؟",
-   "text": "في النظام الشائع على محركات لايكومنغ الأفقية يمر هواء السحب كله في جسم الخانق داخل الوحدة، وفيه فنتوري (Venturi, ATA 73) وأنابيب صغيرة تواجه تيار الهواء. الفرق بين ضغط الهواء المصطدم وضغط الفنتوري المنخفض قوة تكبر كلما زاد الهواء الداخل، وتعمل على حجاب داخل الوحدة. وعلى حجاب آخر تعمل قوة الوقود: الفرق بين ضغطه قبل فتحة القياس وبعدها. يتوازن الحجابان بصمام كروي يفتح ويغلق، فيبقى فرق ضغط الوقود عبر فتحة القياس تابعاً لكمية الهواء. هكذا يزيد الوقود حين يزيد الهواء، دون أن يحسب الطيار شيئاً.\n\nالخانق يحرك صمام الهواء، ويرتبط به صمام الوقود للخمول. والخليط يغيّر مساحة المرور إلى فتحة القياس، فيُفقر أو يُغني، وفي آخر مداه قطع الخمول (Idle cutoff, ATA 73) الذي يوقف الوقود كله، وهو الطريقة العادية لإيقاف المحرك. هذا وصف للمبدأ؛ نوع الوحدة وتفاصيل ممراتها في 172S من كتالوج القطع وتعليمات صانعها."
+   "heading_en": "How does the unit meter fuel?",
+   "text": "في النظام الشائع على محركات لايكومنغ الأفقية يمر هواء السحب كله في جسم الخانق داخل الوحدة، وفيه فنتوري (Venturi, ATA 73) وأنابيب صغيرة تواجه تيار الهواء. الفرق بين ضغط الهواء المصطدم وضغط الفنتوري المنخفض قوة تكبر كلما زاد الهواء الداخل، وتعمل على حجاب داخل الوحدة. وعلى حجاب آخر تعمل قوة الوقود: الفرق بين ضغطه قبل فتحة القياس وبعدها. يتوازن الحجابان بصمام كروي يفتح ويغلق، فيبقى فرق ضغط الوقود عبر فتحة القياس تابعاً لكمية الهواء. هكذا يزيد الوقود حين يزيد الهواء، دون أن يحسب الطيار شيئاً.\n\nالخانق يحرك صمام الهواء، ويرتبط به صمام الوقود للخمول. والخليط يغيّر مساحة المرور إلى فتحة القياس، فيُفقر أو يُغني، وفي آخر مداه قطع الخمول (Idle cutoff, ATA 73) الذي يوقف الوقود كله، وهو الطريقة العادية لإيقاف المحرك. هذا وصف للمبدأ؛ نوع الوحدة وتفاصيل ممراتها في 172S من كتالوج القطع وتعليمات صانعها.",
+   "text_en": "In the system common on Lycoming horizontally opposed engines, all of the induction air passes through the throttle body inside the unit, which contains a venturi (ATA 73) and small tubes facing the airflow. The difference between the impact air pressure and the low venturi pressure is a force that grows as more air enters, and it acts on a diaphragm inside the unit. On another diaphragm acts the fuel force: the difference between the fuel pressure before and after the metering jet. The two diaphragms are balanced by a ball valve that opens and closes, so the fuel pressure difference across the metering jet keeps following the amount of air. This is how fuel increases when air increases, without the pilot calculating anything.\n\nThe throttle moves the air valve, and the idle fuel valve is linked to it. The mixture changes the flow area to the metering jet, leaning or enriching, and at the end of its travel is idle cutoff (ATA 73), which stops all fuel and is the normal way to shut down the engine. This is a description of the principle; the type of unit in the 172S and the details of its passages come from the parts catalog and its manufacturer's instructions."
   },
   {
    "type": "text",
    "heading": "صمام التوزيع",
-   "text": "في صمام التوزيع صمام يحمله نابض وحجاب، لا يفتح حتى يبلغ ضغط الوقود المقيس حداً معيناً، ثم يقسم الوقود على خطوط الفوهات بالتساوي. عند الخمول، والتدفق قليل، يحفظ ضغطاً يكفي لتوزيع عادل بين الأسطوانات. وحين يُسحب الخليط إلى القطع يغلق بسرعة فيقطع الوقود عن الفوهات كلها معاً، فيتوقف المحرك نظيفاً. وفي بعض الأنظمة يتصل به مقياس ضغط يُعرض للطيار على أنه تدفق، أما في 172S بالشاشات فالتدفق يأتي من مجس في خط الوقود، كما في الدرس E074."
+   "heading_en": "The distribution valve",
+   "text": "في صمام التوزيع صمام يحمله نابض وحجاب، لا يفتح حتى يبلغ ضغط الوقود المقيس حداً معيناً، ثم يقسم الوقود على خطوط الفوهات بالتساوي. عند الخمول، والتدفق قليل، يحفظ ضغطاً يكفي لتوزيع عادل بين الأسطوانات. وحين يُسحب الخليط إلى القطع يغلق بسرعة فيقطع الوقود عن الفوهات كلها معاً، فيتوقف المحرك نظيفاً. وفي بعض الأنظمة يتصل به مقياس ضغط يُعرض للطيار على أنه تدفق، أما في 172S بالشاشات فالتدفق يأتي من مجس في خط الوقود، كما في الدرس E074.",
+   "text_en": "The distribution valve contains a spring-loaded valve and a diaphragm; it does not open until the metered fuel pressure reaches a certain value, and then it divides the fuel equally among the nozzle lines. At idle, when flow is low, it maintains enough pressure for an even distribution between the cylinders. When the mixture is pulled to cutoff, it closes quickly and cuts fuel to all the nozzles at once, so the engine stops cleanly. In some systems a pressure gauge connected to it is shown to the pilot as flow; in the 172S with displays, however, flow comes from a transducer in the fuel line, as in lesson E074."
   },
   {
    "type": "text",
    "heading": "مزايا الحقن وعيوبه",
-   "text": "يعدّد PHAK مزايا الحقن: تقليل الجليد الناتج عن تبخر الوقود، وتوزيع أفضل للوقود بين الأسطوانات، واستجابة أسرع للخانق، وتحكم أدق بالخليط، وتشغيل أسهل في البرد. ويذكر عيوبه: صعوبة تشغيل المحرك الحار، والانسداد البخاري (Vapor lock, ATA 28) على الأرض في الأيام الحارة، وصعوبة إعادة تشغيل محرك توقف لانقطاع الوقود. وسبب العيبين الأولين واحد: بعد إيقاف محرك حار تسخن الخطوط الرفيعة فوق الأسطوانات فيتبخر الوقود فيها، ولهذا يختلف إجراء التشغيل الحار في POH عن البارد.\n\nلكن غياب المكربن لا يعني غياب الجليد: قد يتراكم الجليد على مدخل الهواء أو المرشح، ولهذا يوجد باب الهواء البديل (Alternate air)، وهو موضوع الدرس E079."
+   "heading_en": "Advantages and disadvantages of injection",
+   "text": "يعدّد PHAK مزايا الحقن: تقليل الجليد الناتج عن تبخر الوقود، وتوزيع أفضل للوقود بين الأسطوانات، واستجابة أسرع للخانق، وتحكم أدق بالخليط، وتشغيل أسهل في البرد. ويذكر عيوبه: صعوبة تشغيل المحرك الحار، والانسداد البخاري (Vapor lock, ATA 28) على الأرض في الأيام الحارة، وصعوبة إعادة تشغيل محرك توقف لانقطاع الوقود. وسبب العيبين الأولين واحد: بعد إيقاف محرك حار تسخن الخطوط الرفيعة فوق الأسطوانات فيتبخر الوقود فيها، ولهذا يختلف إجراء التشغيل الحار في POH عن البارد.\n\nلكن غياب المكربن لا يعني غياب الجليد: قد يتراكم الجليد على مدخل الهواء أو المرشح، ولهذا يوجد باب الهواء البديل (Alternate air)، وهو موضوع الدرس E079.",
+   "text_en": "The PHAK lists the advantages of injection: less icing caused by fuel vaporization, better fuel distribution between the cylinders, quicker throttle response, more precise mixture control, and easier starting in the cold. It also mentions its disadvantages: difficult hot-engine starting, vapor lock (ATA 28) on the ground on hot days, and difficulty restarting an engine that has stopped from fuel starvation. The first two disadvantages share one cause: after a hot engine is shut down, the thin lines above the cylinders heat up and the fuel in them vaporizes, which is why the hot-start procedure in the POH differs from the cold one.\n\nBut no carburetor does not mean no ice: ice may build up on the air inlet or the filter, which is why there is an alternate air door, the subject of lesson E079."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وتدفق الوقود في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the throttle, the mixture, and fuel flow on the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -72,6 +91,7 @@
   {
    "type": "steps",
    "title": "نقاط الفحص",
+   "title_en": "Inspection points",
    "items": [
     "افحص الوحدة وصمام التوزيع وخطوط الفوهات بحثاً عن بقع الوقود الجافة والتسرب عند الوصلات.",
     "تأكد أن خطوط الفوهات الرفيعة مثبتة بمشابكها في مواضعها ولا تحتك بشيء، فالخط غير المثبت يتعب بالاهتزاز ويتشقق.",
@@ -79,28 +99,44 @@
     "نظّف مصفاة مدخل الوقود في الوحدة إن وُجدت، بالفترة والطريقة التي تحددها تعليمات الصانع.",
     "افحص وصلات مجرى السحب بعد الوحدة، فتسرب الهواء هنا يُفقر الخليط.",
     "بعد أي فك شغّل المحرك وافحص التسرب، ثم الخمول وخليط الخمول كما في الدرس E071."
+   ],
+   "items_en": [
+    "Inspect the unit, the distribution valve and the nozzle lines for dry fuel stains and leaks at the fittings.",
+    "Make sure the thin nozzle lines are secured by their clamps in their positions and do not chafe on anything; an unsecured line fatigues from vibration and cracks.",
+    "Move the throttle and the mixture from the cockpit to both ends of their travel, and make sure the two arms on the unit reach their stops and that the linkages are secured.",
+    "Clean the fuel inlet screen on the unit, if there is one, at the interval and by the method the manufacturer's instructions specify.",
+    "Inspect the induction passage connections downstream of the unit; an air leak here leans the mixture.",
+    "After any disassembly, run the engine and check for leaks, then the idle and the idle mixture as in lesson E071."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "وقود تحت ضغط فوق محرك حار",
-   "text": "خطوط الحقن تحمل وقوداً تحت ضغط فوق الأسطوانات وقرب العادم، فأي تسرب هناك خطر حريق. لا تشغّل المحرك ووصلة تنزّ، ولا تفك خطاً والمضخة الإضافية تعمل أو المحرك حار. وأغلق كل فتحة مفتوحة بغطاء نظيف فوراً، فحبة غبار واحدة تكفي لسد فوهة."
+   "title_en": "Fuel under pressure on top of a hot engine",
+   "text": "خطوط الحقن تحمل وقوداً تحت ضغط فوق الأسطوانات وقرب العادم، فأي تسرب هناك خطر حريق. لا تشغّل المحرك ووصلة تنزّ، ولا تفك خطاً والمضخة الإضافية تعمل أو المحرك حار. وأغلق كل فتحة مفتوحة بغطاء نظيف فوراً، فحبة غبار واحدة تكفي لسد فوهة.",
+   "text_en": "The injection lines carry fuel under pressure above the cylinders and near the exhaust, so any leak there is a fire hazard. Do not run the engine with a weeping fitting, and do not disconnect a line while the auxiliary pump is running or the engine is hot. Cover every open port with a clean cap immediately; a single grain of dust is enough to block a nozzle."
   },
   {
    "type": "text",
    "heading": "أعراض وأسبابها",
-   "text": "تشغيل صعب والمحرك حار: غالباً بخار في الخطوط، وإجراء POH للتشغيل الحار هو الحل، لا استبدال القطع.\n\nخمول خشن يتحسن بالدورات الأعلى: تسرب هواء في السحب، أو فوهة مسدودة جزئياً، أو ضبط الخمول نفسه.\n\nحرارة عادم عالية في أسطوانة واحدة: قد تكون فوهتها مسدودة جزئياً فتأخذ وقوداً أقل، والتفصيل في الدرس E078.\n\nتدفق يتذبذب: ابدأ بالمضخات والمصفاة والخطوط قبل الوحدة نفسها.\n\nوالوحدة وصمام التوزيع لا يُفتحان في الورشة العادية: يُختبران ويُصلحان حسب تعليمات صانعهما لدى جهة مؤهلة لذلك."
+   "heading_en": "Symptoms and their causes",
+   "text": "تشغيل صعب والمحرك حار: غالباً بخار في الخطوط، وإجراء POH للتشغيل الحار هو الحل، لا استبدال القطع.\n\nخمول خشن يتحسن بالدورات الأعلى: تسرب هواء في السحب، أو فوهة مسدودة جزئياً، أو ضبط الخمول نفسه.\n\nحرارة عادم عالية في أسطوانة واحدة: قد تكون فوهتها مسدودة جزئياً فتأخذ وقوداً أقل، والتفصيل في الدرس E078.\n\nتدفق يتذبذب: ابدأ بالمضخات والمصفاة والخطوط قبل الوحدة نفسها.\n\nوالوحدة وصمام التوزيع لا يُفتحان في الورشة العادية: يُختبران ويُصلحان حسب تعليمات صانعهما لدى جهة مؤهلة لذلك.",
+   "text_en": "Hard starting with a hot engine: usually vapor in the lines, and the POH hot-start procedure is the solution, not replacing parts.\n\nRough idle that improves at higher RPM: an induction air leak, a partly clogged nozzle, or the idle adjustment itself.\n\nHigh exhaust temperature in one cylinder: its nozzle may be partly clogged so that it receives less fuel; the details are in lesson E078.\n\nFluctuating flow: start with the pumps, the strainer and the lines before the unit itself.\n\nThe unit and the distribution valve are not opened in an ordinary shop: they are tested and repaired according to their manufacturer's instructions by a facility qualified to do so."
   },
   {
    "type": "check",
    "q_ar": "لماذا يزيد الوقود تلقائياً حين يفتح الطيار الخانق دون أن يلمس الخليط؟",
-   "a_ar": "لأن الوحدة تقيس الوقود بقوة تتبع كمية الهواء الداخل: هواء أكثر يعني فرق ضغط أكبر عبر فتحة القياس، فوقوداً أكثر."
+   "q_en": "Why does fuel increase automatically when the pilot opens the throttle without touching the mixture?",
+   "a_ar": "لأن الوحدة تقيس الوقود بقوة تتبع كمية الهواء الداخل: هواء أكثر يعني فرق ضغط أكبر عبر فتحة القياس، فوقوداً أكثر.",
+   "a_en": "Because the unit meters fuel with a force that follows the amount of incoming air: more air means a greater pressure difference across the metering jet, and therefore more fuel."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نظام الحقن في 172S: مضختان، ووحدة تقيس الوقود بنسبة الهواء حسب الخانق والخليط، وصمام توزيع يقسم الوقود بالتساوي ويقطعه نظيفاً، وفوهة في كل أسطوانة ترش باستمرار. مزاياه الدقة والتوزيع وغياب جليد المكربن، وعيبه البخار مع المحرك الحار. افحص التسرب والتثبيت والوصلات ومدى حركة الذراعين، واترك إصلاح الوحدة لمن يحمل تعليمات صانعها."
+   "heading_en": "Summary",
+   "text": "نظام الحقن في 172S: مضختان، ووحدة تقيس الوقود بنسبة الهواء حسب الخانق والخليط، وصمام توزيع يقسم الوقود بالتساوي ويقطعه نظيفاً، وفوهة في كل أسطوانة ترش باستمرار. مزاياه الدقة والتوزيع وغياب جليد المكربن، وعيبه البخار مع المحرك الحار. افحص التسرب والتثبيت والوصلات ومدى حركة الذراعين، واترك إصلاح الوحدة لمن يحمل تعليمات صانعها.",
+   "text_en": "The 172S injection system: two pumps, a unit that meters fuel in proportion to the air according to throttle and mixture, a distribution valve that divides the fuel equally and cuts it off cleanly, and a nozzle in each cylinder that sprays continuously. Its advantages are precision, distribution and no carburetor ice; its drawback is vapor with a hot engine. Inspect for leaks, mounting, connections and the travel of the two arms, and leave repair of the unit to those who hold its manufacturer's instructions."
   }
  ],
  "key_terms": [
@@ -138,58 +174,98 @@
  "quiz": [
   {
    "q_ar": "ما الجزء الذي تحل محله وحدة التحكم بالوقود والهواء في محرك الحقن؟",
+   "q_en": "Which part does the fuel-air control unit replace in a fuel-injected engine?",
    "choices_ar": [
     "مضخة الوقود الإضافية",
     "المكربن",
     "صمام انتقاء الخزان",
     "مصفاة الوقود"
    ],
+   "choices_en": [
+    "The auxiliary fuel pump",
+    "The carburetor",
+    "The fuel selector valve",
+    "The fuel strainer"
+   ],
    "answer": 1,
-   "explain_ar": "الوحدة تقيس الوقود حسب الهواء الداخل ووضع الخليط، وهذه هي وظيفة المكربن في المحركات الأقدم."
+   "explain_ar": "الوحدة تقيس الوقود حسب الهواء الداخل ووضع الخليط، وهذه هي وظيفة المكربن في المحركات الأقدم.",
+   "explain_en": "The unit meters fuel according to the incoming air and the mixture setting, which is the function of the carburetor in older engines."
   },
   {
    "q_ar": "ما الوظيفتان الأساسيتان لصمام توزيع الوقود؟",
+   "q_en": "What are the two main functions of the fuel distribution valve?",
    "choices_ar": [
     "تسخين الوقود وتصفيته من الماء",
     "قياس الهواء الداخل وضبط الخليط",
     "توزيع الوقود بالتساوي على الفوهات وقطعه عنها معاً عند الإيقاف",
     "رفع ضغط الوقود القادم من الخزانين"
    ],
+   "choices_en": [
+    "Warming the fuel and separating water from it",
+    "Measuring the incoming air and setting the mixture",
+    "Distributing fuel equally to the nozzles and cutting it off to all of them at once at shutdown",
+    "Raising the pressure of the fuel coming from the two tanks"
+   ],
    "answer": 2,
-   "explain_ar": "صمامه المحمّل بنابض يحفظ ضغطاً يكفي لتوزيع عادل، ويغلق بسرعة عند قطع الخليط فيتوقف المحرك نظيفاً. القياس وظيفة الوحدة، ورفع الضغط وظيفة المضخات."
+   "explain_ar": "صمامه المحمّل بنابض يحفظ ضغطاً يكفي لتوزيع عادل، ويغلق بسرعة عند قطع الخليط فيتوقف المحرك نظيفاً. القياس وظيفة الوحدة، ورفع الضغط وظيفة المضخات.",
+   "explain_en": "Its spring-loaded valve maintains enough pressure for an even distribution and closes quickly at mixture cutoff, so the engine stops cleanly. Metering is the unit's function, and raising pressure is the pumps' function."
   },
   {
    "q_ar": "في نظام الحقن مستمر التدفق، متى ترش الفوهة الوقود؟",
+   "q_en": "In a continuous-flow injection system, when does the nozzle spray fuel?",
    "choices_ar": [
     "طوال تشغيل المحرك، فيتجمع الوقود أمام صمام السحب حتى يفتح",
     "فقط حين يفتح صمام السحب",
     "فقط في شوط الانضغاط",
     "فقط حين تعمل المضخة الإضافية"
    ],
+   "choices_en": [
+    "Throughout engine operation, so fuel collects in front of the intake valve until it opens",
+    "Only when the intake valve opens",
+    "Only on the compression stroke",
+    "Only when the auxiliary pump is running"
+   ],
    "answer": 0,
-   "explain_ar": "الحقن المستمر لا يتزامن مع الصمامات: الرش متواصل، والوقود ينتظر أمام الصمام المغلق ويدخل مع الهواء في شوط السحب."
+   "explain_ar": "الحقن المستمر لا يتزامن مع الصمامات: الرش متواصل، والوقود ينتظر أمام الصمام المغلق ويدخل مع الهواء في شوط السحب.",
+   "explain_en": "Continuous injection is not timed to the valves: the spraying never stops, and the fuel waits in front of the closed valve and enters with the air on the intake stroke."
   },
   {
    "q_ar": "لماذا يصعب تشغيل محرك حقن حار بعد وقوف قصير؟",
+   "q_en": "Why is a hot fuel-injected engine hard to start after a short stop?",
    "choices_ar": [
     "لأن الزيت يصبح أثقل بعد الإيقاف",
     "لأن المغانيط تضعف بالحرارة",
     "لأن مرشح الهواء ينسد بالحرارة",
     "لأن الوقود في الخطوط الرفيعة فوق المحرك يتبخر فيعيق البخار التدفق"
    ],
+   "choices_en": [
+    "Because the oil gets heavier after shutdown",
+    "Because the magnetos weaken with heat",
+    "Because the air filter clogs with heat",
+    "Because fuel in the thin lines on top of the engine vaporizes and the vapor obstructs the flow"
+   ],
    "answer": 3,
-   "explain_ar": "حرارة المحرك المتوقف تنتقل إلى خطوط الفوهات فيتبخر الوقود فيها، ولهذا في POH إجراء خاص للتشغيل الحار."
+   "explain_ar": "حرارة المحرك المتوقف تنتقل إلى خطوط الفوهات فيتبخر الوقود فيها، ولهذا في POH إجراء خاص للتشغيل الحار.",
+   "explain_en": "Heat from the stopped engine passes into the nozzle lines and the fuel in them vaporizes, which is why the POH has a special procedure for hot starting."
   },
   {
    "q_ar": "خمول خشن يتحسن بالدورات الأعلى في محرك حقن. أي هذه الأسباب هو الأرجح؟",
+   "q_en": "A fuel-injected engine has a rough idle that improves at higher RPM. Which of these causes is most likely?",
    "choices_ar": [
     "مرسل كمية الوقود في الخزان الأيسر",
     "تسرب هواء في مجرى السحب بعد وحدة التحكم",
     "مجمّع الوقود غير مُصفَّر",
     "خطأ في إدخال كمية الوقود عند التشغيل"
    ],
+   "choices_en": [
+    "The fuel quantity transmitter in the left tank",
+    "An air leak in the induction passage downstream of the control unit",
+    "A fuel totalizer that was not reset",
+    "A wrong fuel quantity entry at startup"
+   ],
    "answer": 1,
-   "explain_ar": "الهواء الداخل من تسرب بعد الوحدة لم يُقَس، فيُفقر الخليط، وأثره أكبر في الخمول حين يكون الهواء المقيس قليلاً. الخيارات الأخرى تخص العرض والحساب لا الاحتراق."
+   "explain_ar": "الهواء الداخل من تسرب بعد الوحدة لم يُقَس، فيُفقر الخليط، وأثره أكبر في الخمول حين يكون الهواء المقيس قليلاً. الخيارات الأخرى تخص العرض والحساب لا الاحتراق.",
+   "explain_en": "Air entering through a leak downstream of the unit has not been metered, so it leans the mixture, and its effect is greatest at idle, when the metered air is small. The other choices concern indication and calculation, not combustion."
   }
  ],
  "sources": [

@@ -20,21 +20,33 @@
   "أن يطبّق فحص العادم كما يطلبه الملحق D في Part 43، بما في ذلك نزع غلاف التسخين واختبار التسرب.",
   "أن يميّز علامات التسرب والأعطال الداخلية للكاتم، ويعرف حدود الإصلاح."
  ],
+ "objectives_en": [
+  "Describe the parts of the 172S exhaust system and how the muffler relates to cabin heating.",
+  "Explain how exhaust parts crack and why every defect in them is a carbon monoxide and fire hazard.",
+  "Apply the exhaust inspection as Appendix D to Part 43 requires it, including removing the heat shroud and leak testing.",
+  "Recognize the signs of leaks and internal muffler failures, and know the limits of repair."
+ ],
  "summary_ar": "فحص نظام العادم في سيسنا 172S: الأنابيب الصاعدة والكاتم وغلاف التسخين وأنبوب العادم الخلفي، وكيف تتشقق، ولماذا يحمل أي تسرب خطر أول أكسيد الكربون والحريق، وطرق الفحص واختبار التسرب وحدود الإصلاح.",
+ "summary_en": "Inspecting the exhaust system of the Cessna 172S: the risers, the muffler, the heat shroud and the tailpipe, how they crack, why any leak carries a carbon monoxide and fire hazard, and the inspection methods, leak testing and the limits of repair.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في صباح شتوي سجّل طيار أن رائحة غريبة ظهرت حين سحب مقبض التدفئة، وأن راكبه شعر بصداع. في الهنجر وُجد شق صغير في كاتم الصوت تحت غلاف التسخين (Heat shroud, ATA 21). هذا هو الطريق الأقصر لأول أكسيد الكربون (Carbon monoxide) إلى المقصورة، وقد شرحنا أثره على الطيار في الدرس P027. نظام العادم (Exhaust system, ATA 78) يعمل في أقسى ظروف المحرك: حرارة عالية، وتسخين وتبريد متكرر، واهتزاز دائم. نعتمد هنا كتاب فنيي صيانة المحركات في الفصل الثالث، والنشرة الاستشارية AC 43.13-1B في الفصل الثامن، والملحق D في Part 43، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "في صباح شتوي سجّل طيار أن رائحة غريبة ظهرت حين سحب مقبض التدفئة، وأن راكبه شعر بصداع. في الهنجر وُجد شق صغير في كاتم الصوت تحت غلاف التسخين (Heat shroud, ATA 21). هذا هو الطريق الأقصر لأول أكسيد الكربون (Carbon monoxide) إلى المقصورة، وقد شرحنا أثره على الطيار في الدرس P027. نظام العادم (Exhaust system, ATA 78) يعمل في أقسى ظروف المحرك: حرارة عالية، وتسخين وتبريد متكرر، واهتزاز دائم. نعتمد هنا كتاب فنيي صيانة المحركات في الفصل الثالث، والنشرة الاستشارية AC 43.13-1B في الفصل الثامن، والملحق D في Part 43، بكلماتنا.",
+   "text_en": "One winter morning a pilot recorded that a strange smell appeared when he pulled the cabin heat knob, and that his passenger had a headache. In the hangar, a small crack was found in the muffler under the heat shroud (ATA 21). This is the shortest route for carbon monoxide into the cabin, and we explained its effect on the pilot in lesson P027. The exhaust system (ATA 78) works in the engine's harshest conditions: high heat, repeated heating and cooling, and constant vibration. Here we draw on Chapter Three of the Powerplant Handbook, Chapter Eight of Advisory Circular AC 43.13-1B, and Appendix D to Part 43, in our own words."
   },
   {
    "type": "text",
    "heading": "الأجزاء",
-   "text": "يخرج العادم من منفذ كل أسطوانة إلى أنبوب العادم الصاعد (Exhaust riser, ATA 78)، وتلتقي الأنابيب عند كاتم الصوت (Muffler) أسفل المحرك، ثم يخرج الغاز من أنبوب العادم الخلفي تحت غطاء المحرك. حول الكاتم غلاف التسخين: هواء خارجي يمر بين الغلاف وجدار الكاتم فيسخن، ثم يذهب إلى المقصورة، كما في الدرس E081.\n\nفي الوصلات حشيات ومشابك، وقد توجد وصلات منزلقة (Slip joint, ATA 78) تسمح للأنابيب بالتمدد مع الحرارة. وداخل الكاتم حواجز ومخاريط تكسر الصوت، وهي أيضاً تتعرض للحرارة والتعب."
+   "heading_en": "The parts",
+   "text": "يخرج العادم من منفذ كل أسطوانة إلى أنبوب العادم الصاعد (Exhaust riser, ATA 78)، وتلتقي الأنابيب عند كاتم الصوت (Muffler) أسفل المحرك، ثم يخرج الغاز من أنبوب العادم الخلفي تحت غطاء المحرك. حول الكاتم غلاف التسخين: هواء خارجي يمر بين الغلاف وجدار الكاتم فيسخن، ثم يذهب إلى المقصورة، كما في الدرس E081.\n\nفي الوصلات حشيات ومشابك، وقد توجد وصلات منزلقة (Slip joint, ATA 78) تسمح للأنابيب بالتمدد مع الحرارة. وداخل الكاتم حواجز ومخاريط تكسر الصوت، وهي أيضاً تتعرض للحرارة والتعب.",
+   "text_en": "Exhaust leaves the port of each cylinder into an exhaust riser (ATA 78), and the risers meet at the muffler below the engine; the gas then exits through the exhaust tailpipe under the engine cowling. Around the muffler is the heat shroud: outside air passes between the shroud and the muffler wall, is heated, and then goes to the cabin, as in lesson E081.\n\nThe joints have gaskets and clamps, and there may be slip joints (ATA 78) that let the pipes expand with heat. Inside the muffler are baffles and cones that break up the sound, and they too are exposed to heat and fatigue."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأنابيب الصاعدة والكاتم مع غلاف التسخين وأنبوب العادم الخلفي",
+   "label_en": "Show on the airplane: the exhaust risers, the muffler with the heat shroud, and the exhaust tailpipe",
    "parts": [
     "exhaust_riser",
     "muffler_heat_shroud",
@@ -47,16 +59,21 @@
   {
    "type": "text",
    "heading": "كيف يتعطل العادم؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات أن أي عطل في العادم خطر جدي: الغاز الحار قد يشعل ما حوله في حجرة المحرك، وقد يدخل المقصورة. وأخطر المواضع جدار الكاتم داخل غلاف التسخين، لأن الشق فيه يفتح طريقاً مباشراً من العادم إلى هواء التدفئة.\n\nالشقوق تبدأ عادة عند اللحامات وحول الشفاه وفي المواضع التي يتركز فيها الاهتزاز. والجدار يرق مع الزمن بالحرارة والتآكل حتى ينثقب. والمشابك والصواميل ترتخي، والحشيات تحترق. وقد ينفصل حاجز داخل الكاتم (Muffler baffle) فيسد المخرج جزئياً، فيرتفع الضغط الخلفي وتنقص القدرة دون خشونة واضحة."
+   "heading_en": "How does the exhaust fail?",
+   "text": "يشرح كتاب فنيي صيانة المحركات أن أي عطل في العادم خطر جدي: الغاز الحار قد يشعل ما حوله في حجرة المحرك، وقد يدخل المقصورة. وأخطر المواضع جدار الكاتم داخل غلاف التسخين، لأن الشق فيه يفتح طريقاً مباشراً من العادم إلى هواء التدفئة.\n\nالشقوق تبدأ عادة عند اللحامات وحول الشفاه وفي المواضع التي يتركز فيها الاهتزاز. والجدار يرق مع الزمن بالحرارة والتآكل حتى ينثقب. والمشابك والصواميل ترتخي، والحشيات تحترق. وقد ينفصل حاجز داخل الكاتم (Muffler baffle) فيسد المخرج جزئياً، فيرتفع الضغط الخلفي وتنقص القدرة دون خشونة واضحة.",
+   "text_en": "The Powerplant Handbook explains that any exhaust failure is a serious hazard: the hot gas may ignite things around it in the engine compartment, and it may enter the cabin. The most dangerous location is the muffler wall inside the heat shroud, because a crack there opens a direct path from the exhaust to the heating air.\n\nCracks usually start at welds, around flanges and where vibration is concentrated. The wall thins over time from heat and corrosion until it is perforated. Clamps and nuts loosen, and gaskets burn. And a baffle inside the muffler may come loose and partly block the outlet, so back pressure rises and power drops without obvious roughness."
   },
   {
    "type": "text",
    "heading": "ماذا يطلب القانون؟",
-   "text": "في الفحص السنوي (Annual inspection) وفحص 100 ساعة تطلب الفقرة (d) من الملحق D في Part 43، ضمن مجموعة المحرك والكنّة، فحص أنابيب العادم بحثاً عن الشقوق والعيوب وسوء التثبيت، وفحص الأنظمة كلها بحثاً عن سوء التركيب وسوء الحالة العامة والعيوب وضعف التثبيت. وهذا نموذج FAA؛ أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضيف أو تختلف، ودليل الصيانة قد يطلب فحوصاً أكثر تفصيلاً."
+   "heading_en": "What does the regulation require?",
+   "text": "في الفحص السنوي (Annual inspection) وفحص 100 ساعة تطلب الفقرة (d) من الملحق D في Part 43، ضمن مجموعة المحرك والكنّة، فحص أنابيب العادم بحثاً عن الشقوق والعيوب وسوء التثبيت، وفحص الأنظمة كلها بحثاً عن سوء التركيب وسوء الحالة العامة والعيوب وضعف التثبيت. وهذا نموذج FAA؛ أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضيف أو تختلف، ودليل الصيانة قد يطلب فحوصاً أكثر تفصيلاً.",
+   "text_en": "In the annual inspection and the 100-hour inspection, paragraph (d) of Appendix D to Part 43, under the engine and nacelle group, requires inspecting the exhaust stacks for cracks, defects and improper attachment, and inspecting all systems for improper installation, poor general condition, defects and insecure attachment. This is the FAA model; the regulations of the local aviation authority, such as the Iraqi Civil Aviation Authority, may add to it or differ from it, and the maintenance manual may require more detailed inspections."
   },
   {
    "type": "steps",
    "title": "طريقة الفحص",
+   "title_en": "How to inspect",
    "items": [
     "انتظر حتى يبرد العادم تماماً، فلمسه بعد التشغيل يحرق.",
     "انزع غلاف التسخين وأي غطاء يخفي سطح الكاتم، فالشقوق الخطرة لا تُرى والغلاف مركّب.",
@@ -66,22 +83,37 @@
     "انظر داخل الكاتم من أنبوب العادم بمصباح أو منظار بحثاً عن حواجز مفكوكة.",
     "إن طلب الدليل اختبار تسرب العادم بالضغط (Exhaust leak test, ATA 78)، فطريقته وضغطه منه: يُدفع هواء خفيف في النظام وتُدهن الوصلات بمحلول صابون فتظهر الفقاعات عند التسرب.",
     "افحص ما حول العادم: الأسلاك والخراطيم ومانعات الحواجز وغطاء المحرك، بحثاً عن أثر حرارة."
+   ],
+   "items_en": [
+    "Wait until the exhaust has cooled completely; touching it after a run will burn you.",
+    "Remove the heat shroud and any cover that hides the muffler surface, because dangerous cracks cannot be seen with the shroud installed.",
+    "Inspect every surface with strong light and a mirror: cracks, bulging, thin or burned spots, and unusual discoloration.",
+    "Look for light gray deposits or soot around joints and flanges; they are the trace of escaping gas.",
+    "Inspect the gaskets and nuts at the cylinder ports, the clamps and slip joints, and the mounting brackets.",
+    "Look inside the muffler through the tailpipe with a light or a borescope for loose baffles.",
+    "If the manual calls for an exhaust system pressure leak test (ATA 78), its method and pressure come from the manual: low-pressure air is pushed into the system and the joints are coated with soap solution, so bubbles appear where there is a leak.",
+    "Inspect what surrounds the exhaust, the wiring, hoses, baffle seals and engine cowling, for signs of heat."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "غاز بلا لون ولا رائحة",
-   "text": "لا تشغّل المحرك داخل هنجر مغلق أو قرب بابه المفتوح والريح تدفع العادم إلى الداخل، فأول أكسيد الكربون يتجمع دون أن تشمه. وأي طائرة سُجّلت فيها رائحة عادم أو إنذار من كاشف أول أكسيد الكربون (Carbon monoxide detector) لا تعود إلى الطيران قبل أن يُفحص العادم والتدفئة ويُسجَّل ما وُجد وما أُصلح."
+   "title_en": "A gas with no color and no smell",
+   "text": "لا تشغّل المحرك داخل هنجر مغلق أو قرب بابه المفتوح والريح تدفع العادم إلى الداخل، فأول أكسيد الكربون يتجمع دون أن تشمه. وأي طائرة سُجّلت فيها رائحة عادم أو إنذار من كاشف أول أكسيد الكربون (Carbon monoxide detector) لا تعود إلى الطيران قبل أن يُفحص العادم والتدفئة ويُسجَّل ما وُجد وما أُصلح.",
+   "text_en": "Do not run the engine inside a closed hangar, or near its open door when the wind blows the exhaust inside, because carbon monoxide builds up without your smelling it. And any airplane with a recorded exhaust smell or an alarm from a carbon monoxide detector does not return to flight until the exhaust and the heating system have been inspected and what was found and what was repaired has been recorded."
   },
   {
    "type": "text",
    "heading": "الإصلاح وما بعده",
-   "text": "أجزاء العادم تُستبدل غالباً بقطع معتمدة، أو تُصلح بطرق معتمدة لدى جهة مؤهلة لذلك. لا لحام ارتجالي على كاتم يمر حوله هواء المقصورة. ولا تعلّم أجزاء العادم بقلم رصاص، فبقايا العلامة قد تضعف المعدن مع الحرارة؛ استعمل وسيلة التعليم التي يقبلها الدليل.\n\nبعد التركيب شغّل المحرك وافحص التسربات، وتأكد أن الغلاف أعيد بإحكام. وبعض الورش تقيس أول أكسيد الكربون في المقصورة بجهاز قياس أثناء تشغيل أرضي والتدفئة مفتوحة، وهي خطوة مفيدة بعد أي عمل على الكاتم. ويشرح كتاب فنيي صيانة الهيكل في فصل أنظمة بيئة المقصورة كواشف أول أكسيد الكربون (CO detector)، وننصح الطيارين بحمل كاشف يعمل."
+   "heading_en": "Repair and what follows",
+   "text": "أجزاء العادم تُستبدل غالباً بقطع معتمدة، أو تُصلح بطرق معتمدة لدى جهة مؤهلة لذلك. لا لحام ارتجالي على كاتم يمر حوله هواء المقصورة. ولا تعلّم أجزاء العادم بقلم رصاص، فبقايا العلامة قد تضعف المعدن مع الحرارة؛ استعمل وسيلة التعليم التي يقبلها الدليل.\n\nبعد التركيب شغّل المحرك وافحص التسربات، وتأكد أن الغلاف أعيد بإحكام. وبعض الورش تقيس أول أكسيد الكربون في المقصورة بجهاز قياس أثناء تشغيل أرضي والتدفئة مفتوحة، وهي خطوة مفيدة بعد أي عمل على الكاتم. ويشرح كتاب فنيي صيانة الهيكل في فصل أنظمة بيئة المقصورة كواشف أول أكسيد الكربون (CO detector)، وننصح الطيارين بحمل كاشف يعمل.",
+   "text_en": "Exhaust parts are usually replaced with approved parts, or repaired by approved methods at a facility qualified to do so. No improvised welding on a muffler that cabin air flows around. And do not mark exhaust parts with a lead pencil, because the residue of the mark can weaken the metal under heat; use the marking method the manual accepts.\n\nAfter installation, run the engine and check for leaks, and make sure the shroud has been reinstalled securely. Some shops measure carbon monoxide in the cabin with a meter during a ground run with the heat on, a useful step after any work on the muffler. The Airframe Handbook explains carbon monoxide detectors in its chapter on cabin environmental systems, and we advise pilots to carry a working detector."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبضا التدفئة والهواء اللذان يغلقهما الطيار عند الشك في أول أكسيد الكربون",
+   "label_en": "Show in the cockpit: the cabin heat and cabin air knobs that the pilot closes when carbon monoxide is suspected",
    "panel": "nxi",
    "hotspots": [
     "cabin_heat",
@@ -91,12 +123,16 @@
   {
    "type": "check",
    "q_ar": "الكاتم يبدو سليماً من الخارج والغلاف مركّب. هل يكفي هذا لتوقيع فحص العادم؟",
-   "a_ar": "لا. أخطر الشقوق على سطح الكاتم تحت الغلاف، فلا بد من نزعه أو استعمال الطريقة التي يحددها الدليل للوصول إلى ذلك السطح."
+   "q_en": "The muffler looks intact from the outside and the shroud is installed. Is this enough to sign off the exhaust inspection?",
+   "a_ar": "لا. أخطر الشقوق على سطح الكاتم تحت الغلاف، فلا بد من نزعه أو استعمال الطريقة التي يحددها الدليل للوصول إلى ذلك السطح.",
+   "a_en": "No. The most dangerous cracks are on the muffler surface under the shroud, so the shroud must be removed, or the method the manual specifies must be used to reach that surface."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "العادم يعمل في حرارة واهتزاز دائمين، فيتشقق ويرق ويرتخي. والشق تحت غلاف التسخين يعني أول أكسيد الكربون في المقصورة. افحص كل الأجزاء بعد نزع الغلاف، وابحث عن الترسبات حول الوصلات، وانظر داخل الكاتم، واختبر التسرب حين يطلب الدليل. استبدل أو أصلح بالطرق المعتمدة، وشغّل وافحص بعد العمل، وسجّل كل شيء."
+   "heading_en": "Summary",
+   "text": "العادم يعمل في حرارة واهتزاز دائمين، فيتشقق ويرق ويرتخي. والشق تحت غلاف التسخين يعني أول أكسيد الكربون في المقصورة. افحص كل الأجزاء بعد نزع الغلاف، وابحث عن الترسبات حول الوصلات، وانظر داخل الكاتم، واختبر التسرب حين يطلب الدليل. استبدل أو أصلح بالطرق المعتمدة، وشغّل وافحص بعد العمل، وسجّل كل شيء.",
+   "text_en": "The exhaust works under constant heat and vibration, so it cracks, thins and loosens. A crack under the heat shroud means carbon monoxide in the cabin. Inspect all the parts after removing the shroud, look for deposits around the joints, look inside the muffler, and leak-test when the manual calls for it. Replace or repair by approved methods, run and inspect after the work, and record everything."
   }
  ],
  "key_terms": [
@@ -129,58 +165,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يُنزع غلاف التسخين عند فحص كاتم الصوت؟",
+   "q_en": "Why is the heat shroud removed when inspecting the muffler?",
    "choices_ar": [
     "لتنظيفه من الغبار فقط",
     "لأن الشقوق الخطرة على سطح الكاتم تحت الغلاف لا تُرى وهو مركّب",
     "لتخفيف وزن الطائرة أثناء الفحص",
     "لأن الغلاف يُستبدل في كل فحص"
    ],
+   "choices_en": [
+    "Only to clean the dust off it",
+    "Because dangerous cracks on the muffler surface under the shroud cannot be seen while it is installed",
+    "To reduce the airplane's weight during the inspection",
+    "Because the shroud is replaced at every inspection"
+   ],
    "answer": 1,
-   "explain_ar": "الشق في جدار الكاتم داخل الغلاف هو الطريق المباشر للعادم إلى هواء التدفئة، ولا يُرى إلا بكشف ذلك السطح."
+   "explain_ar": "الشق في جدار الكاتم داخل الغلاف هو الطريق المباشر للعادم إلى هواء التدفئة، ولا يُرى إلا بكشف ذلك السطح.",
+   "explain_en": "A crack in the muffler wall inside the shroud is the direct path for exhaust into the heating air, and it can be seen only by exposing that surface."
   },
   {
    "q_ar": "ماذا تطلب الفقرة (d) من الملحق D في Part 43 في أنابيب العادم؟",
+   "q_en": "What does paragraph (d) of Appendix D to Part 43 require for the exhaust stacks?",
    "choices_ar": [
     "قياس حرارتها أثناء التشغيل",
     "طلاؤها بطلاء حراري",
     "فحصها بحثاً عن الشقوق والعيوب وسوء التثبيت",
     "استبدالها في كل فحص سنوي"
    ],
+   "choices_en": [
+    "Measuring their temperature during operation",
+    "Coating them with heat-resistant paint",
+    "Inspecting them for cracks, defects and improper attachment",
+    "Replacing them at every annual inspection"
+   ],
    "answer": 2,
-   "explain_ar": "هذا بند ضمن مجموعة المحرك والكنّة في الفحص السنوي وفحص 100 ساعة؛ أما الاستبدال فيقرره ما يُوجد في الفحص ودليل الصيانة."
+   "explain_ar": "هذا بند ضمن مجموعة المحرك والكنّة في الفحص السنوي وفحص 100 ساعة؛ أما الاستبدال فيقرره ما يُوجد في الفحص ودليل الصيانة.",
+   "explain_en": "This is an item in the engine and nacelle group of the annual inspection and the 100-hour inspection; replacement is decided by what the inspection finds and by the maintenance manual."
   },
   {
    "q_ar": "ترسبات رمادية فاتحة أو سخام حول وصلة أنبوب عادم عند الأسطوانة تدل غالباً على:",
+   "q_en": "Light gray deposits or soot around an exhaust pipe joint at a cylinder usually indicate:",
    "choices_ar": [
     "تسرب غاز العادم من الوصلة أو حشيتها",
     "تسرب زيت من غطاء الأذرع المتأرجحة",
     "ماء في الوقود",
     "مرشح هواء مسدود"
    ],
+   "choices_en": [
+    "Exhaust gas leaking from the joint or its gasket",
+    "Oil leaking from the rocker cover",
+    "Water in the fuel",
+    "A blocked air filter"
+   ],
    "answer": 0,
-   "explain_ar": "الغاز المتسرب يترك أثره حول الموضع الذي يخرج منه، فتُفحص الحشية والصواميل والشفة هناك."
+   "explain_ar": "الغاز المتسرب يترك أثره حول الموضع الذي يخرج منه، فتُفحص الحشية والصواميل والشفة هناك.",
+   "explain_en": "Leaking gas leaves its trace around the place it escapes from, so the gasket, the nuts and the flange there are inspected."
   },
   {
    "q_ar": "محرك يفقد القدرة تدريجياً بلا خشونة، وفحصت الإشعال والوقود والسحب. ما الذي يستحق الفحص في العادم؟",
+   "q_en": "An engine loses power gradually without roughness, and you have checked the ignition, the fuel and the induction. What deserves checking in the exhaust?",
    "choices_ar": [
     "لون أنبوب العادم الخلفي من الخارج فقط",
     "حشية غطاء الأذرع",
     "حزام تثبيت البطارية",
     "حاجز داخلي مفكوك في الكاتم يسد المخرج جزئياً"
    ],
+   "choices_en": [
+    "Only the outside color of the exhaust tailpipe",
+    "The rocker cover gasket",
+    "The battery hold-down strap",
+    "A loose internal baffle in the muffler partly blocking the outlet"
+   ],
    "answer": 3,
-   "explain_ar": "الحاجز المنفصل قد يسد المخرج فيرتفع الضغط الخلفي وتنقص القدرة، ويُكشف بالنظر داخل الكاتم من أنبوب العادم."
+   "explain_ar": "الحاجز المنفصل قد يسد المخرج فيرتفع الضغط الخلفي وتنقص القدرة، ويُكشف بالنظر داخل الكاتم من أنبوب العادم.",
+   "explain_en": "A detached baffle can block the outlet, so back pressure rises and power drops; it is found by looking inside the muffler through the tailpipe."
   },
   {
    "q_ar": "لماذا لا يُشغَّل المحرك داخل هنجر مغلق؟",
+   "q_en": "Why is the engine not run inside a closed hangar?",
    "choices_ar": [
     "لأن المحرك لا يبرد إلا في الهواء الطلق",
     "لأن غازات العادم تحمل أول أكسيد الكربون الذي يتجمع في المكان المغلق دون أن يُشم",
     "لأن الضجيج يتلف الأجهزة",
     "لأن الزيت لا يصل إلى حرارته"
    ],
+   "choices_en": [
+    "Because the engine cools only in the open air",
+    "Because exhaust gases carry carbon monoxide, which builds up in an enclosed space without being smelled",
+    "Because the noise damages the instruments",
+    "Because the oil does not reach its temperature"
+   ],
    "answer": 1,
-   "explain_ar": "أول أكسيد الكربون بلا لون ولا رائحة، ويتجمع في المكان المغلق فيسمم من فيه."
+   "explain_ar": "أول أكسيد الكربون بلا لون ولا رائحة، ويتجمع في المكان المغلق فيسمم من فيه.",
+   "explain_en": "Carbon monoxide has no color and no smell, and it builds up in an enclosed space and poisons the people in it."
   }
  ],
  "sources": [

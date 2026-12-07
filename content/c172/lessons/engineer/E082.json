@@ -19,21 +19,33 @@
   "أن يفسّر معنى الصفر في المؤشر وحدود دقته، كما يشرحها PHAK.",
   "أن يطبّق تشخيص القراءات الخاطئة وأن يتبع احتياطات السلامة عند العمل على مرسل داخل خزان مدمج."
  ],
+ "objectives_en": [
+  "Explain how the float transmitter converts the fuel level in the tank into a reading in the cockpit.",
+  "Distinguish the quantity measured by the transmitters from the quantity calculated by the fuel totalizer, and when each one is relied on.",
+  "Explain what zero on the gauge means and the limits of its accuracy, as the PHAK explains them.",
+  "Apply the diagnosis of false readings and follow the safety precautions when working on a transmitter inside an integral tank."
+ ],
  "summary_ar": "مؤشر كمية الوقود في سيسنا 172S: مرسل العوامة والمقاومة المتغيرة، والفرق بين الكمية المقيسة والمحسوبة، ومعنى الصفر وحدود الدقة، وتشخيص القراءات الخاطئة، والعمل الآمن على المرسل داخل الخزان المدمج.",
+ "summary_en": "The fuel quantity indicator of the Cessna 172S: the float transmitter and the variable resistor, the difference between measured and calculated quantity, what zero means and the limits of accuracy, diagnosing false readings, and working safely on the transmitter inside the integral tank.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "كتب طيار: «الخزان الأيسر يقرأ أقل من الأيمن بعد التعبئة الكاملة، والقراءة تقفز في الاضطراب». هل المشكلة في المرسل؟ في الأسلاك؟ أم في توقعات الطيار؟ المهندس يحتاج أن يعرف كيف يعمل مؤشر كمية الوقود (Fuel quantity indicator, ATA 28)، وماذا يُنتظر منه أصلاً. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر أنظمة قياس الوقود، وفي الفصل العاشر أنظمة الأجهزة، ونطبقهما هنا على 172S مع دليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "كتب طيار: «الخزان الأيسر يقرأ أقل من الأيمن بعد التعبئة الكاملة، والقراءة تقفز في الاضطراب». هل المشكلة في المرسل؟ في الأسلاك؟ أم في توقعات الطيار؟ المهندس يحتاج أن يعرف كيف يعمل مؤشر كمية الوقود (Fuel quantity indicator, ATA 28)، وماذا يُنتظر منه أصلاً. يشرح كتاب فنيي صيانة الهيكل في الفصل الرابع عشر أنظمة قياس الوقود، وفي الفصل العاشر أنظمة الأجهزة، ونطبقهما هنا على 172S مع دليل المعلومات IM، بكلماتنا.",
+   "text_en": "A pilot wrote: “The left tank reads lower than the right after a full refueling, and the reading jumps in turbulence.” Is the problem in the transmitter? In the wiring? Or in the pilot's expectations? The engineer needs to know how the fuel quantity indicator (ATA 28) works, and what can be expected of it in the first place. Chapter Fourteen of the Airframe Handbook explains fuel quantity systems, and Chapter Ten explains instrument systems; here we apply both to the 172S together with the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "أنواع أنظمة القياس",
-   "text": "يذكر الكتاب أنواعاً عدة: زجاجة رؤية بسيطة، وعوامة ميكانيكية تحرك إبرة مباشرة، ونظام كهربائي بعوامة ومقاومة، والنظام السعوي في الطائرات الكبيرة. في مقياس الوقود السعوي (Capacitance fuel gauge, ATA 28) مجسات طويلة داخل الخزان تعمل كمكثفات، لأن الوقود والهواء يختلفان في خاصيتهما الكهربائية، فتتغير السعة مع المستوى، ويمكن أن يعطي النظام كتلة الوقود لا حجمه فقط.\n\nأما 172S فتستعمل مرسل كمية الوقود (Fuel quantity transmitter, ATA 28) من نوع العوامة: عوامة على ذراع داخل الخزان، تصعد وتهبط مع الوقود، فتحرك منزلقاً على مقاومة متغيرة (Variable resistor). تتغير المقاومة مع المستوى، فتقرأ إلكترونيات الطائرة هذه المقاومة وتحولها إلى غالونات تظهر في شريط مؤشرات المحرك، أو تحرك إبرتي العداد المزدوج في اللوحة التناظرية."
+   "heading_en": "Types of quantity systems",
+   "text": "يذكر الكتاب أنواعاً عدة: زجاجة رؤية بسيطة، وعوامة ميكانيكية تحرك إبرة مباشرة، ونظام كهربائي بعوامة ومقاومة، والنظام السعوي في الطائرات الكبيرة. في مقياس الوقود السعوي (Capacitance fuel gauge, ATA 28) مجسات طويلة داخل الخزان تعمل كمكثفات، لأن الوقود والهواء يختلفان في خاصيتهما الكهربائية، فتتغير السعة مع المستوى، ويمكن أن يعطي النظام كتلة الوقود لا حجمه فقط.\n\nأما 172S فتستعمل مرسل كمية الوقود (Fuel quantity transmitter, ATA 28) من نوع العوامة: عوامة على ذراع داخل الخزان، تصعد وتهبط مع الوقود، فتحرك منزلقاً على مقاومة متغيرة (Variable resistor). تتغير المقاومة مع المستوى، فتقرأ إلكترونيات الطائرة هذه المقاومة وتحولها إلى غالونات تظهر في شريط مؤشرات المحرك، أو تحرك إبرتي العداد المزدوج في اللوحة التناظرية.",
+   "text_en": "The handbook mentions several types: a simple sight glass, a mechanical float that moves a needle directly, an electrical system with a float and a resistor, and the capacitance system in large airplanes. In a capacitance-type fuel quantity system (ATA 28), long probes inside the tank act as capacitors: because fuel and air differ in their electrical properties, the capacitance changes with the level, and the system can give the fuel's mass, not only its volume.\n\nThe 172S, however, uses a float-type fuel quantity transmitter (ATA 28): a float on an arm inside the tank rises and falls with the fuel and moves a wiper along a variable resistor. The resistance changes with the level, and the airplane's electronics read this resistance and convert it into gallons shown on the engine indication strip, or move the two needles of the dual gauge on the analog panel."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الخزانان المدمجان في الجناحين والشاشات التي تعرض الكمية",
+   "label_en": "Show on the airplane: the two integral tanks in the wings and the displays that show the quantity",
    "parts": [
     "fuel_tank",
     "fuel_filler_cap",
@@ -44,11 +56,14 @@
   {
    "type": "text",
    "heading": "معنى الصفر وحدود الدقة",
-   "text": "يقول PHAK إن قواعد اعتماد الطائرات تشترط دقة مؤشر الوقود حين يقرأ «فارغ» فقط، وإن أي قراءة غير الصفر يجب التحقق منها. لذلك لا يعتمد الطيار على المؤشر وحده: يرى الوقود في الخزانين بعينه في الفحص الخارجي ويقارن.\n\nوالصفر لا يعني خزاناً جافاً. في 172S الوقود القابل للاستعمال (Usable fuel, ATA 28) في كل خزان {{fact:fuel.usable_per_tank}}، ويبقى في الخزانين معاً {{fact:fuel.unusable}} غير قابل للاستعمال. والمؤشر مُعاير ليقرأ الصفر حين لا يبقى إلا هذا الوقود في طيران أفقي. ويذكر دليل المعلومات أن القراءات لا يُعتمد عليها في الانزلاق والانعطاف غير المتناسق والأوضاع غير المعتادة، فالعوامة تتبع سطح الوقود المائل."
+   "heading_en": "What zero means, and the limits of accuracy",
+   "text": "يقول PHAK إن قواعد اعتماد الطائرات تشترط دقة مؤشر الوقود حين يقرأ «فارغ» فقط، وإن أي قراءة غير الصفر يجب التحقق منها. لذلك لا يعتمد الطيار على المؤشر وحده: يرى الوقود في الخزانين بعينه في الفحص الخارجي ويقارن.\n\nوالصفر لا يعني خزاناً جافاً. في 172S الوقود القابل للاستعمال (Usable fuel, ATA 28) في كل خزان {{fact:fuel.usable_per_tank}}، ويبقى في الخزانين معاً {{fact:fuel.unusable}} غير قابل للاستعمال. والمؤشر مُعاير ليقرأ الصفر حين لا يبقى إلا هذا الوقود في طيران أفقي. ويذكر دليل المعلومات أن القراءات لا يُعتمد عليها في الانزلاق والانعطاف غير المتناسق والأوضاع غير المعتادة، فالعوامة تتبع سطح الوقود المائل.",
+   "text_en": "The PHAK says that airplane certification rules require the fuel gauge to be accurate only when it reads “empty,” and that any reading other than zero must be verified. That is why the pilot does not rely on the gauge alone: during the exterior inspection he looks at the fuel in the two tanks with his own eyes and compares.\n\nAnd zero does not mean a dry tank. In the 172S the usable fuel (ATA 28) in each tank is {{fact:fuel.usable_per_tank}}, and {{fact:fuel.unusable}} of unusable fuel remains in the two tanks together. The indicator is calibrated to read zero when only this fuel remains, in level flight. The Information Manual states that the readings cannot be relied on in slips, uncoordinated turns and unusual attitudes, because the float follows the tilted fuel surface."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: كمية الوقود لكل خزان في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the fuel quantity for each tank on the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -57,11 +72,14 @@
   {
    "type": "text",
    "heading": "المقيس والمحسوب",
-   "text": "في شريط المؤشرات أيضاً مجمّع الوقود (Fuel totalizer)، كما في الدرس E074. المجمّع لا يقيس الخزانين، بل يطرح ما سجّله مجس التدفق من رقم بداية يُدخله الطيار، مثل {{fact:fuel.totalizer_preset_full}} عند التعبئة الكاملة أو {{fact:fuel.totalizer_preset_reduced}} عند التعبئة المخفضة. فإن أدخل رقماً خاطئاً صار كل حساب بعده خاطئاً. وحين يختلف المؤشر عن المجمّع، فالسؤال الأول للمهندس: أيهما الخاطئ؟ ابدأ بالنظر في الخزانين، ثم افحص المؤشر أو مجس التدفق أو إدخال الطيار. وفي طائرات NXi تنبيه انخفاض الوقود (Low fuel annunciation, ATA 28) لكل خزان يعتمد على القراءة المقيسة، وحده في POH.\n\nوفي نماذج FAA تطلب الفقرة 91.205 مؤشراً لكمية الوقود في كل خزان ضمن معدات الطيران النهاري بالرؤية، فالمؤشر المعطل ليس أمراً ثانوياً. وتحقق دائماً مما تطلبه سلطة الطيران المحلية."
+   "heading_en": "Measured and calculated",
+   "text": "في شريط المؤشرات أيضاً مجمّع الوقود (Fuel totalizer)، كما في الدرس E074. المجمّع لا يقيس الخزانين، بل يطرح ما سجّله مجس التدفق من رقم بداية يُدخله الطيار، مثل {{fact:fuel.totalizer_preset_full}} عند التعبئة الكاملة أو {{fact:fuel.totalizer_preset_reduced}} عند التعبئة المخفضة. فإن أدخل رقماً خاطئاً صار كل حساب بعده خاطئاً. وحين يختلف المؤشر عن المجمّع، فالسؤال الأول للمهندس: أيهما الخاطئ؟ ابدأ بالنظر في الخزانين، ثم افحص المؤشر أو مجس التدفق أو إدخال الطيار. وفي طائرات NXi تنبيه انخفاض الوقود (Low fuel annunciation, ATA 28) لكل خزان يعتمد على القراءة المقيسة، وحده في POH.\n\nوفي نماذج FAA تطلب الفقرة 91.205 مؤشراً لكمية الوقود في كل خزان ضمن معدات الطيران النهاري بالرؤية، فالمؤشر المعطل ليس أمراً ثانوياً. وتحقق دائماً مما تطلبه سلطة الطيران المحلية.",
+   "text_en": "The indication strip also has the fuel totalizer, as in lesson E074. The totalizer does not measure the tanks; it subtracts what the flow transducer has recorded from a starting number the pilot enters, such as {{fact:fuel.totalizer_preset_full}} after a full refueling or {{fact:fuel.totalizer_preset_reduced}} after a reduced refueling. If the pilot enters a wrong number, every calculation after it is wrong. And when the gauge and the totalizer disagree, the engineer's first question is: which one is wrong? Start by looking into the two tanks, then check the gauge, the flow transducer or the pilot's entry. On NXi airplanes, the low fuel annunciation (ATA 28) for each tank depends on the measured reading, and its threshold is given in the POH.\n\nUnder the FAA model, section 91.205 requires a fuel quantity gauge for each tank as part of the equipment for day VFR flight, so an inoperative gauge is not a minor matter. Always check what the local aviation authority requires."
   },
   {
    "type": "steps",
    "title": "تشخيص القراءات الخاطئة",
+   "title_en": "Diagnosing false readings",
    "items": [
     "تأكد أولاً أن الطائرة على أرض مستوية، وقارن القراءة بما تراه في الخزان.",
     "قراءة تقفز أو تتقطع: افحص موصل المرسل وأسلاكه وتأريضه، بحثاً عن تآكل أو ارتخاء أو احتكاك.",
@@ -69,17 +87,28 @@
     "علامة بيانات غير صالحة على الشاشة: غالباً دائرة مفتوحة أو إشارة خارج المدى؛ افحص الأسلاك قبل المرسل.",
     "خزان يقرأ أقل أو أكثر بنسبة ثابتة: قد تكون المعايرة؛ اتبع طريقة فحص المعايرة في دليل الصيانة.",
     "بعد استبدال أي مرسل نفّذ معايرة مؤشر كمية الوقود (Fuel quantity calibration, ATA 28) إن طلبها الدليل، بتعبئة كميات معروفة والطائرة مستوية."
+   ],
+   "items_en": [
+    "First make sure the airplane is on level ground, and compare the reading with what you see in the tank.",
+    "A reading that jumps or drops out: inspect the transmitter connector, its wiring and its ground for corrosion, looseness or chafing.",
+    "A reading that is stuck and does not change with refueling: a stuck float arm or a damaged float.",
+    "An invalid-data mark on the display: usually an open circuit or a signal out of range; check the wiring before the transmitter.",
+    "A tank that reads low or high by a constant proportion: it may be the calibration; follow the calibration check method in the maintenance manual.",
+    "After replacing any transmitter, perform the fuel quantity calibration (ATA 28) if the manual calls for it, by adding known quantities with the airplane level."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المرسل داخل خزان مدمج",
-   "text": "فتح غطاء المرسل يعني فتح الخزان نفسه. فرّغ الخزان بالطريقة المعتمدة، وأرّض الطائرة، وأطفئ كل الكهرباء قبل فصل الموصل، وهوِّ المكان، واستعمل إضاءة آمنة للأبخرة، ومطفأة قريبة. وعند الإغلاق حشية جديدة ومادة إحكام معتمدة، ثم فحص التسرب قبل الطيران."
+   "title_en": "The transmitter inside an integral tank",
+   "text": "فتح غطاء المرسل يعني فتح الخزان نفسه. فرّغ الخزان بالطريقة المعتمدة، وأرّض الطائرة، وأطفئ كل الكهرباء قبل فصل الموصل، وهوِّ المكان، واستعمل إضاءة آمنة للأبخرة، ومطفأة قريبة. وعند الإغلاق حشية جديدة ومادة إحكام معتمدة، ثم فحص التسرب قبل الطيران.",
+   "text_en": "Opening the transmitter cover means opening the tank itself. Drain the tank by the approved method, ground the airplane, turn off all electrical power before disconnecting the connector, ventilate the area, use lighting that is safe around vapors, and keep a fire extinguisher nearby. On closing: a new gasket and approved sealant, then a leak check before flight."
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: العداد المزدوج للخزانين",
+   "label_en": "On the analog panel: the dual gauge for the two tanks",
    "panel": "classic",
    "hotspots": [
     "fuel_qty_l_r"
@@ -88,12 +117,16 @@
   {
    "type": "check",
    "q_ar": "المؤشر الأيمن يقرأ صفراً والطيار يقول إنه رأى الوقود في الخزان. هل الطائرة جاهزة للطيران؟",
-   "a_ar": "لا. المؤشر المطلوب معطل أو غير دقيق، والوقود المرئي لا يبرر الطيران به. يُفحص المؤشر وأسلاكه ومرسله ويُصلح، ثم تُعاد الطائرة للخدمة."
+   "q_en": "The right gauge reads zero, and the pilot says he saw fuel in the tank. Is the airplane ready to fly?",
+   "a_ar": "لا. المؤشر المطلوب معطل أو غير دقيق، والوقود المرئي لا يبرر الطيران به. يُفحص المؤشر وأسلاكه ومرسله ويُصلح، ثم تُعاد الطائرة للخدمة.",
+   "a_en": "No. The required gauge is inoperative or inaccurate, and the visible fuel does not justify flying with it. The gauge, its wiring and its transmitter are inspected and repaired, and then the airplane is returned to service."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مؤشر الوقود في 172S عوامة تحرك منزلقاً على مقاومة متغيرة، والإلكترونيات تحول المقاومة إلى غالونات. الصفر يعني أن الباقي هو الوقود غير القابل للاستعمال (Unusable fuel, ATA 28)، والدقة مشترطة عند الصفر فقط، والوضع المائل يفسد القراءة. والمجمّع حساب لا قياس. شخّص بالترتيب: الطائرة مستوية، ثم الموصلات والأسلاك والتأريض (Grounding)، ثم المرسل والمعايرة، واعمل في الخزان بحذر الأبخرة."
+   "heading_en": "Summary",
+   "text": "مؤشر الوقود في 172S عوامة تحرك منزلقاً على مقاومة متغيرة، والإلكترونيات تحول المقاومة إلى غالونات. الصفر يعني أن الباقي هو الوقود غير القابل للاستعمال (Unusable fuel, ATA 28)، والدقة مشترطة عند الصفر فقط، والوضع المائل يفسد القراءة. والمجمّع حساب لا قياس. شخّص بالترتيب: الطائرة مستوية، ثم الموصلات والأسلاك والتأريض (Grounding)، ثم المرسل والمعايرة، واعمل في الخزان بحذر الأبخرة.",
+   "text_en": "The 172S fuel gauge is a float that moves a wiper along a variable resistor, and the electronics convert the resistance into gallons. Zero means that what remains is the unusable fuel (ATA 28); accuracy is required only at zero, and a tilted attitude spoils the reading. The totalizer is a calculation, not a measurement. Troubleshoot in order: the airplane level, then the connectors, wiring and grounding, then the transmitter and the calibration, and work in the tank with care for the vapors."
   }
  ],
  "key_terms": [
@@ -127,58 +160,98 @@
  "quiz": [
   {
    "q_ar": "حسب PHAK، متى تشترط قواعد اعتماد الطائرات دقة مؤشر كمية الوقود؟",
+   "q_en": "According to the PHAK, when do airplane certification rules require the fuel quantity gauge to be accurate?",
    "choices_ar": [
     "عند الامتلاء فقط",
     "حين يقرأ «فارغ» فقط",
     "في كل القراءات بالدقة نفسها",
     "لا تشترط أي دقة"
    ],
+   "choices_en": [
+    "Only when full",
+    "Only when it reads “empty”",
+    "At all readings, with the same accuracy",
+    "They require no accuracy at all"
+   ],
    "answer": 1,
-   "explain_ar": "لهذا يتحقق الطيار بعينه من الوقود ولا يعتمد على المؤشر وحده في القراءات الأخرى."
+   "explain_ar": "لهذا يتحقق الطيار بعينه من الوقود ولا يعتمد على المؤشر وحده في القراءات الأخرى.",
+   "explain_en": "That is why the pilot verifies the fuel with his own eyes and does not rely on the gauge alone for the other readings."
   },
   {
    "q_ar": "كيف يحوّل مرسل العوامة في 172S مستوى الوقود إلى إشارة؟",
+   "q_en": "How does the float transmitter in the 172S convert the fuel level into a signal?",
    "choices_ar": [
     "بموجات صوتية من قاع الخزان",
     "بقياس انحناء الجناح تحت الوزن",
     "بتغير سعة مكثف بين لوحين",
     "بذراع عوامة يحرك منزلقاً على مقاومة متغيرة فتتغير المقاومة"
    ],
+   "choices_en": [
+    "With sound waves from the bottom of the tank",
+    "By measuring how much the wing bends under the weight",
+    "By a change in the capacitance of a capacitor between two plates",
+    "With a float arm that moves a wiper along a variable resistor, so the resistance changes"
+   ],
    "answer": 3,
-   "explain_ar": "المكثف طريقة النظام السعوي في الطائرات الكبيرة؛ أما 172S فعوامة ومقاومة متغيرة تقرأها الإلكترونيات."
+   "explain_ar": "المكثف طريقة النظام السعوي في الطائرات الكبيرة؛ أما 172S فعوامة ومقاومة متغيرة تقرأها الإلكترونيات.",
+   "explain_en": "The capacitor is the method of the capacitance system in large airplanes; the 172S uses a float and a variable resistor that the electronics read."
   },
   {
    "q_ar": "المجمّع يعرض {{fact:fuel.totalizer_preset_full}} بعد التعبئة، والمؤشران يقرآن أقل بوضوح. ما التصرف الصحيح؟",
+   "q_en": "The totalizer shows {{fact:fuel.totalizer_preset_full}} after refueling, and the two gauges read clearly less. What is the correct action?",
    "choices_ar": [
     "المجمّع رقم أدخله الطيار ولا يقيس، فتأكد بالنظر في الخزانين ثم افحص المؤشرين",
     "المجمّع يقيس الوقود مباشرة فهو الصحيح دائماً",
     "المؤشران معطلان حتماً فيُستبدل المرسلان فوراً",
     "تُصفّر الشاشة ويُكمل الطيران"
    ],
+   "choices_en": [
+    "The totalizer is a number the pilot entered and does not measure, so confirm by looking into the two tanks, then check the two gauges",
+    "The totalizer measures the fuel directly, so it is always right",
+    "The two gauges are certainly inoperative, so both transmitters are replaced immediately",
+    "Reset the display and continue the flight"
+   ],
    "answer": 0,
-   "explain_ar": "المجمّع حساب من رقم بداية وتدفق مقيس، فلا يثبت امتلاء الخزانين. النظر في الخزانين يحدد أي القراءتين خاطئة."
+   "explain_ar": "المجمّع حساب من رقم بداية وتدفق مقيس، فلا يثبت امتلاء الخزانين. النظر في الخزانين يحدد أي القراءتين خاطئة.",
+   "explain_en": "The totalizer is a calculation from a starting number and a measured flow, so it does not prove that the tanks are full. Looking into the two tanks determines which reading is wrong."
   },
   {
    "q_ar": "متى يقرأ مؤشر الخزان صفراً في 172S؟",
+   "q_en": "When does a tank gauge read zero in the 172S?",
    "choices_ar": [
     "حين يجف الخزان من آخر قطرة",
     "حين يبقى ربع سعة الخزان",
     "حين لا يبقى فيه إلا الوقود غير القابل للاستعمال في طيران أفقي",
     "حين يُطفأ مجمّع الوقود"
    ],
+   "choices_en": [
+    "When the tank is dry down to the last drop",
+    "When a quarter of the tank's capacity remains",
+    "When only the unusable fuel remains in it, in level flight",
+    "When the fuel totalizer is turned off"
+   ],
    "answer": 2,
-   "explain_ar": "المعايرة تجعل الصفر عند مستوى الوقود غير القابل للاستعمال، فهو وقود موجود لكنه لا يصل إلى المحرك في كل الأوضاع."
+   "explain_ar": "المعايرة تجعل الصفر عند مستوى الوقود غير القابل للاستعمال، فهو وقود موجود لكنه لا يصل إلى المحرك في كل الأوضاع.",
+   "explain_en": "Calibration puts zero at the level of the unusable fuel, which is fuel that is present but does not reach the engine in every attitude."
   },
   {
    "q_ar": "قراءة الخزان الأيسر تقفز بين قيم متباعدة في طيران مستقر. من أين تبدأ؟",
+   "q_en": "The left tank reading jumps between widely different values in steady flight. Where do you start?",
    "choices_ar": [
     "باستبدال الشاشة",
     "بموصل المرسل وأسلاكه وتأريضه، ثم المرسل نفسه",
     "بضبط الخليط",
     "بتعبئة الخزان حتى الامتلاء"
    ],
+   "choices_en": [
+    "By replacing the display",
+    "With the transmitter connector, its wiring and its ground, then the transmitter itself",
+    "By adjusting the mixture",
+    "By filling the tank to full"
+   ],
    "answer": 1,
-   "explain_ar": "القفز في طيران مستقر يدل غالباً على اتصال متقطع، والأسهل فحصاً والأكثر احتمالاً الموصل والأسلاك والتأريض."
+   "explain_ar": "القفز في طيران مستقر يدل غالباً على اتصال متقطع، والأسهل فحصاً والأكثر احتمالاً الموصل والأسلاك والتأريض.",
+   "explain_en": "Jumping in steady flight usually indicates an intermittent connection, and the items easiest to check and most likely at fault are the connector, the wiring and the ground."
   }
  ],
  "sources": [
