@@ -18,46 +18,67 @@
   "أن يفسّر أنواع الخطوط والأبعاد والتفاوت المسموح، وأن يعرف لماذا لا يُقاس على الورقة.",
   "أن يتتبع دائرة كهربائية بسيطة في 172S من الناقل إلى الأرضي، ويستعمل المخطط لتحديد العطل."
  ],
+ "objectives_en": [
+  "Distinguish detail, assembly and installation drawings, and block, schematic and wiring diagrams.",
+  "Read the title block, the revision block, the effectivity and the notes before reading the drawing itself.",
+  "Interpret the types of lines, dimensions and tolerances, and know why you do not measure on the paper.",
+  "Trace a simple electrical circuit in the 172S from the bus to ground, and use the diagram to isolate a fault."
+ ],
  "summary_ar": "كيف يقرأ مهندس الصيانة الرسومات الهندسية ومخططات الأسلاك: أنواع الرسومات، وجدول العنوان والمراجعات وقابلية التطبيق، والخطوط والأبعاد والتفاوت، والرموز الكهربائية، ثم تتبع دائرة تسخين أنبوب بيتو في سيسنا 172S خطوة بخطوة.",
+ "summary_en": "How a maintenance engineer reads engineering drawings and wiring diagrams: the types of drawings, the title block, revisions and effectivity, lines, dimensions and tolerances, and electrical symbols, followed by tracing the pitot heat circuit of the Cessna 172S step by step.",
  "body": [
   {
    "type": "text",
    "heading": "الخريطة قبل الطريق",
-   "text": "في الفحص قبل الطيران، يكتشف الطالب أن أنبوب بيتو لا يسخن. يمكنك أن تفك نصف لوحة العدادات بحثاً عن السبب، أو أن تفتح مخطط الأسلاك (Wiring diagram, ATA 24) وتتبع الدائرة في دقائق. الرسومات والمخططات لغة التصميم: بها تُصنع القطعة، وتُركّب، وتُصلح. وهي جزء من تصميم النوع (Type design) الذي عرفته في E001، فقراءتها بدقة جزء من الحفاظ على مطابقة الطائرة له."
+   "heading_en": "The map before the road",
+   "text": "في الفحص قبل الطيران، يكتشف الطالب أن أنبوب بيتو لا يسخن. يمكنك أن تفك نصف لوحة العدادات بحثاً عن السبب، أو أن تفتح مخطط الأسلاك (Wiring diagram, ATA 24) وتتبع الدائرة في دقائق. الرسومات والمخططات لغة التصميم: بها تُصنع القطعة، وتُركّب، وتُصلح. وهي جزء من تصميم النوع (Type design) الذي عرفته في E001، فقراءتها بدقة جزء من الحفاظ على مطابقة الطائرة له.",
+   "text_en": "During the preflight inspection, the student discovers that the pitot tube does not heat. You could take apart half of the instrument panel looking for the cause, or open the wiring diagram (ATA 24) and trace the circuit in minutes. Drawings and diagrams are the language of design: through them the part is made, installed and repaired. And they are part of the type design you learned about in E001, so reading them accurately is part of keeping the aircraft in conformity with it."
   },
   {
    "type": "text",
    "heading": "أنواع الرسومات",
-   "text": "رسم التفصيل يصف قطعة واحدة بكل ما يلزم لصنعها: الشكل والأبعاد والمادة والمعالجة. رسم التجميع يُظهر كيف تجتمع القطع في وحدة. ورسم التركيب يُظهر أين تُركّب الوحدة في الطائرة وبماذا تُثبت.\n\nوفيها مساقط متعامدة للقطعة، ومقاطع تُظهر داخلها كأنها قُطعت بمستوى، ومناظر مفككة توضح ترتيب القطع كما في كتالوج القطع المصوّر (IPC)."
+   "heading_en": "Types of drawings",
+   "text": "رسم التفصيل يصف قطعة واحدة بكل ما يلزم لصنعها: الشكل والأبعاد والمادة والمعالجة. رسم التجميع يُظهر كيف تجتمع القطع في وحدة. ورسم التركيب يُظهر أين تُركّب الوحدة في الطائرة وبماذا تُثبت.\n\nوفيها مساقط متعامدة للقطعة، ومقاطع تُظهر داخلها كأنها قُطعت بمستوى، ومناظر مفككة توضح ترتيب القطع كما في كتالوج القطع المصوّر (IPC).",
+   "text_en": "A detail drawing describes a single part with everything needed to make it: shape, dimensions, material and treatment. An assembly drawing shows how parts come together in a unit. And an installation drawing shows where the unit is installed in the aircraft and what it is secured with.\n\nThey contain orthographic views of the part, sections that show its interior as if it had been cut by a plane, and exploded views that clarify the order of the parts, as in the illustrated parts catalog (IPC)."
   },
   {
    "type": "text",
    "heading": "اقرأ الإطار قبل الرسم",
-   "text": "في زاوية كل رسم جدول العنوان (Title block, ATA 20): رقم الرسم، واسمه، والمقياس، والمادة، والتفاوت العام، ومن رسم وراجع واعتمد. وبجانبه جدول المراجعات: حرف أو رقم كل مراجعة ووصف التغيير وتاريخه. اعمل دائماً بالمراجعة الحالية.\n\nثم قابلية التطبيق (Effectivity, ATA 20): أي طرازات وأرقام تسلسلية وتعديلات ينطبق عليها الرسم. رسم صحيح لطائرة أخرى خطأ على طائرتك. وأخيراً اقرأ الملاحظات وقائمة المواد؛ الملاحظة قد تغيّر ما يبدو واضحاً في الرسم. وفي الرسومات الكبيرة أرقام مناطق على الإطار، كشبكة الخريطة، لتجد التفصيل بسرعة."
+   "heading_en": "Read the frame before the drawing",
+   "text": "في زاوية كل رسم جدول العنوان (Title block, ATA 20): رقم الرسم، واسمه، والمقياس، والمادة، والتفاوت العام، ومن رسم وراجع واعتمد. وبجانبه جدول المراجعات: حرف أو رقم كل مراجعة ووصف التغيير وتاريخه. اعمل دائماً بالمراجعة الحالية.\n\nثم قابلية التطبيق (Effectivity, ATA 20): أي طرازات وأرقام تسلسلية وتعديلات ينطبق عليها الرسم. رسم صحيح لطائرة أخرى خطأ على طائرتك. وأخيراً اقرأ الملاحظات وقائمة المواد؛ الملاحظة قد تغيّر ما يبدو واضحاً في الرسم. وفي الرسومات الكبيرة أرقام مناطق على الإطار، كشبكة الخريطة، لتجد التفصيل بسرعة.",
+   "text_en": "In the corner of every drawing is the title block (ATA 20): the drawing number, its name, the scale, the material, the general tolerance, and who drew, checked and approved it. Next to it is the revision block: the letter or number of each revision, a description of the change and its date. Always work to the current revision.\n\nThen the effectivity (ATA 20): which models, serial numbers and modifications the drawing applies to. A drawing that is correct for another aircraft is wrong for yours. Finally, read the notes and the list of materials; a note may change what seems clear in the drawing. And large drawings have zone numbers on the border, like a map grid, so that you can find a detail quickly."
   },
   {
    "type": "text",
    "heading": "الخطوط والأبعاد",
-   "text": "الخط المتصل السميك حافة مرئية، والشرطات القصيرة حافة مخفية خلف سطح آخر، والخط الطويل القصير المتناوب خط مركز. وهناك خطوط الأبعاد وامتدادها، والخطوط الدالة التي تشير إلى ملاحظة، وخط القطع الذي يحدد مستوى المقطع، والتظليل المائل في المقطع.\n\nكل بُعد يأتي مع التفاوت المسموح (Tolerance, ATA 20)، أي المدى الذي تُقبل فيه القطعة. وإن لم يُكتب تفاوت عند البعد، فالتفاوت العام في جدول العنوان. ولا تقِس على الورقة أبداً لتستنتج بعداً غير مكتوب؛ الورق يتمدد والنسخ يغيّر المقياس. ومواقع القطع في الطائرة تُعطى بالمحطة (Station, ATA 06) والخط الجانبي وخط المنسوب كما في E020."
+   "heading_en": "Lines and dimensions",
+   "text": "الخط المتصل السميك حافة مرئية، والشرطات القصيرة حافة مخفية خلف سطح آخر، والخط الطويل القصير المتناوب خط مركز. وهناك خطوط الأبعاد وامتدادها، والخطوط الدالة التي تشير إلى ملاحظة، وخط القطع الذي يحدد مستوى المقطع، والتظليل المائل في المقطع.\n\nكل بُعد يأتي مع التفاوت المسموح (Tolerance, ATA 20)، أي المدى الذي تُقبل فيه القطعة. وإن لم يُكتب تفاوت عند البعد، فالتفاوت العام في جدول العنوان. ولا تقِس على الورقة أبداً لتستنتج بعداً غير مكتوب؛ الورق يتمدد والنسخ يغيّر المقياس. ومواقع القطع في الطائرة تُعطى بالمحطة (Station, ATA 06) والخط الجانبي وخط المنسوب كما في E020.",
+   "text_en": "A thick solid line is a visible edge, short dashes are an edge hidden behind another surface, and an alternating long-and-short line is a centerline. There are also dimension lines and their extension lines, leader lines that point to a note, the cutting-plane line that defines the plane of a section, and the diagonal hatching in a section.\n\nEvery dimension comes with a tolerance (ATA 20), the range within which the part is accepted. If no tolerance is written at the dimension, the general tolerance in the title block applies. And never measure on the paper to deduce a dimension that is not written; paper stretches and copying changes the scale. The locations of parts on the aircraft are given by station (ATA 06), buttock line and waterline, as in E020."
   },
   {
    "type": "text",
    "heading": "المخططات",
-   "text": "المخطط الصندوقي (Block diagram, ATA 20) يرسم كل وحدة صندوقاً، ويُظهر تدفق الإشارة أو الطاقة بينها، دون تفاصيل داخلية. المخطط التخطيطي (Schematic diagram, ATA 20) يشرح كيف تعمل الدائرة بالرموز، ولا يُظهر أماكن القطع الحقيقية. ومخطط الأسلاك يُظهر كل سلك وموصل ودبوس ووصلة وأرضي، وعليه رمز كل سلك المطبوع على عازله عادة.\n\nمن الرموز التي ستراها كثيراً: البطارية بخطوط متوازية طويلة وقصيرة، والأرضي، وقاطع الدائرة (Circuit breaker, ATA 24)، والمفتاح، والمرحّل، والموصل بأرقام دبابيسه، والسلك المدرّع."
+   "heading_en": "Diagrams",
+   "text": "المخطط الصندوقي (Block diagram, ATA 20) يرسم كل وحدة صندوقاً، ويُظهر تدفق الإشارة أو الطاقة بينها، دون تفاصيل داخلية. المخطط التخطيطي (Schematic diagram, ATA 20) يشرح كيف تعمل الدائرة بالرموز، ولا يُظهر أماكن القطع الحقيقية. ومخطط الأسلاك يُظهر كل سلك وموصل ودبوس ووصلة وأرضي، وعليه رمز كل سلك المطبوع على عازله عادة.\n\nمن الرموز التي ستراها كثيراً: البطارية بخطوط متوازية طويلة وقصيرة، والأرضي، وقاطع الدائرة (Circuit breaker, ATA 24)، والمفتاح، والمرحّل، والموصل بأرقام دبابيسه، والسلك المدرّع.",
+   "text_en": "A block diagram (ATA 20) draws each unit as a box and shows the flow of signal or power between them, without internal detail. A schematic diagram (ATA 20) explains how the circuit works using symbols, and does not show the real locations of the parts. And a wiring diagram shows every wire, connector, pin, splice and ground, along with each wire's code, which is usually printed on its insulation.\n\nAmong the symbols you will see often: the battery as long and short parallel lines, ground, the circuit breaker (ATA 24), the switch, the relay, the connector with its pin numbers, and the shielded wire."
   },
   {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
-   "caption": "مخطط مبسط لتوزيع الطاقة في 172S: البطارية والمولد يغذيان النواقل، ومن كل ناقل تخرج الدوائر عبر قواطعها."
+   "caption": "مخطط مبسط لتوزيع الطاقة في 172S: البطارية والمولد يغذيان النواقل، ومن كل ناقل تخرج الدوائر عبر قواطعها.",
+   "caption_en": "A simplified power distribution diagram for the 172S: the battery and the alternator feed the buses, and from each bus the circuits leave through their circuit breakers."
   },
   {
    "type": "text",
    "heading": "تتبع دائرة في 172S",
-   "text": "النظام الكهربائي في 172S بجهد {{fact:elec.system}}. خذ دائرة تسخين أنبوب بيتو مثالاً مبسطاً: من الناقل الكهربائي (Bus bar, ATA 24) إلى قاطع الدائرة الخاص بها وقيمته {{fact:cb.pitot_heat}}، ثم إلى المفتاح في القمرة، ثم إلى عنصر التسخين داخل الأنبوب، ثم إلى الأرضي. على المخطط الحقيقي ستجد بين هذه النقاط موصلات ورموز أسلاك؛ دوّنها قبل أن تبدأ، فهي مواضع القياس."
+   "heading_en": "Tracing a circuit in the 172S",
+   "text": "النظام الكهربائي في 172S بجهد {{fact:elec.system}}. خذ دائرة تسخين أنبوب بيتو مثالاً مبسطاً: من الناقل الكهربائي (Bus bar, ATA 24) إلى قاطع الدائرة الخاص بها وقيمته {{fact:cb.pitot_heat}}، ثم إلى المفتاح في القمرة، ثم إلى عنصر التسخين داخل الأنبوب، ثم إلى الأرضي. على المخطط الحقيقي ستجد بين هذه النقاط موصلات ورموز أسلاك؛ دوّنها قبل أن تبدأ، فهي مواضع القياس.",
+   "text_en": "The electrical system of the 172S operates at {{fact:elec.system}}. Take the pitot heat circuit as a simplified example: from the bus bar (ATA 24) to its circuit breaker, rated {{fact:cb.pitot_heat}}, then to the switch in the cockpit, then to the heating element inside the tube, then to ground. On the real diagram you will find connectors and wire codes between these points; note them before you start, because they are the measurement points."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الأضواء وتسخين أنبوب بيتو، والمفتاح الرئيسي",
+   "label_en": "Show in the cockpit: the light switches and the pitot heat switch, and the master switch",
    "panel": "nxi",
    "hotspots": [
     "electrical_switches",
@@ -67,6 +88,7 @@
   {
    "type": "steps",
    "title": "تحديد العطل بالمخطط",
+   "title_en": "Isolating a fault with the diagram",
    "items": [
     "تأكد أن المخطط لطائرتك: الطراز والرقم التسلسلي والتعديلات، والمراجعة الحالية.",
     "حدد الدائرة، وتتبعها من المصدر إلى الحمل ثم إلى الأرضي.",
@@ -74,11 +96,20 @@
     "ابدأ بالأسهل: القاطع، والمفتاح، والموصل الأقرب إلى الحمل.",
     "قِس الجهد والدائرة موصولة بالطاقة، وقِس الاستمرارية والطاقة مفصولة.",
     "بعد الإصلاح، اختبر الدائرة كلها وسجّل العمل."
+   ],
+   "items_en": [
+    "Make sure the diagram is for your aircraft: the model, serial number and modifications, and the current revision.",
+    "Identify the circuit, and trace it from the source to the load and then to ground.",
+    "Note the circuit breaker, the switch, the connectors and the wire codes along the way.",
+    "Start with the easiest: the circuit breaker, the switch, and the connector closest to the load.",
+    "Measure voltage with the circuit powered, and measure continuity with the power disconnected.",
+    "After the repair, test the whole circuit and record the work."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية ووحدة توزيع الطاقة والمفتاح الرئيسي وأنبوب بيتو",
+   "label_en": "Show on the aircraft: the battery, the power distribution unit, the master switch and the pitot tube",
    "parts": [
     "battery",
     "power_distribution_jbox",
@@ -91,22 +122,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "افصل قبل أن تفك",
-   "text": "اتبع إجراء عزل الطاقة في الدليل قبل فك الموصلات، فبعض الدوائر قد تبقى موصولة بالبطارية مباشرة، وللبطارية الاحتياطية دائرتها الخاصة. ولا تعدّل مسار سلك أو تضف حملاً دون بيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط؛ المخطط الملزم هو مخطط طائرتك في دليل الصانع."
+   "title_en": "Disconnect before you take apart",
+   "text": "اتبع إجراء عزل الطاقة في الدليل قبل فك الموصلات، فبعض الدوائر قد تبقى موصولة بالبطارية مباشرة، وللبطارية الاحتياطية دائرتها الخاصة. ولا تعدّل مسار سلك أو تضف حملاً دون بيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط؛ المخطط الملزم هو مخطط طائرتك في دليل الصانع.",
+   "text_en": "Follow the power isolation procedure in the manual before disconnecting connectors, because some circuits may remain connected directly to the battery, and the standby battery has its own circuit. And do not change a wire's routing or add a load without approved data. This lesson is for educational use only; the binding diagram is the one for your aircraft in the manufacturer's manual."
   },
   {
    "type": "check",
    "q_ar": "القاطع سليم، والمفتاح على التشغيل، والجهد عند موصل عنصر التسخين طبيعي، والأنبوب لا يسخن. ما التالي؟",
-   "a_ar": "العطل بعد الموصل: عنصر التسخين نفسه أو مسار الأرضي. أفصل الطاقة وأقيس استمرارية العنصر ومسار الأرضي حسب المخطط."
+   "q_en": "The circuit breaker is good, the switch is on, the voltage at the heating element connector is normal, and the tube does not heat. What next?",
+   "a_ar": "العطل بعد الموصل: عنصر التسخين نفسه أو مسار الأرضي. أفصل الطاقة وأقيس استمرارية العنصر ومسار الأرضي حسب المخطط.",
+   "a_en": "The fault is beyond the connector: the heating element itself or the ground path. I disconnect the power and measure the continuity of the element and of the ground path according to the diagram."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: القياس على الورقة لاستنتاج بعد غير مكتوب.\n\nثانياً: العمل بمراجعة قديمة، أو بمخطط لرقم تسلسلي آخر.\n\nثالثاً: تجاهل الملاحظات وقائمة المواد.\n\nرابعاً: البحث عن القطعة في المكان الذي يظهر في المخطط التخطيطي، وهو لا يُظهر الأماكن الحقيقية."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: القياس على الورقة لاستنتاج بعد غير مكتوب.\n\nثانياً: العمل بمراجعة قديمة، أو بمخطط لرقم تسلسلي آخر.\n\nثالثاً: تجاهل الملاحظات وقائمة المواد.\n\nرابعاً: البحث عن القطعة في المكان الذي يظهر في المخطط التخطيطي، وهو لا يُظهر الأماكن الحقيقية.",
+   "text_en": "First: measuring on the paper to deduce a dimension that is not written.\n\nSecond: working to an old revision, or with a diagram for another serial number.\n\nThird: ignoring the notes and the list of materials.\n\nFourth: looking for the part in the place where it appears on the schematic diagram, which does not show the real locations."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اقرأ الإطار قبل الرسم: العنوان، والمراجعة، وقابلية التطبيق، والملاحظات. افهم الخطوط والأبعاد والتفاوت، ولا تقِس على الورقة. واستعمل كل مخطط لما صُنع له: الصندوقي للفكرة، والتخطيطي للعمل، ومخطط الأسلاك للسلك والدبوس. وتتبع الدائرة من المصدر إلى الحمل إلى الأرضي."
+   "heading_en": "Summary",
+   "text": "اقرأ الإطار قبل الرسم: العنوان، والمراجعة، وقابلية التطبيق، والملاحظات. افهم الخطوط والأبعاد والتفاوت، ولا تقِس على الورقة. واستعمل كل مخطط لما صُنع له: الصندوقي للفكرة، والتخطيطي للعمل، ومخطط الأسلاك للسلك والدبوس. وتتبع الدائرة من المصدر إلى الحمل إلى الأرضي.",
+   "text_en": "Read the frame before the drawing: the title, the revision, the effectivity and the notes. Understand lines, dimensions and tolerances, and do not measure on the paper. Use each diagram for what it was made for: the block diagram for the idea, the schematic for how it works, and the wiring diagram for the wire and the pin. And trace the circuit from the source to the load to ground."
   }
  ],
  "key_terms": [
@@ -140,58 +179,98 @@
  "quiz": [
   {
    "q_ar": "تحتاج طول قطعة غير مكتوب بُعدها في الرسم. ما الصحيح؟",
+   "q_en": "You need the length of a part whose dimension is not written on the drawing. What is correct?",
    "choices_ar": [
     "أقيسه بالمسطرة على الورقة وأضربه في المقياس",
     "أبحث عنه في الرسومات أو البيانات المعتمدة الأخرى، أو أسأل الجهة المسؤولة عن الرسم، ولا أقيس على الورقة",
     "أقدّره بالعين من القطع المجاورة",
     "آخذه من قطعة مستعملة على طائرة أخرى"
    ],
+   "choices_en": [
+    "I measure it with a ruler on the paper and multiply it by the scale",
+    "I look for it in other drawings or approved data, or ask the party responsible for the drawing, and I do not measure on the paper",
+    "I estimate it by eye from the neighboring parts",
+    "I take it from a used part on another aircraft"
+   ],
    "answer": 1,
-   "explain_ar": "الورق يتمدد، والنسخ يغيّر المقياس، فالقياس على الرسم غير موثوق. البعد يأتي من البيانات المعتمدة، والقطعة المستعملة قد تكون تالفة أو معدلة."
+   "explain_ar": "الورق يتمدد، والنسخ يغيّر المقياس، فالقياس على الرسم غير موثوق. البعد يأتي من البيانات المعتمدة، والقطعة المستعملة قد تكون تالفة أو معدلة.",
+   "explain_en": "Paper stretches and copying changes the scale, so measuring on the drawing is unreliable. The dimension comes from approved data, and a used part may be damaged or modified."
   },
   {
    "q_ar": "ما الذي يدلك على أن مخطط أسلاك ينطبق على طائرتك تحديداً؟",
+   "q_en": "What tells you that a wiring diagram applies specifically to your aircraft?",
    "choices_ar": [
     "لون الورق أو الشاشة",
     "عدد الأسلاك في الصفحة",
     "قابلية التطبيق: الطرازات والأرقام التسلسلية والتعديلات المذكورة عليه",
     "اسم من رسمه"
    ],
+   "choices_en": [
+    "The color of the paper or the screen",
+    "The number of wires on the page",
+    "The effectivity: the models, serial numbers and modifications stated on it",
+    "The name of the person who drew it"
+   ],
    "answer": 2,
-   "explain_ar": "قابلية التطبيق تحدد الطائرات التي ينطبق عليها الرسم. ومعها تتأكد من المراجعة الحالية، ومن أي تعديل معتمد غيّر الدائرة."
+   "explain_ar": "قابلية التطبيق تحدد الطائرات التي ينطبق عليها الرسم. ومعها تتأكد من المراجعة الحالية، ومن أي تعديل معتمد غيّر الدائرة.",
+   "explain_en": "The effectivity defines the aircraft the drawing applies to. With it you also confirm the current revision, and any approved modification that changed the circuit."
   },
   {
    "q_ar": "ما الفرق الأساسي بين المخطط التخطيطي ورسم التركيب؟",
+   "q_en": "What is the basic difference between a schematic diagram and an installation drawing?",
    "choices_ar": [
     "التخطيطي يشرح عمل الدائرة بالرموز، ورسم التركيب يُظهر أين تُركّب الوحدة وبماذا تُثبت",
     "التخطيطي يُظهر أماكن القطع الحقيقية بدقة",
     "رسم التركيب لا يُستعمل في الطائرات الخفيفة",
     "التخطيطي يحل محل جدول المراجعات"
    ],
+   "choices_en": [
+    "The schematic explains how the circuit works using symbols, and the installation drawing shows where the unit is installed and what it is secured with",
+    "The schematic shows the real locations of the parts accurately",
+    "Installation drawings are not used for light aircraft",
+    "The schematic replaces the revision block"
+   ],
    "answer": 0,
-   "explain_ar": "المخطط التخطيطي لفهم العمل لا لإيجاد المكان، ورسم التركيب يربط الوحدة بمكانها في الطائرة. الخلط بينهما يضيع الوقت في البحث."
+   "explain_ar": "المخطط التخطيطي لفهم العمل لا لإيجاد المكان، ورسم التركيب يربط الوحدة بمكانها في الطائرة. الخلط بينهما يضيع الوقت في البحث.",
+   "explain_en": "A schematic is for understanding how something works, not for finding where it is, and an installation drawing ties the unit to its place in the aircraft. Mixing them up wastes time searching."
   },
   {
    "q_ar": "دائرة تسخين أنبوب بيتو لا تعمل: القاطع سليم، والمفتاح على التشغيل، والجهد عند موصل عنصر التسخين طبيعي. ما الخطوة المنطقية التالية؟",
+   "q_en": "The pitot heat circuit does not work: the circuit breaker is good, the switch is on, and the voltage at the heating element connector is normal. What is the logical next step?",
    "choices_ar": [
     "استبدال القاطع",
     "استبدال المفتاح",
     "شحن البطارية",
     "فحص عنصر التسخين نفسه واستمرارية مسار الأرضي"
    ],
+   "choices_en": [
+    "Replace the circuit breaker",
+    "Replace the switch",
+    "Charge the battery",
+    "Check the heating element itself and the continuity of the ground path"
+   ],
    "answer": 3,
-   "explain_ar": "وصول الجهد الطبيعي إلى الموصل يعني أن القاطع والمفتاح والأسلاك قبله سليمة. ما بقي هو الحمل نفسه ومسار عودته إلى الأرضي."
+   "explain_ar": "وصول الجهد الطبيعي إلى الموصل يعني أن القاطع والمفتاح والأسلاك قبله سليمة. ما بقي هو الحمل نفسه ومسار عودته إلى الأرضي.",
+   "explain_en": "Normal voltage reaching the connector means that the circuit breaker, the switch and the wires before it are good. What remains is the load itself and its return path to ground."
   },
   {
    "q_ar": "في رسم هندسي، خط من شرطات قصيرة متتابعة يدل عادة على:",
+   "q_en": "On an engineering drawing, a line of short consecutive dashes usually indicates:",
    "choices_ar": [
     "حافة مرئية",
     "خط مركز",
     "حافة مخفية خلف سطح آخر",
     "حد منطقة المقطع"
    ],
+   "choices_en": [
+    "A visible edge",
+    "A centerline",
+    "An edge hidden behind another surface",
+    "The boundary of the section area"
+   ],
    "answer": 2,
-   "explain_ar": "الشرطات القصيرة للحافة المخفية، والخط المتصل السميك للحافة المرئية، والخط الطويل القصير المتناوب لخط المركز."
+   "explain_ar": "الشرطات القصيرة للحافة المخفية، والخط المتصل السميك للحافة المرئية، والخط الطويل القصير المتناوب لخط المركز.",
+   "explain_en": "Short dashes are for a hidden edge, a thick solid line for a visible edge, and an alternating long-and-short line for a centerline."
   }
  ],
  "sources": [

@@ -6,7 +6,9 @@
  "order": 28,
  "title_ar": "البراغي والصواميل والحلقات",
  "title_en": "Aircraft bolts, nuts and washers",
- "ata": ["20"],
+ "ata": [
+  "20"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,48 +17,74 @@
   "أن يميّز أنواع الصواميل والحلقات وحدود استعمال كل منها.",
   "أن يطبّق مبادئ التركيب الصحيح: اتجاه البرغي، والحلقة، وبروز السن، وفحص قفل الصامولة."
  ],
+ "objectives_en": [
+  "Explain why an aircraft bolt is not replaced with a commercial bolt that looks like it, and what standard hardware and its traceability mean.",
+  "Recognize common bolt head markings, and choose the correct bolt length according to grip length.",
+  "Distinguish the types of nuts and washers and the limits on using each.",
+  "Apply the principles of correct installation: bolt orientation, the washer, thread protrusion, and checking the nut's locking."
+ ],
  "summary_ar": "أساسيات البراغي والصواميل والحلقات في الطائرات مثل سيسنا 172: العُدد القياسية وتتبّع مصدرها، وعلامات رؤوس البراغي، وطول القبضة، والصواميل ذاتية القفل والتاجية، والحلقات وحدود حلقات القفل، ومبادئ التركيب والفحص.",
+ "summary_en": "The basics of bolts, nuts and washers on aircraft such as the Cessna 172: standard hardware and its traceability, bolt head markings, grip length, self-locking and castle nuts, washers and the limits on lock washers, and the principles of installation and inspection.",
  "body": [
   {
    "type": "text",
    "heading": "برغي يشبه برغياً",
-   "text": "فني جديد يحتاج برغياً لمفصل دفة الارتفاع. البرغي (Bolt, ATA 20) الأصلي متآكل، وفي درج الورشة برغي من متجر عُدد له القطر والطول نفسهما. يبدو مطابقاً تماماً، فلماذا لا يركّبه؟\n\nلأن برغي الطائرة ليس شكلاً فقط. مادته ومعالجته الحرارية وقوته ودقة أبعاده محددة بمواصفة، وتاريخه معروف. البرغي التجاري قد يكون من فولاذ أضعف، أو بسنّ يمتد إلى حيث يجب ألا يكون. ولا يظهر الفرق إلا حين ينكسر."
+   "heading_en": "One bolt that looks like another",
+   "text": "فني جديد يحتاج برغياً لمفصل دفة الارتفاع. البرغي (Bolt, ATA 20) الأصلي متآكل، وفي درج الورشة برغي من متجر عُدد له القطر والطول نفسهما. يبدو مطابقاً تماماً، فلماذا لا يركّبه؟\n\nلأن برغي الطائرة ليس شكلاً فقط. مادته ومعالجته الحرارية وقوته ودقة أبعاده محددة بمواصفة، وتاريخه معروف. البرغي التجاري قد يكون من فولاذ أضعف، أو بسنّ يمتد إلى حيث يجب ألا يكون. ولا يظهر الفرق إلا حين ينكسر.",
+   "text_en": "A new technician needs a bolt for an elevator hinge. The original bolt (ATA 20) is corroded, and in the shop drawer there is a bolt from a hardware store with the same diameter and length. It looks like an exact match, so why not install it?\n\nBecause an aircraft bolt is not just a shape. Its material, heat treatment, strength and dimensional accuracy are set by a specification, and its history is known. A commercial bolt may be made of weaker steel, or have threads that extend to where they must not be. And the difference only shows when it breaks."
   },
   {
    "type": "text",
    "heading": "العُدد القياسية ومصدرها",
-   "text": "معظم البراغي والصواميل والحلقات (Washer, ATA 20) في الطائرات عُدد قياسية للطائرات (Standard hardware, ATA 20): تُصنع حسب مواصفات معروفة تبدأ رموزها بحروف مثل AN وMS وNAS، ويتبع الرمز أرقام وحروف تدل على القطر والطول والمادة، وعلى وجود ثقب للمسمار الفاصل (Cotter pin, ATA 20).\n\nالقطعة الصحيحة لموضع معين في 172 يحددها كتالوج القطع المصوّر (IPC) الخاص بذلك الجزء، مع دليل الصيانة: كتالوج قطع الهيكل من صانع الطائرة لعُدد الهيكل وأسطح التحكم ودعامة الجناح، وكتالوج قطع المحرك من صانعه لعُدد المحرك نفسه، مثل كتالوج IO-360-L2A. ولا تُستبدل بغيرها إلا بما تسمح به البيانات المعتمدة. واشترِ العُدد من مصدر يعطيك وثيقة تتبّع، فالقطعة بلا مصدر معروف قد تكون قطعة مشتبهاً بعدم اعتمادها (Suspected unapproved part) كما رأيت في E007."
+   "heading_en": "Standard hardware and its source",
+   "text": "معظم البراغي والصواميل والحلقات (Washer, ATA 20) في الطائرات عُدد قياسية للطائرات (Standard hardware, ATA 20): تُصنع حسب مواصفات معروفة تبدأ رموزها بحروف مثل AN وMS وNAS، ويتبع الرمز أرقام وحروف تدل على القطر والطول والمادة، وعلى وجود ثقب للمسمار الفاصل (Cotter pin, ATA 20).\n\nالقطعة الصحيحة لموضع معين في 172 يحددها كتالوج القطع المصوّر (IPC) الخاص بذلك الجزء، مع دليل الصيانة: كتالوج قطع الهيكل من صانع الطائرة لعُدد الهيكل وأسطح التحكم ودعامة الجناح، وكتالوج قطع المحرك من صانعه لعُدد المحرك نفسه، مثل كتالوج IO-360-L2A. ولا تُستبدل بغيرها إلا بما تسمح به البيانات المعتمدة. واشترِ العُدد من مصدر يعطيك وثيقة تتبّع، فالقطعة بلا مصدر معروف قد تكون قطعة مشتبهاً بعدم اعتمادها (Suspected unapproved part) كما رأيت في E007.",
+   "text_en": "Most bolts, nuts and washers (ATA 20) on aircraft are standard aircraft hardware (ATA 20): made to known specifications whose designations begin with letters such as AN, MS and NAS, followed by numbers and letters that indicate the diameter, length and material, and whether there is a hole for a cotter pin (ATA 20).\n\nThe correct part for a given location on the 172 is set by the illustrated parts catalog (IPC) for that component, together with the maintenance manual: the aircraft manufacturer's airframe parts catalog for the hardware of the airframe, control surfaces and wing strut, and the engine manufacturer's parts catalog for the hardware of the engine itself, such as the IO-360-L2A catalog. It is not replaced with anything else except as the approved data allows. And buy hardware from a source that gives you a traceability document, because a part with no known source may be a suspected unapproved part, as you saw in E007."
   },
   {
    "type": "text",
    "heading": "البرغي: العلامة والطول",
-   "text": "على رأس البرغي القياسي علامة بارزة تدل على مادته. من العلامات الشائعة في المراجع: صليب أو نجمة للفولاذ القياسي، وشرطة واحدة للفولاذ المقاوم للتآكل، وشرطتان لسبائك الألمنيوم، ومثلث للبرغي ضيق التفاوت الذي يُركّب في ثقوب دقيقة. تأكد من العلامة في الجدول المعتمد قبل أن تحكم.\n\nأهم مفهوم في اختيار الطول هو طول القبضة (Grip length, ATA 20): طول الجزء الأملس غير المسنن من الساق. يجب أن يساوي سماكة القطع المربوطة تقريباً، حتى يقع الجزء الأملس داخل الثقب، ولا يحمل السن أي حمل فيه. السن داخل الثقب يُضعف البرغي في القص ويوسّع الثقب. والفرق الصغير تعوّضه الحلقات.\n\nوبعد الشد يجب أن يبرز من الصامولة (Nut, ATA 20) جزء من السن بالقدر الذي يحدده AC 43.13، لا أقل منه ولا أطول بكثير.\n\nومن قواعد التركيب العامة أن يكون رأس البرغي إلى الأعلى أو الأمام أو الخارج حين يسمح المكان، فإن ضاعت الصامولة بقي البرغي في موضعه بفعل الجاذبية أو الهواء مدة أطول."
+   "heading_en": "The bolt: marking and length",
+   "text": "على رأس البرغي القياسي علامة بارزة تدل على مادته. من العلامات الشائعة في المراجع: صليب أو نجمة للفولاذ القياسي، وشرطة واحدة للفولاذ المقاوم للتآكل، وشرطتان لسبائك الألمنيوم، ومثلث للبرغي ضيق التفاوت الذي يُركّب في ثقوب دقيقة. تأكد من العلامة في الجدول المعتمد قبل أن تحكم.\n\nأهم مفهوم في اختيار الطول هو طول القبضة (Grip length, ATA 20): طول الجزء الأملس غير المسنن من الساق. يجب أن يساوي سماكة القطع المربوطة تقريباً، حتى يقع الجزء الأملس داخل الثقب، ولا يحمل السن أي حمل فيه. السن داخل الثقب يُضعف البرغي في القص ويوسّع الثقب. والفرق الصغير تعوّضه الحلقات.\n\nوبعد الشد يجب أن يبرز من الصامولة (Nut, ATA 20) جزء من السن بالقدر الذي يحدده AC 43.13، لا أقل منه ولا أطول بكثير.\n\nومن قواعد التركيب العامة أن يكون رأس البرغي إلى الأعلى أو الأمام أو الخارج حين يسمح المكان، فإن ضاعت الصامولة بقي البرغي في موضعه بفعل الجاذبية أو الهواء مدة أطول.",
+   "text_en": "The head of a standard bolt carries a raised marking that indicates its material. Among the markings common in the references: a cross or star for standard steel, a single dash for corrosion-resistant steel, two dashes for aluminum alloy, and a triangle for a close-tolerance bolt installed in precision holes. Confirm the marking in the approved table before you judge.\n\nThe most important concept in choosing the length is grip length (ATA 20): the length of the smooth, unthreaded portion of the shank. It should be about equal to the thickness of the parts being joined, so that the smooth portion lies within the hole and the threads carry no load there. Threads inside the hole weaken the bolt in shear and enlarge the hole. Small differences are made up with washers.\n\nAfter tightening, part of the thread must protrude from the nut (ATA 20) by the amount AC 43.13 specifies, no less and not much longer.\n\nOne general installation rule is that the bolt head should face up, forward or outboard when space allows, so that if the nut is lost the bolt stays in place longer, held by gravity or the airflow."
   },
   {
    "type": "text",
    "heading": "الصواميل",
-   "text": "الصامولة نوعان كبيران. الأول صامولة عادية تحتاج وسيلة قفل منفصلة، ومنها الصامولة التاجية (Castle nut, ATA 20) التي يمر في شقوقها مسمار فاصل عبر ثقب في البرغي، وهي شائعة حيث قد يدور البرغي أثناء العمل، كمحاور الأذرع ووصلات أسطح التحكم.\n\nوالثاني الصامولة ذاتية القفل (Self-locking nut, ATA 20): فيها حلقة غير معدنية تضغط على السن، أو جزء معدني مشوّه يقاوم الدوران. ولها حدود: ذات الحلقة غير المعدنية لا تُستعمل في المواضع الحارة قرب العادم، وذاتية القفل عموماً لا تُستعمل حيث يدور البرغي أو الصامولة أثناء التشغيل.\n\nوقبل إعادة استعمال صامولة ذاتية القفل افحص مقاومتها: إن استطعت لفها على السن بأصابعك إلى ما بعد جزء القفل فقد فقدت قدرتها، فاستبدلها."
+   "heading_en": "Nuts",
+   "text": "الصامولة نوعان كبيران. الأول صامولة عادية تحتاج وسيلة قفل منفصلة، ومنها الصامولة التاجية (Castle nut, ATA 20) التي يمر في شقوقها مسمار فاصل عبر ثقب في البرغي، وهي شائعة حيث قد يدور البرغي أثناء العمل، كمحاور الأذرع ووصلات أسطح التحكم.\n\nوالثاني الصامولة ذاتية القفل (Self-locking nut, ATA 20): فيها حلقة غير معدنية تضغط على السن، أو جزء معدني مشوّه يقاوم الدوران. ولها حدود: ذات الحلقة غير المعدنية لا تُستعمل في المواضع الحارة قرب العادم، وذاتية القفل عموماً لا تُستعمل حيث يدور البرغي أو الصامولة أثناء التشغيل.\n\nوقبل إعادة استعمال صامولة ذاتية القفل افحص مقاومتها: إن استطعت لفها على السن بأصابعك إلى ما بعد جزء القفل فقد فقدت قدرتها، فاستبدلها.",
+   "text_en": "Nuts come in two broad types. The first is a plain nut that needs a separate locking device. It includes the castle nut (ATA 20), through whose slots a cotter pin passes through a hole in the bolt; it is common where the bolt may rotate in service, such as lever pivots and control surface connections.\n\nThe second is the self-locking nut (ATA 20): it has a nonmetallic insert that grips the threads, or a deformed metal section that resists turning. It has limits: the nonmetallic-insert type is not used in hot locations near the exhaust, and self-locking nuts in general are not used where the bolt or nut rotates during operation.\n\nBefore reusing a self-locking nut, check its resistance: if you can run it onto the threads with your fingers past the locking portion, it has lost its locking ability, so replace it."
   },
   {
    "type": "text",
    "heading": "الحلقات",
-   "text": "الحلقة العادية توزع الحمل، وتحمي السطح من الصامولة الدوّارة، وتعدّل طول القبضة. اختر مادتها حسب ما تلامسه، فحلقة من معدن مختلف قد تبدأ تآكلاً غلفانياً (Galvanic corrosion) في الألمنيوم.\n\nأما حلقة القفل (Lock washer, ATA 20) المشقوقة فاستعمالها محدود في الطائرات. يذكر AC 43.13 مواضع لا تُستعمل فيها، منها الهيكل الأساسي والثانوي، والمواضع التي تُفك كثيراً أو تتعرض للتآكل، والمواضع التي قد يسبب فيها فقدها ضرراً. إن لم يذكرها الدليل لموضع ما فلا تضفها من عندك."
+   "heading_en": "Washers",
+   "text": "الحلقة العادية توزع الحمل، وتحمي السطح من الصامولة الدوّارة، وتعدّل طول القبضة. اختر مادتها حسب ما تلامسه، فحلقة من معدن مختلف قد تبدأ تآكلاً غلفانياً (Galvanic corrosion) في الألمنيوم.\n\nأما حلقة القفل (Lock washer, ATA 20) المشقوقة فاستعمالها محدود في الطائرات. يذكر AC 43.13 مواضع لا تُستعمل فيها، منها الهيكل الأساسي والثانوي، والمواضع التي تُفك كثيراً أو تتعرض للتآكل، والمواضع التي قد يسبب فيها فقدها ضرراً. إن لم يذكرها الدليل لموضع ما فلا تضفها من عندك.",
+   "text_en": "A plain washer distributes the load, protects the surface from the turning nut, and adjusts the grip length. Choose its material according to what it touches, because a washer of a different metal can start galvanic corrosion in aluminum.\n\nThe split lock washer (ATA 20), on the other hand, has limited use on aircraft. AC 43.13 lists places where it is not to be used, among them primary and secondary structure, places that are frequently disassembled or exposed to corrosion, and places where its loss could cause damage. If the manual does not call for one in a given location, do not add one on your own."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: وصلات دعامة الجناح وقاعدة المحرك والأذرع الزاوية ومفاصل دفة الارتفاع، وكلها مربوطة ببراغٍ وصواميل محددة في الدليل",
-   "parts": ["wing_strut", "engine_mount", "bellcrank", "elevator"],
+   "label_en": "Show on the aircraft: the wing strut attachments, the engine mount, the bellcranks and the elevator hinges, all fastened with bolts and nuts specified in the manual",
+   "parts": [
+    "wing_strut",
+    "engine_mount",
+    "bellcrank",
+    "elevator"
+   ],
    "mode": "focus"
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "القطعة الصحيحة أو لا شيء",
-   "text": "برغي في وصلة دعامة الجناح أو قاعدة المحرك أو أسطح التحكم يحمل حياة من في الطائرة. لا تركّب برغياً أو صامولة لا تعرف مواصفتها ومصدرها، ولا تُعِد استعمال صامولة فقدت قفلها أو برغي فيه أثر تآكل أو انحناء أو تلف في السن. هذا الدرس تعليمي؛ القطعة وعزم شدها وطريقة قفلها من دليل الصيانة وكتالوج القطع لطائرتك."
+   "title_en": "The correct part or nothing",
+   "text": "برغي في وصلة دعامة الجناح أو قاعدة المحرك أو أسطح التحكم يحمل حياة من في الطائرة. لا تركّب برغياً أو صامولة لا تعرف مواصفتها ومصدرها، ولا تُعِد استعمال صامولة فقدت قفلها أو برغي فيه أثر تآكل أو انحناء أو تلف في السن. هذا الدرس تعليمي؛ القطعة وعزم شدها وطريقة قفلها من دليل الصيانة وكتالوج القطع لطائرتك.",
+   "text_en": "A bolt in a wing strut attachment, the engine mount or the control surfaces carries the lives of everyone on board. Do not install a bolt or nut whose specification and source you do not know, and do not reuse a nut that has lost its locking ability or a bolt with signs of corrosion, bending or thread damage. This lesson is educational; the part, its tightening torque and its locking method come from the maintenance manual and parts catalog for your aircraft."
   },
   {
    "type": "steps",
    "title": "فحص البرغي والصامولة",
+   "title_en": "Inspecting the bolt and nut",
    "items": [
     "تحقق أن القطعة هي المحددة في كتالوج القطع لهذا الموضع، وأن علامة الرأس تطابق المادة.",
     "افحص البرغي بحثاً عن تآكل أو انحناء أو تلف في السن أو آثار حمل زائد.",
@@ -64,17 +92,29 @@
     "تأكد أن طول القبضة مناسب وأن السن لا يقع داخل الثقب.",
     "تأكد من وسيلة القفل: مسمار فاصل سليم، أو سلك أمان، أو صامولة ذاتية القفل ما زالت تقاوم الدوران.",
     "شد إلى العزم المحدد في الدليل، كما في الدرس E031."
+   ],
+   "items_en": [
+    "Verify that the part is the one specified in the parts catalog for this location, and that the head marking matches the material.",
+    "Inspect the bolt for corrosion, bending, thread damage or signs of overload.",
+    "Inspect the hole: has it become enlarged or elongated? Are there cracks around it?",
+    "Make sure the grip length is right and that the threads do not lie inside the hole.",
+    "Check the locking device: an intact cotter pin, safety wire, or a self-locking nut that still resists turning.",
+    "Tighten to the torque specified in the manual, as in lesson E031."
    ]
   },
   {
    "type": "check",
    "q_ar": "وجدت برغياً في وصلة يقع جزء من سنّه داخل الثقب، والصامولة مشدودة جيداً. هل هذا مقبول؟",
-   "a_ar": "لا. البرغي أقصر من اللازم في طول قبضته، فالسن يحمل في الثقب ويُضعف البرغي في القص ويوسع الثقب. يُختار برغي بطول قبضة مناسب، وتُعدّل المسافة بالحلقات حسب الدليل."
+   "q_en": "You find a bolt in a joint with part of its thread inside the hole, and the nut is well tightened. Is this acceptable?",
+   "a_ar": "لا. البرغي أقصر من اللازم في طول قبضته، فالسن يحمل في الثقب ويُضعف البرغي في القص ويوسع الثقب. يُختار برغي بطول قبضة مناسب، وتُعدّل المسافة بالحلقات حسب الدليل.",
+   "a_en": "No. The bolt's grip length is shorter than required, so the threads bear in the hole, weakening the bolt in shear and enlarging the hole. Select a bolt with a suitable grip length, and adjust the spacing with washers according to the manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "عُدد الطائرة قياسية بمواصفة ومصدر معروف، والقطعة الصحيحة يحددها كتالوج القطع. البرغي يُختار بطول قبضة يُبقي السن خارج الثقب، ويُركّب رأسه إلى الأعلى أو الأمام أو الخارج حين يمكن. والصامولة إما تاجية بمسمار فاصل حيث يدور البرغي، وإما ذاتية القفل ضمن حدودها، والحلقة توزع الحمل وتحمي السطح، وحلقة القفل لا تُستعمل إلا حيث يسمح الدليل."
+   "heading_en": "Summary",
+   "text": "عُدد الطائرة قياسية بمواصفة ومصدر معروف، والقطعة الصحيحة يحددها كتالوج القطع. البرغي يُختار بطول قبضة يُبقي السن خارج الثقب، ويُركّب رأسه إلى الأعلى أو الأمام أو الخارج حين يمكن. والصامولة إما تاجية بمسمار فاصل حيث يدور البرغي، وإما ذاتية القفل ضمن حدودها، والحلقة توزع الحمل وتحمي السطح، وحلقة القفل لا تُستعمل إلا حيث يسمح الدليل.",
+   "text_en": "Aircraft hardware is standard, with a specification and a known source, and the correct part is set by the parts catalog. A bolt is chosen with a grip length that keeps the threads out of the hole, and is installed with its head up, forward or outboard when possible. The nut is either a castle nut with a cotter pin where the bolt rotates, or a self-locking nut within its limits; the washer distributes the load and protects the surface, and a lock washer is used only where the manual allows it."
   }
  ],
  "key_terms": [
@@ -104,64 +144,113 @@
  "quiz": [
   {
    "q_ar": "ما المقصود بطول القبضة في البرغي؟",
+   "q_en": "What is meant by a bolt's grip length?",
    "choices_ar": [
     "طول البرغي كله من الرأس إلى الطرف",
     "طول الجزء الأملس غير المسنن من الساق",
     "قطر رأس البرغي",
     "طول السن البارز من الصامولة"
    ],
+   "choices_en": [
+    "The whole length of the bolt from the head to the tip",
+    "The length of the smooth, unthreaded portion of the shank",
+    "The diameter of the bolt head",
+    "The length of thread protruding from the nut"
+   ],
    "answer": 1,
-   "explain_ar": "طول القبضة هو الجزء غير المسنن، ويجب أن يساوي سماكة القطع المربوطة تقريباً حتى لا يقع السن داخل الثقب."
+   "explain_ar": "طول القبضة هو الجزء غير المسنن، ويجب أن يساوي سماكة القطع المربوطة تقريباً حتى لا يقع السن داخل الثقب.",
+   "explain_en": "Grip length is the unthreaded portion, and it should be about equal to the thickness of the parts being joined so that the threads do not lie inside the hole."
   },
   {
    "q_ar": "لماذا يُفضَّل أن يكون رأس البرغي إلى الأعلى أو الأمام حين يسمح المكان؟",
+   "q_en": "Why is it preferred that the bolt head face up or forward when space allows?",
    "choices_ar": [
     "لأن ذلك يسهّل قراءة العلامة على الرأس فقط",
     "لأن الصامولة تُشد أسهل من الأسفل",
     "لأنه إن ضاعت الصامولة بقي البرغي في موضعه مدة أطول بفعل الجاذبية أو الهواء",
     "لأنه يقلل وزن الوصلة"
    ],
+   "choices_en": [
+    "Only because it makes the marking on the head easier to read",
+    "Because the nut is easier to tighten from below",
+    "Because if the nut is lost, the bolt stays in place longer, held by gravity or the airflow",
+    "Because it reduces the weight of the joint"
+   ],
    "answer": 2,
-   "explain_ar": "القاعدة احتياط ضد فقد الصامولة: البرغي الذي رأسه إلى الأعلى لا يسقط بوزنه، والذي رأسه إلى الأمام لا يدفعه الهواء إلى الخارج."
+   "explain_ar": "القاعدة احتياط ضد فقد الصامولة: البرغي الذي رأسه إلى الأعلى لا يسقط بوزنه، والذي رأسه إلى الأمام لا يدفعه الهواء إلى الخارج.",
+   "explain_en": "The rule is a safeguard against losing the nut: a bolt with its head up does not fall out under its own weight, and one with its head forward is not pushed out by the airflow."
   },
   {
    "q_ar": "أي موضع لا تُستعمل فيه صامولة ذاتية القفل بحلقة غير معدنية؟",
+   "q_en": "In which location is a self-locking nut with a nonmetallic insert not used?",
    "choices_ar": [
     "موضع حار قريب من نظام العادم",
     "وصلة لوح وصول في المقصورة",
     "تثبيت دعامة مقعد بعيدة عن المحرك",
     "أي موضع في الجناح"
    ],
+   "choices_en": [
+    "A hot location near the exhaust system",
+    "An access panel attachment in the cabin",
+    "A seat support attachment far from the engine",
+    "Any location in the wing"
+   ],
    "answer": 0,
-   "explain_ar": "الحلقة غير المعدنية تفقد قدرتها على القفل بالحرارة، لذلك لا تُستعمل قرب العادم أو في المواضع الحارة التي يحددها المرجع."
+   "explain_ar": "الحلقة غير المعدنية تفقد قدرتها على القفل بالحرارة، لذلك لا تُستعمل قرب العادم أو في المواضع الحارة التي يحددها المرجع.",
+   "explain_en": "The nonmetallic insert loses its locking ability with heat, so it is not used near the exhaust or in the hot locations that the reference specifies."
   },
   {
    "q_ar": "تريد إعادة تركيب صامولة ذاتية القفل، فوجدت أنها تدور على السن بأصابعك إلى ما بعد جزء القفل. ما القرار؟",
+   "q_en": "You want to reinstall a self-locking nut, and you find that it turns on the threads with your fingers past the locking portion. What is the decision?",
    "choices_ar": [
     "تركّبها وتضيف حلقة قفل تحتها",
     "تركّبها وتشدها أكثر من العزم المحدد",
     "تركّبها لأن العزم هو المهم لا القفل",
     "تستبدلها لأنها فقدت قدرتها على القفل"
    ],
+   "choices_en": [
+    "Install it and add a lock washer under it",
+    "Install it and tighten it beyond the specified torque",
+    "Install it, because the torque is what matters, not the locking",
+    "Replace it, because it has lost its locking ability"
+   ],
    "answer": 3,
-   "explain_ar": "مقاومة الدوران هي ما يقفل الصامولة. إن فقدتها فقد تنفك بالاهتزاز، ولا يعوّض ذلك عزم زائد أو حلقة قفل غير مذكورة في الدليل."
+   "explain_ar": "مقاومة الدوران هي ما يقفل الصامولة. إن فقدتها فقد تنفك بالاهتزاز، ولا يعوّض ذلك عزم زائد أو حلقة قفل غير مذكورة في الدليل.",
+   "explain_en": "Resistance to turning is what locks the nut. If it has lost that, it may loosen with vibration, and neither extra torque nor a lock washer that the manual does not call for makes up for it."
   },
   {
    "q_ar": "في وصلة يدور فيها البرغي أثناء عمل الذراع، أي ترتيب قفل هو الأنسب عادة؟",
+   "q_en": "In a joint where the bolt rotates as the lever works, which locking arrangement is usually the most suitable?",
    "choices_ar": [
     "صامولة ذاتية القفل بحلقة غير معدنية",
     "صامولة تاجية مع مسمار فاصل عبر ثقب البرغي",
     "صامولة عادية مع حلقة قفل مشقوقة",
     "صامولة عادية دون أي قفل"
    ],
+   "choices_en": [
+    "A self-locking nut with a nonmetallic insert",
+    "A castle nut with a cotter pin through the bolt hole",
+    "A plain nut with a split lock washer",
+    "A plain nut with no locking at all"
+   ],
    "answer": 1,
-   "explain_ar": "الصواميل ذاتية القفل لا تُستعمل حيث يدور البرغي أو الصامولة، وحلقة القفل محدودة الاستعمال. الصامولة التاجية مع المسمار الفاصل تبقى مقفلة ميكانيكياً، والترتيب النهائي من الدليل."
+   "explain_ar": "الصواميل ذاتية القفل لا تُستعمل حيث يدور البرغي أو الصامولة، وحلقة القفل محدودة الاستعمال. الصامولة التاجية مع المسمار الفاصل تبقى مقفلة ميكانيكياً، والترتيب النهائي من الدليل.",
+   "explain_en": "Self-locking nuts are not used where the bolt or nut rotates, and lock washers have limited use. A castle nut with a cotter pin stays mechanically locked, and the final arrangement comes from the manual."
   }
  ],
  "sources": [
-  {"id": "AC43.13", "loc": "Chapter 7"},
-  {"id": "GEN", "loc": "Chapter 7"},
-  {"id": "IPC", "loc": "Engine hardware only (IO-360-L2A engine parts catalog)"}
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "IPC",
+   "loc": "Engine hardware only (IO-360-L2A engine parts catalog)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

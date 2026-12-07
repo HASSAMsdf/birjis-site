@@ -18,21 +18,33 @@
   "أن يختار الطريقة المناسبة حسب المادة ونوع العيب وإمكان الوصول، مع الالتزام بما يحدده الدليل.",
   "أن يميّز الإشارة من العيب، ويعرف أن التفسير والقبول من الإجراء المعتمد وبيد شخص مؤهل."
  ],
+ "objectives_en": [
+  "Explain why a systematic visual inspection is the foundation of nondestructive inspection.",
+  "Distinguish the liquid penetrant, magnetic particle, eddy current, ultrasonic and radiographic methods, and what each one detects and does not detect.",
+  "Choose the suitable method according to the material, the type of defect and access, while adhering to what the manual specifies.",
+  "Distinguish an indication from a defect, and know that interpretation and acceptance come from the approved procedure and are in the hands of a qualified person."
+ ],
  "summary_ar": "طرق الفحص غير الإتلافي في صيانة الطائرات الخفيفة مثل سيسنا 172S: الفحص البصري، والسائل النافذ، والجسيمات المغناطيسية، والتيارات الدوامية، والموجات فوق الصوتية، والأشعة، وما يكشفه كل منها، ومن يجريه، وكيف تُفسَّر نتائجه.",
+ "summary_en": "Nondestructive inspection methods in the maintenance of light aircraft such as the Cessna 172S: visual, liquid penetrant, magnetic particle, eddy current, ultrasonic and radiographic inspection, what each one detects, who performs it, and how its results are interpreted.",
  "body": [
   {
    "type": "text",
    "heading": "شق لا تراه العين",
-   "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل (Corrosion, ATA 51) قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) للبند."
+   "heading_en": "A crack the eye cannot see",
+   "text": "التعب المعدني (Metal fatigue, ATA 51) يبدأ غالباً بشق صغير عند ثقب برغي أو زاوية حادة، وقد يبقى تحت الطلاء حتى يكبر. والتآكل (Corrosion, ATA 51) قد يرقق جداراً لا ترى إلا وجهه الخارجي. الفحص غير الإتلافي (Nondestructive inspection, ATA 51) يكشف هذه العيوب دون أن يتلف القطعة أو يغيّر صلاحيتها.\n\nلا توجد طريقة تكشف كل شيء. الاختيار يعتمد على المادة، ونوع العيب (سطحي أم داخلي)، والوصول، وقبل كل ذلك على ما يحدده دليل الصانع أو وثيقة الفحص الإضافي (Supplemental Inspection Document, SID, ATA 05) للبند.",
+   "text_en": "Metal fatigue (ATA 51) usually begins with a small crack at a bolt hole or a sharp corner, and it may stay hidden under the paint until it grows. And corrosion (ATA 51) may thin a wall of which you see only the outer face. Nondestructive inspection (ATA 51) detects these defects without damaging the part or changing its airworthiness.\n\nNo method detects everything. The choice depends on the material, the type of defect (surface or internal), access, and above all on what the manufacturer's manual or the Supplemental Inspection Document (SID, ATA 05) specifies for the item."
   },
   {
    "type": "text",
    "heading": "الفحص البصري أولاً",
-   "text": "الفحص البصري أكثر الطرق استعمالاً، وأساس كل الطرق الأخرى. يحتاج سطحاً نظيفاً، وإضاءة جيدة، ومصباحاً يُمال على السطح ليُظهر الظلال، وعدسة مكبرة، ومرآة. وللأماكن المغلقة، كداخل الأسطوانة أو خلف لوح، يُستعمل المنظار الداخلي (Borescope, ATA 51). ما يجده البصر يؤكده عادة فحص آخر."
+   "heading_en": "Visual inspection first",
+   "text": "الفحص البصري أكثر الطرق استعمالاً، وأساس كل الطرق الأخرى. يحتاج سطحاً نظيفاً، وإضاءة جيدة، ومصباحاً يُمال على السطح ليُظهر الظلال، وعدسة مكبرة، ومرآة. وللأماكن المغلقة، كداخل الأسطوانة أو خلف لوح، يُستعمل المنظار الداخلي (Borescope, ATA 51). ما يجده البصر يؤكده عادة فحص آخر.",
+   "text_en": "Visual inspection is the most widely used method, and the foundation of all the others. It needs a clean surface, good lighting, a flashlight held at a low angle to the surface to bring out shadows, a magnifying glass and a mirror. For enclosed places, such as the inside of a cylinder or behind a panel, a borescope (ATA 51) is used. What the eye finds is usually confirmed by another inspection."
   },
   {
    "type": "steps",
    "title": "الفحص بالسائل النافذ",
+   "title_en": "Liquid penetrant inspection",
    "items": [
     "الاستعمال: الفحص بالسائل النافذ (Liquid penetrant inspection, ATA 51) يكشف عيوباً مفتوحة على السطح في المواد غير المسامية، كالألومنيوم والفولاذ.",
     "نظّف السطح تماماً وأزل الطلاء والزيت. لا تُنعّم بالصنفرة أو الرمل قبل الفحص دون إجراء يسمح بذلك، فالمعدن المسحوب قد يغلق فم الشق.",
@@ -40,16 +52,27 @@
     "أزل الزائد عن السطح بعناية، دون أن تغسله من داخل الشقوق.",
     "ضع المظهِّر، فيسحب السائل من الشق ويُظهره خطاً ملوناً، أو مضيئاً تحت الأشعة فوق البنفسجية في النوع الفلوري.",
     "افحص وسجّل، ثم نظّف القطعة من بقايا المواد."
+   ],
+   "items_en": [
+    "Use: liquid penetrant inspection (ATA 51) detects defects open to the surface in nonporous materials, such as aluminum and steel.",
+    "Clean the surface thoroughly and remove paint and oil. Do not sand or sandblast before the inspection without a procedure that allows it, because smeared metal can close the mouth of the crack.",
+    "Apply the penetrant and leave it for the dwell time the procedure specifies.",
+    "Remove the excess from the surface carefully, without washing it out of the cracks.",
+    "Apply the developer, which draws the penetrant out of the crack and shows it as a colored line, or as one that glows under ultraviolet light in the fluorescent type.",
+    "Inspect and record, then clean the residue of the materials off the part."
    ]
   },
   {
    "type": "text",
    "heading": "الجسيمات المغناطيسية",
-   "text": "الفحص بالجسيمات المغناطيسية (Magnetic particle inspection, ATA 51) للمواد المغناطيسية فقط، كأغلب أنواع الفولاذ، ولا يعمل على الألومنيوم. تُمغنط القطعة، فإن قطع شقٌ خطوط المجال تسرّب المجال عنده وجذب جسيمات حديدية دقيقة، جافة أو معلقة في سائل، فتظهر الشق. الشق الموازي للمجال لا يظهر، لذلك تُمغنط القطعة في اتجاهين.\n\nيكشف الشقوق السطحية والقريبة من السطح. وبعده تجب إزالة المغنطة، لأن المغنطة المتبقية تجذب البرادة، وقد تؤثر في البوصلة إن كانت القطعة قريبة منها."
+   "heading_en": "Magnetic particles",
+   "text": "الفحص بالجسيمات المغناطيسية (Magnetic particle inspection, ATA 51) للمواد المغناطيسية فقط، كأغلب أنواع الفولاذ، ولا يعمل على الألومنيوم. تُمغنط القطعة، فإن قطع شقٌ خطوط المجال تسرّب المجال عنده وجذب جسيمات حديدية دقيقة، جافة أو معلقة في سائل، فتظهر الشق. الشق الموازي للمجال لا يظهر، لذلك تُمغنط القطعة في اتجاهين.\n\nيكشف الشقوق السطحية والقريبة من السطح. وبعده تجب إزالة المغنطة، لأن المغنطة المتبقية تجذب البرادة، وقد تؤثر في البوصلة إن كانت القطعة قريبة منها.",
+   "text_en": "Magnetic particle inspection (ATA 51) is for magnetic materials only, such as most types of steel, and does not work on aluminum. The part is magnetized, and if a crack cuts across the lines of the field, the field leaks at it and attracts fine iron particles, dry or suspended in a liquid, which reveal the crack. A crack parallel to the field does not show, so the part is magnetized in two directions.\n\nIt detects surface and near-surface cracks. Afterward the part must be demagnetized, because residual magnetism attracts filings and may affect the compass if the part is near it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: البوصلة المغناطيسية التي قد تتأثر بقطعة بقيت ممغنطة",
+   "label_en": "Show in the cockpit: the magnetic compass, which a part left magnetized can affect",
    "panel": "nxi",
    "hotspots": [
     "magnetic_compass"
@@ -58,16 +81,21 @@
   {
    "type": "text",
    "heading": "التيارات الدوامية",
-   "text": "في الفحص بالتيارات الدوامية (Eddy current inspection, ATA 51) يولّد مجس فيه ملف تيارات صغيرة دوارة في المعدن الموصل. الشق أو ترقق الجدار أو تغيّر الموصلية يغيّر هذه التيارات، فيظهر التغيير على الجهاز. يكشف الشقوق السطحية والقريبة من السطح، وكثيراً ما يعمل عبر طلاء رقيق، وله مجسات خاصة لثقوب البراغي. ويُستعمل أيضاً لقياس الموصلية للتحقق من المعالجة الحرارية. يحتاج معياراً مرجعياً فيه عيوب معروفة لضبط الجهاز، وخبرة في قراءة الإشارة. وكثير من بنود الفحص الإضافي في الطائرات المتقادمة تطلبه."
+   "heading_en": "Eddy currents",
+   "text": "في الفحص بالتيارات الدوامية (Eddy current inspection, ATA 51) يولّد مجس فيه ملف تيارات صغيرة دوارة في المعدن الموصل. الشق أو ترقق الجدار أو تغيّر الموصلية يغيّر هذه التيارات، فيظهر التغيير على الجهاز. يكشف الشقوق السطحية والقريبة من السطح، وكثيراً ما يعمل عبر طلاء رقيق، وله مجسات خاصة لثقوب البراغي. ويُستعمل أيضاً لقياس الموصلية للتحقق من المعالجة الحرارية. يحتاج معياراً مرجعياً فيه عيوب معروفة لضبط الجهاز، وخبرة في قراءة الإشارة. وكثير من بنود الفحص الإضافي في الطائرات المتقادمة تطلبه.",
+   "text_en": "In eddy current inspection (ATA 51), a probe containing a coil induces small circulating currents in the conductive metal. A crack, wall thinning or a change in conductivity changes these currents, and the change shows on the instrument. It detects surface and near-surface cracks, often works through a thin coat of paint, and has special probes for bolt holes. It is also used to measure conductivity to verify heat treatment. It needs a reference standard with known defects to set up the instrument, and experience in reading the signal. Many supplemental inspection items on aging aircraft call for it."
   },
   {
    "type": "text",
    "heading": "الموجات فوق الصوتية والأشعة",
-   "text": "الفحص بالموجات فوق الصوتية (Ultrasonic inspection, ATA 51) يرسل نبضات صوت عالية التردد عبر وسط رابط مثل الجل، ويقرأ صداها من الجدار الخلفي ومن العيوب. يقيس سماكة الجدار المتبقية من جهة واحدة، ويكشف العيوب الداخلية والانفصال في المواد المركبة.\n\nالفحص بالأشعة (Radiographic inspection, ATA 51) يمرر أشعة سينية أو غاما عبر القطعة إلى فيلم أو كاشف، فيُظهر العيوب الداخلية والتآكل المخفي والأجسام الغريبة. لكنه خطر إشعاعي، ويحتاج مشغلين مرخصين وإخلاء المنطقة.\n\nوللمواد المركبة والأجزاء الملصقة، يكشف الفحص بالنقر الخفيف المناطق المنفصلة بتغير الصوت."
+   "heading_en": "Ultrasound and radiography",
+   "text": "الفحص بالموجات فوق الصوتية (Ultrasonic inspection, ATA 51) يرسل نبضات صوت عالية التردد عبر وسط رابط مثل الجل، ويقرأ صداها من الجدار الخلفي ومن العيوب. يقيس سماكة الجدار المتبقية من جهة واحدة، ويكشف العيوب الداخلية والانفصال في المواد المركبة.\n\nالفحص بالأشعة (Radiographic inspection, ATA 51) يمرر أشعة سينية أو غاما عبر القطعة إلى فيلم أو كاشف، فيُظهر العيوب الداخلية والتآكل المخفي والأجسام الغريبة. لكنه خطر إشعاعي، ويحتاج مشغلين مرخصين وإخلاء المنطقة.\n\nوللمواد المركبة والأجزاء الملصقة، يكشف الفحص بالنقر الخفيف المناطق المنفصلة بتغير الصوت.",
+   "text_en": "Ultrasonic inspection (ATA 51) sends high-frequency sound pulses through a couplant such as gel, and reads their echoes from the back wall and from defects. It measures the remaining wall thickness from one side, and detects internal defects and disbonds in composite materials.\n\nRadiographic inspection (ATA 51) passes X-rays or gamma rays through the part onto film or a detector, revealing internal defects, hidden corrosion and foreign objects. But it is a radiation hazard, and needs licensed operators and clearing of the area.\n\nFor composite materials and bonded parts, tap testing detects disbonded areas by the change in sound."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع قد يطلب الدليل فحصها بطريقة غير إتلافية، مثل قاعدة المحرك وأرجل جهاز الهبوط ودعامة الجناح والمروحة",
+   "label_en": "Show on the aircraft: parts the manual may call for inspecting by a nondestructive method, such as the engine mount, the landing gear legs, the wing strut and the propeller",
    "parts": [
     "engine_mount",
     "main_gear_strut",
@@ -79,28 +107,38 @@
   {
    "type": "text",
    "heading": "الإشارة ليست عيباً بعد",
-   "text": "ما يظهر في الفحص إشارة، وقد تكون عيباً حقيقياً، أو أثراً من شكل القطعة كحافة أو تغير سماكة. التفسير والقبول يأتيان من الإجراء المعتمد: الطريقة، والجهاز، والمعيار المرجعي، وحدود القبول، وكلها من دليل الصانع أو وثيقة الفحص الإضافي، والإطار العام في AC 43.13. لا ينشر هذا الدرس حدود قبول.\n\nونتيجة الفحص بقدر مهارة من يجريه. لذلك تُجرى الطرق الأكثر تخصصاً بيد أشخاص مدربين ومؤهلين حسب معيار معترف به، وتلتزم أنظمة السلطة المحلية، مثل سلطة الطيران المدني العراقية. وسجّل دائماً الطريقة والجهاز والمعيار والنتيجة."
+   "heading_en": "An indication is not yet a defect",
+   "text": "ما يظهر في الفحص إشارة، وقد تكون عيباً حقيقياً، أو أثراً من شكل القطعة كحافة أو تغير سماكة. التفسير والقبول يأتيان من الإجراء المعتمد: الطريقة، والجهاز، والمعيار المرجعي، وحدود القبول، وكلها من دليل الصانع أو وثيقة الفحص الإضافي، والإطار العام في AC 43.13. لا ينشر هذا الدرس حدود قبول.\n\nونتيجة الفحص بقدر مهارة من يجريه. لذلك تُجرى الطرق الأكثر تخصصاً بيد أشخاص مدربين ومؤهلين حسب معيار معترف به، وتلتزم أنظمة السلطة المحلية، مثل سلطة الطيران المدني العراقية. وسجّل دائماً الطريقة والجهاز والمعيار والنتيجة.",
+   "text_en": "What shows up in an inspection is an indication, and it may be a real defect, or an effect of the part's shape, such as an edge or a change in thickness. Interpretation and acceptance come from the approved procedure: the method, the instrument, the reference standard and the acceptance limits, all from the manufacturer's manual or the Supplemental Inspection Document, with the general framework in AC 43.13. This lesson does not publish acceptance limits.\n\nAn inspection result is only as good as the skill of the person who performs it. That is why the more specialized methods are performed by people trained and qualified to a recognized standard, in compliance with the regulations of the local authority, such as the Iraqi Civil Aviation Authority. And always record the method, the instrument, the standard and the result."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مواد وطاقات خطرة",
-   "text": "سوائل الفحص النافذ ومذيباتها قابلة للاشتعال، فاعمل بتهوية وبعيداً عن الشرر. احمِ عينيك من الأشعة فوق البنفسجية، وابتعد عن منطقة التصوير الإشعاعي ما لم تكن مؤهلاً. وشق في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُعالج ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Hazardous materials and energies",
+   "text": "سوائل الفحص النافذ ومذيباتها قابلة للاشتعال، فاعمل بتهوية وبعيداً عن الشرر. احمِ عينيك من الأشعة فوق البنفسجية، وابتعد عن منطقة التصوير الإشعاعي ما لم تكن مؤهلاً. وشق في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُعالج ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Penetrant inspection fluids and their solvents are flammable, so work with ventilation and away from sparks. Protect your eyes from ultraviolet light, and stay away from the radiography area unless you are qualified. And a crack in primary structure prevents return to service until a qualified person evaluates it and it is dealt with using approved data. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "تشك في شق حول ثقب برغي في وصلة من الألومنيوم، ولا تريد إزالة الطلاء. أي طريقة أنسب مبدئياً؟",
-   "a_ar": "التيارات الدوامية بمجس للثقوب أو للسطح، لأنها تعمل على المعدن الموصل وكثيراً ما تعمل عبر الطلاء الرقيق. الجسيمات المغناطيسية لا تعمل على الألومنيوم، والسائل النافذ يحتاج إزالة الطلاء. والطريقة الملزمة هي ما يحدده الدليل."
+   "q_en": "You suspect a crack around a bolt hole in an aluminum joint, and you do not want to remove the paint. Which method is most suitable as a first step?",
+   "a_ar": "التيارات الدوامية بمجس للثقوب أو للسطح، لأنها تعمل على المعدن الموصل وكثيراً ما تعمل عبر الطلاء الرقيق. الجسيمات المغناطيسية لا تعمل على الألومنيوم، والسائل النافذ يحتاج إزالة الطلاء. والطريقة الملزمة هي ما يحدده الدليل.",
+   "a_en": "Eddy current with a bolt-hole or surface probe, because it works on conductive metal and often works through thin paint. Magnetic particle inspection does not work on aluminum, and liquid penetrant needs the paint removed. The binding method is the one the manual specifies."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الصنفرة قبل الفحص بالسائل النافذ.\n\nثانياً: الجسيمات المغناطيسية على الألومنيوم، أو بمجال في اتجاه واحد فقط.\n\nثالثاً: نسيان إزالة المغنطة.\n\nرابعاً: إعلان كل إشارة عيباً، أو تجاهلها دون تفسير.\n\nخامساً: اختيار طريقة غير التي حددها الدليل للبند."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الصنفرة قبل الفحص بالسائل النافذ.\n\nثانياً: الجسيمات المغناطيسية على الألومنيوم، أو بمجال في اتجاه واحد فقط.\n\nثالثاً: نسيان إزالة المغنطة.\n\nرابعاً: إعلان كل إشارة عيباً، أو تجاهلها دون تفسير.\n\nخامساً: اختيار طريقة غير التي حددها الدليل للبند.",
+   "text_en": "First: sanding before liquid penetrant inspection.\n\nSecond: magnetic particle inspection on aluminum, or with a field in one direction only.\n\nThird: forgetting to demagnetize.\n\nFourth: declaring every indication a defect, or ignoring it without interpretation.\n\nFifth: choosing a method other than the one the manual specifies for the item."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفحص البصري أولاً، ثم الطريقة التي تناسب المادة والعيب: السائل النافذ للشقوق المفتوحة على السطح، والجسيمات المغناطيسية للفولاذ، والتيارات الدوامية للمعادن الموصلة وحول الثقوب، والموجات فوق الصوتية للسماكة والعيوب الداخلية، والأشعة لما في الداخل. والتفسير والقبول من الإجراء المعتمد وبيد شخص مؤهل."
+   "heading_en": "Summary",
+   "text": "الفحص البصري أولاً، ثم الطريقة التي تناسب المادة والعيب: السائل النافذ للشقوق المفتوحة على السطح، والجسيمات المغناطيسية للفولاذ، والتيارات الدوامية للمعادن الموصلة وحول الثقوب، والموجات فوق الصوتية للسماكة والعيوب الداخلية، والأشعة لما في الداخل. والتفسير والقبول من الإجراء المعتمد وبيد شخص مؤهل.",
+   "text_en": "Visual inspection first, then the method that suits the material and the defect: liquid penetrant for cracks open to the surface, magnetic particle for steel, eddy current for conductive metals and around holes, ultrasound for thickness and internal defects, and radiography for what is inside. Interpretation and acceptance come from the approved procedure and are in the hands of a qualified person."
   }
  ],
  "key_terms": [
@@ -129,58 +167,98 @@
  "quiz": [
   {
    "q_ar": "أي طريقة لا تصلح لفحص قطعة من الألومنيوم؟",
+   "q_en": "Which method is not suitable for inspecting an aluminum part?",
    "choices_ar": [
     "السائل النافذ",
     "التيارات الدوامية",
     "الجسيمات المغناطيسية",
     "الموجات فوق الصوتية"
    ],
+   "choices_en": [
+    "Liquid penetrant",
+    "Eddy current",
+    "Magnetic particle",
+    "Ultrasonic"
+   ],
    "answer": 2,
-   "explain_ar": "الجسيمات المغناطيسية تحتاج مادة مغناطيسية مثل أغلب أنواع الفولاذ. الألومنيوم غير مغناطيسي، فلا يتسرب عنده مجال يجذب الجسيمات."
+   "explain_ar": "الجسيمات المغناطيسية تحتاج مادة مغناطيسية مثل أغلب أنواع الفولاذ. الألومنيوم غير مغناطيسي، فلا يتسرب عنده مجال يجذب الجسيمات.",
+   "explain_en": "Magnetic particle inspection needs a magnetic material, such as most types of steel. Aluminum is nonmagnetic, so no field leaks at a defect to attract the particles."
   },
   {
    "q_ar": "لماذا لا تُنعّم القطعة بالصنفرة مباشرة قبل فحصها بالسائل النافذ؟",
+   "q_en": "Why is a part not smoothed with sandpaper right before liquid penetrant inspection?",
    "choices_ar": [
     "لأن الصنفرة تزيد وزن القطعة",
     "لأن المعدن المسحوب قد يغلق فم الشق فلا يدخله السائل",
     "لأن السائل لا يلتصق بالسطح الأملس",
     "لأن الصنفرة تمغنط القطعة"
    ],
+   "choices_en": [
+    "Because sanding adds to the part's weight",
+    "Because smeared metal may close the mouth of the crack so that the penetrant cannot enter it",
+    "Because the penetrant does not stick to a smooth surface",
+    "Because sanding magnetizes the part"
+   ],
    "answer": 1,
-   "explain_ar": "السائل النافذ يكشف العيوب المفتوحة على السطح فقط. الصنفرة تسحب المعدن فوق فم الشق فتغلقه، فلا يظهر الشق مع أنه موجود."
+   "explain_ar": "السائل النافذ يكشف العيوب المفتوحة على السطح فقط. الصنفرة تسحب المعدن فوق فم الشق فتغلقه، فلا يظهر الشق مع أنه موجود.",
+   "explain_en": "Liquid penetrant detects only defects open to the surface. Sanding smears metal over the mouth of the crack and closes it, so the crack does not show even though it is there."
   },
   {
    "q_ar": "بعد فحص قطعة فولاذية بالجسيمات المغناطيسية، ما الخطوة التي لا تُنسى قبل إعادتها؟",
+   "q_en": "After inspecting a steel part with magnetic particles, what step must not be forgotten before returning it?",
    "choices_ar": [
     "إزالة المغنطة، لأن المغنطة المتبقية تجذب البرادة وقد تؤثر في البوصلة",
     "طلاؤها بطبقة من السائل النافذ",
     "تسخينها لتجفيف الجسيمات",
     "تركها ممغنطة لتسهيل الفحص القادم"
    ],
+   "choices_en": [
+    "Demagnetizing it, because residual magnetism attracts filings and may affect the compass",
+    "Coating it with a layer of penetrant",
+    "Heating it to dry the particles",
+    "Leaving it magnetized to make the next inspection easier"
+   ],
    "answer": 0,
-   "explain_ar": "المغنطة المتبقية تجمع البرادة في الأجزاء المتحركة، وقد تُحدث خطأ في البوصلة المغناطيسية. لذلك تُزال المغنطة وتُنظّف القطعة."
+   "explain_ar": "المغنطة المتبقية تجمع البرادة في الأجزاء المتحركة، وقد تُحدث خطأ في البوصلة المغناطيسية. لذلك تُزال المغنطة وتُنظّف القطعة.",
+   "explain_en": "Residual magnetism collects filings in moving parts, and may cause an error in the magnetic compass. That is why the part is demagnetized and cleaned."
   },
   {
    "q_ar": "ظهرت إشارة في الفحص بالتيارات الدوامية عند حافة لوح. ما الموقف الصحيح؟",
+   "q_en": "An indication appeared in an eddy current inspection at the edge of a panel. What is the correct position?",
    "choices_ar": [
     "أعلنها شقاً وأوقف الطائرة دون تفسير",
     "أتجاهلها لأنها عند الحافة",
     "أعيد طلاء المنطقة وأكرر الفحص لاحقاً",
     "أفسّرها بالإجراء والمعيار المرجعي، فقد تكون أثراً من شكل القطعة، وأؤكدها قبل الحكم"
    ],
+   "choices_en": [
+    "I declare it a crack and ground the aircraft without interpretation",
+    "I ignore it because it is at the edge",
+    "I repaint the area and repeat the inspection later",
+    "I interpret it with the procedure and the reference standard, because it may be an effect of the part's shape, and I confirm it before judging"
+   ],
    "answer": 3,
-   "explain_ar": "الحواف وتغير السماكة تعطي إشارات غير ذات صلة. الإشارة تُفسَّر بالإجراء المعتمد وتؤكد، ثم يُحكم عليها بحدود القبول. التجاهل والحكم المتسرع كلاهما خطأ."
+   "explain_ar": "الحواف وتغير السماكة تعطي إشارات غير ذات صلة. الإشارة تُفسَّر بالإجراء المعتمد وتؤكد، ثم يُحكم عليها بحدود القبول. التجاهل والحكم المتسرع كلاهما خطأ.",
+   "explain_en": "Edges and changes in thickness give nonrelevant indications. An indication is interpreted with the approved procedure and confirmed, and then judged against the acceptance limits. Ignoring it and judging hastily are both wrong."
   },
   {
    "q_ar": "تريد قياس سماكة جدار متبقية بعد تآكل، ولا تصل إلا إلى وجه واحد. أي طريقة أنسب؟",
+   "q_en": "You want to measure the remaining wall thickness after corrosion, and you can reach only one face. Which method is most suitable?",
    "choices_ar": [
     "السائل النافذ",
     "الفحص بالنقر الخفيف",
     "الموجات فوق الصوتية",
     "الجسيمات المغناطيسية"
    ],
+   "choices_en": [
+    "Liquid penetrant",
+    "Tap testing",
+    "Ultrasonic",
+    "Magnetic particle"
+   ],
    "answer": 2,
-   "explain_ar": "الموجات فوق الصوتية تقيس الزمن بين النبضة وصداها من الجدار الخلفي، فتعطي السماكة من وجه واحد. الطرق الأخرى لا تقيس سماكة."
+   "explain_ar": "الموجات فوق الصوتية تقيس الزمن بين النبضة وصداها من الجدار الخلفي، فتعطي السماكة من وجه واحد. الطرق الأخرى لا تقيس سماكة.",
+   "explain_en": "Ultrasonic inspection measures the time between the pulse and its echo from the back wall, giving the thickness from one face. The other methods do not measure thickness."
   }
  ],
  "sources": [

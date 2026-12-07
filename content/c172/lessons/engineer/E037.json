@@ -6,7 +6,9 @@
  "order": 37,
  "title_ar": "العوامل البشرية في الصيانة",
  "title_en": "Human factors in maintenance",
- "ata": ["20"],
+ "ata": [
+  "20"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -16,26 +18,41 @@
   "أن يعدّد العوامل الاثني عشر ويقترح وسيلة مقاومة لكل منها.",
   "أن يطبّق ممارسات تسليم العمل وضبط العدد وفحص اتجاه حركة أسطح التحكم."
  ],
+ "objectives_en": [
+  "Explain why human error in maintenance is treated as something expected, managed by the system and not by blame alone.",
+  "Distinguish the types of error: the slip, the lapse, the mistake in decision, and the deliberate violation.",
+  "Apply the PEAR model to assess a maintenance task before starting it.",
+  "List the Dirty Dozen and propose a countermeasure for each.",
+  "Apply the practices of work handover, tool control and checking the direction of control surface movement."
+ ],
  "summary_ar": "لماذا يخطئ فني الصيانة الماهر، وكيف نصمم العمل حتى يقل الخطأ ويُكشف قبل الطيران: أنواع الخطأ، ونموذج PEAR، والعوامل الاثنا عشر، وتسليم المناوبة، وضبط العدد، وثقافة السلامة، مع أمثلة من صيانة سيسنا 172.",
+ "summary_en": "Why a skilled maintenance technician makes errors, and how we design the work so that errors are fewer and are caught before flight: the types of error, the PEAR model, the Dirty Dozen, shift turnover, tool control and safety culture, with examples from Cessna 172 maintenance.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "مساء الخميس في الهنجر. فني الصيانة (Mechanic) أنهى تغيير زيت طائرة 172S، والمالك يريدها صباح الغد. يرن الهاتف فيترك العمل قليلاً، ثم يعود ويغلق غطاء المحرك (Cowling, ATA 71). في الصباح يرى الطيار زيتاً على الزجاج الأمامي: غطاء تعبئة الزيت لم يُقفل.\n\nهذا الفني ليس جاهلاً ولا مهملاً في العادة. اجتمع عليه ضغط الوقت والمقاطعة وتعب آخر النهار. هذا ما يدرسه علم العوامل البشرية (Human factors): كيف تؤثر قدرات الإنسان وحدوده في عمله، وكيف نصمم العمل حتى يقل الخطأ ويُكشف قبل أن تطير الطائرة."
+   "heading_en": "Why does it matter?",
+   "text": "مساء الخميس في الهنجر. فني الصيانة (Mechanic) أنهى تغيير زيت طائرة 172S، والمالك يريدها صباح الغد. يرن الهاتف فيترك العمل قليلاً، ثم يعود ويغلق غطاء المحرك (Cowling, ATA 71). في الصباح يرى الطيار زيتاً على الزجاج الأمامي: غطاء تعبئة الزيت لم يُقفل.\n\nهذا الفني ليس جاهلاً ولا مهملاً في العادة. اجتمع عليه ضغط الوقت والمقاطعة وتعب آخر النهار. هذا ما يدرسه علم العوامل البشرية (Human factors): كيف تؤثر قدرات الإنسان وحدوده في عمله، وكيف نصمم العمل حتى يقل الخطأ ويُكشف قبل أن تطير الطائرة.",
+   "text_en": "Thursday evening in the hangar. The mechanic has finished an oil change on a 172S, and the owner wants the aircraft tomorrow morning. The phone rings, so he leaves the job for a moment, then comes back and closes the cowling (ATA 71). In the morning the pilot sees oil on the windshield: the oil filler cap was not secured.\n\nThis mechanic is not ignorant, nor is he usually careless. Time pressure, an interruption and end-of-day tiredness all came together on him. This is what the study of human factors examines: how human abilities and limitations affect a person's work, and how we design the work so that errors are fewer and are caught before the aircraft flies."
   },
   {
    "type": "text",
    "heading": "الخطأ جزء من طبيعة الإنسان",
-   "text": "يبدأ كتاب المهندس العام في فصله عن العوامل البشرية من حقيقة بسيطة: البشر يخطئون مهما كانت خبرتهم، والتوبيخ وحده لا يمنع الخطأ التالي. المطلوب نظام يجعل الخطأ أصعب، ويكشفه إن وقع.\n\nميّز أنواع الخطأ لأن علاجها يختلف. الهفوة: تعرف ما تريد لكن يدك تفعل غيره، كأن تفك صامولة غير المقصودة. والسهو: تنسى خطوة، كقفل غطاء الزيت. والخطأ في القرار: تختار طريقة خاطئة لأنك لا تعرف أو أسأت الفهم. أما المخالفة فقرار متعمد بتجاوز الإجراء، كالعمل من الذاكرة بدل دليل الصيانة. السهو تعالجه القوائم والتحقق، والجهل يعالجه التدريب، والمخالفة تعالجها القيادة وثقافة الورشة.\n\nويُشرح تراكم الأسباب غالباً بنموذج «شرائح الجبن»: كل طبقة دفاع فيها ثغرات، والحادث يقع حين تصطف الثغرات معاً، مثل إجراء غامض، وفني متعب، وفحص ثانٍ لم يُجرَ."
+   "heading_en": "Error is part of human nature",
+   "text": "يبدأ كتاب المهندس العام في فصله عن العوامل البشرية من حقيقة بسيطة: البشر يخطئون مهما كانت خبرتهم، والتوبيخ وحده لا يمنع الخطأ التالي. المطلوب نظام يجعل الخطأ أصعب، ويكشفه إن وقع.\n\nميّز أنواع الخطأ لأن علاجها يختلف. الهفوة: تعرف ما تريد لكن يدك تفعل غيره، كأن تفك صامولة غير المقصودة. والسهو: تنسى خطوة، كقفل غطاء الزيت. والخطأ في القرار: تختار طريقة خاطئة لأنك لا تعرف أو أسأت الفهم. أما المخالفة فقرار متعمد بتجاوز الإجراء، كالعمل من الذاكرة بدل دليل الصيانة. السهو تعالجه القوائم والتحقق، والجهل يعالجه التدريب، والمخالفة تعالجها القيادة وثقافة الورشة.\n\nويُشرح تراكم الأسباب غالباً بنموذج «شرائح الجبن»: كل طبقة دفاع فيها ثغرات، والحادث يقع حين تصطف الثغرات معاً، مثل إجراء غامض، وفني متعب، وفحص ثانٍ لم يُجرَ.",
+   "text_en": "The general handbook for maintenance technicians begins its chapter on human factors with a simple fact: humans make errors however experienced they are, and reprimand alone does not prevent the next error. What is needed is a system that makes error harder and catches it if it happens.\n\nDistinguish the types of error, because their remedies differ. A slip: you know what you want, but your hand does something else, such as removing the wrong nut. A lapse: you forget a step, such as securing the oil cap. A mistake in decision: you choose a wrong method because you do not know or have misunderstood. A violation, on the other hand, is a deliberate decision to bypass the procedure, such as working from memory instead of the maintenance manual. Lapses are addressed by checklists and verification, lack of knowledge by training, and violations by leadership and shop culture.\n\nThe buildup of causes is often explained with the “Swiss cheese” model: every layer of defense has holes, and an accident happens when the holes line up, such as a vague procedure, a tired technician and a second inspection that was not done."
   },
   {
    "type": "text",
    "heading": "نموذج PEAR",
-   "text": "نموذج PEAR (PEAR model) يرتب العوامل في أربع مجموعات تُعرف بحروفها الإنجليزية:\n\nالناس (People): حالة الفني الجسدية والنفسية، كالتعب والمرض والهمّ، ومهاراته وخبرته.\n\nالبيئة (Environment): البيئة المادية كالإضاءة والحرارة والضجيج والعمل في العراء صيفاً، والبيئة التنظيمية كعدد العاملين وثقافة الورشة.\n\nالأفعال (Actions): خطوات المهمة نفسها، والوثائق التي تصفها، وصعوبة الوصول إلى القطعة.\n\nالموارد (Resources): العدد والقطع والأدلة المحدّثة والتدريب والأشخاص المتاحون.\n\nقبل أي مهمة حساسة مرّ على الحروف الأربعة: هل أنا مرتاح؟ هل الإضاءة كافية؟ هل خطوات المهمة واضحة أمامي؟ هل معي آخر مراجعة من الدليل والعدة الصحيحة؟"
+   "heading_en": "The PEAR model",
+   "text": "نموذج PEAR (PEAR model) يرتب العوامل في أربع مجموعات تُعرف بحروفها الإنجليزية:\n\nالناس (People): حالة الفني الجسدية والنفسية، كالتعب والمرض والهمّ، ومهاراته وخبرته.\n\nالبيئة (Environment): البيئة المادية كالإضاءة والحرارة والضجيج والعمل في العراء صيفاً، والبيئة التنظيمية كعدد العاملين وثقافة الورشة.\n\nالأفعال (Actions): خطوات المهمة نفسها، والوثائق التي تصفها، وصعوبة الوصول إلى القطعة.\n\nالموارد (Resources): العدد والقطع والأدلة المحدّثة والتدريب والأشخاص المتاحون.\n\nقبل أي مهمة حساسة مرّ على الحروف الأربعة: هل أنا مرتاح؟ هل الإضاءة كافية؟ هل خطوات المهمة واضحة أمامي؟ هل معي آخر مراجعة من الدليل والعدة الصحيحة؟",
+   "text_en": "The PEAR model arranges the factors into four groups known by their English initials:\n\nPeople: the technician's physical and mental condition, such as fatigue, illness and worry, and his skills and experience.\n\nEnvironment: the physical environment, such as lighting, heat, noise and working outdoors in summer, and the organizational environment, such as the number of staff and the shop culture.\n\nActions: the steps of the task itself, the documents that describe them, and the difficulty of reaching the part.\n\nResources: the tools, parts, current manuals, training and people available.\n\nBefore any critical task, go through the four letters: Am I rested? Is the lighting adequate? Are the steps of the task clearly in front of me? Do I have the latest revision of the manual and the correct tools?"
   },
   {
    "type": "steps",
    "title": "العوامل الاثنا عشر (Dirty Dozen) ووسيلة مقاومة كل منها",
+   "title_en": "The Dirty Dozen and a countermeasure for each",
    "items": [
     "ضعف التواصل: دوّن ولا تعتمد على الكلام، وتأكد أن المستلم فهم.",
     "التراخي (Complacency): المهمة المتكررة تغري بالاختصار؛ افحص كأنك ترى الطائرة أول مرة.",
@@ -49,55 +66,94 @@
     "الإجهاد النفسي: خذ استراحة قصيرة وراجع ما تفعل.",
     "ضعف الوعي بالموقف: فكّر في أثر عملك على الأنظمة المجاورة.",
     "الأعراف: «هكذا نفعلها دائماً» ليست إجراءً معتمداً."
+   ],
+   "items_en": [
+    "Lack of communication: write things down instead of relying on talk, and make sure the receiver has understood.",
+    "Complacency: a repetitive task tempts you to take shortcuts; inspect as if you were seeing the aircraft for the first time.",
+    "Lack of knowledge: do not work on a system you have not been trained on, and ask.",
+    "Distraction: if you are interrupted, go back a few steps before you continue, and put a mark where you stopped.",
+    "Lack of teamwork: agree on who does the work and who checks it.",
+    "Fatigue: know its signs in yourself and your colleagues, and do not perform a critical task when you are exhausted.",
+    "Lack of resources: do not use an unsuitable tool or part because the correct one is not available.",
+    "Pressure: a deadline does not justify signing for work that is not complete.",
+    "Lack of assertiveness: if you see an error, say so clearly, even to a colleague senior to you.",
+    "Stress: take a short break and review what you are doing.",
+    "Lack of awareness: think about the effect of your work on neighboring systems.",
+    "Norms: “this is how we always do it” is not an approved procedure."
    ]
   },
   {
    "type": "text",
    "heading": "أين يظهر الخطأ في 172؟",
-   "text": "أكثر أخطاء الصيانة المتكررة بسيطة: غطاء زيت أو وقود لم يُقفل، وأداة نُسيت تحت غطاء المحرك، وسلك أمان (Safety wire, ATA 20) لم يُركّب، ولوح وصول نقصت مساميره، وكابل تحكم رُكّب فانعكست الحركة.\n\nالأخير أخطرها. بعد أي عمل في كابلات التحكم أو وصلات الشد تأكد أن دفع عجلة التحكم إلى الأمام يخفض الحافة الخلفية لدفة الارتفاع (Elevator, ATA 27)، وأن إدارتها إلى اليسار ترفع الجُنيح (Aileron, ATA 27) الأيسر وتخفض الأيمن. الحركة الحرة وحدها لا تعني أن الاتجاه صحيح."
+   "heading_en": "Where does error show up on the 172?",
+   "text": "أكثر أخطاء الصيانة المتكررة بسيطة: غطاء زيت أو وقود لم يُقفل، وأداة نُسيت تحت غطاء المحرك، وسلك أمان (Safety wire, ATA 20) لم يُركّب، ولوح وصول نقصت مساميره، وكابل تحكم رُكّب فانعكست الحركة.\n\nالأخير أخطرها. بعد أي عمل في كابلات التحكم أو وصلات الشد تأكد أن دفع عجلة التحكم إلى الأمام يخفض الحافة الخلفية لدفة الارتفاع (Elevator, ATA 27)، وأن إدارتها إلى اليسار ترفع الجُنيح (Aileron, ATA 27) الأيسر وتخفض الأيمن. الحركة الحرة وحدها لا تعني أن الاتجاه صحيح.",
+   "text_en": "Most recurring maintenance errors are simple: an oil or fuel cap not secured, a tool forgotten under the cowling, safety wire (ATA 20) not installed, an access panel missing screws, and a control cable installed so that the movement is reversed.\n\nThe last is the most dangerous. After any work on control cables or turnbuckles, make sure that pushing the control wheel forward lowers the trailing edge of the elevator (ATA 27), and that turning it to the left raises the left aileron (ATA 27) and lowers the right one. Free movement alone does not mean the direction is correct."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مواضع تتكرر فيها أخطاء الصيانة البسيطة، من غطاء الزيت إلى كابلات التحكم",
-   "parts": ["oil_filler_dipstick", "cowling_baffling", "control_cable", "turnbuckle", "elevator", "aileron"],
+   "label_en": "Show on the aircraft: places where simple maintenance errors recur, from the oil cap to the control cables",
+   "parts": [
+    "oil_filler_dipstick",
+    "cowling_baffling",
+    "control_cable",
+    "turnbuckle",
+    "elevator",
+    "aileron"
+   ],
    "mode": "xray"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم التي تحركها لفحص اتجاه حركة الأسطح",
+   "label_en": "Show in the cockpit: the control wheel you move to check the direction of surface movement",
    "panel": "nxi",
-   "hotspots": ["control_wheel"]
+   "hotspots": [
+    "control_wheel"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "افحص الاتجاه لا الحرية فقط",
-   "text": "بعد أي فك أو ضبط في أدوات التحكم، حرّك كل سطح من القمرة وزميلك يراقبه من الخارج. وكثير من الورش تطلب فحصاً ثانياً مستقلاً يجريه شخص لم ينجز العمل، حتى حيث لا تفرضه اللوائح. هذا الدرس للاستخدام التعليمي فقط، والإجراء الملزم في دليل الصيانة وأنظمة السلطة المحلية."
+   "title_en": "Check the direction, not just the freedom",
+   "text": "بعد أي فك أو ضبط في أدوات التحكم، حرّك كل سطح من القمرة وزميلك يراقبه من الخارج. وكثير من الورش تطلب فحصاً ثانياً مستقلاً يجريه شخص لم ينجز العمل، حتى حيث لا تفرضه اللوائح. هذا الدرس للاستخدام التعليمي فقط، والإجراء الملزم في دليل الصيانة وأنظمة السلطة المحلية.",
+   "text_en": "After any removal or adjustment in the flight controls, move each surface from the cockpit while your colleague watches it from outside. And many shops require an independent second inspection by a person who did not do the work, even where the regulations do not mandate it. This lesson is for educational use only, and the binding procedure is in the maintenance manual and the regulations of the local authority."
   },
   {
    "type": "text",
    "heading": "تسليم العمل وضبط العدد",
-   "text": "المهمة التي يبدأها فني ويكملها آخر من أخطر المواقف. تسليم المناوبة (Shift turnover) يكون مكتوباً: ما أُنجز، وما بقي، وما الخطوة التالية، وأين وُضعت القطع المفكوكة. وضع بطاقة على عجلة التحكم أو المفتاح الرئيسي تقول إن الطائرة تحت الصيانة.\n\nوالعدد تُحصى قبل إغلاق أي غطاء: لوحة ظلال تُظهر مكان الأداة الناقصة، أو صندوق يُعدّ محتواه. الأداة المفقودة تمنع الإغلاق حتى توجد.\n\nوالتوقيع في سجل الصيانة (Maintenance record) ليس إجراءً شكلياً: أنت تشهد أن العمل أُنجز حسب البيانات الصحيحة. لا توقّع على عمل لم تره."
+   "heading_en": "Work handover and tool control",
+   "text": "المهمة التي يبدأها فني ويكملها آخر من أخطر المواقف. تسليم المناوبة (Shift turnover) يكون مكتوباً: ما أُنجز، وما بقي، وما الخطوة التالية، وأين وُضعت القطع المفكوكة. وضع بطاقة على عجلة التحكم أو المفتاح الرئيسي تقول إن الطائرة تحت الصيانة.\n\nوالعدد تُحصى قبل إغلاق أي غطاء: لوحة ظلال تُظهر مكان الأداة الناقصة، أو صندوق يُعدّ محتواه. الأداة المفقودة تمنع الإغلاق حتى توجد.\n\nوالتوقيع في سجل الصيانة (Maintenance record) ليس إجراءً شكلياً: أنت تشهد أن العمل أُنجز حسب البيانات الصحيحة. لا توقّع على عمل لم تره.",
+   "text_en": "A task that one technician starts and another finishes is one of the most dangerous situations. A shift turnover is written: what was done, what remains, what the next step is, and where the removed parts were put. And put a tag on the control wheel or the master switch saying that the aircraft is under maintenance.\n\nTools are counted before any cover is closed: a shadow board that shows where a missing tool belongs, or a box whose contents are counted. A missing tool prevents closing until it is found.\n\nAnd a signature in the maintenance record is not a formality: you are attesting that the work was done according to the correct data. Do not sign for work you have not seen."
   },
   {
    "type": "text",
    "heading": "ثقافة السلامة",
-   "text": "في ثقافة السلامة (Safety culture) يُبلَّغ عن الخطأ وعن الحادث الذي كاد يقع، بلا خوف من عقاب على الخطأ غير المتعمد، مع محاسبة على الإهمال المتعمد. البلاغ يكشف الثغرة قبل أن تصطف مع غيرها. في الولايات المتحدة توجد برامج إبلاغ طوعي، ولدى سلطة الطيران المدني العراقية وغيرها أنظمتها الخاصة، فارجع إليها."
+   "heading_en": "Safety culture",
+   "text": "في ثقافة السلامة (Safety culture) يُبلَّغ عن الخطأ وعن الحادث الذي كاد يقع، بلا خوف من عقاب على الخطأ غير المتعمد، مع محاسبة على الإهمال المتعمد. البلاغ يكشف الثغرة قبل أن تصطف مع غيرها. في الولايات المتحدة توجد برامج إبلاغ طوعي، ولدى سلطة الطيران المدني العراقية وغيرها أنظمتها الخاصة، فارجع إليها.",
+   "text_en": "In a safety culture, errors and near misses are reported without fear of punishment for unintentional errors, while deliberate negligence is held to account. A report reveals a hole before it lines up with others. In the United States there are voluntary reporting programs, and the Iraqi Civil Aviation Authority and others have their own systems, so refer to them."
   },
   {
    "type": "check",
    "q_ar": "طلب منك زميل أن توقّع على إغلاق مهمة بدأها هو ثم غادر، وقال إن كل شيء تم. ماذا تفعل؟",
-   "a_ar": "لا أوقّع على ما لم أره. أراجع التسليم المكتوب، وأفحص العمل بنفسي حسب الدليل، أو أطلب منه أن يكمل ويوقّع هو."
+   "q_en": "A colleague asks you to sign off a task that he started and then left, saying that everything was done. What do you do?",
+   "a_ar": "لا أوقّع على ما لم أره. أراجع التسليم المكتوب، وأفحص العمل بنفسي حسب الدليل، أو أطلب منه أن يكمل ويوقّع هو.",
+   "a_en": "I do not sign for what I have not seen. I review the written handover and inspect the work myself according to the manual, or I ask him to finish it and sign it himself."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاعتقاد أن الخبرة تحمي من الخطأ؛ التراخي يصيب الخبير أكثر من المبتدئ.\n\nثانياً: العودة بعد مقاطعة إلى المكان الذي تظن أنك توقفت عنده دون مراجعة.\n\nثالثاً: العمل من الذاكرة بدل الدليل والقائمة.\n\nرابعاً: لوم الشخص وحده وترك الظرف الذي سهّل الخطأ كما هو."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاعتقاد أن الخبرة تحمي من الخطأ؛ التراخي يصيب الخبير أكثر من المبتدئ.\n\nثانياً: العودة بعد مقاطعة إلى المكان الذي تظن أنك توقفت عنده دون مراجعة.\n\nثالثاً: العمل من الذاكرة بدل الدليل والقائمة.\n\nرابعاً: لوم الشخص وحده وترك الظرف الذي سهّل الخطأ كما هو.",
+   "text_en": "First: believing that experience protects against error; complacency affects the expert more than the beginner.\n\nSecond: returning after an interruption to the point where you think you stopped, without reviewing.\n\nThird: working from memory instead of the manual and the checklist.\n\nFourth: blaming the person alone and leaving the condition that made the error easy as it is."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الخطأ البشري متوقع، والمهم أن يصعب وقوعه ويسهل كشفه. قيّم المهمة بنموذج PEAR، وراقب العوامل الاثني عشر في نفسك وفريقك، وسلّم العمل كتابةً، واحصِ عددك، وافحص اتجاه حركة الأسطح، وبلّغ عن الخطأ ليتعلم منه الجميع."
+   "heading_en": "Summary",
+   "text": "الخطأ البشري متوقع، والمهم أن يصعب وقوعه ويسهل كشفه. قيّم المهمة بنموذج PEAR، وراقب العوامل الاثني عشر في نفسك وفريقك، وسلّم العمل كتابةً، واحصِ عددك، وافحص اتجاه حركة الأسطح، وبلّغ عن الخطأ ليتعلم منه الجميع.",
+   "text_en": "Human error is to be expected; what matters is that it is hard to commit and easy to catch. Assess the task with the PEAR model, watch for the Dirty Dozen in yourself and your team, hand over work in writing, count your tools, check the direction of surface movement, and report errors so that everyone learns from them."
   }
  ],
  "key_terms": [
@@ -114,68 +170,124 @@
   "cowling"
  ],
  "facts_used": [],
- "parts": ["oil_filler_dipstick", "cowling_baffling", "control_cable", "turnbuckle", "elevator", "aileron", "control_wheel"],
- "cockpit": ["control_wheel"],
+ "parts": [
+  "oil_filler_dipstick",
+  "cowling_baffling",
+  "control_cable",
+  "turnbuckle",
+  "elevator",
+  "aileron",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "control_wheel"
+ ],
  "quiz": [
   {
    "q_ar": "عاد فني إلى عمله بعد مكالمة هاتفية قطعت تركيب سلك أمان. ما التصرف الأصح؟",
+   "q_en": "A technician returned to his work after a phone call interrupted the installation of safety wire. What is the most correct action?",
    "choices_ar": [
     "يكمل من النقطة التي يتذكر أنه توقف عندها",
     "يرجع خطوات إلى الوراء ويتحقق مما أُنجز قبل أن يكمل",
     "يترك فحص السلك للطيار في الفحص الخارجي",
     "يكتفي بتسجيل أنه قوطع أثناء العمل"
    ],
+   "choices_en": [
+    "He continues from the point where he remembers stopping",
+    "He goes back a few steps and verifies what was done before continuing",
+    "He leaves checking the wire to the pilot during the exterior inspection",
+    "He simply records that he was interrupted during the work"
+   ],
    "answer": 1,
-   "explain_ar": "المقاطعة من أشهر أسباب السهو، والذاكرة بعدها غير موثوقة. الرجوع خطوات والتحقق مما أُنجز يكشف الخطوة الناقصة، أما ترك الكشف للطيار فنقل للمسؤولية لا علاج لها."
+   "explain_ar": "المقاطعة من أشهر أسباب السهو، والذاكرة بعدها غير موثوقة. الرجوع خطوات والتحقق مما أُنجز يكشف الخطوة الناقصة، أما ترك الكشف للطيار فنقل للمسؤولية لا علاج لها.",
+   "explain_en": "Interruption is one of the most common causes of lapses, and memory after it is unreliable. Going back a few steps and verifying what was done reveals the missing step, while leaving detection to the pilot shifts the responsibility rather than fixing the problem."
   },
   {
    "q_ar": "أي مما يلي مثال على «الأعراف» بين العوامل الاثني عشر؟",
+   "q_en": "Which of the following is an example of “norms” among the Dirty Dozen?",
    "choices_ar": [
     "فني منهك بعد مناوبة طويلة",
     "نقص مفتاح عزم معاير في الورشة",
     "مكالمة هاتفية أثناء تركيب قطعة",
     "ورشة اعتادت تقدير شد الكابلات باليد بدل قيم الدليل لأن «الجميع يفعل ذلك»"
    ],
+   "choices_en": [
+    "A technician exhausted after a long shift",
+    "The lack of a calibrated torque wrench in the shop",
+    "A phone call during the installation of a part",
+    "A shop that has grown used to estimating cable tension by hand instead of using the manual's values because “everyone does it”"
+   ],
    "answer": 3,
-   "explain_ar": "الأعراف ممارسات غير مكتوبة يقبلها الفريق مع أنها تخالف الإجراء. الإنهاك مثال على الإرهاق، ونقص المفتاح مثال على نقص الموارد، والمكالمة مثال على التشتت."
+   "explain_ar": "الأعراف ممارسات غير مكتوبة يقبلها الفريق مع أنها تخالف الإجراء. الإنهاك مثال على الإرهاق، ونقص المفتاح مثال على نقص الموارد، والمكالمة مثال على التشتت.",
+   "explain_en": "Norms are unwritten practices that the team accepts even though they contravene the procedure. Exhaustion is an example of fatigue, the missing wrench an example of lack of resources, and the phone call an example of distraction."
   },
   {
    "q_ar": "في نموذج PEAR، إلى أي مجموعة ينتمي ضعف الإضاءة في الهنجر ليلاً؟",
+   "q_en": "In the PEAR model, which group does poor lighting in the hangar at night belong to?",
    "choices_ar": [
     "الناس",
     "البيئة",
     "الأفعال",
     "الموارد"
    ],
+   "choices_en": [
+    "People",
+    "Environment",
+    "Actions",
+    "Resources"
+   ],
    "answer": 1,
-   "explain_ar": "الإضاءة والحرارة والضجيج من البيئة المادية التي يعمل فيها الفني، وهي جزء من مجموعة البيئة في النموذج."
+   "explain_ar": "الإضاءة والحرارة والضجيج من البيئة المادية التي يعمل فيها الفني، وهي جزء من مجموعة البيئة في النموذج.",
+   "explain_en": "Lighting, heat and noise belong to the physical environment in which the technician works, and they are part of the Environment group in the model."
   },
   {
    "q_ar": "بعد استبدال كابل دفة الارتفاع دفعت عجلة التحكم إلى الأمام. ماذا يجب أن ترى؟",
+   "q_en": "After replacing an elevator cable, you push the control wheel forward. What should you see?",
    "choices_ar": [
     "تنخفض الحافة الخلفية لدفة الارتفاع",
     "ترتفع الحافة الخلفية لدفة الارتفاع",
     "يتحرك لسان الموازنة وحده دون دفة الارتفاع",
     "يتحرك الجنيحان في اتجاهين متعاكسين"
    ],
+   "choices_en": [
+    "The trailing edge of the elevator goes down",
+    "The trailing edge of the elevator goes up",
+    "The trim tab moves on its own, without the elevator",
+    "The two ailerons move in opposite directions"
+   ],
    "answer": 0,
-   "explain_ar": "دفع العجلة إلى الأمام يخفض الحافة الخلفية لدفة الارتفاع فينخفض أنف الطائرة. إن ارتفعت فالكابلات معكوسة، وهذا خطأ قد يكون قاتلاً لو لم يُكشف على الأرض."
+   "explain_ar": "دفع العجلة إلى الأمام يخفض الحافة الخلفية لدفة الارتفاع فينخفض أنف الطائرة. إن ارتفعت فالكابلات معكوسة، وهذا خطأ قد يكون قاتلاً لو لم يُكشف على الأرض.",
+   "explain_en": "Pushing the wheel forward lowers the trailing edge of the elevator, so the aircraft's nose goes down. If it goes up, the cables are reversed, an error that could be fatal if it were not caught on the ground."
   },
   {
    "q_ar": "أنت متأخر عن موعد تسليم الطائرة، وزميلك يطلب توقيعك على عمل لم تره. ما العامل الأوضح والرد الصحيح؟",
+   "q_en": "You are behind the aircraft's delivery deadline, and your colleague asks you to sign for work you have not seen. What is the most obvious factor, and what is the correct response?",
    "choices_ar": [
     "نقص المعرفة، والرد أن تسأل المالك",
     "الإرهاق، والرد أن توقّع ثم تستريح",
     "الضغط، والرد أن تفحص العمل بنفسك أو لا توقّع",
     "الأعراف، والرد أن توقّع لأن زميلك أقدم"
    ],
+   "choices_en": [
+    "Lack of knowledge, and the response is to ask the owner",
+    "Fatigue, and the response is to sign and then rest",
+    "Pressure, and the response is to inspect the work yourself or not sign",
+    "Norms, and the response is to sign because your colleague is more senior"
+   ],
    "answer": 2,
-   "explain_ar": "ضغط الموعد هو العامل الظاهر هنا. التوقيع شهادة بأن العمل أُنجز كما يجب، فلا يكون إلا على عمل رأيته وتحققت منه، مهما كان الموعد أو أقدمية الزميل."
+   "explain_ar": "ضغط الموعد هو العامل الظاهر هنا. التوقيع شهادة بأن العمل أُنجز كما يجب، فلا يكون إلا على عمل رأيته وتحققت منه، مهما كان الموعد أو أقدمية الزميل.",
+   "explain_en": "Deadline pressure is the evident factor here. A signature attests that the work was done as it should be, so it is given only for work you have seen and verified, whatever the deadline or the colleague's seniority."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 14"},
-  {"id": "AF", "loc": "Chapter 2"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 14"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

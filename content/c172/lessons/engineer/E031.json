@@ -6,7 +6,9 @@
  "order": 31,
  "title_ar": "العزم وأدوات القياس الدقيقة",
  "title_en": "Torque and precision measuring tools",
- "ata": ["20"],
+ "ata": [
+  "20"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -15,26 +17,40 @@
   "أن يطبّق تصحيح قراءة مفتاح العزم عند استعمال وصلة تطيل الذراع، وأن يعرف متى يُضاف عزم احتكاك الصامولة ذاتية القفل.",
   "أن يستعمل الميكرومتر ومقياس الساعة استعمالاً صحيحاً، ويتحقق من صفرهما ومعايرتهما."
  ],
+ "objectives_en": [
+  "Explain what tightening torque means, and why the manual specifies its value instead of relying on the feel of the hand.",
+  "Distinguish the common types of torque wrench and how each is used and stored.",
+  "Apply the correction of a torque wrench reading when using an extension that lengthens the arm, and know when the friction torque of a self-locking nut is added.",
+  "Use the micrometer and the dial indicator correctly, and verify their zero and calibration."
+ ],
  "summary_ar": "لماذا يُشد البرغي إلى عزم محدد، وكيف تعمل مفاتيح العزم وتُصحَّح قراءتها مع الوصلات، وكيف تُستعمل أدوات القياس الدقيقة مثل الميكرومتر ومقياس الساعة في ورشة طائرة مثل سيسنا 172S، ولماذا تحتاج كلها إلى معايرة.",
+ "summary_en": "Why a bolt is tightened to a specified torque, how torque wrenches work and how their reading is corrected for extensions, how precision measuring tools such as the micrometer and the dial indicator are used in the shop for an aircraft such as the Cessna 172S, and why they all need calibration.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا لا يكفي «الشد الجيد»؟",
-   "text": "في الهنجر، يركّب فني جديد شمعة إشعال (Spark plug, ATA 74) ويشدها «بقوة كافية» كما تعوّد في سيارته. بعد مدة قد تنفك الشمعة، أو تتلف الأسنان في رأس الأسطوانة. المشكلة ليست في قوة يده، بل في غياب القيمة الصحيحة.\n\nالبرغي (Bolt, ATA 20) في الطائرة يعمل كنابض مشدود: حين تشد الصامولة (Nut, ATA 20) يتمدد البرغي قليلاً، فيضغط القطع معاً بقوة تسمى الشد المسبق. الشد القليل يترك الوصلة ترتخي تحت الاهتزاز وتتعب، والشد الزائد يمط البرغي فوق حد مرونته أو يتلف الأسنان أو يسحق القطعة. لذلك يحدد الصانع لكل وصلة مهمة عزم شد (Torque, ATA 20). نحن نقيس العزم لأنه أسهل طريقة عملية لتقدير الشد المسبق، لا لأنه الهدف بذاته."
+   "heading_en": "Why isn't “good and tight” enough?",
+   "text": "في الهنجر، يركّب فني جديد شمعة إشعال (Spark plug, ATA 74) ويشدها «بقوة كافية» كما تعوّد في سيارته. بعد مدة قد تنفك الشمعة، أو تتلف الأسنان في رأس الأسطوانة. المشكلة ليست في قوة يده، بل في غياب القيمة الصحيحة.\n\nالبرغي (Bolt, ATA 20) في الطائرة يعمل كنابض مشدود: حين تشد الصامولة (Nut, ATA 20) يتمدد البرغي قليلاً، فيضغط القطع معاً بقوة تسمى الشد المسبق. الشد القليل يترك الوصلة ترتخي تحت الاهتزاز وتتعب، والشد الزائد يمط البرغي فوق حد مرونته أو يتلف الأسنان أو يسحق القطعة. لذلك يحدد الصانع لكل وصلة مهمة عزم شد (Torque, ATA 20). نحن نقيس العزم لأنه أسهل طريقة عملية لتقدير الشد المسبق، لا لأنه الهدف بذاته.",
+   "text_en": "In the hangar, a new technician installs a spark plug (ATA 74) and tightens it “firmly enough”, the way he is used to on his car. After a while the plug may come loose, or the threads in the cylinder head may be damaged. The problem is not the strength of his hand, but the absence of the correct value.\n\nA bolt (ATA 20) on an aircraft works like a stretched spring: when you tighten the nut (ATA 20), the bolt stretches slightly and clamps the parts together with a force called preload. Too little tightening lets the joint loosen under vibration and fatigue, and too much stretches the bolt beyond its elastic limit, strips the threads or crushes the part. That is why the manufacturer specifies a tightening torque (ATA 20) for every important joint. We measure torque because it is the easiest practical way to estimate preload, not because it is the goal in itself."
   },
   {
    "type": "text",
    "heading": "ما العزم؟ وأين يضيع؟",
-   "text": "العزم قوة مضروبة في ذراع: القوة التي تضعها على المقبض مضروبة في المسافة من مركز الصامولة إلى موضع القوة. لذلك تُكتب وحدته من قوة وطول معاً، مثل الرطل-إنش أو النيوتن-متر. اقرأ الوحدة في الدليل قبل أن تضبط المفتاح؛ الخلط بين وحدتين من أشهر أسباب الشد الخاطئ.\n\nولا يتحول كل العزم إلى شد في البرغي. أغلبه يضيع في الاحتكاك: بين الأسنان، وتحت وجه الصامولة. فإن تغيّرت حالة الأسنان تغيّر الشد الفعلي كثيراً مع أن قراءة المفتاح واحدة. القيم العامة في AC 43.13 مكتوبة لأسنان نظيفة جافة، فالأسنان المزيّتة تعطي شداً أكبر بالعزم نفسه، إلا إذا طلب المرجع التزييت وأعطى قيمته لهذه الحالة. وحين يعطي الصانع قيمة لوصلة، فهي المرجع لا الجدول العام."
+   "heading_en": "What is torque? And where is it lost?",
+   "text": "العزم قوة مضروبة في ذراع: القوة التي تضعها على المقبض مضروبة في المسافة من مركز الصامولة إلى موضع القوة. لذلك تُكتب وحدته من قوة وطول معاً، مثل الرطل-إنش أو النيوتن-متر. اقرأ الوحدة في الدليل قبل أن تضبط المفتاح؛ الخلط بين وحدتين من أشهر أسباب الشد الخاطئ.\n\nولا يتحول كل العزم إلى شد في البرغي. أغلبه يضيع في الاحتكاك: بين الأسنان، وتحت وجه الصامولة. فإن تغيّرت حالة الأسنان تغيّر الشد الفعلي كثيراً مع أن قراءة المفتاح واحدة. القيم العامة في AC 43.13 مكتوبة لأسنان نظيفة جافة، فالأسنان المزيّتة تعطي شداً أكبر بالعزم نفسه، إلا إذا طلب المرجع التزييت وأعطى قيمته لهذه الحالة. وحين يعطي الصانع قيمة لوصلة، فهي المرجع لا الجدول العام.",
+   "text_en": "Torque is a force multiplied by an arm: the force you apply to the handle multiplied by the distance from the center of the nut to the point where the force is applied. That is why its unit combines a force and a length, such as the inch-pound or the newton-meter. Read the unit in the manual before you set the wrench; mixing up two units is one of the most common causes of wrong tightening.\n\nAnd not all the torque turns into tension in the bolt. Most of it is lost to friction: between the threads, and under the face of the nut. So if the condition of the threads changes, the actual tension changes a great deal even though the wrench reading is the same. The general values in AC 43.13 are written for clean, dry threads, so lubricated threads give more tension at the same torque, unless the reference calls for lubrication and gives its value for that condition. And when the manufacturer gives a value for a joint, that value is the reference, not the general table."
   },
   {
    "type": "text",
    "heading": "أنواع مفاتيح العزم",
-   "text": "يصف كتاب المهندس العام من FAA أنواعاً شائعة من مفتاح العزم (Torque wrench, ATA 20):\n\nمفتاح الذراع المنحني: ذراع ينثني تحت الحمل، ومؤشر ثابت يقرأ على تدريج. بسيط، لكن اقرأه من فوقه مباشرة حتى لا تخطئ بزاوية النظر.\n\nمفتاح القضيب الملتوي بساعة: تقرأ العزم على ساعة، وبعض الطرازات يحفظ أعلى قراءة.\n\nمفتاح الطقطقة القابل للضبط: تضبط القيمة على مقبضه مسبقاً، فيطقطق أو «ينكسر» انكساراً خفيفاً حين تبلغها. هو الأكثر انتشاراً لأنه سريع، لكنه يحتاج عناية: يُحفظ ونابضه مُرخى إلى أدنى قيمة في تدريجه، ولا يُستعمل لفك صامولة عالقة.\n\nواختر مفتاحاً تقع القيمة المطلوبة في الجزء الأوسط من مداه، فالدقة أضعف عند طرفي التدريج."
+   "heading_en": "Types of torque wrench",
+   "text": "يصف كتاب المهندس العام من FAA أنواعاً شائعة من مفتاح العزم (Torque wrench, ATA 20):\n\nمفتاح الذراع المنحني: ذراع ينثني تحت الحمل، ومؤشر ثابت يقرأ على تدريج. بسيط، لكن اقرأه من فوقه مباشرة حتى لا تخطئ بزاوية النظر.\n\nمفتاح القضيب الملتوي بساعة: تقرأ العزم على ساعة، وبعض الطرازات يحفظ أعلى قراءة.\n\nمفتاح الطقطقة القابل للضبط: تضبط القيمة على مقبضه مسبقاً، فيطقطق أو «ينكسر» انكساراً خفيفاً حين تبلغها. هو الأكثر انتشاراً لأنه سريع، لكنه يحتاج عناية: يُحفظ ونابضه مُرخى إلى أدنى قيمة في تدريجه، ولا يُستعمل لفك صامولة عالقة.\n\nواختر مفتاحاً تقع القيمة المطلوبة في الجزء الأوسط من مداه، فالدقة أضعف عند طرفي التدريج.",
+   "text_en": "The FAA's general handbook for maintenance technicians describes common types of torque wrench (ATA 20):\n\nThe deflecting beam wrench: a beam that bends under load, and a fixed pointer that reads on a scale. It is simple, but read it from directly above so that the viewing angle does not mislead you.\n\nThe dial-indicating torsion bar wrench: you read the torque on a dial, and some models hold the highest reading.\n\nThe adjustable click-type wrench: you preset the value on its handle, and it clicks or “breaks” slightly when you reach it. It is the most widespread because it is fast, but it needs care: it is stored with its spring relaxed to the lowest value on its scale, and it is not used to loosen a stuck nut.\n\nAnd choose a wrench with the required value in the middle portion of its range, because accuracy is poorer at both ends of the scale."
   },
   {
    "type": "steps",
    "title": "مبادئ الشد بمفتاح العزم",
+   "title_en": "Principles of tightening with a torque wrench",
    "items": [
     "خذ القيمة ووحدتها وحالة الأسنان المطلوبة (جافة أو مزيّتة) من الدليل المعتمد.",
     "تحقق أن المفتاح ضمن فترة معايرته، وأن القيمة في الجزء الأوسط من مداه.",
@@ -43,49 +59,77 @@
     "اسحب المقبض بحركة ناعمة مستمرة وعمودية على الذراع، من موضع اليد المحدد، وتوقف عند الطقطقة الأولى.",
     "في الوصلات المتعددة، شدّ على مراحل وبالترتيب الذي يحدده الدليل.",
     "ضع علامة العزم إن طلبها إجراء ورشتك، ثم سجّل العمل."
+   ],
+   "items_en": [
+    "Take the value, its unit and the required thread condition (dry or lubricated) from the approved manual.",
+    "Verify that the wrench is within its calibration period, and that the value is in the middle portion of its range.",
+    "Tighten the nut, not the bolt head, whenever possible, because the friction of the bolt shank in the hole wastes part of the torque.",
+    "With a self-locking nut (ATA 20): measure the friction torque while it is turning, before it seats, and add it to the value if the reference calls for that.",
+    "Pull the handle in a smooth, continuous motion perpendicular to the arm, from the specified hand position, and stop at the first click.",
+    "On joints with several fasteners, tighten in stages and in the sequence the manual specifies.",
+    "Apply a torque mark if your shop's procedure calls for it, then record the work."
    ]
   },
   {
    "type": "text",
    "heading": "الوصلة تغيّر القراءة",
-   "text": "أحياناً لا يصل المفتاح إلى الصامولة إلا بوصلة تُركّب على رأسه فتطيل الذراع. حين تكون الوصلة على امتداد المفتاح، فإن القوة نفسها تعطي عند الصامولة عزماً أكبر مما يقرأه المفتاح. والقاعدة المعروفة في كتب الصيانة:\n\nالقراءة على المفتاح = العزم المطلوب × طول ذراع المفتاح ÷ (طول ذراع المفتاح + طول الوصلة).\n\nمثال: إن كان طول الوصلة ربع طول ذراع المفتاح، فاضبط المفتاح على أربعة أخماس العزم المطلوب. أما إن رُكّبت الوصلة عمودية على المفتاح فلا يتغير طول الذراع، ولا تحتاج تصحيحاً. ارسم الحالة على ورقة قبل الشد، ولا تحسب في رأسك."
+   "heading_en": "An extension changes the reading",
+   "text": "أحياناً لا يصل المفتاح إلى الصامولة إلا بوصلة تُركّب على رأسه فتطيل الذراع. حين تكون الوصلة على امتداد المفتاح، فإن القوة نفسها تعطي عند الصامولة عزماً أكبر مما يقرأه المفتاح. والقاعدة المعروفة في كتب الصيانة:\n\nالقراءة على المفتاح = العزم المطلوب × طول ذراع المفتاح ÷ (طول ذراع المفتاح + طول الوصلة).\n\nمثال: إن كان طول الوصلة ربع طول ذراع المفتاح، فاضبط المفتاح على أربعة أخماس العزم المطلوب. أما إن رُكّبت الوصلة عمودية على المفتاح فلا يتغير طول الذراع، ولا تحتاج تصحيحاً. ارسم الحالة على ورقة قبل الشد، ولا تحسب في رأسك.",
+   "text_en": "Sometimes the wrench can reach the nut only with an extension fitted to its head, which lengthens the arm. When the extension is in line with the wrench, the same force produces more torque at the nut than the wrench reads. The well-known rule in maintenance books:\n\nReading on the wrench = required torque × wrench arm length ÷ (wrench arm length + extension length).\n\nExample: if the extension is a quarter of the wrench arm length, set the wrench to four-fifths of the required torque. But if the extension is fitted perpendicular to the wrench, the arm length does not change, and no correction is needed. Sketch the situation on paper before tightening, and do not calculate it in your head."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: شمعات الإشعال وقاعدة المحرك والمروحة، وكلها وصلات يحدد الدليل عزم شدها",
-   "parts": ["spark_plug", "engine_mount", "propeller"],
+   "label_en": "Show on the aircraft: the spark plugs, the engine mount and the propeller, all joints whose tightening torque the manual specifies",
+   "parts": [
+    "spark_plug",
+    "engine_mount",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "أدوات القياس الدقيقة",
-   "text": "الميكرومتر (Micrometer, ATA 20) يقيس الأقطار والسماكات بلولب دقيق. تقرأ التدريج على الجلبة الثابتة ثم على الكشتبان الدوّار، وبعضها فيه تدريج ورنيّة يضيف خانة أخرى. استعمل الطقطقة أو الاحتكاك في طرفه لتبقى قوة الإطباق واحدة في كل قياس، وتحقق من الصفر قبل العمل، وبقطعة معيارية في الميكرومترات الأكبر.\n\nالقدمة ذات الورنيّة أو الرقمية أسرع وأقل دقة، وتنفع للأبعاد الداخلية والخارجية والأعماق.\n\nمقياس الساعة (Dial indicator, ATA 20) يقيس الحركة والانحراف، مثل اعوجاج حافة قرص أو شفة وهي تدور. يُثبت بقاعدة متينة، ويُصفّر، ثم تُقرأ أكبر حركة للإبرة في دورة كاملة.\n\nأما مقاييس الثقوب الصغيرة والتلسكوبية فتنقل البعد ليُقرأ بالميكرومتر، ورقائق مقياس الفجوات تقيس الخلوص بين سطحين."
+   "heading_en": "Precision measuring tools",
+   "text": "الميكرومتر (Micrometer, ATA 20) يقيس الأقطار والسماكات بلولب دقيق. تقرأ التدريج على الجلبة الثابتة ثم على الكشتبان الدوّار، وبعضها فيه تدريج ورنيّة يضيف خانة أخرى. استعمل الطقطقة أو الاحتكاك في طرفه لتبقى قوة الإطباق واحدة في كل قياس، وتحقق من الصفر قبل العمل، وبقطعة معيارية في الميكرومترات الأكبر.\n\nالقدمة ذات الورنيّة أو الرقمية أسرع وأقل دقة، وتنفع للأبعاد الداخلية والخارجية والأعماق.\n\nمقياس الساعة (Dial indicator, ATA 20) يقيس الحركة والانحراف، مثل اعوجاج حافة قرص أو شفة وهي تدور. يُثبت بقاعدة متينة، ويُصفّر، ثم تُقرأ أكبر حركة للإبرة في دورة كاملة.\n\nأما مقاييس الثقوب الصغيرة والتلسكوبية فتنقل البعد ليُقرأ بالميكرومتر، ورقائق مقياس الفجوات تقيس الخلوص بين سطحين.",
+   "text_en": "The micrometer (ATA 20) measures diameters and thicknesses with a precision screw. You read the scale on the fixed sleeve and then on the rotating thimble, and some have a vernier scale that adds another digit. Use the ratchet or friction stop at its end so that the closing force is the same for every measurement, and check the zero before work, with a setting standard on the larger micrometers.\n\nThe vernier or digital caliper is faster and less accurate, and is useful for inside and outside dimensions and depths.\n\nThe dial indicator (ATA 20) measures movement and runout, such as the wobble of the rim of a disc or a flange as it turns. It is mounted on a rigid base and zeroed, and then the largest movement of the needle over a full revolution is read.\n\nSmall-hole and telescoping gauges transfer the dimension so that it can be read with the micrometer, and feeler gauge blades measure the clearance between two surfaces."
   },
   {
    "type": "text",
    "heading": "المعايرة",
-   "text": "مفتاح العزم والميكرومتر ينحرفان مع الاستعمال والسقوط والزمن. لذلك تخضع المعايرة (Calibration, ATA 20) لفترات تحددها الورشة أو صانع الأداة، بمعايير يمكن تتبعها إلى معايير وطنية، وتحمل كل أداة ملصقاً بموعد المعايرة القادمة. الأداة التي سقطت أو تجاوزت موعدها تُعزل حتى تُعاير.\n\nفي نموذج FAA تطلب الفقرة 43.13(a) استعمال الأدوات والمعدات اللازمة لإنجاز العمل وفق الممارسات المقبولة في الصناعة، واستعمال الأداة الخاصة التي يوصي بها الصانع أو ما يعادلها مما تقبله السلطة. وأنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضع متطلبات خاصة بها."
+   "heading_en": "Calibration",
+   "text": "مفتاح العزم والميكرومتر ينحرفان مع الاستعمال والسقوط والزمن. لذلك تخضع المعايرة (Calibration, ATA 20) لفترات تحددها الورشة أو صانع الأداة، بمعايير يمكن تتبعها إلى معايير وطنية، وتحمل كل أداة ملصقاً بموعد المعايرة القادمة. الأداة التي سقطت أو تجاوزت موعدها تُعزل حتى تُعاير.\n\nفي نموذج FAA تطلب الفقرة 43.13(a) استعمال الأدوات والمعدات اللازمة لإنجاز العمل وفق الممارسات المقبولة في الصناعة، واستعمال الأداة الخاصة التي يوصي بها الصانع أو ما يعادلها مما تقبله السلطة. وأنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، قد تضع متطلبات خاصة بها.",
+   "text_en": "Torque wrenches and micrometers drift with use, with drops and with time. That is why calibration (ATA 20) is done at intervals set by the shop or the tool manufacturer, against standards traceable to national standards, and each tool carries a label with its next calibration date. A tool that has been dropped or is past its due date is quarantined until it is calibrated.\n\nIn the FAA model, section 43.13(a) requires using the tools and equipment needed to do the work in accordance with accepted industry practices, and using the special tool recommended by the manufacturer or an equivalent acceptable to the authority. The regulations of the local civil aviation authority, such as the Iraqi Civil Aviation Authority, may set their own requirements."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "قيمة لا تخترعها",
-   "text": "لا تشد وصلة مهمة بالتقدير، ولا تأخذ القيمة من طائرة أخرى أو من ذاكرة زميل. قيم العزم لمحرك IO-360-L2A ولمروحة 172S وعجلاتها في أدلة الصانع المعتمدة، ولا ينشرها هذا الدرس. وإن وجدت صامولة مرتخية أثناء الفحص فلا تكتفِ بشدها؛ اسأل لماذا ارتخت، فقد يكون السبب شقاً أو تآكلاً أو حلقة مفقودة. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "A value you do not invent",
+   "text": "لا تشد وصلة مهمة بالتقدير، ولا تأخذ القيمة من طائرة أخرى أو من ذاكرة زميل. قيم العزم لمحرك IO-360-L2A ولمروحة 172S وعجلاتها في أدلة الصانع المعتمدة، ولا ينشرها هذا الدرس. وإن وجدت صامولة مرتخية أثناء الفحص فلا تكتفِ بشدها؛ اسأل لماذا ارتخت، فقد يكون السبب شقاً أو تآكلاً أو حلقة مفقودة. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Do not tighten an important joint by estimate, and do not take the value from another aircraft or from a colleague's memory. The torque values for the IO-360-L2A engine and for the 172S propeller and wheels are in the manufacturer's approved manuals, and this lesson does not publish them. And if you find a loose nut during an inspection, do not just tighten it; ask why it loosened, because the cause may be a crack, wear or a missing washer. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "وصلة طولها يساوي طول ذراع مفتاح العزم، ومركّبة على امتداده. على أي قيمة تضبط المفتاح؟",
-   "a_ar": "على نصف العزم المطلوب، لأن الذراع الفعلي تضاعف: طول الذراع ÷ (طول الذراع + طول مساوٍ له) يساوي النصف."
+   "q_en": "An extension as long as the torque wrench arm is fitted in line with it. To what value do you set the wrench?",
+   "a_ar": "على نصف العزم المطلوب، لأن الذراع الفعلي تضاعف: طول الذراع ÷ (طول الذراع + طول مساوٍ له) يساوي النصف.",
+   "a_en": "To half the required torque, because the effective arm has doubled: the arm length ÷ (the arm length + an equal length) equals one half."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الخلط بين وحدات العزم.\n\nثانياً: تزييت أسنان كُتبت قيمتها لأسنان جافة.\n\nثالثاً: نسيان تصحيح الوصلة، أو تطبيقه على وصلة عمودية لا تحتاجه.\n\nرابعاً: فك الصواميل بمفتاح الطقطقة، أو حفظه مضبوطاً على قيمة عالية.\n\nخامساً: القياس بالميكرومتر دون التحقق من صفره."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الخلط بين وحدات العزم.\n\nثانياً: تزييت أسنان كُتبت قيمتها لأسنان جافة.\n\nثالثاً: نسيان تصحيح الوصلة، أو تطبيقه على وصلة عمودية لا تحتاجه.\n\nرابعاً: فك الصواميل بمفتاح الطقطقة، أو حفظه مضبوطاً على قيمة عالية.\n\nخامساً: القياس بالميكرومتر دون التحقق من صفره.",
+   "text_en": "First: mixing up torque units.\n\nSecond: lubricating threads whose value was written for dry threads.\n\nThird: forgetting the extension correction, or applying it to a perpendicular extension that does not need it.\n\nFourth: loosening nuts with the click-type wrench, or storing it set to a high value.\n\nFifth: measuring with the micrometer without checking its zero."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "العزم وسيلة لتحقيق شد مسبق صحيح، والاحتكاك يحدد كم منه يصل فعلاً إلى البرغي. خذ القيمة وشروطها من الدليل، واستعمل مفتاحاً مناسباً معايراً، وصحّح للوصلات، وأضف احتكاك الصامولة ذاتية القفل حين يطلبه المرجع. وفي القياس، تبدأ الدقة بأداة نظيفة معايرة وصفر صحيح."
+   "heading_en": "Summary",
+   "text": "العزم وسيلة لتحقيق شد مسبق صحيح، والاحتكاك يحدد كم منه يصل فعلاً إلى البرغي. خذ القيمة وشروطها من الدليل، واستعمل مفتاحاً مناسباً معايراً، وصحّح للوصلات، وأضف احتكاك الصامولة ذاتية القفل حين يطلبه المرجع. وفي القياس، تبدأ الدقة بأداة نظيفة معايرة وصفر صحيح.",
+   "text_en": "Torque is a means of achieving the correct preload, and friction determines how much of it actually reaches the bolt. Take the value and its conditions from the manual, use a suitable, calibrated wrench, correct for extensions, and add the self-locking nut's friction when the reference calls for it. And in measurement, accuracy begins with a clean, calibrated tool and a correct zero."
   }
  ],
  "key_terms": [
@@ -100,69 +144,123 @@
   "spark_plug"
  ],
  "facts_used": [],
- "parts": ["spark_plug", "engine_mount", "propeller", "engine_io360"],
+ "parts": [
+  "spark_plug",
+  "engine_mount",
+  "propeller",
+  "engine_io360"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "لماذا يحدد الدليل عزم شد للوصلة المهمة بدل الاكتفاء بـ«الشد الجيد»؟",
+   "q_en": "Why does the manual specify a tightening torque for an important joint instead of settling for “good and tight”?",
    "choices_ar": [
     "لأن العزم يقدّر الشد المسبق الذي يمنع الارتخاء دون أن يمط البرغي أو يتلف الأسنان",
     "لأن العزم الأعلى أكثر أماناً في كل الحالات",
     "لأن مفتاح العزم أسرع من المفتاح العادي",
     "لأن ضبط العزم يغني عن أي وسيلة قفل أخرى"
    ],
+   "choices_en": [
+    "Because torque estimates the preload that prevents loosening without stretching the bolt or stripping the threads",
+    "Because higher torque is safer in all cases",
+    "Because a torque wrench is faster than an ordinary wrench",
+    "Because setting the torque makes any other locking device unnecessary"
+   ],
    "answer": 0,
-   "explain_ar": "الهدف شد مسبق صحيح: قليله يرتخي ويتعب، وكثيره يمط البرغي أو يتلف الأسنان. العزم وسيلة عملية لتقديره، ولا يلغي القفل الذي يطلبه الدليل."
+   "explain_ar": "الهدف شد مسبق صحيح: قليله يرتخي ويتعب، وكثيره يمط البرغي أو يتلف الأسنان. العزم وسيلة عملية لتقديره، ولا يلغي القفل الذي يطلبه الدليل.",
+   "explain_en": "The goal is correct preload: too little loosens and fatigues, and too much stretches the bolt or strips the threads. Torque is a practical way to estimate it, and it does not replace the locking the manual calls for."
   },
   {
    "q_ar": "ركّبت وصلة على امتداد مفتاح العزم، وضبطت المفتاح على العزم المطلوب نفسه دون تصحيح. ماذا يصل إلى الصامولة؟",
+   "q_en": "You fitted an extension in line with the torque wrench and set the wrench to the same required torque without correction. What reaches the nut?",
    "choices_ar": [
     "عزم أقل من المطلوب",
     "العزم المطلوب تماماً",
     "عزم أكبر من المطلوب",
     "لا عزم، لأن المفتاح لا يطقطق مع وصلة"
    ],
+   "choices_en": [
+    "Less torque than required",
+    "Exactly the required torque",
+    "More torque than required",
+    "No torque, because the wrench does not click with an extension"
+   ],
    "answer": 2,
-   "explain_ar": "الوصلة على الامتداد تطيل الذراع، فالقوة التي تجعل المفتاح يطقطق تعطي عند الصامولة عزماً أكبر. لذلك تُضبط القراءة أقل حسب قاعدة التصحيح."
+   "explain_ar": "الوصلة على الامتداد تطيل الذراع، فالقوة التي تجعل المفتاح يطقطق تعطي عند الصامولة عزماً أكبر. لذلك تُضبط القراءة أقل حسب قاعدة التصحيح.",
+   "explain_en": "An in-line extension lengthens the arm, so the force that makes the wrench click produces more torque at the nut. That is why the setting is reduced according to the correction rule."
   },
   {
    "q_ar": "المرجع يعطي قيمة العزم لأسنان نظيفة جافة، لكن الفني زيّت الأسنان ثم شد إلى القيمة نفسها. ما النتيجة المرجّحة؟",
+   "q_en": "The reference gives the torque value for clean, dry threads, but the technician lubricated the threads and then tightened to the same value. What is the likely result?",
    "choices_ar": [
     "شد مسبق أقل من المقصود",
     "شد مسبق أكبر من المقصود قد يمط البرغي",
     "لا فرق، لأن المفتاح يقيس الشد في البرغي مباشرة",
     "تنفك الصامولة فور تشغيل المحرك"
    ],
+   "choices_en": [
+    "Less preload than intended",
+    "More preload than intended, which may stretch the bolt",
+    "No difference, because the wrench measures the tension in the bolt directly",
+    "The nut comes loose as soon as the engine is started"
+   ],
    "answer": 1,
-   "explain_ar": "التزييت يقلل الاحتكاك، فيذهب جزء أكبر من العزم إلى شد البرغي. المفتاح يقيس العزم لا الشد، فلا ينبهك إلى ذلك."
+   "explain_ar": "التزييت يقلل الاحتكاك، فيذهب جزء أكبر من العزم إلى شد البرغي. المفتاح يقيس العزم لا الشد، فلا ينبهك إلى ذلك.",
+   "explain_en": "Lubrication reduces friction, so a larger share of the torque goes into tensioning the bolt. The wrench measures torque, not tension, so it does not alert you to this."
   },
   {
    "q_ar": "وجدت أن مفتاح الطقطقة تجاوز موعد معايرته، والعمل عاجل. ما التصرف الصحيح؟",
+   "q_en": "You find that the click-type wrench is past its calibration due date, and the job is urgent. What is the correct action?",
    "choices_ar": [
     "أستعمله لأن التأخير قصير",
     "أستعمله وأضيف قليلاً إلى القيمة احتياطاً",
     "أقارن طقطقته بإحساس يدي ثم أستعمله",
     "أعزله وأستعمل مفتاحاً معايراً، وأرسله للمعايرة"
    ],
+   "choices_en": [
+    "I use it, because the delay is short",
+    "I use it and add a little to the value as a precaution",
+    "I compare its click with the feel of my hand, then use it",
+    "I quarantine it, use a calibrated wrench, and send it for calibration"
+   ],
    "answer": 3,
-   "explain_ar": "لا يُعرف مقدار انحراف أداة خارج معايرتها، وأي «احتياط» تخمين. الأداة تُعزل حتى تُعاير، ويُستعمل بديل معاير."
+   "explain_ar": "لا يُعرف مقدار انحراف أداة خارج معايرتها، وأي «احتياط» تخمين. الأداة تُعزل حتى تُعاير، ويُستعمل بديل معاير.",
+   "explain_en": "How far a tool out of calibration has drifted is unknown, and any “precaution” is a guess. The tool is quarantined until it is calibrated, and a calibrated substitute is used."
   },
   {
    "q_ar": "أي أداة تناسب قياس اعوجاج حافة قرص وهو يدور؟",
+   "q_en": "Which tool is suited to measuring the wobble of the rim of a disc as it turns?",
    "choices_ar": [
     "مفتاح العزم",
     "القاعدة المعدنية المدرّجة",
     "مقياس الساعة المثبت بقاعدة متينة",
     "مقياس الثقوب الصغيرة"
    ],
+   "choices_en": [
+    "The torque wrench",
+    "The graduated steel rule",
+    "The dial indicator mounted on a rigid base",
+    "The small-hole gauge"
+   ],
    "answer": 2,
-   "explain_ar": "مقياس الساعة يقرأ الحركة الصغيرة للسطح أثناء الدوران، فتظهر أكبر حركة للإبرة مقدار الاعوجاج. القاعدة أقل دقة بكثير، والأداتان الأخريان لغرض آخر."
+   "explain_ar": "مقياس الساعة يقرأ الحركة الصغيرة للسطح أثناء الدوران، فتظهر أكبر حركة للإبرة مقدار الاعوجاج. القاعدة أقل دقة بكثير، والأداتان الأخريان لغرض آخر.",
+   "explain_en": "The dial indicator reads the small movement of the surface during rotation, so the largest movement of the needle shows the amount of runout. The rule is far less accurate, and the other two tools serve another purpose."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 11"},
-  {"id": "GEN", "loc": "Chapter 7"},
-  {"id": "AC43.13", "loc": "Chapter 7"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 11"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

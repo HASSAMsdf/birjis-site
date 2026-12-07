@@ -18,36 +18,53 @@
   "أن يحدد المناطق المعرّضة للتآكل في طائرة مثل سيسنا 172S.",
   "أن يطبّق تسلسل المعالجة: التنظيف، والإزالة، والقياس مقابل الحدود، والحماية، والتسجيل."
  ],
+ "objectives_en": [
+  "Explain the corrosion cell and its four elements, and why removing one of them stops corrosion.",
+  "Distinguish the common forms of corrosion on aluminum and steel by their appearance and location.",
+  "Identify the areas prone to corrosion on an aircraft such as the Cessna 172S.",
+  "Apply the treatment sequence: cleaning, removal, measuring against the limits, protection and recording."
+ ],
  "summary_ar": "كيف يحدث التآكل في هيكل الطائرة المعدني، وكيف تميّز أشكاله من النقري إلى التقشري والخيطي والغلفاني، وأين تبحث عنه في سيسنا 172S، وكيف يُزال ويُقاس ويُعالج ويُمنع وفق كتاب المهندس العام وAC 43.13.",
+ "summary_en": "How corrosion occurs in a metal airframe, how to tell its forms apart, from pitting to exfoliation, filiform and galvanic, where to look for it on the Cessna 172S, and how it is removed, measured, treated and prevented according to the FAA's general handbook for maintenance technicians and AC 43.13.",
  "body": [
   {
    "type": "text",
    "heading": "عدو صامت",
-   "text": "طائرة 172S تقضي سنواتها في مطار حار رطب قرب البحر، أو تقف في العراء بين غبار الصيف ورطوبة الشتاء. لا يُسمع للتآكل (Corrosion, ATA 51) صوت، ولا يغيّر أداء الطائرة، لكنه يأكل سماكة المعدن ببطء، ويصنع نقاطاً يبدأ منها التعب المعدني (Metal fatigue, ATA 51). لذلك يُكشف بالعين المدربة في كل فحص، لا بانتظار عطل."
+   "heading_en": "A silent enemy",
+   "text": "طائرة 172S تقضي سنواتها في مطار حار رطب قرب البحر، أو تقف في العراء بين غبار الصيف ورطوبة الشتاء. لا يُسمع للتآكل (Corrosion, ATA 51) صوت، ولا يغيّر أداء الطائرة، لكنه يأكل سماكة المعدن ببطء، ويصنع نقاطاً يبدأ منها التعب المعدني (Metal fatigue, ATA 51). لذلك يُكشف بالعين المدربة في كل فحص، لا بانتظار عطل.",
+   "text_en": "A 172S spends its years at a hot, humid airport near the sea, or sits outdoors between summer dust and winter humidity. Corrosion (ATA 51) makes no sound and does not change the aircraft's performance, but it slowly eats away the thickness of the metal and creates points where metal fatigue (ATA 51) begins. That is why it is detected by a trained eye at every inspection, not by waiting for a failure."
   },
   {
    "type": "text",
    "heading": "كيف يحدث التآكل؟",
-   "text": "أغلب تآكل الطائرات كهروكيميائي. يلزمه أربعة عناصر معاً: مصعد يفقد المعدن، ومهبط، وكهرل يصل بينهما مثل ماء فيه أملاح أو ملوثات، ومسار كهربائي بين المعدنين. انزع أي عنصر يتوقف التآكل؛ لذلك نجفف، ونطلي، ونعزل المعادن المختلفة عن بعضها.\n\nوهناك هجوم كيميائي مباشر، مثل حمض بطارية انسكب، أو بقايا منظف قوي حُبست في وصلة، أو رواسب غازات العادم على البطن."
+   "heading_en": "How does corrosion occur?",
+   "text": "أغلب تآكل الطائرات كهروكيميائي. يلزمه أربعة عناصر معاً: مصعد يفقد المعدن، ومهبط، وكهرل يصل بينهما مثل ماء فيه أملاح أو ملوثات، ومسار كهربائي بين المعدنين. انزع أي عنصر يتوقف التآكل؛ لذلك نجفف، ونطلي، ونعزل المعادن المختلفة عن بعضها.\n\nوهناك هجوم كيميائي مباشر، مثل حمض بطارية انسكب، أو بقايا منظف قوي حُبست في وصلة، أو رواسب غازات العادم على البطن.",
+   "text_en": "Most aircraft corrosion is electrochemical. It needs four elements together: an anode that loses metal, a cathode, an electrolyte connecting them, such as water containing salts or contaminants, and an electrical path between the two metals. Remove any element and the corrosion stops; that is why we dry, paint, and insulate dissimilar metals from each other.\n\nThere is also direct chemical attack, such as spilled battery acid, the residue of a strong cleaner trapped in a joint, or exhaust gas deposits on the belly."
   },
   {
    "type": "diagram",
    "diagram": "corrosion_types",
-   "caption": "أشكال التآكل الشائعة: السطحي، والنقري، والغلفاني بين معدنين، والتقشري حول البراغي، والخيطي تحت الطلاء."
+   "caption": "أشكال التآكل الشائعة: السطحي، والنقري، والغلفاني بين معدنين، والتقشري حول البراغي، والخيطي تحت الطلاء.",
+   "caption_en": "Common forms of corrosion: surface, pitting, galvanic between two metals, exfoliation around bolts, and filiform under the paint."
   },
   {
    "type": "text",
    "heading": "الأشكال التي ستراها",
-   "text": "التآكل السطحي: بهتان أو تنقّش في السطح، مع مسحوق أبيض أو رمادي على الألومنيوم، وصدأ أحمر على الفولاذ.\n\nالتآكل النقري (Pitting corrosion, ATA 51): نقاط صغيرة يعلوها مسحوق أبيض، وتحت الفتحة الصغيرة قد تكون حفرة أعمق مما تتوقع.\n\nالتآكل الغلفاني (Galvanic corrosion, ATA 51): حين يتلامس معدنان مختلفان بوجود رطوبة، كبرغي فولاذي في لوح ألومنيوم بلا عزل، فيُستهلك المعدن الأنشط. ويقاربه تآكل الفجوات تحت الحلقات وبين الألواح المتراكبة، حيث يختلف تركيز الأكسجين.\n\nالتآكل بين الحبيبي (Intergranular corrosion, ATA 51): يسير على حدود حبيبات المعدن، وسببه غالباً معالجة حرارية غير صحيحة. لا يُرى بالعين في بدايته، ويحتاج فحصاً غير إتلافي.\n\nالتآكل التقشري (Exfoliation corrosion, ATA 51): صورة متقدمة منه في المعدن المشكّل بالدرفلة أو البثق؛ طبقات ترتفع وتنتفخ عند الحواف وحول البراغي.\n\nالتآكل الخيطي (Filiform corrosion, ATA 51): خيوط متعرجة تزحف تحت الطلاء، وسببه غالباً تحضير سطح سيئ قبل الطلاء.\n\nوأخطرها التشقق بالتآكل الإجهادي في القطع المشدودة دائماً، مثل الوصلات وأرجل جهاز الهبوط."
+   "heading_en": "The forms you will see",
+   "text": "التآكل السطحي: بهتان أو تنقّش في السطح، مع مسحوق أبيض أو رمادي على الألومنيوم، وصدأ أحمر على الفولاذ.\n\nالتآكل النقري (Pitting corrosion, ATA 51): نقاط صغيرة يعلوها مسحوق أبيض، وتحت الفتحة الصغيرة قد تكون حفرة أعمق مما تتوقع.\n\nالتآكل الغلفاني (Galvanic corrosion, ATA 51): حين يتلامس معدنان مختلفان بوجود رطوبة، كبرغي فولاذي في لوح ألومنيوم بلا عزل، فيُستهلك المعدن الأنشط. ويقاربه تآكل الفجوات تحت الحلقات وبين الألواح المتراكبة، حيث يختلف تركيز الأكسجين.\n\nالتآكل بين الحبيبي (Intergranular corrosion, ATA 51): يسير على حدود حبيبات المعدن، وسببه غالباً معالجة حرارية غير صحيحة. لا يُرى بالعين في بدايته، ويحتاج فحصاً غير إتلافي.\n\nالتآكل التقشري (Exfoliation corrosion, ATA 51): صورة متقدمة منه في المعدن المشكّل بالدرفلة أو البثق؛ طبقات ترتفع وتنتفخ عند الحواف وحول البراغي.\n\nالتآكل الخيطي (Filiform corrosion, ATA 51): خيوط متعرجة تزحف تحت الطلاء، وسببه غالباً تحضير سطح سيئ قبل الطلاء.\n\nوأخطرها التشقق بالتآكل الإجهادي في القطع المشدودة دائماً، مثل الوصلات وأرجل جهاز الهبوط.",
+   "text_en": "Surface corrosion: dulling or etching of the surface, with a white or gray powder on aluminum, and red rust on steel.\n\nPitting corrosion (ATA 51): small spots topped with white powder, and beneath the small opening there may be a pit deeper than you expect.\n\nGalvanic corrosion (ATA 51): when two dissimilar metals touch in the presence of moisture, such as a steel bolt in an aluminum panel without insulation, the more active metal is consumed. Closely related is crevice corrosion under washers and between overlapping panels, where the oxygen concentration differs.\n\nIntergranular corrosion (ATA 51): it runs along the grain boundaries of the metal, and is usually caused by improper heat treatment. It cannot be seen with the eye in its early stage, and needs nondestructive inspection.\n\nExfoliation corrosion (ATA 51): an advanced form of it in metal formed by rolling or extrusion; layers lift and swell at the edges and around bolts.\n\nFiliform corrosion (ATA 51): winding threads that creep under the paint, usually caused by poor surface preparation before painting.\n\nThe most dangerous is stress corrosion cracking in parts under constant tension, such as joints and the landing gear legs."
   },
   {
    "type": "text",
    "heading": "أين تبحث في 172S؟",
-   "text": "ابحث حيث يتجمع الماء أو المواد الكيميائية: حول البطارية وصندوقها، وفي مجرى غازات العادم تحت البطن، وتحت أرضية المقصورة وعند فتحات التصريف، وحول سكك المقاعد، وفي أسفل الأبواب وإطارات النوافذ، وفي مفصلات الأسطح المتحركة وكابلاتها.\n\nوفي الهيكل الأساسي: وصلات دعامات الجناح، والعارضة العابرة في سقف المقصورة، وداخل دفة الارتفاع، وأرجل جهاز الهبوط الرئيسي ووصلاتها. وقد نشرت سلطة الطيران الأسترالية نشرات صلاحية عن تآكل العارضة العابرة ودفة الارتفاع في طائرات C172، وعن تآكل وتشقق أرجل جهاز الهبوط الرئيسي في طائرات سيسنا، حسب بحث سابق قيد التحقق."
+   "heading_en": "Where to look on the 172S?",
+   "text": "ابحث حيث يتجمع الماء أو المواد الكيميائية: حول البطارية وصندوقها، وفي مجرى غازات العادم تحت البطن، وتحت أرضية المقصورة وعند فتحات التصريف، وحول سكك المقاعد، وفي أسفل الأبواب وإطارات النوافذ، وفي مفصلات الأسطح المتحركة وكابلاتها.\n\nوفي الهيكل الأساسي: وصلات دعامات الجناح، والعارضة العابرة في سقف المقصورة، وداخل دفة الارتفاع، وأرجل جهاز الهبوط الرئيسي ووصلاتها. وقد نشرت سلطة الطيران الأسترالية نشرات صلاحية عن تآكل العارضة العابرة ودفة الارتفاع في طائرات C172، وعن تآكل وتشقق أرجل جهاز الهبوط الرئيسي في طائرات سيسنا، حسب بحث سابق قيد التحقق.",
+   "text_en": "Look where water or chemicals collect: around the battery and its box, in the exhaust gas path under the belly, under the cabin floor and at the drain holes, around the seat rails, at the bottom of the doors and the window frames, and in the hinges of the movable surfaces and their cables.\n\nAnd in the primary structure: the wing strut attachments, the carry-through spar in the cabin roof, the inside of the elevator, and the main landing gear legs and their attachments. The Australian civil aviation authority has published airworthiness bulletins on corrosion of the carry-through spar and the elevator in C172 aircraft, and on corrosion and cracking of the main landing gear legs in Cessna aircraft, according to earlier research that is still being verified."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مناطق التآكل المعروفة من البطارية والعادم إلى دعامة الجناح ودفة الارتفاع وجهاز الهبوط",
+   "label_en": "Show on the aircraft: the known corrosion areas, from the battery and the exhaust to the wing strut, the elevator and the landing gear",
    "parts": [
     "battery",
     "tailpipe",
@@ -61,6 +78,7 @@
   {
    "type": "steps",
    "title": "تسلسل المعالجة",
+   "title_en": "Treatment sequence",
    "items": [
     "نظّف المنطقة، وأزل الطلاء المحيط بطريقة يسمح بها الدليل، حتى ترى حدود التآكل كاملة.",
     "أزل نواتج التآكل كلها: على الألومنيوم بوسائد كشط غير معدنية أو صوف ألومنيوم، وعلى الفولاذ بالفرش أو الكشط المناسب. لا تستعمل صوف الفولاذ أو فرشاة فولاذية على الألومنيوم، فجزيئاتها تبقى وتبدأ تآكلاً غلفانياً.",
@@ -68,38 +86,58 @@
     "قِس عمق الضرر ومساحته بعد التنظيف، وقارنهما بحدود الدليل أو AC 43.13. ما تجاوز الحد إصلاح هيكلي ببيانات معتمدة.",
     "ضع على الألومنيوم طلاء التحويل الكيميائي (Conversion coating, ATA 51)، ثم الطلاء الأساسي والنهائي، أو مركب منع التآكل حيث يطلبه الدليل.",
     "سجّل الموقع والمساحة والعمق والمعالجة، لتُقارَن في الفحص القادم."
+   ],
+   "items_en": [
+    "Clean the area, and remove the surrounding paint by a method the manual allows, until you can see the full extent of the corrosion.",
+    "Remove all the corrosion products: on aluminum with nonmetallic abrasive pads or aluminum wool, and on steel with suitable brushes or abrasives. Do not use steel wool or a steel brush on aluminum, because its particles remain and start galvanic corrosion.",
+    "Blend the edges of the pit smoothly so that it does not become a stress concentration point.",
+    "Measure the depth and area of the damage after cleaning, and compare them with the limits of the manual or AC 43.13. Anything beyond the limit is a structural repair with approved data.",
+    "Apply a chemical conversion coating (ATA 51) to aluminum, then primer and topcoat, or a corrosion-preventive compound where the manual calls for it.",
+    "Record the location, area, depth and treatment, so that they can be compared at the next inspection."
    ]
   },
   {
    "type": "text",
    "heading": "ملاحظات على المعالجة",
-   "text": "كثير من ألواح الألومنيوم مكسوة بطبقة رقيقة من ألومنيوم نقي تحميها. الكشط الزائد يزيل هذه الطبقة ويترك السبيكة مكشوفة، فاعمل بأقل إزالة تكفي.\n\nطلاء التحويل الكيميائي طبقة كيميائية رقيقة تحمي الألومنيوم وتساعد الطلاء على الالتصاق، ولا تغني عنه. واستعمل المواد التي يحددها الدليل فقط، واتبع تعليمات صانعها في الخلط والزمن والشطف."
+   "heading_en": "Notes on treatment",
+   "text": "كثير من ألواح الألومنيوم مكسوة بطبقة رقيقة من ألومنيوم نقي تحميها. الكشط الزائد يزيل هذه الطبقة ويترك السبيكة مكشوفة، فاعمل بأقل إزالة تكفي.\n\nطلاء التحويل الكيميائي طبقة كيميائية رقيقة تحمي الألومنيوم وتساعد الطلاء على الالتصاق، ولا تغني عنه. واستعمل المواد التي يحددها الدليل فقط، واتبع تعليمات صانعها في الخلط والزمن والشطف.",
+   "text_en": "Many aluminum sheets are clad with a thin layer of pure aluminum that protects them. Excessive abrasion removes this layer and leaves the alloy exposed, so remove no more than is enough.\n\nA chemical conversion coating is a thin chemical layer that protects aluminum and helps the paint adhere, but it does not replace the paint. Use only the materials the manual specifies, and follow their manufacturer's instructions for mixing, time and rinsing."
   },
   {
    "type": "text",
    "heading": "الوقاية",
-   "text": "الوقاية أرخص من الإصلاح: أبقِ فتحات التصريف مفتوحة، واغسل الطائرة واشطفها بماء عذب بعد التعرض للملح أو الغبار، وأصلح الطلاء والمانع التالفين فوراً، واعزل المعادن المختلفة حسب الدليل، وضع مركبات منع التآكل في المناطق المخفية. وفي الطائرات المتقادمة يجمع برنامج منع التآكل والسيطرة عليه (CPCP, ATA 51) هذه الأعمال بمناطق وفترات، كما رأيت في E018."
+   "heading_en": "Prevention",
+   "text": "الوقاية أرخص من الإصلاح: أبقِ فتحات التصريف مفتوحة، واغسل الطائرة واشطفها بماء عذب بعد التعرض للملح أو الغبار، وأصلح الطلاء والمانع التالفين فوراً، واعزل المعادن المختلفة حسب الدليل، وضع مركبات منع التآكل في المناطق المخفية. وفي الطائرات المتقادمة يجمع برنامج منع التآكل والسيطرة عليه (CPCP, ATA 51) هذه الأعمال بمناطق وفترات، كما رأيت في E018.",
+   "text_en": "Prevention is cheaper than repair: keep the drain holes open, wash the aircraft and rinse it with fresh water after exposure to salt or dust, repair damaged paint and sealant immediately, insulate dissimilar metals as the manual specifies, and apply corrosion-preventive compounds in hidden areas. In aging aircraft, a Corrosion Prevention and Control Program (CPCP, ATA 51) brings these tasks together by zones and intervals, as you saw in E018."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المواد والهيكل",
-   "text": "مزيلات الطلاء والتآكل مواد خطرة: استعمل نظارات وقفازات وكمامة مناسبة، وتهوية جيدة، ولا تخلط مواد لم يُسمح بخلطها. والتآكل الذي تجاوز الحدود في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُصلح ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Materials and structure",
+   "text": "مزيلات الطلاء والتآكل مواد خطرة: استعمل نظارات وقفازات وكمامة مناسبة، وتهوية جيدة، ولا تخلط مواد لم يُسمح بخلطها. والتآكل الذي تجاوز الحدود في هيكل أساسي يمنع الإعادة إلى الخدمة حتى يقيّمه شخص مؤهل ويُصلح ببيانات معتمدة. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Paint and corrosion removers are hazardous materials: use goggles, gloves and a suitable respirator, and good ventilation, and do not mix materials that are not approved for mixing. Corrosion beyond the limits in primary structure prevents return to service until a qualified person evaluates it and it is repaired with approved data. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "تحت حلقة برغي فولاذي في لوح ألومنيوم وجدت مسحوقاً أبيض. ما التفسير المرجح، وماذا تفعل؟",
-   "a_ar": "تآكل غلفاني، وربما تآكل فجوة تحت الحلقة: فولاذ وألومنيوم متلامسان بوجود رطوبة، والألومنيوم يُستهلك. أزيل التآكل، وأقيس الضرر مقابل الحدود، وأعيد الحماية والعزل حسب الدليل، وأسجل ذلك."
+   "q_en": "Under the washer of a steel bolt in an aluminum panel you find a white powder. What is the likely explanation, and what do you do?",
+   "a_ar": "تآكل غلفاني، وربما تآكل فجوة تحت الحلقة: فولاذ وألومنيوم متلامسان بوجود رطوبة، والألومنيوم يُستهلك. أزيل التآكل، وأقيس الضرر مقابل الحدود، وأعيد الحماية والعزل حسب الدليل، وأسجل ذلك.",
+   "a_en": "Galvanic corrosion, and perhaps crevice corrosion under the washer: steel and aluminum in contact in the presence of moisture, and the aluminum is being consumed. I remove the corrosion, measure the damage against the limits, restore the protection and insulation as the manual specifies, and record it."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الطلاء فوق التآكل دون إزالته كاملاً.\n\nثانياً: صوف الفولاذ على الألومنيوم.\n\nثالثاً: الكشط الزائد الذي يزيل الطبقة الواقية أو يرقق المعدن فوق الحد.\n\nرابعاً: إهمال فتحات التصريف المسدودة.\n\nخامساً: عدم تسجيل المكان والعمق، فيضيع تاريخ المنطقة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الطلاء فوق التآكل دون إزالته كاملاً.\n\nثانياً: صوف الفولاذ على الألومنيوم.\n\nثالثاً: الكشط الزائد الذي يزيل الطبقة الواقية أو يرقق المعدن فوق الحد.\n\nرابعاً: إهمال فتحات التصريف المسدودة.\n\nخامساً: عدم تسجيل المكان والعمق، فيضيع تاريخ المنطقة.",
+   "text_en": "First: painting over corrosion without removing it completely.\n\nSecond: steel wool on aluminum.\n\nThird: excessive abrasion that removes the protective layer or thins the metal beyond the limit.\n\nFourth: neglecting blocked drain holes.\n\nFifth: not recording the location and depth, so the history of the area is lost."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التآكل خلية كهروكيميائية تحتاج مصعداً ومهبطاً وكهرلاً ومساراً، ونزع عنصر واحد يوقفه. تعلّم أشكاله، وابحث عنه حيث يتجمع الماء والملح والحرارة، وأزله كاملاً، وقِسه مقابل الحدود، ثم احمِ وسجّل."
+   "heading_en": "Summary",
+   "text": "التآكل خلية كهروكيميائية تحتاج مصعداً ومهبطاً وكهرلاً ومساراً، ونزع عنصر واحد يوقفه. تعلّم أشكاله، وابحث عنه حيث يتجمع الماء والملح والحرارة، وأزله كاملاً، وقِسه مقابل الحدود، ثم احمِ وسجّل.",
+   "text_en": "Corrosion is an electrochemical cell that needs an anode, a cathode, an electrolyte and a path, and removing one element stops it. Learn its forms, look for it where water, salt and heat collect, remove it completely, measure it against the limits, then protect and record."
   }
  ],
  "key_terms": [
@@ -127,58 +165,98 @@
  "quiz": [
   {
    "q_ar": "ما العناصر التي يلزم اجتماعها لحدوث التآكل الكهروكيميائي؟",
+   "q_en": "Which elements must come together for electrochemical corrosion to occur?",
    "choices_ar": [
     "حرارة وضغط ورطوبة وأكسجين",
     "معدن وطلاء وغبار وأشعة الشمس",
     "مصعد ومهبط وكهرل ومسار كهربائي بينهما",
     "ألومنيوم وفولاذ وزيت ووقود"
    ],
+   "choices_en": [
+    "Heat, pressure, moisture and oxygen",
+    "Metal, paint, dust and sunlight",
+    "An anode, a cathode, an electrolyte and an electrical path between them",
+    "Aluminum, steel, oil and fuel"
+   ],
    "answer": 2,
-   "explain_ar": "خلية التآكل تحتاج مصعداً يفقد المعدن، ومهبطاً، وكهرلاً، ومساراً كهربائياً. نزع أي عنصر يوقف التآكل، وهذا أساس الطلاء والتجفيف والعزل."
+   "explain_ar": "خلية التآكل تحتاج مصعداً يفقد المعدن، ومهبطاً، وكهرلاً، ومساراً كهربائياً. نزع أي عنصر يوقف التآكل، وهذا أساس الطلاء والتجفيف والعزل.",
+   "explain_en": "The corrosion cell needs an anode that loses metal, a cathode, an electrolyte and an electrical path. Removing any element stops the corrosion, and this is the basis of painting, drying and insulation."
   },
   {
    "q_ar": "أي وسيلة لا تستعملها لإزالة التآكل عن لوح ألومنيوم؟",
+   "q_en": "Which means do you not use to remove corrosion from an aluminum panel?",
    "choices_ar": [
     "صوف الفولاذ",
     "وسادة كشط غير معدنية",
     "صوف الألومنيوم",
     "مادة إزالة كيميائية يحددها الدليل"
    ],
+   "choices_en": [
+    "Steel wool",
+    "A nonmetallic abrasive pad",
+    "Aluminum wool",
+    "A chemical remover specified by the manual"
+   ],
    "answer": 0,
-   "explain_ar": "جزيئات الفولاذ تبقى مغروسة في الألومنيوم، فتصنع معه خلية غلفانية وتبدأ تآكلاً جديداً."
+   "explain_ar": "جزيئات الفولاذ تبقى مغروسة في الألومنيوم، فتصنع معه خلية غلفانية وتبدأ تآكلاً جديداً.",
+   "explain_en": "Steel particles remain embedded in the aluminum, forming a galvanic cell with it and starting new corrosion."
   },
   {
    "q_ar": "طبقات معدن ترتفع وتنتفخ عند حافة لوح حول صف من البراغي. ما الشكل المرجح؟",
+   "q_en": "Layers of metal lift and swell at the edge of a panel around a row of bolts. What is the likely form?",
    "choices_ar": [
     "التآكل الخيطي",
     "التآكل التقشري",
     "التآكل السطحي المنتظم",
     "تآكل كيميائي من حمض البطارية"
    ],
+   "choices_en": [
+    "Filiform corrosion",
+    "Exfoliation corrosion",
+    "Uniform surface corrosion",
+    "Chemical corrosion from battery acid"
+   ],
    "answer": 1,
-   "explain_ar": "التقشري صورة متقدمة من التآكل بين الحبيبي، يرفع طبقات المعدن المدرفل عند الحواف وحول البراغي. أما الخيطي فخيوط تحت الطلاء، والسطحي بهتان ومسحوق."
+   "explain_ar": "التقشري صورة متقدمة من التآكل بين الحبيبي، يرفع طبقات المعدن المدرفل عند الحواف وحول البراغي. أما الخيطي فخيوط تحت الطلاء، والسطحي بهتان ومسحوق.",
+   "explain_en": "Exfoliation is an advanced form of intergranular corrosion that lifts the layers of rolled metal at the edges and around bolts. Filiform corrosion is threads under the paint, and surface corrosion is dulling and powder."
   },
   {
    "q_ar": "بعد إزالة التآكل من شفة عارضة، وجدت عمق الحفرة أكبر من حد الدليل. ما الصحيح؟",
+   "q_en": "After removing corrosion from a spar flange, you find the pit deeper than the manual's limit. What is correct?",
    "choices_ar": [
     "أملؤها بمعجون ثم أطليها",
     "أنعّمها أكثر حتى تختفي الحفرة",
     "أكتفي بطلاء التحويل الكيميائي والطلاء",
     "أعاملها إصلاحاً هيكلياً ببيانات معتمدة قبل الإعادة إلى الخدمة"
    ],
+   "choices_en": [
+    "I fill it with filler, then paint it",
+    "I blend it out further until the pit disappears",
+    "I settle for chemical conversion coating and paint",
+    "I treat it as a structural repair with approved data before return to service"
+   ],
    "answer": 3,
-   "explain_ar": "تجاوز الحد يعني أن المعدن الباقي قد لا يحمل الحمل المصمم. المعجون والطلاء يخفيان الضرر، والتنعيم الزائد يزيده. الحل إصلاح ببيانات معتمدة."
+   "explain_ar": "تجاوز الحد يعني أن المعدن الباقي قد لا يحمل الحمل المصمم. المعجون والطلاء يخفيان الضرر، والتنعيم الزائد يزيده. الحل إصلاح ببيانات معتمدة.",
+   "explain_en": "Exceeding the limit means the remaining metal may not carry the design load. Filler and paint hide the damage, and further blending makes it worse. The remedy is a repair with approved data."
   },
   {
    "q_ar": "لماذا تُفحص فتحات التصريف في بطن جسم الطائرة في كل فحص؟",
+   "q_en": "Why are the drain holes in the belly of the fuselage checked at every inspection?",
    "choices_ar": [
     "لأنها تخفف وزن الطائرة",
     "لأنها تُستعمل في تعبئة الوقود",
     "لأن انسدادها يحبس الماء، فيبقى الكهرل على المعدن",
     "لأنها تبرّد حجرة المحرك"
    ],
+   "choices_en": [
+    "Because they reduce the aircraft's weight",
+    "Because they are used for refueling",
+    "Because blocking them traps water, so the electrolyte stays on the metal",
+    "Because they cool the engine compartment"
+   ],
    "answer": 2,
-   "explain_ar": "الماء المحبوس كهرل دائم في أخفض نقاط الهيكل. فتح فتحات التصريف ينزع عنصراً من خلية التآكل."
+   "explain_ar": "الماء المحبوس كهرل دائم في أخفض نقاط الهيكل. فتح فتحات التصريف ينزع عنصراً من خلية التآكل.",
+   "explain_en": "Trapped water is a permanent electrolyte at the lowest points of the structure. Opening the drain holes removes an element of the corrosion cell."
   }
  ],
  "sources": [
