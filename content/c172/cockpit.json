@@ -100,7 +100,7 @@
    "name_ar": "لوحة الصوت",
    "name_en": "Audio panel",
    "desc_ar": "لوحة عمودية بين الشاشتين يختار منها الطيار جهاز الاتصال الذي يرسل عليه والأجهزة التي يسمعها، وفيها التحكم بالإنتركوم بين المقاعد. تذكر المراجع أنها من طراز {{fact:cockpit.audio_panel}}، وفي أسفلها زر DISPLAY BACKUP الأحمر. قبل أن يتكلم مع البرج يتأكد الطيار أن مفتاح الإرسال المختار هو جهاز COM الصحيح.",
-   "desc_en": "A vertical panel between the two displays where the pilot selects the radio to transmit on and the receivers to listen to; it also holds the intercom controls between the seats. The references give its model as {{fact:cockpit.audio_panel}}, and the red DISPLAY BACKUP button is at its bottom. Before talking to the tower, the pilot checks that the selected transmit key is for the correct COM radio.",
+   "desc_en": "A vertical panel between the two displays where the pilot selects the radio to transmit on and the receivers to listen to; it also holds the controls for the seat-to-seat intercom. The references give its model as {{fact:cockpit.audio_panel}}, and the red DISPLAY BACKUP button is at its bottom. Before talking to the tower, the pilot checks that the selected transmit key is for the correct COM radio.",
    "category": "radio",
    "checklist_steps": [],
    "sim_binding": null,
@@ -850,7 +850,7 @@
    "name_ar": "المفاتيح الوظيفية أسفل الـPFD",
    "name_en": "PFD softkeys",
    "desc_ar": "صف من المفاتيح أسفل الشاشة تتغير وظيفة كل منها حسب التسمية المعروضة فوقه، ومن تسمياتها PFD Opt وMap/HSI وTMR/REF وCDI وOBS وXPDR وNearest وADF/DME. منها يغيّر الطيار مصدر الملاحة على الـCDI، ويضبط الترانسبوندر، ويفتح المؤقت والسرعات المرجعية.",
-   "desc_en": "A row of keys along the bottom of the display; the function of each key changes with the label shown above it. Labels include PFD Opt, Map/HSI, TMR/REF, CDI, OBS, XPDR, Nearest and ADF/DME. With them the pilot changes the navigation source on the CDI, sets the transponder, and opens the timer and reference speeds.",
+   "desc_en": "A row of keys along the bottom of the display; the function of each key changes with the label shown above it. Labels include PFD Opt, Map/HSI, TMR/REF, CDI, OBS, XPDR, Nearest and ADF/DME. With them the pilot changes the navigation source on the CDI, sets the transponder, and opens the timer and reference-speed window.",
    "category": "bezel",
    "checklist_steps": [
     "اضبط رمز الترانسبوندر ووضعه من مفتاح XPDR"
@@ -1298,7 +1298,7 @@
    "name_ar": "مقبض تدفئة المقصورة (CABIN HT)",
    "name_en": "Cabin heat knob",
    "desc_ar": "مقبض يُسحب لإدخال هواء ساخن إلى المقصورة، يُسخَّن بمروره حول غلاف كاتم صوت العادم. كلما سُحب أكثر زادت الحرارة، ويُدفع للداخل لإغلاقه. إذا شمّ الطيار رائحة عادم أو شعر بصداع أو نعاس يغلق التدفئة ويفتح الهواء البارد، لأن تسرب العادم قد يحمل أول أكسيد الكربون.",
-   "desc_en": "A knob that is pulled to let hot air into the cabin; the air is heated as it passes through a shroud around the exhaust muffler. The farther it is pulled, the more heat comes in, and it is pushed in to close it. If the pilot smells exhaust or feels a headache or drowsiness, they close the heat and open the cabin air, because an exhaust leak can carry carbon monoxide.",
+   "desc_en": "A knob that is pulled to let hot air into the cabin; the air is heated as it passes through a shroud around the exhaust muffler. The farther it is pulled, the more heat comes in, and it is pushed in to close it. If the pilot smells exhaust or feels a headache or drowsiness, they turn the cabin heat off and open the cabin air, because an exhaust leak can carry carbon monoxide.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2296,7 +2296,7 @@
    "name_ar": "تدفئة وتهوية المقصورة",
    "name_en": "Cabin heat / cabin air",
    "desc_ar": "مقبضان يُسحبان: الأول يُدخل هواءً مسخّناً بمروره حول كاتم صوت العادم، والثاني يُدخل هواءً خارجياً بارداً، ويُمزجان للحصول على حرارة مريحة. إذا شمّ الطيار رائحة عادم أو شعر بصداع أو دوار يغلق التدفئة ويفتح الهواء البارد، لأن تسرب العادم قد يحمل أول أكسيد الكربون.",
-   "desc_en": "Two pull knobs: the first lets in air heated as it passes around the exhaust muffler, and the second lets in cool outside air; the two are mixed to get a comfortable temperature. If the pilot smells exhaust or feels a headache or dizziness, they close the heat and open the cool air, because an exhaust leak can carry carbon monoxide.",
+   "desc_en": "Two pull knobs: the first lets in air heated as it passes around the exhaust muffler, and the second lets in cool outside air; the two are mixed to get a comfortable temperature. If the pilot smells exhaust or feels a headache or dizziness, they turn the heat off and open the cool air, because an exhaust leak can carry carbon monoxide.",
    "category": "control",
    "checklist_steps": [],
    "sim_binding": null,
@@ -2434,7 +2434,7 @@
    "name_ar": "مفتاح الإشعال (MAGNETOS)",
    "name_en": "Ignition switch (MAGNETOS)",
    "desc_ar": "مفتاح يعمل بمفتاح معدني في اللوحة السفلى على يسار الطيار، ومواقعه {{fact:ignition.positions}}. يختار به الطيار المغناطيس العامل، ويديره إلى START لتشغيل المحرك فيعود بنابض إلى BOTH عند تركه، وفي فحص ما قبل الإقلاع يختبر كل مغناطيس وحده. وتشير معلومات سابقة إلى أن الإشعال الإلكتروني المزدوج صار قياسياً في طائرات Skyhawk الجديدة (سنة ذلك: {{fact:eis.skyhawk_standard_year}})، فقد يختلف شكل المفتاح وتسمياته فيها.",
-   "desc_en": "A key-operated switch on the lower panel to the pilot's left; its positions are {{fact:ignition.positions}}. With it the pilot selects the operating magneto, and turns it to START to start the engine; a spring returns it to BOTH when it is released. In the before-takeoff check, the pilot tests each magneto on its own. Earlier information indicates that dual electronic ignition has become standard on new Skyhawk aircraft (year: {{fact:eis.skyhawk_standard_year}}), so the shape and labels of the switch may differ on them.",
+   "desc_en": "A key-operated switch on the lower panel to the pilot's left; its positions are {{fact:ignition.positions}}. With it the pilot selects the operating magneto, and turns it to START to start the engine; a spring returns it to BOTH when it is released. In the before-takeoff check, the pilot tests each magneto on its own. Previously published information indicates that dual electronic ignition has become standard on new Skyhawks (year: {{fact:eis.skyhawk_standard_year}}), so the switch's shape and labels may differ on those aircraft.",
    "category": "switch",
    "checklist_steps": [
     "بعد التأكد من خلو منطقة المروحة أدره إلى START",
@@ -2540,7 +2540,7 @@
    "checklist_steps_en": [
     "Set it to idle cutoff before engine start.",
     "Advance it to rich as soon as the engine starts.",
-    "For a cold engine: follow the preparation steps in the POH."
+    "For a cold engine: follow the priming steps in the POH."
    ],
    "sim_binding": null,
    "sources": [
@@ -2575,7 +2575,7 @@
    "name_ar": "ذراع القلابات ومؤشرها",
    "name_en": "Flap lever and position indicator",
    "desc_ar": "ذراع كهربائي على يمين مقبض الخليط له موضع UP ومواضع {{fact:flaps.settings}}، وبجانبه مؤشر يبيّن الموضع الفعلي للقلابات. يضع الطيار الذراع في الموضع المطلوب فيحرّك المحرك الكهربائي القلابات حتى تصل إليه. أقصى انحراف {{fact:flaps.max}}، ولكل موضع حد سرعة لا يُتجاوز.",
-   "desc_en": "An electric lever to the right of the mixture control, with an UP position and positions at {{fact:flaps.settings}}, and an indicator next to it that shows the actual position of the flaps. The pilot moves the lever to the desired position and the electric motor drives the flaps until they reach it. Maximum deflection is {{fact:flaps.max}}, and each position has a speed limit that must not be exceeded.",
+   "desc_en": "The lever for the electric flaps, to the right of the mixture control, with an UP position and positions at {{fact:flaps.settings}}, and an indicator next to it that shows the actual position of the flaps. The pilot moves the lever to the desired position and the electric motor drives the flaps until they reach it. Maximum deflection is {{fact:flaps.max}}, and each position has a speed limit that must not be exceeded.",
    "category": "control",
    "checklist_steps": [
     "تأكد أن القلابات للأعلى (UP) بعد التشغيل"
