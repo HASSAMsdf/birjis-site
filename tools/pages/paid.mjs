@@ -15,6 +15,14 @@ export function loadLessons() { const out = []; for (const t of ["engineer", "pi
 export function loadParts() { return ls("content/c172/parts").map((f) => rd("content/c172/parts/" + f)); }
 // the texts of the cockpit's subscriber modes (checklist steps, simulation and failure explanations): served by /api/cockpit/1 only
 export function loadCockpitModes() { return fs.existsSync(path.join(ROOT, "content/c172/cockpit-modes.json")) ? rd("content/c172/cockpit-modes.json") : null; }
+// the cockpit modes' texts as /api/cockpit/1 serves them and the private review copy carries them: each Arabic text with its English
+// sibling when it has one (sim_intro_ar + sim_intro_en; the checklist steps' phase_en / step_en and the failures' effect_en travel inside
+// their objects), so the English is paid exactly where the Arabic is
+export function cockpitModesPayload(ck) {
+  if (!ck) return null; const o = { checklist: ck.checklist };
+  for (const k of ["sim_intro", "sim_realign", "fail_intro"]) { o[k + "_ar"] = ck[k + "_ar"]; if (typeof ck[k + "_en"] === "string" && ck[k + "_en"]) o[k + "_en"] = ck[k + "_en"]; }
+  o.failures = ck.failures; o.facts_used = ck.facts_used || []; return o;
+}
 // free = the first lesson of each unit (module), by catalog order
 export function freeLessonIds() { const s = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }
 export const visible = (doc, drafts) => doc.status === "published" || doc.status === "reviewed" || (drafts && (doc.status === "draft" || doc.status === "needs_review"));
@@ -24,7 +32,7 @@ export function build(e = process.env) {
   for (const L of loadLessons()) if (visible(L, drafts)) lessons[L.id] = { ...L, free: free.has(L.id) };
   for (const P of loadParts()) if (visible(P, drafts) || drafts) parts[P.id] = P;
   const legacy = fs.existsSync(path.join(ROOT, "build/paid/legacy.json")) ? rd("build/paid/legacy.json") : { sections: [2, 3], hand: {} };
-  const ck = loadCockpitModes(), cockpit_modes = ck ? { checklist: ck.checklist, sim_intro_ar: ck.sim_intro_ar, sim_realign_ar: ck.sim_realign_ar, fail_intro_ar: ck.fail_intro_ar, failures: ck.failures, facts_used: ck.facts_used || [] } : null;
+  const ck = loadCockpitModes(), cockpit_modes = cockpitModesPayload(ck);   // lessons and part cards travel whole: their *_en with them
   const out = { generated: new Date().toISOString(), publish_drafts: drafts, lessons, parts, cockpit_modes, legacy: { sections: legacy.sections, hand: legacy.hand, en: legacy.en || {}, parts: legacy.parts || {}, parts_en: legacy.parts_en || {} },
     facts: Object.fromEntries(facts.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }])),
     glossary: Object.fromEntries(loadGlossary().map((g) => [g.id, { ar: g.ar, en: g.en, status: g.status }])),

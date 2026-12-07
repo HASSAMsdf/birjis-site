@@ -33,8 +33,7 @@ import LEAK from "./lib/leak.cjs";
 const require = createRequire(import.meta.url), acorn = require("acorn");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
-const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
-  "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];   // the last six: content/c172/cockpit-modes.json
+const PAID_FIELDS = LEAK.PAID_FIELDS;   // the paid fields and their English siblings (tests/lib/leak.cjs; *_ar's last six and *_en's: content/c172/cockpit-modes.json)
 // generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs),
 // the cockpit file reads the mode texts it is given (s.step_ar, T.sim_intro_ar, x.effect_ar…). A paid field as an object key stays
 // forbidden in them too (4), C7D itself, the data, is checked for paid field names in 7, and the cockpit for the mode sentences in 9.
@@ -103,7 +102,7 @@ if (DATA) {
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
   const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
-  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
+  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
   const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)

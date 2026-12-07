@@ -20,7 +20,7 @@
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
-import { loadFacts, loadGlossary, loadLessons, loadParts, loadCockpitModes } from "./paid.mjs";
+import { loadFacts, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
@@ -272,7 +272,7 @@ const REVIEW = {
   lessons: zpay({ lessons: RV_LESSONS, facts: usedFacts(RV_LESSONS), glossary: Object.fromEntries([...rvTerms].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
     sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }),
   parts: zpay({ parts: RV_PARTS, facts: usedFacts(RV_PARTS) }),
-  ckmodes: CKM ? zpay({ checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }) : null };
+  ckmodes: CKM ? zpay(cockpitModesPayload(CKM)) : null };   // the lessons, cards and modes with their English (*_en): this private copy has it all
 const rvJs = (p) => (p ? `{n:${p.n},z:"${p.z}"}` : "null");
 const RV_SCRIPT = `<script>/* the owner's private review copy only (tools/pages/review_book.mjs): the Cessna 172 lessons, detailed part cards and cockpit mode texts for the app */
 window.BIRJIS_C172_REVIEW={lessons:${rvJs(REVIEW.lessons)},parts:${rvJs(REVIEW.parts)},ckmodes:${rvJs(REVIEW.ckmodes)}};
