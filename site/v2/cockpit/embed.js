@@ -300,7 +300,7 @@ export function mountCockpit(root, opts = {}) {
     inst.tc?.set(turnOf(rate), 1); inst.hi?.set(S.hdg + S.hiDrift); inst.pfdHsi?.set(S.hdg); inst.vsi?.set(S.vsShown); inst.vsPtr?.setAttribute("y", 268 - Math.max(-110, Math.min(110, S.vsShown / 2000 * 110)));
     inst.pfdTurn?.setAttribute("d", `M335 330 h${Math.max(-90, Math.min(90, turnOf(rate) * 40))}`); inst.tach?.set(S.rpm); inst.eis?.set(S.rpm); inst.vac?.set(S.vac ? Math.max(0, VAC_MID - S.t % 1000 / 3) : VAC_MID);
     if (inst.ann) for (const t of ["L VAC", "VAC R"]) inst.ann[t].setAttribute("fill", S.vac ? "#e6b33a" : "#333");
-    const out = root.querySelector("#simOut"); if (out) out.innerHTML = EN ? `Turn rate ${rate.toFixed(1)}°/s ${STD && Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">Standard-rate turn</span>' : ""} · VSI shows ${Math.round(S.vsShown)} of ${S.vs} ft/min (it lags a little) · heading indicator drift ${S.hiDrift.toFixed(1)}°`
+    const out = root.querySelector("#simOut"); if (out) out.innerHTML = EN ? `Turn rate ${rate.toFixed(1)}°/s ${STD && Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">Standard-rate turn</span>' : ""} · VSI shows ${Math.round(S.vsShown)} ft/min (actual ${S.vs} ft/min; it lags a little) · heading indicator drift ${S.hiDrift.toFixed(1)}°`
       : `معدل الانعطاف <bdi>${rate.toFixed(1)}°/s</bdi> ${STD && Math.abs(Math.abs(rate) - STD) < 0.3 ? '<span class="chip ok">انعطاف بالمعدل القياسي</span>' : ""} · <bdi>VSI</bdi> يُظهر <bdi>${Math.round(S.vsShown)}</bdi> من <bdi>${S.vs}</bdi> <bdi>ft/min</bdi> (يتأخر قليلاً) · انحراف مؤشر الاتجاه <bdi>${S.hiDrift.toFixed(1)}°</bdi>`; }
   function frame(t) { raf = 0;
     if (dead || !want) return;
