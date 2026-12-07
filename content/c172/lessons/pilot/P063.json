@@ -208,7 +208,7 @@
   },
   {
    "q_ar": "تصل إلى مطار بلا برج من جهة الضلع الموازي. ما طريقة الدخول الموصى بها؟",
-   "q_en": "You arrive at an airport without a tower from the downwind side. What is the recommended way to enter the pattern?",
+   "q_en": "You arrive at an airport without a tower from the same side as the downwind leg. What is the recommended way to enter the pattern?",
    "choices_ar": [
     "تنزل من فوق الدائرة مباشرة إلى الضلع الموازي",
     "تدخل الضلع الأساسي مباشرة لتوفير الوقت",
