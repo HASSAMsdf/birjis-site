@@ -644,6 +644,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const bd = await pg.evaluate(() => { const i = document.querySelector('#uiCardMeta .c7grp > span'); if (!i) return null; const b = i.querySelector('bdi'), r = document.createRange(); r.selectNodeContents(i.firstChild);
       return { t: i.textContent, dir: getComputedStyle(i).direction, groupLeftOfLetter: r.getBoundingClientRect().right <= b.getBoundingClientRect().left + 1 }; });
     ok(bd && bd.t === 'Group K · Propeller' && bd.dir === 'ltr' && bd.groupLeftOfLetter, 'English group badge reads «Group K · Propeller» left to right: ' + JSON.stringify(bd));
+    // the card's English sub-line (#cEn) repeats the translated name above it: hidden in English (the Cessna, the A380's «Fan & spinner»), and
+    // shown again for a part whose sub-line differs (it read «Spark plug» over «Spark plug»; ilDup, 138)
+    { const cn = async (id) => { await pg.evaluate((i) => select(i), id); await pg.waitForTimeout(500); return pg.evaluate(() => { const t = document.getElementById('cTitle'), e = document.getElementById('cEn'); return [t.textContent, e.textContent, e.getClientRects().length > 0]; }); };
+      const sp = await cn('c7_spark_plug'); await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500); const fan0 = await cn('eng_fan'), sl = await cn('slats'), fan1 = await cn('eng_fan');
+      await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(800);
+      ok(sp[0] === 'Spark plug' && !sp[2] && fan0[0] === fan0[1] && !fan0[2] && sl[0] !== sl[1] && sl[2] && !fan1[2], 'English card: the English sub-line is hidden where it repeats the name (Cessna, A380), shown where it differs ' + JSON.stringify([sp, fan0, sl, fan1])); }
     await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(500);
     const lk = await pg.evaluate(() => { const id = Object.keys(PARTS).find(k => PARTS[k].parent && partVisible(k)); select(id); const l = document.querySelector('#card .acLock'); return l ? { dir: getComputedStyle(l).direction, t: l.textContent.trim().slice(0, 60) } : { id }; });
     ok(lk.dir === 'ltr', 'English lock box on the card is left to right: ' + JSON.stringify(lk));
@@ -759,6 +765,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
           ar: [...art.querySelectorAll('.c7lar')].map((e) => e.textContent), pill: (document.querySelector('#lIdx [data-li="1"]') || {}).textContent || '', want1: C7D.lessons[1][4],
           opt: (document.querySelector('#c7Pick option') || {}).textContent || '', badge: (art.querySelector('.c7draft') || {}).textContent || '', disc: (art.querySelector('.c7ldisc') || {}).textContent || '' }; });
         ok(en.h3 === en.want && en.pill.includes(en.want1), 'English: the lesson and the index show the English titles ' + JSON.stringify([en.h3, en.pill]));
+        // the header's English sub-line (.len) repeats the English title: hidden in English, shown in Arabic (the useful English there)
+        { const ln = () => pg.evaluate(() => { const l = document.querySelector('#lArt .lhd .len'); return [l && l.textContent, !!l && l.getClientRects().length > 0]; });
+          const e = await ln(); await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600); const a = await ln(); await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); const e2 = await ln();
+          ok(e[0] === en.want && !e[1] && a[0] === en.want && a[1] && !e2[1], 'the lesson header: its English sub-line is hidden in English (it repeated the title), shown in Arabic ' + JSON.stringify([e, a, e2])); }
         // every title in English, with an airliner on screen too (the airliner dictionary knows parts of some titles: «الحواجز والغطاء»)
         for (const bk of ['c7e', 'c7p']) { await pg.evaluate((bk) => lrnOpen(bk, 0, false), bk); await pg.waitForTimeout(300);
           const ar = await pg.evaluate(() => ({ ac: S.ac, n: document.querySelectorAll('#lIdx [data-li]').length, ar: [...document.querySelectorAll('#lIdx [data-li]')].filter((b) => /[\u0621-\u064A]/.test(b.textContent)).map((b) => b.textContent.slice(0, 50)) }));
