@@ -6,7 +6,10 @@
  "order": 51,
  "title_ar": "القلابات الكهربائية أحادية الشق",
  "title_en": "Electric single-slot flaps",
- "ata": ["27", "27-50"],
+ "ata": [
+  "27",
+  "27-50"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,44 +18,70 @@
   "أن يربط مواقع القلابات بحدود السرعة المرتبطة بها دون خلط بين المفاتيح.",
   "أن يطبّق فحصاً تشغيلياً وبصرياً للقلابات يكشف عدم التماثل والتآكل في السكك والبكرات."
  ],
+ "objectives_en": [
+  "Explain how slotted flaps increase lift and drag, and why the slot helps the air stay attached to the flap surface.",
+  "Describe the electric flap system of the Cessna 172S: the lever, the indicator, the circuit breaker, the motor, the actuator, the rods and the cables.",
+  "Relate the flap settings to the speed limits tied to them without mixing up the limits.",
+  "Apply an operational and visual inspection of the flaps that detects asymmetry and wear in the tracks and rollers."
+ ],
  "summary_ar": "القلابات أحادية الشق في سيسنا 172S: كيف تعمل، وكيف يحركها محرك كهربائي ومشغّل لولبي وقضبان وكابلات تربط الجناحين، ومواقعها وحدود سرعتها، وكيف يفحصها المهندس ويكشف عدم التماثل.",
+ "summary_en": "The single-slot flaps of the Cessna 172S: how they work, how an electric motor, a screw actuator, rods and cables linking the two wings move them, their settings and speed limits, and how the engineer inspects them and detects asymmetry.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الاقتراب أنزل الطيار القلابات (Flaps) فبدأت الطائرة تميل إلى جهة واحدة، واحتاج إلى جنيح كامل تقريباً ليبقيها مستوية. قلابة نزلت وأخرى لم تتبعها. عدم تماثل القلابات (Split flap condition, ATA 27) قد يحدث إذا انقطع رابط بين الجناحين أو انفصل قضيب. لذلك يهم المهندس أن يعرف كيف تتحرك القلابات (Flaps, ATA 27) معاً، وكيف يتأكد من ذلك."
+   "heading_en": "Why it matters",
+   "text": "في الاقتراب أنزل الطيار القلابات (Flaps) فبدأت الطائرة تميل إلى جهة واحدة، واحتاج إلى جنيح كامل تقريباً ليبقيها مستوية. قلابة نزلت وأخرى لم تتبعها. عدم تماثل القلابات (Split flap condition, ATA 27) قد يحدث إذا انقطع رابط بين الجناحين أو انفصل قضيب. لذلك يهم المهندس أن يعرف كيف تتحرك القلابات (Flaps, ATA 27) معاً، وكيف يتأكد من ذلك.",
+   "text_en": "On approach, the pilot lowered the flaps and the airplane began to roll toward one side; he needed almost full aileron to keep it level. One flap had gone down and the other had not followed. A split flap condition (ATA 27) can occur if a link between the two wings breaks or a rod comes loose. That is why the engineer needs to know how the flaps (ATA 27) move together, and how to confirm that they do."
   },
   {
    "type": "text",
    "heading": "لماذا الشق؟",
-   "text": "يشرح كتيب معارف الطيار في فصله السادس أن القلابة تزيد انحناء الجناح فيزيد الرفع والمقاومة، فيمكن الطيران بسرعة أقل والاقتراب بزاوية أشد. في القلابة ذات الشق (Slotted flap) تتحرك القلابة إلى الخلف والأسفل فيتكوّن شق بينها وبين الجناح. يمر هواء من أسفل الجناح عبر الشق إلى سطح القلابة العلوي فيعطيه طاقة، فيبقى ملتصقاً بالسطح زاوية أكبر قبل أن ينفصل. في 172 شق واحد، لذلك تسمى أحادية الشق."
+   "heading_en": "Why the slot?",
+   "text": "يشرح كتيب معارف الطيار في فصله السادس أن القلابة تزيد انحناء الجناح فيزيد الرفع والمقاومة، فيمكن الطيران بسرعة أقل والاقتراب بزاوية أشد. في القلابة ذات الشق (Slotted flap) تتحرك القلابة إلى الخلف والأسفل فيتكوّن شق بينها وبين الجناح. يمر هواء من أسفل الجناح عبر الشق إلى سطح القلابة العلوي فيعطيه طاقة، فيبقى ملتصقاً بالسطح زاوية أكبر قبل أن ينفصل. في 172 شق واحد، لذلك تسمى أحادية الشق.",
+   "text_en": "The sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains that a flap increases the camber of the wing, which increases lift and drag, so the airplane can fly slower and approach at a steeper angle. In a slotted flap, the flap moves aft and down, opening a slot between it and the wing. Air from below the wing flows through the slot onto the upper surface of the flap and energizes it, so it stays attached to the surface up to a larger angle before it separates. The 172 has one slot, which is why its flaps are called single-slot flaps."
   },
   {
    "type": "text",
    "heading": "النظام في 172S",
-   "text": "يختار الطيار الموقع بذراع مفتاح القلابات في اللوحة، وبجانبه مؤشر يبيّن الوضع. المواقع حسب دليل المعلومات {{fact:flaps.settings}}، وأقصى انحراف {{fact:flaps.max}}. النظام يعمل بالاختيار المسبق: يضع الطيار الذراع على الموقع المطلوب، فيدور المحرك حتى تصل القلابات إليه ثم يتوقف، بواسطة آلية متابعة ومفاتيح الحد (Limit switch).\n\nيحمي الدائرة قاطع دائرة (Circuit breaker) قيمته {{fact:cb.flaps}}. ويحرك المحرك مشغّل القلابات (Flap actuator, ATA 27)، وهو آلية لولبية تدير ذراعاً زاوياً (Bellcrank) في أحد الجناحين. من الذراع تخرج قضبان دفع وسحب (Push-pull rod) إلى القلابة، وتربط كابلات بين ذراعي الجناحين حتى تتحرك القلابة الأخرى معها. القلابات تتدحرج على بكرات صغيرة داخل سكك مثبتة في الجناح، فتنزلق إلى الخلف وتنزل في الوقت نفسه."
+   "heading_en": "The system in the 172S",
+   "text": "يختار الطيار الموقع بذراع مفتاح القلابات في اللوحة، وبجانبه مؤشر يبيّن الوضع. المواقع حسب دليل المعلومات {{fact:flaps.settings}}، وأقصى انحراف {{fact:flaps.max}}. النظام يعمل بالاختيار المسبق: يضع الطيار الذراع على الموقع المطلوب، فيدور المحرك حتى تصل القلابات إليه ثم يتوقف، بواسطة آلية متابعة ومفاتيح الحد (Limit switch).\n\nيحمي الدائرة قاطع دائرة (Circuit breaker) قيمته {{fact:cb.flaps}}. ويحرك المحرك مشغّل القلابات (Flap actuator, ATA 27)، وهو آلية لولبية تدير ذراعاً زاوياً (Bellcrank) في أحد الجناحين. من الذراع تخرج قضبان دفع وسحب (Push-pull rod) إلى القلابة، وتربط كابلات بين ذراعي الجناحين حتى تتحرك القلابة الأخرى معها. القلابات تتدحرج على بكرات صغيرة داخل سكك مثبتة في الجناح، فتنزلق إلى الخلف وتنزل في الوقت نفسه.",
+   "text_en": "The pilot selects the setting with the flap switch lever on the instrument panel, next to an indicator that shows the position. According to the Information Manual, the settings are {{fact:flaps.settings}}, and the maximum deflection is {{fact:flaps.max}}. The system works by preselection: the pilot puts the lever at the desired setting, and the motor runs until the flaps reach it and then stops, by means of a follow-up mechanism and limit switches.\n\nThe circuit is protected by a circuit breaker rated at {{fact:cb.flaps}}. The motor drives the flap actuator (ATA 27), a screw mechanism that turns a bellcrank in one of the wings. From the bellcrank, push-pull rods run to the flap, and cables connect the bellcranks of the two wings so that the other flap moves with it. The flaps roll on small rollers inside tracks fixed to the wing, so they slide aft and go down at the same time."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "حدود السرعة مع القلابات",
-   "text": "مع القلابات على {{fact:flaps.setting_10}} لا تُتجاوز {{fact:speed.vfe_10}}. وفي المواقع الأكبر حتى {{fact:flaps.setting_30}} لا تُتجاوز {{fact:speed.vfe_10_30}}. هذه أرقام دليل المعلومات للتدريب؛ ارجع إلى POH طائرتك. تجاوزها يحمّل السكك والبكرات والقضبان أكثر مما صُممت له، فإذا أبلغ طيار عن تجاوز فهذا يستدعي فحصاً حسب دليل الصيانة."
+   "title_en": "Speed limits with flaps",
+   "text": "مع القلابات على {{fact:flaps.setting_10}} لا تُتجاوز {{fact:speed.vfe_10}}. وفي المواقع الأكبر حتى {{fact:flaps.setting_30}} لا تُتجاوز {{fact:speed.vfe_10_30}}. هذه أرقام دليل المعلومات للتدريب؛ ارجع إلى POH طائرتك. تجاوزها يحمّل السكك والبكرات والقضبان أكثر مما صُممت له، فإذا أبلغ طيار عن تجاوز فهذا يستدعي فحصاً حسب دليل الصيانة.",
+   "text_en": "With the flaps at {{fact:flaps.setting_10}}, do not exceed {{fact:speed.vfe_10}}. In the larger settings up to {{fact:flaps.setting_30}}, do not exceed {{fact:speed.vfe_10_30}}. These are the Information Manual figures, for training; refer to your airplane's POH. Exceeding them loads the tracks, rollers and rods beyond what they were designed for, so if a pilot reports an exceedance, an inspection according to the maintenance manual is required."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ومسار تحريكها بين الجناحين",
-   "parts": ["wing_flaps", "flap_switch_indicator", "bellcrank", "control_cable"],
+   "label_en": "Show on the airplane: the flaps and their drive path between the two wings",
+   "parts": [
+    "wing_flaps",
+    "flap_switch_indicator",
+    "bellcrank",
+    "control_cable"
+   ],
    "mode": "system"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات ومؤشرها، وعلامات السرعة على شريط السرعة",
+   "label_en": "Show in the cockpit: the flap lever and its indicator, and the speed markings on the airspeed tape",
    "panel": "nxi",
-   "hotspots": ["flap_lever_indicator", "airspeed_tape"]
+   "hotspots": [
+    "flap_lever_indicator",
+    "airspeed_tape"
+   ]
   },
   {
    "type": "steps",
    "title": "فحص تشغيلي وبصري",
+   "title_en": "Operational and visual inspection",
    "items": [
     "تأكد أن لا أحد ولا شيء قرب القلابات قبل تشغيلها، ثم شغّل الطاقة الكهربائية.",
     "أنزل القلابات موقعاً بعد موقع حتى الأقصى ثم ارفعها: الحركة ناعمة، والصوت منتظم، والمؤشر يطابق الموقع.",
@@ -60,85 +89,173 @@
     "مع القلابات منزلة افحص السكك والبكرات: لا تشققات، ولا تآكل زائد، والبكرات تدور.",
     "افحص القضبان ونقاط ربطها، والكابلات بين الجناحين وبكراتها، وتأمين كل الوصلات.",
     "افحص قشرة القلابة وحافتها الخلفية بحثاً عن انبعاجات، خصوصاً حيث قد يدوس عليها أحد."
+   ],
+   "items_en": [
+    "Make sure no one and nothing is near the flaps before operating them, then turn on electrical power.",
+    "Lower the flaps one setting at a time to the maximum, then raise them: the movement is smooth, the sound is steady, and the indicator matches the setting.",
+    "Compare the two flaps from behind at each setting: any obvious difference between them stops the work until the rigging is checked according to the manual.",
+    "With the flaps down, inspect the tracks and rollers: no cracks, no excessive wear, and the rollers turn.",
+    "Inspect the rods and their attachment points, the cables between the wings and their pulleys, and the securing of every connection.",
+    "Inspect the flap skin and its trailing edge for dents, especially where someone might step on it."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "أصابعك بين القلابة والجناح",
-   "text": "القلابة الكهربائية قد تتحرك فجأة إذا شغّل أحد الطاقة والذراع ليس في موقع القلابة الحالي. الشق بين القلابة والجناح يُغلق بقوة. قبل العمل أطفئ الطاقة وعلّق بطاقة تحذير على المفتاح الرئيسي، ولا تدفع القلابة باليد."
+   "title_en": "Your fingers between the flap and the wing",
+   "text": "القلابة الكهربائية قد تتحرك فجأة إذا شغّل أحد الطاقة والذراع ليس في موقع القلابة الحالي. الشق بين القلابة والجناح يُغلق بقوة. قبل العمل أطفئ الطاقة وعلّق بطاقة تحذير على المفتاح الرئيسي، ولا تدفع القلابة باليد.",
+   "text_en": "An electric flap can move suddenly if someone turns on power while the lever is not at the flap's current position. The gap between the flap and the wing closes with force. Before working, turn off power and hang a warning tag on the master switch, and do not push the flap by hand."
   },
   {
    "type": "check",
    "q_ar": "القاطع الخاص بالقلابات يخرج كلما أنزلها الطيار. هل يكفي أن يعيده ويستمر؟",
-   "a_ar": "لا. خروج القاطع المتكرر يعني حملاً زائداً، كمحرك متعثر أو سكة عالقة أو قصر في الأسلاك. يُفحص السبب قبل الإعادة إلى الخدمة."
+   "q_en": "The flap circuit breaker pops every time the pilot lowers the flaps. Is it enough to reset it and carry on?",
+   "a_ar": "لا. خروج القاطع المتكرر يعني حملاً زائداً، كمحرك متعثر أو سكة عالقة أو قصر في الأسلاك. يُفحص السبب قبل الإعادة إلى الخدمة.",
+   "a_en": "No. A breaker that keeps popping means an overload, such as a struggling motor, a jammed track or a short in the wiring. The cause is investigated before return to service."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تعديل المؤشر ليطابق القلابة بدل البحث عن سبب الاختلاف.\n\nثانياً: الوقوف أو الاستناد على القلابة.\n\nثالثاً: إعادة القاطع مراراً دون تشخيص.\n\nرابعاً: فحص قلابة واحدة ونسيان المقارنة بالأخرى."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تعديل المؤشر ليطابق القلابة بدل البحث عن سبب الاختلاف.\n\nثانياً: الوقوف أو الاستناد على القلابة.\n\nثالثاً: إعادة القاطع مراراً دون تشخيص.\n\nرابعاً: فحص قلابة واحدة ونسيان المقارنة بالأخرى.",
+   "text_en": "First: adjusting the indicator to match the flap instead of looking for the cause of the mismatch.\n\nSecond: standing or leaning on the flap.\n\nThird: resetting the circuit breaker again and again without troubleshooting.\n\nFourth: inspecting one flap and forgetting to compare it with the other."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "القلابة أحادية الشق تزيد الرفع والمقاومة ويبقي شقها الهواء ملتصقاً بها. في 172S يحركها محرك كهربائي ومشغّل لولبي وقضبان، وتربط الكابلات بين الجناحين. افحص الحركة والتماثل والسكك والبكرات، واحترم حدود السرعة لكل موقع."
+   "heading_en": "Summary",
+   "text": "القلابة أحادية الشق تزيد الرفع والمقاومة ويبقي شقها الهواء ملتصقاً بها. في 172S يحركها محرك كهربائي ومشغّل لولبي وقضبان، وتربط الكابلات بين الجناحين. افحص الحركة والتماثل والسكك والبكرات، واحترم حدود السرعة لكل موقع.",
+   "text_en": "A single-slot flap increases lift and drag, and its slot keeps the air attached to it. In the 172S it is driven by an electric motor, a screw actuator and rods, and cables link the two wings. Inspect the movement, the symmetry, the tracks and the rollers, and respect the speed limit for each setting."
   }
  ],
- "key_terms": ["flaps", "slotted_flap", "flap_actuator", "limit_switch", "split_flap_condition", "flap_extended_speed", "circuit_breaker", "bellcrank", "push_pull_rod", "control_cable"],
- "facts_used": ["flaps.settings", "flaps.max", "flaps.setting_10", "flaps.setting_30", "cb.flaps", "speed.vfe_10", "speed.vfe_10_30"],
- "parts": ["wing_flaps", "flap_switch_indicator", "bellcrank", "control_cable", "wing"],
- "cockpit": ["flap_lever_indicator", "airspeed_tape"],
+ "key_terms": [
+  "flaps",
+  "slotted_flap",
+  "flap_actuator",
+  "limit_switch",
+  "split_flap_condition",
+  "flap_extended_speed",
+  "circuit_breaker",
+  "bellcrank",
+  "push_pull_rod",
+  "control_cable"
+ ],
+ "facts_used": [
+  "flaps.settings",
+  "flaps.max",
+  "flaps.setting_10",
+  "flaps.setting_30",
+  "cb.flaps",
+  "speed.vfe_10",
+  "speed.vfe_10_30"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_switch_indicator",
+  "bellcrank",
+  "control_cable",
+  "wing"
+ ],
+ "cockpit": [
+  "flap_lever_indicator",
+  "airspeed_tape"
+ ],
  "quiz": [
   {
    "q_ar": "ما فائدة الشق بين القلابة والجناح؟",
+   "q_en": "What is the benefit of the slot between the flap and the wing?",
    "choices_ar": [
     "يقلل وزن القلابة",
     "يسمح بتصريف الماء من الجناح",
     "يمرر هواء من أسفل الجناح إلى سطح القلابة العلوي فيؤخر انفصال الهواء",
     "يبرّد محرك القلابات"
    ],
+   "choices_en": [
+    "It reduces the weight of the flap",
+    "It lets water drain from the wing",
+    "It passes air from below the wing to the upper surface of the flap, delaying airflow separation",
+    "It cools the flap motor"
+   ],
    "answer": 2,
-   "explain_ar": "الهواء الذي يمر عبر الشق يعطي طبقة الهواء فوق القلابة طاقة، فتبقى ملتصقة بالسطح عند انحراف أكبر."
+   "explain_ar": "الهواء الذي يمر عبر الشق يعطي طبقة الهواء فوق القلابة طاقة، فتبقى ملتصقة بالسطح عند انحراف أكبر.",
+   "explain_en": "The air that passes through the slot energizes the layer of air over the flap, so it stays attached to the surface at a larger deflection."
   },
   {
    "q_ar": "كيف تتحرك القلابة الثانية مع الأولى في 172S؟",
+   "q_en": "How does the second flap move with the first one in the 172S?",
    "choices_ar": [
     "بكابلات تربط الذراعين الزاويين في الجناحين",
     "لكل قلابة محرك مستقل بلا رابط",
     "بضغط الهواء وحده",
     "بقضيب يمر داخل خزان الوقود"
    ],
+   "choices_en": [
+    "Through cables that connect the bellcranks in the two wings",
+    "Each flap has its own motor with no link between them",
+    "By air pressure alone",
+    "Through a rod that runs inside the fuel tank"
+   ],
    "answer": 0,
-   "explain_ar": "المحرك يحرك ذراعاً في جناح، والكابلات تنقل الحركة إلى ذراع الجناح الآخر فتتحرك القلابتان معاً."
+   "explain_ar": "المحرك يحرك ذراعاً في جناح، والكابلات تنقل الحركة إلى ذراع الجناح الآخر فتتحرك القلابتان معاً.",
+   "explain_en": "The motor moves a bellcrank in one wing, and the cables carry the motion to the bellcrank in the other wing, so both flaps move together."
   },
   {
    "q_ar": "القلابات على موقع أكبر من الأول. أي حد سرعة ينطبق حسب دليل المعلومات؟",
+   "q_en": "The flaps are at a setting larger than the first one. Which speed limit applies according to the Information Manual?",
    "choices_ar": [
     "حد القلابات على الموقع الأول",
     "السرعة التي لا تُتجاوز",
     "سرعة الإقلاع القصير",
     "الحد الخاص بالمواقع الأكبر من الأول حتى الأقصى"
    ],
+   "choices_en": [
+    "The limit for flaps at the first setting",
+    "The never-exceed speed",
+    "The short-field takeoff speed",
+    "The limit for the settings larger than the first, up to the maximum"
+   ],
    "answer": 3,
-   "explain_ar": "الدليل يعطي حداً للموقع الأول وحده، وحداً أقل للمواقع الأكبر حتى الأقصى. استعمال الحد الأعلى مع قلابات أكبر يحمّل النظام فوق تصميمه."
+   "explain_ar": "الدليل يعطي حداً للموقع الأول وحده، وحداً أقل للمواقع الأكبر حتى الأقصى. استعمال الحد الأعلى مع قلابات أكبر يحمّل النظام فوق تصميمه.",
+   "explain_en": "The manual gives one limit for the first setting alone, and a lower limit for the larger settings up to the maximum. Using the higher limit with more flap loads the system beyond its design."
   },
   {
    "q_ar": "في الفحص التشغيلي وجدت القلابة اليسرى أنزل بوضوح من اليمنى في الموقع نفسه. ما التصرف الصحيح؟",
+   "q_en": "During the operational check, you found the left flap clearly lower than the right one at the same setting. What is the correct action?",
    "choices_ar": [
     "أعدّل المؤشر ليطابق القلابة اليمنى",
     "أوقف العمل وأفحص الروابط والضبط حسب دليل الصيانة",
     "أتجاهل الفرق لأنه يختفي في الجو",
     "أطلب من الطيار تجنب القلابات"
    ],
+   "choices_en": [
+    "I adjust the indicator to match the right flap",
+    "I stop the work and inspect the linkages and the rigging according to the maintenance manual",
+    "I ignore the difference because it disappears in flight",
+    "I ask the pilot to avoid using the flaps"
+   ],
    "answer": 1,
-   "explain_ar": "الفرق بين القلابتين علامة على رابط مرتخٍ أو ضبط خاطئ، وقد يتحول في الجو إلى عدم تماثل يسبب ميلاناً."
+   "explain_ar": "الفرق بين القلابتين علامة على رابط مرتخٍ أو ضبط خاطئ، وقد يتحول في الجو إلى عدم تماثل يسبب ميلاناً.",
+   "explain_en": "A difference between the two flaps is a sign of a loose link or incorrect rigging, and in flight it can turn into an asymmetry that makes the airplane roll."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "PHAK", "loc": "Chapter 6"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 2"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

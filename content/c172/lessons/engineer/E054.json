@@ -17,21 +17,33 @@
   "أن يصف قفل أدوات التحكم، وما يقفله وما لا يقفله، ولماذا يحمل علماً.",
   "أن يطبّق فحص الحرية والاتجاه الصحيح بعد إزالة القفل وقبل كل إعادة إلى الخدمة."
  ],
+ "objectives_en": [
+  "Explain how the control column of the Cessna 172 converts wheel rotation into aileron movement, and push and pull into elevator movement.",
+  "List the control column inspection points: free play, the bearings, cracks, and the wires that run to the wheel switches.",
+  "Describe the control lock, what it locks and what it does not, and why it carries a flag.",
+  "Apply the free and correct check after removing the lock and before every return to service."
+ ],
  "summary_ar": "عمود التحكم وقفل أدوات التحكم في سيسنا 172: كيف تنتقل حركة العجلة إلى الجنيحين ودفة الارتفاع، وما يفحصه المهندس في العمود، وما يقفله القفل الداخلي وما لا يقفله، ولماذا تبدأ السلامة بإزالته وفحص الحرية والاتجاه.",
+ "summary_en": "The control column and the control lock of the Cessna 172: how wheel movement reaches the ailerons and the elevator, what the engineer inspects in the column, what the internal lock locks and what it does not, and why safety starts with removing it and checking freedom and direction.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "تقارير الحوادث في العالم فيها طائرات حاولت الإقلاع وقفل أدوات التحكم (Control lock, ATA 27) ما زال في مكانه، فلم يستطع الطيار رفع الأنف. وفي جهة أخرى ذكر بحث سابق، قيد التحقق، نشرة أسترالية (AWB 27-4، 2003) توصي بفحص نير التحكم (Control yoke)، وهو الجزء خلف اللوحة الذي يحمل أنبوبي العجلتين ويحرك كابلات دفة الارتفاع، بحثاً عن تآكل داخلي من رطوبة محبوسة، في الطائرات المذكورة أرقامها في نشرة الصانع الخاصة به. القطعتان صغيرتان، لكن كل حركة تحكم يبدأها الطيار تمر عبرهما."
+   "heading_en": "Why it matters",
+   "text": "تقارير الحوادث في العالم فيها طائرات حاولت الإقلاع وقفل أدوات التحكم (Control lock, ATA 27) ما زال في مكانه، فلم يستطع الطيار رفع الأنف. وفي جهة أخرى ذكر بحث سابق، قيد التحقق، نشرة أسترالية (AWB 27-4، 2003) توصي بفحص نير التحكم (Control yoke)، وهو الجزء خلف اللوحة الذي يحمل أنبوبي العجلتين ويحرك كابلات دفة الارتفاع، بحثاً عن تآكل داخلي من رطوبة محبوسة، في الطائرات المذكورة أرقامها في نشرة الصانع الخاصة به. القطعتان صغيرتان، لكن كل حركة تحكم يبدأها الطيار تمر عبرهما.",
+   "text_en": "Accident reports from around the world include airplanes that attempted takeoff with the control lock (ATA 27) still in place, and the pilot could not raise the nose. Separately, earlier research that is still being verified cited an Australian bulletin (AWB 27-4, 2003) recommending inspection of the control yoke, the part behind the instrument panel that carries the tubes of the two wheels and moves the elevator cables, for internal corrosion from trapped moisture, on the airplanes whose serial numbers are listed in the manufacturer's bulletin on it. Both parts are small, but every control input the pilot makes passes through them."
   },
   {
    "type": "text",
    "heading": "عمود التحكم",
-   "text": "أمام كل مقعد أمامي عجلة تحكم مثبتة على أنبوب يدخل في اللوحة ويتحرك داخل محامل. نسمي هذه المجموعة عمود التحكم (Control column, ATA 27). للعمود حركتان مستقلتان:\n\nالدوران: إدارة العجلة تدير الأنبوب، وخلف اللوحة آلية تحوّل الدوران إلى سحب في كابلات الجنيحين. يذكر بحث سابق أن هذه الآلية في 172 تعتمد سلاسل وتروساً مسننة؛ تحقق من ذلك في دليل الصيانة لطرازك.\n\nالدفع والسحب: الأنبوب ينزلق إلى الأمام والخلف، ويحرك في الأسفل ذراعاً أو أنبوب التواء (Torque tube, ATA 27) متصلاً بكابلات دفة الارتفاع.\n\nالعجلتان مربوطتان معاً فتتحركان سوية. وعلى عجلة الطيار مفاتيح كهربائية، منها مفتاح الإرسال (Push-to-talk switch, ATA 23) وزر فصل الطيار الآلي (Autopilot, ATA 22) والموازنة، فتمر أسلاكها مع العمود المتحرك."
+   "heading_en": "The control column",
+   "text": "أمام كل مقعد أمامي عجلة تحكم مثبتة على أنبوب يدخل في اللوحة ويتحرك داخل محامل. نسمي هذه المجموعة عمود التحكم (Control column, ATA 27). للعمود حركتان مستقلتان:\n\nالدوران: إدارة العجلة تدير الأنبوب، وخلف اللوحة آلية تحوّل الدوران إلى سحب في كابلات الجنيحين. يذكر بحث سابق أن هذه الآلية في 172 تعتمد سلاسل وتروساً مسننة؛ تحقق من ذلك في دليل الصيانة لطرازك.\n\nالدفع والسحب: الأنبوب ينزلق إلى الأمام والخلف، ويحرك في الأسفل ذراعاً أو أنبوب التواء (Torque tube, ATA 27) متصلاً بكابلات دفة الارتفاع.\n\nالعجلتان مربوطتان معاً فتتحركان سوية. وعلى عجلة الطيار مفاتيح كهربائية، منها مفتاح الإرسال (Push-to-talk switch, ATA 23) وزر فصل الطيار الآلي (Autopilot, ATA 22) والموازنة، فتمر أسلاكها مع العمود المتحرك.",
+   "text_en": "In front of each front seat is a control wheel mounted on a tube that enters the instrument panel and moves inside bearings. We call this assembly the control column (ATA 27). The column has two independent movements:\n\nRotation: turning the wheel turns the tube, and behind the panel a mechanism converts the rotation into a pull on the aileron cables. Earlier research says that in the 172 this mechanism uses chains and sprockets; verify this in the maintenance manual for your model.\n\nPush and pull: the tube slides forward and aft, and at its lower end it moves an arm or a torque tube (ATA 27) connected to the elevator cables.\n\nThe two wheels are linked, so they move together. The pilot's wheel carries electrical switches, including the push-to-talk switch (ATA 23) and the autopilot (ATA 22) and trim disconnect button, so their wires run with the moving column."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: عجلة التحكم وقفل أدوات التحكم",
+   "label_en": "Show on the airplane: the control wheel and the control lock",
    "parts": [
     "control_wheel",
     "control_lock"
@@ -41,6 +53,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم ومفاتيحها ومفتاح الإشعال",
+   "label_en": "Show in the cockpit: the control wheel, its switches and the ignition switch",
    "panel": "nxi",
    "hotspots": [
     "control_wheel",
@@ -52,6 +65,7 @@
   {
    "type": "steps",
    "title": "نقاط فحص عمود التحكم",
+   "title_en": "Control column inspection points",
    "items": [
     "حرّك العجلة دوراناً ودفعاً وسحباً بين النهايات: الحركة ناعمة بلا احتكاك ولا نقاط تعلق، والعجلتان تتحركان معاً.",
     "أمسك العجلة في الوسط وحرّكها برفق في كل اتجاه بحثاً عن ارتخاء (Free play, ATA 27) زائد في المحامل أو الوصلات.",
@@ -59,33 +73,51 @@
     "من خلف اللوحة حيث يمكن الوصول: افحص نقاط التثبيت واللحامات والوصلات بحثاً عن التشققات، وافحص السلاسل والتروس إن وُجدت.",
     "تأكد أن أسلاك مفاتيح العجلة لا تحتك ولا تُشد عند الحركة الكاملة.",
     "افحص النير من الداخل والخارج بحثاً عن التآكل حسب نشرة الصانع إن انطبقت على رقم طائرتك، وطبّق نشرات الصانع وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
+   ],
+   "items_en": [
+    "Move the wheel in rotation and in push and pull between its stops: the movement is smooth, with no friction or binding points, and both wheels move together.",
+    "Hold the wheel in the center and gently move it in every direction, looking for excessive free play (ATA 27) in the bearings or the linkages.",
+    "Inspect the tube where it enters the panel: chafing marks, deep scratches or corrosion.",
+    "From behind the panel, where it can be reached: inspect the attachment points, welds and joints for cracks, and inspect the chains and sprockets if fitted.",
+    "Make sure the wires of the wheel switches do not chafe or get pulled tight at full travel.",
+    "Inspect the yoke inside and out for corrosion according to the manufacturer's bulletin if it applies to your airplane's number, and apply the manufacturer's bulletins and the airworthiness directives that apply to your airplane's serial number."
    ]
   },
   {
    "type": "text",
    "heading": "قفل أدوات التحكم",
-   "text": "الريح القوية تضرب الأسطح على مصدّاتها حين تكون الطائرة واقفة، فتتلف المصدّات والمفصلات. يصف دليل المعلومات قفلاً بسيطاً: قضيب فولاذي مشكّل يحمل علماً أحمر. يُدخل القضيب في ثقبين متطابقين، أحدهما في أنبوب عجلة الطيار والآخر في الإطار المثبت على اللوحة، فيقفل الدوران والدفع والسحب معاً.\n\nالقفل الداخلي يمسك الجنيحين ودفة الارتفاع فقط. دفة الاتجاه لا تُقفل به؛ في الرياح القوية يُركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) الخارجي. أما العلم فوظيفته أن يُرى: يحمل تحذيراً بإزالة القفل قبل تشغيل المحرك، ويُوضع بحيث يلفت نظر الطيار عند مفتاح الإشعال."
+   "heading_en": "The control lock",
+   "text": "الريح القوية تضرب الأسطح على مصدّاتها حين تكون الطائرة واقفة، فتتلف المصدّات والمفصلات. يصف دليل المعلومات قفلاً بسيطاً: قضيب فولاذي مشكّل يحمل علماً أحمر. يُدخل القضيب في ثقبين متطابقين، أحدهما في أنبوب عجلة الطيار والآخر في الإطار المثبت على اللوحة، فيقفل الدوران والدفع والسحب معاً.\n\nالقفل الداخلي يمسك الجنيحين ودفة الارتفاع فقط. دفة الاتجاه لا تُقفل به؛ في الرياح القوية يُركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) الخارجي. أما العلم فوظيفته أن يُرى: يحمل تحذيراً بإزالة القفل قبل تشغيل المحرك، ويُوضع بحيث يلفت نظر الطيار عند مفتاح الإشعال.",
+   "text_en": "Strong wind slams the surfaces against their stops while the airplane is parked, damaging the stops and the hinges. The Information Manual describes a simple lock: a shaped steel rod carrying a red flag. The rod is inserted through two aligned holes, one in the tube of the pilot's control wheel and the other in the frame fixed to the panel, locking rotation and push-pull together.\n\nThe internal lock holds only the ailerons and the elevator. The rudder is not locked by it; in strong winds, the external rudder gust lock (ATA 10) is installed. As for the flag, its job is to be seen: it carries a warning to remove the lock before starting the engine, and it is placed so that it catches the pilot's eye at the ignition switch."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "القفل يُزال، ثم يُفحص التحكم",
-   "text": "لا تشغّل المحرك والقفل مركّب، ولا تُعِد الطائرة إلى الخدمة قبل التأكد من إزالته. بعد إزالة القفل، وبعد أي صيانة في نظام التحكم، نفّذ فحص الحرية والاتجاه الصحيح (Free and correct check, ATA 27): كل أداة تتحرك إلى نهايتيها بحرية، وكل سطح يتحرك في الاتجاه الصحيح. هذا الفحص يكشف القفل المنسي والسطح المعكوس معاً."
+   "title_en": "Remove the lock, then check the controls",
+   "text": "لا تشغّل المحرك والقفل مركّب، ولا تُعِد الطائرة إلى الخدمة قبل التأكد من إزالته. بعد إزالة القفل، وبعد أي صيانة في نظام التحكم، نفّذ فحص الحرية والاتجاه الصحيح (Free and correct check, ATA 27): كل أداة تتحرك إلى نهايتيها بحرية، وكل سطح يتحرك في الاتجاه الصحيح. هذا الفحص يكشف القفل المنسي والسطح المعكوس معاً.",
+   "text_en": "Do not start the engine with the lock installed, and do not return the airplane to service before making sure it has been removed. After removing the lock, and after any maintenance on the control system, perform the free and correct check (ATA 27): every control moves freely to both ends of its travel, and every surface moves in the correct direction. This check catches both a forgotten lock and a reversed surface."
   },
   {
    "type": "text",
    "heading": "فحص القفل نفسه",
-   "text": "القفل قطعة من الطائرة تُفحص أيضاً: القضيب مستقيم غير منحنٍ، والعلم موجود وكتابته مقروءة، والثقبان في الأنبوب والإطار غير متسعين. الثقب المتسع يسمح للأسطح بالتحرك والضرب رغم القفل. والقفل البديل غير الأصلي قد لا يمسك الأسطح في الوضع الصحيح."
+   "heading_en": "Inspecting the lock itself",
+   "text": "القفل قطعة من الطائرة تُفحص أيضاً: القضيب مستقيم غير منحنٍ، والعلم موجود وكتابته مقروءة، والثقبان في الأنبوب والإطار غير متسعين. الثقب المتسع يسمح للأسطح بالتحرك والضرب رغم القفل. والقفل البديل غير الأصلي قد لا يمسك الأسطح في الوضع الصحيح.",
+   "text_en": "The lock is a part of the airplane and is inspected too: the rod is straight, not bent; the flag is present and its lettering is legible; and the two holes in the tube and the frame are not elongated. An elongated hole lets the surfaces move and slam despite the lock. A non-original substitute lock may not hold the surfaces in the correct position."
   },
   {
    "type": "check",
    "q_ar": "عاصفة متوقعة الليلة والطائرة مربوطة في الساحة والقفل الداخلي مركّب. هل تكفي هذه الحماية؟",
-   "a_ar": "لا. القفل الداخلي لا يقفل دفة الاتجاه، فيُضاف قفل الدفة الخارجي، مع ربط الطائرة بالأرض وحواجز العجلات حسب الدليل."
+   "q_en": "A storm is expected tonight, the airplane is tied down on the ramp, and the internal lock is installed. Is this protection enough?",
+   "a_ar": "لا. القفل الداخلي لا يقفل دفة الاتجاه، فيُضاف قفل الدفة الخارجي، مع ربط الطائرة بالأرض وحواجز العجلات حسب الدليل.",
+   "a_en": "No. The internal lock does not lock the rudder, so the external rudder lock is added, together with the tie-downs and wheel chocks according to the manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "عمود التحكم يحمل حركتين: الدوران للجنيحين، والدفع والسحب لدفة الارتفاع. افحص ارتخاءه ومحامله وتشققاته وأسلاك مفاتيحه، وطبّق النشرات التي تنطبق. قفل أدوات التحكم يحمي الجنيحين ودفة الارتفاع من الريح، لا الدفة، ويُزال دائماً قبل التشغيل، ويتبعه فحص الحرية والاتجاه الصحيح (Free and correct control check)."
+   "heading_en": "Summary",
+   "text": "عمود التحكم يحمل حركتين: الدوران للجنيحين، والدفع والسحب لدفة الارتفاع. افحص ارتخاءه ومحامله وتشققاته وأسلاك مفاتيحه، وطبّق النشرات التي تنطبق. قفل أدوات التحكم يحمي الجنيحين ودفة الارتفاع من الريح، لا الدفة، ويُزال دائماً قبل التشغيل، ويتبعه فحص الحرية والاتجاه الصحيح (Free and correct control check).",
+   "text_en": "The control column carries two movements: rotation for the ailerons, and push and pull for the elevator. Inspect its free play, bearings, cracks and switch wiring, and apply the bulletins that apply. The control lock protects the ailerons and the elevator from the wind, not the rudder; it is always removed before starting, and it is followed by the free and correct control check."
   }
  ],
  "key_terms": [
@@ -117,47 +149,79 @@
  "quiz": [
   {
    "q_ar": "ماذا يقفل قفل أدوات التحكم الداخلي في سيسنا 172؟",
+   "q_en": "What does the internal control lock lock in the Cessna 172?",
    "choices_ar": [
     "دفة الاتجاه فقط",
     "القلابات والجنيحين",
     "كل الأسطح بما فيها الدفة",
     "الجنيحين ودفة الارتفاع"
    ],
+   "choices_en": [
+    "Only the rudder",
+    "The flaps and the ailerons",
+    "All surfaces, including the rudder",
+    "The ailerons and the elevator"
+   ],
    "answer": 3,
-   "explain_ar": "القفل يمسك أنبوب العجلة فيقفل الدوران (الجنيحين) والدفع والسحب (دفة الارتفاع). الدفة تحتاج قفلاً خارجياً."
+   "explain_ar": "القفل يمسك أنبوب العجلة فيقفل الدوران (الجنيحين) والدفع والسحب (دفة الارتفاع). الدفة تحتاج قفلاً خارجياً.",
+   "explain_en": "The lock holds the wheel tube, so it locks rotation (the ailerons) and push and pull (the elevator). The rudder needs an external lock."
   },
   {
    "q_ar": "دفع الطيار العجلة وسحبها. أي سطح يتحرك؟",
+   "q_en": "The pilot pushed and pulled the wheel. Which surface moves?",
    "choices_ar": [
     "دفة الارتفاع",
     "الجنيحان",
     "دفة الاتجاه",
     "لسان موازنة الجنيح"
    ],
+   "choices_en": [
+    "The elevator",
+    "The ailerons",
+    "The rudder",
+    "The aileron trim tab"
+   ],
    "answer": 0,
-   "explain_ar": "الدفع والسحب يحركان كابلات دفة الارتفاع، أما الدوران فيحرك الجنيحين."
+   "explain_ar": "الدفع والسحب يحركان كابلات دفة الارتفاع، أما الدوران فيحرك الجنيحين.",
+   "explain_en": "Push and pull move the elevator cables, while rotation moves the ailerons."
   },
   {
    "q_ar": "وجدت أن الثقب في الإطار الذي يدخله القفل متسع بوضوح. ما المشكلة؟",
+   "q_en": "You found that the hole in the frame that the lock goes into is clearly elongated. What is the problem?",
    "choices_ar": [
     "لا مشكلة لأن العلم ظاهر",
     "يصبح القفل صعب الإزالة فقط",
     "تستطيع الأسطح أن تتحرك وتضرب مصدّاتها رغم تركيب القفل",
     "يقفل القفل دفة الاتجاه أيضاً"
    ],
+   "choices_en": [
+    "No problem, because the flag is visible",
+    "Only that the lock becomes hard to remove",
+    "The surfaces can move and hit their stops even with the lock installed",
+    "The lock also locks the rudder"
+   ],
    "answer": 2,
-   "explain_ar": "الثقب المتسع يترك حركة للعمود، فتتحرك الأسطح مع الريح وتضرب المصدّات والمفصلات."
+   "explain_ar": "الثقب المتسع يترك حركة للعمود، فتتحرك الأسطح مع الريح وتضرب المصدّات والمفصلات.",
+   "explain_en": "An elongated hole leaves the column free to move, so the surfaces move with the wind and hit the stops and hinges."
   },
   {
    "q_ar": "ما الفحص الذي يكشف القفل المنسي والسطح المعكوس معاً؟",
+   "q_en": "Which check catches both a forgotten lock and a reversed surface?",
    "choices_ar": [
     "فحص ضغط الإطارات",
     "فحص الحرية والاتجاه الصحيح لأدوات التحكم",
     "فحص المغانيط",
     "قراءة عداد الساعات"
    ],
+   "choices_en": [
+    "The tire pressure check",
+    "The free and correct check of the controls",
+    "The magneto check",
+    "Reading the hour meter"
+   ],
    "answer": 1,
-   "explain_ar": "تحريك كل أداة إلى نهايتيها ومراقبة اتجاه السطح يكشف أي عائق، ومنه القفل، وأي تركيب معكوس."
+   "explain_ar": "تحريك كل أداة إلى نهايتيها ومراقبة اتجاه السطح يكشف أي عائق، ومنه القفل، وأي تركيب معكوس.",
+   "explain_en": "Moving every control to both ends of its travel and watching the direction of the surface reveals any obstruction, the lock included, and any reversed installation."
   }
  ],
  "sources": [

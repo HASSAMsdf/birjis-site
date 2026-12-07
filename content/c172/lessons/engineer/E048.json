@@ -18,36 +18,53 @@
   "أن يصف مسار التحكم من عجلة التحكم إلى الجنيح في سيسنا 172 بعناصره الرئيسية.",
   "أن يطبّق نقاط فحص الجنيح ومفصلاته ومسار تحكمه في الفحص الدوري."
  ],
+ "objectives_en": [
+  "Explain how the two ailerons roll the airplane about its longitudinal axis and why they move in opposite directions.",
+  "Explain adverse yaw and the design methods that reduce it, such as differential ailerons and the Frise-type aileron.",
+  "Describe the control run from the control wheel to the aileron in the Cessna 172 and its main elements.",
+  "Apply the inspection points for the aileron, its hinges and its control run during periodic inspection."
+ ],
  "summary_ar": "الجنيحان في سيسنا 172: كيف يولّدان الدوران حول المحور الطولي، ولماذا يسبب ذلك انعراجاً معاكساً وكيف يقلله التصميم، ومسار الكابلات والأذرع من عجلة التحكم إلى السطح، وما يفحصه المهندس في المفصلات والموازنة والحركة.",
+ "summary_en": "The ailerons of the Cessna 172: how they produce roll about the longitudinal axis, why this causes adverse yaw and how the design reduces it, the run of cables and bellcranks from the control wheel to the surface, and what the engineer inspects in the hinges, the balance and the movement.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "طيار يبلّغ بعد رحلة أن الطائرة «تميل يساراً» ويحتاج إلى ضغط مستمر على العجلة ليبقي الجناحين مستويين. قد يكون السبب وقوداً غير متوازن، أو جنيحاً مضبوطاً بغير موضعه المحايد، أو قلابة لا تعود كاملة. المهندس الذي يعرف كيف يعمل الجنيح (Aileron, ATA 27) يعرف من أين يبدأ."
+   "heading_en": "Why it matters",
+   "text": "طيار يبلّغ بعد رحلة أن الطائرة «تميل يساراً» ويحتاج إلى ضغط مستمر على العجلة ليبقي الجناحين مستويين. قد يكون السبب وقوداً غير متوازن، أو جنيحاً مضبوطاً بغير موضعه المحايد، أو قلابة لا تعود كاملة. المهندس الذي يعرف كيف يعمل الجنيح (Aileron, ATA 27) يعرف من أين يبدأ.",
+   "text_en": "After a flight, a pilot reports that the airplane is \"left-wing heavy\" and needs constant pressure on the wheel to keep the wings level. The cause may be unbalanced fuel, an aileron rigged away from its neutral position, or a flap that does not fully retract. An engineer who knows how the aileron (ATA 27) works knows where to start."
   },
   {
    "type": "text",
    "heading": "كيف يعمل الجنيح",
-   "text": "يقع الجنيحان على الحافة الخلفية للجناحين قرب الطرفين. حين يدير الطيار العجلة يميناً يرتفع الجنيح الأيمن وينخفض الأيسر. الجنيح المنخفض يزيد انحناء المقطع الانسيابي فيزيد الرفع على الجناح الأيسر، والمرتفع ينقصه على الأيمن، فتدور الطائرة إلى اليمين حول محورها الطولي.\n\nيشرح كتيب معارف الطيار في فصله السادس أثراً جانبياً لذلك: الجناح الذي يرتفع رفعه يولّد أيضاً مقاومة مستحثة (Induced drag) أكبر، فيتأخر إلى الخلف ويدير أنف الطائرة عكس اتجاه الانعطاف. هذا هو الانعراج المعاكس (Adverse yaw)، ويصححه الطيار بدفة الاتجاه ليبقى الطيران متناسقاً."
+   "heading_en": "How the aileron works",
+   "text": "يقع الجنيحان على الحافة الخلفية للجناحين قرب الطرفين. حين يدير الطيار العجلة يميناً يرتفع الجنيح الأيمن وينخفض الأيسر. الجنيح المنخفض يزيد انحناء المقطع الانسيابي فيزيد الرفع على الجناح الأيسر، والمرتفع ينقصه على الأيمن، فتدور الطائرة إلى اليمين حول محورها الطولي.\n\nيشرح كتيب معارف الطيار في فصله السادس أثراً جانبياً لذلك: الجناح الذي يرتفع رفعه يولّد أيضاً مقاومة مستحثة (Induced drag) أكبر، فيتأخر إلى الخلف ويدير أنف الطائرة عكس اتجاه الانعطاف. هذا هو الانعراج المعاكس (Adverse yaw)، ويصححه الطيار بدفة الاتجاه ليبقى الطيران متناسقاً.",
+   "text_en": "The two ailerons sit on the trailing edges of the wings, near the tips. When the pilot turns the wheel to the right, the right aileron rises and the left one goes down. The lowered aileron increases the camber of the airfoil and so increases lift on the left wing; the raised one reduces lift on the right wing, so the airplane rolls to the right about its longitudinal axis.\n\nThe sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains a side effect of this: the wing whose lift increases also produces more induced drag, so it lags back and turns the airplane's nose opposite to the direction of the turn. This is adverse yaw, and the pilot corrects it with the rudder to keep the flight coordinated."
   },
   {
    "type": "diagram",
    "diagram": "control_surfaces",
-   "caption": "أسطح التحكم الرئيسية: الجنيحان للدوران حول المحور الطولي، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج."
+   "caption": "أسطح التحكم الرئيسية: الجنيحان للدوران حول المحور الطولي، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج.",
+   "caption_en": "The primary control surfaces: the ailerons for roll about the longitudinal axis, the elevator for pitch, and the rudder for yaw."
   },
   {
    "type": "text",
    "heading": "تقليل الانعراج المعاكس بالتصميم",
-   "text": "يذكر الكتيب نفسه عدة حلول. الجنيحات التفاضلية (Differential ailerons, ATA 27): الجنيح الصاعد يتحرك زاوية أكبر من النازل، فتزيد المقاومة على الجناح النازل وتوازن جزءاً من الانعراج. وجنيح فرايز (Frise-type aileron, ATA 27): مفصلته موضوعة بحيث تبرز حافته الأمامية تحت الجناح حين يرتفع، فتولّد مقاومة إضافية في الجهة الصحيحة. وفي بعض الطائرات يُربط الجنيحان بدفة الاتجاه بنوابض.\n\nأي هذه الحلول تستعمله طائرتك بالضبط، وما مدى حركة كل جنيح صعوداً ونزولاً، تحدده صحيفة بيانات شهادة النوع ودليل الصيانة. لا تفترض أن الجنيحين يتحركان بزاويتين متساويتين، فهذا قد يكون مقصوداً في التصميم."
+   "heading_en": "Reducing adverse yaw by design",
+   "text": "يذكر الكتيب نفسه عدة حلول. الجنيحات التفاضلية (Differential ailerons, ATA 27): الجنيح الصاعد يتحرك زاوية أكبر من النازل، فتزيد المقاومة على الجناح النازل وتوازن جزءاً من الانعراج. وجنيح فرايز (Frise-type aileron, ATA 27): مفصلته موضوعة بحيث تبرز حافته الأمامية تحت الجناح حين يرتفع، فتولّد مقاومة إضافية في الجهة الصحيحة. وفي بعض الطائرات يُربط الجنيحان بدفة الاتجاه بنوابض.\n\nأي هذه الحلول تستعمله طائرتك بالضبط، وما مدى حركة كل جنيح صعوداً ونزولاً، تحدده صحيفة بيانات شهادة النوع ودليل الصيانة. لا تفترض أن الجنيحين يتحركان بزاويتين متساويتين، فهذا قد يكون مقصوداً في التصميم.",
+   "text_en": "The same handbook mentions several solutions. Differential ailerons (ATA 27): the up-going aileron moves through a larger angle than the down-going one, which increases drag on the descending wing and offsets part of the yaw. The Frise-type aileron (ATA 27): its hinge is placed so that its leading edge protrudes below the wing when the aileron rises, producing extra drag on the correct side. In some airplanes, the ailerons are interconnected with the rudder by springs.\n\nExactly which of these solutions your airplane uses, and how far each aileron travels up and down, is set by the type certificate data sheet and the maintenance manual. Do not assume that the two ailerons move through equal angles; a difference may be intentional in the design."
   },
   {
    "type": "text",
    "heading": "المسار في سيسنا 172",
-   "text": "حركة الدوران في عجلة التحكم تنتقل إلى كابلات تنزل وتمر على بكرات خلف اللوحة، ثم تصعد عبر جانب المقصورة إلى الجناح. في كل جناح ذراع زاوي (Bellcrank, ATA 27) قرب الجنيح يحوّل حركة الكابل إلى دفع وسحب لقضيب متصل بقرن الجنيح. ويربط بين الذراعين الزاويين في الجناحين كابل الموازنة الرابط (Balance cable, ATA 27) فيكتمل الحلقة: حين يسحب الكابل المباشر أحد الجنيحين، يحرك كابل الموازنة الجنيح الآخر في الاتجاه المعاكس.\n\nيُعلَّق الجنيح على مفصلات مثبتة في العارضة الخلفية للجناح، وقد يحمل ثقل موازنة (Balance weight, ATA 55) أمام خط المفصلة لمقاومة الرفرفة (Flutter, ATA 55)."
+   "heading_en": "The control run in the Cessna 172",
+   "text": "حركة الدوران في عجلة التحكم تنتقل إلى كابلات تنزل وتمر على بكرات خلف اللوحة، ثم تصعد عبر جانب المقصورة إلى الجناح. في كل جناح ذراع زاوي (Bellcrank, ATA 27) قرب الجنيح يحوّل حركة الكابل إلى دفع وسحب لقضيب متصل بقرن الجنيح. ويربط بين الذراعين الزاويين في الجناحين كابل الموازنة الرابط (Balance cable, ATA 27) فيكتمل الحلقة: حين يسحب الكابل المباشر أحد الجنيحين، يحرك كابل الموازنة الجنيح الآخر في الاتجاه المعاكس.\n\nيُعلَّق الجنيح على مفصلات مثبتة في العارضة الخلفية للجناح، وقد يحمل ثقل موازنة (Balance weight, ATA 55) أمام خط المفصلة لمقاومة الرفرفة (Flutter, ATA 55).",
+   "text_en": "Rotation of the control wheel is passed to cables that run down over pulleys behind the instrument panel, then up along the side of the cabin to the wing. In each wing, a bellcrank (ATA 27) near the aileron converts cable movement into the push and pull of a rod connected to the aileron horn. A balance cable (ATA 27) connects the two wing bellcranks and completes the loop: when the direct cable pulls one aileron, the balance cable moves the other aileron in the opposite direction.\n\nThe aileron hangs on hinges attached to the rear spar of the wing, and it may carry a balance weight (ATA 55) ahead of the hinge line to resist flutter (ATA 55)."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيح ومسار تحكمه من عجلة التحكم",
+   "label_en": "Show on the airplane: the aileron and its control run from the control wheel",
    "parts": [
     "aileron",
     "control_wheel",
@@ -59,6 +76,7 @@
   {
    "type": "steps",
    "title": "نقاط الفحص في الفحص الدوري",
+   "title_en": "Inspection points during periodic inspection",
    "items": [
     "حرّك العجلة إلى نهايتيها وراقب الجنيحين: حركة ناعمة، والاتجاه صحيح، وكلاهما يصل إلى مصدّه.",
     "أمسك الجنيح وهو في الوضع المحايد وحاول تحريكه برفق صعوداً ونزولاً وعلى طول المفصلة بحثاً عن ارتخاء (Free play, ATA 27) في المفصلات أو الوصلات.",
@@ -67,28 +85,45 @@
     "افتح ألواح الوصول وافحص الذراع الزاوي والقضيب: لا تشققات، ولا ارتخاء في المحامل، وثقب الفحص في الطرف الملولب مغطى.",
     "تأكد أن كابل الموازنة داخل مجاري بكراته ولا يحتك بالهيكل.",
     "مع العجلة في الوسط، قارن موضع الجنيحين بالقلابات المرفوعة وبطرف الجناح؛ أي اختلاف واضح يحال إلى إجراء الضبط في دليل الصيانة."
+   ],
+   "items_en": [
+    "Move the wheel to both ends of its travel and watch the ailerons: smooth movement, correct direction, and both reach their stops.",
+    "With the aileron in neutral, hold it and gently try to move it up and down and along the hinge, looking for free play (ATA 27) in the hinges or the linkages.",
+    "Inspect the hinges and their bolts, the safety wire and the cotter pins, and look for fretting corrosion around the attachment points.",
+    "Inspect the aileron skin for dents and cracks, especially near the trailing edge and the control horns.",
+    "Open the access panels and inspect the bellcrank and the rod: no cracks, no looseness in the bearings, and the inspection hole at the threaded end is covered.",
+    "Make sure the balance cable sits in the grooves of its pulleys and does not rub against the structure.",
+    "With the wheel centered, compare the position of both ailerons with the retracted flaps and with the wingtip; any obvious difference is referred to the rigging procedure in the maintenance manual."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الارتخاء والرفرفة",
-   "text": "الارتخاء الزائد في مفصلات الجنيح أو وصلاته، أو طلاء جديد لم تُفحص بعده الموازنة، قد يسمح بالرفرفة، وهي اهتزاز يتضخم بسرعة وقد يدمر السطح في الجو. لا تقبل ارتخاءً لا تعرف حده، وارجع إلى حدود دليل الصيانة المعتمد."
+   "title_en": "Free play and flutter",
+   "text": "الارتخاء الزائد في مفصلات الجنيح أو وصلاته، أو طلاء جديد لم تُفحص بعده الموازنة، قد يسمح بالرفرفة، وهي اهتزاز يتضخم بسرعة وقد يدمر السطح في الجو. لا تقبل ارتخاءً لا تعرف حده، وارجع إلى حدود دليل الصيانة المعتمد.",
+   "text_en": "Excessive free play in the aileron hinges or linkages, or new paint after which the balance has not been checked, may allow flutter: a vibration that grows rapidly and can destroy the surface in flight. Do not accept free play whose limit you do not know; refer to the limits in the approved maintenance manual."
   },
   {
    "type": "check",
    "q_ar": "بعد استبدال كابل الجنيح، أدار الفني العجلة يساراً فارتفع الجنيح الأيسر. هل الطائرة جاهزة؟",
-   "a_ar": "نعم من حيث الاتجاه: إدارة العجلة يساراً ترفع الجنيح الأيسر وتخفض الأيمن. لكن يبقى فحص الشد والمدى والمصدّات وتأمين الوصلات حسب الدليل."
+   "q_en": "After replacing an aileron cable, the technician turned the wheel to the left and the left aileron rose. Is the airplane ready?",
+   "a_ar": "نعم من حيث الاتجاه: إدارة العجلة يساراً ترفع الجنيح الأيسر وتخفض الأيمن. لكن يبقى فحص الشد والمدى والمصدّات وتأمين الوصلات حسب الدليل.",
+   "a_en": "Yes, as far as direction goes: turning the wheel to the left raises the left aileron and lowers the right one. But the tension, travel, stops and the securing of the connections still have to be checked according to the manual."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تصحيح ميلان الطائرة بثني لسان أو بتعديل كابل دون البحث عن السبب، كعدم تساوي الوقود.\n\nثانياً: اعتبار الفرق بين حركة الجنيح الصاعد والنازل عيباً، وقد يكون من التصميم.\n\nثالثاً: فحص الجنيح من الخارج فقط ونسيان الذراع الزاوي وكابل الموازنة داخل الجناح."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تصحيح ميلان الطائرة بثني لسان أو بتعديل كابل دون البحث عن السبب، كعدم تساوي الوقود.\n\nثانياً: اعتبار الفرق بين حركة الجنيح الصاعد والنازل عيباً، وقد يكون من التصميم.\n\nثالثاً: فحص الجنيح من الخارج فقط ونسيان الذراع الزاوي وكابل الموازنة داخل الجناح.",
+   "text_en": "First: correcting the airplane's rolling tendency by bending a tab or adjusting a cable without looking for the cause, such as uneven fuel.\n\nSecond: treating the difference between up-going and down-going aileron travel as a defect, when it may be part of the design.\n\nThird: inspecting the aileron only from the outside and forgetting the bellcrank and the balance cable inside the wing."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الجنيحان يتحركان في اتجاهين متعاكسين فيولّدان الدوران، ومعه انعراج معاكس يقلله التصميم ويصححه الطيار بالدفة. في 172 تصل الحركة بكابلات وأذرع زاوية وكابل موازنة رابط. الفحص يشمل الاتجاه والحرية والارتخاء والمفصلات والموازنة، والقيم كلها من الوثائق المعتمدة."
+   "heading_en": "Summary",
+   "text": "الجنيحان يتحركان في اتجاهين متعاكسين فيولّدان الدوران، ومعه انعراج معاكس يقلله التصميم ويصححه الطيار بالدفة. في 172 تصل الحركة بكابلات وأذرع زاوية وكابل موازنة رابط. الفحص يشمل الاتجاه والحرية والارتخاء والمفصلات والموازنة، والقيم كلها من الوثائق المعتمدة.",
+   "text_en": "The two ailerons move in opposite directions to produce roll, and with it adverse yaw, which the design reduces and the pilot corrects with the rudder. In the 172 the movement is carried by cables, bellcranks and an interconnecting balance cable. Inspection covers direction, freedom, free play, the hinges and the balance, and all values come from the approved documents."
   }
  ],
  "key_terms": [
@@ -120,47 +155,79 @@
  "quiz": [
   {
    "q_ar": "أدار الطيار العجلة يميناً. ماذا يحدث للجنيحين؟",
+   "q_en": "The pilot turned the wheel to the right. What happens to the ailerons?",
    "choices_ar": [
     "ينخفض الجنيحان معاً",
     "يرتفع الجنيح الأيسر وينخفض الأيمن",
     "يرتفع الجنيح الأيمن وينخفض الأيسر",
     "يتحرك الأيمن فقط والأيسر ثابت"
    ],
+   "choices_en": [
+    "Both ailerons go down together",
+    "The left aileron rises and the right one goes down",
+    "The right aileron rises and the left one goes down",
+    "Only the right one moves; the left one stays still"
+   ],
    "answer": 2,
-   "explain_ar": "للانعطاف يميناً يجب أن يقل الرفع على الجناح الأيمن ويزيد على الأيسر، فيرتفع الجنيح الأيمن وينخفض الأيسر."
+   "explain_ar": "للانعطاف يميناً يجب أن يقل الرفع على الجناح الأيمن ويزيد على الأيسر، فيرتفع الجنيح الأيمن وينخفض الأيسر.",
+   "explain_en": "To turn right, lift must decrease on the right wing and increase on the left, so the right aileron rises and the left one goes down."
   },
   {
    "q_ar": "ما سبب الانعراج المعاكس عند تحريك الجنيحين؟",
+   "q_en": "What causes adverse yaw when the ailerons are moved?",
    "choices_ar": [
     "زيادة المقاومة المستحثة على الجناح الذي يزداد رفعه",
     "عزم المروحة فقط",
     "ثقل الموازنة أمام خط المفصلة",
     "اختلاف ضغط الإطارين الرئيسيين"
    ],
+   "choices_en": [
+    "Increased induced drag on the wing whose lift increases",
+    "Propeller torque alone",
+    "The balance weight ahead of the hinge line",
+    "A difference in pressure between the two main tires"
+   ],
    "answer": 0,
-   "explain_ar": "الجناح الذي يرتفع رفعه يولّد مقاومة مستحثة أكبر فيتأخر، فيدور الأنف عكس اتجاه الانعطاف."
+   "explain_ar": "الجناح الذي يرتفع رفعه يولّد مقاومة مستحثة أكبر فيتأخر، فيدور الأنف عكس اتجاه الانعطاف.",
+   "explain_en": "The wing whose lift increases produces more induced drag and lags back, so the nose turns opposite to the direction of the turn."
   },
   {
    "q_ar": "ما فكرة الجنيحات التفاضلية؟",
+   "q_en": "What is the idea behind differential ailerons?",
    "choices_ar": [
     "يتحرك الجنيحان في الاتجاه نفسه",
     "يعمل جنيح واحد فقط في كل انعطاف",
     "تُحرَّك الجنيحات بمحرك كهربائي",
     "يتحرك الجنيح الصاعد زاوية أكبر من النازل"
    ],
+   "choices_en": [
+    "Both ailerons move in the same direction",
+    "Only one aileron works in each turn",
+    "The ailerons are moved by an electric motor",
+    "The up-going aileron moves through a larger angle than the down-going one"
+   ],
    "answer": 3,
-   "explain_ar": "الحركة الأكبر للجنيح الصاعد تزيد المقاومة على الجناح النازل فتوازن جزءاً من الانعراج المعاكس."
+   "explain_ar": "الحركة الأكبر للجنيح الصاعد تزيد المقاومة على الجناح النازل فتوازن جزءاً من الانعراج المعاكس.",
+   "explain_en": "The larger travel of the up-going aileron increases drag on the descending wing, offsetting part of the adverse yaw."
   },
   {
    "q_ar": "وجدت أن الجنيح الأيمن يرتفع زاوية أكبر مما ينخفض. ما التصرف الصحيح؟",
+   "q_en": "You find that the right aileron travels up through a larger angle than it travels down. What is the correct action?",
    "choices_ar": [
     "أعدّل الكابلات فوراً لتتساوى الزاويتان",
     "أقارن المدى المقاس بالقيم المعتمدة في الوثائق قبل أي حكم",
     "أعتبره عطلاً وأمنع الطيران",
     "أثني الحافة الخلفية للجنيح"
    ],
+   "choices_en": [
+    "I adjust the cables immediately so the two angles are equal",
+    "I compare the measured travel with the approved values in the documents before making any judgment",
+    "I treat it as a fault and ground the airplane",
+    "I bend the trailing edge of the aileron"
+   ],
    "answer": 1,
-   "explain_ar": "الفرق قد يكون من التصميم. الحكم يكون بمقارنة القياس بالمدى المعتمد في صحيفة البيانات ودليل الصيانة."
+   "explain_ar": "الفرق قد يكون من التصميم. الحكم يكون بمقارنة القياس بالمدى المعتمد في صحيفة البيانات ودليل الصيانة.",
+   "explain_en": "The difference may be part of the design. The judgment is made by comparing the measurement with the approved travel in the data sheet and the maintenance manual."
   }
  ],
  "sources": [
