@@ -108,7 +108,7 @@
     "Inspect the harness along its whole length: chafing, heat damage, sharp bends, the condition of the braid, the clamps and the routing.",
     "Inspect the harness terminals and their insulating sleeves for cracks, contamination and moisture, and clean them by the approved method.",
     "Test the harness insulation with a high-voltage harness tester if the manual calls for it.",
-    "Check the timing to the engine at the intervals the manufacturer specifies, and carry out the internal inspection of the points, cam, capacitor, distributor and impulse coupling according to its hours.",
+    "Check the timing to the engine at the intervals the manufacturer specifies, and carry out the internal inspection of the points, cam, capacitor, distributor and impulse coupling according to the magneto's hours in service.",
     "On the distributor block, look for carbon tracking (ATA 74): a thin dark line that leaks the spark to the wrong place."
    ]
   },
@@ -134,7 +134,7 @@
    "q_ar": "المحرك يعمل على R وعلى L دون أي هبوط في الدورات. هل هذه نتيجة ممتازة؟",
    "q_en": "The engine runs on R and on L with no RPM drop at all. Is this an excellent result?",
    "a_ar": "لا. غياب الهبوط يعني غالباً أن أحد المغناطيسين لا يُطفأ، كسلك أرضي مقطوع أو عطل في المفتاح، أو أن التوقيت متقدم. الطائرة لا تطير والمروحة خطرة حتى يُصلح.",
-   "a_en": "No. No drop usually means that one of the magnetos is not being shut off, for example a broken P-lead or a switch fault, or that the timing is advanced. The airplane does not fly, and the propeller is dangerous, until it is fixed."
+   "a_en": "No. No drop usually means that one of the magnetos is not being shut off, for example because of a broken P-lead or a faulty switch, or that the timing is advanced. The airplane must not fly, and the propeller is dangerous, until this is fixed."
   },
   {
    "type": "text",

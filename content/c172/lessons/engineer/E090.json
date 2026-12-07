@@ -32,14 +32,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "طيار يعود من رحلة قصيرة ويقول: «في الطائرة اهتزاز لم يكن أمس». قبل أيام نُعِّم حزّ في إحدى الشفرتين، واستُبدل مخروط متشقق. المروحة كتلة تدور بسرعة كبيرة، وأي فرق صغير بين جانبيها يتحول إلى قوة تهز المحرك كل دورة، فتتعب قاعدة المحرك والعادم والأغطية والأجهزة مع الوقت. في E089 تعلمت كيف تجد العيب؛ هنا نتعلم مبادئ معالجته وضبط المروحة بعده: التسوية، والتتبع، والموازنة، والمخروط. نعتمد كتاب فنيي صيانة المحركات (PP) في الفصل السابع، وAC 43.13-1B في الفصل الثامن، بكلماتنا. وكل حد رقمي في هذا الموضوع من بيانات صانع المروحة لطرازها، فلا ننقل هنا أي حد.",
-   "text_en": "A pilot returns from a short flight and says: \"There is a vibration in the airplane that wasn't there yesterday.\" A few days earlier a nick on one of the blades was blended, and a cracked spinner was replaced. The propeller is a mass turning at high speed, and any small difference between its two sides becomes a force that shakes the engine on every revolution, so the engine mount, the exhaust, the cowlings and the instruments fatigue over time. In E089 you learned how to find the defect; here we learn the principles of correcting it and adjusting the propeller afterward: dressing, track, balance and the spinner. We rely on the Aviation Maintenance Technician Handbook—Powerplant (PP), Chapter Seven, and AC 43.13-1B, Chapter Eight, in our own words. Every numerical limit on this subject comes from the propeller manufacturer's data for its model, so we do not quote any limit here."
+   "text_en": "A pilot returns from a short flight and says: \"There is a vibration in the airplane that wasn't there yesterday.\" A few days earlier a nick on one of the blades was blended, and a cracked spinner was replaced. The propeller is a mass turning at high speed, and any small difference between its two sides becomes a force that shakes the engine on every revolution, so the engine mount, the exhaust, the cowlings and the instruments fatigue over time. In lesson E089 you learned how to find the defect; here we learn the principles of correcting it and adjusting the propeller afterward: dressing, track, balance and the spinner. We rely on the Aviation Maintenance Technician Handbook—Powerplant (PP), Chapter Seven, and AC 43.13-1B, Chapter Eight, in our own words. Every numerical limit on this subject comes from the propeller manufacturer's data for its model, so we do not quote any limit here."
   },
   {
    "type": "text",
    "heading": "التسوية: إزالة أقل ما يمكن",
    "heading_en": "Dressing: remove as little as possible",
    "text": "تسوية الحزّ، أو التنعيم (Blending, ATA 61)، تعني إزالة معدن قليل حول العيب حتى يصبح تجويفاً ناعماً متدرجاً بلا زوايا حادة ولا خدوش عرضية، فيتوزع الإجهاد على مساحة أكبر بدل أن يتركز في قاع الحزّ. الفكرة أن تستبدل عيباً حاداً خطراً بتجويف واسع ضحل آمن.\n\nلكن لكل تسوية حدوداً: أين يُسمح بها على الشفرة، فالقرب من الجذر والطرف له قواعد خاصة؛ وكم عمقها؛ وكم يُسمح أن ينقص عرض الشفرة وسمكها؛ وكم يُسمح أن ينقص القطر الاسمي {{fact:prop.diameter}} بعد إصلاح الأطراف. هذه كلها من دليل صانع المروحة لطرازها، وما يتجاوزها يذهب إلى محطة إصلاح معتمدة (Repair station).",
-   "text_en": "Dressing a nick, or blending (ATA 61), means removing a little metal around the defect until it becomes a smooth, gradual cavity with no sharp corners and no cross scratches, so that the stress spreads over a larger area instead of concentrating at the bottom of the nick. The idea is to replace a sharp, dangerous defect with a wide, shallow, safe cavity.\n\nBut every dressing has limits: where on the blade it is allowed, since areas near the root and the tip have special rules; how deep it may go; how much the blade width and thickness may be reduced; and how much the nominal diameter of {{fact:prop.diameter}} may be reduced after tip repairs. All of these come from the propeller manufacturer's manual for its model, and anything beyond them goes to a certificated repair station."
+   "text_en": "Dressing a nick, or blending (ATA 61), means removing a little metal around the defect until it becomes a smooth, gently sloping depression with no sharp corners and no cross scratches, so that the stress spreads over a larger area instead of concentrating at the bottom of the nick. The idea is to replace a sharp, dangerous defect with a wide, shallow, safe depression.\n\nBut every dressing has limits: where on the blade it is allowed, since areas near the root and the tip have special rules; how deep it may go; how much the blade width and thickness may be reduced; and how much the nominal diameter of {{fact:prop.diameter}} may be reduced after tip repairs. All of these come from the propeller manufacturer's manual for its model, and anything beyond them goes to a certificated repair station."
   },
   {
    "type": "steps",
@@ -55,7 +55,7 @@
    ],
    "items_en": [
     "Measure the defect, locate it and compare it with the propeller manufacturer's limits; if it exceeds them, there is no dressing in the field.",
-    "Remove the metal by hand with a fine file, using strokes that run along the edge, until the bottom of the nick disappears and the cavity blends smoothly into the surrounding surface.",
+    "Remove the metal by hand with a fine file, using strokes that run along the edge, until the bottom of the nick disappears and the depression blends smoothly into the surrounding surface.",
     "Smooth it with fine abrasive paper, making the final strokes along the blade, not across it, because a cross scratch is the start of a new crack.",
     "Inspect with a magnifying glass, and use liquid penetrant inspection (ATA 51) if any doubt about a crack remains.",
     "Restore the surface's protection against corrosion (ATA 51) with the treatment and paint the propeller manufacturer specifies.",
@@ -86,14 +86,14 @@
    "heading": "الموازنة الساكنة والديناميكية",
    "heading_en": "Static and dynamic balancing",
    "text": "الموازنة الساكنة للمروحة (Static balance, ATA 61) تُجرى في ورشة المراوح على حامل موازنة، والمروحة وحدها خارج الطائرة: إن مال جانب إلى الأسفل فهو أثقل. تُجرى عادة بعد العَمرة أو الإصلاح الكبير، ولا تُجرى في الساحة.\n\nأما الموازنة الديناميكية (Dynamic balance) فتُجرى على الطائرة والمحرك يعمل، فتقيس المجموعة الدوارة كلها: المروحة والمخروط وحاجزه والبراغي وما يدور من المحرك. يُركّب حساس اهتزاز على المحرك قرب المروحة، وحساس بصري يرى علامة عاكسة على إحدى الشفرتين ليعرف موضعها، فيحسب جهاز تحليل الاهتزاز (Vibration analyzer, ATA 61) مقدار الاختلال واتجاهه، ويقترح ثقلاً وموضعاً. تُركّب الأثقال على حاجز المخروط الخلفي (Spinner bulkhead) بالمواضع والقطع والطريقة التي يعتمدها صانع المروحة أو الطائرة، ثم يُعاد التشغيل للتأكد. وحد الاهتزاز المقبول من تعليمات الصانع والجهاز، والنتيجة تُسجَّل بمقدار الأثقال ومواضعها.",
-   "text_en": "Static propeller balancing (ATA 61) is done in a propeller shop on a balancing stand, with the propeller alone, off the airplane: if one side drops, it is heavier. It is usually done after an overhaul or a major repair, and it is not done in the field.\n\nDynamic balancing, on the other hand, is done on the airplane with the engine running, so it measures the whole rotating assembly: the propeller, the spinner and its bulkhead, the bolts and the rotating parts of the engine. A vibration sensor is mounted on the engine near the propeller, and an optical sensor watches a reflective mark on one of the blades to know its position; the vibration analyzer (ATA 61) then calculates the amount and direction of the imbalance and suggests a weight and a location. The weights are installed on the rear spinner bulkhead at the locations, with the parts and by the method approved by the propeller or airplane manufacturer, and the engine is run again to confirm. The acceptable vibration limit comes from the instructions of the manufacturer and of the instrument, and the result is recorded with the amount and locations of the weights."
+   "text_en": "Static propeller balancing (ATA 61) is done in a propeller shop on a balancing stand, with the propeller alone, off the airplane: if one side drops, it is heavier. It is usually done after an overhaul or a major repair, and it is not done in the field.\n\nDynamic balancing, on the other hand, is done on the airplane with the engine running, so it measures the whole rotating assembly: the propeller, the spinner and its bulkhead, the bolts and the rotating parts of the engine. A vibration sensor is mounted on the engine near the propeller, and an optical sensor watches a reflective mark on one of the blades to know its position; the vibration analyzer (ATA 61) then calculates the amount and direction of the imbalance and suggests a weight and a location. The weights are attached to the rear spinner bulkhead using the locations, hardware and method approved by the propeller or airplane manufacturer, and the engine is run again to confirm. The acceptable vibration limit comes from the manufacturer's and the analyzer's instructions, and the result is recorded with the amount and locations of the weights."
   },
   {
    "type": "text",
    "heading": "المخروط جزء من الكتلة الدوارة",
    "heading_en": "The spinner is part of the rotating mass",
    "text": "مخروط المروحة (Spinner, ATA 61) يبدو غطاء تجميلياً، لكنه يدور بسرعة المروحة. استبداله أو تركيبه في موضع مختلف يغيّر التوازن، ولذلك يُعاد غالباً إلى الموضع نفسه بعلامات المحاذاة. وإن رأيت المخروط يتمايل وهو يدور ببطء فهذا انحراف دوراني يدل على حاجز مشوه أو تركيب غير صحيح. والشقوق تبدأ حول ثقوب البراغي وعند فتحات الشفرتين، وفي الحاجز الخلفي الذي يحمل أثقال الموازنة. لا يطير مخروط ببراغي ناقصة، ولا يُصلح إلا ببيانات صانعه.",
-   "text_en": "The propeller spinner (ATA 61) looks like a cosmetic cover, but it turns at propeller speed. Replacing it, or installing it in a different position, changes the balance, which is why it is usually reinstalled in the same position using alignment marks. If you see the spinner wobble as it turns slowly, that is runout, and it indicates a distorted bulkhead or incorrect installation. Cracks start around the screw holes and at the blade cutouts, and in the rear bulkhead that carries the balance weights. A spinner does not fly with missing screws, and it is repaired only with its manufacturer's data."
+   "text_en": "The propeller spinner (ATA 61) looks like a cosmetic cover, but it turns at propeller speed. Replacing it, or installing it in a different position, changes the balance, which is why it is usually reinstalled in the same position using alignment marks. If you see the spinner wobble as it turns slowly, that is runout, and it indicates a distorted bulkhead or incorrect installation. Cracks start around the screw holes and at the blade cutouts, and in the rear bulkhead that carries the balance weights. A spinner with missing screws is not flown, and a spinner is repaired only with its manufacturer's data."
   },
   {
    "type": "callout",
@@ -101,7 +101,7 @@
    "title": "التشغيل لأجل الموازنة",
    "title_en": "Engine runs for balancing",
    "text": "الموازنة الديناميكية تعني تشغيل المحرك وأسلاك الحساسات ممتدة قرب المروحة. ثبّت كل سلك بعيداً عن قوس الدوران، وتأكد من الأسافين وربط الطائرة، ولا يقترب أحد من المروحة حتى يتوقف المحرك ويُطفأ الإشعال. وعند تدوير المروحة باليد للتتبع، عاملها كأنها قادرة على الدوران.",
-   "text_en": "Dynamic balancing means running the engine with sensor cables routed close to the propeller. Secure every cable well away from the propeller arc, check the chocks and the airplane's tie-downs, and let no one approach the propeller until the engine has stopped and the ignition is off. And when you turn the propeller by hand for tracking, treat it as if it could start."
+   "text_en": "Dynamic balancing means running the engine with sensor cables routed close to the propeller. Secure every cable well away from the propeller arc, check the chocks and the airplane's tie-downs, and let no one approach the propeller until the engine has stopped and the ignition is off. And when you turn the propeller by hand for tracking, treat it as if it could start turning on its own."
   },
   {
    "type": "cockpit",
@@ -132,7 +132,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "التسوية تزيل أقل ما يمكن لتحوّل الحزّ الحاد إلى تجويف ناعم، ضمن حدود صانع المروحة فقط. والتتبع يكشف الشفرة المنحنية والتركيب غير الصحيح، فابدأ بالأسباب البسيطة. والموازنة الساكنة في الورشة، والديناميكية على الطائرة للمجموعة الدوارة كلها. والمخروط جزء من هذه المجموعة. وكل عمل يُسجَّل، وكل حد من الصانع.",
-   "text_en": "Dressing removes as little as possible to turn a sharp nick into a smooth cavity, within the propeller manufacturer's limits only. Tracking reveals a bent blade or incorrect installation, so start with the simple causes. Static balancing is done in the shop; dynamic balancing is done on the airplane, for the whole rotating assembly. The spinner is part of that assembly. Every task is recorded, and every limit comes from the manufacturer."
+   "text_en": "Dressing removes as little as possible to turn a sharp nick into a smooth depression, within the propeller manufacturer's limits only. Tracking reveals a bent blade or incorrect installation, so start with the simple causes. Static balancing is done in the shop; dynamic balancing is done on the airplane, for the whole rotating assembly. The spinner is part of that assembly. Every task is recorded, and every limit comes from the manufacturer."
   }
  ],
  "key_terms": [
@@ -216,7 +216,7 @@
     "Straightening the blade that is out of track",
     "The propeller's seating on the flange, the cleanliness of the contact surfaces and even bolt torque per the manufacturer's data",
     "Adding a weight to the spinner bulkhead",
-    "The front tire pressure"
+    "The nose tire pressure"
    ],
    "answer": 1,
    "explain_ar": "بعد التركيب مباشرة يكون السبب الأرجح في التركيب نفسه: جسم غريب أو طلاء بين السطحين، أو شد غير متساوٍ.",

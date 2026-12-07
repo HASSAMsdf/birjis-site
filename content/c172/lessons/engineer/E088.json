@@ -54,7 +54,7 @@
    "heading": "كيف يدير البادئ المحرك؟",
    "heading_en": "How does the starter turn the engine?",
    "text": "البادئ في محركات الطيران الصغيرة محرك كهربائي يعمل بالتيار المستمر ويدير عمود المرفق مباشرة، ويشرح PP أنه يُصمم ليعطي عزماً كبيراً عند بدء الدوران. في مقدمته ترس صغير يتقدم عند التشغيل ليعشّق حلقة التروس (Ring gear) المثبتة على حامل خلف المروحة في محرك {{fact:engine.model}}، فيديرها حتى تبدأ الاشتعالات. وحين يعمل المحرك ويسبق البادئ، يمنع قابض أحادي الاتجاه (Overrunning clutch, ATA 80) أو آلية الفصل المحرك من إدارة البادئ بسرعته العالية، ثم يرتد الترس حين يتوقف البادئ.\n\nوفي الطائرات بالمغانيط تؤخر وصلة الدفع (Impulse coupling, ATA 74) الشرارة أثناء الدوران البطيء، كما في E083. فإن تعطلت قد يرتد المحرك عكسياً عند التشغيل (Kickback)، فيصدم البادئ وحلقة التروس، وتظهر الأسنان المكسورة أو المتآكلة.",
-   "text_en": "In small aircraft engines the starter is a DC electric motor that turns the crankshaft directly, and PP explains that it is designed to deliver high torque as it begins to turn. At its front is a small pinion gear that moves forward during starting to engage the ring gear, which on the {{fact:engine.model}} engine is mounted on a support behind the propeller, and turns it until the engine begins to fire. When the engine runs and overtakes the starter, an overrunning clutch (ATA 80) or the disengaging mechanism keeps the engine from driving the starter at high speed, and the pinion then retracts when the starter stops.\n\nOn airplanes with magnetos, the impulse coupling (ATA 74) retards the spark during slow cranking, as in E083. If it fails, the engine can kick back (turn in reverse) during starting, which shocks the starter and the ring gear, and broken or worn teeth appear."
+   "text_en": "In small aircraft engines the starter is a DC electric motor that turns the crankshaft directly, and PP explains that it is designed to deliver high torque as it begins to turn. At its front is a small pinion gear that moves forward during starting to engage the ring gear, which on the {{fact:engine.model}} engine is mounted on a support behind the propeller; the pinion turns the ring gear until the engine begins to fire. When the engine runs and overtakes the starter, an overrunning clutch (ATA 80) or a disengaging mechanism keeps the engine from driving the starter at high speed, and the pinion then retracts when the starter stops.\n\nOn airplanes with magnetos, the impulse coupling (ATA 74) retards the spark during slow cranking, as in lesson E083. If it fails, the engine can kick back (turn in reverse) during starting, which shocks the starter and the ring gear and leaves broken or worn teeth."
   },
   {
    "type": "show3d",
@@ -103,7 +103,7 @@
     "Start with the battery: its state of charge and its capacity, because a weak battery is the most common cause of slow cranking.",
     "Inspect the terminals and cables for corrosion, looseness, signs of heat and discoloration, and check the ground strap (ATA 71) between the engine and the airframe.",
     "A click with no cranking usually means the contactor coil is working but the heavy current is not getting through, so measure the voltage drop (ATA 24) across the contactor contacts and the cables during the start attempt.",
-    "No click at all: trace the control circuit from the ignition switch to the contactor coil using the wiring diagram (ATA 24), as in E035.",
+    "No click at all: trace the control circuit from the ignition switch to the contactor coil using the wiring diagram (ATA 24), as in lesson E035.",
     "The starter spins but the engine does not turn: inspect the engagement mechanism, the pinion and the ring gear teeth.",
     "Rule all of this out before you condemn the starter itself, and take the test method and its values from the maintenance manual."
    ]
@@ -121,14 +121,14 @@
    "title": "المروحة حية والكابل خطر",
    "title_en": "The propeller is live and the cable is dangerous",
    "text": "قبل أي عمل على البادئ أو مرحّله افصل البطارية بالطريقة التي يحددها الدليل، فالكابل الرئيسي يحمل تياراً كبيراً قد يصهر مفتاح ربط أو خاتماً يلمس الهيكل. وعامل المروحة دائماً على أنها قادرة على الدوران: مرحّل ملتحم أو سلك مقصور قد يدير البادئ بمجرد وصل البطارية. ولا يقف أحد قرب قوس المروحة أثناء أي اختبار.",
-   "text_en": "Before any work on the starter or its contactor, disconnect the battery by the method the manual specifies, because the main cable carries a large current that can melt a wrench or a ring that touches the airframe. And always treat the propeller as able to turn: a welded contactor or a shorted wire can turn the starter as soon as the battery is connected. No one stands near the propeller arc during any test."
+   "text_en": "Before any work on the starter or its contactor, disconnect the battery by the method the manual specifies, because the main cable carries a large current that can melt a wrench, or a ring on your finger, that touches the airframe. And always treat the propeller as able to turn: a welded contactor or a shorted wire can turn the starter as soon as the battery is connected. No one may stand near the propeller arc during any test."
   },
   {
    "type": "check",
    "q_ar": "دار المحرك ببطء ثم سُمعت نقرات سريعة متكررة من المرحّل والشاشات ترتجف. ما الاحتمال الأول؟",
-   "q_en": "The engine cranked slowly, then rapid, repeated clicks were heard from the contactor and the displays flickered. What is the first possibility?",
+   "q_en": "The engine cranked slowly, then rapid, repeated clicks were heard from the contactor and the displays flickered. What do you suspect first?",
    "a_ar": "بطارية ضعيفة أو وصلة عالية المقاومة: عند سحب البادئ للتيار ينهار الجهد فيفلت المرحّل ثم يعود. افحص البطارية والأطراف وهبوط الجهد قبل البادئ.",
-   "a_en": "A weak battery or a high-resistance connection: when the starter draws current the voltage collapses, so the contactor drops out and then pulls in again. Check the battery, the terminals and the voltage drop before the starter."
+   "a_en": "A weak battery or a high-resistance connection: when the starter draws current the voltage collapses, so the contactor drops out and then pulls in again. Check the battery, the terminals and the voltage drop before you suspect the starter."
   },
   {
    "type": "text",

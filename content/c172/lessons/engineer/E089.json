@@ -21,7 +21,7 @@
  "objectives_en": [
   "Describe the 172S fixed-pitch propeller and how it is mounted, and why stress concentrates at its edges and roots.",
   "Carry out a systematic inspection of the two blades, the roots, the hub, the bolts and the spinner, as paragraph (h) of Appendix D to Part 43 requires.",
-  "Distinguish a defect that is dealt with within the propeller manufacturer's limits from one that sends the propeller to a certificated repair station or rejects it.",
+  "Distinguish a defect that is dealt with within the propeller manufacturer's limits from one that means sending the propeller to a certificated repair station or rejecting it.",
   "Link static RPM, vibration and propeller strikes to the decision for a deeper inspection, and review the records and the applicable directives."
  ],
  "summary_ar": "فحص مروحة سيسنا 172S ثابتة الخطوة لمهندس الصيانة: بنيتها وتثبيتها، والفحص المنظم للحواف والوجوه والجذور والبراغي والمخروط، والحزوز والشقوق والتآكل، وارتطام المروحة، والسجلات وتوجيهات الصلاحية.",
@@ -84,7 +84,7 @@
    "heading": "الحزّ والشق والانحناء",
    "heading_en": "Nick, crack and bend",
    "text": "الحزّ الصغير الذي حوافه حادة يُعالج بالتنعيم (Blending, ATA 61): إزالة معدن قليل بالمبرد والصنفرة حتى يصبح التجويف ناعماً بلا زوايا، فيتوزع الإجهاد بدل أن يتركز. لكن متى يُسمح بالتنعيم، وأين على الشفرة، وإلى أي عمق، فهذا تحدده بيانات صانع المروحة وحدها؛ نشرح الطريقة في E090.\n\nأما الشق فلا يُنعَّم ليختفي: إن شككت في خط يشبه الشق فتأكد بالفحص بالسائل النافذ (Liquid penetrant, ATA 51)، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. والشفرة المنحنية لا تُقوَّم في الساحة أبداً، لأن التقويم على البارد قد يخفي شقوقاً داخلية. والتآكل النقري (Pitting corrosion, ATA 51) تحت الطلاء يُكشف بإزالة الطلاء في المنطقة المشكوك فيها، ثم يُقيَّم بالحدود نفسها.",
-   "text_en": "A small nick with sharp edges is dealt with by blending (ATA 61): removing a little metal with a file and abrasive paper until the cavity is smooth with no corners, so that the stress spreads out instead of concentrating. But when blending is allowed, where on the blade, and to what depth are determined by the propeller manufacturer's data alone; we explain the method in E090.\n\nA crack, however, is not blended out to make it disappear: if you suspect a line that looks like a crack, confirm it with liquid penetrant inspection (ATA 51), and a confirmed crack sends the propeller to a certificated repair station or rejects it. A bent blade is never straightened in the field, because cold straightening can hide internal cracks. Pitting corrosion (ATA 51) under the paint is revealed by removing the paint in the suspect area, and is then evaluated against the same limits."
+   "text_en": "A small nick with sharp edges is dealt with by blending (ATA 61): removing a little metal with a file and abrasive paper until the resulting depression is smooth, with no corners, so that the stress spreads out instead of concentrating. But when blending is allowed, where on the blade, and to what depth are determined by the propeller manufacturer's data alone; we explain the method in lesson E090.\n\nA crack, however, is not blended out to make it disappear: if you suspect a line that looks like a crack, confirm it with liquid penetrant inspection (ATA 51), and a confirmed crack means the propeller goes to a certificated repair station or is rejected. A bent blade is never straightened in the field, because cold straightening can hide internal cracks. Pitting corrosion (ATA 51) under the paint is revealed by removing the paint in the suspect area, and is then evaluated against the same limits."
   },
   {
    "type": "callout",
@@ -99,7 +99,7 @@
    "heading": "الأدلة من التشغيل والسجلات",
    "heading_en": "Evidence from engine runs and the records",
    "text": "المروحة لا تُفحص بالعين وحدها. دورات التشغيل الثابت (Static RPM, ATA 71) بكامل الخانق على الأرض، والمتوقع فيها حسب دليل المعلومات {{fact:engine.static_rpm}}، تعطي فكرة عن المحرك والمروحة معاً: دورات خارج المدى تستحق البحث في الاثنين. والاهتزاز الجديد الذي يشكو منه الطيار قد يأتي من تتبع الشفرتين أو توازن المروحة أو المخروط، وهذا موضوع E090.\n\nوراجع السجلات: توجيهات صلاحية الطيران المنطبقة على طراز المروحة، ونشرات صانعها، وتوصيته بعَمرة المروحة (Propeller overhaul, ATA 61) بالساعات أو بالزمن، وأي إصلاح سابق خفّض قطرها أو غيّر شكلها. وفي لوائح FAA تبقى القرارات لمن يوقّع على الإعادة إلى الخدمة، وقد تضيف سلطة الطيران المدني العراقية متطلباتها.",
-   "text_en": "A propeller is not inspected by eye alone. Static RPM (ATA 71) at full throttle on the ground, which according to the Information Manual is expected to be {{fact:engine.static_rpm}}, gives an idea of the engine and the propeller together: RPM outside the range calls for a look at both. And a new vibration the pilot complains about may come from blade track, propeller balance or the spinner, which is the subject of E090.\n\nAlso review the records: the airworthiness directives applicable to the propeller model, its manufacturer's service bulletins, the manufacturer's recommendation for propeller overhaul (ATA 61) by hours or by calendar time, and any previous repair that reduced its diameter or changed its shape. Under FAA regulations the decisions rest with the person who signs the return to service, and the Iraqi Civil Aviation Authority may add its own requirements."
+   "text_en": "A propeller is not inspected by eye alone. Static RPM (ATA 71) at full throttle on the ground, which according to the Information Manual is expected to be {{fact:engine.static_rpm}}, gives an idea of the engine and the propeller together: RPM outside the range calls for a look at both. And a new vibration the pilot complains about may come from blade track, propeller balance or the spinner, which is the subject of lesson E090.\n\nAlso review the records: the airworthiness directives applicable to the propeller model, its manufacturer's service bulletins, the manufacturer's recommendation for propeller overhaul (ATA 61) by hours or by calendar time, and any previous repair that reduced its diameter or changed its shape. Under FAA regulations the decisions rest with the person who signs the return to service, and the Iraqi Civil Aviation Authority may add its own requirements."
   },
   {
    "type": "cockpit",
@@ -114,9 +114,9 @@
   {
    "type": "check",
    "q_ar": "في الفحص قبل الطيران وجد الطيار خطاً شعرياً قصيراً يبدأ من حافة حزّ قديم قرب طرف الشفرة. هل يكفي أن ينعّمه الفني ويطير؟",
-   "q_en": "During the preflight inspection, the pilot found a short hairline starting from the edge of an old nick near the blade tip. Is it enough for the technician to blend it out and fly?",
+   "q_en": "During the preflight inspection, the pilot found a short hairline mark starting at the edge of an old nick near the blade tip. Is it enough for the technician to blend it out so that the airplane can fly?",
    "a_ar": "لا. الخط قد يكون شقاً بدأ من الحزّ. يُتأكد منه بالسائل النافذ، والشق المؤكد يرسل المروحة إلى محطة إصلاح معتمدة أو يرفضها. التنعيم للحزوز ضمن حدود الصانع، لا لإخفاء الشقوق.",
-   "a_en": "No. The line may be a crack that started from the nick. It is confirmed with liquid penetrant, and a confirmed crack sends the propeller to a certificated repair station or rejects it. Blending is for nicks within the manufacturer's limits, not for hiding cracks."
+   "a_en": "No. The line may be a crack that started from the nick. It is confirmed with liquid penetrant, and a confirmed crack means the propeller goes to a certificated repair station or is rejected. Blending is for nicks within the manufacturer's limits, not for hiding cracks."
   },
   {
    "type": "text",
@@ -130,7 +130,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "مروحة 172S قطعة واحدة ثابتة الخطوة تُثبت على شفة عمود المرفق، والإجهاد يتركز في الحواف والجذور. افحصها نظيفة وبضوء قوي: الحواف، ووجه الشفرة وظهرها (Blade face and blade back)، والجذور، والبراغي وتأمينها، والزيت، والمخروط. الحزّ ضمن حدود الصانع يُنعَّم، والشق والانحناء والارتطام تخرج من الساحة إلى الصانع ومحطة الإصلاح. وكل قيمة من بيانات صانع المروحة.",
-   "text_en": "The 172S propeller is a single fixed-pitch piece mounted on the crankshaft flange, and stress concentrates at the edges and the roots. Inspect it clean and under strong light: the edges, the blade face and blade back, the roots, the bolts and their safetying, oil, and the spinner. A nick within the manufacturer's limits is blended; cracks, bends and strikes leave the field for the manufacturer and the repair station. And every value comes from the propeller manufacturer's data."
+   "text_en": "The 172S propeller is a single fixed-pitch piece mounted on the crankshaft flange, and stress concentrates at the edges and the roots. Inspect it clean and under strong light: the edges, the blade face and blade back, the roots, the bolts and their safetying, oil, and the spinner. A nick within the manufacturer's limits is blended; cracks, bends and strikes go beyond field work, to the manufacturer and the repair station. And every value comes from the propeller manufacturer's data."
   }
  ],
  "key_terms": [
@@ -202,7 +202,7 @@
    ],
    "answer": 3,
    "explain_ar": "المسحوق عند سطح تلامس مشدود علامة على حركة صغيرة متكررة. يُبحث عن سببها قبل أن تتلف البراغي أو السطحان.",
-   "explain_en": "Powder at a clamped contact surface is a sign of small, repeated movement. Its cause is found before the bolts or the two surfaces are damaged."
+   "explain_en": "Powder at a clamped contact surface is a sign of small, repeated movement. Find its cause before the bolts or the two surfaces are damaged."
   },
   {
    "q_ar": "شفرة منحنية قليلاً بعد أن اصطدمت المروحة الواقفة بعربة جر. ما الإجراء الصحيح؟",
@@ -244,7 +244,7 @@
   },
   {
    "q_ar": "خط شعري قصير يبدأ من حزّ قديم على الحافة الأمامية. ما الخطوة التالية؟",
-   "q_en": "A short hairline starting from an old nick on the leading edge. What is the next step?",
+   "q_en": "A short hairline mark starting at an old nick on the leading edge. What is the next step?",
    "choices_ar": [
     "تنعيمه حتى يختفي ثم الطيران",
     "التأكد منه بالفحص بالسائل النافذ، والشق المؤكد يُخرج المروحة من الخدمة إلى محطة إصلاح معتمدة",
@@ -253,7 +253,7 @@
    ],
    "choices_en": [
     "Blend it until it disappears, then fly",
-    "Confirm it with liquid penetrant inspection; a confirmed crack takes the propeller out of service to a certificated repair station",
+    "Confirm it with liquid penetrant inspection; a confirmed crack takes the propeller out of service and sends it to a certificated repair station",
     "Paint it to prevent corrosion",
     "Record it and follow it up at the next annual inspection"
    ],

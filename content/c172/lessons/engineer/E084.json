@@ -32,7 +32,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
    "text": "أكثر سبب لخشونة المحرك على مغناطيس واحد في فحص التشغيل شمعة متسخة (Fouled spark plug, ATA 74)، كما رأينا في الدرسين E071 وE083. وفي كل فحص 100 ساعة تقريباً تُنزع الشمعات وتُفحص. في المحرك أربع أسطوانات، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من شمعات الإشعال (Spark plug, ATA 74)، وكل واحدة منها نافذة صغيرة على ما يجري داخل الأسطوانة. نعتمد كتاب فنيي صيانة المحركات في الفصل الرابع، وPHAK في الفصل السابع، بكلماتنا، والقيم كلها من تعليمات صانع المحرك والشمعة.",
-   "text_en": "The most common cause of a rough engine on one magneto during the run-up is a fouled spark plug (ATA 74), as we saw in lessons E071 and E083. The spark plugs are removed and inspected at roughly every 100-hour inspection. The engine has four cylinders, and each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs (ATA 74); each one is a small window into what goes on inside the cylinder. We rely on the Aviation Maintenance Technician Handbook—Powerplant, Chapter Four, and the PHAK, Chapter Seven, in our own words, and all values come from the engine and spark plug manufacturers' instructions."
+   "text_en": "The most common cause of a rough engine on one magneto during the run-up is a fouled spark plug (ATA 74), as we saw in lessons E071 and E083. The spark plugs are removed and inspected at nearly every 100-hour inspection. The engine has four cylinders, and each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs (ATA 74); each one is a small window into what goes on inside the cylinder. We rely on the Aviation Maintenance Technician Handbook—Powerplant, Chapter Four, and the PHAK, Chapter Seven, in our own words, and all values come from the engine and spark plug manufacturers' instructions."
   },
   {
    "type": "text",
@@ -58,7 +58,7 @@
    "heading": "اقرأ الشمعة قبل أن تنظفها",
    "heading_en": "Read the plug before you clean it",
    "text": "رتّب الشمعات المنزوعة في حامل مرقّم بالأسطوانة والموضع العلوي أو السفلي، ثم اقرأها:\n\nترسبات خفيفة بنية أو رمادية: حالة طبيعية.\n\nالاتساخ بالكربون (Carbon fouling, ATA 74): سخام أسود جاف، من خليط غني أو خمول طويل.\n\nالاتساخ بالزيت (Oil fouling, ATA 74): ترسبات سوداء مبتلة لزجة، من زيت يتجاوز الحلقات أو أدلة الصمامات، وأكثر ما يظهر في الشمعات السفلية. إن تكرر في أسطوانة واحدة فافحص انضغاطها كما في الدرس E067.\n\nالاتساخ بالرصاص (Lead fouling, ATA 74): ترسبات صلبة رمادية أو مصفرة، قد تتجمع حبيبات بين الأقطاب، من الرصاص في وقود الطيران، خصوصاً مع التشغيل البارد والخليط الغني على الأرض.\n\nأقطاب متآكلة وفجوة متسعة: شمعة قديمة. وعازل مشقوق أو قطب مكسور: الشمعة تُستبعد، وابحث عن القطعة المفقودة، فقد تكون داخل الأسطوانة.",
-   "text_en": "Lay the removed spark plugs out in a tray numbered by cylinder and by top or bottom position, then read them:\n\nLight brown or gray deposits: a normal condition.\n\nCarbon fouling (ATA 74): dry black soot, from a rich mixture or long idling.\n\nOil fouling (ATA 74): wet, sticky black deposits, from oil getting past the rings or the valve guides, seen most often on the bottom plugs. If it keeps recurring in one cylinder, check that cylinder's compression as in lesson E067.\n\nLead fouling (ATA 74): hard gray or yellowish deposits, sometimes with beads collecting between the electrodes, from the lead in aviation fuel, especially with cold running and a rich mixture on the ground.\n\nWorn electrodes and a widened gap: an old plug. A cracked insulator or a broken electrode: the plug is rejected, and look for the missing piece, because it may be inside the cylinder."
+   "text_en": "Lay the removed spark plugs out in a tray numbered by cylinder and by top or bottom position, then read them:\n\nLight brown or gray deposits: a normal condition.\n\nCarbon fouling (ATA 74): dry black soot, from a rich mixture or long idling.\n\nOil fouling (ATA 74): wet, sticky black deposits, from oil getting past the rings or the valve guides, seen most often on the bottom plugs. If it keeps recurring in one cylinder, check that cylinder's compression as in lesson E067.\n\nLead fouling (ATA 74): hard gray or yellowish deposits, sometimes with beads collecting between the electrodes, from the lead in aviation fuel, especially with cold running and a rich mixture on the ground.\n\nWorn electrodes and a widened gap: an old plug. A cracked insulator or a broken electrode: reject the plug and look for the missing piece, because it may be inside the cylinder."
   },
   {
    "type": "steps",
@@ -79,10 +79,10 @@
     "Make sure the ignition switch is OFF with the key removed, and that the engine is cool.",
     "Disconnect the harness lead by holding its nut, without twisting the lead, and protect its terminal from contamination.",
     "Remove the spark plug with a deep socket held straight, because tilting it cracks the insulator, and place it in the numbered tray.",
-    "Clean off lead deposits with the dedicated vibrator cleaning tool, then clean with a light abrasive blast cleaner according to the spark plug manufacturer's instructions, without overdoing it and wearing the insulator.",
+    "Clean off lead deposits with the dedicated vibrator-type cleaner, then clean with a light abrasive blast cleaner according to the spark plug manufacturer's instructions, without overdoing it, because too much blasting wears the insulator.",
     "Measure the gap with a round wire gauge and adjust it with the dedicated gapping tool by moving the ground electrode only; the value comes from the spark plug manufacturer.",
     "Test the spark plug in a pressure tester if one is available, because a plug can fire in open air and fail under compression pressure.",
-    "Reinstall the plugs with spark plug rotation (ATA 74) according to the manufacturer's chart: top plugs go to the bottom, and to a cylinder where the polarity changes.",
+    "Reinstall the plugs with spark plug rotation (ATA 74) according to the manufacturer's chart: top plugs move to bottom positions, and to a cylinder where the firing polarity is reversed.",
     "Use a new gasket, apply anti-seize compound to the threads only, away from the first thread and the electrodes, start the threads by hand, then tighten to the torque the manufacturer specifies.",
     "Clean and dry the harness lead terminal, install it and tighten its nut per the manual, then run the engine, check both magnetos, and record the work."
    ]
@@ -92,7 +92,7 @@
    "heading": "لماذا التدوير؟",
    "heading_en": "Why rotate?",
    "text": "الشمعات السفلية تتسخ أكثر لأن الزيت والرصاص يتجمعان أسفل الأسطوانة. وكل موضع في ترتيب الإشعال يطلق الشرارة بقطبية ثابتة، فيتآكل قطب أكثر من الآخر. نقل الشمعة من الأعلى إلى الأسفل ومن قطبية إلى أخرى يوزع الاتساخ والتآكل، فيطول عمر المجموعة كلها.",
-   "text_en": "The bottom plugs foul more, because oil and lead collect at the bottom of the cylinder. And each position in the firing order fires with a fixed polarity, so one electrode wears more than the other. Moving a plug from top to bottom and from one polarity to the other spreads the fouling and the wear, so the whole set lasts longer."
+   "text_en": "The bottom plugs foul more, because oil and lead collect at the bottom of the cylinder. Each position in the firing order also fires with a fixed polarity, so one electrode wears more than the other. Moving a plug from top to bottom and from one polarity to the other spreads the fouling and the wear, so the whole set lasts longer."
   },
   {
    "type": "callout",
