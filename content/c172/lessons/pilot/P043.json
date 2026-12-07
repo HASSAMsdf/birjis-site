@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تتوقف محركات طائرات سليمة تماماً كل عام لسبب واحد: نفد الوقود، أو انقطع عن المحرك وفي الخزان وقود. في الحالتين تقريباً لم يكن هناك عطل، بل خطة ناقصة أو مراقبة غائبة.\n\nيشرح PHAK في الفصل الحادي عشر كيف تُقرأ جداول الصعود والطيران المستوي. وهذه الجداول، مع خطة وقود أمينة، هي ما يجعلك تهبط وفي خزاناتك احتياطي حقيقي، لا تقدير متفائل.",
-   "text_en": "Every year, the engines of perfectly sound airplanes stop for one reason: the fuel ran out, or it stopped reaching the engine while there was still fuel in the tank. In both cases there was almost never a failure, only an incomplete plan or a lack of monitoring.\n\nThe PHAK explains in its eleventh chapter how to read the climb and cruise charts. These charts, together with an honest fuel plan, are what let you land with a real reserve in your tanks, not an optimistic estimate."
+   "text_en": "Every year, the engines of perfectly sound airplanes stop for a single reason: fuel. Either it ran out, or it stopped reaching the engine while there was still fuel in the tank. In both cases there was almost never a failure, only an incomplete plan or a lack of monitoring.\n\nThe PHAK explains in its eleventh chapter how to read the climb and cruise charts. These charts, together with an honest fuel plan, are what let you land with a real reserve in your tanks, not an optimistic estimate."
   },
   {
    "type": "text",
@@ -87,7 +87,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الجناح ومنتقي الوقود ووحدة الحقن",
-   "label_en": "Show on the airplane: the wing tanks, the fuel selector and the fuel injection unit",
+   "label_en": "Show on the airplane: the wing tanks, the fuel selector and the fuel/air control unit",
    "parts": [
     "fuel_tank",
     "fuel_selector_valve",
@@ -100,7 +100,7 @@
    "heading": "المراقبة أثناء الرحلة",
    "heading_en": "Monitoring during the flight",
    "text": "مجمّع الوقود (Fuel totalizer) في لوحة G1000 NXi-style لا يقيس ما في الخزانات؛ إنه يحسب المصروف من تدفق الوقود ويطرحه من الرقم الذي أدخلته أنت. فإن أدخلت رقماً خاطئاً كان كل ما يعرضه خاطئاً. لذلك تحقق من الوقود بعينك وبالمقياس قبل الرحلة، ثم اضبط المجمّع على الكمية الفعلية؛ للإعدادين الجاهزين قيمتان: {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة.\n\nأثناء الرحلة قارن ثلاثة أشياء عند كل نقطة مراجعة: الزمن الفعلي مقابل المخطط، والوقود الذي يعرضه المجمّع، وعدادات الخزانين.",
-   "text_en": "The fuel totalizer on the G1000 NXi-style panel does not measure what is in the tanks; it calculates the fuel used from the fuel flow and subtracts it from the number you entered yourself. If you entered a wrong number, everything it displays is wrong. So verify the fuel visually and with a gauge before the flight, then set the totalizer to the actual quantity; the two presets are {{fact:fuel.totalizer_preset_full}} for full fuel and {{fact:fuel.totalizer_preset_reduced}} for the reduced level.\n\nDuring the flight, compare three things at every checkpoint: the actual time against the planned time, the fuel the totalizer shows, and the two tank gauges."
+   "text_en": "The fuel totalizer on the G1000 NXi-style panel does not measure what is in the tanks; it calculates the fuel used from the fuel flow and subtracts it from the number you entered yourself. If you entered a wrong number, everything it displays is wrong. So verify the fuel visually and with a fuel dipstick before the flight, then set the totalizer to the actual quantity; the two presets are {{fact:fuel.totalizer_preset_full}} for full fuel and {{fact:fuel.totalizer_preset_reduced}} for the reduced level.\n\nDuring the flight, compare three things at every checkpoint: the actual time against the planned time, the fuel the totalizer shows, and the two tank gauges."
   },
   {
    "type": "cockpit",
