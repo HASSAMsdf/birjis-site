@@ -113,14 +113,14 @@
    "heading": "ماذا يحدث عند الانسداد؟",
    "heading_en": "What happens when there is a blockage?",
    "text": "يصف PHAK الحالات الرئيسية هكذا:\n\nانسداد فتحة بيتو مع بقاء فتحة التصريف مفتوحة: يتسرب الضغط منها، فتنخفض السرعة المبينة حتى الصفر.\n\nانسداد فتحة بيتو وفتحة التصريف معاً: يُحبس الضغط في الأنبوب فيتصرف مؤشر السرعة كمقياس ارتفاع، تزيد قراءته مع الصعود وتنقص مع النزول مهما كانت السرعة الحقيقية. هذه الحالة خادعة لأن الرقم يبدو منطقياً.\n\nانسداد فتحة الضغط الساكن: يتجمد مقياس الارتفاع على الارتفاع الذي انسدت عنده، ويبقى مؤشر السرعة العمودية على الصفر، ويخطئ مؤشر السرعة: فوق ارتفاع الانسداد يُظهر سرعة أقل من الحقيقية، وتحته أعلى منها.\n\nوفي الشاشة الإلكترونية قد لا تظهر علامة X حمراء، لأن الحاسوب يحسب من ضغوط خاطئة أرقاماً تبدو مقبولة، والأجهزة الاحتياطية المتصلة بالمصدر نفسه قد تخطئ معها. فالمرجع الموقف والقدرة.",
-   "text_en": "The PHAK describes the main cases as follows:\n\nPitot opening blocked with the drain hole still open: the pressure leaks out through the drain hole, so the indicated airspeed drops to zero.\n\nPitot opening and drain hole both blocked: the pressure is trapped in the tube, so the airspeed indicator acts like an altimeter, reading higher as you climb and lower as you descend, regardless of the true airspeed. This case is deceptive because the number looks reasonable.\n\nStatic port blocked: the altimeter freezes at the altitude at which the blockage occurred, the vertical speed indicator stays at zero, and the airspeed indicator is in error: above the altitude of the blockage it shows less than the true airspeed, and below it more.\n\nOn an electronic display, a red X may not appear, because the computer calculates numbers that look acceptable from wrong pressures, and standby instruments connected to the same source can be wrong along with it. So the reference is attitude and power."
+   "text_en": "The PHAK describes the main cases as follows:\n\nPitot opening blocked with the drain hole still open: the pressure leaks out through the drain hole, so the indicated airspeed drops to zero.\n\nPitot opening and drain hole both blocked: the pressure is trapped in the tube, so the airspeed indicator acts like an altimeter, reading higher as you climb and lower as you descend, regardless of the actual airspeed. This case is deceptive because the number looks reasonable.\n\nStatic port blocked: the altimeter freezes at the altitude at which the blockage occurred, the vertical speed indicator stays at zero, and the airspeed indicator is in error: above the altitude of the blockage it shows less than the actual airspeed, and below it more.\n\nOn an electronic display, a red X may not appear, because the computer calculates numbers that look acceptable from wrong pressures, and standby instruments connected to the same source can be wrong along with it. So the reference is attitude and power."
   },
   {
    "type": "text",
    "heading": "مصدر الضغط الساكن البديل",
    "heading_en": "The alternate static source",
    "text": "إن شككت في انسداد فتحة الضغط الساكن فاسحب مقبض مصدر الضغط الساكن البديل (Alternate static source) في اللوحة السفلى، فتأخذ الأجهزة الضغط من داخل المقصورة. ضغط المقصورة أقل قليلاً من الخارج بسبب تيار الهواء حول الطائرة، فيقرأ مقياس الارتفاع ومؤشر السرعة أعلى قليلاً من الحقيقة، ويُظهر مؤشر السرعة العمودية صعوداً لحظياً عند الفتح.\n\nيتغير الفرق مع التهوية، أي فتحات الهواء والتدفئة والنوافذ، لذلك يحدد POH طريقة ضبطها، ويعطي جداول تصحيح للسرعة والارتفاع في القسم 5.",
-   "text_en": "If you suspect a blocked static port, pull the alternate static source knob on the lower panel, and the instruments take their pressure from inside the cabin. Cabin pressure is slightly lower than outside because of the airflow around the airplane, so the altimeter and the airspeed indicator read slightly higher than the true values, and the vertical speed indicator shows a momentary climb when the source is opened.\n\nThe difference changes with ventilation, that is, the air vents, cabin heat and windows, which is why the POH specifies how to set them, and gives correction tables for airspeed and altitude in Section 5."
+   "text_en": "If you suspect a blocked static port, pull the alternate static source knob on the lower panel, and the instruments take their pressure from inside the cabin. Cabin pressure is slightly lower than outside because of the airflow around the airplane, so the altimeter and the airspeed indicator read slightly higher than the actual values, and the vertical speed indicator shows a momentary climb when the source is opened.\n\nThe difference changes with ventilation, that is, the air vents, cabin heat and windows, which is why the POH specifies how to set them, and gives correction tables for airspeed and altitude in Section 5."
   },
   {
    "type": "callout",
@@ -142,7 +142,7 @@
    "q_ar": "في صعود داخل سحابة والحرارة قرب التجمد نسيت التسخين، فانسد أنبوب بيتو وفتحة تصريفه معاً. ما الخطر وأنت تكمل الصعود؟",
    "q_en": "Climbing inside a cloud with the temperature near freezing, you forgot the pitot heat, and the pitot tube and its drain hole both became blocked. What is the danger as you continue the climb?",
    "a_ar": "تزيد السرعة المبينة مع الارتفاع، فتظن أنك أسرع من اللازم وترفع المقدمة، فتنخفض السرعة الحقيقية نحو الانهيار. صدّق الموقف والقدرة، وشغّل التسخين، واتبع POH.",
-   "a_en": "The indicated airspeed increases with altitude, so you think you are faster than you should be and raise the nose, and the true airspeed decreases toward a stall. Believe the attitude and power, turn on pitot heat, and follow the POH."
+   "a_en": "The indicated airspeed increases with altitude, so you think you are faster than you should be and raise the nose, and the actual airspeed decreases toward a stall. Believe the attitude and power, turn on pitot heat, and follow the POH."
   },
   {
    "type": "text",
@@ -208,7 +208,7 @@
     "الارتفاع الذي انسدت عنده الفتحة، دون تغيير"
    ],
    "choices_en": [
-    "An altitude that increases faster than the true altitude",
+    "An altitude that increases faster than the actual altitude",
     "The elevation of the airport you departed from",
     "An altitude that gradually decreases to zero",
     "The altitude at which the port became blocked, without change"
@@ -227,8 +227,8 @@
     "توقف مؤشر السرعة عند الصفر"
    ],
    "choices_en": [
-    "Altitude and airspeed slightly higher than the true values, and a momentary climb on the vertical speed indicator",
-    "Altitude and airspeed slightly lower than the true values",
+    "Altitude and airspeed slightly higher than the actual values, and a momentary climb on the vertical speed indicator",
+    "Altitude and airspeed slightly lower than the actual values",
     "No change in any reading, because the two pressures are always equal",
     "The airspeed indicator stopping at zero"
    ],

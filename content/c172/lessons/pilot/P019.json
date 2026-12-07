@@ -38,7 +38,7 @@
    "heading": "المحرك",
    "heading_en": "The engine",
    "text": "في 172S محرك مكبسي (Reciprocating engine) طرازه {{fact:engine.model}}، فيه {{fact:engine.cylinders}} أسطوانات متقابلة أفقياً، وسعته {{fact:engine.displacement}}، وقدرته المقننة {{fact:engine.power}} عند {{fact:engine.power_rpm}}. يُبرَّد بالهواء، ويدير المروحة مباشرة بلا علبة تروس، والمروحة ثابتة الخطوة (Fixed-pitch propeller).\n\nيعمل بالدورة الرباعية: سحب الهواء والوقود، ثم الضغط، ثم الاشتعال والتمدد، ثم العادم. ولكل أسطوانة (Cylinder) شمعتا إشعال تغذيهما مصدرا إشعال مستقلان، والتفاصيل في الدرس P022.\n\nوالمحرك بحقن الوقود (Fuel injection): مضخة يديرها المحرك ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيس الوقود حسب كمية الهواء ووضع الخليط، ثم يوزعه صمام توزيع على فوهة عند مدخل كل أسطوانة.",
-   "text_en": "The 172S has a {{fact:engine.model}} reciprocating engine with {{fact:engine.cylinders}} horizontally opposed cylinders, a displacement of {{fact:engine.displacement}}, and a rated power of {{fact:engine.power}} at {{fact:engine.power_rpm}}. It is air-cooled and drives a fixed-pitch propeller directly, with no gearbox.\n\nIt operates on the four-stroke cycle: intake of air and fuel, then compression, then ignition and expansion (power), then exhaust. Each cylinder has two spark plugs fed by two independent ignition sources; the details are in lesson P022.\n\nThe engine is fuel-injected: an engine-driven pump sends fuel to the fuel/air control unit, which meters the fuel according to the amount of air and the mixture setting; a distribution valve then divides it among the nozzles, one at the intake of each cylinder."
+   "text_en": "The 172S has an {{fact:engine.model}} reciprocating engine with {{fact:engine.cylinders}} horizontally opposed cylinders, a displacement of {{fact:engine.displacement}}, and a rated power of {{fact:engine.power}} at {{fact:engine.power_rpm}}. It is air-cooled and drives a fixed-pitch propeller directly, with no gearbox.\n\nIt operates on the four-stroke cycle: intake of air and fuel, then compression, then ignition and expansion (power), then exhaust. Each cylinder has two spark plugs fed by two independent ignition sources; the details are in lesson P022.\n\nThe engine is fuel-injected: an engine-driven pump sends fuel to the fuel/air control unit, which meters the fuel according to the amount of air and the mixture setting; a distribution valve then divides it among the nozzles, one at the intake of each cylinder."
   },
   {
    "type": "diagram",
@@ -73,7 +73,7 @@
    ],
    "items_en": [
     "Set cruise power with the throttle and wait for it to stabilize.",
-    "Lean the mixture slowly by turning its knob, and watch the exhaust gas temperature (EGT) rise on the engine strip.",
+    "Lean the mixture slowly by turning its knob, and watch the exhaust gas temperature (EGT) rise on the engine indication strip.",
     "Stop when the temperature reaches its highest point and starts to drop; that is the peak.",
     "Enrich the mixture from the peak by the amount the POH specifies, and confirm the engine runs smoothly.",
     "Lean again after every large change in altitude or power, and enrich the mixture before increasing power and during descent, as the POH specifies."
@@ -107,7 +107,7 @@
    "heading": "الهواء البديل",
    "heading_en": "Alternate air",
    "text": "يدخل هواء المحرك من مرشح في مقدمة غطاء المحرك إلى صندوق الهواء. إن انسد المرشح، بالجليد مثلاً، ينفتح باب الهواء البديل (Alternate air door) في صندوق الهواء بفعل الشفط، فيدخل هواء من داخل غطاء المحرك. يذكر IM أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}}، وقد تعوضها بالخانق.\n\nلا يوجد في 172S كاربوريتر، فلا جليد كاربوريتر ولا ذراع لتسخينه. أما 172N/P الأقدم فمحركها بكاربوريتر، ولها إجراءاتها في POH الخاص بها.",
-   "text_en": "Engine air enters through a filter at the front of the cowling and flows into the air box. If the filter becomes blocked, by ice for example, the alternate air door in the air box opens by suction and lets in air from inside the cowling. The IM states that power then drops by about {{fact:induction.alt_air_power_loss}}, which you can make up with the throttle.\n\nThe 172S has no carburetor, so there is no carburetor ice and no carburetor heat control. The older 172N/P, however, have carbureted engines, and their procedures are in their own POH."
+   "text_en": "Engine air enters through a filter at the front of the cowling and flows into the air box. If the filter becomes blocked, by ice for example, the alternate air door in the air box opens by suction and lets in air from inside the cowling. The IM states that power then drops by about {{fact:induction.alt_air_power_loss}}, which you may be able to make up with the throttle.\n\nThe 172S has no carburetor, so there is no carburetor ice and no carburetor heat control. The older 172N/P, however, have carbureted engines, and their procedures are in their own POH."
   },
   {
    "type": "cockpit",
