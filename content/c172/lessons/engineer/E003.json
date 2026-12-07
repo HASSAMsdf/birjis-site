@@ -58,7 +58,7 @@
    "heading": "من يوقّع الإعادة إلى الخدمة؟",
    "heading_en": "Who signs the return to service?",
    "text": "تحدد الفقرة 43.7 من يجوز له الموافقة على الإعادة إلى الخدمة (Approval for return to service):\n\nفني الصيانة يوقّع بعد صيانة أو إصلاح أو تعديل بسيط أداه أو أشرف عليه أو فحصه، في حدود تأهيله. ولا يوقّع بعد إصلاح أو تعديل كبير.\n\nحامل تفويض الفحص (Inspection Authorization, IA)، وهو فني صيانة بالتأهيلين أضيفت إليه صلاحيات: يوقّع الإعادة إلى الخدمة بعد الإصلاح أو التعديل الكبير إن أُنجز وفق بيانات معتمدة، ويجري الفحص السنوي (Annual inspection).\n\nمحطة الإصلاح المعتمدة في حدود تقديراتها.\n\nالطيار الذي يحمل شهادة طيار خاص على الأقل يوقّع الإعادة إلى الخدمة بعد صيانة وقائية أداها هو.",
-   "text_en": "Section 43.7 sets who may give the approval for return to service:\n\nA mechanic signs after maintenance or a minor repair or alteration that they performed, supervised or inspected, within the limits of their rating. A mechanic does not sign after a major repair or alteration.\n\nThe holder of an Inspection Authorization (IA), a mechanic with both ratings who has been granted additional privileges: signs the return to service after a major repair or alteration if it was done in accordance with approved data, and performs the annual inspection.\n\nA certificated repair station, within the limits of its ratings.\n\nA pilot holding at least a private pilot certificate signs the return to service after preventive maintenance that the pilot personally performed."
+   "text_en": "Section 43.7 sets who may give the approval for return to service:\n\nA mechanic signs after maintenance or a minor repair or alteration that they performed, supervised or inspected, within the limits of their rating. A mechanic does not sign after a major repair or alteration.\n\nThe holder of an Inspection Authorization (IA), a mechanic holding both ratings who has been granted additional privileges, signs the return to service after a major repair or alteration if it was done in accordance with approved data, and performs the annual inspection.\n\nA certificated repair station, within the limits of its ratings.\n\nA pilot holding at least a private pilot certificate signs the return to service after preventive maintenance that the pilot personally performed."
   },
   {
    "type": "show3d",
@@ -82,7 +82,7 @@
    "heading": "وأين تقع الفقرة 91.409؟",
    "heading_en": "And where does section 91.409 fit in?",
    "text": "Part 91 يقول متى تُفحص الطائرة، وPart 43 يقول من يفحص وكيف. تشترط الفقرة 91.409 أن تكون الطائرة قد اجتازت فحصاً سنوياً خلال {{fact:reg.annual_months}} الماضية، وأعادها للخدمة شخص مخوّل بموجب 43.7. وإن كانت تحمل أحداً غير الطاقم بأجر، أو يقدّم فيها مدرّب تدريباً بأجر في طائرة يوفّرها هو، فلا بد كذلك من فحص سنوي أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة. ويبقى المالك أو المشغّل المسؤول الأول عن إبقاء الطائرة صالحة للطيران (Airworthiness). التفاصيل في الدرس E009.",
-   "text_en": "Part 91 says when the aircraft is inspected, and Part 43 says who inspects and how. Section 91.409 requires that the aircraft has passed an annual inspection within the preceding {{fact:reg.annual_months}} and has been approved for return to service by a person authorized under 43.7. If it carries anyone other than crew for hire, or an instructor gives flight instruction for hire in an aircraft that the instructor provides, it also needs an annual or 100-hour inspection within the last {{fact:reg.hundred_hour}} of time in service. The owner or operator remains primarily responsible for keeping the aircraft airworthy. The details are in lesson E009."
+   "text_en": "Part 91 says when the aircraft is inspected, and Part 43 says who inspects and how. Section 91.409 requires that the aircraft has passed an annual inspection within the preceding {{fact:reg.annual_months}} and has been approved for return to service by a person authorized under 43.7. If it carries any person other than a crewmember for hire, or is provided by a flight instructor who gives flight instruction for hire in it, it also needs an annual or 100-hour inspection within the last {{fact:reg.hundred_hour}} of time in service. The owner or operator remains primarily responsible for keeping the aircraft airworthy. The details are in lesson E009."
   },
   {
    "type": "steps",
@@ -101,7 +101,7 @@
     "Make sure that whoever performed the work is authorized, and that you actually supervised it if it was done under your supervision.",
     "Verify that the work followed the manufacturer's current manual or acceptable data, with the proper tools.",
     "Inspect the work yourself before signing.",
-    "Make the entry with its full content, complete Form 337 for major work, and update the weight and balance and the flight manual if they changed.",
+    "Make the maintenance entry in full, fill out Form 337 for major work, and update the weight and balance and the flight manual if they changed.",
     "If the work is major, the signature belongs to an Inspection Authorization holder or an authorized repair station."
    ]
   },

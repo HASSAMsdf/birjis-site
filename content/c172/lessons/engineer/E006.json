@@ -31,14 +31,14 @@
    "heading": "لماذا يهم الموضوع؟",
    "heading_en": "Why does this matter?",
    "text": "طائرة 172S جاءت لفحصها السنوي. حالتها ممتازة: لا تسرّب ولا تآكل، ومحركها يعمل بسلاسة. لكن المهندس يجد في بحثه توجيه صلاحية طيران (Airworthiness Directive) منطبقاً عليها، ولا أثر في السجلات لتنفيذه، وقد فات موعد امتثاله. النتيجة: الطائرة غير صالحة للطيران (Airworthiness) حتى يُنفَّذ، مهما كانت حالتها الظاهرة. البحث عن التوجيهات ليس عملاً مكتبياً جانبياً، بل جزء من الحكم على الصلاحية نفسه.",
-   "text_en": "A 172S has come in for its annual inspection. Its condition is excellent: no leaks, no corrosion, and the engine runs smoothly. But in the research, the engineer finds an Airworthiness Directive that applies to it, with no trace of compliance in the records, and its compliance time has passed. The result: the aircraft is not airworthy until the directive is complied with, whatever its apparent condition. Researching directives is not a side job for the office; it is part of the airworthiness judgment itself."
+   "text_en": "A 172S has come in for its annual inspection. Its condition is excellent: no leaks, no corrosion, and the engine runs smoothly. But while researching, the engineer finds an Airworthiness Directive that applies to it, with no record of compliance, and its compliance time has passed. The result: the aircraft is not airworthy until the directive is complied with, whatever its apparent condition. Researching directives is not a clerical side task; it is part of the airworthiness judgment itself."
   },
   {
    "type": "text",
    "heading": "ما التوجيه؟",
    "heading_en": "What is a directive?",
    "text": "توجيه صلاحية الطيران في نموذج FAA قاعدة قانونية تصدر بموجب Part 39، حين تجد السلطة حالة غير آمنة في منتج، ويُرجَّح وجودها أو نشوؤها في منتجات أخرى من تصميم النوع نفسه. والمنتج الطائرة أو المحرك أو المروحة (Propeller, ATA 61)، وتصدر توجيهات أيضاً لأجهزة وقطع تُركَّب على طرازات كثيرة.\n\nيصدر التوجيه عادة بعد إشعار مقترح يتيح التعليق، ثم قاعدة نهائية. وحين يكون الخطر عاجلاً قد يصدر نافذاً فوراً مع قبول التعليقات بعده، أو توجيهاً طارئاً يُرسل إلى المالكين المعروفين ويسري عند تسلمه. ويتكوّن رقمه من السنة ثم رقم فترة الأسبوعين من السنة ثم رقم تسلسلي.\n\nلا تخلطه بنشرة معلومات الصلاحية الخاصة (Special Airworthiness Information Bulletin, SAIB)، فهي تنبيه إرشادي من السلطة لا يفرض إجراء، ولا بنشرة الخدمة (Service Bulletin) التي يصدرها المصنّع.",
-   "text_en": "In the FAA model, an airworthiness directive is a legally binding rule issued under Part 39 when the authority finds an unsafe condition in a product, and that condition is likely to exist or develop in other products of the same type design. The product is the aircraft, the engine or the propeller (ATA 61), and directives are also issued for appliances and parts installed on many models.\n\nA directive is usually issued after a notice of proposed rulemaking that invites comment, followed by a final rule. When the danger is urgent, it may be issued effective immediately with comments accepted afterwards, or as an emergency directive sent to the known owners and effective upon receipt. Its number is made up of the year, then the number of the two-week period within that year, then a sequence number.\n\nDo not confuse it with a Special Airworthiness Information Bulletin (SAIB), which is an advisory alert from the authority that does not require any action, or with a Service Bulletin, which is issued by the manufacturer."
+   "text_en": "In the FAA model, an airworthiness directive is a legally binding rule issued under Part 39 when the authority finds an unsafe condition in a product, and that condition is likely to exist or develop in other products of the same type design. The product is the aircraft, the engine or the propeller (ATA 61), and directives are also issued for appliances and parts installed on many models.\n\nA directive is usually issued after a notice of proposed rulemaking that invites comment, followed by a final rule. When the danger is urgent, it may be issued effective immediately with comments accepted afterwards, or as an emergency directive sent to the known owners and effective upon receipt. Its number is made up of the year, then the number of the biweekly period within that year, then a sequence number.\n\nDo not confuse it with a Special Airworthiness Information Bulletin (SAIB), which is an advisory alert from the authority that does not require any action, or with a Service Bulletin, which is issued by the manufacturer."
   },
   {
    "type": "text",
@@ -50,7 +50,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع قد تخضع لتوجيهات تخص الهيكل أو المحرك أو الجهاز نفسه",
-   "label_en": "Show on the aircraft: parts that may be subject to directives against the airframe, the engine or the appliance itself",
+   "label_en": "Show on the aircraft: parts that may be subject to directives issued for the airframe, the engine or the appliance itself",
    "parts": [
     "seats_rails",
     "magnetos",
@@ -78,7 +78,7 @@
    "heading": "التسجيل والمسؤولية",
    "heading_en": "Recording and responsibility",
    "text": "بعد التنفيذ يُدوَّن قيد صيانة للعمل (الدرس E005)، ويُحدَّث سجل حالة التوجيهات: رقم التوجيه وتاريخ مراجعته، وطريقة الامتثال، وتاريخ التنفيذ والوقت في الخدمة (Time in service)، وموعد الإجراء التالي إن كان متكرراً. ويبقى المالك أو المشغّل المسؤول الأول عن الامتثال، حتى إن الطيار نفسه يُسأل عن التوجيهات في معيار اختبار الطيار الخاص.",
-   "text_en": "After compliance, a maintenance entry is made for the work (lesson E005), and the directive status record is updated: the directive number and its revision date, the method of compliance, the date of compliance and the time in service, and the time of the next action if it is recurring. The owner or operator remains primarily responsible for compliance; even the pilot is asked about directives under the private pilot test standard."
+   "text_en": "After compliance, a maintenance entry is made for the work (lesson E005), and the directive status record is updated: the directive number and its revision date, the method of compliance, the date of compliance and the time in service, and the time of the next action if it is recurring. The owner or operator remains primarily responsible for compliance, and even the pilot is tested on directives under the private pilot test standard."
   },
   {
    "type": "steps",
@@ -98,7 +98,7 @@
     "Decide applicability for each directive, and write down the reason when it does not apply, such as a serial number outside the range.",
     "Compare with the records: the method of compliance, the date, the time in service and the signature.",
     "Calculate the next due time for recurring directives using whichever criterion comes first.",
-    "Update the directive status list, and give the owner in writing whatever has not been complied with."
+    "Update the directive status list, and give the owner a written list of whatever has not been complied with."
    ]
   },
   {
@@ -107,14 +107,14 @@
    "title": "لا إعادة إلى الخدمة قبل الامتثال",
    "title_en": "No return to service before compliance",
    "text": "طائرة عليها توجيه منطبق فات موعده دون تنفيذ ليست صالحة للطيران، ولا يغيّر ذلك حسن حالتها الظاهرة. والتوجيه الطارئ قد يوقف الطائرة فوراً. لا تعِد الطائرة إلى الخدمة قبل الامتثال، ولا تنقلها جواً إلا بتصريح طيران خاص، ما لم يمنعه التوجيه.",
-   "text_en": "An aircraft with an applicable directive that is past due and has not been complied with is not airworthy, and its good apparent condition does not change that. An emergency directive may ground the aircraft immediately. Do not return the aircraft to service before compliance, and do not move it by air except under a special flight permit, unless the directive prohibits one."
+   "text_en": "An aircraft with an applicable directive that is past due and has not been complied with is not airworthy, and its good apparent condition does not change that. An emergency directive may ground the aircraft immediately. Do not return the aircraft to service before compliance, and do not fly it anywhere except under a special flight permit, which is possible only if the directive does not prohibit one."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: البحث بطراز الطائرة وحده ونسيان المحرك والمروحة والأجهزة.\n\nثانياً: كتابة «لا ينطبق» دون سبب.\n\nثالثاً: حساب التوجيه المتكرر من تاريخ خاطئ، أو بمعيار واحد مع أن التوجيه يذكر معيارين.\n\nرابعاً: العمل بمراجعة قديمة من التوجيه.\n\nخامساً: افتراض أن القطعة المستبدلة خالية من التوجيه دون التحقق من رقمها.",
-   "text_en": "First: searching by aircraft model alone and forgetting the engine, the propeller and the appliances.\n\nSecond: writing “not applicable” without a reason.\n\nThird: calculating a recurring directive from the wrong date, or by a single criterion when the directive states two.\n\nFourth: working from an old revision of the directive.\n\nFifth: assuming that a replacement part is free of the directive without checking its number."
+   "text_en": "First: searching by aircraft model alone and forgetting the engine, the propeller and the appliances.\n\nSecond: writing “not applicable” without a reason.\n\nThird: calculating a recurring directive from the wrong date, or by a single criterion when the directive states two.\n\nFourth: working from an old revision of the directive.\n\nFifth: assuming that a replacement part is not subject to the directive without checking its number."
   },
   {
    "type": "callout",

@@ -46,7 +46,7 @@
    "heading": "من يجوز له؟",
    "heading_en": "Who may do it?",
    "text": "يجيز Part 43 لحامل شهادة طيار، عدا الطيار الرياضي، أن يجري الصيانة الوقائية على طائرة يملكها أو يشغّلها، بشرط ألا تُستعمل تحت Part 121 أو Part 129 أو Part 135. ويوقّع الإعادة إلى الخدمة (Approval for return to service) بنفسه إن كان يحمل شهادة طيار خاص على الأقل. فإن كانت الطائرة تُستعمل تحت Part 121 أو Part 129 أو Part 135، فلا يجري فيها هذه الأعمال بصفته طياراً، ويتركها لفني الصيانة. أما طائرة مؤجرة لمدرسة تدرّب بأجر تحت Part 91، فيبقى لمالكها الطيار هذا الحق.",
-   "text_en": "Part 43 allows the holder of a pilot certificate, other than a sport pilot, to perform preventive maintenance on an aircraft that the pilot owns or operates, provided it is not used under Part 121, Part 129 or Part 135. The pilot signs the approval for return to service personally if holding at least a private pilot certificate. If the aircraft is used under Part 121, Part 129 or Part 135, the pilot does not do this work on it in the capacity of a pilot, and leaves it to a mechanic. An aircraft leased to a school that gives instruction for hire under Part 91, however, keeps this right for its pilot-owner."
+   "text_en": "Part 43 allows the holder of a pilot certificate, other than a sport pilot, to perform preventive maintenance on an aircraft that the pilot owns or operates, provided it is not used under Part 121, Part 129 or Part 135. The pilot signs the approval for return to service personally if holding at least a private pilot certificate. If the aircraft is used under Part 121, Part 129 or Part 135, the pilot may not do this work on it under the pilot certificate, and leaves it to a mechanic. An aircraft leased to a school that gives instruction for hire under Part 91, however, keeps this right for its pilot-owner."
   },
   {
    "type": "text",
@@ -95,7 +95,7 @@
     "هل دوّنت القيد كاملاً ووقّعته؟"
    ],
    "items_en": [
-    "Is the task on the preventive maintenance list, and does it avoid complex assembly?",
+    "Is the task on the preventive maintenance list, without requiring complex assembly?",
     "Am I the owner or operator of the aircraft, and is it not used under Part 121, Part 129 or Part 135?",
     "Do I have the current maintenance manual and the right tools, such as a calibrated pressure gauge?",
     "Do I know the method, or have I learned it under the eye of a mechanic?",
@@ -119,7 +119,7 @@
    "title": "المروحة والبطارية",
    "title_en": "The propeller and the battery",
    "text": "قبل أي عمل في حجرة المحرك تعامل مع المروحة كأن المحرك قد يدور: تأكد أن مفتاح الإشعال مطفأ والمفتاح مسحوب، ولا تقف في مسار المروحة. وعند خدمة البطارية أطفئ المفتاح الرئيسي، وابتعد بالشرر واللهب عنها، واتبع ترتيب فصل الأقطاب ووصلها كما في دليل الصيانة.",
-   "text_en": "Before any work in the engine compartment, treat the propeller as if the engine could turn over: make sure the ignition switch is off and the key is removed, and do not stand in the propeller's path. When servicing the battery, turn off the master switch, keep sparks and flames away from it, and follow the order for disconnecting and connecting the terminals given in the maintenance manual."
+   "text_en": "Before any work in the engine compartment, treat the propeller as if the engine could start: make sure the ignition switch is off and the key is removed, and do not stand in the propeller's path. When servicing the battery, turn off the master switch, keep sparks and flames away from it, and follow the order for disconnecting and connecting the terminals given in the maintenance manual."
   },
   {
    "type": "callout",
@@ -132,7 +132,7 @@
   {
    "type": "check",
    "q_ar": "مالك طيار يريد استبدال خرطوم مكابح متشقق في طائرته 172S. هل يستبدله بصفته طياراً؟",
-   "q_en": "A pilot-owner wants to replace a cracked brake hose on his 172S. Does he replace it in his capacity as a pilot?",
+   "q_en": "A pilot-owner wants to replace a cracked brake hose on his 172S. May he replace it himself under his pilot certificate?",
    "a_ar": "لا. استبدال وصلات الخراطيم الهيدروليكية مستثنى من قائمة الصيانة الوقائية، والمكابح تعمل بسائل هيدروليكي. يتركه لفني صيانة.",
    "a_en": "No. Replacing hydraulic hose connections is excluded from the preventive maintenance list, and the brakes work on hydraulic fluid. He leaves it to a mechanic."
   },
@@ -197,7 +197,7 @@
   },
   {
    "q_ar": "مالك يحمل شهادة طيار خاص، وطائرته 172S مؤجرة لمشغّل يستعملها تحت Part 135. هل يستبدل شمعات الإشعال فيها بصفته طياراً؟",
-   "q_en": "An owner holds a private pilot certificate, and his 172S is leased to an operator who uses it under Part 135. May he replace its spark plugs in his capacity as a pilot?",
+   "q_en": "An owner holds a private pilot certificate, and his 172S is leased to an operator who uses it under Part 135. May he replace its spark plugs under his pilot certificate?",
    "choices_ar": [
     "نعم، لأنه مالكها",
     "نعم، لأن العمل مذكور في القائمة",

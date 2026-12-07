@@ -31,7 +31,7 @@
    "heading": "لماذا يهم الموضوع؟",
    "heading_en": "Why does this matter?",
    "text": "طائرة 172S معروضة للبيع، ومحركها يعمل بسلاسة، وطلاؤها جديد. يفتح مهندس المشتري سجلاتها فيجد توجيه صلاحية متكرراً (Airworthiness Directive) لا أثر لتنفيذه منذ مدة طويلة، وإصلاحاً في الذيل بلا وصف ولا توقيع. في الصيانة (Maintenance) قاعدة مشهورة: ما لم يُكتب فكأنه لم يحدث. السجلات ذاكرة الطائرة القانونية، وبها يثبت المالك أن طائرته صالحة للطيران (Airworthiness).",
-   "text_en": "A 172S is up for sale; its engine runs smoothly and its paint is new. The buyer's engineer opens its records and finds a recurring Airworthiness Directive with no trace of compliance for a long time, and a repair to the tail with no description and no signature. Maintenance has a well-known rule: if it was not written down, it is as if it never happened. The records are the aircraft's legal memory, and they are how the owner proves that the aircraft is airworthy."
+   "text_en": "A 172S is up for sale; its engine runs smoothly and its paint is new. The buyer's engineer opens its records and finds a recurring Airworthiness Directive with no record of compliance for a long time, and a repair to the tail with no description and no signature. Maintenance has a well-known rule: if it was not written down, it is as if it never happened. The records are the aircraft's legal memory, and they are how the owner proves that the aircraft is airworthy."
   },
   {
    "type": "text",
@@ -68,7 +68,7 @@
    "heading": "الوقت في الخدمة: من أين تقرؤه؟",
    "heading_en": "Time in service: where do you read it from?",
    "text": "تعرّف اللوائح الوقت في الخدمة (Time in service) لأغراض سجلات الصيانة بأنه الوقت من مغادرة الطائرة سطح الأرض حتى ملامستها عند الهبوط التالي. وفي الواقع يتابعه كثير من المشغّلين بعداد في الطائرة، مثل عداد ساعات التشغيل أو عداد مرتبط بدوران المحرك. المهم أن يكون المصدر محدداً في سجلات الطائرة، وأن يُستعمل باستمرار، وألا تُخلط قراءات عدادين.",
-   "text_en": "For maintenance recording purposes, the regulations define time in service as the time from the moment the aircraft leaves the surface of the earth until it touches the ground at the next landing. In practice, many operators track it with a meter in the aircraft, such as an hour meter or a meter tied to engine rotation. What matters is that the source is specified in the aircraft's records, that it is used consistently, and that readings from two meters are not mixed."
+   "text_en": "For maintenance recording purposes, the regulations define time in service as the time from the moment the aircraft leaves the surface of the earth until it touches the ground at the next landing. In practice, many operators track it with a meter in the aircraft, such as an hour meter or a meter driven by engine rotation. What matters is that the source is specified in the aircraft's records, that it is used consistently, and that readings from two meters are not mixed."
   },
   {
    "type": "text",
@@ -238,7 +238,7 @@
    ],
    "choices_en": [
     "Fuel receipts",
-    "The total time of the airframe, engine and propeller, the status of life-limited parts, and the directives",
+    "The total time of the airframe, engine and propeller, and the status of life-limited parts and of airworthiness directives",
     "The pilot's personal logbook",
     "The school's training schedule"
    ],

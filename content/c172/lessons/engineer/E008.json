@@ -31,7 +31,7 @@
    "heading": "لماذا يهم الموضوع؟",
    "heading_en": "Why does this matter?",
    "text": "حصلت على شهادة فني صيانة بتأهيلي الهيكل والمحرك. في أسبوعك الأول يطلب منك مالك طائرة 172S ثلاثة أشياء: إصلاح عطل داخل مقياس الارتفاع الاحتياطي، وتقويم انحناء في شفرة المروحة المعدنية، وإجراء الفحص السنوي. الجواب الصحيح عن الثلاثة: «ليس بهذه الشهادة وحدها». معرفة حدودك جزء من مهنتك، مثل معرفة صلاحياتك.",
-   "text_en": "You have just earned a mechanic certificate with airframe and powerplant ratings. In your first week, the owner of a 172S asks you for three things: to repair a fault inside the standby altimeter, to straighten a bend in the metal propeller blade, and to perform the annual inspection. The correct answer to all three: “Not with this certificate alone.” Knowing your limits is part of your profession, just like knowing your privileges."
+   "text_en": "You have just earned a mechanic certificate with airframe and powerplant ratings. In your first week, the owner of a 172S asks you for three things: to repair a fault inside the standby altimeter, to straighten a bent blade on the metal propeller, and to perform the annual inspection. The correct answer to all three: “Not with this certificate alone.” Knowing your limits is part of your profession, just like knowing your privileges."
   },
   {
    "type": "text",
@@ -45,7 +45,7 @@
    "heading": "الصلاحيات العامة واستثناءاتها",
    "heading_en": "General privileges and their exceptions",
    "text": "تجيز الفقرة 65.81 للفني أن يؤدي أو يشرف على الصيانة (Maintenance) والصيانة الوقائية (Preventive maintenance) والتعديل للطائرة أو الملحقات (Appliances) أو قطعها في حدود تأهيله، مع استثناءين صريحين: الإصلاح الكبير (Major repair) والتعديل الكبير (Major alteration) للمروحة (Propeller, ATA 61)، وأي إصلاح أو تعديل للعدادات وأجهزة القياس (Instruments). أما الملحقات، مثل المغناطيس (Magneto, ATA 74) ومضخة الوقود، فليست هي المستثناة، ويعمل عليها الفني ضمن تأهيله.\n\nوتضع الفقرة نفسها شرطين. الأول: لا يشرف الفني على عمل ولا يعيده إلى الخدمة ما لم يكن قد أداه بإتقان من قبل؛ وإلا أثبت قدرته بأدائه أمام السلطة، أو تحت الإشراف المباشر لفني مؤهل سبق له أداؤه. والثاني: أن يفهم تعليمات المصنّع الحالية وأدلة الصيانة الخاصة بذلك العمل.",
-   "text_en": "Section 65.81 allows a mechanic to perform or supervise the maintenance, preventive maintenance and alteration of an aircraft, an appliance, or parts of them, within the limits of their rating, with two explicit exceptions: major repairs and major alterations of propellers (ATA 61), and any repair or alteration of instruments. Appliances, such as the magneto (ATA 74) and the fuel pump, are not what is excluded, and a mechanic works on them within their rating.\n\nThe same section sets two conditions. First: a mechanic may not supervise work, or approve it for return to service, unless they have satisfactorily performed it before; otherwise, they must show their ability by performing it to the satisfaction of the authority, or under the direct supervision of a qualified mechanic who has performed it before. Second: the mechanic must understand the manufacturer's current instructions and the maintenance manuals for that work."
+   "text_en": "Section 65.81 allows a mechanic to perform or supervise the maintenance, preventive maintenance and alteration of an aircraft, an appliance, or parts of them, within the limits of their rating, with two explicit exceptions: major repairs and major alterations of propellers (ATA 61), and any repair or alteration of instruments. Appliances, such as the magneto (ATA 74) and the fuel pump, are not excluded; a mechanic works on them within their rating.\n\nThe same section sets two conditions. First: a mechanic may not supervise work, or approve it for return to service, unless they have satisfactorily performed it before; otherwise, they must show their ability by performing it to the satisfaction of the authority, or under the direct supervision of a qualified mechanic who has performed it before. Second: the mechanic must understand the manufacturer's current instructions and the maintenance manuals for that work."
   },
   {
    "type": "text",
@@ -195,7 +195,7 @@
   },
   {
    "q_ar": "مالك يطلب إصلاح عطل داخل مؤشر السرعة الاحتياطي. ما الرد الصحيح من فني بالتأهيلين؟",
-   "q_en": "An owner asks for a fault inside the standby airspeed indicator to be repaired. What is the correct answer from a mechanic with both ratings?",
+   "q_en": "An owner asks for a fault inside the standby airspeed indicator to be repaired. What is the correct response from a mechanic with both ratings?",
    "choices_ar": [
     "يفتحه ويصلحه ما دام يحمل تأهيل الهيكل",
     "يصلحه بشرط رحلة اختبار بعده",
