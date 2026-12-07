@@ -15,21 +15,33 @@
   "أن يميّز أوضاع جهاز المرسل المجيب ومتى يُستعمل مفتاح التعريف IDENT.",
   "أن يطبّق فحصاً منظماً عند انقطاع الاتصال قبل أن يعدّه فقداً للاتصال اللاسلكي."
  ],
+ "objectives_en": [
+  "Explain how the audio panel selects the transmitting radio, the radios you hear and the intercom.",
+  "Set a communication or navigation frequency in the standby field and transfer it to the active field with the bezel knobs.",
+  "Distinguish the transponder modes and know when the IDENT key is used.",
+  "Apply a structured check when communication is lost before treating it as a two-way radio communications failure."
+ ],
  "summary_ar": "كيف تختار في سيسنا 172S بنمط G1000 NXi جهاز الإرسال والأجهزة المسموعة من لوحة الصوت، وتضبط ترددات الاتصال والملاحة بالخانتين النشطة والاحتياطية، وتشغّل المرسل المجيب برمزه ووضعه الصحيح، وماذا تفحص إذا انقطع الاتصال.",
+ "summary_en": "How, in a Cessna 172S with the G1000 NXi, you select the transmitting radio and the radios you hear on the audio panel, set communication and navigation frequencies with the active and standby fields, operate the transponder with the correct code and mode, and what to check if communication is lost.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في رحلة تدريبية يضبط الطالب تردد البرج، ثم يضغط مفتاح الإرسال (Push-to-talk switch) ويتكلم، فلا يأتيه رد. يكرر النداء مرتين قبل أن يكتشف أن التردد ما زال في الخانة الاحتياطية، أو أن لوحة الصوت (Audio panel, ATA 23) تختار جهاز الاتصال الآخر للإرسال. أخطاء الراديو تربك الطيارين الجدد كثيراً، وتجنبها سهل إذا عرفت أين يُختار كل شيء.\n\nفي هذا الدرس ثلاثة أجزاء من قمرة 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}: لوحة الصوت، ومقابض الاتصال والملاحة على إطار الشاشتين، وجهاز المرسل المجيب (Transponder, ATA 34) الذي تراك المراقبة الجوية من خلاله."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "في رحلة تدريبية يضبط الطالب تردد البرج، ثم يضغط مفتاح الإرسال (Push-to-talk switch) ويتكلم، فلا يأتيه رد. يكرر النداء مرتين قبل أن يكتشف أن التردد ما زال في الخانة الاحتياطية، أو أن لوحة الصوت (Audio panel, ATA 23) تختار جهاز الاتصال الآخر للإرسال. أخطاء الراديو تربك الطيارين الجدد كثيراً، وتجنبها سهل إذا عرفت أين يُختار كل شيء.\n\nفي هذا الدرس ثلاثة أجزاء من قمرة 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}: لوحة الصوت، ومقابض الاتصال والملاحة على إطار الشاشتين، وجهاز المرسل المجيب (Transponder, ATA 34) الذي تراك المراقبة الجوية من خلاله.",
+   "text_en": "On a training flight, a student sets the tower frequency, then presses the push-to-talk switch and speaks, but gets no reply. He repeats the call twice before discovering that the frequency is still in the standby field, or that the audio panel (ATA 23) has the other communication radio selected for transmitting. Radio mistakes often confuse new pilots, and they are easy to avoid if you know where each thing is selected.\n\nThis lesson covers three parts of the cockpit of a 172S with the G1000 NXi, used since {{fact:nxi.since}}: the audio panel, the communication and navigation knobs on the bezels of the two displays, and the transponder (ATA 34), through which air traffic control sees you."
   },
   {
    "type": "text",
    "heading": "لوحة الصوت: أين يذهب صوتك وماذا تسمع",
-   "text": "لوحة الصوت شريط عمودي بين الشاشتين. تذكر المراجع أنها من طراز {{fact:cockpit.audio_panel}}، وقد يختلف شكلها في الطائرات المسلَّمة من نحو {{fact:audio.newer_style_approx}}، لكن وظائفها متشابهة.\n\nمفاتيح الميكروفون تحدد جهاز الاتصال الذي يبث عليه صوتك حين تضغط مفتاح الإرسال (Push-to-talk) على مقبض عجلة التحكم. الإرسال يكون على جهاز واحد في كل مرة.\n\nمفاتيح الاستماع تحدد ما تسمعه في السماعة: جهاز الاتصال الأول أو الثاني، وأجهزة الملاحة، وغيرها. يمكنك أن تسمع أكثر من جهاز معاً، فتتابع البرج وتستمع إلى نشرة المطار الآلية على الجهاز الثاني.\n\nوفي اللوحة أيضاً التحكم بالاتصال الداخلي (Intercom) بين المقاعد، ومفتاح لتحويل الصوت إلى سماعة المقصورة، وفي أسفلها زر DISPLAY BACKUP الأحمر الذي نشرحه في درس التشغيل غير الطبيعي."
+   "heading_en": "The audio panel: where your voice goes and what you hear",
+   "text": "لوحة الصوت شريط عمودي بين الشاشتين. تذكر المراجع أنها من طراز {{fact:cockpit.audio_panel}}، وقد يختلف شكلها في الطائرات المسلَّمة من نحو {{fact:audio.newer_style_approx}}، لكن وظائفها متشابهة.\n\nمفاتيح الميكروفون تحدد جهاز الاتصال الذي يبث عليه صوتك حين تضغط مفتاح الإرسال (Push-to-talk) على مقبض عجلة التحكم. الإرسال يكون على جهاز واحد في كل مرة.\n\nمفاتيح الاستماع تحدد ما تسمعه في السماعة: جهاز الاتصال الأول أو الثاني، وأجهزة الملاحة، وغيرها. يمكنك أن تسمع أكثر من جهاز معاً، فتتابع البرج وتستمع إلى نشرة المطار الآلية على الجهاز الثاني.\n\nوفي اللوحة أيضاً التحكم بالاتصال الداخلي (Intercom) بين المقاعد، ومفتاح لتحويل الصوت إلى سماعة المقصورة، وفي أسفلها زر DISPLAY BACKUP الأحمر الذي نشرحه في درس التشغيل غير الطبيعي.",
+   "text_en": "The audio panel is a vertical strip between the two displays. References state that it is the {{fact:cockpit.audio_panel}}, and its appearance may differ in airplanes delivered from about {{fact:audio.newer_style_approx}}, but its functions are similar.\n\nThe microphone keys select the communication radio your voice is broadcast on when you press the push-to-talk switch on the control wheel grip. You transmit on one radio at a time.\n\nThe listen keys select what you hear in the headset: the first or second communication radio, the navigation radios, and others. You can hear more than one radio at the same time, so you can monitor the tower while listening to the airport's automated broadcast on the second radio.\n\nThe panel also has the intercom control between the seats, a key that routes audio to the cabin speaker, and, at its bottom, the red DISPLAY BACKUP button, which we explain in the lesson on abnormal operation."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة الصوت ومفتاح الإرسال والميكروفون اليدوي",
+   "label_en": "Show in the cockpit: the audio panel, the push-to-talk switch and the hand microphone",
    "panel": "nxi",
    "hotspots": [
     "audio_panel",
@@ -40,11 +52,14 @@
   {
    "type": "text",
    "heading": "التردد النشط والتردد الاحتياطي",
-   "text": "لكل جهاز اتصال وملاحة تردد نشط (Active frequency) يعمل عليه الآن، وتردد احتياطي (Standby frequency) تجهّزه للخطوة التالية. تظهر الترددات في الشريط العلوي للشاشة: الملاحة يساراً والاتصال يميناً، ومربع الضبط الملوّن يبيّن الجهاز الذي تغيّره المقابض الآن.\n\nلضبط تردد اتصال أدر الحلقة الكبيرة في مقبض COM لتغيير الجزء الصحيح، والحلقة الصغيرة للكسور، واضغط الحلقة الصغيرة لنقل مربع الضبط بين الجهازين. ثم اضغط مفتاح التبديل ذا السهمين فيصير التردد المجهَّز نشطاً. والضغط المطوّل على هذا المفتاح يضع جهاز الاتصال الأول على تردد الطوارئ مباشرة.\n\nمقبض COM VOL يضبط الصوت، والضغط عليه يوقف كاتم الضجيج (Squelch) فتسمع الهسيس وتتأكد أن الصوت كافٍ. والملاحة بالطريقة نفسها بمقابض NAV؛ وبعد ضبط محطة VOR اضغط مقبض NAV VOL لتسمع رمز مورس، ولا تعتمد على محطة لم تتعرف على رمزها."
+   "heading_en": "The active frequency and the standby frequency",
+   "text": "لكل جهاز اتصال وملاحة تردد نشط (Active frequency) يعمل عليه الآن، وتردد احتياطي (Standby frequency) تجهّزه للخطوة التالية. تظهر الترددات في الشريط العلوي للشاشة: الملاحة يساراً والاتصال يميناً، ومربع الضبط الملوّن يبيّن الجهاز الذي تغيّره المقابض الآن.\n\nلضبط تردد اتصال أدر الحلقة الكبيرة في مقبض COM لتغيير الجزء الصحيح، والحلقة الصغيرة للكسور، واضغط الحلقة الصغيرة لنقل مربع الضبط بين الجهازين. ثم اضغط مفتاح التبديل ذا السهمين فيصير التردد المجهَّز نشطاً. والضغط المطوّل على هذا المفتاح يضع جهاز الاتصال الأول على تردد الطوارئ مباشرة.\n\nمقبض COM VOL يضبط الصوت، والضغط عليه يوقف كاتم الضجيج (Squelch) فتسمع الهسيس وتتأكد أن الصوت كافٍ. والملاحة بالطريقة نفسها بمقابض NAV؛ وبعد ضبط محطة VOR اضغط مقبض NAV VOL لتسمع رمز مورس، ولا تعتمد على محطة لم تتعرف على رمزها.",
+   "text_en": "Each communication and navigation radio has an active frequency that it is working on now, and a standby frequency that you prepare for the next step. The frequencies appear in the top bar of the display: navigation on the left and communication on the right, and the colored tuning box shows which radio the knobs are changing now.\n\nTo set a communication frequency, turn the large ring of the COM knob to change the whole-number part and the small ring for the decimals, and press the small ring to move the tuning box between the two radios. Then press the double-arrow transfer key, and the prepared frequency becomes active. Pressing and holding this key puts the first communication radio directly on the emergency frequency.\n\nThe COM VOL knob sets the volume, and pressing it turns off the squelch so you hear the hiss and can confirm the volume is adequate. Navigation works the same way with the NAV knobs; after tuning a VOR station, press the NAV VOL knob to hear its Morse code identifier, and do not rely on a station you have not identified."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقابض الاتصال والملاحة ومفاتيح التبديل",
+   "label_en": "Show in the cockpit: the communication and navigation knobs and the transfer keys",
    "panel": "nxi",
    "hotspots": [
     "com_knob",
@@ -58,22 +73,33 @@
   {
    "type": "steps",
    "title": "النداء على البرج خطوة بخطوة",
+   "title_en": "Calling the tower step by step",
    "items": [
     "اضبط تردد البرج في الخانة الاحتياطية للجهاز الذي ستستعمله، وطابقه مع الخريطة أو قاعدة البيانات.",
     "انقله إلى الخانة النشطة بمفتاح التبديل.",
     "تأكد في لوحة الصوت أن مفتاح الميكروفون على الجهاز نفسه وأن الاستماع إليه مفعّل.",
     "استمع لحظة لتتأكد أن التردد غير مشغول.",
     "اضغط مفتاح الإرسال وتكلم بعبارة قصيرة واضحة بالصيغة التي تشرحها AIM، ثم ارفع إصبعك فوراً."
+   ],
+   "items_en": [
+    "Set the tower frequency in the standby field of the radio you will use, and match it against the chart or the database.",
+    "Move it to the active field with the transfer key.",
+    "On the audio panel, confirm that the microphone key is on the same radio and that listening to it is on.",
+    "Listen for a moment to make sure the frequency is not busy.",
+    "Press the push-to-talk switch and speak in a short, clear phrase in the format the AIM explains, then release it immediately."
    ]
   },
   {
    "type": "text",
    "heading": "جهاز المرسل المجيب",
-   "text": "جهاز المرسل المجيب، أو الترانسبوندر، يرد على نبضات رادار المراقبة الجوية برمز من أربعة أرقام تختاره أنت أو يعطيك إياه المراقب، هو رمز المرسل المجيب (Squawk code)، ويضيف إليه ارتفاع الضغط في وضع الارتفاع.\n\nفي هذا النمط تتحكم به من المفاتيح الوظيفية أسفل شاشة الطيران الرئيسية: مفتاح XPDR يعرض الأوضاع، ومفتاح CODE لإدخال الرمز، ومفتاح IDENT للتعريف (IDENT). أهم الأوضاع: STBY والجهاز يعمل لكنه لا يرد، وON ويرد بالرمز دون الارتفاع، وALT ويرد بالرمز والارتفاع وهو المعتاد في الطيران. وتنتقل بعض التجهيزات تلقائياً إلى وضع أرضي أثناء التدرج ثم إلى ALT بعد الإقلاع، فارجع إلى دليل نظامك. وتطلب AIM تشغيله بوضع يرسل الارتفاع قبل التحرك على أرض المطار ما لم تطلب المراقبة غير ذلك.\n\nمفتاح التعريف يُبرز إشارتك على شاشة المراقب لثوانٍ قليلة، فلا تضغطه إلا إذا طلب المراقب ذلك. وفي طائرات كثيرة يعمل المرسل المجيب مع البث التلقائي المعتمد للمراقبة (ADS-B) فيبث موقعك المحسوب من GPS أيضاً."
+   "heading_en": "The transponder",
+   "text": "جهاز المرسل المجيب، أو الترانسبوندر، يرد على نبضات رادار المراقبة الجوية برمز من أربعة أرقام تختاره أنت أو يعطيك إياه المراقب، هو رمز المرسل المجيب (Squawk code)، ويضيف إليه ارتفاع الضغط في وضع الارتفاع.\n\nفي هذا النمط تتحكم به من المفاتيح الوظيفية أسفل شاشة الطيران الرئيسية: مفتاح XPDR يعرض الأوضاع، ومفتاح CODE لإدخال الرمز، ومفتاح IDENT للتعريف (IDENT). أهم الأوضاع: STBY والجهاز يعمل لكنه لا يرد، وON ويرد بالرمز دون الارتفاع، وALT ويرد بالرمز والارتفاع وهو المعتاد في الطيران. وتنتقل بعض التجهيزات تلقائياً إلى وضع أرضي أثناء التدرج ثم إلى ALT بعد الإقلاع، فارجع إلى دليل نظامك. وتطلب AIM تشغيله بوضع يرسل الارتفاع قبل التحرك على أرض المطار ما لم تطلب المراقبة غير ذلك.\n\nمفتاح التعريف يُبرز إشارتك على شاشة المراقب لثوانٍ قليلة، فلا تضغطه إلا إذا طلب المراقب ذلك. وفي طائرات كثيرة يعمل المرسل المجيب مع البث التلقائي المعتمد للمراقبة (ADS-B) فيبث موقعك المحسوب من GPS أيضاً.",
+   "text_en": "The transponder replies to air traffic control radar pulses with a four-digit code that you choose or the controller assigns you, called the squawk code, and in altitude mode it adds pressure altitude.\n\nIn this cockpit, you control it with the softkeys at the bottom of the primary flight display: the XPDR key shows the modes, the CODE key is for entering the code, and the IDENT key is for identification (IDENT). The main modes are: STBY, where the unit is on but does not reply; ON, where it replies with the code but no altitude; and ALT, where it replies with the code and altitude, which is normal in flight. Some installations switch automatically to a ground mode while taxiing and then to ALT after takeoff, so refer to the guide for your system. The AIM calls for operating it in a mode that transmits altitude before moving on the airport surface, unless ATC instructs otherwise.\n\nThe IDENT key makes your return stand out on the controller's screen for a few seconds, so press it only when the controller asks you to. In many airplanes, the transponder works with Automatic Dependent Surveillance–Broadcast (ADS-B), so it also broadcasts your position computed from GPS."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفاتيح الوظيفية ومنها XPDR",
+   "label_en": "Show in the cockpit: the softkeys, including XPDR",
    "panel": "nxi",
    "hotspots": [
     "pfd_softkeys"
@@ -83,11 +109,14 @@
    "type": "callout",
    "tone": "info",
    "title": "الرموز الخاصة",
-   "text": "هناك رموز مخصصة للطيران بالرؤية دون رمز من المراقبة، وللطوارئ، ولفقد الاتصال، وللتدخل غير المشروع. أرقامها منشورة في AIM الفصل 4 والفصل 6، وتعليمات سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف، فاحفظها من مصدرها الرسمي."
+   "title_en": "Special codes",
+   "text": "هناك رموز مخصصة للطيران بالرؤية دون رمز من المراقبة، وللطوارئ، ولفقد الاتصال، وللتدخل غير المشروع. أرقامها منشورة في AIM الفصل 4 والفصل 6، وتعليمات سلطة الطيران المحلية مثل سلطة الطيران المدني العراقية قد تختلف، فاحفظها من مصدرها الرسمي.",
+   "text_en": "There are codes set aside for VFR flight without a code from ATC, for emergencies, for lost communications, and for unlawful interference. Their numbers are published in the AIM, Chapter 4 and Chapter 6, and the instructions of the local aviation authority, such as the Iraqi Civil Aviation Authority, may differ, so learn them from their official source."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشات وعجلة التحكم التي يحمل مقبضها مفتاح الإرسال",
+   "label_en": "Show on the airplane: the displays and the control wheel whose grip carries the push-to-talk switch",
    "parts": [
     "g1000_displays_gi275",
     "control_wheel"
@@ -97,34 +126,46 @@
   {
    "type": "text",
    "heading": "انقطع الاتصال؟ افحص قبل أن تقرر",
-   "text": "أغلب حالات انقطاع الاتصال عند المتدربين أخطاء ضبط لا أعطال. قبل أن تعدّها فقداً للاتصال اللاسلكي (Two-way radio communications failure) افحص بالترتيب: الصوت وكاتم الضجيج، ومفاتيح الميكروفون والاستماع في لوحة الصوت، وأن التردد النشط هو الصحيح، وقابس السماعة. ثم جرّب جهاز الاتصال الثاني، والميكروفون اليدوي مع سماعة المقصورة.\n\nإن بقي الاتصال مقطوعاً فاتبع إجراء فقد الاتصال في AIM وتعليمات سلطتك المحلية: اضبط رمز فقد الاتصال، وابقَ في الظروف الجوية للطيران بالرؤية، واهبط حين يكون ذلك عملياً (As soon as practicable)، وراقب إشارات الضوء من البرج."
+   "heading_en": "Lost communication? Check before you decide",
+   "text": "أغلب حالات انقطاع الاتصال عند المتدربين أخطاء ضبط لا أعطال. قبل أن تعدّها فقداً للاتصال اللاسلكي (Two-way radio communications failure) افحص بالترتيب: الصوت وكاتم الضجيج، ومفاتيح الميكروفون والاستماع في لوحة الصوت، وأن التردد النشط هو الصحيح، وقابس السماعة. ثم جرّب جهاز الاتصال الثاني، والميكروفون اليدوي مع سماعة المقصورة.\n\nإن بقي الاتصال مقطوعاً فاتبع إجراء فقد الاتصال في AIM وتعليمات سلطتك المحلية: اضبط رمز فقد الاتصال، وابقَ في الظروف الجوية للطيران بالرؤية، واهبط حين يكون ذلك عملياً (As soon as practicable)، وراقب إشارات الضوء من البرج.",
+   "text_en": "Most cases of lost communication among trainees are setup mistakes, not failures. Before you treat it as a two-way radio communications failure, check in order: the volume and squelch, the microphone and listen keys on the audio panel, that the active frequency is the correct one, and the headset plug. Then try the second communication radio, and the hand microphone with the cabin speaker.\n\nIf communication is still lost, follow the lost communications procedure in the AIM and the instructions of your local authority: set the lost communications code, remain in VFR conditions, land as soon as practicable, and watch for light signals from the tower."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مفتاح إرسال عالق",
-   "text": "إذا علق مفتاح الإرسال يبث جهازك فيحجب التردد عن غيرك، ومنهم البرج، ولا تسمع أحداً وهو يبث. في نمط G1000 NXi يتوقف الإرسال وحده بعد مدة، وتظهر رسالة تنبيه ويومض مفتاح الميكروفون في لوحة الصوت؛ فإذا رأيت ذلك، أو صمت التردد فجأة بعد إرسالك، فحرّكه وافحص قابس الميكروفون، أو اختر الجهاز الآخر للإرسال."
+   "title_en": "A stuck push-to-talk switch",
+   "text": "إذا علق مفتاح الإرسال يبث جهازك فيحجب التردد عن غيرك، ومنهم البرج، ولا تسمع أحداً وهو يبث. في نمط G1000 NXi يتوقف الإرسال وحده بعد مدة، وتظهر رسالة تنبيه ويومض مفتاح الميكروفون في لوحة الصوت؛ فإذا رأيت ذلك، أو صمت التردد فجأة بعد إرسالك، فحرّكه وافحص قابس الميكروفون، أو اختر الجهاز الآخر للإرسال.",
+   "text_en": "If the push-to-talk switch sticks, your radio keeps transmitting and blocks the frequency for everyone else, including the tower, and you hear no one while it transmits. In the G1000 NXi, transmission stops by itself after a while, an alert message appears and the microphone key on the audio panel flashes; if you see this, or if the frequency suddenly goes silent after you transmit, work the switch and check the microphone plug, or select the other radio for transmitting."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "ضبط التردد الصحيح في الخانة الاحتياطية ونسيان نقله؛ والإرسال على جهاز مع الاستماع إلى آخر؛ وترك صوت الملاحة أو الموسيقى مرتفعاً فيغطي نداءات البرج؛ والطيران والمرسل المجيب على STBY فلا يرى المراقب ارتفاعك؛ والضغط على IDENT دون طلب؛ والاعتماد على محطة ملاحة دون سماع رمزها."
+   "heading_en": "Common mistakes",
+   "text": "ضبط التردد الصحيح في الخانة الاحتياطية ونسيان نقله؛ والإرسال على جهاز مع الاستماع إلى آخر؛ وترك صوت الملاحة أو الموسيقى مرتفعاً فيغطي نداءات البرج؛ والطيران والمرسل المجيب على STBY فلا يرى المراقب ارتفاعك؛ والضغط على IDENT دون طلب؛ والاعتماد على محطة ملاحة دون سماع رمزها.",
+   "text_en": "Setting the correct frequency in the standby field and forgetting to transfer it; transmitting on one radio while listening to another; leaving the navigation audio or music loud so it covers the tower's calls; flying with the transponder on STBY so the controller cannot see your altitude; pressing IDENT without being asked; and relying on a navigation station without hearing its identifier."
   },
   {
    "type": "check",
    "q_ar": "تسمع البرج يناديك بوضوح لكنه لا يسمع ردك، والسماعة سليمة. ما أول ما تفحصه في لوحة الصوت؟",
-   "a_ar": "مفتاح الميكروفون: قد يكون الإرسال مختاراً على جهاز الاتصال الآخر بينما تستمع إلى البرج على هذا الجهاز. اختر الميكروفون على الجهاز الذي ضبطت عليه تردد البرج."
+   "q_en": "You hear the tower calling you clearly, but it does not hear your reply, and the headset is working. What is the first thing you check on the audio panel?",
+   "a_ar": "مفتاح الميكروفون: قد يكون الإرسال مختاراً على جهاز الاتصال الآخر بينما تستمع إلى البرج على هذا الجهاز. اختر الميكروفون على الجهاز الذي ضبطت عليه تردد البرج.",
+   "a_en": "The microphone key: transmitting may be selected on the other communication radio while you are listening to the tower on this one. Select the microphone on the radio you tuned to the tower frequency."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. مواضع المفاتيح وأسماؤها قد تختلف حسب التجهيز وإصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. مواضع المفاتيح وأسماؤها قد تختلف حسب التجهيز وإصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك.",
+   "text_en": "The description of the G1000 NXi is in our own words, and Birjis is not affiliated with Garmin. The positions and names of the keys may differ with the equipment and the software version, so refer to the guide for your system and the POH for your airplane."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "لوحة الصوت تقرر أين يذهب صوتك وماذا تسمع. مقابض الإطار تجهّز التردد في الخانة الاحتياطية، ومفتاح التبديل يجعله نشطاً. المرسل المجيب يعرّف طائرتك للمراقب ويرسل ارتفاعها في وضع ALT. وعند الصمت افحص الضبط أولاً، ثم اتبع إجراء فقد الاتصال."
+   "heading_en": "Summary",
+   "text": "لوحة الصوت تقرر أين يذهب صوتك وماذا تسمع. مقابض الإطار تجهّز التردد في الخانة الاحتياطية، ومفتاح التبديل يجعله نشطاً. المرسل المجيب يعرّف طائرتك للمراقب ويرسل ارتفاعها في وضع ALT. وعند الصمت افحص الضبط أولاً، ثم اتبع إجراء فقد الاتصال.",
+   "text_en": "The audio panel decides where your voice goes and what you hear. The bezel knobs prepare the frequency in the standby field, and the transfer key makes it active. The transponder identifies your airplane to the controller and sends its altitude in ALT mode. When the radio goes silent, check the setup first, then follow the lost communications procedure."
   }
  ],
  "key_terms": [
@@ -165,58 +206,98 @@
  "quiz": [
   {
    "q_ar": "تريد أن تتابع البرج وتستمع في الوقت نفسه إلى نشرة المطار الآلية على الجهاز الثاني. ما الذي يتيح ذلك؟",
+   "q_en": "You want to monitor the tower while also listening to the airport's automated broadcast on the second radio. What makes this possible?",
    "choices_ar": [
     "مفاتيح الاستماع في لوحة الصوت، لأنها تسمح باختيار أكثر من جهاز معاً",
     "مفتاح الميكروفون، لأنه يرسل ويستقبل على الجهازين معاً",
     "إيقاف كاتم الضجيج في مقبض COM VOL",
     "مفتاح IDENT في المفاتيح الوظيفية"
    ],
+   "choices_en": [
+    "The listen keys on the audio panel, because they allow more than one radio to be selected at the same time",
+    "The microphone key, because it transmits and receives on both radios at once",
+    "Turning off the squelch with the COM VOL knob",
+    "The IDENT key among the softkeys"
+   ],
    "answer": 0,
-   "explain_ar": "الاستماع يمكن أن يشمل عدة أجهزة معاً، أما الإرسال فعلى جهاز واحد يحدده مفتاح الميكروفون. كاتم الضجيج يغيّر سماع الهسيس فقط، وIDENT خاص بالمرسل المجيب."
+   "explain_ar": "الاستماع يمكن أن يشمل عدة أجهزة معاً، أما الإرسال فعلى جهاز واحد يحدده مفتاح الميكروفون. كاتم الضجيج يغيّر سماع الهسيس فقط، وIDENT خاص بالمرسل المجيب.",
+   "explain_en": "Listening can include several radios at the same time, while transmitting is on one radio selected by the microphone key. The squelch only changes whether you hear the hiss, and IDENT belongs to the transponder."
   },
   {
    "q_ar": "أدرت مقبض COM حتى ظهر تردد البرج الصحيح، ثم ناديت البرج فلم يرد، ولوحة الصوت مضبوطة على هذا الجهاز. ما السبب الأرجح؟",
+   "q_en": "You turned the COM knob until the correct tower frequency appeared, then called the tower but got no reply, and the audio panel is set to this radio. What is the most likely cause?",
    "choices_ar": [
     "أن المرسل المجيب على STBY",
     "أن التردد ما زال في الخانة الاحتياطية ولم يُنقل إلى النشطة",
     "أن صوت جهاز الملاحة مرتفع",
     "أن مقبض NAV مضبوط على محطة خاطئة"
    ],
+   "choices_en": [
+    "The transponder is on STBY",
+    "The frequency is still in the standby field and has not been transferred to the active field",
+    "The navigation radio volume is high",
+    "The NAV knob is set to the wrong station"
+   ],
    "answer": 1,
-   "explain_ar": "المقابض تضبط التردد الاحتياطي، ولا يعمل الجهاز عليه حتى تضغط مفتاح التبديل. وضع المرسل المجيب وأجهزة الملاحة لا تمنع الإرسال على جهاز الاتصال."
+   "explain_ar": "المقابض تضبط التردد الاحتياطي، ولا يعمل الجهاز عليه حتى تضغط مفتاح التبديل. وضع المرسل المجيب وأجهزة الملاحة لا تمنع الإرسال على جهاز الاتصال.",
+   "explain_en": "The knobs set the standby frequency, and the radio does not work on it until you press the transfer key. The transponder mode and the navigation radios do not prevent transmitting on the communication radio."
   },
   {
    "q_ar": "متى تضغط مفتاح التعريف IDENT؟",
+   "q_en": "When do you press the IDENT key?",
    "choices_ar": [
     "عند كل تغيير في تردد الاتصال",
     "عند دخول أي مجال جوي خاضع للمراقبة",
     "قبل كل إقلاع للتأكد من عمل الجهاز",
     "حين يطلب منك المراقب ذلك فقط"
    ],
+   "choices_en": [
+    "At every change of communication frequency",
+    "On entering any controlled airspace",
+    "Before every takeoff, to confirm that the unit works",
+    "Only when the controller asks you to"
+   ],
    "answer": 3,
-   "explain_ar": "IDENT يُبرز إشارتك على شاشة المراقب ليميزها، والضغط دون طلب يربك عمله. لذلك يُستعمل عند طلب المراقب فقط."
+   "explain_ar": "IDENT يُبرز إشارتك على شاشة المراقب ليميزها، والضغط دون طلب يربك عمله. لذلك يُستعمل عند طلب المراقب فقط.",
+   "explain_en": "IDENT makes your return stand out on the controller's screen so they can pick it out, and pressing it unasked disrupts their work. So it is used only when the controller asks."
   },
   {
    "q_ar": "أي وضع للمرسل المجيب يرسل الرمز والارتفاع معاً؟",
+   "q_en": "Which transponder mode sends the code and altitude together?",
    "choices_ar": [
     "STBY",
     "ON",
     "ALT",
     "وضع الاختبار"
    ],
+   "choices_en": [
+    "STBY",
+    "ON",
+    "ALT",
+    "Test mode"
+   ],
    "answer": 2,
-   "explain_ar": "في وضع ALT يرد الجهاز بالرمز ومعه ارتفاع الضغط، وفي ON بالرمز فقط، وفي STBY لا يرد أصلاً."
+   "explain_ar": "في وضع ALT يرد الجهاز بالرمز ومعه ارتفاع الضغط، وفي ON بالرمز فقط، وفي STBY لا يرد أصلاً.",
+   "explain_en": "In ALT mode, the unit replies with the code plus pressure altitude; in ON, with the code only; and in STBY, it does not reply at all."
   },
   {
    "q_ar": "في الجو لم تسمع أي صوت على التردد منذ مدة، والشاشات تعمل. ما الترتيب الأنسب؟",
+   "q_en": "In flight, you have heard nothing on the frequency for a while, and the displays are working. What is the most appropriate sequence?",
    "choices_ar": [
     "تضبط رمز فقد الاتصال فوراً وتتجه إلى أقرب مطار",
     "تفحص الصوت وكاتم الضجيج ومفاتيح لوحة الصوت والقابس، ثم تجرّب الجهاز الثاني، ثم تتبع إجراء فقد الاتصال إن بقي",
     "تطفئ المفتاح الرئيسي وتعيد تشغيله لإعادة ضبط الأجهزة",
     "تضغط DISPLAY BACKUP لإعادة تشغيل الراديو"
    ],
+   "choices_en": [
+    "Set the lost communications code immediately and head for the nearest airport",
+    "Check the volume, the squelch, the audio panel keys and the plug, then try the second radio, then follow the lost communications procedure if the problem remains",
+    "Turn the master switch off and on again to reset the radios",
+    "Press DISPLAY BACKUP to restart the radio"
+   ],
    "answer": 1,
-   "explain_ar": "أكثر حالات الصمت أخطاء ضبط يكشفها فحص سريع. إطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية ويطفئ أحمال الناقل الرئيسي، فتبقى شاشة الطيران الرئيسية على البطارية الاحتياطية لوقت محدود، ولا يصلح شيئاً في الراديو، وDISPLAY BACKUP يخص عرض الشاشات لا الراديو. إن بقي الاتصال مقطوعاً بعد الفحص فاتبع إجراء AIM وسلطتك المحلية."
+   "explain_ar": "أكثر حالات الصمت أخطاء ضبط يكشفها فحص سريع. إطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية ويطفئ أحمال الناقل الرئيسي، فتبقى شاشة الطيران الرئيسية على البطارية الاحتياطية لوقت محدود، ولا يصلح شيئاً في الراديو، وDISPLAY BACKUP يخص عرض الشاشات لا الراديو. إن بقي الاتصال مقطوعاً بعد الفحص فاتبع إجراء AIM وسلطتك المحلية.",
+   "explain_en": "Most silences are setup mistakes that a quick check reveals. Turning off the master switch disconnects the alternator and the main battery and switches off the main bus loads, leaving the primary flight display on the standby battery for a limited time, and it fixes nothing in the radio; DISPLAY BACKUP concerns the display presentation, not the radio. If communication is still lost after the check, follow the procedure in the AIM and from your local authority."
   }
  ],
  "sources": [

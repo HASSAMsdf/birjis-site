@@ -16,21 +16,34 @@
   "أن يطبّق فحصاً منظماً للشاشة قبل الإقلاع ويقارنها بالأجهزة الاحتياطية.",
   "أن يميّز الأخطاء الشائعة في قراءة الشاشة وطرق تجنبها."
  ],
+ "objectives_en": [
+  "Locate the primary flight instruments on the primary flight display and their arrangement in the shape of a T.",
+  "Explain where each instrument's data comes from (the air data computer and the AHRS) and how a source failure appears on the display.",
+  "Read the airspeed and altitude tapes, the trend vectors and the horizontal situation indicator correctly.",
+  "Apply a structured check of the display before takeoff and compare it with the standby instruments.",
+  "Recognize the common mistakes in reading the display and how to avoid them."
+ ],
  "summary_ar": "جولة منظمة في شاشة الطيران الرئيسية بنمط G1000 NXi في سيسنا 172S: مؤشر الموقف، وشريطا السرعة والارتفاع، ومؤشر السرعة العمودية، ومؤشر الوضع الأفقي، ومن أين تأتي بياناتها، وكيف تفحصها قبل الإقلاع، وأشهر أخطاء قراءتها.",
+ "summary_en": "A structured tour of the primary flight display in the G1000 NXi cockpit of the Cessna 172S: the attitude indicator, the airspeed and altitude tapes, the vertical speed indicator and the horizontal situation indicator, where their data comes from, how to check them before takeoff, and the most common mistakes in reading them.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا تهمك هذه الشاشة؟",
-   "text": "تخيّل طالباً تدرّب على اللوحة الكلاسيكية بأجهزتها الستة، ثم جلس في طائرة 172S حديثة. أمامه شاشة واحدة تحل محلها كلها، بألوان وأرقام وأسهم تتحرك، فتتنقل عيناه بلا نظام.\n\nهذا الدرس جولة منظمة في شاشة الطيران الرئيسية (Primary Flight Display, PFD, ATA 31/34) على نمط G1000 NXi المستخدم في 172S منذ {{fact:nxi.since}}: أين تجد كل معلومة، ومن أين تأتي، وكيف تقرأها."
+   "heading_en": "Why does this display matter to you?",
+   "text": "تخيّل طالباً تدرّب على اللوحة الكلاسيكية بأجهزتها الستة، ثم جلس في طائرة 172S حديثة. أمامه شاشة واحدة تحل محلها كلها، بألوان وأرقام وأسهم تتحرك، فتتنقل عيناه بلا نظام.\n\nهذا الدرس جولة منظمة في شاشة الطيران الرئيسية (Primary Flight Display, PFD, ATA 31/34) على نمط G1000 NXi المستخدم في 172S منذ {{fact:nxi.since}}: أين تجد كل معلومة، ومن أين تأتي، وكيف تقرأها.",
+   "text_en": "Imagine a student who trained on the classic panel with its six instruments and then sits in a modern 172S. In front of him is a single display that replaces them all, with colors, numbers and moving arrows, and his eyes wander with no system.\n\nThis lesson is a structured tour of the primary flight display (PFD, ATA 31/34) in the G1000 NXi cockpit used in the 172S since {{fact:nxi.since}}: where you find each piece of information, where it comes from, and how to read it."
   },
   {
    "type": "text",
    "heading": "مكان الشاشة ومصادر بياناتها",
-   "text": "في قمرة 172S بنظام NXi شاشتان، قياس كل منهما {{fact:cockpit.display_size}} بدقة {{fact:cockpit.display_resolution}}: شاشة الطيران الرئيسية يساراً أمام الطيار، والشاشة متعددة الوظائف (Multi-Function Display, MFD) يميناً، ولوحة الصوت بينهما. تشير الوثائق المتاحة إلى أن وحدتها من طراز {{fact:cockpit.pfd_unit}}، وهذا قيد التحقق.\n\nالشاشة لا تقيس شيئاً بنفسها. حاسوب بيانات الهواء (Air Data Computer, ADC, ATA 34) يحسب السرعة والارتفاع والسرعة العمودية من ضغط أنبوب بيتو وفتحة الضغط الساكن وحرارة الهواء. ونظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34) يحسب وضع المقدمة وميلان الجناحين بمستشعرات إلكترونية، والاتجاه من مقياس مغناطيسي. فإذا انسد أنبوب بيتو أخطأ شريط السرعة."
+   "heading_en": "Where the display is and where its data comes from",
+   "text": "في قمرة 172S بنظام NXi شاشتان، قياس كل منهما {{fact:cockpit.display_size}} بدقة {{fact:cockpit.display_resolution}}: شاشة الطيران الرئيسية يساراً أمام الطيار، والشاشة متعددة الوظائف (Multi-Function Display, MFD) يميناً، ولوحة الصوت بينهما. تشير الوثائق المتاحة إلى أن وحدتها من طراز {{fact:cockpit.pfd_unit}}، وهذا قيد التحقق.\n\nالشاشة لا تقيس شيئاً بنفسها. حاسوب بيانات الهواء (Air Data Computer, ADC, ATA 34) يحسب السرعة والارتفاع والسرعة العمودية من ضغط أنبوب بيتو وفتحة الضغط الساكن وحرارة الهواء. ونظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS, ATA 34) يحسب وضع المقدمة وميلان الجناحين بمستشعرات إلكترونية، والاتجاه من مقياس مغناطيسي. فإذا انسد أنبوب بيتو أخطأ شريط السرعة.",
+   "text_en": "The cockpit of an NXi-equipped 172S has two displays, each {{fact:cockpit.display_size}} with a resolution of {{fact:cockpit.display_resolution}}: the primary flight display on the left in front of the pilot, the multi-function display (MFD) on the right, and the audio panel between them. The available documents indicate that its unit is the {{fact:cockpit.pfd_unit}}; this is still being verified.\n\nThe display measures nothing by itself. The air data computer (ADC, ATA 34) computes airspeed, altitude and vertical speed from the pitot tube and static port pressures and the air temperature. The Attitude and Heading Reference System (AHRS, ATA 34) computes pitch attitude and bank with electronic sensors, and heading from a magnetometer. So if the pitot tube is blocked, the airspeed tape will be wrong."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشات وأنبوب بيتو وفتحة الضغط الساكن",
+   "label_en": "Show on the airplane: the displays, the pitot tube and the static port",
    "parts": [
     "g1000_displays_gi275",
     "pitot_static"
@@ -40,16 +53,20 @@
   {
    "type": "diagram",
    "diagram": "pitot_static",
-   "caption": "أنبوب بيتو وفتحة الضغط الساكن: منهما يأتي ما يعرضه شريطا السرعة والارتفاع ومؤشر السرعة العمودية على الشاشة."
+   "caption": "أنبوب بيتو وفتحة الضغط الساكن: منهما يأتي ما يعرضه شريطا السرعة والارتفاع ومؤشر السرعة العمودية على الشاشة.",
+   "caption_en": "The pitot tube and the static port: they supply what the airspeed and altitude tapes and the vertical speed indicator show on the display."
   },
   {
    "type": "text",
    "heading": "الصورة الكبيرة: حرف T نفسه",
-   "text": "رُتّبت الشاشة على شكل حرف T المألوف من اللوحة الكلاسيكية، فتنتقل عادات المسح البصري معك: مؤشر الموقف (Attitude indicator) في الوسط وعلى عرض الشاشة كله، وعلى يساره شريط مؤشر السرعة الجوية (Airspeed indicator)، وعلى يمينه شريط مقياس الارتفاع (Altimeter) وبجانبه مؤشر السرعة العمودية (Vertical Speed Indicator, VSI)، وتحت المركز مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) بدائرة البوصلة."
+   "heading_en": "The big picture: the same T",
+   "text": "رُتّبت الشاشة على شكل حرف T المألوف من اللوحة الكلاسيكية، فتنتقل عادات المسح البصري معك: مؤشر الموقف (Attitude indicator) في الوسط وعلى عرض الشاشة كله، وعلى يساره شريط مؤشر السرعة الجوية (Airspeed indicator)، وعلى يمينه شريط مقياس الارتفاع (Altimeter) وبجانبه مؤشر السرعة العمودية (Vertical Speed Indicator, VSI)، وتحت المركز مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) بدائرة البوصلة.",
+   "text_en": "The display is arranged in the familiar T shape of the classic panel, so your scanning habits come with you: the attitude indicator in the center, across the full width of the display; to its left, the airspeed indicator tape; to its right, the altimeter tape with the vertical speed indicator (VSI) beside it; and below the center, the horizontal situation indicator (HSI) with its compass rose."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عناصر شاشة الطيران الرئيسية",
+   "label_en": "Show in the cockpit: the elements of the primary flight display",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -62,26 +79,35 @@
   {
    "type": "text",
    "heading": "مؤشر الموقف",
-   "text": "النصف العلوي أزرق للسماء، والسفلي بني للأرض. رمز الطائرة الأصفر ثابت في الوسط، والأفق يتحرك خلفه. خطوط سلّم الميل تبين ارتفاع المقدمة أو انخفاضها، والقوس العلوي مع مثلثه المتحرك يبين زاوية الميلان. تحت المثلث قطعة صغيرة هي مؤشر الانزلاق (Slip/skid indicator)، تقوم مقام الكرة في منسق الانعطاف: إن انحرفت إلى جهة فاضغط دواسة دفة الاتجاه في الجهة نفسها حتى تعود تحت المثلث."
+   "heading_en": "The attitude indicator",
+   "text": "النصف العلوي أزرق للسماء، والسفلي بني للأرض. رمز الطائرة الأصفر ثابت في الوسط، والأفق يتحرك خلفه. خطوط سلّم الميل تبين ارتفاع المقدمة أو انخفاضها، والقوس العلوي مع مثلثه المتحرك يبين زاوية الميلان. تحت المثلث قطعة صغيرة هي مؤشر الانزلاق (Slip/skid indicator)، تقوم مقام الكرة في منسق الانعطاف: إن انحرفت إلى جهة فاضغط دواسة دفة الاتجاه في الجهة نفسها حتى تعود تحت المثلث.",
+   "text_en": "The upper half is blue for the sky and the lower half brown for the ground. The yellow airplane symbol is fixed in the center, and the horizon moves behind it. The lines of the pitch ladder show how far the nose is raised or lowered, and the upper arc with its moving triangle shows the bank angle. Under the triangle is a small piece, the slip/skid indicator, which does the job of the ball in the turn coordinator: if it moves to one side, press the rudder pedal on that same side until it is back under the triangle."
   },
   {
    "type": "text",
    "heading": "شريط السرعة",
-   "text": "شريط مرقّم يتحرك خلف مربع ثابت يعرض السرعة الحالية. وعلى حافته ألوان كأقواس العداد التقليدي: الأبيض لمدى القلابات {{fact:speed.arc_white}}، والأخضر للتشغيل العادي {{fact:speed.arc_green}}، والأصفر للهواء الهادئ فقط {{fact:speed.arc_yellow}}، والأحمر عند السرعة التي لا تُتجاوز {{fact:speed.redline}}. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع دليل طائرتك.\n\nالخط الأرجواني الممتد من المربع هو سهم الاتجاه (Trend vector)، وطرفه يتنبأ بالسرعة بعد ثوانٍ قليلة إن بقي التسارع كما هو. تحت الشريط تظهر السرعة الحقيقية (TAS)، ويمكن إظهار علامات مرجعية مثل سرعة أفضل انزلاق {{fact:speed.best_glide}} من مفتاح TMR/REF."
+   "heading_en": "The airspeed tape",
+   "text": "شريط مرقّم يتحرك خلف مربع ثابت يعرض السرعة الحالية. وعلى حافته ألوان كأقواس العداد التقليدي: الأبيض لمدى القلابات {{fact:speed.arc_white}}، والأخضر للتشغيل العادي {{fact:speed.arc_green}}، والأصفر للهواء الهادئ فقط {{fact:speed.arc_yellow}}، والأحمر عند السرعة التي لا تُتجاوز {{fact:speed.redline}}. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع دليل طائرتك.\n\nالخط الأرجواني الممتد من المربع هو سهم الاتجاه (Trend vector)، وطرفه يتنبأ بالسرعة بعد ثوانٍ قليلة إن بقي التسارع كما هو. تحت الشريط تظهر السرعة الحقيقية (TAS)، ويمكن إظهار علامات مرجعية مثل سرعة أفضل انزلاق {{fact:speed.best_glide}} من مفتاح TMR/REF.",
+   "text_en": "A numbered tape moves behind a fixed box that shows the current airspeed. Along its edge are colors like the arcs of the conventional gauge: white for the flap range {{fact:speed.arc_white}}, green for normal operation {{fact:speed.arc_green}}, yellow for smooth air only {{fact:speed.arc_yellow}}, and red at the never-exceed speed {{fact:speed.redline}}. The values come from the older 172S manual and are for training only; check them against the manual for your airplane.\n\nThe magenta line extending from the box is the trend vector, and its tip predicts the airspeed a few seconds ahead if the acceleration stays the same. Below the tape is the true airspeed (TAS), and you can show reference marks, such as the best glide speed {{fact:speed.best_glide}}, with the TMR/REF softkey."
   },
   {
    "type": "text",
    "heading": "شريط الارتفاع والسرعة العمودية",
-   "text": "شريط الارتفاع مثله: مربع للارتفاع الحالي وسهم اتجاه أرجواني. فوقه مربع سماوي يعرض الارتفاع المختار الذي تضبطه بمقبض ALT، مع علامة باللون نفسه على الشريط، وينبهك النظام عند الاقتراب منه. الارتفاع المختار هدف تضعه أنت، لا ما تطير عليه الآن.\n\nتحت الشريط مربع ضبط الضغط الجوي (BARO) وتغيّره بالمقبض الكبير في مقبض CRS/BARO المزدوج. وإلى يمينه مؤشر السرعة العمودية: مؤشر صغير على مقياس مع رقم المعدل."
+   "heading_en": "The altitude tape and vertical speed",
+   "text": "شريط الارتفاع مثله: مربع للارتفاع الحالي وسهم اتجاه أرجواني. فوقه مربع سماوي يعرض الارتفاع المختار الذي تضبطه بمقبض ALT، مع علامة باللون نفسه على الشريط، وينبهك النظام عند الاقتراب منه. الارتفاع المختار هدف تضعه أنت، لا ما تطير عليه الآن.\n\nتحت الشريط مربع ضبط الضغط الجوي (BARO) وتغيّره بالمقبض الكبير في مقبض CRS/BARO المزدوج. وإلى يمينه مؤشر السرعة العمودية: مؤشر صغير على مقياس مع رقم المعدل.",
+   "text_en": "The altitude tape works the same way: a box for the current altitude and a magenta trend vector. Above it is a cyan box showing the selected altitude, which you set with the ALT knob, with a mark of the same color on the tape, and the system alerts you as you approach it. The selected altitude is a target you set, not the altitude you are flying now.\n\nBelow the tape is the barometric pressure setting (BARO) box, which you change with the large knob of the dual CRS/BARO knob. To its right is the vertical speed indicator: a small pointer on a scale with the rate number."
   },
   {
    "type": "text",
    "heading": "مؤشر الوضع الأفقي",
-   "text": "دائرة البوصلة تدور، والاتجاه الحالي في مربع أعلاها. علامة الاتجاه (Heading bug) السماوية تضبطها بمقبض HDG. فوق الدائرة مؤشر معدل الانعطاف بعلامة للمعدل القياسي {{fact:phak.standard_rate}}.\n\nالسهم الطويل في الوسط هو مؤشر المسار، وجزؤه الأوسط المتحرك مؤشر انحراف المسار (Course Deviation Indicator, CDI). لونه يدل على المصدر: أرجواني للملاحة بالأقمار الصناعية (GPS)، وأخضر لمحطة VOR أو LOC. تبدّل المصدر بمفتاح CDI، وتضبط المسار بالمقبض الصغير في CRS/BARO. وبخلاف مؤشر الاتجاه الفراغي الذي يُعاد ضبطه على البوصلة كل نحو {{fact:phak.hi_realign}}، يأخذ هذا المؤشر اتجاهه من المقياس المغناطيسي فلا يحتاج ضبطاً يدوياً."
+   "heading_en": "The horizontal situation indicator",
+   "text": "دائرة البوصلة تدور، والاتجاه الحالي في مربع أعلاها. علامة الاتجاه (Heading bug) السماوية تضبطها بمقبض HDG. فوق الدائرة مؤشر معدل الانعطاف بعلامة للمعدل القياسي {{fact:phak.standard_rate}}.\n\nالسهم الطويل في الوسط هو مؤشر المسار، وجزؤه الأوسط المتحرك مؤشر انحراف المسار (Course Deviation Indicator, CDI). لونه يدل على المصدر: أرجواني للملاحة بالأقمار الصناعية (GPS)، وأخضر لمحطة VOR أو LOC. تبدّل المصدر بمفتاح CDI، وتضبط المسار بالمقبض الصغير في CRS/BARO. وبخلاف مؤشر الاتجاه الفراغي الذي يُعاد ضبطه على البوصلة كل نحو {{fact:phak.hi_realign}}، يأخذ هذا المؤشر اتجاهه من المقياس المغناطيسي فلا يحتاج ضبطاً يدوياً.",
+   "text_en": "The compass rose rotates, and the current heading is in a box at its top. You set the cyan heading bug with the HDG knob. Above the rose is the rate-of-turn indicator, with a mark for the standard rate {{fact:phak.standard_rate}}.\n\nThe long arrow in the center is the course pointer, and its moving middle segment is the course deviation indicator (CDI). Its color tells you the source: magenta for satellite navigation (GPS), and green for a VOR or LOC station. You switch the source with the CDI softkey and set the course with the small knob of CRS/BARO. Unlike the vacuum-driven heading indicator, which is reset to the compass about every {{fact:phak.hi_realign}}, this indicator takes its heading from the magnetometer, so it needs no manual setting."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقابض BARO والارتفاع والاتجاه",
+   "label_en": "Show in the cockpit: the BARO, altitude and heading knobs",
    "panel": "nxi",
    "hotspots": [
     "crs_baro",
@@ -92,11 +118,14 @@
   {
    "type": "text",
    "heading": "أطراف الشاشة",
-   "text": "في الشريط العلوي ترددات الملاحة يساراً والاتصال يميناً، وبينهما النقطة التالية في المسار والمسافة إليها. في الأسفل صف من المفاتيح الوظيفية (Softkeys) تتغير أسماؤها حسب الصفحة، مثل PFD Opt وMap/HSI وTMR/REF وCDI وXPDR. وفي الزوايا السفلية عادةً حرارة الهواء الخارجي ورمز المرسل المجيب والوقت. قد تختلف المواقع حسب إصدار البرنامج."
+   "heading_en": "The edges of the display",
+   "text": "في الشريط العلوي ترددات الملاحة يساراً والاتصال يميناً، وبينهما النقطة التالية في المسار والمسافة إليها. في الأسفل صف من المفاتيح الوظيفية (Softkeys) تتغير أسماؤها حسب الصفحة، مثل PFD Opt وMap/HSI وTMR/REF وCDI وXPDR. وفي الزوايا السفلية عادةً حرارة الهواء الخارجي ورمز المرسل المجيب والوقت. قد تختلف المواقع حسب إصدار البرنامج.",
+   "text_en": "In the top bar are the navigation frequencies on the left and the communication frequencies on the right, and between them the next waypoint on the route and the distance to it. At the bottom is a row of softkeys whose names change with the page, such as PFD Opt, Map/HSI, TMR/REF, CDI and XPDR. The bottom corners usually show the outside air temperature, the transponder code and the time. The positions may differ with the software version."
   },
   {
    "type": "steps",
    "title": "فحص سريع للشاشة قبل الإقلاع",
+   "title_en": "Quick display check before takeoff",
    "items": [
     "تأكد من عدم وجود علامة X حمراء على أي جهاز؛ فهي تعني أن الشاشة فقدت مصدر تلك البيانات.",
     "اضبط BARO على الضغط المحلي، وقارن الارتفاع بارتفاع المطار المنشور.",
@@ -105,17 +134,29 @@
     "اضبط الارتفاع المختار على الارتفاع المخطط أو المصرَّح به.",
     "تحقق من لون مؤشر انحراف المسار ومن مصدر الملاحة.",
     "قارن الشاشة بالأجهزة الاحتياطية واضبط ضغطها أيضاً."
+   ],
+   "items_en": [
+    "Make sure there is no red X over any instrument; it means the display has lost the source of that data.",
+    "Set BARO to the local pressure, and compare the altitude with the published field elevation.",
+    "Compare the heading with the magnetic compass and the runway heading.",
+    "Set the heading bug to the runway heading or the first assigned heading.",
+    "Set the selected altitude to the planned or cleared altitude.",
+    "Check the color of the course deviation indicator and the navigation source.",
+    "Compare the display with the standby instruments, and set their pressure too."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "عندما لا تتفق الأجهزة",
-   "text": "إذا ظهرت علامة X حمراء أو اختلفت الشاشة عن الأجهزة الاحتياطية، فطِر بالطائرة أولاً بموقف وقدرة معروفين ونظر إلى الخارج، ثم ابحث عن السبب. في طائرات NXi من {{fact:nxi.since}} حتى {{fact:cockpit.gi275_after}} أجهزة احتياطية تقليدية للسرعة والموقف والارتفاع، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} جهاز احتياطي إلكتروني من نوع GI 275. وإذا تعطلت إحدى الشاشتين تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران ومعلومات المحرك معاً، ويُفرض ذلك يدوياً بالزر الأحمر DISPLAY BACKUP. اتبع قائمة POH لطائرتك."
+   "title_en": "When the instruments disagree",
+   "text": "إذا ظهرت علامة X حمراء أو اختلفت الشاشة عن الأجهزة الاحتياطية، فطِر بالطائرة أولاً بموقف وقدرة معروفين ونظر إلى الخارج، ثم ابحث عن السبب. في طائرات NXi من {{fact:nxi.since}} حتى {{fact:cockpit.gi275_after}} أجهزة احتياطية تقليدية للسرعة والموقف والارتفاع، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} جهاز احتياطي إلكتروني من نوع GI 275. وإذا تعطلت إحدى الشاشتين تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران ومعلومات المحرك معاً، ويُفرض ذلك يدوياً بالزر الأحمر DISPLAY BACKUP. اتبع قائمة POH لطائرتك.",
+   "text_en": "If a red X appears or the display disagrees with the standby instruments, fly the airplane first with a known attitude and power setting and by looking outside, then look for the cause. NXi airplanes from {{fact:nxi.since}} until {{fact:cockpit.gi275_after}} have conventional standby instruments for airspeed, attitude and altitude, and airplanes delivered after {{fact:cockpit.gi275_after}} have a GI 275 electronic standby instrument. If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine information together; you can force this manually with the red DISPLAY BACKUP button. Follow the POH checklist for your airplane."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الأجهزة الاحتياطية وزر DISPLAY BACKUP",
+   "label_en": "Show in the cockpit: the standby instruments and the DISPLAY BACKUP button",
    "panel": "nxi",
    "hotspots": [
     "standby_2017_2022",
@@ -126,23 +167,31 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أشهرها: التحديق في الأرقام بدل حركة الشريط وطول سهم الاتجاه؛ والخلط بين الارتفاع المختار والارتفاع الحالي، أو بين علامة الاتجاه والاتجاه الحالي؛ والطيران على مؤشر انحراف مسار أخضر بظن أنه يتبع GPS؛ ونسيان تحديث BARO أثناء الرحلة؛ والانشغال بالقوائم قرب الأرض بدل النظر خارج القمرة."
+   "heading_en": "Common mistakes",
+   "text": "أشهرها: التحديق في الأرقام بدل حركة الشريط وطول سهم الاتجاه؛ والخلط بين الارتفاع المختار والارتفاع الحالي، أو بين علامة الاتجاه والاتجاه الحالي؛ والطيران على مؤشر انحراف مسار أخضر بظن أنه يتبع GPS؛ ونسيان تحديث BARO أثناء الرحلة؛ والانشغال بالقوائم قرب الأرض بدل النظر خارج القمرة.",
+   "text_en": "The most common are: staring at the numbers instead of the movement of the tape and the length of the trend vector; confusing the selected altitude with the current altitude, or the heading bug with the current heading; flying a green course deviation indicator thinking it is following GPS; forgetting to update BARO during the flight; and getting absorbed in menus close to the ground instead of looking outside the cockpit."
   },
   {
    "type": "check",
    "q_ar": "في الاقتراب يمتد سهم الاتجاه على شريط السرعة نحو الأسفل والرقم ما زال في الأخضر. ماذا يعني؟",
-   "a_ar": "السرعة تتناقص وستنخفض قريباً. صحّح مبكراً بالقدرة أو بوضع المقدمة قبل أن يظهر النقص في الرقم."
+   "q_en": "On the approach, the trend vector on the airspeed tape extends downward while the number is still in the green. What does it mean?",
+   "a_ar": "السرعة تتناقص وستنخفض قريباً. صحّح مبكراً بالقدرة أو بوضع المقدمة قبل أن يظهر النقص في الرقم.",
+   "a_en": "The airspeed is decreasing and will soon be lower. Correct early with power or pitch attitude before the loss shows up in the number."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. ارجع إلى دليل الطيار الخاص بنظامك وPOH طائرتك."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. ارجع إلى دليل الطيار الخاص بنظامك وPOH طائرتك.",
+   "text_en": "The description of the G1000 NXi is in our own words, and Birjis is not affiliated with Garmin. Refer to the pilot's guide for your system and the POH for your airplane."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الشاشة تجمع الأجهزة الستة في ترتيب T: الموقف في الوسط، والسرعة يساراً، والارتفاع والسرعة العمودية يميناً، والاتجاه أسفل. بياناتها من ADC وAHRS، فعطل المصدر يظهر عليها. اقرأ الأشرطة وأسهم الاتجاه، وافحص BARO وأهدافك، وقارن دائماً بالأجهزة الاحتياطية."
+   "heading_en": "Summary",
+   "text": "الشاشة تجمع الأجهزة الستة في ترتيب T: الموقف في الوسط، والسرعة يساراً، والارتفاع والسرعة العمودية يميناً، والاتجاه أسفل. بياناتها من ADC وAHRS، فعطل المصدر يظهر عليها. اقرأ الأشرطة وأسهم الاتجاه، وافحص BARO وأهدافك، وقارن دائماً بالأجهزة الاحتياطية.",
+   "text_en": "The display brings the six instruments together in a T: attitude in the center, airspeed on the left, altitude and vertical speed on the right, and heading below. Its data comes from the ADC and the AHRS, so a source failure shows up on it. Read the tapes and trend vectors, check BARO and your targets, and always compare with the standby instruments."
   }
  ],
  "key_terms": [
@@ -193,69 +242,117 @@
  "quiz": [
   {
    "q_ar": "انسد أنبوب بيتو بالجليد أثناء الطيران. أي جزء من شاشة الطيران الرئيسية يتأثر مباشرة؟",
+   "q_en": "The pitot tube has become blocked by ice in flight. Which part of the primary flight display is directly affected?",
    "choices_ar": [
     "مؤشر الموقف، لأنه يعتمد على ضغط الهواء",
     "شريط السرعة، لأن حاسوب بيانات الهواء يحسبها من ضغط بيتو",
     "مؤشر الوضع الأفقي، لأنه يأخذ الاتجاه من أنبوب بيتو",
     "لا شيء، فالشاشة الرقمية لا تتأثر بالمستشعرات"
    ],
+   "choices_en": [
+    "The attitude indicator, because it depends on air pressure",
+    "The airspeed tape, because the air data computer computes airspeed from pitot pressure",
+    "The horizontal situation indicator, because it takes heading from the pitot tube",
+    "Nothing, since a digital display is not affected by the sensors"
+   ],
    "answer": 1,
-   "explain_ar": "الشاشة تعرض فقط ما يحسبه حاسوب بيانات الهواء من ضغط بيتو والضغط الساكن، فانسداد بيتو يُفسد السرعة. أما الموقف والاتجاه فيأتيان من نظام AHRS."
+   "explain_ar": "الشاشة تعرض فقط ما يحسبه حاسوب بيانات الهواء من ضغط بيتو والضغط الساكن، فانسداد بيتو يُفسد السرعة. أما الموقف والاتجاه فيأتيان من نظام AHRS.",
+   "explain_en": "The display shows only what the air data computer computes from pitot and static pressure, so a pitot blockage corrupts the airspeed. Attitude and heading come from the AHRS."
   },
   {
    "q_ar": "سهم الاتجاه الأرجواني على شريط الارتفاع يمتد إلى الأعلى. ماذا يخبرك؟",
+   "q_en": "The magenta trend vector on the altitude tape extends upward. What does it tell you?",
    "choices_ar": [
     "أن الارتفاع المختار أعلى من الارتفاع الحالي",
     "أن الطيار الآلي يعمل في وضع الصعود",
     "أن الطائرة تصعد، وطرفه يتنبأ بالارتفاع بعد ثوانٍ قليلة",
     "أن ضبط BARO خاطئ ويجب تصحيحه"
    ],
+   "choices_en": [
+    "That the selected altitude is higher than the current altitude",
+    "That the autopilot is in a climb mode",
+    "That the airplane is climbing, and its tip predicts the altitude a few seconds ahead",
+    "That the BARO setting is wrong and must be corrected"
+   ],
    "answer": 2,
-   "explain_ar": "سهم الاتجاه يبين اتجاه التغير ومقداره القريب بناءً على المعدل الحالي. الارتفاع المختار يظهر في المربع السماوي وعلامته، لا في السهم."
+   "explain_ar": "سهم الاتجاه يبين اتجاه التغير ومقداره القريب بناءً على المعدل الحالي. الارتفاع المختار يظهر في المربع السماوي وعلامته، لا في السهم.",
+   "explain_en": "The trend vector shows the direction and near-term amount of change based on the current rate. The selected altitude appears in the cyan box and its mark, not in the vector."
   },
   {
    "q_ar": "مؤشر انحراف المسار على مؤشر الوضع الأفقي لونه أخضر. ماذا تستنتج؟",
+   "q_en": "The course deviation indicator on the horizontal situation indicator is green. What do you conclude?",
    "choices_ar": [
     "أن الطائرة على المسار تماماً",
     "أن المصدر GPS في مرحلة الاقتراب",
     "أن الطيار الآلي يتتبع المسار",
     "أن مصدر الملاحة محطة VOR أو LOC وليس GPS"
    ],
+   "choices_en": [
+    "That the airplane is exactly on course",
+    "That the source is GPS in the approach phase",
+    "That the autopilot is tracking the course",
+    "That the navigation source is a VOR or LOC station, not GPS"
+   ],
    "answer": 3,
-   "explain_ar": "اللون يدل على مصدر الملاحة لا على الدقة: الأرجواني للملاحة بالأقمار الصناعية، والأخضر لمحطة VOR أو LOC. تبدّل المصدر بمفتاح CDI."
+   "explain_ar": "اللون يدل على مصدر الملاحة لا على الدقة: الأرجواني للملاحة بالأقمار الصناعية، والأخضر لمحطة VOR أو LOC. تبدّل المصدر بمفتاح CDI.",
+   "explain_en": "The color indicates the navigation source, not accuracy: magenta for satellite navigation, and green for a VOR or LOC station. You switch the source with the CDI softkey."
   },
   {
    "q_ar": "في انعطاف إلى اليسار ترى مؤشر الانزلاق تحت مثلث الميلان منحرفاً إلى اليمين. تريد أن تُبقي الميلان كما هو وتصحح بالدواسات وحدها. ماذا تفعل؟",
+   "q_en": "In a left turn, you see the slip/skid indicator under the bank triangle displaced to the right. You want to keep the bank as it is and correct with the pedals alone. What do you do?",
    "choices_ar": [
     "تزيد الضغط على دواسة دفة الاتجاه اليمنى (أي تخفف اليسرى) حتى يعود المؤشر تحت المثلث",
     "تزيد الضغط على دواسة دفة الاتجاه اليسرى حتى يعود المؤشر تحت المثلث",
     "تضغط الدواستين معاً بالقوة نفسها لتثبيت المقدمة",
     "تترك الدواستين كما هما، فالمؤشر يعود وحده حين تستقر السرعة"
    ],
+   "choices_en": [
+    "Add pressure on the right rudder pedal (that is, ease off the left) until the indicator is back under the triangle",
+    "Add pressure on the left rudder pedal until the indicator is back under the triangle",
+    "Press both pedals together with the same force to hold the nose steady",
+    "Leave the pedals as they are, since the indicator returns by itself when the airspeed settles"
+   ],
    "answer": 0,
-   "explain_ar": "انحراف المؤشر إلى خارج الانعطاف يعني انزلاقاً خارجياً (skid): دفة اتجاه زائدة نحو الانعطاف بالنسبة إلى الميلان. مع ميلان ثابت تضغط الدواسة في جهة انحراف المؤشر (اليمنى هنا) حتى يعود تحت المثلث. زيادة الميلان قد تصحح الانزلاق أيضاً، لكنها تغيّر الانعطاف، لذلك استثناها السؤال. والضغط المتساوي على الدواستين لا يغيّر شيئاً، والانزلاق لا يزول وحده ما دام سببه باقياً."
+   "explain_ar": "انحراف المؤشر إلى خارج الانعطاف يعني انزلاقاً خارجياً (skid): دفة اتجاه زائدة نحو الانعطاف بالنسبة إلى الميلان. مع ميلان ثابت تضغط الدواسة في جهة انحراف المؤشر (اليمنى هنا) حتى يعود تحت المثلث. زيادة الميلان قد تصحح الانزلاق أيضاً، لكنها تغيّر الانعطاف، لذلك استثناها السؤال. والضغط المتساوي على الدواستين لا يغيّر شيئاً، والانزلاق لا يزول وحده ما دام سببه باقياً.",
+   "explain_en": "The indicator moving to the outside of the turn means a skid: too much rudder toward the turn for the bank angle. With a constant bank, press the pedal on the side the indicator has moved to (the right one here) until it is back under the triangle. Increasing the bank can also correct the skid, but it changes the turn, which is why the question excludes it. Equal pressure on both pedals changes nothing, and the skid does not go away by itself as long as its cause remains."
   },
   {
    "q_ar": "ظهرت علامة X حمراء على شريط السرعة أثناء الصعود. ما التصرف الأنسب؟",
+   "q_en": "A red X has appeared over the airspeed tape during the climb. What is the most appropriate action?",
    "choices_ar": [
     "تجاهلها لأن السرعة ستعود بعد قليل",
     "إطفاء مفتاح الإلكترونيات وإعادة تشغيله فوراً",
     "الحفاظ على موقف وقدرة معروفين، والاعتماد على الجهاز الاحتياطي، ثم اتباع قائمة POH",
     "الضغط على DISPLAY BACKUP لأن المشكلة دائماً في الشاشة"
    ],
+   "choices_en": [
+    "Ignore it, because the airspeed will come back shortly",
+    "Turn the avionics switch off and on again immediately",
+    "Hold a known attitude and power setting, rely on the standby instrument, then follow the POH checklist",
+    "Press DISPLAY BACKUP, because the problem is always the display"
+   ],
    "answer": 2,
-   "explain_ar": "علامة X تعني أن الشاشة فقدت مصدر البيانات، وليست بالضرورة عطلاً في الشاشة نفسها. طِر بالطائرة أولاً بموقف وقدرة معروفين، واستخدم الجهاز الاحتياطي، ثم اتبع قائمة POH."
+   "explain_ar": "علامة X تعني أن الشاشة فقدت مصدر البيانات، وليست بالضرورة عطلاً في الشاشة نفسها. طِر بالطائرة أولاً بموقف وقدرة معروفين، واستخدم الجهاز الاحتياطي، ثم اتبع قائمة POH.",
+   "explain_en": "A red X means the display has lost the data source; it is not necessarily a failure of the display itself. Fly the airplane first with a known attitude and power setting, use the standby instrument, then follow the POH checklist."
   },
   {
    "q_ar": "قبل الإقلاع يعرض شريط الارتفاع قيمة تختلف كثيراً عن ارتفاع المطار المنشور. ما أول شيء تفحصه؟",
+   "q_en": "Before takeoff, the altitude tape shows a value very different from the published field elevation. What is the first thing you check?",
    "choices_ar": [
     "الارتفاع المختار في المربع السماوي",
     "لون مؤشر انحراف المسار",
     "سهم الاتجاه على شريط السرعة",
     "ضبط BARO مقارنة بقيمة الضغط المحلية"
    ],
+   "choices_en": [
+    "The selected altitude in the cyan box",
+    "The color of the course deviation indicator",
+    "The trend vector on the airspeed tape",
+    "The BARO setting compared with the local pressure value"
+   ],
    "answer": 3,
-   "explain_ar": "الارتفاع المعروض يعتمد على ضبط الضغط الجوي، فإن كان BARO خاطئاً ظهر ارتفاع خاطئ. الارتفاع المختار مجرد هدف ولا يغيّر القراءة."
+   "explain_ar": "الارتفاع المعروض يعتمد على ضبط الضغط الجوي، فإن كان BARO خاطئاً ظهر ارتفاع خاطئ. الارتفاع المختار مجرد هدف ولا يغيّر القراءة.",
+   "explain_en": "The displayed altitude depends on the barometric pressure setting, so if BARO is wrong, a wrong altitude appears. The selected altitude is only a target and does not change the reading."
   }
  ],
  "sources": [

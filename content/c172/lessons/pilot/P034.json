@@ -15,21 +15,33 @@
   "أن يطبّق طرق فصل الطيار الآلي والتجاوز المؤقت والتصرف عند حركة التريم الذاتية.",
   "أن يشرح عمل نظام الحماية ESP وحدوده، ودوره بوصفه شبكة أمان لا بديلاً عن مهارة الطيار."
  ],
+ "objectives_en": [
+  "Explain the difference between the flight director and the autopilot, and what always stays in the pilot's hands.",
+  "Distinguish the lateral and vertical autopilot modes, and read the status bar of active and armed modes.",
+  "Apply the methods of disconnecting the autopilot and temporarily overriding it, and what to do when the trim runs by itself.",
+  "Explain how the ESP protection system works and its limits, and its role as a safety net, not a substitute for pilot skill."
+ ],
  "summary_ar": "كيف يعمل الطيار الآلي ومرشد الطيران في سيسنا 172S بنمط G1000 NXi: المفاتيح والأنماط، وقراءة شريط الأنماط، والفصل والتجاوز والتريم، ثم نظام الحماية ESP الذي يساعد الطيار حين يطير يدوياً، مع مبادئ إدارة الأتمتة.",
+ "summary_en": "How the autopilot and flight director work in a Cessna 172S with the G1000 NXi: the keys and modes, reading the mode annunciation bar, disconnecting, overriding and trim, then the ESP protection system that helps the pilot when hand-flying, with the principles of automation management.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "طيار يشغّل الطيار الآلي (Autopilot) في رحلة طويلة ليرتاح قليلاً، ثم يلاحظ بعد دقائق أن الارتفاع يتغير ببطء. ظن أن الطائرة تثبّت الارتفاع، لكن النمط النشط كان يثبّت وضع المقدمة فقط. هذه «مفاجأة الأتمتة»: النظام يفعل بالضبط ما طُلب منه، لا ما ظنه الطيار.\n\nفي طائرات 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}، طيار آلي متكامل مع الشاشات من نوع GFC 700، ومعه في الطائرات الأحدث نظام حماية يساعدك حين تطير بيدك. نتعلم هنا كيف تخبر الطائرة بما تريد، وكيف تتأكد أنها فهمت."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "طيار يشغّل الطيار الآلي (Autopilot) في رحلة طويلة ليرتاح قليلاً، ثم يلاحظ بعد دقائق أن الارتفاع يتغير ببطء. ظن أن الطائرة تثبّت الارتفاع، لكن النمط النشط كان يثبّت وضع المقدمة فقط. هذه «مفاجأة الأتمتة»: النظام يفعل بالضبط ما طُلب منه، لا ما ظنه الطيار.\n\nفي طائرات 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}، طيار آلي متكامل مع الشاشات من نوع GFC 700، ومعه في الطائرات الأحدث نظام حماية يساعدك حين تطير بيدك. نتعلم هنا كيف تخبر الطائرة بما تريد، وكيف تتأكد أنها فهمت.",
+   "text_en": "A pilot engages the autopilot on a long flight to rest a little, then notices after a few minutes that the altitude is slowly changing. He thought the airplane was holding altitude, but the active mode was only holding pitch attitude. This is an \"automation surprise\": the system does exactly what it was asked to do, not what the pilot thought.\n\nIn 172S airplanes with the G1000 NXi, used since {{fact:nxi.since}}, there is a GFC 700 autopilot integrated with the displays, and in newer airplanes a protection system that helps you when you are hand-flying. Here we learn how to tell the airplane what you want, and how to confirm that it understood."
   },
   {
    "type": "text",
    "heading": "مرشد الطيران والطيار الآلي",
-   "text": "نظام التحكم الآلي بالطيران (Automatic Flight Control System, AFCS, ATA 22) جزءان. مرشد الطيران (Flight director) يحسب وضع المقدمة والميلان اللازمين للنمط المختار، ويعرضهما على مؤشر الموقف بخطوط أوامر يتبعها الطيار بيده. والطيار الآلي يحرّك أدوات التحكم بمحركات صغيرة ليتبع الأوامر نفسها: الجنيحين للميلان، ودفة الارتفاع لوضع المقدمة، مع تريم (Trim tab) آلي يخفف الحمل عنها.\n\nلا يوجد في 172S تحكم آلي بالقدرة. الخانق والخليط بيدك دائماً، والسرعة مسؤوليتك في كل نمط."
+   "heading_en": "The flight director and the autopilot",
+   "text": "نظام التحكم الآلي بالطيران (Automatic Flight Control System, AFCS, ATA 22) جزءان. مرشد الطيران (Flight director) يحسب وضع المقدمة والميلان اللازمين للنمط المختار، ويعرضهما على مؤشر الموقف بخطوط أوامر يتبعها الطيار بيده. والطيار الآلي يحرّك أدوات التحكم بمحركات صغيرة ليتبع الأوامر نفسها: الجنيحين للميلان، ودفة الارتفاع لوضع المقدمة، مع تريم (Trim tab) آلي يخفف الحمل عنها.\n\nلا يوجد في 172S تحكم آلي بالقدرة. الخانق والخليط بيدك دائماً، والسرعة مسؤوليتك في كل نمط.",
+   "text_en": "The Automatic Flight Control System (AFCS, ATA 22) has two parts. The flight director computes the pitch attitude and bank required for the selected mode and shows them on the attitude indicator as command bars that the pilot follows by hand. The autopilot moves the controls with small servos to follow the same commands: the ailerons for bank and the elevator for pitch attitude, with the trim tab moved automatically to relieve the load on it.\n\nThe 172S has no automatic power control. The throttle and mixture are always in your hands, and airspeed is your responsibility in every mode."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأسطح التي تحرّكها محركات الطيار الآلي",
+   "label_en": "Show on the airplane: the surfaces that the autopilot servos move",
    "parts": [
     "aileron",
     "elevator",
@@ -41,11 +53,14 @@
   {
    "type": "text",
    "heading": "المفاتيح والأنماط",
-   "text": "المفاتيح على إطار الشاشة متعددة الوظائف. AP يشغّل الطيار الآلي ومعه مرشد الطيران، وFD يشغّل المرشد وحده. الأنماط الأفقية: HDG يتبع علامة الاتجاه (Heading bug)، وNAV يتبع مصدر الملاحة المختار على مؤشر انحراف المسار (Course Deviation Indicator, CDI)، وAPR للاقتراب. والأنماط العمودية: ALT يثبّت الارتفاع، وVS يثبّت معدل الصعود أو النزول، وFLC يثبّت السرعة الجوية بتغيير وضع المقدمة، وVNV يتبع مساراً عمودياً محسوباً. مفتاحا NOSE UP وNOSE DN يغيّران القيمة المرجعية للنمط العمودي.\n\nإذا شغّلت الطيار الآلي دون اختيار نمط، يبدأ عادةً بنمطين أساسيين يثبّتان وضع المقدمة والميلان تقريباً كما هما. والارتفاع المختار بمقبض ALT هو الهدف الذي يلتقطه النظام في الصعود والنزول."
+   "heading_en": "The keys and modes",
+   "text": "المفاتيح على إطار الشاشة متعددة الوظائف. AP يشغّل الطيار الآلي ومعه مرشد الطيران، وFD يشغّل المرشد وحده. الأنماط الأفقية: HDG يتبع علامة الاتجاه (Heading bug)، وNAV يتبع مصدر الملاحة المختار على مؤشر انحراف المسار (Course Deviation Indicator, CDI)، وAPR للاقتراب. والأنماط العمودية: ALT يثبّت الارتفاع، وVS يثبّت معدل الصعود أو النزول، وFLC يثبّت السرعة الجوية بتغيير وضع المقدمة، وVNV يتبع مساراً عمودياً محسوباً. مفتاحا NOSE UP وNOSE DN يغيّران القيمة المرجعية للنمط العمودي.\n\nإذا شغّلت الطيار الآلي دون اختيار نمط، يبدأ عادةً بنمطين أساسيين يثبّتان وضع المقدمة والميلان تقريباً كما هما. والارتفاع المختار بمقبض ALT هو الهدف الذي يلتقطه النظام في الصعود والنزول.",
+   "text_en": "The keys are on the bezel of the multi-function display. AP engages the autopilot together with the flight director, and FD turns on the flight director alone. The lateral modes: HDG follows the heading bug, NAV follows the navigation source selected on the course deviation indicator (CDI), and APR is for the approach. The vertical modes: ALT holds altitude, VS holds a rate of climb or descent, FLC holds airspeed by changing pitch attitude, and VNV follows a computed vertical path. The NOSE UP and NOSE DN keys change the reference value of the vertical mode.\n\nIf you engage the autopilot without selecting a mode, it usually starts in two basic modes that hold pitch attitude and bank roughly as they are. The altitude selected with the ALT knob is the target the system captures in the climb and descent."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الطيار الآلي ومقبضا الاتجاه والارتفاع",
+   "label_en": "Show in the cockpit: the autopilot keys and the heading and altitude knobs",
    "panel": "nxi",
    "hotspots": [
     "afcs_keys",
@@ -57,16 +72,21 @@
   {
    "type": "text",
    "heading": "اقرأ شريط الأنماط قبل أن تثق",
-   "text": "في أعلى شاشة الطيران الرئيسية شريط أنماط الطيار الآلي (AFCS mode annunciation): الأنماط النشطة باللون الأخضر، والمسلّحة التي تنتظر شرطاً بالأبيض، ومعها حالة الطيار الآلي. القاعدة بعد كل ضغطة: قل ما تتوقع، واقرأ الشريط، ثم راقب الطائرة.\n\nمثال: ضبطت ارتفاعاً هدفاً أعلى من ارتفاعك، وضغطت VS. إذا رأيت VS بالأخضر وALTS بالأبيض، فالطائرة تصعد بالمعدل المختار وستلتقط الارتفاع المختار عند بلوغه. أما إذا نسيت ضبط الهدف، فقد تستمر في الصعود."
+   "heading_en": "Read the mode bar before you trust it",
+   "text": "في أعلى شاشة الطيران الرئيسية شريط أنماط الطيار الآلي (AFCS mode annunciation): الأنماط النشطة باللون الأخضر، والمسلّحة التي تنتظر شرطاً بالأبيض، ومعها حالة الطيار الآلي. القاعدة بعد كل ضغطة: قل ما تتوقع، واقرأ الشريط، ثم راقب الطائرة.\n\nمثال: ضبطت ارتفاعاً هدفاً أعلى من ارتفاعك، وضغطت VS. إذا رأيت VS بالأخضر وALTS بالأبيض، فالطائرة تصعد بالمعدل المختار وستلتقط الارتفاع المختار عند بلوغه. أما إذا نسيت ضبط الهدف، فقد تستمر في الصعود.",
+   "text_en": "At the top of the primary flight display is the autopilot mode annunciation bar (AFCS mode annunciation): active modes in green, armed modes waiting for a condition in white, along with the autopilot status. The rule after every key press: say what you expect, read the bar, then watch the airplane.\n\nExample: you have set a target altitude above your current altitude and pressed VS. If you see VS in green and ALTS in white, the airplane is climbing at the selected rate and will capture the selected altitude when it reaches it. But if you forgot to set the target, it may keep climbing."
   },
   {
    "type": "text",
    "heading": "الفصل والتجاوز والتريم",
-   "text": "على مقبض عجلة التحكم زر A/P TRIM DISC الأحمر: ضغطه يفصل الطيار الآلي مع نغمة تنبيه، وإبقاؤه مضغوطاً يوقف التريم الكهربائي. وعليه أيضاً مفتاح الموازنة الكهربائية (Electric pitch trim)، ومفتاح التوجيه بعجلة التحكم (Control Wheel Steering, CWS) الذي يحرر أدوات التحكم ما دام مضغوطاً لتناور بيدك، ثم يعود الطيار الآلي إلى القيم الجديدة عند تركه. وبجانب الخانق زر GA لإعادة المحاولة.\n\nلا تدفع أدوات التحكم ضد الطيار الآلي لتغيير الارتفاع. قد يتحرك التريم الآلي عكس ضغطك، فتصبح الطائرة غير موزونة وتقفز مقدمتها عند الفصل. افصل أولاً، ثم طِر."
+   "heading_en": "Disconnect, override and trim",
+   "text": "على مقبض عجلة التحكم زر A/P TRIM DISC الأحمر: ضغطه يفصل الطيار الآلي مع نغمة تنبيه، وإبقاؤه مضغوطاً يوقف التريم الكهربائي. وعليه أيضاً مفتاح الموازنة الكهربائية (Electric pitch trim)، ومفتاح التوجيه بعجلة التحكم (Control Wheel Steering, CWS) الذي يحرر أدوات التحكم ما دام مضغوطاً لتناور بيدك، ثم يعود الطيار الآلي إلى القيم الجديدة عند تركه. وبجانب الخانق زر GA لإعادة المحاولة.\n\nلا تدفع أدوات التحكم ضد الطيار الآلي لتغيير الارتفاع. قد يتحرك التريم الآلي عكس ضغطك، فتصبح الطائرة غير موزونة وتقفز مقدمتها عند الفصل. افصل أولاً، ثم طِر.",
+   "text_en": "On the control wheel grip is the red A/P TRIM DISC button: pressing it disconnects the autopilot with an alert tone, and holding it down stops the electric trim. The grip also carries the electric pitch trim switch and the Control Wheel Steering (CWS) button, which frees the controls while it is held so you can maneuver by hand, after which the autopilot resumes with the new values when you release it. Next to the throttle is the GA button for a go-around.\n\nDo not push the controls against the autopilot to change altitude. The automatic trim may run against your pressure, leaving the airplane out of trim so that its nose jumps when the autopilot disconnects. Disconnect first, then fly."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: زر الفصل وعجلة التحكم وزر GA وعجلة الموازنة",
+   "label_en": "Show in the cockpit: the disconnect button, the control wheel, the GA button and the trim wheel",
    "panel": "nxi",
    "hotspots": [
     "ap_trim_disconnect",
@@ -79,38 +99,52 @@
    "type": "callout",
    "tone": "safety",
    "title": "عند أي شك: افصل وطِر بيدك",
-   "text": "إذا تحرك التريم وحده باستمرار أو فعلت الطائرة ما لا تتوقعه، أمسك عجلة التحكم بثبات، واضغط زر الفصل مع الاستمرار، ثم طِر يدوياً واتبع ملحق الطيار الآلي في POH. راقب السرعة دائماً، فالطيار الآلي لا يضبط القدرة، والصعود بقدرة قليلة قد يقودك إلى سرعة منخفضة خطرة."
+   "title_en": "When in doubt: disconnect and hand-fly",
+   "text": "إذا تحرك التريم وحده باستمرار أو فعلت الطائرة ما لا تتوقعه، أمسك عجلة التحكم بثبات، واضغط زر الفصل مع الاستمرار، ثم طِر يدوياً واتبع ملحق الطيار الآلي في POH. راقب السرعة دائماً، فالطيار الآلي لا يضبط القدرة، والصعود بقدرة قليلة قد يقودك إلى سرعة منخفضة خطرة.",
+   "text_en": "If the trim keeps running by itself or the airplane does something you do not expect, hold the control wheel firmly, press and hold the disconnect button, then fly manually and follow the autopilot supplement in the POH. Always watch the airspeed, because the autopilot does not set power, and climbing with low power can lead you to a dangerously low airspeed."
   },
   {
    "type": "text",
    "heading": "نظام الاستقرار والحماية ESP",
-   "text": "نظام الاستقرار والحماية الإلكتروني (Electronic Stability and Protection, ESP) متاح في 172S الأحدث، منذ {{fact:esp.introduced}} حسب مرجع قيد التحقق. يعمل حين يكون الطيار الآلي مفصولاً وأنت تطير بيدك. إذا تجاوزت الطائرة حدوداً معقولة للميلان أو وضع المقدمة أو السرعة، يستعمل النظام محركات الطيار الآلي ليضع قوة خفيفة على أدوات التحكم نحو الطيران الطبيعي.\n\nحماية السرعة المنخفضة تعمل تحت {{fact:esp.low_speed_protection}} فتدفع المقدمة نحو الأسفل بلطف. القوة خفيفة يمكنك التغلب عليها، والنظام لا يمنع الانهيار الهوائي (Stall) ولا يغني عن منبهه. ويمكن إيقافه من إعدادات النظام، وقائمة ما بعد التشغيل تتركه حسب رغبة الطيار."
+   "heading_en": "The Electronic Stability and Protection system (ESP)",
+   "text": "نظام الاستقرار والحماية الإلكتروني (Electronic Stability and Protection, ESP) متاح في 172S الأحدث، منذ {{fact:esp.introduced}} حسب مرجع قيد التحقق. يعمل حين يكون الطيار الآلي مفصولاً وأنت تطير بيدك. إذا تجاوزت الطائرة حدوداً معقولة للميلان أو وضع المقدمة أو السرعة، يستعمل النظام محركات الطيار الآلي ليضع قوة خفيفة على أدوات التحكم نحو الطيران الطبيعي.\n\nحماية السرعة المنخفضة تعمل تحت {{fact:esp.low_speed_protection}} فتدفع المقدمة نحو الأسفل بلطف. القوة خفيفة يمكنك التغلب عليها، والنظام لا يمنع الانهيار الهوائي (Stall) ولا يغني عن منبهه. ويمكن إيقافه من إعدادات النظام، وقائمة ما بعد التشغيل تتركه حسب رغبة الطيار.",
+   "text_en": "The Electronic Stability and Protection (ESP) system is available in newer 172S airplanes, since {{fact:esp.introduced}} according to a reference that is still being verified. It works when the autopilot is disengaged and you are hand-flying. If the airplane exceeds reasonable limits of bank, pitch attitude or airspeed, the system uses the autopilot servos to apply a light force on the controls toward normal flight.\n\nLow-speed protection works below {{fact:esp.low_speed_protection}} and gently pushes the nose down. The force is light and you can overpower it, and the system does not prevent a stall or replace the stall warning. It can be turned off in the system settings, and the after-start checklist leaves it to the pilot's preference."
   },
   {
    "type": "text",
    "heading": "إدارة الأتمتة",
-   "text": "يشرح PHAK أن الأتمتة تخفف العمل لكنها تضيف عملاً آخر: البرمجة والمراقبة. إدارة الأتمتة (Automation management) تعني أن تختار المستوى المناسب للمرحلة: الطيار الآلي مفيد في الطيران المستقيم الطويل وفي ضغط العمل، والطيران اليدوي أنسب في دائرة المطار والهبوط، وحين تحتاج مهارتك أن تبقى حاضرة. لا تبرمج تغييراً معقداً قرب الأرض، وإذا لم تفهم ما يفعله النظام فاخفض مستوى الأتمتة."
+   "heading_en": "Automation management",
+   "text": "يشرح PHAK أن الأتمتة تخفف العمل لكنها تضيف عملاً آخر: البرمجة والمراقبة. إدارة الأتمتة (Automation management) تعني أن تختار المستوى المناسب للمرحلة: الطيار الآلي مفيد في الطيران المستقيم الطويل وفي ضغط العمل، والطيران اليدوي أنسب في دائرة المطار والهبوط، وحين تحتاج مهارتك أن تبقى حاضرة. لا تبرمج تغييراً معقداً قرب الأرض، وإذا لم تفهم ما يفعله النظام فاخفض مستوى الأتمتة.",
+   "text_en": "The PHAK explains that automation reduces workload but adds other work: programming and monitoring. Automation management means choosing the right level for the phase of flight: the autopilot is useful in long straight flight and when workload is high, while hand-flying is better in the traffic pattern and the landing, and whenever your skills need to stay sharp. Do not program a complex change close to the ground, and if you do not understand what the system is doing, reduce the level of automation."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الظن أن تشغيل الطيار الآلي يثبّت الارتفاع تلقائياً؛ ونسيان ضبط الارتفاع المختار؛ واختيار NAV ومصدر الملاحة غير الصحيح؛ ونسيان أن القدرة بيدك في FLC وVS؛ ومقاومة الطيار الآلي بدل فصله؛ والاعتماد على ESP بدل مراقبة السرعة والموقف."
+   "heading_en": "Common mistakes",
+   "text": "الظن أن تشغيل الطيار الآلي يثبّت الارتفاع تلقائياً؛ ونسيان ضبط الارتفاع المختار؛ واختيار NAV ومصدر الملاحة غير الصحيح؛ ونسيان أن القدرة بيدك في FLC وVS؛ ومقاومة الطيار الآلي بدل فصله؛ والاعتماد على ESP بدل مراقبة السرعة والموقف.",
+   "text_en": "Thinking that engaging the autopilot holds altitude automatically; forgetting to set the selected altitude; selecting NAV with the wrong navigation source; forgetting that power is in your hands in FLC and VS; fighting the autopilot instead of disconnecting it; and relying on ESP instead of monitoring airspeed and attitude."
   },
   {
    "type": "check",
    "q_ar": "شغّلت الطيار الآلي دون اختيار نمط، فظهر في الشريط نمطان أساسيان بالأخضر. هل سيثبّت ارتفاعك؟",
-   "a_ar": "لا. النمطان الأساسيان يحافظان تقريباً على وضع المقدمة والميلان، فيتغير الارتفاع مع أي تغير في القدرة أو الهواء. اختر ALT لتثبيت الارتفاع، وHDG أو NAV للاتجاه."
+   "q_en": "You engaged the autopilot without selecting a mode, and two basic modes appeared in green on the bar. Will it hold your altitude?",
+   "a_ar": "لا. النمطان الأساسيان يحافظان تقريباً على وضع المقدمة والميلان، فيتغير الارتفاع مع أي تغير في القدرة أو الهواء. اختر ALT لتثبيت الارتفاع، وHDG أو NAV للاتجاه.",
+   "a_en": "No. The two basic modes roughly maintain pitch attitude and bank, so altitude changes with any change in power or in the air. Select ALT to hold altitude, and HDG or NAV for direction."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi وطيار آلي من نوع GFC 700 بكلماتنا، وبيرجس غير تابع لـGarmin. مواقع المفاتيح وحدود الحماية تختلف حسب التجهيز، فالمرجع ملحق الطيار الآلي في POH طائرتك."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi وطيار آلي من نوع GFC 700 بكلماتنا، وبيرجس غير تابع لـGarmin. مواقع المفاتيح وحدود الحماية تختلف حسب التجهيز، فالمرجع ملحق الطيار الآلي في POH طائرتك.",
+   "text_en": "The description of the G1000 NXi and the GFC 700 autopilot is in our own words, and Birjis is not affiliated with Garmin. Key positions and protection limits vary with the equipment, so the reference is the autopilot supplement in your airplane's POH."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "مرشد الطيران يحسب، والطيار الآلي ينفذ، والقدرة بيدك. اقرأ شريط الأنماط بعد كل ضغطة، وافصل الطيار الآلي ولا تقاومه. وESP شبكة أمان حين تطير بيدك، لا بديل عن مراقبتك."
+   "heading_en": "Summary",
+   "text": "مرشد الطيران يحسب، والطيار الآلي ينفذ، والقدرة بيدك. اقرأ شريط الأنماط بعد كل ضغطة، وافصل الطيار الآلي ولا تقاومه. وESP شبكة أمان حين تطير بيدك، لا بديل عن مراقبتك.",
+   "text_en": "The flight director computes, the autopilot executes, and power is in your hands. Read the mode bar after every key press, and disconnect the autopilot rather than fighting it. ESP is a safety net when you hand-fly, not a substitute for your monitoring."
   }
  ],
  "key_terms": [
@@ -153,58 +187,98 @@
  "quiz": [
   {
    "q_ar": "في نمط FLC، ما الذي يتحكم فيه الطيار الآلي لتثبيت السرعة الجوية؟",
+   "q_en": "In FLC mode, what does the autopilot control to hold airspeed?",
    "choices_ar": [
     "القدرة، بتحريك الخانق آلياً",
     "وضع المقدمة، أما القدرة فيضبطها الطيار",
     "معدل الصعود، مهما تغيرت السرعة",
     "الاتجاه والارتفاع معاً"
    ],
+   "choices_en": [
+    "Power, by moving the throttle automatically",
+    "Pitch attitude, while the pilot sets the power",
+    "Rate of climb, however the airspeed changes",
+    "Heading and altitude together"
+   ],
    "answer": 1,
-   "explain_ar": "FLC يغيّر وضع المقدمة ليحافظ على السرعة المختارة. ولا يوجد تحكم آلي بالقدرة في 172S، فالصعود أو النزول يتحدد بالقدرة التي يضعها الطيار."
+   "explain_ar": "FLC يغيّر وضع المقدمة ليحافظ على السرعة المختارة. ولا يوجد تحكم آلي بالقدرة في 172S، فالصعود أو النزول يتحدد بالقدرة التي يضعها الطيار.",
+   "explain_en": "FLC changes pitch attitude to maintain the selected airspeed. There is no automatic power control in the 172S, so climb or descent is determined by the power the pilot sets."
   },
   {
    "q_ar": "ضغطت VS فظهر ALTS باللون الأبيض في شريط الأنماط. ماذا يعني اللون الأبيض هنا؟",
+   "q_en": "You pressed VS, and ALTS appeared in white on the mode bar. What does white mean here?",
    "choices_ar": [
     "أن النمط نشط ويتحكم بالطائرة الآن",
     "أن في الطيار الآلي عطلاً يجب فصله",
     "أن النمط مسلّح وسيتفعل حين تقترب الطائرة من الارتفاع المختار",
     "أن نظام ESP مفعّل"
    ],
+   "choices_en": [
+    "That the mode is active and controlling the airplane now",
+    "That the autopilot has a fault and must be disconnected",
+    "That the mode is armed and will activate when the airplane approaches the selected altitude",
+    "That the ESP system is on"
+   ],
    "answer": 2,
-   "explain_ar": "الأخضر للنمط النشط والأبيض للنمط المسلّح الذي ينتظر شرطه. هنا يتحكم VS بالصعود الآن، وALTS سيلتقط الارتفاع المختار عند الوصول إليه."
+   "explain_ar": "الأخضر للنمط النشط والأبيض للنمط المسلّح الذي ينتظر شرطه. هنا يتحكم VS بالصعود الآن، وALTS سيلتقط الارتفاع المختار عند الوصول إليه.",
+   "explain_en": "Green is for the active mode and white for an armed mode waiting for its condition. Here VS is controlling the climb now, and ALTS will capture the selected altitude when the airplane reaches it."
   },
   {
    "q_ar": "والطيار الآلي يعمل، بدأ التريم يتحرك وحده باستمرار وتغيّر ميل المقدمة. ما التصرف الأول؟",
+   "q_en": "With the autopilot engaged, the trim has started running by itself continuously and the pitch of the nose has changed. What is the first action?",
    "choices_ar": [
     "تمسك عجلة التحكم بثبات وتضغط زر A/P TRIM DISC مع الاستمرار، ثم تطير يدوياً وتتبع POH",
     "تضغط CWS وتنتظر أن يتوقف التريم وحده",
     "تدفع العجلة بقوة ضد الحركة مع إبقاء الطيار الآلي يعمل",
     "تضغط زر GA لإعادة ضبط الطيار الآلي"
    ],
+   "choices_en": [
+    "Hold the control wheel firmly and press and hold the A/P TRIM DISC button, then fly manually and follow the POH",
+    "Press CWS and wait for the trim to stop by itself",
+    "Push the wheel hard against the motion while keeping the autopilot engaged",
+    "Press the GA button to reset the autopilot"
+   ],
    "answer": 0,
-   "explain_ar": "زر الفصل يفصل الطيار الآلي، وإبقاؤه مضغوطاً يوقف التريم الكهربائي. مقاومة الطيار الآلي تزيد اختلال التريم، وCWS وGA لا يعالجان حركة تريم ذاتية."
+   "explain_ar": "زر الفصل يفصل الطيار الآلي، وإبقاؤه مضغوطاً يوقف التريم الكهربائي. مقاومة الطيار الآلي تزيد اختلال التريم، وCWS وGA لا يعالجان حركة تريم ذاتية.",
+   "explain_en": "The disconnect button disconnects the autopilot, and holding it down stops the electric trim. Fighting the autopilot makes the trim imbalance worse, and CWS and GA do not deal with trim that runs by itself."
   },
   {
    "q_ar": "تطير يدوياً وESP مفعّل، وانخفضت السرعة تحت حد حماية السرعة المنخفضة. ماذا تتوقع؟",
+   "q_en": "You are hand-flying with ESP on, and the airspeed drops below the low-speed protection limit. What do you expect?",
    "choices_ar": [
     "أن يزيد النظام القدرة تلقائياً",
     "أن يشغّل النظام الطيار الآلي كاملاً بنمط ALT",
     "أن يمنع النظام الانهيار الهوائي مهما فعلت",
     "أن تشعر بقوة خفيفة على عجلة التحكم نحو خفض المقدمة، يمكنك التغلب عليها"
    ],
+   "choices_en": [
+    "The system increases power automatically",
+    "The system engages the full autopilot in ALT mode",
+    "The system prevents a stall whatever you do",
+    "You feel a light force on the control wheel toward lowering the nose, which you can overpower"
+   ],
    "answer": 3,
-   "explain_ar": "ESP يضع قوة خفيفة على أدوات التحكم نحو الطيران الطبيعي، ولا يتحكم بالقدرة ولا يمنع الانهيار إذا قاومه الطيار. القرار والتصحيح يبقيان بيدك."
+   "explain_ar": "ESP يضع قوة خفيفة على أدوات التحكم نحو الطيران الطبيعي، ولا يتحكم بالقدرة ولا يمنع الانهيار إذا قاومه الطيار. القرار والتصحيح يبقيان بيدك.",
+   "explain_en": "ESP applies a light force on the controls toward normal flight; it does not control power, and it does not prevent a stall if the pilot resists it. The decision and the correction stay in your hands."
   },
   {
    "q_ar": "لماذا يُفضَّل فصل الطيار الآلي بدل دفع أدوات التحكم ضده لتغيير الارتفاع؟",
+   "q_en": "Why is it better to disconnect the autopilot than to push the controls against it to change altitude?",
    "choices_ar": [
     "لأن الدفع يفصل نظام ESP نهائياً",
     "لأن التريم الآلي قد يتحرك عكس ضغطك فتصبح الطائرة غير موزونة، وتتحرك مقدمتها فجأة عند الفصل",
     "لأن الطيار الآلي يزيد القدرة حين تدفع العجلة",
     "لأن الدفع يغيّر مصدر الملاحة على مؤشر انحراف المسار"
    ],
+   "choices_en": [
+    "Because pushing switches off the ESP system permanently",
+    "Because the automatic trim may run against your pressure, leaving the airplane out of trim, and its nose moves suddenly when the autopilot disconnects",
+    "Because the autopilot increases power when you push the wheel",
+    "Because pushing changes the navigation source on the course deviation indicator"
+   ],
    "answer": 1,
-   "explain_ar": "الطيار الآلي يحاول الحفاظ على هدفه، والتريم الآلي يعاكس ضغطك. عند الفصل تظهر قوة الاختلال كلها فجأة. الأسلم أن تفصل ثم تطير بيدك أو تغيّر الهدف من المفاتيح."
+   "explain_ar": "الطيار الآلي يحاول الحفاظ على هدفه، والتريم الآلي يعاكس ضغطك. عند الفصل تظهر قوة الاختلال كلها فجأة. الأسلم أن تفصل ثم تطير بيدك أو تغيّر الهدف من المفاتيح.",
+   "explain_en": "The autopilot tries to maintain its target, and the automatic trim works against your pressure. When it disconnects, the full out-of-trim force appears suddenly. The safest course is to disconnect and then hand-fly, or to change the target with the keys."
   }
  ],
  "sources": [
