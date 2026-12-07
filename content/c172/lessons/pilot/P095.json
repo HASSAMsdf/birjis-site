@@ -66,7 +66,7 @@
    "heading": "إن سمح الارتفاع: حاول إعادة التشغيل",
    "heading_en": "If altitude permits: attempt a restart",
    "text": "بعد أن تأخذ السرعة وتختار المكان، ومع الاتجاه إليه، ابحث عن السبب. المنطق في قائمة IM لعطل المحرك في الطيران يراجع ما يوصل الوقود والشرارة: صمام قطع الوقود مدفوع، ومنتقي الوقود على BOTH، ومضخة الوقود الإضافية، والخليط، ثم مفتاح الإشعال. وإن توقفت المروحة قد تحتاج بادئ التشغيل. نفّذ قائمة POH لطائرتك بالترتيب، ولا تدع التشخيص يأخذك من الطيران أو من خطة الهبوط.\n\nوفي الوقت نفسه أبلغ: على التردد الذي معك، أو على تردد الطوارئ (Emergency frequency) {{fact:com.emergency_vhf}}، واضبط المرسل المجيب على {{fact:xpdr.emergency_code}} إن لم يعطك المراقب رمزاً. وأحطِ الراكب: الأحزمة مشدودة، وماذا سيحدث، وكيف يخرج.",
-   "text_en": "Once you have established the airspeed and chosen the site, and while heading toward it, look for the cause. The logic of the IM checklist for an engine failure in flight reviews what delivers fuel and spark: fuel shutoff valve pushed in, fuel selector on BOTH, the auxiliary fuel pump, the mixture, then the ignition switch. If the propeller has stopped, you may need the starter. Follow your airplane's POH checklist in order, and do not let troubleshooting draw you away from flying the airplane or from the landing plan.\n\nAt the same time, communicate: on the frequency you are using, or on the emergency frequency {{fact:com.emergency_vhf}}, and set the transponder to {{fact:xpdr.emergency_code}} if the controller has not given you a code. And brief your passenger: seat belts tight, what will happen, and how to get out."
+   "text_en": "Once you have established the airspeed and chosen the site, and while heading toward it, look for the cause. The logic of the IM checklist for an engine failure in flight reviews what delivers fuel and spark: fuel shutoff valve pushed in, fuel selector on BOTH, the auxiliary fuel pump, the mixture, then the ignition switch. If the propeller has stopped, you may need the starter. Follow your airplane's POH checklist in order, and do not let troubleshooting draw you away from flying the airplane or from the landing plan.\n\nAt the same time, report the emergency: on the frequency you are using, or on the emergency frequency {{fact:com.emergency_vhf}}, and set the transponder to {{fact:xpdr.emergency_code}} if the controller has not given you a code. And brief your passenger: seat belts tight, what will happen, and how to get out."
   },
   {
    "type": "steps",
@@ -81,7 +81,7 @@
    ],
    "items_en": [
     "Approach airspeed as given in the IM: {{fact:speed.emergency_landing_noflap}} with the flaps up, and {{fact:speed.emergency_landing_flaps}} with the flaps down.",
-    "Cut off the fuel: mixture to idle cutoff and fuel shutoff valve pulled, then turn off the ignition.",
+    "Cut off the fuel: mixture to idle cutoff and fuel shutoff valve pulled out, then turn off the ignition.",
     "Set the flaps as needed before removing electrical power.",
     "When the landing is assured: turn off the standby battery and the master switch.",
     "Unlatch the door before touchdown, touch down at the lowest possible airspeed with the nose slightly high, then brake as needed."
@@ -96,7 +96,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة والوقود والإشعال ومفتاح تردد الطوارئ والمرسل المجيب",
-   "label_en": "Show in the cockpit: the airspeed tape, fuel, ignition, the emergency frequency key and the transponder",
+   "label_en": "Show in the cockpit: the airspeed tape, fuel, ignition, the COM frequency transfer key (EMERG) and the transponder",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -130,7 +130,7 @@
    "title": "المساعدات الإلكترونية في الطائرات الأحدث",
    "title_en": "Electronic aids in newer airplanes",
    "text": "أعلنت الشركة الصانعة أن طائرات Cessna المكبسية الجديدة تحمل إصداراً أحدث من إلكترونيات NXi فيه ميزة المساعد الذكي للانزلاق (Smart Glide)، تساعد عند فقد المحرك على اختيار مطار في مدى الانزلاق والتوجه إليه. إن كانت في طائرتك فتعلّمها من ملحق POH ومع مدربك. لكنها مساعدة لا قائد: السرعة والقرار والهبوط مسؤوليتك.",
-   "text_en": "The manufacturer has announced that new Cessna piston airplanes carry a newer release of the NXi avionics with the Smart Glide feature, which, after an engine failure, helps you choose an airport within glide range and head toward it. If your airplane has it, learn it from the POH supplement and with your instructor. But it is an aid, not the pilot: the airspeed, the decision and the landing are your responsibility."
+   "text_en": "The manufacturer has announced that new Cessna piston airplanes carry a newer release of the NXi avionics with the Smart Glide feature, which, after an engine failure, helps you choose an airport within glide range and head toward it. If your airplane has it, learn it from the POH supplement and with your instructor. But it is an aid, not the pilot in command: the airspeed, the decision and the landing are your responsibility."
   },
   {
    "type": "callout",
@@ -240,7 +240,7 @@
    ],
    "answer": 2,
    "explain_ar": "تحت سرعة أفضل انزلاق تزيد المقاومة المستحثة فيزيد معدل النزول نسبة إلى المسافة، وتقترب من الانهيار. إن لم تصل فاختر مكاناً أقرب.",
-   "explain_en": "Below the best glide speed induced drag increases, so the descent relative to the distance covered increases, and you get closer to the stall. If you cannot make it, choose a closer site."
+   "explain_en": "Below the best glide speed induced drag increases, so you lose more altitude for the distance covered, and you get closer to the stall. If you cannot make it, choose a closer site."
   },
   {
    "q_ar": "متى تُنزل القلابات في اقتراب اضطراري بلا قدرة؟",
@@ -259,11 +259,11 @@
    ],
    "answer": 3,
    "explain_ar": "القلابات تزيد المقاومة وتقصّر الانزلاق، فتُترك حتى يُضمن الوصول، ثم تُستعمل لضبط الارتفاع وتقليل سرعة الملامسة.",
-   "explain_en": "Flaps increase drag and shorten the glide, so they are held until reaching the site is assured, and then used to adjust the altitude and reduce the touchdown speed."
+   "explain_en": "Flaps increase drag and shorten the glide, so they are held back until you are sure of reaching the site, and then used to adjust the altitude and reduce the touchdown speed."
   },
   {
    "q_ar": "أي مجموعة يراجعها منطق إعادة التشغيل في قائمة IM لعطل المحرك في الطيران؟",
-   "q_en": "Which group of items does the restart logic of the IM checklist for an engine failure in flight review?",
+   "q_en": "In the IM checklist for an engine failure in flight, which group of items does the restart logic review?",
    "choices_ar": [
     "صمام قطع الوقود ومنتقي الوقود ومضخة الوقود الإضافية والخليط والإشعال",
     "القلابات والتريم والأبواب",

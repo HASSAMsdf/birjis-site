@@ -60,7 +60,7 @@
    "heading": "لماذا لا تنعطف عائداً إلى المدرج؟",
    "heading_en": "Why not turn back to the runway?",
    "text": "القاعدة العامة في AFH: اهبط أمامك تقريباً، والرجوع إلى المدرج على ارتفاع منخفض غير مستحسن. ويُسمى هذا الرجوع أحياناً «الانعطاف المستحيل» (Impossible turn) لأسباب واضحة:\n\nأولاً، الانعطاف السريع يحتاج ميلاناً كبيراً، والميلان يرفع سرعة الانهيار ومعامل الحمل (Load factor)، والطيار تحت الضغط يسحب المقود ليحفظ الارتفاع. هذه وصفة الانهيار في الانعطاف ثم الدوران اللولبي (Spin) قرب الأرض.\n\nثانياً، الطائرة لا تحتاج نصف دورة فقط: بعد الانعطاف تكون بعيدة جانباً عن خط المدرج، فتحتاج انعطافاً آخر لتصطف معه.\n\nثالثاً، الرياح التي كانت أمامك في الإقلاع تصير خلفك، فتزيد سرعتك الأرضية ومسافة الهبوط.\n\nوالارتفاع الذي يُضيع في الانعطاف أكبر مما يظن أكثر الطيارين. بعض المدربين يحددون مع المتدرب، بعد تجربة مدروسة على ارتفاع آمن، ارتفاعاً لا يُفكر في الرجوع تحته أبداً. هذا قرار يُبنى بالتدريب لا بالارتجال، ولا نعطيك هنا رقماً عاماً له.",
-   "text_en": "The general rule in the AFH: land approximately straight ahead; returning to the runway at low altitude is not advisable. This return is sometimes called the \"impossible turn,\" for clear reasons:\n\nFirst, a quick turn needs a steep bank, and bank raises the stall speed and the load factor, while a pilot under pressure pulls back on the yoke to hold altitude. This is the recipe for a stall in the turn followed by a spin close to the ground.\n\nSecond, the airplane does not need just a half turn: after the turn it is offset to the side of the runway centerline, so it needs another turn to line up with it.\n\nThird, the wind that was ahead of you on takeoff is now behind you, which increases your groundspeed and the landing distance.\n\nAnd the altitude lost in the turn is greater than most pilots think. Some instructors, after a carefully planned trial at a safe altitude, set with the student an altitude below which a return is never to be considered. This decision is built through training, not improvisation, and we do not give you a general number for it here."
+   "text_en": "The general rule in the AFH: land approximately straight ahead; returning to the runway at low altitude is not advisable. This return is sometimes called the \"impossible turn,\" for clear reasons:\n\nFirst, a quick turn needs a steep bank, and bank raises the stall speed and the load factor, while a pilot under pressure pulls back on the yoke to hold altitude. This is the recipe for a stall in the turn followed by a spin close to the ground.\n\nSecond, a half turn is not enough: after the turn the airplane is offset to the side of the runway centerline, so it needs another turn to line up with it.\n\nThird, the wind that was ahead of you on takeoff is now behind you, which increases your groundspeed and the landing distance.\n\nAnd the altitude lost in the turn is greater than most pilots think. Some instructors, after a carefully planned trial at a safe altitude, agree with the student on an altitude below which turning back is never to be considered. This decision is built through training, not improvisation, and we do not give you a general number for it here."
   },
   {
    "type": "diagram",
@@ -82,7 +82,7 @@
    ],
    "items_en": [
     "Fly the airplane: the correct airspeed and a heading toward the chosen spot.",
-    "Cut off the fuel to the engine: mixture to idle cutoff and fuel shutoff valve pulled, to reduce the chance of a fire on impact.",
+    "Cut off the fuel to the engine: mixture to idle cutoff and fuel shutoff valve pulled out, to reduce the chance of a fire on impact.",
     "Turn off the ignition.",
     "Set the flaps as needed before removing electrical power, because they are electric.",
     "When the landing is assured: turn off the standby battery and the master switch.",
@@ -154,7 +154,7 @@
    "heading": "أخطاء شائعة والخلاصة",
    "heading_en": "Common errors and summary",
    "text": "تأخير خفض المقدمة؛ والانعطاف الحاد للعودة؛ والسحب لتمديد الانزلاق؛ والانشغال بالتشخيص على ارتفاع منخفض؛ وفصل الكهرباء قبل ضبط القلابات؛ والإقلاع دون إحاطة.\n\nالخلاصة: خفّض المقدمة فوراً، واهبط أمامك تقريباً، وأمّن المحرك إن سمح الوقت، والسيطرة أهم من كل شيء. والمرجع قائمة POH لطائرتك ومدربك.",
-   "text_en": "Delaying lowering the nose; making a steep turn back; pulling back to stretch the glide; getting absorbed in troubleshooting at low altitude; removing electrical power before setting the flaps; and taking off without a briefing.\n\nSummary: lower the nose immediately, land approximately straight ahead, secure the engine if time permits, and keep control above everything else. The reference is your airplane's POH checklist and your instructor."
+   "text_en": "Lowering the nose too late; making a steep turn back; pulling back to stretch the glide; getting absorbed in troubleshooting at low altitude; removing electrical power before setting the flaps; and taking off without a briefing.\n\nSummary: lower the nose immediately, land approximately straight ahead, secure the engine if time permits, and keep control above everything else. The reference is your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [

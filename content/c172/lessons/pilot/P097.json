@@ -33,7 +33,7 @@
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
    "text": "في طائرة بشاشتين كبيرتين، الكهرباء ليست رفاهية: الشاشات والراديو والملاحة والقلابات كلها تعيش عليها. عطل المولد لا يُسكت المحرك، لكنه يبدأ عدّاً تنازلياً صامتاً. من يلاحظه مبكراً ويخفف الأحمال ويهبط بهدوء لا يواجه مشكلة، ومن يتجاهله قد يجد نفسه ليلاً بشاشات مطفأة.\n\nنعتمد مهمة ACS في Area IX, Task C، وAFH (Chapter 18)، وPHAK للنظام الكهربائي، وحقائق IM وCRG، بكلماتنا. أساس النظام في الدرس P023، والتنبيهات في الدرس P036.",
-   "text_en": "In an airplane with two large displays, electrical power is not a luxury: the displays, the radio, the navigation and the flaps all live on it. An alternator failure does not stop the engine, but it starts a silent countdown. A pilot who notices it early, sheds load and lands calmly faces no problem; one who ignores it may find themselves at night with blank displays.\n\nWe rely on the ACS task in Area IX, Task C, the AFH (Chapter 18), the PHAK for the electrical system, and the facts in the IM and the CRG, in our own words. The basics of the system are in lesson P023, and the alerts in lesson P036."
+   "text_en": "In an airplane with two large displays, electrical power is not a luxury: the displays, the radio, the navigation and the flaps all depend on it. An alternator failure does not stop the engine, but it starts a silent countdown. A pilot who notices it early, sheds load and lands calmly faces no problem; one who ignores it may find themselves at night with blank displays.\n\nWe rely on the ACS task in Area IX, Task C, the AFH (Chapter 18), the PHAK for the electrical system, and the facts in the IM and the CRG, in our own words. The basics of the system are in lesson P023, and the alerts in lesson P036."
   },
   {
    "type": "text",
@@ -56,7 +56,7 @@
    ],
    "items_en": [
     "Fly the airplane first, and do not get absorbed in the display.",
-    "Check the alternator circuit breakers and the master switch. The checklist may call for turning the ALT half off and then on again, once.",
+    "Check the alternator circuit breakers and the master switch. The checklist may call for turning the ALT half of the master switch off and then back on, once.",
     "If charging returns, monitor it and continue with caution. If it does not, turn the ALT half off as the checklist says.",
     "Shed load: turn off the lights, heating and equipment you do not need, as the checklist specifies.",
     "Plan to land as soon as practical at a suitable nearby airport, and inform ATC before the battery runs down.",
@@ -81,7 +81,7 @@
    "heading": "أعطال الإلكترونيات",
    "heading_en": "Avionics malfunctions",
    "text": "تعطل شاشة: تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرضه بالزر الأحمر DISPLAY BACKUP.\n\nفقد نظام مرجع الموقف والاتجاه (AHRS): علامة X حمراء (Red X) على الموقف والاتجاه، وقد يُفصل الطيار الآلي. طِر بالجهاز الاحتياطي، وخذ الاتجاه من البوصلة.\n\nفقد حاسوب بيانات الهواء (ADC): تختفي السرعة والارتفاع والسرعة العمودية. استعمل السرعة والارتفاع في الجهاز الاحتياطي، وطِر بوضع مقدمة وقدرة معروفين. وإن شككت في انسداد فتحة الضغط الساكن فاستعمل مصدر الضغط الساكن البديل، فتسخين البيتو لا يصل إليها. وإن كان الجليد قد سد أنبوب البيتو نفسه فشغّل تسخينه.\n\nتعطل الراديو: تحقق من الصوت وكاتم الضجيج وسماعتك ومقبسها، ومن لوحة الصوت، وجرّب جهاز الاتصال الثاني أو الميكروفون اليدوي، وانتبه لميكروفون عالق (Stuck microphone) يمنعك من السماع. فإن فُقد الاتصال فاضبط المرسل المجيب على {{fact:xpdr.lost_comm_code}}، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً (الدرس P065).",
-   "text_en": "Display failure: the other display normally switches to reversionary mode, showing the flight instruments and the engine strip together, and you can force it with the red DISPLAY BACKUP button.\n\nLoss of the attitude and heading reference system (AHRS): a red X over the attitude and heading, and the autopilot may disconnect. Fly using the standby instrument, and take your heading from the compass.\n\nLoss of the air data computer (ADC): the airspeed, altitude and vertical speed disappear. Use the airspeed and altitude on the standby instrument, and fly a known pitch attitude and power setting. If you suspect a blocked static port, use the alternate static source, because pitot heat does not reach the port. And if ice has blocked the pitot tube itself, turn on its heat.\n\nRadio failure: check the volume, the squelch, your headset and its jack, and the audio panel; try the second com radio or the hand microphone, and watch for a stuck microphone that keeps you from hearing. If communication is lost, set the transponder to {{fact:xpdr.lost_comm_code}}, stay in visual conditions, and land when practical (lesson P065)."
+   "text_en": "Display failure: the other display normally switches to reversionary mode, showing the flight instruments and the engine strip together, and you can force it with the red DISPLAY BACKUP button.\n\nLoss of the attitude and heading reference system (AHRS): a red X over the attitude and heading, and the autopilot may disconnect. Fly using the standby instrument, and take your heading from the compass.\n\nLoss of the air data computer (ADC): the airspeed, altitude and vertical speed disappear. Use the airspeed and altitude on the standby instrument, and fly a known pitch attitude and power setting. If you suspect a blocked static port, use the alternate static source, because pitot heat does not reach the port. And if ice has blocked the pitot tube itself, turn on the pitot heat.\n\nRadio failure: check the volume, the squelch, your headset and its jack, and the audio panel; try the second com radio or the hand-held microphone, and watch for a stuck microphone that keeps you from hearing. If communication is lost, set the transponder to {{fact:xpdr.lost_comm_code}}, remain in VFR conditions, and land when practical (lesson P065)."
   },
   {
    "type": "cockpit",
@@ -103,7 +103,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المولد ووحدة تحكمه والبطارية ووحدة توزيع الطاقة والشاشات",
-   "label_en": "Show on the airplane: the alternator and its control unit, the battery, the power distribution unit and the displays",
+   "label_en": "Show on the airplane: the alternator and its control unit, the battery, the power distribution module and the displays",
    "parts": [
     "alternator_belt",
     "alternator_control_unit",
@@ -202,7 +202,7 @@
    ],
    "answer": 2,
    "explain_ar": "حين يتوقف المولد تغذي البطارية الأحمال فيصير تيارها سالباً وينخفض الجهد ويظهر التنبيه. ضغط الزيت مشكلة محرك، وعلامة X على الارتفاع تدل على بيانات الهواء.",
-   "explain_en": "When the alternator stops, the battery powers the loads, so its current becomes negative, the voltage drops and the alert appears. Oil pressure is an engine problem, and a red X on the altitude points to the air data."
+   "explain_en": "When the alternator stops, the battery powers the loads, so its current becomes negative, the voltage drops and the alert appears. Oil pressure is an engine problem, and a red X on the altitude points to an air data problem."
   },
   {
    "q_ar": "في طائرة NXi ومفتاح البطارية الاحتياطية على ARM، ماذا يحدث لشاشة الطيران الرئيسية إن أطفأت المفتاح الرئيسي في الطيران؟",
@@ -234,7 +234,7 @@
    ],
    "choices_en": [
     "The electric flaps",
-    "The pitot tube heat",
+    "Pitot heat",
     "The landing lights",
     "The engine, the stall warning and the magnetic compass"
    ],
@@ -278,7 +278,7 @@
    ],
    "answer": 2,
    "explain_ar": "كثير من حالات فقد الاتصال سببها إعداد بسيط أو سماعة أو ميكروفون عالق. إن استمر العطل فاضبط رمز فقد الاتصال وابقَ في ظروف الرؤية واهبط حين يكون ذلك عملياً.",
-   "explain_en": "Many cases of lost communication are caused by a simple setting, a headset or a stuck microphone. If the failure persists, set the lost communication code, stay in visual conditions and land when practical."
+   "explain_en": "Many cases of lost communication are caused by a simple setting, a headset or a stuck microphone. If the failure persists, set the lost communication code, remain in VFR conditions and land when practical."
   }
  ],
  "sources": [

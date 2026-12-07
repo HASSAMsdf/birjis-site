@@ -38,14 +38,14 @@
    "heading": "المنطق المشترك",
    "heading_en": "The common logic",
    "text": "النار تحتاج وقوداً وهواءً ومصدر حرارة. لذلك يتكرر في كل قائمة حريق ثلاثة أشياء: اقطع ما يغذيها (الوقود عن المحرك، أو الكهرباء عن الدائرة)، وامنع الدخان والنار من دخول المقصورة (أغلق فتحات التدفئة والهواء)، ثم اهبط في أقرب وقت ممكن. وبعد أي حريق لا تحاول إعادة تشغيل المحرك أو الدائرة التي احترقت.",
-   "text_en": "Fire needs fuel, air and a source of heat. That is why three things recur in every fire checklist: cut off what feeds it (the fuel to the engine, or the electrical power to the circuit), keep the smoke and fire from entering the cabin (close the heat and air vents), then land as soon as possible. And after any fire, do not try to restart the engine or the circuit that burned."
+   "text_en": "Fire needs fuel, air and a source of heat. That is why three things recur in every fire checklist: cut off what feeds it (the fuel to the engine, or the electrical power to the circuit), keep the smoke and fire from entering the cabin (close the heat and air vents), then land as soon as possible. And after any fire, do not try to restart the engine or re-energize the circuit that was on fire."
   },
   {
    "type": "text",
    "heading": "حريق عند التشغيل على الأرض",
    "heading_en": "Fire during engine start on the ground",
    "text": "سببه الشائع وقود زائد من التحضير يتجمع في نظام السحب ثم يشتعل. علامته لهب أو دخان من غطاء المحرك، وقد يخبرك به شخص على الأرض.\n\nالمنطق في قوائم 172S: استمر في التدوير ببادئ التشغيل، لأن المحرك إن اشتغل سحب اللهب والوقود المتجمع إلى داخله. فإن اشتغل فشغّله قليلاً ثم أطفئه وافحص الضرر. وإن لم يشتغل فاقطع الوقود بالخليط (Mixture) وصمام القطع وأنت تستمر في التدوير، ثم أطفئ الإشعال والكهرباء، وحرّر فرامل الوقوف، واخرج من الطائرة، وأطفئ النار بالمطفأة أو بما يتيسر. ولا تطِر قبل أن يفحص الفني الضرر. والوقاية تحضير صحيح للمحرك حسب POH (الدرس P072).",
-   "text_en": "Its common cause is excess fuel from priming that collects in the induction system and then ignites. Its sign is flame or smoke from the cowling, and someone on the ground may tell you about it.\n\nThe logic in the 172S checklists: keep cranking with the starter, because if the engine starts it will draw the flames and the collected fuel inside. If it starts, run it briefly, then shut it down and inspect the damage. If it does not start, cut off the fuel with the mixture and the shutoff valve while you keep cranking, then turn off the ignition and the electrical power, release the parking brake, get out of the airplane, and put out the fire with the extinguisher or whatever is available. Do not fly before a mechanic has inspected the damage. Prevention means priming the engine correctly according to the POH (lesson P072)."
+   "text_en": "Its common cause is excess fuel from priming that collects in the induction system and then ignites. Its sign is flame or smoke from the cowling, and someone on the ground may tell you about it.\n\nThe logic in the 172S checklists: keep cranking with the starter, because if the engine starts it will suck the flames and the accumulated fuel into the engine. If it starts, run it briefly, then shut it down and inspect the damage. If it does not start, cut off the fuel with the mixture and the shutoff valve while you keep cranking, then turn off the ignition and the electrical power, release the parking brake, get out of the airplane, and put out the fire with the extinguisher or whatever is available. Do not fly before a mechanic has inspected the damage. Prevention means priming the engine correctly according to the POH (lesson P072)."
   },
   {
    "type": "steps",
@@ -59,10 +59,10 @@
     "نفّذ هبوطاً اضطرارياً بلا محرك (الدرس P095)، وقد تحتاج نزولاً سريعاً (الدرس P098)."
    ],
    "items_en": [
-    "Cut off the fuel: mixture to idle cutoff, fuel shutoff valve pulled, and auxiliary fuel pump off.",
+    "Cut off the fuel: mixture to idle cutoff, fuel shutoff valve pulled out, and auxiliary fuel pump off.",
     "Turn off the master switch (BAT/ALT) as the checklist calls for.",
     "Close the cabin heat and cabin air so smoke and flames do not come in through the firewall.",
-    "Glide at the airspeed the IM gives, {{fact:speed.engine_fire_glide}}. If the fire continues, you may increase airspeed within the limits, below {{fact:speed.vne}}, looking for an airspeed that blows out the flames.",
+    "Glide at the airspeed the IM gives, {{fact:speed.engine_fire_glide}}. If the fire continues, you may increase airspeed within the limits, below {{fact:speed.vne}}, in search of an airspeed that will blow out the flames.",
     "Carry out a power-off forced landing (lesson P095); you may need an emergency descent (lesson P098)."
    ]
   },
@@ -77,7 +77,7 @@
    "heading": "الحريق الكهربائي في الجو",
    "heading_en": "Electrical fire in flight",
    "text": "أول علاماته غالباً رائحة عازل محترق، ثم دخان، وقد يفصل قاطع دائرة (Circuit breaker) في الوقت نفسه. المنطق: افصل كل مصادر الكهرباء. وفي طائرات G1000، ومنها NXi، لا يكفي المفتاح الرئيسي: البطارية الاحتياطية (Standby battery) تغذي الناقل الأساسي (Essential bus) ما دام مفتاحها على ARM، فتطفئه أيضاً كما تطلب القائمة. ثم أغلق فتحات الهواء والتدفئة، واستعمل المطفأة إن كان هناك لهب، وأطفئ مفتاح الإلكترونيات وبقية المفاتيح عدا الإشعال.\n\nحين تتأكد أن النار انطفأت افتح فتحات الهواء لتخرج الدخان وغاز المطفأة. وإن احتجت الكهرباء لتصل إلى مطار قريب، فأعدها كما تقول القائمة، دائرة بعد دائرة مع انتظار بينها، وراقب الدخان. لا تُعِد دفع قاطع فصل، واترك الدائرة المشبوهة مطفأة. ومع الكهرباء مطفأة تطير بالأجهزة الاحتياطية والبوصلة، والقلابات لا تعمل.",
-   "text_en": "Its first sign is often the smell of burning insulation, then smoke, and a circuit breaker may pop at the same time. The logic: remove all sources of electrical power. In G1000 airplanes, including the NXi, the master switch is not enough: the standby battery powers the essential bus as long as its switch is in ARM, so turn it off as well, as the checklist calls for. Then close the air and heat vents, use the extinguisher if there are flames, and turn off the avionics switch and all the other switches except the ignition.\n\nWhen you are sure the fire is out, open the air vents to clear the smoke and the extinguishing agent. If you need electrical power to reach a nearby airport, restore it as the checklist says, one circuit at a time with a pause between them, and watch for smoke. Do not reset a circuit breaker that has popped, and leave the suspect circuit off. With the electrical power off you fly on the standby instruments and the compass, and the flaps do not work."
+   "text_en": "Its first sign is often the smell of burning insulation, then smoke, and a circuit breaker may pop at the same time. The logic: remove all sources of electrical power. In G1000 airplanes, including the NXi, the master switch is not enough: the standby battery powers the essential bus as long as its switch is in ARM, so turn that switch off as well, as the checklist calls for. Then close the air and heat vents, use the extinguisher if there are flames, and turn off the avionics switch and all the other switches except the ignition.\n\nWhen you are sure the fire is out, open the air vents to clear the smoke and the extinguishing agent. If you need electrical power to reach a nearby airport, restore it as the checklist says, one circuit at a time with a pause between them, and watch for smoke. Do not reset a circuit breaker that has popped, and leave the suspect circuit off. With the electrical power off you fly on the standby instruments and the compass, and the flaps do not work."
   },
   {
    "type": "cockpit",
@@ -116,7 +116,7 @@
    "title": "مطفأة الحريق",
    "title_en": "The fire extinguisher",
    "text": "اعرف قبل الرحلة أين المطفأة في طائرتك، وهل هي مثبتة ومشحونة، وكيف تفتح قفلها. وجّهها إلى قاعدة اللهب لا إلى الدخان. وغازها مع نواتج الاحتراق مضر في مقصورة صغيرة مغلقة، فافتح التهوية بعد أن تنطفئ النار.",
-   "text_en": "Before the flight, know where the extinguisher is in your airplane, whether it is secured and charged, and how to release its lock. Aim it at the base of the flames, not at the smoke. Its agent, together with the products of combustion, is harmful in a small closed cabin, so open the ventilation once the fire is out."
+   "text_en": "Before the flight, know where the extinguisher is in your airplane, whether it is secured and charged, and how to unlock it. Aim it at the base of the flames, not at the smoke. Its agent, together with the products of combustion, is harmful in a small closed cabin, so open the ventilation once the fire is out."
   },
   {
    "type": "callout",
@@ -124,7 +124,7 @@
    "title": "اهبط، لا تستكشف",
    "title_en": "Land, do not investigate",
    "text": "بعد حريق انطفأ، الطائرة ما زالت مشبوهة. لا تكمل الرحلة لتعرف السبب، ولا تجرب تشغيل ما احترق. أعلن الطوارئ، واهبط في أقرب مطار مناسب أو في أنسب مكان، واخرج من الطائرة بسرعة بعد التوقف.",
-   "text_en": "After a fire that has gone out, the airplane is still suspect. Do not continue the flight to find the cause, and do not try to run what burned. Declare an emergency, land at the nearest suitable airport or at the best available spot, and get out of the airplane quickly once it has stopped."
+   "text_en": "After a fire that has gone out, the airplane is still suspect. Do not continue the flight to find the cause, and do not try to operate whatever was on fire. Declare an emergency, land at the nearest suitable airport or at the best available spot, and get out of the airplane quickly once it has stopped."
   },
   {
    "type": "check",
@@ -138,7 +138,7 @@
    "heading": "أخطاء شائعة والخلاصة",
    "heading_en": "Common errors and summary",
    "text": "ترك البطارية الاحتياطية تعمل في حريق كهربائي؛ وإعادة دفع قاطع فصل؛ وترك التدفئة مفتوحة مع حريق المحرك (Engine fire)؛ والخروج من الطائرة والمحرك يدور؛ وإعادة تشغيل محرك احترق؛ ونسيان التهوية بعد استعمال المطفأة.\n\nالخلاصة: اقطع الوقود أو الكهرباء، وامنع الدخان، واستعمل المطفأة عند الحاجة، ثم اهبط في أقرب وقت. والمرجع قائمة POH لطائرتك ومدربك.",
-   "text_en": "Leaving the standby battery on in an electrical fire; resetting a popped circuit breaker; leaving the cabin heat open during an engine fire; getting out of the airplane with the engine running; restarting an engine that has burned; and forgetting to ventilate after using the extinguisher.\n\nSummary: cut off the fuel or the electrical power, keep the smoke out, use the extinguisher when needed, then land as soon as possible. The reference is your airplane's POH checklist and your instructor."
+   "text_en": "Leaving the standby battery on in an electrical fire; resetting a popped circuit breaker; leaving the cabin heat on during an engine fire; getting out of the airplane with the engine running; restarting an engine that has been on fire; and forgetting to ventilate after using the extinguisher.\n\nSummary: cut off the fuel or the electrical power, keep the smoke out, use the extinguisher when needed, then land as soon as possible. The reference is your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [
@@ -197,13 +197,13 @@
    ],
    "choices_en": [
     "Because cranking charges the battery, which puts out the fire",
-    "Because if the engine starts, it draws the flames and the collected fuel inside",
+    "Because if the engine starts, it sucks the flames and the accumulated fuel into the engine",
     "Because the propeller always blows out the fire",
     "Because stopping the cranking is prohibited by regulation"
    ],
    "answer": 1,
    "explain_ar": "حريق التشغيل غالباً وقود زائد يشتعل في نظام السحب. إن اشتغل المحرك سحبه إلى داخله. وإن لم يشتغل قُطع الوقود وأُخليت الطائرة وأُطفئت النار.",
-   "explain_en": "A fire during start is usually excess fuel igniting in the induction system. If the engine starts, it draws it inside. If it does not start, the fuel is cut off, the airplane is evacuated and the fire is put out."
+   "explain_en": "A fire during start is usually excess fuel igniting in the induction system. If the engine starts, it sucks the burning fuel into the engine. If it does not start, the fuel is cut off, the airplane is evacuated and the fire is put out."
   },
   {
    "q_ar": "ما أول ما يفعله منطق قائمة حريق المحرك في الجو؟",
@@ -222,7 +222,7 @@
    ],
    "answer": 3,
    "explain_ar": "الوقود أهم ما يغذي حريق المحرك، فيُقطع أولاً. والتدفئة تُغلق لا تُفتح، لأنها تمر قرب المحرك وقد تُدخل الدخان. ولا يُعاد تشغيل محرك احترق.",
-   "explain_en": "Fuel is the main thing feeding an engine fire, so it is cut off first. The cabin heat is closed, not opened, because it passes near the engine and can bring smoke in. And an engine that has burned is not restarted."
+   "explain_en": "Fuel is the main thing feeding an engine fire, so it is cut off first. The cabin heat is closed, not opened, because it passes near the engine and can bring smoke in. And an engine that has been on fire is not restarted."
   },
   {
    "q_ar": "في طائرة NXi، لماذا يشمل منطق الحريق الكهربائي إطفاء مفتاح البطارية الاحتياطية مع المفتاح الرئيسي؟",

@@ -65,18 +65,18 @@
    "heading": "التسوية والتدريب",
    "heading_en": "Level-off and training",
    "text": "معدل النزول كبير، فابدأ التسوية قبل الارتفاع المطلوب بهامش واضح، وارفع المقدمة بسلاسة دون سحب عنيف بعد سرعة عالية. أعلن الطوارئ، واتجه إلى أقرب مطار أو مكان هبوط مناسب.\n\nفي التدريب يوقف المدرب المناورة بعد أن تستقر، على ارتفاع آمن. ولا يُطال التدريب عليها، لأن النزول الطويل بقدرة الخمول يبرّد أسطوانات المحرك المكبسي أكثر من اللازم.",
-   "text_en": "The rate of descent is high, so begin the level-off a clear margin above the target altitude, and raise the nose smoothly, without an abrupt pull after a high airspeed. Declare an emergency and head for the nearest airport or suitable landing site.\n\nIn training, the instructor ends the maneuver once it has stabilized, at a safe altitude. And practice is kept short, because a long descent at idle power overcools the cylinders of a piston engine."
+   "text_en": "The rate of descent is high, so begin the level-off a clear margin above the target altitude, and raise the nose smoothly, without an abrupt pull-up from a high airspeed. Declare an emergency and head for the nearest airport or suitable landing site.\n\nIn training, the instructor ends the maneuver once it has stabilized, at a safe altitude. And practice is kept short, because a long descent at idle power overcools the cylinders of a piston engine."
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
    "caption": "الميلان المعتدل في النزول السريع يبقي معامل الحمل موجباً، والتسوية العنيفة بعد سرعة عالية تزيده كثيراً.",
-   "caption_en": "A moderate bank in an emergency descent keeps the load factor positive, while an abrupt level-off after a high airspeed increases it greatly."
+   "caption_en": "A moderate bank in an emergency descent keeps the load factor positive, while an abrupt level-off from a high airspeed increases it greatly."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وشريط السرعة ومؤشر الموقف وذراع القلابات ومفتاح ELT",
-   "label_en": "Show in the cockpit: the throttle, airspeed tape, attitude indicator, flap lever and ELT switch",
+   "label_en": "Show in the cockpit: the throttle, airspeed tape, attitude indicator, flap lever and ELT remote switch",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -92,7 +92,7 @@
    "heading": "معدات الطوارئ في الطائرة",
    "heading_en": "Emergency equipment in the airplane",
    "text": "جهاز إرسال تحديد الموقع في الطوارئ (ELT) مركّب في مؤخرة الطائرة، ويعمل تلقائياً عند اصطدام قوي، ويمكن تشغيله يدوياً بمفتاح في القمرة. يذكر IM إصدار 2004 إرساله على {{fact:elt.freqs_im}}، والأجهزة الحديثة ترسل على {{fact:elt.freq_406}} الذي تلتقطه الأقمار الصناعية، ونوع الجهاز في طائرتك قيد التحقق. بعد هبوط اضطراري شغّله يدوياً إن لم يعمل وحده.\n\nوالمطفأة في متناول الطيار في طائرات كثيرة؛ اعرف موضعها وكيف تفتحها قبل الرحلة. وقدّم خطة طيران أو اطلب متابعة الرحلة: إن لم تُغلق الخطة تبدأ إجراءات البحث بعد نحو {{fact:flightplan.sar_after_eta}} من وقت الوصول المقدر في نموذج FAA.",
-   "text_en": "The emergency locator transmitter (ELT) is installed in the rear of the airplane; it activates automatically on a hard impact and can be turned on manually with a switch in the cockpit. The 2004 IM states that it transmits on {{fact:elt.freqs_im}}, while modern units transmit on {{fact:elt.freq_406}}, which satellites pick up; which type is in your airplane is still to be verified. After a forced landing, turn it on manually if it did not activate by itself.\n\nIn many airplanes the extinguisher is within the pilot's reach; know where it is and how to release it before the flight. And file a flight plan or request flight following: if the plan is not closed, search procedures begin about {{fact:flightplan.sar_after_eta}} after the estimated time of arrival for a flight plan filed on the FAA form."
+   "text_en": "The emergency locator transmitter (ELT) is installed in the rear of the airplane; it activates automatically on a hard impact and can be turned on manually with a switch in the cockpit. The 2004 edition of the IM states that it transmits on {{fact:elt.freqs_im}}, while modern units transmit on {{fact:elt.freq_406}}, which satellites pick up; the type fitted to your airplane is still to be verified. After a forced landing, turn it on manually if it did not activate by itself.\n\nIn many airplanes the extinguisher is within the pilot's reach; know where it is and how to release it before the flight. And file a flight plan or request flight following: if the plan is not closed, search procedures begin about {{fact:flightplan.sar_after_eta}} after the estimated time of arrival under the FAA model."
   },
   {
    "type": "steps",
@@ -106,7 +106,7 @@
    ],
    "items_en": [
     "Desert: enough water before anything else, a cover for shade, a head covering, and sunglasses.",
-    "Water: a life vest (flotation gear) for each occupant if you will fly over water away from the shore.",
+    "Water: a life vest (flotation gear) for each occupant if you will fly over water far from shore.",
     "For everyone: a first-aid kit, a flashlight, a signal mirror, a whistle, and a charged phone.",
     "After landing: in most cases stay near the airplane, because it is larger and easier to see than you are, and move away from it if there is a risk of fire."
    ]
@@ -266,7 +266,7 @@
   },
   {
    "q_ar": "لماذا لا يُطال التدريب على النزول السريع بقدرة الخمول في المحرك المكبسي؟",
-   "q_en": "Why is practice of the emergency descent at idle power kept short in a piston engine?",
+   "q_en": "Why is emergency descent practice at idle power kept short in a piston-engine airplane?",
    "choices_ar": [
     "لأن جهاز ELT قد يعمل وحده",
     "لأن القلابات تتلف",

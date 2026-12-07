@@ -80,7 +80,7 @@
    "heading": "فخاخ القرار",
    "heading_en": "Decision traps",
    "text": "الإصرار على الوصول (Plan continuation bias): كلما اقتربت من الهدف صعب عليك التحويل، حتى مع طقس أو وقود لا يسمحان. والطيران تحت السحب المنخفضة لتبقى ترى الأرض. والاستمرار بالرؤية في ظروف تتدهور. وضغط الركاب أو الموعد. والتوقع: أن ترى ما تنتظره لا ما هو موجود. والاعتماد الكامل على الأتمتة دون متابعة.\n\nالعلاج قرار مسبق: حدود شخصية مكتوبة، ونقطة على المسار تقرر عندها التحويل أو الاستمرار، وبديل جاهز. ومن السهل أن تقول «لا» على الأرض، والأصعب أن تقولها في الجو.",
-   "text_en": "Plan continuation bias: the closer you get to the destination, the harder it becomes to divert, even when the weather or the fuel does not allow you to continue. Flying under low clouds to keep the ground in sight. Continuing visually into deteriorating conditions. Pressure from passengers or a schedule. Expectation: seeing what you expect rather than what is actually there. And relying entirely on automation without monitoring it.\n\nThe remedy is a decision made in advance: written personal minimums, a point on the route at which you decide to divert or continue, and a ready alternative. It is easy to say \"no\" on the ground; it is harder to say it in the air."
+   "text_en": "Plan continuation bias: the closer you get to the destination, the harder it becomes to divert, even when the weather or the fuel does not allow you to continue. Flying under low clouds to keep the ground in sight. Continuing VFR into deteriorating conditions. Pressure from passengers or a schedule. Expectation: seeing what you expect rather than what is actually there. And relying entirely on automation without monitoring it.\n\nThe remedy is a decision made in advance: written personal minimums, a point on the route at which you decide to divert or continue, and a ready alternative. It is easy to say \"no\" on the ground; it is harder to say it in the air."
   },
   {
    "type": "text",
@@ -106,14 +106,14 @@
    "title": "التحويل قرار ناجح",
    "title_en": "Diverting is a successful decision",
    "text": "الهبوط في مطار بديل، أو العودة، أو تأجيل الرحلة، ليس فشلاً. الطيار الذي يحوّل مبكراً لا يظهر في تقارير الحوادث. ضع بديلك قبل الإقلاع، وقرر عند النقطة التي حددتها، لا حين تضيق خياراتك.",
-   "text_en": "Landing at an alternate airport, turning back, or postponing the flight is not a failure. The pilot who diverts early does not appear in accident reports. Set your alternate before takeoff, and decide at the point you have chosen, not when your options are running out."
+   "text_en": "Landing at an alternate airport, turning back, or postponing the flight is not a failure. The pilot who diverts early does not appear in accident reports. Choose your alternate before takeoff, and decide at the point you have chosen, not when your options are running out."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
    "heading_en": "Common errors and summary",
    "text": "التقييم مرة واحدة قبل الإقلاع ثم التوقف عن التفكير؛ وعدم كتابة الحدود الشخصية؛ والسماح للموعد أو الركاب بالقرار؛ وعدم وجود بديل؛ وتجاهل التعب.\n\nالخلاصة: قيّم كل خطر بالاحتمال والشدة، وفكّر بنموذج 3P طوال الرحلة، واستعمل DECIDE حين يتغير الموقف. اعرف مواقفك الذهنية الخطرة وقل ما يقابلها. واستعمل كل مواردك، واجعل التحويل خياراً جاهزاً دائماً.",
-   "text_en": "Assessing once before takeoff and then no longer thinking; not writing down personal minimums; letting the schedule or the passengers make the decision; having no alternative; and ignoring fatigue.\n\nSummary: assess every hazard by likelihood and severity, think with the 3P model throughout the flight, and use DECIDE when the situation changes. Know your hazardous attitudes and say their antidotes. Use all your resources, and always keep diverting as a ready option."
+   "text_en": "Assessing the risk once before takeoff and then not thinking about it again; not writing down personal minimums; letting the schedule or the passengers make the decision; having no alternative; and ignoring fatigue.\n\nSummary: assess every hazard by likelihood and severity, think with the 3P model throughout the flight, and use DECIDE when the situation changes. Know your hazardous attitudes and tell yourself their antidotes. Use all your resources, and always keep diverting as a ready option."
   }
  ],
  "key_terms": [
