@@ -89,7 +89,7 @@
    "heading": "ما الذي يتشابه؟",
    "heading_en": "What is similar?",
    "text": "المبادئ الأساسية واحدة: مغناطيسان وشمعتان في كل أسطوانة، أي {{fact:ignition.plugs_per_cylinder}}، وتبريد بفرق الضغط بحواجز وغطاء كما في الدرس E070، وقاعدة بعوازل كما في الدرس E069، واختبار الانضغاط والمنظار كما في الدرسين E067 وE068. لكن الحدود والفراغات والعزوم وحدود الانضغاط كلها من وثائق ذلك المحرك. وعدادات المحرك في هذه الطرازات تناظرية في الغالب، فمواضعها وأقواسها تُطابق مع دليل الطراز.",
-   "text_en": "The basic principles are the same: two magnetos and two spark plugs in each cylinder, that is, {{fact:ignition.plugs_per_cylinder}}; pressure cooling with baffles and a cowling as in lesson E070; a mount with isolators as in lesson E069; and the compression test and the borescope as in lessons E067 and E068. But the limits, clearances, torque values and compression limits all come from that engine's documents. The engine gauges on these models are mostly analog, so their locations and arcs are checked against the manual for the model."
+   "text_en": "The basic principles are the same: two magnetos, with {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder; pressure cooling with baffles and a cowling as in lesson E070; a mount with isolators as in lesson E069; and the compression test and the borescope as in lessons E067 and E068. But the limits, clearances, torque values and compression limits all come from that engine's documents. The engine gauges on these models are mostly analog, so their locations and arcs are checked against the manual for the model."
   },
   {
    "type": "steps",

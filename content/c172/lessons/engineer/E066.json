@@ -103,7 +103,7 @@
     "بعد تركيب أسطوانة أو حلقات جديدة اتبع إجراء التشغيل الأولي الذي يحدده الصانع لتستقر الحلقات."
    ],
    "items_en": [
-    "Compare cylinder head temperature and exhaust gas temperature between the cylinders in the flight records, if available; a cylinder that differs deserves a look.",
+    "Compare cylinder head temperature and exhaust gas temperature between the cylinders in the recorded flight data, if available; a cylinder that differs deserves a look.",
     "Inspect the head and barrel fins: cracks, breaks and signs of rubbing against the baffles.",
     "Look for traces of exhaust or oil where the head meets the barrel, and at the pushrod shroud tubes, the rocker box cover and the intake tube.",
     "Inspect the cooling baffles between the cylinders; a missing baffle raises the temperature of a single cylinder.",
