@@ -243,7 +243,8 @@ export function mountCockpit(root, opts = {}) {
     return { set: (v) => { rpm.set(v); rt.textContent = String(Math.round(v / 10) * 10); } }; }
 
   // ---- cards, list, highlight
-  function tap(id) { if (modeName === "quiz") return quizAnswer(id); showCard(id); }
+  // a tap answers the quiz only while one runs (QZ, paid); under the locked quiz it opens the card, as in explore
+  function tap(id) { if (modeName === "quiz" && PAID && QZ) return quizAnswer(id); showCard(id); }
   function showCard(id) { const h = HS[id]; if (!h) return; Object.values(spots).forEach((s) => s.classList.remove("sel")); spots[id]?.classList.add("sel");
     cardBox.hidden = false;
     // English: the English name, description and checklist steps (an Arabic one marked); the reviewers' claims (needs_review, never

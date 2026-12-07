@@ -391,6 +391,10 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             if (!open) ok(!!x.lock && x.slotted && x.lock.h > 20 && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && !/737|A380/.test(x.lock.t), `${T}: ${m} is locked, the light-DOM lock box names section 1 and buys it ${JSON.stringify(x.lock)}`);
             else if (m === 'quiz') ok(!x.lock && /أين:/.test(x.mode), `${T}: the quiz is open «${x.mode.slice(0, 50)}»`);
             else ok(!x.lock && x.mode.includes(CKM.checklist[0].phase_ar) && /الخطوة 1 من/.test(x.mode), `${T}: the checklist shows its steps from /api/cockpit/1 «${x.mode.slice(0, 70)}»`);
+            // a tap on the panel under the locked quiz opens that device's card (no quiz runs: it used to throw on QZ null)
+            if (!open && m === 'quiz') { const tq = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="master_switch"]') || sr.querySelectorAll('.hs[data-id]')[3];
+                sr.querySelector('#ckCard').hidden = true; k.dispatchEvent(new MouseEvent('click', { bubbles: true })); return { id: k.dataset.id, card: !sr.querySelector('#ckCard').hidden }; }); await pg.waitForTimeout(100);
+              ok(tq.card && !errs.length, `${T}: a tap on ${tq.id} under the locked quiz opens its card, no page error ${errs.slice(0, 1).join('')}`); }
           }
           ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
           if (who === 'section 1') {
