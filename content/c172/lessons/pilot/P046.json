@@ -43,7 +43,7 @@
    "heading": "رياح محلية",
    "heading_en": "Local winds",
    "text": "الأرض تسخن وتبرد أسرع من الماء. في النهار يسخن الشاطئ فيصعد هواؤه، ويهب نسيم البحر (Sea breeze) من الماء نحو اليابسة. وفي الليل ينعكس الاتجاه فيهب نسيم البر. والأمر نفسه بين سفوح الجبال والأودية.\n\nوفوق الأسطح غير المتجانسة، كالحقول والطرق والصحراء، يصعد الهواء الساخن في تيارات حملية تجعل الطيران المنخفض بعد الظهر في الصيف مضطرباً. والمباني والتلال قرب المدرج تكسر الريح فتسبب اضطراباً ميكانيكياً.\n\nأما قص الرياح (Wind shear) فهو تغير مفاجئ في سرعة الريح أو اتجاهها على مسافة قصيرة. قرب الأرض هو الأخطر، لأنه قد يسرق منك السرعة الجوية على الاقتراب. يحدث مع الجبهات والعواصف الرعدية والانقلاب الحراري الليلي، وحول التضاريس.\n\nوفي العراق ودول الخليج تهب رياح الشمال الغربي المعروفة بالشمال، وقد تشتد في الصيف وتحمل الغبار فتنقص الرؤية كثيراً.",
-   "text_en": "Land heats and cools faster than water. During the day the shore warms, its air rises, and a sea breeze blows from the water toward the land. At night the direction reverses and a land breeze blows. The same happens between mountain slopes and valleys.\n\nOver uneven surfaces, such as fields, roads and desert, hot air rises in convective currents that make low-level flying on summer afternoons bumpy. Buildings and hills near the runway break up the wind and cause mechanical turbulence.\n\nWind shear is a sudden change in wind speed or direction over a short distance. It is most dangerous near the ground, because it can rob you of airspeed on the approach. It occurs with fronts, thunderstorms, nighttime temperature inversions, and around terrain.\n\nIn Iraq and the Gulf states, a northwesterly wind known as the Shamal blows; it can strengthen in summer and carry dust, greatly reducing visibility."
+   "text_en": "Land heats and cools faster than water. During the day the shore warms, its air rises, and a sea breeze blows from the water toward the land. At night the direction reverses and a land breeze blows. The same happens between mountain slopes and valleys.\n\nOver surfaces that heat unevenly, such as fields, roads and desert, hot air rises in convective currents that make low-level flying on summer afternoons bumpy. Buildings and hills near the runway break up the wind and cause mechanical turbulence.\n\nWind shear is a sudden change in wind speed or direction over a short distance. It is most dangerous near the ground, because it can rob you of airspeed on the approach. It occurs with fronts, thunderstorms, nighttime temperature inversions, and around terrain.\n\nIn Iraq and the Gulf states, a northwesterly wind known as the Shamal blows; it can strengthen in summer and carry dust, greatly reducing visibility."
   },
   {
    "type": "text",
@@ -96,7 +96,7 @@
    "heading": "خلاصة",
    "heading_en": "Summary",
    "text": "الريح تتحرك من المرتفع إلى المنخفض، وتحرفها قوة كوريوليس، ويبطئها الاحتكاك قرب الأرض. الرياح المحلية وقص الرياح يغيّران رحلتك القصيرة. الكتلة الباردة فوق سطح دافئ تصبح غير مستقرة، والدافئة فوق سطح بارد تصبح مستقرة. والجبهة الباردة طقسها عنيف في شريط ضيق، والدافئة طقسها واسع وطويل.",
-   "text_en": "Wind moves from high to low pressure, the Coriolis force deflects it, and friction slows it near the ground. Local winds and wind shear change your short flight. A cold air mass over a warm surface becomes unstable, and a warm one over a cold surface becomes stable. A cold front brings violent weather in a narrow band, and a warm front brings widespread, long-lasting weather."
+   "text_en": "Wind moves from high to low pressure, the Coriolis force deflects it, and friction slows it near the ground. Local winds and wind shear can change even a short flight. A cold air mass over a warm surface becomes unstable, and a warm one over a cold surface becomes stable. A cold front brings violent weather in a narrow band, and a warm front brings widespread, long-lasting weather."
   }
  ],
  "key_terms": [
@@ -191,7 +191,7 @@
     "Stable air, stratus clouds, possible fog and poor visibility",
     "Cumulus clouds, showers and severe turbulence",
     "Completely clear skies and excellent visibility",
-    "Certain thunderstorms"
+    "Thunderstorms for certain"
    ],
    "answer": 0,
    "explain_ar": "التبريد من أسفل يجعل الهواء مستقراً، فلا يصعد. يتكاثف البخار في طبقات منخفضة أو ضباب، والرؤية تضعف.",
@@ -214,7 +214,7 @@
    ],
    "answer": 2,
    "explain_ar": "تغير الريح والحرارة ونقطة الندى واتجاه الضغط معاً علامات عبور جبهة، وانخفاض الحرارة وارتفاع الضغط بعد العبور يناسبان الجبهة الباردة.",
-   "explain_en": "A change in wind, temperature, dew point and pressure trend together are signs of frontal passage, and a temperature drop with rising pressure after the passage fits a cold front."
+   "explain_en": "Changes in wind, temperature, dew point and pressure trend occurring together are signs of frontal passage, and a temperature drop with rising pressure after the passage fits a cold front."
   }
  ],
  "sources": [

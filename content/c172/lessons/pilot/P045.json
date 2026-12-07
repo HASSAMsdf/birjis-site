@@ -19,7 +19,7 @@
   "Describe the composition and layers of the atmosphere, and identify the layer in which most weather occurs.",
   "Explain what atmospheric pressure and the standard atmosphere mean, and why station pressure is corrected to sea level.",
   "Distinguish between high- and low-pressure systems and the weather that usually comes with each.",
-  "Apply the altimeter setting, and explain the danger of flying from high to low pressure, or into cold air, without correcting."
+  "Apply the altimeter setting, and explain the danger of flying from high to low pressure, or into cold air, without correction."
  ],
  "summary_ar": "مما يتكون الغلاف الجوي وأين يحدث الطقس، وما الضغط الجوي والجو القياسي، وكيف تُرسم مناطق الضغط المرتفع والمنخفض، ولماذا يجب أن يضبط الطيار مقياس الارتفاع على ضغط المنطقة التي يطير فيها.",
  "summary_en": "What the atmosphere is made of and where weather occurs, what atmospheric pressure and the standard atmosphere are, how high- and low-pressure systems are drawn, and why the pilot must set the altimeter to the pressure of the area being flown.",
@@ -29,7 +29,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تقلع من مطار ضغطه مرتفع، وتطير ساعة نحو منطقة منخفض جوي، ولا تحدّث ضغط مقياس الارتفاع. يبقى الرقم على الشاشة كما هو، لكن الطائرة في الحقيقة تنزل تدريجياً نحو الأرض. ليلاً أو فوق تلال، قد لا تكتشف ذلك إلا متأخراً.\n\nالطقس كله، من الريح إلى الغيوم، يبدأ من الحرارة والضغط. يشرح PHAK في الفصل الثاني عشر هذه الأسس، وهي ما تحتاجه لتفهم الدروس التالية عن الرياح والغيوم والعواصف.",
-   "text_en": "You take off from an airport under high pressure, fly for an hour toward a low-pressure area, and never update the altimeter setting. The number on the display stays the same, but the airplane is actually descending gradually toward the ground. At night or over hills, you may not discover this until it is too late.\n\nAll weather, from wind to clouds, starts with temperature and pressure. The PHAK explains these fundamentals in its twelfth chapter, and they are what you need to understand the following lessons on winds, clouds and storms."
+   "text_en": "You take off from an airport under high pressure, fly for an hour toward a low-pressure area, and never update the altimeter setting. The number on the display stays the same, but the airplane is actually descending gradually toward the ground. At night or over hills, you may not discover this until late.\n\nAll weather, from wind to clouds, starts with temperature and pressure. The PHAK explains these fundamentals in its twelfth chapter, and they are what you need to understand the following lessons on winds, clouds and storms."
   },
   {
    "type": "text",

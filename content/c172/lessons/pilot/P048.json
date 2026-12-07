@@ -57,7 +57,7 @@
    "heading": "الطيران في هواء مضطرب",
    "heading_en": "Flying in turbulent air",
    "text": "اخفض السرعة إلى سرعة المناورة (Maneuvering speed) أو أقل، فهي تحمي الهيكل من الأحمال الكبيرة. في 172S تكون {{fact:speed.va_2550}} عند الوزن الأقصى، وتنخفض كلما خفّ الوزن حسب جدول الدليل. ولا تدخل القوس الأصفر {{fact:speed.arc_yellow}} إلا في هواء هادئ، أي ابقَ تحت {{fact:speed.vno}} حين يكون الهواء مضطرباً.\n\nحافظ على الوضعية لا على الارتفاع: ثبّت الجناحين ومقدمة الطائرة، واقبل تغيرات صغيرة في الارتفاع والسرعة بدل مطاردتها بحركات كبيرة. اربط الأحزمة بإحكام، وثبّت الأغراض السائبة، واطلب من المراقبة ارتفاعاً بديلاً إن لزم.",
-   "text_en": "Reduce speed to maneuvering speed or below, because it protects the structure from large loads. In the 172S it is {{fact:speed.va_2550}} at maximum weight, and it decreases as the weight decreases, according to the table in the POH. Do not enter the yellow arc {{fact:speed.arc_yellow}} except in smooth air; that is, stay below {{fact:speed.vno}} when the air is turbulent.\n\nHold the attitude, not the altitude: keep the wings level and the nose steady, and accept small changes in altitude and airspeed instead of chasing them with large control inputs. Fasten the seat belts tightly, secure loose items, and ask ATC for an alternate altitude if needed."
+   "text_en": "Reduce speed to maneuvering speed or below, because it protects the structure from large loads. In the 172S it is {{fact:speed.va_2550}} at maximum weight, and it decreases as the weight decreases, according to the table in the POH. Do not enter the yellow arc {{fact:speed.arc_yellow}} except in smooth air; that is, stay below {{fact:speed.vno}} when the air is turbulent.\n\nHold the attitude, not the altitude: keep the wings level and the nose steady, and accept small changes in altitude and airspeed instead of chasing them with large control inputs. Fasten the seat belts tightly, secure loose items, and ask ATC for a different altitude if needed."
   },
   {
    "type": "cockpit",
@@ -90,7 +90,7 @@
    "q_ar": "على الاقتراب النهائي، وعاصفة قرب المطار، ترتفع سرعتك فجأة ثم تبدأ بالهبوط بسرعة. ما الذي يحدث، وما تصرفك؟",
    "q_en": "On final approach, with a storm near the airport, your airspeed suddenly increases and then begins to drop rapidly. What is happening, and what do you do?",
    "a_ar": "على الأرجح دخلت تياراً هابطاً انفجارياً: الريح الأمامية أولاً ثم الخلفية والتيار الهابط. أضيف القدرة كاملة وأعيد المحاولة مبتعداً عن العاصفة، ولا أعود قبل أن تمر.",
-   "a_en": "Most likely you have flown into a microburst: first the headwind, then the tailwind and the downdraft. I apply full power and go around, turning away from the storm, and I do not come back until it has passed."
+   "a_en": "Most likely I have flown into a microburst: first the headwind, then the tailwind and the downdraft. I apply full power and go around, turning away from the storm, and I do not come back until it has passed."
   },
   {
    "type": "text",

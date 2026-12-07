@@ -22,14 +22,14 @@
   "Distinguish the types of fog and the causes of poor visibility, and apply an early decision to avoid entering clouds."
  ],
  "summary_ar": "كيف يتكاثف بخار الماء إلى غيوم وضباب، وماذا يقول لك الفرق بين الحرارة ونقطة الندى، وكيف تقرأ الاستقرار من شكل الغيوم، وما أنواع الضباب وأسباب ضعف الرؤية، ولماذا يبقى دخول الغيوم دون تأهيل من أخطر ما يواجه طيار الرؤية.",
- "summary_en": "How water vapor condenses into clouds and fog, what the temperature–dew point spread tells you, how to read stability from the shape of the clouds, what the types of fog and the causes of poor visibility are, and why entering clouds without an instrument qualification remains one of the gravest dangers a VFR pilot faces.",
+ "summary_en": "How water vapor condenses into clouds and fog, what the temperature–dew point spread tells you, how to read stability from the shape of the clouds, what the types of fog and the causes of poor visibility are, and why entering clouds without an instrument rating remains one of the gravest dangers a VFR pilot faces.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "دخول طيار الرؤية إلى غيوم أو رؤية متدنية دون تأهيل للطيران بالأجهزة من أكثر أسباب الحوادث المميتة في الطيران العام. يحدث غالباً تدريجياً: سقف (Ceiling) ينخفض، ورؤية تضيق، وطيار يقول «سأتابع قليلاً بعد».\n\nإذا فهمت كيف تتكون الغيوم والضباب فستتوقع متى تسوء الرؤية قبل أن تحاصرك. يشرح PHAK في الفصل الثاني عشر الرطوبة (Humidity) والاستقرار والغيوم والضباب.",
-   "text_en": "A VFR pilot flying into clouds or low visibility without an instrument qualification is one of the most common causes of fatal accidents in general aviation. It usually happens gradually: a ceiling that lowers, visibility that narrows, and a pilot who says, “I'll keep going just a little longer.”\n\nIf you understand how clouds and fog form, you will anticipate when visibility will deteriorate before it closes in on you. The twelfth chapter of the PHAK explains humidity, stability, clouds and fog."
+   "text_en": "A VFR pilot flying into clouds or low visibility without an instrument rating is one of the most common causes of fatal accidents in general aviation. It usually happens gradually: a ceiling that lowers, visibility that narrows, and a pilot who says, “I'll keep going just a little longer.”\n\nIf you understand how clouds and fog form, you will anticipate when visibility will deteriorate before it closes in on you. The twelfth chapter of the PHAK explains humidity, stability, clouds and fog."
   },
   {
    "type": "text",
@@ -64,7 +64,7 @@
    "heading": "أسباب أخرى لضعف الرؤية",
    "heading_en": "Other causes of poor visibility",
    "text": "الضباب الدخاني (Haze) والدخان والغبار يضعفون الرؤية، خصوصاً تحت طبقة انقلاب حراري تحبسهم. وفي العراق والمنطقة تأتي العواصف الترابية والرملية فتنزل الرؤية بسرعة كبيرة وتغطي مساحات واسعة. والمطر والثلج والزخات تحجب الرؤية أيضاً.\n\nوتذكّر أن الرؤية المبلغ عنها رؤية أفقية مقيسة على الأرض. الرؤية من الجو باتجاه الأرض بزاوية مائلة قد تكون أسوأ بكثير، خصوصاً عند الطيران نحو الشمس في جو ضبابي.",
-   "text_en": "Haze, smoke and dust reduce visibility, especially beneath a temperature inversion that traps them. In Iraq and the region, dust storms and sandstorms bring visibility down very quickly and cover wide areas. Rain, snow and showers also obscure visibility.\n\nRemember that reported visibility is horizontal visibility measured on the ground. Slant visibility from the air toward the ground can be much worse, especially when flying toward the sun in hazy conditions."
+   "text_en": "Haze, smoke and dust reduce visibility, especially beneath a temperature inversion that traps them. In Iraq and the region, dust storms and sandstorms bring visibility down very quickly and cover wide areas. Rain, snow and showers also restrict visibility.\n\nRemember that reported visibility is horizontal visibility measured on the ground. Slant visibility from the air toward the ground can be much worse, especially when flying toward the sun in hazy conditions."
   },
   {
    "type": "cockpit",
@@ -138,7 +138,7 @@
    "choices_en": [
     "Dry air and excellent visibility",
     "Fog or low clouds about to form",
-    "Strong winds certainly approaching",
+    "Strong winds definitely on the way",
     "Rising atmospheric pressure"
    ],
    "answer": 1,
@@ -219,7 +219,7 @@
    ],
    "answer": 1,
    "explain_ar": "القرار المبكر وأنت ترى الأفق هو الآمن. النزول تحت سقف ينخفض يقربك من العوائق، والصعود عبر الغيوم دون تأهيل يعرضك للتوهان المكاني.",
-   "explain_en": "An early decision while you can see the horizon is the safe one. Descending under a lowering ceiling brings you closer to obstacles, and climbing through clouds without a qualification exposes you to spatial disorientation."
+   "explain_en": "An early decision while you can see the horizon is the safe one. Descending under a lowering ceiling brings you closer to obstacles, and climbing through clouds without an instrument rating exposes you to spatial disorientation."
   }
  ],
  "sources": [

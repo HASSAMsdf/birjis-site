@@ -33,21 +33,21 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "صباح يوم عطلة. الركاب في المطار، والحقائب في الطائرة، ونشرة الطقس تقول إن السقف (Ceiling) في الوجهة منخفض لكنه فوق الحد القانوني، ويُتوقع أن يتحسن بعد الظهر. يقول أحدهم: «الطقس قانوني، فلماذا ننتظر؟» هذه اللحظة، على الأرض، هي أسهل مكان لكسر سلسلة حادث. في الجو يصبح كل خيار أصعب وأغلى.\n\nيشرح PHAK في الفصل الثاني اتخاذ القرار الجوي (Aeronautical decision-making, ADM)، ويقدّم دليل إدارة المخاطر (RMH) أدوات عملية له. وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يتخذ الطيار قرار الإقلاع أو الإلغاء بناءً على المعلومات التي جمعها، لا على رغبته في الطيران.",
-   "text_en": "A weekend morning. The passengers are at the airport, the bags are in the airplane, and the weather briefing says the ceiling at the destination is low but above the legal minimum, and is expected to improve in the afternoon. Someone says, “The weather is legal, so why wait?” This moment, on the ground, is the easiest place to break an accident chain. In the air, every option becomes harder and more costly.\n\nThe second chapter of the PHAK explains aeronautical decision-making (ADM), and the Risk Management Handbook (RMH) offers practical tools for it. The weather information task in the ACS (Area of Operation I, Task C) expects the pilot to make the go/no-go decision based on the information gathered, not on the desire to fly."
+   "text_en": "A weekend morning. The passengers are at the airport, the bags are in the airplane, and the weather briefing says the ceiling at the destination is low but above the legal minimum, and is expected to improve in the afternoon. Someone says, “The weather is legal, so why wait?” This moment, on the ground, is the easiest place to break an accident chain. In the air, every option becomes harder and more costly.\n\nThe second chapter of the PHAK explains aeronautical decision-making (ADM), and the Risk Management Handbook (RMH) offers practical tools for it. The weather information task in the ACS (Area I, Task C) expects the pilot to make the go/no-go decision based on the information gathered, not on the desire to fly."
   },
   {
    "type": "text",
    "heading": "القانوني ليس آمناً بالضرورة",
    "heading_en": "Legal is not necessarily safe",
    "text": "الحدود الدنيا للطقس للطيران بالرؤية (الدرس P008) هي أدنى ما يسمح به القانون، لا ما يناسب كل طيار. ففي نموذج FAA لا تقل الرؤية في معظم المجال الخاضع للمراقبة عن {{fact:vfr.vis_basic}}، ولا تطير بالرؤية تحت السقف داخل حدود المنطقة السطحية لمطار في مجال مراقَب إن كان السقف أقل من {{fact:vfr.ceiling_surface_area}}، إلا بتصريح الطيران بالرؤية الخاص (Special VFR). هذه الأرقام وُضعت لطيار مؤهل في ظروف عادية. هي لا تعرف أنك لم تطر منذ أسابيع، ولا أن الرحلة ليلاً فوق أرض بلا أضواء، ولا أنك متعب.\n\nلذلك يضع الطيار الحكيم حدوده الشخصية (Personal minimums): حدوداً يكتبها لنفسه مسبقاً، أعلى من القانونية، تناسب تدريبه وخبرته وحداثته والطائرة التي يطير بها. ميزتها أنها تُقرَّر وأنت هادئ على الأرض، لا وأنت تحت ضغط الركاب والوقت.",
-   "text_en": "The VFR weather minimums (lesson P008) are the lowest the regulations allow, not what suits every pilot. In the FAA model, visibility in most controlled airspace must be at least {{fact:vfr.vis_basic}}, and you may not fly VFR beneath the ceiling within the lateral boundaries of the surface area of an airport in controlled airspace when the ceiling is less than {{fact:vfr.ceiling_surface_area}}, except with a special VFR clearance. These numbers were set for a qualified pilot in normal conditions. They do not know that you have not flown for weeks, that the flight is at night over unlit terrain, or that you are tired.\n\nThat is why a wise pilot sets personal minimums: limits written down for oneself in advance, higher than the legal ones, that fit one's training, experience, recency and the airplane being flown. Their advantage is that they are decided while you are calm on the ground, not while you are under pressure from passengers and the clock."
+   "text_en": "The VFR weather minimums (lesson P008) are the lowest the regulations allow, not what suits every pilot. In the FAA model, visibility in most controlled airspace must be at least {{fact:vfr.vis_basic}}, and you may not fly VFR beneath the ceiling within the lateral boundaries of the surface area of an airport in controlled airspace when the ceiling is less than {{fact:vfr.ceiling_surface_area}}, except with a special VFR clearance. These numbers were set for a qualified pilot in normal conditions. They do not know that you have not flown for weeks, that the flight is at night over unlit terrain, or that you are tired.\n\nThat is why a wise pilot sets personal minimums: limits the pilot writes down in advance, higher than the legal ones, to fit their own training, experience, recency and the airplane they fly. Their advantage is that they are decided while you are calm on the ground, not while you are under pressure from passengers and the clock."
   },
   {
    "type": "text",
    "heading": "قائمة PAVE: أين تبحث عن المخاطر",
    "heading_en": "The PAVE checklist: where to look for risks",
    "text": "قبل أن تقرر، ابحث عن المخاطر في أربعة مجالات تجمعها قائمة PAVE (PAVE checklist):\n\nالطيار (Pilot): هل أنت لائق اليوم؟ راجع قائمة IMSAFE (IMSAFE checklist): المرض، والأدوية، والضغط النفسي، والكحول، والإرهاق، والحالة العاطفية والأكل. وراجع حداثتك وخبرتك على هذا الطراز وفي هذا النوع من الرحلات.\n\nالطائرة (Aircraft): صلاحيتها ووثائقها، والمعدات اللازمة للرحلة، والوقود، والأداء مع الوزن والارتفاع الكثافي.\n\nالبيئة (enVironment): الطقس على المسار وفي الوجهة والبديل، والتضاريس، وطول المدرج وحالته، والمجال الجوي، والليل.\n\nالضغوط الخارجية (External pressures): ركاب ينتظرون، وموعد عمل، وحجز فندق، ورغبة في إثبات النفس. هذا البند هو الأخطر غالباً، لأنه يجعلك ترى البنود الأخرى أفضل مما هي.",
-   "text_en": "Before you decide, look for risks in four areas, gathered in the PAVE checklist:\n\nPilot: are you fit to fly today? Go through the IMSAFE checklist: illness, medication, stress, alcohol, fatigue, and emotion and eating. And review your recent experience and your experience in this model and in this type of flight.\n\nAircraft: its airworthiness and documents, the equipment required for the flight, the fuel, and its performance given the weight and the density altitude.\n\nEnVironment: the weather along the route and at the destination and alternate, the terrain, the runway length and condition, the airspace, and night.\n\nExternal pressures: passengers who are waiting, a business appointment, a hotel reservation, a wish to prove yourself. This item is often the most dangerous, because it makes you see the other items as better than they are."
+   "text_en": "Before you decide, look for risks in four areas, gathered in the PAVE checklist:\n\nPilot: are you fit to fly today? Go through the IMSAFE checklist: illness, medication, stress, alcohol, fatigue, and emotional state and eating. And review your recency, and your experience in this model and on this kind of flight.\n\nAircraft: its airworthiness and documents, the equipment required for the flight, the fuel, and its performance given the weight and the density altitude.\n\nEnVironment: the weather along the route and at the destination and alternate, the terrain, the runway length and condition, the airspace, and night.\n\nExternal pressures: passengers who are waiting, a business appointment, a hotel reservation, a wish to prove yourself. This item is often the most dangerous, because it makes you see the other items as better than they are."
   },
   {
    "type": "show3d",
@@ -73,7 +73,7 @@
     "شدّد حدودك إذا اجتمعت عوامل عدة، ولا تخففها إلا بعد تدريب مع مدرّب، وأبداً ليس يوم الرحلة."
    ],
    "items_en": [
-    "Write them on paper or in your logbook, with your instructor, before you need them.",
+    "Write them on paper or in your notebook, with your instructor, before you need them.",
     "Ceiling and visibility: two values above the legal ones for day, and higher still for night and for airports and areas you do not know.",
     "Wind: a limit for the total wind, the crosswind component and the gusts, below the maximum demonstrated crosswind velocity in the POH ({{fact:wind.max_demo_xwind}}) and below what you have practiced recently.",
     "Fuel: a reserve above the legal minimum, which in the FAA model is {{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night.",
@@ -86,7 +86,7 @@
    "heading": "تقدير المخاطر واتخاذ القرار",
    "heading_en": "Assessing risk and making the decision",
    "text": "إدارة المخاطر (Risk management) تبدأ بسؤالين عن كل خطر، كما يقترح RMH: ما احتمال وقوعه؟ وما شدة نتيجته إن وقع؟ خطر محتمل ونتيجته خطيرة لا يُقبل؛ وخطر بعيد ونتيجته بسيطة يمكن قبوله مع الانتباه.\n\nوالمهم أن المخاطر تتراكم. سقف منخفض لكنه ضمن حدودك، وطيار متعب قليلاً، ومطار لا تعرفه، وركاب ينتظرون: كل بند وحده مقبول، ومجموعها رحلة خطرة. لذلك لا تسأل «هل تجاوزت حداً؟» فقط، بل «كم بنداً اقترب من حدّه؟».\n\nبعدها خفّف ما تستطيع: أخّر الإقلاع حتى يتحسن الطقس، أو غيّر المسار، أو خذ وقوداً أكثر، أو قلّل الحمولة، أو اطلب مدرّباً معك. وإن بقيت المخاطر عالية فالقرار الصحيح هو الإلغاء. ويصف PHAK دورة بسيطة تتكرر طوال الرحلة: لاحظ الخطر، ثم قيّمه، ثم تصرّف، ثم راجع النتيجة.",
-   "text_en": "Risk management starts with two questions about every hazard, as the RMH suggests: How likely is it to happen? And how severe would the outcome be if it did? A likely hazard with a serious outcome is not accepted; an unlikely hazard with a minor outcome can be accepted with attention.\n\nWhat matters is that risks add up. A low ceiling that is still within your minimums, a slightly tired pilot, an unfamiliar airport, and passengers who are waiting: each item alone is acceptable, but together they make a dangerous flight. So do not ask only “Have I exceeded a limit?” but also “How many items are close to their limit?”\n\nThen mitigate what you can: delay the takeoff until the weather improves, change the route, take more fuel, reduce the load, or ask an instructor to come with you. If the risk remains high, the right decision is to cancel. The PHAK describes a simple cycle that repeats throughout the flight: perceive the hazard, then process it, then act, then review the result."
+   "text_en": "Risk management starts with two questions about every hazard, as the RMH suggests: How likely is it to happen? And how severe would the outcome be if it did? A likely hazard with a serious outcome is not accepted; an unlikely hazard with a minor outcome can be accepted with attention.\n\nImportantly, risks add up. A low ceiling that is still within your minimums, a slightly tired pilot, an unfamiliar airport, and passengers who are waiting: each item alone is acceptable, but together they make a dangerous flight. So do not ask only “Have I exceeded a limit?” but also “How many items are close to their limit?”\n\nThen mitigate what you can: delay the takeoff until the weather improves, change the route, take more fuel, reduce the load, or ask an instructor to come with you. If the risk remains high, the right decision is to cancel. The PHAK describes a simple cycle that repeats throughout the flight: perceive the hazard, then process it, then act, then review the result."
   },
   {
    "type": "callout",
@@ -94,12 +94,12 @@
    "title": "القرار لا ينتهي عند الإقلاع",
    "title_en": "The decision does not end at takeoff",
    "text": "ضع في خطتك نقاط قرار: «إن كان السقف عند هذه النقطة أدنى من حدي فسأعود أو أحوّل». الانحياز للاستمرار في الخطة (Plan continuation bias) يدفع الطيار إلى الإكمال كلما اقترب من الوجهة، حتى حين تسوء الظروف. والطيران بالرؤية إلى ظروف لا تسمح بها من أخطر أسباب الحوادث القاتلة في الطيران العام. الإلغاء أو العودة ليس فشلاً؛ هو القرار الذي يجعلك تطير غداً.",
-   "text_en": "Build decision points into your plan: “If the ceiling at this point is below my minimum, I will turn back or divert.” Plan continuation bias pushes the pilot to continue the closer the destination gets, even when conditions deteriorate. And continued VFR flight into conditions that do not permit it is one of the most dangerous causes of fatal accidents in general aviation. Canceling or turning back is not a failure; it is the decision that lets you fly tomorrow."
+   "text_en": "Build decision points into your plan: “If the ceiling at this point is below my minimum, I will turn back or divert.” Plan continuation bias pushes pilots to press on the closer they get to the destination, even when conditions deteriorate. And continued VFR flight into conditions that do not permit it is one of the most dangerous causes of fatal accidents in general aviation. Canceling or turning back is not a failure; it is the decision that lets you fly tomorrow."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف التي قد تعرض طقساً محدَّثاً، وشريط المحرك حيث تراقب الوقود في الجو",
-   "label_en": "Show in the cockpit: the multi-function display, which may show updated weather, and the engine strip, where you monitor fuel in flight",
+   "label_en": "Show in the cockpit: the multi-function display, which may show updated weather, and the engine indication strip, where you monitor fuel in flight",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -118,7 +118,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "اعتبار الحد القانوني حداً شخصياً. وتخفيف الحدود صباح الرحلة لأن «الطقس قريب منها». والحكم على كل بند منفرداً وإهمال اجتماعها. وترك الضغوط الخارجية تقرر عنك، ومنها المال الذي دفعته لاستئجار الطائرة. والإقلاع دون خطة بديلة: مطار بديل، أو مبيت، أو العودة بالسيارة.",
-   "text_en": "Treating the legal minimum as a personal minimum. Relaxing your minimums on the morning of the flight because “the weather is close to them.” Judging each item on its own and ignoring how they combine. Letting external pressures decide for you, including the money you paid to rent the airplane. Taking off without a backup plan: an alternate airport, an overnight stay, or going back by car."
+   "text_en": "Treating the legal minimum as a personal minimum. Relaxing your minimums on the morning of the flight because “the weather is close to them.” Judging each item on its own and ignoring how they combine. Letting external pressures decide for you, including the money you paid to rent the airplane. Taking off without a backup plan: an alternate airport, an overnight stay, or driving back."
   },
   {
    "type": "callout",
@@ -179,7 +179,7 @@
    "choices_en": [
     "Personal minimums replace the legal ones for pilots with enough experience",
     "Personal minimums are higher than or equal to the legal ones, and the pilot sets them in advance according to experience and recency",
-    "Legal minimums are always higher because they are written for the beginner pilot",
+    "Legal minimums are always higher because they are written for beginner pilots",
     "Personal minimums are set on the morning of each flight according to the expected weather"
    ],
    "answer": 1,
@@ -188,7 +188,7 @@
   },
   {
    "q_ar": "في قائمة PAVE، تحت أي بند يقع ركاب ينتظرونك في الوجهة لموعد مهم؟",
-   "q_en": "In the PAVE checklist, under which item do passengers waiting for you at the destination for an important appointment fall?",
+   "q_en": "In the PAVE checklist, which item covers passengers waiting for you at the destination for an important appointment?",
    "choices_ar": [
     "الطيار",
     "الطائرة",
@@ -216,13 +216,13 @@
    ],
    "choices_en": [
     "The flight is acceptable, because no limit has been exceeded",
-    "The risks add up, so the flight is more dangerous than any single factor, and it must be mitigated or canceled",
+    "The risks add up, so the flight is riskier than any one factor alone; the risk must be reduced or the flight canceled",
     "Fatigue does not count, because it is not weather",
     "Taking extra fuel is enough to eliminate all the risks"
    ],
    "answer": 1,
    "explain_ar": "المخاطر الصغيرة المجتمعة ترفع الخطر الكلي. لذلك تُشدَّد الحدود حين تجتمع عوامل عدة، ويُبحث عن تخفيف كتأجيل الرحلة أو أخذ مدرّب، وإلا فالإلغاء.",
-   "explain_en": "Small risks combined raise the total risk. That is why minimums are tightened when several factors combine, and mitigation is sought, such as postponing the flight or taking an instructor; otherwise, cancel."
+   "explain_en": "Small risks combined raise the total risk. That is why minimums are tightened when several factors combine, and you look for mitigation, such as postponing the flight or taking an instructor along; otherwise, the flight is canceled."
   },
   {
    "q_ar": "متى يُفضَّل أن تخفف حدودك الشخصية فتقبل ظروفاً أصعب؟",

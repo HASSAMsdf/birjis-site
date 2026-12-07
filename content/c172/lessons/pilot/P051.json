@@ -31,7 +31,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تقرير مطار الإقلاع ممتاز، وتنبؤ مطار الوصول جيد. لكن بينهما سلسلة تلال، وفوقها طبقة غيوم منخفضة، وفي الوسط منطقة اضطراب متوسط لا يذكرها أي من التقريرين. تقارير المطارات ترى نقطة؛ ورحلتك خط.\n\nيشرح PHAK في الفصل الثالث عشر منتجات الطقس التي تغطي المسافات بين المطارات، وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يعرف الطيار مصادرها ويستعملها في قرار الرحلة.",
-   "text_en": "The report for the departure airport is excellent, and the forecast for the destination is good. But between them lies a chain of hills with a low cloud layer over it, and in the middle an area of moderate turbulence that neither report mentions. Airport reports see a point; your flight is a line.\n\nThe thirteenth chapter of the PHAK explains the weather products that cover the distances between airports, and the weather information task in the ACS (Area of Operation I, Task C) expects the pilot to know their sources and use them in the flight decision."
+   "text_en": "The report for the departure airport is excellent, and the forecast for the destination is good. But between them lies a chain of hills with a low cloud layer over it, and in the middle an area of moderate turbulence that neither report mentions. Airport reports see a point; your flight is a line.\n\nThe thirteenth chapter of the PHAK explains the weather products that cover the distances between airports, and the weather information task in the ACS (Area I, Task C) expects the pilot to know their sources and use them in the flight decision."
   },
   {
    "type": "text",
@@ -45,14 +45,14 @@
    "heading": "AIRMET: تنبيه للطائرات الخفيفة",
    "heading_en": "AIRMET: an advisory for light aircraft",
    "text": "تنبيه AIRMET (AIRMET) يحذر من طقس قد يكون خطراً على الطائرات الخفيفة خاصة، ولو لم يكن خطراً على الطائرات الكبيرة. وله ثلاثة أنواع بأسماء أحرف:\n\nسييرا (Sierra): ظروف الطيران بالأجهزة، أي سقف منخفض أو رؤية متدنية على مساحة واسعة، وحجب الغيوم لقمم الجبال.\n\nتانغو (Tango): اضطراب متوسط، ورياح سطحية قوية مستمرة، وقص رياح قرب الأرض.\n\nزولو (Zulu): جليد متوسط، ومعه ارتفاع مستوى التجمد (Freezing level).\n\nتصدر بانتظام، ولها نسخة رسومية تسمى G-AIRMET. لطيار 172S، تنبيه سييرا على مسار بالرؤية أو تنبيه زولو في غيوم على ارتفاعك إشارة قوية لإعادة التفكير في الرحلة.",
-   "text_en": "An AIRMET warns of weather that may be hazardous to light aircraft in particular, even if it is not hazardous to large aircraft. It comes in three types named after letters:\n\nSierra: instrument flight conditions, that is, a low ceiling or reduced visibility over a wide area, and mountain obscuration by clouds.\n\nTango: moderate turbulence, sustained strong surface winds, and low-level wind shear.\n\nZulu: moderate icing, along with the freezing level.\n\nAIRMETs are issued at regular intervals and have a graphical version called the G-AIRMET. For a 172S pilot, a Sierra on a VFR route or a Zulu in clouds at your altitude is a strong signal to rethink the flight."
+   "text_en": "An AIRMET warns of weather that may be hazardous to light aircraft in particular, even if it is not hazardous to large aircraft. It comes in three types named after letters:\n\nSierra: IFR conditions, that is, a low ceiling or reduced visibility over a wide area, and mountain obscuration by clouds.\n\nTango: moderate turbulence, sustained strong surface winds, and low-level wind shear.\n\nZulu: moderate icing, along with the height of the freezing level.\n\nAIRMETs are issued at regular intervals and have a graphical version called the G-AIRMET. For a 172S pilot, a Sierra on a VFR route or a Zulu in clouds at your altitude is a strong signal to rethink the flight."
   },
   {
    "type": "text",
    "heading": "SIGMET: خطر على كل الطائرات",
    "heading_en": "SIGMET: a hazard to all aircraft",
    "text": "تحذير SIGMET (SIGMET) يخص ظواهر شديدة تهدد كل الطائرات: جليد شديد، واضطراب شديد أو بالغ الشدة ومنه الاضطراب في الهواء الصافي، وعواصف ترابية أو رملية تنزل الرؤية على مساحة واسعة، ورماد بركاني. ويصدر عند الحاجة لا بجدول ثابت.\n\nوفي الولايات المتحدة يصدر SIGMET الحملي (Convective SIGMET) للعواصف الرعدية: خطوطها، ومناطقها الواسعة، والعواصف المختبئة في الغيوم، والعواصف الشديدة. ووجوده يعني ضمناً اضطراباً شديداً وجليداً وقص رياح قرب الأرض، حتى لو لم تُذكر.\n\nهذه المنتجات تتبع تعاريف ICAO في معظم الدول، ومنها العراق، مع اختلاف في التفاصيل والأسماء. أما GFA وSIGMET الحملي فمنتجان أمريكيان.",
-   "text_en": "A SIGMET covers severe phenomena that threaten all aircraft: severe icing; severe or extreme turbulence, including clear air turbulence; dust storms or sandstorms that bring visibility down over a wide area; and volcanic ash. It is issued as needed, not on a fixed schedule.\n\nIn the United States, a convective SIGMET is issued for thunderstorms: lines of them, wide areas of them, thunderstorms embedded in clouds, and severe thunderstorms. Its presence implies severe turbulence, icing and low-level wind shear, even if they are not mentioned.\n\nThese products follow ICAO definitions in most countries, Iraq among them, with differences in details and names. The GFA and the convective SIGMET, however, are US products."
+   "text_en": "A SIGMET covers severe phenomena that threaten all aircraft: severe icing; severe or extreme turbulence, including clear air turbulence; dust storms or sandstorms that bring visibility down over a wide area; and volcanic ash. It is issued as needed, not on a fixed schedule.\n\nIn the United States, a convective SIGMET is issued for thunderstorms: lines of thunderstorms, widespread areas of thunderstorms, thunderstorms embedded in clouds, and severe thunderstorms. Its presence implies severe turbulence, icing and low-level wind shear, even if they are not mentioned.\n\nThese products follow ICAO definitions in most countries, Iraq among them, with differences in details and names. The GFA and the convective SIGMET, however, are US products."
   },
   {
    "type": "callout",
@@ -76,7 +76,7 @@
     "UA is a routine report, and UUA is an urgent report of a hazardous phenomenon.",
     "OV is the location, usually relative to a navigation aid: its identifier, then the direction from it, then the distance.",
     "TM is the time in UTC, FL is the altitude in hundreds of feet, and TP is the aircraft type.",
-    "SK is the clouds with their bases and tops, TA is the temperature, and the letter M means below zero.",
+    "SK is the sky cover: the clouds with their bases and tops; TA is the temperature, and the letter M means below zero.",
     "TB is the turbulence and its intensity, IC is the icing with its intensity and type, and RM is free-text remarks."
    ]
   },
@@ -99,7 +99,7 @@
     "تقارير الطيارين والرياح في الأعلى، ثم النوتام (NOTAM)."
    ],
    "items_en": [
-    "The big picture: pressure and frontal charts, radar images and satellite images.",
+    "The big picture: charts of pressure systems and fronts, radar images and satellite images.",
     "GFA charts, or the local area products, along the route and at your altitude.",
     "AIRMETs and SIGMETs in effect along the route and for the time of the flight.",
     "METARs and TAFs for the departure, destination and alternate airports.",
@@ -121,7 +121,7 @@
    "title": "التحذير ليس اقتراحاً",
    "title_en": "A warning is not a suggestion",
    "text": "تحذير SIGMET أو SIGMET الحملي على مسارك يعني لطائرة صغيرة: لا تطر هناك. وتنبيه AIRMET ليس إذناً بالطيران لأنه «أخف»؛ هو مكتوب لطائرات مثل طائرتك. وطبقات الطقس على الشاشة في الجو متأخرة عن الواقع، فلا تعتمد عليها للمناورة قرب الطقس الخطر.",
-   "text_en": "A SIGMET or a convective SIGMET on your route means, for a small airplane: do not fly there. And an AIRMET is not permission to fly because it is “lighter”; it is written for airplanes like yours. Weather layers on the display in flight lag behind reality, so do not rely on them for maneuvering near hazardous weather."
+   "text_en": "A SIGMET or a convective SIGMET on your route means, for a small airplane: do not fly there. And an AIRMET is not permission to fly just because it is the “lighter” advisory; it is written for airplanes like yours. Weather layers on the display in flight lag behind reality, so do not rely on them for maneuvering near hazardous weather."
   },
   {
    "type": "check",
@@ -135,7 +135,7 @@
    "heading": "خلاصة",
    "heading_en": "Summary",
    "text": "تقارير المطارات ترى نقاطاً، والرحلة خط. خرائط GFA تعطيك الصورة على المسار. AIRMET تنبيه للطائرات الخفيفة: سييرا للسقف والرؤية وحجب الجبال، وتانغو للاضطراب والرياح، وزولو للجليد. SIGMET خطر على الجميع، والحملي للعواصف. وتقارير الطيارين رصد مباشر لا يعوضه شيء، فاقرأها وقدّمها.",
-   "text_en": "Airport reports see points, and a flight is a line. GFA charts give you the picture along the route. An AIRMET is an advisory for light aircraft: Sierra for ceiling, visibility and mountain obscuration, Tango for turbulence and winds, and Zulu for icing. A SIGMET is a hazard to everyone, and the convective SIGMET is for thunderstorms. And pilot reports are direct observations that nothing can replace, so read them and file them."
+   "text_en": "Airport reports see points, and a flight is a line. GFA charts give you the picture along the route. An AIRMET is an advisory for light aircraft: Sierra for ceiling, visibility and mountain obscuration, Tango for turbulence and winds, and Zulu for icing. A SIGMET means a hazard to all aircraft, and the convective SIGMET is for thunderstorms. And pilot reports are direct observations that nothing can replace, so read them and file them."
   }
  ],
  "key_terms": [

@@ -29,14 +29,14 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "قبل كل رحلة ستقرأ سطوراً مختصرة من الحروف والأرقام. في دقيقة واحدة يجب أن تعرف منها: هل الريح ضمن قدرتك؟ هل السقف (Ceiling) والرؤية يسمحان بالطيران بالرؤية؟ هل سيتغير الطقس عند وصولك؟\n\nيشرح PHAK في الفصل الثالث عشر خدمات الطقس للطيران، ويفصّل دليل طقس الطيران AWH رموز التقارير. هذا الدرس يعلمك القراءة؛ والقرار يأتي في دروس لاحقة.",
-   "text_en": "Before every flight you will read a few condensed lines of letters and numbers. Within a single minute you must learn from them: Is the wind within your ability? Do the ceiling and visibility allow VFR flight? Will the weather change by the time you arrive?\n\nThe thirteenth chapter of the PHAK explains aviation weather services, and the Aviation Weather Handbook (AWH) details the report codes. This lesson teaches you to read them; the decision comes in later lessons."
+   "text_en": "Before every flight you will read a few condensed lines of letters and numbers. Within a single minute you must be able to tell from them: Is the wind within your ability? Do the ceiling and visibility allow VFR flight? Will the weather change by the time you arrive?\n\nThe thirteenth chapter of the PHAK explains aviation weather services, and the Aviation Weather Handbook (AWH) details the report codes. This lesson teaches you to read them; the decision comes in later lessons."
   },
   {
    "type": "text",
    "heading": "ثلاثة أنواع",
    "heading_en": "Three types",
    "text": "تقرير الرصد الجوي للمطار (METAR) يصف ما رصده المراقب أو المحطة الآلية في لحظة محددة، ويصدر بانتظام. والتقرير الخاص (SPECI) يصدر بين التقارير المنتظمة حين يتغير الطقس تغيراً مهماً. أما نشرة التنبؤ للمطار (TAF) فتتوقع الطقس حول المطار لفترة مكتوبة في رأسها.\n\nكل الأوقات بالتوقيت العالمي المنسق (UTC)، وتنتهي بالحرف Z. فاحسب الفرق مع توقيتك المحلي دائماً.",
-   "text_en": "The METAR (aviation routine weather report) describes what the observer or the automated station observed at a specific moment, and it is issued at regular intervals. The SPECI (special report) is issued between routine reports when the weather changes significantly. The TAF (terminal aerodrome forecast) forecasts the weather around the airport for a period written in its heading.\n\nAll times are in Coordinated Universal Time (UTC) and end with the letter Z. So always work out the difference from your local time."
+   "text_en": "The METAR (aviation routine weather report) describes what the observer or the automated station observed at a specific moment, and it is issued at regular intervals. The SPECI (special report) is issued between routine reports when the weather changes significantly. The TAF (terminal aerodrome forecast) forecasts the weather around the airport for the period stated in its header.\n\nAll times are in Coordinated Universal Time (UTC) and end with the letter Z. So always work out the difference from your local time."
   },
   {
    "type": "callout",
@@ -92,7 +92,7 @@
    "heading": "قراءة TAF",
    "heading_en": "Reading a TAF",
    "text": "بعد رمز المطار وقت الإصدار، ثم فترة الصلاحية: 1212/1312 تعني من اليوم الثاني عشر الساعة الثانية عشرة إلى اليوم الثالث عشر الساعة نفسها بالتوقيت العالمي. ثم يأتي التنبؤ الأساسي بالترتيب الذي تعرفه من METAR. والحرف P قبل الرؤية يعني أكثر من القيمة المكتوبة.\n\nثم مجموعات التغير. FM تعني «ابتداءً من» يوم وساعة ودقائق، وبعدها طقس جديد يحل محل ما قبله. وTEMPO تعني تقلبات مؤقتة خلال الفترة المذكورة، كالعاصفة الرعدية في المثال. وPROB تليها نسبة تعني احتمال حدوث الظاهرة. وBECMG تعني تغيراً تدريجياً خلال فترة.\n\nاقرأ دائماً الجزء الذي يغطي وقت وصولك المتوقع، ومعه ساعة قبله وساعة بعده على الأقل، لأن الرحلات تتأخر.",
-   "text_en": "After the airport identifier comes the issue time, then the valid period: 1212/1312 means from the twelfth day at hour twelve to the thirteenth day at the same hour, UTC. Then comes the base forecast, in the order you know from the METAR. The letter P before the visibility means more than the value written.\n\nThen come the change groups. FM means “from” a given day, hour and minutes, after which new weather replaces what came before. TEMPO means temporary fluctuations during the stated period, such as the thunderstorm in the example. PROB followed by a percentage means the probability that the phenomenon will occur. BECMG means a gradual change during a period.\n\nAlways read the part that covers your expected arrival time, plus at least one hour before and one hour after it, because flights run late."
+   "text_en": "After the airport identifier comes the issue time, then the valid period: 1212/1312 means from the twelfth day at twelve hundred to the thirteenth day at the same time, UTC. Then comes the base forecast, in the order you know from the METAR. The letter P before the visibility means more than the value written.\n\nThen come the change groups. FM means “from” a given day, hour and minutes, after which new weather replaces what came before. TEMPO means temporary fluctuations during the stated period, such as the thunderstorm in the example. PROB followed by a percentage means the probability that the phenomenon will occur. BECMG means a gradual change during a period.\n\nAlways read the part that covers your expected arrival time, plus at least one hour before and one hour after it, because flights run late."
   },
   {
    "type": "text",
@@ -238,7 +238,7 @@
     "لا شيء، فالسماء صافية"
    ],
    "choices_en": [
-    "A certain thunderstorm",
+    "A thunderstorm for certain",
     "Possible fog or low clouds forming as the air cools",
     "Strong winds after midnight",
     "Nothing, since the sky is clear"
