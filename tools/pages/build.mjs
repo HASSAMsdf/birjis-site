@@ -9,7 +9,9 @@ import fs from "node:fs"; import path from "node:path"; import crypto from "node
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/site");
+// PAGES_OUT (tests only: security_test builds the pages with drafts into a temporary folder) replaces dist/site; it must hold an index.html and
+// a _headers file, and the assets are bundled in a folder next to it instead of build/v2
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.env.PAGES_OUT ? path.resolve(process.env.PAGES_OUT) : path.join(ROOT, "dist/site");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const CFG = rd("site.config.json"), URL0 = CFG.site_url.replace(/\/?$/, "/"), DRAFTS = publishDrafts();
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
@@ -26,7 +28,7 @@ const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
 const DIAGRAMS = fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdirSync(path.join(ROOT, "site/v2/diagrams")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)) : [];
 
 // ---------- assets: /v2/<hash>/ (bundled with esbuild: three.js 0.187 + the viewer + the cockpit, minified)
-const SRC = path.join(ROOT, "site/v2"); const tmp = path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+const SRC = path.join(ROOT, "site/v2"); const tmp = process.env.PAGES_OUT ? OUT + "-v2" : path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
 const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
 // "birjis:facts": the facts the cockpit shows, content/facts + facts.d merged by the same rule as paid.mjs (loadFacts), as {key:{value,unit,status}}
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
@@ -98,7 +100,9 @@ const PUBLIC = [];   // sitemap
 const add = (p, html, prio = "0.6") => { write(p, html); PUBLIC.push([p, prio]); };
 const priceOf = (id) => PRICING.sections[String(id)];
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
-const lessonUrl = (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id}/`;
+// lesson pages live at lowercase paths (/c172/lessons/engineer/e001/): Netlify answers an uppercase path with a 301 to the lowercase one,
+// so the canonical, og:url, sitemap and every link use it (the JSON-LD names no lesson URL). Ids stay uppercase in the APIs, the content and data-lesson.
+const lessonUrl = (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id.toLowerCase()}/`;
 const PLANE = {   // original simple silhouettes (top view), not traced from any document
   c172: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 22c7 0 10 10 10 22v36h120c6 0 8 4 8 8v4c0 4-2 6-8 6H170v34l34 6c4 1 5 3 5 6v4H111v-4c0-3 1-5 5-6l34-6v-34H30c-6 0-8-2-8-6v-4c0-4 2-8 8-8h120V44c0-12 3-22 10-22z"/><path d="M150 14h20" stroke="#3CC4C6"/></g></svg>',
   b737: '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#FFB23E" stroke-width="2.5" stroke-linejoin="round"><path d="M160 10c6 0 9 8 9 20v52l105 34v10l-105-18v38l26 14v8l-35-8-35 8v-8l26-14v-38L46 126v-10l105-34V30c0-12 3-20 9-20z"/><ellipse cx="108" cy="104" rx="6" ry="12" stroke="#3CC4C6"/><ellipse cx="212" cy="104" rx="6" ry="12" stroke="#3CC4C6"/></g></svg>',
@@ -154,7 +158,7 @@ for (const t of ["engineer", "pilot"]) CAT[t].forEach((c, i) => {
   add(url, page({ title: `${c.title_ar} (${c.id})`, desc: L.summary_ar, p: url, ogType: "article",
     crumbs: [["/c172/", "سيسنا 172"], ["/c172/lessons/", "الدروس"], [`/c172/lessons/#${t}`, TRACK[t]], [url, c.id]],
     jsonld: { "@context": "https://schema.org", "@type": "LearningResource", name: c.title_ar, alternateName: c.title_en, description: L.summary_ar, inLanguage: "ar", learningResourceType: "Lesson",
-      educationalLevel: L.level, timeRequired: `PT${L.duration_min}M`, isAccessibleForFree: free, teaches: L.objectives_ar,
+      educationalLevel: L.level, timeRequired: `PT${L.duration_min}M`, isAccessibleForFree: free, ...(free ? { teaches: L.objectives_ar } : {}),   /* the objectives are part of the paid lesson (PAID_FIELDS): a free lesson's only */
       isPartOf: { "@type": "Course", name: "سيسنا 172 — بيرجس", url: URL0 + "c172/" }, provider: { "@type": "Organization", name: "بيرجس", url: URL0 } },
     body: `<article class="lesson" data-lesson="${c.id}" data-section="1" data-free="${free ? 1 : 0}">
 <h1>${esc(c.title_ar)}</h1><p class="en"><bdi>${esc(c.title_en)}</bdi> · <bdi>${c.id}</bdi></p>

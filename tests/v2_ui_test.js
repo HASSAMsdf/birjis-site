@@ -17,7 +17,7 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
     if (o.fontGate) await pg.route('**/*.woff2', async (r) => { await o.fontGate; await r.continue().catch(() => {}); });
     pg._ck = 0; pg._ckSt = o.ckSt || 200; await pg.route('**/api/cockpit/1', async (r) => { pg._ck++; if (pg._ckGate) await pg._ckGate; const st = pg._ckSt;
       await r.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(st === 200 ? { modes: CKM, facts: {} } : { error: st === 401 ? 'signin' : 'subscribers_only', section: 1 }) }).catch(() => {}); });
-    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) })); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
+    pg._me = 0; await pg.route('**/api/auth/me', (r) => { pg._me++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.me || ME) }); }); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
   // ---- viewer
   let pg = await page(); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
   ok((await pg.evaluate('__v3d.nodes().length')) === 100, 'viewer: 100 named part nodes');
@@ -31,6 +31,8 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   ok(await pg.evaluate('!document.querySelector(".vcut").hidden') === false, 'viewer: cutaway slider hidden again');
   await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); for (const [s, v] of [['view', 'inside'], ['system', 'fuel'], ['env', 'hangar'], ['env', 'sky'], ['paint', '2'], ['tour', 'fuel']]) { await pg.evaluate(([s, v]) => { const e = document.querySelector(`.vmore [data-s="${s}"]`); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [s, v]); await pg.waitForTimeout(700); }
   ok(await pg.evaluate('!document.querySelector(".vtour").hidden && /رحلة الوقود/.test(document.querySelector(".vtour").textContent)'), 'viewer: guided tour (fuel) runs');
+  { const tl = await pg.evaluate('(document.querySelector(".vtour a[href*=\\"/c172/lessons/\\"]")||{getAttribute(){return ""}}).getAttribute("href")');
+    ok(tl === '/c172/lessons/engineer/e074/', `viewer: the fuel tour links its lesson at the lowercase path (Netlify 301s an uppercase one): ${tl}`); }
   // the arrows as drawn on the RTL page: «التالي» points left (onward in Arabic), «السابق» right (.dir-icon mirrors the English arrow)
   const arrows = await pg.evaluate(() => [...document.querySelectorAll('.vtour [data-t] .dir-icon')].map((e) => { const m = getComputedStyle(e).transform, flip = /^matrix\(-1/.test(m);
     const pt = { '→': 'right', '←': 'left' }[e.textContent.trim()]; return e.closest('[data-t]').dataset.t + ':' + (flip ? { right: 'left', left: 'right' }[pt] : pt); }).join(' '));
@@ -245,6 +247,21 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
     await pg.fill('#si input[name=email]', 't@example.com'); await pg.fill('#si input[name=password]', 'password-123'); await pg.click('#si button[value=register]');
     await pg.waitForURL((u) => u.pathname === '/about/', { timeout: 8000 }).catch(() => {}); const at = new URL(pg.url()), msg = await pg.locator('#siOut').textContent().catch(() => '');
     ok(at.pathname === '/about/', `sign-up (201) lands on /about/, at ${at.pathname} ${msg || ''}`); await pg.close(); }
+  // the detailed part card (GET /api/part/1/<id>, a subscriber) links its lessons at their lowercase paths, as the lesson pages are written
+  { const P = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'content/c172/parts/propeller.json'), 'utf8'));
+    pg = await page(); await pg.route('**/api/part/1/propeller', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ part: P, facts: {} }) }));
+    await pg.goto(U + '/c172/parts/propeller/'); await pg.waitForSelector('#partDetail h2', { timeout: 15000 }).catch(() => {});
+    const ch = await pg.evaluate('[...document.querySelectorAll("#partDetail a.chip[href^=\\"/c172/lessons/\\"]")].map((a)=>a.getAttribute("href"))');
+    ok(P.lessons.length > 0 && ch.length === P.lessons.length && ch.every((h, i) => h === `/c172/lessons/${P.lessons[i][0] === 'E' ? 'engineer' : 'pilot'}/${P.lessons[i].toLowerCase()}/`) && !pg._errs.length,
+      `part page: the paid card's ${ch.length} lesson links use lowercase paths ${JSON.stringify(ch)} ${pg._errs.join(' ')}`); await pg.close(); }
+  // one GET /api/auth/me per v2 page (common.js me() keeps the promise): the account chip, the progress sync, the section cards and the
+  // cockpit (cockpit/main.js asks me() too) all ask at load; the cockpit still opens paid for a subscriber and free for a visitor
+  for (const [p, who] of [['/c172/cockpit/', 'sub'], ['/c172/cockpit/', 'visitor'], ['/c172/', 'sub'], ['/c172/parts/', 'sub'], ['/b737/', 'sub'], ['/account/', 'sub'], ['/about/', 'visitor']]) {
+    pg = await page(who === 'visitor' ? { me: { user: null, config: {} } } : {}); await pg.goto(U + p, { waitUntil: 'load' });
+    if (p === '/c172/cockpit/') await pg.waitForFunction('window.__ck', null, { timeout: 30000 }); await pg.waitForTimeout(2500);
+    const ck = p === '/c172/cockpit/' ? await pg.evaluate('__ck.paid') : null, chip = await pg.evaluate('(document.getElementById("acctChip")||{}).textContent||""');
+    ok(pg._me === 1 && (ck === null || ck === (who === 'sub')) && (who === 'sub' ? !/تسجيل الدخول/.test(chip) : /تسجيل الدخول/.test(chip)) && !pg._errs.length,
+      `${p} (${who === 'sub' ? 'a subscriber' : 'a visitor'}) makes exactly one /api/auth/me request (${pg._me})${ck === null ? '' : `, the cockpit opens ${ck ? 'paid' : 'free'}`}, chip «${chip.trim()}» ${pg._errs.join(' ')}`); await pg.close(); }
   await b.close(); srv.close(); oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
   console.log(fails.length ? `V2 UI FAILED: ${fails.length}` : `V2 UI OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

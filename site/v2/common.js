@@ -11,8 +11,12 @@ async function api(path, opt = {}) {
   let j = null; try { j = await r.json(); } catch {}
   return { st: r.status, j };
 }
+// who is signed in: ONE GET /api/auth/me per page. The promise is kept (not only the answer), so the account chip, the progress sync, the
+// section cards and the cockpit (cockpit/main.js), which all ask at load, share the same request
 let ME = null;
-export async function me() { if (ME) return ME; try { const r = await api("/api/auth/me"); ME = r.st === 200 ? r.j : { user: null, offline: r.st === 404 }; } catch { ME = { user: null, offline: true }; } return ME; }
+export function me() {
+  return ME || (ME = api("/api/auth/me").then((r) => (r.st === 200 && r.j ? r.j : { user: null, offline: r.st === 404 }), () => ({ user: null, offline: true })));
+}
 const live = (ent, s) => !!ent?.[s]?.live;
 
 // ---- header account chip
@@ -45,7 +49,7 @@ async function syncDown() { const m = await me(); if (!m.user) return; const r =
   for (const [k, v] of Object.entries(s.lessons || {})) if (!p.lessons[k] || (v.at || 0) > (p.lessons[k].at || 0)) p.lessons[k] = v;
   p.parts = [...new Set([...p.parts, ...(s.parts || [])])]; p.badges = [...new Set([...p.badges, ...(s.badges || [])])]; p.days = [...new Set([...p.days, ...(s.days || [])])]; saveProgress(p); syncUp(); }
 
-export function toast(msg) { let t = $("#toast"); if (!t) { t = Object.assign(document.createElement("div"), { id: "toast" }); t.setAttribute("role", "status"); t.style.cssText = "position:fixed;inset-inline:16px;bottom:18px;margin-inline:auto;max-width:420px;background:#18181B;border:1px solid #3f3f46;color:#FAFAFA;padding:12px 16px;border-radius:14px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .3s"; document.body.append(t); }
+export function toast(msg) { let t = $("#toast"); if (!t) { t = Object.assign(document.createElement("div"), { id: "toast" }); t.setAttribute("role", "status"); t.style.cssText = "position:fixed;inset-inline:16px;inset-block-end:calc(18px + var(--nl-badge-h,0px));margin-inline:auto;max-width:420px;background:#18181B;border:1px solid #3f3f46;color:#FAFAFA;padding:12px 16px;border-radius:14px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .3s"; document.body.append(t); }
   t.textContent = msg; t.style.opacity = "1"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.opacity = "0"), 3200); }
 
 // ---- quizzes (prerendered free lessons and fetched paid ones)
@@ -90,7 +94,7 @@ async function partPage(el) {
 ${p.inspection_ar?.length ? `<h2>نقاط الفحص (للمهندس)</h2><ul>${li(p.inspection_ar)}</ul>` : ""}${p.pilot_notes_ar?.length ? `<h2>ملاحظات الطيار</h2><ul>${li(p.pilot_notes_ar)}</ul>` : ""}
 ${p.materials_ar?.length ? `<h2>المواد</h2><ul>${li(p.materials_ar)}</ul>` : ""}${p.fasteners_ar?.length ? `<h2>المثبتات</h2><ul>${li(p.fasteners_ar)}</ul>` : ""}
 ${p.related?.length ? `<h2>قطع ذات صلة</h2><p class="chips">${p.related.map((x) => `<a class="chip" href="/c172/parts/${esc(x)}/">${esc(names[x] || x)}</a>`).join("")}</p>` : ""}
-${p.lessons?.length ? `<h2>اعرضها في الدروس</h2><p class="chips">${p.lessons.map((x) => `<a class="chip" href="/c172/lessons/${x[0] === "E" ? "engineer" : "pilot"}/${esc(x)}/"><bdi>${esc(x)}</bdi></a>`).join("")}</p>` : ""}
+${p.lessons?.length ? `<h2>اعرضها في الدروس</h2><p class="chips">${p.lessons.map((x) => `<a class="chip" href="/c172/lessons/${x[0] === "E" ? "engineer" : "pilot"}/${esc(x.toLowerCase())}/"><bdi>${esc(x)}</bdi></a>`).join("")}</p>` : ""}
 ${p.needs_review?.length ? `<section class="review"><h2>قيد التحقق</h2><ul>${p.needs_review.map((n) => `<li>${inline(n.claim_ar, F)}</li>`).join("")}</ul></section>` : ""}`;
 }
 
@@ -203,8 +207,24 @@ function catalog() {
   const p = progress(); $$("[data-done]").forEach((li) => { if (p.lessons[li.dataset.done]?.done) li.querySelector(".t")?.insertAdjacentHTML("beforeend", ' <span class="chip ok">✓</span>'); });
 }
 
+// ---- the Netlify free-plan badge: on the free plan Netlify appends iframe#nl-badge-frame (fixed, bottom-right, z-index 2147483645, about
+// 201x64 once sized; taller while its card is open) to every page and it cannot be hidden. html.nlBadge + --nl-badge-h (its closed height)
+// let base.css keep our controls (the full-screen viewer's bar, the page end, the toast) above it. The app does the same (191a-x_nl_badge.js).
+function nlBadge() {
+  const root = document.documentElement; let cur = 0, fr = null, mo = null;
+  const apply = (h) => { if (h === cur) return; cur = h; if (h > 0) { root.style.setProperty("--nl-badge-h", h + "px"); root.classList.add("nlBadge"); } else { root.style.removeProperty("--nl-badge-h"); root.classList.remove("nlBadge"); } };
+  const measure = () => {
+    const f = document.getElementById("nl-badge-frame") || document.getElementById("nl-hud-frame");
+    if (f !== fr) { if (mo) mo.disconnect(); mo = null; fr = f; if (f) { mo = new MutationObserver(measure); mo.observe(f, { attributes: true, attributeFilter: ["style", "data-nl-ready"] }); } }
+    if (!f) return apply(0);
+    let h = Math.ceil(f.getBoundingClientRect().height || 0); if (!f.getAttribute("data-nl-ready") || h < 1 || h > 120) h = cur > 0 ? cur : 64;
+    apply(h);
+  };
+  try { new MutationObserver(measure).observe(document.body, { childList: true }); measure(); } catch {}
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-  header(); syncDown(); sectionStates(); askBox(); catalog();
+  nlBadge(); header(); syncDown(); sectionStates(); askBox(); catalog();
   const L = $("[data-lesson]"); if (L) lessonPage(L);
   const P = $("[data-part]"); if (P) partPage(P);
   if ($("#account")) accountPage(); if ($("#admin")) adminPage(); if ($("#journeyOnly")) journey($("#journeyOnly"));

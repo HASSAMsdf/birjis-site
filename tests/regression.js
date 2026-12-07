@@ -331,7 +331,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           const c = await card('c7_propeller'), fn = PCARD.function_ar;
           ok(c.open && c.shown && c.sum === fn && /K/.test(c.grp) && c.st === 'fetch', `${T}: the propeller card has its free part (name, function, group ${JSON.stringify(c.grp)}) and the detail block`);
           if (ent === null || (ent && typeof ent === 'object' && !ent[1])) ok(!!c.lock && c.lock.href === '/account/?buy=1' && /سيسنا 172/.test(c.lock.t) && !/737|A380/.test(c.lock.t) && !asked.length, `${T}: locked, section 1 named and bought, nothing asked of the server ${JSON.stringify(c.lock)} ${asked.join(' ')}`);
-          if (ans === 200 && ent && ent[1]) ok(!c.lock && c.text.includes(PCARD.location_ar.slice(0, 30)) && c.text.includes('الوصف') && c.ins === PCARD.inspection_ar.length + PCARD.pilot_notes_ar.length + (PCARD.needs_review || []).length && c.rel === PCARD.related.length && c.les.length === PCARD.lessons.length && c.les.every((h) => /^\/c172\/lessons\/(engineer|pilot)\/[EP]\d{3}\/$/.test(h)) && asked.join() === '/api/part/1/propeller',
+          if (ans === 200 && ent && ent[1]) ok(!c.lock && c.text.includes(PCARD.location_ar.slice(0, 30)) && c.text.includes('الوصف') && c.ins === PCARD.inspection_ar.length + PCARD.pilot_notes_ar.length + (PCARD.needs_review || []).length && c.rel === PCARD.related.length && c.les.length === PCARD.lessons.length && c.les.every((h) => /^\/c172\/lessons\/(engineer|pilot)\/[ep]\d{3}\/$/.test(h)) && asked.join() === '/api/part/1/propeller',
             `${T}: the detailed card comes from /api/part/1/propeller and is shown (${c.ins} list items, ${c.rel} related parts, ${c.les.length} lesson links) ${asked.join(' ')}`);
           if (ans === 404) ok(!c.lock && !c.retry && /قيد المراجعة/.test(c.text) && asked.join() === '/api/part/1/propeller', `${T}: a 404 says «قيد المراجعة», no retry ${JSON.stringify(c.text.slice(0, 80))}`);
           // C6: the card's lesson link opens that lesson in the Lessons tab, in its own state: this deploy publishes no Cessna lesson
@@ -610,6 +610,72 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate(() => bobHostShow('', ''));
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 240)}`); }
     errs.forEach((e) => fails.push(`${T}: ${e}`)); await ctx.close(); }
+  // the Netlify free-plan badge (tests/lib/nl_badge.cjs fakes it as Netlify adds it: iframe#nl-badge-frame, fixed at the bottom right,
+  // 201x64 once loaded). With it the bottom navigation's buttons (and the flight's and the full-screen 3D view's controls) must stay
+  // tappable, without it the page must be as before, and when the badge goes away the navigation goes back down.
+  const { NLFAKE } = require('./lib/nl_badge.cjs');
+  for (const [w, h] of [[390, 844], [360, 640], [360, 576]]) { const T = `Netlify badge ${w}x${h}`;
+    const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
+    const covered = (pg) => pg.evaluate(() => { const f = document.getElementById('nl-badge-frame'); if (!f) return ['no badge']; const fr = f.getBoundingClientRect(), out = [];
+      for (const e of document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.fth')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+        const l = Math.max(r.left, fr.left), t = Math.max(r.top, fr.top), rr = Math.min(r.right, fr.right), bb = Math.min(r.bottom, fr.bottom); if (rr - l < 1 || bb - t < 1) continue;
+        f.style.visibility = 'hidden'; const x = document.elementFromPoint((l + rr) / 2, (t + bb) / 2); f.style.visibility = ''; if (x && (x === e || e.contains(x))) out.push(e.tagName + (e.id ? '#' + e.id : '') + ':' + (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 20)); }
+      return out; });
+    for (const badge of [false, true]) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }), pg = await ctx.newPage(), errs = [], TB = `${T} ${badge ? 'with the badge' : 'without it'}`;
+      pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
+      try {
+        await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }));
+        await pg.route('**/api/**', r => r.request().url().includes('/api/auth/me') ? r.fallback() : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
+        if (badge) await pg.addInitScript(NLFAKE);
+        await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+        await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600);
+        const st = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), v: document.documentElement.style.getPropertyValue('--nl-badge-h'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom,
+          f: (() => { const f = document.getElementById('nl-badge-frame'); if (!f) return null; const r = f.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })() }));
+        const nav = await navAt(pg);
+        if (!badge) { ok(!st.cls && !st.v && st.pb === '0px' && !st.f && nav.length === 5 && nav.every((n) => n.r[3] === h), `${TB}: no html.nlBadge, no --nl-badge-h, the navigation's five buttons sit on the bottom edge as before ${JSON.stringify({ st, nav })}`); }
+        else {
+          ok(st.cls && st.v === '64px' && st.pb === '64px' && JSON.stringify(st.f) === JSON.stringify([w - 201, h - 64, w, h]), `${TB}: the page measured the badge (html.nlBadge, --nl-badge-h 64px) and the navigation reserves its height ${JSON.stringify(st)}`);
+          const hits = await pg.evaluate((nav) => nav.map((n) => { const x = (n.r[0] + n.r[2]) / 2, y = (n.r[1] + n.r[3]) / 2, e = document.elementFromPoint(x, y), btn = e && e.closest('.uiNav .tg'); return btn ? btn.dataset.g : (e ? e.tagName + '#' + e.id : 'none'); }), nav);
+          ok(nav.length === 5 && hits.join() === nav.map((n) => n.g).join() && nav.every((n) => n.r[3] <= h - 64), `${TB}: the centre of every navigation button hits that button, all above the badge ${JSON.stringify({ hits, nav: nav.map((n) => n.t + ' ' + n.r.join(',')) })}`);
+          const tapped = [];
+          for (const g of ['plane', 'learn', 'home']) { const n = nav.find((x) => x.g === g); await pg.touchscreen.tap((n.r[0] + n.r[2]) / 2, (n.r[1] + n.r[3]) / 2); await pg.waitForTimeout(900); tapped.push([g, await pg.evaluate('document.body.dataset.dest')]); }
+          ok(tapped.every(([g, d]) => g === d), `${TB}: tapping «الطائرة», «تعلّم» and «الرئيسية» switches the tab ${JSON.stringify(tapped)}`);
+          const c0 = await covered(pg);
+          await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(1500); const c1 = await covered(pg);
+          // a part's card on a phone (the collapsed sheet; 180 cardClearDock), opened with the page at the top: every button of the 3D
+          // view's dock still takes a tap (until 2026-12-06 the badge's strip lifted the sheet over Reset, Explode, X-ray, More, Full
+          // screen and Note at 360x640)
+          await pg.evaluate('window.scrollTo(0,0); select(Object.keys(PARTS)[3])'); await pg.waitForTimeout(1500);
+          const dk = await pg.evaluate(() => { const c = document.getElementById('card'), d = document.querySelector('#view .dock'), dr = d.getBoundingClientRect();
+            return { open: !c.hidden && !c.classList.contains('uiFull'), cls: c.className, card: Math.round(c.getBoundingClientRect().top), dock: Math.round(dr.bottom), y: Math.round(scrollY),
+              out: [...d.querySelectorAll('button')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(), X = (r.left + r.right) / 2, Y = (r.top + r.bottom) / 2; if (X < dr.left || X > dr.right) return null;
+                const hit = document.elementFromPoint(X, Y); return [x.id || x.textContent.trim().slice(0, 10), hit === x || x.contains(hit)]; }).filter(Boolean) }; });
+          await pg.evaluate('clearSel()'); await pg.waitForTimeout(300);
+          ok(dk.open && dk.out.length >= 5 && dk.out.every((x) => x[1]), `${TB}: a part's card open (the collapsed sheet), every button of the 3D view's dock takes a tap at its centre ${JSON.stringify(dk)}`);
+          await pg.evaluate('setTab("learn"); uiPeekOn()'); await pg.waitForTimeout(1200); const c2 = await covered(pg);
+          await pg.evaluate('uiPeekOff(); FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pg.waitForTimeout(4500); const c3 = await covered(pg);
+          // the Cessna panel's flap switch (186n c7GaLay): both tap zones lie above the throttle slider, and a tap at their centre moves
+          // the flaps one detent, never the throttle (until 2026-12-06 the badge's strip put the throttle over the "+" half at 360x640,
+          // and a tap there set the throttle to 97%)
+          const fl = [];
+          for (const want of [-1, 1]) {
+            const z = await pg.evaluate((want) => { const e = [...document.querySelectorAll('#fdLay .fdz')].find((x) => !x.hidden && x.offsetWidth && x.dataset.k === (want < 0 ? 'a:flapup' : 'a:flapdn')); if (!e) return null;
+              const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, hit = document.elementFromPoint(x, y), t = document.getElementById('fThr').getBoundingClientRect();
+              return { x, y, self: hit === e, hit: hit ? hit.tagName + '#' + hit.id : null, clear: r.bottom <= t.top || r.right <= t.left, lever: FLY.s.lever, f: FLY.s.flapsT }; }, want);
+            if (!z) { fl.push('no zone ' + want); continue; }
+            await pg.touchscreen.tap(z.x, z.y); await pg.waitForTimeout(400); const a = await pg.evaluate('({ lever: FLY.s.lever, f: FLY.s.flapsT })');
+            fl.push({ want, self: z.self, hit: z.hit, clear: z.clear, lever: [z.lever, a.lever], f: [z.f, a.f] }); }
+          ok(fl.length === 2 && fl.every((x) => x.self && x.clear && x.lever[0] === x.lever[1] && x.f[1] === x.f[0] + x.want), `${TB}: the Cessna panel's flap switch: both tap zones sit above the throttle, and a tap at their centre moves the flaps one detent (− then +), not the throttle ${JSON.stringify(fl)}`);
+          await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
+          ok(!c0.length && !c1.length && !c2.length && !c3.length, `${TB}: nothing of ours under the badge on Home, the 3D view, the full-screen 3D layer or in flight ${JSON.stringify({ c0, c1, c2, c3 })}`);
+          await pg.evaluate('setTab("home"); document.getElementById("nl-badge-frame").remove()'); await pg.waitForTimeout(600);
+          const back = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom }));
+          const nav2 = await navAt(pg);
+          ok(!back.cls && back.pb === '0px' && nav2.every((n) => n.r[3] === h), `${TB}: when the badge goes away the navigation goes back to the bottom edge ${JSON.stringify({ back, nav2: nav2.map((n) => n.r[3]) })}`);
+        }
+      } catch (e) { fails.push(`${TB}: ${String(e).slice(0, 240)}`); }
+      errs.forEach((e) => fails.push(`${TB}: ${e}`)); await ctx.close(); } }
   // sign-in gate for a visitor (no session)
   { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));

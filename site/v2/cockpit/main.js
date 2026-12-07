@@ -4,12 +4,13 @@
 // GET /api/cockpit/1 (netlify/functions/content.mjs, section 1 or admin) for them. window.__ck is the handle (tests/v2_ui_test.js).
 import FACTS from "birjis:facts";   // content/facts + facts.d as {key:{value,unit,status}}: a virtual module of tools/pages/build.mjs
 import { mountCockpit } from "./embed.js";
+import { me as whoAmI } from "../common.js";   // the page's one /api/auth/me request, shared with common.js (a chunk of both entries)
 
 const root = document.getElementById("cockpit");
 if (root) start();
 async function start() {
   const q = new URLSearchParams(location.search);
-  let me = null; try { const r = await fetch("/api/auth/me", { credentials: "same-origin" }); if (r.ok) me = (await r.json()).user; } catch {}
+  const me = (await whoAmI()).user || null;
   const paid = !!(me && (me.admin || me.ent?.["1"]?.live));
   window.__ck = mountCockpit(root, { paid, panel: q.get("panel") === "classic" ? "classic" : "nxi", highlight: q.get("hl") || "", facts: FACTS, loadModes });
 }

@@ -30,6 +30,9 @@ const acDaysTxt=n=>ilTA(arCount(n,"يوم واحد","يومان","أيام","ي�
 
 /* ---- the sign-in screen ---- */
 let acGateEl=null, acGateMode="login", acGateInert=[];
+/* the website (meta birjis-acct, from tools/mksite.py) has the policy pages the screen links (/privacy/, /terms/, /refund/: tools/pages/build.mjs);
+   the Claude copy has none. The links are inside #acGate, the one child of <body> that is not inert, so Tab and a tap reach them */
+const acSitePages=()=>!!document.querySelector('meta[name="birjis-acct"]');
 const acGateNeeded=()=>ACCT.on&&ACCT.login&&!ACCT.off&&!ACCT.user&&!((!ACCT.loaded||ACCT.net)&&acSignedHint());
 function acGateSync(){ if(acGateNeeded()) acGateShow(); else acGateHide(); }
 function acGateShow(msg){
@@ -71,7 +74,8 @@ function acGateRender(msg){
     <p class="acSw">${nw?`${acL("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acgm="login">${acL("سجّل دخولك","Sign in")}</button>`:`${acL("أول مرة هنا؟","First time here?")} <button type="button" class="lnk" data-acgm="new">${acL("أنشئ حساباً مجانياً","Create a free account")}</button>`}</p>
     <p class="acGateFree">${ACCT.v2?acL("الحساب مجاني: مجسّمات الطائرات الأربع وأجزاؤها الرئيسية وأول درس من كل كتاب. وكل قسم باشتراك سنوي يفتح دروسه وقطعه.","The account is free: the four aircraft's 3D models, their main parts and the first lesson of each book. Each section's yearly subscription opens its lessons and parts."):acL("الحساب مجاني: مجسّمات الطائرات الأربع وأجزاؤها الرئيسية وأول 25 درساً. والاشتراك يفتح كل شي.","The account is free: the four aircraft's 3D models, their main parts and the first 25 lessons. The subscription opens everything.")}</p>
     <div class="acGateFt"><div class="acLangSw" role="group" aria-label="${acL("لغة الموقع","Site language")}"><button type="button" data-acglang="ar" lang="ar" aria-pressed="${IL.lang!=="en"}">العربية</button><button type="button" data-acglang="en" lang="en" aria-pressed="${IL.lang==="en"}">English</button></div>
-      <p class="status">${acL("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة. نحفظ بريدك لحسابك واشتراكك فقط، وكلمة السر تُحفظ مشفّرة.","For educational use only, not for operation or maintenance. We keep your email only for your account and subscription; the password is stored hashed.")}</p></div>
+      <p class="status">${acL("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة. نحفظ بريدك لحسابك واشتراكك فقط، وكلمة السر تُحفظ مشفّرة.","For educational use only, not for operation or maintenance. We keep your email only for your account and subscription; the password is stored hashed.")}</p>
+      ${acSitePages()?`<nav class="acGateLinks" aria-label="${acL("السياسات","Policies")}"><a href="/privacy/">${acL("الخصوصية","Privacy")}</a><a href="/terms/">${acL("الشروط","Terms")}</a><a href="/refund/">${acL("سياسة الاسترجاع","Refund policy")}</a></nav>`:""}</div>
   </div>`;
   if(g) acGoogle(acGateEl.querySelector("#acGateG"));
 }

@@ -824,7 +824,7 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
 { const next = (q) => new URLSearchParams(q).get("next"), go = (q) => (typeof R.safeNext === "function" ? R.safeNext(next(q), SITE) : "(none)");
   const bad = ["next=/%5Cevil.example/", "next=/%09/evil.example/", "next=//evil.example", "next=https://evil.example/", "next=javascript:alert(1)", "next=/%0A/evil.example", ""].map(go);
   ok(bad.every((x) => x === "/account/"), "L1: an off-site ?next= (backslash, tab, //, scheme) goes to /account/ " + JSON.stringify(bad));
-  ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/E002/?a=1#q")) === "/c172/lessons/engineer/E002/?a=1#q", "L1: a path on this site is kept"); }
+  ok(go("next=" + encodeURIComponent("/c172/lessons/engineer/e002/?a=1#q")) === "/c172/lessons/engineer/e002/?a=1#q", "L1: a path on this site is kept"); }
 
 // ---- B4: the Cessna 172 books (c7e/c7p, section 1) never enter the airliner library's files (sections 2 and 3, served by /api/legacy):
 // tools/pages/legacy_extract.mjs and legacy_split.mjs skip them and fail on a c7 key
@@ -903,15 +903,89 @@ if (fs.existsSync(site)) {
     let eleaks = 0; for (const pr of LJ.en_probes) if (dict.includes(JSON.stringify(pr).slice(1, -1)) || page.includes(pr)) { eleaks++; console.log("LEAK legacy English:", pr.slice(0, 40)); }
     ok(!!im && dict.length > 100000 && LJ.en_probes.length > 10 && eleaks === 0, `no English of the paid airliner library in the site page's dictionary (${LJ.en_probes.length} probes, ${Object.keys(LJ.en || {}).length} lessons)`);
     // every moved translation, of any length, under ANY key: an older dictionary key (the hash of an earlier wording of the Arabic) kept
-    // copies of 156 of them until 2026-12-06. free_en lists a value the split kept because free text of the page still asks for it.
+    // copies of 156 of them until 2026-12-06. free_en lists a short value the split kept under a key the page still asks for (free text,
+    // or a short paid piece whose Arabic also occurs in the page).
     const vals = new Set(im ? Object.values(JSON.parse(dict).d || {}) : []), free = new Set(LJ.free_en || []);
     const moved = [...new Set([...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})].flatMap((m) => Object.values(m)))];
     const stale = moved.filter((v) => vals.has(v) && !free.has(v)); stale.slice(0, 5).forEach((v) => console.log("LEAK moved English under another key:", v.slice(0, 50)));
-    ok(vals.size > 5000 && moved.length > 2500 && stale.length === 0, `no moved English (${moved.length} lesson and sub-part translations) under any other key of the site page's dictionary (${free.size} kept as free text)`); }
+    ok(vals.size > 5000 && moved.length > 2500 && stale.length === 0, `no moved English (${moved.length} lesson and sub-part translations) under any other key of the site page's dictionary (${free.size} kept as free text)`);
+    // not only whole sentences: ANY value of 40+ characters left in the dictionary that is a piece of the paid English (a lesson's or a
+    // sub-part's) fails, free_en or not. Until 2026-12-06 385 such pieces (cut around Latin runs, sentences, separators) stayed in the page.
+    const paidCat = moved.join("\u0001"), pieces = (d) => Object.entries(d).filter(([, v]) => typeof v === "string" && v.length >= 40 && paidCat.includes(v));
+    const pz = moved.find((v) => v.length > 90) || "", ctl = pieces({ AAAAAAAA: pz.slice(7, 60), BBBBBBBB: "A free sentence of the app that no paid lesson ever says, long enough." });
+    ok(pz && ctl.length === 1 && ctl[0][0] === "AAAAAAAA", `positive control: a 53-character piece of a paid translation is found, a free sentence is not (${JSON.stringify(ctl.map((x) => x[0]))})`);
+    const left = im ? pieces(JSON.parse(dict).d || {}) : [["", "no dictionary"]]; left.slice(0, 5).forEach(([k, v]) => console.log("LEAK piece of paid English:", k, v.slice(0, 60)));
+    ok(left.length === 0, `no piece (40+ characters) of the paid airliner English, lessons or sub-parts, anywhere in the site page's dictionary (${vals.size} values checked against ${moved.length} paid translations)`);
+    // and nothing was lost for subscribers: every entry the split took out of the dictionary (build/site-unsplit keeps the page before it)
+    // comes back with a paid lesson or sub-part under the same key with the same English, or is an older copy that no text asks for.
+    // "Asks for" is measured with the page's own translation layer (src/js/138 up to ilT, in a vm): every Arabic text of every paid lesson
+    // and sub-part (whole, and the pieces between tags, as ilT / ilTextNode / ilMixed ask) is translated with the dictionary before the
+    // split, recording each key it looks up; each of those keys must give the same English from the split page's dictionary plus that
+    // lesson's or sub-part's served "en" (what lpEn gives a subscriber), and the translation must come out the same. Until 2026-12-06 the
+    // split's step 2c deleted 16 such keys whose short English («Half», «Seal») was also moved under another key: 28 texts (quiz answers,
+    // fastener notes, inspection points) lost their English, and the old key-level check excused them as "older copies".
+    const un = path.join(ROOT, "build/site-unsplit/index.html"), um = fs.existsSync(un) ? fs.readFileSync(un, "utf8").match(/const ILDATA=\{n:(\d+),z:"([A-Za-z0-9+\/=]+)"\}/) : null;
+    if (um && im) { const FULL = JSON.parse(zlib.inflateRawSync(Buffer.from(um[2], "base64")).toString("utf8")), full = FULL.d, NOW = JSON.parse(dict), now = NOW.d, served = {};
+      for (const m of [...Object.values(LJ.en || {}), ...Object.values(LJ.parts_en || {})]) for (const [k, v] of Object.entries(m)) (served[k] = served[k] || new Set()).add(v);
+      const vm = await import("node:vm"), I18 = fs.readFileSync(path.join(ROOT, "src/js/138-x_fly_gate~i18n.js"), "utf8"), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      const core = I18.slice(0, I18.indexOf("/* ilT: Arabic text")) + "\n;globalThis.__api={IL,ilTrans,ilC,ilCompile};";
+      const layer = (d, pat) => { const ctx = vm.createContext({ console, localStorage: { getItem() { return null; }, setItem() {} } }); vm.runInContext(core, ctx); const A = ctx.__api; A.IL.d = d; A.ilCompile(pat || []); A.IL.lang = "en"; return A; };
+      let asked = new Set(); const before = layer(new Proxy(full, { get: (t, k) => { if (typeof k === "string" && own(t, k)) asked.add(k); return t[k]; } }), FULL.p);
+      const strs = (o, a = []) => { if (typeof o === "string") a.push(o); else if (Array.isArray(o)) o.forEach((x) => strs(x, a)); else if (o && typeof o === "object") Object.values(o).forEach((x) => strs(x, a)); return a; };
+      const items = [...Object.entries(LJ.hand || {}).map(([k, h]) => ["lesson " + k, strs(h), (LJ.en || {})[k] || {}]),
+        ...Object.entries(LJ.parts || {}).map(([id, P]) => ["sub-part " + id, [P.sum, ...P.comps.flat(), ...P.fast.map((x) => x[1]), ...P.insp], (LJ.parts_en || {})[id] || {}])];
+      // texts of a paid lesson / sub-part whose translation for a subscriber differs from the one before the split, and keys it asks for that
+      // the subscriber's dictionary gives differently (pageD: the split page's dictionary, or a control)
+      const losses = (pageD) => { let texts = 0; const bad = [], badKeys = new Set(); let en = {}; const after = layer(new Proxy({}, { get: (t, k) => (own(en, k) ? en[k] : pageD[k]) }), NOW.p);
+        for (const [label, arr, m] of items) { en = m; asked = new Set(); before.IL.cache.clear(); after.IL.cache.clear();
+          for (const s0 of arr) if (typeof s0 === "string" && /[\u0600-\u06FF]/.test(s0)) for (const s of new Set([s0, ...s0.split(/<[^>]+>/)])) {
+            const c = before.ilC(s, false); if (!c || !/[\u0600-\u06FF]/.test(c)) continue; texts++; const html = /<[a-zA-Z\/]/.test(c), a = before.ilTrans(c, html, 0), b = after.ilTrans(c, html, 0);
+            if (a !== b) bad.push([label, c.slice(0, 30), a, b]); }
+          for (const k of asked) if ((own(en, k) ? en[k] : pageD[k]) !== full[k]) badKeys.add(k); }
+        return { texts, bad, badKeys }; };
+      const R = losses(now); R.bad.slice(0, 5).forEach((x) => console.log("LOST English for a subscriber:", JSON.stringify(x))); [...R.badKeys].slice(0, 5).forEach((k) => console.log("LOST key:", k, String(full[k]).slice(0, 60)));
+      // negative control: every key that is not served and holds English moved under another key leaves the page (what the split's step
+      // 2c did, live keys aside, until 2026-12-06)
+      const movedSet = new Set(moved), ctl = Object.fromEntries(Object.entries(now).filter(([k, v]) => served[k] || !movedSet.has(v))), RC = losses(ctl);
+      ok(RC.bad.length > 0 && RC.badKeys.size > 0, `negative control: when every unserved key holding moved English leaves the page, the check sees it (${RC.bad.length} paid texts and ${RC.badKeys.size} keys lose their English)`);
+      const gone = Object.keys(full).filter((k) => !(k in now)), old = gone.filter((k) => !served[k]), oddOld = old.filter((k) => !movedSet.has(full[k]));
+      const wrong = Object.entries(served).filter(([k, s]) => [...s].some((v) => v !== full[k]));
+      oddOld.slice(0, 5).forEach((k) => console.log("LOST English:", k, String(full[k]).slice(0, 60)));
+      ok(R.texts > 5000 && !R.bad.length && !R.badKeys.size, `the split loses no English for a subscriber: the page's translation layer gives the same English as before the split for all ${R.texts} Arabic texts of the paid lessons and sub-parts, and every key they ask for gives the same English (${R.bad.length} texts and ${R.badKeys.size} keys differ)`);
+      ok(gone.length > 2500 && !oddOld.length && !wrong.length && Object.keys(now).every((k) => now[k] === full[k]), `the ${gone.length} entries that left the dictionary come back with their lesson or sub-part (same key, same English), or are ${old.length} older copies of English that does and that no paid text asks for; nothing else changed (${oddOld.length} lost, ${wrong.length} served differently)`); } }
   // the seed codes live in the server functions only: no seed module, no hash of the list and no code in the published folder
   const seedHs = SC.SEED_CODES.map((e) => e.h); let sleaks = 0;
   for (const [i, txt] of pages.entries()) if (/birjis-seed-v1|SEED_CODES|seed-codes/.test(txt) || seedHs.some((h) => txt.includes(h)) || seedPlain.some((c) => txt.includes(c))) { sleaks++; console.log("LEAK seed", path.relative(ROOT, files[i])); }
   ok(seedHs.length >= 5 && seedPlain.length === 5 && sleaks === 0 && !walk(site).some((f) => /seed/i.test(path.basename(f))), `no seed code, seed hash or seed module in dist/site (${seedHs.length} hashes, ${files.length} files)`);
+  // the lesson pages as production builds them (netlify.toml: PUBLISH_DRAFTS=true; a local build hides the drafts, so it makes no lesson
+  // page): tools/pages/build.mjs again, into a temporary folder. A paid lesson's page names none of its objectives (objectives_ar is a paid
+  // field: until 2026-12-06 its JSON-LD "teaches" listed them all); a free lesson's page keeps them in "teaches"
+  { const { spawnSync } = await import("node:child_process"), os = await import("node:os"), tdir = fs.mkdtempSync(path.join(os.tmpdir(), "birjis-pages-")), out = path.join(tdir, "site");
+    try { fs.mkdirSync(out); for (const f of ["index.html", "_headers"]) fs.copyFileSync(path.join(site, f), path.join(out, f));
+      const r = spawnSync(process.execPath, [path.join(ROOT, "tools/pages/build.mjs")], { cwd: ROOT, encoding: "utf8", env: { ...process.env, PUBLISH_DRAFTS: "true", PAGES_OUT: out } });
+      const LS = lessonFiles.map((lf) => JSON.parse(fs.readFileSync(lf, "utf8"))), pageOf = (id) => path.join(out, "c172/lessons", id[0] === "E" ? "engineer" : "pilot", id.toLowerCase(), "index.html");
+      const forms = (t) => [t, JSON.stringify(t).slice(1, -1), t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")];
+      const probes = LS.filter((L) => !free.has(L.id)).flatMap((L) => (L.objectives_ar || []).filter((o) => o.length >= 20 && !publicText.includes(o)).map((o) => [L.id, o]));
+      const built = walk(out).filter((f) => /\.(html|js|json|txt|xml|css|webmanifest)$/.test(f)), texts = built.map((f) => fs.readFileSync(f, "utf8"));
+      const paidPages = LS.filter((L) => !free.has(L.id) && fs.existsSync(pageOf(L.id))).length; let ol = 0;
+      for (const [id, o] of probes) texts.forEach((t, i) => { if (forms(o).some((x) => t.includes(x))) { ol++; if (ol <= 5) console.log("LEAK objective of", id, "in", path.relative(out, built[i]) + ":", o.slice(0, 50)); } });
+      const ld = (id) => { const m = fs.existsSync(pageOf(id)) ? fs.readFileSync(pageOf(id), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/s) : null; return m ? JSON.parse(m[1]) : null; };
+      const freeLd = LS.filter((L) => free.has(L.id)).map((L) => [L, ld(L.id)]), paidLd = LS.filter((L) => !free.has(L.id)).map((L) => ld(L.id)).filter(Boolean);
+      ok(r.status === 0 && /drafts shown/.test(r.stdout) && paidPages >= 150 && probes.length >= 500 && ol === 0, `no paid lesson page (PUBLISH_DRAFTS=true build: ${paidPages} paid lesson pages, ${built.length} files) holds any objective of a paid lesson (${probes.length} objectives)${r.status ? " BUILD FAILED: " + String(r.stderr).slice(-300) : ""}`);
+      ok(paidLd.length === paidPages && paidLd.every((j) => j["@type"] === "LearningResource" && j.isAccessibleForFree === false && !("teaches" in j)) && freeLd.length >= 10 && freeLd.every(([L, j]) => j && j.isAccessibleForFree === true && JSON.stringify(j.teaches) === JSON.stringify(L.objectives_ar)),
+        `JSON-LD: "teaches" only on the ${freeLd.length} free lessons (their objectives, as before), on none of the ${paidLd.length} paid ones`);
+      // the same build: lesson pages at lowercase paths (Netlify answers /c172/lessons/engineer/E001/ with a 301 to .../e001/), and every
+      // link, canonical, og:url and sitemap entry of a lesson uses the lowercase path of a page that exists
+      const site0 = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")).site_url.replace(/\/?$/, "/"), lp = /\/c172\/lessons\/(?:engineer|pilot)\/([^/"'#?\s<]+)\//g;
+      const dirs = ["engineer", "pilot"].flatMap((t) => fs.existsSync(path.join(out, "c172/lessons", t)) ? fs.readdirSync(path.join(out, "c172/lessons", t)).map((d) => t + "/" + d) : []);
+      const refs = texts.flatMap((t, i) => [...t.matchAll(lp)].map((m) => [path.relative(out, built[i]), m[0], m[1]])), badRef = refs.filter(([, u, id]) => id !== id.toLowerCase() || !fs.existsSync(path.join(out, u, "index.html")));
+      const heads = LS.map((L) => { const f = pageOf(L.id), t = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "", want = site0 + path.relative(out, path.dirname(f)) + "/";
+        return [L.id, (t.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] === want && (t.match(/property="og:url" content="([^"]+)"/) || [])[1] === want && want === want.toLowerCase()]; }).filter(([, good]) => !good);
+      const sm = fs.existsSync(path.join(out, "sitemap.xml")) ? [...fs.readFileSync(path.join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]*\/c172\/lessons\/(?:engineer|pilot)\/[^<]+)<\/loc>/g)].map((m) => m[1]) : [];
+      badRef.slice(0, 5).forEach((x) => console.log("BAD lesson link", x.join(" "))); heads.slice(0, 5).forEach((x) => console.log("BAD lesson canonical/og:url", x[0]));
+      ok(dirs.length === LS.length && dirs.every((d) => d === d.toLowerCase()) && refs.length >= 600 && !badRef.length && !heads.length && sm.length === LS.length && sm.every((u) => u === u.toLowerCase()),
+        `lesson URLs are lowercase: ${dirs.length} lesson folders, ${refs.length} links (none uppercase or broken), canonical and og:url of every lesson page, ${sm.length} sitemap entries`); }
+    finally { fs.rmSync(tdir, { recursive: true, force: true }); } }
 }
 // the Claude copies: the plain one (build.sh) and the public link (dist/app, from tools/pages/review_book.mjs when it has run). They keep the
 // airliner library by design, so only the Cessna probes and the tripwire apply. dist/review is the private review copy and is not searched.

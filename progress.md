@@ -175,3 +175,10 @@
 - **الوثائق:** `CLAUDE.md` (ترتيب `check.sh` وأمر `test:zaincash`)، `docs/REGRESSION.md` (الصفوف 25–27)، `docs/requirements.json` (R086)، `docs/FINAL-REPORT.md`.
 - **الفحص الأخير** على `00d53cf`: `./check.sh` → ALL CHECKS PASSED (C172 GEN 56، FLY PHYS 55، المحتوى `engineer=100 pilot=100 parts=100 errors=0`، الأسرار 948 ملف، SMOKE 76 بلا أخطاء ولا تحذيرات، NO-3D 15، AI FUNCTION 35، ACCOUNTS 68، ACCOUNT PAGE 43، C172 69، C172 APP 352، C172 LABS 51، AI TIERS 84، FLY C172 D8 79، D9 69، REGRESSION 241، SECURITY 272، ZAINCASH V2 14، V2 UI 146، check:3d OK). `npm run review:book` → REVIEW BOOK OK: 94.
 - **المتطلبات:** 110 من 116. الباقي: R033 (Lighthouse على المعاينة)، R048 (454 بند مصطلحات لكاتب)، R079 (موافقتك على `config/pricing.json`)، R080 (البيع مسدود لحد المراجعة والأسعار)، R087 (بيانات ساندبوكس كي كارد)، R097 (الافتتاحية انشالت بطلبك).
+
+### 2026-12-06 — النشر على الموقع (بطلب المالك)
+- **الفحص الأخير قبل النشر** على `dfa6f46`: `./check.sh` → ALL CHECKS PASSED (ومنها ZAINCASH V2 18، V2 UI 147، C172 APP 353).
+- **العنوان الرسمي:** birjis.netlify.app (قرار المالك، OWNER-QUESTIONS §9): `site_url` تغيّر، وbirjis3 صار بـ`old_urls` (`777e102`). بعده: LINKS OK، HTML OK، SECURITY 272، V2 UI 147، SMOKE 76.
+- **الدمج:** الـPR #1 اندمج بـ`main` (`8c91a70`) بعد ما معاينة Netlify لـ`072a6f9` طلعت «Deploy Preview ready!».
+- **الدروس بالموقع:** المالك شاف الدروس فارغة (مسودات مخفية) وطلب يفتحها: `PUBLISH_DRAFTS = "true"` بسياق الإنتاج بـ`netlify.toml` (الـPR #2، اندمج `17d7922`). بناء المسودات محلياً: 200 درس و100 بطاقة، SECURITY OK 272 (ولا نص مدفوع بـ`dist/site`)، V2 UI OK 147. النص والأنميشن للمشترك والمالك، وأول درس من كل وحدة مجاني.
+- **ينراد من المالك:** يفتح birjis.netlify.app ويتأكد بعينه (بيئتي ما توصل netlify.app)، ويدخّل كود المالك بـ«حسابي» مرة وحدة.
