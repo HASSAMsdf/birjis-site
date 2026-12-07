@@ -52,7 +52,7 @@
    "heading": "تقليل الانعراج المعاكس بالتصميم",
    "heading_en": "Reducing adverse yaw by design",
    "text": "يذكر الكتيب نفسه عدة حلول. الجنيحات التفاضلية (Differential ailerons, ATA 27): الجنيح الصاعد يتحرك زاوية أكبر من النازل، فتزيد المقاومة على الجناح النازل وتوازن جزءاً من الانعراج. وجنيح فرايز (Frise-type aileron, ATA 27): مفصلته موضوعة بحيث تبرز حافته الأمامية تحت الجناح حين يرتفع، فتولّد مقاومة إضافية في الجهة الصحيحة. وفي بعض الطائرات يُربط الجنيحان بدفة الاتجاه بنوابض.\n\nأي هذه الحلول تستعمله طائرتك بالضبط، وما مدى حركة كل جنيح صعوداً ونزولاً، تحدده صحيفة بيانات شهادة النوع ودليل الصيانة. لا تفترض أن الجنيحين يتحركان بزاويتين متساويتين، فهذا قد يكون مقصوداً في التصميم.",
-   "text_en": "The same handbook mentions several solutions. Differential ailerons (ATA 27): the up-going aileron moves through a larger angle than the down-going one, which increases drag on the descending wing and offsets part of the yaw. The Frise-type aileron (ATA 27): its hinge is placed so that its leading edge protrudes below the wing when the aileron rises, producing extra drag on the correct side. In some airplanes, the ailerons are interconnected with the rudder by springs.\n\nExactly which of these solutions your airplane uses, and how far each aileron travels up and down, is set by the type certificate data sheet and the maintenance manual. Do not assume that the two ailerons move through equal angles; a difference may be intentional in the design."
+   "text_en": "The same handbook mentions several solutions. Differential ailerons (ATA 27): the up-going aileron moves through a larger angle than the down-going one, which increases drag on the descending wing and offsets part of the yaw. The Frise-type aileron (ATA 27): its hinge is placed so that its leading edge protrudes below the wing when the aileron rises, producing extra drag on the correct side. In some airplanes, the ailerons are interconnected with the rudder by springs.\n\nExactly which of these solutions your airplane uses, and how far each aileron travels up and down, is specified in the type certificate data sheet and the maintenance manual. Do not assume that the two ailerons move through equal angles; a difference may be intentional in the design."
   },
   {
    "type": "text",
@@ -91,9 +91,9 @@
     "With the aileron in neutral, hold it and gently try to move it up and down and along the hinge, looking for free play (ATA 27) in the hinges or the linkages.",
     "Inspect the hinges and their bolts, the safety wire and the cotter pins, and look for fretting corrosion around the attachment points.",
     "Inspect the aileron skin for dents and cracks, especially near the trailing edge and the control horns.",
-    "Open the access panels and inspect the bellcrank and the rod: no cracks, no looseness in the bearings, and the inspection hole at the threaded end is covered.",
+    "Open the access panels and inspect the bellcrank and the rod: no cracks, no looseness in the bearings, and the threads cover the inspection hole at the threaded end.",
     "Make sure the balance cable sits in the grooves of its pulleys and does not rub against the structure.",
-    "With the wheel centered, compare the position of both ailerons with the retracted flaps and with the wingtip; any obvious difference is referred to the rigging procedure in the maintenance manual."
+    "With the wheel centered, compare the position of both ailerons with the retracted flaps and with the wingtip; refer any obvious difference to the rigging procedure in the maintenance manual."
    ]
   },
   {
@@ -102,7 +102,7 @@
    "title": "الارتخاء والرفرفة",
    "title_en": "Free play and flutter",
    "text": "الارتخاء الزائد في مفصلات الجنيح أو وصلاته، أو طلاء جديد لم تُفحص بعده الموازنة، قد يسمح بالرفرفة، وهي اهتزاز يتضخم بسرعة وقد يدمر السطح في الجو. لا تقبل ارتخاءً لا تعرف حده، وارجع إلى حدود دليل الصيانة المعتمد.",
-   "text_en": "Excessive free play in the aileron hinges or linkages, or new paint after which the balance has not been checked, may allow flutter: a vibration that grows rapidly and can destroy the surface in flight. Do not accept free play whose limit you do not know; refer to the limits in the approved maintenance manual."
+   "text_en": "Excessive free play in the aileron hinges or linkages, or a repaint that was not followed by a balance check, may allow flutter: a vibration that grows rapidly and can destroy the surface in flight. Do not accept free play whose limit you do not know; refer to the limits in the approved maintenance manual."
   },
   {
    "type": "check",
@@ -116,14 +116,14 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: تصحيح ميلان الطائرة بثني لسان أو بتعديل كابل دون البحث عن السبب، كعدم تساوي الوقود.\n\nثانياً: اعتبار الفرق بين حركة الجنيح الصاعد والنازل عيباً، وقد يكون من التصميم.\n\nثالثاً: فحص الجنيح من الخارج فقط ونسيان الذراع الزاوي وكابل الموازنة داخل الجناح.",
-   "text_en": "First: correcting the airplane's rolling tendency by bending a tab or adjusting a cable without looking for the cause, such as uneven fuel.\n\nSecond: treating the difference between up-going and down-going aileron travel as a defect, when it may be part of the design.\n\nThird: inspecting the aileron only from the outside and forgetting the bellcrank and the balance cable inside the wing."
+   "text_en": "First: correcting the airplane's rolling tendency by bending a tab or adjusting a cable without looking for the cause, such as an uneven fuel load.\n\nSecond: treating the difference between up-going and down-going aileron travel as a defect, when it may be part of the design.\n\nThird: inspecting the aileron only from the outside and forgetting the bellcrank and the balance cable inside the wing."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الجنيحان يتحركان في اتجاهين متعاكسين فيولّدان الدوران، ومعه انعراج معاكس يقلله التصميم ويصححه الطيار بالدفة. في 172 تصل الحركة بكابلات وأذرع زاوية وكابل موازنة رابط. الفحص يشمل الاتجاه والحرية والارتخاء والمفصلات والموازنة، والقيم كلها من الوثائق المعتمدة.",
-   "text_en": "The two ailerons move in opposite directions to produce roll, and with it adverse yaw, which the design reduces and the pilot corrects with the rudder. In the 172 the movement is carried by cables, bellcranks and an interconnecting balance cable. Inspection covers direction, freedom, free play, the hinges and the balance, and all values come from the approved documents."
+   "text_en": "The two ailerons move in opposite directions to produce roll, and with it adverse yaw, which the design reduces and the pilot corrects with the rudder. In the 172 the movement is carried by cables, bellcranks and an interconnecting balance cable. Inspection covers direction, freedom of movement, free play, the hinges and the balance, and all values come from the approved documents."
   }
  ],
  "key_terms": [

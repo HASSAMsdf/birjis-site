@@ -31,7 +31,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "في الهنجر يحرّك طالب عجلة التحكم يميناً فيرتفع الجنيح (Aileron, ATA 27) الأيمن. حركة بسيطة، لكن بين يده والسطح أمتار من الكابلات، وعشرات البكرات والمسامير، وأذرع تغيّر اتجاه الحركة. إذا انقطع خيط واحد من هذه السلسلة أو احتكّ كابل بحافة معدنية، فقد يفقد الطيار السيطرة على محور كامل. لذلك يبدأ فهم نظام التحكم بالطيران (Flight controls, ATA 27) من فهم بنيته الميكانيكية.",
-   "text_en": "In the hangar, a student turns the control wheel to the right and the right aileron (ATA 27) rises. A simple movement, yet between the student's hand and the surface there are meters of cable, dozens of pulleys and bolts, and bellcranks that change the direction of motion. If a single strand of this chain breaks, or a cable chafes against a metal edge, the pilot may lose control about an entire axis. That is why understanding the flight controls (ATA 27) starts with understanding their mechanical architecture."
+   "text_en": "In the hangar, a student turns the control wheel to the right and the right aileron (ATA 27) rises. A simple movement, yet between the student's hand and the surface there are meters of cable, dozens of pulleys and bolts, and bellcranks that change the direction of motion. If a single link in this chain fails, or a cable chafes against a metal edge, the pilot may lose control about an entire axis. That is why understanding the flight controls (ATA 27) starts with understanding their mechanical architecture."
   },
   {
    "type": "text",
@@ -51,7 +51,7 @@
    "heading": "عناصر السلسلة",
    "heading_en": "Elements of the chain",
    "text": "كابل التحكم (Control cable, ATA 27): حبل فولاذي من ضفائر كثيرة من أسلاك رفيعة. الكابل يسحب ولا يدفع، لذلك يعمل كل سطح بكابلين في حلقة مغلقة: واحد يسحب في اتجاه، والآخر يسحب في الاتجاه المعاكس. وفي طرفي الكابل نهايات مكبوسة تُربط بالأذرع أو بوصلات الشد (Turnbuckle, ATA 27).\n\nالبكرة (Pulley): عجلة محززة يلتف عليها الكابل ليغيّر اتجاهه، ويحيط بها واقٍ يمنع الكابل من القفز خارج المجرى حين يرتخي.\n\nدليل الكابل (Fairlead, ATA 27): قطعة من مادة لينة يمر الكابل خلالها عبر حاجز أو ضلع، تمنعه من الاحتكاك بالمعدن وتغيّر اتجاهه بزاوية صغيرة فقط.\n\nالذراع الزاوي (Bellcrank, ATA 27): ذراع يدور حول محور، يستقبل الحركة من اتجاه ويخرجها في اتجاه آخر، وكثيراً ما يحوّل حركة الكابل إلى دفع وسحب لقضيب.\n\nقضيب الدفع والسحب (Push-pull rod, ATA 27): أنبوب صلب بطرفين ملولبين ينقل الحركة في الاتجاهين، وفي طرفه ثقب فحص يبيّن هل دخل الطرف الملولب بما يكفي.\n\nأنبوب الالتواء (Torque tube, ATA 27): أنبوب ينقل الحركة بالدوران حول محوره، مثل الأنبوب الذي يربط نصفي دفة الارتفاع.\n\nوصلة الشد: أسطوانة بلولب يميني في طرف ويساري في الطرف الآخر، تُستعمل لضبط شد الكابل ثم تُؤمَّن بسلك الأمان (Safety wire, ATA 20) أو بمشبك قفل.\n\nمصدّ الحركة (Control stop, ATA 27): نهاية صلبة تحدد أقصى حركة للسطح أو لأداة التحكم في القمرة.",
-   "text_en": "Control cable (ATA 27): a steel rope made of many strands of fine wire. A cable pulls but cannot push, so each surface works with two cables in a closed loop: one pulls in one direction and the other pulls in the opposite direction. At each end of the cable are swaged terminals that attach to bellcranks or to turnbuckles (ATA 27).\n\nPulley: a grooved wheel that the cable wraps around to change direction. A guard around it keeps the cable from jumping out of the groove when the cable goes slack.\n\nFairlead (ATA 27): a piece of soft material that guides the cable through a bulkhead or rib. It keeps the cable from rubbing against metal and changes its direction by only a small angle.\n\nBellcrank (ATA 27): a lever that pivots about an axis, takes in motion from one direction and passes it out in another; it often converts cable movement into the push and pull of a rod.\n\nPush-pull rod (ATA 27): a rigid tube with threaded ends that transmits motion in both directions. Its end has an inspection hole that shows whether the threaded end is screwed in far enough.\n\nTorque tube (ATA 27): a tube that transmits motion by rotating about its own axis, such as the tube that joins the two halves of the elevator.\n\nTurnbuckle: a barrel with a right-hand thread at one end and a left-hand thread at the other, used to adjust cable tension and then secured with safety wire (ATA 20) or a locking clip.\n\nControl stop (ATA 27): a solid end point that limits the maximum travel of the surface or of the control in the cockpit."
+   "text_en": "Control cable (ATA 27): a steel wire rope made of many strands of fine wire. A cable pulls but cannot push, so each surface works with two cables in a closed loop: one pulls in one direction and the other pulls in the opposite direction. At each end of the cable are swaged terminals that attach to bellcranks or to turnbuckles (ATA 27).\n\nPulley: a grooved wheel that the cable wraps around to change direction. A guard around it keeps the cable from jumping out of the groove when the cable goes slack.\n\nFairlead (ATA 27): a piece of soft material that guides the cable through a bulkhead or rib. It keeps the cable from rubbing against metal and changes its direction by only a small angle.\n\nBellcrank (ATA 27): a lever that pivots about an axis, takes in motion from one direction and passes it out in another; it often converts cable movement into the push and pull of a rod.\n\nPush-pull rod (ATA 27): a rigid tube with threaded ends that transmits motion in both directions. Its end has an inspection hole that shows whether the threaded end is screwed in far enough.\n\nTorque tube (ATA 27): a tube that transmits motion by rotating about its own axis, such as the tube that joins the two halves of the elevator.\n\nTurnbuckle: a barrel with a right-hand thread at one end and a left-hand thread at the other, used to adjust cable tension and then secured with safety wire (ATA 20) or a locking clip.\n\nControl stop (ATA 27): a rigid stop that limits the maximum travel of the surface or of the cockpit control."
   },
   {
    "type": "show3d",
@@ -70,12 +70,12 @@
    "heading": "الشد والحرارة",
    "heading_en": "Tension and temperature",
    "text": "الكابل الفولاذي يمر داخل هيكل من الألومنيوم، والمعدنان يتمددان بنسب مختلفة مع الحرارة. في يوم حار يتمدد الهيكل أكثر من الكابل فيزداد الشد، وفي البرد يرتخي الكابل. لذلك يُقاس شد الكابل (Cable tension) بمقياس شد الكابل (Tensiometer, ATA 27) ويُقارن بجدول في دليل الصيانة يربط القيمة بحرارة الهنجر. الشد الزائد يجعل التحكم ثقيلاً ويسرّع تآكل البكرات، والشد الناقص يترك ارتخاءً في الحركة. قيم الشد في دليل الصيانة المعتمد، ولا نذكرها هنا.",
-   "text_en": "The steel cable runs inside an aluminum structure, and the two metals expand at different rates with temperature. On a hot day the structure expands more than the cable, so the tension rises; in the cold the cable goes slack. That is why cable tension is measured with a cable tensiometer (ATA 27) and compared with a chart in the maintenance manual that relates the value to the hangar temperature. Too much tension makes the controls heavy and speeds up pulley wear; too little tension leaves slack in the movement. The tension values are in the approved maintenance manual, and we do not give them here."
+   "text_en": "The steel cable runs inside an aluminum structure, and the two metals expand at different rates with temperature. On a hot day the structure expands more than the cable, so the tension rises; in the cold the cable goes slack. That is why cable tension is measured with a cable tensiometer (ATA 27) and compared with a chart in the maintenance manual that relates the value to the hangar temperature. Too much tension makes the controls heavy and speeds up pulley wear; too little tension leaves slack in the controls. The tension values are in the approved maintenance manual, and we do not give them here."
   },
   {
    "type": "steps",
    "title": "جولة فحص بصري لمسار التحكم",
-   "title_en": "A visual inspection walk along the control run",
+   "title_en": "Visual inspection walk-through of the control run",
    "items": [
     "ركّب قفل أدوات التحكم أو اطلب من زميل أن يمسك العجلة، وافتح ألواح الوصول التي يسمح بها دليل الصيانة.",
     "اتبع كل كابل من القمرة إلى السطح، وتأكد أنه داخل مجرى كل بكرة وأن الواقي في مكانه.",
@@ -115,7 +115,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: الحكم على الشد باللمس باليد بدل المقياس والجدول.\n\nثانياً: تجاهل الكابل حيث يلتف على البكرة، وهو المكان الذي تنقطع فيه الأسلاك أولاً.\n\nثالثاً: إعادة تركيب كابلين متبادلين، فيتحرك السطح عكس المطلوب. فحص اتجاه الحركة لا يُستغنى عنه أبداً.\n\nرابعاً: نسيان تأمين وصلة الشد بعد الضبط.",
-   "text_en": "First: judging tension by feel with the hand instead of with the tensiometer and the chart.\n\nSecond: overlooking the cable where it wraps around the pulley, which is where wires break first.\n\nThird: reinstalling two cables swapped, so the surface moves opposite to the command. The direction-of-movement check can never be skipped.\n\nFourth: forgetting to secure the turnbuckle after adjustment."
+   "text_en": "First: judging tension by feel with the hand instead of with the tensiometer and the chart.\n\nSecond: overlooking the cable where it wraps around the pulley, which is where wires break first.\n\nThird: reinstalling two cables in each other's places, so the surface moves opposite to the control input. The direction-of-movement check can never be skipped.\n\nFourth: forgetting to secure the turnbuckle after adjustment."
   },
   {
    "type": "text",
@@ -229,7 +229,7 @@
    ],
    "answer": 2,
    "explain_ar": "تبادل الكابلين خطأ معروف يجعل السطح يتحرك عكس الأمر. فحص الحرية والاتجاه يكشفه على الأرض.",
-   "explain_en": "Swapping the two cables is a known error that makes the surface move opposite to the command. The freedom and direction check catches it on the ground."
+   "explain_en": "Swapping the two cables is a known error that makes the surface move opposite to the control input. The freedom and direction check catches it on the ground."
   }
  ],
  "sources": [

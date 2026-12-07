@@ -31,14 +31,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "تقارير الحوادث في العالم فيها طائرات حاولت الإقلاع وقفل أدوات التحكم (Control lock, ATA 27) ما زال في مكانه، فلم يستطع الطيار رفع الأنف. وفي جهة أخرى ذكر بحث سابق، قيد التحقق، نشرة أسترالية (AWB 27-4، 2003) توصي بفحص نير التحكم (Control yoke)، وهو الجزء خلف اللوحة الذي يحمل أنبوبي العجلتين ويحرك كابلات دفة الارتفاع، بحثاً عن تآكل داخلي من رطوبة محبوسة، في الطائرات المذكورة أرقامها في نشرة الصانع الخاصة به. القطعتان صغيرتان، لكن كل حركة تحكم يبدأها الطيار تمر عبرهما.",
-   "text_en": "Accident reports from around the world include airplanes that attempted takeoff with the control lock (ATA 27) still in place, and the pilot could not raise the nose. Separately, earlier research that is still being verified cited an Australian bulletin (AWB 27-4, 2003) recommending inspection of the control yoke, the part behind the instrument panel that carries the tubes of the two wheels and moves the elevator cables, for internal corrosion from trapped moisture, on the airplanes whose serial numbers are listed in the manufacturer's bulletin on it. Both parts are small, but every control input the pilot makes passes through them."
+   "text_en": "Accident reports from around the world include airplanes that attempted takeoff with the control lock (ATA 27) still in place, and the pilot could not raise the nose. Separately, earlier research that is still being verified cited an Australian bulletin (AWB 27-4, 2003) recommending inspection of the control yoke, the part behind the instrument panel that carries the tubes of the two wheels and moves the elevator cables, for internal corrosion from trapped moisture, on the airplanes whose serial numbers are listed in the manufacturer's own bulletin on the subject. Both parts are small, but every control input the pilot makes passes through them."
   },
   {
    "type": "text",
    "heading": "عمود التحكم",
    "heading_en": "The control column",
    "text": "أمام كل مقعد أمامي عجلة تحكم مثبتة على أنبوب يدخل في اللوحة ويتحرك داخل محامل. نسمي هذه المجموعة عمود التحكم (Control column, ATA 27). للعمود حركتان مستقلتان:\n\nالدوران: إدارة العجلة تدير الأنبوب، وخلف اللوحة آلية تحوّل الدوران إلى سحب في كابلات الجنيحين. يذكر بحث سابق أن هذه الآلية في 172 تعتمد سلاسل وتروساً مسننة؛ تحقق من ذلك في دليل الصيانة لطرازك.\n\nالدفع والسحب: الأنبوب ينزلق إلى الأمام والخلف، ويحرك في الأسفل ذراعاً أو أنبوب التواء (Torque tube, ATA 27) متصلاً بكابلات دفة الارتفاع.\n\nالعجلتان مربوطتان معاً فتتحركان سوية. وعلى عجلة الطيار مفاتيح كهربائية، منها مفتاح الإرسال (Push-to-talk switch, ATA 23) وزر فصل الطيار الآلي (Autopilot, ATA 22) والموازنة، فتمر أسلاكها مع العمود المتحرك.",
-   "text_en": "In front of each front seat is a control wheel mounted on a tube that enters the instrument panel and moves inside bearings. We call this assembly the control column (ATA 27). The column has two independent movements:\n\nRotation: turning the wheel turns the tube, and behind the panel a mechanism converts the rotation into a pull on the aileron cables. Earlier research says that in the 172 this mechanism uses chains and sprockets; verify this in the maintenance manual for your model.\n\nPush and pull: the tube slides forward and aft, and at its lower end it moves an arm or a torque tube (ATA 27) connected to the elevator cables.\n\nThe two wheels are linked, so they move together. The pilot's wheel carries electrical switches, including the push-to-talk switch (ATA 23) and the autopilot (ATA 22) and trim disconnect button, so their wires run with the moving column."
+   "text_en": "In front of each front seat is a control wheel mounted on a tube that enters the instrument panel and moves inside bearings. We call this assembly the control column (ATA 27). The column has two independent movements:\n\nRotation: turning the wheel turns the tube, and behind the panel a mechanism converts the rotation into a pull on the aileron cables. Earlier research says that in the 172 this mechanism uses chains and sprockets; verify this in the maintenance manual for your model.\n\nPush and pull: the tube slides forward and aft, and lower down it moves an arm or a torque tube (ATA 27) connected to the elevator cables.\n\nThe two wheels are linked, so they move together. The pilot's wheel carries electrical switches, including the push-to-talk switch (ATA 23) and the autopilot and trim disconnect button (ATA 22), so their wires run with the moving column."
   },
   {
    "type": "show3d",
@@ -75,12 +75,12 @@
     "افحص النير من الداخل والخارج بحثاً عن التآكل حسب نشرة الصانع إن انطبقت على رقم طائرتك، وطبّق نشرات الصانع وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
    ],
    "items_en": [
-    "Move the wheel in rotation and in push and pull between its stops: the movement is smooth, with no friction or binding points, and both wheels move together.",
-    "Hold the wheel in the center and gently move it in every direction, looking for excessive free play (ATA 27) in the bearings or the linkages.",
+    "Turn, push and pull the wheel to the ends of its travel: the movement is smooth, with no friction or binding points, and both wheels move together.",
+    "Hold the wheel centered and gently move it in every direction, looking for excessive free play (ATA 27) in the bearings or the linkages.",
     "Inspect the tube where it enters the panel: chafing marks, deep scratches or corrosion.",
-    "From behind the panel, where it can be reached: inspect the attachment points, welds and joints for cracks, and inspect the chains and sprockets if fitted.",
+    "From behind the panel, where accessible: inspect the attachment points, welds and joints for cracks, and inspect the chains and sprockets if fitted.",
     "Make sure the wires of the wheel switches do not chafe or get pulled tight at full travel.",
-    "Inspect the yoke inside and out for corrosion according to the manufacturer's bulletin if it applies to your airplane's number, and apply the manufacturer's bulletins and the airworthiness directives that apply to your airplane's serial number."
+    "Inspect the yoke inside and out for corrosion according to the manufacturer's bulletin if it applies to your airplane's serial number, and apply the manufacturer's bulletins and the airworthiness directives that apply to your airplane's serial number."
    ]
   },
   {
@@ -110,14 +110,14 @@
    "q_ar": "عاصفة متوقعة الليلة والطائرة مربوطة في الساحة والقفل الداخلي مركّب. هل تكفي هذه الحماية؟",
    "q_en": "A storm is expected tonight, the airplane is tied down on the ramp, and the internal lock is installed. Is this protection enough?",
    "a_ar": "لا. القفل الداخلي لا يقفل دفة الاتجاه، فيُضاف قفل الدفة الخارجي، مع ربط الطائرة بالأرض وحواجز العجلات حسب الدليل.",
-   "a_en": "No. The internal lock does not lock the rudder, so the external rudder lock is added, together with the tie-downs and wheel chocks according to the manual."
+   "a_en": "No. The internal lock does not lock the rudder, so the external rudder lock is added, together with tying the airplane down and chocking the wheels according to the manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "عمود التحكم يحمل حركتين: الدوران للجنيحين، والدفع والسحب لدفة الارتفاع. افحص ارتخاءه ومحامله وتشققاته وأسلاك مفاتيحه، وطبّق النشرات التي تنطبق. قفل أدوات التحكم يحمي الجنيحين ودفة الارتفاع من الريح، لا الدفة، ويُزال دائماً قبل التشغيل، ويتبعه فحص الحرية والاتجاه الصحيح (Free and correct control check).",
-   "text_en": "The control column carries two movements: rotation for the ailerons, and push and pull for the elevator. Inspect its free play, bearings, cracks and switch wiring, and apply the bulletins that apply. The control lock protects the ailerons and the elevator from the wind, not the rudder; it is always removed before starting, and it is followed by the free and correct control check."
+   "text_en": "The control column carries two movements: rotation for the ailerons, and push and pull for the elevator. Inspect its free play, bearings, cracks and switch wiring, and comply with the applicable bulletins. The control lock protects the ailerons and the elevator from the wind, not the rudder; it is always removed before engine start, and it is followed by the free and correct control check."
   }
  ],
  "key_terms": [
@@ -149,7 +149,7 @@
  "quiz": [
   {
    "q_ar": "ماذا يقفل قفل أدوات التحكم الداخلي في سيسنا 172؟",
-   "q_en": "What does the internal control lock lock in the Cessna 172?",
+   "q_en": "What does the internal control lock hold in the Cessna 172?",
    "choices_ar": [
     "دفة الاتجاه فقط",
     "القلابات والجنيحين",
@@ -168,7 +168,7 @@
   },
   {
    "q_ar": "دفع الطيار العجلة وسحبها. أي سطح يتحرك؟",
-   "q_en": "The pilot pushed and pulled the wheel. Which surface moves?",
+   "q_en": "The pilot pushes and pulls the wheel. Which surface moves?",
    "choices_ar": [
     "دفة الارتفاع",
     "الجنيحان",

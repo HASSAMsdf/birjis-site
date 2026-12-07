@@ -21,7 +21,7 @@
  "objectives_en": [
   "Explain how slotted flaps increase lift and drag, and why the slot helps the air stay attached to the flap surface.",
   "Describe the electric flap system of the Cessna 172S: the lever, the indicator, the circuit breaker, the motor, the actuator, the rods and the cables.",
-  "Relate the flap settings to the speed limits tied to them without mixing up the limits.",
+  "Match each flap setting to the speed limit that applies to it, without mixing them up.",
   "Apply an operational and visual inspection of the flaps that detects asymmetry and wear in the tracks and rollers."
  ],
  "summary_ar": "القلابات أحادية الشق في سيسنا 172S: كيف تعمل، وكيف يحركها محرك كهربائي ومشغّل لولبي وقضبان وكابلات تربط الجناحين، ومواقعها وحدود سرعتها، وكيف يفحصها المهندس ويكشف عدم التماثل.",
@@ -39,14 +39,14 @@
    "heading": "لماذا الشق؟",
    "heading_en": "Why the slot?",
    "text": "يشرح كتيب معارف الطيار في فصله السادس أن القلابة تزيد انحناء الجناح فيزيد الرفع والمقاومة، فيمكن الطيران بسرعة أقل والاقتراب بزاوية أشد. في القلابة ذات الشق (Slotted flap) تتحرك القلابة إلى الخلف والأسفل فيتكوّن شق بينها وبين الجناح. يمر هواء من أسفل الجناح عبر الشق إلى سطح القلابة العلوي فيعطيه طاقة، فيبقى ملتصقاً بالسطح زاوية أكبر قبل أن ينفصل. في 172 شق واحد، لذلك تسمى أحادية الشق.",
-   "text_en": "The sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains that a flap increases the camber of the wing, which increases lift and drag, so the airplane can fly slower and approach at a steeper angle. In a slotted flap, the flap moves aft and down, opening a slot between it and the wing. Air from below the wing flows through the slot onto the upper surface of the flap and energizes it, so it stays attached to the surface up to a larger angle before it separates. The 172 has one slot, which is why its flaps are called single-slot flaps."
+   "text_en": "The sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains that a flap increases the camber of the wing, which increases lift and drag, so the airplane can fly slower and approach at a steeper angle. In a slotted flap, the flap moves aft and down, opening a slot between it and the wing. Air from below the wing flows through the slot over the upper surface of the flap and energizes the airflow there, so the flow stays attached to the surface up to a larger angle before it separates. The 172 has one slot, which is why its flaps are called single-slot flaps."
   },
   {
    "type": "text",
    "heading": "النظام في 172S",
    "heading_en": "The system in the 172S",
    "text": "يختار الطيار الموقع بذراع مفتاح القلابات في اللوحة، وبجانبه مؤشر يبيّن الوضع. المواقع حسب دليل المعلومات {{fact:flaps.settings}}، وأقصى انحراف {{fact:flaps.max}}. النظام يعمل بالاختيار المسبق: يضع الطيار الذراع على الموقع المطلوب، فيدور المحرك حتى تصل القلابات إليه ثم يتوقف، بواسطة آلية متابعة ومفاتيح الحد (Limit switch).\n\nيحمي الدائرة قاطع دائرة (Circuit breaker) قيمته {{fact:cb.flaps}}. ويحرك المحرك مشغّل القلابات (Flap actuator, ATA 27)، وهو آلية لولبية تدير ذراعاً زاوياً (Bellcrank) في أحد الجناحين. من الذراع تخرج قضبان دفع وسحب (Push-pull rod) إلى القلابة، وتربط كابلات بين ذراعي الجناحين حتى تتحرك القلابة الأخرى معها. القلابات تتدحرج على بكرات صغيرة داخل سكك مثبتة في الجناح، فتنزلق إلى الخلف وتنزل في الوقت نفسه.",
-   "text_en": "The pilot selects the setting with the flap switch lever on the instrument panel, next to an indicator that shows the position. According to the Information Manual, the settings are {{fact:flaps.settings}}, and the maximum deflection is {{fact:flaps.max}}. The system works by preselection: the pilot puts the lever at the desired setting, and the motor runs until the flaps reach it and then stops, by means of a follow-up mechanism and limit switches.\n\nThe circuit is protected by a circuit breaker rated at {{fact:cb.flaps}}. The motor drives the flap actuator (ATA 27), a screw mechanism that turns a bellcrank in one of the wings. From the bellcrank, push-pull rods run to the flap, and cables connect the bellcranks of the two wings so that the other flap moves with it. The flaps roll on small rollers inside tracks fixed to the wing, so they slide aft and go down at the same time."
+   "text_en": "The pilot selects the setting with the flap switch lever on the instrument panel; next to it, an indicator shows the flap position. According to the Information Manual, the settings are {{fact:flaps.settings}}, and the maximum deflection is {{fact:flaps.max}}. The system works by preselection: the pilot puts the lever at the desired setting, and the motor runs until the flaps reach it and then stops, by means of a follow-up mechanism and limit switches.\n\nThe circuit is protected by a circuit breaker rated at {{fact:cb.flaps}}. The motor drives the flap actuator (ATA 27), a screw mechanism that turns a bellcrank in one of the wings. From the bellcrank, push-pull rods run to the flap, and cables connect the bellcranks of the two wings so that the other flap moves with it. The flaps roll on small rollers inside tracks fixed to the wing, so they slide aft and go down at the same time."
   },
   {
    "type": "callout",
@@ -54,7 +54,7 @@
    "title": "حدود السرعة مع القلابات",
    "title_en": "Speed limits with flaps",
    "text": "مع القلابات على {{fact:flaps.setting_10}} لا تُتجاوز {{fact:speed.vfe_10}}. وفي المواقع الأكبر حتى {{fact:flaps.setting_30}} لا تُتجاوز {{fact:speed.vfe_10_30}}. هذه أرقام دليل المعلومات للتدريب؛ ارجع إلى POH طائرتك. تجاوزها يحمّل السكك والبكرات والقضبان أكثر مما صُممت له، فإذا أبلغ طيار عن تجاوز فهذا يستدعي فحصاً حسب دليل الصيانة.",
-   "text_en": "With the flaps at {{fact:flaps.setting_10}}, do not exceed {{fact:speed.vfe_10}}. In the larger settings up to {{fact:flaps.setting_30}}, do not exceed {{fact:speed.vfe_10_30}}. These are the Information Manual figures, for training; refer to your airplane's POH. Exceeding them loads the tracks, rollers and rods beyond what they were designed for, so if a pilot reports an exceedance, an inspection according to the maintenance manual is required."
+   "text_en": "With the flaps at {{fact:flaps.setting_10}}, do not exceed {{fact:speed.vfe_10}}. At the larger settings, up to {{fact:flaps.setting_30}}, do not exceed {{fact:speed.vfe_10_30}}. These are the Information Manual figures, for training; refer to your airplane's POH. Exceeding them loads the tracks, rollers and rods beyond what they were designed for, so if a pilot reports an exceedance, an inspection according to the maintenance manual is required."
   },
   {
    "type": "show3d",
@@ -91,7 +91,7 @@
     "افحص قشرة القلابة وحافتها الخلفية بحثاً عن انبعاجات، خصوصاً حيث قد يدوس عليها أحد."
    ],
    "items_en": [
-    "Make sure no one and nothing is near the flaps before operating them, then turn on electrical power.",
+    "Make sure the area around the flaps is clear of people and objects before operating them, then turn on electrical power.",
     "Lower the flaps one setting at a time to the maximum, then raise them: the movement is smooth, the sound is steady, and the indicator matches the setting.",
     "Compare the two flaps from behind at each setting: any obvious difference between them stops the work until the rigging is checked according to the manual.",
     "With the flaps down, inspect the tracks and rollers: no cracks, no excessive wear, and the rollers turn.",
@@ -103,7 +103,7 @@
    "type": "callout",
    "tone": "safety",
    "title": "أصابعك بين القلابة والجناح",
-   "title_en": "Your fingers between the flap and the wing",
+   "title_en": "Watch your fingers between the flap and the wing",
    "text": "القلابة الكهربائية قد تتحرك فجأة إذا شغّل أحد الطاقة والذراع ليس في موقع القلابة الحالي. الشق بين القلابة والجناح يُغلق بقوة. قبل العمل أطفئ الطاقة وعلّق بطاقة تحذير على المفتاح الرئيسي، ولا تدفع القلابة باليد.",
    "text_en": "An electric flap can move suddenly if someone turns on power while the lever is not at the flap's current position. The gap between the flap and the wing closes with force. Before working, turn off power and hang a warning tag on the master switch, and do not push the flap by hand."
   },
@@ -202,7 +202,7 @@
   },
   {
    "q_ar": "القلابات على موقع أكبر من الأول. أي حد سرعة ينطبق حسب دليل المعلومات؟",
-   "q_en": "The flaps are at a setting larger than the first one. Which speed limit applies according to the Information Manual?",
+   "q_en": "The flaps are set beyond the first setting. Which speed limit applies according to the Information Manual?",
    "choices_ar": [
     "حد القلابات على الموقع الأول",
     "السرعة التي لا تُتجاوز",
@@ -213,11 +213,11 @@
     "The limit for flaps at the first setting",
     "The never-exceed speed",
     "The short-field takeoff speed",
-    "The limit for the settings larger than the first, up to the maximum"
+    "The limit for the settings beyond the first, up to the maximum"
    ],
    "answer": 3,
    "explain_ar": "الدليل يعطي حداً للموقع الأول وحده، وحداً أقل للمواقع الأكبر حتى الأقصى. استعمال الحد الأعلى مع قلابات أكبر يحمّل النظام فوق تصميمه.",
-   "explain_en": "The manual gives one limit for the first setting alone, and a lower limit for the larger settings up to the maximum. Using the higher limit with more flap loads the system beyond its design."
+   "explain_en": "The manual gives one limit for the first setting alone, and a lower limit for the settings beyond it, up to the maximum. Using the higher limit with more flap loads the system beyond its design."
   },
   {
    "q_ar": "في الفحص التشغيلي وجدت القلابة اليسرى أنزل بوضوح من اليمنى في الموقع نفسه. ما التصرف الصحيح؟",

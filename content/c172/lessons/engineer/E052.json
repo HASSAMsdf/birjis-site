@@ -53,11 +53,11 @@
     "افحص النهاية المكبوسة (Swaged terminal, ATA 27): لا تشققات، ولا انزلاق للكابل من داخلها، ولا صدأ عند مدخلها."
    ],
    "items_en": [
-    "Release the pressure on the control and move it so that every part of the cable, especially the part that wraps around the pulleys, passes before your eyes.",
+    "Release the pressure on the control and move it so that every part of the cable, especially the sections that wrap around the pulleys, comes into view.",
     "Run a cloth along the cable instead of your bare hand; the cloth snags on a broken wire and protects your fingers.",
     "Gently bend the cable at suspect spots; bending exposes the ends of broken wires.",
     "Look for external wear: flattened, shiny wires where the cable rubs against a pulley, a fairlead or the structure.",
-    "Look for corrosion, that is rust, especially in damp places such as the bottom of the tailcone. Internal rust can hide between the strands, so if in doubt, use the method the reference describes for checking the inside.",
+    "Look for corrosion, that is rust, especially in damp places such as the bottom of the tailcone. Internal rust can hide between the strands, so if in doubt, use the method the reference describes for checking the inside of the cable.",
     "Inspect the swaged terminal (ATA 27): no cracks, no slipping of the cable out of it, and no rust where the cable enters it."
    ]
   },
@@ -66,7 +66,7 @@
    "heading": "البكرات تحكي القصة",
    "heading_en": "The pulleys tell the story",
    "text": "مجرى البكرة يحمل أثر ما يحدث للكابل. يعرض المرجعان أنماطاً معروفة: تآكل في جانب واحد من المجرى يدل على أن البكرة غير محاذية للكابل. ومجرى متآكل بشدة وكابل مشدود أكثر من اللازم يأتيان معاً. وبكرة عالقة لا تدور تترك سطحاً مسطحاً في مجراها، ويحتك الكابل بها بدل أن يدور معها. لذلك لا تكتفِ باستبدال الكابل المتآكل؛ ابحث عن البكرة أو الدليل الذي أتلفه، وإلا تلف الكابل الجديد بالطريقة نفسها.\n\nوافحص أيضاً واقي البكرة: إن كان مفقوداً أو منحنياً فقد يقفز الكابل خارج المجرى ويعلق.",
-   "text_en": "A pulley groove carries the marks of what is happening to the cable. The two references show well-known patterns: wear on one side of the groove indicates that the pulley is misaligned with the cable. A badly worn groove and an over-tensioned cable go together. A seized pulley that does not turn develops a flat surface in its groove, because the cable rubs on it instead of turning it. So do not simply replace the worn cable; find the pulley or fairlead that damaged it, or the new cable will be damaged the same way.\n\nAlso inspect the pulley guard: if it is missing or bent, the cable may jump out of the groove and jam."
+   "text_en": "A pulley groove carries the marks of what is happening to the cable. The two references describe well-known patterns: wear on one side of the groove indicates that the pulley is misaligned with the cable. A badly worn groove and an over-tensioned cable go together. A seized pulley that does not turn develops a flat surface in its groove, because the cable rubs on it instead of turning it. So do not simply replace the worn cable; find the pulley or fairlead that damaged it, or the new cable will be damaged the same way.\n\nAlso inspect the pulley guard: if it is missing or bent, the cable may jump out of the groove and jam."
   },
   {
    "type": "show3d",
@@ -113,7 +113,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "افحص الكابل على طوله كله وهو يتحرك، بالقماش والانثناء والنظر، وركّز على مواضع البكرات والأدلة والنهايات. اقرأ آثار البكرات لتعرف السبب. وافحص في وصلة الشد دخول اللولب وتأمينها. وحدود الرفض من المرجع لا من التقدير.",
-   "text_en": "Inspect the cable along its whole length while it moves, with the cloth, by bending it and by eye, and focus on the spots at pulleys, fairleads and terminals. Read the marks on the pulleys to find the cause. On the turnbuckle, check thread engagement and safetying. Rejection limits come from the reference, not from guesswork."
+   "text_en": "Inspect the cable along its whole length while it moves, with the cloth, by bending it and by eye, and concentrate on the points at pulleys, fairleads and terminals. Read the marks on the pulleys to find the cause. On the turnbuckle, check thread engagement and safetying. Rejection limits come from the reference, not from guesswork."
   }
  ],
  "key_terms": [

@@ -31,14 +31,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "بعد استبدال كابل الجنيح ضبط فني الشد «بالإحساس» وأغلق الألواح. الطائرة طارت، لكن الطيار احتاج إلى ضغط مستمر على العجلة، وكان أحد الجنيحين لا يصل إلى مداه الكامل. ضبط أسطح التحكم (Rigging, ATA 27) ليس شد كابل (Cable tension, ATA 27) فقط؛ هو سلسلة خطوات تضمن أن كل سطح في وضعه المحايد الصحيح، ويتحرك المدى المعتمد، ويصل إلى مصدّاته، والكابلات مشدودة بالقيمة الصحيحة.",
-   "text_en": "After replacing an aileron cable, a technician set the tension \"by feel\" and closed the panels. The airplane flew, but the pilot needed constant pressure on the wheel, and one of the ailerons did not reach its full travel. Rigging the control surfaces (ATA 27) is not just cable tension (ATA 27); it is a sequence of steps that ensures every surface is at its correct neutral position, moves through the approved travel and reaches its stops, and that the cables are tensioned to the correct value."
+   "text_en": "After replacing an aileron cable, a technician set the tension \"by feel\" and closed the panels. The airplane flew, but the pilot needed constant pressure on the wheel, and one of the ailerons did not reach its full travel. Rigging the control surfaces (ATA 27) is not just setting the cable tension (ATA 27); it is a sequence of steps that ensures every surface is at its correct neutral position, moves through the approved travel and reaches its stops, and that the cables are tensioned to the correct value."
   },
   {
    "type": "text",
    "heading": "من أين تأتي القيم؟",
    "heading_en": "Where do the values come from?",
    "text": "مدى حركة سطح التحكم (Control surface travel, ATA 27) المعتمد لكل طراز مذكور في صحيفة بيانات شهادة النوع (TCDS)، وفي دليل الصيانة (Maintenance Manual, ATA 05) مع قيم شد الكابلات وطريقة الضبط والأدوات. لطائرات 172 الصحيفة {{fact:airframe.tcds}} حسب بحث سابق قيد التحقق. هذه القيم في وثائق تتغير مراجعاتها، وبعضها مدفوع، فلا ننشرها هنا. خذها دائماً من أحدث مراجعة للرقم التسلسلي لطائرتك.",
-   "text_en": "The approved control surface travel (ATA 27) for each model is given in the type certificate data sheet (TCDS), and in the maintenance manual (ATA 05) together with the cable tension values, the rigging method and the tools. For 172 airplanes, the data sheet is {{fact:airframe.tcds}}, according to earlier research that is still being verified. These values are in documents whose revisions change, and some of them are paid, so we do not publish them here. Always take them from the latest revision for your airplane's serial number."
+   "text_en": "The approved control surface travel (ATA 27) for each model is given in the type certificate data sheet (TCDS), and in the maintenance manual (ATA 05) together with the cable tension values, the rigging method and the tools. For 172 airplanes, the data sheet is {{fact:airframe.tcds}}, according to earlier research that is still being verified. These values are in documents that are revised from time to time, and some of those documents must be purchased, so we do not publish the values here. Always take them from the latest revision for your airplane's serial number."
   },
   {
    "type": "steps",
@@ -70,7 +70,7 @@
    "heading": "أدوات قياس المدى",
    "heading_en": "Travel measuring tools",
    "text": "يصف كتاب هيكل الطائرة عدة طرق. منقلة قياس مدى الحركة (Travel protractor, ATA 27) تُوضع على السطح أو تُثبت عليه، فتُصفَّر في الوضع المحايد ثم تقرأ الزاوية عند كل نهاية؛ والمقاييس الرقمية للميل تعمل بالمبدأ نفسه. وقد يستعمل الدليل قوالب مصنوعة لشكل السطح، أو مسطرة تقيس إزاحة الحافة الخلفية من نقطة مرجعية. المهم أن تستعمل الطريقة التي تُعطى بها القيمة: إذا كانت القيمة زاوية فقِس زاوية، وإذا كانت إزاحة فقِس إزاحة من النقطة المحددة.\n\nولا تنسَ الصفر. منقلة صُفّرت والسطح غير محايد تعطي مدى خاطئاً في الاتجاهين.",
-   "text_en": "The Airframe Handbook describes several methods. A travel protractor (ATA 27) is placed on or clamped to the surface, zeroed in the neutral position, and then reads the angle at each end of travel; digital inclinometers work on the same principle. The manual may also use templates made to the shape of the surface, or a ruler that measures the displacement of the trailing edge from a reference point. What matters is that you measure the way the value is given: if the value is an angle, measure an angle; if it is a displacement, measure the displacement from the specified point.\n\nAnd do not forget the zero. A protractor zeroed while the surface is not neutral gives a wrong travel in both directions."
+   "text_en": "The Airframe Handbook describes several methods. A travel protractor (ATA 27) is placed on or clamped to the surface, zeroed in the neutral position, and then used to read the angle at each end of travel; digital inclinometers work on the same principle. The manual may also specify templates made to the shape of the surface, or a ruler that measures the displacement of the trailing edge from a reference point. What matters is that you measure the way the value is given: if the value is an angle, measure an angle; if it is a displacement, measure the displacement from the specified point.\n\nDo not forget the zero. A protractor zeroed while the surface is not neutral gives a wrong travel in both directions."
   },
   {
    "type": "show3d",
@@ -98,14 +98,14 @@
    "title": "السطح المعكوس",
    "title_en": "The reversed surface",
    "text": "أخطر خطأ في الضبط سطح يتحرك عكس الأمر، كأن تُبدَّل الكابلات أو يُركّب ذراع مقلوباً. الطائرة قد تبدو سليمة على الأرض، لكن الطيار يكتشف الخطأ عند الإقلاع حين لا يبقى وقت. افحص الاتجاه بنفسك بعد كل عمل، ثم دع شخصاً آخر يفحصه.",
-   "text_en": "The most dangerous rigging error is a surface that moves opposite to the command, for example when the cables are swapped or a lever is installed the wrong way round. The airplane may look fine on the ground, but the pilot discovers the error on takeoff, when there is no time left. Check the direction yourself after every job, then let someone else check it."
+   "text_en": "The most dangerous rigging error is a surface that moves opposite to the control input, for example when the cables are swapped or an arm is installed upside down. The airplane may look fine on the ground, but the pilot discovers the error on takeoff, when there is no time left. Check the direction yourself after every job, then let someone else check it."
   },
   {
    "type": "check",
    "q_ar": "قست مدى دفة الارتفاع فوجدته أقل من المعتمد في الاتجاهين بالمقدار نفسه تقريباً. ما أول ما تراجعه؟",
-   "q_en": "You measured the elevator travel and found it less than the approved value in both directions, by about the same amount. What do you review first?",
+   "q_en": "You measured the elevator travel and found it less than the approved value in both directions, by about the same amount. What do you check first?",
    "a_ar": "المدى ناقص في الاتجاهين معاً، فراجع أولاً المصدّات في الجهتين، ثم ما قد يوقف الحركة قبلها: مصدّات أداة التحكم في القمرة، أو شد زائد أو احتكاك أو عائق، وتأكد أنك تقيس بالأداة والنقطة المحددتين. أما نقص في اتجاه مع زيادة بالمقدار نفسه في الآخر فيدل غالباً على صفر خاطئ أو وضع محايد غير صحيح.",
-   "a_en": "The travel is short in both directions at once, so first review the stops on both sides, then whatever may stop the movement before them: the stops of the cockpit control, or excessive tension, friction or an obstruction; and make sure you are measuring with the specified tool and from the specified point. By contrast, a shortfall in one direction with an increase of the same amount in the other usually indicates a wrong zero or an incorrect neutral position."
+   "a_en": "The travel is short in both directions at once, so first check the stops in both directions, then whatever may stop the movement before them: the cockpit control stops, or excessive tension, friction or an obstruction; and make sure you are measuring with the specified tool and from the specified point. By contrast, a shortfall in one direction with an increase of the same amount in the other usually indicates a wrong zero or an incorrect neutral position."
   },
   {
    "type": "text",
