@@ -157,6 +157,14 @@ if (DATA) {
       "C7R.lessonParts(E002): seven pieces in LESSON_PARTS order, joined = lessonBody; only the quiz piece holds the v2 quiz form"); }
   const texts = D.parts.slice(0, 20).map((r) => r[7]).concat(["{{fact:speed.vne}} و{{fact:load.normal_neg_flaps_up}} و{{fact:speed.rotate_normal}} و{{fact:no.such}}"]);
   ok(texts.every((t) => C7R.inline(t, FM) === inline(t, FM)) && Object.values(FM).every((f) => C7R.factText(f) === factText(f)), "C7R.inline and C7R.factText = render.mjs (a verified, a negative, a needs_review and a missing fact)");
+  // a year (a unitless whole number 1900–2100: nxi.since, cockpit.aoa_since, …) keeps its four digits («2017», it read «2,017»); every
+  // other number keeps its grouping («2,700 RPM», a unitless count, a decimal)
+  { const yrs = Object.entries(FM).filter(([, f]) => !f.unit && Number.isInteger(f.value) && f.value >= 1900 && f.value <= 2100), out = yrs.map(([k, f]) => [k, factText(f), C7R.factText(f)]);
+    const other = [[{ value: 2700, unit: "RPM" }, "2,700 RPM"], [{ value: 18000, unit: "ft MSL" }, "18,000 ft MSL"], [{ value: 4, unit: "" }, "4"], [{ value: 12500, unit: "" }, "12,500"], [{ value: 1013.2, unit: "hPa" }, "1,013.2 hPa"], [{ value: -2, unit: "°" }, "−2°"], [{ value: "2019 أو 2020", unit: "" }, "2019 أو 2020"]];
+    ok(yrs.length >= 5 && ["nxi.since", "cockpit.aoa_since", "cockpit.gi275_after", "cockpit.light_switch_since", "audio.newer_style_approx"].every((k) => FM[k] && yrs.some(([y]) => y === k)) && out.every(([, a, b]) => /^(19|20|21)\d\d$/.test(a) && a === b) && other.every(([f, w]) => factText(f) === w && C7R.factText(f) === w),
+      `factText: the ${yrs.length} year facts keep their four digits (${out.map(([k, a]) => k + "=" + a).join(", ")}); other numbers keep their grouping`);
+    const e1 = C7R.lessonBody(rd("content/c172/lessons/engineer/E001.json"), ctxOf(new Set(), ""));
+    ok(/data-k="nxi\.since"[^>]*>2017<\/bdi>/.test(e1) && yrs.every(([k]) => !new RegExp(`data-k="${k.replace(/\./g, "\\.")}"[^>]*>\\d,\\d{3}<`).test(e1)), "E001 shows the year nxi.since as «2017», not «2,017»"); }
 }
 
 // ---- 9: the cockpit file (BIRJIS_CK172), when that target exists

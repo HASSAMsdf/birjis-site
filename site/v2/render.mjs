@@ -2,9 +2,11 @@
 // SECURITY: content is plain text. Everything is HTML-escaped here; the only markup in the output is what this file writes.
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });   // one number style site-wide: Western digits
+// a year (a whole number from 1900 to 2100 with no unit: nxi.since, cockpit.aoa_since, …) keeps its four digits, never «2,017»
+const isYear = (f) => !f.unit && Number.isInteger(f.value) && f.value >= 1900 && f.value <= 2100;
 export function factText(f) {
   if (!f) return "؟";
-  const v = typeof f.value === "number" ? NF.format(f.value).replace(/^-/, "−") : String(f.value);
+  const v = typeof f.value === "number" ? (isYear(f) ? String(f.value) : NF.format(f.value).replace(/^-/, "−")) : String(f.value);
   if (!f.unit) return v;
   return /^°|^%/.test(f.unit) ? v + f.unit : `${v} ${f.unit}`;
 }
