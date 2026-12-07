@@ -17,21 +17,33 @@
   "أن يميّز وسائل منع التزود بوقود خاطئ، ولماذا هو خطر على المحرك المكبسي.",
   "أن يعدّد مخاطر الساحة الأخرى: المروحة، والأجسام الغريبة، والضجيج، والمركبات."
  ],
+ "objectives_en": [
+  "Explain how static electricity builds up during fueling, and why the hose and the aircraft are bonded electrically before the cap is opened.",
+  "Apply the safe fueling sequence from connecting the bond to disconnecting it, and respond correctly to a fuel spill.",
+  "Distinguish the means of preventing misfueling, and why it is a danger to a piston engine.",
+  "List the other ramp hazards: the propeller, foreign objects, noise and vehicles."
+ ],
  "summary_ar": "سلامة العمل على الساحة وأثناء التزود بالوقود لطائرة مثل سيسنا 172: الكهرباء الساكنة والربط الكهربائي، وترتيب التزود، والانسكاب والمطافئ، ومنع التزود بوقود خاطئ، وخطر المروحة والأجسام الغريبة.",
+ "summary_en": "Safety on the ramp and during fueling for an aircraft like the Cessna 172: static electricity and electrical bonding, the fueling sequence, spills and fire extinguishers, preventing misfueling, and the danger of the propeller and foreign objects.",
  "body": [
   {
    "type": "text",
    "heading": "شرارة لا تراها",
-   "text": "يوم حار على الساحة، وعامل يمد خرطوم الوقود إلى جناح سيسنا 172. يفتح الغطاء ويقرّب الفوهة. بين المعدن والمعدن فرق جهد كهربائي لا يُرى، وفوق الفتحة سحابة من أبخرة الوقود. شرارة صغيرة واحدة تكفي.\n\nالحريق يحتاج ثلاثة: وقوداً، وهواءً، ومصدر اشتعال. على الساحة يكون الوقود والهواء موجودين دائماً، فكل إجراءات السلامة تدور حول منع مصدر الاشتعال، وحول الاستعداد إن وقع الحريق رغم ذلك."
+   "heading_en": "A spark you cannot see",
+   "text": "يوم حار على الساحة، وعامل يمد خرطوم الوقود إلى جناح سيسنا 172. يفتح الغطاء ويقرّب الفوهة. بين المعدن والمعدن فرق جهد كهربائي لا يُرى، وفوق الفتحة سحابة من أبخرة الوقود. شرارة صغيرة واحدة تكفي.\n\nالحريق يحتاج ثلاثة: وقوداً، وهواءً، ومصدر اشتعال. على الساحة يكون الوقود والهواء موجودين دائماً، فكل إجراءات السلامة تدور حول منع مصدر الاشتعال، وحول الاستعداد إن وقع الحريق رغم ذلك.",
+   "text_en": "A hot day on the ramp, and a fueler runs the fuel hose to the wing of a Cessna 172. He opens the cap and brings the nozzle close. Between metal and metal there is an invisible difference in electrical potential, and above the opening hangs a cloud of fuel vapor. One small spark is enough.\n\nA fire needs three things: fuel, air and an ignition source. On the ramp, fuel and air are always present, so all the safety procedures revolve around preventing an ignition source, and around being ready if a fire breaks out anyway."
   },
   {
    "type": "text",
    "heading": "الكهرباء الساكنة والربط",
-   "text": "حين يتدفق الوقود في الخرطوم والمرشحات يحتك بجدرانها فتتجمع عليه شحنة من الكهرباء الساكنة (Static electricity). وقد تتجمع الشحنة أيضاً على الطائرة من الريح، وعلى جسم الإنسان من ملابسه. إن اقترب جسمان بجهدين مختلفين قفزت بينهما شرارة.\n\nالحل هو الربط الكهربائي (Bonding): سلك يصل الطائرة بمعدات التزود فيتساوى جهدهما قبل أن يقترب أحدهما من الآخر. أما التأريض (Grounding) فهو وصل جسم بالأرض نفسها، وتختلف المراجع والإجراءات المحلية في طلبه أثناء التزود؛ اتبع إجراءات مطارك، لكن لا تتخلَّ عن الربط أبداً.\n\nوأبخرة وقود الطيران المكبسي أثقل من الهواء، فتتجمع في المواضع المنخفضة وتنتقل بعيداً عن مكان الانسكاب."
+   "heading_en": "Static electricity and bonding",
+   "text": "حين يتدفق الوقود في الخرطوم والمرشحات يحتك بجدرانها فتتجمع عليه شحنة من الكهرباء الساكنة (Static electricity). وقد تتجمع الشحنة أيضاً على الطائرة من الريح، وعلى جسم الإنسان من ملابسه. إن اقترب جسمان بجهدين مختلفين قفزت بينهما شرارة.\n\nالحل هو الربط الكهربائي (Bonding): سلك يصل الطائرة بمعدات التزود فيتساوى جهدهما قبل أن يقترب أحدهما من الآخر. أما التأريض (Grounding) فهو وصل جسم بالأرض نفسها، وتختلف المراجع والإجراءات المحلية في طلبه أثناء التزود؛ اتبع إجراءات مطارك، لكن لا تتخلَّ عن الربط أبداً.\n\nوأبخرة وقود الطيران المكبسي أثقل من الهواء، فتتجمع في المواضع المنخفضة وتنتقل بعيداً عن مكان الانسكاب.",
+   "text_en": "When fuel flows through the hose and the filters, it rubs against their walls and builds up a charge of static electricity. A charge can also build up on the aircraft from the wind, and on the human body from clothing. If two objects at different potentials come close, a spark jumps between them.\n\nThe solution is electrical bonding: a wire that connects the aircraft to the fueling equipment so their potentials are equalized before one comes close to the other. Grounding, by contrast, is connecting an object to the earth itself, and references and local procedures differ on whether it is required during fueling; follow your airport's procedures, but never give up bonding.\n\nThe vapors of aviation gasoline are heavier than air, so they collect in low places and travel away from the spill site."
   },
   {
    "type": "steps",
    "title": "ترتيب التزود الآمن",
+   "title_en": "The safe fueling sequence",
    "items": [
     "المحرك متوقف، والمفتاح الرئيسي والإشعال مطفآن، ولا ركاب في الطائرة.",
     "مطفأة حريق (Fire extinguisher, ATA 26) مناسبة قريبة وجاهزة، ولا تدخين ولا لهب في منطقة التزود.",
@@ -41,11 +53,22 @@
     "تأكد من نوع الوقود ودرجته قبل أن يبدأ التدفق، ولا تملأ حتى الفيض.",
     "بعد الانتهاء: أغلق الغطاء وأحكمه، ثم افصل ربط الفوهة، ثم ربط المركبة، أي بعكس ترتيب التوصيل.",
     "انتظر قبل أخذ عينة الوقود (Fuel sampling, ATA 12) حتى يستقر الماء والشوائب، ثم خذ العينات كما في الدرس E026."
+   ],
+   "items_en": [
+    "Engine stopped, master switch and ignition off, and no passengers on board.",
+    "A suitable fire extinguisher (ATA 26) nearby and ready, and no smoking or open flame in the fueling area.",
+    "Position the fuel truck so it can drive away immediately without backing up.",
+    "Connect the bonding wire from the fuel truck or the pump to the aircraft first.",
+    "Connect the nozzle's bonding wire to the aircraft before opening the tank cap, and keep the nozzle in contact with the opening while the fuel flows.",
+    "Confirm the fuel type and grade before the flow starts, and do not fill to overflowing.",
+    "When finished: close and secure the cap, then disconnect the nozzle bond, then the truck bond, that is, in the reverse order of connecting.",
+    "Wait before fuel sampling (ATA 12) so the water and contaminants can settle, then take the samples as in lesson E026."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة تعبئة الوقود، والخزان في الجناح، وخط تهوية الوقود الذي قد يخرج منه الوقود إن امتلأ الخزان وسخن",
+   "label_en": "Show on the aircraft: the fuel filler opening, the tank in the wing, and the fuel vent line, from which fuel may come out if the tank is full and warms up",
    "parts": [
     "fuel_filler_cap",
     "fuel_tank",
@@ -57,22 +80,29 @@
   {
    "type": "text",
    "heading": "الانسكاب والمطافئ",
-   "text": "الوقود يتمدد حين يسخن، فخزان ممتلئ تماماً في الشمس قد يفيض من فتحة التهوية. إن انسكب الوقود: أوقف التدفق، وأبعد الناس، ولا تشغّل أي محرك أو مركبة في المنطقة، وأبلغ فرق الإطفاء حسب حجم الانسكاب وإجراءات المطار. الانسكاب الصغير يُمتص بمواد ماصة ويُترك المكان يتهوى، ولا يُغسل الوقود إلى المجاري.\n\nوتُصنف المطافئ (Fire extinguisher) حسب نوع الحريق. في التصنيف الأمريكي (NFPA) الذي يعتمده كتاب FAA: الصنف A للمواد العادية كالخشب والورق، والصنف B للسوائل القابلة للاشتعال كالوقود والزيت، والصنف C للأجهزة الكهربائية، والصنف D للمعادن المشتعلة. أما التصنيف الدولي المستعمل في بلدان كثيرة فيختلف فيه معنى بعض الحروف، ومنها C، فلا تعتمد على حفظ الحروف، واقرأ رموز المطفأة نفسها. حريق الوقود يحتاج مطفأة تصلح للسوائل القابلة للاشتعال، وهي الصنف B في التصنيفين. اعرف مكان المطافئ على الساحة قبل أن تحتاجها، واعرف أن بعض المواد المطفئة تضر المحرك وتحتاج تنظيفاً وفحصاً بعد استعمالها."
+   "heading_en": "Spills and fire extinguishers",
+   "text": "الوقود يتمدد حين يسخن، فخزان ممتلئ تماماً في الشمس قد يفيض من فتحة التهوية. إن انسكب الوقود: أوقف التدفق، وأبعد الناس، ولا تشغّل أي محرك أو مركبة في المنطقة، وأبلغ فرق الإطفاء حسب حجم الانسكاب وإجراءات المطار. الانسكاب الصغير يُمتص بمواد ماصة ويُترك المكان يتهوى، ولا يُغسل الوقود إلى المجاري.\n\nوتُصنف المطافئ (Fire extinguisher) حسب نوع الحريق. في التصنيف الأمريكي (NFPA) الذي يعتمده كتاب FAA: الصنف A للمواد العادية كالخشب والورق، والصنف B للسوائل القابلة للاشتعال كالوقود والزيت، والصنف C للأجهزة الكهربائية، والصنف D للمعادن المشتعلة. أما التصنيف الدولي المستعمل في بلدان كثيرة فيختلف فيه معنى بعض الحروف، ومنها C، فلا تعتمد على حفظ الحروف، واقرأ رموز المطفأة نفسها. حريق الوقود يحتاج مطفأة تصلح للسوائل القابلة للاشتعال، وهي الصنف B في التصنيفين. اعرف مكان المطافئ على الساحة قبل أن تحتاجها، واعرف أن بعض المواد المطفئة تضر المحرك وتحتاج تنظيفاً وفحصاً بعد استعمالها.",
+   "text_en": "Fuel expands when it warms, so a completely full tank in the sun may overflow from the vent. If fuel is spilled: stop the flow, move people away, do not start any engine or vehicle in the area, and notify the fire crews according to the size of the spill and the airport procedures. A small spill is soaked up with absorbent material and the area is left to air out; fuel is never washed into the drains.\n\nFire extinguishers are classified by the type of fire. In the US (NFPA) classification that the FAA handbook uses: class A is for ordinary materials such as wood and paper, class B for flammable liquids such as fuel and oil, class C for electrical equipment, and class D for burning metals. The international classification used in many countries gives some letters a different meaning, including C, so do not rely on memorizing the letters; read the symbols on the extinguisher itself. A fuel fire needs an extinguisher suitable for flammable liquids, which is class B in both classifications. Know where the extinguishers are on the ramp before you need them, and know that some extinguishing agents harm the engine and require cleaning and inspection after use."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "التزود بوقود خاطئ",
-   "text": "التزود بوقود خاطئ (Misfueling, ATA 12) بوقود نفاث في محرك مكبسي مثل IO-360-L2A قد يسمح بتشغيل المحرك والإقلاع بالوقود الباقي في الخطوط، ثم يحدث احتراق انفجاري (Detonation) وفقد للقدرة بعد الإقلاع بقليل. وبعض طائرات هذه الفئة تعمل بمحركات ديزل تستعمل الوقود النفاث بتعديل معتمد، فلا تفترض نوع الوقود من شكل الطائرة. اقرأ علامة الوقود عند الفتحة، وتأكد من طلب الطيار، وافحص لون العينة بعد التزود. وإن شككت في خطأ فلا يُشغَّل المحرك أبداً حتى تُفرَّغ الخزانات والخطوط وتُعالج حسب الدليل. هذا الدرس تعليمي؛ اتبع إجراءات مطارك ودليل طائرتك."
+   "title_en": "Misfueling",
+   "text": "التزود بوقود خاطئ (Misfueling, ATA 12) بوقود نفاث في محرك مكبسي مثل IO-360-L2A قد يسمح بتشغيل المحرك والإقلاع بالوقود الباقي في الخطوط، ثم يحدث احتراق انفجاري (Detonation) وفقد للقدرة بعد الإقلاع بقليل. وبعض طائرات هذه الفئة تعمل بمحركات ديزل تستعمل الوقود النفاث بتعديل معتمد، فلا تفترض نوع الوقود من شكل الطائرة. اقرأ علامة الوقود عند الفتحة، وتأكد من طلب الطيار، وافحص لون العينة بعد التزود. وإن شككت في خطأ فلا يُشغَّل المحرك أبداً حتى تُفرَّغ الخزانات والخطوط وتُعالج حسب الدليل. هذا الدرس تعليمي؛ اتبع إجراءات مطارك ودليل طائرتك.",
+   "text_en": "Misfueling (ATA 12) a piston engine such as the IO-360-L2A with jet fuel may let the engine start and the aircraft take off on the fuel remaining in the lines, and then detonation and a loss of power occur shortly after takeoff. Some aircraft in this class have diesel engines that use jet fuel under an approved alteration, so do not assume the fuel type from the look of the aircraft. Read the fuel marking at the opening, confirm what the pilot ordered, and check the color of the sample after fueling. If you suspect an error, the engine must never be started until the tanks and lines have been drained and the situation handled according to the manual. This lesson is for education only; follow your airport's procedures and your aircraft's manual."
   },
   {
    "type": "text",
    "heading": "مخاطر الساحة الأخرى",
-   "text": "المروحة (Propeller) أخطر ما في الساحة. لا تمر أبداً في مسارها، وتعامل معها كأن المحرك قد يدور في أي لحظة، لأن سلكاً مقطوعاً في دائرة المغناطيس (Magneto) قد يجعله حياً والمفتاح مطفأ.\n\nوالأجسام الغريبة الضارة (FOD)، كالبراغي والحجارة وقطع الأسلاك، قد تبتلعها المروحة فتقذفها أو تتضرر شفراتها. احسب أدواتك بعد كل عمل، والتقط ما تراه على الأرض.\n\nوعلى الساحة أيضاً: تيار المراوح وعادم الطائرات الأخرى، والضجيج الذي يحتاج واقياً للأذن، والمركبات التي يجب أن تسير ببطء وتبتعد عن الأجنحة. والسترة العاكسة تجعلك مرئياً للسائقين والطيارين."
+   "heading_en": "Other ramp hazards",
+   "text": "المروحة (Propeller) أخطر ما في الساحة. لا تمر أبداً في مسارها، وتعامل معها كأن المحرك قد يدور في أي لحظة، لأن سلكاً مقطوعاً في دائرة المغناطيس (Magneto) قد يجعله حياً والمفتاح مطفأ.\n\nوالأجسام الغريبة الضارة (FOD)، كالبراغي والحجارة وقطع الأسلاك، قد تبتلعها المروحة فتقذفها أو تتضرر شفراتها. احسب أدواتك بعد كل عمل، والتقط ما تراه على الأرض.\n\nوعلى الساحة أيضاً: تيار المراوح وعادم الطائرات الأخرى، والضجيج الذي يحتاج واقياً للأذن، والمركبات التي يجب أن تسير ببطء وتبتعد عن الأجنحة. والسترة العاكسة تجعلك مرئياً للسائقين والطيارين.",
+   "text_en": "The propeller is the most dangerous thing on the ramp. Never walk through its arc, and treat it as if the engine could turn at any moment, because a broken wire in a magneto circuit can make it hot with the switch off.\n\nForeign object debris (FOD), such as bolts, stones and pieces of wire, can be drawn in by the propeller and flung out, or damage its blades. Count your tools after every job, and pick up what you see on the ground.\n\nAlso on the ramp: propeller wash and the exhaust of other aircraft, noise that calls for ear protection, and vehicles that must drive slowly and keep clear of the wings. A reflective vest makes you visible to drivers and pilots."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي ومفتاح الإشعال اللذان يجب أن يكونا مطفأين أثناء التزود",
+   "label_en": "Show in the cockpit: the master switch and the ignition switch, which must be off during fueling",
    "panel": "nxi",
    "hotspots": [
     "master_switch",
@@ -82,17 +112,23 @@
   {
    "type": "check",
    "q_ar": "عامل الوقود فتح غطاء الخزان ثم بحث عن سلك الربط. ما الخطأ في هذا الترتيب؟",
-   "a_ar": "الغطاء المفتوح يطلق أبخرة الوقود، وإن كان بين الفوهة والطائرة فرق جهد فقد تقفز شرارة عند اقترابهما. الربط يُوصل أولاً، ثم يُفتح الغطاء."
+   "q_en": "The fueler opened the tank cap and then went looking for the bonding wire. What is wrong with this order?",
+   "a_ar": "الغطاء المفتوح يطلق أبخرة الوقود، وإن كان بين الفوهة والطائرة فرق جهد فقد تقفز شرارة عند اقترابهما. الربط يُوصل أولاً، ثم يُفتح الغطاء.",
+   "a_en": "The open cap releases fuel vapor, and if there is a potential difference between the nozzle and the aircraft, a spark may jump as they come close. The bond is connected first, then the cap is opened."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: فتح الغطاء قبل توصيل الربط، أو فصل الربط والغطاء ما زال مفتوحاً.\n\nثانياً: التزود والمحرك يعمل أو والركاب داخل الطائرة.\n\nثالثاً: ملء الخزانات حتى الفيض وترك الطائرة في الشمس.\n\nرابعاً: الثقة بلون الطائرة أو نوعها بدل قراءة علامة الوقود.\n\nخامساً: المرور قرب مسار المروحة لأن «المفتاح مطفأ»."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: فتح الغطاء قبل توصيل الربط، أو فصل الربط والغطاء ما زال مفتوحاً.\n\nثانياً: التزود والمحرك يعمل أو والركاب داخل الطائرة.\n\nثالثاً: ملء الخزانات حتى الفيض وترك الطائرة في الشمس.\n\nرابعاً: الثقة بلون الطائرة أو نوعها بدل قراءة علامة الوقود.\n\nخامساً: المرور قرب مسار المروحة لأن «المفتاح مطفأ».",
+   "text_en": "First: opening the cap before connecting the bond, or disconnecting the bond while the cap is still open.\n\nSecond: fueling with the engine running or with passengers on board.\n\nThird: filling the tanks to overflowing and leaving the aircraft in the sun.\n\nFourth: trusting the color or type of the aircraft instead of reading the fuel marking.\n\nFifth: walking near the propeller arc because \"the switch is off.\""
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "سلامة التزود تقوم على منع الشرارة: محرك متوقف، وربط كهربائي قبل فتح الغطاء ويُفصل بعد إغلاقه، ولا لهب، ومطفأة مناسبة قريبة. وتقوم أيضاً على الوقود الصحيح، وعلى التصرف الهادئ عند الانسكاب. وعلى الساحة كلها: احترم المروحة، والتقط الأجسام الغريبة، واجعل نفسك مرئياً."
+   "heading_en": "Summary",
+   "text": "سلامة التزود تقوم على منع الشرارة: محرك متوقف، وربط كهربائي قبل فتح الغطاء ويُفصل بعد إغلاقه، ولا لهب، ومطفأة مناسبة قريبة. وتقوم أيضاً على الوقود الصحيح، وعلى التصرف الهادئ عند الانسكاب. وعلى الساحة كلها: احترم المروحة، والتقط الأجسام الغريبة، واجعل نفسك مرئياً.",
+   "text_en": "Fueling safety rests on preventing the spark: the engine stopped, an electrical bond connected before the cap is opened and disconnected after it is closed, no open flame, and a suitable extinguisher nearby. It also rests on the correct fuel, and on calm action in a spill. And across the whole ramp: respect the propeller, pick up foreign objects, and make yourself visible."
   }
  ],
  "key_terms": [
@@ -126,58 +162,98 @@
  "quiz": [
   {
    "q_ar": "ما الغرض من سلك الربط بين معدات التزود والطائرة؟",
+   "q_en": "What is the purpose of the bonding wire between the fueling equipment and the aircraft?",
    "choices_ar": [
     "تسريع تدفق الوقود",
     "تثبيت الخرطوم حتى لا يسقط",
     "مساواة الجهد الكهربائي بينهما حتى لا تقفز شرارة",
     "قياس كمية الوقود المضافة"
    ],
+   "choices_en": [
+    "To speed up the fuel flow",
+    "To hold the hose so it does not fall",
+    "To equalize the electrical potential between them so no spark jumps",
+    "To measure the quantity of fuel added"
+   ],
    "answer": 2,
-   "explain_ar": "الوقود المتدفق يولد شحنة ساكنة. الربط يجعل الطائرة والمعدات بجهد واحد، فلا شرارة حين تقترب الفوهة من الفتحة."
+   "explain_ar": "الوقود المتدفق يولد شحنة ساكنة. الربط يجعل الطائرة والمعدات بجهد واحد، فلا شرارة حين تقترب الفوهة من الفتحة.",
+   "explain_en": "Flowing fuel generates a static charge. Bonding puts the aircraft and the equipment at the same potential, so there is no spark when the nozzle comes close to the opening."
   },
   {
    "q_ar": "ما الترتيب الصحيح عند إنهاء التزود؟",
+   "q_en": "What is the correct order when finishing fueling?",
    "choices_ar": [
     "إغلاق الغطاء، ثم فصل ربط الفوهة، ثم فصل ربط المركبة",
     "فصل ربط المركبة، ثم إغلاق الغطاء، ثم فصل ربط الفوهة",
     "فصل كل الأسلاك أولاً ثم إغلاق الغطاء",
     "لا يهم الترتيب ما دام المحرك متوقفاً"
    ],
+   "choices_en": [
+    "Close the cap, then disconnect the nozzle bond, then disconnect the truck bond",
+    "Disconnect the truck bond, then close the cap, then disconnect the nozzle bond",
+    "Disconnect all the wires first, then close the cap",
+    "The order does not matter as long as the engine is stopped"
+   ],
    "answer": 0,
-   "explain_ar": "يبقى الربط موصولاً ما دامت الفتحة مفتوحة والأبخرة حولها. الفصل يكون بعكس ترتيب التوصيل: الغطاء أولاً ثم الفوهة ثم المركبة."
+   "explain_ar": "يبقى الربط موصولاً ما دامت الفتحة مفتوحة والأبخرة حولها. الفصل يكون بعكس ترتيب التوصيل: الغطاء أولاً ثم الفوهة ثم المركبة.",
+   "explain_en": "The bond stays connected as long as the opening is open and vapor is around it. Disconnecting is done in the reverse order of connecting: the cap first, then the nozzle, then the truck."
   },
   {
    "q_ar": "انسكب وقود تحت جناح طائرة أثناء التزود. أي تصرف خاطئ؟",
+   "q_en": "Fuel spilled under an aircraft's wing during fueling. Which action is wrong?",
    "choices_ar": [
     "إيقاف التدفق فوراً",
     "إبعاد الناس عن المنطقة",
     "إبلاغ فرق الإطفاء حسب حجم الانسكاب وإجراءات المطار",
     "تشغيل محرك الطائرة لإبعادها بسرعة عن الانسكاب"
    ],
+   "choices_en": [
+    "Stopping the flow immediately",
+    "Moving people away from the area",
+    "Notifying the fire crews according to the size of the spill and the airport procedures",
+    "Starting the aircraft's engine to move it quickly away from the spill"
+   ],
    "answer": 3,
-   "explain_ar": "تشغيل محرك أو مركبة في منطقة الانسكاب يوفر مصدر الاشتعال الذي ينقص الحريق. توقف التدفق، ويبتعد الناس، ويُتبع إجراء المطار."
+   "explain_ar": "تشغيل محرك أو مركبة في منطقة الانسكاب يوفر مصدر الاشتعال الذي ينقص الحريق. توقف التدفق، ويبتعد الناس، ويُتبع إجراء المطار.",
+   "explain_en": "Starting an engine or a vehicle in the spill area provides the ignition source the fire is missing. The flow is stopped, people move away, and the airport procedure is followed."
   },
   {
    "q_ar": "أي صنف من المطافئ يناسب حريق وقود؟",
+   "q_en": "Which class of fire extinguisher is suitable for a fuel fire?",
    "choices_ar": [
     "الصنف A وحده",
     "مطفأة تصلح للصنف B",
     "الصنف D وحده",
     "أي مطفأة متاحة بلا فرق"
    ],
+   "choices_en": [
+    "Class A alone",
+    "An extinguisher rated for class B",
+    "Class D alone",
+    "Any available extinguisher, it makes no difference"
+   ],
    "answer": 1,
-   "explain_ar": "الصنف B للسوائل القابلة للاشتعال كالوقود والزيت، في التصنيف الأمريكي الذي يعتمده كتاب FAA وفي التصنيف الدولي أيضاً. الصنف A للمواد العادية والصنف D للمعادن، وقد لا يصلحان لحريق الوقود. وفي كل الأحوال اقرأ رموز المطفأة نفسها."
+   "explain_ar": "الصنف B للسوائل القابلة للاشتعال كالوقود والزيت، في التصنيف الأمريكي الذي يعتمده كتاب FAA وفي التصنيف الدولي أيضاً. الصنف A للمواد العادية والصنف D للمعادن، وقد لا يصلحان لحريق الوقود. وفي كل الأحوال اقرأ رموز المطفأة نفسها.",
+   "explain_en": "Class B is for flammable liquids such as fuel and oil, in the US classification that the FAA handbook uses and in the international classification as well. Class A is for ordinary materials and class D for metals, and they may not be suitable for a fuel fire. In any case, read the symbols on the extinguisher itself."
   },
   {
    "q_ar": "لماذا قد لا يظهر خطأ تزويد محرك مكبسي بوقود نفاث إلا بعد الإقلاع؟",
+   "q_en": "Why may the error of fueling a piston engine with jet fuel not show up until after takeoff?",
    "choices_ar": [
     "لأن الوقود النفاث لا يصل إلى الخزانات",
     "لأن المحرك قد يعمل أولاً بالوقود الصحيح الباقي في الخطوط، ثم يصل الوقود الخطأ فيحدث احتراق انفجاري وفقد للقدرة",
     "لأن الوقود النفاث يحسّن الأداء أول الأمر دائماً",
     "لأن عدادات المحرك لا تعمل على الأرض"
    ],
+   "choices_en": [
+    "Because jet fuel does not reach the tanks",
+    "Because the engine may run at first on the correct fuel remaining in the lines, then the wrong fuel arrives and detonation and a loss of power occur",
+    "Because jet fuel always improves performance at first",
+    "Because the engine instruments do not work on the ground"
+   ],
    "answer": 1,
-   "explain_ar": "الوقود الباقي في الخطوط والمصفاة قد يكفي للتشغيل والإقلاع، ثم يصل الوقود الخطأ في أخطر مرحلة. لذلك يُكشف الخطأ قبل التشغيل بالعلامة والعينة."
+   "explain_ar": "الوقود الباقي في الخطوط والمصفاة قد يكفي للتشغيل والإقلاع، ثم يصل الوقود الخطأ في أخطر مرحلة. لذلك يُكشف الخطأ قبل التشغيل بالعلامة والعينة.",
+   "explain_en": "The fuel remaining in the lines and the strainer may be enough for starting and takeoff, and then the wrong fuel arrives at the most dangerous phase. That is why the error is caught before starting, through the marking and the sample."
   }
  ],
  "sources": [

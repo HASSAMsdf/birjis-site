@@ -6,7 +6,9 @@
  "order": 25,
  "title_ar": "اللوحات والعلامات",
  "title_en": "Placards and markings (ATA 11)",
- "ata": ["11"],
+ "ata": [
+  "11"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,49 +17,80 @@
   "أن يعدّد أهم لوحات 172S وعلاماتها الخارجية، ومنها علامات فتحات الوقود والزيت ولوحة التعريف.",
   "أن يطبّق فحص اللوحات والعلامات بعد الطلاء أو تركيب معدات جديدة وأثناء الفحص الدوري."
  ],
+ "objectives_en": [
+  "Explain why placards and instrument markings are part of the operating limitations, not decoration.",
+  "Read the airspeed and engine instrument markings on the 172S and link them to their limits in the Information Manual.",
+  "List the main placards and exterior markings of the 172S, including the fuel and oil filler markings and the identification plate.",
+  "Apply the inspection of placards and markings after painting or installing new equipment, and during periodic inspections."
+ ],
  "summary_ar": "ما اللوحات الإرشادية والعلامات في سيسنا 172S ولماذا هي جزء من حدود التشغيل: علامات عدادات السرعة والمحرك، ولوحات الأمتعة والوقود، وعلامات فتحات التعبئة ولوحة التعريف وعلامات التسجيل، وكيف يفحصها المهندس.",
+ "summary_en": "What the placards and markings on the Cessna 172S are and why they are part of the operating limitations: the airspeed and engine instrument markings, the baggage and fuel placards, the filler markings, the identification plate and the registration marks, and how the engineer inspects them.",
  "body": [
   {
    "type": "text",
    "heading": "طائرة جميلة ناقصة",
-   "text": "خرجت سيسنا 172S من الطلاء لامعة كأنها جديدة. لكن المفتش وجد أن علامة نوع الوقود عند فتحتي التعبئة لم تُعَد، وأن لوحة حجرة الأمتعة غابت تحت الطلاء. قد تبدو هذه تفاصيل صغيرة، لكن عامل وقود في مطار غريب يعتمد على تلك العلامة ليختار الوقود الصحيح، والراكب يعتمد على اللوحة ليعرف كم يضع في الحجرة.\n\nفصل اللوحات والعلامات ATA 11 يجمع كل ما هو مكتوب أو مرسوم على الطائرة ليُقرأ: داخل القمرة، وعلى العدادات، وعلى جسم الطائرة."
+   "heading_en": "A beautiful aircraft with something missing",
+   "text": "خرجت سيسنا 172S من الطلاء لامعة كأنها جديدة. لكن المفتش وجد أن علامة نوع الوقود عند فتحتي التعبئة لم تُعَد، وأن لوحة حجرة الأمتعة غابت تحت الطلاء. قد تبدو هذه تفاصيل صغيرة، لكن عامل وقود في مطار غريب يعتمد على تلك العلامة ليختار الوقود الصحيح، والراكب يعتمد على اللوحة ليعرف كم يضع في الحجرة.\n\nفصل اللوحات والعلامات ATA 11 يجمع كل ما هو مكتوب أو مرسوم على الطائرة ليُقرأ: داخل القمرة، وعلى العدادات، وعلى جسم الطائرة.",
+   "text_en": "A Cessna 172S came out of the paint shop shining as if new. But the inspector found that the fuel type marking at the two filler openings had not been put back, and that the baggage compartment placard had disappeared under the paint. These may seem like small details, but a fueler at an unfamiliar airport relies on that marking to choose the right fuel, and a passenger relies on the placard to know how much to put in the compartment.\n\nThe placards and markings chapter, ATA 11, covers everything written or drawn on the aircraft to be read: inside the cockpit, on the instruments, and on the airframe."
   },
   {
    "type": "text",
    "heading": "لماذا هي إلزامية؟",
-   "text": "اللوحة الإرشادية (Placard, ATA 11) نص أو رمز ثابت يحمل حداً أو تحذيراً أو تعليمات. وعلامات العدادات (Instrument markings, ATA 11) هي الأقواس والخطوط الملونة التي تبين المدى الطبيعي والحذر والحد الأقصى.\n\nحين اعتُمد تصميم الطائرة اعتُمدت معه لوحاتها وعلاماتها، وهي جزء من حدود التشغيل (Operating limitations) إلى جانب دليل الطيران. وفي نموذج FAA تمنع الفقرة 91.9 تشغيل الطائرة دون الالتزام بالحدود الواردة في دليلها وعلاماتها ولوحاتها. لذلك قد تُعدّ اللوحة المطلوبة المفقودة أو غير المقروءة عيباً يمنع الطيران حتى تُعاد، لا ملاحظة تجميلية."
+   "heading_en": "Why are they mandatory?",
+   "text": "اللوحة الإرشادية (Placard, ATA 11) نص أو رمز ثابت يحمل حداً أو تحذيراً أو تعليمات. وعلامات العدادات (Instrument markings, ATA 11) هي الأقواس والخطوط الملونة التي تبين المدى الطبيعي والحذر والحد الأقصى.\n\nحين اعتُمد تصميم الطائرة اعتُمدت معه لوحاتها وعلاماتها، وهي جزء من حدود التشغيل (Operating limitations) إلى جانب دليل الطيران. وفي نموذج FAA تمنع الفقرة 91.9 تشغيل الطائرة دون الالتزام بالحدود الواردة في دليلها وعلاماتها ولوحاتها. لذلك قد تُعدّ اللوحة المطلوبة المفقودة أو غير المقروءة عيباً يمنع الطيران حتى تُعاد، لا ملاحظة تجميلية.",
+   "text_en": "A placard (ATA 11) is a fixed text or symbol that carries a limit, a warning or an instruction. Instrument markings (ATA 11) are the colored arcs and lines that show the normal range, the caution range and the maximum limit.\n\nWhen the aircraft's design was approved, its placards and markings were approved with it, and they are part of the operating limitations together with the flight manual. In the FAA model, section 91.9 prohibits operating the aircraft without complying with the limitations in its manual, markings and placards. That is why a required placard that is missing or illegible may count as a defect that grounds the aircraft until it is restored, not a cosmetic note."
   },
   {
    "type": "text",
    "heading": "علامات العدادات في 172S",
-   "text": "مؤشر السرعة الجوية (Airspeed indicator, ATA 34) أوضح مثال. حسب دليل المعلومات: القوس الأبيض، وهو مدى تشغيل القلابات الكاملة، {{fact:speed.arc_white}}، أما القلابات {{fact:flaps.setting_10}} فحدّها {{fact:speed.vfe_10}}، وهي سرعة فوق القوس الأبيض؛ والقوس الأخضر، وهو مدى التشغيل العادي، {{fact:speed.arc_green}}؛ والقوس الأصفر، وهو مدى الحذر الذي لا يُدخل إلا في هواء هادئ، {{fact:speed.arc_yellow}}؛ والخط الأحمر، وهو السرعة التي لا تُتجاوز أبداً، {{fact:speed.redline}}.\n\nوللمحرك علاماته: الخط الأحمر لعداد الدورات {{fact:engine.tach_redline}}، وفي الشاشات الحديثة يومض المؤشر بالأحمر فوق {{fact:engine.tach_flash_above}}. ولضغط الزيت مدى أخضر {{fact:oil.press_normal}} وحدّان أحمران عند {{fact:oil.press_min}} و{{fact:oil.press_max}}، ولحرارة الزيت حد أقصى {{fact:oil.temp_max_f}}.\n\nفي قمرة G1000 NXi-style تظهر هذه العلامات أشرطة ملونة يرسمها البرنامج، فلا تنزلق ولا تبهت. أما في العدادات التناظرية فقد تكون مرسومة على الوجه أو على الزجاج. وإن كانت على الزجاج فيجب أن توجد علامة الانزلاق (Slippage mark, ATA 11): خط أبيض قصير يمتد من الزجاج إلى علبة العداد، فإن دار الزجاج انقطع الخط وعرفت أن الأقواس لم تعد في مكانها."
+   "heading_en": "Instrument markings on the 172S",
+   "text": "مؤشر السرعة الجوية (Airspeed indicator, ATA 34) أوضح مثال. حسب دليل المعلومات: القوس الأبيض، وهو مدى تشغيل القلابات الكاملة، {{fact:speed.arc_white}}، أما القلابات {{fact:flaps.setting_10}} فحدّها {{fact:speed.vfe_10}}، وهي سرعة فوق القوس الأبيض؛ والقوس الأخضر، وهو مدى التشغيل العادي، {{fact:speed.arc_green}}؛ والقوس الأصفر، وهو مدى الحذر الذي لا يُدخل إلا في هواء هادئ، {{fact:speed.arc_yellow}}؛ والخط الأحمر، وهو السرعة التي لا تُتجاوز أبداً، {{fact:speed.redline}}.\n\nوللمحرك علاماته: الخط الأحمر لعداد الدورات {{fact:engine.tach_redline}}، وفي الشاشات الحديثة يومض المؤشر بالأحمر فوق {{fact:engine.tach_flash_above}}. ولضغط الزيت مدى أخضر {{fact:oil.press_normal}} وحدّان أحمران عند {{fact:oil.press_min}} و{{fact:oil.press_max}}، ولحرارة الزيت حد أقصى {{fact:oil.temp_max_f}}.\n\nفي قمرة G1000 NXi-style تظهر هذه العلامات أشرطة ملونة يرسمها البرنامج، فلا تنزلق ولا تبهت. أما في العدادات التناظرية فقد تكون مرسومة على الوجه أو على الزجاج. وإن كانت على الزجاج فيجب أن توجد علامة الانزلاق (Slippage mark, ATA 11): خط أبيض قصير يمتد من الزجاج إلى علبة العداد، فإن دار الزجاج انقطع الخط وعرفت أن الأقواس لم تعد في مكانها.",
+   "text_en": "The airspeed indicator (ATA 34) is the clearest example. According to the Information Manual: the white arc, the full-flap operating range, is {{fact:speed.arc_white}}, while with flaps at {{fact:flaps.setting_10}} the limit is {{fact:speed.vfe_10}}, a speed above the white arc; the green arc, the normal operating range, is {{fact:speed.arc_green}}; the yellow arc, the caution range to be entered only in smooth air, is {{fact:speed.arc_yellow}}; and the red line, the never-exceed speed, is {{fact:speed.redline}}.\n\nThe engine has its own markings: the tachometer red line is {{fact:engine.tach_redline}}, and on modern displays the indication flashes red above {{fact:engine.tach_flash_above}}. Oil pressure has a green range of {{fact:oil.press_normal}} and two red limits at {{fact:oil.press_min}} and {{fact:oil.press_max}}, and oil temperature has a maximum limit of {{fact:oil.temp_max_f}}.\n\nIn a G1000 NXi-style cockpit these markings appear as colored bands drawn by the software, so they cannot slip or fade. On analog instruments, they may be painted on the dial face or on the glass. If they are on the glass, there must be a slippage mark (ATA 11): a short white line running from the glass onto the instrument case, so if the glass rotates, the line breaks and you know the arcs are no longer in place."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة الملون وشريط مؤشرات المحرك في شاشة NXi",
+   "label_en": "Show in the cockpit: the colored airspeed tape and the engine indication strip on the NXi display",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "eis_strip"]
+   "hotspots": [
+    "airspeed_tape",
+    "eis_strip"
+   ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة الكلاسيكية: مؤشر السرعة وعداد الدورات وعداد حرارة الزيت وضغطه بأقواسها المرسومة",
+   "label_en": "Show in the classic cockpit: the airspeed indicator, the tachometer, and the oil temperature and pressure gauge with their painted arcs",
    "panel": "classic",
-   "hotspots": ["asi", "tach", "oil_temp_press"]
+   "hotspots": [
+    "asi",
+    "tach",
+    "oil_temp_press"
+   ]
   },
   {
    "type": "text",
    "heading": "لوحات المقصورة والعلامات الخارجية",
-   "text": "القسم 2 من دليل المعلومات يسرد اللوحات المطلوبة ومواضعها. منها: لوحة الحدود قرب الطيار، ولوحة حجرة الأمتعة التي تبين أقصى حمل لكل منطقة، وهو {{fact:bag.area1_max}} للمنطقة الأولى و{{fact:bag.area2_max}} للمنطقة الثانية، ولوحة صمام انتقاء الوقود بمواضعه.\n\nوعلى جسم الطائرة: علامة نوع الوقود ودرجته وسعة الخزان عند كل فتحة تعبئة، وعلامة الزيت عند فتحة تعبئته، وعلامات تمنع الدوس على الأسطح الضعيفة. وهناك لوحة التعريف (Identification plate, ATA 11) المعدنية الثابتة التي تحمل اسم الصانع والطراز والرقم التسلسلي، وعلامات الجنسية والتسجيل (Registration marks, ATA 11) التي تحدد سلطة دولة التسجيل مقاسها وموضعها، مثل البادئة YI للطائرات المسجلة في العراق.\n\nوكل معدة تُركّب بشهادة نوع إضافية (STC) قد تأتي معها لوحات جديدة يحددها ملحق الدليل (POH supplement) أو وثائق الشهادة."
+   "heading_en": "Cabin placards and exterior markings",
+   "text": "القسم 2 من دليل المعلومات يسرد اللوحات المطلوبة ومواضعها. منها: لوحة الحدود قرب الطيار، ولوحة حجرة الأمتعة التي تبين أقصى حمل لكل منطقة، وهو {{fact:bag.area1_max}} للمنطقة الأولى و{{fact:bag.area2_max}} للمنطقة الثانية، ولوحة صمام انتقاء الوقود بمواضعه.\n\nوعلى جسم الطائرة: علامة نوع الوقود ودرجته وسعة الخزان عند كل فتحة تعبئة، وعلامة الزيت عند فتحة تعبئته، وعلامات تمنع الدوس على الأسطح الضعيفة. وهناك لوحة التعريف (Identification plate, ATA 11) المعدنية الثابتة التي تحمل اسم الصانع والطراز والرقم التسلسلي، وعلامات الجنسية والتسجيل (Registration marks, ATA 11) التي تحدد سلطة دولة التسجيل مقاسها وموضعها، مثل البادئة YI للطائرات المسجلة في العراق.\n\nوكل معدة تُركّب بشهادة نوع إضافية (STC) قد تأتي معها لوحات جديدة يحددها ملحق الدليل (POH supplement) أو وثائق الشهادة.",
+   "text_en": "Section 2 of the Information Manual lists the required placards and their locations. Among them: the limitations placard near the pilot; the baggage compartment placard that shows the maximum load for each area, which is {{fact:bag.area1_max}} for the first area and {{fact:bag.area2_max}} for the second area; and the fuel selector valve placard with its positions.\n\nOn the airframe: the marking of fuel type, grade and tank capacity at each filler opening, the oil marking at its filler opening, and markings that prohibit stepping on weak surfaces. There is also the fixed metal identification plate (ATA 11), which carries the manufacturer's name, the model and the serial number, and the nationality and registration marks (ATA 11), whose size and location are set by the authority of the state of registry, such as the prefix YI for aircraft registered in Iraq.\n\nAny equipment installed under a Supplemental Type Certificate (STC) may come with new placards specified by the POH supplement or the certificate documents."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة تعبئة الوقود وفتحة الزيت وحجرة الأمتعة وصمام انتقاء الوقود، وكلها تحمل علامات أو لوحات",
-   "parts": ["fuel_filler_cap", "oil_filler_dipstick", "baggage_compartment", "fuel_selector_valve"],
+   "label_en": "Show on the aircraft: the fuel filler opening, the oil filler, the baggage compartment and the fuel selector valve, all of which carry markings or placards",
+   "parts": [
+    "fuel_filler_cap",
+    "oil_filler_dipstick",
+    "baggage_compartment",
+    "fuel_selector_valve"
+   ],
    "mode": "focus"
   },
   {
    "type": "steps",
    "title": "فحص اللوحات والعلامات",
+   "title_en": "Inspecting placards and markings",
    "items": [
     "خذ قائمة اللوحات من القسم 2 في دليل الطائرة ومن كل ملحق مركّب، ولا تعتمد على الذاكرة.",
     "تأكد أن كل لوحة موجودة في موضعها، ومقروءة، ونصها يطابق المطلوب.",
@@ -65,28 +98,44 @@
     "افحص علامات فتحات الوقود والزيت ولوحة التعريف وعلامات التسجيل من الخارج.",
     "بعد الطلاء أو تركيب معدات: أعد كل لوحة وعلامة حسب البيانات المعتمدة، لا بنص مرتجل.",
     "سجّل أي نقص في قائمة العيوب (List of discrepancies)، ولا تعِد الطائرة للخدمة قبل معالجته."
+   ],
+   "items_en": [
+    "Take the list of placards from Section 2 of the aircraft manual and from every installed supplement; do not rely on memory.",
+    "Make sure each placard is present in its location, legible, and that its text matches what is required.",
+    "Inspect the instrument markings and the slippage marks on analog instruments.",
+    "Inspect the fuel and oil filler markings, the identification plate and the registration marks on the outside.",
+    "After painting or installing equipment: restore every placard and marking according to the approved data, not with improvised text.",
+    "Record any missing item on the list of discrepancies, and do not return the aircraft to service before it is corrected."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "علامة الوقود تحمي المحرك",
-   "text": "تزويد محرك مكبسي بوقود نفاث خطأ معروف قد يوقف المحرك بعد الإقلاع بقليل. العلامة الواضحة عند فتحة التعبئة خط دفاع أول ضد هذا الخطأ، فلا تتركها باهتة أو مغطاة. هذا الدرس تعليمي؛ نص اللوحات ومواضعها من دليل طائرتك المعتمد."
+   "title_en": "The fuel marking protects the engine",
+   "text": "تزويد محرك مكبسي بوقود نفاث خطأ معروف قد يوقف المحرك بعد الإقلاع بقليل. العلامة الواضحة عند فتحة التعبئة خط دفاع أول ضد هذا الخطأ، فلا تتركها باهتة أو مغطاة. هذا الدرس تعليمي؛ نص اللوحات ومواضعها من دليل طائرتك المعتمد.",
+   "text_en": "Fueling a piston engine with jet fuel is a known error that can stop the engine shortly after takeoff. A clear marking at the filler opening is a first line of defense against this error, so do not leave it faded or covered. This lesson is for education only; the text and locations of the placards come from your aircraft's approved manual."
   },
   {
    "type": "check",
    "q_ar": "في طائرة 172 بعدادات تناظرية لاحظت أن علامة الانزلاق على مؤشر السرعة مقطوعة. ماذا يعني ذلك؟",
-   "a_ar": "يعني أن الزجاج الذي رُسمت عليه الأقواس قد دار، فالأقواس لم تعد تدل على السرعات الصحيحة. يُصحَّح العداد ويُعاد ضبط العلامات قبل الطيران."
+   "q_en": "On a 172 with analog instruments, you notice that the slippage mark on the airspeed indicator is broken. What does that mean?",
+   "a_ar": "يعني أن الزجاج الذي رُسمت عليه الأقواس قد دار، فالأقواس لم تعد تدل على السرعات الصحيحة. يُصحَّح العداد ويُعاد ضبط العلامات قبل الطيران.",
+   "a_en": "It means the glass the arcs are painted on has rotated, so the arcs no longer indicate the correct speeds. The instrument is corrected and the markings are realigned before flight."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الطلاء فوق اللوحات والعلامات أو نسيان إعادتها بعده.\n\nثانياً: كتابة لوحة بديلة بنص تقريبي بدل النص المعتمد.\n\nثالثاً: تركيب معدات بشهادة نوع إضافية دون لوحاتها.\n\nرابعاً: تجاهل علامة انزلاق مقطوعة أو قوس باهت في عداد تناظري."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الطلاء فوق اللوحات والعلامات أو نسيان إعادتها بعده.\n\nثانياً: كتابة لوحة بديلة بنص تقريبي بدل النص المعتمد.\n\nثالثاً: تركيب معدات بشهادة نوع إضافية دون لوحاتها.\n\nرابعاً: تجاهل علامة انزلاق مقطوعة أو قوس باهت في عداد تناظري.",
+   "text_en": "First: painting over placards and markings, or forgetting to restore them afterward.\n\nSecond: making a replacement placard with approximate wording instead of the approved text.\n\nThird: installing equipment under a Supplemental Type Certificate without its placards.\n\nFourth: ignoring a broken slippage mark or a faded arc on an analog instrument."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اللوحات والعلامات جزء من حدود التشغيل المعتمدة: علامات العدادات تُري الطيار حدوده بنظرة، واللوحات تحمل الحدود والتعليمات، والعلامات الخارجية تحمي الطائرة من وقود خاطئ وتعرّف بهويتها. المهندس يفحصها بقائمة من الدليل وملحقاته، ويعيدها بعد كل طلاء أو تعديل حسب البيانات المعتمدة."
+   "heading_en": "Summary",
+   "text": "اللوحات والعلامات جزء من حدود التشغيل المعتمدة: علامات العدادات تُري الطيار حدوده بنظرة، واللوحات تحمل الحدود والتعليمات، والعلامات الخارجية تحمي الطائرة من وقود خاطئ وتعرّف بهويتها. المهندس يفحصها بقائمة من الدليل وملحقاته، ويعيدها بعد كل طلاء أو تعديل حسب البيانات المعتمدة.",
+   "text_en": "Placards and markings are part of the approved operating limitations: instrument markings show the pilot the limits at a glance, placards carry limits and instructions, and exterior markings protect the aircraft from the wrong fuel and identify it. The engineer inspects them with a list from the manual and its supplements, and restores them after every paint job or alteration according to the approved data."
   }
  ],
  "key_terms": [
@@ -125,70 +174,132 @@
   "g1000_displays_gi275",
   "flap_switch_indicator"
  ],
- "cockpit": ["airspeed_tape", "eis_strip", "asi", "tach", "oil_temp_press", "fuel_selector"],
+ "cockpit": [
+  "airspeed_tape",
+  "eis_strip",
+  "asi",
+  "tach",
+  "oil_temp_press",
+  "fuel_selector"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يمثل القوس الأصفر على مؤشر السرعة في 172S؟",
+   "q_en": "What does the yellow arc on the airspeed indicator of the 172S represent?",
    "choices_ar": [
     "مدى تشغيل القلابات الكاملة",
     "مدى التشغيل العادي",
     "مدى الحذر الذي لا يُدخل إلا في هواء هادئ",
     "السرعة الدنيا للانهيار الهوائي"
    ],
+   "choices_en": [
+    "The full-flap operating range",
+    "The normal operating range",
+    "The caution range, to be entered only in smooth air",
+    "The minimum stall speed"
+   ],
    "answer": 2,
-   "explain_ar": "القوس الأبيض لمدى تشغيل القلابات الكاملة (أما القلابات {{fact:flaps.setting_10}} فحدّها {{fact:speed.vfe_10}}، فوق القوس)، والأخضر للتشغيل العادي، والأصفر للحذر في الهواء الهادئ فقط، والخط الأحمر للسرعة التي لا تُتجاوز أبداً."
+   "explain_ar": "القوس الأبيض لمدى تشغيل القلابات الكاملة (أما القلابات {{fact:flaps.setting_10}} فحدّها {{fact:speed.vfe_10}}، فوق القوس)، والأخضر للتشغيل العادي، والأصفر للحذر في الهواء الهادئ فقط، والخط الأحمر للسرعة التي لا تُتجاوز أبداً.",
+   "explain_en": "The white arc is the full-flap operating range (with flaps at {{fact:flaps.setting_10}} the limit is {{fact:speed.vfe_10}}, above the arc), the green is for normal operation, the yellow is for caution in smooth air only, and the red line is the never-exceed speed."
   },
   {
    "q_ar": "لماذا قد تُعدّ لوحة إرشادية مطلوبة ومفقودة عيباً يمنع الطيران؟",
+   "q_en": "Why may a required placard that is missing count as a defect that grounds the aircraft?",
    "choices_ar": [
     "لأن اللوحات تزيد قيمة الطائرة عند البيع",
     "لأن اللوحات المعتمدة جزء من حدود التشغيل، والتشغيل يتطلب الالتزام بها",
     "لأن شركات التأمين وحدها تطلبها",
     "لأنها تحمي الطلاء من الشمس"
    ],
+   "choices_en": [
+    "Because placards raise the aircraft's value when it is sold",
+    "Because approved placards are part of the operating limitations, and operation requires complying with them",
+    "Because only insurance companies require them",
+    "Because they protect the paint from the sun"
+   ],
    "answer": 1,
-   "explain_ar": "اللوحات والعلامات اعتُمدت مع تصميم الطائرة، وفي نموذج FAA تربط الفقرة 91.9 التشغيل بالالتزام بالحدود في الدليل والعلامات واللوحات. السلطة المحلية قد تضع نصاً مختلفاً."
+   "explain_ar": "اللوحات والعلامات اعتُمدت مع تصميم الطائرة، وفي نموذج FAA تربط الفقرة 91.9 التشغيل بالالتزام بالحدود في الدليل والعلامات واللوحات. السلطة المحلية قد تضع نصاً مختلفاً.",
+   "explain_en": "The placards and markings were approved with the aircraft's design, and in the FAA model section 91.9 ties operation to compliance with the limitations in the manual, markings and placards. The local authority may have different wording."
   },
   {
    "q_ar": "ركّبت جهازاً بشهادة نوع إضافية تطلب لوحة جديدة في القمرة. من أين تأخذ نص اللوحة؟",
+   "q_en": "You installed a unit under a Supplemental Type Certificate that requires a new placard in the cockpit. Where do you get the placard's text?",
    "choices_ar": [
     "من وثائق الشهادة الإضافية أو ملحق الدليل المرافق لها",
     "تكتبه بكلماتك ما دام المعنى واضحاً",
     "تنسخه من لوحة في طائرة أخرى بالجهاز نفسه",
     "لا حاجة للوحة إن كان الطيار يعرف الجهاز"
    ],
+   "choices_en": [
+    "From the Supplemental Type Certificate documents or the manual supplement that comes with it",
+    "You write it in your own words as long as the meaning is clear",
+    "You copy it from a placard in another aircraft with the same unit",
+    "No placard is needed if the pilot knows the unit"
+   ],
    "answer": 0,
-   "explain_ar": "نص اللوحة وموضعها جزء من البيانات المعتمدة للتعديل. الطائرة الأخرى قد تكون بتعديل مختلف، والنص المرتجل ليس بيانات معتمدة."
+   "explain_ar": "نص اللوحة وموضعها جزء من البيانات المعتمدة للتعديل. الطائرة الأخرى قد تكون بتعديل مختلف، والنص المرتجل ليس بيانات معتمدة.",
+   "explain_en": "The placard's text and location are part of the approved data for the alteration. The other aircraft may have a different alteration, and improvised text is not approved data."
   },
   {
    "q_ar": "ما فائدة علامة الانزلاق على عداد تناظري أقواسه مرسومة على الزجاج؟",
+   "q_en": "What is the purpose of a slippage mark on an analog instrument whose arcs are painted on the glass?",
    "choices_ar": [
     "تبين حرارة العداد الداخلية",
     "تبين تاريخ آخر معايرة",
     "تبين اتجاه الريح أثناء الإقلاع",
     "تكشف دوران الزجاج الذي يحمل الأقواس عن موضعه الصحيح"
    ],
+   "choices_en": [
+    "It shows the instrument's internal temperature",
+    "It shows the date of the last calibration",
+    "It shows the wind direction during takeoff",
+    "It reveals when the glass carrying the arcs has rotated out of its correct position"
+   ],
    "answer": 3,
-   "explain_ar": "إن دار الزجاج دارت معه الأقواس فصارت تدل على سرعات خاطئة. الخط الممتد من الزجاج إلى العلبة ينقطع حين يدور الزجاج، فيُكتشف العيب بنظرة."
+   "explain_ar": "إن دار الزجاج دارت معه الأقواس فصارت تدل على سرعات خاطئة. الخط الممتد من الزجاج إلى العلبة ينقطع حين يدور الزجاج، فيُكتشف العيب بنظرة.",
+   "explain_en": "If the glass rotates, the arcs rotate with it and indicate the wrong speeds. The line running from the glass onto the case breaks when the glass rotates, so the defect is spotted at a glance."
   },
   {
    "q_ar": "ما أهم وظيفة لعلامة نوع الوقود عند فتحة التعبئة؟",
+   "q_en": "What is the most important function of the fuel type marking at the filler opening?",
    "choices_ar": [
     "تزيين الجناح",
     "منع تزويد المحرك المكبسي بوقود خاطئ مثل الوقود النفاث",
     "تحديد موعد الفحص التالي",
     "تبيين وزن الطائرة الفارغ"
    ],
+   "choices_en": [
+    "Decorating the wing",
+    "Preventing the piston engine from being fueled with the wrong fuel, such as jet fuel",
+    "Setting the date of the next inspection",
+    "Showing the aircraft's empty weight"
+   ],
    "answer": 1,
-   "explain_ar": "عامل الوقود يعتمد على العلامة ليختار النوع والدرجة الصحيحين. الوقود الخطأ قد يوقف المحرك بعد الإقلاع بقليل."
+   "explain_ar": "عامل الوقود يعتمد على العلامة ليختار النوع والدرجة الصحيحين. الوقود الخطأ قد يوقف المحرك بعد الإقلاع بقليل.",
+   "explain_en": "The fueler relies on the marking to choose the correct type and grade. The wrong fuel can stop the engine shortly after takeoff."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "CAP172S", "loc": ""},
-  {"id": "CFR91", "loc": "91.9"},
-  {"id": "P43D", "loc": "(c)"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "CAP172S",
+   "loc": ""
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.9"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

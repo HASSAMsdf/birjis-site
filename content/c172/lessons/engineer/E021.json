@@ -17,37 +17,59 @@
   "أن يطبّق خطوات الرفع والإنزال الآمن: الأرض، والرافعات، والوزن والوقود، والأقفال، والتوازن.",
   "أن يتجنب الأخطاء الشائعة مثل الرفع من نقطة غير مخصصة أو الضغط على المثبت الأفقي."
  ],
+ "objectives_en": [
+  "Distinguish the jack point, the jack pad, the tripod jack, the axle jack, shoring and the tail stand.",
+  "Explain the principles of jacking the whole 172 or a single wheel, without figures or locations from the paid manual.",
+  "Apply the steps for safe raising and lowering: the floor, the jacks, weight and fuel, the locks, and balance.",
+  "Avoid common mistakes such as jacking at a point not intended for it or pushing down on the horizontal stabilizer."
+ ],
  "summary_ar": "كيف تُرفع سيسنا 172 كلها أو عجلة منها وتبقى ثابتة بأمان: نقاط الرفع ووساداتها، وأنواع الرافعات، والإسناد وحامل الذيل، وخطوات الرفع والإنزال، مع التنبيه إلى أن مواقع النقاط في دليل الصيانة المعتمد.",
+ "summary_en": "How the whole Cessna 172, or one of its wheels, is raised and kept steady safely: the jack points and their pads, the types of jacks, shoring and the tail stand, and the steps for raising and lowering, with a reminder that the point locations are in the approved maintenance manual.",
  "body": [
   {
    "type": "text",
    "heading": "طائرة تنزلق عن رافعتها",
-   "text": "من أسوأ ما يحدث في الهنجر أن تنزلق طائرة عن رافعتها. قد تنثني قشرة الجناح، وتنكسر دعامة، ويصاب من تحتها. والسبب في الغالب واحد من ثلاثة: نقطة رفع (Jack point, ATA 07) خاطئة، أو رافعة غير مناسبة، أو رفع غير متوازن.\n\nفصل الرفع والإسناد (Shoring) ATA 07 يجيب عن سؤال بسيط: كيف ترفع الطائرة أو جزءاً منها، وتبقيها ثابتة، ثم تنزلها، دون ضرر لها أو لأحد؟"
+   "heading_en": "An aircraft slipping off its jack",
+   "text": "من أسوأ ما يحدث في الهنجر أن تنزلق طائرة عن رافعتها. قد تنثني قشرة الجناح، وتنكسر دعامة، ويصاب من تحتها. والسبب في الغالب واحد من ثلاثة: نقطة رفع (Jack point, ATA 07) خاطئة، أو رافعة غير مناسبة، أو رفع غير متوازن.\n\nفصل الرفع والإسناد (Shoring) ATA 07 يجيب عن سؤال بسيط: كيف ترفع الطائرة أو جزءاً منها، وتبقيها ثابتة، ثم تنزلها، دون ضرر لها أو لأحد؟",
+   "text_en": "One of the worst things that can happen in a hangar is an aircraft slipping off its jack. The wing skin may buckle, a strut may break, and someone underneath may be hurt. The cause is usually one of three: the wrong jack point (ATA 07), an unsuitable jack, or unbalanced jacking.\n\nThe lifting and shoring chapter, ATA 07, answers a simple question: how do you raise the aircraft or part of it, keep it steady, and then lower it, without damage to it or injury to anyone?"
   },
   {
    "type": "text",
    "heading": "متى نرفع 172؟",
-   "text": "تُرفع الطائرة كلها أو جزء منها لأسباب كثيرة: استبدال إطار أو مكبح، وفحص محامل العجلات، وبعض أعمال الفحص، وخدمة الدعامة الأمامية الممتصة للصدمات التي يذكر دليل المعلومات ضغطها {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية. وقد تُوزن الطائرة أحياناً على خلايا وزن تحت الرافعات، وهذا موضوع الدرس التالي. لكل حالة طريقة في دليل الصيانة."
+   "heading_en": "When do we jack a 172?",
+   "text": "تُرفع الطائرة كلها أو جزء منها لأسباب كثيرة: استبدال إطار أو مكبح، وفحص محامل العجلات، وبعض أعمال الفحص، وخدمة الدعامة الأمامية الممتصة للصدمات التي يذكر دليل المعلومات ضغطها {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية. وقد تُوزن الطائرة أحياناً على خلايا وزن تحت الرافعات، وهذا موضوع الدرس التالي. لكل حالة طريقة في دليل الصيانة.",
+   "text_en": "The whole aircraft or part of it is raised for many reasons: replacing a tire or a brake, inspecting the wheel bearings, some inspection work, and servicing the nose shock strut, whose pressure the Information Manual gives as {{fact:strut.nose_pressure}} with no load on the nose wheel. The aircraft may also sometimes be weighed on load cells under the jacks, which is the subject of the next lesson. Each case has its procedure in the maintenance manual."
   },
   {
    "type": "text",
    "heading": "المصطلحات",
-   "text": "نقطة الرفع موضع في الهيكل صُمم ليحمل وزن الطائرة على رافعة. وكثيراً ما تُركّب عليها وسادة الرفع (Jack pad, ATA 07)، وهي قطعة توزع الحمل وتمسك رأس الرافعة فلا ينزلق.\n\nالرافعة الثلاثية (Tripod jack, ATA 07) ترفع الطائرة كلها من نقاط في الأجنحة أو الجسم، ورافعة المحور (Axle jack, ATA 07) ترفع عجلة واحدة قريباً من الأرض.\n\nأما الإسناد فدعم الهيكل بحوامل حتى يبقى ثابتاً ولا ينحني تحت وزنه أثناء العمل، ومن صوره حامل الذيل (Tail stand, ATA 07). ولا تخلطه بنقطة الإسناد (Datum) في الدرس السابق: تلك مرجع للقياس، لا دعامة."
+   "heading_en": "Terms",
+   "text": "نقطة الرفع موضع في الهيكل صُمم ليحمل وزن الطائرة على رافعة. وكثيراً ما تُركّب عليها وسادة الرفع (Jack pad, ATA 07)، وهي قطعة توزع الحمل وتمسك رأس الرافعة فلا ينزلق.\n\nالرافعة الثلاثية (Tripod jack, ATA 07) ترفع الطائرة كلها من نقاط في الأجنحة أو الجسم، ورافعة المحور (Axle jack, ATA 07) ترفع عجلة واحدة قريباً من الأرض.\n\nأما الإسناد فدعم الهيكل بحوامل حتى يبقى ثابتاً ولا ينحني تحت وزنه أثناء العمل، ومن صوره حامل الذيل (Tail stand, ATA 07). ولا تخلطه بنقطة الإسناد (Datum) في الدرس السابق: تلك مرجع للقياس، لا دعامة.",
+   "text_en": "A jack point is a place in the structure designed to carry the aircraft's weight on a jack. A jack pad (ATA 07) is often installed on it: a fitting that spreads the load and holds the jack head so it does not slip.\n\nA tripod jack (ATA 07) raises the whole aircraft from points in the wings or the fuselage, and an axle jack (ATA 07) raises a single wheel close to the ground.\n\nShoring means supporting the structure with stands so it stays steady and does not bend under its own weight during the work; a tail stand (ATA 07) is one form of it. Do not confuse it with the datum in the previous lesson: that is a measuring reference, not a support."
   },
   {
    "type": "steps",
    "title": "في 172: المبادئ لا المواقع",
+   "title_en": "On the 172: principles, not locations",
    "items": [
     "مواقع نقاط الرفع ووساداتها وطريقة استعمالها في دليل الصيانة المعتمد، وهو وثيقة مدفوعة، فلا ننقلها هنا.",
     "لرفع الطائرة كلها تُستعمل نقاط الرفع المخصصة فقط، مع إسناد الذيل أو تثقيله حسب الدليل حتى لا تميل الطائرة.",
     "لرفع عجلة رئيسية واحدة تُستعمل النقطة أو الأداة التي يحددها الدليل، لا غطاء العجلة ولا المكبح ولا أي موضع «يبدو قوياً».",
     "لرفع العجلة الأمامية قد يسمح الدليل بخفض الذيل بالضغط عند حاجز في مخروط الذيل أو بتثقيله؛ لا تضغط أبداً على المثبت الأفقي (Horizontal stabilizer) أو دفة الارتفاع.",
     "ثبّت العجلات التي تبقى على الأرض بحواجز العجلات قبل رفع أي عجلة."
+   ],
+   "items_en": [
+    "The locations of the jack points and their pads, and how to use them, are in the approved maintenance manual, which is a paid document, so we do not reproduce them here.",
+    "To raise the whole aircraft, only the designated jack points are used, with the tail supported or weighted as the manual directs so the aircraft does not tip.",
+    "To raise a single main wheel, use the point or tool the manual specifies, not the wheel fairing, the brake, or any place that \"looks strong.\"",
+    "To raise the nose wheel, the manual may allow lowering the tail by pressing down at a bulkhead in the tailcone or by weighting it; never push down on the horizontal stabilizer or the elevator.",
+    "Secure the wheels that stay on the ground with wheel chocks before raising any wheel."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته وجهاز الهبوط وحاجز مخروط الذيل والمثبت الأفقي الذي لا يُضغط عليه",
+   "label_en": "Show on the aircraft: the wing and its strut, the landing gear, the tailcone bulkhead, and the horizontal stabilizer that must not be pushed on",
    "parts": [
     "wing",
     "wing_strut",
@@ -62,6 +84,7 @@
   {
    "type": "steps",
    "title": "قبل الرفع وأثناءه وبعده",
+   "title_en": "Before, during and after jacking",
    "items": [
     "اختر أرضاً مستوية صلبة، ويفضّل داخل الهنجر بعيداً عن الريح.",
     "افحص الرافعات: حالتها، وتسرب سائلها، وأقفال الأمان، وأن قدرتها المقننة تفوق الحمل عليها. للمقارنة، أقصى وزن لطائرة 172S على الأرض حسب دليل المعلومات {{fact:weight.ramp}}، والحمل على كل رافعة جزء منه.",
@@ -70,33 +93,52 @@
     "ركّب الوسائد، وضع الرافعات تماماً تحت النقاط، وارفع ببطء وبالتساوي والطائرة أفقية.",
     "أحكم حلقة الأمان أو صامولة القفل في كل رافعة كلما ارتفعت، ولا ترفع أعلى مما يلزم.",
     "عند الإنزال: أخلِ ما تحت الطائرة، وحرّر الأقفال، وأنزل ببطء وبالتساوي حتى تستقر العجلات، ثم أزل الوسائد."
+   ],
+   "items_en": [
+    "Choose a firm, level floor, preferably inside the hangar and out of the wind.",
+    "Inspect the jacks: their condition, fluid leaks, the safety locks, and that their rated capacity exceeds the load on them. For comparison, the maximum ramp weight of a 172S according to the Information Manual is {{fact:weight.ramp}}, and the load on each jack is a share of it.",
+    "Know the weight and fuel condition: fuel changes the weight and the center of gravity position, and the manual may set a limit on it or require defueling.",
+    "Get everyone out of the aircraft, and remove anything that could fall or get in the way.",
+    "Install the pads, place the jacks exactly under the points, and raise slowly and evenly with the aircraft level.",
+    "Tighten the safety collar or lock nut on each jack as it rises, and do not raise higher than necessary.",
+    "When lowering: clear the area under the aircraft, release the locks, and lower slowly and evenly until the wheels settle, then remove the pads."
    ]
   },
   {
    "type": "text",
    "heading": "الرفع العلوي",
-   "text": "في حالات نادرة، مثل استرداد طائرة بعد حادث، تُرفع الطائرة برافعة علوية وحبال (Hoisting). هذا عمل يحدده دليل الصيانة وإجراءات الاسترداد، لأن الحبال في المكان الخطأ قد تضيف ضرراً جديداً فوق ضرر الحادث، وقد تُتلف أدلة يحتاجها التحقيق."
+   "heading_en": "Hoisting",
+   "text": "في حالات نادرة، مثل استرداد طائرة بعد حادث، تُرفع الطائرة برافعة علوية وحبال (Hoisting). هذا عمل يحدده دليل الصيانة وإجراءات الاسترداد، لأن الحبال في المكان الخطأ قد تضيف ضرراً جديداً فوق ضرر الحادث، وقد تُتلف أدلة يحتاجها التحقيق.",
+   "text_en": "In rare cases, such as recovering an aircraft after an accident, the aircraft is lifted with an overhead hoist and slings (hoisting). This work is governed by the maintenance manual and the recovery procedures, because slings in the wrong place may add new damage on top of the accident damage, and may destroy evidence the investigation needs."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تثق برافعة دون قفل",
-   "text": "الرافعة الهيدروليكية قد تهبط ببطء دون أن تلاحظ. لا تعمل تحت طائرة مرفوعة إلا والأقفال محكمة، ولا تترك طائرة على الرافعات في ريح أو دون مراقبة إلا بإسناد يسمح به الدليل. ولا يدخل أحد الطائرة وهي مرفوعة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع الرافعة."
+   "title_en": "Never trust a jack without a lock",
+   "text": "الرافعة الهيدروليكية قد تهبط ببطء دون أن تلاحظ. لا تعمل تحت طائرة مرفوعة إلا والأقفال محكمة، ولا تترك طائرة على الرافعات في ريح أو دون مراقبة إلا بإسناد يسمح به الدليل. ولا يدخل أحد الطائرة وهي مرفوعة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع الرافعة.",
+   "text_en": "A hydraulic jack can creep down slowly without you noticing. Do not work under a raised aircraft unless the locks are secured, and do not leave an aircraft on jacks in wind or unattended unless it has shoring that the manual allows. No one enters the aircraft while it is raised. This lesson is for education only; follow the maintenance manual and the jack manufacturer's instructions."
   },
   {
    "type": "check",
    "q_ar": "زميلك يريد رفع مقدمة 172 بدفع المثبت الأفقي إلى الأسفل لأنه «أسهل». ماذا تقول له؟",
-   "a_ar": "لا. المثبت الأفقي ودفة الارتفاع لم يُصمما لحمل هذا الوزن، وقد ينثنيان أو تتضرر وصلاتهما. نستعمل الطريقة التي يحددها الدليل، مثل الضغط عند حاجز في مخروط الذيل أو التثقيل، أو الرافعة المناسبة."
+   "q_en": "A colleague wants to raise the nose of a 172 by pushing the horizontal stabilizer down because it is \"easier.\" What do you tell him?",
+   "a_ar": "لا. المثبت الأفقي ودفة الارتفاع لم يُصمما لحمل هذا الوزن، وقد ينثنيان أو تتضرر وصلاتهما. نستعمل الطريقة التي يحددها الدليل، مثل الضغط عند حاجز في مخروط الذيل أو التثقيل، أو الرافعة المناسبة.",
+   "a_en": "No. The horizontal stabilizer and the elevator were not designed to carry this weight, and they may bend or their attachments may be damaged. We use the method the manual specifies, such as pressing down at a bulkhead in the tailcone or weighting the tail, or the proper jack."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الرفع من موضع «يبدو قوياً» بدل نقطة الرفع المخصصة.\n\nثانياً: رفع جانب واحد كثيراً قبل الآخر فتميل الطائرة وتنزلق عن الوسادة.\n\nثالثاً: نسيان قفل الأمان، أو العمل تحت الطائرة قبل إحكامه.\n\nرابعاً: تجاهل الوقود في الخزانات، فيتغير مركز الثقل (Center of gravity) وتميل الطائرة إلى الخلف."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الرفع من موضع «يبدو قوياً» بدل نقطة الرفع المخصصة.\n\nثانياً: رفع جانب واحد كثيراً قبل الآخر فتميل الطائرة وتنزلق عن الوسادة.\n\nثالثاً: نسيان قفل الأمان، أو العمل تحت الطائرة قبل إحكامه.\n\nرابعاً: تجاهل الوقود في الخزانات، فيتغير مركز الثقل (Center of gravity) وتميل الطائرة إلى الخلف.",
+   "text_en": "First: jacking at a place that \"looks strong\" instead of the designated jack point.\n\nSecond: raising one side much more than the other, so the aircraft tilts and slips off the pad.\n\nThird: forgetting the safety lock, or working under the aircraft before it is secured.\n\nFourth: ignoring the fuel in the tanks, so the center of gravity shifts and the aircraft tips backward."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الرفع الآمن يقوم على ثلاثة: النقطة الصحيحة بالوسادة الصحيحة، والرافعة المناسبة بقفلها، والرفع والإنزال المتوازنان على أرض مستوية مع إسناد الذيل حين يلزم. المواقع والطرق التفصيلية لطائرة 172 في دليل الصيانة المعتمد، والمبادئ واحدة في كل طائرة."
+   "heading_en": "Summary",
+   "text": "الرفع الآمن يقوم على ثلاثة: النقطة الصحيحة بالوسادة الصحيحة، والرافعة المناسبة بقفلها، والرفع والإنزال المتوازنان على أرض مستوية مع إسناد الذيل حين يلزم. المواقع والطرق التفصيلية لطائرة 172 في دليل الصيانة المعتمد، والمبادئ واحدة في كل طائرة.",
+   "text_en": "Safe jacking rests on three things: the right point with the right pad, the proper jack with its lock, and balanced raising and lowering on a level floor, with the tail supported when needed. The detailed locations and procedures for the 172 are in the approved maintenance manual, and the principles are the same on every aircraft."
   }
  ],
  "key_terms": [
@@ -132,58 +174,98 @@
  "quiz": [
   {
    "q_ar": "ما وظيفة وسادة الرفع؟",
+   "q_en": "What is the purpose of a jack pad?",
    "choices_ar": [
     "قياس وزن الطائرة",
     "توزيع الحمل على نقطة الرفع وإمساك رأس الرافعة فلا ينزلق",
     "تخفيف ضغط الإطار",
     "تثبيت الطائرة بالأرض في الريح"
    ],
+   "choices_en": [
+    "To measure the aircraft's weight",
+    "To spread the load on the jack point and hold the jack head so it does not slip",
+    "To reduce tire pressure",
+    "To tie the aircraft down in the wind"
+   ],
    "answer": 1,
-   "explain_ar": "الوسادة تُركّب على نقطة الرفع المصممة، فتوزع الحمل على الهيكل وتعطي رأس الرافعة موضعاً ثابتاً."
+   "explain_ar": "الوسادة تُركّب على نقطة الرفع المصممة، فتوزع الحمل على الهيكل وتعطي رأس الرافعة موضعاً ثابتاً.",
+   "explain_en": "The pad is installed on the designed jack point, so it spreads the load into the structure and gives the jack head a steady seat."
   },
   {
    "q_ar": "عند رفع 172 كلها من نقاط الرفع، لماذا قد يطلب الدليل إسناد الذيل أو تثقيله؟",
+   "q_en": "When the whole 172 is raised on its jack points, why may the manual require supporting or weighting the tail?",
    "choices_ar": [
     "لزيادة ضغط الدعامة الأمامية",
     "لتسهيل فتح غطاء المحرك",
     "حتى لا تميل الطائرة حول نقاط الرفع إذا تغير توزيع الوزن",
     "لأن الذيل يحتاج تبريداً"
    ],
+   "choices_en": [
+    "To increase the nose strut pressure",
+    "To make opening the engine cowling easier",
+    "So the aircraft does not tip about the jack points if the weight distribution changes",
+    "Because the tail needs cooling"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة المرفوعة تتوازن على نقاط قليلة، وتغير الوزن أو الوقود أو حركة شخص قد يميلها. إسناد الذيل أو تثقيله يمنع الميل."
+   "explain_ar": "الطائرة المرفوعة تتوازن على نقاط قليلة، وتغير الوزن أو الوقود أو حركة شخص قد يميلها. إسناد الذيل أو تثقيله يمنع الميل.",
+   "explain_en": "A raised aircraft balances on a few points, and a change in weight or fuel, or a person moving, may tip it. Supporting or weighting the tail prevents tipping."
   },
   {
    "q_ar": "لماذا تُحكم حلقة الأمان أو صامولة القفل في الرافعة كلما ارتفعت؟",
+   "q_en": "Why is the safety collar or lock nut on the jack tightened as it rises?",
    "choices_ar": [
     "حتى تحمل الرافعة الحمل ميكانيكياً لو فقدت ضغطها الهيدروليكي",
     "لزيادة سرعة الرفع",
     "لتقليل وزن الطائرة",
     "لأنها تقيس ارتفاع الطائرة"
    ],
+   "choices_en": [
+    "So the jack carries the load mechanically if it loses its hydraulic pressure",
+    "To raise the aircraft faster",
+    "To reduce the aircraft's weight",
+    "Because it measures the aircraft's height"
+   ],
    "answer": 0,
-   "explain_ar": "الرافعة الهيدروليكية قد تهبط ببطء بتسرب داخلي. القفل الميكانيكي المُحكم يمنع الطائرة من النزول المفاجئ."
+   "explain_ar": "الرافعة الهيدروليكية قد تهبط ببطء بتسرب داخلي. القفل الميكانيكي المُحكم يمنع الطائرة من النزول المفاجئ.",
+   "explain_en": "A hydraulic jack can creep down slowly through an internal leak. A secured mechanical lock keeps the aircraft from dropping suddenly."
   },
   {
    "q_ar": "ما الفرق بين الإسناد (Shoring) ونقطة الإسناد (Datum)؟",
+   "q_en": "What is the difference between shoring and the datum?",
    "choices_ar": [
     "لا فرق، هما اسمان لشيء واحد",
     "الإسناد مرجع للقياس، ونقطة الإسناد حامل للذيل",
     "كلاهما رافعة للعجلة الأمامية",
     "الإسناد دعم الهيكل بحوامل أثناء العمل، ونقطة الإسناد مرجع تُقاس منه المسافات"
    ],
+   "choices_en": [
+    "There is no difference; they are two names for the same thing",
+    "Shoring is a measuring reference, and the datum is a tail stand",
+    "Both are jacks for the nose wheel",
+    "Shoring is supporting the structure with stands during work, and the datum is a reference from which distances are measured"
+   ],
    "answer": 3,
-   "explain_ar": "التشابه لفظي فقط: الإسناد في فصل ATA 07 دعم مادي للهيكل، ونقطة الإسناد في حسابات الوزن والاتزان مستوى وهمي للقياس."
+   "explain_ar": "التشابه لفظي فقط: الإسناد في فصل ATA 07 دعم مادي للهيكل، ونقطة الإسناد في حسابات الوزن والاتزان مستوى وهمي للقياس.",
+   "explain_en": "The two terms only sound alike in Arabic: shoring in chapter ATA 07 is physical support for the structure, and the datum in weight and balance calculations is an imaginary plane for measuring."
   },
   {
    "q_ar": "تختار رافعة لعجلة رئيسية في 172S. أي معيار صحيح؟",
+   "q_en": "You are choosing a jack for a main wheel on a 172S. Which criterion is correct?",
    "choices_ar": [
     "أي رافعة تصل إلى الارتفاع المطلوب",
     "أن تفوق قدرتها المقننة الحمل الواقع عليها، مع أداة أو نقطة الرفع التي يحددها الدليل",
     "أن تكون أخف رافعة في الهنجر",
     "أن توضع تحت المكبح لأنه أقرب نقطة"
    ],
+   "choices_en": [
+    "Any jack that reaches the required height",
+    "Its rated capacity must exceed the load on it, used with the tool or jack point the manual specifies",
+    "It must be the lightest jack in the hangar",
+    "It is placed under the brake because that is the closest point"
+   ],
    "answer": 1,
-   "explain_ar": "القدرة المقننة يجب أن تفوق الحمل، والنقطة تحددها وثائق الصيانة. المكبح وغطاء العجلة ليسا نقطتي رفع."
+   "explain_ar": "القدرة المقننة يجب أن تفوق الحمل، والنقطة تحددها وثائق الصيانة. المكبح وغطاء العجلة ليسا نقطتي رفع.",
+   "explain_en": "The rated capacity must exceed the load, and the point is specified by the maintenance documents. The brake and the wheel fairing are not jack points."
   }
  ],
  "sources": [

@@ -17,26 +17,40 @@
   "أن يعدّد مخاطر التخزين: الرطوبة والتآكل الداخلي، والإطارات، والبطارية، والأعشاش والحشرات.",
   "أن يطبّق خطوات إعادة طائرة مخزنة إلى الخدمة دون أن ينسى غطاءً أو سدادة."
  ],
+ "objectives_en": [
+  "Explain the requirements for parking a Cessna 172 and tying it down in wind, and when the parking brake is not set.",
+  "Distinguish between short-term parking, flyable storage, and long-term engine preservation.",
+  "List the hazards of storage: moisture and internal corrosion, the tires, the battery, and nests and insects.",
+  "Apply the steps for returning a stored aircraft to service without forgetting a cover or a plug."
+ ],
  "summary_ar": "كيف تُوقَف سيسنا 172 وتُربط بالأرض في الريح، وما الفرق بين الإيقاف والتخزين الجاهز للطيران وحفظ المحرك، وما الذي يضر الطائرة المخزنة، وكيف تُعاد إلى الخدمة بعد التخزين خطوة خطوة.",
+ "summary_en": "How a Cessna 172 is parked and tied down in wind, the difference between parking, flyable storage and engine preservation, what harms a stored aircraft, and how it is returned to service after storage, step by step.",
  "body": [
   {
    "type": "text",
    "heading": "ليلة عاصفة وطائرة واقفة",
-   "text": "طائرة خفيفة عالية الجناح مثل 172 قد تطير وهي واقفة: ريح قوية تحت الجناح تولد قوة رفع تكفي لقلبها إن لم تكن مربوطة. وفي الطرف الآخر طائرة بقيت في زاوية الهنجر أشهراً، ثم أراد مالكها أن يطير بها غداً، فوجد عشاً في غطاء المحرك وماءً في الوقود وصدأً على جدران الأسطوانات.\n\nفصل الإيقاف والتخزين ATA 10 يغطي الحالتين: كيف تحمي طائرة واقفة لساعات أو أيام، وكيف تحفظها لمدة أطول ثم تعيدها إلى الخدمة."
+   "heading_en": "A stormy night and a parked aircraft",
+   "text": "طائرة خفيفة عالية الجناح مثل 172 قد تطير وهي واقفة: ريح قوية تحت الجناح تولد قوة رفع تكفي لقلبها إن لم تكن مربوطة. وفي الطرف الآخر طائرة بقيت في زاوية الهنجر أشهراً، ثم أراد مالكها أن يطير بها غداً، فوجد عشاً في غطاء المحرك وماءً في الوقود وصدأً على جدران الأسطوانات.\n\nفصل الإيقاف والتخزين ATA 10 يغطي الحالتين: كيف تحمي طائرة واقفة لساعات أو أيام، وكيف تحفظها لمدة أطول ثم تعيدها إلى الخدمة.",
+   "text_en": "A light high-wing aircraft like the 172 can fly while parked: strong wind under the wing produces enough lift to flip it over if it is not tied down. At the other extreme is an aircraft that sat in a corner of the hangar for months, and then its owner wanted to fly it the next day, only to find a nest in the engine cowling, water in the fuel and rust on the cylinder walls.\n\nThe parking and storage chapter, ATA 10, covers both cases: how to protect an aircraft parked for hours or days, and how to preserve it for longer and then return it to service."
   },
   {
    "type": "text",
    "heading": "الإيقاف",
-   "text": "للإيقاف القصير: وجّه الطائرة نحو الريح إن أمكن، وضع حواجز العجلة (Wheel chock) أمام العجلات وخلفها، وركّب قفل أدوات التحكم (Control lock, ATA 27) حتى لا تضرب الريح أسطح التحكم وتضر وصلاتها.\n\nوفرامل الوقوف مفيدة، لكن دليل المعلومات ينبّه إلى حالتين لا تُضبط فيهما: حين تكون الفرامل ساخنة جداً بعد استعمال شديد، وفي الطقس البارد حين قد تتجمد الرطوبة المتجمعة في المكابح فتعلقها. في هاتين الحالتين اعتمد على الحواجز والربط."
+   "heading_en": "Parking",
+   "text": "للإيقاف القصير: وجّه الطائرة نحو الريح إن أمكن، وضع حواجز العجلة (Wheel chock) أمام العجلات وخلفها، وركّب قفل أدوات التحكم (Control lock, ATA 27) حتى لا تضرب الريح أسطح التحكم وتضر وصلاتها.\n\nوفرامل الوقوف مفيدة، لكن دليل المعلومات ينبّه إلى حالتين لا تُضبط فيهما: حين تكون الفرامل ساخنة جداً بعد استعمال شديد، وفي الطقس البارد حين قد تتجمد الرطوبة المتجمعة في المكابح فتعلقها. في هاتين الحالتين اعتمد على الحواجز والربط.",
+   "text_en": "For short-term parking: head the aircraft into the wind if possible, place wheel chocks in front of and behind the wheels, and install the control lock (ATA 27) so the wind does not slam the control surfaces and damage their linkages.\n\nThe parking brake is useful, but the Information Manual warns of two cases in which it is not set: when the brakes are very hot after heavy use, and in cold weather when moisture collected in the brakes may freeze and lock them. In these two cases, rely on the chocks and the tie-downs."
   },
   {
    "type": "text",
    "heading": "الربط بالأرض",
-   "text": "الربط بالأرض (Tie-down, ATA 10) يثبّت الطائرة بحبال أو سلاسل إلى حلقات مثبتة في الساحة. في 172 تُربط الحبال إلى نقاط الربط التي يحددها الدليل تحت الجناحين وفي الذيل، وقد يذكر الدليل نقطة عند الأنف أيضاً. استعمل حبالاً أو سلاسل بقوة الشد التي يطلبها الدليل، وعقداً لا تنفلت.\n\nاترك في الحبل ارتخاءً قليلاً إن كان من نوع ينكمش إذا ابتل، وإلا شدّ الطائرة إلى الأسفل بقوة حين يبتل. ثم ركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) على الزعنفة والدفة، وغطاء أنبوب بيتو (Pitot tube)، وأغطية مداخل الهواء في غطاء المحرك إن وُجدت.\n\nوإن كانت العاصفة متوقعة فالهنجر أفضل من أي ربط."
+   "heading_en": "Tie-down",
+   "text": "الربط بالأرض (Tie-down, ATA 10) يثبّت الطائرة بحبال أو سلاسل إلى حلقات مثبتة في الساحة. في 172 تُربط الحبال إلى نقاط الربط التي يحددها الدليل تحت الجناحين وفي الذيل، وقد يذكر الدليل نقطة عند الأنف أيضاً. استعمل حبالاً أو سلاسل بقوة الشد التي يطلبها الدليل، وعقداً لا تنفلت.\n\nاترك في الحبل ارتخاءً قليلاً إن كان من نوع ينكمش إذا ابتل، وإلا شدّ الطائرة إلى الأسفل بقوة حين يبتل. ثم ركّب قفل دفة الاتجاه ضد الريح (Rudder gust lock, ATA 10) على الزعنفة والدفة، وغطاء أنبوب بيتو (Pitot tube)، وأغطية مداخل الهواء في غطاء المحرك إن وُجدت.\n\nوإن كانت العاصفة متوقعة فالهنجر أفضل من أي ربط.",
+   "text_en": "Tie-down (ATA 10) secures the aircraft with ropes or chains to rings anchored in the ramp. On the 172 the ropes are tied to the tie-down points the manual specifies under the two wings and at the tail, and the manual may also mention a point at the nose. Use ropes or chains with the tensile strength the manual requires, and knots that will not slip loose.\n\nLeave a little slack in the rope if it is a type that shrinks when wet; otherwise it pulls the aircraft down hard when it gets wet. Then install the rudder gust lock (ATA 10) on the fin and rudder, the pitot tube cover, and the covers for the air inlets in the engine cowling if there are any.\n\nIf a storm is expected, a hangar is better than any tie-down."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة الجناح وقفل أدوات التحكم وأنبوب بيتو وخط تهوية الوقود وغطاء المحرك، وكلها تحتاج حماية أثناء الإيقاف والتخزين",
+   "label_en": "Show on the aircraft: the wing strut, the control lock, the pitot tube, the fuel vent line and the engine cowling, all of which need protection during parking and storage",
    "parts": [
     "wing_strut",
     "control_lock",
@@ -50,28 +64,41 @@
   {
    "type": "text",
    "heading": "التخزين: ما الذي يضر الطائرة الواقفة؟",
-   "text": "المحرك الذي لا يعمل يفقد طبقة الزيت عن جدرانه الداخلية تدريجياً، والرطوبة في الهواء تتكثف داخله فيبدأ التآكل (Corrosion, ATA 51) على جدران الأسطوانات وعمود الكامات. ويرى صانع المحرك أن تشغيله على الأرض لا يغني عن الطيران، لأنه قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء، فيزيد التكثف بدل أن يقلله.\n\nوالإطارات تتشوه في الموضع الذي تقف عليه، والبطارية تفرغ ذاتياً، والطيور والحشرات تبني أعشاشها في غطاء المحرك وأنبوب بيتو وفتحات تهوية الوقود.\n\nلذلك تميّز أدلة الطائرة والمحرك بين مستويات: التخزين الجاهز للطيران (Flyable storage, ATA 10) لفترات قصيرة تبقى فيها الطائرة صالحة للاستعمال مع عناية دورية، والتخزين المؤقت أو الطويل الذي يتطلب حفظ المحرك (Engine preservation, ATA 10). مدد كل مستوى وإجراءاته في دليل طائرتك ودليل المحرك، لا في هذا الدرس."
+   "heading_en": "Storage: what harms a parked aircraft?",
+   "text": "المحرك الذي لا يعمل يفقد طبقة الزيت عن جدرانه الداخلية تدريجياً، والرطوبة في الهواء تتكثف داخله فيبدأ التآكل (Corrosion, ATA 51) على جدران الأسطوانات وعمود الكامات. ويرى صانع المحرك أن تشغيله على الأرض لا يغني عن الطيران، لأنه قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء، فيزيد التكثف بدل أن يقلله.\n\nوالإطارات تتشوه في الموضع الذي تقف عليه، والبطارية تفرغ ذاتياً، والطيور والحشرات تبني أعشاشها في غطاء المحرك وأنبوب بيتو وفتحات تهوية الوقود.\n\nلذلك تميّز أدلة الطائرة والمحرك بين مستويات: التخزين الجاهز للطيران (Flyable storage, ATA 10) لفترات قصيرة تبقى فيها الطائرة صالحة للاستعمال مع عناية دورية، والتخزين المؤقت أو الطويل الذي يتطلب حفظ المحرك (Engine preservation, ATA 10). مدد كل مستوى وإجراءاته في دليل طائرتك ودليل المحرك، لا في هذا الدرس.",
+   "text_en": "An engine that is not run gradually loses the oil film on its internal walls, and moisture in the air condenses inside it, so corrosion (ATA 51) starts on the cylinder walls and the camshaft. The engine manufacturer holds that running it on the ground is no substitute for flying, because it may not raise the oil temperature enough to evaporate the water, so condensation increases instead of decreasing.\n\nThe tires deform at the spot they rest on, the battery self-discharges, and birds and insects build nests in the engine cowling, the pitot tube and the fuel vents.\n\nThat is why the aircraft and engine manuals distinguish between levels: flyable storage (ATA 10) for short periods during which the aircraft stays usable with periodic care, and temporary or long-term storage, which requires engine preservation (ATA 10). The durations and procedures for each level are in your aircraft's manual and the engine manual, not in this lesson."
   },
   {
    "type": "steps",
    "title": "مبادئ التخزين الطويل",
+   "title_en": "Principles of long-term storage",
    "items": [
     "احفظ المحرك حسب منشورات صانعه: زيت حافظ، وسدادات التجفيف (Desiccant plug, ATA 10) مكان شمعات الإشعال، وإغلاق فتحات السحب والعادم.",
     "علّق بطاقة واضحة في القمرة وعلى المروحة تقول إن المحرك محفوظ، ولا يُشغَّل.",
     "املأ الخزانات أو فرّغها حسب ما يطلبه الدليل، لأن الفراغ في الخزان يسمح بتكثف الماء.",
     "انزع البطارية أو حافظ على شحنها، وغطِّ الفتحات كلها، ودوّن كل غطاء وسدادة في قائمة.",
     "حرّك الطائرة دورياً أو ارفعها عن الإطارات حسب الدليل، وافحصها بحثاً عن التآكل خاصة في الأجواء الرطبة أو قرب البحر."
+   ],
+   "items_en": [
+    "Preserve the engine according to its manufacturer's publications: preservative oil, desiccant plugs (ATA 10) in place of the spark plugs, and sealing of the intake and exhaust openings.",
+    "Hang a clear tag in the cockpit and on the propeller stating that the engine is preserved and must not be started.",
+    "Fill or drain the tanks as the manual requires, because empty space in a tank allows water to condense.",
+    "Remove the battery or keep it charged, cover all the openings, and record every cover and plug on a list.",
+    "Move the aircraft periodically or raise it off its tires as the manual directs, and inspect it for corrosion, especially in humid climates or near the sea."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المروحة لا تعرف أن المحرك متوقف",
-   "text": "إذا انقطع سلك التأريض في المغناطيس (Magneto) صار المغناطيس «حياً» حتى ومفتاح الإشعال مطفأ، وتدوير المروحة باليد قد يشغّل المحرك. أثناء التخزين والفحص تعامل مع المروحة دائماً كأنها قد تدور، ولا تقف في مسارها. هذا الدرس تعليمي؛ اتبع دليل طائرتك ومنشورات صانع المحرك."
+   "title_en": "The propeller does not know the engine is off",
+   "text": "إذا انقطع سلك التأريض في المغناطيس (Magneto) صار المغناطيس «حياً» حتى ومفتاح الإشعال مطفأ، وتدوير المروحة باليد قد يشغّل المحرك. أثناء التخزين والفحص تعامل مع المروحة دائماً كأنها قد تدور، ولا تقف في مسارها. هذا الدرس تعليمي؛ اتبع دليل طائرتك ومنشورات صانع المحرك.",
+   "text_en": "If the ground wire in a magneto breaks, the magneto becomes \"hot\" even with the ignition switch off, and turning the propeller by hand may start the engine. During storage and inspection, always treat the propeller as if it could turn, and do not stand in its arc. This lesson is for education only; follow your aircraft's manual and the engine manufacturer's publications."
   },
   {
    "type": "steps",
    "title": "الإعادة إلى الخدمة بعد التخزين",
+   "title_en": "Return to service after storage",
    "items": [
     "أزل كل الأغطية والسدادات والبطاقات، وطابقها مع القائمة حتى لا يبقى غطاء على أنبوب بيتو أو فتحة ساكنة.",
     "افحص غطاء المحرك وصندوق الهواء وأنبوب بيتو وفتحات تهوية الوقود بحثاً عن أعشاش وحشرات.",
@@ -81,11 +108,22 @@
     "اشحن البطارية أو ركّبها، وتحقق من حرية أسطح التحكم ومن خلو الطائرة من التآكل.",
     "راجع السجلات: هل انقضى الفحص السنوي (Annual inspection)، وهو مطلوب كل {{fact:reg.annual_months}} حسب 14 CFR 91.409 في نموذج FAA، أو أي فحص أو توجيه آخر أثناء التخزين؟",
     "شغّل المحرك تجريبياً وافحص التسريبات، ثم سجّل العمل في سجل الصيانة ووقّع الإعادة إلى الخدمة (Return to service) إن كنت مخولاً بذلك."
+   ],
+   "items_en": [
+    "Remove all the covers, plugs and tags, and check them off against the list so no cover is left on the pitot tube or a static port.",
+    "Inspect the engine cowling, the air box, the pitot tube and the fuel vents for nests and insects.",
+    "De-preserve the engine according to its manufacturer's publications: the desiccant plugs, the spark plugs, and the preservative oil followed by fresh oil.",
+    "Drain fuel samples from all the drain points until the fuel is free of water and contaminants.",
+    "Service the tires: main {{fact:tire.main_pressure}} and nose {{fact:tire.nose_pressure}} according to the Information Manual, and inspect the nose strut and the brakes.",
+    "Charge or install the battery, and check that the control surfaces move freely and that the aircraft is free of corrosion.",
+    "Review the records: has the annual inspection, required every {{fact:reg.annual_months}} under 14 CFR 91.409 in the FAA model, or any other inspection or directive, come due during storage?",
+    "Do an engine test run and check for leaks, then record the work in the maintenance record and sign the return to service if you are authorized to do so."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف ومفتاح الإشعال اللذين تراجعهما قبل تحريك طائرة مخزنة أو تشغيلها",
+   "label_en": "Show in the cockpit: the parking brake and the ignition switch, which you check before moving or starting a stored aircraft",
    "panel": "nxi",
    "hotspots": [
     "parking_brake",
@@ -95,17 +133,23 @@
   {
    "type": "check",
    "q_ar": "طائرة بقيت في الساحة أسابيع في جو رطب، وكان المالك يشغّل محركها على الأرض بضع دقائق كل فترة. هل هذا يحميه؟",
-   "a_ar": "لا يكفي، وقد يضر. التشغيل القصير على الأرض قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء المتكثف، فيبقى الماء داخل المحرك. الأفضل الطيران المنتظم أو حفظ المحرك حسب منشورات صانعه."
+   "q_en": "An aircraft sat on the ramp for weeks in humid weather, and the owner ran its engine on the ground for a few minutes every so often. Does this protect it?",
+   "a_ar": "لا يكفي، وقد يضر. التشغيل القصير على الأرض قد لا يرفع حرارة الزيت بما يكفي لتبخير الماء المتكثف، فيبقى الماء داخل المحرك. الأفضل الطيران المنتظم أو حفظ المحرك حسب منشورات صانعه.",
+   "a_en": "It is not enough, and it may do harm. A short ground run may not raise the oil temperature enough to evaporate the condensed water, so the water stays inside the engine. Better is regular flying or preserving the engine according to its manufacturer's publications."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: ضبط فرامل الوقوف وهي ساخنة أو في برد قد يجمدها.\n\nثانياً: ربط الطائرة بحبال مشدودة جداً أو بعقد تنفلت.\n\nثالثاً: نسيان غطاء أنبوب بيتو أو سدادة في فتحة بعد التخزين.\n\nرابعاً: الاكتفاء بتشغيل المحرك على الأرض بدل الطيران أو الحفظ الصحيح.\n\nخامساً: إعادة الطائرة للطيران دون صرف عينات الوقود أو مراجعة مواعيد الفحوص."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: ضبط فرامل الوقوف وهي ساخنة أو في برد قد يجمدها.\n\nثانياً: ربط الطائرة بحبال مشدودة جداً أو بعقد تنفلت.\n\nثالثاً: نسيان غطاء أنبوب بيتو أو سدادة في فتحة بعد التخزين.\n\nرابعاً: الاكتفاء بتشغيل المحرك على الأرض بدل الطيران أو الحفظ الصحيح.\n\nخامساً: إعادة الطائرة للطيران دون صرف عينات الوقود أو مراجعة مواعيد الفحوص.",
+   "text_en": "First: setting the parking brake while the brakes are hot, or in cold that may freeze them.\n\nSecond: tying the aircraft down with ropes pulled too tight or with knots that slip loose.\n\nThird: forgetting the pitot tube cover or a plug in an opening after storage.\n\nFourth: settling for ground runs of the engine instead of flying or proper preservation.\n\nFifth: returning the aircraft to flight without draining fuel samples or reviewing the inspection due dates."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الطائرة الواقفة تحتاج حواجز وقفلاً للتحكم، والطائرة المعرضة للريح تحتاج ربطاً صحيحاً وأقفالاً وأغطية. والتخزين الأطول له مستويات يحددها دليل الطائرة ودليل المحرك، وأخطر أعدائه الرطوبة داخل المحرك. وعند الإعادة إلى الخدمة (Approval for return to service) تُزال كل الأغطية بقائمة، ويُفحص الوقود والإطارات والبطارية والسجلات، قبل أي تشغيل أو طيران."
+   "heading_en": "Summary",
+   "text": "الطائرة الواقفة تحتاج حواجز وقفلاً للتحكم، والطائرة المعرضة للريح تحتاج ربطاً صحيحاً وأقفالاً وأغطية. والتخزين الأطول له مستويات يحددها دليل الطائرة ودليل المحرك، وأخطر أعدائه الرطوبة داخل المحرك. وعند الإعادة إلى الخدمة (Approval for return to service) تُزال كل الأغطية بقائمة، ويُفحص الوقود والإطارات والبطارية والسجلات، قبل أي تشغيل أو طيران.",
+   "text_en": "A parked aircraft needs chocks and a control lock, and an aircraft exposed to wind needs proper tie-downs, locks and covers. Longer storage has levels set by the aircraft manual and the engine manual, and its worst enemy is moisture inside the engine. For approval for return to service, all covers are removed against a list, and the fuel, tires, battery and records are checked before any engine run or flight."
   }
  ],
  "key_terms": [
@@ -148,58 +192,98 @@
  "quiz": [
   {
    "q_ar": "في أي حالة ينبّه دليل المعلومات إلى عدم ضبط فرامل الوقوف عند إيقاف 172؟",
+   "q_en": "In which case does the Information Manual warn against setting the parking brake when parking a 172?",
    "choices_ar": [
     "حين تكون الطائرة موجهة نحو الريح",
     "حين تكون الفرامل ساخنة جداً أو في برد قد يجمد الرطوبة فيها",
     "حين تكون الخزانات ممتلئة",
     "حين يكون قفل أدوات التحكم مركباً"
    ],
+   "choices_en": [
+    "When the aircraft is headed into the wind",
+    "When the brakes are very hot, or in cold that may freeze the moisture in them",
+    "When the tanks are full",
+    "When the control lock is installed"
+   ],
    "answer": 1,
-   "explain_ar": "الفرامل الساخنة جداً قد تتضرر إن ضُغطت ساعات، والرطوبة قد تتجمد فتعلق المكابح. في الحالتين تُستعمل الحواجز والربط بدلاً منها."
+   "explain_ar": "الفرامل الساخنة جداً قد تتضرر إن ضُغطت ساعات، والرطوبة قد تتجمد فتعلق المكابح. في الحالتين تُستعمل الحواجز والربط بدلاً منها.",
+   "explain_en": "Very hot brakes may be damaged if held applied for hours, and moisture may freeze and lock the brakes. In both cases, chocks and tie-downs are used instead."
   },
   {
    "q_ar": "لماذا يُترك ارتخاء قليل في بعض حبال الربط؟",
+   "q_en": "Why is a little slack left in some tie-down ropes?",
    "choices_ar": [
     "لأن بعض الحبال تنكمش إذا ابتلت، فتشد الطائرة إلى الأسفل بقوة إن كانت مشدودة أصلاً",
     "حتى تتحرك الطائرة مع الريح بحرية",
     "لتسهيل فك الحبال في الصباح",
     "لأن الحبل المشدود يضر الإطارات فقط"
    ],
+   "choices_en": [
+    "Because some ropes shrink when wet, pulling the aircraft down hard if they were already tight",
+    "So the aircraft can move freely with the wind",
+    "To make untying the ropes easier in the morning",
+    "Because a tight rope only harms the tires"
+   ],
    "answer": 0,
-   "explain_ar": "الحبل الذي ينكمش بالبلل قد يحمّل نقاط الربط والهيكل حملاً كبيراً. الارتخاء القليل يمنع ذلك دون أن يسمح للطائرة بالحركة الخطرة."
+   "explain_ar": "الحبل الذي ينكمش بالبلل قد يحمّل نقاط الربط والهيكل حملاً كبيراً. الارتخاء القليل يمنع ذلك دون أن يسمح للطائرة بالحركة الخطرة.",
+   "explain_en": "A rope that shrinks when wet can put a heavy load on the tie-down points and the structure. A little slack prevents this without letting the aircraft move dangerously."
   },
   {
    "q_ar": "ما الغرض من سدادات التجفيف التي تُركّب مكان شمعات الإشعال أثناء التخزين الطويل؟",
+   "q_en": "What is the purpose of the desiccant plugs installed in place of the spark plugs during long-term storage?",
    "choices_ar": [
     "منع دوران المروحة",
     "قياس ضغط الأسطوانات",
     "تسخين المحرك أثناء التخزين",
     "امتصاص الرطوبة داخل الأسطوانات لتقليل التآكل"
    ],
+   "choices_en": [
+    "To keep the propeller from turning",
+    "To measure cylinder compression",
+    "To heat the engine during storage",
+    "To absorb moisture inside the cylinders to reduce corrosion"
+   ],
    "answer": 3,
-   "explain_ar": "الرطوبة داخل الأسطوانات هي أهم سبب للتآكل الداخلي في المحرك المخزن، وسدادات التجفيف تمتصها وتغلق الفتحات."
+   "explain_ar": "الرطوبة داخل الأسطوانات هي أهم سبب للتآكل الداخلي في المحرك المخزن، وسدادات التجفيف تمتصها وتغلق الفتحات.",
+   "explain_en": "Moisture inside the cylinders is the main cause of internal corrosion in a stored engine, and the desiccant plugs absorb it and seal the openings."
   },
   {
    "q_ar": "تعيد طائرة إلى الخدمة بعد تخزين طويل. أي خطوة لا يجوز أن تسبق إزالة الأغطية والسدادات ومطابقتها مع القائمة؟",
+   "q_en": "You are returning an aircraft to service after long-term storage. Which step must not come before removing the covers and plugs and checking them off against the list?",
    "choices_ar": [
     "تنظيف الزجاج الأمامي",
     "شحن البطارية خارج الطائرة",
     "تشغيل المحرك",
     "قراءة سجلات الصيانة"
    ],
+   "choices_en": [
+    "Cleaning the windshield",
+    "Charging the battery outside the aircraft",
+    "Starting the engine",
+    "Reading the maintenance records"
+   ],
    "answer": 2,
-   "explain_ar": "تشغيل المحرك وفي فتحاته سدادات أو في مداخله أغطية قد يضره، وقد يُنسى غطاء أنبوب بيتو فيطير الطيار بلا مؤشر سرعة. القائمة أولاً ثم التشغيل."
+   "explain_ar": "تشغيل المحرك وفي فتحاته سدادات أو في مداخله أغطية قد يضره، وقد يُنسى غطاء أنبوب بيتو فيطير الطيار بلا مؤشر سرعة. القائمة أولاً ثم التشغيل.",
+   "explain_en": "Running the engine with plugs in its openings or covers on its inlets may damage it, and a pitot tube cover may be forgotten so the pilot flies without an airspeed indication. The list first, then the engine run."
   },
   {
    "q_ar": "مالك يقول إن طائرته مخزنة منذ أكثر من سنة لكنها «لم تطر، فلا تحتاج فحصاً». ما الصحيح في نموذج FAA؟",
+   "q_en": "An owner says his aircraft has been in storage for more than a year but \"has not flown, so it does not need an inspection.\" What is correct in the FAA model?",
    "choices_ar": [
     "صحيح، لأن الفحص السنوي يُحسب بساعات الطيران فقط",
     "الفحص السنوي مرتبط بالأشهر التقويمية، فإن انقضت مدته لزم فحص قبل الطيران",
     "يكفي تشغيل المحرك على الأرض بدل الفحص",
     "الفحص مطلوب فقط إن تغير مالك الطائرة"
    ],
+   "choices_en": [
+    "He is right, because the annual inspection is counted in flight hours only",
+    "The annual inspection is tied to calendar months, so if its period has run out, an inspection is required before flight",
+    "A ground engine run is enough instead of the inspection",
+    "The inspection is required only if the aircraft changes owner"
+   ],
    "answer": 1,
-   "explain_ar": "الفحص السنوي في 14 CFR 91.409(a) مرتبط بالأشهر التقويمية لا بساعات الطيران. والسلطة المحلية، مثل سلطة الطيران المدني العراقية، قد تضع متطلبات مختلفة."
+   "explain_ar": "الفحص السنوي في 14 CFR 91.409(a) مرتبط بالأشهر التقويمية لا بساعات الطيران. والسلطة المحلية، مثل سلطة الطيران المدني العراقية، قد تضع متطلبات مختلفة.",
+   "explain_en": "The annual inspection in 14 CFR 91.409(a) is tied to calendar months, not flight hours. The local authority, such as the Iraqi Civil Aviation Authority, may set different requirements."
   }
  ],
  "sources": [
