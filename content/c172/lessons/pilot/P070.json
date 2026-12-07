@@ -15,21 +15,33 @@
   "أن يأخذ عينات الوقود من كل نقاط التصريف ويقرأها بحثاً عن الماء والرواسب واللون الخطأ.",
   "أن يقرر الصحيح حين تبقى العينة ملوثة، ويطبّق احتياطات السلامة أثناء التزود."
  ],
+ "objectives_en": [
+  "Verify the fuel quantity visually and with the dipstick, and set the fuel totalizer to the actual quantity.",
+  "Recognize the approved fuel grade by its color and smell, and identify the signs of misfueling.",
+  "Take fuel samples from all the drain points and read them for water, sediment and the wrong color.",
+  "Make the right decision when the sample stays contaminated, and apply the safety precautions during fueling."
+ ],
  "summary_ar": "ثلاثة أسئلة قبل كل رحلة في سيسنا 172S: كم وقوداً معك، ومن أي درجة، وهل هو نظيف؟ قياس الكمية بالعين والمسطرة، والتعبئة الكاملة والمخفضة، ومجمّع الوقود، والألوان والتزود الخاطئ، وأخذ العينات وقراءتها، وأمان التزود.",
+ "summary_en": "Three questions before every flight in the Cessna 172S: how much fuel do you have, of what grade, and is it clean? Measuring the quantity by eye and with the dipstick, full and reduced fill, the fuel totalizer, colors and misfueling, taking and reading samples, and fueling safety.",
  "body": [
   {
    "type": "text",
    "heading": "ثلاثة أسئلة",
-   "text": "بعد ليلة ممطرة تأخذ عينة من الجناح الأيمن فترى في قاع الكأس فقاعات صغيرة شفافة. لو لم تأخذ العينة لوصل هذا الماء إلى المحرك بعد الإقلاع بقليل. كثير من حوادث توقف المحرك سببها الوقود: نفاده، أو انقطاعه عن المحرك وفي الخزانات وقود، أو تلوثه. وكلها تقريباً يمكن منعها على الأرض.\n\nقبل كل رحلة أجب عن ثلاثة أسئلة: كم وقوداً معك؟ ومن أي درجة؟ وهل هو نظيف؟ يشرح AFH وPHAK هذه الفحوص، ويحدد POH لطائرتك نقاطها وترتيبها."
+   "heading_en": "Three questions",
+   "text": "بعد ليلة ممطرة تأخذ عينة من الجناح الأيمن فترى في قاع الكأس فقاعات صغيرة شفافة. لو لم تأخذ العينة لوصل هذا الماء إلى المحرك بعد الإقلاع بقليل. كثير من حوادث توقف المحرك سببها الوقود: نفاده، أو انقطاعه عن المحرك وفي الخزانات وقود، أو تلوثه. وكلها تقريباً يمكن منعها على الأرض.\n\nقبل كل رحلة أجب عن ثلاثة أسئلة: كم وقوداً معك؟ ومن أي درجة؟ وهل هو نظيف؟ يشرح AFH وPHAK هذه الفحوص، ويحدد POH لطائرتك نقاطها وترتيبها.",
+   "text_en": "After a rainy night you take a sample from the right wing and see small clear bubbles at the bottom of the cup. Had you not taken the sample, this water would have reached the engine shortly after takeoff. Many engine-stoppage accidents are caused by fuel: running out of it, its flow to the engine being cut off while there is still fuel in the tanks, or contamination. Nearly all of them can be prevented on the ground.\n\nBefore every flight, answer three questions: How much fuel do you have? Of what grade? Is it clean? The AFH and the PHAK explain these checks, and your airplane's POH specifies their points and their order."
   },
   {
    "type": "text",
    "heading": "كم وقوداً معك؟",
-   "text": "انظر داخل كل خزان بعينك من فتحة التعبئة، واستعمل مسطرة قياس الوقود (Fuel dipstick) المدرّجة لطراز طائرتك، لأن شكل الخزان في الجناح يجعل التقدير بالعين صعباً. لا تعتمد على مؤشرات الكمية وحدها.\n\nفي 172S حسب IM: الوقود القابل للاستعمال (Usable fuel) في الخزانين ممتلئين {{fact:fuel.usable}}، أي {{fact:fuel.usable_per_tank}} في كل خزان. وداخل فتحة التعبئة علامة التعبئة المخفضة (Reduced fill indicator): التعبئة حتى أسفلها تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان، وهي مفيدة حين تحتاج حمولة أكبر.\n\nثم اضبط مجمّع الوقود (Fuel totalizer) على الكمية الفعلية: فيه قيمتان جاهزتان، {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة، وإلا فأدخل الكمية بنفسك. تذكّر أن المجمّع يحسب من تدفق الوقود والرقم الذي أدخلته، ولا يقيس الخزانات. وخطط رحلتك بالوقود القابل للاستعمال مع الاحتياطي (الدرس P043)."
+   "heading_en": "How much fuel do you have?",
+   "text": "انظر داخل كل خزان بعينك من فتحة التعبئة، واستعمل مسطرة قياس الوقود (Fuel dipstick) المدرّجة لطراز طائرتك، لأن شكل الخزان في الجناح يجعل التقدير بالعين صعباً. لا تعتمد على مؤشرات الكمية وحدها.\n\nفي 172S حسب IM: الوقود القابل للاستعمال (Usable fuel) في الخزانين ممتلئين {{fact:fuel.usable}}، أي {{fact:fuel.usable_per_tank}} في كل خزان. وداخل فتحة التعبئة علامة التعبئة المخفضة (Reduced fill indicator): التعبئة حتى أسفلها تعطي {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان، وهي مفيدة حين تحتاج حمولة أكبر.\n\nثم اضبط مجمّع الوقود (Fuel totalizer) على الكمية الفعلية: فيه قيمتان جاهزتان، {{fact:fuel.totalizer_preset_full}} للتعبئة الكاملة و{{fact:fuel.totalizer_preset_reduced}} للمخفضة، وإلا فأدخل الكمية بنفسك. تذكّر أن المجمّع يحسب من تدفق الوقود والرقم الذي أدخلته، ولا يقيس الخزانات. وخطط رحلتك بالوقود القابل للاستعمال مع الاحتياطي (الدرس P043).",
+   "text_en": "Look inside each tank through the filler opening with your own eyes, and use the calibrated fuel dipstick for your airplane's model, because the shape of the tank inside the wing makes a visual estimate difficult. Do not rely on the quantity gauges alone.\n\nIn the 172S, according to the IM, the usable fuel with both tanks full is {{fact:fuel.usable}}, that is {{fact:fuel.usable_per_tank}} in each tank. Inside the filler opening is the reduced fill indicator: filling to its bottom gives {{fact:fuel.reduced_usable_per_tank}} usable in each tank, which is useful when you need to carry a larger load.\n\nThen set the fuel totalizer to the actual quantity: it has two preset values, {{fact:fuel.totalizer_preset_full}} for full fill and {{fact:fuel.totalizer_preset_reduced}} for reduced fill; otherwise, enter the quantity yourself. Remember that the totalizer calculates from fuel flow and the number you entered; it does not measure the tanks. And plan your flight on usable fuel plus the reserve (lesson P043)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط مؤشرات المحرك حيث كمية الوقود وتدفقه، والشاشة متعددة الوظائف لضبط مجمّع الوقود، ومنتقي الوقود وصمام القطع",
+   "label_en": "Show in the cockpit: the engine indication strip with fuel quantity and fuel flow, the multi-function display for setting the fuel totalizer, and the fuel selector and fuel shutoff valve",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -41,16 +53,20 @@
   {
    "type": "text",
    "heading": "من أي درجة؟",
-   "text": "استعمل فقط درجة الوقود (Fuel grade) التي يعتمدها POH لمحركك أو تعديل معتمد عليه. أشهرها البنزين الجوي 100LL ولونه أزرق. أما وقود الطائرات النفاثة (Jet fuel) فشفاف أو مائل إلى الصفرة ورائحته كالكيروسين، ولا يصلح لمحرك 172S.\n\nالتزود بوقود خاطئ (Misfueling) خطر خفي: في الخطوط ما يكفي من الوقود الصحيح لتشغيل المحرك والإقلاع، ثم يصل الوقود الخطأ فيتوقف المحرك في أسوأ وقت. لذلك راقب التزود بنفسك، وأخبر عامل التزود بالدرجة التي تريدها، واقرأ الملصق قرب فتحة التعبئة وعلى الشاحنة، ثم تأكد من لون العينة ورائحتها بعد التزود."
+   "heading_en": "Of what grade?",
+   "text": "استعمل فقط درجة الوقود (Fuel grade) التي يعتمدها POH لمحركك أو تعديل معتمد عليه. أشهرها البنزين الجوي 100LL ولونه أزرق. أما وقود الطائرات النفاثة (Jet fuel) فشفاف أو مائل إلى الصفرة ورائحته كالكيروسين، ولا يصلح لمحرك 172S.\n\nالتزود بوقود خاطئ (Misfueling) خطر خفي: في الخطوط ما يكفي من الوقود الصحيح لتشغيل المحرك والإقلاع، ثم يصل الوقود الخطأ فيتوقف المحرك في أسوأ وقت. لذلك راقب التزود بنفسك، وأخبر عامل التزود بالدرجة التي تريدها، واقرأ الملصق قرب فتحة التعبئة وعلى الشاحنة، ثم تأكد من لون العينة ورائحتها بعد التزود.",
+   "text_en": "Use only the fuel grade approved for your engine in the POH or by an approved modification. The most common is 100LL aviation gasoline, which is blue. Jet fuel, on the other hand, is clear or yellowish and smells like kerosene, and it is not suitable for the 172S engine.\n\nMisfueling is a hidden danger: the lines hold enough of the correct fuel to start the engine and take off, then the wrong fuel arrives and the engine stops at the worst possible moment. So watch the fueling yourself, tell the fueler which grade you want, read the label near the filler opening and on the truck, then confirm the color and smell of the sample after fueling."
   },
   {
    "type": "diagram",
    "diagram": "fuel_system_172s",
-   "caption": "نظام وقود 172S: خزانا الجناحين وخط التهوية ومنتقي الوقود والخزان الاحتياطي والمصفاة حتى المحرك. نقاط التصريف في أخفض المواضع."
+   "caption": "نظام وقود 172S: خزانا الجناحين وخط التهوية ومنتقي الوقود والخزان الاحتياطي والمصفاة حتى المحرك. نقاط التصريف في أخفض المواضع.",
+   "caption_en": "The 172S fuel system: the two wing tanks, the vent line, the fuel selector, the reservoir tank and the strainer, all the way to the engine. The drain points are at the lowest points."
   },
   {
    "type": "steps",
    "title": "هل هو نظيف؟ أخذ العينة وقراءتها",
+   "title_en": "Is it clean? Taking and reading the sample",
    "items": [
     "خذ العينات قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف التي يحددها POH: تحت الخزانين وفي المواضع الأخرى كالمصفاة. عددها ومواضعها يختلفان حسب سنة الصنع.",
     "بعد التزود اترك الوقود وقتاً ليستقر، حتى ينزل الماء إلى نقاط التصريف.",
@@ -58,11 +74,20 @@
     "ارفع الكأس أمام ضوء أو خلفية بيضاء: الماء الحر (Free water) أثقل من الوقود فيظهر قطرات أو طبقة بحد واضح في القاع. وابحث عن الرواسب، وتأكد من اللون والرائحة.",
     "إن وجدت ماء أو شوائب فكرر التصريف من النقطة نفسها حتى تخرج العينة نظيفة، ثم أعد فحص النقاط الأخرى.",
     "تخلص من العينة حسب تعليمات المطار والمشغل، لا على أرض الساحة."
+   ],
+   "items_en": [
+    "Take samples before every flight and after every fueling, from all the drain points the POH specifies: under both tanks and at the other locations, such as the strainer. Their number and locations vary with the model year.",
+    "After fueling, give the fuel time to settle so that any water sinks to the drain points.",
+    "Press the clear fuel sampler cup against the quick-drain valve until the cup is partly full, then release it and make sure the valve has closed and is not dripping.",
+    "Hold the cup up against a light or a white background: free water is heavier than fuel, so it shows as droplets or as a layer with a sharp boundary at the bottom. Look for sediment, and confirm the color and the smell.",
+    "If you find water or contaminants, keep draining from the same point until the sample comes out clean, then recheck the other points.",
+    "Dispose of the sample according to the airport and operator instructions, not on the ramp."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانا الوقود وأغطيتهما وخط التهوية، وصمامات التصريف والمصفاة والخزان الاحتياطي ومنتقي الوقود",
+   "label_en": "Show on the airplane: the fuel tanks, their caps and the vent line, plus the drain valves, strainer, reservoir tank and fuel selector",
    "parts": [
     "fuel_tank",
     "fuel_filler_cap",
@@ -77,28 +102,38 @@
   {
    "type": "check",
    "q_ar": "أخذت عينة فامتلأت الكأس بسائل شفاف تماماً بلا أي لون. هل هي نظيفة؟",
-   "a_ar": "لا أعدّها نظيفة. السائل الذي بلا لون قد يكون ماء كله أو وقود نفاثات. أشمّه وأكرر التصريف حتى أرى لون الدرجة المعتمدة، وإن لم يظهر فلا أطير."
+   "q_en": "You take a sample and the cup fills with a completely clear liquid with no color at all. Is it clean?",
+   "a_ar": "لا أعدّها نظيفة. السائل الذي بلا لون قد يكون ماء كله أو وقود نفاثات. أشمّه وأكرر التصريف حتى أرى لون الدرجة المعتمدة، وإن لم يظهر فلا أطير.",
+   "a_en": "I do not consider it clean. A colorless liquid may be entirely water, or it may be jet fuel. I smell it and keep draining until I see the color of the approved grade, and if it does not appear, I do not fly."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "إن بقي التلوث فلا تطِر",
-   "text": "إن تكررت العينات ولم تنظف، أو شككت في درجة الوقود، فالطائرة لا تطير حتى تفحصها الصيانة وتفرغ النظام إن لزم. بعض الإرشادات توصي بتحريك الجناحين وخفض الذيل ليصل الماء المحبوس إلى نقاط التصريف، فاتبع ما يقوله POH طائرتك."
+   "title_en": "If the contamination remains, do not fly",
+   "text": "إن تكررت العينات ولم تنظف، أو شككت في درجة الوقود، فالطائرة لا تطير حتى تفحصها الصيانة وتفرغ النظام إن لزم. بعض الإرشادات توصي بتحريك الجناحين وخفض الذيل ليصل الماء المحبوس إلى نقاط التصريف، فاتبع ما يقوله POH طائرتك.",
+   "text_en": "If repeated samples do not come out clean, or you have doubts about the fuel grade, the airplane does not fly until maintenance inspects it and drains the system if necessary. Some guidance recommends rocking the wings and lowering the tail so that trapped water reaches the drain points; follow what your airplane's POH says."
   },
   {
    "type": "text",
    "heading": "الأغطية والتهوية والتزود الآمن",
-   "text": "تأكد أن غطاء التعبئة مركّب ومحكم وأن مانعه سليم، فالغطاء التالف يسمح لماء المطر بالدخول. وفتحة خط تهوية الوقود (Fuel vent) تحت الجناح الأيسر يجب أن تكون مفتوحة؛ إن انسدت قد يضعف تدفق الوقود إلى المحرك.\n\nوأثناء التزود: يُوصل سلك التأريض بالطائرة قبل فتح الغطاء، لتفريغ الكهرباء الساكنة (Static electricity) فلا تقدح شرارة. ولا تدخين ولا لهب، والمفاتيح الكهربائية مطفأة. ولا تملأ الخزان حتى الحافة في يوم حار، فالوقود يتمدد ويفيض من التهوية. ويوصي كثيرون بملء الخزانات بعد آخر رحلة في اليوم لتقليل التكثف داخلها، مع مراعاة وزن رحلتك القادمة."
+   "heading_en": "Caps, vents and safe fueling",
+   "text": "تأكد أن غطاء التعبئة مركّب ومحكم وأن مانعه سليم، فالغطاء التالف يسمح لماء المطر بالدخول. وفتحة خط تهوية الوقود (Fuel vent) تحت الجناح الأيسر يجب أن تكون مفتوحة؛ إن انسدت قد يضعف تدفق الوقود إلى المحرك.\n\nوأثناء التزود: يُوصل سلك التأريض بالطائرة قبل فتح الغطاء، لتفريغ الكهرباء الساكنة (Static electricity) فلا تقدح شرارة. ولا تدخين ولا لهب، والمفاتيح الكهربائية مطفأة. ولا تملأ الخزان حتى الحافة في يوم حار، فالوقود يتمدد ويفيض من التهوية. ويوصي كثيرون بملء الخزانات بعد آخر رحلة في اليوم لتقليل التكثف داخلها، مع مراعاة وزن رحلتك القادمة.",
+   "text_en": "Make sure the filler cap is installed and secure and that its seal is intact; a damaged cap lets rainwater in. The fuel vent line opening under the left wing must be open; if it is blocked, the fuel flow to the engine may weaken.\n\nDuring fueling: the grounding wire is connected to the airplane before the cap is opened, to discharge static electricity so that no spark can jump. No smoking and no open flame, and the electrical switches are off. Do not fill the tank to the brim on a hot day, because the fuel expands and overflows through the vent. Many recommend filling the tanks after the last flight of the day to reduce condensation inside them, while keeping your next flight's weight in mind."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أخذ عينة من نقطة واحدة وتجاهل الباقي. والاكتفاء بمؤشرات الكمية. وضبط مجمّع الوقود على التعبئة الكاملة والخزانات غير ممتلئة. وعدّ العينة الشفافة نظيفة دون التفكير في الماء أو وقود النفاثات. والطيران بعد عينة فيها ماء لأن «الكمية قليلة». وترك صمام تصريف يقطر أو غطاء غير محكم."
+   "heading_en": "Common mistakes",
+   "text": "أخذ عينة من نقطة واحدة وتجاهل الباقي. والاكتفاء بمؤشرات الكمية. وضبط مجمّع الوقود على التعبئة الكاملة والخزانات غير ممتلئة. وعدّ العينة الشفافة نظيفة دون التفكير في الماء أو وقود النفاثات. والطيران بعد عينة فيها ماء لأن «الكمية قليلة». وترك صمام تصريف يقطر أو غطاء غير محكم.",
+   "text_en": "Sampling from one point and ignoring the rest. Relying only on the quantity gauges. Setting the fuel totalizer to full fill when the tanks are not full. Treating a clear sample as clean without thinking of water or jet fuel. Flying after a sample with water in it because “it is only a little.” Leaving a drain valve dripping or a cap unsecured."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "قبل كل رحلة: الكمية بعينك ومسطرتك لا بالمؤشر وحده، ومجمّع الوقود على الكمية الفعلية. والدرجة بلونها ورائحتها وبمراقبة التزود. والنظافة بعينات من كل نقاط التصريف حتى تصفو. وإن بقي شك فلا طيران."
+   "heading_en": "Summary",
+   "text": "قبل كل رحلة: الكمية بعينك ومسطرتك لا بالمؤشر وحده، ومجمّع الوقود على الكمية الفعلية. والدرجة بلونها ورائحتها وبمراقبة التزود. والنظافة بعينات من كل نقاط التصريف حتى تصفو. وإن بقي شك فلا طيران.",
+   "text_en": "Before every flight: the quantity by your own eyes and your dipstick, not by the gauge alone, and the fuel totalizer set to the actual quantity. The grade by its color and smell and by watching the fueling. Cleanliness by sampling every drain point until the fuel runs clear. And if any doubt remains, no flight."
   }
  ],
  "key_terms": [
@@ -143,28 +178,45 @@
  "quiz": [
   {
    "q_ar": "متى تأخذ عينات الوقود، ومن أين؟",
+   "q_en": "When do you take fuel samples, and from where?",
    "choices_ar": [
     "مرة في الأسبوع من المصفاة فقط",
     "قبل كل رحلة وبعد كل تزود، من كل نقاط التصريف التي يحددها POH",
     "بعد التزود فقط، من الجناح الذي تزود",
     "حين يظهر خلل في عمل المحرك"
    ],
+   "choices_en": [
+    "Once a week, from the strainer only",
+    "Before every flight and after every fueling, from all the drain points the POH specifies",
+    "Only after fueling, from the wing that was fueled",
+    "When the engine starts running abnormally"
+   ],
    "answer": 1,
-   "explain_ar": "الماء والتلوث قد يدخلان في أي وقت: بالتكثف أو المطر أو من مصدر التزود. ونقطة واحدة لا تكشف ما في الخزان الآخر أو في المصفاة."
+   "explain_ar": "الماء والتلوث قد يدخلان في أي وقت: بالتكثف أو المطر أو من مصدر التزود. ونقطة واحدة لا تكشف ما في الخزان الآخر أو في المصفاة.",
+   "explain_en": "Water and contamination can get in at any time: through condensation, rain or the fuel source. And one point does not reveal what is in the other tank or in the strainer."
   },
   {
    "q_ar": "وجدت قطرات ماء في قاع الكأس من الجناح الأيمن. ماذا تفعل؟",
+   "q_en": "You find water droplets at the bottom of the cup from the right wing. What do you do?",
    "choices_ar": [
     "ترمي العينة وتطير، فالكمية قليلة",
     "تضيف وقوداً إلى الخزان ليخفف الماء",
     "تكرر التصريف من النقطة نفسها حتى تخرج العينة نظيفة، وإن لم تنظف فلا تطِر",
     "تأخذ عينة من الجناح الأيسر بدلاً منها"
    ],
+   "choices_en": [
+    "Throw the sample away and fly, since the amount is small",
+    "Add fuel to the tank to dilute the water",
+    "Keep draining from the same point until the sample comes out clean, and if it does not, do not fly",
+    "Take a sample from the left wing instead"
+   ],
    "answer": 2,
-   "explain_ar": "الماء أثقل من الوقود فيتجمع عند نقطة التصريف، وتكرار التصريف يخرجه. وإن بقي فقد يكون في الخزان أكثر مما تظن، والقرار لا طيران حتى تفحصه الصيانة."
+   "explain_ar": "الماء أثقل من الوقود فيتجمع عند نقطة التصريف، وتكرار التصريف يخرجه. وإن بقي فقد يكون في الخزان أكثر مما تظن، والقرار لا طيران حتى تفحصه الصيانة.",
+   "explain_en": "Water is heavier than fuel, so it collects at the drain point, and repeated draining removes it. If it remains, there may be more of it in the tank than you think, and the decision is no flight until maintenance inspects it."
   },
   {
    "q_ar": "عبّأت كل خزان حتى أسفل علامة التعبئة المخفضة. كم الوقود القابل للاستعمال في كل خزان حسب IM؟",
+   "q_en": "You filled each tank to the bottom of the reduced fill indicator. According to the IM, how much usable fuel is in each tank?",
    "choices_ar": [
     "{{fact:fuel.usable_per_tank}}",
     "{{fact:fuel.usable}}",
@@ -172,29 +224,46 @@
     "{{fact:fuel.reduced_usable_per_tank}}"
    ],
    "answer": 3,
-   "explain_ar": "التعبئة حتى أسفل العلامة تعطي الكمية المخفضة في كل خزان. القيمة الجاهزة في مجمّع الوقود للتعبئة المخفضة تخص الخزانين معاً، والقيمتان الأخريان للتعبئة الكاملة."
+   "explain_ar": "التعبئة حتى أسفل العلامة تعطي الكمية المخفضة في كل خزان. القيمة الجاهزة في مجمّع الوقود للتعبئة المخفضة تخص الخزانين معاً، والقيمتان الأخريان للتعبئة الكاملة.",
+   "explain_en": "Filling to the bottom of the indicator gives the reduced quantity in each tank. The totalizer's preset value for reduced fill covers both tanks together, and the other two values are for full fill."
   },
   {
    "q_ar": "امتلأت كأس العينة بسائل شفاف تماماً بلا لون. ما الاستنتاج الصحيح؟",
+   "q_en": "The sample cup fills with a completely clear, colorless liquid. What is the correct conclusion?",
    "choices_ar": [
     "قد يكون ماء كله أو وقود نفاثات، فلا تعدّه نظيفاً قبل التحقق",
     "هو بنزين جوي نقي",
     "الوقود تبخر لونه في الشمس، ولا مشكلة",
     "الكأس جديدة فلم تتلون بعد"
    ],
+   "choices_en": [
+    "It may be entirely water or jet fuel, so do not consider it clean before checking",
+    "It is pure aviation gasoline",
+    "The fuel's color has evaporated in the sun, so there is no problem",
+    "The cup is new, so it has not picked up any color yet"
+   ],
    "answer": 0,
-   "explain_ar": "البنزين الجوي المعتمد ملوّن. العينة بلا لون قد تكون ماء بالكامل فلا ترى حداً بين طبقتين، أو وقود نفاثات. الرائحة وتكرار التصريف يكشفان ذلك."
+   "explain_ar": "البنزين الجوي المعتمد ملوّن. العينة بلا لون قد تكون ماء بالكامل فلا ترى حداً بين طبقتين، أو وقود نفاثات. الرائحة وتكرار التصريف يكشفان ذلك.",
+   "explain_en": "Approved aviation gasoline is dyed. A colorless sample may be entirely water, so you see no boundary between two layers, or it may be jet fuel. The smell and repeated draining reveal which."
   },
   {
    "q_ar": "لماذا يُوصل سلك التأريض بالطائرة قبل فتح غطاء الوقود؟",
+   "q_en": "Why is the grounding wire connected to the airplane before the fuel cap is opened?",
    "choices_ar": [
     "لتشغيل مضخة الوقود في الشاحنة",
     "لقياس كمية الوقود المضافة",
     "لمنع دخول الماء إلى الخزان",
     "لتفريغ الكهرباء الساكنة فلا تقدح شرارة عند تدفق الوقود"
    ],
+   "choices_en": [
+    "To run the fuel pump on the truck",
+    "To measure the amount of fuel added",
+    "To keep water out of the tank",
+    "To discharge static electricity so that no spark jumps while the fuel flows"
+   ],
    "answer": 3,
-   "explain_ar": "تدفق الوقود وحركة الهواء يولدان شحنة ساكنة، والتأريض يجعل الطائرة ومعدات التزود على جهد واحد، فلا تقفز شرارة قرب أبخرة الوقود."
+   "explain_ar": "تدفق الوقود وحركة الهواء يولدان شحنة ساكنة، والتأريض يجعل الطائرة ومعدات التزود على جهد واحد، فلا تقفز شرارة قرب أبخرة الوقود.",
+   "explain_en": "The flow of fuel and the movement of air build up a static charge, and grounding puts the airplane and the fueling equipment at the same potential, so no spark jumps near the fuel vapors."
   }
  ],
  "sources": [

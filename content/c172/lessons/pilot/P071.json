@@ -17,27 +17,45 @@
   "أن يستعمل قائمة الفحص المعتمدة بالطريقة المناسبة لكل مرحلة، ويعرف ماذا يفعل حين يُقاطَع.",
   "أن يطبّق التسليم المؤكد لأدوات التحكم، ويشرح مبادئ إدارة الموارد وعبء العمل والأتمتة للطيار المنفرد."
  ],
+ "objectives_en": [
+  "Organize the flight deck before starting the engine, and secure everything that could move or interfere with the flight controls.",
+  "Give the passenger briefing with its required elements, including the seat belts, the doors and silence during critical phases.",
+  "Use the approved checklist in the way that suits each phase of flight, and know what to do when interrupted.",
+  "Apply the positive exchange of flight controls, and explain the principles of resource, workload and automation management for the single pilot."
+ ],
  "summary_ar": "كيف ترتب حجرة القيادة في سيسنا 172S قبل التشغيل، وتجري إحاطة الركاب، وتستعمل قوائم الفحص دون أن تسقط بنداً، وتسلّم أدوات التحكم وتستلمها بلا لبس، وتدير مواردك وعبء عملك والأتمتة وأنت الطيار الوحيد.",
+ "summary_en": "How to organize the flight deck of the Cessna 172S before engine start, give the passenger briefing, use checklists without skipping an item, hand over and take the controls without any confusion, and manage your resources, your workload and the automation as the only pilot on board.",
  "body": [
   {
    "type": "text",
    "heading": "قمرة مرتبة، رحلة أهدأ",
-   "text": "في الدرج تتدحرج قارورة ماء تحت الدواسات. وفي الاقتراب تنزلق الخريطة إلى الأرض، ويسألك الراكب سؤالاً وأنت تنعطف إلى الاقتراب النهائي. كل واحدة صغيرة، لكنها معاً تأخذ انتباهك في أسوأ لحظة. إدارة حجرة القيادة هي أن تجهّز المكان والناس والأدوات قبل أن تحتاجها. تطلب مهمة ACS في المنطقة الثانية (المهمة B) أن تثبّت كل الأشياء، وتحيط الركاب، وتستعمل قوائم الفحص المناسبة، وتدير الأتمتة."
+   "heading_en": "A tidy cockpit, a calmer flight",
+   "text": "في الدرج تتدحرج قارورة ماء تحت الدواسات. وفي الاقتراب تنزلق الخريطة إلى الأرض، ويسألك الراكب سؤالاً وأنت تنعطف إلى الاقتراب النهائي. كل واحدة صغيرة، لكنها معاً تأخذ انتباهك في أسوأ لحظة. إدارة حجرة القيادة هي أن تجهّز المكان والناس والأدوات قبل أن تحتاجها. تطلب مهمة ACS في المنطقة الثانية (المهمة B) أن تثبّت كل الأشياء، وتحيط الركاب، وتستعمل قوائم الفحص المناسبة، وتدير الأتمتة.",
+   "text_en": "While you taxi, a water bottle rolls under the rudder pedals. On the approach, the chart slides to the floor, and the passenger asks you a question just as you are turning onto final. Each one is small, but together they take your attention at the worst moment. Flight deck management means preparing the space, the people and the tools before you need them. The ACS task in Area of Operation II (Task B) requires you to secure all items, brief the passengers, use the appropriate checklists, and manage the automation."
   },
   {
    "type": "steps",
    "title": "قبل تشغيل المحرك",
+   "title_en": "Before starting the engine",
    "items": [
     "ثبّت كل شيء: الأمتعة في حجرتها بأحزمتها وضمن حدودها، ولا شيء حر على المقاعد أو تحت الدواسات أو فوق لوحة العدادات.",
     "رتب أدواتك: الخريطة أو الجهاز اللوحي في حامل لا يعيق حركة عجلة التحكم، وقلم ولوح ركبة، ومصباح يدوي ليلاً.",
     "اضبط مقعدك حتى تصل إلى الدواسات كاملة وترى فوق الأنف، وتأكد أنه مقفل في سكته بتحريكه بقوة؛ المقعد الذي ينزلق للخلف في الإقلاع خطر معروف (الدرس P018).",
     "اربط حزام المقعد وحزام الكتف (Shoulder harness)، وحرّك عجلة التحكم إلى أقصى مداها لتتأكد أن لا شيء يعيقها.",
     "جهّز ما تستطيع على الأرض: الترددات، وخطة الرحلة، وضبط مقياس الارتفاع، حتى يبقى انتباهك في الجو خارج الطائرة."
+   ],
+   "items_en": [
+    "Secure everything: the baggage in its compartment, with its straps and within its limits, and nothing loose on the seats, under the rudder pedals or on top of the instrument panel.",
+    "Organize your tools: the chart or tablet in a mount that does not interfere with control wheel movement, a pen and a kneeboard, and a flashlight at night.",
+    "Adjust your seat so you can reach the full travel of the rudder pedals and see over the nose, and make sure it is locked on its rail by moving it firmly; a seat that slides backward on takeoff is a known hazard (lesson P018).",
+    "Fasten the seat belt and the shoulder harness, and move the control wheel through its full travel to make sure nothing blocks it.",
+    "Prepare what you can on the ground: the frequencies, the flight plan and the altimeter setting, so that in the air your attention stays outside the airplane."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المقاعد وسككها والأحزمة والباب وحجرة الأمتعة وعجلة التحكم والدواسات",
+   "label_en": "Show on the airplane: the seats and their rails, the belts, the door, the baggage compartment, the control wheel and the rudder pedals",
    "parts": [
     "seats_rails",
     "safety_belts",
@@ -51,27 +69,36 @@
   {
    "type": "text",
    "heading": "إحاطة الركاب",
-   "text": "في نموذج FAA يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزام المقعد وحزام الكتف ويفكهما، وأُبلغ بربطهما في الدرج والإقلاع والهبوط. ويضيف الطيار الجيد: كيف يُفتح الباب ويُخرج في الطوارئ، وأين مطفأة الحريق، وكيف تُضبط التهوية، وأن الكلام يتوقف في الدرج والإقلاع والاقتراب والهبوط، وهذا ما يسمى حجرة القيادة المعقمة (Sterile cockpit)، وأن يخبرك الراكب بأي طائرة يراها ويشير إليها.\n\nبعض المدارس تستعمل كلمة تذكير لهذه العناصر. المهم ألا تنسى أياً منها، وأن تسأل الراكب في النهاية إن كان عنده سؤال."
+   "heading_en": "Passenger briefing",
+   "text": "في نموذج FAA يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزام المقعد وحزام الكتف ويفكهما، وأُبلغ بربطهما في الدرج والإقلاع والهبوط. ويضيف الطيار الجيد: كيف يُفتح الباب ويُخرج في الطوارئ، وأين مطفأة الحريق، وكيف تُضبط التهوية، وأن الكلام يتوقف في الدرج والإقلاع والاقتراب والهبوط، وهذا ما يسمى حجرة القيادة المعقمة (Sterile cockpit)، وأن يخبرك الراكب بأي طائرة يراها ويشير إليها.\n\nبعض المدارس تستعمل كلمة تذكير لهذه العناصر. المهم ألا تنسى أياً منها، وأن تسأل الراكب في النهاية إن كان عنده سؤال.",
+   "text_en": "In the FAA model, the pilot in command makes sure that every passenger knows how to fasten and unfasten the seat belt and shoulder harness and has been told to fasten them for taxi, takeoff and landing. A good pilot adds: how the door is opened and how to get out in an emergency, where the fire extinguisher is, how to adjust the ventilation, that talking stops during taxi, takeoff, approach and landing (this is called the sterile cockpit), and that the passenger should tell you about any aircraft they see and point to it.\n\nSome schools use a memory aid for these elements. What matters is that you do not forget any of them, and that at the end you ask the passenger whether they have any questions."
   },
   {
    "type": "text",
    "heading": "قوائم الفحص: كيف تُستعمل؟",
-   "text": "الذاكرة تخون تحت الضغط ومع التعود، ولذلك وُجدت قائمة الفحص (Checklist). استعمل القائمة المعتمدة لطائرتك من POH أو المأخوذة منه، لا قائمة عامة لطراز آخر.\n\nعلى الأرض وحين لا يستعجلك شيء، كقبل التشغيل وعند الإيقاف، اقرأ البند ونفذه ثم انتقل إلى التالي. وفي الجو، حين يجب أن تبقى عيناك خارج الطائرة، قد تنفذ البنود بحركة منظمة تعرفها، ثم تراجعها بالقائمة لتتأكد أنك لم تنسَ شيئاً. وإن قاطعك شيء، كنداء من البرج، فارجع إلى آخر بند متأكد أنك أكملته، أو ابدأ القسم من أوله.\n\nوفي الطوارئ: طِر الطائرة أولاً، ونفذ عناصر الذاكرة (Memory items) التي تعلمتها، ثم استعمل القائمة لتتأكد. وارجع دائماً إلى قائمة الطوارئ في POH طائرتك."
+   "heading_en": "Checklists: how are they used?",
+   "text": "الذاكرة تخون تحت الضغط ومع التعود، ولذلك وُجدت قائمة الفحص (Checklist). استعمل القائمة المعتمدة لطائرتك من POH أو المأخوذة منه، لا قائمة عامة لطراز آخر.\n\nعلى الأرض وحين لا يستعجلك شيء، كقبل التشغيل وعند الإيقاف، اقرأ البند ونفذه ثم انتقل إلى التالي. وفي الجو، حين يجب أن تبقى عيناك خارج الطائرة، قد تنفذ البنود بحركة منظمة تعرفها، ثم تراجعها بالقائمة لتتأكد أنك لم تنسَ شيئاً. وإن قاطعك شيء، كنداء من البرج، فارجع إلى آخر بند متأكد أنك أكملته، أو ابدأ القسم من أوله.\n\nوفي الطوارئ: طِر الطائرة أولاً، ونفذ عناصر الذاكرة (Memory items) التي تعلمتها، ثم استعمل القائمة لتتأكد. وارجع دائماً إلى قائمة الطوارئ في POH طائرتك.",
+   "text_en": "Memory fails under pressure and with routine, and that is why the checklist exists. Use the approved checklist for your airplane, from the POH or derived from it, not a generic checklist for another model.\n\nOn the ground, when nothing is rushing you, such as before engine start and at shutdown, read the item, do it, then move on to the next. In the air, when your eyes need to stay outside the airplane, you may carry out the items with an organized flow you know, then review them with the checklist to make sure you have not forgotten anything. If something interrupts you, such as a call from the tower, go back to the last item you are sure you completed, or start the section again from the beginning.\n\nIn an emergency: fly the airplane first, perform the memory items you have learned, then use the checklist to confirm. And always refer to the emergency checklist in your airplane's POH."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "من يطير بالطائرة؟",
-   "text": "التسليم المؤكد لأدوات التحكم (Positive exchange of flight controls) يمنع أخطر لبس في الطيران مع مدرب: أن يظن كل منكما أن الآخر يطير. الذي يسلّم يقول: You have the flight controls. والذي يستلم يرد: I have the flight controls. ثم يكرر الأول: You have the flight controls، وينظر ليتأكد أن الآخر استلم فعلاً. لا يترك أحدكما المقود قبل اكتمال العبارات الثلاث."
+   "title_en": "Who is flying the airplane?",
+   "text": "التسليم المؤكد لأدوات التحكم (Positive exchange of flight controls) يمنع أخطر لبس في الطيران مع مدرب: أن يظن كل منكما أن الآخر يطير. الذي يسلّم يقول: You have the flight controls. والذي يستلم يرد: I have the flight controls. ثم يكرر الأول: You have the flight controls، وينظر ليتأكد أن الآخر استلم فعلاً. لا يترك أحدكما المقود قبل اكتمال العبارات الثلاث.",
+   "text_en": "The positive exchange of flight controls prevents the most dangerous confusion when flying with an instructor: each of you thinking the other one is flying. The pilot handing over says: “You have the flight controls.” The pilot taking over replies: “I have the flight controls.” Then the first one repeats: “You have the flight controls,” and looks to make sure the other has actually taken them. Neither of you lets go of the controls before all three statements are complete."
   },
   {
    "type": "text",
    "heading": "أنت وحدك: إدارة الموارد",
-   "text": "إدارة الموارد للطيار المنفرد (Single-pilot resource management) تعني أن تستعمل كل ما حولك: المراقبة الجوية ومحطات المعلومات، والراكب ليراقب الحركة، والطيار الآلي ليخفف عنك، وPOH والخريطة. والأولوية ثابتة: طِر الطائرة، ثم اعرف أين أنت وإلى أين تذهب، ثم تكلم.\n\nإدارة عبء العمل (Workload management) أن تجهّز في الأوقات الهادئة ما ستحتاجه في المزدحمة: استمع إلى نشرة الوصول، واضبط الترددات، وراجع مخطط المطار قبل أن تقترب. والوعي بالموقف (Situational awareness) أن تعرف دائماً موقعك وحالة الطائرة وما سيأتي بعد قليل.\n\nأما الأتمتة فأداة: اعرف أي نمط يعمل الآن من شريط أنماط الطيار الآلي، وتأكد أن الطائرة تفعل ما تتوقعه، وكن مستعداً لتطير بيديك في أي لحظة (الدرس P034)."
+   "heading_en": "On your own: resource management",
+   "text": "إدارة الموارد للطيار المنفرد (Single-pilot resource management) تعني أن تستعمل كل ما حولك: المراقبة الجوية ومحطات المعلومات، والراكب ليراقب الحركة، والطيار الآلي ليخفف عنك، وPOH والخريطة. والأولوية ثابتة: طِر الطائرة، ثم اعرف أين أنت وإلى أين تذهب، ثم تكلم.\n\nإدارة عبء العمل (Workload management) أن تجهّز في الأوقات الهادئة ما ستحتاجه في المزدحمة: استمع إلى نشرة الوصول، واضبط الترددات، وراجع مخطط المطار قبل أن تقترب. والوعي بالموقف (Situational awareness) أن تعرف دائماً موقعك وحالة الطائرة وما سيأتي بعد قليل.\n\nأما الأتمتة فأداة: اعرف أي نمط يعمل الآن من شريط أنماط الطيار الآلي، وتأكد أن الطائرة تفعل ما تتوقعه، وكن مستعداً لتطير بيديك في أي لحظة (الدرس P034).",
+   "text_en": "Single-pilot resource management means using everything around you: air traffic control and information services, the passenger to watch for traffic, the autopilot to lighten your load, and the POH and the chart. The priority is fixed: fly the airplane, then know where you are and where you are going, then talk.\n\nWorkload management means preparing during quiet periods what you will need during busy ones: listen to the arrival information broadcast, set the frequencies, and review the airport diagram before you get close. Situational awareness means always knowing your position, the airplane's condition, and what is coming next.\n\nAutomation is a tool: know which mode is active right now from the autopilot mode annunciation bar, make sure the airplane is doing what you expect, and be ready to fly by hand at any moment (lesson P034)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشتين ولوحة الصوت حيث الاتصال الداخلي مع الراكب، ومفاتيح الطيار الآلي، وعجلة التحكم",
+   "label_en": "Show in the cockpit: the two displays and the audio panel with the intercom to the passenger, the autopilot controls, and the control wheel",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -84,23 +111,31 @@
   {
    "type": "check",
    "q_ar": "في منتصف قائمة ما قبل الإقلاع ناداك البرج، فرددت عليه. من أين تكمل القائمة؟",
-   "a_ar": "من آخر بند متأكد أنني أكملته، وإن لم أكن متأكداً فمن أول القسم. لا أكمل من البند الذي أظن أنني وصلت إليه."
+   "q_en": "Halfway through the before-takeoff checklist the tower calls you, and you reply. Where do you resume the checklist?",
+   "a_ar": "من آخر بند متأكد أنني أكملته، وإن لم أكن متأكداً فمن أول القسم. لا أكمل من البند الذي أظن أنني وصلت إليه.",
+   "a_en": "From the last item I am sure I completed, and if I am not sure, from the start of the section. I do not continue from the item I think I had reached."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قراءة القائمة دون تنفيذ بنودها فعلاً. وتجاوز القائمة لأنك «تحفظها». واستعمال قائمة لطائرة أخرى. وترك أشياء حرة في المقصورة. ونسيان إحاطة الركاب (Passenger briefing) أو اختصارها. والحديث مع الراكب في الاقتراب. وبرمجة الشاشات والطائرة في مرحلة حرجة. وترك المقود قبل تأكيد التسليم."
+   "heading_en": "Common mistakes",
+   "text": "قراءة القائمة دون تنفيذ بنودها فعلاً. وتجاوز القائمة لأنك «تحفظها». واستعمال قائمة لطائرة أخرى. وترك أشياء حرة في المقصورة. ونسيان إحاطة الركاب (Passenger briefing) أو اختصارها. والحديث مع الراكب في الاقتراب. وبرمجة الشاشات والطائرة في مرحلة حرجة. وترك المقود قبل تأكيد التسليم.",
+   "text_en": "Reading the checklist without actually performing its items. Skipping the checklist because you “know it by heart.” Using a checklist for another airplane. Leaving loose items in the cabin. Forgetting or shortening the passenger briefing. Talking with the passenger during the approach. Programming the displays and the airplane during a critical phase. Letting go of the controls before the exchange is confirmed."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "متطلبات إحاطة الركاب واستعمال الأحزمة في سلطة الطيران المحلية قد تختلف عن لوائح FAA. في العراق ارجع إلى تعليمات سلطة الطيران المدني العراقية، وإلى إجراءات مدرستك ودليل مشغّلك."
+   "title_en": "Outside the United States",
+   "text": "متطلبات إحاطة الركاب واستعمال الأحزمة في سلطة الطيران المحلية قد تختلف عن لوائح FAA. في العراق ارجع إلى تعليمات سلطة الطيران المدني العراقية، وإلى إجراءات مدرستك ودليل مشغّلك.",
+   "text_en": "Your local aviation authority's requirements for passenger briefings and seat belt use may differ from the FAA regulations. In Iraq, refer to the instructions of the Iraqi Civil Aviation Authority, and to your school's procedures and your operator's manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "رتب حجرة القيادة وثبّت كل شيء قبل التشغيل، وأحط ركابك بالأحزمة والأبواب والطوارئ والصمت في المراحل الحرجة. استعمل قائمة طائرتك بالطريقة المناسبة لكل مرحلة، وارجع إلى نقطة مؤكدة إن قوطعت. سلّم أدوات التحكم واستلمها بالعبارات الثلاث. واستعمل مواردك، وجهّز مبكراً، واعرف ماذا تفعل الأتمتة."
+   "heading_en": "Summary",
+   "text": "رتب حجرة القيادة وثبّت كل شيء قبل التشغيل، وأحط ركابك بالأحزمة والأبواب والطوارئ والصمت في المراحل الحرجة. استعمل قائمة طائرتك بالطريقة المناسبة لكل مرحلة، وارجع إلى نقطة مؤكدة إن قوطعت. سلّم أدوات التحكم واستلمها بالعبارات الثلاث. واستعمل مواردك، وجهّز مبكراً، واعرف ماذا تفعل الأتمتة.",
+   "text_en": "Organize the flight deck and secure everything before engine start, and brief your passengers on the belts, the doors, emergencies and silence during critical phases. Use your airplane's checklist in the way that suits each phase, and go back to a confirmed point if you are interrupted. Hand over and take the controls with the three statements. Use your resources, prepare early, and know what the automation is doing."
   }
  ],
  "key_terms": [
@@ -137,58 +172,98 @@
  "quiz": [
   {
    "q_ar": "في نموذج FAA، ما الذي يجب أن يتأكد منه قائد الطائرة في إحاطة الركاب على الأقل؟",
+   "q_en": "In the FAA model, what must the pilot in command make sure of, at a minimum, in the passenger briefing?",
    "choices_ar": [
     "أنهم يعرفون سرعات الطائرة",
     "أنهم يعرفون ضبط الراديو",
     "أنهم يعرفون ربط حزام المقعد وحزام الكتف وفكهما، وأُبلغوا بربطهما في الدرج والإقلاع والهبوط",
     "أنهم يعرفون تفاصيل خطة الرحلة"
    ],
+   "choices_en": [
+    "That they know the airplane's speeds",
+    "That they know how to set the radio",
+    "That they know how to fasten and unfasten the seat belt and shoulder harness, and have been told to fasten them for taxi, takeoff and landing",
+    "That they know the details of the flight plan"
+   ],
    "answer": 2,
-   "explain_ar": "الحد الأدنى في اللوائح يخص الأحزمة: كيف تُربط وتُفك ومتى تُربط. والإحاطة الجيدة تضيف الأبواب والطوارئ والمطفأة والصمت في المراحل الحرجة."
+   "explain_ar": "الحد الأدنى في اللوائح يخص الأحزمة: كيف تُربط وتُفك ومتى تُربط. والإحاطة الجيدة تضيف الأبواب والطوارئ والمطفأة والصمت في المراحل الحرجة.",
+   "explain_en": "The regulatory minimum concerns the belts: how they are fastened and unfastened, and when they must be fastened. A good briefing adds the doors, emergencies, the fire extinguisher and silence during critical phases."
   },
   {
    "q_ar": "قال المدرب: You have the flight controls. ما التصرف الصحيح؟",
+   "q_en": "The instructor says: “You have the flight controls.” What is the correct action?",
    "choices_ar": [
     "ترد: I have the flight controls، ثم ينتظر المدرب أن يكرر: You have the flight controls، ويتأكد بنظره",
     "تأخذ المقود دون أن تقول شيئاً",
     "ترد بكلمة Roger",
     "تنتظر حتى يترك المدرب المقود ثم تمسكه"
    ],
+   "choices_en": [
+    "You reply “I have the flight controls,” then wait for the instructor to repeat “You have the flight controls” and confirm it visually",
+    "You take the controls without saying anything",
+    "You reply with the word “Roger”",
+    "You wait until the instructor lets go of the controls, then take hold of them"
+   ],
    "answer": 0,
-   "explain_ar": "التسليم المؤكد ثلاث عبارات مع تأكيد بصري، فلا يبقى أي شك فيمن يطير. الرد بكلمة أخرى أو الصمت يترك مجالاً للبس."
+   "explain_ar": "التسليم المؤكد ثلاث عبارات مع تأكيد بصري، فلا يبقى أي شك فيمن يطير. الرد بكلمة أخرى أو الصمت يترك مجالاً للبس.",
+   "explain_en": "The positive exchange is three statements with a visual check, so no doubt remains about who is flying. Replying with another word, or staying silent, leaves room for confusion."
   },
   {
    "q_ar": "قاطعك البرج في منتصف قائمة ما قبل الإقلاع. من أين تكمل بعد الرد؟",
+   "q_en": "The tower interrupts you halfway through the before-takeoff checklist. Where do you resume after replying?",
    "choices_ar": [
     "من البند الذي تظن أنك وصلت إليه",
     "تتجاوز الباقي لأنك تحفظه",
     "تكمل القائمة في الجو بعد الإقلاع",
     "من آخر بند متأكد أنك أكملته، أو من أول القسم"
    ],
+   "choices_en": [
+    "From the item you think you had reached",
+    "You skip the rest because you know it by heart",
+    "You finish the checklist in the air after takeoff",
+    "From the last item you are sure you completed, or from the start of the section"
+   ],
    "answer": 3,
-   "explain_ar": "المقاطعة سبب معروف لإسقاط البنود. الرجوع إلى نقطة مؤكدة يضمن ألا يضيع بند."
+   "explain_ar": "المقاطعة سبب معروف لإسقاط البنود. الرجوع إلى نقطة مؤكدة يضمن ألا يضيع بند.",
+   "explain_en": "Interruptions are a well-known cause of skipped items. Going back to a confirmed point ensures that no item is lost."
   },
   {
    "q_ar": "في حالة طارئة في الجو، ما دور قائمة الطوارئ؟",
+   "q_en": "In an emergency in flight, what is the role of the emergency checklist?",
    "choices_ar": [
     "تقرأها كاملة قبل أي تصرف",
     "تطير الطائرة وتنفذ عناصر الذاكرة أولاً، ثم تستعمل القائمة لتتأكد أنك لم تنسَ شيئاً",
     "لا تُستعمل القوائم في الطوارئ",
     "تترك التحكم بالطائرة لتقرأ القائمة بتركيز"
    ],
+   "choices_en": [
+    "You read it in full before taking any action",
+    "You fly the airplane and perform the memory items first, then use the checklist to make sure you have not forgotten anything",
+    "Checklists are not used in emergencies",
+    "You let go of the airplane's controls to read the checklist with full concentration"
+   ],
    "answer": 1,
-   "explain_ar": "في الطوارئ يأتي التحكم بالطائرة أولاً، ثم الخطوات الفورية المحفوظة، ثم القائمة للتأكد وإكمال ما بقي حسب POH."
+   "explain_ar": "في الطوارئ يأتي التحكم بالطائرة أولاً، ثم الخطوات الفورية المحفوظة، ثم القائمة للتأكد وإكمال ما بقي حسب POH.",
+   "explain_en": "In an emergency, controlling the airplane comes first, then the memorized immediate-action steps, then the checklist to confirm and to complete the rest according to the POH."
   },
   {
    "q_ar": "قارورة ماء صغيرة تتدحرج على أرض المقصورة أثناء الدرج. لماذا هذا خطر؟",
+   "q_en": "A small water bottle is rolling on the cabin floor during taxi. Why is this dangerous?",
    "choices_ar": [
     "لأنها تزيد الوزن فوق الحد",
     "لأنها تنقل مركز الثقل خارج حدوده",
     "لأنها قد تعلق تحت الدواسات فتعيق دفة الاتجاه أو الفرامل",
     "لأنها تشوش على الشاشات"
    ],
+   "choices_en": [
+    "Because it pushes the weight over the limit",
+    "Because it moves the center of gravity outside its limits",
+    "Because it can get stuck under the rudder pedals and interfere with the rudder or the brakes",
+    "Because it interferes with the displays"
+   ],
    "answer": 2,
-   "explain_ar": "الأشياء الحرة قد تعلق تحت الدواسات أو خلف عجلة التحكم في لحظة حرجة. لذلك يُثبّت كل شيء قبل التشغيل."
+   "explain_ar": "الأشياء الحرة قد تعلق تحت الدواسات أو خلف عجلة التحكم في لحظة حرجة. لذلك يُثبّت كل شيء قبل التشغيل.",
+   "explain_en": "Loose items can get stuck under the pedals or behind the control wheel at a critical moment. That is why everything is secured before engine start."
   }
  ],
  "sources": [

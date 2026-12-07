@@ -18,37 +18,60 @@
   "أن يؤمّن الطائرة بقفل أدوات التحكم وحواجز العجلات والربط بالأرض والأغطية.",
   "أن يجري الفحص بعد الطيران ويسجّل العيوب ويبلغ عنها."
  ],
+ "objectives_en": [
+  "Determine when the airplane is actually clear of the runway, and why the after-landing checklist waits until then.",
+  "Apply the 172S engine shutdown sequence in their own words, knowing that the reference is their airplane's POH checklist.",
+  "Protect the passengers and the people around the airplane from the propeller on arrival and when getting out.",
+  "Secure the airplane with the control lock, wheel chocks, tie-downs and covers.",
+  "Perform the postflight inspection, and record and report discrepancies."
+ ],
  "summary_ar": "ما تفعله بعد الهبوط في 172S: الخروج الكامل من المدرج، وقائمة ما بعد الهبوط، والدرج إلى الموقف، وإيقاف المحرك، ونزول الركاب بأمان، وتأمين الطائرة، والفحص بعد الطيران وتسجيل العيوب.",
+ "summary_en": "What to do after landing in the 172S: getting completely clear of the runway, the after-landing checklist, taxiing to parking, shutting down the engine, getting the passengers out safely, securing the airplane, and the postflight inspection and recording discrepancies.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "الهبوط انتهى، والتوتر ينخفض، وهنا بالذات تقع أخطاء كثيرة: طيار يتوقف بعد المخرج والذيل ما زال داخل منطقة المدرج، وراكب يفتح الباب ويمشي نحو مروحة لم تتوقف بعد، وطائرة تُترك بلا ربط فتقلبها عاصفة في الليل. الرحلة لا تنتهي حين تلمس العجلات المدرج، بل حين تُؤمَّن الطائرة ويُسجَّل ما لاحظته.\n\nمهمة ACS (Area XII, Task A) تنتظر منك أن تتجنب التوغل على المدرج، وتختار مكاناً مناسباً للوقوف، وتستعمل القائمة، وتفحص الطائرة بعد الرحلة وتسجل العيوب، وتؤمّن الطائرة. نشرح ذلك من AFH وPHAK وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "الهبوط انتهى، والتوتر ينخفض، وهنا بالذات تقع أخطاء كثيرة: طيار يتوقف بعد المخرج والذيل ما زال داخل منطقة المدرج، وراكب يفتح الباب ويمشي نحو مروحة لم تتوقف بعد، وطائرة تُترك بلا ربط فتقلبها عاصفة في الليل. الرحلة لا تنتهي حين تلمس العجلات المدرج، بل حين تُؤمَّن الطائرة ويُسجَّل ما لاحظته.\n\nمهمة ACS (Area XII, Task A) تنتظر منك أن تتجنب التوغل على المدرج، وتختار مكاناً مناسباً للوقوف، وتستعمل القائمة، وتفحص الطائرة بعد الرحلة وتسجل العيوب، وتؤمّن الطائرة. نشرح ذلك من AFH وPHAK وIM، بكلماتنا.",
+   "text_en": "The landing is over and the tension drops, and this is exactly where many mistakes happen: a pilot stops just past the exit while the tail is still inside the runway area, a passenger opens the door and walks toward a propeller that has not stopped yet, and an airplane left untied is flipped over by a storm in the night. The flight does not end when the wheels touch the runway, but when the airplane is secured and what you noticed has been recorded.\n\nThe ACS task (Area XII, Task A) expects you to avoid runway incursions, choose a suitable parking spot, use the checklist, inspect the airplane after the flight and record discrepancies, and secure the airplane. We explain this from the AFH, the PHAK and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "بعد الملامسة: اخرج من المدرج أولاً",
-   "text": "بعد الملامسة تابع الطيران بالطائرة حتى تتباطأ: الاتجاه بالدواسات، وعجلة التحكم حسب الريح، والفرامل بالقدر اللازم فقط (الدرس P077). ولا تنشغل بأي بند داخل القمرة وأنت على المدرج.\n\nاخرج من أول مخرج مناسب بسرعة آمنة، وتابع حتى تتجاوز الطائرة كلها، ومعها الذيل، علامة موقع الانتظار عند المدرج (Holding position marking) من جهة الممر. قبل ذلك أنت ما زلت داخل منطقة المدرج. وانتبه: المخرج قد يقودك إلى مدرج آخر، فلا تعبره دون إذن. بعد أن تتجاوز العلامة توقف أو أبطئ كثيراً، وفي المطار المراقب اتصل بالمراقبة الأرضية (Ground control) حين يطلب منك المراقب ذلك، ولا تغيّر التردد قبل أن تخرج من المدرج ما لم يُطلب منك."
+   "heading_en": "After touchdown: get off the runway first",
+   "text": "بعد الملامسة تابع الطيران بالطائرة حتى تتباطأ: الاتجاه بالدواسات، وعجلة التحكم حسب الريح، والفرامل بالقدر اللازم فقط (الدرس P077). ولا تنشغل بأي بند داخل القمرة وأنت على المدرج.\n\nاخرج من أول مخرج مناسب بسرعة آمنة، وتابع حتى تتجاوز الطائرة كلها، ومعها الذيل، علامة موقع الانتظار عند المدرج (Holding position marking) من جهة الممر. قبل ذلك أنت ما زلت داخل منطقة المدرج. وانتبه: المخرج قد يقودك إلى مدرج آخر، فلا تعبره دون إذن. بعد أن تتجاوز العلامة توقف أو أبطئ كثيراً، وفي المطار المراقب اتصل بالمراقبة الأرضية (Ground control) حين يطلب منك المراقب ذلك، ولا تغيّر التردد قبل أن تخرج من المدرج ما لم يُطلب منك.",
+   "text_en": "After touchdown, keep flying the airplane until it slows down: direction with the rudder pedals, the control wheel positioned for the wind, and only as much braking as needed (lesson P077). Do not get busy with any item inside the cockpit while you are on the runway.\n\nExit at the first suitable taxiway at a safe speed, and continue until the entire airplane, tail included, has crossed the runway holding position marking to the taxiway side. Until then you are still inside the runway area. And be careful: the exit may lead you to another runway, so do not cross it without a clearance. Once you have crossed the marking, stop or slow right down, and at a towered airport contact ground control when the controller tells you to; do not change frequency before you are clear of the runway unless you are told to."
   },
   {
    "type": "steps",
    "title": "بعد الخروج من المدرج (بكلماتنا؛ القائمة في POH)",
+   "title_en": "After clearing the runway (in our words; the checklist is in the POH)",
    "items": [
     "القلابات إلى الأعلى، بعد أن تنظر إلى الذراع وتتأكد أنه ذراع القلابات.",
     "الأضواء كما تطلب القائمة: ضوء الدرج بدل ضوء الهبوط، والوميض حسب إجراءات المطار ليلاً.",
     "تسخين أنبوب بيتو مطفأ إن كان يعمل.",
     "المرسل المجيب والترددات كما تطلب القائمة وتعليمات المطار.",
     "خطة الدرج إلى الموقف واضحة قبل أن تتحرك، كما في الدرس P073."
+   ],
+   "items_en": [
+    "Flaps up, after you look at the lever and confirm that it is the flap lever.",
+    "Lights as the checklist calls for: the taxi light instead of the landing light, and the strobes according to the airport's procedures at night.",
+    "Pitot heat off, if it was on.",
+    "Transponder and frequencies as the checklist and the airport instructions call for.",
+    "A clear plan for taxiing to parking before you move, as in lesson P073."
    ]
   },
   {
    "type": "text",
    "heading": "الوقوف وإيقاف المحرك",
-   "text": "اختر مكاناً لا يصيب فيه تيار مروحتك أحداً، وبعيداً عن العوائق، والمقدمة نحو الريح إن سمح المكان. وإن وُجد من يرشدك بالإشارات فاتبعها، لكن القرار الأخير لك: إن شككت في مسافة الجناح فتوقف.\n\nإيقاف المحرك (Engine shutdown) في 172S يتم بالخليط لا بالمفتاح: يتوقف المحرك حين يُسحب الخليط إلى قطع الخمول (Idle cutoff) فينقطع الوقود عنه، فلا يبقى في الأسطوانات وقود غير محترق يجعل تحريك المروحة أخطر. قبل ذلك ثبّت فرامل الوقوف، وأرجع الخانق إلى الخمول، وأطفئ المعدات الكهربائية والإلكترونيات. ويوصي AIM بالاستماع إلى تردد الطوارئ {{fact:com.emergency_vhf}} قبل إطفاء الإلكترونيات، لتتأكد أن جهاز ELT لم يعمل بالخطأ بعد هبوط قاسٍ. بعد توقف المحرك: مفتاح الإشعال على OFF ويُخرج المفتاح، ثم المفتاح الرئيسي، ثم البطارية الاحتياطية، وسجّل أوقات الرحلة من عداد الساعات."
+   "heading_en": "Parking and engine shutdown",
+   "text": "اختر مكاناً لا يصيب فيه تيار مروحتك أحداً، وبعيداً عن العوائق، والمقدمة نحو الريح إن سمح المكان. وإن وُجد من يرشدك بالإشارات فاتبعها، لكن القرار الأخير لك: إن شككت في مسافة الجناح فتوقف.\n\nإيقاف المحرك (Engine shutdown) في 172S يتم بالخليط لا بالمفتاح: يتوقف المحرك حين يُسحب الخليط إلى قطع الخمول (Idle cutoff) فينقطع الوقود عنه، فلا يبقى في الأسطوانات وقود غير محترق يجعل تحريك المروحة أخطر. قبل ذلك ثبّت فرامل الوقوف، وأرجع الخانق إلى الخمول، وأطفئ المعدات الكهربائية والإلكترونيات. ويوصي AIM بالاستماع إلى تردد الطوارئ {{fact:com.emergency_vhf}} قبل إطفاء الإلكترونيات، لتتأكد أن جهاز ELT لم يعمل بالخطأ بعد هبوط قاسٍ. بعد توقف المحرك: مفتاح الإشعال على OFF ويُخرج المفتاح، ثم المفتاح الرئيسي، ثم البطارية الاحتياطية، وسجّل أوقات الرحلة من عداد الساعات.",
+   "text_en": "Choose a spot where your propeller blast will not hit anyone, away from obstacles, with the nose into the wind if the spot allows. If someone is marshaling you with signals, follow them, but the final decision is yours: if you are unsure of the wing clearance, stop.\n\nEngine shutdown in the 172S is done with the mixture, not the switch: the engine stops when the mixture is pulled to idle cutoff and its fuel is cut off, so no unburned fuel remains in the cylinders to make moving the propeller more dangerous. Before that, set the parking brake, bring the throttle back to idle, and turn off the electrical equipment and the avionics. The AIM recommends listening on the emergency frequency {{fact:com.emergency_vhf}} before turning off the avionics, to make sure the ELT has not been activated by mistake after a hard landing. After the engine stops: ignition switch OFF and the key removed, then the master switch, then the standby battery, and record the flight times from the hour meter."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف والخانق والخليط ومفتاح الإشعال والمفتاح الرئيسي والبطارية الاحتياطية وعداد الساعات",
+   "label_en": "Show in the cockpit: the parking brake, the throttle, the mixture, the ignition switch, the master switch, the standby battery and the hour meter",
    "panel": "nxi",
    "hotspots": [
     "parking_brake",
@@ -65,16 +88,21 @@
    "type": "callout",
    "tone": "safety",
    "title": "الركاب والمروحة",
-   "text": "لا يفتح أحد الباب ولا ينزل حتى تتوقف المروحة تماماً. وأحِط ركابك مسبقاً: ينزلون ويمشون بعيداً عن منطقة المروحة، ولا يمرون أمام طائرة أخرى تعمل. وبعد الإيقاف تبقى المروحة حية: إن كان في أحد المغناطيسين سلك أرضي مقطوع فقد يشتغل المحرك بحركة يد (الدرس P022)، فلا تحرّكها ولا تستند إليها."
+   "title_en": "Passengers and the propeller",
+   "text": "لا يفتح أحد الباب ولا ينزل حتى تتوقف المروحة تماماً. وأحِط ركابك مسبقاً: ينزلون ويمشون بعيداً عن منطقة المروحة، ولا يمرون أمام طائرة أخرى تعمل. وبعد الإيقاف تبقى المروحة حية: إن كان في أحد المغناطيسين سلك أرضي مقطوع فقد يشتغل المحرك بحركة يد (الدرس P022)، فلا تحرّكها ولا تستند إليها.",
+   "text_en": "No one opens the door or gets out until the propeller has stopped completely. Brief your passengers in advance: they get out and walk away from the propeller area, and they do not walk in front of another airplane that is running. After shutdown the propeller stays live: if one of the magnetos has a broken ground lead, the engine may start when the propeller is moved by hand (lesson P022), so do not move it or lean on it."
   },
   {
    "type": "text",
    "heading": "تأمين الطائرة",
-   "text": "ركّب قفل أدوات التحكم (Control lock) حتى لا تضرب الريح الأسطح بعضها ببعض. وضع حواجز العجلات (Wheel chock)، ولا تعتمد على فرامل الوقوف لمدة طويلة. ثم الربط بالأرض (Tie-down) من الجناحين والذيل بحبال مشدودة بقدر معقول وعُقد مناسبة، حسب POH وتعليمات المطار. وركّب غطاء أنبوب بيتو (Pitot cover) وأغطية مداخل الهواء إن وُجدت، وأغلق النوافذ والأبواب، وضع منتقي الوقود على خزان واحد (LEFT أو RIGHT) إن طلبت ذلك قائمة POH، حتى لا ينتقل الوقود بين الخزانين والطائرة واقفة. وفي ريح قوية متوقعة فكّر في الهنجر.\n\nوعند سحب الطائرة أو دفعها بقضيب السحب لا تُدِر العجلة الأمامية أبعد من حدها. ويذكر IM عند السحب بمركبة ألا تتجاوز {{fact:tow.nose_turn_limit}} عن المنتصف لكل جهة، فتجاوزه يتلف جهاز الهبوط الأمامي."
+   "heading_en": "Securing the airplane",
+   "text": "ركّب قفل أدوات التحكم (Control lock) حتى لا تضرب الريح الأسطح بعضها ببعض. وضع حواجز العجلات (Wheel chock)، ولا تعتمد على فرامل الوقوف لمدة طويلة. ثم الربط بالأرض (Tie-down) من الجناحين والذيل بحبال مشدودة بقدر معقول وعُقد مناسبة، حسب POH وتعليمات المطار. وركّب غطاء أنبوب بيتو (Pitot cover) وأغطية مداخل الهواء إن وُجدت، وأغلق النوافذ والأبواب، وضع منتقي الوقود على خزان واحد (LEFT أو RIGHT) إن طلبت ذلك قائمة POH، حتى لا ينتقل الوقود بين الخزانين والطائرة واقفة. وفي ريح قوية متوقعة فكّر في الهنجر.\n\nوعند سحب الطائرة أو دفعها بقضيب السحب لا تُدِر العجلة الأمامية أبعد من حدها. ويذكر IM عند السحب بمركبة ألا تتجاوز {{fact:tow.nose_turn_limit}} عن المنتصف لكل جهة، فتجاوزه يتلف جهاز الهبوط الأمامي.",
+   "text_en": "Install the control lock so the wind does not slam the control surfaces around. Place the wheel chocks, and do not rely on the parking brake for a long period. Then tie the airplane down at the wings and the tail, with ropes that are reasonably taut and suitable knots, according to the POH and the airport instructions. Install the pitot cover and the air inlet covers if there are any, close the windows and doors, and put the fuel selector on one tank (LEFT or RIGHT) if the POH checklist calls for it, so that fuel does not transfer between the tanks while the airplane is parked. If strong wind is expected, consider a hangar.\n\nWhen towing or pushing the airplane with the tow bar, do not turn the nosewheel beyond its limit. The IM states that when towing with a vehicle, the nosewheel must not exceed {{fact:tow.nose_turn_limit}} from center to either side, because exceeding it damages the nose landing gear."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قفل أدوات التحكم وأنبوب بيتو والمروحة والإطارات ودعامة الأنف",
+   "label_en": "Show on the airplane: the control lock, the pitot tube, the propeller, the tires and the nose gear strut",
    "parts": [
     "control_lock",
     "pitot_static",
@@ -89,22 +117,30 @@
   {
    "type": "text",
    "heading": "الفحص بعد الطيران وتسجيل العيوب",
-   "text": "الفحص بعد الطيران (Postflight inspection) جولة قصيرة حول الطائرة وأنت ما زلت تتذكر الرحلة: آثار زيت أو وقود تحت المحرك، وحال الإطارات والمكابح، وأي ضرر في الأسطح أو المروحة، وأي جسم غريب. وإن لاحظت في الرحلة شيئاً غير طبيعي، كجهاز يتقطع أو هبوط قاسٍ، فاكتبه في المكان الذي يحدده المشغّل وأبلغ الصيانة قبل الرحلة التالية. الطيار الذي بعدك يعتمد على ما تكتبه، والهبوط القاسي يحتاج فحصاً ولو بدت الطائرة سليمة."
+   "heading_en": "Postflight inspection and recording discrepancies",
+   "text": "الفحص بعد الطيران (Postflight inspection) جولة قصيرة حول الطائرة وأنت ما زلت تتذكر الرحلة: آثار زيت أو وقود تحت المحرك، وحال الإطارات والمكابح، وأي ضرر في الأسطح أو المروحة، وأي جسم غريب. وإن لاحظت في الرحلة شيئاً غير طبيعي، كجهاز يتقطع أو هبوط قاسٍ، فاكتبه في المكان الذي يحدده المشغّل وأبلغ الصيانة قبل الرحلة التالية. الطيار الذي بعدك يعتمد على ما تكتبه، والهبوط القاسي يحتاج فحصاً ولو بدت الطائرة سليمة.",
+   "text_en": "The postflight inspection is a short walk around the airplane while you still remember the flight: traces of oil or fuel under the engine, the condition of the tires and brakes, any damage to the surfaces or the propeller, and any foreign object. If you noticed anything abnormal during the flight, such as an instrument that cuts in and out or a hard landing, write it in the place the operator specifies and report it to maintenance before the next flight. The pilot after you depends on what you write, and a hard landing needs an inspection even if the airplane looks fine."
   },
   {
    "type": "check",
    "q_ar": "خرجت من المدرج إلى الممر وتوقفت لتبدأ القائمة، لكنك تقدّر من موقع العلامة تحت الجناح أن الذيل لم يتجاوزها بعد. هل أنت خارج المدرج؟",
-   "a_ar": "لا. الطائرة خارج المدرج حين تتجاوز كلها، ومعها الذيل، علامة الانتظار. أتقدم حتى أتجاوزها، ثم أبدأ القائمة."
+   "q_en": "You have exited the runway onto the taxiway and stopped to start the checklist, but from where the marking is under the wing, you estimate that the tail has not crossed it yet. Are you clear of the runway?",
+   "a_ar": "لا. الطائرة خارج المدرج حين تتجاوز كلها، ومعها الذيل، علامة الانتظار. أتقدم حتى أتجاوزها، ثم أبدأ القائمة.",
+   "a_en": "No. The airplane is clear of the runway when all of it, tail included, has crossed the holding position marking. I move forward until I have crossed it, then start the checklist."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "بدء القائمة على المدرج. والتوقف قبل تجاوز علامة الانتظار. وعبور مدرج آخر عند الخروج دون إذن. والاكتفاء بفرامل الوقوف بدل الحواجز والربط. ونزول الركاب والمروحة تدور. ونسيان المفتاح الرئيسي فتفرغ البطارية. وعدم تسجيل عيب لأنه «صغير»."
+   "heading_en": "Common mistakes",
+   "text": "بدء القائمة على المدرج. والتوقف قبل تجاوز علامة الانتظار. وعبور مدرج آخر عند الخروج دون إذن. والاكتفاء بفرامل الوقوف بدل الحواجز والربط. ونزول الركاب والمروحة تدور. ونسيان المفتاح الرئيسي فتفرغ البطارية. وعدم تسجيل عيب لأنه «صغير».",
+   "text_en": "Starting the checklist on the runway. Stopping before crossing the holding position marking. Crossing another runway on the way out without a clearance. Relying on the parking brake instead of chocks and tie-downs. Letting passengers out while the propeller is turning. Forgetting the master switch, so the battery runs down. Not recording a discrepancy because it is “minor.”"
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "تابع الطيران بالطائرة حتى تخرج كلها من المدرج وتتجاوز علامة الانتظار، ثم القائمة. قف في مكان آمن، وأوقف المحرك بالخليط، ثم الإشعال والمفتاح الرئيسي. لا نزول قبل توقف المروحة، وكل مروحة حية. أمّن الطائرة بالقفل والحواجز والربط والأغطية، وافحصها بعد الطيران، وسجّل ما لاحظته. والمرجع قائمة POH لطائرتك وتعليمات مطارك وسلطة الطيران في بلدك."
+   "heading_en": "Summary",
+   "text": "تابع الطيران بالطائرة حتى تخرج كلها من المدرج وتتجاوز علامة الانتظار، ثم القائمة. قف في مكان آمن، وأوقف المحرك بالخليط، ثم الإشعال والمفتاح الرئيسي. لا نزول قبل توقف المروحة، وكل مروحة حية. أمّن الطائرة بالقفل والحواجز والربط والأغطية، وافحصها بعد الطيران، وسجّل ما لاحظته. والمرجع قائمة POH لطائرتك وتعليمات مطارك وسلطة الطيران في بلدك.",
+   "text_en": "Keep flying the airplane until all of it is off the runway and past the holding position marking, then the checklist. Park in a safe spot, shut the engine down with the mixture, then the ignition and the master switch. No one gets out before the propeller stops, and every propeller is live. Secure the airplane with the lock, chocks, tie-downs and covers, inspect it after the flight, and record what you noticed. The reference is your airplane's POH checklist, your airport's instructions and your country's aviation authority."
   }
  ],
  "key_terms": [
@@ -156,58 +192,98 @@
  "quiz": [
   {
    "q_ar": "متى تعتبر الطائرة خارج المدرج بعد الهبوط؟",
+   "q_en": "When is the airplane considered clear of the runway after landing?",
    "choices_ar": [
     "حين تنعطف عجلتها الأمامية إلى الممر",
     "حين تصبح سرعتها سرعة الدرج",
     "حين تتجاوز القمرة حافة المدرج",
     "حين تتجاوز الطائرة كلها، ومعها الذيل، علامة الانتظار من جهة الممر"
    ],
+   "choices_en": [
+    "When its nosewheel turns onto the taxiway",
+    "When its speed drops to taxi speed",
+    "When the cockpit passes the runway edge",
+    "When the entire airplane, tail included, has crossed the holding position marking to the taxiway side"
+   ],
    "answer": 3,
-   "explain_ar": "علامة موقع الانتظار تحدد منطقة حماية المدرج. ما دام أي جزء من الطائرة قبلها فهي ما زالت داخل تلك المنطقة، وقد تعيق طائرة تهبط أو تقلع."
+   "explain_ar": "علامة موقع الانتظار تحدد منطقة حماية المدرج. ما دام أي جزء من الطائرة قبلها فهي ما زالت داخل تلك المنطقة، وقد تعيق طائرة تهبط أو تقلع.",
+   "explain_en": "The holding position marking defines the runway's protected area. As long as any part of the airplane has not crossed it, the airplane is still inside that area and can get in the way of an aircraft landing or taking off."
   },
   {
    "q_ar": "لماذا تؤجل قائمة ما بعد الهبوط حتى تخرج من المدرج؟",
+   "q_en": "Why do you wait until you are clear of the runway before starting the after-landing checklist?",
    "choices_ar": [
     "لأن القلابات لا تتحرك والطائرة على المدرج",
     "لأن انتباهك يجب أن يبقى على التحكم بالطائرة حتى تتباطأ وتخرج",
     "لأن المراقب يمنع أي عمل داخل القمرة على المدرج",
     "لأن البطارية لا تكفي لتشغيل القلابات أثناء الدرج"
    ],
+   "choices_en": [
+    "Because the flaps do not move while the airplane is on the runway",
+    "Because your attention must stay on controlling the airplane until it slows down and exits",
+    "Because the controller prohibits any activity inside the cockpit on the runway",
+    "Because the battery is not enough to operate the flaps during taxi"
+   ],
    "answer": 1,
-   "explain_ar": "بعد الملامسة ما زالت الطائرة تحتاج تحكماً بالاتجاه والريح والفرامل، والانشغال داخل القمرة في تلك اللحظات يسبب الانحراف أو تحريك الذراع الخطأ. القلابات تتحرك على الأرض، ولا علاقة للأمر بالبطارية."
+   "explain_ar": "بعد الملامسة ما زالت الطائرة تحتاج تحكماً بالاتجاه والريح والفرامل، والانشغال داخل القمرة في تلك اللحظات يسبب الانحراف أو تحريك الذراع الخطأ. القلابات تتحرك على الأرض، ولا علاقة للأمر بالبطارية.",
+   "explain_en": "After touchdown the airplane still needs control of direction, wind correction and braking, and getting busy inside the cockpit at those moments leads to veering off or moving the wrong lever. The flaps do move on the ground, and the battery has nothing to do with it."
   },
   {
    "q_ar": "كيف يتوقف محرك 172S في الإيقاف العادي؟",
+   "q_en": "How is the 172S engine stopped in a normal shutdown?",
    "choices_ar": [
     "بسحب الخليط إلى قطع الخمول، ثم يوضع مفتاح الإشعال على OFF",
     "بوضع مفتاح الإشعال على OFF والخليط غني",
     "بإطفاء المفتاح الرئيسي أولاً",
     "بإغلاق صمام قطع الوقود ثم الانتظار"
    ],
+   "choices_en": [
+    "By pulling the mixture to idle cutoff, then turning the ignition switch to OFF",
+    "By turning the ignition switch to OFF with the mixture rich",
+    "By turning off the master switch first",
+    "By closing the fuel shutoff valve and waiting"
+   ],
    "answer": 0,
-   "explain_ar": "قطع الخليط يوقف الوقود فيتوقف المحرك دون وقود غير محترق في الأسطوانات، ثم يُطفأ الإشعال ويُخرج المفتاح. صمام قطع الوقود للطوارئ مثل الحريق، والمفتاح الرئيسي لا يوقف المغناطيس."
+   "explain_ar": "قطع الخليط يوقف الوقود فيتوقف المحرك دون وقود غير محترق في الأسطوانات، ثم يُطفأ الإشعال ويُخرج المفتاح. صمام قطع الوقود للطوارئ مثل الحريق، والمفتاح الرئيسي لا يوقف المغناطيس.",
+   "explain_en": "Cutting off the mixture stops the fuel, so the engine stops without unburned fuel in the cylinders; then the ignition is turned off and the key removed. The fuel shutoff valve is for emergencies such as a fire, and the master switch does not stop the magnetos."
   },
   {
    "q_ar": "وصلت إلى الموقف وأحد الركاب مستعجل. متى يفتح الباب وينزل؟",
+   "q_en": "You have arrived at parking and one of the passengers is in a hurry. When may they open the door and get out?",
    "choices_ar": [
     "فور سحب الخليط، لأن المحرك سيتوقف حتماً",
     "حين تنخفض الدورات إلى الخمول",
     "بعد توقف المروحة تماماً، ثم يمشي بعيداً عن منطقتها",
     "متى شاء، ما دام يمر خلف الجناح"
    ],
+   "choices_en": [
+    "As soon as the mixture is pulled, because the engine is certain to stop",
+    "When the RPM drops to idle",
+    "After the propeller has stopped completely, and then they walk away from its area",
+    "Whenever they like, as long as they pass behind the wing"
+   ],
    "answer": 2,
-   "explain_ar": "المروحة الدوارة تكاد لا تُرى، والراكب المستعجل يمشي إليها دون أن ينتبه. لا نزول قبل توقفها التام، ومع إحاطة مسبقة بطريق الابتعاد عنها."
+   "explain_ar": "المروحة الدوارة تكاد لا تُرى، والراكب المستعجل يمشي إليها دون أن ينتبه. لا نزول قبل توقفها التام، ومع إحاطة مسبقة بطريق الابتعاد عنها.",
+   "explain_en": "A turning propeller is almost invisible, and a passenger in a hurry can walk into it without noticing. No one gets out before it has stopped completely, and the passengers are briefed in advance on the way to walk away from it."
   },
   {
    "q_ar": "في الفحص بعد الطيران لاحظت أثر زيت جديد تحت المحرك، والرحلة التالية لطالب آخر بعد ساعة. ماذا تفعل؟",
+   "q_en": "During the postflight inspection you notice a fresh oil trace under the engine, and the next flight is another student's, in an hour. What do you do?",
    "choices_ar": [
     "تمسح الأثر وتخبر الطالب شفهياً إن رأيته",
     "تكتب العيب في المكان الذي يحدده المشغّل وتبلغ الصيانة قبل الرحلة التالية",
     "لا شيء، لأن قليلاً من الزيت طبيعي في كل محرك",
     "تضيف زيتاً حتى الحد الأعلى وتنهي الأمر"
    ],
+   "choices_en": [
+    "Wipe off the trace and tell the student verbally if you see them",
+    "Write up the discrepancy in the place the operator specifies and report it to maintenance before the next flight",
+    "Nothing, because a little oil is normal in every engine",
+    "Add oil up to the maximum and consider the matter closed"
+   ],
    "answer": 1,
-   "explain_ar": "تسرب جديد قد يكون بداية عطل، والحكم عليه للصيانة. والتسجيل المكتوب يصل إلى كل من يطير بعدك، أما الكلام الشفهي فقد لا يصل، والمسح يخفي الدليل."
+   "explain_ar": "تسرب جديد قد يكون بداية عطل، والحكم عليه للصيانة. والتسجيل المكتوب يصل إلى كل من يطير بعدك، أما الكلام الشفهي فقد لا يصل، والمسح يخفي الدليل.",
+   "explain_en": "A new leak may be the beginning of a failure, and judging it is up to maintenance. A written record reaches everyone who flies after you, while a verbal message may not, and wiping off the trace hides the evidence."
   }
  ],
  "sources": [

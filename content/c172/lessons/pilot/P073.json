@@ -18,26 +18,41 @@
   "أن يطبّق إجراءات منع التوغل على المدرج: مخطط المطار، وترديد التعليمات، والتوقف عند علامة الانتظار.",
   "أن يميّز مخاطر الدرج على الأجنحة والمروحة والناس ويتجنبها."
  ],
+ "objectives_en": [
+  "Test the brakes right after the airplane starts moving, and control speed with the throttle, not the brakes.",
+  "Explain how the 172S is steered on the ground with the rudder pedals and differential braking, and the limits of each.",
+  "Place the flight controls in the correct position for a quartering headwind and a quartering tailwind.",
+  "Apply the runway incursion prevention procedures: the airport diagram, reading back instructions, and stopping at the holding position marking.",
+  "Recognize the taxi hazards to the wings, the propeller and people, and avoid them."
+ ],
  "summary_ar": "كيف تدرج بطائرة 172S بأمان: اختبار الفرامل، والتحكم بالسرعة، والتوجيه بالدواسات والفرملة التفاضلية، وأوضاع أدوات التحكم في الريح، ومنع التوغل على المدرج، مع الأخطاء الشائعة.",
+ "summary_en": "How to taxi the 172S safely: testing the brakes, controlling speed, steering with the rudder pedals and differential braking, flight control positions in wind, and preventing runway incursions, along with the common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "الدرج على الأرض (Taxiing) يبدو أسهل جزء في الرحلة، لكن كثيراً من الحوادث الصغيرة يقع فيه: طرف جناح يصطدم بعمود أو بطائرة واقفة، ومكابح تسخن من الضغط المستمر، وطيار يعبر علامة الانتظار إلى مدرج نشط دون إذن. السرعة منخفضة، لكن الانتباه موزع بين الخارج والقمرة واللاسلكي.\n\nمهمة ACS (Area II, Task D) تنتظر منك أن تختبر الفرامل، وتتحكم بالاتجاه والسرعة دون قدرة أو فرملة زائدة، وتضع أدوات التحكم حسب الريح، وتلتزم بالعلامات والتعليمات. نشرح ذلك من AFH وPHAK وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "الدرج على الأرض (Taxiing) يبدو أسهل جزء في الرحلة، لكن كثيراً من الحوادث الصغيرة يقع فيه: طرف جناح يصطدم بعمود أو بطائرة واقفة، ومكابح تسخن من الضغط المستمر، وطيار يعبر علامة الانتظار إلى مدرج نشط دون إذن. السرعة منخفضة، لكن الانتباه موزع بين الخارج والقمرة واللاسلكي.\n\nمهمة ACS (Area II, Task D) تنتظر منك أن تختبر الفرامل، وتتحكم بالاتجاه والسرعة دون قدرة أو فرملة زائدة، وتضع أدوات التحكم حسب الريح، وتلتزم بالعلامات والتعليمات. نشرح ذلك من AFH وPHAK وIM، بكلماتنا.",
+   "text_en": "Taxiing seems like the easiest part of the flight, but many minor accidents happen during it: a wingtip strikes a pole or a parked airplane, brakes overheat from constant pressure, and a pilot crosses the holding position marking onto an active runway without a clearance. The speed is low, but your attention is split between the outside, the cockpit and the radio.\n\nThe ACS task (Area II, Task D) expects you to test the brakes, control direction and speed without excessive power or braking, position the flight controls for the wind, and comply with markings and instructions. We explain this from the AFH, the PHAK and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "البداية: اختبار الفرامل والتحكم بالسرعة",
-   "text": "قبل الحركة انظر حولك، وحرّر فرامل الوقوف، وأعطِ قدرة قليلة حتى تبدأ الطائرة بالتحرك، ثم أرجع الخانق قليلاً، فالطائرة تحتاج قدرة للبدء أكثر مما تحتاج لتستمر. وبعد أمتار قليلة اضغط الفرامل بلطف لتتأكد أنها تبطئ الطائرة بالتساوي. هذا الاختبار يجب أن يكون فور بدء الحركة، لا بعد أن تقترب من طائرة أخرى.\n\nتحكم بالسرعة بالخانق أولاً. والإرشاد الشائع في التدريب سرعة تقارب مشي إنسان مسرع، وأبطأ من ذلك في الازدحام والمنعطفات والريح القوية. استعمل الفرامل بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها: الضغط المستمر يسخّن مكابح أطراف الدواسات (Toe brakes) ويُضعفها. وإن احتجت فرملة دائمة لتبطئ فالقدرة أكثر من اللازم."
+   "heading_en": "Getting started: brake test and speed control",
+   "text": "قبل الحركة انظر حولك، وحرّر فرامل الوقوف، وأعطِ قدرة قليلة حتى تبدأ الطائرة بالتحرك، ثم أرجع الخانق قليلاً، فالطائرة تحتاج قدرة للبدء أكثر مما تحتاج لتستمر. وبعد أمتار قليلة اضغط الفرامل بلطف لتتأكد أنها تبطئ الطائرة بالتساوي. هذا الاختبار يجب أن يكون فور بدء الحركة، لا بعد أن تقترب من طائرة أخرى.\n\nتحكم بالسرعة بالخانق أولاً. والإرشاد الشائع في التدريب سرعة تقارب مشي إنسان مسرع، وأبطأ من ذلك في الازدحام والمنعطفات والريح القوية. استعمل الفرامل بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها: الضغط المستمر يسخّن مكابح أطراف الدواسات (Toe brakes) ويُضعفها. وإن احتجت فرملة دائمة لتبطئ فالقدرة أكثر من اللازم.",
+   "text_en": "Before moving, look around, release the parking brake, and add a little power until the airplane starts to roll, then bring the throttle back a little, because the airplane needs more power to start moving than to keep moving. After rolling a short distance, press the brakes gently to make sure they slow the airplane evenly. This test must come as soon as the airplane starts moving, not after you get close to another airplane.\n\nControl speed with the throttle first. The common guideline in training is about the pace of a person walking briskly, and slower than that in congested areas, in turns and in strong wind. Use the brakes in short applications when you need them, and do not keep your feet on them: constant pressure heats the toe brakes and weakens them. If you need constant braking to slow down, you are using too much power."
   },
   {
    "type": "text",
    "heading": "التوجيه",
-   "text": "لا مقود منفصل للعجلة الأمامية في 172S. تُوجَّه بدواسات دفة الاتجاه عبر نابض التوجيه (Steering bungee)، وتدير الدواسات وحدها العجلة نحو {{fact:steer.bungee_deg}} لكل جهة. وللمنعطف الأضيق تضيف الفرملة التفاضلية (Differential braking): تضغط مكبح جهة الانعطاف بلطف، فيصل الانعطاف حتى نحو {{fact:steer.diff_brake_deg}} (الدرس P026).\n\nخطط للمنعطف مبكراً، وأبطئ قبله لا في وسطه. لا تقفل العجلة الداخلية لتدور عليها، فهذا يتلف الإطار ويجهد جهاز الهبوط. وابقَ على الخط الأصفر لممر الدرج، وتذكّر أن طرفي الجناح بعيدان عنك: الجناح العلوي يمر فوق العوائق المنخفضة، لكنه قد يصطدم بالأعلى منها. وإن لم تكن متأكداً من المسافة فتوقف واطلب من يرشدك أو اسحب الطائرة."
+   "heading_en": "Steering",
+   "text": "لا مقود منفصل للعجلة الأمامية في 172S. تُوجَّه بدواسات دفة الاتجاه عبر نابض التوجيه (Steering bungee)، وتدير الدواسات وحدها العجلة نحو {{fact:steer.bungee_deg}} لكل جهة. وللمنعطف الأضيق تضيف الفرملة التفاضلية (Differential braking): تضغط مكبح جهة الانعطاف بلطف، فيصل الانعطاف حتى نحو {{fact:steer.diff_brake_deg}} (الدرس P026).\n\nخطط للمنعطف مبكراً، وأبطئ قبله لا في وسطه. لا تقفل العجلة الداخلية لتدور عليها، فهذا يتلف الإطار ويجهد جهاز الهبوط. وابقَ على الخط الأصفر لممر الدرج، وتذكّر أن طرفي الجناح بعيدان عنك: الجناح العلوي يمر فوق العوائق المنخفضة، لكنه قد يصطدم بالأعلى منها. وإن لم تكن متأكداً من المسافة فتوقف واطلب من يرشدك أو اسحب الطائرة.",
+   "text_en": "The 172S has no separate nosewheel steering tiller. It is steered with the rudder pedals through the steering bungee, and the pedals alone turn the nosewheel about {{fact:steer.bungee_deg}} each side. For a tighter turn you add differential braking: gently press the brake on the side of the turn, and the turning angle can reach about {{fact:steer.diff_brake_deg}} (lesson P026).\n\nPlan the turn early, and slow down before it, not in the middle of it. Do not lock the inside wheel to pivot on it, because this damages the tire and strains the landing gear. Stay on the yellow taxiway centerline, and remember that the wingtips are far from you: the high wing passes over low obstacles but can strike taller ones. If you are not sure of the clearance, stop and ask someone to guide you, or tow the airplane."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة الأنف ونابض التوجيه ومخمد الاهتزاز والمكابح والدواسات",
+   "label_en": "Show on the airplane: the nose gear strut, the steering bungee, the shimmy damper, the brakes and the rudder pedals",
    "parts": [
     "nose_gear_strut",
     "steering_bungee",
@@ -52,32 +67,47 @@
   {
    "type": "text",
    "heading": "أدوات التحكم في الريح",
-   "text": "الطائرة ذات الجناح العلوي تتأثر بالريح على الأرض: قد ترفع الريح الجناح المواجه لها، أو تدخل تحت الذيل، وتميل الطائرة إلى أن تدير مقدمتها نحو الريح، وهذا هو الاتجاه نحو الريح (Weathervaning). لذلك يصف AFH أوضاعاً لعجلة التحكم حسب جهة الريح.\n\nفي الريح الأمامية الجانبية (Quartering headwind) تريد الجنيح في جهة الريح مرفوعاً حتى لا ترفع الريح ذلك الجناح، فتدير العجلة نحو الريح، ودفة الارتفاع قرب الوسط. وفي الريح الخلفية الجانبية (Quartering tailwind) تريد الجنيح في جهة الريح منخفضاً ودفة الارتفاع منخفضة حتى لا تدخل الريح تحت الجناح والذيل، فتدير العجلة بعيداً عن الريح وتدفعها إلى الأمام. وفي الريح القوية أبطئ أكثر، فالسرعة الزائدة مع ريح جانبية تصعّب التحكم بالاتجاه."
+   "heading_en": "The flight controls in wind",
+   "text": "الطائرة ذات الجناح العلوي تتأثر بالريح على الأرض: قد ترفع الريح الجناح المواجه لها، أو تدخل تحت الذيل، وتميل الطائرة إلى أن تدير مقدمتها نحو الريح، وهذا هو الاتجاه نحو الريح (Weathervaning). لذلك يصف AFH أوضاعاً لعجلة التحكم حسب جهة الريح.\n\nفي الريح الأمامية الجانبية (Quartering headwind) تريد الجنيح في جهة الريح مرفوعاً حتى لا ترفع الريح ذلك الجناح، فتدير العجلة نحو الريح، ودفة الارتفاع قرب الوسط. وفي الريح الخلفية الجانبية (Quartering tailwind) تريد الجنيح في جهة الريح منخفضاً ودفة الارتفاع منخفضة حتى لا تدخل الريح تحت الجناح والذيل، فتدير العجلة بعيداً عن الريح وتدفعها إلى الأمام. وفي الريح القوية أبطئ أكثر، فالسرعة الزائدة مع ريح جانبية تصعّب التحكم بالاتجاه.",
+   "text_en": "A high-wing airplane is affected by wind on the ground: the wind can lift the wing facing it or get under the tail, and the airplane tends to turn its nose into the wind; this is weathervaning. That is why the AFH describes control wheel positions according to the wind direction.\n\nIn a quartering headwind, you want the upwind aileron up so the wind does not lift that wing, so you turn the wheel toward the wind, with the elevator near neutral. In a quartering tailwind, you want the upwind aileron down and the elevator down so the wind does not get under the wing and the tail, so you turn the wheel away from the wind and push it forward. In strong wind, slow down further, because excess speed with a crosswind makes directional control harder."
   },
   {
    "type": "steps",
    "title": "أوضاع عجلة التحكم (راجعها مع مدربك)",
+   "title_en": "Control wheel positions (review them with your instructor)",
    "items": [
     "ريح أمامية من اليسار: العجلة مدارة إلى اليسار، ودفة الارتفاع قرب الوسط.",
     "ريح أمامية من اليمين: العجلة مدارة إلى اليمين، ودفة الارتفاع قرب الوسط.",
     "ريح خلفية من اليسار: العجلة مدارة إلى اليمين ومدفوعة إلى الأمام.",
     "ريح خلفية من اليمين: العجلة مدارة إلى اليسار ومدفوعة إلى الأمام.",
     "غيّر الوضع كلما انعطفت، لأن جهة الريح بالنسبة إلى الطائرة تتغير معك."
+   ],
+   "items_en": [
+    "Quartering headwind from the left: wheel turned to the left, elevator near neutral.",
+    "Quartering headwind from the right: wheel turned to the right, elevator near neutral.",
+    "Quartering tailwind from the left: wheel turned to the right and pushed forward.",
+    "Quartering tailwind from the right: wheel turned to the left and pushed forward.",
+    "Change the position every time you turn, because the wind direction relative to the airplane changes with you."
    ]
   },
   {
    "type": "text",
    "heading": "أين أنت؟ منع التوغل على المدرج",
-   "text": "قبل الدرج راجع مخطط المطار (Airport diagram) والنقاط الساخنة (Hot spots) فيه، واكتب تعليمات الدرج ورددها كاملة، خصوصاً أي تعليمات انتظار قبل مدرج. لا تعبر علامة موقع الانتظار عند المدرج (Holding position marking) دون إذن صريح في المطار المراقب، وفي المطار غير المراقب انظر في الاتجاهين وأعلن نيتك قبل العبور. وإن شككت في مكانك فتوقف واسأل، فالتوقف آمن والتخمين خطر.\n\nأبقِ رأسك خارج القمرة: جهّز الشاشات والترددات قبل الحركة لا أثناءها، وأوقف الحديث غير الضروري. تفاصيل العلامات في الدرس P062، ومنع التوغل على المدرج (Runway incursion) في الدرس P066."
+   "heading_en": "Where are you? Preventing runway incursions",
+   "text": "قبل الدرج راجع مخطط المطار (Airport diagram) والنقاط الساخنة (Hot spots) فيه، واكتب تعليمات الدرج ورددها كاملة، خصوصاً أي تعليمات انتظار قبل مدرج. لا تعبر علامة موقع الانتظار عند المدرج (Holding position marking) دون إذن صريح في المطار المراقب، وفي المطار غير المراقب انظر في الاتجاهين وأعلن نيتك قبل العبور. وإن شككت في مكانك فتوقف واسأل، فالتوقف آمن والتخمين خطر.\n\nأبقِ رأسك خارج القمرة: جهّز الشاشات والترددات قبل الحركة لا أثناءها، وأوقف الحديث غير الضروري. تفاصيل العلامات في الدرس P062، ومنع التوغل على المدرج (Runway incursion) في الدرس P066.",
+   "text_en": "Before taxiing, review the airport diagram and the hot spots on it, and write down the taxi instructions and read them back in full, especially any instruction to hold short of a runway. Do not cross a runway holding position marking without an explicit clearance at a towered airport; at a nontowered airport, look both ways and announce your intentions before crossing. If you are unsure of your position, stop and ask: stopping is safe, and guessing is dangerous.\n\nKeep your head outside the cockpit: set up the displays and frequencies before moving, not while moving, and stop unnecessary conversation. The markings are covered in detail in lesson P062, and runway incursion prevention in lesson P066."
   },
   {
    "type": "text",
    "heading": "فحص الأجهزة أثناء المنعطفات",
-   "text": "الدرج فرصة لفحص أجهزة الطيران وهي تتحرك. في منعطف إلى اليمين يجب أن يتغير الاتجاه نحو اليمين على مؤشر الوضع الأفقي والبوصلة المغناطيسية، ويتحرك مؤشر الانزلاق إلى خارج المنعطف، ويبقى مؤشر الموقف ثابتاً تقريباً. وفي المنعطف إلى اليسار العكس. أي مؤشر لا يستجيب، أو علامة X حمراء على الشاشة، سبب لتتوقف وتراجع قبل الإقلاع."
+   "heading_en": "Checking the instruments in turns",
+   "text": "الدرج فرصة لفحص أجهزة الطيران وهي تتحرك. في منعطف إلى اليمين يجب أن يتغير الاتجاه نحو اليمين على مؤشر الوضع الأفقي والبوصلة المغناطيسية، ويتحرك مؤشر الانزلاق إلى خارج المنعطف، ويبقى مؤشر الموقف ثابتاً تقريباً. وفي المنعطف إلى اليسار العكس. أي مؤشر لا يستجيب، أو علامة X حمراء على الشاشة، سبب لتتوقف وتراجع قبل الإقلاع.",
+   "text_en": "Taxiing is an opportunity to check the flight instruments while they move. In a turn to the right, the heading must change to the right on the horizontal situation indicator (HSI) and the magnetic compass, the slip indicator must move to the outside of the turn, and the attitude indicator must stay approximately steady. In a turn to the left, the opposite. Any indicator that does not respond, or a red X on the display, is a reason to stop and review before takeoff."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وفرامل الوقوف وعجلة التحكم ومؤشر الموقف ومؤشر الوضع الأفقي والبوصلة",
+   "label_en": "Show in the cockpit: the throttle, the parking brake, the control wheel, the attitude indicator, the horizontal situation indicator and the compass",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -92,22 +122,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "الأجنحة والمروحة والناس",
-   "text": "تيار مروحتك يرمي الحصى والغبار على من خلفك، فلا توجّه ذيلك نحو الناس أو الطائرات المفتوحة أو الهنجر بقدرة عالية. وابتعد عن الطائرات التي تعمل محركاتها، فنفث المحركات (Jet blast) يقلب الطائرات الخفيفة. وعلى الحصى استعمل أقل قدرة ممكنة حتى لا تتضرر المروحة. وإن فقدت مكبحاً أثناء الدرج فأرجع الخانق، ووجّه الطائرة بعيداً عن العوائق، وأوقف المحرك إن لزم حسب POH."
+   "title_en": "Wings, propeller and people",
+   "text": "تيار مروحتك يرمي الحصى والغبار على من خلفك، فلا توجّه ذيلك نحو الناس أو الطائرات المفتوحة أو الهنجر بقدرة عالية. وابتعد عن الطائرات التي تعمل محركاتها، فنفث المحركات (Jet blast) يقلب الطائرات الخفيفة. وعلى الحصى استعمل أقل قدرة ممكنة حتى لا تتضرر المروحة. وإن فقدت مكبحاً أثناء الدرج فأرجع الخانق، ووجّه الطائرة بعيداً عن العوائق، وأوقف المحرك إن لزم حسب POH.",
+   "text_en": "Your propeller wash throws gravel and dust at whoever is behind you, so do not point your tail at people, aircraft with open doors or the hangar while using high power. Stay away from aircraft with their engines running, because jet blast can flip light airplanes. On gravel, use the least power possible so the propeller is not damaged. If you lose a brake while taxiing, pull the throttle back, steer the airplane away from obstacles, and shut down the engine if necessary according to the POH."
   },
   {
    "type": "check",
    "q_ar": "تدرج والريح تأتيك من الخلف ومن اليمين. كيف تضع عجلة التحكم؟",
-   "a_ar": "أديرها إلى اليسار، بعيداً عن الريح، وأدفعها إلى الأمام: الجنيح الأيمن ينخفض ودفة الارتفاع تنخفض، فلا تدخل الريح تحت الجناح الأيمن والذيل."
+   "q_en": "You are taxiing with the wind coming from behind you and from the right. How do you position the control wheel?",
+   "a_ar": "أديرها إلى اليسار، بعيداً عن الريح، وأدفعها إلى الأمام: الجنيح الأيمن ينخفض ودفة الارتفاع تنخفض، فلا تدخل الريح تحت الجناح الأيمن والذيل.",
+   "a_en": "I turn it to the left, away from the wind, and push it forward: the right aileron goes down and the elevator goes down, so the wind does not get under the right wing and the tail."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الدرج بسرعة ثم الفرملة المستمرة. ونسيان اختبار الفرامل بعد بدء الحركة. وترك عجلة التحكم حرة في ريح قوية. والانعطاف على عجلة مقفلة. وبرمجة الشاشات والطائرة تتحرك. وعبور علامة الانتظار لأن التعليمات «بدت» كإذن. والدرج خلف طائرة تعمل محركاتها أو قرب عوائق دون تقدير مسافة الجناح."
+   "heading_en": "Common mistakes",
+   "text": "الدرج بسرعة ثم الفرملة المستمرة. ونسيان اختبار الفرامل بعد بدء الحركة. وترك عجلة التحكم حرة في ريح قوية. والانعطاف على عجلة مقفلة. وبرمجة الشاشات والطائرة تتحرك. وعبور علامة الانتظار لأن التعليمات «بدت» كإذن. والدرج خلف طائرة تعمل محركاتها أو قرب عوائق دون تقدير مسافة الجناح.",
+   "text_en": "Taxiing fast and then braking constantly. Forgetting to test the brakes after starting to move. Leaving the control wheel free in strong wind. Turning on a locked wheel. Programming the displays while the airplane is moving. Crossing the holding position marking because the instruction “sounded” like a clearance. Taxiing behind an aircraft with its engines running, or near obstacles, without judging the wing clearance."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اختبر الفرامل فور الحركة، وتحكم بالسرعة بالخانق، واستعمل الفرامل بضغطات قصيرة. وجّه بالدواسات، وأضف الفرملة التفاضلية بلطف للمنعطف الضيق. ضع عجلة التحكم حسب الريح وغيّرها مع كل منعطف. اعرف مكانك على مخطط المطار، ولا تعبر علامة الانتظار دون إذن. والمرجع مدربك وPOH طائرتك وأنظمة سلطة الطيران في بلدك."
+   "heading_en": "Summary",
+   "text": "اختبر الفرامل فور الحركة، وتحكم بالسرعة بالخانق، واستعمل الفرامل بضغطات قصيرة. وجّه بالدواسات، وأضف الفرملة التفاضلية بلطف للمنعطف الضيق. ضع عجلة التحكم حسب الريح وغيّرها مع كل منعطف. اعرف مكانك على مخطط المطار، ولا تعبر علامة الانتظار دون إذن. والمرجع مدربك وPOH طائرتك وأنظمة سلطة الطيران في بلدك.",
+   "text_en": "Test the brakes as soon as you start moving, control speed with the throttle, and use the brakes in short applications. Steer with the rudder pedals, and gently add differential braking for a tight turn. Position the control wheel for the wind and change it with every turn. Know where you are on the airport diagram, and do not cross the holding position marking without a clearance. The references are your instructor, your airplane's POH and your country's aviation authority regulations."
   }
  ],
  "key_terms": [
@@ -154,58 +192,98 @@
  "quiz": [
   {
    "q_ar": "متى يجب أن تختبر الفرامل في الدرج؟",
+   "q_en": "When must you test the brakes during taxi?",
    "choices_ar": [
     "فور بدء الحركة، بعد مسافة قصيرة",
     "عند الوصول إلى نقطة الانتظار قبل المدرج",
     "بعد الهبوط فقط، لأن الفرامل لا تُستعمل قبل الإقلاع",
     "في أول منعطف ضيق تصادفه"
    ],
+   "choices_en": [
+    "As soon as you start moving, after a short distance",
+    "When you reach the holding point before the runway",
+    "Only after landing, because the brakes are not used before takeoff",
+    "At the first tight turn you come to"
+   ],
    "answer": 0,
-   "explain_ar": "الغرض أن تعرف أن الفرامل تعمل قبل أن تحتاجها فعلاً، ولذلك يكون الاختبار بعد بدء الحركة مباشرة وفي مكان آمن. الانتظار حتى نقطة الانتظار أو أول منعطف يعني أنك قد تكتشف العطل حين لا يبقى مجال."
+   "explain_ar": "الغرض أن تعرف أن الفرامل تعمل قبل أن تحتاجها فعلاً، ولذلك يكون الاختبار بعد بدء الحركة مباشرة وفي مكان آمن. الانتظار حتى نقطة الانتظار أو أول منعطف يعني أنك قد تكتشف العطل حين لا يبقى مجال.",
+   "explain_en": "The aim is to know that the brakes work before you actually need them, so the test comes right after you start moving, in a safe place. Waiting until the holding point or the first turn means you may discover the fault when there is no room left."
   },
   {
    "q_ar": "تجد نفسك تضغط الفرامل باستمرار لتمنع الطائرة من التسارع في ممر مستوٍ. ما المشكلة وما الحل؟",
+   "q_en": "You find yourself pressing the brakes constantly to keep the airplane from accelerating on a level taxiway. What is the problem, and what is the fix?",
    "choices_ar": [
     "الفرامل ضعيفة؛ اضغطها بقوة أكبر",
     "القدرة أكثر من اللازم؛ أرجع الخانق واستعمل الفرامل بضغطات قصيرة",
     "الريح الخلفية قوية؛ أدر عجلة التحكم نحو الريح",
     "الإطارات منفوخة أكثر من اللازم؛ تابع وأبلغ الصيانة لاحقاً"
    ],
+   "choices_en": [
+    "The brakes are weak; press harder",
+    "Too much power; bring the throttle back and use the brakes in short applications",
+    "The tailwind is strong; turn the control wheel toward the wind",
+    "The tires are overinflated; continue and report it to maintenance later"
+   ],
    "answer": 1,
-   "explain_ar": "السرعة في الدرج تُضبط بالخانق أولاً. الفرملة المستمرة مع قدرة زائدة تسخّن المكابح وتضعفها وتتلف بطاناتها. الضغط الأقوى يزيد المشكلة، وأوضاع عجلة التحكم لا تضبط السرعة."
+   "explain_ar": "السرعة في الدرج تُضبط بالخانق أولاً. الفرملة المستمرة مع قدرة زائدة تسخّن المكابح وتضعفها وتتلف بطاناتها. الضغط الأقوى يزيد المشكلة، وأوضاع عجلة التحكم لا تضبط السرعة.",
+   "explain_en": "Taxi speed is set with the throttle first. Constant braking against excess power heats the brakes, weakens them and wears out their linings. Pressing harder makes the problem worse, and control wheel positions do not set the speed."
   },
   {
    "q_ar": "الريح أمامية جانبية من اليسار. ما الوضع الصحيح لعجلة التحكم في 172S؟",
+   "q_en": "There is a quartering headwind from the left. What is the correct control wheel position in the 172S?",
    "choices_ar": [
     "مدارة إلى اليمين ومدفوعة إلى الأمام",
     "مدارة إلى اليمين ودفة الارتفاع قرب الوسط",
     "مدارة إلى اليسار ودفة الارتفاع قرب الوسط",
     "مدارة إلى اليسار ومدفوعة إلى الأمام بالكامل"
    ],
+   "choices_en": [
+    "Turned to the right and pushed forward",
+    "Turned to the right, with the elevator near neutral",
+    "Turned to the left, with the elevator near neutral",
+    "Turned to the left and pushed fully forward"
+   ],
    "answer": 2,
-   "explain_ar": "في الريح الأمامية الجانبية تدير العجلة نحو الريح فيرتفع الجنيح الأيسر ولا ترفع الريح الجناح الأيسر، ودفة الارتفاع قرب الوسط في طائرة بعجلة أمامية. الدفع إلى الأمام والإدارة بعيداً عن الريح للريح الخلفية الجانبية."
+   "explain_ar": "في الريح الأمامية الجانبية تدير العجلة نحو الريح فيرتفع الجنيح الأيسر ولا ترفع الريح الجناح الأيسر، ودفة الارتفاع قرب الوسط في طائرة بعجلة أمامية. الدفع إلى الأمام والإدارة بعيداً عن الريح للريح الخلفية الجانبية.",
+   "explain_en": "In a quartering headwind you turn the wheel toward the wind, so the left aileron goes up and the wind does not lift the left wing, with the elevator near neutral in a nosewheel airplane. Pushing forward and turning away from the wind is for a quartering tailwind."
   },
   {
    "q_ar": "تريد منعطفاً ضيقاً على الأرض أكثر مما تعطيه الدواسات وحدها. ما الطريقة الصحيحة؟",
+   "q_en": "You need a tighter turn on the ground than the rudder pedals alone can give. What is the correct method?",
    "choices_ar": [
     "تقفل العجلة الداخلية بالمكبح وتزيد القدرة لتدور عليها",
     "تدفع عجلة التحكم إلى الأمام لتضغط العجلة الأمامية",
     "تزيد السرعة ليزيد أثر دفة الاتجاه",
     "تبطئ ثم تضيف ضغطاً لطيفاً على مكبح جهة الانعطاف مع الدواسة"
    ],
+   "choices_en": [
+    "Lock the inside wheel with the brake and add power to pivot on it",
+    "Push the control wheel forward to press the nosewheel down",
+    "Increase speed to increase the rudder's effect",
+    "Slow down, then add gentle pressure on the brake on the side of the turn along with the pedal"
+   ],
    "answer": 3,
-   "explain_ar": "الفرملة التفاضلية اللطيفة مع الدواسة تزيد الانعطاف بأمان. قفل العجلة يتلف الإطار ويجهد جهاز الهبوط، والسرعة الأعلى في المنعطف خطر، ودفع العجلة لا يزيد التوجيه."
+   "explain_ar": "الفرملة التفاضلية اللطيفة مع الدواسة تزيد الانعطاف بأمان. قفل العجلة يتلف الإطار ويجهد جهاز الهبوط، والسرعة الأعلى في المنعطف خطر، ودفع العجلة لا يزيد التوجيه.",
+   "explain_en": "Gentle differential braking along with the pedal tightens the turn safely. Locking the wheel damages the tire and strains the landing gear, a higher speed in a turn is dangerous, and pushing the wheel forward does not improve steering."
   },
   {
    "q_ar": "في مطار مراقب طلب منك المراقب الدرج إلى المدرج والانتظار قبل مدرج آخر يقطع طريقك. وصلت إلى علامة الانتظار عند ذلك المدرج. ماذا تفعل؟",
+   "q_en": "At a towered airport, the controller instructed you to taxi to the runway and hold short of another runway that crosses your route. You have reached the holding position marking for that runway. What do you do?",
    "choices_ar": [
     "تعبر بسرعة إن لم ترَ طائرة على المدرج",
     "تتوقف قبل العلامة وتنتظر إذناً صريحاً بالعبور",
     "تعبر لأن الإذن بالدرج إلى المدرج يشمل كل ما في الطريق",
     "تتوقف فوق العلامة حتى يراك المراقب"
    ],
+   "choices_en": [
+    "Cross quickly if you do not see an aircraft on the runway",
+    "Stop before the marking and wait for an explicit clearance to cross",
+    "Cross, because the clearance to taxi to the runway covers everything along the way",
+    "Stop on top of the marking so the controller can see you"
+   ],
    "answer": 1,
-   "explain_ar": "تعليمات الانتظار تعني أن تتوقف قبل العلامة حتى يأتيك إذن صريح بالعبور، وتردده. عدم رؤية طائرة لا يكفي، والتوقف فوق العلامة يضع جزءاً من الطائرة في منطقة المدرج. وأنظمة سلطة الطيران المحلية قد تختلف في الصياغة، لا في مبدأ عدم العبور دون إذن."
+   "explain_ar": "تعليمات الانتظار تعني أن تتوقف قبل العلامة حتى يأتيك إذن صريح بالعبور، وتردده. عدم رؤية طائرة لا يكفي، والتوقف فوق العلامة يضع جزءاً من الطائرة في منطقة المدرج. وأنظمة سلطة الطيران المحلية قد تختلف في الصياغة، لا في مبدأ عدم العبور دون إذن.",
+   "explain_en": "A hold-short instruction means you stop before the marking until you receive an explicit clearance to cross, and you read it back. Not seeing an aircraft is not enough, and stopping on the marking puts part of the airplane in the runway area. Local aviation authority regulations may differ in wording, but not in the principle of not crossing without a clearance."
   }
  ],
  "sources": [

@@ -18,37 +18,60 @@
   "أن يجري إحاطة الإقلاع ويحدد مسبقاً متى يلغي الإقلاع.",
   "أن يقسم انتباهه بين داخل القمرة وخارجها أثناء الفحص."
  ],
+ "objectives_en": [
+  "Choose a suitable place for the before-takeoff check, taking into account the wind, other aircraft and the ground surface.",
+  "Explain the purpose of each group in the before-takeoff checklist, knowing that the approved checklist is the one in their airplane's POH.",
+  "Perform the engine run-up and the magneto check and interpret the results, including the absence of a drop.",
+  "Give the takeoff briefing and decide in advance when to reject the takeoff.",
+  "Divide attention between inside and outside the cockpit during the check."
+ ],
  "summary_ar": "فحص ما قبل الإقلاع في 172S: اختيار المكان، وأدوات التحكم والأجهزة والوقود والموازنة، والتشغيل الأرضي للمحرك وفحص المغانيط وتفسير نتائجه، ثم إحاطة الإقلاع وما تراجعه قبل دخول المدرج.",
+ "summary_en": "The before-takeoff check in the 172S: choosing the place; the flight controls, instruments, fuel and trim; the engine run-up, the magneto check and how to interpret its results; then the takeoff briefing and what to review before entering the runway.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "فحص ما قبل الإقلاع (Before-takeoff check) آخر فرصة لتكتشف المشكلة وأنت على الأرض. عطل في مغناطيس، أو موازنة على وضع خاطئ، أو أداة تحكم لا تتحرك بحرية: كل واحدة منها تُصلح بسهولة هنا، وتصير حالة طارئة بعد الإقلاع بلحظات.\n\nمهمة ACS (Area II, Task F) تنتظر منك أن تعرف لماذا تفحص كل بند، وأن تضع الطائرة في مكان مناسب، وأن تقسم انتباهك بين الداخل والخارج، وأن تتأكد أن المحرك والتهيئة مناسبان للإقلاع. نشرح ذلك من AFH وPHAK وIM، بكلماتنا، والقائمة الفعلية هي قائمة POH لطائرتك."
+   "heading_en": "Why does this lesson matter?",
+   "text": "فحص ما قبل الإقلاع (Before-takeoff check) آخر فرصة لتكتشف المشكلة وأنت على الأرض. عطل في مغناطيس، أو موازنة على وضع خاطئ، أو أداة تحكم لا تتحرك بحرية: كل واحدة منها تُصلح بسهولة هنا، وتصير حالة طارئة بعد الإقلاع بلحظات.\n\nمهمة ACS (Area II, Task F) تنتظر منك أن تعرف لماذا تفحص كل بند، وأن تضع الطائرة في مكان مناسب، وأن تقسم انتباهك بين الداخل والخارج، وأن تتأكد أن المحرك والتهيئة مناسبان للإقلاع. نشرح ذلك من AFH وPHAK وIM، بكلماتنا، والقائمة الفعلية هي قائمة POH لطائرتك.",
+   "text_en": "The before-takeoff check is your last chance to find a problem while you are still on the ground. A magneto fault, trim in the wrong position, or a flight control that does not move freely: each one is easy to fix here, and each one becomes an emergency moments after takeoff.\n\nThe ACS task (Area II, Task F) expects you to know why you check each item, to position the airplane in a suitable place, to divide your attention between inside and outside, and to make sure the engine and the configuration are suitable for takeoff. We explain this from the AFH, the PHAK and the IM, in our own words; the actual checklist is your airplane's POH checklist."
   },
   {
    "type": "text",
    "heading": "المكان",
-   "text": "اختر منطقة التشغيل الأرضي (Run-up area) أو مكاناً قرب طرف المدرج لا يعيق غيرك. اجعل المقدمة نحو الريح إن أمكن، فهذا أفضل لتبريد المحرك ولثبات الطائرة. وتأكد أن تيار المروحة خلفك لا يصيب طائرة أو أشخاصاً، وأن الأرض تحت المروحة صلبة خالية من الحصى، فالقدرة العالية تسحب الحجارة إلى الشفرات.\n\nثبّت فرامل الوقوف واضغط الفرامل أيضاً. ستكون عيناك داخل القمرة كثيراً، لكن الطائرة قد تزحف إلى الأمام بالقدرة العالية، فارفع نظرك إلى الخارج بين بند وآخر."
+   "heading_en": "The place",
+   "text": "اختر منطقة التشغيل الأرضي (Run-up area) أو مكاناً قرب طرف المدرج لا يعيق غيرك. اجعل المقدمة نحو الريح إن أمكن، فهذا أفضل لتبريد المحرك ولثبات الطائرة. وتأكد أن تيار المروحة خلفك لا يصيب طائرة أو أشخاصاً، وأن الأرض تحت المروحة صلبة خالية من الحصى، فالقدرة العالية تسحب الحجارة إلى الشفرات.\n\nثبّت فرامل الوقوف واضغط الفرامل أيضاً. ستكون عيناك داخل القمرة كثيراً، لكن الطائرة قد تزحف إلى الأمام بالقدرة العالية، فارفع نظرك إلى الخارج بين بند وآخر.",
+   "text_en": "Choose the run-up area, or a place near the end of the runway where you do not block others. Point the nose into the wind if possible; this is better for engine cooling and for keeping the airplane steady. Make sure your propeller blast does not hit an aircraft or people behind you, and that the ground under the propeller is firm and free of gravel, because high power pulls stones into the blades.\n\nSet the parking brake and hold the brakes as well. Your eyes will be inside the cockpit a lot, but the airplane can creep forward at high power, so look up outside between one item and the next."
   },
   {
    "type": "steps",
    "title": "قبل التشغيل الأرضي (بكلماتنا؛ القائمة في POH)",
+   "title_en": "Before the run-up (in our words; the checklist is in the POH)",
    "items": [
     "المقاعد مقفلة وظهورها قائمة، والأحزمة مربوطة، والأبواب مغلقة.",
     "أدوات التحكم حرة وصحيحة: أدر عجلة التحكم يميناً فيرتفع الجنيح الأيمن وينخفض الأيسر، واسحبها فترتفع دفة الارتفاع. انظر إلى الأسطح نفسها، لا إلى العجلة فقط.",
     "أجهزة الطيران: لا علامات X حمراء، ومقياسا الارتفاع مضبوطان، والجهاز الاحتياطي يعمل.",
     "الوقود: الكمية كافية، والمنتقي على BOTH، والخليط كما تطلب القائمة.",
     "عجلة الموازنة (Trim) على علامة الإقلاع في مؤشرها."
+   ],
+   "items_en": [
+    "Seats locked with their backs upright, belts fastened, and doors closed.",
+    "Flight controls free and correct: turn the control wheel to the right and the right aileron goes up and the left one goes down; pull it back and the elevator goes up. Look at the surfaces themselves, not just at the wheel.",
+    "Flight instruments: no red X marks, both altimeters set, and the standby instrument working.",
+    "Fuel: enough quantity, the selector on BOTH, and the mixture as the checklist calls for.",
+    "Trim wheel set to the takeoff mark on its indicator."
    ]
   },
   {
    "type": "text",
    "heading": "التشغيل الأرضي للمحرك وفحص المغانيط",
-   "text": "في التشغيل الأرضي للمحرك (Engine run-up) ترفع الدورات بالخانق إلى قيمة الفحص في POH، وهي في IM {{fact:runup.rpm}}. ثم يأتي فحص المغانيط (Magneto check): المفتاح إلى R ولاحظ الهبوط، ثم عودة إلى BOTH حتى تستقر الدورات، ثم إلى L، ثم عودة إلى BOTH.\n\nحسب IM لا يزيد هبوط أي مغناطيس على {{fact:runup.mag_drop_max}}، ولا يزيد الفرق بين الهبوطين على {{fact:runup.mag_diff_max}}، وهذه القيم قيد التحقق في POH طائرتك. هبوط صغير متقارب ومحرك سلس نتيجة طبيعية. أما غياب الهبوط في أحد الموقعين فعلامة خطر: قد يكون السلك الأرضي للمغناطيس (P-lead) الآخر مقطوعاً، فيبقى مغناطيساً غير مؤرَّض (Hot magneto) والمروحة حية حتى والمفتاح على OFF. وهبوط كبير أو خشونة قد يعني شمعة متسخة (Fouled spark plug)؛ قد يسمح POH بمحاولة تنظيفها ثم إعادة الفحص، وإن بقيت النتيجة خارج الحدود فلا تقلع. التفاصيل في الدرس P022.\n\nبعدها راجع مؤشرات المحرك: ضغط الزيت وحرارته في الأخضر، والمولد يشحن، ولا تنبيهات على الشاشة. ثم أرجع الخانق إلى الخمول لتتأكد أن المحرك يبقى سلساً ولا يتوقف، ثم إلى دورات منخفضة كما تطلب القائمة، واضبط قفل احتكاك الخانق."
+   "heading_en": "Engine run-up and magneto check",
+   "text": "في التشغيل الأرضي للمحرك (Engine run-up) ترفع الدورات بالخانق إلى قيمة الفحص في POH، وهي في IM {{fact:runup.rpm}}. ثم يأتي فحص المغانيط (Magneto check): المفتاح إلى R ولاحظ الهبوط، ثم عودة إلى BOTH حتى تستقر الدورات، ثم إلى L، ثم عودة إلى BOTH.\n\nحسب IM لا يزيد هبوط أي مغناطيس على {{fact:runup.mag_drop_max}}، ولا يزيد الفرق بين الهبوطين على {{fact:runup.mag_diff_max}}، وهذه القيم قيد التحقق في POH طائرتك. هبوط صغير متقارب ومحرك سلس نتيجة طبيعية. أما غياب الهبوط في أحد الموقعين فعلامة خطر: قد يكون السلك الأرضي للمغناطيس (P-lead) الآخر مقطوعاً، فيبقى مغناطيساً غير مؤرَّض (Hot magneto) والمروحة حية حتى والمفتاح على OFF. وهبوط كبير أو خشونة قد يعني شمعة متسخة (Fouled spark plug)؛ قد يسمح POH بمحاولة تنظيفها ثم إعادة الفحص، وإن بقيت النتيجة خارج الحدود فلا تقلع. التفاصيل في الدرس P022.\n\nبعدها راجع مؤشرات المحرك: ضغط الزيت وحرارته في الأخضر، والمولد يشحن، ولا تنبيهات على الشاشة. ثم أرجع الخانق إلى الخمول لتتأكد أن المحرك يبقى سلساً ولا يتوقف، ثم إلى دورات منخفضة كما تطلب القائمة، واضبط قفل احتكاك الخانق.",
+   "text_en": "In the engine run-up, you bring the RPM up with the throttle to the check value in the POH, which in the IM is {{fact:runup.rpm}}. Then comes the magneto check: the switch to R and note the drop, then back to BOTH until the RPM settles, then to L, then back to BOTH.\n\nAccording to the IM, the drop on either magneto must not exceed {{fact:runup.mag_drop_max}}, and the difference between the two drops must not exceed {{fact:runup.mag_diff_max}}; these values are still to be verified against your airplane's POH. A small, similar drop with a smooth engine is a normal result. No drop at all in one of the two positions, however, is a danger sign: the other magneto's ground lead (P-lead) may be broken, leaving a hot (ungrounded) magneto and a live propeller even with the switch at OFF. A large drop or roughness may mean a fouled spark plug; the POH may allow an attempt to clear it and then a recheck, and if the result is still outside the limits, do not take off. The details are in lesson P022.\n\nThen review the engine indications: oil pressure and oil temperature in the green, the alternator charging, and no alerts on the display. Then bring the throttle back to idle to make sure the engine keeps running smoothly and does not stop, then to a low RPM as the checklist calls for, and adjust the throttle friction lock."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغناطيسين وأسلاك الإشعال والشمعات وأسطح التحكم ولسان الموازنة",
+   "label_en": "Show on the airplane: the two magnetos, the ignition leads, the spark plugs, the control surfaces and the trim tab",
    "parts": [
     "magnetos",
     "ignition_harness",
@@ -63,6 +86,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط ومفتاح الإشعال وشريط المحرك وعجلة الموازنة وذراع القلابات",
+   "label_en": "Show in the cockpit: the throttle, the mixture, the ignition switch, the engine strip, the trim wheel and the flap lever",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -78,33 +102,45 @@
   {
    "type": "text",
    "heading": "بعد التشغيل الأرضي",
-   "text": "اضبط ترددات الاتصال والملاحة، وخطة الرحلة في الشاشة إن وُجدت، والمرسل المجيب كما تطلب القائمة. تأكد أن الطيار الآلي مفصول، وأن القلابات (Flaps) على الوضع الذي تريده للإقلاع؛ في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH ونوع الإقلاع. وأعد التأكد من الموازنة والخليط ومنتقي الوقود، فهذه الثلاثة من أشهر أسباب المفاجآت بعد الإقلاع. وأغلق النوافذ، وشغّل الأضواء التي تطلبها القائمة."
+   "heading_en": "After the run-up",
+   "text": "اضبط ترددات الاتصال والملاحة، وخطة الرحلة في الشاشة إن وُجدت، والمرسل المجيب كما تطلب القائمة. تأكد أن الطيار الآلي مفصول، وأن القلابات (Flaps) على الوضع الذي تريده للإقلاع؛ في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH ونوع الإقلاع. وأعد التأكد من الموازنة والخليط ومنتقي الوقود، فهذه الثلاثة من أشهر أسباب المفاجآت بعد الإقلاع. وأغلق النوافذ، وشغّل الأضواء التي تطلبها القائمة.",
+   "text_en": "Set the communication and navigation frequencies, the flight plan in the display if there is one, and the transponder as the checklist calls for. Make sure the autopilot is disengaged and that the flaps are in the position you want for takeoff; in the 172S, from zero up to {{fact:flaps.setting_10}}, depending on the POH and the type of takeoff. And double-check the trim, the mixture and the fuel selector, because these three are among the most common causes of surprises after takeoff. Close the windows, and turn on the lights the checklist calls for."
   },
   {
    "type": "text",
    "heading": "إحاطة الإقلاع",
-   "text": "قبل أن تتحرك نحو المدرج قل لنفسك أو لمدربك بصوت عالٍ: أي مدرج، ومن أين الريح، وأي قلابات، ومتى ترفع المقدمة حسب POH، ومتى تلغي الإقلاع: محرك خشن، أو دورات أقل من المتوقع، أو سرعة لا ترتفع، أو باب يُفتح، أو نقطة على المدرج لم تبلغ عندها السرعة المتوقعة. ثم ماذا تفعل إن تعطل المحرك بعد الإقلاع (الدرس P094)، وإلى أين تتجه بعد الإقلاع.\n\nهذه إحاطة الإقلاع (Takeoff briefing). قيمتها أن القرار يُتخذ الآن بهدوء، فلا تتردد حين يحدث شيء. وراجع قبلها أداء الإقلاع وطول المدرج (الدرس P041)."
+   "heading_en": "Takeoff briefing",
+   "text": "قبل أن تتحرك نحو المدرج قل لنفسك أو لمدربك بصوت عالٍ: أي مدرج، ومن أين الريح، وأي قلابات، ومتى ترفع المقدمة حسب POH، ومتى تلغي الإقلاع: محرك خشن، أو دورات أقل من المتوقع، أو سرعة لا ترتفع، أو باب يُفتح، أو نقطة على المدرج لم تبلغ عندها السرعة المتوقعة. ثم ماذا تفعل إن تعطل المحرك بعد الإقلاع (الدرس P094)، وإلى أين تتجه بعد الإقلاع.\n\nهذه إحاطة الإقلاع (Takeoff briefing). قيمتها أن القرار يُتخذ الآن بهدوء، فلا تتردد حين يحدث شيء. وراجع قبلها أداء الإقلاع وطول المدرج (الدرس P041).",
+   "text_en": "Before you move toward the runway, say out loud, to yourself or to your instructor: which runway, where the wind is from, which flap setting, when you will raise the nose according to the POH, and when you will reject the takeoff: a rough engine, lower RPM than expected, airspeed that is not increasing, a door that opens, or a point on the runway by which you have not reached the expected speed. Then what you will do if the engine fails after takeoff (lesson P094), and where you will head after takeoff.\n\nThis is the takeoff briefing. Its value is that the decision is made now, calmly, so you do not hesitate when something happens. Before it, review the takeoff performance and the runway length (lesson P041)."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "قبل دخول المدرج",
-   "text": "انظر إلى الاقتراب النهائي وإلى المدرج في الاتجاهين، ولو كان معك إذن. وتأكد أنك على المدرج الصحيح، خصوصاً إن غيّر المراقب المدرج أو التعليمات في اللحظة الأخيرة: التغيير المفاجئ يفتح الباب لنسيان بند، فإن شككت فارجع إلى القائمة. واصطف على خط منتصف المدرج، وتأكد أن مؤشر الاتجاه يطابق رقمه."
+   "title_en": "Before entering the runway",
+   "text": "انظر إلى الاقتراب النهائي وإلى المدرج في الاتجاهين، ولو كان معك إذن. وتأكد أنك على المدرج الصحيح، خصوصاً إن غيّر المراقب المدرج أو التعليمات في اللحظة الأخيرة: التغيير المفاجئ يفتح الباب لنسيان بند، فإن شككت فارجع إلى القائمة. واصطف على خط منتصف المدرج، وتأكد أن مؤشر الاتجاه يطابق رقمه.",
+   "text_en": "Look at the final approach and along the runway in both directions, even if you have a clearance. Make sure you are on the correct runway, especially if the controller changes the runway or the instructions at the last moment: a sudden change opens the door to forgetting an item, so if in doubt, go back to the checklist. Line up on the runway centerline, and make sure the heading indicator matches the runway number."
   },
   {
    "type": "check",
    "q_ar": "وضعت المفتاح على L فلم تنخفض الدورات إطلاقاً، وعلى R كان الهبوط طبيعياً. ماذا يعني ذلك؟",
-   "a_ar": "على L يجب أن يُطفأ المغناطيس الأيمن. غياب الهبوط يعني أنه لم يُطفأ، وغالباً سلكه الأرضي مقطوع: مغناطيس غير مؤرَّض (Hot magneto) ومروحة حية. لا أقلع، وأبلغ الصيانة."
+   "q_en": "You set the switch to L and the RPM did not drop at all, while on R the drop was normal. What does this mean?",
+   "a_ar": "على L يجب أن يُطفأ المغناطيس الأيمن. غياب الهبوط يعني أنه لم يُطفأ، وغالباً سلكه الأرضي مقطوع: مغناطيس غير مؤرَّض (Hot magneto) ومروحة حية. لا أقلع، وأبلغ الصيانة.",
+   "a_en": "On L, the right magneto should be switched off. No drop means it was not switched off, most likely because its ground lead is broken: a hot (ungrounded) magneto and a live propeller. I do not take off, and I report it to maintenance."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قراءة القائمة دون تنفيذ بنودها. والنظر إلى عجلة التحكم بدل الأسطح. والانتقال من R إلى L مباشرة دون العودة إلى BOTH. واعتبار غياب الهبوط نتيجة ممتازة. ونسيان المفتاح على مغناطيس واحد. وترك الموازنة بعيدة عن علامة الإقلاع. وإبقاء العينين داخل القمرة والطائرة تزحف. والإقلاع دون إحاطة لأن «الرحلة قصيرة»."
+   "heading_en": "Common mistakes",
+   "text": "قراءة القائمة دون تنفيذ بنودها. والنظر إلى عجلة التحكم بدل الأسطح. والانتقال من R إلى L مباشرة دون العودة إلى BOTH. واعتبار غياب الهبوط نتيجة ممتازة. ونسيان المفتاح على مغناطيس واحد. وترك الموازنة بعيدة عن علامة الإقلاع. وإبقاء العينين داخل القمرة والطائرة تزحف. والإقلاع دون إحاطة لأن «الرحلة قصيرة».",
+   "text_en": "Reading the checklist without performing its items. Looking at the control wheel instead of the surfaces. Switching from R directly to L without returning to BOTH. Treating no drop as an excellent result. Leaving the switch on a single magneto. Leaving the trim far from the takeoff mark. Keeping your eyes inside the cockpit while the airplane creeps forward. Taking off without a briefing because “it is a short flight.”"
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اختر مكاناً صلباً والمقدمة نحو الريح إن أمكن، وثبّت الفرامل وراقب الخارج. افحص أدوات التحكم بالنظر إلى الأسطح، والأجهزة والوقود والموازنة. شغّل المحرك على قيمة الفحص وافحص كل مغناطيس، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. ثم الخمول والترددات والقلابات، وإحاطة تقرر فيها مسبقاً متى تلغي الإقلاع. والمرجع قائمة POH لطائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "اختر مكاناً صلباً والمقدمة نحو الريح إن أمكن، وثبّت الفرامل وراقب الخارج. افحص أدوات التحكم بالنظر إلى الأسطح، والأجهزة والوقود والموازنة. شغّل المحرك على قيمة الفحص وافحص كل مغناطيس، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. ثم الخمول والترددات والقلابات، وإحاطة تقرر فيها مسبقاً متى تلغي الإقلاع. والمرجع قائمة POH لطائرتك ومدربك.",
+   "text_en": "Choose a firm spot with the nose into the wind if possible, set the brakes and watch outside. Check the flight controls by looking at the surfaces, and check the instruments, the fuel and the trim. Run the engine up to the check value and check each magneto: no drop and a large drop are both reasons not to take off. Then idle, frequencies and flaps, and a briefing in which you decide in advance when to reject the takeoff. The reference is your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [
@@ -156,58 +192,98 @@
  "quiz": [
   {
    "q_ar": "في فحص المغانيط كان الهبوط على R ضمن الحد، وعلى L ضمن الحد، لكن الفرق بينهما أكبر من حد POH. ما القرار؟",
+   "q_en": "In the magneto check, the drop on R was within the limit and the drop on L was within the limit, but the difference between them is greater than the POH limit. What is the decision?",
    "choices_ar": [
     "تقلع، لأن كل هبوط وحده ضمن حده",
     "تقلع وتراقب المحرك في الصعود",
     "لا تقلع؛ الفرق الكبير يدل على مشكلة في جانب واحد، فتعيد الفحص حسب POH وإن بقي فالصيانة",
     "تطيل الفحص على المغناطيس الأضعف حتى يتساوى الهبوطان"
    ],
+   "choices_en": [
+    "Take off, because each drop on its own is within its limit",
+    "Take off and monitor the engine in the climb",
+    "Do not take off; the large difference points to a problem on one side, so recheck according to the POH, and if it remains, call maintenance",
+    "Keep running on the weaker magneto until the two drops are equal"
+   ],
    "answer": 2,
-   "explain_ar": "حدود POH تشمل الهبوط لكل مغناطيس والفرق بينهما معاً. الفرق الكبير يدل على خلل في أحد الجانبين، كشمعة متسخة أو مشكلة في مغناطيس، ولو كان كل هبوط ضمن حده."
+   "explain_ar": "حدود POH تشمل الهبوط لكل مغناطيس والفرق بينهما معاً. الفرق الكبير يدل على خلل في أحد الجانبين، كشمعة متسخة أو مشكلة في مغناطيس، ولو كان كل هبوط ضمن حده.",
+   "explain_en": "The POH limits cover both the drop on each magneto and the difference between them. A large difference points to a fault on one side, such as a fouled spark plug or a magneto problem, even if each drop is within its limit."
   },
   {
    "q_ar": "عند فحص أدوات التحكم أدرت عجلة التحكم إلى اليمين. ماذا يجب أن ترى؟",
+   "q_en": "During the flight control check you turn the control wheel to the right. What should you see?",
    "choices_ar": [
     "الجنيح الأيمن يرتفع والأيسر ينخفض",
     "الجنيحان يرتفعان معاً",
     "الجنيح الأيمن ينخفض والأيسر يرتفع",
     "دفة الاتجاه تتحرك إلى اليمين"
    ],
+   "choices_en": [
+    "The right aileron goes up and the left one goes down",
+    "Both ailerons go up together",
+    "The right aileron goes down and the left one goes up",
+    "The rudder moves to the right"
+   ],
    "answer": 0,
-   "explain_ar": "لتميل الطائرة يميناً يجب أن يقل الرفع في الجناح الأيمن، فيرتفع جنيحه، وينخفض الجنيح الأيسر. الحركة العكسية علامة توصيل خاطئ، وهو سبب كافٍ لعدم الإقلاع. ودفة الاتجاه تتحرك بالدواسات لا بالعجلة."
+   "explain_ar": "لتميل الطائرة يميناً يجب أن يقل الرفع في الجناح الأيمن، فيرتفع جنيحه، وينخفض الجنيح الأيسر. الحركة العكسية علامة توصيل خاطئ، وهو سبب كافٍ لعدم الإقلاع. ودفة الاتجاه تتحرك بالدواسات لا بالعجلة.",
+   "explain_en": "For the airplane to bank right, the right wing must lose lift, so its aileron goes up, and the left aileron goes down. Movement in the opposite direction is a sign of incorrectly connected controls, which is reason enough not to take off. The rudder moves with the pedals, not with the wheel."
   },
   {
    "q_ar": "لماذا ترفع نظرك إلى خارج الطائرة بين بنود التشغيل الأرضي؟",
+   "q_en": "Why do you look up outside the airplane between the run-up items?",
    "choices_ar": [
     "لتقرأ اتجاه الريح من كيس الريح فقط",
     "لأن الشاشات لا تعمل أثناء التشغيل الأرضي",
     "لأن القانون يمنع النظر إلى القائمة أكثر من بند واحد",
     "لأن الطائرة قد تزحف إلى الأمام بالقدرة العالية رغم الفرامل"
    ],
+   "choices_en": [
+    "Only to read the wind direction from the windsock",
+    "Because the displays do not work during the run-up",
+    "Because the regulations forbid looking at the checklist for more than one item",
+    "Because the airplane can creep forward at high power despite the brakes"
+   ],
    "answer": 3,
-   "explain_ar": "بالقدرة العالية قد تنزلق الإطارات أو تضعف الفرامل فتتحرك الطائرة نحو طائرة أو عائق. ولذلك تقسم انتباهك بين الداخل والخارج، وهذا من عناصر مهمة ACS."
+   "explain_ar": "بالقدرة العالية قد تنزلق الإطارات أو تضعف الفرامل فتتحرك الطائرة نحو طائرة أو عائق. ولذلك تقسم انتباهك بين الداخل والخارج، وهذا من عناصر مهمة ACS.",
+   "explain_en": "At high power the tires may slide or the brakes may not hold, and the airplane can move toward another aircraft or an obstacle. That is why you divide your attention between inside and outside, and this is one of the elements of the ACS task."
   },
   {
    "q_ar": "لماذا يُفضَّل ألا يُجرى التشغيل الأرضي فوق الحصى؟",
+   "q_en": "Why is it better not to do the run-up over gravel?",
    "choices_ar": [
     "لأن الحصى يرفع حرارة الزيت",
     "لأن المروحة بالقدرة العالية تسحب الحجارة إلى شفراتها فتتلفها",
     "لأن الحصى يمنع فحص المغانيط",
     "لأن الفرامل لا تعمل على الحصى أبداً"
    ],
+   "choices_en": [
+    "Because gravel raises the oil temperature",
+    "Because at high power the propeller pulls stones into its blades and damages them",
+    "Because gravel prevents the magneto check",
+    "Because brakes never work on gravel"
+   ],
    "answer": 1,
-   "explain_ar": "المروحة تسحب الحجارة الصغيرة وترميها، فتحدث خدوشاً في الشفرات وتصيب من خلفك. ولا علاقة للحصى بحرارة الزيت أو بفحص المغانيط، والفرامل تعمل عليه وإن قلّ تماسك الإطارات."
+   "explain_ar": "المروحة تسحب الحجارة الصغيرة وترميها، فتحدث خدوشاً في الشفرات وتصيب من خلفك. ولا علاقة للحصى بحرارة الزيت أو بفحص المغانيط، والفرامل تعمل عليه وإن قلّ تماسك الإطارات.",
+   "explain_en": "The propeller picks up small stones and throws them, nicking the blades and hitting whoever is behind you. Gravel has nothing to do with the oil temperature or the magneto check, and the brakes do work on it, even though the tires have less grip."
   },
   {
    "q_ar": "ما الفائدة الأساسية من إحاطة الإقلاع قبل دخول المدرج؟",
+   "q_en": "What is the main benefit of the takeoff briefing before entering the runway?",
    "choices_ar": [
     "أن يسمعها المراقب الجوي على التردد",
     "أن تُغني عن قائمة ما قبل الإقلاع",
     "أن يُتخذ قرار الإلغاء وخطة العطل مسبقاً، فلا تتردد حين يحدث شيء",
     "أن تُحسب بها مسافة الإقلاع بدل جدول الأداء"
    ],
+   "choices_en": [
+    "So that the air traffic controller can hear it on the frequency",
+    "So that it can replace the before-takeoff checklist",
+    "So that the decision to reject and the failure plan are made in advance, and you do not hesitate when something happens",
+    "So that it can be used to calculate the takeoff distance instead of the performance chart"
+   ],
    "answer": 2,
-   "explain_ar": "في الإقلاع يحدث العطل بسرعة، والتردد يضيع المدرج والارتفاع. الإحاطة تحدد معايير الإلغاء وخطة العطل وأنت هادئ. هي لا تُذاع على التردد، ولا تغني عن القائمة ولا عن جدول الأداء."
+   "explain_ar": "في الإقلاع يحدث العطل بسرعة، والتردد يضيع المدرج والارتفاع. الإحاطة تحدد معايير الإلغاء وخطة العطل وأنت هادئ. هي لا تُذاع على التردد، ولا تغني عن القائمة ولا عن جدول الأداء.",
+   "explain_en": "On takeoff, failures happen quickly, and hesitation uses up runway and altitude. The briefing sets the reject criteria and the failure plan while you are calm. It is not broadcast on the frequency, and it does not replace the checklist or the performance chart."
   }
  ],
  "sources": [
