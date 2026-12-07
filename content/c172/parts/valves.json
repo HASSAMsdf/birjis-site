@@ -43,7 +43,7 @@
   "During the differential compression test, listen for where the air escapes: at the exhaust pipe it points to the exhaust valve, and at the air inlet it points to the intake valve.",
   "Inspect the valves and their seats with a borescope: an irregular edge or uneven color on the exhaust valve head is a sign of burning or leakage.",
   "A valve sticking in its guide causes roughness, especially when the engine is cold, and can bend the pushrod; the engine manufacturer has instructions for checking for this condition.",
-  "With the rocker box cover removed, inspect the rocker arms, the springs and the stem tips for breakage and wear, and follow the manufacturer for any measurement.",
+  "With the rocker box cover removed, inspect the rocker arms, the springs and the stem tips for breakage and wear, and follow the manufacturer's data for any measurement.",
   "Repairing or replacing the valves and their seats is shop work done with the manufacturer's tools and standards."
  ],
  "pilot_notes_ar": [
@@ -54,7 +54,7 @@
  "pilot_notes_en": [
   "Engine roughness on a cold start that goes away after warm-up may be a sticking valve; report it to maintenance and do not ignore it.",
   "A rise in exhaust gas or cylinder head temperature on a single cylinder, or roughness with a loss of power, calls for a report to maintenance.",
-  "Setting the mixture as in the POH protects the exhaust valves from excessive heat."
+  "Setting the mixture as the POH specifies protects the exhaust valves from excessive heat."
  ],
  "related": [
   "cylinder_assembly",

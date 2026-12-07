@@ -7,9 +7,9 @@
  "name_ar": "دواسات دفة الاتجاه",
  "name_en": "Rudder pedals (rudder bars)",
  "function_ar": "دواستان لقدمي كل طيار تحركان دفة الاتجاه، وتوجّهان العجلة الأمامية على الأرض، وفي أعلاهما المكابح.",
- "function_en": "A pair of pedals for each pilot's feet that moves the rudder, steers the nosewheel on the ground, and carries the brakes at the top.",
+ "function_en": "Two pedals for each pilot's feet that move the rudder, steer the nosewheel on the ground, and carry the brakes at their tops.",
  "description_ar": "دواسات دفة الاتجاه (Rudder pedals, ATA 27) زوجان أمام المقعدين الأماميين، زوج للطيار وزوج للمساعد، مثبتة على قضبان عرضية تدور حول محاور قرب الأرضية تحت لوحة العدادات، ومربوطة ببعضها فتتحرك سوية. لها ثلاث وظائف. الأولى: تحريك دفة الاتجاه (Rudder, ATA 55/27) بكابلين في حلقة مغلقة؛ دفع الدواسة اليمنى يدير الأنف يميناً. الثانية: توجيه العجلة الأمامية على الأرض عبر نابض التوجيه (Steering bungee, ATA 32) لا عبر قضيب صلب. يذكر دليل المعلومات أن الدواسات وحدها تدير العجلة نحو {{fact:steer.bungee_deg}} لكل جهة، وأن الفرملة التفاضلية تزيد الانعطاف حتى {{fact:steer.diff_brake_deg}}. الثالثة: المكابح؛ الضغط على الجزء العلوي من الدواسة بمقدمة القدم يدفع أسطوانة رئيسية صغيرة، فيصل السائل إلى المكبح القرصي في العجلة الرئيسية في الجهة نفسها. لذلك تُفحص الدواسات جزءاً من ثلاثة أنظمة معاً. مثال من الورشة: حقيبة صغيرة أو سلك سماعة يسقط تحت الدواسات فيمنع حركتها الكاملة، ولا يظهر الخلل إلا عند دفع قوي للدواسة في هبوط مع ريح مستعرضة.",
- "description_en": "The rudder pedals (ATA 27) are two pairs in front of the two front seats, one pair for the pilot and one for the copilot, mounted on crossbars that pivot about axes near the floor under the instrument panel and linked to each other so they move together. They have three functions. First, they move the rudder (ATA 55/27) through two cables in a closed loop; pushing the right pedal turns the nose right. Second, they steer the nosewheel on the ground through the steering bungee (ATA 32), not through a rigid rod. The Information Manual states that the pedals alone turn the nosewheel about {{fact:steer.bungee_deg}} to each side, and that differential braking increases the turn up to {{fact:steer.diff_brake_deg}}. Third, the brakes: pressing the upper part of a pedal with the ball of the foot pushes a small master cylinder, and the fluid reaches the disc brake on the main wheel on the same side. That is why the pedals are inspected as part of three systems at once. A shop example: a small bag or a headset cord falls under the pedals and blocks their full travel, and the fault shows up only when a pedal is pushed hard during a crosswind landing.",
+ "description_en": "The rudder pedals (ATA 27) are two pairs in front of the two front seats, one pair for the pilot and one for the copilot, mounted on crossbars that pivot about axes near the floor under the instrument panel and linked to each other so they move together. They have three functions. First, they move the rudder (ATA 55/27) through two cables in a closed loop; pushing the right pedal turns the nose right. Second, they steer the nosewheel on the ground through the steering bungee (ATA 32), not through a rigid rod. The Information Manual states that the pedals alone turn the nosewheel about {{fact:steer.bungee_deg}} to each side, and that differential braking increases the turn up to {{fact:steer.diff_brake_deg}}. Third, the brakes: pressing the upper part of a pedal with the toes operates a small master cylinder, and the fluid reaches the disc brake on the main wheel on the same side. That is why the pedals are inspected as part of three systems at once. A shop example: a small bag or a headset cord falls under the pedals and blocks their full travel, and the fault shows up only when a pedal is pushed hard during a crosswind landing.",
  "location_ar": "على أرضية المقصورة أمام المقعدين الأماميين، تحت لوحة العدادات وخلف الجدار الناري.",
  "location_en": "On the cabin floor in front of the two front seats, under the instrument panel and aft of the firewall.",
  "mesh_nodes": [
@@ -44,7 +44,7 @@
   "Inspect the crossbar pivot bushings, the cable attachment points and the steering bungee: no excessive play, and the bolts and cotter pins in place.",
   "Inspect the brake master cylinders at the pedals: no fluid leaking onto the floor or carpet, and the fittings tight.",
   "Make sure the carpet, the lining or any foreign object does not obstruct pedal travel or press on the brakes, and that the stops are intact.",
-  "With the pedals centered, the rudder must be centered and the nosewheel approximately straight; any difference is adjusted using the maintenance manual procedure."
+  "With the pedals centered, the rudder must be centered and the nosewheel approximately straight; if they do not match, adjust them using the maintenance manual procedure."
  ],
  "pilot_notes_ar": [
   "في الدرج والملامسة ضع كعبيك على الأرضية ومقدمة قدميك على أسفل الدواسة، ولا تضغط أعلاها إلا حين تريد الفرملة.",
@@ -56,7 +56,7 @@
   "During taxi and touchdown, keep your heels on the floor and the balls of your feet on the lower part of the pedals, and press the tops only when you want to brake.",
   "Center the pedals before the nosewheel comes down on the runway; otherwise the airplane will swerve when nosewheel steering takes effect again.",
   "Do not put a bag or headset near the pedals, and before takeoff make sure they move freely to both stops.",
-  "Before starting the engine, hold the brakes or set the parking brake; a soft pedal that sinks all the way down means you do not taxi until the brakes have been inspected."
+  "Before starting the engine, hold the brakes or set the parking brake; a soft pedal that sinks all the way down means no taxiing until the brakes have been inspected."
  ],
  "related": [
   "rudder",

@@ -43,7 +43,7 @@
   "Place the removed plugs in a numbered tray by cylinder and position, because the appearance of each plug is evidence of its cylinder's condition.",
   "Inspect the firing end: electrode wear, insulator cracks, lead, carbon or oil deposits, and the condition of the threads, the gasket and the shielded terminal.",
   "Use only the plugs approved for this engine, and clean, gap and test them with the tools and values specified by the spark plug manufacturer and the engine manufacturer.",
-  "A plug that has been dropped on a hard floor is discarded, because its insulator may crack inside without showing it.",
+  "A plug that has been dropped on a hard floor is discarded, because its insulator may have cracked internally without any visible sign.",
   "On installation: a new gasket, anti-seize compound on the threads per the instructions, tightening with a torque wrench to the manufacturer's value, then the lead connected without sharp bends."
  ],
  "pilot_notes_ar": [
@@ -52,9 +52,9 @@
   "إن بقي المحرك خشناً بعد فحص الإقلاع فأبلغ الصيانة، ولا تكرر محاولة التنظيف بلا نهاية."
  ],
  "pilot_notes_en": [
-  "A large rpm drop or roughness on one magneto during the pre-takeoff check is often a fouled plug; the POH may allow an attempt to clear it with a specific procedure followed by a recheck; otherwise, no takeoff.",
+  "A large rpm drop or roughness on one magneto during the before-takeoff check is often a fouled plug; the POH may allow an attempt to clear it with a specific procedure followed by a recheck; otherwise, no takeoff.",
   "Leaning on the ground per the POH reduces lead deposits in the plugs, especially during long periods at idle.",
-  "If the engine is still rough after the run-up check, report it to maintenance, and do not keep repeating the clearing attempt endlessly."
+  "If the engine is still rough after the run-up check, report it to maintenance, and do not keep repeating attempts to clear it indefinitely."
  ],
  "related": [
   "ignition_harness",

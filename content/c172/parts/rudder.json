@@ -44,7 +44,7 @@
   "Inspect the hinges, their bolts and brackets, measure the play against the maintenance manual limits, and look for skin cracks near the hinges and along the lower edge.",
   "Inspect the rudder horn, the cable attachment points and the control stops: heavy impact marks on a stop indicate that wind struck the rudder or that the airplane was towed beyond the limits.",
   "Make sure the balance weight is secure and the drain holes are open, and do not return the rudder to service after painting or repair before checking its balance.",
-  "With the pedals centered, the rudder must be centered and the nosewheel approximately straight; any difference is adjusted using the maintenance manual procedure."
+  "With the pedals centered, the rudder must be centered and the nosewheel approximately straight; if they do not match, adjust them using the maintenance manual procedure."
  ],
  "pilot_notes_ar": [
   "في الفحص الخارجي حرّك الدفة برفق باليد وانظر إلى المفصلات والقرن، ثم تأكد في القمرة أن الدواسات تحركها في الاتجاه الصحيح.",
@@ -53,8 +53,8 @@
  ],
  "pilot_notes_en": [
   "On the preflight inspection, move the rudder gently by hand and look at the hinges and the horn, then confirm in the cockpit that the pedals move it in the correct direction.",
-  "In a high-power climb the nose tends to swing left, so press the right pedal and keep the slip/skid ball centered.",
-  "The control lock does not hold the rudder; in strong winds use an external rudder gust lock together with tying down the airplane, and remove it before flight."
+  "In a high-power climb the nose tends to swing left, so press the right pedal and keep the slip/skid indicator centered.",
+  "The control lock does not hold the rudder; in strong winds use an external rudder gust lock and tie down the airplane, and remove it before flight."
  ],
  "related": [
   "vertical_stabilizer",
