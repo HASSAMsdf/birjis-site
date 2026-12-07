@@ -31,14 +31,14 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "الشاشة تعرض خطاً أرجوانياً وطائرة صغيرة عليه، فلماذا تتعلم الملاحة بالخريطة والساعة؟ لأن إشارة الأقمار الصناعية قد تنقطع أو تُشوَّش، والشاشة قد تتعطل، وقاعدة البيانات قد تخطئ. وفي أجزاء من منطقتنا يُبلَّغ عن التشويش على هذه الإشارات كثيراً. ولهذا تطلب مهمة الملاحة في ACS (المنطقة السادسة، المهمة A) أن تطير بالمعالم وبالحساب الميت (Dead reckoning)، وتصل إلى نقاط المراجعة في أوقاتها المقدرة.\n\nيشرح PHAK في الفصل السادس عشر الطريقتين. والطيار الماهر يجمعهما: الحساب يتنبأ، والمعالم تؤكد.",
-   "text_en": "The display shows a magenta line with a small airplane on it, so why learn to navigate with a chart and a clock? Because the satellite signal can be lost or jammed, the display can fail, and the database can be wrong. In parts of our region, jamming of these signals is reported often. That is why the navigation task in the ACS (Area of Operation VI, Task A) requires you to fly by landmarks and by dead reckoning, and to reach the checkpoints at their estimated times.\n\nThe PHAK explains both methods in its sixteenth chapter. A skilled pilot combines them: the calculation predicts, and the landmarks confirm."
+   "text_en": "The display shows a magenta line with a small airplane on it, so why learn to navigate with a chart and a clock? Because the satellite signal can be lost or jammed, the display can fail, and the database can be wrong. In parts of our region, jamming of these signals is reported often. That is why the navigation task in the ACS (Area of Operation VI, Task A) requires you to navigate by pilotage and by dead reckoning, and to reach the checkpoints at their estimated times.\n\nThe PHAK explains both methods in its sixteenth chapter. A skilled pilot combines them: the calculation predicts, and the landmarks confirm."
   },
   {
    "type": "text",
    "heading": "الملاحة بالمعالم",
    "heading_en": "Pilotage",
    "text": "الملاحة بالمعالم (Pilotage) هي أن تطير بالنظر إلى معالم على الأرض تعرفها على الخريطة. سرّها في اختيار نقاط المراجعة (Checkpoint): معالم فريدة تُرى من ارتفاعك ولا تُخلط بغيرها، مثل تقاطع طريق سريع مع سكة حديد، أو منعطف حاد لنهر، أو سد، أو بحيرة بشكل مميز، أو مدينة لها علامة واضحة. أما الطرق الترابية الصغيرة والقرى المتشابهة فمصدر خطأ.\n\nاختر نقاط المراجعة على مسافات منتظمة، واختر معها معالم كبيرة على جانبي المسار تحصر الطائرة بينها، ومعلماً خطياً كبيراً بعد الوجهة ينبهك إن تجاوزتها. وفي الجو أدر الخريطة حتى يتجه المسار عليها إلى الأمام، واقرأ من الخريطة إلى الأرض: انظر ما يجب أن يظهر بعد قليل، ثم ابحث عنه. القراءة العكسية، من الأرض إلى الخريطة، تجعلك تجد على الخريطة ما يشبه ما تراه، ولو كان في مكان آخر.",
-   "text_en": "Pilotage means flying by looking at landmarks on the ground that you recognize on the chart. Its secret is in choosing checkpoints: unique landmarks that can be seen from your altitude and cannot be confused with anything else, such as a highway crossing a railroad, a sharp bend in a river, a dam, a distinctively shaped lake, or a city with a clear feature. Small dirt roads and look-alike villages are a source of error.\n\nChoose checkpoints at regular intervals, and along with them choose large landmarks on both sides of the course that box the airplane in between them, and a large line feature beyond the destination that warns you if you overfly it. In flight, turn the chart so the course on it points ahead, and read from the chart to the ground: look at what should appear shortly, then search for it. Reading the other way, from the ground to the chart, makes you find on the chart something that looks like what you see, even if it is somewhere else."
+   "text_en": "Pilotage means flying by looking at landmarks on the ground that you recognize on the chart. The key is choosing good checkpoints: unique landmarks that can be seen from your altitude and cannot be confused with anything else, such as a highway crossing a railroad, a sharp bend in a river, a dam, a distinctively shaped lake, or a city with a distinctive landmark. Small dirt roads and look-alike villages are a source of error.\n\nChoose checkpoints at regular intervals, and along with them choose large landmarks on both sides of the course that box the airplane in between them, and a large line feature beyond the destination that warns you if you overfly it. In flight, turn the chart so the course line on it points ahead, and read from the chart to the ground: look at what should appear shortly, then search for it. Reading the other way, from the ground to the chart, leads you to find on the chart something that resembles what you see, even if it is somewhere else."
   },
   {
    "type": "text",
@@ -248,7 +248,7 @@
    ],
    "choices_en": [
     "Fly the same heading, because the time is right",
-    "Return toward the course, then fly a heading that increases the correction to the right compared with before",
+    "Return toward the course, then fly a heading with more right correction than before",
     "Return toward the course, then fly the same old heading",
     "Descend to see the landmarks clearly"
    ],

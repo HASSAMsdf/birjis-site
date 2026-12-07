@@ -78,7 +78,7 @@
    ],
    "items_en": [
     "At power-up, check that the database is current, then acknowledge.",
-    "Before takeoff, review the flight plan waypoint by waypoint, and the whole line on the map.",
+    "Before takeoff, review the flight plan waypoint by waypoint, and the whole route line on the map.",
     "In flight, make sure the needle is magenta and the displayed phase is correct.",
     "Match your position on the moving map with landmarks on the ground and with your chart, and with a VOR station if possible.",
     "Read every message or alert as soon as it appears, and do not put it off.",
@@ -121,7 +121,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "ترك مصدر الإبرة على جهاز الملاحة VOR، أو نسيان نمط OBS مفعّلاً. وقراءة الانحراف بمقياس مرحلة أخرى. وتجاهل الرسائل والتنبيهات. والانشغال بالأزرار في مرحلة حرجة من الطيران. والثقة بموقع لا يطابق الأرض لأن الشاشة «لا تخطئ».",
-   "text_en": "Leaving the needle's source on the VOR navigation receiver, or forgetting OBS mode active. Reading the deflection with the scale of another phase. Ignoring messages and alerts. Getting busy with buttons during a critical phase of flight. Trusting a position that does not match the ground because the display \"does not make mistakes\"."
+   "text_en": "Leaving the needle's source on the VOR navigation receiver, or forgetting that OBS mode is still active. Reading the deflection with the scale of another phase. Ignoring messages and alerts. Getting busy with buttons during a critical phase of flight. Trusting a position that does not match the ground because the display \"does not make mistakes\"."
   },
   {
    "type": "text",
@@ -215,7 +215,7 @@
    ],
    "answer": 1,
    "explain_ar": "الانتحال قد يعطي موقعاً خاطئاً معقولاً دون أي تنبيه. ما تراه على الأرض أصدق، فانتقل إلى وسيلة مستقلة وأبلغ المراقبة الجوية لتنبيه غيرك.",
-   "explain_en": "Spoofing can give a wrong but reasonable-looking position without any alert. What you see on the ground is more truthful, so switch to an independent means and inform air traffic control to warn others."
+   "explain_en": "Spoofing can give a wrong but reasonable-looking position without any alert. What you see on the ground is more trustworthy, so switch to an independent means and inform air traffic control to warn others."
   },
   {
    "q_ar": "المسار الأرضي TRK يختلف قليلاً عن المسار المطلوب DTK، والإبرة تنحرف ببطء. ما التصحيح؟",

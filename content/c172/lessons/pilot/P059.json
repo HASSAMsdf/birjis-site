@@ -31,14 +31,14 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "ليست كل رحلة تنتهي حيث خططت. التحويل (Diversion) هو أن تترك وجهتك المخططة أثناء الرحلة إلى مطار آخر، وتتوقع مهمة التحويل في ACS (المنطقة السادسة، المهمة C) أن تختار بديلاً مناسباً، وتتجه إليه فوراً، وتقدّر الزمن والوقود، وتبلغ الجهات المختصة. الطيار الذي يحوّل مبكراً لا يفشل في رحلته، بل ينجح في قراره.",
-   "text_en": "Not every flight ends where you planned. A diversion means leaving your planned destination during the flight for another airport, and the diversion task in the ACS (Area of Operation VI, Task C) expects you to choose a suitable alternate, turn toward it promptly, estimate the time and fuel, and inform the proper authorities. A pilot who diverts early does not fail the flight, but succeeds in the decision."
+   "text_en": "Not every flight ends where you planned. A diversion means leaving your planned destination during the flight for another airport, and the diversion task in the ACS (Area of Operation VI, Task C) expects you to choose a suitable alternate, turn toward it promptly, estimate the time and fuel, and inform the proper authorities. A pilot who diverts early has not failed the flight but has succeeded in the decision."
   },
   {
    "type": "text",
    "heading": "متى تحوّل؟",
    "heading_en": "When do you divert?",
    "text": "الأسباب الشائعة: طقس يسوء أمامك أو في وجهتك، أو وقود أقل مما خططت بسبب ريح أقوى، أو عطل في الطائرة، أو راكب مريض، أو مدرج مغلق، أو نهار يقترب من نهايته. والعدو الحقيقي هنا الانحياز للاستمرار في الخطة (Plan continuation bias) (P052): كلما اقتربت من وجهتك صار تغيير القرار أصعب نفسياً.\n\nالعلاج أن تحدد قبل الإقلاع نقاط قرار على المسار، ومطاراً بديلاً (Alternate airport) لكل جزء من الرحلة، وشروطاً واضحة: إن انخفضت الغيوم تحت حدك الشخصي أو نقص الوقود عن المخطط عند نقطة معينة، تحوّل دون نقاش مع نفسك.",
-   "text_en": "The common reasons: weather deteriorating ahead of you or at your destination, less fuel than planned because of a stronger wind, an airplane malfunction, a sick passenger, a closed runway, or daylight coming to an end. The real enemy here is plan continuation bias (P052): the closer you get to your destination, the harder it becomes psychologically to change the decision.\n\nThe cure is to set, before takeoff, decision points along the route, an alternate airport for each leg of the flight, and clear conditions: if the clouds drop below your personal minimum or the fuel is less than planned at a given point, you divert without arguing with yourself."
+   "text_en": "The common reasons: weather deteriorating ahead of you or at your destination, less fuel than planned because of a stronger wind, an airplane malfunction, a sick passenger, a closed runway, or daylight coming to an end. The real enemy here is plan continuation bias (P052): the closer you get to your destination, the harder it becomes psychologically to change the decision.\n\nThe remedy is to set, before takeoff, decision points along the route, an alternate airport for each leg of the flight, and clear conditions: if the clouds drop below your personal minimum or the fuel is less than planned at a given point, you divert without arguing with yourself."
   },
   {
    "type": "steps",
@@ -54,7 +54,7 @@
     "أبلغ المراقبة الجوية أو محطة خدمات الطيران، وعدّل خطة الطيران إن كانت مفعّلة."
    ],
    "items_en": [
-    "Fly the airplane first: hold the altitude and heading, and do not get busy with the chart until it is stable.",
+    "Fly the airplane first: hold the altitude and heading, and do not get busy with the chart until the airplane is stable.",
     "Choose the alternate: the nearest suitable one, with an adequate runway and better weather, and avoid passing through what you are escaping.",
     "Turn promptly toward the alternate on the approximate heading, then correct once you are settled.",
     "Note the time of the diversion and your position.",
@@ -96,7 +96,7 @@
    "heading": "الوقود عند التحويل",
    "heading_en": "Fuel when diverting",
    "text": "التحويل غالباً يزيد المسافة. احسب الوقود الذي ستصل به، لا الذي معك الآن. قاعدة الاحتياطي في نموذج FAA ({{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً) شرط لبدء الرحلة، لكن اجعلها هدفك عند التحويل أيضاً: خطّط لتصل إلى البديل وما زال معك احتياطي لا يقل عنها. وإن كان التحويل بسبب الوقود نفسه فاختر الأقرب ولا تساوم. راجع وضع مبدل خزانات الوقود حسب قائمة التدقيق المعتمدة للطائرة.",
-   "text_en": "A diversion usually adds distance. Compute the fuel you will arrive with, not the fuel you have now. The reserve rule in the FAA model ({{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night) is a condition for beginning the flight, but make it your target when diverting as well: plan to reach the alternate still holding a reserve no less than that. If the diversion is because of fuel itself, choose the nearest airport and do not bargain. Check the fuel selector position according to the airplane's approved checklist."
+   "text_en": "A diversion usually adds distance. Compute the fuel you will arrive with, not the fuel you have now. Under the FAA model, the reserve rule ({{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night) is a condition for beginning the flight, but make it your target when diverting as well: plan to reach the alternate still holding a reserve no less than that. If the diversion is because of fuel itself, choose the nearest airport and do not compromise. Check the fuel selector position according to the airplane's approved checklist."
   },
   {
    "type": "show3d",

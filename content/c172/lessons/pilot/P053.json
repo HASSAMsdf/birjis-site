@@ -20,11 +20,11 @@
   "Explain the sectional chart's scale and grid, why its current edition matters, and its legend.",
   "Read the Maximum Elevation Figure and the obstruction symbol, and tell height above sea level from height above ground.",
   "Interpret airport symbols and airport data, and know when to turn to the Chart Supplement.",
-  "Distinguish how airspace classes and special use areas are drawn on the chart, and know what does not appear on it.",
+  "Distinguish how airspace classes and special use airspace are drawn on the chart, and know what does not appear on it.",
   "Apply an organized chart reading to a planned route before flight."
  ],
  "summary_ar": "كيف تقرأ الخريطة الجوية القطاعية للطيران بالرؤية: المقياس والشبكة والطبعة، والتضاريس ورقم أقصى ارتفاع والعوائق، ورموز المطارات وبياناتها، وألوان المجال الجوي والمناطق الخاصة، وما لا تعرضه الخريطة فتجده في النوتام.",
- "summary_en": "How to read the VFR sectional aeronautical chart: its scale, grid and edition; terrain, the Maximum Elevation Figure and obstructions; airport symbols and data; airspace colors and special use areas; and what the chart does not show, which you find in NOTAMs.",
+ "summary_en": "How to read the VFR sectional aeronautical chart: its scale, grid and edition; terrain, the Maximum Elevation Figure and obstructions; airport symbols and data; airspace colors and special use airspace; and what the chart does not show, which you find in NOTAMs.",
  "body": [
   {
    "type": "text",
@@ -52,14 +52,14 @@
    "heading": "المطارات",
    "heading_en": "Airports",
    "text": "رمز المطار الأزرق يعني مطاراً فيه برج مراقبة، والأرجواني مطاراً بلا برج. والمطار ذو المدارج المعبدة الطويلة يُرسم بشكل مدارجه، وغيره بدائرة. ونجمة صغيرة فوق الرمز تعني منارة دوارة.\n\nوبجانب كل مطار مجموعة بيانات: الاسم والمعرّف، وتردد البرج إن وُجد، والتردد المشترك لإعلان الحركة (CTAF) ويُعلَّم بحرف C في دائرة، وارتفاع المطار، وحرف L إن كانت فيه إنارة، وطول أطول مدرج بمئات الأقدام، وأحياناً ترددات أخرى كالنشرة الآلية. لكن الخريطة ملخص؛ قبل الرحلة تحقق من التفاصيل في دليل المطارات.",
-   "text_en": "A blue airport symbol means an airport with a control tower, and a magenta one means an airport without a tower. An airport with long hard-surfaced runways is drawn in the shape of its runways, and others with a circle. A small star above the symbol means a rotating beacon.\n\nNext to each airport is a group of data: the name and identifier, the tower frequency if there is one, the Common Traffic Advisory Frequency (CTAF), marked with a C in a circle, the airport elevation, the letter L if it has lighting, the length of the longest runway in hundreds of feet, and sometimes other frequencies such as the automated weather broadcast. But the chart is a summary; before the flight, verify the details in the Chart Supplement."
+   "text_en": "A blue airport symbol means an airport with a control tower, and a magenta one means an airport without a tower. An airport with long hard-surfaced runways is drawn in the shape of its runways, and other airports as a circle. A small star above the symbol means a rotating beacon.\n\nNext to each airport is a group of data: the name and identifier, the tower frequency if there is one, the Common Traffic Advisory Frequency (CTAF), marked with a C in a circle, the airport elevation, the letter L if it has lighting, the length of the longest runway in hundreds of feet, and sometimes other frequencies such as the automated weather broadcast. But the chart is a summary; before the flight, verify the details in the Chart Supplement."
   },
   {
    "type": "text",
    "heading": "المجال الجوي والملاحة",
    "heading_en": "Airspace and navigation",
    "text": "حدود الفئة B خطوط زرقاء متصلة عريضة، والفئة C خطوط أرجوانية متصلة، والفئة D خط أزرق متقطع. وفي كل قطاع من الفئتين B وC رقمان، الأعلى للحد الأعلى والأسفل للحد الأدنى، بمئات الأقدام فوق متوسط مستوى سطح البحر. ورقم الفئة D في مربع صغير يعطي حدها الأعلى.\n\nالفئة E التي تبدأ من السطح يحددها خط أرجواني متقطع. وحيث تبدأ الفئة E فوق السطح عند أحد حدّيها الشائعين {{fact:airspace.class_e_floor_common}}، يدل الظل الأرجواني المتدرج على الحد الأدنى منهما، والظل الأزرق على الأعلى. وتُرسم المناطق المحظورة والمقيدة والتحذيرية بحدود زرقاء مخططة، ومناطق العمليات العسكرية والتنبيه بحدود أرجوانية مخططة. أما قيود الطيران المؤقتة فلا تظهر على الخريطة أصلاً؛ تجدها في النوتام.\n\nوللملاحة: محطات VOR محاطة بوردة بوصلة موجهة إلى الشمال المغناطيسي، والطرق الجوية فيكتور (Victor airway) خطوط زرقاء فاتحة بينها. وخطوط تساوي الاختلاف المغناطيسي (Isogonic line) أرجوانية متقطعة، يُكتب عليها الاختلاف المغناطيسي (Magnetic variation) بين الشمال الحقيقي والمغناطيسي، شرقاً أو غرباً.",
-   "text_en": "Class B boundaries are wide solid blue lines, Class C solid magenta lines, and Class D a dashed blue line. In each sector of Class B and Class C there are two numbers, the upper for the ceiling and the lower for the floor, in hundreds of feet above mean sea level. The Class D number in a small box gives its ceiling.\n\nClass E that begins at the surface is outlined by a dashed magenta line. Where Class E begins above the surface at one of its two common floors, {{fact:airspace.class_e_floor_common}}, a vignetted (fading) magenta shade marks the lower of the two and a blue shade the higher. Prohibited, restricted and warning areas are drawn with hatched blue borders, and military operations areas and alert areas with hatched magenta borders. Temporary flight restrictions do not appear on the chart at all; you find them in NOTAMs.\n\nFor navigation: VOR stations are surrounded by a compass rose oriented to magnetic north, and Victor airways are light blue lines between them. Isogonic lines are dashed magenta lines labeled with the magnetic variation between true and magnetic north, east or west."
+   "text_en": "Class B boundaries are wide solid blue lines, Class C solid magenta lines, and Class D a dashed blue line. In each sector of Class B and Class C there are two numbers, the upper for the ceiling and the lower for the floor, in hundreds of feet above mean sea level. The Class D number in a small box gives its ceiling.\n\nClass E that begins at the surface is outlined by a dashed magenta line. Where Class E begins above the surface at one of its two common floors, {{fact:airspace.class_e_floor_common}}, fading magenta shading (a vignette) marks the lower of the two, and blue shading the higher. Prohibited, restricted and warning areas are drawn with hatched blue borders, and military operations areas and alert areas with hatched magenta borders. Temporary flight restrictions do not appear on the chart at all; you find them in NOTAMs.\n\nFor navigation: VOR stations are surrounded by a compass rose oriented to magnetic north, and Victor airways are light blue lines between them. Isogonic lines are dashed magenta lines labeled with the magnetic variation between true and magnetic north, east or west."
   },
   {
    "type": "diagram",
@@ -213,7 +213,7 @@
     "الفئة E التي تبدأ فوق السطح"
    ],
    "choices_en": [
-    "Class B boundaries and the number of its floor",
+    "Class B boundaries, and the number is its floor",
     "Class D boundaries, and the number is its ceiling in hundreds of feet above sea level",
     "A military operations area",
     "Class E that begins above the surface"
@@ -243,7 +243,7 @@
   },
   {
    "q_ar": "منطقة محاطة بظل أرجواني متدرج على الخريطة. ماذا يعني؟",
-   "q_en": "An area on the chart is surrounded by a vignetted (fading) magenta shade. What does it mean?",
+   "q_en": "An area on the chart is surrounded by fading magenta shading (a vignette). What does it mean?",
    "choices_ar": [
     "منطقة محظورة",
     "حدود الفئة C",
@@ -258,7 +258,7 @@
    ],
    "answer": 3,
    "explain_ar": "الظل الأرجواني يدل على أن الفئة E تبدأ عند الحد الأدنى الشائع فوق السطح، والظل الأزرق على أنها تبدأ عند الحد الأعلى. والمعنى العملي أن حدود الطقس للطيران بالرؤية تتغير عند ذلك الارتفاع.",
-   "explain_en": "The magenta shade shows that Class E begins at the lower common floor above the surface, and the blue shade that it begins at the higher one. In practice, this means the VFR weather minimums change at that altitude."
+   "explain_en": "The magenta shading shows that Class E begins at the lower common floor above the surface, and the blue shading that it begins at the higher one. In practice, this means the VFR weather minimums change at that altitude."
   }
  ],
  "sources": [

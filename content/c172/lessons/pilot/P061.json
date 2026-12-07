@@ -38,7 +38,7 @@
    "heading": "ماذا تقدم الخدمة، وماذا لا تقدم؟",
    "heading_en": "What does the service provide, and what does it not?",
    "text": "في نموذج FAA يقدم المراقب للطائرة التي تطير بالرؤية خدمة رادارية أساسية تشمل: تنبيهات الحركة (Traffic advisories)، وتنبيهات السلامة (Safety alert) إن رأى أنك قريب جداً من التضاريس أو العوائق أو من طائرة أخرى، وتوجيهاً رادارياً (Radar vector) محدوداً عند الطلب. وكل ذلك حسب انشغال المراقب: قد يرفض طلبك أو يوقف الخدمة إن ازداد عمله.\n\nوما لا تقدمه: الفصل عن الطائرات الأخرى خارج المجالات التي تنص قواعدها على ذلك، ولا تغطية كاملة، فالرادار قد لا يرى طائرة بلا مرسل مجيب أو منخفضة خلف تضاريس. لذلك تبقى مسؤولية الرؤية والتجنب (P068) عليك كاملة.",
-   "text_en": "In the FAA model, the controller provides an aircraft flying VFR with basic radar service that includes: traffic advisories, a safety alert if the controller sees that you are too close to terrain, obstructions or another aircraft, and limited radar vectoring on request. All of this depends on the controller's workload: your request may be refused, or the service may be terminated if the workload increases.\n\nWhat it does not provide: separation from other aircraft outside the airspace whose rules call for it, nor complete coverage, because radar may not see an aircraft without a transponder or one that is low behind terrain. So the responsibility to see and avoid (P068) remains entirely yours."
+   "text_en": "Under the FAA model, the controller provides an aircraft flying VFR with basic radar service that includes: traffic advisories, safety alerts if the controller sees that you are too close to terrain, obstructions or another aircraft, and limited radar vectoring on request. All of this depends on the controller's workload: your request may be refused, or the service may be terminated if the workload increases.\n\nWhat it does not provide: separation from other aircraft outside the airspace whose rules call for it, or complete coverage, because radar may not see an aircraft without a transponder or one that is low behind terrain. So the responsibility to see and avoid (P068) remains entirely yours."
   },
   {
    "type": "steps",
@@ -55,9 +55,9 @@
    "items_en": [
     "Know the frequency: approach control near large airports, or the Air Route Traffic Control Center (ARTCC) away from them, from the Chart Supplement or the chart.",
     "Listen before you talk, then call briefly: the facility, your aircraft call sign, and a request for flight following.",
-    "When the controller answers, give: the aircraft type, your position, your altitude and your destination.",
+    "When the controller answers, give the aircraft type, your position, your altitude and your destination.",
     "Set the transponder code the controller gives you, and press IDENT only if asked.",
-    "Wait for the words \"radar contact\": now you are identified on the screen.",
+    "Wait for the words \"radar contact\": you are now identified on the radar display.",
     "Advise before any change in altitude or route, and tell the controller if you will be busy on another frequency."
    ]
   },
@@ -78,7 +78,7 @@
    "heading": "تنبيهات الحركة بمواقع الساعة",
    "heading_en": "Traffic advisories by clock position",
    "text": "يقول المراقب مثلاً: حركة في موقع الساعة كذا، على مسافة كذا، متجهة إلى كذا، وارتفاعها كذا. موقع الساعة يُحسب من مسارك الأرضي (P055) الذي يراه على الرادار، لا من مقدمة طائرتك. فإن كنت تصحح لريح جانبية والمقدمة مائلة نحو الريح، فالحركة ستظهر لك منحرفة نحو الجانب المعاكس لميل المقدمة، فوسّع البحث هناك.\n\nابحث بالمسح المنظم (P068)، ثم رد: إن رأيتها قل إنها في مرمى بصرك، وإن لم ترها قل إنك تبحث، وإن مرت دون أن تراها قل ذلك بوضوح. ولا تفترض أن الطائرة التي رأيتها هي التي يقصدها المراقب؛ قد تكون غيرها.",
-   "text_en": "For example, the controller says: traffic at such-and-such o'clock, so many miles, heading in such-and-such direction, at such-and-such altitude. The clock position is measured from your ground track (P055), which the controller sees on the radar, not from your airplane's nose. So if you are correcting for a crosswind with the nose angled into the wind, the traffic will appear to you shifted toward the side opposite to the nose's angle, so widen your search there.\n\nSearch with an organized scan (P068), then respond: if you see it, say you have it in sight; if you do not see it, say you are looking; and if it passes without your seeing it, say so clearly. And do not assume the aircraft you saw is the one the controller means; it may be a different one."
+   "text_en": "For example, the controller says: traffic at such-and-such o'clock, so many miles, heading in such-and-such direction, at such-and-such altitude. The clock position is measured from your ground track (P055), which the controller sees on the radar, not from your airplane's nose. So if you are correcting for a crosswind with the nose angled into the wind, the traffic will appear shifted to the side opposite the way the nose is angled, so widen your search there.\n\nSearch with an organized scan (P068), then respond: if you see it, say you have it in sight; if you do not see it, say you are looking; and if it passes without your seeing it, say so clearly. And do not assume the aircraft you saw is the one the controller means; it may be a different one."
   },
   {
    "type": "callout",
@@ -86,14 +86,14 @@
    "title": "أنت قائد الطائرة، لا الرادار",
    "title_en": "You are the pilot in command, not the radar",
    "text": "إن أعطاك المراقب اتجاهاً أو ارتفاعاً سيدخلك الغيوم أو يخالف قواعد الطيران بالرؤية فقل بوضوح إنك غير قادر وأعطه السبب. اللائحة 91.3 في نموذج FAA تجعل قائد الطائرة المسؤول الأول والسلطة النهائية في تشغيلها. وتنبيهات الحركة لا تعني أن كل الحركة قد بُلّغت.",
-   "text_en": "If the controller gives you a heading or an altitude that would take you into the clouds or break VFR rules, say clearly that you are unable and give the reason. In the FAA model, regulation 91.3 makes the pilot in command directly responsible for, and the final authority as to, the operation of the aircraft. And traffic advisories do not mean that all traffic has been reported."
+   "text_en": "If the controller gives you a heading or an altitude that would take you into the clouds or violate VFR rules, say clearly that you are unable and give the reason. Under the FAA model, regulation 91.3 makes the pilot in command directly responsible for, and the final authority as to, the operation of the aircraft. And traffic advisories do not mean that all traffic has been reported."
   },
   {
    "type": "text",
    "heading": "المرسل المجيب والمجال الجوي",
    "heading_en": "The transponder and airspace",
    "text": "المرسل المجيب (Transponder) هو ما يجعلك نقطة واضحة بارتفاعها على شاشة المراقب. في نموذج FAA يُطلب مرسل مجيب يبلّغ الارتفاع داخل دائرة نصف قطرها {{fact:airspace.mode_c_veil}} حول المطار الرئيسي في المجال الجوي من الفئة B، وفي مجالات أخرى تحددها اللائحة 91.215، مع متطلبات ADS-B Out في اللائحة 91.225.\n\nحين تنتهي الخدمة يقول المراقب إن الخدمة الرادارية انتهت ويطلب رمز الطيران بالرؤية، فاضبط {{fact:xpdr.vfr_code}} وابقَ على نمط تبليغ الارتفاع. وإن نسيك المراقب وابتعدت عن تغطيته فاسأله قبل أن تغير التردد.",
-   "text_en": "The transponder is what makes you a clear target, with your altitude, on the controller's screen. In the FAA model, an altitude-reporting transponder is required within a circle with a radius of {{fact:airspace.mode_c_veil}} around the primary airport of Class B airspace, and in other airspace defined by regulation 91.215, along with the ADS-B Out requirements of regulation 91.225.\n\nWhen the service ends, the controller says that radar service is terminated and asks you to squawk the VFR code, so set {{fact:xpdr.vfr_code}} and stay in the altitude-reporting mode. And if the controller forgets you and you move out of their coverage, ask before you change frequency."
+   "text_en": "The transponder is what makes you a clear target, with your altitude, on the controller's screen. Under the FAA model, an altitude-reporting transponder is required within a circle with a radius of {{fact:airspace.mode_c_veil}} around the primary airport of Class B airspace, and in other airspace defined by regulation 91.215, along with the ADS-B Out requirements of regulation 91.225.\n\nWhen the service ends, the controller says that radar service is terminated and asks you to squawk the VFR code, so set {{fact:xpdr.vfr_code}} and stay in the altitude-reporting mode. And if the controller forgets you and you move out of their coverage, ask before you change frequency."
   },
   {
    "type": "show3d",
@@ -202,7 +202,7 @@
    ],
    "answer": 2,
    "explain_ar": "المراقب يرى مسارك الأرضي لا مقدمتك. في ريح جانبية تختلف المقدمة عن المسار، فتوسّع البحث نحو الجانب المعاكس لميلها.",
-   "explain_en": "The controller sees your ground track, not your nose. In a crosswind the nose differs from the track, so you widen the search toward the side opposite to the nose's angle."
+   "explain_en": "The controller sees your ground track, not your nose. In a crosswind the nose differs from the track, so you widen the search toward the side opposite the way the nose is angled."
   },
   {
    "q_ar": "أعطاك المراقب اتجاهاً سيدخلك غيمة أمامك. ماذا تفعل؟",
@@ -225,7 +225,7 @@
   },
   {
    "q_ar": "قال المراقب إن الخدمة الرادارية انتهت. ماذا تضبط على المرسل المجيب في نموذج FAA؟",
-   "q_en": "The controller says radar service is terminated. What do you set on the transponder in the FAA model?",
+   "q_en": "The controller says radar service is terminated. Under the FAA model, what do you set on the transponder?",
    "choices_ar": [
     "رمز الطيران بالرؤية، مع إبقاء تبليغ الارتفاع",
     "رمز الطوارئ",

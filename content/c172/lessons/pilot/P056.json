@@ -29,14 +29,14 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "تطير فوق منطقة يُبلَّغ فيها عن تشويش على إشارات الأقمار الصناعية، فتقفز طائرتك على الخريطة المتحركة إلى مكان لا تعرفه. ما الذي يبقى لك؟ محطات VOR (VHF Omnidirectional Range) على الأرض. شبكتها قديمة، وبعض الدول تقلص عددها، لكنها ما زالت مرجعاً مستقلاً عن الأقمار الصناعية. يشرح PHAK في الفصل السادس عشر الملاحة بها، ويفصّل AIM في الفصل الأول طريقة عملها وفحصها.",
-   "text_en": "You are flying over an area where jamming of satellite signals is reported, and your airplane jumps on the moving map to a place you do not recognize. What is left for you? VOR (VHF Omnidirectional Range) stations on the ground. Their network is old, and some countries are reducing their number, but they are still a reference independent of the satellites. The PHAK explains navigating with them in its sixteenth chapter, and the AIM details in its first chapter how they work and how they are checked."
+   "text_en": "You are flying over an area where jamming of satellite signals is reported, and your airplane symbol on the moving map jumps to a place you do not recognize. What do you have left? VOR (VHF Omnidirectional Range) stations on the ground. Their network is old, and some countries are reducing their number, but they are still a reference independent of the satellites. The PHAK explains navigating with them in its sixteenth chapter, and the AIM details in its first chapter how they work and how they are checked."
   },
   {
    "type": "text",
    "heading": "كيف تعمل المحطة",
    "heading_en": "How the station works",
    "text": "محطة VOR جهاز أرضي يبث في نطاق الترددات {{fact:nav.vor_freq_band}}. يقارن جهاز الاستقبال في الطائرة إشارتين من المحطة، فيعرف اتجاهه منها بالنسبة إلى الشمال المغناطيسي. كل خط يخرج من المحطة في اتجاه مغناطيسي معين يسمى الشعاع (Radial)، والأشعة تخرج من المحطة دائماً: الشعاع يعني «من المحطة»، لا «إليها».\n\nالإشارة تسير في خط النظر، فكلما ارتفعت التقطتها من أبعد، وقد تحجبها التلال وأنت منخفض. ولكل محطة رمز تعريف من ثلاثة أحرف تبثه بشفرة مورس، وبعض المحطات تبث صوتاً أيضاً. وكثير من المحطات مقترن بجهاز قياس المسافة (Distance Measuring Equipment, DME)، فيعطيك المسافة المائلة إليها.",
-   "text_en": "A VOR station is a ground facility that transmits in the frequency band {{fact:nav.vor_freq_band}}. The receiver in the airplane compares two signals from the station and so knows its direction from the station relative to magnetic north. Each line leaving the station in a given magnetic direction is called a radial, and radials always go out from the station: a radial means \"from the station\", not \"to it\".\n\nThe signal travels in line of sight, so the higher you climb the farther away you can receive it, and hills can block it when you are low. Each station has a three-letter identifier that it transmits in Morse code, and some stations also transmit voice. Many stations are paired with distance measuring equipment (DME), which gives you the slant-range distance to them."
+   "text_en": "A VOR station is a ground facility that transmits in the frequency band {{fact:nav.vor_freq_band}}. The receiver in the airplane compares two signals from the station and so knows its direction from the station relative to magnetic north. Each line leaving the station in a given magnetic direction is called a radial, and radials always go out from the station: a radial means \"from the station\", not \"to it\".\n\nThe signal travels in line of sight, so the higher you climb the farther away you can receive it, and hills can block it when you are low. Each station has a three-letter identifier that it transmits in Morse code, and some stations also transmit voice. Many stations are paired with distance measuring equipment (DME), which gives you the slant-range distance to the station."
   },
   {
    "type": "text",
@@ -50,7 +50,7 @@
    "heading": "على شاشة NXi-style",
    "heading_en": "On the NXi-style display",
    "text": "في لوحة G1000 NXi-style تظهر ترددات الملاحة في أعلى شاشة الطيران الرئيسية. تضبط المحطة بمقبض NAV، وتنقلها إلى الخانة النشطة بمفتاح التبديل، ثم تضغط مقبض صوت الملاحة لتسمع رمز مورس وتطابقه مع الخريطة. بعدها تضغط المفتاح الوظيفي CDI حتى تصبح الإبرة خضراء باسم جهاز الملاحة، وتختار المسار بالحلقة الصغيرة في مقبض CRS/BARO. والضغط على هذه الحلقة يضبط المسار مباشرة إلى المحطة.\n\nمؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) يدور مع اتجاه الطائرة، فيرسم الإبرة في مكانها الصحيح بالنسبة إلى المقدمة. هذا يجعله أسهل فهماً من مؤشر الانحراف التقليدي المنفصل الذي لا يعرف اتجاه الطائرة.",
-   "text_en": "On the G1000 NXi-style panel, the navigation frequencies appear at the top of the primary flight display. You tune the station with the NAV knob and move it to the active slot with the transfer key, then press the NAV volume knob to hear the Morse identifier and match it with the chart. After that, press the CDI softkey until the needle turns green with the name of the navigation receiver, and select the course with the small inner ring of the CRS/BARO knob. Pressing this ring sets the course directly to the station.\n\nThe horizontal situation indicator (HSI) rotates with the airplane's heading, so it draws the needle in its correct place relative to the nose. This makes it easier to understand than the separate conventional course deviation indicator, which does not know the airplane's heading."
+   "text_en": "On the G1000 NXi-style panel, the navigation frequencies appear at the top of the primary flight display. You tune the station with the NAV knob and move it to the active frequency field with the transfer key, then press the NAV volume knob to hear the Morse identifier and match it with the chart. After that, press the CDI softkey until the needle turns green and shows the name of the navigation receiver, and select the course with the small inner CRS/BARO knob. Pressing this knob sets the course directly to the station.\n\nThe horizontal situation indicator (HSI) rotates with the airplane's heading, so it draws the needle in its correct place relative to the nose. This makes it easier to understand than the separate conventional course deviation indicator, which does not know the airplane's heading."
   },
   {
    "type": "cockpit",
@@ -80,7 +80,7 @@
    ],
    "items_en": [
     "Tune the station, listen to its identifier and match it with the chart.",
-    "Turn the course until the needle centers with a TO indication, or press the course knob in NXi mode.",
+    "Turn the course selector until the needle centers with a TO indication, or, on the NXi-style panel, press the course knob.",
     "Turn to a heading close to the selected course, then watch the needle: if it moves to one side, the course is on that side.",
     "Turn toward the needle by a small angle until it returns to center, then keep a correction angle that holds it centered.",
     "Near the station the needle swings and the indicator flips; hold your heading and do not chase the needle.",
@@ -92,19 +92,19 @@
    "heading": "تحديد الموقع بمحطتين",
    "heading_en": "Fixing position with two stations",
    "text": "إن شككت في موقعك فاضبط محطتين مختلفتين على جهازي الملاحة. أدر المسار في كل منهما حتى تتوسط الإبرة والمؤشر FROM: المساران الظاهران هما الشعاعان اللذان تقع عليهما. ارسمهما من المحطتين على الخريطة، فتقاطعهما موقعك. وكلما اقتربت الزاوية بين الشعاعين من العمودية كان التقاطع أدق.",
-   "text_en": "If you are unsure of your position, tune two different stations on the two navigation receivers. On each one, turn the course until the needle centers with a FROM indication: the two courses shown are the two radials you are on. Draw them from the two stations on the chart, and their intersection is your position. The closer the angle between the two radials is to perpendicular, the more accurate the fix."
+   "text_en": "If you are unsure of your position, tune two different stations on the two navigation receivers. On each one, turn the course selector until the needle centers with a FROM indication: the two courses shown are the two radials you are on. Draw them from the two stations on the chart, and their intersection is your position. The closer the angle between the two radials is to perpendicular, the more accurate the fix."
   },
   {
    "type": "text",
    "heading": "الإحساس المعكوس ومخروط الالتباس",
    "heading_en": "Reverse sensing and the cone of confusion",
    "text": "في المؤشر التقليدي المنفصل، إن طرت باتجاه معاكس تقريباً للمسار المختار تتحرك الإبرة عكس المتوقع، فتصحح فتبتعد أكثر. هذا هو الإحساس المعكوس (Reverse sensing). علاجه أن تختار مساراً قريباً من اتجاه طيرانك، فتعمل الإبرة كما تتوقع.\n\nوفوق المحطة منطقة مخروطية لا تُقرأ فيها الإشارة جيداً تسمى مخروط الالتباس (Cone of confusion)، فيها تتأرجح الإبرة ويتقلب المؤشر. وجهاز الاستقبال نفسه قد يخطئ؛ لذلك تطلب لوائح FAA فحصاً دورياً لدقته قبل الطيران بالأجهزة، بطرق منها محطة اختبار أرضية أو نقطة فحص معلَّمة في المطار. وللطيران بالرؤية هذا الفحص ليس شرطاً، لكنه عادة جيدة.",
-   "text_en": "On the separate conventional indicator, if you fly roughly opposite to the selected course, the needle moves the opposite way from what you expect, so you correct and drift farther away. This is reverse sensing. The cure is to select a course close to the direction you are flying, so the needle works as you expect.\n\nAbove the station there is a cone-shaped area where the signal cannot be read well, called the cone of confusion; in it the needle swings and the indicator flips. The receiver itself can also be in error; that is why FAA regulations require a periodic check of its accuracy before flight under instrument flight rules, using methods that include a ground test facility or a marked checkpoint at the airport. For VFR flight this check is not required, but it is a good habit."
+   "text_en": "On the separate conventional indicator, if you fly roughly opposite to the selected course, the needle moves the opposite way from what you expect, so your corrections take you farther away. This is reverse sensing. The remedy is to select a course close to the direction you are flying, so the needle works as you expect.\n\nAbove the station there is a cone-shaped area where the signal cannot be read well, called the cone of confusion; in it the needle swings and the indicator flips. The receiver itself can also be in error; that is why FAA regulations require a periodic check of its accuracy before flight under instrument flight rules, using methods that include a VOR test facility (VOT) or a designated checkpoint marked on the airport. For VFR flight this check is not required, but it is a good habit."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزعنفة التي يُركَّب عليها عادة هوائي الملاحة، والشاشتان اللتان تعرضان الإبرة",
-   "label_en": "Show on the airplane: the fin on which the navigation antenna is usually mounted, and the two displays that show the needle",
+   "label_en": "Show on the airplane: the vertical fin, where the navigation antenna is usually mounted, and the two displays that show the needle",
    "parts": [
     "vertical_stabilizer",
     "g1000_displays_gi275"
@@ -117,7 +117,7 @@
    "title": "تعرّف قبل أن تتبع",
    "title_en": "Identify before you track",
    "text": "لا تعتمد على محطة لم تسمع رمزها. المحطة تحت الصيانة قد تبث إشارة غير صالحة بلا رمز أو برمز اختبار. وراجع النوتام (NOTAM)، فبعض المحطات تُطفأ أو تُلغى. والإبرة لا تعرف التضاريس ولا المجال الجوي: الخط إلى المحطة قد يمر فوق تلال أعلى منك أو داخل منطقة مقيدة.",
-   "text_en": "Do not rely on a station whose identifier you have not heard. A station under maintenance may transmit an unusable signal with no identifier or with a test code. Check NOTAMs, because some stations are shut down or decommissioned. And the needle knows nothing about terrain or airspace: the line to the station may pass over hills higher than you or through a restricted area."
+   "text_en": "Do not rely on a station whose identifier you have not heard. A station under maintenance may transmit an unusable signal with no identifier or with a test identifier. Check NOTAMs, because some stations are shut down or decommissioned. And the needle knows nothing about terrain or airspace: the line to the station may pass over hills higher than you or through a restricted area."
   },
   {
    "type": "check",
@@ -207,7 +207,7 @@
    ],
    "answer": 1,
    "explain_ar": "المؤشر يجيب عن سؤال: هل المسار المختار، إن طرته من موقعك، يقودك إلى المحطة أم يبعدك عنها؟ ويبقى كما هو إن انعطفت في مكانك.",
-   "explain_en": "The indicator answers the question: does the selected course, if you fly it from your position, take you to the station or away from it? It stays the same if you turn in place."
+   "explain_en": "The indicator answers the question: does the selected course, if you fly it from your position, take you to the station or away from it? It stays the same if you turn without changing your position."
   },
   {
    "q_ar": "ضبطت محطة VOR والإبرة تتحرك، لكنك لم تسمع رمز مورس. ما التصرف الصحيح؟",
@@ -221,7 +221,7 @@
    "choices_en": [
     "Rely on it as long as the needle is steady",
     "Rely on it in daytime only",
-    "Do not rely on it until I hear the correct identifier and match it, and check NOTAMs",
+    "Do not rely on it until you hear the correct identifier and match it, and check NOTAMs",
     "Rely on it if it is the nearest station on the chart"
    ],
    "answer": 2,
@@ -238,7 +238,7 @@
     "أطفئ جهاز الملاحة وأعيد تشغيله"
    ],
    "choices_en": [
-    "Hold my heading until the indicator settles on FROM",
+    "Hold your heading until the indicator settles on FROM",
     "Turn hard toward the needle",
     "Quickly change the selected course",
     "Switch the navigation receiver off and on again"

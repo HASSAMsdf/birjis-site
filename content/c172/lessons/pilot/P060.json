@@ -31,7 +31,7 @@
    "heading": "لماذا يهمك هذا الدرس؟",
    "heading_en": "Why does this lesson matter to you?",
    "text": "حتى الطيار المنظم قد يفقد موقعه: ريح غير متوقعة، أو نقطة مراجعة لم تظهر، أو شاشة تعطلت، أو انشغال بالطقس. الضياع ليس الخطر الحقيقي، بل ما يفعله الطيار بعده: التجوال بلا خطة حتى ينفد الوقود. تتوقع مهمة إجراءات الضياع في ACS (المنطقة السادسة، المهمة D) أن تختار أفضل تصرف، وتحافظ على الارتفاع والاتجاه، وتطلب المساعدة، وتعرف متى تهبط احترازياً.",
-   "text_en": "Even an organized pilot can lose track of position: an unexpected wind, a checkpoint that did not appear, a display that failed, or being busy with the weather. Being lost is not the real danger; what the pilot does next is: wandering with no plan until the fuel runs out. The lost procedures task in the ACS (Area of Operation VI, Task D) expects you to choose the best course of action, maintain altitude and heading, ask for help, and know when to make a precautionary landing."
+   "text_en": "Even an organized pilot can lose track of position: an unexpected wind, a checkpoint that did not appear, a display that failed, or preoccupation with the weather. Being lost is not the real danger; what the pilot does next is: wandering with no plan until the fuel runs out. The lost procedures task in the ACS (Area of Operation VI, Task D) expects you to choose the best course of action, maintain altitude and heading, ask for help, and know when to make a precautionary landing."
   },
   {
    "type": "text",
@@ -52,11 +52,11 @@
     "وفّر (Conserve): خفّض القدرة وأفقر الخليط حسب دليل الطائرة لتطيل التحمّل (Endurance)، فالوقت أهم موارد الطيار الضائع."
    ],
    "items_en": [
-    "Climb: if the weather and airspace allow, because altitude extends your range of vision and your radio range. Stay clear of the clouds.",
-    "Communicate: with air traffic control or a Flight Service Station, on the frequency you have or the area frequency.",
+    "Climb, if the weather and airspace allow: altitude extends your range of vision and your radio range. Stay clear of the clouds.",
+    "Communicate: call air traffic control or a Flight Service Station on the frequency you have or the area frequency.",
     "Confess: say clearly that you do not know your position, and give your last confirmed position and its time, your heading, your altitude and your fuel.",
     "Comply: follow air traffic control's instructions, including the transponder code they give you.",
-    "Conserve: reduce power and lean the mixture according to the airplane's manual to extend your endurance, because time is the lost pilot's most important resource."
+    "Conserve: reduce power and lean the mixture according to the POH to extend your endurance, because time is the lost pilot's most important resource."
    ]
   },
   {
@@ -64,7 +64,7 @@
    "heading": "دائرة الشك والمعلم الخطي",
    "heading_en": "The circle of uncertainty and the line feature",
    "text": "ارسم على الخريطة دائرة الشك (Circle of uncertainty): مركزها موقعك المقدر من آخر موقع مؤكد والزمن منذ ذلك والسرعة الأرضية والاتجاه، ونصف قطرها يكبر مع الزمن. ابحث داخلها عن معالم كبيرة: بحيرة، أو مدينة، أو تقاطع طرق رئيسية، أو جبل مميز. قارن من الكبير إلى الصغير، لا العكس.\n\nإن لم تجد شيئاً فاختر معلماً خطياً (Line feature) لا يمكن تفويته، كنهر كبير أو طريق سريع أو سكة حديد أو ساحل، واتجه إليه عمودياً تقريباً. حين تصل إليه تعرف أنك على خط معروف، ثم تتبعه إلى مدينة أو مطار. ومن الذكاء أن تتعمد الانحراف قليلاً إلى جانب واحد، فتعرف عند وصولك إلى أي اتجاه تستدير.",
-   "text_en": "Draw on the chart a circle of uncertainty: its center is your estimated position from the last confirmed position, the time since then, the groundspeed and the heading, and its radius grows with time. Search inside it for large landmarks: a lake, a city, a junction of major roads or a distinctive mountain. Compare from large to small, not the other way around.\n\nIf you find nothing, choose a line feature that cannot be missed, such as a large river, a highway, a railroad or a coastline, and head for it at roughly a right angle. When you reach it you know you are on a known line, and then you follow it to a city or an airport. It is smart to aim deliberately a little to one side, so that when you reach it you know which way to turn."
+   "text_en": "Draw a circle of uncertainty on the chart: its center is your estimated position from the last confirmed position, the time since then, the groundspeed and the heading, and its radius grows with time. Search inside it for large landmarks: a lake, a city, a junction of major roads or a distinctive mountain. Work from large features to small ones, not the other way around.\n\nIf you find nothing, choose a line feature that cannot be missed, such as a large river, a highway, a railroad or a coastline, and head for it at roughly a right angle. When you reach it you know you are on a known line, and then you follow it to a city or an airport. It is smart to aim deliberately a little to one side, so that when you reach it you know which way to turn."
   },
   {
    "type": "text",
@@ -92,7 +92,7 @@
    "heading": "طلب المساعدة",
    "heading_en": "Asking for help",
    "text": "اطلب المساعدة مبكراً، لا حين يقترب الوقود من الاحتياطي. إن لم تجد أحداً على تردد المنطقة فاستعمل تردد الطوارئ (Emergency frequency) {{fact:com.emergency_vhf}}، الذي تراقبه محطات المراقبة الجوية وكثير من الطائرات. وفي نموذج FAA، إن صار الوضع طارئاً ولم تكن على رمز مخصص من المراقبة الجوية فاختر رمز الطوارئ {{fact:xpdr.emergency_code}} على المرسل المجيب. وإن كنت على رمز مخصص فابقَ عليه إلا إذا طُلب منك غير ذلك. لا تدع الحرج يؤخرك: إعلان الحالة الطارئة مبكراً يجلب المساعدة ويعطيك الأولوية.",
-   "text_en": "Ask for help early, not when the fuel is nearing the reserve. If you find no one on the area frequency, use the emergency frequency {{fact:com.emergency_vhf}}, which air traffic control facilities and many aircraft monitor. In the FAA model, if the situation becomes an emergency and you are not on a code assigned by air traffic control, select the emergency code {{fact:xpdr.emergency_code}} on the transponder. If you are on an assigned code, stay on it unless told otherwise. Do not let embarrassment delay you: declaring an emergency early brings help and gives you priority."
+   "text_en": "Ask for help early, not when the fuel is nearing the reserve. If you find no one on the area frequency, use the emergency frequency {{fact:com.emergency_vhf}}, which air traffic control facilities and many aircraft monitor. Under the FAA model, if the situation becomes an emergency and you are not on a code assigned by air traffic control, select the emergency code {{fact:xpdr.emergency_code}} on the transponder. If you are on an assigned code, stay on it unless told otherwise. Do not let embarrassment delay you: declaring an emergency early brings help and gives you priority."
   },
   {
    "type": "show3d",
@@ -190,7 +190,7 @@
    ],
    "answer": 0,
    "explain_ar": "الإصرار على أن الطريق الذي تراه هو الطريق الذي على الخريطة يؤخر الاعتراف ويزيد الضياع. اعترف أولاً ثم ابدأ الخطوات.",
-   "explain_en": "Insisting that the road you see is the road on the chart delays admitting it and makes you more lost. Admit it first, then start the steps."
+   "explain_en": "Insisting that the road you see is the road on the chart delays the admission and makes you more lost. Admit it first, then start the steps."
   },
   {
    "q_ar": "لماذا يفيد الصعود عند الضياع إن سمح الطقس والمجال الجوي؟",
@@ -259,7 +259,7 @@
     "هبوط احترازي في حقل مناسب والمحرك ما زال يعمل"
    ],
    "choices_en": [
-    "Keep searching for the airport until the last drop",
+    "Keep searching for the airport until the last drop of fuel",
     "Climb into the clouds to get a better view",
     "Turn off the radio to concentrate",
     "A precautionary landing in a suitable field while the engine is still running"
