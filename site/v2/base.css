@@ -193,7 +193,9 @@ main{flex:1;padding-block-end:40px}
 .cockpit-app [data-f][aria-pressed="true"],.cockpit-app [data-f][aria-pressed="true"]:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sims{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.sims input{width:100%;accent-color:var(--accent)}
 @media (min-width:1000px){.cockpit-app{grid-template-columns:1fr}.ck-side{grid-template-columns:1fr 1fr}}
-@media (max-width:720px){.ck-zoom button{width:34px;height:34px;font-size:15px}}
+/* on a phone the zoom buttons are a bar under the panel, not drawn over it: over it they covered the hotspots of its lower corner
+   (DISPLAY BACKUP, CLR, ENT, the FMS knob; the hour meter once zoomed out), which a tap could not reach */
+@media (max-width:720px){.ck-zoom{position:static;justify-content:flex-start;padding:6px;border-top:1px solid var(--line)}.ck-zoom button{width:34px;height:34px;font-size:15px}}
 /* the cockpit inside the app follows the app's theme (mountCockpit opts.theme): a light card and text around the same dark panel art */
 .cockpit-app[data-theme="light"]{--bg:#F2EFE7;--bg2:#E9E5DA;--panel:#FFFFFF;--panel2:#F4F1EA;--line:#D6D1C4;--ink:#18181B;--muted:#52525B;--dim:#71717A;
   --accent:#A35F00;--accent2:#8A5000;--accent-ink:#FFFFFF;--ok:#1E8A55;--warn:#8A5E00;--bad:#C2412F;--info:#2F6FB0;--sys:#147C7E;color-scheme:light;color:var(--ink)}

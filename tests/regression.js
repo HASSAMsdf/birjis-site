@@ -382,6 +382,14 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
               foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
           ok(c.host && c.hs >= 60 && !c.airliner && c.ltr && c.app && c.m && c.sideways <= 0, `${T}: the Cockpit tab holds the Cessna cockpit in a shadow root (${c.hs} hotspots, panel ltr, no airliner panel, no sideways scroll ${c.sideways})`);
+          // on a phone the zoom buttons are a bar under the panel: at the start zoom and zoomed out to fit, no hotspot drawn on screen is under
+          // them (over the panel they took the taps of DISPLAY BACKUP, CLR, ENT and the FMS knob, and of the hour meter once zoomed out)
+          if (who === 'anonymous') { const zc = []; for (const z of ['start', 'fit']) { if (z === 'fit') { await pg.evaluate(() => document.querySelector('#tp .ck7host').shadowRoot.querySelector('.ck-zoom [data-z="0"]').click()); await pg.waitForTimeout(300); }
+              zc.push(await pg.evaluate((z) => { const R = document.querySelector('#tp .ck7host').shadowRoot; R.querySelector('.ck-svgwrap').scrollIntoView({ block: 'center' }); const w = R.querySelector('.ck-svgwrap').getBoundingClientRect(), zb = R.querySelector('.ck-zoom').getBoundingClientRect(), cov = []; let n = 0;
+                R.querySelectorAll('g.hs[data-id]').forEach((g) => { const b = g.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; if (!b.width || x < w.left || x > w.right || y < w.top || y > w.bottom) return; n++; const h = R.elementFromPoint(x, y); if (h && h.closest && h.closest('.ck-zoom')) cov.push(g.dataset.id); });
+                return { z, n, cov, apart: zb.top >= w.bottom - 0.5 || zb.bottom <= w.top }; }, z)); }
+            ok(zc.every((x) => x.n >= 20 && !x.cov.length && x.apart), `${T}: 390 px: the zoom buttons sit apart from the panel and cover no hotspot on screen ${JSON.stringify(zc)}`);
+            await pg.evaluate(() => { CK7.m.setState({ vb: [0, 60, 860, 483.75] }); }); }
           ok(/Garmin وG1000 علامتان تجاريتان/.test(c.foot), `${T}: the trademark line is under the cockpit`);
           // explore: free for everybody, a tap opens the hotspot's card
           const ex = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="fuel_selector"]') || sr.querySelector('.hs[data-id]'); k.dispatchEvent(new MouseEvent('click', { bubbles: true }));
