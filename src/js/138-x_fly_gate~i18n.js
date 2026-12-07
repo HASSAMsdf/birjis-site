@@ -267,7 +267,11 @@ html[lang="en"] [data-il-dup]{display:none!important}
 html[lang="en"] :is(p,li,h1,h2,h3,h4,h5,td,th,label,summary,dd,dt,small,em,.status,.en){unicode-bidi:plaintext}
 html[lang="en"] .uiPeekBack svg,html[lang="en"] .uiGoI svg,html[lang="en"] .uiGo,html[lang="en"] .uiBk svg{transform:scaleX(-1)}
 html[lang="en"] .uiCl{animation-name:uiDriftR}
-html[lang="en"] .tsub button#t-ckpt::after{content:"New"}`;
+html[lang="en"] .tsub button#t-ckpt::after{content:"New"}
+@media (max-width:999px){html[lang="en"] .bobw,html[lang="en"] .bobcap{left:auto;right:max(10px,env(safe-area-inset-right))}html[lang="en"] .bobw{align-items:flex-end}
+html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:16px 16px 4px 16px}}`;
+/* (the last rule: without the side rail, Maysaloon's corner button sits on the end side of a line, bottom right in English, as it sits
+   bottom left in Arabic: bottom left it covered the first words of the English line under it, «Make» of a checklist step) */
 function ilCss(){
   if(!document.getElementById("ilStyleBtn")){ const s=document.createElement("style"); s.id="ilStyleBtn"; s.textContent=IL_CSS_BTN; document.head.appendChild(s); }
   if(IL.lang==="en"&&!document.getElementById("ilStyleEn")){ const s=document.createElement("style"); s.id="ilStyleEn"; s.textContent=IL_CSS_EN+(typeof IL_CSS_X!=="undefined"?IL_CSS_X:""); document.head.appendChild(s); }

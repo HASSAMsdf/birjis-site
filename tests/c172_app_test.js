@@ -1020,6 +1020,18 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('C7X_SH.dy===0&&!document.getElementById("c7xBox").getBoundingClientRect().height'), 'phone: every mode off, the model is no longer moved');
     errs.forEach((e) => ok(false, 'phone box: ' + e)); await ctx.close(); }
 
+  // Maysaloon's corner button sits on the end side of a line: bottom left in Arabic, bottom right in English on a phone or tablet (bottom
+  // left it covered the first words of the English line under it: «Make» of a checklist step, «Node» in a lab's readout), its caption
+  // with it; on a desktop it stays under the side rail, at the left, in both languages
+  for (const [w, h] of [[390, 844], [800, 1000], [1280, 800]]) { const { pg, ctx, errs } = await page(null, { width: w, height: h });
+    await pg.evaluate('setTab("learn")'); await pg.waitForFunction(() => { const e = document.getElementById('bobW'); return e && !e.hidden && e.offsetWidth > 0; }, null, { timeout: 15000 }).catch(() => {});
+    const at = (lang) => pg.evaluate(async (lang) => { ilSetLang(lang, { save: false }); await new Promise((ok) => setTimeout(ok, 700)); bobHostShow(lang === 'en' ? 'Your question reached me.' : 'سؤالك وصلني.', 'cap', 0); await new Promise((ok) => setTimeout(ok, 400));
+      const R = (id) => { const e = document.getElementById(id); if (!e || e.hidden || !e.offsetWidth) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(innerWidth - r.right)]; };
+      const out = { lang, w: R('bobW'), cap: R('bobCap') }; bobHostShow('', ''); return out; }, lang);
+    const en = await at('en'), ar = await at('ar'), side = (x, right) => !!x && (right ? x[1] <= 16 && x[0] > x[1] + 16 : x[0] <= 16 && x[1] > x[0] + 16);
+    ok(side(en.w, w < 1000) && side(en.cap, w < 1000) && side(ar.w, false) && side(ar.cap, false), `${w}px: Maysaloon's button and caption at the ${w < 1000 ? 'bottom right in English, bottom left in Arabic' : 'left in both languages (the side rail)'} ${JSON.stringify([en, ar])}`);
+    errs.forEach((e) => ok(false, `Maysaloon ${w}px: ` + e)); await ctx.close(); }
+
   await b.close(); srv.close();
   console.log(fails.length ? `C172 APP FAILED: ${fails.length} of ${n}` : `C172 APP OK: ${n} checks`); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
