@@ -48,7 +48,7 @@
    "title": "ثلاث قواعد لا استثناء فيها",
    "title_en": "Three rules with no exceptions",
    "text": "لا تستبدل قاطعاً أو مصهراً بقيمة أكبر لأنه يفصل كثيراً، فأنت بذلك تنقل الاحتراق من القاطع إلى السلك. ولا تتجاوز مصهراً بسلك أو رقاقة. ولا تعد القاطع الذي فصل قبل أن تعرف لماذا فصل؛ أما الطيار في الجو فيتبع ما يسمح به POH.",
-   "text_en": "Do not replace a circuit breaker or fuse with a higher rating because it trips often: by doing so you move the burning from the breaker to the wire. Do not bypass a fuse with a wire or a piece of foil. And do not reset a breaker that has tripped before you know why it tripped; the pilot in flight, however, follows what the POH allows."
+   "text_en": "Do not replace a circuit breaker or fuse with a higher rating because it trips often: by doing so you let the wire burn instead of the breaker. Do not bypass a fuse with a wire or a piece of foil. And do not reset a breaker that has tripped before you know why it tripped; the pilot in flight, however, follows what the POH allows."
   },
   {
    "type": "cockpit",
@@ -91,7 +91,7 @@
     "Look for chafing: a bundle resting on a metal edge, a rivet or a fluid line, or near moving parts such as control cables, flaps and rudder pedals.",
     "Clamps: present, cushioned, and tight without crushing the bundle; a cushion clamp (ATA 20) that has lost its cushion becomes the source of chafing itself.",
     "Routing: wires kept away from the exhaust, above fuel and oil lines rather than below them where possible, and with suitable slack at moving parts.",
-    "Connectors: corrosion, bent pins, the locking, and the drip loop (ATA 20) that keeps water from running into them.",
+    "Connectors: corrosion, bent pins, proper locking, and the drip loop (ATA 20) that keeps water from running into them.",
     "Crimped terminals on studs: tight, not discolored, and with no broken strands at the neck.",
     "Bonding straps and grounds: sound, clean and tight. Look at every recently added wire: does it have protection, support and documentation?"
    ]
@@ -121,7 +121,7 @@
    "heading": "الإصلاح والإضافة",
    "heading_en": "Repair and additions",
    "text": "السلك التالف يُستبدل أو يُوصل بوصلة معتمدة من النوع الذي يسمح به AC 43.13-1B ودليل الصيانة، بالمقاس والنوع نفسيهما، لا بسلك سيارات ولا بلف وشريط. وكل جهاز يُضاف إلى ناقل قائم يحتاج تحليل الأحمال الكهربائية (Electrical load analysis, ATA 24) ليتأكد أن المولد والناقل يتحملان، وقاطعاً مناسباً لسلكه، وبيانات مقبولة أو معتمدة للتركيب، وقد يكون تعديلاً كبيراً. والأجهزة المضافة سابقاً بلا توثيق من أشيع مصادر الأعطال.",
-   "text_en": "A damaged wire is replaced, or joined with an approved splice of the type AC 43.13-1B and the maintenance manual allow, using the same size and type, not automotive wire and not a twist and tape. Every piece of equipment added to an existing bus needs an electrical load analysis (ATA 24) to confirm that the alternator and the bus can carry it, a circuit breaker suited to its wire, and acceptable or approved data for the installation, and it may be a major alteration. Equipment added in the past without documentation is one of the most common sources of faults."
+   "text_en": "A damaged wire is replaced, or joined with an approved splice of the type AC 43.13-1B and the maintenance manual allow, using the same size and type, never with automotive wire or a twist-and-tape joint. Every piece of equipment added to an existing bus needs an electrical load analysis (ATA 24) to confirm that the alternator and the bus can carry it, a circuit breaker suited to its wire, and acceptable or approved data for the installation, and it may be a major alteration. Equipment added in the past without documentation is one of the most common sources of faults."
   },
   {
    "type": "callout",
@@ -136,7 +136,7 @@
    "q_ar": "الطيار كتب: «قاطع تسخين البيتو فصل في الطيران، أعدته فعمل». هل تعيد الطائرة إلى الخدمة إن عمل التسخين على الأرض؟",
    "q_en": "The pilot wrote: “The pitot heat circuit breaker tripped in flight; I reset it and it worked.” Do you return the airplane to service if the heat works on the ground?",
    "a_ar": "لا قبل البحث. افحص السلك من القاطع إلى الأنبوب، خصوصاً عند مروره في الجناح، والموصل وعنصر التسخين، وقس العزل. العطل المتقطع يظهر في الطيران مع الاهتزاز والرطوبة ويختفي على الأرض.",
-   "a_en": "Not before investigating. Inspect the wire from the circuit breaker to the pitot tube, especially where it runs through the wing, the connector and the heating element, and measure the insulation. An intermittent fault shows up in flight with vibration and moisture and disappears on the ground."
+   "a_en": "Not before investigating. Inspect the wire from the circuit breaker to the pitot tube, especially where it runs through the wing, then the connector and the heating element, and measure the insulation resistance. An intermittent fault shows up in flight with vibration and moisture and disappears on the ground."
   },
   {
    "type": "text",

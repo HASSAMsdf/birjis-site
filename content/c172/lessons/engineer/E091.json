@@ -22,7 +22,7 @@
  ],
  "objectives_en": [
   "Describe the parts of the 172S electrical system: the sources, control, protection, distribution and monitoring, and the role of the airframe as the return path.",
-  "Explain how the alternator produces direct current, and how its control unit regulates and protects the voltage.",
+  "Explain how the alternator produces direct current, and how its control unit regulates the voltage and protects the system.",
   "Apply the rules for battery servicing and inspection as given in AC 43.13-1B and Appendix D to Part 43.",
   "Troubleshoot a no-charge complaint in a logical order: from the belt, to the field circuit, to the alternator output and its ground."
  ],
@@ -137,7 +137,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "نظام 172S تيار مستمر أحادي السلك: المولد مصدر الطيران، ووحدة تحكمه تنظم الجهد وتحميه، والبطارية الرئيسية للتشغيل والاحتياط، والاحتياطية للناقل الأساسي. المرحّلات تبقي الكابلات الثقيلة في حجرة المحرك، والنواقل والقواطع توزع وتحمي. ابحث أولاً في الأطراف والأرضي، وشخّص الشحن من السير إلى المجال إلى الخرج.",
-   "text_en": "The 172S system is single-wire direct current: the alternator is the source in flight, its control unit regulates and protects the voltage, the main battery is for starting and backup, and the standby battery is for the essential bus. Contactors keep the heavy cables in the engine compartment, and the buses and circuit breakers distribute and protect. Look first at the terminals and grounds, and troubleshoot charging from the belt, to the field, to the output."
+   "text_en": "The 172S system is a single-wire DC system: the alternator is the source in flight, its control unit regulates the voltage and protects the system, the main battery is for starting and backup, and the standby battery is for the essential bus. Contactors keep the heavy cables in the engine compartment, and the buses and circuit breakers distribute and protect. Look first at the terminals and grounds, and troubleshoot charging from the belt, to the field, to the output."
   }
  ],
  "key_terms": [

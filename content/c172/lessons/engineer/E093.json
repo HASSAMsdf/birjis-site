@@ -84,7 +84,7 @@
    "heading": "تقنيات المصابيح",
    "heading_en": "Lamp technologies",
    "text": "المصباح المتوهج أو الهالوجيني يحترق خيطه مع الاهتزاز والزمن، ويُستبدل وحده بالنوع الذي يحدده كتالوج القطع. ومصباح الهبوط الهالوجيني يسخن كثيراً، فلا يُترك مضاءً طويلاً على الأرض بلا هواء يبرده.\n\nأضواء الوميض الأقدم تعمل بمزود طاقة الوميض (Strobe power supply, ATA 33) الذي يشحن مكثفاً إلى جهد عالٍ جداً ثم يفرغه في المصباح، فيبقى الجهد الخطر في المكثف بعد إطفاء المفتاح مدة.\n\nأما الثنائي الباعث للضوء (LED, ATA 33) فيعيش طويلاً ويسحب تياراً أقل، لكنه غالباً وحدة كاملة تُستبدل معاً. واستبدال مصباح أصلي بآخر من نوع مختلف ليس تبديل مصباح عادياً: شدة الضوء ولونه وزوايا تغطيته من متطلبات شهادة النوع، وبعض دوائر تشغيل الثنائيات تولّد تداخلاً يُسمع في الراديو. لذلك يحتاج بيانات معتمدة أو مقبولة للطائرة.",
-   "text_en": "The filament of an incandescent or halogen lamp burns out with vibration and age, and the lamp alone is replaced with the type specified in the parts catalog. The halogen landing lamp gets very hot, so it is not left on for long on the ground without airflow to cool it.\n\nOlder strobe lights work with a strobe power supply (ATA 33) that charges a capacitor to a very high voltage and then discharges it into the lamp, so the dangerous voltage stays in the capacitor for some time after the switch is turned off.\n\nA light-emitting diode (LED) light (ATA 33), on the other hand, lasts a long time and draws less current, but it is usually a complete unit that is replaced as a whole. Replacing an original lamp with a different type is not an ordinary lamp change: light intensity, color and coverage angles are type certificate requirements, and some LED driver circuits produce interference that can be heard on the radio. So it needs approved or acceptable data for the airplane."
+   "text_en": "The filament of an incandescent or halogen lamp burns out with vibration and age, and the lamp alone is replaced with the type specified in the parts catalog. The halogen landing lamp gets very hot, so it is not left on for long on the ground without airflow to cool it.\n\nOlder strobe lights work with a strobe power supply (ATA 33) that charges a capacitor to a very high voltage and then discharges it into the lamp, so the dangerous voltage stays in the capacitor for some time after the switch is turned off.\n\nA light-emitting diode (LED) light (ATA 33), on the other hand, lasts a long time and draws less current, but it is usually a complete unit that is replaced as a whole. Replacing an original lamp with a different type is not an ordinary lamp change: light intensity, color and coverage angles are type certification requirements, and some LED driver circuits produce interference that can be heard on the radio. So it needs approved or acceptable data for the airplane."
   },
   {
    "type": "steps",
@@ -99,11 +99,11 @@
     "تتبع الأسلاك في الجناح والذيل بحثاً عن الاحتكاك عند الأضلاع، كما في E092، وسجّل ما أصلحت."
    ],
    "items_en": [
-    "Turn on every exterior and interior light and every dimmer knob, and confirm each works and shows the right color; do not leave the landing light on for long on the ground.",
+    "Operate every exterior and interior light and every dimmer knob, and confirm that each works and shows the correct color; do not leave the landing light on for long on the ground.",
     "Inspect the lenses: cracks, crazing, moisture inside, the correct color, and cleanliness.",
     "Inspect the mounting of the units on the wingtips and the vertical stabilizer, their gaskets, and cracks around the screws in nonmetallic tips.",
     "One light does not work: the lamp or the unit, then the connector and the local ground, because a weak ground gives a dim or intermittent light.",
-    "All the lights on the circuit do not work: the circuit breaker, the switch and the feed wire, then the power supply if there is one.",
+    "None of the lights on the circuit work: the circuit breaker, the switch and the feed wire, then the power supply if there is one.",
     "Trace the wiring in the wing and the tail for chafing at the ribs, as in E092, and record what you repaired."
    ]
   },
@@ -113,7 +113,7 @@
    "title": "جهد عالٍ وحرارة وارتفاع",
    "title_en": "High voltage, heat and height",
    "text": "قبل لمس وحدة وميض أو مزودها أطفئ الطاقة وانتظر المدة التي يحددها صانعها لتفريغ المكثف، فالصدمة قد تكون خطيرة. ومصباح الهبوط الذي أُطفئ للتو يحرق الأصابع. ولا تنظر مباشرة إلى الوميض من قرب. والمنارة في أعلى المثبت العمودي تحتاج سلماً ثابتاً، لا الوقوف على الذيل أو الجناح.",
-   "text_en": "Before touching a strobe unit or its power supply, turn off the power and wait the time its manufacturer specifies for the capacitor to discharge, because the shock can be dangerous. A landing lamp that was just turned off burns fingers. Do not look directly into the strobe from close up. The beacon on top of the vertical stabilizer needs a stable ladder, not standing on the tail or the wing."
+   "text_en": "Before touching a strobe unit or its power supply, turn off the power and wait the time its manufacturer specifies for the capacitor to discharge, because the shock can be dangerous. A landing lamp that was just turned off burns fingers. Do not look directly into the strobe from close up. To reach the beacon on top of the vertical stabilizer, use a stable ladder; do not stand on the tail or the wing."
   },
   {
    "type": "check",
