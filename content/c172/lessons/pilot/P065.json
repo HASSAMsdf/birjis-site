@@ -17,16 +17,26 @@
   "أن يطبّق إجراء الوصول إلى مطار ذي برج بجهاز إرسال أو استقبال معطل.",
   "أن يشرح مبدأ الهبوط حين يكون ذلك عملياً، ولماذا لا تعني أقرب مطار بالضرورة."
  ],
+ "objectives_en": [
+  "Check the common causes of a communication loss in a logical order before treating it as a lost communications situation.",
+  "Interpret tower light gun signals in flight and on the ground, and acknowledge them correctly.",
+  "Apply the procedure for arriving at a towered airport with an inoperative transmitter or receiver.",
+  "Explain the principle of landing as soon as practicable, and why it does not necessarily mean the nearest airport."
+ ],
  "summary_ar": "ماذا تفعل حين يصمت الراديو: الفحص قبل القرار، ورمز فقد الاتصال، وجدول إشارات المصباح الضوئي من البرج وتأكيد استلامها، والوصول إلى مطار ذي برج بلا اتصال، ومبدأ البقاء في ظروف الرؤية والهبوط حين يكون ذلك عملياً.",
+ "summary_en": "What to do when the radio goes silent: checking before deciding, the lost communications code, the table of tower light gun signals and how to acknowledge them, arriving at a towered airport without communication, and the principle of staying in VFR conditions and landing as soon as practicable.",
  "body": [
   {
    "type": "text",
    "heading": "حين يصمت الراديو",
-   "text": "تقترب من مطار ذي برج، وتنادي فلا يرد أحد. تكرر النداء، والصمت نفسه. ماذا تفعل؟ أول قاعدة: الطائرة ما زالت تطير، فطِر بها أولاً، ثم ابحث عن السبب. تتوقع مهمة ACS في المنطقة الثالثة (المهمة A) أن تعرف إشارات الضوء وإجراءات فقد الاتصال، ويشرحها PHAK وAIM في نموذج FAA."
+   "heading_en": "When the radio goes silent",
+   "text": "تقترب من مطار ذي برج، وتنادي فلا يرد أحد. تكرر النداء، والصمت نفسه. ماذا تفعل؟ أول قاعدة: الطائرة ما زالت تطير، فطِر بها أولاً، ثم ابحث عن السبب. تتوقع مهمة ACS في المنطقة الثالثة (المهمة A) أن تعرف إشارات الضوء وإجراءات فقد الاتصال، ويشرحها PHAK وAIM في نموذج FAA.",
+   "text_en": "You are approaching a towered airport, and you call, but no one answers. You call again, and the same silence. What do you do? The first rule: the airplane is still flying, so fly it first, then look for the cause. ACS Area of Operation III (Task A) expects you to know light signals and lost communications procedures, and the PHAK and the AIM explain them in the FAA model."
   },
   {
    "type": "steps",
    "title": "افحص قبل أن تقرر (التفصيل في الدرس P032)",
+   "title_en": "Check before you decide (details in lesson P032)",
    "items": [
     "الصوت وكاتم الضجيج: ارفع الصوت واضغط مقبضه لتسمع الهسيس.",
     "لوحة الصوت (Audio panel): هل مفتاح الميكروفون على الجهاز نفسه الذي تستمع إليه؟",
@@ -34,11 +44,20 @@
     "السماعة: القابس في مكانه، ومفتاح الإرسال (Push-to-talk switch, PTT) غير عالق.",
     "جرّب جهاز الاتصال الثاني، ثم الميكروفون اليدوي مع سماعة المقصورة.",
     "إن صمتت أجهزة أخرى معه فقد يكون السبب كهربائياً: اتبع قائمة POH لأعطال الكهرباء (الدرس P097)."
+   ],
+   "items_en": [
+    "Volume and squelch: turn up the volume and push its knob to hear the background hiss.",
+    "Audio panel: is the microphone selector on the same radio you are listening to?",
+    "Frequency: is it in the active window, and is it the correct frequency?",
+    "Headset: the plug is fully seated, and the push-to-talk (PTT) switch is not stuck.",
+    "Try the second com radio, then the hand microphone with the cabin speaker.",
+    "If other equipment has gone silent along with it, the cause may be electrical: follow the POH checklist for electrical failures (lesson P097)."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة الصوت ومقابض الاتصال ومفتاح الإرسال والميكروفون اليدوي، والمفاتيح الوظيفية حيث يُضبط رمز المرسل المجيب",
+   "label_en": "Show in the cockpit: the audio panel, the com knobs, the push-to-talk switch and the hand microphone, and the softkeys where the transponder code is set",
    "panel": "nxi",
    "hotspots": [
     "audio_panel",
@@ -52,16 +71,21 @@
   {
    "type": "text",
    "heading": "إن بقي الاتصال مقطوعاً",
-   "text": "اضبط المرسل المجيب على رمز فقد الاتصال {{fact:xpdr.lost_comm_code}}، فيعرف المراقب على الشاشة أن طائرتك لا تسمعه أو لا يسمعها. ابقَ في الظروف الجوية للطيران بالرؤية.\n\nفي نموذج FAA تُلزم اللائحة 91.185(b) الرحلة الآلية (IFR) التي تفقد الاتصال في ظروف الرؤية، أو تصل إليها بعده، بأن تواصل بالرؤية وتهبط حين يكون ذلك عملياً (As soon as practicable). ولا توجد قاعدة مماثلة لرحلة الرؤية، لكنها نصيحة جيدة لك أيضاً. هذه العبارة لا تعني أقرب مطار مهما كان، ولا الهبوط فوراً. تعني أن تختار مطاراً مناسباً تصل إليه بأمان، دون أن تطيل الرحلة بلا داعٍ. وقد يكون الأنسب مطاراً بلا برج بعيداً عن المجالات المزدحمة، أو مطار وجهتك إن كان قريباً ومناسباً."
+   "heading_en": "If communication stays lost",
+   "text": "اضبط المرسل المجيب على رمز فقد الاتصال {{fact:xpdr.lost_comm_code}}، فيعرف المراقب على الشاشة أن طائرتك لا تسمعه أو لا يسمعها. ابقَ في الظروف الجوية للطيران بالرؤية.\n\nفي نموذج FAA تُلزم اللائحة 91.185(b) الرحلة الآلية (IFR) التي تفقد الاتصال في ظروف الرؤية، أو تصل إليها بعده، بأن تواصل بالرؤية وتهبط حين يكون ذلك عملياً (As soon as practicable). ولا توجد قاعدة مماثلة لرحلة الرؤية، لكنها نصيحة جيدة لك أيضاً. هذه العبارة لا تعني أقرب مطار مهما كان، ولا الهبوط فوراً. تعني أن تختار مطاراً مناسباً تصل إليه بأمان، دون أن تطيل الرحلة بلا داعٍ. وقد يكون الأنسب مطاراً بلا برج بعيداً عن المجالات المزدحمة، أو مطار وجهتك إن كان قريباً ومناسباً.",
+   "text_en": "Set the transponder to the lost communications code {{fact:xpdr.lost_comm_code}}, so the controller knows from the screen that your airplane cannot hear them, or that they cannot hear you. Stay in VFR conditions.\n\nIn the FAA model, regulation 91.185(b) requires an IFR flight that loses communication in VFR conditions, or encounters VFR conditions after the failure, to continue under VFR and land as soon as practicable. There is no equivalent rule for a VFR flight, but it is good advice for you too. This phrase does not mean the nearest airport whatever it is, nor landing immediately. It means choosing a suitable airport you can reach safely, without prolonging the flight unnecessarily. The best choice may be an airport without a tower, away from busy airspace, or your destination airport if it is close and suitable."
   },
   {
    "type": "text",
    "heading": "إشارات المصباح الضوئي",
-   "text": "في البرج مصباح قوي يوجهه المراقب نحو طائرة معينة، بألوان ثابتة أو وامضة. معنى الإشارة يختلف بين طائرة في الجو وطائرة على الأرض. الجدول التالي مترجم ومكيّف من AIM واللائحة 91.125:"
+   "heading_en": "Light gun signals",
+   "text": "في البرج مصباح قوي يوجهه المراقب نحو طائرة معينة، بألوان ثابتة أو وامضة. معنى الإشارة يختلف بين طائرة في الجو وطائرة على الأرض. الجدول التالي مترجم ومكيّف من AIM واللائحة 91.125:",
+   "text_en": "The tower has a powerful lamp that the controller aims at a particular aircraft, in steady or flashing colors. The meaning of a signal differs between an aircraft in flight and an aircraft on the ground. The following table is translated and adapted from the AIM and regulation 91.125:"
   },
   {
    "type": "steps",
    "title": "إشارات المصباح الضوئي (في الجو / على الأرض)",
+   "title_en": "Light gun signals (in flight / on the ground)",
    "items": [
     "أخضر ثابت: في الجو مسموح لك بالهبوط. على الأرض مسموح لك بالإقلاع.",
     "أخضر وامض: في الجو عد للهبوط، وانتظر الأخضر الثابت في وقته. على الأرض مسموح لك بالدرج.",
@@ -69,16 +93,27 @@
     "أحمر وامض: في الجو المطار غير آمن فلا تهبط. على الأرض ابتعد عن المدرج المستعمل.",
     "أبيض وامض: لا معنى له في الجو. على الأرض عد إلى نقطة انطلاقك في المطار.",
     "أحمر وأخضر بالتناوب: احذر بشدة، في الجو وعلى الأرض."
+   ],
+   "items_en": [
+    "Steady green: in flight, cleared to land. On the ground, cleared for takeoff.",
+    "Flashing green: in flight, return for landing, and wait for a steady green at the proper time. On the ground, cleared to taxi.",
+    "Steady red: in flight, give way to other aircraft and continue circling. On the ground, stop.",
+    "Flashing red: in flight, the airport is unsafe, so do not land. On the ground, taxi clear of the runway in use.",
+    "Flashing white: no meaning in flight. On the ground, return to your starting point on the airport.",
+    "Alternating red and green: exercise extreme caution, in flight and on the ground."
    ]
   },
   {
    "type": "text",
    "heading": "كيف تقول للبرج إنك رأيت؟",
-   "text": "في الجو نهاراً: هزّ الجناحين. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع (Position lights) وأشعلها. وعلى الأرض نهاراً: حرّك الجنيحين أو دفة الاتجاه. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع وأشعلها.\n\nتذكّر أن الإشارة الضوئية لا تخبرك بالمدرج ولا بالريح ولا بالحركة الأخرى. أنت من يجب أن يعرف ذلك من كيس الريح والدائرة المقسّمة والطائرات التي يراها."
+   "heading_en": "How do you tell the tower you have seen the signal?",
+   "text": "في الجو نهاراً: هزّ الجناحين. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع (Position lights) وأشعلها. وعلى الأرض نهاراً: حرّك الجنيحين أو دفة الاتجاه. وليلاً: أطفئ أضواء الهبوط أو أضواء الموقع وأشعلها.\n\nتذكّر أن الإشارة الضوئية لا تخبرك بالمدرج ولا بالريح ولا بالحركة الأخرى. أنت من يجب أن يعرف ذلك من كيس الريح والدائرة المقسّمة والطائرات التي يراها.",
+   "text_en": "In flight by day: rock the wings. At night: flash the landing lights or the position lights off and on. On the ground by day: move the ailerons or the rudder. At night: flash the landing lights or the position lights off and on.\n\nRemember that a light signal does not tell you the runway, the wind or the other traffic. You are the one who must know these from the wind sock, the segmented circle and the aircraft you can see."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيحان ودفة الاتجاه التي تؤكد بها الاستلام، وأضواء الموقع في طرفي الجناح",
+   "label_en": "Show on the airplane: the ailerons and the rudder you use to acknowledge, and the position lights at the wingtips",
    "parts": [
     "aileron",
     "rudder",
@@ -90,6 +125,7 @@
   {
    "type": "steps",
    "title": "الوصول إلى مطار ذي برج بلا اتصال",
+   "title_en": "Arriving at a towered airport without communication",
    "items": [
     "اضبط رمز فقد الاتصال، وابقَ في ظروف الرؤية.",
     "ابقَ خارج المنطقة السطحية للمجال أو فوقها حتى تعرف المدرج المستعمل واتجاه الحركة.",
@@ -97,34 +133,52 @@
     "إن كان المرسل يعمل والمستقبل معطلاً فأبلغ البرج بموقعك ونيتك واطلب التوجيه بالضوء، وكرر الإبلاغ في الدائرة.",
     "ادخل دائرة المطار (Traffic pattern)، وأبقِ البرج في مرمى بصرك، وراقب إشارات الضوء.",
     "لا تهبط قبل الأخضر الثابت، ثم اتصل بالبرج هاتفياً بعد الهبوط."
+   ],
+   "items_en": [
+    "Set the lost communications code, and stay in VFR conditions.",
+    "Stay outside or above the surface area of the airspace until you know the runway in use and the direction of traffic.",
+    "If the receiver works, listen to the ATIS and the tower frequency; the tower may give you instructions by voice, which you acknowledge by rocking the wings.",
+    "If the transmitter works but the receiver has failed, report your position and intention to the tower and ask for light signals, and repeat the report in the pattern.",
+    "Enter the traffic pattern, keep the tower in sight, and watch for light signals.",
+    "Do not land before a steady green, and telephone the tower after landing."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطيران أولاً",
-   "text": "كثير من الطيارين انشغلوا بالراديو حتى فقدوا الارتفاع أو دخلوا الغيوم أو مجالاً محظوراً. ثبّت الطائرة، وابقَ بعيداً عن المجالات التي تتطلب اتصالاً، واحتفظ بظروف الرؤية، ثم افحص. وإن تعطل الراديو قبل الإقلاع فلا تقلع، إلا بترتيب مسبق مع البرج بالهاتف وموافقته."
+   "title_en": "Fly first",
+   "text": "كثير من الطيارين انشغلوا بالراديو حتى فقدوا الارتفاع أو دخلوا الغيوم أو مجالاً محظوراً. ثبّت الطائرة، وابقَ بعيداً عن المجالات التي تتطلب اتصالاً، واحتفظ بظروف الرؤية، ثم افحص. وإن تعطل الراديو قبل الإقلاع فلا تقلع، إلا بترتيب مسبق مع البرج بالهاتف وموافقته.",
+   "text_en": "Many pilots have become so absorbed with the radio that they lost altitude, flew into clouds or entered prohibited airspace. Stabilize the airplane, stay clear of airspace that requires communication, keep VFR conditions, and then troubleshoot. If the radio fails before takeoff, do not take off, unless you have made prior arrangements with the tower by telephone and it has approved."
   },
   {
    "type": "check",
    "q_ar": "تدور قرب مطار ذي برج وراديوك معطل، وترى أخضر وامضاً موجهاً إليك. ماذا تفعل؟",
-   "a_ar": "أؤكد الاستلام بهز الجناحين نهاراً، ثم أدخل الدائرة استعداداً للهبوط، ولا ألمس المدرج قبل أن أرى الأخضر الثابت."
+   "q_en": "You are circling near a towered airport with your radio inoperative, and you see a flashing green light aimed at you. What do you do?",
+   "a_ar": "أؤكد الاستلام بهز الجناحين نهاراً، ثم أدخل الدائرة استعداداً للهبوط، ولا ألمس المدرج قبل أن أرى الأخضر الثابت.",
+   "a_en": "I acknowledge by rocking the wings in daytime, then enter the pattern to prepare for landing, and I do not touch the runway until I see a steady green."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "عدّ خطأ في الضبط عطلاً حقيقياً دون فحص. وإهمال الطيران أثناء الفحص. ونسيان رمز فقد الاتصال. والدخول مباشرة إلى الاقتراب النهائي دون معرفة اتجاه الحركة. والهبوط بالأخضر الوامض دون انتظار الثابت. والخلط بين معنى الإشارة في الجو وعلى الأرض. وفهم الهبوط حين يكون عملياً على أنه أقرب مطار مهما كانت ظروفه."
+   "heading_en": "Common mistakes",
+   "text": "عدّ خطأ في الضبط عطلاً حقيقياً دون فحص. وإهمال الطيران أثناء الفحص. ونسيان رمز فقد الاتصال. والدخول مباشرة إلى الاقتراب النهائي دون معرفة اتجاه الحركة. والهبوط بالأخضر الوامض دون انتظار الثابت. والخلط بين معنى الإشارة في الجو وعلى الأرض. وفهم الهبوط حين يكون عملياً على أنه أقرب مطار مهما كانت ظروفه.",
+   "text_en": "Treating a setting error as a real failure without checking. Neglecting to fly the airplane while troubleshooting. Forgetting the lost communications code. Entering directly on final approach without knowing the traffic direction. Landing on a flashing green without waiting for a steady one. Confusing the meaning of a signal in flight with its meaning on the ground. Taking \"land as soon as practicable\" to mean the nearest airport, whatever its conditions."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "إشارات ICAO الضوئية في الملحق الثاني قريبة من هذه، لكن إجراءات فقد الاتصال ومسارات الوصول ورموز المرسل المجيب قد تختلف. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية."
+   "title_en": "Outside the United States",
+   "text": "إشارات ICAO الضوئية في الملحق الثاني قريبة من هذه، لكن إجراءات فقد الاتصال ومسارات الوصول ورموز المرسل المجيب قد تختلف. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية.",
+   "text_en": "The ICAO light signals in Annex Two are close to these, but lost communications procedures, arrival routes and transponder codes may differ. In Iraq, refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "حين يصمت الراديو: طِر أولاً، وافحص الضبط، واضبط رمز فقد الاتصال، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً. قرب المطار ذي البرج ابقَ خارج مجاله حتى تعرف اتجاه الحركة، ثم ادخل الدائرة وراقب الضوء: الأخضر الثابت للهبوط، والأحمر الثابت أفسح، والأحمر الوامض لا تهبط."
+   "heading_en": "Summary",
+   "text": "حين يصمت الراديو: طِر أولاً، وافحص الضبط، واضبط رمز فقد الاتصال، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً. قرب المطار ذي البرج ابقَ خارج مجاله حتى تعرف اتجاه الحركة، ثم ادخل الدائرة وراقب الضوء: الأخضر الثابت للهبوط، والأحمر الثابت أفسح، والأحمر الوامض لا تهبط.",
+   "text_en": "When the radio goes silent: fly first, check the settings, set the lost communications code, stay in VFR conditions, and land as soon as practicable. Near a towered airport, stay outside its airspace until you know the traffic direction, then enter the pattern and watch the light: steady green means land, steady red means give way, and flashing red means do not land."
   }
  ],
  "key_terms": [
@@ -159,58 +213,98 @@
  "quiz": [
   {
    "q_ar": "أنت في دائرة مطار ذي برج وراديوك معطل، وترى ضوءاً أخضر ثابتاً موجهاً إليك. ماذا يعني؟",
+   "q_en": "You are in the traffic pattern of a towered airport with your radio inoperative, and you see a steady green light aimed at you. What does it mean?",
    "choices_ar": [
     "عد للهبوط وانتظر إشارة أخرى",
     "أفسح لغيرك واستمر في الدوران",
     "مسموح لك بالهبوط",
     "مسموح لك بالإقلاع"
    ],
+   "choices_en": [
+    "Return for landing and wait for another signal",
+    "Give way to other aircraft and continue circling",
+    "Cleared to land",
+    "Cleared for takeoff"
+   ],
    "answer": 2,
-   "explain_ar": "الأخضر الثابت في الجو تصريح بالهبوط، وعلى الأرض تصريح بالإقلاع. أما الأخضر الوامض في الجو فيعني عد للهبوط وانتظر الأخضر الثابت."
+   "explain_ar": "الأخضر الثابت في الجو تصريح بالهبوط، وعلى الأرض تصريح بالإقلاع. أما الأخضر الوامض في الجو فيعني عد للهبوط وانتظر الأخضر الثابت.",
+   "explain_en": "A steady green in flight is a clearance to land, and on the ground a clearance for takeoff. A flashing green in flight means return for landing and wait for a steady green."
   },
   {
    "q_ar": "على الأرض قرب المدرج ترى ضوءاً أحمر وامضاً موجهاً إليك. ماذا تفعل؟",
+   "q_en": "On the ground near the runway, you see a flashing red light aimed at you. What do you do?",
    "choices_ar": [
     "تبتعد عن المدرج المستعمل",
     "تتوقف مكانك",
     "تعود إلى نقطة انطلاقك",
     "تقلع لأن المدرج خالٍ"
    ],
+   "choices_en": [
+    "Taxi clear of the runway in use",
+    "Stop where you are",
+    "Return to your starting point",
+    "Take off, because the runway is clear"
+   ],
    "answer": 0,
-   "explain_ar": "الأحمر الوامض على الأرض يعني ابتعد عن المدرج المستعمل. الأحمر الثابت يعني توقف، والأبيض الوامض يعني عد إلى نقطة الانطلاق."
+   "explain_ar": "الأحمر الوامض على الأرض يعني ابتعد عن المدرج المستعمل. الأحمر الثابت يعني توقف، والأبيض الوامض يعني عد إلى نقطة الانطلاق.",
+   "explain_en": "A flashing red on the ground means taxi clear of the runway in use. A steady red means stop, and a flashing white means return to the starting point."
   },
   {
    "q_ar": "كيف تؤكد للبرج نهاراً أنك رأيت إشارته وأنت في الجو؟",
+   "q_en": "How do you acknowledge a tower signal by day while you are in flight?",
    "choices_ar": [
     "بتحريك دفة الاتجاه يميناً ويساراً",
     "بضغط IDENT على المرسل المجيب",
     "بالصعود ثم النزول",
     "بهز الجناحين"
    ],
+   "choices_en": [
+    "By moving the rudder left and right",
+    "By pressing IDENT on the transponder",
+    "By climbing and then descending",
+    "By rocking the wings"
+   ],
    "answer": 3,
-   "explain_ar": "في الجو نهاراً تهز الجناحين، وليلاً تطفئ أضواء الهبوط أو الموقع وتشعلها. تحريك الجنيحين أو دفة الاتجاه للطائرة على الأرض نهاراً."
+   "explain_ar": "في الجو نهاراً تهز الجناحين، وليلاً تطفئ أضواء الهبوط أو الموقع وتشعلها. تحريك الجنيحين أو دفة الاتجاه للطائرة على الأرض نهاراً.",
+   "explain_en": "In flight by day you rock the wings, and at night you flash the landing or position lights off and on. Moving the ailerons or the rudder is for an airplane on the ground by day."
   },
   {
    "q_ar": "فقدت الاتصال اللاسلكي وأنت في ظروف الطيران بالرؤية. ما التصرف الموصى به؟",
+   "q_en": "You have lost radio communication while in VFR conditions. What is the recommended action?",
    "choices_ar": [
     "تهبط في أقرب مطار مهما كانت ظروفه",
     "تواصل بالرؤية وتهبط حين يكون ذلك عملياً",
     "تتبع آخر تصريح ولو دخلت الغيوم",
     "تبقى في الجو حتى يعود الراديو"
    ],
+   "choices_en": [
+    "Land at the nearest airport, whatever its conditions",
+    "Continue under VFR and land as soon as practicable",
+    "Follow the last clearance even if it takes you into clouds",
+    "Stay airborne until the radio comes back"
+   ],
    "answer": 1,
-   "explain_ar": "التصرف الموصى به أن تبقى في ظروف الرؤية وتهبط حين يكون ذلك عملياً: في مطار مناسب تصل إليه بأمان، لا بالضرورة أقرب مطار، ودون إطالة الرحلة بلا داعٍ. وهو قاعدة ملزمة للرحلات الآلية في 91.185(b)، ونصيحة جيدة لرحلة الرؤية."
+   "explain_ar": "التصرف الموصى به أن تبقى في ظروف الرؤية وتهبط حين يكون ذلك عملياً: في مطار مناسب تصل إليه بأمان، لا بالضرورة أقرب مطار، ودون إطالة الرحلة بلا داعٍ. وهو قاعدة ملزمة للرحلات الآلية في 91.185(b)، ونصيحة جيدة لرحلة الرؤية.",
+   "explain_en": "The recommended action is to stay in VFR conditions and land as soon as practicable: at a suitable airport you can reach safely, not necessarily the nearest one, and without prolonging the flight unnecessarily. It is a binding rule for IFR flights in 91.185(b), and good advice for a VFR flight."
   },
   {
    "q_ar": "تعطل جهاز الإرسال والاستقبال معاً قرب مطار ذي برج، والطقس جيد. ما الإجراء المناسب؟",
+   "q_en": "Both your transmitter and your receiver have failed near a towered airport, and the weather is good. What is the appropriate procedure?",
    "choices_ar": [
     "تدخل مباشرة إلى الاقتراب النهائي وتهبط",
     "تحلق فوق البرج على ارتفاع منخفض لتلفت الانتباه",
     "تبقى خارج المجال أو فوقه حتى تعرف اتجاه الحركة، ثم تدخل الدائرة وتراقب البرج لإشارات الضوء",
     "تهبط على أقرب ممر خالٍ"
    ],
+   "choices_en": [
+    "Enter directly on final approach and land",
+    "Fly low over the tower to attract attention",
+    "Stay outside or above the airspace until you know the traffic direction, then enter the pattern and watch the tower for light signals",
+    "Land on the nearest clear taxiway"
+   ],
    "answer": 2,
-   "explain_ar": "تعرف أولاً المدرج واتجاه الحركة من بعيد، ثم تدخل الدائرة كغيرك، وتبقي البرج في مرمى بصرك، ولا تهبط إلا بالأخضر الثابت."
+   "explain_ar": "تعرف أولاً المدرج واتجاه الحركة من بعيد، ثم تدخل الدائرة كغيرك، وتبقي البرج في مرمى بصرك، ولا تهبط إلا بالأخضر الثابت.",
+   "explain_en": "First you determine the runway and the traffic direction from a distance, then you enter the pattern like everyone else, keep the tower in sight, and land only on a steady green."
   }
  ],
  "sources": [
