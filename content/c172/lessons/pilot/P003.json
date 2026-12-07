@@ -6,7 +6,9 @@
  "order": 3,
  "title_ar": "متطلبات صلاحية الطيران والوثائق",
  "title_en": "Airworthiness requirements and documents",
- "acs": ["I.B"],
+ "acs": [
+  "I.B"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,92 +17,137 @@
   "أن يحدد الفحوص الدورية التي تلزم طائرة 172S حسب طريقة استعمالها.",
   "أن يطبّق مراجعة سريعة للوثائق والسجلات قبل الطيران بطائرة لا يعرفها."
  ],
+ "objectives_en": [
+  "Explain the two conditions of airworthiness and distinguish them from the validity of the airworthiness certificate.",
+  "List the documents an airplane carries on board under the FAA model.",
+  "Determine which periodic inspections a 172S requires, depending on how it is used.",
+  "Apply a quick review of the documents and records before flying an airplane you do not know."
+ ],
  "summary_ar": "كيف يقرر الطيار أن طائرته صالحة للطيران: شرطا الصلاحية، والوثائق على متن الطائرة، والفحص السنوي وفحص 100 ساعة وفحوص ELT والترانسبوندر وتوجيهات الصلاحية، وماذا يفعل حين لا تكون صالحة.",
+ "summary_en": "How a pilot decides that the airplane is airworthy: the two conditions of airworthiness, the documents on board, the annual and 100-hour inspections, the ELT and transponder checks and airworthiness directives, and what to do when the airplane is not airworthy.",
  "body": [
   {
    "type": "text",
    "heading": "من يقرر أن الطائرة صالحة؟",
-   "text": "وصلت إلى المطار لرحلة بطائرة 172S مستأجرة. المدرسة تقول إنها جاهزة، والفني وقّع آخر فحص. لكن في نموذج FAA يقع القرار الأخير عليك: قائد الطائرة مسؤول عن التأكد أنها في حالة صالحة للطيران قبل أن يبدأ الرحلة. أما المالك أو المشغّل فمسؤول عن إبقائها صالحة، أي إجراء الفحوص والصيانة وتسجيلها. لذلك تحتاج أن تعرف ماذا تقرأ وأين تنظر."
+   "heading_en": "Who decides that the airplane is airworthy?",
+   "text": "وصلت إلى المطار لرحلة بطائرة 172S مستأجرة. المدرسة تقول إنها جاهزة، والفني وقّع آخر فحص. لكن في نموذج FAA يقع القرار الأخير عليك: قائد الطائرة مسؤول عن التأكد أنها في حالة صالحة للطيران قبل أن يبدأ الرحلة. أما المالك أو المشغّل فمسؤول عن إبقائها صالحة، أي إجراء الفحوص والصيانة وتسجيلها. لذلك تحتاج أن تعرف ماذا تقرأ وأين تنظر.",
+   "text_en": "You have arrived at the airport for a flight in a rented 172S. The school says it is ready, and the technician signed off the last inspection. But under the FAA model, the final decision is yours: the pilot in command is responsible for making sure the airplane is in an airworthy condition before beginning the flight. The owner or operator, on the other hand, is responsible for keeping it airworthy, which means carrying out the inspections and maintenance and recording them. That is why you need to know what to read and where to look."
   },
   {
    "type": "text",
    "heading": "ما معنى «صالحة للطيران»؟",
-   "text": "صلاحية الطيران (Airworthiness) شرطان معاً: أن تطابق الطائرة تصميم نوعها أو تعديلاً معتمداً عليه، وأن تكون حالتها تسمح بالتشغيل الآمن. المطابقة تظهر في الوثائق والسجلات، والحالة يكشفها الفحص.\n\nوهذا غير سريان شهادة صلاحية الطيران (Airworthiness certificate): فالشهادة العادية تبقى سارية ما دامت الصيانة والتعديلات تُجرى وفق Part 43 وPart 91 والطائرة مسجلة. قد تكون الشهادة سارية والطائرة غير صالحة اليوم بسبب عطل لم يُصلح، كإطار تالف."
+   "heading_en": "What does \"airworthy\" mean?",
+   "text": "صلاحية الطيران (Airworthiness) شرطان معاً: أن تطابق الطائرة تصميم نوعها أو تعديلاً معتمداً عليه، وأن تكون حالتها تسمح بالتشغيل الآمن. المطابقة تظهر في الوثائق والسجلات، والحالة يكشفها الفحص.\n\nوهذا غير سريان شهادة صلاحية الطيران (Airworthiness certificate): فالشهادة العادية تبقى سارية ما دامت الصيانة والتعديلات تُجرى وفق Part 43 وPart 91 والطائرة مسجلة. قد تكون الشهادة سارية والطائرة غير صالحة اليوم بسبب عطل لم يُصلح، كإطار تالف.",
+   "text_en": "Airworthiness means two conditions together: the airplane conforms to its type design or to an approved alteration of it, and its condition allows safe operation. Conformity shows in the documents and records; the condition is revealed by inspection.\n\nThis is different from the validity of the airworthiness certificate: a standard certificate remains in effect as long as maintenance and alterations are performed in accordance with Part 43 and Part 91 and the airplane is registered. The certificate can be valid while the airplane is not airworthy today because of an unrepaired defect, such as a damaged tire."
   },
   {
    "type": "diagram",
    "diagram": "airworthiness_chain",
-   "caption": "سلسلة الصلاحية: شهادة النوع تعتمد التصميم، وشهادة صلاحية الطيران تخص الطائرة، والصيانة والفحص يحفظان المطابقة والحالة الآمنة."
+   "caption": "سلسلة الصلاحية: شهادة النوع تعتمد التصميم، وشهادة صلاحية الطيران تخص الطائرة، والصيانة والفحص يحفظان المطابقة والحالة الآمنة.",
+   "caption_en": "The airworthiness chain: the type certificate approves the design, the airworthiness certificate belongs to the individual airplane, and maintenance and inspection preserve conformity and a safe condition."
   },
   {
    "type": "text",
    "heading": "الوثائق على متن الطائرة",
-   "text": "في نموذج FAA يتذكر الطلاب وثائق الطائرة بكلمة ARROW الإنجليزية:\n\nA: شهادة صلاحية الطيران، معروضة قرب المدخل بحيث يقرؤها الركاب والطاقم.\n\nR: شهادة التسجيل (Registration certificate)، ولها مدة سريان تُجدَّد قبل انتهائها.\n\nR: رخصة المحطة اللاسلكية، وتلزم في النموذج الأمريكي للرحلات الدولية فقط.\n\nO: حدود التشغيل: دليل الطيران المعتمد للطائرة، والعلامات واللوحات الإرشادية (Placard). نشرح الدليل في الدرس P005.\n\nW: بيانات الوزن والاتزان لهذه الطائرة بعينها، أي وزنها الفارغ وذراعه بعد آخر وزن أو تعديل."
+   "heading_en": "Documents on board",
+   "text": "في نموذج FAA يتذكر الطلاب وثائق الطائرة بكلمة ARROW الإنجليزية:\n\nA: شهادة صلاحية الطيران، معروضة قرب المدخل بحيث يقرؤها الركاب والطاقم.\n\nR: شهادة التسجيل (Registration certificate)، ولها مدة سريان تُجدَّد قبل انتهائها.\n\nR: رخصة المحطة اللاسلكية، وتلزم في النموذج الأمريكي للرحلات الدولية فقط.\n\nO: حدود التشغيل: دليل الطيران المعتمد للطائرة، والعلامات واللوحات الإرشادية (Placard). نشرح الدليل في الدرس P005.\n\nW: بيانات الوزن والاتزان لهذه الطائرة بعينها، أي وزنها الفارغ وذراعه بعد آخر وزن أو تعديل.",
+   "text_en": "Under the FAA model, students remember the airplane's documents with the English word ARROW:\n\nA: the airworthiness certificate, displayed near the entrance where passengers and crew can read it.\n\nR: the registration certificate, which is valid for a set period and must be renewed before it expires.\n\nR: the radio station license, required in the U.S. model only for international flights.\n\nO: operating limitations: the airplane's approved flight manual, plus its markings and placards. We explain the manual in lesson P005.\n\nW: the weight and balance data for this specific airplane, meaning its empty weight and its arm after the most recent weighing or alteration."
   },
   {
    "type": "text",
    "heading": "الفحوص الدورية",
-   "text": "الفحص السنوي (Annual inspection) يلزم كل طائرة: يجب أن يكون آخر فحص سنوي خلال {{fact:reg.annual_months}} السابقة، ويجريه فني يحمل تفويض الفحص. وإن كانت الطائرة تحمل أي شخص غير الطاقم مقابل أجر، أو تقدّمها جهة تعطي عليها تدريباً بأجر، فتحتاج أيضاً فحص 100 ساعة (100-hour inspection) كل {{fact:reg.hundred_hour}} من زمن الخدمة. ويجوز تجاوز هذا الحد بما لا يزيد على {{fact:reg.hundred_hour_overfly}} للوصول إلى مكان يُجرى فيه الفحص فقط، ويُخصم التجاوز من الفترة التالية. والفحص السنوي يقوم مقام فحص 100 ساعة، والعكس غير صحيح.\n\nوفوق ذلك: جهاز إرسال تحديد الموقع في الطوارئ (ELT)، حين تشترطه اللائحة للطائرة واستعمالها، يُفحص خلال {{fact:reg.elt_inspection_months}}، وجهاز المرسل المجيب (Transponder) يُختبر خلال {{fact:reg.transponder_months}} شرطاً لاستعماله. وتوجيهات صلاحية الطيران (Airworthiness Directive) يجب الالتزام بها، ومنها المتكرر الذي له موعد قادم. وللطيران الآلي فحوص إضافية نتركها لدروسه."
+   "heading_en": "Periodic inspections",
+   "text": "الفحص السنوي (Annual inspection) يلزم كل طائرة: يجب أن يكون آخر فحص سنوي خلال {{fact:reg.annual_months}} السابقة، ويجريه فني يحمل تفويض الفحص. وإن كانت الطائرة تحمل أي شخص غير الطاقم مقابل أجر، أو تقدّمها جهة تعطي عليها تدريباً بأجر، فتحتاج أيضاً فحص 100 ساعة (100-hour inspection) كل {{fact:reg.hundred_hour}} من زمن الخدمة. ويجوز تجاوز هذا الحد بما لا يزيد على {{fact:reg.hundred_hour_overfly}} للوصول إلى مكان يُجرى فيه الفحص فقط، ويُخصم التجاوز من الفترة التالية. والفحص السنوي يقوم مقام فحص 100 ساعة، والعكس غير صحيح.\n\nوفوق ذلك: جهاز إرسال تحديد الموقع في الطوارئ (ELT)، حين تشترطه اللائحة للطائرة واستعمالها، يُفحص خلال {{fact:reg.elt_inspection_months}}، وجهاز المرسل المجيب (Transponder) يُختبر خلال {{fact:reg.transponder_months}} شرطاً لاستعماله. وتوجيهات صلاحية الطيران (Airworthiness Directive) يجب الالتزام بها، ومنها المتكرر الذي له موعد قادم. وللطيران الآلي فحوص إضافية نتركها لدروسه.",
+   "text_en": "Every airplane requires an annual inspection: the last annual inspection must have been within the preceding {{fact:reg.annual_months}}, and it is performed by a mechanic who holds an inspection authorization. If the airplane carries any person other than crew for hire, or is provided by someone who gives flight instruction in it for hire, it also requires a 100-hour inspection every {{fact:reg.hundred_hour}} of time in service. This limit may be exceeded by no more than {{fact:reg.hundred_hour_overfly}}, only to reach a place where the inspection can be done, and the excess is deducted from the next interval. An annual inspection counts as a 100-hour inspection, but not the other way around.\n\nIn addition: the emergency locator transmitter (ELT), when the regulation requires one for the airplane and its use, must be inspected within {{fact:reg.elt_inspection_months}}, and the transponder must have been tested within {{fact:reg.transponder_months}} as a condition for using it. Airworthiness directives must be complied with, including recurring ones that have an upcoming due date. Instrument flight has additional checks that we leave to its own lessons."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT في مؤخرة جسم الطائرة، وله فحص دوري خاص",
-   "parts": ["elt"],
+   "label_en": "Show on the airplane: the ELT in the rear fuselage, which has its own periodic inspection",
+   "parts": [
+    "elt"
+   ],
    "mode": "focus"
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح ELT البعيد، وعداد ساعات التشغيل الذي يعين على متابعة الاستعمال",
+   "label_en": "Show in the cockpit: the ELT remote switch, and the hour meter that helps you track usage",
    "panel": "nxi",
-   "hotspots": ["elt_remote", "hour_meter"]
+   "hotspots": [
+    "elt_remote",
+    "hour_meter"
+   ]
   },
   {
    "type": "text",
    "heading": "اقرأ السجلات",
-   "text": "شهادة الطائرة لا تخبرك بموعد الفحص القادم؛ السجلات تفعل. سجلات الصيانة (Maintenance records) يحفظها المالك، وتُظهر آخر فحص سنوي، وآخر فحص 100 ساعة إن لزم، وتاريخ فحص ELT واختبار الترانسبوندر، وقائمة حالة توجيهات الصلاحية مع موعد كل متكرر منها. في المدارس تُلخَّص هذه المواعيد عادة في ورقة متابعة أو نظام إلكتروني، لكنك قائد الطائرة: اطلب ما يثبتها إن شككت."
+   "heading_en": "Read the records",
+   "text": "شهادة الطائرة لا تخبرك بموعد الفحص القادم؛ السجلات تفعل. سجلات الصيانة (Maintenance records) يحفظها المالك، وتُظهر آخر فحص سنوي، وآخر فحص 100 ساعة إن لزم، وتاريخ فحص ELT واختبار الترانسبوندر، وقائمة حالة توجيهات الصلاحية مع موعد كل متكرر منها. في المدارس تُلخَّص هذه المواعيد عادة في ورقة متابعة أو نظام إلكتروني، لكنك قائد الطائرة: اطلب ما يثبتها إن شككت.",
+   "text_en": "The airplane's certificate does not tell you when the next inspection is due; the records do. The maintenance records are kept by the owner and show the last annual inspection, the last 100-hour inspection if required, the dates of the ELT inspection and the transponder test, and the airworthiness directive status list with the due date of each recurring one. At schools these dates are usually summarized on a tracking sheet or in an electronic system, but you are the pilot in command: ask for proof if you are in doubt."
   },
   {
    "type": "steps",
    "title": "قبل الطيران بطائرة لا تعرفها",
+   "title_en": "Before flying an airplane you do not know",
    "items": [
     "ابحث عن شهادة صلاحية الطيران وشهادة التسجيل، وتأكد أنهما لهذه الطائرة بعلامة تسجيلها وأن التسجيل غير منتهٍ.",
     "تأكد أن دليل الطيران وبيانات الوزن والاتزان الخاصة بالطائرة على متنها.",
     "راجع ملخص السجلات: الفحص السنوي، وفحص 100 ساعة إن لزم، وELT، والترانسبوندر، وتوجيهات الصلاحية المتكررة.",
     "اقرأ قائمة الأعطال المفتوحة، وتعامل مع أي معدات معطلة كما في الدرس P004.",
     "أجرِ الفحص الخارجي حسب قائمة دليل الطائرة، فهو ما يكشف حالتها اليوم."
+   ],
+   "items_en": [
+    "Find the airworthiness certificate and the registration certificate, and make sure they belong to this airplane, with its registration mark, and that the registration has not expired.",
+    "Make sure the flight manual and this airplane's own weight and balance data are on board.",
+    "Review the records summary: annual inspection, 100-hour inspection if required, ELT, transponder and recurring airworthiness directives.",
+    "Read the list of open discrepancies, and handle any inoperative equipment as in lesson P004.",
+    "Perform the exterior preflight inspection using the checklist in the airplane's manual, because that is what reveals its condition today."
    ]
   },
   {
    "type": "text",
    "heading": "إذا لم تكن صالحة",
-   "text": "إن وجدت الطائرة غير صالحة فلا تطر بها. وإن تعطلت في مطار بلا صيانة، فقد تصدر السلطة تصريح الطيران الخاص (Special flight permit) لنقلها إلى مكان الإصلاح بشروط، ما دامت قادرة على الطيران الآمن لتلك الرحلة. ويجوز للطيار المالك أو المشغّل أن يجري أعمالاً محددة من الصيانة الوقائية (Preventive maintenance) يسمح بها Part 43 ويسجلها، لكن الفحوص الدورية ليست من صلاحياته."
+   "heading_en": "If it is not airworthy",
+   "text": "إن وجدت الطائرة غير صالحة فلا تطر بها. وإن تعطلت في مطار بلا صيانة، فقد تصدر السلطة تصريح الطيران الخاص (Special flight permit) لنقلها إلى مكان الإصلاح بشروط، ما دامت قادرة على الطيران الآمن لتلك الرحلة. ويجوز للطيار المالك أو المشغّل أن يجري أعمالاً محددة من الصيانة الوقائية (Preventive maintenance) يسمح بها Part 43 ويسجلها، لكن الفحوص الدورية ليست من صلاحياته.",
+   "text_en": "If you find the airplane unairworthy, do not fly it. If it breaks down at an airport with no maintenance, the authority may issue a special flight permit to move it to a place where it can be repaired, under conditions, as long as it is capable of safe flight for that trip. A pilot who owns or operates the airplane may perform specific preventive maintenance tasks that Part 43 allows, and record them, but periodic inspections are not within the pilot's privileges."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "توقيع غيرك لا يعفيك",
-   "text": "توقيع الفني يثبت حالة الطائرة يوم الفحص، لا اليوم. طائر اصطدم بالجناح أمس، أو إطار تآكل في رحلة الصباح، لن يظهرا في السجل. الفحص قبل الطيران خط الدفاع الأخير، وأنت من يقرر أن تطير أو لا."
+   "title_en": "Someone else's signature does not relieve you",
+   "text": "توقيع الفني يثبت حالة الطائرة يوم الفحص، لا اليوم. طائر اصطدم بالجناح أمس، أو إطار تآكل في رحلة الصباح، لن يظهرا في السجل. الفحص قبل الطيران خط الدفاع الأخير، وأنت من يقرر أن تطير أو لا.",
+   "text_en": "The technician's signature attests to the airplane's condition on the day of the inspection, not today. A bird that struck the wing yesterday, or a tire worn down on the morning flight, will not appear in the records. The preflight inspection is the last line of defense, and you are the one who decides whether to fly."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "في العراق تحدد سلطة الطيران المدني العراقية الوثائق المطلوبة على متن الطائرة ومدد الفحوص وبرامج الصيانة المقبولة، وقد تختلف عن نموذج FAA. ما في هذا الدرس نموذج مرجعي."
+   "title_en": "Outside the United States",
+   "text": "في العراق تحدد سلطة الطيران المدني العراقية الوثائق المطلوبة على متن الطائرة ومدد الفحوص وبرامج الصيانة المقبولة، وقد تختلف عن نموذج FAA. ما في هذا الدرس نموذج مرجعي.",
+   "text_en": "In Iraq, the Iraqi Civil Aviation Authority sets the documents required on board, the inspection intervals and the acceptable maintenance programs, and these may differ from the FAA model. What this lesson presents is a reference model."
   },
   {
    "type": "check",
    "q_ar": "طائرة تستعملها مدرسة لتدريب الطلاب بأجر. فحصها السنوي ساري، لكنها طارت منذ آخر فحص 100 ساعة أكثر من حده. هل تطير بها اليوم في درس تدريبي؟",
-   "a_ar": "لا. الفحص السنوي ساري، لكن طائرة التدريب بأجر تحتاج فحص 100 ساعة أيضاً، والتجاوز المسموح للوصول إلى مكان الفحص فقط، لا لدرس تدريبي."
+   "q_en": "A school uses an airplane to train students for hire. Its annual inspection is current, but it has flown more than the limit since its last 100-hour inspection. Do you fly it today for a training lesson?",
+   "a_ar": "لا. الفحص السنوي ساري، لكن طائرة التدريب بأجر تحتاج فحص 100 ساعة أيضاً، والتجاوز المسموح للوصول إلى مكان الفحص فقط، لا لدرس تدريبي.",
+   "a_en": "No. The annual inspection is current, but an airplane used for flight instruction for hire also needs a 100-hour inspection, and the permitted overrun is only for reaching the place of inspection, not for a training lesson."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الخلط بين سريان الشهادة وصلاحية الطائرة اليوم.\n\nثانياً: الظن أن فحص 100 ساعة يلزم كل الطائرات؛ يلزم حين تُستعمل للأجر أو للتدريب بأجر ممن يقدّمها.\n\nثالثاً: استعمال تجاوز فحص 100 ساعة لرحلات عادية.\n\nرابعاً: نسيان توجيهات الصلاحية المتكررة وفحص ELT والترانسبوندر.\n\nخامساً: الاكتفاء بوجود الوثائق دون التأكد أنها لهذه الطائرة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الخلط بين سريان الشهادة وصلاحية الطائرة اليوم.\n\nثانياً: الظن أن فحص 100 ساعة يلزم كل الطائرات؛ يلزم حين تُستعمل للأجر أو للتدريب بأجر ممن يقدّمها.\n\nثالثاً: استعمال تجاوز فحص 100 ساعة لرحلات عادية.\n\nرابعاً: نسيان توجيهات الصلاحية المتكررة وفحص ELT والترانسبوندر.\n\nخامساً: الاكتفاء بوجود الوثائق دون التأكد أنها لهذه الطائرة.",
+   "text_en": "First: confusing the validity of the certificate with the airplane's airworthiness today.\n\nSecond: thinking the 100-hour inspection applies to all airplanes; it applies when the airplane is used for hire or provided for flight instruction for hire.\n\nThird: using the 100-hour overrun for ordinary flights.\n\nFourth: forgetting recurring airworthiness directives and the ELT and transponder checks.\n\nFifth: being satisfied that the documents are on board without checking that they belong to this airplane."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الطائرة صالحة للطيران حين تطابق تصميم نوعها وتعديلاته المعتمدة وتكون في حالة آمنة. تحمل على متنها شهادة الصلاحية والتسجيل وحدود التشغيل وبيانات الوزن والاتزان. وتحتاج فحصاً سنوياً، وفحص 100 ساعة إن استُعملت للأجر، وفحوص ELT والترانسبوندر وتوجيهات الصلاحية. والقرار الأخير قبل كل رحلة لقائد الطائرة."
+   "heading_en": "Summary",
+   "text": "الطائرة صالحة للطيران حين تطابق تصميم نوعها وتعديلاته المعتمدة وتكون في حالة آمنة. تحمل على متنها شهادة الصلاحية والتسجيل وحدود التشغيل وبيانات الوزن والاتزان. وتحتاج فحصاً سنوياً، وفحص 100 ساعة إن استُعملت للأجر، وفحوص ELT والترانسبوندر وتوجيهات الصلاحية. والقرار الأخير قبل كل رحلة لقائد الطائرة.",
+   "text_en": "An airplane is airworthy when it conforms to its type design and approved alterations and is in a safe condition. It carries on board the airworthiness certificate, the registration, the operating limitations and the weight and balance data. It needs an annual inspection, a 100-hour inspection if used for hire, the ELT and transponder checks, and compliance with airworthiness directives. The final decision before every flight belongs to the pilot in command."
   }
  ],
  "key_terms": [
@@ -124,70 +171,127 @@
   "reg.elt_inspection_months",
   "reg.transponder_months"
  ],
- "parts": ["elt"],
- "cockpit": ["elt_remote", "hour_meter"],
+ "parts": [
+  "elt"
+ ],
+ "cockpit": [
+  "elt_remote",
+  "hour_meter"
+ ],
  "quiz": [
   {
    "q_ar": "أي مما يلي يصف صلاحية الطيران بدقة؟",
+   "q_en": "Which of the following accurately describes airworthiness?",
    "choices_ar": [
     "أن تكون شهادة صلاحية الطيران معروضة في الطائرة",
     "أن تطابق الطائرة تصميم نوعها وتعديلاته المعتمدة وتكون في حالة تسمح بالتشغيل الآمن",
     "أن يكون الفحص السنوي قد أُجري في موعده",
     "أن يعمل المحرك بسلاسة في فحص ما قبل الإقلاع"
    ],
+   "choices_en": [
+    "The airworthiness certificate is displayed in the airplane",
+    "The airplane conforms to its type design and approved alterations and is in a condition for safe operation",
+    "The annual inspection was performed on time",
+    "The engine runs smoothly during the pretakeoff check"
+   ],
    "answer": 1,
-   "explain_ar": "عرض الشهادة وسريان الفحص السنوي وعمل المحرك كلها أجزاء من الصورة. أما الصلاحية نفسها فشرطان: المطابقة لتصميم النوع وتعديلاته المعتمدة، والحالة الآمنة."
+   "explain_ar": "عرض الشهادة وسريان الفحص السنوي وعمل المحرك كلها أجزاء من الصورة. أما الصلاحية نفسها فشرطان: المطابقة لتصميم النوع وتعديلاته المعتمدة، والحالة الآمنة.",
+   "explain_en": "Displaying the certificate, a current annual inspection and a smoothly running engine are all parts of the picture. Airworthiness itself, however, is two conditions: conformity to the type design and its approved alterations, and a safe condition."
   },
   {
    "q_ar": "طيار يملك طائرة 172S ويستعملها لرحلاته الشخصية مع أصدقاء يتقاسمون النفقات بالتساوي، وفيها ترانسبوندر. أي فحوص دورية تلزمها في نموذج FAA؟",
+   "q_en": "A pilot owns a 172S equipped with a transponder and uses it for personal trips with friends who share the expenses equally. Which periodic inspections does it need under the FAA model?",
    "choices_ar": [
     "فحص 100 ساعة وحده",
     "الفحص السنوي وفحص 100 ساعة معاً",
     "لا فحص ما دامت تطير جيداً",
     "الفحص السنوي، مع فحص ELT واختبار الترانسبوندر وتوجيهات الصلاحية"
    ],
+   "choices_en": [
+    "The 100-hour inspection alone",
+    "Both the annual and the 100-hour inspections",
+    "No inspection as long as it flies well",
+    "The annual inspection, plus the ELT inspection, the transponder test and airworthiness directives"
+   ],
    "answer": 3,
-   "explain_ar": "تقاسم النفقات ليس حملاً للركاب بأجر، فلا يلزم فحص 100 ساعة. لكن هذه الطائرة في استعمالها هذا يلزمها الفحص السنوي والالتزام بتوجيهات الصلاحية، واختبار الترانسبوندر شرط لاستعماله، وفحص ELT حين تشترطه اللائحة."
+   "explain_ar": "تقاسم النفقات ليس حملاً للركاب بأجر، فلا يلزم فحص 100 ساعة. لكن هذه الطائرة في استعمالها هذا يلزمها الفحص السنوي والالتزام بتوجيهات الصلاحية، واختبار الترانسبوندر شرط لاستعماله، وفحص ELT حين تشترطه اللائحة.",
+   "explain_en": "Sharing expenses is not carrying passengers for hire, so no 100-hour inspection is required. But in this use the airplane needs the annual inspection and compliance with airworthiness directives; the transponder test is a condition for using the transponder, and the ELT inspection applies when the regulation requires it."
   },
   {
    "q_ar": "تجاوزت طائرة تدريب حد فحص 100 ساعة بقليل وهي بعيدة عن الورشة. ما المسموح؟",
+   "q_en": "A training airplane has slightly exceeded its 100-hour inspection limit while away from the maintenance shop. What is allowed?",
    "choices_ar": [
     "الطيران إلى مكان يُجرى فيه الفحص ضمن التجاوز المسموح، ثم يُخصم التجاوز من الفترة التالية",
     "إكمال دروس اليوم ثم إجراء الفحص غداً",
     "تأجيل الفحص حتى الفحص السنوي القادم",
     "الطيران بلا قيد ما دامت لا تحمل ركاباً"
    ],
+   "choices_en": [
+    "Flying to a place where the inspection can be done, within the permitted overrun, with the overrun then deducted from the next interval",
+    "Finishing the day's lessons and doing the inspection tomorrow",
+    "Postponing the inspection until the next annual inspection",
+    "Flying without restriction as long as it carries no passengers"
+   ],
    "answer": 0,
-   "explain_ar": "التجاوز مسموح فقط للوصول إلى مكان الفحص، ويُحسب من الفترة التالية حتى لا يصبح وسيلة لإطالة الفترات. الدروس والرحلات العادية لا تدخل فيه."
+   "explain_ar": "التجاوز مسموح فقط للوصول إلى مكان الفحص، ويُحسب من الفترة التالية حتى لا يصبح وسيلة لإطالة الفترات. الدروس والرحلات العادية لا تدخل فيه.",
+   "explain_en": "The overrun is allowed only to reach the place of inspection, and it is counted against the next interval so that it does not become a way to stretch the intervals. Lessons and ordinary flights do not qualify."
   },
   {
    "q_ar": "أي وثيقة من وثائق ARROW تخص الطائرة بعينها وتتغير بعد تعديل يضيف إليها وزناً أو ينقصه؟",
+   "q_en": "Which ARROW document is specific to the individual airplane and changes after an alteration that adds or removes weight?",
    "choices_ar": [
     "شهادة التسجيل",
     "رخصة المحطة اللاسلكية",
     "بيانات الوزن والاتزان",
     "شهادة صلاحية الطيران"
    ],
+   "choices_en": [
+    "The registration certificate",
+    "The radio station license",
+    "The weight and balance data",
+    "The airworthiness certificate"
+   ],
    "answer": 2,
-   "explain_ar": "بيانات الوزن والاتزان تسجّل الوزن الفارغ لهذه الطائرة وذراعه، وتُحدَّث بعد كل وزن أو تعديل يغيّرهما. أما بقية الوثائق فلا يغيّرها وزن الطائرة."
+   "explain_ar": "بيانات الوزن والاتزان تسجّل الوزن الفارغ لهذه الطائرة وذراعه، وتُحدَّث بعد كل وزن أو تعديل يغيّرهما. أما بقية الوثائق فلا يغيّرها وزن الطائرة.",
+   "explain_en": "The weight and balance data record this airplane's empty weight and its arm, and they are updated after every weighing or alteration that changes them. The airplane's weight does not change the other documents."
   },
   {
    "q_ar": "من المسؤول عن التأكد من أن الطائرة في حالة صالحة للطيران قبل بدء الرحلة؟",
+   "q_en": "Who is responsible for making sure the airplane is in an airworthy condition before the flight begins?",
    "choices_ar": [
     "فني الصيانة الذي وقّع آخر فحص",
     "قائد الطائرة",
     "مالك الطائرة وحده",
     "المراقب الجوي في برج المطار"
    ],
+   "choices_en": [
+    "The maintenance technician who signed off the last inspection",
+    "The pilot in command",
+    "The aircraft owner alone",
+    "The air traffic controller in the airport tower"
+   ],
    "answer": 1,
-   "explain_ar": "المالك أو المشغّل مسؤول عن إبقاء الطائرة صالحة بالصيانة والفحوص، والفني يشهد على عمله يوم الفحص، لكن قرار بدء الرحلة لقائد الطائرة بعد أن يتأكد من حالتها."
+   "explain_ar": "المالك أو المشغّل مسؤول عن إبقاء الطائرة صالحة بالصيانة والفحوص، والفني يشهد على عمله يوم الفحص، لكن قرار بدء الرحلة لقائد الطائرة بعد أن يتأكد من حالتها.",
+   "explain_en": "The owner or operator is responsible for keeping the airplane airworthy through maintenance and inspections, and the technician attests to their work on the day of the inspection, but the decision to begin the flight belongs to the pilot in command after verifying the airplane's condition."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task B"},
-  {"id": "PHAK", "loc": "Chapter 9"},
-  {"id": "91.409", "loc": "(a)(b)"},
-  {"id": "CFR91", "loc": "91.207(d)(f); 91.413"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task B"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "91.409",
+   "loc": "(a)(b)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.207(d)(f); 91.413"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

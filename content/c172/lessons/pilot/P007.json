@@ -17,21 +17,33 @@
   "أن يقرأ النوتام لمطارات الرحلة ومسارها من مصدر رسمي.",
   "أن يطبّق روتين تحقق قبل الرحلة يتجنب الاختراق والاعتراض."
  ],
+ "objectives_en": [
+  "Distinguish the types of special use airspace and what a VFR pilot may do in each.",
+  "Explain what a temporary flight restriction is and why it is checked right before takeoff.",
+  "Read the NOTAMs for the flight's airports and route from an official source.",
+  "Apply a preflight check routine that avoids airspace violations and interception."
+ ],
  "summary_ar": "الأجزاء من السماء التي تتغير قواعدها: المناطق المحظورة والمقيدة والتحذير والعمليات العسكرية والتنبيه، وقيود الطيران المؤقتة، والنوتام وطريقة قراءته قبل كل رحلة، مع تنبيه إلى دليل معلومات الطيران في العراق.",
+ "summary_en": "The parts of the sky whose rules change: prohibited, restricted, warning, military operations and alert areas, temporary flight restrictions, and NOTAMs and how to read them before every flight, with a reminder about the Aeronautical Information Publication in Iraq.",
  "body": [
   {
    "type": "text",
    "heading": "صباح الرحلة",
-   "text": "رحلة محلية قصيرة بطائرة 172S فوق مدينتك، طرت مثلها مرات كثيرة. لكن هذا الصباح نُشر قيد مؤقت فوق جزء من المدينة لزيارة رسمية. الطيار الذي لم يقرأ النوتام (NOTAM) قد يجد بجانبه طائرة عسكرية تأمره بالهبوط. هذا الدرس عن الأجزاء من السماء التي تتغير قواعدها، وعن الطريقة التي تعرف بها ذلك قبل الإقلاع."
+   "heading_en": "The morning of the flight",
+   "text": "رحلة محلية قصيرة بطائرة 172S فوق مدينتك، طرت مثلها مرات كثيرة. لكن هذا الصباح نُشر قيد مؤقت فوق جزء من المدينة لزيارة رسمية. الطيار الذي لم يقرأ النوتام (NOTAM) قد يجد بجانبه طائرة عسكرية تأمره بالهبوط. هذا الدرس عن الأجزاء من السماء التي تتغير قواعدها، وعن الطريقة التي تعرف بها ذلك قبل الإقلاع.",
+   "text_en": "A short local flight in a 172S over your city, one you have flown many times. But this morning a temporary restriction was published over part of the city for an official visit. A pilot who did not read the NOTAMs may find a military aircraft alongside, ordering them to land. This lesson is about the parts of the sky whose rules change, and about how you find that out before takeoff."
   },
   {
    "type": "text",
    "heading": "المجال الجوي للاستخدام الخاص",
-   "text": "المجال الجوي للاستخدام الخاص (Special use airspace) مساحات تُحدَّد لأنشطة تتطلب منع الطائرات الأخرى أو تقييدها أو تنبيهها. ويُرسم أغلبها على الخرائط برمز حرفي ورقم، وتُذكر أوقات نشاطها وجهة مراقبتها في هامش الخريطة. وأنواعها في نموذج FAA:\n\nالمنطقة المحظورة (Prohibited area): الطيران فيها ممنوع لأسباب أمنية أو وطنية.\n\nالمنطقة المقيّدة (Restricted area): فيها أخطار غير مرئية كالرماية المدفعية والصواريخ. حين تكون نشطة لا تدخلها إلا بإذن الجهة المسيطرة.\n\nمنطقة التحذير (Warning area): فيها أخطار تشبه أخطار المقيدة، لكنها تمتد من مسافة قصيرة عن الساحل نحو البحر، وقد تكون فوق المياه المحلية أو الدولية أو كليهما. ولأن الولايات المتحدة لا تنفرد بالسيادة على كل أجزائها، فهي تحذير بالخطر لا منع.\n\nمنطقة العمليات العسكرية (Military Operations Area, MOA): لفصل تدريبات الطائرات العسكرية عن الطيران الآلي. يجوز للطيار بالرؤية دخولها، لكن بحذر شديد، والأفضل أن يسأل عن نشاطها.\n\nمنطقة التنبيه (Alert area): فيها كثافة تدريب أو نشاط جوي غير معتاد، ولا قيد على دخولها، والجميع مسؤول عن تجنب التصادم.\n\nومن الأنواع الأخرى مناطق الرماية المراقبة، ولا تُرسم على الخرائط ويتوقف نشاطها عند اقتراب طائرة، ومناطق الأمن الوطني التي يُطلب تجنبها طوعاً وقد تُحظر مؤقتاً بنوتام."
+   "heading_en": "Special use airspace",
+   "text": "المجال الجوي للاستخدام الخاص (Special use airspace) مساحات تُحدَّد لأنشطة تتطلب منع الطائرات الأخرى أو تقييدها أو تنبيهها. ويُرسم أغلبها على الخرائط برمز حرفي ورقم، وتُذكر أوقات نشاطها وجهة مراقبتها في هامش الخريطة. وأنواعها في نموذج FAA:\n\nالمنطقة المحظورة (Prohibited area): الطيران فيها ممنوع لأسباب أمنية أو وطنية.\n\nالمنطقة المقيّدة (Restricted area): فيها أخطار غير مرئية كالرماية المدفعية والصواريخ. حين تكون نشطة لا تدخلها إلا بإذن الجهة المسيطرة.\n\nمنطقة التحذير (Warning area): فيها أخطار تشبه أخطار المقيدة، لكنها تمتد من مسافة قصيرة عن الساحل نحو البحر، وقد تكون فوق المياه المحلية أو الدولية أو كليهما. ولأن الولايات المتحدة لا تنفرد بالسيادة على كل أجزائها، فهي تحذير بالخطر لا منع.\n\nمنطقة العمليات العسكرية (Military Operations Area, MOA): لفصل تدريبات الطائرات العسكرية عن الطيران الآلي. يجوز للطيار بالرؤية دخولها، لكن بحذر شديد، والأفضل أن يسأل عن نشاطها.\n\nمنطقة التنبيه (Alert area): فيها كثافة تدريب أو نشاط جوي غير معتاد، ولا قيد على دخولها، والجميع مسؤول عن تجنب التصادم.\n\nومن الأنواع الأخرى مناطق الرماية المراقبة، ولا تُرسم على الخرائط ويتوقف نشاطها عند اقتراب طائرة، ومناطق الأمن الوطني التي يُطلب تجنبها طوعاً وقد تُحظر مؤقتاً بنوتام.",
+   "text_en": "Special use airspace consists of areas designated for activities that require other aircraft to be excluded, restricted or alerted. Most of it is drawn on charts with a letter code and a number, and its times of use and controlling agency are listed in the chart margin. Its types under the FAA model are:\n\nProhibited area: flight within it is prohibited for security or national reasons.\n\nRestricted area: it contains invisible hazards such as artillery firing and missiles. When it is active, you do not enter it without permission from the controlling agency.\n\nWarning area: it contains hazards similar to those of a restricted area, but it extends seaward from a short distance off the coast, and it may lie over domestic or international waters or both. Because the United States does not have sole sovereignty over all of it, it is a warning of hazard, not a prohibition.\n\nMilitary Operations Area (MOA): it separates military training activities from IFR traffic. A VFR pilot may enter it, but with great caution, and it is best to ask about its activity.\n\nAlert area: it contains a high volume of training or unusual aerial activity; there is no restriction on entering it, and everyone is responsible for collision avoidance.\n\nOther types include controlled firing areas, which are not charted and whose activity is suspended when an aircraft approaches, and national security areas, which pilots are asked to avoid voluntarily and which may be temporarily prohibited by NOTAM."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخريطة التي ترسم المجالات الخاصة، ومقبض الاتصال لتسأل المراقبة عن نشاطها",
+   "label_en": "Show in the cockpit: the map that draws the special use airspace, and the com knob for asking ATC about its activity",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -41,50 +53,72 @@
   {
    "type": "text",
    "heading": "قيود الطيران المؤقتة",
-   "text": "قيد الطيران المؤقت (Temporary Flight Restriction, TFR) منطقة تُحظر أو تُقيَّد لمدة محددة. أسبابه كثيرة: كارثة أو حريق يحتاج طائرات الإنقاذ، أو تنقل شخصيات رسمية، أو عرض جوي، أو حدث رياضي كبير، أو إطلاق فضائي. يصدر في نموذج FAA بنوتام من نوع FDC، ويُعرض على خريطة رسومية في مواقع الهيئة. ولأنه قد يصدر قبل الرحلة بوقت قصير، فراجعه قبل الإقلاع مباشرة، لا في اليوم السابق فقط.\n\nومن يخترق قيداً مؤقتاً قد يُعترض بطائرة عسكرية. عندها اتبع إشارات الطائرة المعترِضة وتعليماتها، واستمع على تردد الطوارئ، وارجع إلى إجراءات الاعتراض في AIM."
+   "heading_en": "Temporary flight restrictions",
+   "text": "قيد الطيران المؤقت (Temporary Flight Restriction, TFR) منطقة تُحظر أو تُقيَّد لمدة محددة. أسبابه كثيرة: كارثة أو حريق يحتاج طائرات الإنقاذ، أو تنقل شخصيات رسمية، أو عرض جوي، أو حدث رياضي كبير، أو إطلاق فضائي. يصدر في نموذج FAA بنوتام من نوع FDC، ويُعرض على خريطة رسومية في مواقع الهيئة. ولأنه قد يصدر قبل الرحلة بوقت قصير، فراجعه قبل الإقلاع مباشرة، لا في اليوم السابق فقط.\n\nومن يخترق قيداً مؤقتاً قد يُعترض بطائرة عسكرية. عندها اتبع إشارات الطائرة المعترِضة وتعليماتها، واستمع على تردد الطوارئ، وارجع إلى إجراءات الاعتراض في AIM.",
+   "text_en": "A temporary flight restriction (TFR) is an area that is prohibited or restricted for a set period. There are many reasons for one: a disaster or fire that needs rescue aircraft, the movement of officials, an air show, a major sporting event, or a space launch. Under the FAA model it is issued by an FDC NOTAM and shown on a graphic map on the agency's websites. Because it may be issued shortly before the flight, check it right before takeoff, not only the day before.\n\nA pilot who violates a temporary restriction may be intercepted by a military aircraft. If that happens, follow the intercepting aircraft's signals and instructions, listen on the emergency frequency, and refer to the interception procedures in the AIM."
   },
   {
    "type": "text",
    "heading": "النوتام",
-   "text": "النوتام (NOTAM، إشعار للعاملين في الجو) ينشر معلومات لم تكن معروفة وقت طباعة الخرائط والمطبوعات: مدرج مغلق، أو جهاز ملاحة متوقف، أو رافعة قرب المطار، أو إنارة معطلة، أو تفعيل مجال خاص، أو قيد مؤقت. ويُكتب باختصارات إنجليزية قياسية، مثل RWY CLSD لمدرج مغلق.\n\nوفي نموذج FAA أنواع منه، أهمها نوتام المطارات والمرافق، ونوتام FDC للتعديلات التنظيمية والقيود المؤقتة. وتشترط اللائحة على قائد الطائرة (Pilot in command, PIC) أن يطّلع قبل الرحلة على كل المعلومات المتاحة عنها، والنوتام جزء أساسي منها. اطلبه من مصدر رسمي، كمحطة خدمات الطيران أو موقع الهيئة، لا من تطبيق لا تعرف متى حُدّث."
+   "heading_en": "NOTAMs",
+   "text": "النوتام (NOTAM، إشعار للعاملين في الجو) ينشر معلومات لم تكن معروفة وقت طباعة الخرائط والمطبوعات: مدرج مغلق، أو جهاز ملاحة متوقف، أو رافعة قرب المطار، أو إنارة معطلة، أو تفعيل مجال خاص، أو قيد مؤقت. ويُكتب باختصارات إنجليزية قياسية، مثل RWY CLSD لمدرج مغلق.\n\nوفي نموذج FAA أنواع منه، أهمها نوتام المطارات والمرافق، ونوتام FDC للتعديلات التنظيمية والقيود المؤقتة. وتشترط اللائحة على قائد الطائرة (Pilot in command, PIC) أن يطّلع قبل الرحلة على كل المعلومات المتاحة عنها، والنوتام جزء أساسي منها. اطلبه من مصدر رسمي، كمحطة خدمات الطيران أو موقع الهيئة، لا من تطبيق لا تعرف متى حُدّث.",
+   "text_en": "A NOTAM (Notice to Air Missions) publishes information that was not known when the charts and publications were printed: a closed runway, an out-of-service navigation aid, a crane near the airport, inoperative lighting, the activation of special use airspace, or a temporary restriction. It is written with standard English abbreviations, such as RWY CLSD for a closed runway.\n\nThe FAA model has several types, the most important being airport and facility NOTAMs and FDC NOTAMs for regulatory amendments and temporary restrictions. The regulation requires the pilot in command (PIC) to become familiar before the flight with all available information concerning it, and NOTAMs are an essential part of that. Get them from an official source, such as a flight service station or the agency's website, not from an app when you do not know when it was last updated."
   },
   {
    "type": "steps",
    "title": "روتين ما قبل الرحلة",
+   "title_en": "Preflight routine",
    "items": [
     "افتح الخريطة الحالية، وحدد كل مجال خاص على المسار أو قربه، ودوّن أوقات نشاطه وجهة مراقبته من الهامش.",
     "راجع خريطة القيود المؤقتة الرسمية قبل الإقلاع مباشرة.",
     "اقرأ النوتام لمطار الإقلاع والوصول والبديل، وللمسار والمجالات الخاصة عليه.",
     "اكتب الترددات التي تسأل عليها عن نشاط المناطق المقيدة ومناطق العمليات العسكرية.",
     "جهّز مساراً بديلاً يتجنب ما قد يُفعَّل أثناء رحلتك."
+   ],
+   "items_en": [
+    "Open the current chart, identify every special use airspace on or near the route, and note its times of use and controlling agency from the margin.",
+    "Check the official temporary flight restriction map right before takeoff.",
+    "Read the NOTAMs for the departure, destination and alternate airports, and for the route and the special use airspace along it.",
+    "Write down the frequencies on which you will ask about the activity of restricted areas and military operations areas.",
+    "Prepare an alternate route that avoids anything that might be activated during your flight."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الاعتراض والتصادم",
-   "text": "خطران حقيقيان هنا: أن تُعترض لأنك دخلت قيداً لم تقرأه، وأن تلتقي طائرة عسكرية سريعة في منطقة عمليات نشطة لا يترك اقترابها وقتاً لرؤيتها. إن كان لا بد من عبور منطقة عمليات نشطة، فاطلب متابعة الحركة الجوية، وشغّل الأضواء والترانسبوندر (Transponder)، وابحث بعينيك دون توقف."
+   "title_en": "Interception and collision",
+   "text": "خطران حقيقيان هنا: أن تُعترض لأنك دخلت قيداً لم تقرأه، وأن تلتقي طائرة عسكرية سريعة في منطقة عمليات نشطة لا يترك اقترابها وقتاً لرؤيتها. إن كان لا بد من عبور منطقة عمليات نشطة، فاطلب متابعة الحركة الجوية، وشغّل الأضواء والترانسبوندر (Transponder)، وابحث بعينيك دون توقف.",
+   "text_en": "There are two real hazards here: being intercepted because you entered a restriction you did not read about, and meeting a fast military aircraft in an active operations area, whose approach leaves you no time to see it. If you must cross an active operations area, request flight following, turn on your lights and transponder, and keep scanning with your eyes without pause."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "تستعمل ICAO تسميات متقاربة: المنطقة المحظورة (P)، والمقيدة (R)، ومنطقة الخطر (D). في العراق تُنشر هذه المناطق في دليل معلومات الطيران العراقي (AIP)، ويصدر النوتام عن خدمات معلومات الطيران العراقية. ارجع إليها وإلى أنظمة سلطة الطيران المدني العراقية؛ فتسميات FAA مثل MOA ومنطقة التحذير قد لا تُستعمل هناك."
+   "title_en": "Outside the United States",
+   "text": "تستعمل ICAO تسميات متقاربة: المنطقة المحظورة (P)، والمقيدة (R)، ومنطقة الخطر (D). في العراق تُنشر هذه المناطق في دليل معلومات الطيران العراقي (AIP)، ويصدر النوتام عن خدمات معلومات الطيران العراقية. ارجع إليها وإلى أنظمة سلطة الطيران المدني العراقية؛ فتسميات FAA مثل MOA ومنطقة التحذير قد لا تُستعمل هناك.",
+   "text_en": "ICAO uses similar names: prohibited area (P), restricted area (R) and danger area (D). In Iraq, these areas are published in the Iraqi Aeronautical Information Publication (AIP), and NOTAMs are issued by the Iraqi aeronautical information services. Refer to them and to the regulations of the Iraqi Civil Aviation Authority; FAA names such as MOA and warning area may not be used there."
   },
   {
    "type": "check",
    "q_ar": "على خريطتك منطقة مقيدة على مسارك، وأوقات نشاطها في الهامش تشمل وقت رحلتك. ماذا تفعل؟",
-   "a_ar": "أعدّها نشطة ما لم تؤكد جهة مراقبتها أنها غير نشطة وأني مأذون بالعبور. والأسلم أن أخطط للالتفاف حولها، وأتحقق من النوتام قبل الإقلاع."
+   "q_en": "Your chart shows a restricted area on your route, and its times of use in the margin include the time of your flight. What do you do?",
+   "a_ar": "أعدّها نشطة ما لم تؤكد جهة مراقبتها أنها غير نشطة وأني مأذون بالعبور. والأسلم أن أخطط للالتفاف حولها، وأتحقق من النوتام قبل الإقلاع.",
+   "a_en": "I treat it as active unless its controlling agency confirms that it is inactive and that I am cleared to transit. The safest course is to plan to go around it, and to check the NOTAMs before takeoff."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن منطقة العمليات العسكرية محظورة، أو العكس: أنها آمنة لأنها غير محظورة.\n\nثانياً: مراجعة القيود المؤقتة في اليوم السابق فقط.\n\nثالثاً: الاكتفاء بنوتام مطار الإقلاع ونسيان المسار والوصول والبديل.\n\nرابعاً: الطيران بخريطة قديمة لا تُظهر مجالاً جديداً.\n\nخامساً: الاعتماد على شاشة القمرة وحدها لعرض القيود المؤقتة، مع أنها تحتاج مصدر بيانات قد لا يكون متاحاً."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن منطقة العمليات العسكرية محظورة، أو العكس: أنها آمنة لأنها غير محظورة.\n\nثانياً: مراجعة القيود المؤقتة في اليوم السابق فقط.\n\nثالثاً: الاكتفاء بنوتام مطار الإقلاع ونسيان المسار والوصول والبديل.\n\nرابعاً: الطيران بخريطة قديمة لا تُظهر مجالاً جديداً.\n\nخامساً: الاعتماد على شاشة القمرة وحدها لعرض القيود المؤقتة، مع أنها تحتاج مصدر بيانات قد لا يكون متاحاً.",
+   "text_en": "First: thinking a military operations area is prohibited, or the opposite: that it is safe because it is not prohibited.\n\nSecond: checking temporary flight restrictions only the day before.\n\nThird: reading only the departure airport's NOTAMs and forgetting the route, destination and alternate.\n\nFourth: flying with an outdated chart that does not show a new airspace.\n\nFifth: relying on the cockpit display alone to show temporary flight restrictions, even though it needs a data source that may not be available."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المجالات الخاصة أنواع: محظورة لا تُدخل، ومقيدة تحتاج إذناً حين تنشط، وتحذير تمتد من قرب الساحل فوق البحر وتنبّه ولا تمنع، وعمليات عسكرية تدخلها بحذر، وتنبيه، ومناطق رماية وأمن وطني. والقيود المؤقتة تُنشر بنوتام وقد تظهر قبل الرحلة بقليل. اقرأ قبل كل رحلة النوتام من مصدر رسمي لكل مطار ومسار، وفي العراق ارجع إلى AIP العراق ونوتامه."
+   "heading_en": "Summary",
+   "text": "المجالات الخاصة أنواع: محظورة لا تُدخل، ومقيدة تحتاج إذناً حين تنشط، وتحذير تمتد من قرب الساحل فوق البحر وتنبّه ولا تمنع، وعمليات عسكرية تدخلها بحذر، وتنبيه، ومناطق رماية وأمن وطني. والقيود المؤقتة تُنشر بنوتام وقد تظهر قبل الرحلة بقليل. اقرأ قبل كل رحلة النوتام من مصدر رسمي لكل مطار ومسار، وفي العراق ارجع إلى AIP العراق ونوتامه.",
+   "text_en": "Special use airspace comes in several types: prohibited areas that you do not enter; restricted areas that require permission when active; warning areas that extend over the sea from near the coast and warn without prohibiting; military operations areas that you enter with caution; alert areas; and firing and national security areas. Temporary flight restrictions are published by NOTAM and may appear shortly before the flight. Before every flight, read the NOTAMs from an official source for every airport and route, and in Iraq refer to the Iraq AIP and its NOTAMs."
   }
  ],
  "key_terms": [
@@ -108,58 +142,98 @@
  "quiz": [
   {
    "q_ar": "أي نوع من المجالات الخاصة يجوز للطيار بالرؤية دخوله دون إذن، لكن بحذر شديد بسبب تدريبات الطائرات العسكرية؟",
+   "q_en": "Which type of special use airspace may a VFR pilot enter without permission, but with great caution because of military aircraft training?",
    "choices_ar": [
     "المنطقة المحظورة",
     "المنطقة المقيدة وهي نشطة",
     "منطقة العمليات العسكرية (MOA)",
     "قيد طيران مؤقت لحماية شخصية رسمية"
    ],
+   "choices_en": [
+    "A prohibited area",
+    "An active restricted area",
+    "A military operations area (MOA)",
+    "A temporary flight restriction protecting an official"
+   ],
    "answer": 2,
-   "explain_ar": "منطقة العمليات العسكرية لا تمنع الطيار بالرؤية من الدخول، لكنها تحذّره من نشاط عسكري. أما المحظورة والمقيدة النشطة والقيد المؤقت فتمنع الدخول أو تشترط إذناً."
+   "explain_ar": "منطقة العمليات العسكرية لا تمنع الطيار بالرؤية من الدخول، لكنها تحذّره من نشاط عسكري. أما المحظورة والمقيدة النشطة والقيد المؤقت فتمنع الدخول أو تشترط إذناً.",
+   "explain_en": "A military operations area does not prohibit a VFR pilot from entering, but it warns them of military activity. Prohibited areas, active restricted areas and temporary restrictions either prohibit entry or require permission."
   },
   {
    "q_ar": "ما الذي يميز المنطقة المقيدة؟",
+   "q_en": "What characterizes a restricted area?",
    "choices_ar": [
     "أخطار غير مرئية كالرماية، ولا تُدخل وهي نشطة إلا بإذن الجهة المسيطرة",
     "أنها مخصصة لتعليم الطيران المدني",
     "أنها تقع دائماً فوق المياه الدولية",
     "أن الطيران فيها ممنوع دائماً بلا استثناء"
    ],
+   "choices_en": [
+    "Invisible hazards such as firing, and it may not be entered while active without permission from the controlling agency",
+    "It is designated for civil flight training",
+    "It always lies over international waters",
+    "Flight in it is always prohibited, without exception"
+   ],
    "answer": 0,
-   "explain_ar": "المنطقة المقيدة تحمي من أخطار غير مرئية، ويُسمح بعبورها حين تكون غير نشطة أو بإذن. المنع الدائم صفة المنطقة المحظورة. أما الامتداد من قرب الساحل فوق البحر، فوق مياه محلية أو دولية أو كليهما، فصفة منطقة التحذير، وهي لا تقع دائماً فوق المياه الدولية."
+   "explain_ar": "المنطقة المقيدة تحمي من أخطار غير مرئية، ويُسمح بعبورها حين تكون غير نشطة أو بإذن. المنع الدائم صفة المنطقة المحظورة. أما الامتداد من قرب الساحل فوق البحر، فوق مياه محلية أو دولية أو كليهما، فصفة منطقة التحذير، وهي لا تقع دائماً فوق المياه الدولية.",
+   "explain_en": "A restricted area protects against invisible hazards, and transit is allowed when it is inactive or with permission. Permanent prohibition is the characteristic of a prohibited area. Extending over the sea from near the coast, over domestic or international waters or both, is the characteristic of a warning area, and even a warning area does not always lie over international waters."
   },
   {
    "q_ar": "متى تراجع القيود المؤقتة لرحلتك؟",
+   "q_en": "When do you check the temporary flight restrictions for your flight?",
    "choices_ar": [
     "مرة كل أسبوع",
     "في اليوم السابق للرحلة فقط",
     "لا حاجة إن كانت الرحلة محلية",
     "قبل الإقلاع مباشرة، لأنها قد تصدر قبل الرحلة بوقت قصير"
    ],
+   "choices_en": [
+    "Once a week",
+    "Only the day before the flight",
+    "There is no need if the flight is local",
+    "Right before takeoff, because they may be issued shortly before the flight"
+   ],
    "answer": 3,
-   "explain_ar": "القيود المؤقتة قد تُنشر قبل الرحلة بوقت قصير، لكارثة أو تنقل رسمي مثلاً، فالمراجعة القديمة لا تكفي، حتى للرحلات المحلية."
+   "explain_ar": "القيود المؤقتة قد تُنشر قبل الرحلة بوقت قصير، لكارثة أو تنقل رسمي مثلاً، فالمراجعة القديمة لا تكفي، حتى للرحلات المحلية.",
+   "explain_en": "Temporary restrictions may be published shortly before the flight, for a disaster or an official's movement, for example, so an earlier check is not enough, even for local flights."
   },
   {
    "q_ar": "أي معلومة لا تتوقع أن تجدها في النوتام؟",
+   "q_en": "Which information would you not expect to find in a NOTAM?",
    "choices_ar": [
     "مدرج مغلق مؤقتاً",
     "شرح نظام الوقود في طائرتك",
     "جهاز ملاحة متوقف",
     "رافعة جديدة قرب المطار"
    ],
+   "choices_en": [
+    "A temporarily closed runway",
+    "An explanation of your airplane's fuel system",
+    "An out-of-service navigation aid",
+    "A new crane near the airport"
+   ],
    "answer": 1,
-   "explain_ar": "النوتام ينشر تغييرات مؤقتة أو جديدة في المطارات والمرافق والمجال الجوي. أما شرح أنظمة الطائرة فمكانه دليل تشغيل الطيار."
+   "explain_ar": "النوتام ينشر تغييرات مؤقتة أو جديدة في المطارات والمرافق والمجال الجوي. أما شرح أنظمة الطائرة فمكانه دليل تشغيل الطيار.",
+   "explain_en": "NOTAMs publish temporary or new changes to airports, facilities and airspace. An explanation of the airplane's systems belongs in the Pilot's Operating Handbook."
   },
   {
    "q_ar": "اعترضتك طائرة عسكرية لأنك اقتربت من قيد مؤقت. ما التصرف الصحيح؟",
+   "q_en": "A military aircraft has intercepted you because you approached a temporary restriction. What is the correct action?",
    "choices_ar": [
     "اتباع إشارات الطائرة المعترِضة وتعليماتها والاستماع على تردد الطوارئ",
     "الإسراع للخروج في أي اتجاه دون اتصال",
     "تجاهلها ما دمت ترى أنك خارج القيد",
     "إطفاء الترانسبوندر حتى تنتهي المسألة"
    ],
+   "choices_en": [
+    "Follow the intercepting aircraft's signals and instructions, and listen on the emergency frequency",
+    "Hurry out in any direction without communicating",
+    "Ignore it as long as you believe you are outside the restriction",
+    "Turn off the transponder until the matter is over"
+   ],
    "answer": 0,
-   "explain_ar": "عند الاعتراض تتبع إشارات المعترِض وتعليماته وتستمع على تردد الطوارئ، كما في إجراءات AIM. المناورة المفاجئة أو التجاهل أو إطفاء الترانسبوندر تزيد الخطر."
+   "explain_ar": "عند الاعتراض تتبع إشارات المعترِض وتعليماته وتستمع على تردد الطوارئ، كما في إجراءات AIM. المناورة المفاجئة أو التجاهل أو إطفاء الترانسبوندر تزيد الخطر.",
+   "explain_en": "When intercepted, you follow the interceptor's signals and instructions and listen on the emergency frequency, as in the AIM procedures. A sudden maneuver, ignoring the interceptor or turning off the transponder increases the danger."
   }
  ],
  "sources": [

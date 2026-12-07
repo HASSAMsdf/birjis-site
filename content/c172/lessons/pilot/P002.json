@@ -6,7 +6,9 @@
  "order": 2,
  "title_ar": "الشهادة الطبية والحداثة والمراجعة الدورية",
  "title_en": "Medical, currency and flight review",
- "acs": ["I.A"],
+ "acs": [
+  "I.A"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -15,81 +17,120 @@
   "أن يتحقق من حداثته لحمل الركاب نهاراً وليلاً.",
   "أن يشرح غرض المراجعة الدورية للطيران ومتى تلزم."
  ],
+ "objectives_en": [
+  "Calculate when a medical certificate expires for private pilot privileges, based on your age on the day of the exam, under the FAA model.",
+  "Distinguish between a current medical certificate and actual fitness on the day of the flight, and apply the IMSAFE checklist.",
+  "Verify your recent flight experience for carrying passengers by day and at night.",
+  "Explain the purpose of the flight review and when it is required."
+ ],
  "summary_ar": "ثلاثة شروط تحكم استعمال شهادة الطيار الخاص: الشهادة الطبية أو البديل الأمريكي BasicMed مع اللياقة الفعلية، والحداثة لحمل الركاب نهاراً وليلاً، والمراجعة الدورية للطيران، في نموذج FAA مع تنبيه إلى أنظمة السلطة المحلية.",
+ "summary_en": "Three conditions govern the use of a private pilot certificate: a medical certificate or the U.S. alternative, BasicMed, together with actual fitness; recent experience for carrying passengers by day and at night; and the flight review. They are presented under the FAA model, with a reminder to follow local authority regulations.",
  "body": [
   {
    "type": "text",
    "heading": "ثلاثة أسئلة قبل الحجز",
-   "text": "قبل أن تحجز طائرة 172S لتأخذ عائلتك في جولة، اسأل نفسك ثلاثة أسئلة: هل أنا لائق طبياً، وهل شهادتي الطبية (Medical certificate) سارية؟ هل أنا حديث بما يكفي لأحمل ركاباً؟ وهل أتممت المراجعة الدورية في وقتها؟ شهادة الطيار الخاص لا تنتهي، لكن حق استعمالها يتوقف على هذه الشروط الثلاثة. ونتعلمها هنا في نموذج FAA المرجعي."
+   "heading_en": "Three questions before you book",
+   "text": "قبل أن تحجز طائرة 172S لتأخذ عائلتك في جولة، اسأل نفسك ثلاثة أسئلة: هل أنا لائق طبياً، وهل شهادتي الطبية (Medical certificate) سارية؟ هل أنا حديث بما يكفي لأحمل ركاباً؟ وهل أتممت المراجعة الدورية في وقتها؟ شهادة الطيار الخاص لا تنتهي، لكن حق استعمالها يتوقف على هذه الشروط الثلاثة. ونتعلمها هنا في نموذج FAA المرجعي.",
+   "text_en": "Before you book a 172S to take your family on a sightseeing flight, ask yourself three questions: Am I medically fit, and is my medical certificate current? Am I current enough to carry passengers? And did I complete my flight review on time? The private pilot certificate does not expire, but the right to use it depends on these three conditions. We learn them here under the FAA reference model."
   },
   {
    "type": "text",
    "heading": "الشهادة الطبية",
-   "text": "الشهادة الطبية يصدرها في نموذج FAA الطبيب الفاحص الجوي (Aviation Medical Examiner, AME)، ولها ثلاث درجات: الأولى والثانية والثالثة. ويكفي الطيار الخاص أدناها، أي الدرجة الثالثة.\n\nمدة سريانها لامتيازات الطيار الخاص تتبع عمرك يوم الفحص: إن كنت دون سن {{fact:reg.medical_age_threshold}} فهي {{fact:reg.medical_under40_months}}، وإن بلغتها فهي {{fact:reg.medical_40plus_months}}. والشهر هنا تقويمي: تنتهي الشهادة في آخر يوم من الشهر الأخير، لا في يوم الفحص نفسه. وإن حملت شهادة من درجة أعلى، فهي تبقى صالحة لامتيازات الطيار الخاص بعد انتهاء امتيازاتها الأعلى، حتى نهاية المدة نفسها."
+   "heading_en": "The medical certificate",
+   "text": "الشهادة الطبية يصدرها في نموذج FAA الطبيب الفاحص الجوي (Aviation Medical Examiner, AME)، ولها ثلاث درجات: الأولى والثانية والثالثة. ويكفي الطيار الخاص أدناها، أي الدرجة الثالثة.\n\nمدة سريانها لامتيازات الطيار الخاص تتبع عمرك يوم الفحص: إن كنت دون سن {{fact:reg.medical_age_threshold}} فهي {{fact:reg.medical_under40_months}}، وإن بلغتها فهي {{fact:reg.medical_40plus_months}}. والشهر هنا تقويمي: تنتهي الشهادة في آخر يوم من الشهر الأخير، لا في يوم الفحص نفسه. وإن حملت شهادة من درجة أعلى، فهي تبقى صالحة لامتيازات الطيار الخاص بعد انتهاء امتيازاتها الأعلى، حتى نهاية المدة نفسها.",
+   "text_en": "Under the FAA model, the medical certificate is issued by an Aviation Medical Examiner (AME), and it comes in three classes: first, second and third. A private pilot needs only the lowest, the third class.\n\nIts validity for private pilot privileges depends on your age on the day of the exam: if you are under age {{fact:reg.medical_age_threshold}}, it is {{fact:reg.medical_under40_months}}; if you have reached that age, it is {{fact:reg.medical_40plus_months}}. The months here are calendar months: the certificate expires on the last day of the final month, not on the same day of the month as the exam. And if you hold a higher-class certificate, it remains valid for private pilot privileges after its higher privileges lapse, until the end of that same period."
   },
   {
    "type": "text",
    "heading": "BasicMed: بديل له حدوده",
-   "text": "في نموذج FAA طريق آخر هو البديل الطبي الأساسي (BasicMed, Part 68). بدلاً من الشهادة الطبية يفحصك طبيب مرخص وفق قائمة فحص محددة، وتُكمل دورة طبية عبر الإنترنت، ويتكرر الاثنان بمدد تحددها اللائحة. ويُشترط أن تكون قد حملت شهادة طبية من FAA في وقت ما بعد تاريخ محدد.\n\nوللبديل قيود على حجم الطائرة وعدد من فيها، وعلى ارتفاع الطيران وسرعته، ويمنع الطيران بأجر. وطائرة 172S بمقاعدها الأربعة ووزنها الأقصى {{fact:weight.max_takeoff_landing}} تقع ضمن حدود الطائرات المسموحة. لكنه نظام أمريكي لا تعترف به عادة سلطات الدول الأخرى."
+   "heading_en": "BasicMed: an alternative with its own limits",
+   "text": "في نموذج FAA طريق آخر هو البديل الطبي الأساسي (BasicMed, Part 68). بدلاً من الشهادة الطبية يفحصك طبيب مرخص وفق قائمة فحص محددة، وتُكمل دورة طبية عبر الإنترنت، ويتكرر الاثنان بمدد تحددها اللائحة. ويُشترط أن تكون قد حملت شهادة طبية من FAA في وقت ما بعد تاريخ محدد.\n\nوللبديل قيود على حجم الطائرة وعدد من فيها، وعلى ارتفاع الطيران وسرعته، ويمنع الطيران بأجر. وطائرة 172S بمقاعدها الأربعة ووزنها الأقصى {{fact:weight.max_takeoff_landing}} تقع ضمن حدود الطائرات المسموحة. لكنه نظام أمريكي لا تعترف به عادة سلطات الدول الأخرى.",
+   "text_en": "The FAA model offers another path: BasicMed (Part 68). Instead of a medical certificate, a licensed physician examines you using a specific examination checklist, and you complete an online medical education course; both are repeated at intervals set by the regulation. You must also have held an FAA medical certificate at some point after a specified date.\n\nBasicMed has limits on the size of the aircraft and the number of people on board, and on flight altitude and speed, and it prohibits flying for hire. The 172S, with its four seats and a maximum weight of {{fact:weight.max_takeoff_landing}}, falls within the limits for permitted aircraft. But it is a U.S. system that the authorities of other countries do not usually recognize."
   },
   {
    "type": "text",
    "heading": "اللياقة يوم الرحلة",
-   "text": "الشهادة السارية لا تكفي وحدها. لا يجوز أن تقود الطائرة وأنت تعلم، أو يجب أن تعلم، أن لديك حالة طبية تمنعك من استيفاء شروط شهادتك ولو مؤقتاً: زكام يسد الأذنين، أو دواء يسبب النعاس. ويقترح PHAK في فصل اتخاذ القرار قائمة IMSAFE (IMSAFE checklist) للتقييم الذاتي: المرض (Illness)، والدواء (Medication)، والضغط النفسي (Stress)، والكحول (Alcohol)، والتعب (Fatigue)، والانفعال (Emotion).\n\nوللكحول قاعدة صريحة: لا طيران خلال {{fact:reg.alcohol_hours}} بعد آخر مشروب، ولا بتركيز كحول في الدم يبلغ {{fact:reg.alcohol_bac}} أو يزيد، ولا تحت تأثيره أصلاً. وهذه حدود دنيا؛ فآثار الكحول قد تبقى بعدها بكثير."
+   "heading_en": "Fitness on the day of the flight",
+   "text": "الشهادة السارية لا تكفي وحدها. لا يجوز أن تقود الطائرة وأنت تعلم، أو يجب أن تعلم، أن لديك حالة طبية تمنعك من استيفاء شروط شهادتك ولو مؤقتاً: زكام يسد الأذنين، أو دواء يسبب النعاس. ويقترح PHAK في فصل اتخاذ القرار قائمة IMSAFE (IMSAFE checklist) للتقييم الذاتي: المرض (Illness)، والدواء (Medication)، والضغط النفسي (Stress)، والكحول (Alcohol)، والتعب (Fatigue)، والانفعال (Emotion).\n\nوللكحول قاعدة صريحة: لا طيران خلال {{fact:reg.alcohol_hours}} بعد آخر مشروب، ولا بتركيز كحول في الدم يبلغ {{fact:reg.alcohol_bac}} أو يزيد، ولا تحت تأثيره أصلاً. وهذه حدود دنيا؛ فآثار الكحول قد تبقى بعدها بكثير.",
+   "text_en": "A current certificate is not enough on its own. You may not fly the airplane while you know, or should know, that you have a medical condition that makes you unable to meet the requirements of your certificate, even temporarily: a cold that blocks your ears, or a medication that causes drowsiness. In its chapter on decision-making, the PHAK suggests the IMSAFE checklist for self-assessment: Illness, Medication, Stress, Alcohol, Fatigue and Emotion.\n\nAlcohol has an explicit rule: no flying within {{fact:reg.alcohol_hours}} after your last drink, nor with a blood alcohol concentration of {{fact:reg.alcohol_bac}} or more, nor while under its influence at all. These are minimums; the effects of alcohol can last much longer."
   },
   {
    "type": "text",
    "heading": "الحداثة لحمل الركاب",
-   "text": "الحداثة (Recent flight experience) شرط لحمل الركاب، لا للطيران منفرداً. لكي تكون قائد طائرة (Pilot in command, PIC) تحمل ركاباً في نموذج FAA، يجب أن تكون قد أجريت في آخر {{fact:reg.pax_currency_days}} {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات على الأقل، وأنت وحدك على أدوات التحكم، في طائرة من الفئة والصنف نفسيهما. وفي الطائرة ذات العجلة الخلفية يجب أن تكون الهبوطات حتى التوقف الكامل.\n\nولحمل الركاب ليلاً تحتاج العدد نفسه من الإقلاعات والهبوطات حتى التوقف الكامل، في الفترة الليلية التي تبدأ بعد غروب الشمس بمدة {{fact:reg.night_currency_offset}} وتنتهي قبل شروقها بالمدة نفسها. فإن انتهت حداثتك، فطر منفرداً أو مع مدرب حتى تستعيدها."
+   "heading_en": "Recent experience for carrying passengers",
+   "text": "الحداثة (Recent flight experience) شرط لحمل الركاب، لا للطيران منفرداً. لكي تكون قائد طائرة (Pilot in command, PIC) تحمل ركاباً في نموذج FAA، يجب أن تكون قد أجريت في آخر {{fact:reg.pax_currency_days}} {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات على الأقل، وأنت وحدك على أدوات التحكم، في طائرة من الفئة والصنف نفسيهما. وفي الطائرة ذات العجلة الخلفية يجب أن تكون الهبوطات حتى التوقف الكامل.\n\nولحمل الركاب ليلاً تحتاج العدد نفسه من الإقلاعات والهبوطات حتى التوقف الكامل، في الفترة الليلية التي تبدأ بعد غروب الشمس بمدة {{fact:reg.night_currency_offset}} وتنتهي قبل شروقها بالمدة نفسها. فإن انتهت حداثتك، فطر منفرداً أو مع مدرب حتى تستعيدها.",
+   "text_en": "Recent flight experience (currency) is a requirement for carrying passengers, not for flying solo. To act as pilot in command (PIC) carrying passengers under the FAA model, you must have made at least {{fact:reg.pax_currency_landings}} takeoffs and landings within the preceding {{fact:reg.pax_currency_days}}, as the sole manipulator of the flight controls, in an aircraft of the same category and class. In a tailwheel airplane, the landings must be to a full stop.\n\nTo carry passengers at night, you need the same number of takeoffs and landings to a full stop, during the night period that begins {{fact:reg.night_currency_offset}} after sunset and ends the same amount of time before sunrise. If your currency has lapsed, fly solo or with an instructor until you regain it."
   },
   {
    "type": "text",
    "heading": "المراجعة الدورية للطيران",
-   "text": "المراجعة الدورية للطيران (Flight review) شرط لتكون قائد طائرة أصلاً، ولو بلا ركاب. في نموذج FAA يجب أن تكون قد أتممتها خلال آخر {{fact:reg.flight_review_months}}، مع مدرب مخوّل يكتب لك تظهيراً في دفترك. وهي ليست امتحاناً بنجاح أو رسوب: يراجع معك المدرب قواعد Part 91 العامة وقواعد الطيران، ثم المناورات والإجراءات التي يراها مناسبة، ولها حد أدنى من التدريب الأرضي ومن الطيران. فإن رأى الأداء مرضياً وقّع، وإلا تابعت التدريب.\n\nوقد يقوم مقامها اجتياز اختبار عملي لشهادة أو تأهيل جديد، أو إتمام مرحلة من برنامج WINGS التابع لـFAA، حسب شروط اللائحة."
+   "heading_en": "The flight review",
+   "text": "المراجعة الدورية للطيران (Flight review) شرط لتكون قائد طائرة أصلاً، ولو بلا ركاب. في نموذج FAA يجب أن تكون قد أتممتها خلال آخر {{fact:reg.flight_review_months}}، مع مدرب مخوّل يكتب لك تظهيراً في دفترك. وهي ليست امتحاناً بنجاح أو رسوب: يراجع معك المدرب قواعد Part 91 العامة وقواعد الطيران، ثم المناورات والإجراءات التي يراها مناسبة، ولها حد أدنى من التدريب الأرضي ومن الطيران. فإن رأى الأداء مرضياً وقّع، وإلا تابعت التدريب.\n\nوقد يقوم مقامها اجتياز اختبار عملي لشهادة أو تأهيل جديد، أو إتمام مرحلة من برنامج WINGS التابع لـFAA، حسب شروط اللائحة.",
+   "text_en": "The flight review is a requirement for acting as pilot in command at all, even without passengers. Under the FAA model, you must have completed one within the preceding {{fact:reg.flight_review_months}}, with an authorized instructor who gives you an endorsement in your logbook. It is not a pass-or-fail test: the instructor reviews with you the general operating and flight rules of Part 91, then the maneuvers and procedures the instructor considers appropriate, and it includes a minimum amount of ground training and flight training. If the instructor finds your performance satisfactory, they sign you off; otherwise, you continue training.\n\nIt may be replaced by passing a practical test for a new certificate or rating, or by completing a phase of the FAA WINGS program, subject to the conditions of the regulation."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "الحداثة ليست كفاءة",
-   "text": "أن تكون حديثاً قانونياً يعني أنك أديت الحد الأدنى. ثلاث دوائر في يوم هادئ لا تجهزك لريح جانبية قوية أو لمطار جديد. ضع حدوداً شخصية أعلى، مثل ألا تحمل ركاباً بعد انقطاع أطول مما تحدده لنفسك، وأن تطير مع مدرب بعد كل انقطاع طويل."
+   "title_en": "Currency is not proficiency",
+   "text": "أن تكون حديثاً قانونياً يعني أنك أديت الحد الأدنى. ثلاث دوائر في يوم هادئ لا تجهزك لريح جانبية قوية أو لمطار جديد. ضع حدوداً شخصية أعلى، مثل ألا تحمل ركاباً بعد انقطاع أطول مما تحدده لنفسك، وأن تطير مع مدرب بعد كل انقطاع طويل.",
+   "text_en": "Being legally current means you have done the minimum. Three times around the traffic pattern on a calm day do not prepare you for a strong crosswind or an unfamiliar airport. Set higher personal minimums, such as not carrying passengers after a break longer than the one you set for yourself, and flying with an instructor after every long break."
   },
   {
    "type": "steps",
    "title": "تحقق من حالتك قبل الحجز",
+   "title_en": "Check your status before you book",
    "items": [
     "افتح الشهادة الطبية: احسب نهايتها من شهر الفحص وعمرك يومها.",
     "افتح دفترك: متى آخر تظهير (Endorsement) للمراجعة الدورية؟ وهل ما زال ضمن مدته؟",
     "عُدّ الإقلاعات والهبوطات ضمن مدة الحداثة، وافصل الليلية منها إن كانت الرحلة ليلاً.",
     "طبّق قائمة IMSAFE على نفسك صباح الرحلة، وراجع أي دواء تتناوله.",
     "إن نقص شرط فلا تحمل ركاباً: طر مع مدرب، أو منفرداً إن كانت الشهادة الطبية والمراجعة ساريتين."
+   ],
+   "items_en": [
+    "Open your medical certificate: calculate its expiration from the month of the exam and your age on that day.",
+    "Open your logbook: when was your last flight review endorsement? Is it still within its period?",
+    "Count your takeoffs and landings within the currency period, and count the night ones separately if the flight is at night.",
+    "Apply the IMSAFE checklist to yourself on the morning of the flight, and review any medication you are taking.",
+    "If a requirement is missing, do not carry passengers: fly with an instructor, or solo if your medical certificate and flight review are current."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حين تشك، لا تطر",
-   "text": "الطيار هو أول من يحكم على لياقته، ولا أحد يراقبه صباح الرحلة. إن شككت في أثر دواء أو مرض أو إرهاق، فأجّل الرحلة أو استشر طبيباً فاحصاً. والحدود القانونية للكحول حد أدنى، لا مقياس للأمان."
+   "title_en": "When in doubt, don't fly",
+   "text": "الطيار هو أول من يحكم على لياقته، ولا أحد يراقبه صباح الرحلة. إن شككت في أثر دواء أو مرض أو إرهاق، فأجّل الرحلة أو استشر طبيباً فاحصاً. والحدود القانونية للكحول حد أدنى، لا مقياس للأمان.",
+   "text_en": "The pilot is the first judge of their own fitness, and nobody checks on them on the morning of the flight. If you are unsure about the effect of a medication, an illness or fatigue, postpone the flight or consult an aviation medical examiner. The legal alcohol limits are a minimum, not a measure of safety."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "في معايير ICAO يحتاج حامل إجازة الطيار الخاص عادة الشهادة الطبية من الفئة الثانية، وتحدد كل دولة مدد السريان وشروط الحداثة والمراجعة. في العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية: مددها وشروطها قد تختلف عن أرقام هذا الدرس، والبديل الطبي الأساسي لا ينطبق خارج الولايات المتحدة."
+   "title_en": "Outside the United States",
+   "text": "في معايير ICAO يحتاج حامل إجازة الطيار الخاص عادة الشهادة الطبية من الفئة الثانية، وتحدد كل دولة مدد السريان وشروط الحداثة والمراجعة. في العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية: مددها وشروطها قد تختلف عن أرقام هذا الدرس، والبديل الطبي الأساسي لا ينطبق خارج الولايات المتحدة.",
+   "text_en": "Under ICAO standards, a private pilot license holder normally needs a second-class medical certificate, and each country sets the validity periods and the currency and review requirements. In Iraq, refer to the regulations of the Iraqi Civil Aviation Authority: their periods and requirements may differ from the numbers in this lesson, and BasicMed does not apply outside the United States."
   },
   {
    "type": "check",
    "q_ar": "طيار يحمل شهادة طبية سارية، وأتم المراجعة الدورية في العام الماضي، لكنه لم يطر منذ أشهر. هل يجوز أن يطير منفرداً اليوم؟ وهل يجوز أن يحمل صديقه؟",
-   "a_ar": "منفرداً نعم، ما دامت الشهادة والمراجعة ساريتين ولياقته اليوم سليمة. أما الصديق فلا، حتى يستعيد حداثة حمل الركاب بالإقلاعات والهبوطات المطلوبة."
+   "q_en": "A pilot holds a current medical certificate and completed a flight review last year, but has not flown for months. May they fly solo today? And may they take a friend along?",
+   "a_ar": "منفرداً نعم، ما دامت الشهادة والمراجعة ساريتين ولياقته اليوم سليمة. أما الصديق فلا، حتى يستعيد حداثة حمل الركاب بالإقلاعات والهبوطات المطلوبة.",
+   "a_en": "Solo, yes, as long as the medical certificate and flight review are current and they are fit today. The friend, no, until they regain passenger currency with the required takeoffs and landings."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: حساب نهاية الشهادة الطبية من يوم الفحص لا من نهاية الشهر.\n\nثانياً: الظن أن الحداثة شرط للطيران منفرداً؛ هي شرط لحمل الركاب.\n\nثالثاً: نسيان أن الهبوطات الليلية تكون حتى التوقف الكامل.\n\nرابعاً: الطيران بشهادة سارية مع مرض أو دواء يمنع اللياقة.\n\nخامساً: معاملة المراجعة الدورية كإجراء ورقي لا كفرصة تدريب."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: حساب نهاية الشهادة الطبية من يوم الفحص لا من نهاية الشهر.\n\nثانياً: الظن أن الحداثة شرط للطيران منفرداً؛ هي شرط لحمل الركاب.\n\nثالثاً: نسيان أن الهبوطات الليلية تكون حتى التوقف الكامل.\n\nرابعاً: الطيران بشهادة سارية مع مرض أو دواء يمنع اللياقة.\n\nخامساً: معاملة المراجعة الدورية كإجراء ورقي لا كفرصة تدريب.",
+   "text_en": "First: calculating the medical certificate's expiration from the day of the exam rather than from the end of the month.\n\nSecond: thinking currency is required to fly solo; it is required to carry passengers.\n\nThird: forgetting that night landings must be to a full stop.\n\nFourth: flying with a current certificate while ill or taking a medication that makes you unfit.\n\nFifth: treating the flight review as paperwork rather than as a training opportunity."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "ثلاثة شروط تحكم استعمال شهادتك: شهادة طبية سارية أو البديل الطبي الأساسي مع لياقة فعلية يوم الرحلة، ومراجعة دورية ضمن مدتها، وحداثة لحمل الركاب نهاراً وليلاً. الأرقام هنا من نموذج FAA وتحتاج التحقق في النص الحالي، والمرجع الملزم أنظمة سلطة الطيران في بلدك."
+   "heading_en": "Summary",
+   "text": "ثلاثة شروط تحكم استعمال شهادتك: شهادة طبية سارية أو البديل الطبي الأساسي مع لياقة فعلية يوم الرحلة، ومراجعة دورية ضمن مدتها، وحداثة لحمل الركاب نهاراً وليلاً. الأرقام هنا من نموذج FAA وتحتاج التحقق في النص الحالي، والمرجع الملزم أنظمة سلطة الطيران في بلدك.",
+   "text_en": "Three conditions govern the use of your certificate: a current medical certificate or BasicMed together with actual fitness on the day of the flight, a flight review within its period, and recent experience for carrying passengers by day and at night. The numbers here come from the FAA model and need to be verified against the current text, and the binding reference is the regulations of the aviation authority in your country."
   }
  ],
  "key_terms": [
@@ -120,66 +161,121 @@
  "quiz": [
   {
    "q_ar": "طيار خاص أجرى فحصه الطبي وهو دون حد السن، فنال شهادة من الدرجة الثالثة. متى تنتهي امتيازاتها له؟",
+   "q_en": "A private pilot took the medical exam while under the age threshold and received a third-class certificate. When do its privileges expire for them?",
    "choices_ar": [
     "في يوم الفحص نفسه بعد مرور المدة المخصصة لعمره",
     "في آخر يوم من الشهر الأخير من المدة المخصصة لمن هو دون حد السن",
     "بعد سنة واحدة دائماً مهما كان عمره",
     "لا تنتهي ما دام يطير بانتظام"
    ],
+   "choices_en": [
+    "On the same date as the exam, once the period for their age has passed",
+    "On the last day of the final month of the period for pilots under the age threshold",
+    "Always after one year, regardless of age",
+    "It does not expire as long as they fly regularly"
+   ],
    "answer": 1,
-   "explain_ar": "المدة تُحسب بالأشهر التقويمية وتتبع العمر يوم الفحص، فتنتهي في آخر يوم من الشهر الأخير لا في تاريخ الفحص. والطيران المنتظم لا يمدد الشهادة."
+   "explain_ar": "المدة تُحسب بالأشهر التقويمية وتتبع العمر يوم الفحص، فتنتهي في آخر يوم من الشهر الأخير لا في تاريخ الفحص. والطيران المنتظم لا يمدد الشهادة.",
+   "explain_en": "The period is counted in calendar months and depends on age on the day of the exam, so it ends on the last day of the final month, not on the exam date. Flying regularly does not extend the certificate."
   },
   {
    "q_ar": "طيار شهادته الطبية سارية، لكنه أخذ صباح الرحلة دواء للحساسية يسبب النعاس. ما الموقف الصحيح؟",
+   "q_en": "A pilot's medical certificate is current, but on the morning of the flight they took an allergy medication that causes drowsiness. What is the correct course of action?",
    "choices_ar": [
     "يطير لأن الشهادة الطبية سارية",
     "يطير إن كانت الرحلة قصيرة ولا ركاب معه",
     "يطير إن حمل معه وصفة الدواء",
     "لا يطير، لأن عليه ألا يقود الطائرة وهو يعلم بحالة أو دواء يمنع لياقته"
    ],
+   "choices_en": [
+    "Fly, because the medical certificate is current",
+    "Fly if the flight is short and there are no passengers",
+    "Fly if they carry the prescription with them",
+    "Do not fly, because they must not fly the airplane while knowing of a condition or medication that makes them unfit"
+   ],
    "answer": 3,
-   "explain_ar": "سريان الشهادة لا يعني اللياقة اليوم. حرف M في قائمة IMSAFE يذكّر بالدواء، واللائحة تمنع الطيران مع حالة طبية أو دواء يمنع استيفاء شروط الشهادة، ولو كانت الرحلة قصيرة."
+   "explain_ar": "سريان الشهادة لا يعني اللياقة اليوم. حرف M في قائمة IMSAFE يذكّر بالدواء، واللائحة تمنع الطيران مع حالة طبية أو دواء يمنع استيفاء شروط الشهادة، ولو كانت الرحلة قصيرة.",
+   "explain_en": "A current certificate does not mean fitness today. The M in the IMSAFE checklist is a reminder about medication, and the regulation prohibits flying with a medical condition or medication that prevents meeting the certificate's requirements, even on a short flight."
   },
   {
    "q_ar": "أي مما يلي شرط لحمل الركاب لا للطيران منفرداً، في نموذج FAA؟",
+   "q_en": "Under the FAA model, which of the following is a requirement for carrying passengers but not for flying solo?",
    "choices_ar": [
     "الإقلاعات والهبوطات المطلوبة ضمن مدة الحداثة",
     "المراجعة الدورية للطيران",
     "الشهادة الطبية السارية",
     "حمل شهادة الطيار الأصلية"
    ],
+   "choices_en": [
+    "The required takeoffs and landings within the currency period",
+    "The flight review",
+    "A current medical certificate",
+    "Carrying the original pilot certificate"
+   ],
    "answer": 0,
-   "explain_ar": "المراجعة الدورية والشهادة الطبية وحمل الشهادة كلها شروط لتكون قائد طائرة ولو منفرداً. أما حداثة الإقلاعات والهبوطات فشرطها لحمل الركاب."
+   "explain_ar": "المراجعة الدورية والشهادة الطبية وحمل الشهادة كلها شروط لتكون قائد طائرة ولو منفرداً. أما حداثة الإقلاعات والهبوطات فشرطها لحمل الركاب.",
+   "explain_en": "The flight review, the medical certificate and carrying the certificate are all requirements for acting as pilot in command, even solo. Takeoff and landing currency, however, is required for carrying passengers."
   },
   {
    "q_ar": "طيار حديث نهاراً، ويريد أن يأخذ صديقه في رحلة ليلية. لم يُجرِ أي هبوط ليلي منذ مدة طويلة. ما الذي يلزمه أولاً؟",
+   "q_en": "A pilot is current for daytime flying and wants to take a friend on a night flight. They have not made a night landing in a long time. What do they need first?",
    "choices_ar": [
     "لا شيء، فالحداثة النهارية تكفي",
     "مراجعة دورية جديدة مع مدرب",
     "إقلاعات وهبوطات ليلية حتى التوقف الكامل بالعدد المطلوب ضمن مدة الحداثة",
     "شهادة طبية من درجة أعلى"
    ],
+   "choices_en": [
+    "Nothing; daytime currency is enough",
+    "A new flight review with an instructor",
+    "The required number of night takeoffs and landings to a full stop within the currency period",
+    "A higher-class medical certificate"
+   ],
    "answer": 2,
-   "explain_ar": "حمل الركاب ليلاً يحتاج حداثة ليلية خاصة: العدد نفسه من الإقلاعات والهبوطات، حتى التوقف الكامل، في الفترة الليلية المحددة. والمراجعة الدورية والدرجة الطبية لا تغني عنها."
+   "explain_ar": "حمل الركاب ليلاً يحتاج حداثة ليلية خاصة: العدد نفسه من الإقلاعات والهبوطات، حتى التوقف الكامل، في الفترة الليلية المحددة. والمراجعة الدورية والدرجة الطبية لا تغني عنها.",
+   "explain_en": "Carrying passengers at night requires its own night currency: the same number of takeoffs and landings, to a full stop, during the defined night period. A flight review or a higher medical class does not replace it."
   },
   {
    "q_ar": "ما طبيعة المراجعة الدورية للطيران؟",
+   "q_en": "What is the nature of the flight review?",
    "choices_ar": [
     "اختبار رسمي يُسجَّل فيه نجاح أو رسوب",
     "مراجعة مع مدرب مخوّل للقواعد والمناورات، تنتهي بتظهير إن كان الأداء مرضياً",
     "فحص طبي يجريه الطبيب الفاحص الجوي",
     "عدد من الهبوطات يسجلها الطيار بنفسه في دفتره"
    ],
+   "choices_en": [
+    "A formal test recorded as pass or fail",
+    "A review of rules and maneuvers with an authorized instructor, ending with an endorsement if performance is satisfactory",
+    "A medical exam conducted by an aviation medical examiner",
+    "A number of landings that the pilot logs in their own logbook"
+   ],
    "answer": 1,
-   "explain_ar": "المراجعة الدورية تدريب ومراجعة لا امتحان: يراجع المدرب القواعد العامة والمناورات التي يختارها، ويكتب التظهير حين يرى الأداء مرضياً، وإلا يستمر التدريب."
+   "explain_ar": "المراجعة الدورية تدريب ومراجعة لا امتحان: يراجع المدرب القواعد العامة والمناورات التي يختارها، ويكتب التظهير حين يرى الأداء مرضياً، وإلا يستمر التدريب.",
+   "explain_en": "The flight review is training and review, not an exam: the instructor reviews the general rules and the maneuvers they choose, and writes the endorsement when they find the performance satisfactory; otherwise, training continues."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task A"},
-  {"id": "CFR61", "loc": "61.23(d); 61.56(c); 61.57(a)(b)"},
-  {"id": "PHAK", "loc": "Chapter 1; Chapter 2 (IMSAFE)"},
-  {"id": "AIM", "loc": "Chapter 8, Section 1 (8-1-1)"},
-  {"id": "IM", "loc": "Section 2"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task A"
+  },
+  {
+   "id": "CFR61",
+   "loc": "61.23(d); 61.56(c); 61.57(a)(b)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 1; Chapter 2 (IMSAFE)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 8, Section 1 (8-1-1)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  }
  ],
  "disclaimer": true,
  "status": "draft",
