@@ -6,7 +6,11 @@
  "order": 70,
  "title_ar": "التبريد: الحواجز والغطاء",
  "title_en": "Cooling: baffles and cowling",
- "ata": ["71", "71-10", "75"],
+ "ata": [
+  "71",
+  "71-10",
+  "75"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,37 +19,59 @@
   "أن يطبّق فحص الحواجز والغطاء ومثبتاته، ويربط النتائج بحرارة الأسطوانات والزيت.",
   "أن يميّز العوامل التشغيلية التي تضعف التبريد على الأرض وفي الصعود."
  ],
+ "objectives_en": [
+  "Explain pressure cooling in an air-cooled engine, and the role of the cowling, the baffles and the baffle seals in it.",
+  "Show why the baffle seals must bend toward the high-pressure side.",
+  "Apply the inspection of the baffles, the cowling and its fasteners, and relate the findings to cylinder and oil temperatures.",
+  "Identify the operating factors that weaken cooling on the ground and in the climb."
+ ],
  "summary_ar": "كيف يُبرَّد محرك سيسنا 172S بالهواء: الهواء يدخل من فتحتي الغطاء الأماميتين، وتحبسه الحواجز وموانع تسربها فوق الأسطوانات، ثم يُدفع عبر الزعانف ويخرج من أسفل الغطاء. فحص الحواجز والغطاء، وعلامات الخلل في مؤشرات المحرك.",
+ "summary_en": "How the Cessna 172S engine is cooled by air: the air enters through the two front openings of the cowling, is trapped above the cylinders by the baffles and their seals, is then forced through the fins, and leaves at the bottom of the cowling. Inspecting the baffles and the cowling, and the signs of a fault on the engine indications.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد فحص دوري، بدأ الطيار يرى حرارة رأس الأسطوانة (Cylinder head temperature, ATA 77) الثالثة أعلى من أخواتها في كل صعود. لم يتغير شيء في المحرك، لكن مانع تسرب حاجز (Baffle seal, ATA 71) قرب تلك الأسطوانة انثنى إلى الجهة الخطأ حين أُعيد الغطاء. فجوة بعرض إصبع كانت كافية ليهرب الهواء دون أن يمر بزعانفها. محرك {{fact:engine.model}} مبرّد بالهواء، وتبريده يعتمد على أجزاء بسيطة يسهل إهمالها: الحواجز وموانع تسربها والغطاء."
+   "heading_en": "Why it matters",
+   "text": "بعد فحص دوري، بدأ الطيار يرى حرارة رأس الأسطوانة (Cylinder head temperature, ATA 77) الثالثة أعلى من أخواتها في كل صعود. لم يتغير شيء في المحرك، لكن مانع تسرب حاجز (Baffle seal, ATA 71) قرب تلك الأسطوانة انثنى إلى الجهة الخطأ حين أُعيد الغطاء. فجوة بعرض إصبع كانت كافية ليهرب الهواء دون أن يمر بزعانفها. محرك {{fact:engine.model}} مبرّد بالهواء، وتبريده يعتمد على أجزاء بسيطة يسهل إهمالها: الحواجز وموانع تسربها والغطاء.",
+   "text_en": "After a routine inspection, the pilot began to see the cylinder head temperature (ATA 77) of the third cylinder running higher than the others on every climb. Nothing had changed in the engine, but a baffle seal (ATA 71) near that cylinder had been folded the wrong way when the cowling was reinstalled. A gap the width of a finger was enough for the air to escape without passing through its fins. The {{fact:engine.model}} engine is air-cooled, and its cooling depends on simple parts that are easy to neglect: the baffles, their seals and the cowling."
   },
   {
    "type": "text",
    "heading": "التبريد بفرق الضغط",
-   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل السادس أن الأسطوانات تتخلص من حرارتها عبر زعانف التبريد (Cooling fins, ATA 72) على الرأس والبرميل، والهواء الذي يمر بينها يحمل الحرارة. لكن الهواء لا يمر بين الزعانف وحده؛ يسلك دائماً أسهل طريق.\n\nلذلك يُبنى التبريد بفرق الضغط (Pressure cooling, ATA 75). حسب دليل المعلومات يدخل الهواء من فتحتين في مقدمة الغطاء، ثم تحبسه حواجز التبريد (Cooling baffles) وموانع تسربها في منطقة فوق الأسطوانات، فيرتفع ضغطه هناك. تحت الأسطوانات منطقة ضغط أقل تتصل بفتحة الخروج في أسفل مؤخرة الغطاء. فرق الضغط بين المنطقتين هو ما يدفع الهواء إلى أسفل عبر الزعانف. كل فجوة في هذا الحاجز المغلق تسمح للهواء أن يتسرب حول الأسطوانات بدل أن يمر بينها."
+   "heading_en": "Pressure cooling",
+   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل السادس أن الأسطوانات تتخلص من حرارتها عبر زعانف التبريد (Cooling fins, ATA 72) على الرأس والبرميل، والهواء الذي يمر بينها يحمل الحرارة. لكن الهواء لا يمر بين الزعانف وحده؛ يسلك دائماً أسهل طريق.\n\nلذلك يُبنى التبريد بفرق الضغط (Pressure cooling, ATA 75). حسب دليل المعلومات يدخل الهواء من فتحتين في مقدمة الغطاء، ثم تحبسه حواجز التبريد (Cooling baffles) وموانع تسربها في منطقة فوق الأسطوانات، فيرتفع ضغطه هناك. تحت الأسطوانات منطقة ضغط أقل تتصل بفتحة الخروج في أسفل مؤخرة الغطاء. فرق الضغط بين المنطقتين هو ما يدفع الهواء إلى أسفل عبر الزعانف. كل فجوة في هذا الحاجز المغلق تسمح للهواء أن يتسرب حول الأسطوانات بدل أن يمر بينها.",
+   "text_en": "The sixth chapter of the Powerplant Handbook explains that the cylinders get rid of their heat through the cooling fins (ATA 72) on the head and the barrel, and the air that passes between them carries the heat away. But air does not pass between the fins on its own; it always takes the easiest path.\n\nThat is why cooling is built on pressure cooling (ATA 75). According to the Information Manual, the air enters through two openings at the front of the cowling, then the cooling baffles and their seals trap it in an area above the cylinders, so its pressure rises there. Below the cylinders is an area of lower pressure connected to the exit opening at the bottom rear of the cowling. The pressure difference between the two areas is what forces the air downward through the fins. Every gap in this closed barrier lets the air leak around the cylinders instead of passing between them."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الغطاء والحواجز وحاجز التبريد بين الأسطوانات",
-   "parts": ["cowling_baffling", "intercylinder_baffle", "cylinder_assembly", "oil_cooler"],
+   "label_en": "Show on the airplane: the cowling, the baffles and the cooling baffle between the cylinders",
+   "parts": [
+    "cowling_baffling",
+    "intercylinder_baffle",
+    "cylinder_assembly",
+    "oil_cooler"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "الحواجز وموانع تسربها",
-   "text": "الحواجز ألواح ألمنيوم مثبتة على المحرك تحيط بالأسطوانات. وبين الأسطوانات وتحتها حواجز صغيرة تجبر الهواء أن يلتف حول البرميل والرأس، فلا يمر في الفراغ بينها مباشرة. حاجز واحد مفقود أو مكسور يرفع حرارة أسطوانة بعينها.\n\nوعلى الحواف العليا للحواجز شرائط مرنة هي موانع تسرب الحاجز (Baffle seals)، تسد الفراغ بين الحاجز والغطاء. يجب أن ينثني المانع نحو جهة الضغط العالي، أي نحو داخل المنطقة فوق الأسطوانات، فيضغطه الهواء على الغطاء ويزيد إحكامه. إن انثنى إلى الخارج دفعه الهواء بعيداً عن الغطاء ففتح الفجوة. هذا أكثر ما يحدث عند إعادة الغطاء العلوي بسرعة."
+   "heading_en": "The baffles and their seals",
+   "text": "الحواجز ألواح ألمنيوم مثبتة على المحرك تحيط بالأسطوانات. وبين الأسطوانات وتحتها حواجز صغيرة تجبر الهواء أن يلتف حول البرميل والرأس، فلا يمر في الفراغ بينها مباشرة. حاجز واحد مفقود أو مكسور يرفع حرارة أسطوانة بعينها.\n\nوعلى الحواف العليا للحواجز شرائط مرنة هي موانع تسرب الحاجز (Baffle seals)، تسد الفراغ بين الحاجز والغطاء. يجب أن ينثني المانع نحو جهة الضغط العالي، أي نحو داخل المنطقة فوق الأسطوانات، فيضغطه الهواء على الغطاء ويزيد إحكامه. إن انثنى إلى الخارج دفعه الهواء بعيداً عن الغطاء ففتح الفجوة. هذا أكثر ما يحدث عند إعادة الغطاء العلوي بسرعة.",
+   "text_en": "The baffles are aluminum sheets mounted on the engine around the cylinders. Between and below the cylinders are small baffles that force the air to wrap around the barrel and the head, so it does not pass straight through the space between them. A single missing or broken baffle raises the temperature of one particular cylinder.\n\nOn the upper edges of the baffles are flexible strips, the baffle seals, that close the gap between the baffle and the cowling. The seal must bend toward the high-pressure side, that is, into the area above the cylinders, so the air presses it against the cowling and makes it seal better. If it bends outward, the air pushes it away from the cowling and opens the gap. This happens most often when the upper cowling is reinstalled in a hurry."
   },
   {
    "type": "text",
    "heading": "الغطاء",
-   "text": "غطاء المحرك (Cowling, ATA 71-10) ليس غلافاً انسيابياً فقط، بل جزء من نظام التبريد: فتحتاه تحددان كمية الهواء الداخل، وشكله السفلي يقود الهواء الخارج. وحسب دليل المعلومات لا توجد في 172S بوابات غطاء المحرك (Cowl flaps, ATA 71) التي يفتحها الطيار في بعض الطائرات، فالخروج ثابت، والتبريد يعتمد على سرعة الهواء. لذلك يقل التبريد على الأرض، وفي الصعود الطويل بسرعة منخفضة. وفي الغطاء نقاط تحتاج عناية: المثبتات السريعة والمفصلات، والشقوق حولها، وباب الوصول إلى الزيت."
+   "heading_en": "The cowling",
+   "text": "غطاء المحرك (Cowling, ATA 71-10) ليس غلافاً انسيابياً فقط، بل جزء من نظام التبريد: فتحتاه تحددان كمية الهواء الداخل، وشكله السفلي يقود الهواء الخارج. وحسب دليل المعلومات لا توجد في 172S بوابات غطاء المحرك (Cowl flaps, ATA 71) التي يفتحها الطيار في بعض الطائرات، فالخروج ثابت، والتبريد يعتمد على سرعة الهواء. لذلك يقل التبريد على الأرض، وفي الصعود الطويل بسرعة منخفضة. وفي الغطاء نقاط تحتاج عناية: المثبتات السريعة والمفصلات، والشقوق حولها، وباب الوصول إلى الزيت.",
+   "text_en": "The engine cowling (ATA 71-10) is not just a streamlined cover; it is part of the cooling system: its two openings set the amount of air coming in, and its lower shape guides the air going out. According to the Information Manual, the 172S has no cowl flaps (ATA 71), which the pilot opens on some airplanes, so the exit is fixed and cooling depends on airspeed. That is why cooling is reduced on the ground and in a long climb at low airspeed. The cowling also has points that need attention: the quick-release fasteners and the hinges, the cracks around them, and the oil access door."
   },
   {
    "type": "steps",
    "title": "فحص الحواجز والغطاء",
+   "title_en": "Inspecting the baffles and the cowling",
    "items": [
     "افحص الحواجز بحثاً عن الشقوق، خصوصاً عند الثنيات ونقاط التثبيت، فالاهتزاز يشققها مع الزمن.",
     "تأكد أن كل البراغي والمشابك في مكانها، وأن الحواجز بين الأسطوانات موجودة ومثبتة.",
@@ -53,108 +79,208 @@
     "ابحث عن آثار احتكاك على الزعانف والحواجز والخراطيم، وعن زعانف مكسورة.",
     "افحص الغطاء: الشقوق حول المثبتات والمفصلات، وحالة المثبتات نفسها، والفتحات الأمامية.",
     "بعد إعادة الغطاء العلوي تأكد بضوء من الفتحتين الأماميتين أن الموانع منثنية إلى الداخل، ثم تأكد أن كل مثبت مقفل."
+   ],
+   "items_en": [
+    "Inspect the baffles for cracks, especially at bends and attachment points, because vibration cracks them over time.",
+    "Make sure all the screws and clips are in place, and that the baffles between the cylinders are present and secured.",
+    "Inspect the seals: cracks, tears and hardening, and gaps around the cylinders and the wire pass-throughs.",
+    "Look for signs of chafing on the fins, the baffles and the hoses, and for broken fins.",
+    "Inspect the cowling: cracks around the fasteners and hinges, the condition of the fasteners themselves, and the front openings.",
+    "After reinstalling the upper cowling, check with a light through the two front openings that the seals are folded inward, then make sure every fastener is locked."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: حرارة الأسطوانات وحرارة الزيت في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: cylinder temperatures and oil temperature on the engine indication strip",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
    "heading": "ماذا تقول المؤشرات؟",
-   "text": "حرارة رأس الأسطوانة لكل أسطوانة على شريط مؤشرات المحرك أول ما يكشف خلل التبريد. أسطوانة أسخن من أخواتها باستمرار تستحق فحص حواجزها وموانعها قبل أي شيء آخر. وحرارة الزيت ترتفع أيضاً إن قل الهواء الذي يصل إلى مبرد الزيت (Oil cooler, ATA 79)، وأقصاها حسب دليل المعلومات {{fact:oil.temp_max_f}}. التبريد الضعيف ليس مسألة راحة: الحرارة العالية تقرّب المحرك من الاحتراق الانفجاري (Detonation) وتسرّع تلف الصمامات."
+   "heading_en": "What do the indications tell you?",
+   "text": "حرارة رأس الأسطوانة لكل أسطوانة على شريط مؤشرات المحرك أول ما يكشف خلل التبريد. أسطوانة أسخن من أخواتها باستمرار تستحق فحص حواجزها وموانعها قبل أي شيء آخر. وحرارة الزيت ترتفع أيضاً إن قل الهواء الذي يصل إلى مبرد الزيت (Oil cooler, ATA 79)، وأقصاها حسب دليل المعلومات {{fact:oil.temp_max_f}}. التبريد الضعيف ليس مسألة راحة: الحرارة العالية تقرّب المحرك من الاحتراق الانفجاري (Detonation) وتسرّع تلف الصمامات.",
+   "text_en": "The cylinder head temperature of each cylinder on the engine indication strip is the first thing to reveal a cooling fault. A cylinder that is consistently hotter than the others deserves an inspection of its baffles and seals before anything else. Oil temperature also rises if less air reaches the oil cooler (ATA 79), and its maximum according to the Information Manual is {{fact:oil.temp_max_f}}. Poor cooling is not a matter of comfort: high temperature brings the engine closer to detonation and speeds up valve damage."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مثبت واحد مفتوح",
-   "text": "غطاء محرك غير مقفل جيداً قد يرتفع أو ينفصل في الطيران فيضرب الزجاج الأمامي أو الذيل. افحص كل مثبت بيدك بعد أي عمل، ولا تكتفِ بالنظر. وفي التشغيل الأرضي الطويل وجّه الطائرة نحو الريح وراقب الحرارة، ولا تشغّل المحرك والغطاء مفتوح إلا بإجراء يسمح بذلك."
+   "title_en": "One open fastener",
+   "text": "غطاء محرك غير مقفل جيداً قد يرتفع أو ينفصل في الطيران فيضرب الزجاج الأمامي أو الذيل. افحص كل مثبت بيدك بعد أي عمل، ولا تكتفِ بالنظر. وفي التشغيل الأرضي الطويل وجّه الطائرة نحو الريح وراقب الحرارة، ولا تشغّل المحرك والغطاء مفتوح إلا بإجراء يسمح بذلك.",
+   "text_en": "An engine cowling that is not properly locked can lift or come off in flight and strike the windshield or the tail. Check every fastener by hand after any work; do not rely on looking. During a long ground run, point the airplane into the wind and watch the temperatures, and do not run the engine with the cowling open unless a procedure allows it."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: إعادة الغطاء العلوي دون التأكد من اتجاه الموانع.\n\nثانياً: استبدال مانع ممزق بمادة غير معتمدة لأنها متاحة.\n\nثالثاً: تجاهل أسطوانة ساخنة باستمرار لأن حرارتها تحت الحد.\n\nرابعاً: تشغيل أرضي طويل والطائرة بظهرها إلى الريح."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: إعادة الغطاء العلوي دون التأكد من اتجاه الموانع.\n\nثانياً: استبدال مانع ممزق بمادة غير معتمدة لأنها متاحة.\n\nثالثاً: تجاهل أسطوانة ساخنة باستمرار لأن حرارتها تحت الحد.\n\nرابعاً: تشغيل أرضي طويل والطائرة بظهرها إلى الريح.",
+   "text_en": "First: reinstalling the upper cowling without checking the direction of the seals.\n\nSecond: replacing a torn seal with an unapproved material because it is at hand.\n\nThird: ignoring a cylinder that is consistently hot because its temperature is below the limit.\n\nFourth: a long ground run with the airplane's tail to the wind."
   },
   {
    "type": "check",
    "q_ar": "لماذا يُعد مانع تسرب منثنٍ إلى الخارج أسوأ من كونه مجرد قطعة غير مرتبة؟",
-   "a_ar": "لأن ضغط الهواء فوق الأسطوانات يدفعه بعيداً عن الغطاء فيفتح فجوة، فيهرب الهواء دون أن يمر بالزعانف وترتفع حرارة الأسطوانات القريبة."
+   "q_en": "Why is a seal folded outward worse than just an untidy part?",
+   "a_ar": "لأن ضغط الهواء فوق الأسطوانات يدفعه بعيداً عن الغطاء فيفتح فجوة، فيهرب الهواء دون أن يمر بالزعانف وترتفع حرارة الأسطوانات القريبة.",
+   "a_en": "Because the air pressure above the cylinders pushes it away from the cowling and opens a gap, so the air escapes without passing through the fins, and the temperature of the nearby cylinders rises."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التبريد في 172S بفرق الضغط: هواء يدخل من الأمام، وتحبسه الحواجز وموانعها فوق الأسطوانات، ثم يُدفع عبر الزعانف إلى أسفل ويخرج من مؤخرة الغطاء. موانع التسرب تنثني نحو جهة الضغط العالي، والحواجز بين الأسطوانات تلف الهواء حولها. افحص الحواجز والموانع والغطاء ومثبتاته، واقرأ حرارة الأسطوانات والزيت كعلامة مبكرة."
+   "heading_en": "Summary",
+   "text": "التبريد في 172S بفرق الضغط: هواء يدخل من الأمام، وتحبسه الحواجز وموانعها فوق الأسطوانات، ثم يُدفع عبر الزعانف إلى أسفل ويخرج من مؤخرة الغطاء. موانع التسرب تنثني نحو جهة الضغط العالي، والحواجز بين الأسطوانات تلف الهواء حولها. افحص الحواجز والموانع والغطاء ومثبتاته، واقرأ حرارة الأسطوانات والزيت كعلامة مبكرة.",
+   "text_en": "Cooling in the 172S is pressure cooling: air enters at the front, the baffles and their seals trap it above the cylinders, then it is forced down through the fins and leaves at the rear of the cowling. The seals bend toward the high-pressure side, and the baffles between the cylinders wrap the air around them. Inspect the baffles, the seals, the cowling and its fasteners, and read cylinder and oil temperatures as an early sign."
   }
  ],
- "key_terms": ["pressure_cooling", "cooling_baffle", "baffle_seal", "cooling_fins", "cowl_flaps", "cowling", "cylinder", "cylinder_head_temperature", "oil_cooler", "detonation", "engine_indication_system"],
- "facts_used": ["engine.model", "oil.temp_max_f"],
- "parts": ["cowling_baffling", "intercylinder_baffle", "cylinder_assembly", "oil_cooler", "engine_io360", "induction_air_filter"],
- "cockpit": ["eis_strip"],
+ "key_terms": [
+  "pressure_cooling",
+  "cooling_baffle",
+  "baffle_seal",
+  "cooling_fins",
+  "cowl_flaps",
+  "cowling",
+  "cylinder",
+  "cylinder_head_temperature",
+  "oil_cooler",
+  "detonation",
+  "engine_indication_system"
+ ],
+ "facts_used": [
+  "engine.model",
+  "oil.temp_max_f"
+ ],
+ "parts": [
+  "cowling_baffling",
+  "intercylinder_baffle",
+  "cylinder_assembly",
+  "oil_cooler",
+  "engine_io360",
+  "induction_air_filter"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ما الذي يدفع الهواء عبر زعانف الأسطوانات في التبريد بفرق الضغط؟",
+   "q_en": "What forces the air through the cylinder fins in pressure cooling?",
    "choices_ar": [
     "مروحة تبريد صغيرة خلف المحرك",
     "حرارة الأسطوانات التي تسحب الهواء إليها",
     "عادم المحرك الذي يسحب الهواء من الأسفل",
     "فرق الضغط بين المنطقة فوق الأسطوانات والمنطقة تحتها"
    ],
+   "choices_en": [
+    "A small cooling fan behind the engine",
+    "The heat of the cylinders, which draws the air toward them",
+    "The engine exhaust, which draws the air from below",
+    "The pressure difference between the area above the cylinders and the area below them"
+   ],
    "answer": 3,
-   "explain_ar": "الحواجز وموانعها تحبس الهواء الداخل فوق الأسطوانات فيرتفع ضغطه، والمنطقة السفلية أقل ضغطاً، فيندفع الهواء عبر الزعانف."
+   "explain_ar": "الحواجز وموانعها تحبس الهواء الداخل فوق الأسطوانات فيرتفع ضغطه، والمنطقة السفلية أقل ضغطاً، فيندفع الهواء عبر الزعانف.",
+   "explain_en": "The baffles and their seals trap the incoming air above the cylinders, so its pressure rises, and the lower area is at lower pressure, so the air rushes through the fins."
   },
   {
    "q_ar": "إلى أي جهة يجب أن ينثني مانع تسرب الحاجز؟",
+   "q_en": "Which way must a baffle seal bend?",
    "choices_ar": [
     "نحو جهة الضغط العالي، فيضغطه الهواء على الغطاء",
     "نحو جهة الضغط المنخفض حتى يمر الهواء بسهولة",
     "إلى أي جهة ما دام يلامس الغطاء",
     "إلى الأسفل نحو الأسطوانات"
    ],
+   "choices_en": [
+    "Toward the high-pressure side, so the air presses it against the cowling",
+    "Toward the low-pressure side, so the air passes easily",
+    "Either way, as long as it touches the cowling",
+    "Downward, toward the cylinders"
+   ],
    "answer": 0,
-   "explain_ar": "الضغط العالي يدفع المانع المنثني نحوه على الغطاء فيزيد الإحكام. أما المنثني إلى الخارج فيُدفع بعيداً فتنفتح فجوة."
+   "explain_ar": "الضغط العالي يدفع المانع المنثني نحوه على الغطاء فيزيد الإحكام. أما المنثني إلى الخارج فيُدفع بعيداً فتنفتح فجوة.",
+   "explain_en": "The high pressure pushes a seal bent toward it against the cowling, which improves the seal. A seal bent outward is pushed away, so a gap opens."
   },
   {
    "q_ar": "أسطوانة واحدة أسخن من أخواتها باستمرار بعد فحص دوري. ما أول ما تفحصه؟",
+   "q_en": "After a routine inspection, one cylinder is consistently hotter than the others. What do you inspect first?",
    "choices_ar": [
     "درجة الوقود في الخزانين",
     "الحواجز وموانع التسرب حول تلك الأسطوانة",
     "ضغط الإطارات",
     "شحن البطارية"
    ],
+   "choices_en": [
+    "The fuel grade in both tanks",
+    "The baffles and seals around that cylinder",
+    "The tire pressure",
+    "The battery charge"
+   ],
    "answer": 1,
-   "explain_ar": "خلل محلي في التبريد، كحاجز مفقود أو مانع منثنٍ، يؤثر في أسطوانة بعينها، والفحص الدوري يتضمن فك الغطاء وإعادته."
+   "explain_ar": "خلل محلي في التبريد، كحاجز مفقود أو مانع منثنٍ، يؤثر في أسطوانة بعينها، والفحص الدوري يتضمن فك الغطاء وإعادته.",
+   "explain_en": "A local cooling fault, such as a missing baffle or a folded seal, affects one particular cylinder, and a routine inspection includes removing and reinstalling the cowling."
   },
   {
    "q_ar": "لماذا يقل تبريد محرك 172S أثناء التشغيل الطويل على الأرض؟",
+   "q_en": "Why is the cooling of the 172S engine reduced during a long run on the ground?",
    "choices_ar": [
     "لأن الحواجز تُفتح تلقائياً على الأرض",
     "لأن الزيت لا يدور في المحرك على الأرض",
     "لأن التبريد يعتمد على سرعة الهواء الداخل، ولا توجد بوابات غطاء يفتحها الطيار",
     "لأن الوقود الغني يسخن المحرك"
    ],
+   "choices_en": [
+    "Because the baffles open automatically on the ground",
+    "Because the oil does not circulate in the engine on the ground",
+    "Because cooling depends on the speed of the incoming air, and there are no cowl flaps for the pilot to open",
+    "Because a rich mixture heats the engine"
+   ],
    "answer": 2,
-   "explain_ar": "الهواء الداخل يأتي من حركة الطائرة وتيار المروحة، وعلى الأرض يكون قليلاً، والخروج في 172S ثابت. لذلك يُراقب الحرارة وتُوجَّه الطائرة نحو الريح."
+   "explain_ar": "الهواء الداخل يأتي من حركة الطائرة وتيار المروحة، وعلى الأرض يكون قليلاً، والخروج في 172S ثابت. لذلك يُراقب الحرارة وتُوجَّه الطائرة نحو الريح.",
+   "explain_en": "The incoming air comes from the airplane's motion and the propeller slipstream, and on the ground there is little of it, while the exit on the 172S is fixed. That is why the temperatures are watched and the airplane is pointed into the wind."
   },
   {
    "q_ar": "ما الخطر الأكبر من مثبت غطاء محرك غير مقفل؟",
+   "q_en": "What is the greatest danger of an engine cowling fastener that is not locked?",
    "choices_ar": [
     "ارتفاع استهلاك الوقود قليلاً",
     "ضجيج أعلى في المقصورة",
     "تلف طلاء الغطاء",
     "انفتاح الغطاء أو انفصاله في الطيران فيضرب الزجاج أو الذيل ويضعف التبريد"
    ],
+   "choices_en": [
+    "A slight increase in fuel consumption",
+    "More noise in the cabin",
+    "Damage to the cowling's paint",
+    "The cowling opening or coming off in flight, striking the windshield or the tail and reducing cooling"
+   ],
    "answer": 3,
-   "explain_ar": "الغطاء المرتفع يغير تدفق الهواء والتبريد، وقد ينفصل فيصيب أجزاء أخرى. لذلك يُفحص كل مثبت باليد."
+   "explain_ar": "الغطاء المرتفع يغير تدفق الهواء والتبريد، وقد ينفصل فيصيب أجزاء أخرى. لذلك يُفحص كل مثبت باليد.",
+   "explain_en": "A lifted cowling changes the airflow and the cooling, and it may come off and hit other parts. That is why every fastener is checked by hand."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 6"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IPC", "loc": "Baffle and cooling figures"},
-  {"id": "P43D", "loc": "(d)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IPC",
+   "loc": "Baffle and cooling figures"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

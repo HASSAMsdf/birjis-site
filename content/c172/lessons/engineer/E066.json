@@ -6,7 +6,10 @@
  "order": 66,
  "title_ar": "الأسطوانات والمكابس والحلقات والصمامات",
  "title_en": "Cylinders, pistons, rings and valves (72-30)",
- "ata": ["72", "72-30"],
+ "ata": [
+  "72",
+  "72-30"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,53 +18,82 @@
   "أن يتتبع آلية فتح الصمامات من عمود الكامات إلى الصمام، ويشرح تراكب الصمامات.",
   "أن يربط الأعطال الشائعة في الأسطوانة بعلاماتها في الفحص الخارجي والانضغاط والمنظار ومؤشرات المحرك."
  ],
+ "objectives_en": [
+  "Describe the cylinder assembly: the barrel and the head, with the seats, guides and bushings it contains.",
+  "Explain the function of the piston, the compression rings and the oil control ring.",
+  "Trace the valve-operating mechanism from the camshaft to the valve, and explain valve overlap.",
+  "Relate common cylinder faults to their signs in the external inspection, the compression test, the borescope and the engine indications."
+ ],
  "summary_ar": "مجموعة الأسطوانة في محرك سيسنا 172S: البرميل والرأس، والمكبس وحلقاته، والصمامات وآلية تشغيلها وتراكبها، وأعطالها الشائعة كالصمام المحترق والعالق والحلقات المهترئة وضرر الاحتراق الانفجاري، وكيف يكشفها المهندس قبل خلع الأسطوانة.",
+ "summary_en": "The cylinder assembly of the Cessna 172S engine: the barrel and the head, the piston and its rings, the valves with their operating mechanism and overlap, and their common faults such as burned and sticking valves, worn rings and detonation damage, and how the engineer detects them before removing the cylinder.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "لاحظ طيار أن حرارة رأس إحدى الأسطوانات (Cylinder, ATA 72-30) أعلى من أخواتها في كل رحلة. في الهنجر أظهر اختبار الانضغاط تسرباً، وكشف المنظار حافة صمام العادم غير منتظمة. الأسطوانة هي المكان الذي تتحول فيه حرارة الاحتراق إلى قوة، وهي أيضاً أكثر أجزاء المحرك تعرضاً للحرارة والاهتراء. من يفهم أجزاءها يقرأ علاماتها مبكراً، قبل أن يتحول صمام متسرب إلى صمام مكسور."
+   "heading_en": "Why it matters",
+   "text": "لاحظ طيار أن حرارة رأس إحدى الأسطوانات (Cylinder, ATA 72-30) أعلى من أخواتها في كل رحلة. في الهنجر أظهر اختبار الانضغاط تسرباً، وكشف المنظار حافة صمام العادم غير منتظمة. الأسطوانة هي المكان الذي تتحول فيه حرارة الاحتراق إلى قوة، وهي أيضاً أكثر أجزاء المحرك تعرضاً للحرارة والاهتراء. من يفهم أجزاءها يقرأ علاماتها مبكراً، قبل أن يتحول صمام متسرب إلى صمام مكسور.",
+   "text_en": "A pilot noticed that the head temperature of one cylinder (ATA 72-30) was higher than the others on every flight. In the hangar, the compression test showed a leak, and the borescope revealed an irregular exhaust valve edge. The cylinder is where the heat of combustion is turned into power, and it is also the part of the engine most exposed to heat and wear. Whoever understands its parts reads its signs early, before a leaking valve becomes a broken valve."
   },
   {
    "type": "text",
    "heading": "مجموعة الأسطوانة",
-   "text": "يشرح كتاب محرك الطائرة في فصله الأول بناء الأسطوانة. في المحرك {{fact:engine.cylinders}} أسطوانات، لكل منها جزءان رئيسيان: برميل فولاذي بزعانف تبريد يتحرك فيه المكبس (Piston)، ورأس من سبيكة ألمنيوم مثبت على البرميل بإحكام. في الرأس غرفة الاحتراق، وفتحتا السحب والعادم، ومقعد الصمام (Valve seat, ATA 72) ودليل الصمام (Valve guide, ATA 72) لكل صمام، وجلبتان لشمعات الإشعال؛ فعدد الشمعات في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}. وتُثبت الأسطوانة على علبة المرفق بمسامير ملولبة وصواميل تُشد بترتيب وعزم يحددهما الصانع.\n\nويذكر الكتاب أن بعض البراميل تُصنع أضيق قليلاً قرب الرأس، لأن الطرف الأسخن يتمدد أكثر، فيستقيم الجدار عند حرارة التشغيل. وقد يُقسّى سطح البرميل أو يُطلى بطبقة مقاومة للاهتراء، ونوعه يحدد نوع الحلقات المسموح؛ فاعرفه من علاماته ووثائق الصانع."
+   "heading_en": "The cylinder assembly",
+   "text": "يشرح كتاب محرك الطائرة في فصله الأول بناء الأسطوانة. في المحرك {{fact:engine.cylinders}} أسطوانات، لكل منها جزءان رئيسيان: برميل فولاذي بزعانف تبريد يتحرك فيه المكبس (Piston)، ورأس من سبيكة ألمنيوم مثبت على البرميل بإحكام. في الرأس غرفة الاحتراق، وفتحتا السحب والعادم، ومقعد الصمام (Valve seat, ATA 72) ودليل الصمام (Valve guide, ATA 72) لكل صمام، وجلبتان لشمعات الإشعال؛ فعدد الشمعات في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}. وتُثبت الأسطوانة على علبة المرفق بمسامير ملولبة وصواميل تُشد بترتيب وعزم يحددهما الصانع.\n\nويذكر الكتاب أن بعض البراميل تُصنع أضيق قليلاً قرب الرأس، لأن الطرف الأسخن يتمدد أكثر، فيستقيم الجدار عند حرارة التشغيل. وقد يُقسّى سطح البرميل أو يُطلى بطبقة مقاومة للاهتراء، ونوعه يحدد نوع الحلقات المسموح؛ فاعرفه من علاماته ووثائق الصانع.",
+   "text_en": "The first chapter of the Powerplant Handbook explains how the cylinder is built. The engine has {{fact:engine.cylinders}} cylinders, each with two main parts: a steel barrel with cooling fins in which the piston moves, and an aluminum alloy head tightly attached to the barrel. The head contains the combustion chamber, the intake and exhaust ports, a valve seat (ATA 72) and a valve guide (ATA 72) for each valve, and two spark plug bushings; the number of spark plugs in each cylinder is {{fact:ignition.plugs_per_cylinder}}. The cylinder is attached to the crankcase by studs and nuts that are tightened in a sequence and to a torque the manufacturer specifies.\n\nThe Handbook notes that some barrels are made slightly narrower near the head, because the hotter end expands more, so the wall becomes straight at operating temperature. The barrel surface may also be hardened or plated with a wear-resistant coating, and its type determines which rings are allowed; identify it from its markings and the manufacturer's documents."
   },
   {
    "type": "text",
    "heading": "المكبس والحلقات",
-   "text": "المكبس من سبيكة ألمنيوم، ويتصل بذراع التوصيل بمسمار المكبس (Piston pin, ATA 72) الذي يمر عبر جانبيه. في جانب المكبس أخاديد للحلقات. حلقات الانضغاط (Compression ring, ATA 72) في الأعلى تمنع غازات الاحتراق من التسرب إلى علبة المرفق. وحلقة التحكم بالزيت (Oil control ring, ATA 72) تحتها تنظم طبقة الزيت على جدار الأسطوانة، فيبقى مزيتاً دون أن يصعد الزيت إلى غرفة الاحتراق فيحترق. والحلقات تنقل أيضاً جزءاً كبيراً من حرارة المكبس إلى الجدار ثم إلى هواء التبريد. عدد الحلقات وأنواعها وخلوصاتها في وثائق الصانع، ولا ينشرها هذا الدرس."
+   "heading_en": "The piston and the rings",
+   "text": "المكبس من سبيكة ألمنيوم، ويتصل بذراع التوصيل بمسمار المكبس (Piston pin, ATA 72) الذي يمر عبر جانبيه. في جانب المكبس أخاديد للحلقات. حلقات الانضغاط (Compression ring, ATA 72) في الأعلى تمنع غازات الاحتراق من التسرب إلى علبة المرفق. وحلقة التحكم بالزيت (Oil control ring, ATA 72) تحتها تنظم طبقة الزيت على جدار الأسطوانة، فيبقى مزيتاً دون أن يصعد الزيت إلى غرفة الاحتراق فيحترق. والحلقات تنقل أيضاً جزءاً كبيراً من حرارة المكبس إلى الجدار ثم إلى هواء التبريد. عدد الحلقات وأنواعها وخلوصاتها في وثائق الصانع، ولا ينشرها هذا الدرس.",
+   "text_en": "The piston is made of aluminum alloy and is connected to the connecting rod by a piston pin (ATA 72) that passes through both of its sides. The side of the piston has grooves for the rings. The compression rings (ATA 72) at the top keep the combustion gases from leaking into the crankcase. The oil control ring (ATA 72) below them regulates the oil film on the cylinder wall, so the wall stays lubricated without the oil rising into the combustion chamber and burning. The rings also carry a large share of the piston's heat to the wall and then to the cooling air. The number of rings, their types and their clearances are in the manufacturer's documents, and this lesson does not publish them."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأسطوانة والمكبس والحلقات والصمامات وذراع التوصيل",
-   "parts": ["cylinder_assembly", "piston_rings", "valves", "connecting_rod", "rocker_box_cover"],
+   "label_en": "Show on the airplane: the cylinder, the piston, the rings, the valves and the connecting rod",
+   "parts": [
+    "cylinder_assembly",
+    "piston_rings",
+    "valves",
+    "connecting_rod",
+    "rocker_box_cover"
+   ],
    "mode": "cutaway"
   },
   {
    "type": "text",
    "heading": "الصمامات وآليتها",
-   "text": "في كل أسطوانة صمامان: صمام السحب يُدخل خليط الوقود والهواء، وصمام العادم يُخرج الغازات المحترقة. يفتحهما عمود الكامات عبر الرافعة الهيدروليكية، ثم قضيب دفع الصمام (Pushrod, ATA 72) الذي يمر في أنبوب واقٍ، ثم الذراع المتأرجحة (Rocker arm, ATA 72) داخل صندوق الأذرع في الرأس، ويغلق كل صمام نابضاه. صمام العادم أسخن أجزاء الأسطوانة لأنه في مسار الغازات الحارة، ويتخلص من حرارته عبر مقعده ودليله، فحالتهما مهمة لعمره.\n\nوفي نهاية شوط العادم وبداية شوط السحب يبقى الصمامان مفتوحين معاً لحظة قصيرة، وهذا تراكب الصمامات (Valve overlap, ATA 72)، ويساعد على طرد الغازات المحترقة وإدخال الشحنة الجديدة."
+   "heading_en": "The valves and their mechanism",
+   "text": "في كل أسطوانة صمامان: صمام السحب يُدخل خليط الوقود والهواء، وصمام العادم يُخرج الغازات المحترقة. يفتحهما عمود الكامات عبر الرافعة الهيدروليكية، ثم قضيب دفع الصمام (Pushrod, ATA 72) الذي يمر في أنبوب واقٍ، ثم الذراع المتأرجحة (Rocker arm, ATA 72) داخل صندوق الأذرع في الرأس، ويغلق كل صمام نابضاه. صمام العادم أسخن أجزاء الأسطوانة لأنه في مسار الغازات الحارة، ويتخلص من حرارته عبر مقعده ودليله، فحالتهما مهمة لعمره.\n\nوفي نهاية شوط العادم وبداية شوط السحب يبقى الصمامان مفتوحين معاً لحظة قصيرة، وهذا تراكب الصمامات (Valve overlap, ATA 72)، ويساعد على طرد الغازات المحترقة وإدخال الشحنة الجديدة.",
+   "text_en": "Each cylinder has two valves: the intake valve lets in the fuel-air mixture, and the exhaust valve lets out the burned gases. The camshaft opens them through the hydraulic lifter, then the pushrod (ATA 72), which runs inside a protective shroud tube, then the rocker arm (ATA 72) inside the rocker box in the head, and each valve is closed by its two springs. The exhaust valve is the hottest part of the cylinder because it sits in the path of the hot gases, and it gets rid of its heat through its seat and its guide, so their condition matters to its life.\n\nAt the end of the exhaust stroke and the start of the intake stroke, both valves stay open together for a short moment. This is valve overlap (ATA 72), and it helps to expel the burned gases and bring in the fresh charge."
   },
   {
    "type": "diagram",
    "diagram": "four_stroke_cycle",
-   "caption": "الأشواط الأربعة وتوقيت الصمامين، ومنها لحظة التراكب بين شوطي العادم والسحب."
+   "caption": "الأشواط الأربعة وتوقيت الصمامين، ومنها لحظة التراكب بين شوطي العادم والسحب.",
+   "caption_en": "The four strokes and the timing of the two valves, including the moment of overlap between the exhaust and intake strokes."
   },
   {
    "type": "text",
    "heading": "أعطال شائعة وأين تظهر",
-   "text": "صمام عادم متسرب أو محترق: في اختبار الانضغاط التفاضلي (Differential compression test, ATA 72) يُسمع الهواء من أنبوب العادم، وفي المنظار الداخلي (Borescope, ATA 20) تظهر حافة غير منتظمة أو لون غير متساوٍ.\n\nصمام عالق في دليله: خشونة في التشغيل، خصوصاً مع محرك بارد، وقد يصل الأمر إلى ثني قضيب الدفع. ولصانع المحرك تعليمات لفحص هذه الحالة.\n\nحلقات مهترئة أو عالقة: استهلاك زيت مرتفع، وتسرب في الاختبار يُسمع من فتحة تهوية علبة المرفق.\n\nضرر الاحتراق الانفجاري (Detonation) أو الاشتعال المسبق: مكبس محروق أو حواف مكسورة بين أخاديد الحلقات، غالباً بعد تشغيل بخليط فقير جداً أو حرارة عالية أو وقود غير صحيح.\n\nشقوق الرأس: بين مقعدي الصمامين، وحول جلبة الشمعة، وعند فتحة العادم، مع آثار سوداء عند التقاء الرأس بالبرميل. وتفاصيل الاختبار والمنظار في الدرسين E067 وE068."
+   "heading_en": "Common faults and where they show",
+   "text": "صمام عادم متسرب أو محترق: في اختبار الانضغاط التفاضلي (Differential compression test, ATA 72) يُسمع الهواء من أنبوب العادم، وفي المنظار الداخلي (Borescope, ATA 20) تظهر حافة غير منتظمة أو لون غير متساوٍ.\n\nصمام عالق في دليله: خشونة في التشغيل، خصوصاً مع محرك بارد، وقد يصل الأمر إلى ثني قضيب الدفع. ولصانع المحرك تعليمات لفحص هذه الحالة.\n\nحلقات مهترئة أو عالقة: استهلاك زيت مرتفع، وتسرب في الاختبار يُسمع من فتحة تهوية علبة المرفق.\n\nضرر الاحتراق الانفجاري (Detonation) أو الاشتعال المسبق: مكبس محروق أو حواف مكسورة بين أخاديد الحلقات، غالباً بعد تشغيل بخليط فقير جداً أو حرارة عالية أو وقود غير صحيح.\n\nشقوق الرأس: بين مقعدي الصمامين، وحول جلبة الشمعة، وعند فتحة العادم، مع آثار سوداء عند التقاء الرأس بالبرميل. وتفاصيل الاختبار والمنظار في الدرسين E067 وE068.",
+   "text_en": "A leaking or burned exhaust valve: in the differential compression test (ATA 72) the air is heard at the exhaust pipe, and the borescope (ATA 20) shows an irregular edge or uneven color.\n\nA valve sticking in its guide: rough running, especially with a cold engine, which may go as far as a bent pushrod. The engine manufacturer has instructions for inspecting this condition.\n\nWorn or stuck rings: high oil consumption, and a leak in the test that is heard at the crankcase breather.\n\nDamage from detonation or preignition: a burned piston or broken lands between the ring grooves, usually after running with a very lean mixture, high temperature or the wrong fuel.\n\nHead cracks: between the two valve seats, around the spark plug bushing and at the exhaust port, with black traces where the head meets the barrel. The details of the test and the borescope are in lessons E067 and E068."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: حرارة رؤوس الأسطوانات وغازات العادم في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: cylinder head temperatures and exhaust gas temperatures on the engine indication strip",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
    "title": "ما يفحصه المهندس قبل خلع أسطوانة",
+   "title_en": "What the engineer inspects before removing a cylinder",
    "items": [
     "قارن حرارة رأس الأسطوانة (Cylinder head temperature) وحرارة غازات العادم بين الأسطوانات في سجلات الرحلات إن توفرت؛ الأسطوانة المختلفة تستحق النظر.",
     "افحص زعانف الرأس والبرميل: الشقوق، والكسر، وآثار الاحتكاك بالحواجز.",
@@ -69,92 +101,192 @@
     "افحص حواجز التبريد بين الأسطوانات؛ حاجز مفقود يرفع حرارة أسطوانة واحدة.",
     "عند الشك نفّذ اختبار الانضغاط التفاضلي والمنظار الداخلي حسب تعليمات الصانع قبل قرار الخلع.",
     "بعد تركيب أسطوانة أو حلقات جديدة اتبع إجراء التشغيل الأولي الذي يحدده الصانع لتستقر الحلقات."
+   ],
+   "items_en": [
+    "Compare cylinder head temperature and exhaust gas temperature between the cylinders in the flight records, if available; a cylinder that differs deserves a look.",
+    "Inspect the head and barrel fins: cracks, breaks and signs of rubbing against the baffles.",
+    "Look for traces of exhaust or oil where the head meets the barrel, and at the pushrod shroud tubes, the rocker box cover and the intake tube.",
+    "Inspect the cooling baffles between the cylinders; a missing baffle raises the temperature of a single cylinder.",
+    "When in doubt, perform the differential compression test and a borescope inspection according to the manufacturer's instructions before deciding to remove the cylinder.",
+    "After installing a new cylinder or new rings, follow the break-in procedure the manufacturer specifies so that the rings seat."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حرارة ومروحة وعزوم",
-   "text": "رؤوس الأسطوانات وأنابيب العادم تبقى ساخنة مدة بعد إطفاء المحرك. وعند العمل على الأسطوانات وتدوير المروحة اعتبرها قادرة على الدوران، وتأكد من تأريض المغانيط. وخلع الأسطوانة وتركيبها عمل له إجراء وترتيب شد وعزوم في دليل الصانع؛ صامولة غير مشدودة صحيحاً قد تفصل الأسطوانة عن علبة المرفق في الجو. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة."
+   "title_en": "Heat, propeller and torque",
+   "text": "رؤوس الأسطوانات وأنابيب العادم تبقى ساخنة مدة بعد إطفاء المحرك. وعند العمل على الأسطوانات وتدوير المروحة اعتبرها قادرة على الدوران، وتأكد من تأريض المغانيط. وخلع الأسطوانة وتركيبها عمل له إجراء وترتيب شد وعزوم في دليل الصانع؛ صامولة غير مشدودة صحيحاً قد تفصل الأسطوانة عن علبة المرفق في الجو. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
+   "text_en": "The cylinder heads and the exhaust pipes stay hot for some time after the engine is shut down. When working on the cylinders and turning the propeller, treat it as able to turn, and make sure the magnetos are grounded. Removing and installing a cylinder is work with a procedure, a tightening sequence and torque values in the manufacturer's manual; a nut that is not tightened correctly can separate the cylinder from the crankcase in flight. This lesson is for educational use; follow the manufacturer's approved documents."
   },
   {
    "type": "check",
    "q_ar": "في اختبار الانضغاط سمع الفني الهواء يخرج من أنبوب العادم. ما الجزء المشتبه فيه، وما الخطوة التالية؟",
-   "a_ar": "صمام العادم أو مقعده. الخطوة التالية فحص الأسطوانة بالمنظار الداخلي ومقارنة النتيجة بتعليمات الصانع قبل أي قرار بالخلع."
+   "q_en": "During a compression test, the technician heard air coming out of the exhaust pipe. Which part is suspected, and what is the next step?",
+   "a_ar": "صمام العادم أو مقعده. الخطوة التالية فحص الأسطوانة بالمنظار الداخلي ومقارنة النتيجة بتعليمات الصانع قبل أي قرار بالخلع.",
+   "a_en": "The exhaust valve or its seat. The next step is to inspect the cylinder with a borescope and compare the result with the manufacturer's instructions before any decision to remove it."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الأسطوانة برميل فولاذي ورأس ألمنيوم فيه الصمامات والشمعات. المكبس وحلقاته يحبسان الضغط ويضبطان الزيت وينقلان الحرارة، والصمامات تُفتح بآلية من عمود الكامات وتتراكب لحظة بين العادم والسحب. اقرأ علامات الأعطال في الحرارة والتسربات والانضغاط والمنظار، وخذ كل حد وعزم من الصانع."
+   "heading_en": "Summary",
+   "text": "الأسطوانة برميل فولاذي ورأس ألمنيوم فيه الصمامات والشمعات. المكبس وحلقاته يحبسان الضغط ويضبطان الزيت وينقلان الحرارة، والصمامات تُفتح بآلية من عمود الكامات وتتراكب لحظة بين العادم والسحب. اقرأ علامات الأعطال في الحرارة والتسربات والانضغاط والمنظار، وخذ كل حد وعزم من الصانع.",
+   "text_en": "The cylinder is a steel barrel and an aluminum head that holds the valves and the spark plugs. The piston and its rings hold the pressure, control the oil and carry the heat away, and the valves are opened by a mechanism driven by the camshaft and overlap for a moment between exhaust and intake. Read the signs of faults in temperatures, leaks, compression and the borescope, and take every limit and torque value from the manufacturer."
   }
  ],
- "key_terms": ["cylinder", "piston", "piston_pin", "compression_ring", "oil_control_ring", "valve_seat", "valve_guide", "pushrod", "rocker_arm", "valve_overlap", "detonation", "differential_compression_test", "borescope"],
- "facts_used": ["engine.cylinders", "ignition.plugs_per_cylinder"],
- "parts": ["cylinder_assembly", "piston_rings", "valves", "connecting_rod", "rocker_box_cover", "intake_pipe", "spark_plug", "fuel_injection_nozzle", "intercylinder_baffle", "exhaust_riser"],
- "cockpit": ["eis_strip", "egt"],
+ "key_terms": [
+  "cylinder",
+  "piston",
+  "piston_pin",
+  "compression_ring",
+  "oil_control_ring",
+  "valve_seat",
+  "valve_guide",
+  "pushrod",
+  "rocker_arm",
+  "valve_overlap",
+  "detonation",
+  "differential_compression_test",
+  "borescope"
+ ],
+ "facts_used": [
+  "engine.cylinders",
+  "ignition.plugs_per_cylinder"
+ ],
+ "parts": [
+  "cylinder_assembly",
+  "piston_rings",
+  "valves",
+  "connecting_rod",
+  "rocker_box_cover",
+  "intake_pipe",
+  "spark_plug",
+  "fuel_injection_nozzle",
+  "intercylinder_baffle",
+  "exhaust_riser"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "egt"
+ ],
  "quiz": [
   {
    "q_ar": "ما وظيفة حلقة التحكم بالزيت؟",
+   "q_en": "What is the function of the oil control ring?",
    "choices_ar": [
     "منع غازات الاحتراق من التسرب إلى علبة المرفق",
     "تنظيم طبقة الزيت على جدار الأسطوانة حتى لا يصعد الزيت إلى غرفة الاحتراق",
     "تثبيت المكبس بذراع التوصيل",
     "تبريد صمام العادم"
    ],
+   "choices_en": [
+    "Keeping combustion gases from leaking into the crankcase",
+    "Regulating the oil film on the cylinder wall so that oil does not rise into the combustion chamber",
+    "Attaching the piston to the connecting rod",
+    "Cooling the exhaust valve"
+   ],
    "answer": 1,
-   "explain_ar": "حلقات الانضغاط تحبس الغازات، وحلقة التحكم بالزيت تضبط الزيت على الجدار. مسمار المكبس هو ما يصل المكبس بذراع التوصيل."
+   "explain_ar": "حلقات الانضغاط تحبس الغازات، وحلقة التحكم بالزيت تضبط الزيت على الجدار. مسمار المكبس هو ما يصل المكبس بذراع التوصيل.",
+   "explain_en": "The compression rings hold in the gases, and the oil control ring controls the oil on the wall. The piston pin is what connects the piston to the connecting rod."
   },
   {
    "q_ar": "لماذا يُعد صمام العادم أسخن أجزاء الأسطوانة؟",
+   "q_en": "Why is the exhaust valve considered the hottest part of the cylinder?",
    "choices_ar": [
     "لأنه في مسار الغازات المحترقة الحارة عند خروجها",
     "لأنه مصنوع من الألمنيوم",
     "لأنه لا يُغلق أبداً",
     "لأن الوقود يُحقن عليه مباشرة"
    ],
+   "choices_en": [
+    "Because it is in the path of the hot burned gases as they leave",
+    "Because it is made of aluminum",
+    "Because it never closes",
+    "Because fuel is injected directly onto it"
+   ],
    "answer": 0,
-   "explain_ar": "الغازات الخارجة تمر حول رأس الصمام وساقه، فيسخن أكثر من غيره، ويتخلص من حرارته عبر المقعد والدليل حين يُغلق."
+   "explain_ar": "الغازات الخارجة تمر حول رأس الصمام وساقه، فيسخن أكثر من غيره، ويتخلص من حرارته عبر المقعد والدليل حين يُغلق.",
+   "explain_en": "The outgoing gases pass around the valve head and stem, so it gets hotter than the other parts, and it gets rid of its heat through the seat and the guide when it closes."
   },
   {
    "q_ar": "ماذا يعني تراكب الصمامات؟",
+   "q_en": "What does valve overlap mean?",
    "choices_ar": [
     "فتح صمام السحب مرتين في كل دورة",
     "بقاء الصمامين مغلقين طوال شوطي السحب والعادم",
     "بقاء الصمامين مفتوحين معاً لحظة قصيرة بين شوط العادم وشوط السحب",
     "فتح صمام العادم قبل الاشتعال في شوط الانضغاط"
    ],
+   "choices_en": [
+    "Opening the intake valve twice in each cycle",
+    "Both valves staying closed throughout the intake and exhaust strokes",
+    "Both valves staying open together for a short moment between the exhaust stroke and the intake stroke",
+    "Opening the exhaust valve before ignition on the compression stroke"
+   ],
    "answer": 2,
-   "explain_ar": "التراكب لحظة يُفتح فيها صمام السحب قبل أن يُغلق صمام العادم تماماً، فيساعد تدفق الغازات الخارجة على سحب الشحنة الجديدة."
+   "explain_ar": "التراكب لحظة يُفتح فيها صمام السحب قبل أن يُغلق صمام العادم تماماً، فيساعد تدفق الغازات الخارجة على سحب الشحنة الجديدة.",
+   "explain_en": "Overlap is a moment in which the intake valve opens before the exhaust valve has fully closed, so the flow of the outgoing gases helps draw in the fresh charge."
   },
   {
    "q_ar": "في اختبار الانضغاط التفاضلي سُمع الهواء من فتحة تهوية علبة المرفق. ما المشتبه فيه؟",
+   "q_en": "During a differential compression test, air was heard at the crankcase breather. What is suspected?",
    "choices_ar": [
     "صمام السحب",
     "صمام العادم",
     "شمعة الإشعال",
     "الحلقات"
    ],
+   "choices_en": [
+    "The intake valve",
+    "The exhaust valve",
+    "The spark plug",
+    "The rings"
+   ],
    "answer": 3,
-   "explain_ar": "الهواء الذي يمر بين الحلقات والجدار يصل إلى علبة المرفق ويخرج من فتحة تهويتها. صوت السحب يشير إلى صمام السحب، وصوت العادم إلى صمام العادم."
+   "explain_ar": "الهواء الذي يمر بين الحلقات والجدار يصل إلى علبة المرفق ويخرج من فتحة تهويتها. صوت السحب يشير إلى صمام السحب، وصوت العادم إلى صمام العادم.",
+   "explain_en": "Air that passes between the rings and the wall reaches the crankcase and comes out of its breather. A sound at the intake points to the intake valve, and a sound at the exhaust to the exhaust valve."
   },
   {
    "q_ar": "مكبس وُجدت فيه حواف مكسورة بين أخاديد الحلقات وآثار احتراق. ما السبب المرجح؟",
+   "q_en": "A piston was found with broken lands between the ring grooves and signs of burning. What is the likely cause?",
    "choices_ar": [
     "احتراق انفجاري أو اشتعال مسبق، غالباً بخليط فقير جداً أو حرارة عالية أو وقود غير صحيح",
     "زيت أكثر من اللازم في الحوض",
     "ضغط منخفض في الإطارات",
     "غطاء صندوق الأذرع مرتخٍ"
    ],
+   "choices_en": [
+    "Detonation or preignition, usually from a very lean mixture, high temperature or the wrong fuel",
+    "Too much oil in the sump",
+    "Low tire pressure",
+    "A loose rocker box cover"
+   ],
    "answer": 0,
-   "explain_ar": "الاحتراق الانفجاري والاشتعال المسبق يرفعان الضغط والحرارة فجأة فيكسران حواف المكبس أو يحرقانه. الخيارات الأخرى لا تصنع هذا النوع من الضرر."
+   "explain_ar": "الاحتراق الانفجاري والاشتعال المسبق يرفعان الضغط والحرارة فجأة فيكسران حواف المكبس أو يحرقانه. الخيارات الأخرى لا تصنع هذا النوع من الضرر.",
+   "explain_en": "Detonation and preignition raise pressure and temperature suddenly, so they break the piston lands or burn the piston. The other choices do not cause this kind of damage."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 1"},
-  {"id": "IPC", "loc": "Cylinder, piston and valve train figures (ATA 72-30 grouping per the Birjis catalog)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "PP",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IPC",
+   "loc": "Cylinder, piston and valve train figures (ATA 72-30 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

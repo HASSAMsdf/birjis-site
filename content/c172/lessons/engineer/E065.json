@@ -6,7 +6,10 @@
  "order": 65,
  "title_ar": "علبة المرفق وعمود المرفق وعمود الكامات",
  "title_en": "Crankcase, crankshaft and camshaft (72-20)",
- "ata": ["72", "72-20"],
+ "ata": [
+  "72",
+  "72-20"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,53 +18,81 @@
   "أن يشرح كيف يدير عمود المرفق عمود الكامات، ولماذا بنصف سرعته، وكيف تُفتح الصمامات.",
   "أن يستدل على حالة هذه الأجزاء دون فتح المحرك، ويعرف متى يجب الرجوع إلى تعليمات الصانع."
  ],
+ "objectives_en": [
+  "Describe the crankcase, its functions and how it is assembled in an opposed engine.",
+  "List the parts of the crankshaft and its bearings, and explain how the counterweights work.",
+  "Explain how the crankshaft drives the camshaft, why at half its speed, and how the valves are opened.",
+  "Infer the condition of these parts without opening the engine, and know when you must refer to the manufacturer's instructions."
+ ],
  "summary_ar": "علبة المرفق وعمود المرفق وعمود الكامات في محرك سيسنا 172S: بناؤها ووظائفها، والمحامل والأثقال الموازنة، وإدارة الكامات بنصف سرعة المرفق، وما يضرها كالوقوف الطويل وارتطام المروحة، وكيف يستدل المهندس على حالتها دون فتح المحرك.",
+ "summary_en": "The crankcase, crankshaft and camshaft of the Cessna 172S engine: their construction and functions, the bearings and counterweights, the camshaft driven at half crankshaft speed, what harms them such as long periods of inactivity and propeller strikes, and how the engineer infers their condition without opening the engine.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد تغيير الزيت قطع فني غلاف المرشح وفرد عنصره، فوجد برادة لامعة دقيقة. من أين جاءت؟ قد تكون من عمود الكامات (Camshaft, ATA 72-20)، أو من محمل داخل علبة المرفق (Crankcase, ATA 72-20)، أو من مصدر أقل خطورة. لا يرى الفني داخل علبة المرفق دون فك المحرك، لذلك يحتاج أن يعرف ما فيها، وكيف يخبره الزيت والمرشح والتسربات بحالتها."
+   "heading_en": "Why it matters",
+   "text": "بعد تغيير الزيت قطع فني غلاف المرشح وفرد عنصره، فوجد برادة لامعة دقيقة. من أين جاءت؟ قد تكون من عمود الكامات (Camshaft, ATA 72-20)، أو من محمل داخل علبة المرفق (Crankcase, ATA 72-20)، أو من مصدر أقل خطورة. لا يرى الفني داخل علبة المرفق دون فك المحرك، لذلك يحتاج أن يعرف ما فيها، وكيف يخبره الزيت والمرشح والتسربات بحالتها.",
+   "text_en": "After an oil change, a technician cut open the filter can and spread out its element, and found fine, shiny metal particles. Where did they come from? They may be from the camshaft (ATA 72-20), from a bearing inside the crankcase (ATA 72-20), or from a less serious source. The technician cannot see inside the crankcase without taking the engine apart, so he needs to know what is in it, and how the oil, the filter and the leaks tell him its condition."
   },
   {
    "type": "text",
    "heading": "علبة المرفق",
-   "text": "يشرح كتاب محرك الطائرة في فصله الأول أن علبة المرفق أساس المحرك: تحمل عمود المرفق (Crankshaft, ATA 72-20) ومحامله وعمود الكامات، وتُثبت عليها الأسطوانات والملحقات، وتحفظ الزيت، وتنقل قوة دفع المروحة إلى قاعدة المحرك. في محرك {{fact:engine.model}} تتكون من نصفين من سبيكة ألمنيوم مصبوبة، يلتقيان على خط عمودي في منتصف المحرك، ويُشدّان بمسامير ملولبة وبراغي تمر عبر النصفين. وخلفها علبة الملحقات التي تحمل المغانيط ومضخة الزيت ومحرك عداد الدورات، وفي أسفلها حوض الزيت."
+   "heading_en": "The crankcase",
+   "text": "يشرح كتاب محرك الطائرة في فصله الأول أن علبة المرفق أساس المحرك: تحمل عمود المرفق (Crankshaft, ATA 72-20) ومحامله وعمود الكامات، وتُثبت عليها الأسطوانات والملحقات، وتحفظ الزيت، وتنقل قوة دفع المروحة إلى قاعدة المحرك. في محرك {{fact:engine.model}} تتكون من نصفين من سبيكة ألمنيوم مصبوبة، يلتقيان على خط عمودي في منتصف المحرك، ويُشدّان بمسامير ملولبة وبراغي تمر عبر النصفين. وخلفها علبة الملحقات التي تحمل المغانيط ومضخة الزيت ومحرك عداد الدورات، وفي أسفلها حوض الزيت.",
+   "text_en": "The first chapter of the Powerplant Handbook explains that the crankcase is the foundation of the engine: it carries the crankshaft (ATA 72-20), its bearings and the camshaft, the cylinders and the accessories are mounted on it, it holds the oil, and it transmits the propeller's thrust to the engine mount. In the {{fact:engine.model}} engine it consists of two halves of cast aluminum alloy that meet on a vertical line in the middle of the engine and are held together by studs and by through-bolts that pass through both halves. Behind it is the accessory housing, which carries the magnetos, the oil pump and the tachometer drive, and at its bottom is the oil sump."
   },
   {
    "type": "text",
    "heading": "عمود المرفق",
-   "text": "عمود المرفق يحوّل حركة المكابس الذهابية والإيابية إلى دوران. وهو قطعة واحدة من فولاذ سبائكي مطروق، فيه أعناق رئيسية تدور في المحامل الرئيسية (Main bearing) داخل علبة المرفق، ومرافق (Crankpin) تتصل بها أذرع التوصيل (Connecting rod)، وأذرع تصل بين الأعناق والمرافق، وأثقال موازنة (Counterweight) تقلل الاهتزاز بموازنة كتل المرافق وأذرع التوصيل.\n\nالمحامل الرئيسية محامل انزلاقية: صدفة فولاذية رقيقة مبطنة بمعدن محامل، يفصلها عن العنق غشاء زيت يدفعه ضغط مضخة الزيت. ولهذا يكفي انقطاع قصير للضغط ليتلفها. ويذكر كتاب محرك الطائرة أن بعض المحركات تستعمل أثقالاً موازنة ديناميكية تتأرجح لتخمد الاهتزاز الالتوائي؛ ونوع الأثقال في محركك يُعرف من كتالوج القطع. وفي مقدمة العمود شفة تُثبت عليها المروحة مباشرة."
+   "heading_en": "The crankshaft",
+   "text": "عمود المرفق يحوّل حركة المكابس الذهابية والإيابية إلى دوران. وهو قطعة واحدة من فولاذ سبائكي مطروق، فيه أعناق رئيسية تدور في المحامل الرئيسية (Main bearing) داخل علبة المرفق، ومرافق (Crankpin) تتصل بها أذرع التوصيل (Connecting rod)، وأذرع تصل بين الأعناق والمرافق، وأثقال موازنة (Counterweight) تقلل الاهتزاز بموازنة كتل المرافق وأذرع التوصيل.\n\nالمحامل الرئيسية محامل انزلاقية: صدفة فولاذية رقيقة مبطنة بمعدن محامل، يفصلها عن العنق غشاء زيت يدفعه ضغط مضخة الزيت. ولهذا يكفي انقطاع قصير للضغط ليتلفها. ويذكر كتاب محرك الطائرة أن بعض المحركات تستعمل أثقالاً موازنة ديناميكية تتأرجح لتخمد الاهتزاز الالتوائي؛ ونوع الأثقال في محركك يُعرف من كتالوج القطع. وفي مقدمة العمود شفة تُثبت عليها المروحة مباشرة.",
+   "text_en": "The crankshaft converts the back-and-forth motion of the pistons into rotation. It is a single piece of forged alloy steel, with main journals that turn in the main bearings inside the crankcase, crankpins to which the connecting rods attach, crank cheeks that join the journals to the crankpins, and counterweights that reduce vibration by balancing the masses of the crankpins and the connecting rods.\n\nThe main bearings are plain bearings: a thin steel shell lined with bearing metal, separated from the journal by an oil film driven by the oil pump's pressure. That is why a short loss of pressure is enough to damage them. The Powerplant Handbook notes that some engines use dynamic counterweights that swing to damp torsional vibration; the type of counterweights in your engine is found in the parts catalog. At the front of the shaft is a flange on which the propeller is mounted directly."
   },
   {
    "type": "text",
    "heading": "عمود الكامات",
-   "text": "عمود الكامات يفتح الصمامات في وقتها. يديره ترس على عمود المرفق بنصف سرعته، لأن كل صمام في المحرك رباعي الأشواط يُفتح مرة واحدة كل دورتين من عمود المرفق. على العمود نتوءات تسمى الكامات، كل منها يرفع رافعة صمام، فتدفع الرافعة قضيباً يحرك ذراعاً متأرجحة تفتح الصمام، ثم يغلقه نابضه.\n\nوفي محركات لايكومنغ المتقابلة يقع عمود الكامات فوق عمود المرفق، وتُستعمل رافعات هيدروليكية (Hydraulic lifter, ATA 72) يملؤها زيت المحرك فتلغي الخلوص في آلية الصمامات، وهذا قيد التحقق لطراز محركك."
+   "heading_en": "The camshaft",
+   "text": "عمود الكامات يفتح الصمامات في وقتها. يديره ترس على عمود المرفق بنصف سرعته، لأن كل صمام في المحرك رباعي الأشواط يُفتح مرة واحدة كل دورتين من عمود المرفق. على العمود نتوءات تسمى الكامات، كل منها يرفع رافعة صمام، فتدفع الرافعة قضيباً يحرك ذراعاً متأرجحة تفتح الصمام، ثم يغلقه نابضه.\n\nوفي محركات لايكومنغ المتقابلة يقع عمود الكامات فوق عمود المرفق، وتُستعمل رافعات هيدروليكية (Hydraulic lifter, ATA 72) يملؤها زيت المحرك فتلغي الخلوص في آلية الصمامات، وهذا قيد التحقق لطراز محركك.",
+   "text_en": "The camshaft opens the valves at the right time. It is driven by a gear on the crankshaft at half the crankshaft's speed, because in a four-stroke engine each valve opens once every two revolutions of the crankshaft. On the shaft are lobes called cams; each one lifts a valve lifter, the lifter pushes a pushrod that moves a rocker arm, which opens the valve, and then the valve's spring closes it.\n\nIn Lycoming opposed engines the camshaft sits above the crankshaft, and hydraulic lifters (ATA 72) are used; engine oil fills them and they take up the clearance in the valve train. This is still to be verified for your engine model."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: علبة المرفق وعمود المرفق وعمود الكامات وذراع التوصيل",
-   "parts": ["crankcase", "crankshaft", "camshaft", "connecting_rod"],
+   "label_en": "Show on the airplane: the crankcase, the crankshaft, the camshaft and a connecting rod",
+   "parts": [
+    "crankcase",
+    "crankshaft",
+    "camshaft",
+    "connecting_rod"
+   ],
    "mode": "cutaway"
   },
   {
    "type": "diagram",
    "diagram": "four_stroke_cycle",
-   "caption": "الدورة رباعية الأشواط: دورتان لعمود المرفق لكل دورة كاملة، فيدور عمود الكامات بنصف سرعته."
+   "caption": "الدورة رباعية الأشواط: دورتان لعمود المرفق لكل دورة كاملة، فيدور عمود الكامات بنصف سرعته.",
+   "caption_en": "The four-stroke cycle: two crankshaft revolutions for each complete cycle, so the camshaft turns at half the crankshaft's speed."
   },
   {
    "type": "text",
    "heading": "ما الذي يضر هذه الأجزاء؟",
-   "text": "التآكل من الوقوف الطويل: حين تقف الطائرة أسابيع يسيل الزيت عن الأجزاء العليا، وقد يتكثف الماء داخل علبة المرفق. فيبدأ صدأ دقيق على الكامات والرافعات، ثم يحدث تقشّر السطح (Spalling, ATA 32) حين يعود المحرك للعمل، فتظهر البرادة في المرشح. لهذا يهم الطيران المنتظم أو الحفظ الصحيح، كما في الدرس E024.\n\nارتطام المروحة (Prop strike, ATA 72): المروحة على شفة عمود المرفق، فارتطامها بجسم صلب أو توقفها المفاجئ يحمّل العمود وترس الكامات أحمالاً لم تُصمم لها. ولصانع المحرك تعليمات لفحصه بعد ارتطام المروحة، وقد تتطلب فكه؛ ارجع إلى النشرة الحالية ولا تحكم بالنظر.\n\nنقص التزييت أو الحرارة الزائدة: يتلف المحامل، فتنشأ برادة ويضعف ضغط الزيت."
+   "heading_en": "What harms these parts?",
+   "text": "التآكل من الوقوف الطويل: حين تقف الطائرة أسابيع يسيل الزيت عن الأجزاء العليا، وقد يتكثف الماء داخل علبة المرفق. فيبدأ صدأ دقيق على الكامات والرافعات، ثم يحدث تقشّر السطح (Spalling, ATA 32) حين يعود المحرك للعمل، فتظهر البرادة في المرشح. لهذا يهم الطيران المنتظم أو الحفظ الصحيح، كما في الدرس E024.\n\nارتطام المروحة (Prop strike, ATA 72): المروحة على شفة عمود المرفق، فارتطامها بجسم صلب أو توقفها المفاجئ يحمّل العمود وترس الكامات أحمالاً لم تُصمم لها. ولصانع المحرك تعليمات لفحصه بعد ارتطام المروحة، وقد تتطلب فكه؛ ارجع إلى النشرة الحالية ولا تحكم بالنظر.\n\nنقص التزييت أو الحرارة الزائدة: يتلف المحامل، فتنشأ برادة ويضعف ضغط الزيت.",
+   "text_en": "Corrosion from long periods of inactivity: when the airplane sits for weeks, the oil drains off the upper parts, and water may condense inside the crankcase. Fine rust starts on the cams and the lifters, then spalling (ATA 32) occurs when the engine returns to service, and metal particles appear in the filter. That is why regular flying or proper preservation matters, as in lesson E024.\n\nPropeller strike (ATA 72): the propeller is on the crankshaft flange, so its striking a solid object or stopping suddenly puts loads on the shaft and the camshaft gear that they were not designed for. The engine manufacturer has instructions for inspecting the engine after a propeller strike, and they may require disassembly; refer to the current bulletin and do not judge by eye.\n\nLack of lubrication or excessive heat: it damages the bearings, so metal particles form and oil pressure drops."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت في شريط مؤشرات المحرك، وهبوطه قد يكون أول إنذار لمشكلة في المحامل",
+   "label_en": "Show in the cockpit: oil pressure on the engine indication strip; a drop in it may be the first warning of a bearing problem",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
    "title": "ما يفعله المهندس دون فتح المحرك",
+   "title_en": "What the engineer does without opening the engine",
    "items": [
     "في كل تغيير زيت اقطع غلاف المرشح وافرد عنصره، وافحص مصفاة الشفط في الحوض، وسجّل ما تجد.",
     "إن وجدت برادة فلا تحكم بالنظر وحده: حدد نوعها وكميتها حسب تعليمات الصانع، واستعن بتحليل الزيت (Oil analysis, ATA 79).",
@@ -69,91 +100,185 @@
     "افحص علبة المرفق من الخارج: الشقوق قرب نقاط التثبيت بقاعدة المحرك وقواعد الأسطوانات، والتسرب على خط التقاء النصفين وحول البراغي العابرة.",
     "عند الحاجة قس حركة عمود المرفق الأمامية الخلفية وانحراف شفة المروحة بمقياس الساعة (Dial indicator, ATA 20)، وقارن بحدود الصانع.",
     "بعد أي ارتطام للمروحة أو توقف مفاجئ اتبع تعليمات الصانع قبل أي تشغيل."
+   ],
+   "items_en": [
+    "At every oil change, cut open the filter can and spread out its element, inspect the suction screen in the sump, and record what you find.",
+    "If you find metal particles, do not judge by eye alone: identify their type and quantity according to the manufacturer's instructions, and use oil analysis (ATA 79).",
+    "Follow the trend of oil consumption, oil pressure and oil temperature over the hours, not a single reading.",
+    "Inspect the crankcase from the outside: cracks near the engine mount attachment points and the cylinder bases, and leaks along the parting line of the two halves and around the through-bolts.",
+    "When needed, measure the crankshaft's fore-and-aft movement and the propeller flange runout with a dial indicator (ATA 20), and compare them with the manufacturer's limits.",
+    "After any propeller strike or sudden stoppage, follow the manufacturer's instructions before any engine run."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تختبر المحرك بتشغيله",
-   "text": "بعد ارتطام المروحة لا تشغّل المحرك «لترى هل يعمل». شق في عمود المرفق أو ترس مرتخٍ قد لا يظهر على الأرض، ثم يفشل في الجو. وفتح علبة المرفق وفحص عمود المرفق بالجسيمات المغناطيسية وقياس المحامل أعمال عَمرة تُجرى بدليل الصانع وفي ورشة مؤهلة. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة."
+   "title_en": "Do not test the engine by running it",
+   "text": "بعد ارتطام المروحة لا تشغّل المحرك «لترى هل يعمل». شق في عمود المرفق أو ترس مرتخٍ قد لا يظهر على الأرض، ثم يفشل في الجو. وفتح علبة المرفق وفحص عمود المرفق بالجسيمات المغناطيسية وقياس المحامل أعمال عَمرة تُجرى بدليل الصانع وفي ورشة مؤهلة. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
+   "text_en": "After a propeller strike, do not run the engine to see whether it works. A crack in the crankshaft or a loose gear may not show on the ground, and then fail in flight. Opening the crankcase, inspecting the crankshaft by magnetic particle inspection and measuring the bearings are overhaul work, done according to the manufacturer's manual and in a qualified shop. This lesson is for educational use; follow the manufacturer's approved documents."
   },
   {
    "type": "check",
    "q_ar": "طائرة وقفت ثلاثة أشهر بلا حفظ، ثم طارت، وفي أول تغيير زيت ظهرت برادة دقيقة. أي جزء يُشتبه فيه أولاً ولماذا؟",
-   "a_ar": "عمود الكامات والرافعات، لأنها في أعلى المحرك فيسيل عنها الزيت أثناء الوقوف وتصدأ، ثم يتقشر سطحها عند العمل. تُحدد البرادة حسب تعليمات الصانع ويُستعان بتحليل الزيت قبل القرار."
+   "q_en": "An airplane sat for three months without preservation, then flew, and at the first oil change fine metal particles appeared. Which part is suspected first, and why?",
+   "a_ar": "عمود الكامات والرافعات، لأنها في أعلى المحرك فيسيل عنها الزيت أثناء الوقوف وتصدأ، ثم يتقشر سطحها عند العمل. تُحدد البرادة حسب تعليمات الصانع ويُستعان بتحليل الزيت قبل القرار.",
+   "a_en": "The camshaft and the lifters, because they are at the top of the engine, so the oil drains off them while the airplane sits and they rust, and then their surface spalls once the engine runs. The particles are identified according to the manufacturer's instructions, and oil analysis is used before a decision is made."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "علبة المرفق تحمل عمود المرفق وعمود الكامات وتنقل دفع المروحة. عمود المرفق يدور على محامل انزلاقية يحميها ضغط الزيت، وعمود الكامات يدور بنصف سرعته ويفتح الصمامات. أعداؤها الوقوف الطويل وارتطام المروحة ونقص الزيت، والمهندس يقرأ حالتها من المرشح والزيت والتسربات، ويرجع إلى الصانع عند كل شك."
+   "heading_en": "Summary",
+   "text": "علبة المرفق تحمل عمود المرفق وعمود الكامات وتنقل دفع المروحة. عمود المرفق يدور على محامل انزلاقية يحميها ضغط الزيت، وعمود الكامات يدور بنصف سرعته ويفتح الصمامات. أعداؤها الوقوف الطويل وارتطام المروحة ونقص الزيت، والمهندس يقرأ حالتها من المرشح والزيت والتسربات، ويرجع إلى الصانع عند كل شك.",
+   "text_en": "The crankcase carries the crankshaft and the camshaft and transmits the propeller's thrust. The crankshaft turns on plain bearings protected by oil pressure, and the camshaft turns at half its speed and opens the valves. Their enemies are long periods of inactivity, propeller strikes and lack of oil, and the engineer reads their condition from the filter, the oil and the leaks, and refers to the manufacturer whenever in doubt."
   }
  ],
- "key_terms": ["crankcase", "crankshaft", "camshaft", "main_bearing", "crankpin", "counterweight", "connecting_rod", "hydraulic_lifter", "prop_strike", "oil_analysis", "spalling", "dial_indicator"],
- "facts_used": ["engine.model"],
- "parts": ["crankcase", "crankshaft", "camshaft", "connecting_rod", "accessory_housing", "tach_drive", "oil_filter", "oil_sump_screen", "propeller", "engine_io360"],
- "cockpit": ["eis_strip"],
+ "key_terms": [
+  "crankcase",
+  "crankshaft",
+  "camshaft",
+  "main_bearing",
+  "crankpin",
+  "counterweight",
+  "connecting_rod",
+  "hydraulic_lifter",
+  "prop_strike",
+  "oil_analysis",
+  "spalling",
+  "dial_indicator"
+ ],
+ "facts_used": [
+  "engine.model"
+ ],
+ "parts": [
+  "crankcase",
+  "crankshaft",
+  "camshaft",
+  "connecting_rod",
+  "accessory_housing",
+  "tach_drive",
+  "oil_filter",
+  "oil_sump_screen",
+  "propeller",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "بأي سرعة يدور عمود الكامات بالنسبة لعمود المرفق في المحرك رباعي الأشواط؟",
+   "q_en": "At what speed does the camshaft turn relative to the crankshaft in a four-stroke engine?",
    "choices_ar": [
     "بالسرعة نفسها",
     "بضعف السرعة",
     "بنصف السرعة",
     "بربع السرعة"
    ],
+   "choices_en": [
+    "At the same speed",
+    "At twice the speed",
+    "At half the speed",
+    "At a quarter of the speed"
+   ],
    "answer": 2,
-   "explain_ar": "كل صمام يُفتح مرة كل دورتين من عمود المرفق، فيكفي أن يدور عمود الكامات دورة واحدة كل دورتين."
+   "explain_ar": "كل صمام يُفتح مرة كل دورتين من عمود المرفق، فيكفي أن يدور عمود الكامات دورة واحدة كل دورتين.",
+   "explain_en": "Each valve opens once every two revolutions of the crankshaft, so it is enough for the camshaft to turn once every two revolutions."
   },
   {
    "q_ar": "لماذا يتعرض عمود الكامات في محركات لايكومنغ المتقابلة للصدأ إذا وقفت الطائرة طويلاً؟",
+   "q_en": "Why is the camshaft in Lycoming opposed engines prone to rust if the airplane sits for a long time?",
    "choices_ar": [
     "لأنه في أعلى علبة المرفق فيسيل عنه الزيت، وقد يتكثف الماء داخل المحرك",
     "لأنه مصنوع من الألمنيوم",
     "لأنه مكشوف للهواء الخارجي",
     "لأن المروحة تديره ببطء في الريح"
    ],
+   "choices_en": [
+    "Because it is at the top of the crankcase, so the oil drains off it, and water may condense inside the engine",
+    "Because it is made of aluminum",
+    "Because it is exposed to the outside air",
+    "Because the wind turns the propeller slowly"
+   ],
    "answer": 0,
-   "explain_ar": "الأجزاء العليا تفقد طبقة الزيت أولاً أثناء الوقوف، والرطوبة داخل المحرك تبدأ الصدأ. لذلك يُنصح بالطيران المنتظم أو الحفظ الصحيح."
+   "explain_ar": "الأجزاء العليا تفقد طبقة الزيت أولاً أثناء الوقوف، والرطوبة داخل المحرك تبدأ الصدأ. لذلك يُنصح بالطيران المنتظم أو الحفظ الصحيح.",
+   "explain_en": "The upper parts lose their oil film first while the airplane sits, and the moisture inside the engine starts the rust. That is why regular flying or proper preservation is recommended."
   },
   {
    "q_ar": "ارتطمت المروحة بحاجز أثناء الدرج، والمحرك يبدو يعمل بسلاسة. ما التصرف الصحيح؟",
+   "q_en": "The propeller struck a barrier while taxiing, and the engine seems to run smoothly. What is the correct action?",
    "choices_ar": [
     "تشغيل المحرك بقدرة عالية للتأكد",
     "استبدال المروحة فقط",
     "تسجيل الحادثة والاستمرار في الطيران",
     "اتباع تعليمات الصانع لفحص المحرك بعد ارتطام المروحة قبل أي طيران"
    ],
+   "choices_en": [
+    "Run the engine at high power to make sure",
+    "Replace only the propeller",
+    "Record the incident and continue flying",
+    "Follow the manufacturer's instructions for inspecting the engine after a propeller strike before any flight"
+   ],
    "answer": 3,
-   "explain_ar": "المروحة على شفة عمود المرفق، والضرر الداخلي قد لا يظهر في التشغيل الأرضي. تعليمات الصانع تحدد الفحص المطلوب، وقد يصل إلى الفك."
+   "explain_ar": "المروحة على شفة عمود المرفق، والضرر الداخلي قد لا يظهر في التشغيل الأرضي. تعليمات الصانع تحدد الفحص المطلوب، وقد يصل إلى الفك.",
+   "explain_en": "The propeller is on the crankshaft flange, and internal damage may not show in a ground run. The manufacturer's instructions define the required inspection, which may go as far as disassembly."
   },
   {
    "q_ar": "ما وظيفة الأثقال الموازنة على عمود المرفق؟",
+   "q_en": "What is the function of the counterweights on the crankshaft?",
    "choices_ar": [
     "تخزين الزيت للمحامل",
     "تقليل الاهتزاز بموازنة كتل المرافق وأذرع التوصيل",
     "رفع ضغط الانضغاط في الأسطوانات",
     "إدارة المغانيط"
    ],
+   "choices_en": [
+    "Storing oil for the bearings",
+    "Reducing vibration by balancing the masses of the crankpins and the connecting rods",
+    "Raising the compression pressure in the cylinders",
+    "Driving the magnetos"
+   ],
    "answer": 1,
-   "explain_ar": "الأثقال تقابل كتل الأجزاء الدوارة والمتحركة فتقلل الاهتزاز، وبعض المحركات تستعمل أثقالاً ديناميكية تخمد الاهتزاز الالتوائي أيضاً."
+   "explain_ar": "الأثقال تقابل كتل الأجزاء الدوارة والمتحركة فتقلل الاهتزاز، وبعض المحركات تستعمل أثقالاً ديناميكية تخمد الاهتزاز الالتوائي أيضاً.",
+   "explain_en": "The counterweights offset the masses of the rotating and moving parts and so reduce vibration, and some engines use dynamic counterweights that also damp torsional vibration."
   },
   {
    "q_ar": "وجدت برادة لامعة في عنصر مرشح الزيت. ما الخطوة الصحيحة؟",
+   "q_en": "You found shiny metal particles in the oil filter element. What is the correct step?",
    "choices_ar": [
     "تحديد نوعها وكميتها حسب تعليمات الصانع، والاستعانة بتحليل الزيت قبل الحكم",
     "تجاهلها لأنها طبيعية دائماً",
     "إعادة الطائرة للخدمة بعد تغيير المرشح فقط",
     "فك المحرك فوراً دون أي تقييم"
    ],
+   "choices_en": [
+    "Identify their type and quantity according to the manufacturer's instructions, and use oil analysis before judging",
+    "Ignore them because they are always normal",
+    "Return the airplane to service after changing only the filter",
+    "Take the engine apart immediately without any evaluation"
+   ],
    "answer": 0,
-   "explain_ar": "البرادة علامة تحتاج تقييماً منهجياً: نوعها وكميتها ومصدرها المحتمل. التجاهل خطر، والفك دون تقييم قد يكون غير لازم."
+   "explain_ar": "البرادة علامة تحتاج تقييماً منهجياً: نوعها وكميتها ومصدرها المحتمل. التجاهل خطر، والفك دون تقييم قد يكون غير لازم.",
+   "explain_en": "Metal particles are a sign that needs a methodical evaluation: their type, their quantity and their likely source. Ignoring them is dangerous, and taking the engine apart without an evaluation may be unnecessary."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 1"},
-  {"id": "IPC", "loc": "Crankcase, crankshaft and camshaft figures (ATA 72-20 grouping per the Birjis catalog)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 1"}
+  {
+   "id": "PP",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IPC",
+   "loc": "Crankcase, crankshaft and camshaft figures (ATA 72-20 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

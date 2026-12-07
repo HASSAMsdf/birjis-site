@@ -18,26 +18,40 @@
   "أن يطبّق بنود الفقرة (d) من الملحق D في Part 43 على القاعدة وعوازلها وشريط التأريض.",
   "أن يشرح مبادئ استبدال العوازل وحدود الإصلاح باللحام دون بيانات معتمدة."
  ],
+ "objectives_en": [
+  "Explain the loads the engine mount transmits to the firewall, and the role of the vibration isolators.",
+  "Understand the idea of the Dynafocal mount and why the isolators are angled toward the engine's center of gravity.",
+  "Apply the items of paragraph (d) of Appendix D to Part 43 to the mount, its isolators and the ground strap.",
+  "Explain the principles of replacing the isolators and the limits on weld repairs without approved data."
+ ],
  "summary_ar": "قاعدة محرك سيسنا 172S وعوازل اهتزازها: ماذا تحمل، ولماذا تُمال العوازل، وكيف تُفحص الأنابيب واللحامات والبراغي والعوازل وشريط التأريض، وما علامات العازل الهابط، ومبادئ الاستبدال والإصلاح.",
+ "summary_en": "The engine mount of the Cessna 172S and its vibration isolators: what the mount carries, why the isolators are angled, how the tubes, welds, bolts, isolators and ground strap are inspected, the signs of a sagging isolator, and the principles of replacement and repair.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "لاحظ فني أن الفراغ بين مخروط المروحة وغطاء المحرك أضيق من الأسفل منه من الأعلى، وأن أنبوب العادم صار يلامس فتحة الغطاء السفلي. أول ما يخطر هو تعديل الغطاء، لكن السبب الحقيقي كان عوازل اهتزاز هبطت، فنزل المحرك قليلاً على قاعدته. قاعدة المحرك (Engine mount, ATA 71-20) وعوازلها جزء صغير الحجم، لكن كل قوة يصنعها المحرك تمر عبرها، وانهيارها في الجو يعني فقدان السيطرة على المحرك نفسه."
+   "heading_en": "Why it matters",
+   "text": "لاحظ فني أن الفراغ بين مخروط المروحة وغطاء المحرك أضيق من الأسفل منه من الأعلى، وأن أنبوب العادم صار يلامس فتحة الغطاء السفلي. أول ما يخطر هو تعديل الغطاء، لكن السبب الحقيقي كان عوازل اهتزاز هبطت، فنزل المحرك قليلاً على قاعدته. قاعدة المحرك (Engine mount, ATA 71-20) وعوازلها جزء صغير الحجم، لكن كل قوة يصنعها المحرك تمر عبرها، وانهيارها في الجو يعني فقدان السيطرة على المحرك نفسه.",
+   "text_en": "A technician noticed that the gap between the propeller spinner and the cowling was narrower at the bottom than at the top, and that the exhaust pipe had started to touch the opening in the lower cowling. The first thought is to adjust the cowling, but the real cause was vibration isolators that had sagged, so the engine had dropped slightly on its mount. The engine mount (ATA 71-20) and its isolators are small parts, but every force the engine produces passes through them, and their failure in flight means losing control of the engine itself."
   },
   {
    "type": "text",
    "heading": "ماذا تحمل القاعدة؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات في فصل فك المحرك وتركيبه أن القاعدة تُصنع عادة من أنابيب فولاذية سبائكية ملحومة، وتُثبَّت من الخلف على الجدار الناري (Firewall) ببراغٍ، وتحمل المحرك من الأمام. وعبرها تمر: وزن المحرك، وقوة الدفع التي تسحب الطائرة، ورد فعل العزم (Torque reaction) الذي يحاول تدوير الطائرة عكس المروحة، والأحمال الجيروسكوبية حين تغيّر الطائرة اتجاهها والمروحة تدور، والأحمال المفاجئة في الهبوط القاسي.\n\nوالمحرك لا يُربط بالأنابيب مباشرة، بل عبر عوازل الاهتزاز (Vibration isolators)، وهي ما يسميه عنوان الدرس مخمدات الاهتزاز (Shimmy damper, ATA 32). كل عازل مطاط مربوط بأجزاء معدنية، يسمح للمحرك بحركة صغيرة فيمتص النبضات قبل أن تصل إلى الهيكل والمقصورة. لا تخلطه بمخمد اهتزاز العجلة الأمامية (Shimmy damper)؛ ذاك موضوع الدرس E057."
+   "heading_en": "What does the mount carry?",
+   "text": "يشرح كتاب فنيي صيانة المحركات في فصل فك المحرك وتركيبه أن القاعدة تُصنع عادة من أنابيب فولاذية سبائكية ملحومة، وتُثبَّت من الخلف على الجدار الناري (Firewall) ببراغٍ، وتحمل المحرك من الأمام. وعبرها تمر: وزن المحرك، وقوة الدفع التي تسحب الطائرة، ورد فعل العزم (Torque reaction) الذي يحاول تدوير الطائرة عكس المروحة، والأحمال الجيروسكوبية حين تغيّر الطائرة اتجاهها والمروحة تدور، والأحمال المفاجئة في الهبوط القاسي.\n\nوالمحرك لا يُربط بالأنابيب مباشرة، بل عبر عوازل الاهتزاز (Vibration isolators)، وهي ما يسميه عنوان الدرس مخمدات الاهتزاز (Shimmy damper, ATA 32). كل عازل مطاط مربوط بأجزاء معدنية، يسمح للمحرك بحركة صغيرة فيمتص النبضات قبل أن تصل إلى الهيكل والمقصورة. لا تخلطه بمخمد اهتزاز العجلة الأمامية (Shimmy damper)؛ ذاك موضوع الدرس E057.",
+   "text_en": "The Powerplant Handbook explains in its chapter on engine removal and installation that the mount is usually made of welded alloy-steel tubing, bolted at the rear to the firewall, and that it carries the engine at the front. Through it pass: the weight of the engine, the thrust that pulls the airplane, the torque reaction that tries to roll the airplane opposite to the propeller, the gyroscopic loads when the airplane changes direction while the propeller turns, and the sudden loads of a hard landing.\n\nThe engine is not attached to the tubes directly, but through vibration isolators, also called engine shock mounts or vibration dampers. Each isolator is rubber bonded to metal parts; it allows the engine a small movement and so absorbs the pulses before they reach the structure and the cabin. Do not confuse it with the nose wheel shimmy damper; that is the subject of lesson E057."
   },
   {
    "type": "text",
    "heading": "القاعدة ديناميكية البؤرة",
-   "text": "في كثير من محركات لايكومنغ المتقابلة تُستعمل القاعدة ديناميكية البؤرة (Dynafocal mount, ATA 71): العوازل مركّبة مائلة، بحيث تلتقي محاورها تقريباً عند مركز ثقل المحرك. عندها يهتز المحرك حول مركز ثقله، فيصل إلى الهيكل اهتزاز أقل. لهذا يهم اتجاه كل عازل وترتيب أجزائه عند التركيب، فعازل مقلوب أو في غير مكانه يغيّر سلوك المحرك كله. نوع القاعدة في طائرتك وترتيب عوازلها من دليل الصيانة وكتالوج القطع."
+   "heading_en": "The Dynafocal mount",
+   "text": "في كثير من محركات لايكومنغ المتقابلة تُستعمل القاعدة ديناميكية البؤرة (Dynafocal mount, ATA 71): العوازل مركّبة مائلة، بحيث تلتقي محاورها تقريباً عند مركز ثقل المحرك. عندها يهتز المحرك حول مركز ثقله، فيصل إلى الهيكل اهتزاز أقل. لهذا يهم اتجاه كل عازل وترتيب أجزائه عند التركيب، فعازل مقلوب أو في غير مكانه يغيّر سلوك المحرك كله. نوع القاعدة في طائرتك وترتيب عوازلها من دليل الصيانة وكتالوج القطع.",
+   "text_en": "Many Lycoming opposed engines use a Dynafocal mount (ATA 71): the isolators are installed at an angle, so that their axes meet approximately at the engine's center of gravity. The engine then vibrates about its center of gravity, and less vibration reaches the structure. That is why the orientation of each isolator and the order of its parts matter at installation: an isolator installed upside down or in the wrong place changes the behavior of the whole engine. The type of mount on your airplane and the arrangement of its isolators come from the Maintenance Manual and the parts catalog."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قاعدة المحرك بين الجدار الناري والمحرك",
+   "label_en": "Show on the airplane: the engine mount between the firewall and the engine",
    "parts": [
     "engine_mount",
     "firewall",
@@ -48,6 +62,7 @@
   {
    "type": "steps",
    "title": "الفحص حسب الفقرة (d)",
+   "title_en": "Inspection under paragraph (d)",
    "items": [
     "نظّف القاعدة قبل الفحص، واستعمل ضوءاً قوياً ومرآة، فالشقوق تبدأ غالباً عند اللحامات وتقاطعات الأنابيب وقرب نقاط التثبيت.",
     "اعتبر الطلاء المتشقق أو خط الصدأ الرفيع على اللحام علامة تستحق فحصاً أدق، لا عيباً تجميلياً.",
@@ -56,33 +71,52 @@
     "افحص العوازل: التشقق، وانفصال المطاط عن المعدن، والانتفاخ أو الليونة من الزيت أو الوقود، والتصلب من الحرارة، والهبوط الدائم.",
     "افحص شريط التأريض (Ground strap, ATA 71) بين المحرك والهيكل: سليم، غير متآكل، ومثبت من طرفيه.",
     "قارن الفراغ بين مخروط المروحة والغطاء من كل الجهات، وابحث عن ملامسة العادم أو الخراطيم لأجزاء ثابتة."
+   ],
+   "items_en": [
+    "Clean the mount before inspecting it, and use a strong light and a mirror, because cracks usually start at the welds, at tube intersections and near the attachment points.",
+    "Treat cracked paint or a thin line of rust on a weld as a sign that deserves a closer inspection, not as a cosmetic defect.",
+    "Look for a bent or dented tube, and for rust, especially near the hot exhaust pipes.",
+    "Check for looseness of the mount on the firewall and of the engine on the mount, make sure the nuts are secured with cotter pins (ATA 20) or by the specified method, and look for dark powder at the joints, which indicates fretting corrosion (ATA 51).",
+    "Inspect the isolators: cracking, rubber separating from the metal, swelling or softening from oil or fuel, hardening from heat, and permanent sag.",
+    "Inspect the ground strap (ATA 71) between the engine and the structure: intact, not corroded, and secured at both ends.",
+    "Compare the gap between the propeller spinner and the cowling on all sides, and look for the exhaust or hoses touching fixed parts."
    ]
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "شريط التأريض ليس تفصيلاً",
-   "text": "لأن المحرك يجلس على مطاط، فهو معزول كهربائياً عن الهيكل تقريباً. لذلك يُركَّب شريط التأريض ليعيد تيار بادئ التشغيل وغيره إلى الهيكل. إن انقطع، بحث التيار عن طريق آخر، كأسلاك أو كابلات تحكم أو خطوط معدنية، فيسخّنها أو يتلفها. افحصه في كل فحص، وأعد تركيبه دائماً بعد أي عمل على المحرك."
+   "title_en": "The ground strap is not a detail",
+   "text": "لأن المحرك يجلس على مطاط، فهو معزول كهربائياً عن الهيكل تقريباً. لذلك يُركَّب شريط التأريض ليعيد تيار بادئ التشغيل وغيره إلى الهيكل. إن انقطع، بحث التيار عن طريق آخر، كأسلاك أو كابلات تحكم أو خطوط معدنية، فيسخّنها أو يتلفها. افحصه في كل فحص، وأعد تركيبه دائماً بعد أي عمل على المحرك.",
+   "text_en": "Because the engine sits on rubber, it is almost electrically isolated from the structure. That is why the ground strap is installed: to return the starter current and other currents to the structure. If it breaks, the current looks for another path, such as wires, control cables or metal lines, and heats or damages them. Inspect it at every inspection, and always reinstall it after any work on the engine."
   },
   {
    "type": "text",
    "heading": "الاستبدال والإصلاح",
-   "text": "تُستبدل العوازل حسب حالتها وحسب تعليمات الصانع، وغالباً مجموعة كاملة لا عازلاً واحداً، لأن عازلاً جديداً بجانب عوازل هابطة يحمل أكثر من نصيبه. يُسند وزن المحرك برافعة قبل فك أي عازل، ويُركَّب كل جزء في اتجاهه، وتُشد البراغي بالعزم الذي يحدده دليل الصيانة وتُؤمَّن. بعدها افحص الفراغات والخطوط والكابلات، فتغيّر وضع المحرك قليلاً قد يشد خرطوماً أو كابل تحكم.\n\nأما القاعدة نفسها فشق فيها لا يُعالج بلحام مرتجل. تشرح AC 43.13-1B مبادئ إصلاح الأنابيب الفولاذية الملحومة عموماً، لكن القاعدة جزء حرج، وإصلاحها قد يُعد إصلاحاً كبيراً (Major repair) يحتاج بيانات معتمدة، أو تُستبدل حسب الصانع. وبعد اصطدام المروحة بالأرض أو هبوط قاسٍ على العجلة الأمامية تُفحص القاعدة واستقامتها حسب الدليل قبل الطيران."
+   "heading_en": "Replacement and repair",
+   "text": "تُستبدل العوازل حسب حالتها وحسب تعليمات الصانع، وغالباً مجموعة كاملة لا عازلاً واحداً، لأن عازلاً جديداً بجانب عوازل هابطة يحمل أكثر من نصيبه. يُسند وزن المحرك برافعة قبل فك أي عازل، ويُركَّب كل جزء في اتجاهه، وتُشد البراغي بالعزم الذي يحدده دليل الصيانة وتُؤمَّن. بعدها افحص الفراغات والخطوط والكابلات، فتغيّر وضع المحرك قليلاً قد يشد خرطوماً أو كابل تحكم.\n\nأما القاعدة نفسها فشق فيها لا يُعالج بلحام مرتجل. تشرح AC 43.13-1B مبادئ إصلاح الأنابيب الفولاذية الملحومة عموماً، لكن القاعدة جزء حرج، وإصلاحها قد يُعد إصلاحاً كبيراً (Major repair) يحتاج بيانات معتمدة، أو تُستبدل حسب الصانع. وبعد اصطدام المروحة بالأرض أو هبوط قاسٍ على العجلة الأمامية تُفحص القاعدة واستقامتها حسب الدليل قبل الطيران.",
+   "text_en": "The isolators are replaced according to their condition and the manufacturer's instructions, usually as a complete set rather than one isolator, because a new isolator next to sagging ones carries more than its share. The weight of the engine is supported with a hoist before any isolator is removed, each part is installed in its correct orientation, and the bolts are tightened to the torque the Maintenance Manual specifies and safetied. Afterward, check the clearances, the lines and the cables, because a small change in the engine's position can pull on a hose or a control cable.\n\nAs for the mount itself, a crack in it is not dealt with by an improvised weld. AC 43.13-1B explains the principles of repairing welded steel tubing in general, but the mount is a critical part, and its repair may count as a major repair requiring approved data, or it is replaced according to the manufacturer. After a propeller strike on the ground or a hard landing on the nose wheel, the mount and its alignment are inspected according to the manual before flight."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تعديل الغطاء لإخفاء فراغ غير متساوٍ بدل فحص العوازل.\n\nثانياً: استبدال عازل واحد وترك البقية الهابطة.\n\nثالثاً: نسيان شريط التأريض بعد تركيب المحرك.\n\nرابعاً: طلاء شق في لحام بدل الإبلاغ عنه."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تعديل الغطاء لإخفاء فراغ غير متساوٍ بدل فحص العوازل.\n\nثانياً: استبدال عازل واحد وترك البقية الهابطة.\n\nثالثاً: نسيان شريط التأريض بعد تركيب المحرك.\n\nرابعاً: طلاء شق في لحام بدل الإبلاغ عنه.",
+   "text_en": "First: adjusting the cowling to hide an uneven gap instead of inspecting the isolators.\n\nSecond: replacing one isolator and leaving the other sagging ones.\n\nThird: forgetting the ground strap after installing the engine.\n\nFourth: painting over a crack in a weld instead of reporting it."
   },
   {
    "type": "check",
    "q_ar": "وجدت عوازل منتفخة ولينة ومبللة بالزيت، وفوقها تسرب قديم من غطاء صندوق الأذرع. ماذا تفعل؟",
-   "a_ar": "أعالج مصدر التسرب أولاً، ثم أستبدل العوازل حسب تعليمات الصانع، لأن الزيت يضعف المطاط فيفقد قدرته على الحمل والعزل. استبدال العوازل دون إيقاف التسرب يعيد المشكلة."
+   "q_en": "You found swollen, soft isolators soaked in oil, with an old leak from the rocker box cover above them. What do you do?",
+   "a_ar": "أعالج مصدر التسرب أولاً، ثم أستبدل العوازل حسب تعليمات الصانع، لأن الزيت يضعف المطاط فيفقد قدرته على الحمل والعزل. استبدال العوازل دون إيقاف التسرب يعيد المشكلة.",
+   "a_en": "I fix the source of the leak first, then replace the isolators according to the manufacturer's instructions, because oil weakens the rubber so it loses its ability to carry the load and isolate vibration. Replacing the isolators without stopping the leak brings the problem back."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "قاعدة المحرك أنابيب فولاذية ملحومة تنقل الوزن والدفع والعزم والأحمال المفاجئة إلى الجدار الناري، والعوازل المطاطية تحمل المحرك عليها وتعزل اهتزازه. افحص اللحامات والأنابيب والبراغي والعوازل وشريط التأريض في كل فحص، واقرأ الفراغ حول مخروط المروحة كعلامة. استبدل العوازل مجموعة، ولا تصلح القاعدة إلا ببيانات معتمدة."
+   "heading_en": "Summary",
+   "text": "قاعدة المحرك أنابيب فولاذية ملحومة تنقل الوزن والدفع والعزم والأحمال المفاجئة إلى الجدار الناري، والعوازل المطاطية تحمل المحرك عليها وتعزل اهتزازه. افحص اللحامات والأنابيب والبراغي والعوازل وشريط التأريض في كل فحص، واقرأ الفراغ حول مخروط المروحة كعلامة. استبدل العوازل مجموعة، ولا تصلح القاعدة إلا ببيانات معتمدة.",
+   "text_en": "The engine mount is welded steel tubing that transmits the weight, the thrust, the torque and sudden loads to the firewall, and the rubber isolators carry the engine on it and isolate its vibration. Inspect the welds, the tubes, the bolts, the isolators and the ground strap at every inspection, and read the gap around the propeller spinner as a sign. Replace the isolators as a set, and repair the mount only with approved data."
   }
  ],
  "key_terms": [
@@ -113,58 +147,98 @@
  "quiz": [
   {
    "q_ar": "لماذا تُركَّب العوازل في القاعدة ديناميكية البؤرة مائلة؟",
+   "q_en": "Why are the isolators in a Dynafocal mount installed at an angle?",
    "choices_ar": [
     "لتلتقي محاورها تقريباً عند مركز ثقل المحرك فيهتز حوله ويصل إلى الهيكل اهتزاز أقل",
     "لتسهيل نزع المحرك من الأمام",
     "لتقليل وزن القاعدة",
     "لتوجيه هواء التبريد نحو الأسطوانات"
    ],
+   "choices_en": [
+    "So that their axes meet approximately at the engine's center of gravity, the engine vibrates about it, and less vibration reaches the structure",
+    "To make it easier to remove the engine from the front",
+    "To reduce the weight of the mount",
+    "To direct cooling air toward the cylinders"
+   ],
    "answer": 0,
-   "explain_ar": "الإمالة تجعل المحرك يتأرجح حول مركز ثقله، فتقل القوى المنقولة إلى الهيكل. لذلك اتجاه كل عازل مهم عند التركيب."
+   "explain_ar": "الإمالة تجعل المحرك يتأرجح حول مركز ثقله، فتقل القوى المنقولة إلى الهيكل. لذلك اتجاه كل عازل مهم عند التركيب.",
+   "explain_en": "The angle makes the engine rock about its center of gravity, so the forces transmitted to the structure are reduced. That is why the orientation of each isolator matters at installation."
   },
   {
    "q_ar": "الفراغ بين مخروط المروحة والغطاء صار أضيق من الأسفل. ما أول ما تفحصه؟",
+   "q_en": "The gap between the propeller spinner and the cowling has become narrower at the bottom. What do you inspect first?",
    "choices_ar": [
     "ضغط إطار العجلة الأمامية",
     "حالة عوازل الاهتزاز واستقامة القاعدة",
     "زاوية شفرات المروحة",
     "مستوى الزيت"
    ],
+   "choices_en": [
+    "The nose wheel tire pressure",
+    "The condition of the vibration isolators and the alignment of the mount",
+    "The propeller blade angle",
+    "The oil level"
+   ],
    "answer": 1,
-   "explain_ar": "العوازل الهابطة أو القاعدة المنحنية تُنزل المحرك فيتغير الفراغ. تعديل الغطاء يخفي العرض ولا يعالج السبب."
+   "explain_ar": "العوازل الهابطة أو القاعدة المنحنية تُنزل المحرك فيتغير الفراغ. تعديل الغطاء يخفي العرض ولا يعالج السبب.",
+   "explain_en": "Sagging isolators or a bent mount lower the engine, so the gap changes. Adjusting the cowling hides the symptom and does not fix the cause."
   },
   {
    "q_ar": "ما وظيفة شريط التأريض بين المحرك والهيكل؟",
+   "q_en": "What is the function of the ground strap between the engine and the structure?",
    "choices_ar": [
     "يمنع المحرك من الدوران على قاعدته",
     "يحمل جزءاً من وزن المحرك",
     "يخفف الاهتزاز عند الخمول",
     "يعيد تيار بادئ التشغيل وغيره إلى الهيكل لأن العوازل المطاطية تعزل المحرك كهربائياً"
    ],
+   "choices_en": [
+    "It keeps the engine from rotating on its mount",
+    "It carries part of the engine's weight",
+    "It reduces vibration at idle",
+    "It returns the starter current and other currents to the structure, because the rubber isolators insulate the engine electrically"
+   ],
    "answer": 3,
-   "explain_ar": "المطاط عازل كهربائي، فبدون الشريط يبحث التيار عن طريق آخر كالكابلات والخطوط فيتلفها."
+   "explain_ar": "المطاط عازل كهربائي، فبدون الشريط يبحث التيار عن طريق آخر كالكابلات والخطوط فيتلفها.",
+   "explain_en": "Rubber is an electrical insulator, so without the strap the current looks for another path, such as cables and lines, and damages them."
   },
   {
    "q_ar": "وجدت شقاً صغيراً في لحام قرب نقطة تثبيت القاعدة على الجدار الناري. ما التصرف الصحيح؟",
+   "q_en": "You found a small crack in a weld near the point where the mount attaches to the firewall. What is the correct action?",
    "choices_ar": [
     "تطليه ليمنع الصدأ وتتابعه في الفحص القادم",
     "تلحمه بنفسك فوراً ما دمت تملك جهاز لحام",
     "تسجله عيباً، ولا تعيد الطائرة للخدمة حتى يُصلح ببيانات معتمدة أو تُستبدل القاعدة حسب الصانع",
     "تشد براغي القاعدة أكثر من العزم المحدد"
    ],
+   "choices_en": [
+    "Paint it to prevent rust and follow it up at the next inspection",
+    "Weld it yourself right away, since you own a welding machine",
+    "Record it as a discrepancy, and do not return the airplane to service until it is repaired with approved data or the mount is replaced according to the manufacturer",
+    "Tighten the mount bolts beyond the specified torque"
+   ],
    "answer": 2,
-   "explain_ar": "القاعدة جزء حرج، وإصلاحها باللحام قد يكون إصلاحاً كبيراً يحتاج بيانات معتمدة. الطلاء يخفي الشق، والشد الزائد يضر."
+   "explain_ar": "القاعدة جزء حرج، وإصلاحها باللحام قد يكون إصلاحاً كبيراً يحتاج بيانات معتمدة. الطلاء يخفي الشق، والشد الزائد يضر.",
+   "explain_en": "The mount is a critical part, and repairing it by welding may be a major repair requiring approved data. Paint hides the crack, and overtightening does harm."
   },
   {
    "q_ar": "عند استبدال العوازل، لماذا يُفضَّل استبدالها مجموعة كاملة؟",
+   "q_en": "When replacing the isolators, why is it better to replace them as a complete set?",
    "choices_ar": [
     "لأن العوازل الجديدة أرخص في مجموعة",
     "لأن عازلاً جديداً بجانب عوازل هابطة يحمل أكثر من نصيبه فيتلف أسرع ويبقى المحرك غير مستوٍ",
     "لأن القانون يمنع شراء عازل واحد",
     "لأن العازل القديم لا يمكن فكه وحده"
    ],
+   "choices_en": [
+    "Because new isolators are cheaper as a set",
+    "Because a new isolator next to sagging ones carries more than its share, so it wears out faster and the engine stays out of level",
+    "Because the law forbids buying a single isolator",
+    "Because an old isolator cannot be removed by itself"
+   ],
    "answer": 1,
-   "explain_ar": "العوازل تتقاسم الحمل. اختلاف حالتها يجعل الجديد يحمل أكثر، ويبقى وضع المحرك غير صحيح. والمرجع النهائي تعليمات الصانع."
+   "explain_ar": "العوازل تتقاسم الحمل. اختلاف حالتها يجعل الجديد يحمل أكثر، ويبقى وضع المحرك غير صحيح. والمرجع النهائي تعليمات الصانع.",
+   "explain_en": "The isolators share the load. Differences in their condition make the new one carry more, and the engine's position stays incorrect. The final reference is the manufacturer's instructions."
   }
  ],
  "sources": [
