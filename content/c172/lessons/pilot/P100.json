@@ -16,46 +16,72 @@
   "أن يتعرف على أثر انسداد الأذن والجفاف والتعب والكحول والأدوية على الطيران.",
   "أن يطبّق قائمة IMSAFE قبل كل رحلة، ويقرر متى لا يطير."
  ],
+ "objectives_en": [
+  "Explain the types of hypoxia and their symptoms, and when supplemental oxygen is required under the FAA model.",
+  "Distinguish hyperventilation from hypoxia, and know the treatment for each.",
+  "Explain vestibular illusions, such as the leans and the graveyard spiral, and how to counter them with the instruments.",
+  "Recognize the effects of ear blockage, dehydration, fatigue, alcohol and medications on flying.",
+  "Apply the IMSAFE checklist before every flight, and decide when not to fly."
+ ],
  "summary_ar": "العوامل الطبية الجوية للطيار الخاص: نقص الأكسجين وأنواعه وقواعد الأكسجين الإضافي، وفرط التنفس، وانسداد الأذن، وخدع الأذن الداخلية والتوهان، والحرارة والجفاف، والتعب، والكحول والأدوية، وقائمة IMSAFE.",
+ "summary_en": "Aeromedical factors for the private pilot: hypoxia, its types and the supplemental oxygen rules, hyperventilation, ear blockage, vestibular illusions and spatial disorientation, heat and dehydration, fatigue, alcohol and medications, and the IMSAFE checklist.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "ظهيرة صيف في العراق، والمقصورة على الأرض كالفرن. الطيار نام قليلاً، وأخذ صباحاً دواءً للزكام، ولم يشرب ماءً كافياً. الطائرة سليمة تماماً، لكن قائدها ليس كذلك. جسم الطيار جزء من النظام، وأعطاله لا تظهر على أي شاشة.\n\nنعتمد PHAK (Chapter 17, Aeromedical Factors)، وفصل الطب الجوي في AIM، وقواعد التشغيل الأمريكية في Part 91، بكلماتنا. والمرجع في حالتك الشخصية الطبيب الفاحص الجوي وأنظمة سلطتك المحلية."
+   "heading_en": "Why does this lesson matter?",
+   "text": "ظهيرة صيف في العراق، والمقصورة على الأرض كالفرن. الطيار نام قليلاً، وأخذ صباحاً دواءً للزكام، ولم يشرب ماءً كافياً. الطائرة سليمة تماماً، لكن قائدها ليس كذلك. جسم الطيار جزء من النظام، وأعطاله لا تظهر على أي شاشة.\n\nنعتمد PHAK (Chapter 17, Aeromedical Factors)، وفصل الطب الجوي في AIM، وقواعد التشغيل الأمريكية في Part 91، بكلماتنا. والمرجع في حالتك الشخصية الطبيب الفاحص الجوي وأنظمة سلطتك المحلية.",
+   "text_en": "A summer afternoon in Iraq, and the cabin on the ground is like an oven. The pilot slept little, took a cold medicine in the morning, and has not drunk enough water. The airplane is in perfect condition, but the pilot is not. The pilot's body is part of the system, and its malfunctions do not show on any display.\n\nWe rely on the PHAK (Chapter 17, Aeromedical Factors), the aeromedical chapter of the AIM, and the US operating rules in Part 91, in our own words. For your personal situation, the reference is the aviation medical examiner and the regulations of your local authority."
   },
   {
    "type": "text",
    "heading": "نقص الأكسجين",
-   "text": "نقص الأكسجين (Hypoxia) يعني أن الأنسجة، والدماغ أولها، لا تحصل على أكسجين كافٍ. وله أربعة أنواع: بسبب الارتفاع (Hypoxic hypoxia) لأن ضغط الأكسجين في الهواء ينخفض. وبسبب الدم (Hypemic hypoxia) حين لا يحمل الدم الأكسجين، كما في التسمم بأول أكسيد الكربون (الدرس P027). وركودي (Stagnant hypoxia) حين لا يدور الدم جيداً. ونسيجي (Histotoxic hypoxia) حين لا تستطيع الخلايا استعمال الأكسجين، كما مع الكحول وبعض الأدوية.\n\nخطره أنه خبيث: يشعر الطيار بالارتياح أو النشوة، وحكمه يضعف دون أن يلاحظ. ومن أعراضه الصداع، والنعاس، وبطء التفكير، وضعف الرؤية، وزرقة الأظافر والشفاه. والعلاج أكسجين إضافي (Supplemental oxygen) أو نزول فوري.\n\nحسب AIM تضعف الرؤية الليلية من ارتفاع مقصورة قرب {{fact:aeromed.night_vision_hypoxia_alt}}، أما الآثار المهمة الأخرى فلا تظهر عادة عند الطيار السليم تحت {{fact:aeromed.hypoxia_significant_alt}}. ويشجع AIM على الأكسجين الإضافي فوق {{fact:aeromed.o2_recommend_day_alt}} نهاراً، وفوق القيمة الليلية السابقة ليلاً. والتدخين وقلة النوم والمرض تجعلك أضعف أمامه."
+   "heading_en": "Hypoxia",
+   "text": "نقص الأكسجين (Hypoxia) يعني أن الأنسجة، والدماغ أولها، لا تحصل على أكسجين كافٍ. وله أربعة أنواع: بسبب الارتفاع (Hypoxic hypoxia) لأن ضغط الأكسجين في الهواء ينخفض. وبسبب الدم (Hypemic hypoxia) حين لا يحمل الدم الأكسجين، كما في التسمم بأول أكسيد الكربون (الدرس P027). وركودي (Stagnant hypoxia) حين لا يدور الدم جيداً. ونسيجي (Histotoxic hypoxia) حين لا تستطيع الخلايا استعمال الأكسجين، كما مع الكحول وبعض الأدوية.\n\nخطره أنه خبيث: يشعر الطيار بالارتياح أو النشوة، وحكمه يضعف دون أن يلاحظ. ومن أعراضه الصداع، والنعاس، وبطء التفكير، وضعف الرؤية، وزرقة الأظافر والشفاه. والعلاج أكسجين إضافي (Supplemental oxygen) أو نزول فوري.\n\nحسب AIM تضعف الرؤية الليلية من ارتفاع مقصورة قرب {{fact:aeromed.night_vision_hypoxia_alt}}، أما الآثار المهمة الأخرى فلا تظهر عادة عند الطيار السليم تحت {{fact:aeromed.hypoxia_significant_alt}}. ويشجع AIM على الأكسجين الإضافي فوق {{fact:aeromed.o2_recommend_day_alt}} نهاراً، وفوق القيمة الليلية السابقة ليلاً. والتدخين وقلة النوم والمرض تجعلك أضعف أمامه.",
+   "text_en": "Hypoxia means that the body's tissues, the brain first of all, are not getting enough oxygen. It has four types: hypoxic hypoxia, caused by altitude, because the pressure of oxygen in the air decreases. Hypemic hypoxia, when the blood cannot carry oxygen, as in carbon monoxide poisoning (lesson P027). Stagnant hypoxia, when the blood does not circulate well. And histotoxic hypoxia, when the cells cannot use oxygen, as with alcohol and some drugs.\n\nIts danger is that it is insidious: the pilot feels relaxed or euphoric, and judgment deteriorates without the pilot noticing. Its symptoms include headache, drowsiness, slowed thinking, impaired vision, and blue fingernails and lips. The treatment is supplemental oxygen or an immediate descent.\n\nAccording to the AIM, night vision deteriorates from a cabin altitude of around {{fact:aeromed.night_vision_hypoxia_alt}}, while the other significant effects do not usually appear in a healthy pilot below {{fact:aeromed.hypoxia_significant_alt}}. The AIM encourages supplemental oxygen above {{fact:aeromed.o2_recommend_day_alt}} by day, and above the night value given earlier at night. Smoking, lack of sleep and illness make you more vulnerable to it."
   },
   {
    "type": "steps",
    "title": "قاعدة الأكسجين في نموذج FAA (الفقرة 91.211؛ تحقق في eCFR)",
+   "title_en": "The oxygen rule under the FAA model (section 91.211; verify in the eCFR)",
    "items": [
     "فوق {{fact:reg.o2_lower_alt}} وحتى {{fact:reg.o2_upper_alt}}: يستعمل طاقم القيادة المطلوب الأكسجين في ما زاد على {{fact:reg.o2_lower_minutes}} من الطيران على هذه الارتفاعات.",
     "فوق {{fact:reg.o2_upper_alt}}: يستعمله الطاقم طوال الوقت.",
     "فوق {{fact:reg.o2_pax_alt}}: يجب تزويد كل راكب به.",
     "الارتفاعات هنا ارتفاع ضغط المقصورة، وهي في 172S غير المضغوطة ارتفاع الطائرة نفسه. وأنظمة سلطتك المحلية قد تختلف."
+   ],
+   "items_en": [
+    "Above {{fact:reg.o2_lower_alt}} and up to {{fact:reg.o2_upper_alt}}: the required flight crew uses oxygen for the part of the flight at these altitudes that exceeds {{fact:reg.o2_lower_minutes}}.",
+    "Above {{fact:reg.o2_upper_alt}}: the crew uses it at all times.",
+    "Above {{fact:reg.o2_pax_alt}}: every passenger must be provided with it.",
+    "The altitudes here are cabin pressure altitudes, which in the unpressurized 172S are the airplane's own altitude. The regulations of your local authority may differ."
    ]
   },
   {
    "type": "text",
    "heading": "فرط التنفس والأذن والجيوب",
-   "text": "فرط التنفس (Hyperventilation) تنفس سريع أو عميق بسبب التوتر، يُفقد الدم ثاني أكسيد الكربون، فيسبب دواراً ووخزاً في الأطراف وشعوراً بالبرد. أعراضه تشبه نقص الأكسجين. علاجه تنفس بطيء، والكلام بصوت مسموع يساعد. وإن لم تعرف السبب على ارتفاع عالٍ فعامله كنقص أكسجين.\n\nوانسداد الأذن الوسطى والجيوب (Middle ear and sinus blockage) يظهر غالباً في النزول، حين لا يتعادل الضغط خلف الطبلة، وأكثر مع الزكام. يسبب ألماً شديداً، وقد يضر الطبلة. البلع والتثاؤب يساعدان، وكذلك نفخ خفيف والأنف والفم مغلقان (Valsalva). والحل الأفضل ألا تطير مزكوماً، وأن تنزل بمعدل معتدل إن كان معك راكب يتألم."
+   "heading_en": "Hyperventilation, the ears and the sinuses",
+   "text": "فرط التنفس (Hyperventilation) تنفس سريع أو عميق بسبب التوتر، يُفقد الدم ثاني أكسيد الكربون، فيسبب دواراً ووخزاً في الأطراف وشعوراً بالبرد. أعراضه تشبه نقص الأكسجين. علاجه تنفس بطيء، والكلام بصوت مسموع يساعد. وإن لم تعرف السبب على ارتفاع عالٍ فعامله كنقص أكسجين.\n\nوانسداد الأذن الوسطى والجيوب (Middle ear and sinus blockage) يظهر غالباً في النزول، حين لا يتعادل الضغط خلف الطبلة، وأكثر مع الزكام. يسبب ألماً شديداً، وقد يضر الطبلة. البلع والتثاؤب يساعدان، وكذلك نفخ خفيف والأنف والفم مغلقان (Valsalva). والحل الأفضل ألا تطير مزكوماً، وأن تنزل بمعدل معتدل إن كان معك راكب يتألم.",
+   "text_en": "Hyperventilation is rapid or deep breathing caused by stress, which makes the blood lose carbon dioxide and causes dizziness, tingling in the extremities and a feeling of cold. Its symptoms resemble those of hypoxia. The treatment is slow breathing, and talking out loud helps. If you do not know the cause at high altitude, treat it as hypoxia.\n\nMiddle ear and sinus blockage usually appears during descent, when the pressure behind the eardrum does not equalize, and more so with a cold. It causes severe pain and can damage the eardrum. Swallowing and yawning help, as does blowing gently with the nose and mouth closed (the Valsalva maneuver). The best solution is not to fly with a cold, and to descend at a moderate rate if a passenger with you is in pain."
   },
   {
    "type": "text",
    "heading": "خدع الأذن الداخلية والتوهان",
-   "text": "أعضاء التوازن في الأذن الداخلية تشعر بالتسارع والدوران، لكنها تخطئ إذا غاب المرجع البصري. خدعة الميلان (The leans): بعد ميلان بطيء لم تشعر به، تسوية الجناحين توهمك أنك مائل إلى الجهة الأخرى. والحلزون القاتل (Graveyard spiral): بعد انعطاف طويل تشعر بالاستواء والطائرة تنزل، فتسحب المقود فيضيق الحلزون. وتحريك الرأس فجأة في انعطاف طويل قد يسبب إحساساً عنيفاً بالدوران. والتسارع في الإقلاع قد يوهمك أن المقدمة ترتفع.\n\nالعلاج واحد: صدّق الأجهزة لا جسمك، وتجنب حركات الرأس الكبيرة، ولا تدخل الغيم دون تأهيل (الدرسان P092 وP093)."
+   "heading_en": "Vestibular illusions and spatial disorientation",
+   "text": "أعضاء التوازن في الأذن الداخلية تشعر بالتسارع والدوران، لكنها تخطئ إذا غاب المرجع البصري. خدعة الميلان (The leans): بعد ميلان بطيء لم تشعر به، تسوية الجناحين توهمك أنك مائل إلى الجهة الأخرى. والحلزون القاتل (Graveyard spiral): بعد انعطاف طويل تشعر بالاستواء والطائرة تنزل، فتسحب المقود فيضيق الحلزون. وتحريك الرأس فجأة في انعطاف طويل قد يسبب إحساساً عنيفاً بالدوران. والتسارع في الإقلاع قد يوهمك أن المقدمة ترتفع.\n\nالعلاج واحد: صدّق الأجهزة لا جسمك، وتجنب حركات الرأس الكبيرة، ولا تدخل الغيم دون تأهيل (الدرسان P092 وP093).",
+   "text_en": "The balance organs in the inner ear sense acceleration and rotation, but they make mistakes when there is no visual reference. The leans: after a slow bank you did not feel, leveling the wings makes you believe you are banked the other way. The graveyard spiral: after a prolonged turn you feel level while the airplane is descending, so you pull back on the yoke and the spiral tightens. Moving your head suddenly in a prolonged turn can cause a violent sensation of rotation. And acceleration on takeoff can make you believe the nose is pitching up.\n\nThe remedy is the same for all of them: believe the instruments, not your body, avoid large head movements, and do not enter clouds without being qualified (lessons P092 and P093)."
   },
   {
    "type": "text",
    "heading": "الحرارة والتعب والكحول والأدوية",
-   "text": "الحرارة والجفاف يضعفان التركيز ويسببان الصداع والدوار. اشرب ماءً قبل الرحلة وخلالها، وهوِّ المقصورة على الأرض، واحمِ رأسك من الشمس. والتعب يبطئ ردة الفعل ويضعف الحكم، مثل الكحول تقريباً.\n\nوالكحول يضعف التوازن والحكم ويزيد أثر نقص الأكسجين. في نموذج FAA لا تطير خلال {{fact:reg.alcohol_hours}} من آخر مشروب، ولا وتركيزه في دمك {{fact:reg.alcohol_bac}} أو أكثر، وأثره قد يبقى بعد ذلك. وبعض الأدوية التي تُباع دون وصفة، مثل أدوية الحساسية والزكام، تسبب النعاس. لا تطِر مع دواء جديد قبل أن تعرف أثره، واسأل الطبيب الفاحص الجوي. وبعد الغوص بالأسطوانات انتظر قبل الطيران المدة التي يذكرها AIM."
+   "heading_en": "Heat, fatigue, alcohol and medications",
+   "text": "الحرارة والجفاف يضعفان التركيز ويسببان الصداع والدوار. اشرب ماءً قبل الرحلة وخلالها، وهوِّ المقصورة على الأرض، واحمِ رأسك من الشمس. والتعب يبطئ ردة الفعل ويضعف الحكم، مثل الكحول تقريباً.\n\nوالكحول يضعف التوازن والحكم ويزيد أثر نقص الأكسجين. في نموذج FAA لا تطير خلال {{fact:reg.alcohol_hours}} من آخر مشروب، ولا وتركيزه في دمك {{fact:reg.alcohol_bac}} أو أكثر، وأثره قد يبقى بعد ذلك. وبعض الأدوية التي تُباع دون وصفة، مثل أدوية الحساسية والزكام، تسبب النعاس. لا تطِر مع دواء جديد قبل أن تعرف أثره، واسأل الطبيب الفاحص الجوي. وبعد الغوص بالأسطوانات انتظر قبل الطيران المدة التي يذكرها AIM.",
+   "text_en": "Heat and dehydration impair concentration and cause headache and dizziness. Drink water before and during the flight, ventilate the cabin on the ground, and protect your head from the sun. Fatigue slows your reactions and impairs your judgment, much like alcohol.\n\nAlcohol impairs balance and judgment and increases the effect of hypoxia. Under the FAA model, do not fly within {{fact:reg.alcohol_hours}} of your last drink, or with a blood alcohol concentration of {{fact:reg.alcohol_bac}} or more, and its effect may last even beyond that. Some medications sold without a prescription, such as allergy and cold medicines, cause drowsiness. Do not fly on a new medication before you know its effect, and ask your aviation medical examiner. After scuba diving, wait before flying for the period the AIM specifies."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط الارتفاع ومؤشر الموقف وأزرار تهوية المقصورة وتدفئتها",
+   "label_en": "Show in the cockpit: the altitude tape, attitude indicator, and cabin air and cabin heat knobs",
    "panel": "nxi",
    "hotspots": [
     "altitude_tape",
@@ -67,6 +93,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أزرار التدفئة والتهوية وغلاف التسخين على كاتم الصوت",
+   "label_en": "Show on the airplane: the heat and air knobs and the heat shroud on the muffler",
    "parts": [
     "cabin_heat_air_controls",
     "muffler_heat_shroud"
@@ -77,17 +104,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "IMSAFE قبل كل رحلة",
-   "text": "اسأل نفسك بصدق: هل أنا مريض؟ هل أتناول دواءً؟ هل أنا تحت توتر؟ هل شربت كحولاً؟ هل أنا متعب؟ هل أكلت وشربت ماءً كافياً؟ إن كان الجواب يقلقك فلا تطِر. الطائرة تنتظر، أما أنت فليس لك بديل (الدرس P002)."
+   "title_en": "IMSAFE before every flight",
+   "text": "اسأل نفسك بصدق: هل أنا مريض؟ هل أتناول دواءً؟ هل أنا تحت توتر؟ هل شربت كحولاً؟ هل أنا متعب؟ هل أكلت وشربت ماءً كافياً؟ إن كان الجواب يقلقك فلا تطِر. الطائرة تنتظر، أما أنت فليس لك بديل (الدرس P002).",
+   "text_en": "Ask yourself honestly: Am I ill? Am I taking medication? Am I under stress? Have I been drinking alcohol? Am I fatigued? Have I eaten and drunk enough water? If the answer worries you, do not fly. The airplane can wait, but there is no replacement for you (lesson P002)."
   },
   {
    "type": "check",
    "q_ar": "على ارتفاع عالٍ تشعر بارتياح غريب، ثم لاحظت أنك أخطأت في حساب بسيط. ما الذي تشك فيه، وماذا تفعل؟",
-   "a_ar": "نقص الأكسجين، لأن من علاماته النشوة وضعف الحكم. استعمل الأكسجين الإضافي إن كان معك، وانزل فوراً إلى ارتفاع أدنى."
+   "q_en": "At high altitude you feel strangely relaxed, then you notice you have made a mistake in a simple calculation. What do you suspect, and what do you do?",
+   "a_ar": "نقص الأكسجين، لأن من علاماته النشوة وضعف الحكم. استعمل الأكسجين الإضافي إن كان معك، وانزل فوراً إلى ارتفاع أدنى.",
+   "a_en": "Hypoxia, because euphoria and impaired judgment are among its signs. Use supplemental oxygen if you have it, and descend immediately to a lower altitude."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نقص الأكسجين خبيث، فاعرف أنواعه وقواعده. فرط التنفس يشبهه وعلاجه التنفس البطيء. الأذن الداخلية تخدعك بلا أفق، فصدّق الأجهزة. والحرارة والتعب والكحول والأدوية تضعف القائد قبل الطائرة. وطبّق IMSAFE، وإن شككت فلا تطِر."
+   "heading_en": "Summary",
+   "text": "نقص الأكسجين خبيث، فاعرف أنواعه وقواعده. فرط التنفس يشبهه وعلاجه التنفس البطيء. الأذن الداخلية تخدعك بلا أفق، فصدّق الأجهزة. والحرارة والتعب والكحول والأدوية تضعف القائد قبل الطائرة. وطبّق IMSAFE، وإن شككت فلا تطِر.",
+   "text_en": "Hypoxia is insidious, so know its types and its rules. Hyperventilation resembles it, and its treatment is slow breathing. The inner ear fools you when there is no horizon, so believe the instruments. Heat, fatigue, alcohol and medications impair the pilot before the airplane. Apply IMSAFE, and if in doubt, do not fly."
   }
  ],
  "key_terms": [
@@ -129,58 +162,98 @@
  "quiz": [
   {
    "q_ar": "أول أكسيد الكربون من تسرب العادم يسبب أي نوع من نقص الأكسجين؟",
+   "q_en": "Carbon monoxide from an exhaust leak causes which type of hypoxia?",
    "choices_ar": [
     "نقص الأكسجين بسبب الدم (Hypemic)",
     "نقص الأكسجين بسبب الارتفاع (Hypoxic)",
     "نقص الأكسجين الركودي (Stagnant)",
     "نقص الأكسجين النسيجي (Histotoxic)"
    ],
+   "choices_en": [
+    "Hypemic hypoxia",
+    "Hypoxic hypoxia",
+    "Stagnant hypoxia",
+    "Histotoxic hypoxia"
+   ],
    "answer": 0,
-   "explain_ar": "أول أكسيد الكربون يرتبط بالدم مكان الأكسجين، فلا يحمل الدم ما يكفي منه حتى على ارتفاع منخفض. أما الكحول فيسبب النوع النسيجي، والارتفاع يسبب النوع الأول."
+   "explain_ar": "أول أكسيد الكربون يرتبط بالدم مكان الأكسجين، فلا يحمل الدم ما يكفي منه حتى على ارتفاع منخفض. أما الكحول فيسبب النوع النسيجي، والارتفاع يسبب النوع الأول.",
+   "explain_en": "Carbon monoxide binds to the blood in place of oxygen, so the blood cannot carry enough of it, even at low altitude. Alcohol causes the histotoxic type, and altitude causes the hypoxic type, the first one listed in the lesson."
   },
   {
    "q_ar": "طالب متوتر يتنفس بسرعة على ارتفاع منخفض، ويشكو دواراً ووخزاً في أصابعه. ما الأرجح وما العلاج؟",
+   "q_en": "A tense student is breathing rapidly at low altitude and complains of dizziness and tingling in the fingers. What is most likely, and what is the treatment?",
    "choices_ar": [
     "نقص أكسجين بسبب الارتفاع؛ يصعد إلى ارتفاع أعلى",
     "فرط التنفس؛ يبطئ تنفسه ويتكلم بصوت مسموع",
     "انسداد الأذن؛ ينزل بسرعة",
     "خدعة الميلان؛ يحرك رأسه بسرعة"
    ],
+   "choices_en": [
+    "Hypoxic hypoxia; climb to a higher altitude",
+    "Hyperventilation; slow the breathing and talk out loud",
+    "Ear blockage; descend quickly",
+    "The leans; move the head quickly"
+   ],
    "answer": 1,
-   "explain_ar": "التوتر والتنفس السريع على ارتفاع منخفض يشيران إلى فرط التنفس، وعلاجه إبطاء التنفس. والصعود لا يعالج نقص الأكسجين بل يزيده."
+   "explain_ar": "التوتر والتنفس السريع على ارتفاع منخفض يشيران إلى فرط التنفس، وعلاجه إبطاء التنفس. والصعود لا يعالج نقص الأكسجين بل يزيده.",
+   "explain_en": "Stress and rapid breathing at low altitude point to hyperventilation, and its treatment is slowing the breathing. Climbing does not treat hypoxia; it makes it worse."
   },
   {
    "q_ar": "بعد انعطاف طويل بلا أفق ظاهر تشعر أن الطائرة مستوية، لكن الارتفاع ينقص والسرعة تزيد. ما الخطر؟",
+   "q_en": "After a prolonged turn with no visible horizon you feel the airplane is level, but the altitude is decreasing and the airspeed is increasing. What is the danger?",
    "choices_ar": [
     "انسداد الأذن الوسطى",
     "فرط التنفس",
     "الحلزون القاتل؛ تسوية الجناحين على مؤشر الموقف قبل رفع المقدمة",
     "نقص الأكسجين النسيجي"
    ],
+   "choices_en": [
+    "Middle ear blockage",
+    "Hyperventilation",
+    "The graveyard spiral; level the wings on the attitude indicator before raising the nose",
+    "Histotoxic hypoxia"
+   ],
    "answer": 2,
-   "explain_ar": "الأذن الداخلية تتكيف مع الانعطاف الطويل فتشعر بالاستواء. السحب وحده يضيّق الحلزون، فتُسوّى الجناحان على الأجهزة أولاً ثم تُرفع المقدمة."
+   "explain_ar": "الأذن الداخلية تتكيف مع الانعطاف الطويل فتشعر بالاستواء. السحب وحده يضيّق الحلزون، فتُسوّى الجناحان على الأجهزة أولاً ثم تُرفع المقدمة.",
+   "explain_en": "The inner ear adapts to a prolonged turn, so you feel level. Pulling back alone tightens the spiral, so level the wings on the instruments first, then raise the nose."
   },
   {
    "q_ar": "في نموذج FAA، ما الذي تشترطه قاعدة الأكسجين للركاب فوق {{fact:reg.o2_pax_alt}}؟",
+   "q_en": "Under the FAA model, what does the oxygen rule require for passengers above {{fact:reg.o2_pax_alt}}?",
    "choices_ar": [
     "أن يُزوَّد كل راكب بالأكسجين",
     "أن يستعمل كل راكب الأكسجين طوال الوقت",
     "ألا يُحمل ركاب فوق هذا الارتفاع",
     "لا شيء، فالقاعدة للطاقم وحده"
    ],
+   "choices_en": [
+    "That every passenger be provided with oxygen",
+    "That every passenger use oxygen at all times",
+    "That no passengers be carried above this altitude",
+    "Nothing; the rule applies to the crew only"
+   ],
    "answer": 0,
-   "explain_ar": "القاعدة للركاب تزويد بالأكسجين لا إلزام باستعماله، أما الطاقم فعليه الاستعمال حسب الارتفاع والمدة. تحقق من النص في eCFR ومن أنظمة سلطتك."
+   "explain_ar": "القاعدة للركاب تزويد بالأكسجين لا إلزام باستعماله، أما الطاقم فعليه الاستعمال حسب الارتفاع والمدة. تحقق من النص في eCFR ومن أنظمة سلطتك.",
+   "explain_en": "For passengers, the rule requires that oxygen be provided, not that they use it, while the crew must use it according to altitude and duration. Verify the text in the eCFR and the regulations of your authority."
   },
   {
    "q_ar": "تناولت صباحاً دواءً للحساسية لم تجربه من قبل، ورحلتك بعد الظهر. ما القرار الأنسب؟",
+   "q_en": "This morning you took an allergy medicine you had never tried before, and your flight is this afternoon. What is the most appropriate decision?",
    "choices_ar": [
     "تطير لأنه دواء يُباع دون وصفة",
     "تطير وتشرب قهوة لتبقى منتبهاً",
     "تطير لمسافة قصيرة فقط",
     "لا تطير حتى تعرف أثره، وتسأل الطبيب الفاحص الجوي"
    ],
+   "choices_en": [
+    "Fly, because the medicine is sold without a prescription",
+    "Fly, and drink coffee to stay alert",
+    "Fly a short distance only",
+    "Do not fly until you know its effect, and ask your aviation medical examiner"
+   ],
    "answer": 3,
-   "explain_ar": "كثير من أدوية الحساسية والزكام تسبب النعاس أو تضعف الحكم، وبيعها دون وصفة لا يعني أنها آمنة للطيران. القهوة لا تلغي أثرها، والرحلة القصيرة فيها الإقلاع والهبوط نفسهما."
+   "explain_ar": "كثير من أدوية الحساسية والزكام تسبب النعاس أو تضعف الحكم، وبيعها دون وصفة لا يعني أنها آمنة للطيران. القهوة لا تلغي أثرها، والرحلة القصيرة فيها الإقلاع والهبوط نفسهما.",
+   "explain_en": "Many allergy and cold medicines cause drowsiness or impair judgment, and being sold without a prescription does not mean they are safe for flying. Coffee does not cancel their effect, and a short flight has the same takeoff and landing."
   }
  ],
  "sources": [

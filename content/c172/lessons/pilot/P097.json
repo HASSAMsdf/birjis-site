@@ -18,21 +18,34 @@
   "أن يتعامل مع تعطل شاشة أو نظام الموقف أو حاسوب بيانات الهواء أو الراديو بما بقي من أجهزة.",
   "أن يبني قراره بعد العطل: يكمل أو يحوّل أو يهبط، ويبلغ المراقبة."
  ],
+ "objectives_en": [
+  "Recognize the signs of an alternator failure on the engine strip and in its alerts, and tell them apart from a fault in a single reading.",
+  "Apply the alternator failure logic: confirm, then the circuit breakers and the switch, then load shedding and landing when practical.",
+  "Explain what keeps working and what stops after a loss of main electrical power, and the role of the standby battery and the standby instrument.",
+  "Handle the failure of a display, the attitude system, the air data computer or the radio with the equipment that remains.",
+  "Make the decision after the failure: continue, divert or land, and inform ATC."
+ ],
  "summary_ar": "أعطال الكهرباء والإلكترونيات في سيسنا 172S بنمط G1000 NXi: تعطل المولد وتخفيف الأحمال، وما يبقى بعد فقد الطاقة الرئيسية، والوضع الاحتياطي للشاشات، وفقد الموقف أو بيانات الهواء، وتعطل الراديو. المنطق بكلماتنا والمرجع POH.",
+ "summary_en": "Electrical and avionics malfunctions in the G1000 NXi-style Cessna 172S: alternator failure and load shedding, what remains after a loss of main power, the reversionary mode of the displays, loss of attitude or air data, and radio failure. The logic is in our words and the reference is the POH.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في طائرة بشاشتين كبيرتين، الكهرباء ليست رفاهية: الشاشات والراديو والملاحة والقلابات كلها تعيش عليها. عطل المولد لا يُسكت المحرك، لكنه يبدأ عدّاً تنازلياً صامتاً. من يلاحظه مبكراً ويخفف الأحمال ويهبط بهدوء لا يواجه مشكلة، ومن يتجاهله قد يجد نفسه ليلاً بشاشات مطفأة.\n\nنعتمد مهمة ACS في Area IX, Task C، وAFH (Chapter 18)، وPHAK للنظام الكهربائي، وحقائق IM وCRG، بكلماتنا. أساس النظام في الدرس P023، والتنبيهات في الدرس P036."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في طائرة بشاشتين كبيرتين، الكهرباء ليست رفاهية: الشاشات والراديو والملاحة والقلابات كلها تعيش عليها. عطل المولد لا يُسكت المحرك، لكنه يبدأ عدّاً تنازلياً صامتاً. من يلاحظه مبكراً ويخفف الأحمال ويهبط بهدوء لا يواجه مشكلة، ومن يتجاهله قد يجد نفسه ليلاً بشاشات مطفأة.\n\nنعتمد مهمة ACS في Area IX, Task C، وAFH (Chapter 18)، وPHAK للنظام الكهربائي، وحقائق IM وCRG، بكلماتنا. أساس النظام في الدرس P023، والتنبيهات في الدرس P036.",
+   "text_en": "In an airplane with two large displays, electrical power is not a luxury: the displays, the radio, the navigation and the flaps all live on it. An alternator failure does not stop the engine, but it starts a silent countdown. A pilot who notices it early, sheds load and lands calmly faces no problem; one who ignores it may find themselves at night with blank displays.\n\nWe rely on the ACS task in Area IX, Task C, the AFH (Chapter 18), the PHAK for the electrical system, and the facts in the IM and the CRG, in our own words. The basics of the system are in lesson P023, and the alerts in lesson P036."
   },
   {
    "type": "text",
    "heading": "علامات تعطل المولد",
-   "text": "في شريط المحرك بنمط G1000 NXi-style راقب جهد الناقلين وتيار البطاريتين. تعطل المولد (Alternator failure) يظهر معاً: تنبيه الجهد المنخفض حين ينزل الجهد تحت {{fact:elec.low_volts}} حسب IM، وتيار بطارية رئيسية سالب، أي أنها تُفرَّغ، وجهد يتناقص ببطء. أكّد بقراءتين قبل أن تقرر: تيار سالب وحده لحظة تشغيل حمل كبير ليس عطلاً.\n\nوقد يرتفع الجهد بدل أن ينخفض بسبب خلل في التنظيم. وحدة تحكم المولد (Alternator control unit) تفصله حينها لتحمي الأجهزة، فتصير النتيجة مثل تعطله."
+   "heading_en": "Signs of an alternator failure",
+   "text": "في شريط المحرك بنمط G1000 NXi-style راقب جهد الناقلين وتيار البطاريتين. تعطل المولد (Alternator failure) يظهر معاً: تنبيه الجهد المنخفض حين ينزل الجهد تحت {{fact:elec.low_volts}} حسب IM، وتيار بطارية رئيسية سالب، أي أنها تُفرَّغ، وجهد يتناقص ببطء. أكّد بقراءتين قبل أن تقرر: تيار سالب وحده لحظة تشغيل حمل كبير ليس عطلاً.\n\nوقد يرتفع الجهد بدل أن ينخفض بسبب خلل في التنظيم. وحدة تحكم المولد (Alternator control unit) تفصله حينها لتحمي الأجهزة، فتصير النتيجة مثل تعطله.",
+   "text_en": "On the G1000 NXi-style engine strip, monitor the voltage of the two buses and the current of the two batteries. An alternator failure shows up as several signs together: the low-voltage alert when the voltage drops below {{fact:elec.low_volts}} according to the IM, a negative main battery current, meaning the battery is discharging, and a voltage that slowly decreases. Confirm with two readings before you decide: a negative current alone at the moment a large load is switched on is not a failure.\n\nThe voltage may also rise instead of falling, because of a regulation fault. The alternator control unit then takes the alternator off line to protect the equipment, so the result is the same as a failure."
   },
   {
    "type": "steps",
    "title": "منطق عطل المولد (بكلماتنا؛ نفّذ قائمة POH)",
+   "title_en": "Alternator failure logic (in our words; follow the POH checklist)",
    "items": [
     "طِر الطائرة أولاً، ولا تنشغل بالشاشة.",
     "تحقق من قواطع دائرة المولد ومن المفتاح الرئيسي. قد تطلب القائمة إطفاء نصف ALT ثم تشغيله مرة واحدة.",
@@ -40,26 +53,40 @@
     "خفّف الأحمال (Load shedding): أطفئ ما لا تحتاجه من أضواء وتسخين وأجهزة، كما تحدد القائمة.",
     "خطط للهبوط حين يكون ذلك عملياً في مطار مناسب قريب، وأبلغ المراقبة قبل أن تضعف البطارية.",
     "استعد لهبوط بلا قلابات، فهي كهربائية."
+   ],
+   "items_en": [
+    "Fly the airplane first, and do not get absorbed in the display.",
+    "Check the alternator circuit breakers and the master switch. The checklist may call for turning the ALT half off and then on again, once.",
+    "If charging returns, monitor it and continue with caution. If it does not, turn the ALT half off as the checklist says.",
+    "Shed load: turn off the lights, heating and equipment you do not need, as the checklist specifies.",
+    "Plan to land as soon as practical at a suitable nearby airport, and inform ATC before the battery runs down.",
+    "Prepare for a no-flap landing, because the flaps are electric."
    ]
   },
   {
    "type": "text",
    "heading": "ما يبقى وما يتوقف",
-   "text": "حين تفرغ البطارية الرئيسية أو تفصل الكهرباء الرئيسية، تتولى البطارية الاحتياطية (Standby battery) الناقل الأساسي (Essential bus)، ومنه شاشة الطيران الرئيسية، مدة لا تقل عن {{fact:elec.stby_batt_min}} حسب CAP، بشرط أن يكون مفتاحها على ARM. لذلك إطفاء المفتاح الرئيسي لا يُطفئ هذه الشاشة. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} للجهاز الاحتياطي الإلكتروني بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل.\n\nويبقى المحرك يعمل على المغناطيسين في الطائرات المزودة بهما، والبوصلة المغناطيسية، ومنبه الانهيار لأنه هوائي. ويتوقف ما يحتاج الكهرباء الرئيسية: القلابات، وتسخين البيتو، والأضواء، والأجهزة على النواقل الأخرى."
+   "heading_en": "What keeps working and what stops",
+   "text": "حين تفرغ البطارية الرئيسية أو تفصل الكهرباء الرئيسية، تتولى البطارية الاحتياطية (Standby battery) الناقل الأساسي (Essential bus)، ومنه شاشة الطيران الرئيسية، مدة لا تقل عن {{fact:elec.stby_batt_min}} حسب CAP، بشرط أن يكون مفتاحها على ARM. لذلك إطفاء المفتاح الرئيسي لا يُطفئ هذه الشاشة. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} للجهاز الاحتياطي الإلكتروني بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل.\n\nويبقى المحرك يعمل على المغناطيسين في الطائرات المزودة بهما، والبوصلة المغناطيسية، ومنبه الانهيار لأنه هوائي. ويتوقف ما يحتاج الكهرباء الرئيسية: القلابات، وتسخين البيتو، والأضواء، والأجهزة على النواقل الأخرى.",
+   "text_en": "When the main battery runs down or the main electrical power is disconnected, the standby battery takes over the essential bus, and with it the primary flight display, for at least {{fact:elec.stby_batt_min}} according to the CAP, provided its switch is in ARM. That is why turning off the master switch does not turn off this display. In airplanes delivered after {{fact:cockpit.gi275_after}}, the electronic standby instrument has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}.\n\nWhat keeps working: the engine on its two magnetos in airplanes equipped with them, the magnetic compass, and the stall warning, because it is pneumatic. What needs main electrical power stops: the flaps, the pitot heat, the lights, and the equipment on the other buses."
   },
   {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
-   "caption": "المولد والبطارية الرئيسية يغذيان النواقل، والبطارية الاحتياطية تتولى الناقل الأساسي وحده عند فقد الطاقة الرئيسية."
+   "caption": "المولد والبطارية الرئيسية يغذيان النواقل، والبطارية الاحتياطية تتولى الناقل الأساسي وحده عند فقد الطاقة الرئيسية.",
+   "caption_en": "The alternator and the main battery power the buses, and the standby battery takes over the essential bus alone when main power is lost."
   },
   {
    "type": "text",
    "heading": "أعطال الإلكترونيات",
-   "text": "تعطل شاشة: تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرضه بالزر الأحمر DISPLAY BACKUP.\n\nفقد نظام مرجع الموقف والاتجاه (AHRS): علامة X حمراء (Red X) على الموقف والاتجاه، وقد يُفصل الطيار الآلي. طِر بالجهاز الاحتياطي، وخذ الاتجاه من البوصلة.\n\nفقد حاسوب بيانات الهواء (ADC): تختفي السرعة والارتفاع والسرعة العمودية. استعمل السرعة والارتفاع في الجهاز الاحتياطي، وطِر بوضع مقدمة وقدرة معروفين. وإن شككت في انسداد فتحة الضغط الساكن فاستعمل مصدر الضغط الساكن البديل، فتسخين البيتو لا يصل إليها. وإن كان الجليد قد سد أنبوب البيتو نفسه فشغّل تسخينه.\n\nتعطل الراديو: تحقق من الصوت وكاتم الضجيج وسماعتك ومقبسها، ومن لوحة الصوت، وجرّب جهاز الاتصال الثاني أو الميكروفون اليدوي، وانتبه لميكروفون عالق (Stuck microphone) يمنعك من السماع. فإن فُقد الاتصال فاضبط المرسل المجيب على {{fact:xpdr.lost_comm_code}}، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً (الدرس P065)."
+   "heading_en": "Avionics malfunctions",
+   "text": "تعطل شاشة: تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرضه بالزر الأحمر DISPLAY BACKUP.\n\nفقد نظام مرجع الموقف والاتجاه (AHRS): علامة X حمراء (Red X) على الموقف والاتجاه، وقد يُفصل الطيار الآلي. طِر بالجهاز الاحتياطي، وخذ الاتجاه من البوصلة.\n\nفقد حاسوب بيانات الهواء (ADC): تختفي السرعة والارتفاع والسرعة العمودية. استعمل السرعة والارتفاع في الجهاز الاحتياطي، وطِر بوضع مقدمة وقدرة معروفين. وإن شككت في انسداد فتحة الضغط الساكن فاستعمل مصدر الضغط الساكن البديل، فتسخين البيتو لا يصل إليها. وإن كان الجليد قد سد أنبوب البيتو نفسه فشغّل تسخينه.\n\nتعطل الراديو: تحقق من الصوت وكاتم الضجيج وسماعتك ومقبسها، ومن لوحة الصوت، وجرّب جهاز الاتصال الثاني أو الميكروفون اليدوي، وانتبه لميكروفون عالق (Stuck microphone) يمنعك من السماع. فإن فُقد الاتصال فاضبط المرسل المجيب على {{fact:xpdr.lost_comm_code}}، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً (الدرس P065).",
+   "text_en": "Display failure: the other display normally switches to reversionary mode, showing the flight instruments and the engine strip together, and you can force it with the red DISPLAY BACKUP button.\n\nLoss of the attitude and heading reference system (AHRS): a red X over the attitude and heading, and the autopilot may disconnect. Fly using the standby instrument, and take your heading from the compass.\n\nLoss of the air data computer (ADC): the airspeed, altitude and vertical speed disappear. Use the airspeed and altitude on the standby instrument, and fly a known pitch attitude and power setting. If you suspect a blocked static port, use the alternate static source, because pitot heat does not reach the port. And if ice has blocked the pitot tube itself, turn on its heat.\n\nRadio failure: check the volume, the squelch, your headset and its jack, and the audio panel; try the second com radio or the hand microphone, and watch for a stuck microphone that keeps you from hearing. If communication is lost, set the transponder to {{fact:xpdr.lost_comm_code}}, stay in visual conditions, and land when practical (lesson P065)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط المحرك والمفاتيح الكهربائية والقواطع وزر DISPLAY BACKUP والأجهزة الاحتياطية",
+   "label_en": "Show in the cockpit: the engine strip, electrical switches, circuit breakers, DISPLAY BACKUP button and standby instruments",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -76,6 +103,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المولد ووحدة تحكمه والبطارية ووحدة توزيع الطاقة والشاشات",
+   "label_en": "Show on the airplane: the alternator and its control unit, the battery, the power distribution unit and the displays",
    "parts": [
     "alternator_belt",
     "alternator_control_unit",
@@ -90,17 +118,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "طِر، ثم شخّص",
-   "text": "أخطر ما في أعطال الإلكترونيات أن ينشغل الطيار بالشاشة فيفقد السيطرة، خصوصاً ليلاً أو بلا أفق. ثبّت الموقف والقدرة أولاً. لا تُعِد دفع قاطع فصل مرة ثانية، ولا تطفئ المفاتيح وتعيدها إلا كما تقول القائمة. وقرر مبكراً: تكمل أو تحوّل أو تهبط."
+   "title_en": "Fly, then diagnose",
+   "text": "أخطر ما في أعطال الإلكترونيات أن ينشغل الطيار بالشاشة فيفقد السيطرة، خصوصاً ليلاً أو بلا أفق. ثبّت الموقف والقدرة أولاً. لا تُعِد دفع قاطع فصل مرة ثانية، ولا تطفئ المفاتيح وتعيدها إلا كما تقول القائمة. وقرر مبكراً: تكمل أو تحوّل أو تهبط.",
+   "text_en": "The greatest danger in avionics malfunctions is that the pilot gets absorbed in the display and loses control, especially at night or without a horizon. Stabilize the attitude and power first. Do not reset a popped circuit breaker a second time, and do not turn switches off and back on except as the checklist says. And decide early: continue, divert or land."
   },
   {
    "type": "check",
    "q_ar": "تنبيه الجهد المنخفض مضاء وتيار البطارية الرئيسية سالب منذ دقائق. ما معنى ذلك وما أول خطوة بعد تثبيت الطائرة؟",
-   "a_ar": "المولد لا يشحن والبطارية تُفرَّغ. تحقق من القواطع والمفتاح كما تقول القائمة، فإن لم يعد الشحن فخفّف الأحمال وخطط للهبوط."
+   "q_en": "The low-voltage alert is on and the main battery current has been negative for several minutes. What does this mean, and what is the first step after stabilizing the airplane?",
+   "a_ar": "المولد لا يشحن والبطارية تُفرَّغ. تحقق من القواطع والمفتاح كما تقول القائمة، فإن لم يعد الشحن فخفّف الأحمال وخطط للهبوط.",
+   "a_en": "The alternator is not charging and the battery is discharging. Check the circuit breakers and the switch as the checklist says; if charging does not return, shed load and plan to land."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "تجاهل تيار سالب مستمر؛ والضغط المتكرر على القواطع؛ وترك البطارية الاحتياطية دون اختبار قبل الرحلة؛ وإكمال الرحلة الطويلة على البطارية؛ والتشخيص ورأسك منخفض.\n\nالخلاصة: أكّد العطل بقراءتين، ثم القواطع والمفتاح، ثم خفّف الأحمال واهبط حين يكون عملياً. البطارية الاحتياطية تحمل الناقل الأساسي، والجهاز الاحتياطي خط دفاعك الأخير. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Common errors and summary",
+   "text": "تجاهل تيار سالب مستمر؛ والضغط المتكرر على القواطع؛ وترك البطارية الاحتياطية دون اختبار قبل الرحلة؛ وإكمال الرحلة الطويلة على البطارية؛ والتشخيص ورأسك منخفض.\n\nالخلاصة: أكّد العطل بقراءتين، ثم القواطع والمفتاح، ثم خفّف الأحمال واهبط حين يكون عملياً. البطارية الاحتياطية تحمل الناقل الأساسي، والجهاز الاحتياطي خط دفاعك الأخير. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Ignoring a continuous negative current; repeatedly pushing circuit breakers back in; not testing the standby battery before the flight; continuing a long flight on the battery; and troubleshooting with your head down.\n\nSummary: confirm the failure with two readings, then the circuit breakers and the switch, then shed load and land when practical. The standby battery carries the essential bus, and the standby instrument is your last line of defense. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -153,58 +187,98 @@
  "quiz": [
   {
    "q_ar": "أي مجموعة من العلامات تدل على الأرجح على تعطل المولد؟",
+   "q_en": "Which group of signs most likely indicates an alternator failure?",
    "choices_ar": [
     "تيار بطارية موجب وجهد ثابت طبيعي",
     "ضغط زيت منخفض وحرارة زيت عالية",
     "تنبيه الجهد المنخفض وتيار بطارية رئيسية سالب وجهد يتناقص",
     "علامة X حمراء على شريط الارتفاع وحده"
    ],
+   "choices_en": [
+    "A positive battery current and a steady, normal voltage",
+    "Low oil pressure and high oil temperature",
+    "The low-voltage alert, a negative main battery current and a decreasing voltage",
+    "A red X on the altitude tape alone"
+   ],
    "answer": 2,
-   "explain_ar": "حين يتوقف المولد تغذي البطارية الأحمال فيصير تيارها سالباً وينخفض الجهد ويظهر التنبيه. ضغط الزيت مشكلة محرك، وعلامة X على الارتفاع تدل على بيانات الهواء."
+   "explain_ar": "حين يتوقف المولد تغذي البطارية الأحمال فيصير تيارها سالباً وينخفض الجهد ويظهر التنبيه. ضغط الزيت مشكلة محرك، وعلامة X على الارتفاع تدل على بيانات الهواء.",
+   "explain_en": "When the alternator stops, the battery powers the loads, so its current becomes negative, the voltage drops and the alert appears. Oil pressure is an engine problem, and a red X on the altitude points to the air data."
   },
   {
    "q_ar": "في طائرة NXi ومفتاح البطارية الاحتياطية على ARM، ماذا يحدث لشاشة الطيران الرئيسية إن أطفأت المفتاح الرئيسي في الطيران؟",
+   "q_en": "In an NXi airplane with the standby battery switch in ARM, what happens to the primary flight display if you turn off the master switch in flight?",
    "choices_ar": [
     "تبقى تعمل على البطارية الاحتياطية عبر الناقل الأساسي لمدة محدودة",
     "تنطفئ فوراً مع الراديو",
     "تعود تلقائياً إلى العمل على المولد",
     "تنتقل إلى الجهاز الاحتياطي GI 275 بلا كهرباء"
    ],
+   "choices_en": [
+    "It keeps working on the standby battery through the essential bus for a limited time",
+    "It goes off immediately, together with the radio",
+    "It automatically goes back to running on the alternator",
+    "It switches to the GI 275 standby instrument without power"
+   ],
    "answer": 0,
-   "explain_ar": "إطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية وأحمال الناقل الرئيسي، والبطارية الاحتياطية تتولى الناقل الأساسي ومنه هذه الشاشة، حتى تفرغ."
+   "explain_ar": "إطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية وأحمال الناقل الرئيسي، والبطارية الاحتياطية تتولى الناقل الأساسي ومنه هذه الشاشة، حتى تفرغ.",
+   "explain_en": "Turning off the master switch disconnects the alternator, the main battery and the main bus loads, and the standby battery takes over the essential bus, and with it this display, until it runs down."
   },
   {
    "q_ar": "بعد تعطل الكهرباء الرئيسية، أي مما يلي يبقى يعمل في 172S ذات المغناطيسين؟",
+   "q_en": "After a main electrical failure, which of the following keeps working in a 172S with two magnetos?",
    "choices_ar": [
     "القلابات الكهربائية",
     "تسخين أنبوب بيتو",
     "أضواء الهبوط",
     "المحرك ومنبه الانهيار الهوائي والبوصلة المغناطيسية"
    ],
+   "choices_en": [
+    "The electric flaps",
+    "The pitot tube heat",
+    "The landing lights",
+    "The engine, the stall warning and the magnetic compass"
+   ],
    "answer": 3,
-   "explain_ar": "المغناطيسان يولدان شرارتهما بنفسيهما، ومنبه الانهيار هوائي، والبوصلة لا تحتاج كهرباء. أما القلابات والتسخين والأضواء فتحتاج الكهرباء."
+   "explain_ar": "المغناطيسان يولدان شرارتهما بنفسيهما، ومنبه الانهيار هوائي، والبوصلة لا تحتاج كهرباء. أما القلابات والتسخين والأضواء فتحتاج الكهرباء.",
+   "explain_en": "The two magnetos generate their own spark, the stall warning is pneumatic, and the compass needs no electrical power. The flaps, the heating and the lights do need electrical power."
   },
   {
    "q_ar": "اختفت السرعة والارتفاع والسرعة العمودية من الشاشة وظهرت عليها علامات X، والموقف سليم. ما الأرجح وكيف تطير؟",
+   "q_en": "The airspeed, altitude and vertical speed have disappeared from the display and X marks have appeared on it, while the attitude is fine. What is most likely, and how do you fly?",
    "choices_ar": [
     "عطل في AHRS؛ تطير بالبوصلة وحدها",
     "عطل في حاسوب بيانات الهواء؛ تطير بوضع مقدمة وقدرة معروفين وبسرعة الجهاز الاحتياطي وارتفاعه",
     "عطل في المولد؛ تطفئ المفتاح الرئيسي",
     "عطل في المحرك؛ تبدأ هبوطاً اضطرارياً"
    ],
+   "choices_en": [
+    "An AHRS failure; fly by the compass alone",
+    "An air data computer failure; fly a known pitch attitude and power setting, with the standby instrument's airspeed and altitude",
+    "An alternator failure; turn off the master switch",
+    "An engine failure; begin a forced landing"
+   ],
    "answer": 1,
-   "explain_ar": "السرعة والارتفاع والسرعة العمودية مصدرها حاسوب بيانات الهواء، والموقف من AHRS سليم. الوضع والقدرة المعروفان مع الجهاز الاحتياطي يكفيان للطيران الآمن."
+   "explain_ar": "السرعة والارتفاع والسرعة العمودية مصدرها حاسوب بيانات الهواء، والموقف من AHRS سليم. الوضع والقدرة المعروفان مع الجهاز الاحتياطي يكفيان للطيران الآمن.",
+   "explain_en": "The airspeed, altitude and vertical speed come from the air data computer, while the attitude, from the AHRS, is fine. A known attitude and power setting together with the standby instrument are enough for safe flight."
   },
   {
    "q_ar": "لم تعد تسمع المراقبة ولا يرد عليك أحد. ما الذي تتحقق منه قبل أن تعلن فقد الاتصال؟",
+   "q_en": "You can no longer hear ATC and nobody answers you. What do you check before you declare lost communication?",
    "choices_ar": [
     "ضغط الزيت وحرارته",
     "منتقي الوقود والخليط",
     "الصوت وكاتم الضجيج والسماعة ولوحة الصوت، وهل الميكروفون عالق، والجهاز الثاني",
     "القلابات والتريم"
    ],
+   "choices_en": [
+    "Oil pressure and temperature",
+    "The fuel selector and the mixture",
+    "The volume, the squelch, the headset and the audio panel, whether the microphone is stuck, and the second radio",
+    "The flaps and the trim"
+   ],
    "answer": 2,
-   "explain_ar": "كثير من حالات فقد الاتصال سببها إعداد بسيط أو سماعة أو ميكروفون عالق. إن استمر العطل فاضبط رمز فقد الاتصال وابقَ في ظروف الرؤية واهبط حين يكون ذلك عملياً."
+   "explain_ar": "كثير من حالات فقد الاتصال سببها إعداد بسيط أو سماعة أو ميكروفون عالق. إن استمر العطل فاضبط رمز فقد الاتصال وابقَ في ظروف الرؤية واهبط حين يكون ذلك عملياً.",
+   "explain_en": "Many cases of lost communication are caused by a simple setting, a headset or a stuck microphone. If the failure persists, set the lost communication code, stay in visual conditions and land when practical."
   }
  ],
  "sources": [

@@ -16,40 +16,62 @@
   "أن يلخّص منطق تأمين المحرك قبل الملامسة بكلماته، ويحيل إلى قائمة POH لطائرته.",
   "أن يجهّز إحاطة إقلاع تحدد خطته قبل أن يتحرك."
  ],
+ "objectives_en": [
+  "Explain why the nose must be lowered immediately after an engine failure in the climb, and what happens to the airspeed if this is delayed.",
+  "Apply the rule of landing approximately straight ahead with only small changes in direction, and explain the danger of turning back to the runway.",
+  "Distinguish three cases: a failure on the runway, a failure after takeoff with runway remaining, and a failure after takeoff without enough runway.",
+  "Summarize in their own words the logic of securing the engine before touchdown, and refer to the POH checklist for their airplane.",
+  "Prepare a takeoff briefing that sets out the plan before the airplane starts moving."
+ ],
  "summary_ar": "عطل المحرك بعد الإقلاع في سيسنا 172S: خفض المقدمة فوراً إلى سرعة الانزلاق، والهبوط أمامك تقريباً، ولماذا يحذر AFH من الانعطاف للعودة إلى المدرج، وتأمين المحرك قبل الملامسة، وإحاطة الإقلاع.",
+ "summary_en": "Engine failure after takeoff in the Cessna 172S: lowering the nose immediately to the glide speed, landing approximately straight ahead, why the AFH warns against turning back to the runway, securing the engine before touchdown, and the takeoff briefing.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "أقلعتَ للتو، والمقدمة مرفوعة على وضع الصعود، والأرض تبتعد ببطء. فجأة يسكت المحرك. خلال ثوانٍ قليلة ستنقص السرعة، والغريزة تقول: ارجع إلى المدرج خلفك. هذه الغريزة قتلت طيارين كثيرين. هذه أخطر لحظة لعطل المحرك: ارتفاع قليل، ووقت قليل، وطائرة قريبة من سرعة الانهيار.\n\nنعتمد AFH (Chapter 18, Emergency Procedures)، والحقائق من دليل المعلومات IM، والمنطق بكلماتنا. القائمة الصحيحة دائماً هي قائمة POH لطائرتك."
+   "heading_en": "Why does this lesson matter?",
+   "text": "أقلعتَ للتو، والمقدمة مرفوعة على وضع الصعود، والأرض تبتعد ببطء. فجأة يسكت المحرك. خلال ثوانٍ قليلة ستنقص السرعة، والغريزة تقول: ارجع إلى المدرج خلفك. هذه الغريزة قتلت طيارين كثيرين. هذه أخطر لحظة لعطل المحرك: ارتفاع قليل، ووقت قليل، وطائرة قريبة من سرعة الانهيار.\n\nنعتمد AFH (Chapter 18, Emergency Procedures)، والحقائق من دليل المعلومات IM، والمنطق بكلماتنا. القائمة الصحيحة دائماً هي قائمة POH لطائرتك.",
+   "text_en": "You have just taken off, the nose is up in the climb attitude, and the ground is slowly falling away. Suddenly the engine goes quiet. Within a few seconds the airspeed will decay, and instinct says: go back to the runway behind you. This instinct has killed many pilots. This is the most dangerous moment for an engine failure: little altitude, little time, and an airplane close to its stall speed.\n\nWe rely on the AFH (Chapter 18, Emergency Procedures), the facts come from the Information Manual (IM), and the reasoning is in our own words. The correct checklist is always the POH checklist for your airplane."
   },
   {
    "type": "text",
    "heading": "أولاً: خفّض المقدمة فوراً",
-   "text": "في الصعود تكون المقدمة مرتفعة والسرعة قريبة من سرعة أفضل معدل صعود. حين يتوقف الدفع لا شيء يحفظ هذه السرعة، فتنقص بسرعة كبيرة. إن بقيت المقدمة مكانها حدث الانهيار، وعلى هذا الارتفاع لا مكان للاستعادة.\n\nلذلك أول حركة دفع المقود إلى الأمام لتأخذ وضع الانزلاق. يذكر IM لهذه الحالة سرعة {{fact:speed.engine_fail_after_to_noflap}} والقلابات مرفوعة، و{{fact:speed.engine_fail_after_to_flaps}} والقلابات نازلة. ثبّت السرعة ثم انظر أمامك."
+   "heading_en": "First: lower the nose immediately",
+   "text": "في الصعود تكون المقدمة مرتفعة والسرعة قريبة من سرعة أفضل معدل صعود. حين يتوقف الدفع لا شيء يحفظ هذه السرعة، فتنقص بسرعة كبيرة. إن بقيت المقدمة مكانها حدث الانهيار، وعلى هذا الارتفاع لا مكان للاستعادة.\n\nلذلك أول حركة دفع المقود إلى الأمام لتأخذ وضع الانزلاق. يذكر IM لهذه الحالة سرعة {{fact:speed.engine_fail_after_to_noflap}} والقلابات مرفوعة، و{{fact:speed.engine_fail_after_to_flaps}} والقلابات نازلة. ثبّت السرعة ثم انظر أمامك.",
+   "text_en": "In the climb the nose is high and the airspeed is close to the best rate-of-climb speed. When the thrust stops, nothing maintains this airspeed, so it decays very quickly. If the nose stays where it is, the airplane stalls, and at this altitude there is no room to recover.\n\nSo the first movement is to push the yoke forward to establish the glide attitude. For this situation the IM gives an airspeed of {{fact:speed.engine_fail_after_to_noflap}} with the flaps up, and {{fact:speed.engine_fail_after_to_flaps}} with the flaps down. Hold the airspeed, then look ahead."
   },
   {
    "type": "steps",
    "title": "ثلاث حالات، ثلاثة قرارات",
+   "title_en": "Three cases, three decisions",
    "items": [
     "العطل على المدرج قبل الإقلاع: الخانق إلى الخمول، والفرامل، وأوقف الطائرة على المدرج، ثم أمّن المحرك حسب قائمة POH.",
     "بعد الإقلاع والمدرج الباقي يكفي: خفّض المقدمة، واهبط على ما بقي من المدرج.",
     "بعد الإقلاع دون مدرج كافٍ: خفّض المقدمة، واختر مكاناً أمامك تقريباً، ولا تغيّر الاتجاه إلا قليلاً لتتجنب عائقاً."
+   ],
+   "items_en": [
+    "Failure on the runway before takeoff: throttle to idle, apply the brakes, and stop the airplane on the runway, then secure the engine according to the POH checklist.",
+    "After takeoff with enough runway remaining: lower the nose and land on the runway that is left.",
+    "After takeoff without enough runway: lower the nose, choose a spot approximately straight ahead, and change direction only slightly to avoid an obstacle."
    ]
   },
   {
    "type": "text",
    "heading": "لماذا لا تنعطف عائداً إلى المدرج؟",
-   "text": "القاعدة العامة في AFH: اهبط أمامك تقريباً، والرجوع إلى المدرج على ارتفاع منخفض غير مستحسن. ويُسمى هذا الرجوع أحياناً «الانعطاف المستحيل» (Impossible turn) لأسباب واضحة:\n\nأولاً، الانعطاف السريع يحتاج ميلاناً كبيراً، والميلان يرفع سرعة الانهيار ومعامل الحمل (Load factor)، والطيار تحت الضغط يسحب المقود ليحفظ الارتفاع. هذه وصفة الانهيار في الانعطاف ثم الدوران اللولبي (Spin) قرب الأرض.\n\nثانياً، الطائرة لا تحتاج نصف دورة فقط: بعد الانعطاف تكون بعيدة جانباً عن خط المدرج، فتحتاج انعطافاً آخر لتصطف معه.\n\nثالثاً، الرياح التي كانت أمامك في الإقلاع تصير خلفك، فتزيد سرعتك الأرضية ومسافة الهبوط.\n\nوالارتفاع الذي يُضيع في الانعطاف أكبر مما يظن أكثر الطيارين. بعض المدربين يحددون مع المتدرب، بعد تجربة مدروسة على ارتفاع آمن، ارتفاعاً لا يُفكر في الرجوع تحته أبداً. هذا قرار يُبنى بالتدريب لا بالارتجال، ولا نعطيك هنا رقماً عاماً له."
+   "heading_en": "Why not turn back to the runway?",
+   "text": "القاعدة العامة في AFH: اهبط أمامك تقريباً، والرجوع إلى المدرج على ارتفاع منخفض غير مستحسن. ويُسمى هذا الرجوع أحياناً «الانعطاف المستحيل» (Impossible turn) لأسباب واضحة:\n\nأولاً، الانعطاف السريع يحتاج ميلاناً كبيراً، والميلان يرفع سرعة الانهيار ومعامل الحمل (Load factor)، والطيار تحت الضغط يسحب المقود ليحفظ الارتفاع. هذه وصفة الانهيار في الانعطاف ثم الدوران اللولبي (Spin) قرب الأرض.\n\nثانياً، الطائرة لا تحتاج نصف دورة فقط: بعد الانعطاف تكون بعيدة جانباً عن خط المدرج، فتحتاج انعطافاً آخر لتصطف معه.\n\nثالثاً، الرياح التي كانت أمامك في الإقلاع تصير خلفك، فتزيد سرعتك الأرضية ومسافة الهبوط.\n\nوالارتفاع الذي يُضيع في الانعطاف أكبر مما يظن أكثر الطيارين. بعض المدربين يحددون مع المتدرب، بعد تجربة مدروسة على ارتفاع آمن، ارتفاعاً لا يُفكر في الرجوع تحته أبداً. هذا قرار يُبنى بالتدريب لا بالارتجال، ولا نعطيك هنا رقماً عاماً له.",
+   "text_en": "The general rule in the AFH: land approximately straight ahead; returning to the runway at low altitude is not advisable. This return is sometimes called the \"impossible turn,\" for clear reasons:\n\nFirst, a quick turn needs a steep bank, and bank raises the stall speed and the load factor, while a pilot under pressure pulls back on the yoke to hold altitude. This is the recipe for a stall in the turn followed by a spin close to the ground.\n\nSecond, the airplane does not need just a half turn: after the turn it is offset to the side of the runway centerline, so it needs another turn to line up with it.\n\nThird, the wind that was ahead of you on takeoff is now behind you, which increases your groundspeed and the landing distance.\n\nAnd the altitude lost in the turn is greater than most pilots think. Some instructors, after a carefully planned trial at a safe altitude, set with the student an altitude below which a return is never to be considered. This decision is built through training, not improvisation, and we do not give you a general number for it here."
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "كلما زاد الميلان زاد معامل الحمل وارتفعت سرعة الانهيار؛ لذلك الانعطاف الحاد بلا محرك قرب الأرض خطير."
+   "caption": "كلما زاد الميلان زاد معامل الحمل وارتفعت سرعة الانهيار؛ لذلك الانعطاف الحاد بلا محرك قرب الأرض خطير.",
+   "caption_en": "The steeper the bank, the greater the load factor and the higher the stall speed; that is why a steep turn without power close to the ground is dangerous."
   },
   {
    "type": "steps",
    "title": "منطق التأمين قبل الملامسة (بكلماتنا؛ نفّذ قائمة POH لطائرتك)",
+   "title_en": "The logic of securing the airplane before touchdown (in our words; follow your airplane's POH checklist)",
    "items": [
     "طِر الطائرة: السرعة الصحيحة واتجاه نحو المكان المختار.",
     "اقطع الوقود عن المحرك: الخليط (Mixture) إلى القطع وصمام قطع الوقود (Fuel shutoff valve) مسحوب، لتقلّ فرصة الحريق عند الاصطدام.",
@@ -57,11 +79,20 @@
     "اضبط القلابات حسب الحاجة قبل فصل الكهرباء، لأنها كهربائية.",
     "حين يُضمن الهبوط: أطفئ البطارية الاحتياطية والمفتاح الرئيسي.",
     "افتح قفل الباب قبل الملامسة حتى لا ينحشر، واجعل الملامسة بأقل سرعة ممكنة والمقدمة مرتفعة قليلاً."
+   ],
+   "items_en": [
+    "Fly the airplane: the correct airspeed and a heading toward the chosen spot.",
+    "Cut off the fuel to the engine: mixture to idle cutoff and fuel shutoff valve pulled, to reduce the chance of a fire on impact.",
+    "Turn off the ignition.",
+    "Set the flaps as needed before removing electrical power, because they are electric.",
+    "When the landing is assured: turn off the standby battery and the master switch.",
+    "Unlatch the door before touchdown so it does not jam, and touch down at the lowest possible airspeed with the nose slightly high."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وصمام قطع الوقود ومفتاح الإشعال والقلابات والمفاتيح الكهربائية",
+   "label_en": "Show in the cockpit: the throttle, mixture, fuel shutoff valve, ignition switch, flaps and electrical switches",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -77,6 +108,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة وصمام قطع الوقود والقلابات وباب المقصورة",
+   "label_en": "Show on the airplane: the engine, propeller, fuel shutoff valve, flaps and cabin door",
    "parts": [
     "engine_io360",
     "propeller",
@@ -90,29 +122,39 @@
    "type": "callout",
    "tone": "warn",
    "title": "الفقد الجزئي للقدرة",
-   "text": "ليس كل عطل توقفاً كاملاً. المحرك الذي يعمل بقدرة ناقصة أو بخشونة يغري بالاستمرار أو بالانعطاف المنخفض البطيء. حافظ على السرعة أولاً، واستعمل القدرة المتاحة، ولا تنشغل بالتشخيص قرب الأرض. فإن لم تكفِ القدرة للصعود الآمن فعامله كعطل كامل وخطط للهبوط."
+   "title_en": "Partial power loss",
+   "text": "ليس كل عطل توقفاً كاملاً. المحرك الذي يعمل بقدرة ناقصة أو بخشونة يغري بالاستمرار أو بالانعطاف المنخفض البطيء. حافظ على السرعة أولاً، واستعمل القدرة المتاحة، ولا تنشغل بالتشخيص قرب الأرض. فإن لم تكفِ القدرة للصعود الآمن فعامله كعطل كامل وخطط للهبوط.",
+   "text_en": "Not every failure is a complete stoppage. An engine running at reduced power or running rough tempts you to continue, or to make a slow, low turn. Maintain airspeed first, use the power that is available, and do not get absorbed in troubleshooting close to the ground. If the power is not enough for a safe climb, treat it as a complete failure and plan the landing."
   },
   {
    "type": "callout",
    "tone": "tip",
    "title": "إحاطة الإقلاع",
-   "text": "قبل كل إقلاع قل خطتك بصوت مسموع: إن تعطل المحرك على المدرج أوقف الطائرة، وإن تعطل بعد الإقلاع والمدرج باقٍ أهبط عليه، وإن لم يبقَ مدرج أهبط أمامي. انظر إلى ما وراء نهاية المدرج قبل الإقلاع لتعرف أين ستهبط إن احتجت."
+   "title_en": "The takeoff briefing",
+   "text": "قبل كل إقلاع قل خطتك بصوت مسموع: إن تعطل المحرك على المدرج أوقف الطائرة، وإن تعطل بعد الإقلاع والمدرج باقٍ أهبط عليه، وإن لم يبقَ مدرج أهبط أمامي. انظر إلى ما وراء نهاية المدرج قبل الإقلاع لتعرف أين ستهبط إن احتجت.",
+   "text_en": "Before every takeoff, state your plan out loud: if the engine fails on the runway, I stop the airplane; if it fails after takeoff with runway remaining, I land on it; if no runway remains, I land straight ahead. Look beyond the end of the runway before takeoff so you know where you will land if you need to."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطائرة رخيصة مقارنة بك",
-   "text": "الهبوط تحت السيطرة على أرض غير مثالية أمامك، بأقل سرعة ممكنة والأجنحة مستوية، أنجى بكثير من انهيار في انعطاف منخفض. لا تحاول إنقاذ الطائرة على حساب السيطرة. وتدرّب على هذه الحالة مع مدرب مؤهل فقط، بمحاكاة على ارتفاع آمن."
+   "title_en": "The airplane is cheap compared to you",
+   "text": "الهبوط تحت السيطرة على أرض غير مثالية أمامك، بأقل سرعة ممكنة والأجنحة مستوية، أنجى بكثير من انهيار في انعطاف منخفض. لا تحاول إنقاذ الطائرة على حساب السيطرة. وتدرّب على هذه الحالة مع مدرب مؤهل فقط، بمحاكاة على ارتفاع آمن.",
+   "text_en": "A controlled landing on less-than-ideal ground ahead of you, at the lowest possible airspeed with the wings level, is far more survivable than a stall in a low turn. Do not try to save the airplane at the expense of control. And practice this situation only with a qualified instructor, as a simulation at a safe altitude."
   },
   {
    "type": "check",
    "q_ar": "بعد الإقلاع بقليل توقف المحرك ولم يبقَ مدرج. ما أول حركة بيدك؟",
-   "a_ar": "دفع المقود إلى الأمام لأخذ وضع الانزلاق قبل أن تنقص السرعة، ثم اختيار مكان أمامك تقريباً."
+   "q_en": "Shortly after takeoff the engine stopped and there is no runway left. What is the first thing your hand does?",
+   "a_ar": "دفع المقود إلى الأمام لأخذ وضع الانزلاق قبل أن تنقص السرعة، ثم اختيار مكان أمامك تقريباً.",
+   "a_en": "Push the yoke forward to establish the glide attitude before the airspeed decays, then choose a spot approximately straight ahead."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "تأخير خفض المقدمة؛ والانعطاف الحاد للعودة؛ والسحب لتمديد الانزلاق؛ والانشغال بالتشخيص على ارتفاع منخفض؛ وفصل الكهرباء قبل ضبط القلابات؛ والإقلاع دون إحاطة.\n\nالخلاصة: خفّض المقدمة فوراً، واهبط أمامك تقريباً، وأمّن المحرك إن سمح الوقت، والسيطرة أهم من كل شيء. والمرجع قائمة POH لطائرتك ومدربك."
+   "heading_en": "Common errors and summary",
+   "text": "تأخير خفض المقدمة؛ والانعطاف الحاد للعودة؛ والسحب لتمديد الانزلاق؛ والانشغال بالتشخيص على ارتفاع منخفض؛ وفصل الكهرباء قبل ضبط القلابات؛ والإقلاع دون إحاطة.\n\nالخلاصة: خفّض المقدمة فوراً، واهبط أمامك تقريباً، وأمّن المحرك إن سمح الوقت، والسيطرة أهم من كل شيء. والمرجع قائمة POH لطائرتك ومدربك.",
+   "text_en": "Delaying lowering the nose; making a steep turn back; pulling back to stretch the glide; getting absorbed in troubleshooting at low altitude; removing electrical power before setting the flaps; and taking off without a briefing.\n\nSummary: lower the nose immediately, land approximately straight ahead, secure the engine if time permits, and keep control above everything else. The reference is your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [
@@ -157,58 +199,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يجب خفض المقدمة فوراً إذا توقف المحرك في الصعود الأول؟",
+   "q_en": "Why must the nose be lowered immediately if the engine stops in the initial climb?",
    "choices_ar": [
     "لأن المحرك يعود للعمل إذا انخفضت المقدمة",
     "لأن السرعة تنقص بسرعة كبيرة والمقدمة مرتفعة، فيقترب الانهيار",
     "لأن القلابات تنسحب تلقائياً عند توقف المحرك",
     "لأن مؤشر السرعة يتعطل حين يتوقف المحرك"
    ],
+   "choices_en": [
+    "Because the engine starts running again if the nose is lowered",
+    "Because the airspeed decays very quickly with the nose high, so the stall comes closer",
+    "Because the flaps retract automatically when the engine stops",
+    "Because the airspeed indicator fails when the engine stops"
+   ],
    "answer": 1,
-   "explain_ar": "في وضع الصعود لا يحفظ السرعة إلا الدفع، فإذا توقف نقصت السرعة بسرعة. خفض المقدمة إلى وضع الانزلاق يحفظ السرعة ويبعد الانهيار."
+   "explain_ar": "في وضع الصعود لا يحفظ السرعة إلا الدفع، فإذا توقف نقصت السرعة بسرعة. خفض المقدمة إلى وضع الانزلاق يحفظ السرعة ويبعد الانهيار.",
+   "explain_en": "In the climb attitude only thrust maintains the airspeed, so when it stops the airspeed decays quickly. Lowering the nose to the glide attitude maintains the airspeed and keeps the stall away."
   },
   {
    "q_ar": "ما القاعدة العامة في AFH لعطل المحرك بعد الإقلاع على ارتفاع منخفض ودون مدرج باقٍ؟",
+   "q_en": "What is the general AFH rule for an engine failure after takeoff at low altitude with no runway remaining?",
    "choices_ar": [
     "الهبوط أمامك تقريباً مع تغييرات صغيرة في الاتجاه لتجنب العوائق",
     "الانعطاف فوراً نصف دورة نحو المدرج",
     "الصعود بسحب المقود لكسب ارتفاع ثم الانعطاف",
     "الدوران حول المطار حتى يعود المحرك"
    ],
+   "choices_en": [
+    "Land approximately straight ahead, with small changes in direction to avoid obstacles",
+    "Immediately make a half turn back toward the runway",
+    "Climb by pulling back on the yoke to gain altitude, then turn",
+    "Circle the airport until the engine comes back"
+   ],
    "answer": 0,
-   "explain_ar": "الارتفاع والوقت قليلان، والانعطاف الحاد يرفع سرعة الانهيار. لذلك يوصي AFH عموماً بالهبوط أمامك تقريباً. والسحب بلا محرك يُفقدك السرعة."
+   "explain_ar": "الارتفاع والوقت قليلان، والانعطاف الحاد يرفع سرعة الانهيار. لذلك يوصي AFH عموماً بالهبوط أمامك تقريباً. والسحب بلا محرك يُفقدك السرعة.",
+   "explain_en": "Altitude and time are short, and a steep turn raises the stall speed. That is why the AFH generally recommends landing approximately straight ahead. Pulling back without power costs you airspeed."
   },
   {
    "q_ar": "أي مما يلي ليس سبباً من أسباب خطر الانعطاف للعودة إلى المدرج على ارتفاع منخفض؟",
+   "q_en": "Which of the following is NOT one of the reasons that turning back to the runway at low altitude is dangerous?",
    "choices_ar": [
     "الميلان الكبير يرفع سرعة الانهيار",
     "الريح الأمامية في الإقلاع تصير خلفية في العودة",
     "الطائرة تكون بعيدة جانباً عن خط المدرج بعد الانعطاف",
     "ضغط الزيت يرتفع في الانعطاف فيتلف المحرك"
    ],
+   "choices_en": [
+    "A steep bank raises the stall speed",
+    "The headwind on takeoff becomes a tailwind on the return",
+    "After the turn the airplane is offset to the side of the runway centerline",
+    "Oil pressure rises in the turn and damages the engine"
+   ],
    "answer": 3,
-   "explain_ar": "الأسباب الثلاثة الأولى صحيحة وتجعل الرجوع خطيراً. أما ضغط الزيت فلا علاقة له، والمحرك متوقف أصلاً في هذه الحالة."
+   "explain_ar": "الأسباب الثلاثة الأولى صحيحة وتجعل الرجوع خطيراً. أما ضغط الزيت فلا علاقة له، والمحرك متوقف أصلاً في هذه الحالة.",
+   "explain_en": "The first three reasons are true and make the return dangerous. Oil pressure has nothing to do with it, and in this situation the engine has already stopped anyway."
   },
   {
    "q_ar": "عند تأمين الطائرة قبل هبوط اضطراري بعد الإقلاع، لماذا تُضبط القلابات قبل إطفاء المفتاح الرئيسي؟",
+   "q_en": "When securing the airplane before a forced landing after takeoff, why are the flaps set before the master switch is turned off?",
    "choices_ar": [
     "لأن القلابات تنزل وحدها إذا انطفأ المفتاح",
     "لأن المفتاح الرئيسي لا ينطفئ والقلابات مرفوعة",
     "لأن القلابات في 172S كهربائية ولا تتحرك بعد فصل الكهرباء",
     "لأن إنزال القلابات يعيد تشغيل المحرك"
    ],
+   "choices_en": [
+    "Because the flaps extend by themselves if the switch is turned off",
+    "Because the master switch cannot be turned off while the flaps are up",
+    "Because the 172S flaps are electric and do not move once electrical power is removed",
+    "Because extending the flaps restarts the engine"
+   ],
    "answer": 2,
-   "explain_ar": "محرك القلابات كهربائي، فإذا فصلت الكهرباء بقيت حيث هي. لذلك تُضبط أولاً، ثم تُطفأ المفاتيح الكهربائية حين يُضمن الهبوط."
+   "explain_ar": "محرك القلابات كهربائي، فإذا فصلت الكهرباء بقيت حيث هي. لذلك تُضبط أولاً، ثم تُطفأ المفاتيح الكهربائية حين يُضمن الهبوط.",
+   "explain_en": "The flap motor is electric, so if you remove electrical power the flaps stay where they are. That is why they are set first, and the electrical switches are turned off once the landing is assured."
   },
   {
    "q_ar": "المحرك يعمل بخشونة وبقدرة ناقصة بعد الإقلاع، والطائرة لا تكاد تصعد. ما التصرف الأنسب؟",
+   "q_en": "After takeoff the engine is running rough at reduced power, and the airplane is barely climbing. What is the most appropriate action?",
    "choices_ar": [
     "انعطاف منخفض بطيء للعودة مهما كانت السرعة",
     "حفظ السرعة واستعمال القدرة المتاحة دون تشخيص طويل قرب الأرض، والتخطيط للهبوط إن لم تكفِ القدرة",
     "إطفاء المحرك فوراً في كل الأحوال",
     "رفع المقدمة لزيادة معدل الصعود"
    ],
+   "choices_en": [
+    "A slow, low turn back, whatever the airspeed",
+    "Maintain airspeed and use the available power without lengthy troubleshooting close to the ground, and plan to land if the power is not enough",
+    "Shut down the engine immediately in every case",
+    "Raise the nose to increase the rate of climb"
+   ],
    "answer": 1,
-   "explain_ar": "الفقد الجزئي خادع. السرعة أولاً، ثم استعمال ما بقي من قدرة، فإن لم تكفِ عومل كعطل كامل. رفع المقدمة يقرّب الانهيار، والانعطاف البطيء المنخفض خطير."
+   "explain_ar": "الفقد الجزئي خادع. السرعة أولاً، ثم استعمال ما بقي من قدرة، فإن لم تكفِ عومل كعطل كامل. رفع المقدمة يقرّب الانهيار، والانعطاف البطيء المنخفض خطير.",
+   "explain_en": "A partial power loss is deceptive. Airspeed comes first, then use whatever power remains; if it is not enough, treat it as a complete failure. Raising the nose brings the stall closer, and a slow, low turn is dangerous."
   }
  ],
  "sources": [

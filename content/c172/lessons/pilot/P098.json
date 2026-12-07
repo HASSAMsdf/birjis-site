@@ -19,41 +19,64 @@
   "أن يعرف موضع جهاز ELT ومطفأة الحريق وعدة النجاة وطريقة استعمالها، ويحيط الركاب بها.",
   "أن يخطط عدة نجاة تناسب المنطقة، خصوصاً الصحراء والماء."
  ],
+ "objectives_en": [
+  "Recognize the situations that call for an emergency descent, such as fire, smoke and a medical emergency.",
+  "Perform an emergency descent using the AFH logic: idle power, a moderate bank, an airspeed within the airframe limits, and a timely level-off.",
+  "Choose the appropriate airspeed for smooth air, turbulent air, or a suspected loss of structural integrity.",
+  "Know where the ELT, the fire extinguisher and the survival kit are and how to use them, and brief the passengers on them.",
+  "Plan a survival kit suited to the area, especially desert and water."
+ ],
  "summary_ar": "النزول السريع في سيسنا 172S بمنطق AFH: متى تحتاجه، والقدرة والميلان والسرعة ضمن الحدود، والتسوية الآمنة. ومعدات النجاة: جهاز ELT والمطفأة وعدة النجاة للصحراء والماء، وإحاطة الركاب.",
+ "summary_en": "The emergency descent in the Cessna 172S using the AFH logic: when you need it, power, bank and airspeed within the limits, and a safe level-off. And survival gear: the ELT, the fire extinguisher, survival kits for desert and water, and the passenger briefing.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "دخان يملأ المقصورة، أو راكب يفقد وعيه، أو نار في المحرك. في هذه المواقف كل دقيقة في الجو خسارة، والهدف أن تصل إلى الأرض أو إلى ارتفاع آمن بأسرع ما تسمح به الطائرة. هذا هو الهبوط الاضطراري السريع (Emergency descent). وبعد الهبوط في مكان بعيد قد تبدأ مرحلة ثانية: أن تبقى حياً حتى يصل الإنقاذ.\n\nنعتمد مهمتي ACS في Area IX (Task A وTask D)، وAFH (Chapter 18)، وفصل خدمات الطوارئ في AIM، وحقائق IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "دخان يملأ المقصورة، أو راكب يفقد وعيه، أو نار في المحرك. في هذه المواقف كل دقيقة في الجو خسارة، والهدف أن تصل إلى الأرض أو إلى ارتفاع آمن بأسرع ما تسمح به الطائرة. هذا هو الهبوط الاضطراري السريع (Emergency descent). وبعد الهبوط في مكان بعيد قد تبدأ مرحلة ثانية: أن تبقى حياً حتى يصل الإنقاذ.\n\nنعتمد مهمتي ACS في Area IX (Task A وTask D)، وAFH (Chapter 18)، وفصل خدمات الطوارئ في AIM، وحقائق IM، بكلماتنا.",
+   "text_en": "Smoke filling the cabin, a passenger losing consciousness, or a fire in the engine. In these situations every minute in the air is a loss, and the goal is to reach the ground or a safe altitude as quickly as the airplane allows. This is the emergency descent. And after landing in a remote place, a second phase may begin: staying alive until rescue arrives.\n\nWe rely on two ACS tasks in Area IX (Task A and Task D), the AFH (Chapter 18), the emergency services chapter of the AIM, and the facts in the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "منطق النزول السريع",
-   "text": "الهدف نزول سريع دون تجاوز حدود الهيكل. والطريقة العامة كما يصفها AFH، إن لم يكن في POH طائرتك إجراء خاص:\n\nانظر تحتك وحولك أولاً، ثم خفّض القدرة إلى الخمول، وادخل في انعطاف بميلان نحو {{fact:afh.emergency_descent_bank}}. الميلان يبقي معامل الحمل (Load factor) موجباً فلا يطفو ما في المقصورة، ويزيد معدل النزول، ويتيح لك رؤية ما تحتك. ثم دع السرعة تزيد إلى أعلى ما يسمح به الموقف."
+   "heading_en": "The emergency descent logic",
+   "text": "الهدف نزول سريع دون تجاوز حدود الهيكل. والطريقة العامة كما يصفها AFH، إن لم يكن في POH طائرتك إجراء خاص:\n\nانظر تحتك وحولك أولاً، ثم خفّض القدرة إلى الخمول، وادخل في انعطاف بميلان نحو {{fact:afh.emergency_descent_bank}}. الميلان يبقي معامل الحمل (Load factor) موجباً فلا يطفو ما في المقصورة، ويزيد معدل النزول، ويتيح لك رؤية ما تحتك. ثم دع السرعة تزيد إلى أعلى ما يسمح به الموقف.",
+   "text_en": "The goal is a rapid descent without exceeding the airframe limits. The general method as the AFH describes it, unless your airplane's POH has a specific procedure:\n\nFirst look below and around you, then reduce power to idle and roll into a turn with a bank of about {{fact:afh.emergency_descent_bank}}. The bank keeps the load factor positive so that loose items in the cabin do not float, increases the rate of descent, and lets you see what is below you. Then let the airspeed increase to the highest the situation allows."
   },
   {
    "type": "steps",
    "title": "أي سرعة؟ (حدود من IM؛ تحقق في POH طائرتك)",
+   "title_en": "Which airspeed? (limits from the IM; verify in your airplane's POH)",
    "items": [
     "في هواء هادئ والهيكل سليم: سرعة عالية تزيد معدل النزول، دون تجاوز {{fact:speed.vne}} أبداً، وبهامش منه.",
     "في هواء مضطرب: لا تتجاوز سرعة المناورة (Maneuvering speed, VA)، وهي عند الوزن الأقصى {{fact:speed.va_2550}} وأقل منها مع وزن أقل.",
     "إن شككت في سلامة الهيكل: انزل بسرعة أقل لتخفف الحمل عليه، ويجوز إنزال القلابات ضمن حدود سرعتها: {{fact:speed.vfe_10}} لأول موضع و{{fact:speed.vfe_10_30}} لما بعده.",
     "مع حريق المحرك قد تساعد السرعة العالية ضمن الحدود على إطفاء اللهب (الدرس P096)."
+   ],
+   "items_en": [
+    "In smooth air with an intact airframe: a high airspeed increases the rate of descent; never exceed {{fact:speed.vne}}, and keep a margin below it.",
+    "In turbulent air: do not exceed the maneuvering speed (VA), which is {{fact:speed.va_2550}} at maximum weight and lower at lighter weights.",
+    "If you suspect structural damage: descend at a lower airspeed to reduce the load on the airframe; you may extend the flaps within their speed limits: {{fact:speed.vfe_10}} for the first setting and {{fact:speed.vfe_10_30}} beyond it.",
+    "With an engine fire, a high airspeed within the limits may help blow out the flames (lesson P096)."
    ]
   },
   {
    "type": "text",
    "heading": "التسوية والتدريب",
-   "text": "معدل النزول كبير، فابدأ التسوية قبل الارتفاع المطلوب بهامش واضح، وارفع المقدمة بسلاسة دون سحب عنيف بعد سرعة عالية. أعلن الطوارئ، واتجه إلى أقرب مطار أو مكان هبوط مناسب.\n\nفي التدريب يوقف المدرب المناورة بعد أن تستقر، على ارتفاع آمن. ولا يُطال التدريب عليها، لأن النزول الطويل بقدرة الخمول يبرّد أسطوانات المحرك المكبسي أكثر من اللازم."
+   "heading_en": "Level-off and training",
+   "text": "معدل النزول كبير، فابدأ التسوية قبل الارتفاع المطلوب بهامش واضح، وارفع المقدمة بسلاسة دون سحب عنيف بعد سرعة عالية. أعلن الطوارئ، واتجه إلى أقرب مطار أو مكان هبوط مناسب.\n\nفي التدريب يوقف المدرب المناورة بعد أن تستقر، على ارتفاع آمن. ولا يُطال التدريب عليها، لأن النزول الطويل بقدرة الخمول يبرّد أسطوانات المحرك المكبسي أكثر من اللازم.",
+   "text_en": "The rate of descent is high, so begin the level-off a clear margin above the target altitude, and raise the nose smoothly, without an abrupt pull after a high airspeed. Declare an emergency and head for the nearest airport or suitable landing site.\n\nIn training, the instructor ends the maneuver once it has stabilized, at a safe altitude. And practice is kept short, because a long descent at idle power overcools the cylinders of a piston engine."
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "الميلان المعتدل في النزول السريع يبقي معامل الحمل موجباً، والتسوية العنيفة بعد سرعة عالية تزيده كثيراً."
+   "caption": "الميلان المعتدل في النزول السريع يبقي معامل الحمل موجباً، والتسوية العنيفة بعد سرعة عالية تزيده كثيراً.",
+   "caption_en": "A moderate bank in an emergency descent keeps the load factor positive, while an abrupt level-off after a high airspeed increases it greatly."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وشريط السرعة ومؤشر الموقف وذراع القلابات ومفتاح ELT",
+   "label_en": "Show in the cockpit: the throttle, airspeed tape, attitude indicator, flap lever and ELT switch",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -67,21 +90,31 @@
   {
    "type": "text",
    "heading": "معدات الطوارئ في الطائرة",
-   "text": "جهاز إرسال تحديد الموقع في الطوارئ (ELT) مركّب في مؤخرة الطائرة، ويعمل تلقائياً عند اصطدام قوي، ويمكن تشغيله يدوياً بمفتاح في القمرة. يذكر IM إصدار 2004 إرساله على {{fact:elt.freqs_im}}، والأجهزة الحديثة ترسل على {{fact:elt.freq_406}} الذي تلتقطه الأقمار الصناعية، ونوع الجهاز في طائرتك قيد التحقق. بعد هبوط اضطراري شغّله يدوياً إن لم يعمل وحده.\n\nوالمطفأة في متناول الطيار في طائرات كثيرة؛ اعرف موضعها وكيف تفتحها قبل الرحلة. وقدّم خطة طيران أو اطلب متابعة الرحلة: إن لم تُغلق الخطة تبدأ إجراءات البحث بعد نحو {{fact:flightplan.sar_after_eta}} من وقت الوصول المقدر في نموذج FAA."
+   "heading_en": "Emergency equipment in the airplane",
+   "text": "جهاز إرسال تحديد الموقع في الطوارئ (ELT) مركّب في مؤخرة الطائرة، ويعمل تلقائياً عند اصطدام قوي، ويمكن تشغيله يدوياً بمفتاح في القمرة. يذكر IM إصدار 2004 إرساله على {{fact:elt.freqs_im}}، والأجهزة الحديثة ترسل على {{fact:elt.freq_406}} الذي تلتقطه الأقمار الصناعية، ونوع الجهاز في طائرتك قيد التحقق. بعد هبوط اضطراري شغّله يدوياً إن لم يعمل وحده.\n\nوالمطفأة في متناول الطيار في طائرات كثيرة؛ اعرف موضعها وكيف تفتحها قبل الرحلة. وقدّم خطة طيران أو اطلب متابعة الرحلة: إن لم تُغلق الخطة تبدأ إجراءات البحث بعد نحو {{fact:flightplan.sar_after_eta}} من وقت الوصول المقدر في نموذج FAA.",
+   "text_en": "The emergency locator transmitter (ELT) is installed in the rear of the airplane; it activates automatically on a hard impact and can be turned on manually with a switch in the cockpit. The 2004 IM states that it transmits on {{fact:elt.freqs_im}}, while modern units transmit on {{fact:elt.freq_406}}, which satellites pick up; which type is in your airplane is still to be verified. After a forced landing, turn it on manually if it did not activate by itself.\n\nIn many airplanes the extinguisher is within the pilot's reach; know where it is and how to release it before the flight. And file a flight plan or request flight following: if the plan is not closed, search procedures begin about {{fact:flightplan.sar_after_eta}} after the estimated time of arrival for a flight plan filed on the FAA form."
   },
   {
    "type": "steps",
    "title": "عدة نجاة تناسب المنطقة",
+   "title_en": "A survival kit suited to the area",
    "items": [
     "الصحراء: ماء كافٍ قبل كل شيء، وغطاء للظل، وغطاء للرأس، ونظارة شمسية.",
     "الماء: سترة نجاة (Flotation gear) لكل راكب إن كنت ستطير فوق ماء بعيداً عن الشاطئ.",
     "للجميع: حقيبة إسعافات أولية، ومصباح يدوي، ومرآة إشارة (Signal mirror)، وصفارة، وهاتف مشحون.",
     "بعد الهبوط: ابقَ قرب الطائرة في الغالب، فهي أكبر وأسهل رؤية منك، وابتعد عنها إن كان هناك خطر حريق."
+   ],
+   "items_en": [
+    "Desert: enough water before anything else, a cover for shade, a head covering, and sunglasses.",
+    "Water: a life vest (flotation gear) for each occupant if you will fly over water away from the shore.",
+    "For everyone: a first-aid kit, a flashlight, a signal mirror, a whistle, and a charged phone.",
+    "After landing: in most cases stay near the airplane, because it is larger and easier to see than you are, and move away from it if there is a risk of fire."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT وحجرة الأمتعة وباب المقصورة وأحزمة الأمان",
+   "label_en": "Show on the airplane: the ELT, baggage compartment, cabin door and seat belts",
    "parts": [
     "elt",
     "baggage_compartment",
@@ -94,17 +127,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "أحطِ الركاب قبل الإقلاع",
-   "text": "أخبر الركاب أين المطفأة وعدة النجاة (Survival kit)، وكيف يُفتح الباب ويُفك الحزام، وأين يذهبون بعد الخروج. في الطوارئ لن يكون هناك وقت للشرح."
+   "title_en": "Brief the passengers before takeoff",
+   "text": "أخبر الركاب أين المطفأة وعدة النجاة (Survival kit)، وكيف يُفتح الباب ويُفك الحزام، وأين يذهبون بعد الخروج. في الطوارئ لن يكون هناك وقت للشرح.",
+   "text_en": "Tell the passengers where the extinguisher and the survival kit are, how to open the door and release the seat belt, and where to go after getting out. In an emergency there will be no time to explain."
   },
   {
    "type": "check",
    "q_ar": "بدأت نزولاً سريعاً بسبب دخان، ثم دخلت منطقة اضطراب. ما الذي تغيّره؟",
-   "a_ar": "تخفض السرعة إلى سرعة المناورة المناسبة لوزنك أو أقل، لأن الاضطراب مع السرعة العالية قد يتجاوز حدود الهيكل."
+   "q_en": "You began an emergency descent because of smoke, then entered an area of turbulence. What do you change?",
+   "a_ar": "تخفض السرعة إلى سرعة المناورة المناسبة لوزنك أو أقل، لأن الاضطراب مع السرعة العالية قد يتجاوز حدود الهيكل.",
+   "a_en": "Reduce the airspeed to the maneuvering speed appropriate for your weight, or lower, because turbulence at a high airspeed may exceed the airframe limits."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "عدم النظر تحت الطائرة قبل النزول؛ وتجاوز حد السرعة؛ وسرعة عالية في الاضطراب؛ والتسوية المتأخرة أو العنيفة؛ والطيران فوق الصحراء بلا ماء؛ ونسيان إحاطة الركاب (Passenger briefing).\n\nالخلاصة: قدرة الخمول، وميلان معتدل، وسرعة ضمن الحدود حسب الهواء والهيكل، وتسوية مبكرة. واحمل ما يبقيك حياً حتى يصل الإنقاذ. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Common errors and summary",
+   "text": "عدم النظر تحت الطائرة قبل النزول؛ وتجاوز حد السرعة؛ وسرعة عالية في الاضطراب؛ والتسوية المتأخرة أو العنيفة؛ والطيران فوق الصحراء بلا ماء؛ ونسيان إحاطة الركاب (Passenger briefing).\n\nالخلاصة: قدرة الخمول، وميلان معتدل، وسرعة ضمن الحدود حسب الهواء والهيكل، وتسوية مبكرة. واحمل ما يبقيك حياً حتى يصل الإنقاذ. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Not looking below the airplane before descending; exceeding the airspeed limit; a high airspeed in turbulence; a late or abrupt level-off; flying over desert without water; and forgetting the passenger briefing.\n\nSummary: idle power, a moderate bank, an airspeed within the limits for the air and the airframe, and an early level-off. And carry what will keep you alive until rescue arrives. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -151,58 +190,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يُدخل الطيار الطائرة في انعطاف بميلان معتدل أثناء النزول السريع؟",
+   "q_en": "Why does the pilot roll the airplane into a moderately banked turn during an emergency descent?",
    "choices_ar": [
     "ليبقى معامل الحمل موجباً ويزيد معدل النزول ويرى ما تحته",
     "ليزيد سرعة المحرك",
     "ليمنع جهاز ELT من العمل",
     "لأن الطائرة لا تنزل إلا وهي مائلة"
    ],
+   "choices_en": [
+    "To keep the load factor positive, increase the rate of descent and see what is below",
+    "To increase the engine speed",
+    "To keep the ELT from activating",
+    "Because the airplane descends only when it is banked"
+   ],
    "answer": 0,
-   "explain_ar": "الميلان المعتدل يسمح بخفض المقدمة وزيادة معدل النزول مع بقاء معامل الحمل موجباً، ويتيح النظر إلى المنطقة تحت الطائرة. ولا علاقة له بالمحرك أو ELT."
+   "explain_ar": "الميلان المعتدل يسمح بخفض المقدمة وزيادة معدل النزول مع بقاء معامل الحمل موجباً، ويتيح النظر إلى المنطقة تحت الطائرة. ولا علاقة له بالمحرك أو ELT.",
+   "explain_en": "A moderate bank allows the nose to be lowered and the rate of descent to be increased while the load factor stays positive, and it lets you look at the area below the airplane. It has nothing to do with the engine or the ELT."
   },
   {
    "q_ar": "تنزل نزولاً سريعاً في هواء مضطرب والهيكل سليم. ما حد السرعة الذي يهمك أكثر؟",
+   "q_en": "You are in an emergency descent in turbulent air with an intact airframe. Which airspeed limit matters most to you?",
    "choices_ar": [
     "سرعة أفضل انزلاق",
     "سرعة الانهيار والقلابات نازلة",
     "سرعة المناورة المناسبة لوزنك",
     "سرعة الإقلاع"
    ],
+   "choices_en": [
+    "The best glide speed",
+    "The stall speed with the flaps down",
+    "The maneuvering speed appropriate for your weight",
+    "The takeoff speed"
+   ],
    "answer": 2,
-   "explain_ar": "في الاضطراب قد تسبب الهبات الكبيرة حملاً يتجاوز حدود الهيكل إن كانت السرعة فوق سرعة المناورة، وهذه تنخفض مع الوزن الأقل."
+   "explain_ar": "في الاضطراب قد تسبب الهبات الكبيرة حملاً يتجاوز حدود الهيكل إن كانت السرعة فوق سرعة المناورة، وهذه تنخفض مع الوزن الأقل.",
+   "explain_en": "In turbulence, strong gusts can impose a load that exceeds the airframe limits if the airspeed is above the maneuvering speed, and that speed decreases at lighter weights."
   },
   {
    "q_ar": "تشك في ضرر بالهيكل وتحتاج النزول بسرعة. ما المنطق الذي يصفه AFH؟",
+   "q_en": "You suspect structural damage and need to descend quickly. What logic does the AFH describe?",
    "choices_ar": [
     "أعلى سرعة ممكنة حتى حد السرعة القصوى",
     "سرعة أقل لتخفيف الحمل على الهيكل، مع القلابات ضمن حدود سرعتها إن لزم",
     "إطفاء المحرك والانزلاق بسرعة الانهيار",
     "صعود قصير أولاً لاختبار الهيكل"
    ],
+   "choices_en": [
+    "The highest possible airspeed, up to the maximum airspeed limit",
+    "A lower airspeed to reduce the load on the airframe, with the flaps within their speed limits if needed",
+    "Shut down the engine and glide at the stall speed",
+    "A short climb first to test the airframe"
+   ],
    "answer": 1,
-   "explain_ar": "السرعة العالية تضغط الهيكل المتضرر. النزول بسرعة أقل، مع القلابات لزيادة المقاومة ضمن حدودها، يخفف الحمل. والاقتراب من سرعة الانهيار خطر آخر."
+   "explain_ar": "السرعة العالية تضغط الهيكل المتضرر. النزول بسرعة أقل، مع القلابات لزيادة المقاومة ضمن حدودها، يخفف الحمل. والاقتراب من سرعة الانهيار خطر آخر.",
+   "explain_en": "A high airspeed stresses a damaged airframe. Descending at a lower airspeed, with the flaps adding drag within their limits, reduces the load. And getting close to the stall speed is another danger."
   },
   {
    "q_ar": "هبطت اضطرارياً في الصحراء ولم يعمل جهاز ELT وحده. ما التصرف الصحيح؟",
+   "q_en": "You made a forced landing in the desert and the ELT did not activate by itself. What is the correct action?",
    "choices_ar": [
     "تمشي فوراً بعيداً عن الطائرة بحثاً عن طريق",
     "تنتظر الليل لتشغّله",
     "تفكّه وترميه بعيداً عن الطائرة",
     "تشغّله يدوياً بالمفتاح، وتبقى قرب الطائرة في الظل ومعك الماء ما لم يكن هناك خطر"
    ],
+   "choices_en": [
+    "Walk away from the airplane immediately to look for a road",
+    "Wait for nightfall to turn it on",
+    "Remove it and throw it away from the airplane",
+    "Turn it on manually with the switch, and stay near the airplane in the shade with your water, unless there is a hazard"
+   ],
    "answer": 3,
-   "explain_ar": "التشغيل اليدوي يرسل الإشارة إن لم يعمل الجهاز بالاصطدام. والطائرة أسهل رؤية من إنسان يمشي، والماء والظل أهم ما في الصحراء، إلا إذا كان هناك خطر حريق."
+   "explain_ar": "التشغيل اليدوي يرسل الإشارة إن لم يعمل الجهاز بالاصطدام. والطائرة أسهل رؤية من إنسان يمشي، والماء والظل أهم ما في الصحراء، إلا إذا كان هناك خطر حريق.",
+   "explain_en": "Turning it on manually sends the signal if the unit did not activate on impact. The airplane is easier to see than a person walking, and water and shade matter most in the desert, unless there is a risk of fire."
   },
   {
    "q_ar": "لماذا لا يُطال التدريب على النزول السريع بقدرة الخمول في المحرك المكبسي؟",
+   "q_en": "Why is practice of the emergency descent at idle power kept short in a piston engine?",
    "choices_ar": [
     "لأن جهاز ELT قد يعمل وحده",
     "لأن القلابات تتلف",
     "لأن النزول الطويل بقدرة الخمول يبرّد أسطوانات المحرك أكثر من اللازم",
     "لأن الوقود ينفد في النزول"
    ],
+   "choices_en": [
+    "Because the ELT may activate by itself",
+    "Because the flaps get damaged",
+    "Because a long descent at idle power overcools the engine cylinders",
+    "Because the fuel runs out during the descent"
+   ],
    "answer": 2,
-   "explain_ar": "يذكر AFH أن التدريب الطويل على النزول السريع يبرّد الأسطوانات كثيراً، فيوقف المدرب المناورة بعد استقرارها."
+   "explain_ar": "يذكر AFH أن التدريب الطويل على النزول السريع يبرّد الأسطوانات كثيراً، فيوقف المدرب المناورة بعد استقرارها.",
+   "explain_en": "The AFH notes that prolonged practice of the emergency descent cools the cylinders too much, so the instructor ends the maneuver once it has stabilized."
   }
  ],
  "sources": [
