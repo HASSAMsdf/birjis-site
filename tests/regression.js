@@ -356,9 +356,10 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // checklist, simulation and failures are section 1 (the lock in the light DOM, slotted in); the texts of check / sim / fail come
       // from /api/cockpit/1 only for section 1 or the owner; leaving the tab removes it and stops its loop. Same page as above (the
       // visibility meta injected), every other /api/ answer a 404.
-      // the served modes carry their English (*_en: tools/pages/paid.mjs cockpitModesPayload; synthetic here where the file has none yet,
-      // tests/lib/c7fixture.cjs enFill)
-      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKE = require('./lib/c7fixture.cjs').enFill(CKM);
+      // the served modes carry their English (*_en: tools/pages/paid.mjs cockpitModesPayload). Synthetic here (tests/lib/c7fixture.cjs: the
+      // file's own English set aside by enStrip, every text given a marked one by enFill), so the checks below find the served English
+      // whatever the file holds, before and after its translation
+      const C7F = require('./lib/c7fixture.cjs'), CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKE = C7F.enFill(C7F.enStrip(CKM));
       const CKBODY = JSON.stringify({ modes: { checklist: CKE.checklist, sim_intro_ar: CKE.sim_intro_ar, sim_intro_en: CKE.sim_intro_en, sim_realign_ar: CKE.sim_realign_ar, sim_realign_en: CKE.sim_realign_en,
         fail_intro_ar: CKE.fail_intro_ar, fail_intro_en: CKE.fail_intro_en, failures: CKE.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
       for (const [who, ent] of [['anonymous', null], ['free user', {}], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['owner', 'owner']]) {
@@ -399,8 +400,8 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
           if (who === 'section 1') {
             // English (embed.js lang "en", 186k): the cockpit is mounted again on the open checklist; its phase and step are the served English,
-            // the failure's explanation too, no «Arabic only» line and no second request; a hotspot card without its English (desc_en) shows its
-            // Arabic, marked, and the line once; back in Arabic, the Arabic steps
+            // the failure's explanation too, no «Arabic only» line and no second request; a hotspot card shows its English name and description
+            // (without its desc_en, its Arabic marked and the line once); back in Arabic, the Arabic steps
             const ck = () => pg.evaluate(() => { const r = CK7.m.root, m = r.querySelector('#ckMode'); return { mode: CK7.m.mode, lang: r.getAttribute('lang'), t: m.innerText.replace(/\s+/g, ' '), n: document.querySelectorAll('#ck7Ar').length,
               ar: (m.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) }; });
             await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(1200);
@@ -412,8 +413,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             const fe = await ck(); ok(fe.t.includes(CKE.fail_intro_en.replace(/\{\{[^}]+\}\}/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ')) && /Alternate static source/.test(fe.t) && /Synthetic English/.test((await pg.evaluate(() => CK7.m.root.querySelector('#failOut').textContent))) && !fe.n && !fe.ar.length,
               `${T}: in English the failures mode, its intro and the failure's explanation are the served English ${JSON.stringify(fe).slice(0, 260)}`);
             await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
-            const he = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl' }; });
-            ok(he.n === 1 && he.h === await pg.evaluate('C7D.hotspots_en.fuel_selector') && he.ar, `${T}: in English a hotspot card without its English: the English name, the Arabic description marked, the «Arabic only» line once ${JSON.stringify(he)}`);
+            // (the hotspots are the app's own, content/c172/cockpit.json in 186i: the fuel selector's description has its English or not)
+            const FS_EN = !!((JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'fuel_selector') || {}).desc_en || '').trim();
+            const he = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl',
+              en: !!d && !d.hasAttribute('lang') && d.textContent.trim().length > 10 && !/[\u0600-\u06FF]/.test(d.textContent) }; });
+            ok(he.h === await pg.evaluate('C7D.hotspots_en.fuel_selector') && (FS_EN ? he.n === 0 && he.en : he.n === 1 && he.ar), `${T}: in English the fuel selector's card: the English name, ${FS_EN ? 'its English description, no «Arabic only» line' : 'without its English the Arabic description marked, the «Arabic only» line once'} ${JSON.stringify(he)}`);
             await pg.evaluate('CK7.m.setMode("check")'); await pg.waitForTimeout(300); await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200);
             const ca = await ck(); ok(ca.mode === 'check' && ca.lang === 'ar' && /الخطوة 1 من/.test(ca.t) && ca.t.includes(s0.phase_ar) && !ca.n, `${T}: back in Arabic the checklist is Arabic again, no note ${JSON.stringify(ca).slice(0, 200)}`);
           }

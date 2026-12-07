@@ -606,10 +606,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(500);
     // with the detailed card shown (as /api/part/1 or the review copy draw it), the card still says it once
     ok(await pg.evaluate('(()=>{ document.getElementById("c7Det").innerHTML=c7CardHTML({status:"published",description_ar:"وصف"},{},"fetch"); return document.getElementById("card").textContent.split("Arabic only for now").length-1; })()') === 1, 'English Cessna card with its detailed block: «Arabic only for now» once');
-    // a translated card (its *_en fields, synthetic here: tests/lib/c7fixture.cjs enFill): the function line (function_en → C7D.parts r[10],
+    // a translated card (its *_en fields, synthetic here: the file's own English set aside by enStrip, then tests/lib/c7fixture.cjs enFill): the function line (function_en → C7D.parts r[10],
     // the page dictionary) and every section in English (lang="en"), no Arabic, no note; a section without its English stays Arabic, marked
     // lang="ar" dir="rtl", with the note once. The reviewers' claims (needs_review, never translated): in English, how many points are checked.
-    { const CF = require('./lib/c7fixture.cjs'), PC = CF.enFill(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/parts/propeller.json'), 'utf8'))), FF = CF(['E001']).facts;
+    { const CF = require('./lib/c7fixture.cjs'), PC = CF.enFill(CF.enStrip(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/parts/propeller.json'), 'utf8')))), FF = CF(['E001']).facts;
       const PCa = JSON.parse(JSON.stringify(PC)); delete PCa.location_en;
       await pg.evaluate(() => { const P = PARTS.c7_propeller, fn = 'Synthetic English function of the propeller.'; c7Extra([[P.sum, fn]], true); P.sumEn = fn; select('c7_propeller'); }); await pg.waitForTimeout(600);
       const cd = await pg.evaluate((o) => { window.__cd = { sum: document.getElementById('cSum').textContent, noteFn: !!document.getElementById('c7ArNote') }; document.getElementById('c7Det').innerHTML = c7CardHTML(o.PC, o.FF, 'fetch'); }, { PC, FF })
@@ -660,7 +660,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   // review copy (BIRJIS_C172.full) and hands it a fixture built from content/ (tests/lib/c7fixture.cjs): the text itself is never in
   // src/ or a dist copy. The article: the library's header, star and navigation, module / level / minutes, the draft badge,
   // render.mjs's pieces without its own quiz, then the library quiz (done-marking, spaced review), tutor, note, sources, notice.
-  { const FIX = require('./lib/c7fixture.cjs')(['E001', 'E002', 'E023', 'P001', 'P008']);
+  // (the lessons as drawn before they have any English: their own English, written since, is set aside here; the English checks below give
+  // each one the English they test, tests/lib/c7fixture.cjs enFill)
+  { const FIX = require('./lib/c7fixture.cjs')(['E001', 'E002', 'E023', 'P001', 'P008']); for (const k of Object.keys(FIX.lessons)) FIX.lessons[k] = require('./lib/c7fixture.cjs').enStrip(FIX.lessons[k]);
     const theme = async (pg, t) => pg.evaluate((t) => { document.documentElement.dataset.theme = t; const pr = document.createElement('div'); pr.style.cssText = 'background:var(--panel);color:var(--ink)'; document.body.appendChild(pr);
       const cs = getComputedStyle(pr), want = [cs.backgroundColor, cs.color]; pr.remove();
       const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number), lum = (c) => { const v = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
