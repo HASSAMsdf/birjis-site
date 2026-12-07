@@ -33,7 +33,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "مهندس تعلّم على 172S يستلم طائرة 172P لفحصها السنوي. يفتح الغطاء فلا يجد وحدة التحكم بالوقود والهواء ولا فوهات الحقن، بل مكربناً تحت المحرك. ويبحث في القمرة عن مفتاح المضخة الإضافية فلا يجده، ويجد مقبض تسخين المكربن ومضخة تحضير يدوية (Fuel primer, ATA 73). عائلة 172 واحدة على صحيفة بيانات واحدة، لكن كل طراز فيها له محركه وأرقامه. الخلط بينها من أخطر أخطاء الصيانة.",
-   "text_en": "An engineer trained on the 172S receives a 172P for its annual inspection. He opens the cowling and finds no fuel-air control unit and no injector nozzles, but a carburetor under the engine. He looks in the cockpit for the auxiliary fuel pump switch and does not find it, but finds a carburetor heat knob and a manual primer (ATA 73). The 172 family is one family on one data sheet, but each model in it has its own engine and its own numbers. Mixing them up is one of the most dangerous maintenance errors."
+   "text_en": "An engineer trained on the 172S receives a 172P for its annual inspection. He opens the cowling and finds no fuel-air control unit and no injector nozzles, but a carburetor under the engine. He looks in the cockpit for the auxiliary fuel pump switch and does not find it, but finds a carburetor heat knob and a manual primer (ATA 73). The 172 family shares one type certificate data sheet, but each model on it has its own engine and its own numbers. Mixing them up is one of the most dangerous maintenance errors."
   },
   {
    "type": "text",
@@ -47,7 +47,7 @@
    "heading": "الوقود: الجاذبية والمكربن",
    "heading_en": "Fuel: gravity and the carburetor",
    "text": "يشرح كتاب فنيي صيانة المحركات في فصله الثاني المكربن ذا العوامة (Float-type carburetor): حجرة فيها عوامة تحفظ مستوى الوقود، ومجرى هواء فيه اختناق يخفض الضغط فيسحب الوقود من فوهة، وخانق يتحكم بكمية الخليط، ومضخة تسارع تضيف وقوداً حين يُفتح الخانق فجأة.\n\nوفي 172N/P يصل الوقود إلى المكربن بالجاذبية من خزاني الجناحين عبر المنتقي والمصفاة، وهذا نظام الوقود بالجاذبية (Gravity-feed system, ATA 28) الذي يصفه PHAK في فصل أنظمة الطائرة. لذلك لا توجد فيه مضخة يديرها المحرك ولا مضخة كهربائية إضافية كما في 172S. وكان المنتقي في بعض الطرازات القديمة يضم موقع OFF بدل صمام قطع منفصل. ولتشغيل المحرك البارد توجد مضخة تحضير يدوية في القمرة، يسحبها الطيار ويدفعها فيرش الوقود في مجرى السحب أو الأسطوانات، ثم يقفلها؛ مضخة تحضير غير مقفلة قد تجعل المحرك يعمل بخليط غني وخشن.",
-   "text_en": "The second chapter of the Powerplant Handbook explains the float-type carburetor: a chamber with a float that keeps the fuel level, an air passage with a venturi that lowers the pressure and so draws fuel from a nozzle, a throttle valve that controls the amount of mixture, and an accelerating pump that adds fuel when the throttle is opened suddenly.\n\nIn the 172N/P, fuel reaches the carburetor by gravity from the two wing tanks through the selector valve and the strainer; this is the gravity-feed fuel system (ATA 28) that the PHAK describes in its chapter on aircraft systems. So it has no engine-driven pump and no electric auxiliary pump as the 172S does. On some older models the selector included an OFF position instead of a separate shutoff valve. To start a cold engine there is a manual primer in the cockpit: the pilot pulls it out and pushes it in so it sprays fuel into the induction passage or the cylinders, then locks it; a primer that is not locked can make the engine run with a rich, rough mixture."
+   "text_en": "The second chapter of the Powerplant Handbook explains the float-type carburetor: a chamber with a float that keeps the fuel level, an air passage with a venturi that lowers the pressure and so draws fuel from a nozzle, a throttle valve that controls the amount of mixture, and an accelerating pump that adds fuel when the throttle is opened suddenly.\n\nIn the 172N/P, fuel reaches the carburetor by gravity from the two wing tanks through the selector valve and the strainer; this is the gravity-feed fuel system (ATA 28) that the PHAK describes in its chapter on aircraft systems. So, unlike the 172S, it has no engine-driven pump and no electric auxiliary pump. On some older models the selector included an OFF position instead of a separate shutoff valve. To start a cold engine there is a manual primer in the cockpit: the pilot pulls it out and pushes it in so it sprays fuel into the induction passage or the cylinders, then locks it; a primer that is not locked can make the engine run rich and rough."
   },
   {
    "type": "text",
@@ -106,7 +106,7 @@
     "Read the airplane's data plate and the engine data plate (ATA 72); do not assume the model from its appearance.",
     "Match the installed engine against the model's section of the airplane's type certificate data sheet.",
     "Search the records for supplemental type certificates (STC): many of these airplanes have been altered with a more powerful engine or to use a different fuel.",
-    "Use the airplane's manual for its model and year, and the engine manufacturer's publications for its engine model; Lycoming's publications list points you to them.",
+    "Use the airplane's manual for its model and year, and the engine manufacturer's publications for its engine model; Lycoming's list of publications points you to them.",
     "Review the airworthiness directives for the engine model and the carburetor, not those for the 172S."
    ]
   },
@@ -123,7 +123,7 @@
    "q_ar": "في 172P لم تجد مفتاح المضخة الإضافية. هل هذا عيب؟",
    "q_en": "On a 172P you did not find the auxiliary fuel pump switch. Is that a defect?",
    "a_ar": "ليس بالضرورة: نظام الوقود في 172N/P يعمل بالجاذبية إلى المكربن، ولا يحتاج مضخة إضافية كما في 172S. تأكد من ذلك في دليل الطراز وسجلات الطائرة.",
-   "a_en": "Not necessarily: the fuel system of the 172N/P feeds the carburetor by gravity and does not need an auxiliary pump as the 172S does. Confirm this in the model's manual and the airplane's records."
+   "a_en": "Not necessarily: the fuel system of the 172N/P feeds the carburetor by gravity and, unlike the 172S, does not need an auxiliary pump. Confirm this in the model's manual and the airplane's records."
   },
   {
    "type": "text",

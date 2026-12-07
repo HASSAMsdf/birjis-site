@@ -88,7 +88,7 @@
    "heading": "الأقسام وفصول ATA",
    "heading_en": "Sections and ATA chapters",
    "text": "يشرح كتاب محرك الطائرة في فصله الأول أجزاء المحرك المكبسي الرئيسية: علبة المرفق، وعمود المرفق، وأذرع التوصيل، والمكابس، والأسطوانات، والصمامات وآلية تشغيلها. ونربطها في هذه الوحدة بفصول ATA كما في كتالوج قطع بيرجس: علبة المرفق وعمود المرفق وعمود الكامات في ATA 72-20 (الدرس E065)، والأسطوانات والمكابس والحلقات والصمامات في ATA 72-30 (الدرس E066).\n\nوحول المحرك أنظمة لها فصولها: الوقود والحقن ATA 73، والإشعال ATA 74، والعادم ATA 78، والزيت ATA 79، والتشغيل ATA 80، والمروحة ATA 61، والغطاء والقاعدة ATA 71.",
-   "text_en": "The first chapter of the Powerplant Handbook explains the main parts of the reciprocating engine: the crankcase, the crankshaft, the connecting rods, the pistons, the cylinders, and the valves and their operating mechanism. In this module we relate them to ATA chapters as in the Birjis parts catalog: the crankcase, crankshaft and camshaft in ATA 72-20 (lesson E065), and the cylinders, pistons, rings and valves in ATA 72-30 (lesson E066).\n\nAround the engine are systems with their own chapters: fuel and injection ATA 73, ignition ATA 74, exhaust ATA 78, oil ATA 79, starting ATA 80, the propeller ATA 61, and the cowling and the mount ATA 71."
+   "text_en": "The first chapter of the Powerplant Handbook explains the main parts of the reciprocating engine: the crankcase, the crankshaft, the connecting rods, the pistons, the cylinders, and the valves and their operating mechanism. In this module we relate them to ATA chapters as in the Birjis parts catalog: the crankcase, crankshaft and camshaft in ATA 72-20 (lesson E065), and the cylinders, pistons, rings and valves in ATA 72-30 (lesson E066).\n\nAround the engine are systems with their own chapters: fuel and injection ATA 73, ignition ATA 74, exhaust ATA 78, oil ATA 79, starting ATA 80, the propeller ATA 61, and the cowling and the engine mount ATA 71."
   },
   {
    "type": "text",
@@ -103,7 +103,7 @@
    "title": "المروحة جزء من المحرك",
    "title_en": "The propeller is part of the engine",
    "text": "المروحة مثبتة مباشرة على عمود المرفق، فأي حركة لها تحرك المكابس، وقد تُشعل الشمعات إن كان سلك تأريض المغناطيس مقطوعاً ولو كان المفتاح على OFF. اعتبر المروحة دائماً قادرة على الدوران، ولا تقف في قوسها. وأي ارتطام للمروحة بجسم صلب يمس المحرك من الداخل ويحتاج تقييماً حسب تعليمات الصانع. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
-   "text_en": "The propeller is mounted directly on the crankshaft, so any movement of it moves the pistons, and it can fire the spark plugs if a magneto ground lead (P-lead) is broken, even with the switch OFF. Always treat the propeller as able to turn, and never stand in its arc. Any strike of the propeller against a solid object affects the inside of the engine and needs an evaluation according to the manufacturer's instructions. This lesson is for educational use; follow the manufacturer's approved documents."
+   "text_en": "The propeller is mounted directly on the crankshaft, so any movement of it moves the pistons, and it can fire the spark plugs if a magneto ground lead (P-lead) is broken, even with the switch OFF. Always treat the propeller as able to turn, and never stand in its arc. Any propeller strike on a solid object affects the engine internally and needs an evaluation according to the manufacturer's instructions. This lesson is for educational use; follow the manufacturer's approved documents."
   },
   {
    "type": "check",
@@ -204,7 +204,7 @@
   },
   {
    "q_ar": "دورات التشغيل الثابت بكامل الخانق على الأرض جاءت أقل من المدى في دليل المعلومات. ماذا تستنتج؟",
-   "q_en": "Static RPM at full throttle on the ground came out below the range in the Information Manual. What do you conclude?",
+   "q_en": "Static RPM at full throttle on the ground was below the range in the Information Manual. What do you conclude?",
    "choices_ar": [
     "أن المحرك في أفضل حالاته",
     "أن ذلك طبيعي لأن المروحة ثابتة الخطوة",

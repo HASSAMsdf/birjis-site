@@ -96,13 +96,13 @@
    "heading": "مصدر القطعة ووثائقها",
    "heading_en": "The source of the part and its documents",
    "text": "الرقم الصحيح لا يكفي؛ يجب أن تكون القطعة نفسها معتمدة. القطعة الجديدة تأتي عادة من الصانع أو من منتِج يحمل موافقة تصنيع القطع (PMA)، والقطعة المجددة أو المستعملة تأتي مع وثيقة إفراج، مثل بطاقة الإفراج المعتمدة (FAA Form 8130-3, ATA 00) في نموذج FAA. افحص العلامات والتغليف والوثائق، وطابق الرقم على القطعة مع الرقم في الكتالوج. وإن شككت في المصدر فعامل القطعة كقطعة مشتبه بعدم اعتمادها (Suspected Unapproved Part)، ولا تركّبها، وأبلغ عنها بالطريقة المعتمدة.",
-   "text_en": "The correct number is not enough; the part itself must be approved. A new part usually comes from the manufacturer or from a producer holding a Parts Manufacturer Approval (PMA), and an overhauled or used part comes with a release document, such as the Authorized Release Certificate (ATA 00) on FAA Form 8130-3. Inspect the markings, the packaging and the documents, and match the number on the part against the number in the catalog. If you doubt the source, treat the part as a suspected unapproved part, do not install it, and report it through the approved channel."
+   "text_en": "The correct number is not enough; the part itself must be approved. A new part usually comes from the manufacturer or from a producer holding a Parts Manufacturer Approval (PMA), and an overhauled or used part comes with a release document, such as an Authorized Release Certificate, FAA Form 8130-3 (ATA 00). Inspect the markings, the packaging and the documents, and match the number on the part against the number in the catalog. If you doubt the source, treat the part as a suspected unapproved part, do not install it, and report it through the approved channel."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "الكتالوج ليس إذناً",
-   "title_en": "The catalog is not a permission",
+   "title_en": "The catalog is not an authorization",
    "text": "وجود قطعة في الكتالوج لا يعني أنها مسموحة على محركك؛ قابلية التطبيق والنشرات تقرر ذلك. والرسم المفكك يبيّن ترتيب القطع لا طريقة تركيبها، فلا تستنتج منه إجراء أو عزماً. قطعة خاطئة داخل المحرك قد تتلفه في الجو. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
    "text_en": "A part being listed in the catalog does not mean it is allowed on your engine; effectivity and the bulletins decide that. The exploded view shows the arrangement of the parts, not how to install them, so do not infer a procedure or a torque from it. A wrong part inside the engine can destroy it in flight. This lesson is for educational use; follow the manufacturer's approved documents."
   },

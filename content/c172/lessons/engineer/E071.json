@@ -28,14 +28,14 @@
   "Explain the idea of engine trend monitoring for preventing power loss."
  ],
  "summary_ar": "التشغيل الأرضي لمحرك سيسنا 172S بعد الصيانة: السلامة، وما يُفحص من دورات ومغناطيسين وضغط وحرارة، ثم طريقة منظمة لتشخيص الأعطال الشائعة، ومراقبة اتجاه حالة المحرك للوقاية من فقد القدرة.",
- "summary_en": "The ground run of the Cessna 172S engine after maintenance: safety, what is checked in RPM, both magnetos, pressure and temperatures, then a systematic method for troubleshooting common faults, and engine trend monitoring for preventing power loss.",
+ "summary_en": "The ground run of the Cessna 172S engine after maintenance: safety; what is checked, namely RPM, both magnetos, pressure and temperatures; then a systematic method for troubleshooting common faults; and engine trend monitoring for preventing power loss.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "كتب الطيار في سجل الأعطال: «المحرك خشن على المغناطيس الأيسر». يستطيع المهندس أن يستبدل الشمعات كلها ويأمل، أو أن يشغّل المحرك ويقرأ ما يقوله. التشغيل الأرضي للمحرك (Engine run-up, ATA 71) هو أداة التشخيص الأولى وأداة التحقق الأخيرة: قبله تعرف العطل، وبعده تتأكد أن الإصلاح نجح. وفي نموذج FAA يُطلب تشغيل المحرك قبل إعادة الطائرة للخدمة بعد الفحص السنوي أو فحص 100 ساعة، للتأكد من أدائه حسب توصيات الصانع.",
-   "text_en": "The pilot wrote in the discrepancy log: Engine rough on the left magneto. The engineer can replace all the spark plugs and hope, or run the engine and read what it is saying. The engine run-up (ATA 71) is the first troubleshooting tool and the last verification tool: before it you identify the fault, and after it you confirm that the repair worked. Under FAA requirements, the engine must be run before the airplane is returned to service after an annual or 100-hour inspection, to make sure it performs according to the manufacturer's recommendations."
+   "text_en": "The pilot wrote in the discrepancy log: “Engine rough on the left magneto.” The engineer can replace all the spark plugs and hope, or run the engine and read what it is saying. The engine run-up (ATA 71) is the first troubleshooting tool and the last verification tool: before it you identify the fault, and after it you confirm that the repair worked. Under FAA requirements, the engine must be run before the airplane is returned to service after an annual or 100-hour inspection, to make sure it performs according to the manufacturer's recommendations."
   },
   {
    "type": "steps",
@@ -52,7 +52,7 @@
    "items_en": [
     "A qualified person authorized to run the engine sits in the seat, with the checklist.",
     "Point the airplane into the wind in a designated area, and make sure the propeller blast behind it does not hit aircraft, people or gravel.",
-    "Place the wheel chocks, hold the brakes, and tie the airplane down if the run is at high power.",
+    "Chock the wheels, apply the brakes, and tie the airplane down if the run is at high power.",
     "The cowling is installed and locked, because cooling depends on it, and there are no loose tools or objects in the engine compartment.",
     "A fire extinguisher is nearby, and an observer outside communicates with the person in the seat using agreed signals.",
     "Watch the temperatures the whole time, and stop the run if they approach their limits."
@@ -89,7 +89,7 @@
    "heading": "أعطال شائعة",
    "heading_en": "Common faults",
    "text": "خشونة على مغناطيس واحد فقط: غالباً شمعة متسخة (Fouled spark plug, ATA 74) أو سلك إشعال في الجهة التي يغذيها. حرارة العادم التي تهبط في أسطوانة بعينها تدلك عليها. وقد يزيل إجراء الإفقار الذي يذكره دليل الطائرة ترسبات الرصاص، وإلا تُنزع الشمعات وتُنظف وتُفحص.\n\nلا هبوط إطلاقاً عند اختيار مغناطيس: قد يكون سلكه الأرضي مقطوعاً، فهو مغناطيس غير مؤرَّض (Hot magneto, ATA 74) يبقى قادراً على الإشعال والمفتاح على OFF. لا يلمس أحد المروحة حتى يُصلح.\n\nخمول خشن يتحسن بالدورات الأعلى: قد يكون تسرب هواء في مجرى السحب يفقر الخليط عند الخمول، أو فوهة حقن مسدودة جزئياً تجعل أسطوانة فقيرة فترتفع حرارة عادمها.\n\nدورات ثابتة منخفضة: افحص مرشح الهواء وباب الهواء البديل، والمغناطيسين، وحالة الأسطوانات بالانضغاط كما في الدرس E067.",
-   "text_en": "Roughness on one magneto only: usually a fouled spark plug (ATA 74) or an ignition lead on the side that magneto feeds. An exhaust gas temperature that drops in one particular cylinder points you to it. The leaning procedure the airplane's manual describes may clear lead deposits; otherwise the spark plugs are removed, cleaned and inspected.\n\nNo drop at all when a magneto is selected: its ground lead may be broken, so it is a hot (ungrounded) magneto (ATA 74) that can still fire with the switch OFF. No one touches the propeller until it is repaired.\n\nA rough idle that improves at higher RPM: it may be an air leak in the induction system that leans the mixture at idle, or a partly clogged injector nozzle that runs one cylinder lean, so its exhaust gas temperature rises.\n\nLow static RPM: check the air filter and the alternate air door, both magnetos, and the condition of the cylinders with a compression test as in lesson E067."
+   "text_en": "Roughness on one magneto only: usually a fouled spark plug (ATA 74) or an ignition lead on the side that magneto feeds. An exhaust gas temperature that drops in one particular cylinder points you to it. The leaning procedure the airplane's manual describes may clear lead deposits; otherwise the spark plugs are removed, cleaned and inspected.\n\nNo drop at all when a magneto is selected: its ground lead (P-lead) may be broken, so it is a hot (ungrounded) magneto (ATA 74) that can still fire with the switch OFF. No one touches the propeller until it is repaired.\n\nA rough idle that improves at higher RPM: it may be an air leak in the induction system that leans the mixture at idle, or a partly clogged injector nozzle that runs one cylinder lean, so its exhaust gas temperature rises.\n\nLow static RPM: check the air filter and the alternate air door, both magnetos, and the condition of the cylinders with a compression test as in lesson E067."
   },
   {
    "type": "show3d",
@@ -124,7 +124,7 @@
   {
    "type": "check",
    "q_ar": "في التشغيل لم تهبط الدورات إطلاقاً عند اختيار المغناطيس الأيمن. لماذا تقلق؟",
-   "q_en": "During the run, RPM did not drop at all when the right magneto was selected. Why are you worried?",
+   "q_en": "During the run, RPM did not drop at all when the right magneto was selected. Why should this worry you?",
    "a_ar": "لأن ذلك قد يعني أن سلكه الأرضي مقطوع، فيبقى قادراً على إشعال المحرك حتى والمفتاح على OFF، فتدور المروحة إن حُرّكت باليد. يُصلح قبل أي عمل آخر.",
    "a_en": "Because that may mean its ground lead is broken, so it can still fire the engine even with the switch OFF, and the propeller may turn if it is moved by hand. It is repaired before any other work."
   },
@@ -182,7 +182,7 @@
  "quiz": [
   {
    "q_ar": "ما أهم ما يدل عليه انخفاض الدورات الثابتة بكامل الخانق عن مداها في دليل المعلومات؟",
-   "q_en": "What is the most important thing indicated by static RPM at full throttle being below its range in the Information Manual?",
+   "q_en": "What does full-throttle static RPM below its range in the Information Manual mainly indicate?",
    "choices_ar": [
     "أن المروحة أكبر من اللازم",
     "نقص في قدرة المحرك يستحق البحث، مع مراعاة حرارة الهواء والارتفاع",

@@ -74,7 +74,7 @@
     "Remove one spark plug from each cylinder, and keep the plugs in order so you can read their condition later.",
     "Turn the propeller by hand until the piston of the cylinder under test reaches top dead center (ATA 72) on the compression stroke.",
     "Install the tester's adapter in the spark plug hole, and have a colleague hold the propeller firmly from a safe position outside its arc.",
-    "Open the air slowly up to the regulated pressure; if the propeller tries to turn, the piston is not at the correct point.",
+    "Apply air slowly up to the regulated pressure; if the propeller tries to turn, the piston is not at the correct point.",
     "Read the second gauge and listen for where the air comes out, then record the result and move on to the next cylinder.",
     "Reinstall the spark plugs with new gaskets and at the torque the manufacturer specifies."
    ]
@@ -85,7 +85,7 @@
    "title": "المروحة قد تدور فجأة",
    "title_en": "The propeller can turn suddenly",
    "text": "الهواء المضغوط يدفع المكبس، فإن لم يكن عند النقطة الميتة العليا تماماً دارت المروحة بقوة قد تصيب من يقف أمامها. لا يقف أحد في مسار المروحة، ولا تُمسك من طرف الشفرة بطريقة تسحب اليد نحو الدوران. واعتبر المحرك قادراً على الاشتعال ما دام سلك تأريض أي مغناطيس (Magneto) قد يكون مفصولاً.",
-   "text_en": "The compressed air pushes the piston, so if it is not exactly at top dead center, the propeller turns with a force that can injure anyone standing in front of it. No one stands in the propeller's arc, and the propeller is not held by the blade tip in a way that pulls the hand into the rotation. Treat the engine as able to fire as long as the ground lead of any magneto might be disconnected."
+   "text_en": "The compressed air pushes the piston, so if it is not exactly at top dead center, the propeller turns with a force that can injure anyone standing in front of it. No one may stand in the propeller's arc, and do not hold the propeller by the blade tip in a way that would pull your hand into the rotation. Treat the engine as able to fire as long as the ground lead (P-lead) of any magneto might be disconnected."
   },
   {
    "type": "text",
@@ -111,7 +111,7 @@
    "heading": "قراءة منخفضة: ماذا بعد؟",
    "heading_en": "A low reading: what next?",
    "text": "لا تحكم من قراءة واحدة. تأكد أولاً من الجهاز وتوصيلاته ومن أن المكبس في موضعه. وقد تتحسن القراءة إذا أُدير المحرك أو شُغِّل ثم أُعيد الاختبار، كأن تكون قشرة كربون قد علقت تحت صمام. فإن بقيت منخفضة فالفقرة (d) تطلب البحث في الحالة الداخلية، والخطوة المعتادة فحص الأسطوانة بالمنظار الداخلي (Borescope, ATA 20) كما في الدرس E068، مع مراجعة مرشح الزيت واستهلاك الزيت وحرارة رأس تلك الأسطوانة. قرار الخلع يأتي من تعليمات الصانع ومجموع الأدلة، لا من رقم وحده.",
-   "text_en": "Do not judge from a single reading. First make sure of the tester, its connections, and that the piston is in position. The reading may improve if the engine is turned or run and the test is then repeated, for example when a flake of carbon has lodged under a valve. If it stays low, paragraph (d) requires looking into the internal condition, and the usual step is to inspect the cylinder with a borescope (ATA 20) as in lesson E068, while reviewing the oil filter, the oil consumption and the head temperature of that cylinder. The decision to remove the cylinder comes from the manufacturer's instructions and the whole body of evidence, not from a number alone."
+   "text_en": "Do not judge from a single reading. First check the tester and its connections, and confirm that the piston is in position. The reading may improve if the engine is turned or run and the test is then repeated, for example when a flake of carbon has lodged under a valve. If it stays low, paragraph (d) requires looking into the internal condition, and the usual step is to inspect the cylinder with a borescope (ATA 20) as in lesson E068, while reviewing the oil filter, the oil consumption and the head temperature of that cylinder. The decision to remove the cylinder comes from the manufacturer's instructions and the whole body of evidence, not from a number alone."
   },
   {
    "type": "cockpit",
@@ -215,7 +215,7 @@
   },
   {
    "q_ar": "عند فتح الهواء بدأت المروحة تدور بقوة. ما السبب الأرجح؟",
-   "q_en": "When the air was opened, the propeller started to turn forcefully. What is the most likely cause?",
+   "q_en": "When air was applied, the propeller started to turn forcefully. What is the most likely cause?",
    "choices_ar": [
     "المكبس ليس عند النقطة الميتة العليا تماماً في شوط الانضغاط",
     "صمام العادم محترق",
@@ -262,7 +262,7 @@
    ],
    "choices_en": [
     "Remove the cylinder immediately",
-    "Make sure of the tester and the piston position, then repeat the test after turning or running the engine, then inspect with a borescope if it stays low",
+    "Check the tester and the piston position, then repeat the test after turning or running the engine, then inspect with a borescope if it stays low",
     "Ignore it because the other cylinders are good",
     "Raise the regulated pressure until the reading improves"
    ],

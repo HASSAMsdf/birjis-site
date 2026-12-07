@@ -46,7 +46,7 @@
    "heading": "عمود المرفق",
    "heading_en": "The crankshaft",
    "text": "عمود المرفق يحوّل حركة المكابس الذهابية والإيابية إلى دوران. وهو قطعة واحدة من فولاذ سبائكي مطروق، فيه أعناق رئيسية تدور في المحامل الرئيسية (Main bearing) داخل علبة المرفق، ومرافق (Crankpin) تتصل بها أذرع التوصيل (Connecting rod)، وأذرع تصل بين الأعناق والمرافق، وأثقال موازنة (Counterweight) تقلل الاهتزاز بموازنة كتل المرافق وأذرع التوصيل.\n\nالمحامل الرئيسية محامل انزلاقية: صدفة فولاذية رقيقة مبطنة بمعدن محامل، يفصلها عن العنق غشاء زيت يدفعه ضغط مضخة الزيت. ولهذا يكفي انقطاع قصير للضغط ليتلفها. ويذكر كتاب محرك الطائرة أن بعض المحركات تستعمل أثقالاً موازنة ديناميكية تتأرجح لتخمد الاهتزاز الالتوائي؛ ونوع الأثقال في محركك يُعرف من كتالوج القطع. وفي مقدمة العمود شفة تُثبت عليها المروحة مباشرة.",
-   "text_en": "The crankshaft converts the back-and-forth motion of the pistons into rotation. It is a single piece of forged alloy steel, with main journals that turn in the main bearings inside the crankcase, crankpins to which the connecting rods attach, crank cheeks that join the journals to the crankpins, and counterweights that reduce vibration by balancing the masses of the crankpins and the connecting rods.\n\nThe main bearings are plain bearings: a thin steel shell lined with bearing metal, separated from the journal by an oil film driven by the oil pump's pressure. That is why a short loss of pressure is enough to damage them. The Powerplant Handbook notes that some engines use dynamic counterweights that swing to damp torsional vibration; the type of counterweights in your engine is found in the parts catalog. At the front of the shaft is a flange on which the propeller is mounted directly."
+   "text_en": "The crankshaft converts the back-and-forth motion of the pistons into rotation. It is a single piece of forged alloy steel, with main journals that turn in the main bearings inside the crankcase, crankpins to which the connecting rods attach, crank cheeks that join the journals to the crankpins, and counterweights that reduce vibration by balancing the masses of the crankpins and the connecting rods.\n\nThe main bearings are plain bearings: a thin steel shell lined with bearing metal, separated from the journal by an oil film fed by oil pump pressure. That is why a short loss of pressure is enough to damage them. The Powerplant Handbook notes that some engines use dynamic counterweights that swing to damp torsional vibration; the type of counterweights in your engine is found in the parts catalog. At the front of the shaft is a flange on which the propeller is mounted directly."
   },
   {
    "type": "text",
@@ -78,7 +78,7 @@
    "heading": "ما الذي يضر هذه الأجزاء؟",
    "heading_en": "What harms these parts?",
    "text": "التآكل من الوقوف الطويل: حين تقف الطائرة أسابيع يسيل الزيت عن الأجزاء العليا، وقد يتكثف الماء داخل علبة المرفق. فيبدأ صدأ دقيق على الكامات والرافعات، ثم يحدث تقشّر السطح (Spalling, ATA 32) حين يعود المحرك للعمل، فتظهر البرادة في المرشح. لهذا يهم الطيران المنتظم أو الحفظ الصحيح، كما في الدرس E024.\n\nارتطام المروحة (Prop strike, ATA 72): المروحة على شفة عمود المرفق، فارتطامها بجسم صلب أو توقفها المفاجئ يحمّل العمود وترس الكامات أحمالاً لم تُصمم لها. ولصانع المحرك تعليمات لفحصه بعد ارتطام المروحة، وقد تتطلب فكه؛ ارجع إلى النشرة الحالية ولا تحكم بالنظر.\n\nنقص التزييت أو الحرارة الزائدة: يتلف المحامل، فتنشأ برادة ويضعف ضغط الزيت.",
-   "text_en": "Corrosion from long periods of inactivity: when the airplane sits for weeks, the oil drains off the upper parts, and water may condense inside the crankcase. Fine rust starts on the cams and the lifters, then spalling (ATA 32) occurs when the engine returns to service, and metal particles appear in the filter. That is why regular flying or proper preservation matters, as in lesson E024.\n\nPropeller strike (ATA 72): the propeller is on the crankshaft flange, so its striking a solid object or stopping suddenly puts loads on the shaft and the camshaft gear that they were not designed for. The engine manufacturer has instructions for inspecting the engine after a propeller strike, and they may require disassembly; refer to the current bulletin and do not judge by eye.\n\nLack of lubrication or excessive heat: it damages the bearings, so metal particles form and oil pressure drops."
+   "text_en": "Corrosion from long periods of inactivity: when the airplane sits for weeks, the oil drains off the upper parts, and water may condense inside the crankcase. Fine rust starts on the cams and the lifters, then spalling occurs when the engine returns to service, and metal particles appear in the filter. That is why regular flying or proper preservation matters, as in lesson E024.\n\nPropeller strike (ATA 72): the propeller is on the crankshaft flange, so a strike on a solid object or a sudden stoppage puts loads on the crankshaft and the camshaft gear that they were not designed for. The engine manufacturer has instructions for inspecting the engine after a propeller strike, and they may require disassembly; refer to the current bulletin and do not judge by eye.\n\nLack of lubrication or excessive heat: it damages the bearings, so metal particles form and oil pressure drops."
   },
   {
    "type": "cockpit",
@@ -106,7 +106,7 @@
     "If you find metal particles, do not judge by eye alone: identify their type and quantity according to the manufacturer's instructions, and use oil analysis (ATA 79).",
     "Follow the trend of oil consumption, oil pressure and oil temperature over the hours, not a single reading.",
     "Inspect the crankcase from the outside: cracks near the engine mount attachment points and the cylinder bases, and leaks along the parting line of the two halves and around the through-bolts.",
-    "When needed, measure the crankshaft's fore-and-aft movement and the propeller flange runout with a dial indicator (ATA 20), and compare them with the manufacturer's limits.",
+    "When needed, measure the crankshaft's fore-and-aft movement (end play) and the propeller flange runout with a dial indicator (ATA 20), and compare them with the manufacturer's limits.",
     "After any propeller strike or sudden stoppage, follow the manufacturer's instructions before any engine run."
    ]
   },
@@ -116,7 +116,7 @@
    "title": "لا تختبر المحرك بتشغيله",
    "title_en": "Do not test the engine by running it",
    "text": "بعد ارتطام المروحة لا تشغّل المحرك «لترى هل يعمل». شق في عمود المرفق أو ترس مرتخٍ قد لا يظهر على الأرض، ثم يفشل في الجو. وفتح علبة المرفق وفحص عمود المرفق بالجسيمات المغناطيسية وقياس المحامل أعمال عَمرة تُجرى بدليل الصانع وفي ورشة مؤهلة. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
-   "text_en": "After a propeller strike, do not run the engine to see whether it works. A crack in the crankshaft or a loose gear may not show on the ground, and then fail in flight. Opening the crankcase, inspecting the crankshaft by magnetic particle inspection and measuring the bearings are overhaul work, done according to the manufacturer's manual and in a qualified shop. This lesson is for educational use; follow the manufacturer's approved documents."
+   "text_en": "After a propeller strike, do not run the engine to see whether it works. A cracked crankshaft or a loose gear may show nothing on the ground and then fail in flight. Opening the crankcase, inspecting the crankshaft by magnetic particle inspection and measuring the bearings are overhaul work, done according to the manufacturer's manual and in a qualified shop. This lesson is for educational use; follow the manufacturer's approved documents."
   },
   {
    "type": "check",
@@ -198,7 +198,7 @@
     "Because it is at the top of the crankcase, so the oil drains off it, and water may condense inside the engine",
     "Because it is made of aluminum",
     "Because it is exposed to the outside air",
-    "Because the wind turns the propeller slowly"
+    "Because the propeller turns it slowly in the wind"
    ],
    "answer": 0,
    "explain_ar": "الأجزاء العليا تفقد طبقة الزيت أولاً أثناء الوقوف، والرطوبة داخل المحرك تبدأ الصدأ. لذلك يُنصح بالطيران المنتظم أو الحفظ الصحيح.",
