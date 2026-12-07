@@ -32,14 +32,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "في أثناء الدرج إلى نقطة الانتظار ضغط الطيار أعلى الدواسة اليمنى فنزلت أعمق من المعتاد قبل أن تبدأ الفرملة، ثم كانت ضعيفة. الطائرة ذات العجلة الأمامية الموجّهة تحتاج المكابح لا للتوقف فقط، بل للانعطاف الحاد بالفرملة التفاضلية (Differential braking, ATA 32)، وللثبات أثناء تشغيل المحرك قبل الإقلاع. والمكبح القرصي (Disc brake, ATA 32) نظام بسيط، لكن لكل عطل فيه سبب يمكن تتبعه.",
-   "text_en": "While taxiing to the hold short point, the pilot pressed the top of the right pedal and it went deeper than usual before braking began, and then the braking was weak. An airplane with a steerable nosewheel needs its brakes not only to stop, but also to turn sharply with differential braking (ATA 32) and to hold still during the engine run-up before takeoff. The disc brake (ATA 32) is a simple system, but every fault in it has a cause that can be traced."
+   "text_en": "While taxiing to the hold-short line, the pilot pressed the top of the right pedal; it went down farther than usual before the brake took hold, and then the braking was weak. An airplane with a steerable nosewheel needs its brakes not only to stop, but also to turn sharply with differential braking (ATA 32) and to hold still during the engine run-up before takeoff. The disc brake (ATA 32) is a simple system, but every fault in it has a cause that can be traced."
   },
   {
    "type": "text",
    "heading": "من الدواسة إلى القرص",
    "heading_en": "From the pedal to the disc",
    "text": "حسب دليل المعلومات، في 172S مكبح قرصي واحد يعمل هيدروليكياً على كل عجلة رئيسية، وكل مكبح موصول بخط هيدروليكي إلى الأسطوانة الرئيسية للمكابح (Master cylinder, ATA 32) في جهته، وهي مثبتة على دواسة الطيار. ويستعمل الطيار ومساعده المكابح بالضغط على أعلى الدواسات، أي مكابح أطراف الدواسات (Toe brakes, ATA 32)، لأن دواسات المقعدين مترابطة. ولا توجد في 172S مضخة هيدروليكية؛ قوة الفرملة كلها من قدم الطيار.\n\nحين يضغط الطيار أعلى الدواسة يدفع مكبس الأسطوانة الرئيسية، فيندفع السائل في الخط إلى الكالبر (Brake caliper, ATA 32) عند العجلة. يتحرك مكبس الكالبر فيضغط بطانات المكبح (Brake lining, ATA 32) على جانبي القرص الذي يدور مع العجلة، والاحتكاك يحوّل طاقة الحركة إلى حرارة. وحين يرفع الطيار قدمه يعود مكبس الأسطوانة الرئيسية، ويرتد السائل إليها.",
-   "text_en": "According to the information manual, the 172S has one hydraulically operated disc brake on each main wheel, and each brake is connected by a hydraulic line to the brake master cylinder (ATA 32) on its side, which is attached to the pilot's pedal. The pilot and the copilot apply the brakes by pressing on the tops of the pedals, that is, the toe brakes (ATA 32), because the pedals of the two seats are interconnected. The 172S has no hydraulic pump; all of the braking force comes from the pilot's foot.\n\nWhen the pilot presses the top of the pedal, it pushes the master cylinder piston, and fluid is forced through the line to the brake caliper (ATA 32) at the wheel. The caliper piston moves and presses the brake linings (ATA 32) against both sides of the disc, which turns with the wheel, and the friction turns the energy of motion into heat. When the pilot lifts the foot, the master cylinder piston returns and the fluid flows back into it."
+   "text_en": "According to the Information Manual, the 172S has one hydraulically operated disc brake on each main wheel, and each brake is connected by a hydraulic line to the brake master cylinder (ATA 32) on its side, which is attached to the pilot's rudder pedal. The pilot and the copilot apply the brakes by pressing on the tops of the pedals, that is, the toe brakes (ATA 32), because the pedals of the two seats are interconnected. The 172S has no hydraulic pump; all of the braking force comes from the pilot's foot.\n\nWhen the pilot presses the top of the pedal, it pushes the master cylinder piston, and fluid is forced through the line to the brake caliper (ATA 32) at the wheel. The caliper piston moves and presses the brake linings (ATA 32) against both sides of the disc, which turns with the wheel, and the friction turns the energy of motion into heat. When the pilot releases the pedal, the master cylinder piston returns and the fluid flows back into the cylinder."
   },
   {
    "type": "show3d",
@@ -58,21 +58,21 @@
    "heading": "أجزاء المكبح",
    "heading_en": "Parts of the brake",
    "text": "يصف كتاب هيكل الطائرة في فصله الثالث عشر المكبح القرصي الأحادي ذا القرص الثابت، وهو شائع في الطائرات الخفيفة: قرص مثبت بالعجلة بإحكام، وصفيحة تثبيت مربوطة بالمحور لا تدور، وكالبر فيه مكبس أو أكثر ينزلق على مسامير تثبيت في صفيحة التثبيت، فيعوم ليتوسط القرص ويضغط عليه من الجانبين. وفيه بطانتان: واحدة على صفيحة ضغط من جهة المكبس، وأخرى على صفيحة خلفية من الجهة الأخرى.\n\nانزلاق الكالبر بحرية مهم: إن علق على مساميره بسبب الأوساخ أو التآكل فقد يحتك المكبح باستمرار، أو تضعف الفرملة.",
-   "text_en": "The thirteenth chapter of the Airframe Handbook describes the single-disc brake with a fixed disc, which is common on light airplanes: a disc firmly attached to the wheel, a torque plate bolted to the axle that does not turn, and a caliper with one or more pistons that slides on anchor bolts in the torque plate, so that it floats to center itself on the disc and presses on it from both sides. It has two linings: one on a pressure plate on the piston side, and another on a back plate on the other side.\n\nFree sliding of the caliper matters: if it sticks on its bolts because of dirt or corrosion, the brake may drag continuously, or the braking may weaken."
+   "text_en": "The thirteenth chapter of the Airframe Handbook describes the single-disc brake with a fixed disc, which is common on light airplanes: a disc firmly attached to the wheel, a torque plate bolted to the axle that does not turn, and a caliper with one or more pistons that slides on anchor bolts in the torque plate, so that it floats to center itself on the disc and presses on it from both sides. It has two linings: one on a pressure plate on the piston side, and another on a back plate on the other side.\n\nFree sliding of the caliper matters: if it sticks on its anchor bolts because of dirt or corrosion, the brake may drag continuously, or the braking may weaken."
   },
   {
    "type": "text",
    "heading": "الأسطوانة الرئيسية وفتحة التعويض",
    "heading_en": "The master cylinder and the compensating port",
    "text": "الأسطوانة الرئيسية مضخة صغيرة تعمل بالقدم: أسطوانة فيها مكبس وموانع تسرب، ومعها خزان صغير للسائل. والدواسة حرة يكون المكبس في وضع يفتح فتحة التعويض (Compensating port, ATA 32) بين الأسطوانة والخزان. هذه الفتحة تعوّض السائل كلما اهترأت البطانات وتقدم المكبس أكثر، وتصرّف السائل الزائد حين يتمدد بالحرارة. وحين يبدأ الضغط يغلق المكبس الفتحة أولاً ثم يبني الضغط.\n\nلذلك إن انسدت الفتحة، أو لم يرجع المكبس إلى آخر مشواره، فقد يبقى ضغط محبوس في الخط فيحتك المكبح ويسخن. والسائل المعتمد للمكابح والدعامة الأمامية حسب دليل المعلومات {{fact:fluid.hydraulic}}، وأساسه بترولي. لا يُخلط بسائل من نوع آخر، لأن موانع التسرب مصممة لنوع واحد وقد تنتفخ أو تتلف مع غيره.",
-   "text_en": "The master cylinder is a small foot-operated pump: a cylinder with a piston and seals, together with a small fluid reservoir. With the pedal released, the piston sits in a position that opens the compensating port (ATA 32) between the cylinder and the reservoir. This port makes up fluid as the linings wear and the piston travels further, and it relieves excess fluid when the fluid expands with heat. When pressure is applied, the piston first closes the port and then builds pressure.\n\nThat is why, if the port is blocked, or the piston does not return to the end of its stroke, pressure may stay trapped in the line, so the brake drags and heats up. According to the information manual, the approved fluid for the brakes and the nose strut is {{fact:fluid.hydraulic}}, which is petroleum based. Do not mix it with a fluid of another type, because the seals are designed for one type and may swell or be damaged by another."
+   "text_en": "The master cylinder is a small foot-operated pump: a cylinder with a piston and seals, together with a small fluid reservoir. With the pedal released, the piston sits in a position that opens the compensating port (ATA 32) between the cylinder and the reservoir. This port makes up fluid as the linings wear and the caliper piston has to move further, and it lets excess fluid return to the reservoir when the fluid expands with heat. When the pedal is pressed, the piston first closes the port and then builds pressure.\n\nThat is why, if the port is blocked, or the piston does not return fully to the end of its stroke, pressure may stay trapped in the line, so the brake drags and heats up. According to the Information Manual, the approved fluid for the brakes and the nose strut is {{fact:fluid.hydraulic}}, a petroleum-based fluid. Do not mix it with a fluid of another type, because the seals are designed for one type and may swell or be damaged by another."
   },
   {
    "type": "text",
    "heading": "الأعراض وأسبابها",
    "heading_en": "Symptoms and their causes",
    "text": "يذكر دليل المعلومات علامات تسبق تعطل المكابح، وهذه صياغتنا لها: ضعف تدريجي في الفرملة، وضجيج أو جرّ، ودواسة لينة أو إسفنجية، ومشوار دواسة زائد مع فرملة ضعيفة. وأي منها يعني أن النظام يحتاج عناية فورية. ومن الأسباب المرجحة:\n\nالدواسة الإسفنجية: هواء في النظام، فالهواء ينضغط والسائل لا ينضغط تقريباً.\n\nالمشوار الزائد: بطانات مهترئة، أو نقص سائل بسبب تسرب.\n\nالجرّ والحرارة: كالبر عالق على مساميره، أو فتحة تعويض مسدودة، أو فرامل وقوف (Parking brake, ATA 32) غير محررة.\n\nضعف الفرملة مع دواسة صلبة: بطانات ملوثة بالزيت أو السائل، أو قرص مصقول أو متآكل.",
-   "text_en": "The information manual lists signs that precede brake failure, and this is our wording of them: gradual weakening of braking, noise or dragging, a soft or spongy pedal, and excessive pedal travel with weak braking. Any of these means the system needs immediate attention. Likely causes include:\n\nA spongy pedal: air in the system, because air compresses while the fluid hardly compresses at all.\n\nExcessive travel: worn linings, or low fluid because of a leak.\n\nDragging and heat: a caliper stuck on its bolts, a blocked compensating port, or a parking brake (ATA 32) that is not released.\n\nWeak braking with a firm pedal: linings contaminated with oil or fluid, or a glazed or worn disc."
+   "text_en": "The Information Manual lists signs of impending brake failure; in our own words they are: gradual weakening of braking, noise or dragging, a soft or spongy pedal, and excessive pedal travel with weak braking. Any of these means the system needs immediate attention. Likely causes include:\n\nA spongy pedal: air in the system, because air compresses while the fluid hardly compresses at all.\n\nExcessive travel: worn linings, or low fluid because of a leak.\n\nDragging and heat: a caliper stuck on its anchor bolts, a blocked compensating port, or a parking brake (ATA 32) that has not been released.\n\nWeak braking with a firm pedal: linings contaminated with oil or fluid, or a glazed or corroded disc."
   },
   {
    "type": "steps",
@@ -100,7 +100,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض فرامل الوقوف الذي يعمل على نظام المكابح نفسه",
-   "label_en": "Show in the cockpit: the parking brake handle, which works on the same brake system",
+   "label_en": "Show in the cockpit: the parking brake handle, which acts through the same brake system",
    "panel": "nxi",
    "hotspots": [
     "parking_brake"
@@ -112,7 +112,7 @@
    "title": "حرارة وسائل قابل للاشتعال",
    "title_en": "Heat and a flammable fluid",
    "text": "السائل الهيدروليكي (Hydraulic fluid, ATA 12) البترولي قابل للاشتعال، وتسربه على قرص ساخن خطر حريق. لا تلمس القرص بعد استعمال شديد للمكابح، ولا تضبط فرامل الوقوف والمكابح ساخنة جداً. وجرّب المكابح بعد الصيانة بسرعة منخفضة وفي مكان آمن، والناس بعيدون عن المروحة. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
-   "text_en": "Petroleum-based hydraulic fluid (ATA 12) is flammable, and a leak onto a hot disc is a fire hazard. Do not touch the disc after heavy use of the brakes, and do not set the parking brake when the brakes are very hot. After maintenance, test the brakes at low speed in a safe place, with people clear of the propeller. This lesson is for education; follow the approved maintenance manual."
+   "text_en": "Petroleum-based hydraulic fluid (ATA 12) is flammable, and a leak onto a hot disc is a fire hazard. Do not touch the disc after heavy use of the brakes, and do not set the parking brake when the brakes are very hot. After maintenance, test the brakes at low speed in a safe place, with people clear of the propeller. This lesson is for educational use only; follow the approved maintenance manual."
   },
   {
    "type": "check",
@@ -133,7 +133,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "مكابح 172S قرصية تعمل بقدم الطيار عبر أسطوانتين رئيسيتين، بلا مضخة. الهواء في النظام يجعل الدواسة إسفنجية، والكالبر العالق أو فتحة التعويض المسدودة يجعلان المكبح يجرّ، والبطانات المهترئة تطيل المشوار. افحص التسرب والبطانات والقرص والانزلاق، واستعمل السائل المعتمد وحده، وخذ الحدود من الدليل.",
-   "text_en": "The brakes of the 172S are disc brakes operated by the pilot's foot through two master cylinders, with no pump. Air in the system makes the pedal spongy, a stuck caliper or a blocked compensating port makes the brake drag, and worn linings lengthen the travel. Inspect for leaks, the linings, the disc and the sliding, use only the approved fluid, and take the limits from the manual."
+   "text_en": "The 172S brakes are disc brakes operated by the pilot's foot through two master cylinders, with no pump. Air in the system makes the pedal spongy, a stuck caliper or a blocked compensating port makes the brake drag, and worn linings lengthen the pedal travel. Check for leaks, inspect the linings, the disc and the caliper's free sliding, use only the approved fluid, and take the limits from the manual."
   }
  ],
  "key_terms": [
@@ -221,7 +221,7 @@
   },
   {
    "q_ar": "مكبح أيمن يسخن بعد كل درج، والطائرة تميل إلى اليمين والدواسات حرة. أي سبب أرجح؟",
-   "q_en": "A right brake heats up after every taxi, and the airplane pulls to the right with the pedals released. Which cause is most likely?",
+   "q_en": "The right brake gets hot after every taxi, and the airplane pulls to the right with the pedals released. Which cause is most likely?",
    "choices_ar": [
     "بطانات أيمن مهترئة إلى حدها",
     "هواء في خط المكبح الأيسر",
@@ -229,14 +229,14 @@
     "ضغط الإطار الأمامي زائد"
    ],
    "choices_en": [
-    "Right linings worn to their limit",
+    "Right brake linings worn to their limit",
     "Air in the left brake line",
-    "A right caliper stuck on its bolts, or a blocked compensating port on the right side",
+    "A right caliper stuck on its anchor bolts, or a blocked compensating port on the right side",
     "Excess nose tire pressure"
    ],
    "answer": 2,
    "explain_ar": "الحرارة والميل مع دواسة حرة يعنيان أن المكبح الأيمن يجرّ. الكالبر العالق أو الضغط المحبوس من فتحة تعويض مسدودة سببان مرجحان. البطانات المهترئة تضعف الفرملة ولا تسبب جرّاً، والهواء يجعل الدواسة إسفنجية.",
-   "explain_en": "Heat and pulling with a released pedal mean that the right brake is dragging. A stuck caliper, or pressure trapped by a blocked compensating port, are the likely causes. Worn linings weaken braking and do not cause dragging, and air makes the pedal spongy."
+   "explain_en": "Heat and pulling with the pedal released mean that the right brake is dragging. A stuck caliper and pressure trapped by a blocked compensating port are the two likely causes. Worn linings weaken braking and do not cause dragging, and air makes the pedal spongy."
   },
   {
    "q_ar": "ما السائل الذي يُستعمل لإكمال مستوى المكابح في 172S؟",
@@ -249,13 +249,13 @@
    ],
    "choices_en": [
     "Any automotive brake fluid that is available",
-    "Only the fluid specified in the information manual, without mixing it with another type",
+    "Only the fluid specified in the Information Manual, without mixing it with another type",
     "Engine oil",
     "A phosphate ester-based fluid, because it is fire resistant"
    ],
    "answer": 1,
    "explain_ar": "موانع التسرب مصممة لسائل واحد، والسائل المعتمد في دليل المعلومات للمكابح والدعامة الأمامية. السوائل الأخرى قد تتلف الموانع.",
-   "explain_en": "The seals are designed for one fluid, and the approved fluid for the brakes and the nose strut is in the information manual. Other fluids can damage the seals."
+   "explain_en": "The seals are designed for one fluid, and the Information Manual gives the approved fluid for the brakes and the nose strut. Other fluids can damage the seals."
   }
  ],
  "sources": [

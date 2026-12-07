@@ -40,7 +40,7 @@
    "heading": "الشوكة وما حولها",
    "heading_en": "The fork and its surroundings",
    "text": "تُثبت العجلة الأمامية على محور بين ذراعي الشوكة، والشوكة في أسفل الجزء المنزلق من الدعامة الممتصة للصدمات (Shock strut, ATA 32). يصلها ذراع منع الدوران (Torque link, ATA 32) بالجزء العلوي فيُبقيها في اتجاه الدعامة وينقل إليها التوجيه، ومعها نابض التوجيه ومخمد الاهتزاز كما في الدرس E057.\n\nالأحمال على الشوكة ثلاثة: رأسي من الوزن والهبوط، وجانبي من الانعطاف والرياح المستعرضة والسحب، ومتكرر من الاهتزاز والحفر. الحمل المتكرر هو ما يصنع التعب المعدني (Metal fatigue, ATA 51): شق صغير يبدأ عند تركيز إجهاد، كزاوية حادة أو حفرة تآكل أو خدش، ثم ينمو مع كل تحميل حتى ينكسر ما بقي من المعدن. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن فحص جهاز الهبوط يركّز على هذه الشقوق والتآكل والتشوه.",
-   "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link (ATA 32) connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and holes in the pavement. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
+   "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link (ATA 32) connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and potholes. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
   },
   {
    "type": "show3d",
@@ -67,7 +67,7 @@
    "heading": "ما مدى إلزام كل وثيقة؟",
    "heading_en": "How binding is each document?",
    "text": "في نموذج FAA: توجيه صلاحية الطيران (Airworthiness Directive) ملزم للطائرات التي يشملها. ونشرة الخدمة (Service Bulletin) من المصنّع توصية للتشغيل الخاص، إلا إذا جعلها توجيه صلاحية أو برنامج صيانة معتمد إلزامية. ونشرة معلومات الصلاحية الخاصة (SAIB) إرشادية غير ملزمة. أما نشرة سلطة أجنبية أو تنبيه صعوبات خدمة فمعلومات وتوصيات لا تُلزم طائرة مسجلة في دولة أخرى، لكنها تخبرك بما وجده غيرك على الطراز نفسه.\n\nوما ليس إلزامياً لا يعني أنه يُهمل. إن وصف تنبيه شقوقاً في قطعة موجودة على طائرتك، فإدراج فحصها في برنامج الفحص قرار مهني سليم. والمرجع في الإلزام سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، وقد تختلف عن نموذج FAA.",
-   "text_en": "In the FAA model, an airworthiness directive is binding on the airplanes it covers. A service bulletin from the manufacturer is a recommendation for private operations, unless an airworthiness directive or an approved maintenance program makes it mandatory. A Special Airworthiness Information Bulletin (SAIB) is advisory and not binding. A bulletin from a foreign authority, or a service difficulty alert, is information and recommendations that do not bind an airplane registered in another country, but it tells you what others have found on the same model.\n\nWhat is not mandatory is not to be ignored. If an alert describes cracks in a part that exists on your airplane, adding its inspection to the inspection program is a sound professional decision. The reference for what is mandatory is the local aviation authority, such as the Iraqi Civil Aviation Authority, and it may differ from the FAA model."
+   "text_en": "In the FAA model, an airworthiness directive is binding on the airplanes it covers. For airplanes in private (non-commercial) operation, a manufacturer's service bulletin is a recommendation, unless an airworthiness directive or an approved maintenance program makes it mandatory. A Special Airworthiness Information Bulletin (SAIB) is advisory and not binding. A bulletin from a foreign authority, or a service difficulty alert, provides information and recommendations that do not bind an airplane registered in another country, but it tells you what others have found on the same model.\n\nNot being mandatory does not mean it can be ignored. If an alert describes cracks in a part that exists on your airplane, adding that part's inspection to the inspection program is a sound professional decision. The final reference on what is mandatory is the local aviation authority, such as the Iraqi Civil Aviation Authority, and its rules may differ from the FAA model."
   },
   {
    "type": "steps",
@@ -85,9 +85,9 @@
     "Read the whole document from its official source, and note its number, date and revision.",
     "Determine the effectivity (ATA 20): the model, the serial numbers and the part numbers concerned, and compare them with your airplane and its records.",
     "Find out whether an airworthiness directive or a manufacturer's service bulletin has been issued on the subject, because those carry the approved procedure and limits.",
-    "Plan the inspection by the method the document or the manual specifies: cleaning, a look with a magnifier and good lighting, then the nondestructive inspection (NDI, ATA 51) suited to the part's material.",
+    "Plan the inspection by the method the document or the manual specifies: cleaning, a visual check with a magnifying glass and good lighting, then the nondestructive inspection (NDI, ATA 51) suited to the part's material.",
     "Record in the maintenance record what you inspected and the result, or the reason the document does not apply.",
-    "Report any defect you find through the method approved by your authority and the manufacturer; the service difficulty report (ATA 05) is what future alerts are built on."
+    "Report any defect you find through the channel approved by your authority and the manufacturer; the service difficulty report (ATA 05) is what future alerts are built on."
    ]
   },
   {
@@ -103,7 +103,7 @@
    "title": "لا تصلح ما لا تعرف حدوده",
    "title_en": "Do not repair what you do not know the limits of",
    "text": "الشوكة قطعة رئيسية في جهاز الهبوط. لا تجلخ شقاً لتخفيه، ولا تلحمه، ولا تستعمل ثقب إيقاف الشق (Stop drilling, ATA 51) إلا بإجراء معتمد يسمح بذلك؛ الشوكة المتشققة تُستبدل عادة بقطعة معتمدة. ولا ترفع الطائرة أو تفك الشوكة إلا بطريقة الدليل، فوزن الأنف كله عليها. هذا الدرس تعليمي؛ اتبع دليل الصيانة والوثائق المعتمدة.",
-   "text_en": "The fork is a primary part of the landing gear. Do not grind a crack to hide it, do not weld it, and do not stop-drill it (ATA 51) unless an approved procedure allows it; a cracked fork is usually replaced with an approved part. Do not jack the airplane or remove the fork except by the manual's method, because the whole weight of the nose rests on it. This lesson is for education; follow the maintenance manual and the approved documents."
+   "text_en": "The fork is a primary part of the landing gear. Do not grind a crack to hide it, do not weld it, and do not stop-drill it (ATA 51) unless an approved procedure allows it; a cracked fork is usually replaced with an approved part. Do not jack the airplane or remove the fork except by the manual's method, because the whole weight of the nose rests on it. This lesson is for educational use only; follow the maintenance manual and the approved documents."
   },
   {
    "type": "check",
@@ -117,7 +117,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: إهمال كل وثيقة أجنبية لأنها غير ملزمة.\n\nثانياً: الاعتماد على ملخص في منتدى بدل نص الوثيقة الأصلي.\n\nثالثاً: فحص الشوكة وهي متسخة أو تحت طلاء سميك.\n\nرابعاً: عدم تسجيل الفحص أو سبب عدم الانطباق.\n\nخامساً: عدم الإبلاغ عن عيب وُجد، فيبقى غيرك لا يعرفه.",
-   "text_en": "First: ignoring every foreign document because it is not binding.\n\nSecond: relying on a summary in a forum instead of the original text of the document.\n\nThird: inspecting the fork while it is dirty or under thick paint.\n\nFourth: not recording the inspection, or the reason the document does not apply.\n\nFifth: not reporting a defect that was found, so others remain unaware of it."
+   "text_en": "First: ignoring every foreign document because it is not binding.\n\nSecond: relying on a forum summary instead of the original text of the document.\n\nThird: inspecting the fork while it is dirty or under thick paint.\n\nFourth: not recording the inspection, or the reason the document does not apply.\n\nFifth: not reporting a defect that was found, so others remain unaware of it."
   },
   {
    "type": "text",
@@ -162,7 +162,7 @@
     "وزن الطائرة وهي واقفة في الهنجر"
    ],
    "choices_en": [
-    "The repeated load from vibration, landings and holes in the pavement",
+    "The repeated load from vibration, landings and potholes",
     "A single static load below the part's strength limit",
     "The heat of the sun on the paint",
     "The weight of the airplane while it stands in the hangar"
@@ -238,7 +238,7 @@
     "لأن السلطة تدفع ثمن القطعة الجديدة"
    ],
    "choices_en": [
-    "Because accumulated reports are what the alerts and directives that protect other airplanes are built on",
+    "Because accumulated reports are the basis for the alerts and directives that protect other airplanes",
     "Because reporting replaces the entry in the maintenance record",
     "Because it exempts the new fork from inspection",
     "Because the authority pays for the new part"

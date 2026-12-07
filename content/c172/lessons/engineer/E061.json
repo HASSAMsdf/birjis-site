@@ -32,14 +32,14 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "في مساء عاصف تُركت طائرة على الساحة وفرامل الوقوف (Parking brake, ATA 32) مضبوطة، بلا حواجز ولا ربط. في الصباح وُجدت قد تحركت حتى لامس جناحها طائرة أخرى. وفي يوم آخر أقلع طيار وفرامل الوقوف لم تتحرر تماماً، فطال الدرج على الأرض، ووُجد بعد الهبوط مكبح ساخن جداً وبقعة مسطحة (Flat spot, ATA 32) على الإطار. فرامل الوقوف أداة صغيرة، لكن خطأها في الاتجاهين مكلف: إن لم تمسك تحركت الطائرة، وإن لم تتحرر احترقت المكابح.",
-   "text_en": "On a windy evening an airplane was left on the ramp with the parking brake (ATA 32) set, with no chocks and no tie-downs. In the morning it was found to have moved until its wing touched another airplane. On another day a pilot took off with the parking brake not fully released, so the ground roll was longer, and after landing a very hot brake and a flat spot (ATA 32) on the tire were found. The parking brake is a small device, but a mistake with it in either direction is costly: if it does not hold, the airplane moves; if it does not release, the brakes burn."
+   "text_en": "On a windy evening an airplane was left on the ramp with the parking brake (ATA 32) set, with no chocks and no tie-downs. In the morning it was found to have moved until its wing touched another airplane. On another day a pilot took off with the parking brake not fully released, so the ground roll was longer, and after landing, a very hot brake and a flat spot (ATA 32) on the tire were found. The parking brake is a small device, but a mistake with it in either direction is costly: if it does not hold, the airplane moves; if it does not release, the brakes burn."
   },
   {
    "type": "text",
    "heading": "كيف يستعملها الطيار",
    "heading_en": "How the pilot uses it",
    "text": "حسب دليل المعلومات، مقبض فرامل الوقوف تحت الجهة اليسرى من لوحة العدادات. لضبطها يضغط الطيار أولاً على أعلى الدواستين، أي مكابح أطراف الدواسات (Toe brakes, ATA 32)، ثم يسحب المقبض إلى الخلف ويديره إلى الأسفل حتى يثبت، ثم يرفع قدميه. ولتحريرها يدير المقبض إلى وضعه الأول ويدفعه إلى الداخل. ثم يتأكد قبل الدرج أن الطائرة تتحرك بحرية وأن المقبض في مكانه تماماً.\n\nترتيب الخطوات مهم: الدواسات هي التي تبني ضغط الفرملة، والمقبض يحفظ ما بنته. لهذا لا يكفي سحب المقبض دون ضغط الدواسات.",
-   "text_en": "According to the information manual, the parking brake handle is below the left side of the instrument panel. To set it, the pilot first presses on the tops of both pedals, that is, the toe brakes (ATA 32), then pulls the handle aft and rotates it down until it stays in place, then lifts both feet. To release it, the pilot rotates the handle back to its original position and pushes it in. Then, before taxiing, the pilot makes sure that the airplane moves freely and that the handle is fully in place.\n\nThe order of the steps matters: the pedals are what build the braking pressure, and the handle keeps what they built. That is why pulling the handle without pressing the pedals is not enough."
+   "text_en": "According to the Information Manual, the parking brake handle is below the left side of the instrument panel. To set it, the pilot first presses the tops of both pedals, that is, the toe brakes (ATA 32), then pulls the handle aft and rotates it down until it stays in place, and then lifts both feet. To release it, the pilot rotates the handle back to its original position and pushes it in. Then, before taxiing, the pilot makes sure that the airplane moves freely and that the handle is fully in.\n\nThe order of the steps matters: the pedals are what build the braking pressure, and the handle holds what they built. That is why pulling the handle without pressing the pedals is not enough."
   },
   {
    "type": "cockpit",
@@ -55,7 +55,7 @@
    "heading": "كيف تحبس قوة الفرملة",
    "heading_en": "How the braking force is held",
    "text": "المكابح في 172S قرصية تعمل بالسائل الذي تدفعه الأسطوانة الرئيسية للمكابح (Master cylinder, ATA 32) من الدواسة، كما في الدرس E060. ولحفظ الفرملة بعد رفع القدمين يوجد في الطائرات الخفيفة تصميمان شائعان:\n\nالأول صمام فرامل الوقوف (Parking brake valve, ATA 32): صمام في خطوط المكابح يغلقه المقبض فيحبس الضغط الذي بنته الدواسات بين الصمام والكالبر.\n\nالثاني قفل ميكانيكي يمسك مكابس الأسطوانات الرئيسية أو ذراعيها في وضع الضغط.\n\nترتيب الخطوات في دليل المعلومات، أي الدواسات أولاً ثم المقبض، ينسجم مع تصميم يحبس الضغط، لكن التصميم المركّب في طائرتك ومكانه يؤخذان من دليل الصيانة وكتالوج القطع. وفي التصميمين تعتمد قوة الإمساك على ضغط السائل المحبوس، فأي تسرب صغير يضعفها مع الوقت.",
-   "text_en": "The brakes of the 172S are disc brakes operated by fluid that the brake master cylinder (ATA 32) pushes from the pedal, as in lesson E060. To keep the brakes applied after the feet are lifted, light airplanes use two common designs:\n\nThe first is the parking brake valve (ATA 32): a valve in the brake lines that the handle closes, trapping the pressure the pedals built between the valve and the caliper.\n\nThe second is a mechanical lock that holds the master cylinder pistons, or their arms, in the applied position.\n\nThe order of steps in the information manual, pedals first and then the handle, is consistent with a design that traps pressure, but the design installed in your airplane and its location are taken from the maintenance manual and the parts catalog. In both designs the holding force depends on the pressure of the trapped fluid, so any small leak weakens it over time."
+   "text_en": "The 172S has disc brakes operated by fluid that the brake master cylinder (ATA 32) pushes when the pedal is pressed, as in lesson E060. To keep the brakes applied after the feet are lifted, light airplanes use two common designs:\n\nThe first is the parking brake valve (ATA 32): a valve in the brake lines that the handle closes, trapping between the valve and the caliper the pressure that the pedals built.\n\nThe second is a mechanical lock that holds the master cylinder pistons, or their arms, in the applied position.\n\nThe order of steps in the Information Manual, pedals first and then the handle, is consistent with a design that traps pressure, but the design installed in your airplane and its location come from the maintenance manual and the parts catalog. In both designs the holding force depends on the pressure of the trapped fluid, so any small leak weakens it over time."
   },
   {
    "type": "show3d",
@@ -74,7 +74,7 @@
    "heading": "الحرارة والبرد والزمن",
    "heading_en": "Heat, cold and time",
    "text": "السائل المحبوس يتغير حجمه وضغطه مع الحرارة. حين تبرد مكابح ساخنة ينكمش السائل والأجزاء فيضعف الإمساك، وحين يسخن السائل المحبوس في الشمس يرتفع ضغطه. ولهذا ينبّه دليل المعلومات، بصياغتنا، إلى حالتين لا تُضبط فيهما فرامل الوقوف عند إيقاف الطائرة: حين تكون المكابح ساخنة جداً بعد استعمال شديد، وفي الطقس البارد حين قد تتجمد الرطوبة المتجمعة في المكابح فتعلقها.\n\nوللإيقاف الطويل لا تُعد فرامل الوقوف وسيلة كافية وحدها. ضع حاجز العجلة (Wheel chock, ATA 09) أمام العجلات وخلفها، وركّب قفل أدوات التحكم (Control lock, ATA 27)، واربط الطائرة بالأرض (Tie-down) في الرياح القوية.",
-   "text_en": "The volume and pressure of the trapped fluid change with temperature. When hot brakes cool, the fluid and the parts contract and the hold weakens; when the trapped fluid heats up in the sun, its pressure rises. That is why the information manual warns, in our wording, of two situations in which the parking brake is not set when the airplane is parked: when the brakes are very hot after heavy use, and in cold weather, when moisture collected in the brakes may freeze and lock them.\n\nFor long-term parking, the parking brake alone is not considered sufficient. Place wheel chocks (ATA 09) in front of and behind the wheels, install the control lock (ATA 27), and tie the airplane down in strong winds."
+   "text_en": "The volume and pressure of the trapped fluid change with temperature. When hot brakes cool, the fluid and the parts contract and the hold weakens; when the trapped fluid heats up in the sun, its pressure rises. That is why the Information Manual warns, in our wording, of two situations in which the parking brake should not be set when the airplane is parked: when the brakes are very hot after heavy use, and in cold weather, when moisture collected in the brakes may freeze and lock them.\n\nFor long-term parking, the parking brake alone is not considered sufficient. Place wheel chocks (ATA 09) in front of and behind the wheels, install the control lock (ATA 27), and tie the airplane down in strong winds."
   },
   {
    "type": "steps",
@@ -89,9 +89,9 @@
     "سجّل الفحص وأي ضبط أُجري."
    ],
    "items_en": [
-    "Move the handle between its two positions: it moves smoothly, locks securely in the set position, and returns fully when released.",
+    "Move the handle between its two positions: it should move smoothly, lock securely in the set position, and return fully when released.",
     "Inspect the cable or linkage from the handle to the valve or the cylinders: corrosion, chafing against neighboring parts, attachment and safetying.",
-    "Set the parking brake and verify that it holds, by the method the manual specifies, then leave it for a while and verify that the hold has not weakened.",
+    "Set the parking brake and verify, by the method the manual specifies, that it holds; then leave it for a while and verify that the hold has not weakened.",
     "Release it, then make sure both wheels turn freely without dragging, for example by spinning them with the airplane jacked by the specified method.",
     "Inspect the area of the valve or the master cylinders for fluid leaks.",
     "Record the inspection and any adjustment made."
@@ -110,7 +110,7 @@
    "title": "لا تثق بها وحدها",
    "title_en": "Do not trust it alone",
    "text": "عند العمل قرب المروحة أو تشغيل المحرك على الأرض لا تعتمد على فرامل الوقوف وحدها: ضع حواجز العجلات، واجعل في المقعد شخصاً مؤهلاً قدماه على المكابح. وأثناء سحب الطائرة تبقى فرامل الوقوف محررة، وتُضبط أو تُوضع الحواجز فور توقف السحب. هذا الدرس تعليمي؛ اتبع دليل الصيانة وقائمة POH لطائرتك.",
-   "text_en": "When working near the propeller or running the engine on the ground, do not rely on the parking brake alone: place the wheel chocks, and have a qualified person in the seat with their feet on the brakes. While the airplane is being towed, the parking brake stays released, and it is set or the chocks are placed as soon as the towing stops. This lesson is for education; follow the maintenance manual and your airplane's POH checklist."
+   "text_en": "When working near the propeller or running the engine on the ground, do not rely on the parking brake alone: chock the wheels, and have a qualified person in the seat with their feet on the brakes. While the airplane is being towed, the parking brake stays released, and it is set, or the chocks are placed, as soon as the towing stops. This lesson is for educational use only; follow the maintenance manual and your airplane's POH checklist."
   },
   {
    "type": "cockpit",
@@ -126,21 +126,21 @@
    "q_ar": "ضبط طيار فرامل الوقوف بسحب المقبض دون أن يضغط الدواسات، ثم شغّل المحرك فتحركت الطائرة. لماذا؟",
    "q_en": "A pilot set the parking brake by pulling the handle without pressing the pedals, then started the engine and the airplane moved. Why?",
    "a_ar": "لأن المقبض يحفظ ضغطاً بنته الدواسات، ولم يُبنَ ضغط أصلاً. الترتيب الصحيح: الضغط على أعلى الدواستين، ثم سحب المقبض وإدارته، ثم رفع القدمين.",
-   "a_en": "Because the handle keeps a pressure that the pedals built, and no pressure was built in the first place. The correct order: press the tops of both pedals, then pull and rotate the handle, then lift the feet."
+   "a_en": "Because the handle only holds pressure that the pedals have built, and no pressure had been built at all. The correct order: press the tops of both pedals, then pull and rotate the handle, then lift the feet."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: ترك الطائرة طويلاً على فرامل الوقوف وحدها.\n\nثانياً: ضبطها والمكابح ساخنة جداً، أو في برد قد يجمد الرطوبة.\n\nثالثاً: الدرج قبل التأكد من التحرير الكامل.\n\nرابعاً: فحص الإمساك في الصيانة دون فحص التحرير، أو العكس.",
-   "text_en": "First: leaving the airplane for a long time on the parking brake alone.\n\nSecond: setting it while the brakes are very hot, or in cold that may freeze moisture.\n\nThird: taxiing before making sure it is fully released.\n\nFourth: checking the hold during maintenance without checking the release, or the reverse."
+   "text_en": "First: leaving the airplane for a long time on the parking brake alone.\n\nSecond: setting it while the brakes are very hot, or in cold weather that may freeze moisture.\n\nThird: taxiing before making sure it is fully released.\n\nFourth: checking the hold during maintenance without checking the release, or the reverse."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "فرامل الوقوف في 172S تحفظ ضغطاً بنته الدواسات، فالدواسات أولاً ثم المقبض. قوتها تضعف بالتسرب وتتغير بالحرارة، فلا تكفي وحدها للإيقاف الطويل. في الصيانة افحص الإمساك والتحرير الكامل والوصلات والتسرب، وتذكّر أن الفرامل التي لا تتحرر خطر بقدر التي لا تمسك.",
-   "text_en": "The parking brake of the 172S keeps a pressure built by the pedals, so the pedals come first and then the handle. Its force weakens with leaks and changes with temperature, so it is not enough on its own for long-term parking. During maintenance, inspect the hold, the full release, the linkage and leaks, and remember that a brake that does not release is as dangerous as one that does not hold."
+   "text_en": "The parking brake of the 172S holds pressure built by the pedals, so the pedals come first and then the handle. Its force weakens with leaks and changes with temperature, so it is not enough on its own for long-term parking. During maintenance, inspect the hold, the full release, the linkage and leaks, and remember that a brake that does not release is as dangerous as one that does not hold."
   }
  ],
  "key_terms": [
@@ -169,7 +169,7 @@
  "quiz": [
   {
    "q_ar": "ما الترتيب الصحيح لضبط فرامل الوقوف في 172S حسب دليل المعلومات؟",
-   "q_en": "According to the information manual, what is the correct order for setting the parking brake in the 172S?",
+   "q_en": "According to the Information Manual, what is the correct order for setting the parking brake in the 172S?",
    "choices_ar": [
     "سحب المقبض أولاً ثم الضغط على الدواسات",
     "الضغط على أعلى الدواستين، ثم سحب المقبض وإدارته إلى الأسفل",
@@ -184,11 +184,11 @@
    ],
    "answer": 1,
    "explain_ar": "الدواسات تبني ضغط الفرملة، والمقبض يحفظه. سحب المقبض أولاً لا يحفظ شيئاً، وأسفل الدواسات يحرك دفة الاتجاه لا المكابح.",
-   "explain_en": "The pedals build the braking pressure, and the handle keeps it. Pulling the handle first keeps nothing, and the bottoms of the pedals move the rudder, not the brakes."
+   "explain_en": "The pedals build the braking pressure, and the handle holds it. Pulling the handle first holds nothing, and the bottoms of the pedals move the rudder, not the brakes."
   },
   {
    "q_ar": "في أي حالتين ينبّه دليل المعلومات إلى عدم ضبط فرامل الوقوف عند إيقاف الطائرة؟",
-   "q_en": "In which two situations does the information manual warn against setting the parking brake when parking the airplane?",
+   "q_en": "In which two situations does the Information Manual warn against setting the parking brake when parking the airplane?",
    "choices_ar": [
     "حين تكون الخزانات ممتلئة وحين تتجه الطائرة نحو الريح",
     "حين يكون قفل أدوات التحكم مركّباً وحين تكون البطارية مشحونة",
@@ -198,12 +198,12 @@
    "choices_en": [
     "When the tanks are full and when the airplane faces into the wind",
     "When the control lock is installed and when the battery is charged",
-    "When the brakes are very hot, and in the cold when moisture in them may freeze",
+    "When the brakes are very hot, and in cold weather when moisture in them may freeze",
     "After every training flight and before every wash"
    ],
    "answer": 2,
    "explain_ar": "المكابح الساخنة جداً والرطوبة التي قد تتجمد هما الحالتان، وفيهما يُعتمد على الحواجز والربط. الخيارات الأخرى لا علاقة لها بالمكابح.",
-   "explain_en": "Very hot brakes and moisture that may freeze are the two situations, and in them chocks and tie-downs are relied on. The other choices have nothing to do with the brakes."
+   "explain_en": "Very hot brakes and moisture that may freeze are the two situations; in them, rely on chocks and tie-downs. The other choices have nothing to do with the brakes."
   },
   {
    "q_ar": "تُركت طائرة على فرامل الوقوف وحدها ليلة كاملة، فوُجدت في الصباح قد تحركت قليلاً. ما التفسير الأرجح؟",

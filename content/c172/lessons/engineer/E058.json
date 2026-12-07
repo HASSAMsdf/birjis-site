@@ -20,7 +20,7 @@
  ],
  "objectives_en": [
   "Describe the construction of the 172S split wheel and the parts of a tapered roller bearing.",
-  "Put in order the steps for removing the wheel and cleaning, inspecting and greasing the bearings safely.",
+  "Put in order the steps for safely removing the wheel and for cleaning, inspecting and greasing the bearings.",
   "Recognize the common bearing defects and what each one indicates.",
   "Explain the principle of adjusting and securing the axle nut, and refer to the maintenance manual for the values."
  ],
@@ -32,21 +32,21 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "في الفحص السنوي رفع فني العجلة الرئيسية وأدارها باليد، فسمع طحناً خفيفاً وشعر بخشونة. المحمل الذي يبدو سليماً من الخارج قد يكون مليئاً بالحفر من الداخل. محمل العجلة (Wheel bearing, ATA 32) قطعة صغيرة، لكن انهياره أثناء الدرج أو الهبوط قد يعلق العجلة أو يتلف المحور. ولهذا تطلب الفقرة (e) من الملحق D في Part 43 فحص العجلات بحثاً عن الشقوق والعيوب، وفحص حالة محاملها.",
-   "text_en": "During the annual inspection, a technician raised the main wheel and spun it by hand, and heard a faint grinding and felt roughness. A bearing that looks sound from the outside may be full of pits on the inside. The wheel bearing (ATA 32) is a small part, but its failure during taxi or landing can seize the wheel or damage the axle. That is why paragraph (e) of Appendix D to Part 43 requires inspecting the wheels for cracks and defects and checking the condition of their bearings."
+   "text_en": "During the annual inspection, a technician jacked up a main wheel and spun it by hand, heard a faint grinding and felt roughness. A bearing that looks sound from the outside may be full of pits on the inside. The wheel bearing (ATA 32) is a small part, but its failure during taxi or landing can lock up the wheel or damage the axle. That is why paragraph (e) of Appendix D to Part 43 requires inspecting the wheels for cracks and defects and checking the condition of their bearings."
   },
   {
    "type": "text",
    "heading": "بناء العجلة",
    "heading_en": "Wheel construction",
    "text": "عجلات الطائرات الخفيفة مثل 172S من نوع العجلة المنقسمة (Split wheel, ATA 32): نصفان من سبيكة خفيفة يُجمعان ببراغي ربط تمر بينهما، والإطار يُركّب بينهما. لذلك لا تحتاج إلى أدوات خلع الإطار المعروفة في السيارات: تفرّغ الإطار، وتفك البراغي، فينفصل النصفان. وفي العجلة الرئيسية يُثبت قرص المكبح بالعجلة فيدور معها، أما العجلة الأمامية فلا مكبح فيها.\n\nالإطار الرئيسي حسب دليل المعلومات مقاسه {{fact:tire.main_size}}، والأمامي {{fact:tire.nose_size}}، ولكل منهما عجلته. لا تُركّب عجلة إلا بالطراز الذي يحدده كتالوج القطع لهذا الموضع.",
-   "text_en": "The wheels of light airplanes such as the 172S are split wheels (ATA 32): two halves of a light alloy joined by through-bolts that pass between them, with the tire mounted between them. That is why you do not need the tire-removal tools familiar from cars: you deflate the tire, remove the bolts, and the two halves separate. On the main wheel, the brake disc is attached to the wheel and turns with it; the nosewheel has no brake.\n\nAccording to the information manual, the main tire size is {{fact:tire.main_size}} and the nose tire size is {{fact:tire.nose_size}}, and each has its own wheel. Install a wheel only of the model that the parts catalog specifies for that position."
+   "text_en": "The wheels of light airplanes such as the 172S are split wheels (ATA 32): two light-alloy halves joined by through-bolts that pass through both halves, with the tire mounted between them. That is why you do not need the tire-removal tools familiar from cars: you deflate the tire, remove the bolts, and the two halves separate. On the main wheel, the brake disc is attached to the wheel and turns with it; the nosewheel has no brake.\n\nAccording to the Information Manual, the main tire size is {{fact:tire.main_size}} and the nose tire size is {{fact:tire.nose_size}}, and each has its own wheel. Install only the wheel model that the parts catalog specifies for that position."
   },
   {
    "type": "text",
    "heading": "محمل البكرات المخروطية",
    "heading_en": "The tapered roller bearing",
    "text": "في كل عجلة محملان من نوع محمل البكرات المخروطية (Tapered roller bearing, ATA 32)، واحد في كل نصف. لكل محمل جزءان: الحلقة الخارجية (Bearing cup) مكبوسة داخل نصف العجلة ولا تُنزع إلا عند الحاجة وبالطريقة المحددة، ومخروط المحمل (Bearing cone, ATA 32) وهو الحلقة الداخلية مع البكرات وقفصها، ويُخرج باليد بعد فك العجلة.\n\nهذا الشكل يحمل الوزن الرأسي والأحمال الجانبية معاً، ولهذا يحتاج ضبطاً صحيحاً: لا يكون مشدوداً فيسخن، ولا مرتخياً فيهتز. وعلى جانبي المحامل موانع تحفظ الشحم وتمنع الماء والغبار.",
-   "text_en": "Each wheel has two tapered roller bearings (ATA 32), one in each half. Each bearing has two parts: the bearing cup (outer race), pressed into the wheel half and removed only when necessary and by the specified method, and the bearing cone (ATA 32), which is the inner race with the rollers and their cage, and which comes out by hand once the wheel is removed.\n\nThis design carries both the vertical weight and the side loads, which is why it needs a correct adjustment: not so tight that it overheats, and not so loose that it vibrates. On both sides of the bearings are seals that keep the grease in and keep water and dust out."
+   "text_en": "Each wheel has two tapered roller bearings (ATA 32), one in each half. Each bearing has two parts: the bearing cup (outer race), pressed into the wheel half and removed only when necessary and by the specified method; and the bearing cone (ATA 32), which is the inner race with the rollers and their cage, and which comes out by hand once the wheel is removed.\n\nThis design carries both the vertical load of the weight and side loads, which is why it needs correct adjustment: not so tight that it overheats, and not so loose that it vibrates. Seals on either side of the bearings keep the grease in and keep water and dust out."
   },
   {
    "type": "show3d",
@@ -90,7 +90,7 @@
    "heading": "عيوب المحامل وما تعنيه",
    "heading_en": "Bearing defects and what they mean",
    "text": "يتناول كتاب هيكل الطائرة في فصله الثالث عشر عيوباً يبحث عنها الفني في المحامل، ومنها:\n\nالانطباع (Brinelling, ATA 32): آثار صغيرة غائرة في مسار البكرات سببها صدمة أو حمل زائد، وقد تظهر آثار شبيهة بفعل الاهتزاز والمحمل ساكن.\n\nتقشّر السطح (Spalling, ATA 32): تساقط رقائق من سطح المعدن بعد إجهاد متكرر، فيصبح المسار خشناً.\n\nتغيّر اللون: لون أزرق أو بني داكن من حرارة زائدة، غالباً بسبب نقص الشحم أو شد زائد أو مكبح يحتك باستمرار.\n\nالتآكل والبقع: ماء دخل عبر موانع تالفة، مثلاً بعد غسل العجلة بماء عالي الضغط.\n\nأي عيب من هذه يعني استبدال المحمل. والممارسة الشائعة أن يُستبدل المخروط والحلقة الخارجية معاً لأنهما اهترآ معاً، والدليل هو المرجع.",
-   "text_en": "The thirteenth chapter of the Airframe Handbook covers defects that the technician looks for in bearings, including:\n\nBrinelling (ATA 32): small indentations in the roller track caused by an impact or an overload; similar marks can also appear from vibration while the bearing is stationary.\n\nSpalling (ATA 32): flakes breaking away from the metal surface after repeated stress, leaving the track rough.\n\nDiscoloration: a blue or dark brown color from excessive heat, usually caused by lack of grease, overtightening, or a brake that drags continuously.\n\nCorrosion and stains: water that got in through damaged seals, for example after washing the wheel with high-pressure water.\n\nAny of these defects means the bearing is replaced. Common practice is to replace the cone and the cup together, because they have worn together; the manual is the reference."
+   "text_en": "The thirteenth chapter of the Airframe Handbook covers defects that the technician looks for in bearings, including:\n\nBrinelling (ATA 32): small dents in the bearing races caused by an impact or an overload; similar marks can also appear from vibration while the bearing is stationary.\n\nSpalling (ATA 32): flakes breaking away from the metal surface after repeated stress, leaving the race rough.\n\nDiscoloration: a blue or dark brown color from excessive heat, usually caused by lack of grease, overtightening, or a brake that drags continuously.\n\nCorrosion and staining: from water that got in through damaged seals, for example after the wheel was washed with high-pressure water.\n\nAny of these defects means replacing the bearing. Common practice is to replace the cone and the cup together, because they have worn together; the manual is the reference."
   },
   {
    "type": "callout",
@@ -98,21 +98,21 @@
    "title": "طاقتان مخزنتان",
    "title_en": "Two kinds of stored energy",
    "text": "تدوير المحمل الجاف بالهواء المضغوط قد يدفعه إلى سرعة عالية بلا تزييت فيتلف سطحه، وقد يتفكك فتتطاير البكرات. أمسكه بإحكام ووجّه الهواء دون أن يدور. والعجلة المنقسمة والإطار منفوخ تخزن طاقة تكفي لقذف نصفها بعنف عند فك البراغي، ففرّغ الإطار دائماً قبل ذلك. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
-   "text_en": "Spinning a dry bearing with compressed air can drive it to high speed without lubrication, damaging its surfaces, and it can fly apart and throw the rollers. Hold it firmly and direct the air without letting it spin. A split wheel with an inflated tire stores enough energy to throw one of its halves violently when the bolts are removed, so always deflate the tire first. This lesson is for education; follow the approved maintenance manual."
+   "text_en": "Spinning a dry bearing with compressed air can drive it to high speed without lubrication, damaging its surfaces, and it can fly apart and throw the rollers. Hold it firmly and direct the air at it without letting it spin. A split wheel with an inflated tire stores enough energy to throw one of its halves violently when the bolts are removed, so always deflate the tire first. This lesson is for educational use only; follow the approved maintenance manual."
   },
   {
    "type": "text",
    "heading": "صامولة المحور: المبدأ لا الرقم",
    "heading_en": "The axle nut: the principle, not the number",
    "text": "ضبط صامولة المحور يختلف عن شد برغي عادي. الفكرة العامة: تُشد الصامولة والعجلة تدور حتى تستقر البكرات في مساراتها، ثم تُرخى وتُعاد إلى الضبط الذي يحدده الدليل، ثم تُؤمَّن بمسمار فاصل جديد. الشد الزائد يرفع حرارة المحمل ويقصّر عمره، والارتخاء يسمح بخلوص يطرق المحمل ويسرّع اهتراءه، وقد يسهم في اهتزاز العجلة الأمامية. القيم والخطوات الدقيقة في دليل الصيانة، ولا ينشرها هذا الدرس.\n\nوكذلك براغي ربط النصفين: تُشد بمفتاح عزم (Torque wrench, ATA 20) معايَر وبترتيب متقاطع حتى يتوزع الضغط، وقيمها في دليل الصيانة أو وثائق صانع العجلة.",
-   "text_en": "Adjusting the axle nut is different from tightening an ordinary bolt. The general idea: the nut is tightened while the wheel is turning until the rollers seat in their tracks, then it is loosened and brought back to the setting the manual specifies, then secured with a new cotter pin. Overtightening raises the bearing temperature and shortens its life; looseness allows play that hammers the bearing and speeds up its wear, and it can contribute to nosewheel shimmy. The exact values and steps are in the maintenance manual, and this lesson does not publish them.\n\nThe same goes for the through-bolts that join the two halves: they are tightened with a calibrated torque wrench (ATA 20) in a crisscross sequence so that the pressure is evenly distributed, and their values are in the maintenance manual or the wheel manufacturer's documents."
+   "text_en": "Adjusting the axle nut is different from tightening an ordinary bolt. The general idea: the nut is tightened while the wheel is turned until the rollers seat in their races, then it is backed off and brought back to the setting the manual specifies, then secured with a new cotter pin. Overtightening raises the bearing temperature and shortens its life; looseness allows play that hammers the bearing and speeds up its wear, and it can contribute to nosewheel shimmy. The exact values and steps are in the maintenance manual, and this lesson does not publish them.\n\nThe same goes for the through-bolts that join the two halves: they are tightened with a calibrated torque wrench (ATA 20) in a crisscross sequence so that the clamping pressure is evenly distributed, and their values are in the maintenance manual or the wheel manufacturer's documents."
   },
   {
    "type": "check",
    "q_ar": "أدرت عجلة رئيسية مرفوعة فتوقفت بسرعة وسمعت احتكاكاً. هل السبب المحمل بالضرورة؟",
-   "q_en": "You spun a raised main wheel, it stopped quickly and you heard rubbing. Is the bearing necessarily the cause?",
+   "q_en": "You spun a jacked-up main wheel; it stopped quickly and you heard rubbing. Is the bearing necessarily the cause?",
    "a_ar": "ليس بالضرورة. قد يكون المكبح يحتك بالقرص، أو الصامولة مشدودة أكثر من اللازم. افحص المكبح وحرية حركة أجزائه أولاً، ثم فك العجلة وافحص المحمل ونظافته وتشحيمه.",
-   "a_en": "Not necessarily. The brake may be dragging on the disc, or the nut may be tighter than it should be. Check the brake and the free movement of its parts first, then remove the wheel and inspect the bearing, its cleanliness and its greasing."
+   "a_en": "Not necessarily. The brake may be dragging on the disc, or the axle nut may be too tight. Check the brake and the free movement of its parts first, then remove the wheel and inspect the bearing, its cleanliness and its grease."
   },
   {
    "type": "text",
@@ -126,7 +126,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "عجلة 172S منقسمة إلى نصفين، وفي كل نصف محمل بكرات مخروطية. الفحص يعني تنظيفاً كاملاً، ثم نظراً دقيقاً إلى البكرات والمسارات ونصفي العجلة، ثم تشحيماً بالشحم المعتمد وضبطاً صحيحاً للصامولة وتأميناً جديداً. فرّغ الإطار قبل الفك، ولا تدر المحمل بالهواء، وخذ كل قيمة من الدليل.",
-   "text_en": "The 172S wheel is split into two halves, and each half holds a tapered roller bearing. Inspection means a complete cleaning, then a close look at the rollers, the tracks and both wheel halves, then greasing with the approved grease, a correct adjustment of the nut and new safetying. Deflate the tire before disassembly, do not spin the bearing with air, and take every value from the manual."
+   "text_en": "The 172S wheel is split into two halves, and each half holds a tapered roller bearing. Inspection means a complete cleaning, then a close look at the rollers, the races and both wheel halves, then greasing with the approved grease, correct adjustment of the axle nut and safetying with a new cotter pin. Deflate the tire before disassembly, do not spin the bearing with air, and take every value from the manual."
   }
  ],
  "key_terms": [
@@ -197,7 +197,7 @@
   },
   {
    "q_ar": "وجدت على مسار البكرات لوناً أزرق داكناً. ما الأرجح؟",
-   "q_en": "You find a dark blue color on the roller track. What is most likely?",
+   "q_en": "You find a dark blue color on the bearing race. What is most likely?",
    "choices_ar": [
     "حرارة زائدة من نقص الشحم أو شد زائد أو مكبح يحتك",
     "أثر طبيعي يتركه الشحم الجديد",
