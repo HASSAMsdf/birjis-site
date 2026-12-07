@@ -7,8 +7,11 @@
  "name_ar": "مضخة الوقود الميكانيكية",
  "name_en": "Engine-driven fuel pump",
  "function_ar": "مضخة يديرها المحرك من علبة الملحقات، تأخذ الوقود من المصفاة وتدفعه بضغط إلى وحدة التحكم بالوقود والهواء.",
+ "function_en": "A pump driven by the engine from the accessory housing that takes fuel from the strainer and delivers it under pressure to the fuel/air control unit.",
  "description_ar": "مضخة الوقود الميكانيكية (Engine-driven fuel pump, ATA 73) يديرها المحرك نفسه عبر تروس علبة الملحقات، فتعمل ما دام المحرك يدور. تأخذ الوقود بعد المصفاة وتدفعه بضغط إلى وحدة التحكم بالوقود والهواء، حسب وصف دليل المعلومات لنظام 172S. يشرح كتاب محرك الطائرة في فصل أنظمة الوقود المضخة ذات الريش (Vane-type pump) الشائعة في أنظمة الحقن: دوّار لا مركزي داخل غلاف، تنزلق منه ريش تحبس الوقود وتنقله من الدخول إلى الخروج. ولأنها تدفع أكثر مما يحتاجه المحرك ففيها صمام تنفيس (Relief valve) يعيد الزيادة إلى جهة الدخول فيحفظ ضغط الخروج، وفيها ممر تجاوز يسمح لوقود المضخة الإضافية بالمرور عبرها إن توقفت. وحول عمود المضخة مانع تسرب يفصل الوقود عن زيت المحرك، وله منفذ تصريف يكشف تلفه قبل أن يختلط الوقود بالزيت. وعطل هذه المضخة في الطيران يظهر انخفاضاً في تدفق الوقود وخشونة أو فقداً في القدرة، والاحتياط هو المضخة الإضافية. مثال من الهنجر: قطرات وقود من منفذ تصريف المضخة بعد الإيقاف؛ يقيس الفني الكمية ويقارنها بما يسمح به دليل الصيانة، فقد تكون بداية تلف المانع.",
+ "description_en": "The engine-driven fuel pump (ATA 73) is driven by the engine itself through the gears of the accessory housing, so it works as long as the engine is turning. It takes fuel after the strainer and delivers it under pressure to the fuel/air control unit, according to the Information Manual's description of the 172S system. The Powerplant Handbook, in its chapter on fuel systems, explains the vane-type pump common in fuel-injection systems: an off-center rotor inside a housing, with vanes that slide out of it, trap the fuel and carry it from the inlet to the outlet. Because it delivers more than the engine needs, it has a relief valve that returns the excess to the inlet side and so holds the outlet pressure, and it has a bypass passage that lets fuel from the auxiliary pump flow through it if it stops. Around the pump shaft is a seal that separates the fuel from the engine oil, with a drain port that reveals seal damage before fuel mixes with the oil. A failure of this pump in flight shows up as a drop in fuel flow and roughness or loss of power, and the backup is the auxiliary pump. A hangar example: drops of fuel from the pump's drain port after shutdown; the technician measures the amount and compares it with what the maintenance manual allows, since it may be the start of seal damage.",
  "location_ar": "على علبة الملحقات في مؤخرة المحرك، بين المحرك والجدار الناري، تحت غطاء المحرك.",
+ "location_en": "On the accessory housing at the rear of the engine, between the engine and the firewall, under the cowling.",
  "mesh_nodes": [
   "engine_fuel_pump"
  ],
@@ -35,10 +38,21 @@
   "افحص خطوط الوقود الداخلة والخارجة ومشابكها وأغلفتها بحثاً عن التشقق والاحتكاك والقرب من العادم.",
   "ضبط ضغط المضخة واختبارها يتمان بالطريقة والقيم التي يحددها دليل الصيانة ومنشورات صانع المحرك فقط."
  ],
+ "inspection_en": [
+  "Inspect the pump's mounting on the accessory housing, and check for leaks around it, around its gasket and at its line fittings, as part of the engine group inspection in paragraph (d) of Part 43 Appendix D.",
+  "Inspect the seal drain port and its line: fuel coming out of it is evaluated against what the maintenance manual allows.",
+  "Inspect the inlet and outlet fuel lines, their clamps and their sleeves for cracking, chafing and proximity to the exhaust.",
+  "Adjusting and testing the pump pressure are done only by the method and to the values specified by the maintenance manual and the engine manufacturer's publications."
+ ],
  "pilot_notes_ar": [
   "بعد التشغيل وإطفاء المضخة الإضافية يجب أن يبقى تدفق الوقود ثابتاً والمحرك سلساً؛ غير ذلك يُبلَّغ قبل الإقلاع.",
   "انخفاض مفاجئ في تدفق الوقود مع خشونة في الطيران قد يكون عطلاً في هذه المضخة؛ اتبع قائمة POH، ومنها تشغيل المضخة الإضافية.",
   "رائحة وقود في المقصورة أو آثار وقود على الغطاء السفلي تُبلَّغ للصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "After engine start, once the auxiliary pump is off, the fuel flow must stay steady and the engine smooth; report anything else before takeoff.",
+  "A sudden drop in fuel flow with roughness in flight may be a failure of this pump; follow the POH checklist, which includes turning on the auxiliary pump.",
+  "Report a fuel smell in the cabin or traces of fuel on the lower cowling to maintenance before flight."
  ],
  "related": [
   "accessory_housing",

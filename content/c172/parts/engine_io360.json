@@ -7,8 +7,11 @@
  "name_ar": "محرك لايكومنغ IO-360-L2A",
  "name_en": "Lycoming IO-360-L2A engine",
  "function_ar": "محرك مكبسي رباعي الأشواط بأسطوانات متقابلة أفقياً وحقن وقود، يدير المروحة مباشرة ويغذي المولد ومضخات الطائرة.",
+ "function_en": "A four-stroke piston engine with horizontally opposed cylinders and fuel injection that drives the propeller directly and powers the alternator and the airplane's pumps.",
  "description_ar": "محرك 172S حسب دليل المعلومات طرازه {{fact:engine.model}}، وهو محرك مكبسي (Reciprocating engine, ATA 72) يعمل بالدورة رباعية الأشواط، فيه {{fact:engine.cylinders}} أسطوانات متقابلة أفقياً، اثنتان على كل جانب، وسعته {{fact:engine.displacement}}. يبرّده الهواء بزعانف على الأسطوانات وحواجز توجّه الهواء حولها، ويُحقن الوقود قرب صمام السحب في كل أسطوانة بدل الكاربوريتر. والمروحة مثبتة مباشرة على عمود المرفق دون علبة تخفيض، فدورات المروحة هي دورات المحرك، وقدرته المقنّنة {{fact:engine.power}} عند {{fact:engine.power_rpm}}. يشرح كتاب محرك الطائرة في فصله الأول أجزاءه الأساسية: علبة المرفق، وعمود المرفق، وعمود الكامات، وأذرع التوصيل، والمكابس، والأسطوانات، والصمامات. والتزييت بحوض رطب سعته {{fact:oil.sump}}، والإشعال مزدوج بعدد {{fact:ignition.magnetos}} من المغانيط و{{fact:ignition.plugs_per_cylinder}} من الشمعات في كل أسطوانة، فإن تعطل نظام بقي الآخر. وخلف المحرك علبة الملحقات التي تحمل المغانيط ومضخة الزيت ومرشحه. مثال من الساحة: دورات التشغيل الثابت بكامل الخانق أقل من مداها {{fact:engine.static_rpm}}، فيبحث الفني في الانضغاط والإشعال والوقود قبل أن يتهم المروحة.",
+ "description_en": "According to the Information Manual, the 172S engine is the {{fact:engine.model}}, a reciprocating engine (ATA 72) that runs on the four-stroke cycle, with {{fact:engine.cylinders}} horizontally opposed cylinders, two on each side, and a displacement of {{fact:engine.displacement}}. It is air-cooled, with fins on the cylinders and baffles that guide the air around them, and fuel is injected near the intake valve of each cylinder instead of through a carburetor. The propeller is mounted directly on the crankshaft without a reduction gearbox, so the propeller rpm is the engine rpm, and the rated power is {{fact:engine.power}} at {{fact:engine.power_rpm}}. The Powerplant Handbook explains its basic parts in its first chapter: the crankcase, the crankshaft, the camshaft, the connecting rods, the pistons, the cylinders and the valves. Lubrication is by a wet sump with a capacity of {{fact:oil.sump}}, and ignition is dual, with {{fact:ignition.magnetos}} magnetos and {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder, so if one system fails the other remains. Behind the engine is the accessory housing, which carries the magnetos, the oil pump and the oil filter. A flight line example: the full-throttle static rpm is below its range of {{fact:engine.static_rpm}}, so the technician looks at compression, ignition and fuel before blaming the propeller.",
  "location_ar": "في مقدمة الطائرة أمام الجدار الناري، محمول على قاعدة المحرك وتحت غطاء المحرك، والمروحة على مقدمته.",
+ "location_en": "At the front of the airplane ahead of the firewall, carried on the engine mount and under the cowling, with the propeller on its front.",
  "mesh_nodes": [
   "engine_io360"
  ],
@@ -37,10 +40,23 @@
   "افحص الحواجز والزعانف وقاعدة المحرك ووسائدها وأدوات التحكم بالخانق والخليط، ثم شغّل المحرك وقارن الأداء بما في دليل المعلومات.",
   "كل حد وعزم وخلوص يؤخذ من وثائق لايكومنغ ودليل صيانة الطائرة، ولا يُقدّر."
  ],
+ "inspection_en": [
+  "Before any work, read the engine data plate and logbook: the full model designation and the serial number determine which limits, parts, service bulletins and airworthiness directives apply.",
+  "During the engine group inspection per paragraph (d) of Part 43 Appendix D, look for signs of oil or fuel leaks, for loose or defective studs and nuts, and for damaged lines, hoses and clamps.",
+  "Check the internal condition by indirect methods: a differential compression test on each cylinder, inspection of the suction screen and the oil filter for metal, and a borescope inspection when in doubt.",
+  "Follow trends over the hours, not a single reading: oil consumption, oil pressure and temperature, and cylinder head and exhaust gas temperatures.",
+  "Inspect the baffles and fins, the engine mount and its isolators, and the throttle and mixture controls; then run the engine and compare its performance with the Information Manual.",
+  "Every limit, torque and clearance is taken from Lycoming's documents and the airplane maintenance manual, and is never estimated."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي افحص مستوى الزيت، وانظر من فتحات الغطاء إلى المحرك: لا زيت أو وقود متسرب، ولا أجسام غريبة، ولا أعشاش طيور.",
   "في فحص ما قبل الإقلاع وفي الطيران راقب على عرض المحرك الدورات وضغط الزيت وحرارته وتدفق الوقود وحرارة العادم والأسطوانات، ولا تتجاوز الدورات {{fact:engine.tach_redline}}.",
   "دورات أقل من المعتاد بكامل الخانق في بداية الإقلاع، أو خشونة جديدة، أو اهتزاز، أسباب لإيقاف الإقلاع وإبلاغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, check the oil level and look at the engine through the cowling openings: no oil or fuel leaks, no foreign objects and no bird nests.",
+  "During the pre-takeoff check and in flight, watch the rpm, oil pressure and temperature, fuel flow, and exhaust and cylinder temperatures on the engine display, and do not exceed {{fact:engine.tach_redline}}.",
+  "Lower-than-usual rpm at full throttle at the start of the takeoff, new roughness or vibration are reasons to abort the takeoff and report to maintenance."
  ],
  "related": [
   "crankcase",

@@ -7,8 +7,11 @@
  "name_ar": "أنبوب العادم الصاعد",
  "name_en": "Exhaust riser",
  "function_ar": "أنبوب معدني قصير يحمل غازات العادم الساخنة من فتحة العادم في كل أسطوانة إلى كاتم الصوت.",
+ "function_en": "A short metal pipe that carries the hot exhaust gases from the exhaust port of each cylinder to the muffler.",
  "description_ar": "أنبوب العادم الصاعد (Exhaust riser, ATA 78) أنبوب معدني قصير مقاوم للحرارة، يبدأ من فتحة العادم في رأس الأسطوانة ويمتد إلى كاتم الصوت، فيحمل غازات الاحتراق الخارجة من صمام العادم وهي في أشد حرارتها. يُثبَّت على الأسطوانة بشفة ومسامير ملولبة وصواميل، وبينهما حشية (Gasket) تمنع التسرب، ويتصل طرفه الآخر بالكاتم بوصلة تسمح بالتمدد الحراري. ويعيش هذا الأنبوب بين حرارة عالية وتبريد سريع واهتزاز مستمر، فتظهر فيه الشقوق قرب اللحامات وعند الشفة، وتحترق الحشيات أو ترتخي الصواميل. يشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم، ويشرح PHAK في فصل أنظمة الطائرة، أن تسرب العادم قد يحرق الأسلاك وخطوط الوقود والزيت القريبة، ويبدأ حريقاً في حجرة المحرك، ويوصل أول أكسيد الكربون إلى المقصورة. وعلامة التسرب المعتادة خطوط رمادية باهتة أو سوداء من السخام حول الوصلة. مثال من الهنجر: أثر سخام على الأسطوانة تحت شفة أنبوب صاعد، فيجد الفني حشية محترقة وصامولة مرتخية، فيستبدل الحشية ويشد الصواميل حسب الدليل، ثم يفحص الأنبوب كله بحثاً عن الشقوق.",
+ "description_en": "The exhaust riser (ATA 78) is a short, heat-resistant metal pipe that starts at the exhaust port in the cylinder head and runs to the muffler, carrying the combustion gases leaving the exhaust valve while they are at their hottest. It is attached to the cylinder with a flange, studs and nuts, with a gasket between them to prevent leaks, and its other end connects to the muffler with a joint that allows for thermal expansion. This pipe lives with high heat, rapid cooling and constant vibration, so cracks appear near the welds and at the flange, and the gaskets burn or the nuts work loose. The Powerplant Handbook, in its chapter on induction and exhaust systems, and the PHAK, in its chapter on aircraft systems, explain that an exhaust leak can burn nearby wiring and fuel and oil lines, start a fire in the engine compartment, and carry carbon monoxide into the cabin. The usual sign of a leak is dull gray or black sooty streaks around the joint. A hangar example: a soot trace on the cylinder below a riser flange; the technician finds a burned gasket and a loose nut, replaces the gasket and tightens the nuts per the manual, then inspects the whole pipe for cracks.",
  "location_ar": "عند فتحة العادم في رأس كل أسطوانة، ويمتد في حجرة المحرك نحو كاتم الصوت في أسفلها، تحت غطاء المحرك.",
+ "location_en": "At the exhaust port in the head of each cylinder, running through the engine compartment toward the muffler at its bottom, under the cowling.",
  "mesh_nodes": [
   "exhaust_riser"
  ],
@@ -36,9 +39,20 @@
   "لا تعلّم أجزاء العادم بقلم رصاص أو بأداة تترك أثراً كربونياً أو معدنياً، فالحرارة قد تجعل الأثر بداية شق.",
   "تأكد أن أسلاك الإشعال وخطوط الوقود والزيت لا تلمس الأنبوب، وأن مشابكها ودروعها الحرارية في مكانها."
  ],
+ "inspection_en": [
+  "Inspect each riser for cracks, bulging, corrosion and distortion, especially at the welds, at the flange and near the joint with the muffler; paragraph (d) of Part 43 Appendix D requires inspecting the exhaust stacks for cracks, defects and improper attachment.",
+  "Look for signs of leaks: dull gray streaks or black soot around the flange and the joints, and signs of heat or burning on the cylinder and on the nearby wiring and lines.",
+  "Make sure all the nuts are present and not loose and that the gasket is intact; a gasket that has been removed is usually replaced with a new one, and the tightening method and values come from the maintenance manual.",
+  "Do not mark exhaust parts with a lead pencil or any tool that leaves a carbon or metal trace, because heat can turn the mark into the start of a crack.",
+  "Make sure the ignition leads and the fuel and oil lines do not touch the pipe, and that their clamps and heat shields are in place."
+ ],
  "pilot_notes_ar": [
   "الأنابيب الصاعدة لا تُرى جيداً في الفحص الخارجي، لكن انظر من فتحات الغطاء: سخام جديد أو أثر احتراق يُبلَّغ عنه قبل الطيران.",
   "رائحة عادم في المقصورة، أو صوت عادم أعلى من المعتاد، علامة تسرب محتمل: أغلق التدفئة وافتح الهواء حسب POH، وأبلغ الصيانة بعد الهبوط."
+ ],
+ "pilot_notes_en": [
+  "The risers are hard to see on the preflight inspection, but look through the cowling openings: report new soot or signs of burning before flight.",
+  "An exhaust smell in the cabin, or an exhaust note louder than usual, is a sign of a possible leak: close the cabin heat and open the cabin air per the POH, and report it to maintenance after landing."
  ],
  "related": [
   "muffler_heat_shroud",

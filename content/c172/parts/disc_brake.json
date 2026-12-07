@@ -7,8 +7,11 @@
  "name_ar": "مجموعة المكبح القرصي",
  "name_en": "Disc brake assembly",
  "function_ar": "مكبح هيدروليكي على كل عجلة رئيسية يضغط بطانتين على قرص يدور مع العجلة، فيبطئ الطائرة ويساعد في توجيهها على الأرض.",
+ "function_en": "A hydraulic brake on each main wheel that squeezes two linings against a disc turning with the wheel, slowing the airplane and helping to steer it on the ground.",
  "description_ar": "مجموعة المكبح القرصي (Disc brake assembly, ATA 32) في 172S مكبح واحد على كل عجلة رئيسية، ولا مكبح على العجلة الأمامية. حسب دليل المعلومات يعمل كل مكبح هيدروليكياً بسائل تدفعه الأسطوانة الرئيسية في جهته حين يضغط الطيار أعلى الدواسة، ولا توجد مضخة: القوة كلها من القدم. ويصف كتاب هيكل الطائرة في فصله الثالث عشر المكبح الشائع في الطائرات الخفيفة: قرص مثبت بالعجلة يدور معها، وصفيحة تثبيت مربوطة بالمحور لا تدور، وكالبر (Brake caliper) فيه مكبس يدفع إحدى البطانتين نحو القرص، والكالبر كله يطفو على مسامير تثبيت (Anchor bolts) تنزلق في جلبات صفيحة التثبيت، فيتوسط القرص ويضغط البطانتين على جانبيه. والاحتكاك يحوّل طاقة الحركة إلى حرارة، لذلك يسخن القرص كثيراً بعد فرملة شديدة. وتستعمل الطائرة المكابح للتوقف، وللثبات أثناء تشغيل المحرك قبل الإقلاع، وللانعطاف الحاد بالفرملة التفاضلية (Differential braking). والسائل المعتمد حسب دليل المعلومات {{fact:fluid.hydraulic}}. مثال من الورشة: مكبح يجرّ بعد تبديل البطانات، فيتبين أن الكالبر عالق على مساميره المتآكلة لا أن البطانات معيبة.",
+ "description_en": "The 172S has one disc brake assembly (ATA 32) on each main wheel and no brake on the nosewheel. According to the Information Manual, each brake works hydraulically, with fluid pushed by the master cylinder on its side when the pilot presses the top of the pedal, and there is no pump: all the force comes from the foot. The Airframe Handbook, in its thirteenth chapter, describes the brake common on light airplanes: a disc attached to the wheel that turns with it, a torque plate bolted to the axle that does not turn, and a brake caliper with a piston that pushes one of the linings toward the disc; the whole caliper floats on anchor bolts that slide in bushings in the torque plate, so it centers itself on the disc and squeezes the linings against both sides. Friction turns the energy of motion into heat, which is why the disc gets very hot after hard braking. The airplane uses the brakes to stop, to hold still during the engine run-up before takeoff, and for sharp turns using differential braking. According to the Information Manual, the approved fluid is {{fact:fluid.hydraulic}}. A shop example: a brake that drags after the linings were replaced turns out to have a caliper stuck on its corroded anchor bolts, not defective linings.",
  "location_ar": "على الجانب الداخلي لكل عجلة رئيسية في نهاية الدعامة الرئيسية، ويظهر عبر فتحة غطاء العجلة الانسيابي.",
+ "location_en": "On the inboard side of each main wheel at the end of the main gear strut; it can be seen through the opening in the wheel fairing.",
  "mesh_nodes": [
   "disc_brake"
  ],
@@ -37,10 +40,23 @@
   "إن كانت الدواسة إسفنجية فنفّس الهواء من النظام بالطريقة والسائل اللذين يحددهما الدليل حتى يخرج سائل بلا فقاعات.",
   "بعد تركيب بطانات جديدة اتبع إجراء التهيئة الذي يحدده صانعها، ثم جرّب المكابح على الأرض بسرعة منخفضة وسجّل العمل."
  ],
+ "inspection_en": [
+  "Check the lining thickness and compare it with the wear limit in the maintenance manual; do not wait until metal touches the disc.",
+  "Inspect the disc for warping, deep scoring, corrosion and signs of overheating, and check its thickness against the limit in the manual.",
+  "Make sure the caliper slides freely on the anchor bolts, and that the bolts are clean and not corroded; a stuck caliper makes the brake drag or weaken.",
+  "Check for leaks at the caliper, the bleeder valve and the line fitting; linings contaminated with oil or fluid are replaced, and the cause of the contamination is corrected.",
+  "If the pedal is spongy, bleed the air from the system by the method and with the fluid that the manual specifies, until fluid comes out with no bubbles.",
+  "After installing new linings, follow the conditioning procedure their manufacturer specifies, then test the brakes on the ground at low speed and record the work."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى المكبح من فتحة الغطاء: لا سائل عند الكالبر أو تحت العجلة، والبطانات موجودة، والقرص بلا صدأ عميق.",
   "جرّب المكابح بعد بدء الحركة مباشرة. دواسة لينة أو تنزل أعمق من المعتاد، أو سحب إلى جهة، أو ضجيج، كلها علامات تستدعي التوقف وإبلاغ الصيانة.",
   "الفرملة المستمرة أثناء الدرج تسخّن الأقراص وتهري البطانات؛ تحكم بالسرعة بالخانق، واستعمل المكابح بضغطات قصيرة عند الحاجة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the brake through the fairing opening: no fluid at the caliper or under the wheel, linings present, and no deep rust on the disc.",
+  "Test the brakes right after you start moving. A soft pedal or one that goes deeper than usual, a pull to one side, or noise are all signs that call for stopping and reporting to maintenance.",
+  "Continuous braking while taxiing heats the discs and wears the linings; control your speed with the throttle, and use the brakes in short applications when needed."
  ],
  "related": [
   "brake_master_cylinder",

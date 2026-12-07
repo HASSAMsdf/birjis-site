@@ -7,8 +7,11 @@
  "name_ar": "الذراع الزاوي",
  "name_en": "Bellcrank",
  "function_ar": "ذراع يدور حول محور فيغيّر اتجاه الحركة، ويحوّل سحب الكابل إلى دفع وسحب لقضيب متصل بالسطح.",
+ "function_en": "A lever that pivots about an axis to change the direction of motion, turning the pull of a cable into a push and pull on a rod connected to the surface.",
  "description_ar": "الذراع الزاوي (Bellcrank, ATA 27) قطعة معدنية تدور حول محور ثابت في الهيكل، ولها ذراعان أو أكثر بينهما زاوية. يصل إليها كابل أو قضيب من جهة، ويخرج منها قضيب أو كابل في جهة أخرى، فتغيّر اتجاه الحركة، وقد تغيّر مقدارها أيضاً حسب طول كل ذراع. يشرح كتاب هيكل الطائرة أنها من العناصر المتكررة في أنظمة التحكم، ويكثر استعمالها لتحويل حركة كابلين في حلقة مغلقة إلى دفع وسحب لقضيب صلب (Push-pull rod) يحرك قرن السطح. في 172 يوجد ذراع زاوي داخل كل جناح قرب الجُنيح (Aileron, ATA 27): الكابل المباشر من العمود يدير الذراع، والقضيب ينقل الحركة إلى الجنيح، وكابل الموازنة يربط الذراعين في الجناحين. ويستعمل نظام القلّابات ذراعاً زاوياً أيضاً. والذراع يجمع أحمال التحكم في نقطة واحدة، فالمحمل المرتخي أو المسمار غير المؤمَّن فيه يظهر ارتخاءً في السطح كله. مثال من الورشة: ارتخاء في الجنيح لا تفسره المفصلات، يُكتشف مصدره في محمل الذراع الزاوي داخل الجناح عبر لوح الوصول.",
+ "description_en": "The bellcrank (ATA 27) is a metal part that pivots about a fixed axis in the structure and has two or more arms at an angle to each other. A cable or rod reaches it on one side and a rod or cable leaves it on another, so it changes the direction of the motion, and it may also change its amount, depending on the length of each arm. The Airframe Handbook explains that bellcranks are recurring elements in control systems, commonly used to turn the motion of two cables in a closed loop into a push and pull on a rigid push-pull rod that moves the surface's control horn. In the 172 there is a bellcrank inside each wing near the aileron (ATA 27): the direct cable from the control column turns the bellcrank, the rod carries the motion to the aileron, and the balance cable connects the bellcranks of the two wings. The flap system also uses a bellcrank. The bellcrank gathers the control loads at a single point, so a loose bearing or an unsafetied bolt in it shows up as play in the whole surface. A shop example: play in the aileron that the hinges do not explain is traced, through the access panel, to the bellcrank bearing inside the wing.",
  "location_ar": "داخل الجناحين قرب الجنيحين خلف ألواح الوصول، وفي نظام القلابات. في المجسّم تظهر تخطيطياً.",
+ "location_en": "Inside the wings near the ailerons behind the access panels, and in the flap system. On the model they are shown schematically.",
  "mesh_nodes": [
   "bellcrank"
  ],
@@ -37,9 +40,20 @@
   "افحص المسامير والصواميل ذاتية القفل والمسامير الفاصلة في كل وصلة، وثقب الفحص في الطرف الملولب لكل قضيب.",
   "إن كانت مصدّات الحركة على الذراع أو قربه فافحص أثر أي اصطدام قوي عليها."
  ],
+ "inspection_en": [
+  "Open the access panels and move the control: the bellcrank pivots smoothly about its axis and reaches both ends of its travel without touching the structure.",
+  "Inspect the bellcrank for cracks, especially around the pivot hole and the cable and rod attachment holes, and for corrosion.",
+  "Hold the bellcrank and try to move it along the pivot axis and sideways to look for play in the bearing, and compare with the manual's limits.",
+  "Inspect the bolts, the self-locking nuts and the spacers at each joint, and the inspection hole in the threaded end of each rod.",
+  "If there are travel stops on or near the bellcrank, inspect them for signs of any hard impact."
+ ],
  "pilot_notes_ar": [
   "لا ترى الذراع الزاوي، لكن ارتخاء الجنيح أو طقطقة عند تحريك العجلة تُبلَّغ قبل الطيران.",
   "في الفحص الخارجي، حين تحرك الجنيح باليد برفق، يجب أن يتحرك الجنيح الآخر عكسه دون تأخر ملحوظ."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the bellcrank, but report play in the aileron or a clicking when you move the control wheel before flight.",
+  "On the preflight inspection, when you move the aileron gently by hand, the other aileron must move opposite to it without noticeable lag."
  ],
  "related": [
   "aileron",

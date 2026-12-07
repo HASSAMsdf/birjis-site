@@ -7,8 +7,11 @@
  "name_ar": "عمود المرفق",
  "name_en": "Crankshaft",
  "function_ar": "عمود فولاذي داخل علبة المرفق يحوّل حركة المكابس الذهابية والإيابية إلى دوران، وتُثبت المروحة على شفته الأمامية مباشرة.",
+ "function_en": "A steel shaft inside the crankcase that turns the back-and-forth motion of the pistons into rotation; the propeller mounts directly on its front flange.",
  "description_ar": "عمود المرفق (Crankshaft, ATA 72-20) العمود الفقري للمحرك. يشرح كتاب محرك الطائرة في فصله الأول أنه يحوّل حركة المكابس الذهابية والإيابية إلى دوران، وأنه يُصنع عادة قطعة واحدة من فولاذ سبائكي مطروق. فيه أعناق رئيسية تدور في المحامل الرئيسية (Main bearing) داخل علبة المرفق، ومرافق (Crankpin) تتصل بها أذرع التوصيل، وأذرع تصل بين الأعناق والمرافق، وأثقال موازنة (Counterweight) تقلل الاهتزاز. والمحامل الرئيسية انزلاقية، يفصلها عن العنق غشاء زيت يدفعه ضغط المضخة عبر ممرات داخل العمود والعلبة، ولذلك يكفي انقطاع قصير للضغط ليتلفها. وفي محرك 172S تُثبت المروحة على شفة في مقدمة العمود دون علبة تخفيض، فكل ما يصيب المروحة يصل إليه مباشرة، وعليه أيضاً ترس يدير عمود الكامات. وفي مقدمته مانع تسرب يحبس الزيت خلف المروحة. مثال من الساحة: مروحة لامست حافة ممر أثناء الدرج فبدت سليمة؛ لا يُشغَّل المحرك قبل فحص تعليمات الصانع لارتطام المروحة، لأن شقاً في العمود قد لا يظهر إلا في الجو.",
+ "description_en": "The crankshaft (ATA 72-20) is the backbone of the engine. The Powerplant Handbook explains in its first chapter that it turns the reciprocating motion of the pistons into rotation, and that it is usually made in one piece from forged alloy steel. It has main journals that turn in the main bearings inside the crankcase, crankpins to which the connecting rods attach, arms (cheeks) that join the journals to the crankpins, and counterweights that reduce vibration. The main bearings are plain bearings, separated from the journal by an oil film that the pump pressure pushes through passages inside the shaft and the crankcase, so even a brief loss of pressure is enough to damage them. On the 172S engine the propeller is attached to a flange at the front of the shaft without a reduction gearbox, so anything that happens to the propeller reaches the shaft directly; the shaft also carries a gear that drives the camshaft. At its front end is a seal that keeps the oil behind the propeller. A flight line example: a propeller touched the edge of a taxiway during taxi and looked undamaged; the engine is not run before the manufacturer's propeller strike instructions have been checked, because a crack in the shaft may only show itself in the air.",
  "location_ar": "داخل علبة المرفق على امتداد المحرك من الأمام إلى الخلف، ويخرج طرفه الأمامي خلف المروحة ومخروطها.",
+ "location_en": "Inside the crankcase, along the engine from front to rear; its front end comes out behind the propeller and the spinner.",
  "mesh_nodes": [
   "crankshaft"
  ],
@@ -36,10 +39,22 @@
   "اقرأ حالة المحامل من البرادة في المرشح ومصفاة الشفط ومن تحليل الزيت وضغطه، فالعمود نفسه لا يُرى دون فك المحرك.",
   "فحص العمود بالجسيمات المغناطيسية وقياس أعناقه أعمال عَمرة بدليل الصانع، وطبّق توجيهات الصلاحية التي تخص أعمدة المرفق حسب الرقم التسلسلي."
  ],
+ "inspection_en": [
+  "Inspect the front seal area behind the propeller: oil on the back of the spinner or on the front of the engine may mean a worn seal or a blocked crankcase breather.",
+  "When needed, measure the fore-and-aft movement of the shaft and the runout of the propeller flange with a dial indicator, and compare with Lycoming's limits.",
+  "After any propeller strike or sudden engine stoppage, follow the manufacturer's current instructions before any engine run, and do not judge by eye.",
+  "Read the condition of the bearings from the metal in the filter and the suction screen and from oil analysis and oil pressure, because the shaft itself cannot be seen without disassembling the engine.",
+  "Magnetic particle inspection of the shaft and measurement of its journals are overhaul tasks done with the manufacturer's manual; apply the airworthiness directives that concern crankshafts according to the serial number."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر خلف المروحة ومخروطها: خطوط زيت جديدة تُبلَّغ عنها.",
   "إن لامست المروحة أي شيء، ولو بدت سليمة، فلا تشغّل المحرك وأبلغ الصيانة.",
   "اهتزاز جديد أو صوت طرق مع انخفاض ضغط الزيت إشارة خطيرة؛ اتبع إجراء POH وجهّز لهبوط في أقرب مكان آمن."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look behind the propeller and the spinner: report fresh oil streaks.",
+  "If the propeller has touched anything, even if it looks undamaged, do not start the engine, and report it to maintenance.",
+  "New vibration or a knocking sound with a drop in oil pressure is a serious sign; follow the POH procedure and prepare to land at the nearest safe place."
  ],
  "related": [
   "crankcase",

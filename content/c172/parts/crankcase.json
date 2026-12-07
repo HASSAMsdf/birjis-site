@@ -7,8 +7,11 @@
  "name_ar": "علبة المرفق",
  "name_en": "Crankcase",
  "function_ar": "هيكل المحرك الأساسي: يحمل عمود المرفق وعمود الكامات، وتُثبت عليه الأسطوانات والملحقات، ويحفظ الزيت وينقل الدفع إلى قاعدة المحرك.",
+ "function_en": "The main structure of the engine: it carries the crankshaft and the camshaft, the cylinders and accessories mount on it, it holds the oil, and it transmits thrust to the engine mount.",
  "description_ar": "علبة المرفق (Crankcase, ATA 72-20) أساس المحرك الذي يُبنى عليه كل شيء. يشرح كتاب محرك الطائرة في فصله الأول أنها تحمل عمود المرفق ومحامله الرئيسية وعمود الكامات، وتُثبت عليها الأسطوانات والملحقات، وتحفظ الزيت داخلها، وتنقل قوة دفع المروحة وأحمالها إلى قاعدة المحرك. في محرك {{fact:engine.model}} تتكون من نصفين من سبيكة ألمنيوم مصبوبة يلتقيان على خط عمودي في منتصف المحرك، ويُشدّان بمسامير ملولبة وبراغٍ تمر عبر النصفين. وفي جدرانها ممرات الزيت التي تحمل الزيت المضغوط إلى المحامل، وعليها قواعد مسطحة تُثبت عليها الأسطوانات، ونقاط تثبيت تربطها بقاعدة المحرك. وخلفها علبة الملحقات، وفي أسفلها حوض الزيت. والعلبة تتعرض لأحمال متكررة من الاحتراق والاهتزاز، فالشقوق تبدأ عادة قرب نقاط التثبيت وقواعد الأسطوانات. مثال من الهنجر: أثر زيت متكرر على خط التقاء النصفين، ينظفه الفني ويعيد الفحص بعد التشغيل ليعرف هل هو تسرب من خط الالتقاء أم زيت سال من مكان أعلى.",
+ "description_en": "The crankcase (ATA 72-20) is the foundation of the engine on which everything else is built. The Powerplant Handbook explains in its first chapter that it carries the crankshaft with its main bearings and the camshaft, that the cylinders and accessories mount on it, that it holds the oil inside, and that it transmits the propeller's thrust and loads to the engine mount. On the {{fact:engine.model}} engine it consists of two halves of cast aluminum alloy that meet on a vertical line at the middle of the engine and are held together by studs and through-bolts that pass through both halves. Its walls contain the oil passages that carry pressurized oil to the bearings, and it has flat pads on which the cylinders mount and attach points that connect it to the engine mount. Behind it is the accessory housing, and below it is the oil sump. The crankcase takes repeated loads from combustion and vibration, so cracks usually start near the attach points and the cylinder pads. A hangar example: a recurring oil trace on the parting line of the two halves; the technician cleans it and rechecks after an engine run to find out whether it is a leak from the parting line or oil that has run down from a higher spot.",
  "location_ar": "في وسط المحرك تحت غطاء المحرك: الجسم الذي تخرج منه الأسطوانات على الجانبين، والمروحة من أمامه، وعلبة الملحقات خلفه.",
+ "location_en": "In the middle of the engine under the cowling: the body from which the cylinders project on both sides, with the propeller in front of it and the accessory housing behind it.",
  "mesh_nodes": [
   "crankcase"
  ],
@@ -36,9 +39,20 @@
   "الحالة الداخلية تُقرأ من البرادة في مرشح الزيت ومصفاة الشفط، ومن تحليل الزيت واتجاه استهلاكه وضغطه.",
   "فتح العلبة وفحص سطوحها وقياساتها أعمال عَمرة بدليل لايكومنغ وفي ورشة مؤهلة."
  ],
+ "inspection_en": [
+  "Clean the crankcase before inspecting it, then look for cracks with a strong light and a mirror, especially near the engine mount attach points and around the cylinder pads.",
+  "Check for leaks along the parting line of the two halves and around the through-bolts and plugs, and trace the oil to its highest point before drawing any conclusion.",
+  "Inspect the crankcase breather tube: not blocked or broken, and secured in place; a blocked tube can raise the pressure inside the crankcase and push oil out past the seals.",
+  "The internal condition is read from the metal in the oil filter and the suction screen, and from oil analysis and the trend of oil consumption and oil pressure.",
+  "Opening the crankcase and inspecting and measuring its surfaces is overhaul work, done with the Lycoming manual in a qualified shop."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر من فتحات الغطاء وتحت المحرك: زيت جديد على العلبة أو على الغطاء السفلي يُبلَّغ عنه.",
   "ضغط زيت ينخفض مع حرارة ترتفع إشارة إلى مشكلة داخلية محتملة؛ اتبع إجراء POH وفكّر في أقرب مكان آمن للهبوط."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look through the cowling openings and under the engine: report fresh oil on the crankcase or on the lower cowling.",
+  "Oil pressure falling while the temperature rises is a sign of a possible internal problem; follow the POH procedure and think about the nearest safe place to land."
  ],
  "related": [
   "engine_io360",

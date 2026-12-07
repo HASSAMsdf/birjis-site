@@ -7,8 +7,11 @@
  "name_ar": "قاعدة المحرك",
  "name_en": "Engine mount",
  "function_ar": "هيكل أنابيب فولاذية يحمل المحرك ويربطه بالجدار الناري، وينقل الدفع والوزن ويعزل الاهتزاز بوسائد مطاطية.",
+ "function_en": "A structure of steel tubes that carries the engine and attaches it to the firewall, transmitting thrust and weight and isolating vibration with rubber mounts.",
  "description_ar": "قاعدة المحرك (Engine mount, ATA 71) في 172S هيكل من أنابيب فولاذية ملحومة، يُثبت من الخلف على الجدار الناري ببراغٍ، ويحمل محرك IO-360-L2A من الأمام. كل ما يصنعه المحرك يمر عبرها: وزنه، وقوة الدفع التي تسحب الطائرة، ورد فعل العزم (Torque reaction) الذي يحاول تدوير الطائرة عكس المروحة، والأحمال المفاجئة في الهبوط القاسي. ولا يُربط المحرك بالأنابيب مباشرة، بل عبر وسائد مطاطية تعزل الاهتزاز (Vibration isolators) فتخفف ما يصل منه إلى الهيكل والمقصورة. يشرح كتاب فنيي الصيانة للمحركات في فصل فك المحرك وتركيبه فحص القاعدة ووسائدها، وتطلب الفقرة (d) من الملحق D في Part 43 فحص القاعدة بحثاً عن الشقوق والارتخاء، وفحص الوسائد بحثاً عن سوء الحالة والتلف. مثال من الهنجر: فرق غير متساوٍ بين مخروط المروحة وغطاء المحرك قد يدل على وسائد هبطت أو قاعدة انحنت، فلا يُعالج بتعديل الغطاء بل بفحص القاعدة.",
+ "description_en": "The engine mount (ATA 71) of the 172S is a structure of welded steel tubes, bolted at the rear to the firewall, that carries the IO-360-L2A engine at the front. Everything the engine produces passes through it: its weight, the thrust that pulls the airplane, the torque reaction that tries to turn the airplane opposite to the propeller, and the sudden loads of a hard landing. The engine is not attached to the tubes directly but through rubber vibration isolators that reduce how much vibration reaches the structure and the cabin. The maintenance technician's Powerplant Handbook, in its chapter on engine removal and installation, explains how to inspect the mount and its isolators, and paragraph (d) of Part 43 Appendix D requires inspecting the mount for cracks and looseness and the isolators for poor condition and deterioration. A hangar example: an uneven gap between the spinner and the cowling may point to sagging isolators or a bent mount, so it is not fixed by adjusting the cowling but by inspecting the mount.",
  "location_ar": "داخل حجرة المحرك بين الجدار الناري والمحرك، تحت غطاء المحرك.",
+ "location_en": "Inside the engine compartment between the firewall and the engine, under the cowling.",
  "mesh_nodes": [
   "engine_mount"
  ],
@@ -36,9 +39,20 @@
   "افحص الوسائد المطاطية: التشقق والانتفاخ والتشبع بالزيت والانضغاط الدائم كلها أسباب استبدال حسب الدليل.",
   "بعد اصطدام المروحة بالأرض أو هبوط قاسٍ على العجلة الأمامية افحص القاعدة واستقامتها حسب الدليل قبل الطيران."
  ],
+ "inspection_en": [
+  "Inspect the tubes and the welds for cracks, since cracks usually start at the welds and near the attach points; use a strong light and a mirror.",
+  "Look for rust and flaking paint on the tubes, especially near the exhaust where the heat is high.",
+  "Check for looseness of the mount on the firewall and of the engine on the mount, and make sure the nuts are locked by the specified method.",
+  "Inspect the rubber isolators: cracking, swelling, oil soaking and permanent compression are all reasons for replacement per the manual.",
+  "After a propeller strike on the ground or a hard landing on the nosewheel, inspect the mount and its alignment per the manual before flight."
+ ],
  "pilot_notes_ar": [
   "اهتزاز جديد أو غير معتاد في المقود أو الأرضية يُسجَّل ويُبلَّغ، فقد يكون من القاعدة أو الوسائد أو المروحة.",
   "في الفحص الخارجي انظر إلى الفرق بين مخروط المروحة وغطاء المحرك: إن صار غير متساوٍ فأخبر الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Record and report new or unusual vibration in the control wheel or the floor, since it may come from the mount, the isolators or the propeller.",
+  "On the preflight inspection, look at the gap between the spinner and the cowling: if it has become uneven, tell maintenance."
  ],
  "related": [
   "firewall",

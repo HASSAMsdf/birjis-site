@@ -7,8 +7,11 @@
  "name_ar": "جهاز إرسال تحديد الموقع في الطوارئ",
  "name_en": "Emergency Locator Transmitter (ELT)",
  "function_ar": "جهاز إرسال يعمل تلقائياً عند الاصطدام أو يدوياً، فيبث إشارة استغاثة تساعد فرق البحث والإنقاذ على إيجاد الطائرة.",
+ "function_en": "A transmitter that turns on automatically in a crash, or manually, and broadcasts a distress signal that helps search and rescue teams find the airplane.",
  "description_ar": "جهاز إرسال تحديد الموقع في الطوارئ (Emergency Locator Transmitter, ELT, ATA 25) صندوق مستقل له بطاريته الخاصة، يُركّب عادةً في مخروط الذيل، ويتصل بهوائي خارجي على ظهر الطائرة وبمفتاح تحكم عن بعد في القمرة. فيه حساس صدمة (G-switch) يشغّله تلقائياً عند الاصطدام، ويمكن تشغيله يدوياً من مفتاحه أو من المفتاح البعيد، وموقعه العادي ARM. وحسب دليل المعلومات لعام 2004 يبث الجهاز على الترددين {{fact:elt.freqs_im}}، أما كثير من الطائرات الحالية فتحمل أجهزة تبث أيضاً على {{fact:elt.freq_406}} برسالة رقمية تحمل هوية الجهاز تلتقطها الأقمار الصناعية. ونوع الجهاز وتردداته يختلفان من طائرة إلى أخرى، فالمرجع هو الجهاز المركّب فعلاً ولوحة بياناته وملحق POH الخاص به. ويشرح كتاب هيكل الطائرة في فصل الاتصال والملاحة عمل هذه الأجهزة، وتشترط 14 CFR 91.207 وجوده في طائرات كثيرة، وتطلب فحصه دورياً واستبدال بطاريته وفق شروط محددة. وأخطر أعطاله صامتة: بطارية منتهية، أو هوائي مفصول، أو حساس لا يعمل. مثال من الهنجر: في الفحص الدوري يجد الفني الكابل بين الجهاز والهوائي مفكوكاً خلف حاجز الأمتعة؛ جهاز كهذا يعمل على الطاولة لكنه لا يُسمع بعد حادث.",
+ "description_en": "The emergency locator transmitter (ELT, ATA 25) is a self-contained box with its own battery, usually installed in the tailcone and connected to an external antenna on top of the airplane and to a remote control switch in the cockpit. It has a crash sensor (G-switch) that turns it on automatically on impact, and it can be turned on manually from its own switch or from the remote switch; its normal position is ARM. According to the 2004 Information Manual, the unit transmits on the two frequencies {{fact:elt.freqs_im}}, while many current airplanes carry units that also transmit on {{fact:elt.freq_406}} with a digital message carrying the unit's identity, which satellites pick up. The type of unit and its frequencies vary from airplane to airplane, so the reference is the unit actually installed, its data plate and its own POH supplement. The Airframe Handbook, in its chapter on communication and navigation, explains how these units work; 14 CFR 91.207 requires one in many airplanes and requires periodic inspection and battery replacement under specific conditions. Its most dangerous faults are silent: an expired battery, a disconnected antenna or a sensor that does not work. A hangar example: during the periodic inspection the technician finds the cable between the unit and the antenna disconnected behind the baggage bulkhead; a unit like this works on the bench but cannot be heard after an accident.",
  "location_ar": "في مخروط الذيل خلف حجرة الأمتعة، يُوصل إليه من لوح وصول، وهوائيه على ظهر مخروط الذيل، ومفتاحه البعيد في لوحة العدادات.",
+ "location_en": "In the tailcone behind the baggage compartment, reached through an access panel; its antenna is on top of the tailcone, and its remote switch is on the instrument panel.",
  "mesh_nodes": [
   "elt"
  ],
@@ -36,10 +39,22 @@
   "اختبر الجهاز فقط بالطريقة والأوقات التي يحددها صانعه وAIM، فالإشارة تلتقطها أنظمة البحث الحقيقية.",
   "للأجهزة الرقمية تأكد أن تسجيل الجهاز وبيانات هويته مطابقة للطائرة حسب متطلبات السلطة المحلية."
  ],
+ "inspection_en": [
+  "During the periodic inspection that 14 CFR 91.207 requires, check: proper installation, battery corrosion, operation of the switches and the crash sensor, and a sufficient signal from the antenna; the regulatory interval is {{fact:reg.elt_inspection_months}}.",
+  "Check the battery expiration date marked on the unit and in the records, replace the battery under the conditions of the regulation and the unit manufacturer's instructions, and record the new date.",
+  "Inspect the unit's mounting in its bracket and its orientation as the manufacturer specifies, because the crash sensor works in a specific direction, and inspect the antenna cable, the remote switch and its wiring.",
+  "Test the unit only by the method and at the times its manufacturer and the AIM specify, because the signal is picked up by real search and rescue systems.",
+  "For digital units, make sure the unit's registration and identity data match the airplane, as the local authority requires."
+ ],
  "pilot_notes_ar": [
   "قبل الطيران تأكد أن المفتاح البعيد على ARM، وأن موعد فحص الجهاز وتاريخ بطاريته ساريان في السجلات.",
   "بعد الهبوط القاسي أو في نهاية الرحلة استمع على تردد الطوارئ {{fact:com.emergency_vhf}} قبل إطفاء الإلكترونيات؛ إن سمعت إشارة الجهاز فأطفئه حسب POH وأبلغ أقرب جهة مراقبة.",
   "بعد هبوط اضطراري تأكد أن الجهاز يعمل، وشغّله يدوياً إن لم يعمل تلقائياً، وابقَ قرب الطائرة ما أمكن."
+ ],
+ "pilot_notes_en": [
+  "Before flight, make sure the remote switch is on ARM, and that the unit's inspection date and battery date are current in the records.",
+  "After a hard landing, or at the end of the flight, listen on the emergency frequency {{fact:com.emergency_vhf}} before turning off the avionics; if you hear the unit's signal, turn it off per the POH and notify the nearest air traffic control facility.",
+  "After a forced landing, make sure the unit is working, turn it on manually if it did not activate automatically, and stay near the airplane as much as possible."
  ],
  "related": [
   "fuselage",

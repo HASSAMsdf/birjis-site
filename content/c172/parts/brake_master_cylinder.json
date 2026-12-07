@@ -7,8 +7,11 @@
  "name_ar": "الأسطوانة الرئيسية للمكابح",
  "name_en": "Brake master cylinder",
  "function_ar": "مضخة صغيرة تعمل بالقدم عند دواسة الطيار، تحوّل ضغط أعلى الدواسة إلى ضغط سائل يصل إلى مكبح العجلة الرئيسية في جهته.",
+ "function_en": "A small foot-operated pump at the pilot's pedal that turns pressure on the top of the pedal into fluid pressure that reaches the main wheel brake on that side.",
  "description_ar": "الأسطوانة الرئيسية للمكابح (Brake master cylinder, ATA 32) في 172S اثنتان، واحدة لكل مكبح رئيسي، وحسب دليل المعلومات مثبتتان على دواستي الطيار، ودواسات المساعد مترابطة معهما فيفرمل من أي مقعد. حين يضغط الطيار أعلى الدواسة، أي مكابح أطراف الدواسات (Toe brakes)، يُدفع مكبس الأسطوانة فيندفع السائل في الخط إلى الكالبر عند العجلة. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر بناءها: أسطوانة فيها مكبس وموانع تسرب، ومعها خزان صغير للسائل، وبينهما فتحة التعويض (Compensating port) المفتوحة والدواسة حرة. هذه الفتحة تعوّض السائل كلما اهترأت البطانات، وتصرّف الزيادة حين يتمدد السائل بالحرارة، ويغلقها المكبس أولاً ثم يبني الضغط. فإن انسدت أو لم يرجع المكبس إلى آخر مشواره بقي ضغط محبوس فيجرّ المكبح ويسخن. وفرامل الوقوف تحفظ الضغط الذي تبنيه هذه الأسطوانات. والسائل المعتمد {{fact:fluid.hydraulic}}، ولا يُخلط بغيره. مثال من الورشة: بقعة سائل أحمر على سجادة المقصورة تحت الدواسة اليسرى، مصدرها مانع تسرب مهترئ في الأسطوانة.",
+ "description_en": "The 172S has two brake master cylinders (ATA 32), one for each main brake; according to the Information Manual they are attached to the pilot's rudder pedals, and the copilot's pedals are linked to them, so the brakes can be applied from either seat. When the pilot presses the top of the pedal, that is, the toe brakes, the cylinder's piston is pushed in and the fluid is forced through the line to the caliper at the wheel. The Airframe Handbook explains its construction in its thirteenth chapter: a cylinder containing a piston and seals, with a small fluid reservoir, and between them a compensating port that is open while the pedal is released. This port makes up fluid as the linings wear and relieves the excess when the fluid expands with heat; the piston closes it first and then builds pressure. If the port is blocked, or the piston does not return to the end of its stroke, trapped pressure remains, so the brake drags and heats up. The parking brake holds the pressure that these cylinders build. The approved fluid is {{fact:fluid.hydraulic}}, and it must not be mixed with any other fluid. A shop example: a spot of red fluid on the cabin carpet under the left pedal, coming from a worn seal in the master cylinder.",
  "location_ar": "في مقدمة المقصورة تحت لوحة العدادات، مثبتة على دواستي الطيار في المقعد الأيسر، قرب الجدار الناري من جهة المقصورة.",
+ "location_en": "At the front of the cabin under the instrument panel, attached to the pilot's pedals at the left seat, near the firewall on the cabin side.",
  "mesh_nodes": [
   "brake_master_cylinder"
  ],
@@ -37,10 +40,23 @@
   "افحص وصلات الأسطوانة بالدواسة ومساميرها وتأمينها، ووصلات فرامل الوقوف، وأن المكابح تتحرر تماماً بعد تحرير المقبض.",
   "إصلاح الأسطوانة أو تبديل موانعها يتبع دليل الصيانة، ثم يُنفّس الهواء ويُجرَّب المكبح على الأرض."
  ],
+ "inspection_en": [
+  "Check for leaks at both cylinders and at the line fittings, and on the cabin floor and carpet under the pedals.",
+  "Check the fluid level by the method the maintenance manual specifies, top it up only with the approved fluid and with clean tools, and look for the cause of any loss.",
+  "Press both pedals and compare them: a spongy pedal means air in the system, and excessive travel means worn linings or low fluid.",
+  "Make sure each pedal returns freely to the end of its stroke, because a piston that does not return keeps the compensating port closed and makes the brake drag.",
+  "Inspect the cylinder's connections to the pedal, their bolts and safetying, and the parking brake linkage, and make sure the brakes release fully after the handle is released.",
+  "Repairing the cylinder or replacing its seals follows the maintenance manual; then the air is bled out and the brake is tested on the ground."
+ ],
  "pilot_notes_ar": [
   "المكابح تعمل بالضغط على أعلى الدواسات فقط؛ ضع كعبيك على الأرضية أثناء الدرج حتى لا تفرمل دون قصد.",
   "دواسة لينة أو تنزل أعمق من المعتاد، أو سائل على أرضية المقصورة، يعني لا إقلاع قبل أن تراها الصيانة.",
   "لضبط فرامل الوقوف تُضغط الدواستان أولاً ثم يُسحب المقبض كما في POH، وتأكد قبل الدرج أنها تحررت تماماً."
+ ],
+ "pilot_notes_en": [
+  "The brakes work only by pressing the top of the pedals; keep your heels on the floor while taxiing so that you do not brake unintentionally.",
+  "A soft pedal, a pedal that goes deeper than usual, or fluid on the cabin floor means no takeoff until maintenance has looked at it.",
+  "To set the parking brake, press both pedals first and then pull the handle as in the POH, and before taxiing make sure it has fully released."
  ],
  "related": [
   "disc_brake",

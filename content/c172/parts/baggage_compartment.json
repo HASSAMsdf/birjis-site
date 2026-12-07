@@ -7,8 +7,11 @@
  "name_ar": "حجرة الأمتعة (المنطقتان 1 و2)",
  "name_en": "Baggage compartment (Areas 1 and 2)",
  "function_ar": "حيّز خلف المقعد الخلفي لحمل الأمتعة، مقسوم إلى منطقتين لكل منهما حد وزن، وله باب خارجي ونقاط ربط.",
+ "function_en": "A space behind the rear seat for carrying baggage, divided into two areas, each with its own weight limit, with an outside door and tie-down points.",
  "description_ar": "حجرة الأمتعة في 172S تقع خلف المقعد الخلفي، ويُصل إليها من داخل المقصورة أو من باب خارجي على الجانب الأيسر. يقسمها دليل المعلومات إلى منطقتين بالمحطة (Station): الأولى بين المحطتين {{fact:bag.area1_stations}} وحدها {{fact:bag.area1_max}}، والثانية خلفها بين المحطتين {{fact:bag.area2_stations}} وحدها {{fact:bag.area2_max}}، ومجموع المنطقتين لا يتجاوز {{fact:bag.total_max}}. هذه الحدود ليست لمركز الثقل (Center of gravity) وحده: كل رطل في المنطقة الثانية بعيد عن نقطة الإسناد، فيحرك مركز الثقل إلى الخلف أكثر من مثله في الأمام، والحدود تعكس أيضاً ما تتحمله الأرضية وبنيتها. لذلك قد تكون الطائرة ضمن مدى مركز الثقل وتبقى الحمولة مخالفة لحد المنطقة. وفي الحجرة نقاط ربط تُثبت بها الأمتعة بشبكة أو أحزمة، حتى لا تتحرك في الاضطراب فتغيّر الاتزان أو تصل إلى أدوات التحكم. مثال من المطار: طالب يضع حقيبة ثقيلة وصندوق أدوات في المنطقة الخلفية لأن المكان أوسع؛ الحساب الصحيح يبدأ بوزن كل غرض ومعرفة منطقته.",
+ "description_en": "The baggage compartment of the 172S is behind the rear seat and can be reached from inside the cabin or through an outside door on the left side. The Information Manual divides it into two areas by station: the first between stations {{fact:bag.area1_stations}}, with a limit of {{fact:bag.area1_max}}, and the second, behind it, between stations {{fact:bag.area2_stations}}, with a limit of {{fact:bag.area2_max}}; the two areas together may not exceed {{fact:bag.total_max}}. These limits are not about the center of gravity alone: every pound in the second area is far from the datum, so it moves the center of gravity aft more than the same weight farther forward, and the limits also reflect what the floor and its structure can carry. That is why the airplane can be within its center of gravity range while the load still exceeds an area limit. The compartment has tie-down points for securing baggage with a net or straps, so that it does not shift in turbulence, change the balance or reach the flight controls. An airport example: a student puts a heavy bag and a toolbox in the rear area because there is more room there; the correct calculation starts by weighing each item and knowing which area it goes in.",
  "location_ar": "خلف المقعد الخلفي داخل الجسم، تمتد المنطقة الثانية إلى بداية مخروط الذيل، وباب الأمتعة على الجانب الأيسر.",
+ "location_en": "Behind the rear seat inside the fuselage; the second area extends to the start of the tailcone, and the baggage door is on the left side.",
  "mesh_nodes": [
   "baggage_compartment"
  ],
@@ -36,11 +39,24 @@
   "تأكد أن اللوحات الإرشادية لحدود المنطقتين موجودة ومقروءة.",
   "من ألواح الوصول خلف الحجرة افحص البنية والكابلات القريبة، وتأكد أن لا غرض سقط إلى مخروط الذيل."
  ],
+ "inspection_en": [
+  "Inspect the floor and its panels for dents, cracks and missing fasteners, because overloading shows up first in the floor.",
+  "Inspect the tie-down points and their attachment to the structure, and the condition of the net or straps if installed.",
+  "Inspect the baggage door: the hinges, the lock and the seal, because water that gets in here reaches the lower fuselage and the tailcone.",
+  "Make sure the placards for the limits of the two areas are present and legible.",
+  "Through the access panels behind the compartment, inspect the structure and the nearby cables, and make sure no item has fallen into the tailcone."
+ ],
  "pilot_notes_ar": [
   "زِن الأمتعة وضع كل غرض في منطقته داخل حدها: الأولى {{fact:bag.area1_max}}، والثانية {{fact:bag.area2_max}}، والمجموع لا يتجاوز {{fact:bag.total_max}}.",
   "أدخل الأمتعة في حساب الوزن والاتزان، فالمنطقة الخلفية تحرك مركز الثقل إلى الخلف كثيراً.",
   "ثبّت الأمتعة بنقاط الربط، ولا تترك غرضاً سائباً قد يتحرك نحو أدوات التحكم.",
   "قبل الإقلاع تأكد أن باب الأمتعة مغلق ومقفل."
+ ],
+ "pilot_notes_en": [
+  "Weigh the baggage and put each item in its area within that area's limit: the first {{fact:bag.area1_max}}, the second {{fact:bag.area2_max}}, and the total may not exceed {{fact:bag.total_max}}.",
+  "Include the baggage in the weight and balance calculation, because the rear area moves the center of gravity far aft.",
+  "Secure the baggage to the tie-down points, and do not leave any loose item that could shift toward the flight controls.",
+  "Before takeoff, make sure the baggage door is closed and locked."
  ],
  "related": [
   "fuselage",

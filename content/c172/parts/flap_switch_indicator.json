@@ -7,8 +7,11 @@
  "name_ar": "ذراع مفتاح القلابات ومؤشر وضعها",
  "name_en": "Wing flap switch lever and position indicator",
  "function_ar": "ذراع في لوحة العدادات يختار به الطيار موضع القلابات، وبجانبه مؤشر يبيّن موضعها الفعلي.",
+ "function_en": "A lever on the instrument panel with which the pilot selects the flap position, with an indicator beside it that shows the actual flap position.",
  "description_ar": "ذراع مفتاح القلابات ومؤشر وضعها (Wing flap switch lever and position indicator, ATA 27) هما واجهة الطيار مع نظام القلّابات (Flaps, ATA 27) الكهربائي. الذراع في الجزء الأسفل من لوحة العدادات على يمين الخليط، وله موضع للقلابات المرفوعة ثم المواضع {{fact:flaps.settings}}. ويعمل النظام بالاختيار المسبق: يضع الطيار الذراع على الموضع المطلوب، فيدور المحرك حتى تصل القلابات إليه ثم يتوقف، بفضل آلية متابعة تنقل حركة القلابة إلى المفتاح، ومفاتيح حد (Limit switch) تقطع التيار عند النهايتين. وبجانب الذراع مؤشر يتبع القلابات نفسها لا الذراع، فهو الذي يخبرك أين وصلت. لذلك لا يكفي أن ترى الذراع في موضعه؛ انظر إلى المؤشر ثم إلى القلابة. ودائرة النظام محمية بقاطع {{fact:cb.flaps}}، فإن لم تتحرك القلابات فالقاطع أول ما يُفحص. ومقبض الذراع على شكل مقطع جناح صغير ليُعرف باللمس، فيجده الطيار في الاقتراب دون أن يطيل النظر. مثال من الورشة: مؤشر يبيّن موضعاً غير موضع القلابة الحقيقي يُعالج بالبحث عن سبب الاختلاف في الآلية أو الأسلاك، لا بتحريك المؤشر ليطابق.",
+ "description_en": "The wing flap switch lever and position indicator (ATA 27) are the pilot's interface with the electric flap system (ATA 27). The lever is on the lower part of the instrument panel to the right of the mixture, and it has a position for flaps up followed by the positions {{fact:flaps.settings}}. The system works by preselection: the pilot puts the lever in the desired position, and the motor runs until the flaps reach it and then stops, thanks to a follow-up mechanism that carries the flap movement back to the switch, and to limit switches that cut the current at both ends of travel. Beside the lever is an indicator that follows the flaps themselves, not the lever, so it is the indicator that tells you where they have actually gone. That is why it is not enough to see the lever in its position; look at the indicator, then at the flap. The system's circuit is protected by a {{fact:cb.flaps}} circuit breaker, so if the flaps do not move, the breaker is the first thing to check. The lever's knob is shaped like a small airfoil section so that it can be recognized by touch, and the pilot can find it on the approach without a long look. A shop example: an indicator that shows a position other than the flap's real position is fixed by finding the cause of the mismatch in the mechanism or the wiring, not by moving the indicator to match.",
  "location_ar": "في الجزء الأسفل من لوحة العدادات على يمين ذراع الخليط، والمؤشر بجانب الذراع مباشرة.",
+ "location_en": "On the lower part of the instrument panel to the right of the mixture control, with the indicator directly beside the lever.",
  "mesh_nodes": [
   "flap_switch_indicator"
  ],
@@ -36,10 +39,22 @@
   "افحص خلف اللوحة حيث يسمح الدليل: الأسلاك والوصلات وتثبيت المفتاح، ولا احتكاك ولا أسلاك مكشوفة.",
   "إذا انفصل القاطع فلا تُعِده مراراً؛ ابحث عن السبب في المحرك أو الأسلاك أو آلية معيقة قبل الطيران."
  ],
+ "inspection_en": [
+  "Move the lever between the positions: it settles firmly in each position and does not move by itself with vibration.",
+  "In each position, compare the indicator reading with the actual flap position; the cause of any mismatch is looked for in the follow-up mechanism or the wiring per the manual.",
+  "Make sure the motor stops at the selected position in both directions and does not keep running to the end of travel; running on points to a fault in the follow-up mechanism or the limit switches.",
+  "Inspect behind the panel where the manual allows: the wiring, the connections and the switch mounting, with no chafing and no exposed wires.",
+  "If the circuit breaker trips, do not reset it again and again; look for the cause in the motor, the wiring or a binding mechanism before flight."
+ ],
  "pilot_notes_ar": [
   "ضع الذراع في الموضع المطلوب ثم انظر إلى المؤشر لتتأكد أن القلابات وصلت، وانظر إلى القلابة نفسها حين تستطيع.",
   "في الاقتراب غيّر موضع القلابات خطوة واحدة كل مرة، وأعد الموازنة بعد كل تغيير.",
   "إن لم تتحرك القلابات فتحقق من قاطعها واتبع POH في إعادته، وخطط لهبوط بلا قلابات بسرعة أعلى ومسافة أطول."
+ ],
+ "pilot_notes_en": [
+  "Put the lever in the desired position, then look at the indicator to confirm that the flaps got there, and look at the flap itself when you can.",
+  "On the approach, change the flap setting one step at a time, and retrim after each change.",
+  "If the flaps do not move, check their circuit breaker and follow the POH on resetting it, and plan a no-flap landing at a higher airspeed and with a longer landing distance."
  ],
  "related": [
   "wing_flaps",

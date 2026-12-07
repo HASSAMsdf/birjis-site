@@ -7,8 +7,11 @@
  "name_ar": "البطارية 24 فولت",
  "name_en": "Battery (24 V)",
  "function_ar": "البطارية الرئيسية: تشغّل بادئ التشغيل، وتثبّت جهد النظام، وتغذي الأحمال إن توقف المولد حتى تفرغ.",
+ "function_en": "The main battery: it powers the starter, steadies the system voltage, and feeds the loads if the alternator stops, until it runs down.",
  "description_ar": "البطارية الرئيسية (Battery, ATA 24) في 172S بطارية رصاص حمضية جهدها {{fact:elec.battery}}، أقل من جهد النظام {{fact:elec.system}}، وهذا مقصود: المولد المتناوب يعمل بجهد أعلى فيشحنها ما دام يعمل. لها ثلاث مهام: تعطي التيار الكبير الذي يحتاجه بادئ التشغيل، وتعمل كخزان يثبّت جهد النظام ويمتص تذبذبه، وتغذي الأحمال وحدها إن توقف المولد، لوقت محدود يعتمد على شحنها وعلى الأحمال. يشرح PHAK في فصل أنظمة الطائرة أن البطارية تتصل بالنظام عبر المفتاح الرئيسي ومرحّل البطارية. وقد تكون البطارية من النوع المفتوح الذي يُخدم بفحص مستوى السائل، أو من النوع المغلق الذي لا يُفتح، وكل نوع له تعليمات صانعه. وفي أثناء الشحن تطلق بطارية الرصاص غاز الهيدروجين، ويتسرب منها الحمض، فتُركب في صندوق له تهوية وتصريف إلى خارج الطائرة. ويشرح AC 43.13-1B في فصل النظم الكهربائية تنظيف الأطراف ومعادلة الحمض حولها وفحص السعة. وفي طائرات G1000 بطارية احتياطية منفصلة تغذي الناقل الأساسي، وهي غير هذه البطارية. مثال من الساحة: بطء الدوران في صباح بارد مع أطراف عليها مسحوق أبيض، فينظف الفني الأطراف ويعادل الحمض في الصندوق ويختبر سعة البطارية قبل أن يقرر استبدالها.",
+ "description_en": "The main battery (ATA 24) of the 172S is a lead-acid battery rated at {{fact:elec.battery}}, below the system voltage of {{fact:elec.system}}, and this is intentional: the alternator works at a higher voltage, so it charges the battery as long as it is running. The battery has three jobs: it supplies the heavy current the starter needs, it acts as a reservoir that steadies the system voltage and absorbs its fluctuations, and it feeds the loads by itself if the alternator stops, for a limited time that depends on its state of charge and on the loads. The PHAK, in its chapter on aircraft systems, explains that the battery connects to the system through the master switch and the battery contactor. The battery may be a vented type that is serviced by checking the electrolyte level, or a sealed type that is never opened, and each type has its manufacturer's instructions. While charging, a lead-acid battery gives off hydrogen gas, and acid can leak from it, so it is installed in a box that is vented and drained to the outside of the airplane. AC 43.13-1B, in its chapter on electrical systems, explains cleaning the terminals, neutralizing the acid around them and testing capacity. G1000 airplanes have a separate standby battery that feeds the essential bus; it is not this battery. A flight line example: slow cranking on a cold morning with white powder on the terminals; the technician cleans the terminals, neutralizes the acid in the box and tests the battery capacity before deciding whether to replace it.",
  "location_ar": "في حجرة المحرك داخل صندوقها على الجدار الناري، تحت غطاء المحرك، وكابلاتها إلى مرحّل البطارية ووحدة توزيع الطاقة.",
+ "location_en": "In the engine compartment, in its box on the firewall, under the cowling; its cables run to the battery contactor and the power distribution module.",
  "mesh_nodes": [
   "battery"
  ],
@@ -36,10 +39,22 @@
   "افحص السعة دورياً بالطريقة والحدود التي يحددها صانع البطارية؛ البطارية التي تبدأ المحرك اليوم قد لا تكفي لتغذية الأحمال بعد تعطل المولد.",
   "اشحن في مكان جيد التهوية بعيداً عن الشرر واللهب، وعند الفك افصل الطرف السالب أولاً واربطه أخيراً."
  ],
+ "inspection_en": [
+  "Inspect the battery's mounting in its box and the box cover, and make sure the terminals are clean, tight and covered by their insulating boots; paragraph (c) of Part 43 Appendix D requires inspecting batteries for improper installation and improper charge.",
+  "Look for corrosion on the terminals and in and around the box, treat it by the method approved for the battery type, and make sure the vent and drain tubes are clear.",
+  "For a vented battery, check the electrolyte level and top it up only with approved water; for a sealed battery, follow its manufacturer's instructions and do not open it.",
+  "Check the capacity periodically by the method and to the limits the battery manufacturer specifies; a battery that starts the engine today may not be enough to power the loads after an alternator failure.",
+  "Charge in a well-ventilated place away from sparks and flames, and when removing the battery, disconnect the negative terminal first and reconnect it last."
+ ],
  "pilot_notes_ar": [
   "بعد التشغيل توقع تيار شحن موجباً للبطارية الرئيسية يتناقص مع امتلائها؛ التيار السالب في الطيران يعني أن البطارية تُفرَّغ وتغذي الأحمال كلها أو بعضها، لأن المولد متوقف أو لا يكفي (سير منزلق أو دورات منخفضة)؛ اتبع POH.",
   "لا تحاول تشغيل المحرك بتحريك المروحة باليد إن كانت البطارية فارغة؛ اطلب الصيانة أو اتبع إجراء الطاقة الخارجية في POH.",
   "أطفئ المفتاح الرئيسي بعد الرحلة؛ تركه مشغلاً يفرغ البطارية ويضرها."
+ ],
+ "pilot_notes_en": [
+  "After engine start, expect a positive charging current for the main battery that decreases as it fills; a negative current in flight means the battery is discharging and feeding all or some of the loads, because the alternator has stopped or is not keeping up (a slipping belt or low rpm); follow the POH.",
+  "Do not try to start the engine by hand-propping if the battery is dead; call maintenance or follow the external power procedure in the POH.",
+  "Turn off the master switch after the flight; leaving it on runs the battery down and damages it."
  ],
  "related": [
   "master_avionics_switches",

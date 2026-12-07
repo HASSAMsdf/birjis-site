@@ -7,8 +7,11 @@
  "name_ar": "ذراع التوصيل",
  "name_en": "Connecting rod",
  "function_ar": "ذراع فولاذية تصل كل مكبس بمرفق عمود المرفق، فتنقل قوة الاحتراق من المكبس إلى العمود ليدور.",
+ "function_en": "A steel rod that connects each piston to its crankpin on the crankshaft, carrying the force of combustion from the piston to the shaft so it turns.",
  "description_ar": "ذراع التوصيل (Connecting rod, ATA 72-30) الحلقة التي تنقل قوة الاحتراق من المكبس إلى عمود المرفق. يشرح كتاب محرك الطائرة في فصله الأول أنها تُصنع عادة من فولاذ سبائكي مطروق بمقطع يشبه الحرف H أو I، ليجمع المتانة وخفة الوزن. طرفها الصغير يتصل بالمكبس عبر مسمار المكبس (Piston pin) الذي يدور في جلبة، وطرفها الكبير ينقسم إلى جزأين: الذراع نفسها وغطاء يُثبت عليها ببراغٍ وصواميل حول مرفق عمود المرفق، وبينهما صدفتا محمل انزلاقي يحميهما غشاء زيت مضغوط. والمحركات المتقابلة الأسطوانات مثل محرك 172S تستعمل أذرعاً بسيطة، لكل أسطوانة ذراعها ومرفقها على عمود المرفق. وتتحمل الذراع شدّاً وضغطاً متناوبين في كل دورة، فإن ضعف تزييتها، أو ارتخت براغي غطائها، أو تعرضت لاحتراق انفجاري أو تجاوز للدورات، فقد تنكسر وتخترق علبة المرفق. مثال من الورشة: انخفاض تدريجي في ضغط الزيت مع برادة نحاسية اللون في المرشح، يقود إلى الشك في محامل الأذرع أو المحامل الرئيسية قبل أن يفشل المحرك.",
+ "description_en": "The connecting rod (ATA 72-30) is the link that carries the force of combustion from the piston to the crankshaft. The Powerplant Handbook explains in its first chapter that it is usually made of forged alloy steel with a cross section shaped like the letter H or I, to combine strength with light weight. Its small end connects to the piston through the piston pin, which turns in a bushing; its big end is split in two, the rod itself and a cap fastened to it with bolts and nuts around the crankpin, and between them sit two plain bearing shells protected by a film of pressurized oil. Horizontally opposed engines such as the 172S engine use plain-type rods, each cylinder having its own rod and its own crankpin on the crankshaft. The rod carries alternating tension and compression in every revolution, so if its lubrication weakens, its cap bolts loosen, or it is subjected to detonation or overspeed, it can break and punch through the crankcase. A shop example: a gradual drop in oil pressure with copper-colored metal in the filter leads to suspicion of the rod bearings or the main bearings before the engine fails.",
  "location_ar": "داخل المحرك بين كل مكبس وعمود المرفق، داخل علبة المرفق والأسطوانة، ولا تُرى دون فك المحرك.",
+ "location_en": "Inside the engine between each piston and the crankshaft, within the crankcase and the cylinder; it cannot be seen without disassembling the engine.",
  "mesh_nodes": [
   "connecting_rod"
  ],
@@ -35,9 +38,19 @@
   "عند الفك تُفحص الأذرع وتُقاس استقامتها وأقطار ثقوبها بدليل الصانع، وبراغي الغطاء تُستبدل أو تُعاد حسب ما يحدده، وتُشد بالطريقة والعزم المحددين فيه.",
   "لا تخلط الأغطية بين الأذرع ولا تقلبها؛ كل غطاء يعود إلى ذراعه وفي اتجاهه، حسب علامات الصانع."
  ],
+ "inspection_en": [
+  "The condition of the rods and their bearings is read indirectly: metal in the oil filter and the suction screen, oil analysis, and the trend of the oil pressure.",
+  "Review the engine logbook for overspeeds, propeller strikes or running without oil pressure; each of these calls for the manufacturer's specific instructions.",
+  "On disassembly, the rods are inspected and their straightness and bore diameters measured using the manufacturer's manual; the cap bolts are replaced or reused as it specifies, and tightened by the method and to the torque it specifies.",
+  "Do not mix up the caps between rods or turn them around; each cap goes back on its own rod and in its own orientation, according to the manufacturer's markings."
+ ],
  "pilot_notes_ar": [
   "لا تتجاوز الدورات {{fact:engine.tach_redline}}، وتجنب الاحتراق الانفجاري بضبط الخليط كما في POH ومراقبة حرارة الأسطوانات.",
   "صوت طرق جديد مع اهتزاز أو انخفاض ضغط الزيت يستدعي تقليل القدرة والهبوط في أقرب مكان آمن حسب POH."
+ ],
+ "pilot_notes_en": [
+  "Do not exceed {{fact:engine.tach_redline}}, and avoid detonation by setting the mixture as in the POH and watching the cylinder temperatures.",
+  "A new knocking sound with vibration or a drop in oil pressure calls for reducing power and landing at the nearest safe place per the POH."
  ],
  "related": [
   "piston_rings",

@@ -7,8 +7,11 @@
  "name_ar": "عجلة التحكم (المقود)",
  "name_en": "Control wheel (yoke)",
  "function_ar": "عجلة أمام كل مقعد أمامي: إدارتها تحرك الجنيحين، ودفعها وسحبها يحرك دفة الارتفاع.",
+ "function_en": "A wheel in front of each front seat: turning it moves the ailerons, and pushing and pulling it moves the elevator.",
  "description_ar": "عجلة التحكم (Control wheel, ATA 27)، ويسميها الطيارون المقود، أداة يد الطيار في 172. أمام كل مقعد أمامي عجلة مثبتة على أنبوب يدخل في لوحة العدادات ويتحرك داخل محامل، وتُسمى المجموعة عمود التحكم (Control column). للعمود حركتان مستقلتان: إدارة العجلة تدير الأنبوب، وخلف اللوحة آلية تحوّل الدوران إلى سحب في كابلات الجُنيح (Aileron, ATA 27)؛ ودفع الأنبوب وسحبه يحرك في الأسفل ذراعاً متصلاً بكابلات دفة الارتفاع (Elevator, ATA 55/27). والعجلتان مربوطتان فتتحركان معاً. لا معزز هيدروليكي في النظام، فيشعر الطيار بضغط الهواء على الأسطح، ويزيد هذا الضغط مع السرعة. وعلى عجلة الطيار في طائرات G1000 NXi-style مفاتيح كهربائية، منها مفتاح الإرسال اللاسلكي ومفتاح الموازنة الكهربائية وزر فصل الطيار الآلي والموازنة، فتمر أسلاكها مع العمود المتحرك. وفي أنبوب عجلة الطيار ثقب يدخل فيه قفل أدوات التحكم. مثال من الورشة: طالب يحس بنقطة تعلق خفيفة عند إدارة العجلة إلى أقصاها، فيُفتح ما خلف اللوحة فيوجد سلك مفتاح الإرسال ملتفاً حول الآلية.",
+ "description_en": "The control wheel (ATA 27), which pilots call the yoke, is the pilot's hand control in the 172. In front of each front seat is a wheel mounted on a tube that goes into the instrument panel and moves in bearings; the assembly is called the control column. The column has two independent motions: turning the wheel rotates the tube, and behind the panel a mechanism turns that rotation into a pull on the aileron cables (ATA 27); pushing and pulling the tube moves an arm lower down that is connected to the elevator cables (ATA 55/27). The two wheels are linked, so they move together. There is no hydraulic boost in the system, so the pilot feels the air pressure on the surfaces, and this pressure increases with airspeed. On the pilot's wheel in G1000 NXi-style airplanes there are electrical switches, including the push-to-talk switch, the electric trim switch and the autopilot/trim disconnect button, so their wires run along with the moving column. The pilot's wheel tube has a hole that takes the control lock. A shop example: a student feels a slight catch when turning the wheel to its limit; the area behind the panel is opened and the push-to-talk wire is found wrapped around the mechanism.",
  "location_ar": "أمام المقعدين الأماميين، تخرج من لوحة العدادات: عجلة للطيار على اليسار وأخرى للمساعد على اليمين.",
+ "location_en": "In front of the two front seats, coming out of the instrument panel: one wheel for the pilot on the left and another for the copilot on the right.",
  "mesh_nodes": [
   "control_wheel"
  ],
@@ -36,11 +39,24 @@
   "من خلف اللوحة حيث يسمح الدليل: افحص نقاط التثبيت واللحامات والوصلات بحثاً عن الشقوق، وتأكد أن أسلاك مفاتيح العجلة لا تحتك ولا تُشد عند الحركة الكاملة.",
   "اختبر مفاتيح العجلة كلها، وطبّق النشرات وتوجيهات الصلاحية التي تنطبق على الرقم التسلسلي لعمود التحكم."
  ],
+ "inspection_en": [
+  "Move the wheel in rotation and in push and pull between its stops: the motion is smooth, with no friction and no catch points, and the two wheels move together.",
+  "Hold the wheel at center and move it gently in every direction to look for excessive play in the bearings or connections.",
+  "Inspect the tube where it enters the panel for signs of rubbing, deep scratches or corrosion, and inspect the lock hole: an enlarged hole does not hold the surfaces.",
+  "From behind the panel, where the manual allows: inspect the attach points, the welds and the connections for cracks, and make sure the wires of the wheel switches do not rub or pull tight at full travel.",
+  "Test all the wheel switches, and apply the service bulletins and airworthiness directives that apply to the serial number of the control column."
+ ],
  "pilot_notes_ar": [
   "أزل قفل أدوات التحكم أولاً، ثم حرّك العجلة إلى نهاياتها وراقب الجنيحين ودفة الارتفاع: حرة وصحيحة قبل كل إقلاع.",
   "أمسك العجلة بلطف، وأزل الضغط المستمر بعجلة الموازنة لا بقوة اليد.",
   "اعرف مكان زر فصل الطيار الآلي والموازنة على عجلتك قبل الطيران، حتى تضغطه دون بحث إن تحركت الموازنة وحدها.",
   "عند الدرج في الريح ضع العجلة في الوضع الذي يشرحه كتيب الطيران بالطائرة لاتجاه الريح، فالريح تحاول رفع الجناح أو الذيل."
+ ],
+ "pilot_notes_en": [
+  "Remove the control lock first, then move the wheel to its stops and watch the ailerons and the elevator: free and correct before every takeoff.",
+  "Hold the wheel lightly, and relieve steady pressure with the trim wheel, not with hand force.",
+  "Know where the autopilot/trim disconnect button is on your wheel before flight, so that you can press it without searching if the trim moves by itself.",
+  "When taxiing in wind, hold the wheel in the position the Airplane Flying Handbook explains for the wind direction, because the wind tries to lift a wing or the tail."
  ],
  "related": [
   "control_lock",

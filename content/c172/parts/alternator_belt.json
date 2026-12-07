@@ -7,8 +7,11 @@
  "name_ar": "المولد المتناوب (الدينمو) والسير",
  "name_en": "Alternator (60 A) and belt",
  "function_ar": "مولد يديره المحرك بسير، فيعطي الكهرباء لكل أحمال الطائرة في الطيران ويشحن البطارية.",
+ "function_en": "A generator driven by the engine through a belt; it supplies electricity to all the airplane's loads in flight and charges the battery.",
  "description_ar": "المولد المتناوب (Alternator, ATA 24) مصدر الكهرباء الرئيسي في الطيران. يديره المحرك بسير من بكرة في مقدمته، فيدور داخله ملف المجال وحوله ملفات ثابتة يتولد فيها تيار متناوب، ثم تحوّله ثنائيات داخلية إلى تيار مستمر يغذي النظام. وحسب دليل المعلومات جهد النظام {{fact:elec.system}} وقدرة المولد {{fact:elec.alternator}}. ولا ينظم المولد نفسه: وحدة تحكم المولد تتحكم بتيار ملف المجال فتضبط الجهد، وتفصله إن ارتفع الجهد أكثر من اللازم. يشرح PHAK في فصل أنظمة الطائرة أن المولد المتناوب يعطي تياراً كافياً حتى في الدورات المنخفضة، بخلاف مولد التيار المستمر القديم. أما السير فهو الحلقة الأضعف: إن ارتخى انزلق فقلّ الشحن وقد يُسمع صريره، وإن انقطع توقف المولد كله، فتبقى البطارية وحدها تغذي الأحمال حتى تفرغ. ويُركّب المولد على دعامة بذراع ضبط، والاهتزاز قد يشقق الدعامة أو يرخي مساميرها. مثال من الساحة: تنبيه جهد منخفض بعد الإقلاع بقليل وتيار بطارية سالب؛ بعد الهبوط يجد الفني السير مقطوعاً ودعامة الضبط متشققة، فيستبدلهما ويضبط شد السير بالطريقة والقيمة التي يحددها دليل الصيانة.",
+ "description_en": "The alternator (ATA 24) is the main source of electricity in flight. The engine drives it with a belt from a pulley at the front of the engine; inside it a field coil rotates, surrounded by stationary windings in which alternating current is generated, and internal diodes then convert it to direct current that feeds the system. According to the Information Manual, the system voltage is {{fact:elec.system}} and the alternator rating is {{fact:elec.alternator}}. The alternator does not regulate itself: the alternator control unit controls the field coil current to set the voltage, and takes the alternator off line if the voltage rises too high. The PHAK, in its chapter on aircraft systems, explains that an alternator delivers enough current even at low rpm, unlike the old DC generator. The belt is the weakest link: if it is loose it slips, charging drops and it may squeal; if it breaks, the whole alternator stops, leaving the battery alone to power the loads until it runs down. The alternator is mounted on a bracket with an adjusting arm, and vibration can crack the bracket or loosen its bolts. A flight line example: a low-voltage annunciation shortly after takeoff with a negative battery current; after landing the technician finds the belt broken and the adjusting bracket cracked, replaces both, and sets the belt tension by the method and to the value the maintenance manual specifies.",
  "location_ar": "في مقدمة المحرك خلف المروحة، تحت غطاء المحرك، ويديره سير من بكرة على مقدمة المحرك.",
+ "location_en": "At the front of the engine behind the propeller, under the cowling; a belt from a pulley on the front of the engine drives it.",
  "mesh_nodes": [
   "alternator_belt"
  ],
@@ -36,10 +39,22 @@
   "عند الشك في محامل المولد (صوت أو سخونة) افحصها بالطريقة التي يحددها دليل الصيانة، ولا تُدِر المروحة لهذا الغرض إلا بإجراء معتمد، فكل مروحة حية.",
   "بعد أي عمل شغّل المحرك وتأكد من جهد الناقل وتيار شحن موجب على عرض المحرك."
  ],
+ "inspection_en": [
+  "Inspect the belt for cracks, wear, fraying, and glazing that indicates slipping, and make sure it runs straight on both pulleys.",
+  "Take the belt tension and the way to measure it from the maintenance manual only; a loose belt slips, and an overtightened one damages the alternator bearings.",
+  "Inspect the alternator bracket, the adjusting arm and their bolts for cracks and looseness, and the cable terminals on the alternator for corrosion, overheating and looseness.",
+  "If you suspect the alternator bearings (noise or heat), check them by the method the maintenance manual specifies, and do not turn the propeller for this purpose except by an approved procedure: treat every propeller as live.",
+  "After any work, run the engine and confirm the bus voltage and a positive charging current on the engine display."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي قد ترى السير من فتحة التبريد الأمامية؛ إن رأيته مقطوعاً أو مرتخياً فلا تطِر.",
   "تنبيه الجهد المنخفض مع تيار بطارية سالب يعني أن المولد لا يشحن: اتبع POH، وخفف الأحمال، وخطط للهبوط في أقرب مطار مناسب.",
   "بعد التشغيل تحقق من تيار الشحن الموجب قبل الإقلاع، ولا تقلع وتنبيه الجهد المنخفض باقٍ."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection you may see the belt through the front cooling opening; if you see it broken or loose, do not fly.",
+  "A low-voltage annunciation with a negative battery current means the alternator is not charging: follow the POH, reduce the electrical load, and plan to land at the nearest suitable airport.",
+  "After engine start, check for a positive charging current before takeoff, and do not take off while the low-voltage annunciation stays on."
  ],
  "related": [
   "alternator_control_unit",
