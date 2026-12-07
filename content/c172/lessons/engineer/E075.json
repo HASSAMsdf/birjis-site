@@ -51,7 +51,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: كأس العينة وصمامات التصريف في الخزانين والخزان الاحتياطي والمصفاة",
-   "label_en": "Show on the airplane: the sample cup and the drain valves of the two tanks, the reservoir tank and the strainer",
+   "label_en": "Show on the airplane: the sampler cup and the drain valves of the two tanks, the reservoir tank and the strainer",
    "parts": [
     "fuel_sampler_drain",
     "fuel_tank",
@@ -149,7 +149,7 @@
  "quiz": [
   {
    "q_ar": "كيف يظهر الماء الحر في كأس العينة؟",
-   "q_en": "How does free water appear in the sample cup?",
+   "q_en": "How does free water appear in the sampler cup?",
    "choices_ar": [
     "طبقة طافية فوق الوقود",
     "لون أزرق أغمق من المعتاد",

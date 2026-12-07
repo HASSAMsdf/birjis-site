@@ -94,7 +94,7 @@
    "heading": "التركيب وضبط أذرع التحكم",
    "heading_en": "Installation and engine control rigging",
    "text": "التركيب عكس الفك، مع ثلاث نقاط تحتاج انتباهاً. الأولى: العوازل في اتجاهها الصحيح، والبراغي بالعزم الذي يحدده الدليل ومؤمنة. الثانية: مسار كل خط وسلك بعيداً عن العادم وعن الاحتكاك. الثالثة: ضبط أذرع تحكم المحرك (Engine control rigging, ATA 76): يجب أن يصل ذراع الخانق والخليط في وحدة التحكم بالوقود والهواء إلى نهايتي مداهما قبل أن يصل المقبض في القمرة إلى نهايته، فيبقى هامش صغير عند المقبض يضمن بلوغ القدرة الكاملة والقطع الكامل. الطريقة والهامش من دليل الصيانة.",
-   "text_en": "Installation is the reverse of removal, with three points that need attention. First: the isolators in their correct orientation, and the bolts torqued to the value the manual specifies and safetied. Second: the routing of every line and wire away from the exhaust and from chafing. Third: engine control rigging (ATA 76): the throttle and mixture arms on the fuel-air control unit must reach the ends of their travel before the knob in the cockpit reaches its end, leaving a small margin (cushion) at the knob that ensures full power and full cutoff are reached. The method and the margin come from the Maintenance Manual."
+   "text_en": "Installation is the reverse of removal, with three points that need attention. First: the isolators in their correct orientation, and the bolts torqued to the value the manual specifies and safetied. Second: the routing of every line and wire away from the exhaust and from chafing. Third: engine control rigging (ATA 76): the throttle and mixture arms on the fuel/air control unit must reach the ends of their travel before the knob in the cockpit reaches its end, leaving a small margin (cushion) at the knob that ensures full power and full cutoff are reached. The method and the margin come from the Maintenance Manual."
   },
   {
    "type": "cockpit",
@@ -232,7 +232,7 @@
    ],
    "choices_en": [
     "That the fuel unit arm stops short of the end of its travel",
-    "That the arm on the fuel-air control unit reaches its end before the knob in the cockpit reaches its end",
+    "That the arm on the fuel/air control unit reaches its end before the knob in the cockpit reaches its end",
     "That the cable is left slack so it does not break",
     "That the knob is adjusted to the pilot's preference"
    ],

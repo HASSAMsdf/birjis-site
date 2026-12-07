@@ -36,12 +36,12 @@
    "heading": "سلّم التنبيهات",
    "heading_en": "The alert hierarchy",
    "text": "التنبيهات ثلاثة مستويات. التحذير (Warning) أحمر مع صوت يتكرر حتى تعترف به، ويعني حالة تتطلب انتباهك وتصرفك فوراً. والتنبيه الاحترازي (Caution) أصفر مع نغمة واحدة، ويعني حالة غير طبيعية تحتاج انتباهك قريباً. والإشعار (Advisory) رسالة معلومات بلون محايد.\n\nيظهر التنبيه في مربع قرب شريط الارتفاع، ويومض مفتاح وظيفي أسفل الشاشة لتعترف به. وتعرض نافذة التنبيهات (Alerts window) نص كل تنبيه وتفاصيله.\n\nأمثلة في 172S: تحذير الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}، وتحذير ضغط الزيت حين ينخفض تحت {{fact:oil.press_min}}، وتنبيهات احترازية لانخفاض الوقود في أحد الخزانين وللبطارية الاحتياطية (Standby battery)، ولانخفاض الفاكيوم في الطائرات التي ما زال فيها. ورقم الدورات في شريط المحرك يومض بالأحمر فوق {{fact:engine.tach_flash_above}}.",
-   "text_en": "Alerts come in three levels. A warning is red, with a sound that repeats until you acknowledge it, and it means a condition that requires your immediate attention and action. A caution is yellow, with a single tone, and it means an abnormal condition that needs your attention soon. An advisory is an information message in a neutral color.\n\nThe alert appears in a box near the altitude tape, and a softkey at the bottom of the display flashes so you can acknowledge it. The alerts window shows the text and details of each alert.\n\nExamples in the 172S: the low-voltage warning when the voltage falls below {{fact:elec.low_volts}}, the oil pressure warning when it falls below {{fact:oil.press_min}}, and cautions for low fuel in one of the two tanks, for the standby battery, and for low vacuum in airplanes that still have it. And the RPM number on the engine strip flashes red above {{fact:engine.tach_flash_above}}."
+   "text_en": "Alerts come in three levels. A warning is red, with a sound that repeats until you acknowledge it, and it means a condition that requires your immediate attention and action. A caution is yellow, with a single tone, and it means an abnormal condition that needs your attention soon. An advisory is an information message in a neutral color.\n\nThe alert appears in a box near the altitude tape, and a softkey at the bottom of the display flashes so you can acknowledge it. The alerts window shows the text and details of each alert.\n\nExamples in the 172S: the low-voltage warning when the voltage falls below {{fact:elec.low_volts}}, the oil pressure warning when it falls below {{fact:oil.press_min}}, and cautions for low fuel in one of the two tanks, for the standby battery, and for low vacuum in airplanes that still have it. And the RPM number on the engine indication strip flashes red above {{fact:engine.tach_flash_above}}."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شاشة الطيران الرئيسية ومفاتيحها الوظيفية وشريط المحرك",
-   "label_en": "Show in the cockpit: the primary flight display, its softkeys and the engine strip",
+   "label_en": "Show in the cockpit: the primary flight display, its softkeys and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -54,14 +54,14 @@
    "heading": "علامة X الحمراء: فقدت المعلومة لا الطائرة",
    "heading_en": "The red X: you have lost the information, not the airplane",
    "text": "علامة X الحمراء (Red X) فوق جهاز تعني أن الشاشة لم تعد تثق ببيانات مصدره. اربطها بالمصدر:\n\nحاسوب بيانات الهواء (Air Data Computer, ADC): تختفي السرعة والارتفاع والسرعة العمودية وحرارة الهواء معاً. نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS): يختفي الموقف والاتجاه، وقد يُفصل الطيار الآلي لأنه يعتمد عليهما. وحدة بيانات المحرك: تظهر العلامة على شريط المحرك. وفقد إشارة GPS يظهر برسائل ملاحة، والأجهزة الأخرى سليمة.\n\nفي كل حالة تطير بما بقي: الموقف السليم مع قدرة معروفة إن فقدت السرعة والارتفاع، والجهاز الاحتياطي والأفق الخارجي إن فقدت الموقف. هذا هو الطيران بأجهزة ناقصة (Partial-panel flight).",
-   "text_en": "A red X over an instrument means the display no longer trusts the data from its source. Match it to its source:\n\nAir data computer (ADC): airspeed, altitude, vertical speed and air temperature disappear together. Attitude and Heading Reference System (AHRS): attitude and heading disappear, and the autopilot may disconnect because it depends on them. Engine data unit: the X appears on the engine strip. And loss of the GPS signal shows up as navigation messages, with the other instruments intact.\n\nIn every case, you fly with what remains: the working attitude indicator with a known power setting if you have lost airspeed and altitude, and the standby instrument and the outside horizon if you have lost attitude. This is partial-panel flight."
+   "text_en": "A red X over an instrument means the display no longer trusts the data from its source. Match it to its source:\n\nAir data computer (ADC): airspeed, altitude, vertical speed and air temperature disappear together. Attitude and Heading Reference System (AHRS): attitude and heading disappear, and the autopilot may disconnect because it depends on them. Engine data unit: the X appears on the engine indication strip. And loss of the GPS signal shows up as navigation messages, with the other instruments intact.\n\nIn every case, you fly with what remains: the working attitude indicator with a known power setting if you have lost airspeed and altitude, and the standby instrument and the outside horizon if you have lost attitude. This is partial-panel flight."
   },
   {
    "type": "text",
    "heading": "إذا تعطلت شاشة",
    "heading_en": "If a display fails",
    "text": "إذا تعطلت إحدى الشاشتين، تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرض ذلك بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. قد تفقد بعض الصفحات، كالخريطة الكبيرة، فاعتمد على الخريطة الصغيرة وعلى خريطتك.\n\nوإذا تعطلت الشاشتان، فالأجهزة الاحتياطية مرجعك: الأجهزة الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، وجهاز GI 275 الإلكتروني بعدها، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل.",
-   "text_en": "If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine strip together; you can force this with the red DISPLAY BACKUP button on the audio panel. You may lose some pages, such as the large map, so rely on the small inset map and on your own chart.\n\nIf both displays fail, the standby instruments are your reference: the mechanical instruments in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument after that, which has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
+   "text_en": "If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine indication strip together; you can force this with the red DISPLAY BACKUP button on the audio panel. You may lose some pages, such as the large map, so rely on the small inset map and on your own chart.\n\nIf both displays fail, the standby instruments are your reference: the mechanical instruments in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument after that, which has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
   },
   {
    "type": "cockpit",
@@ -249,7 +249,7 @@
    ],
    "answer": 2,
    "explain_ar": "الموقف والاتجاه يأتيان من نظام AHRS، أما السرعة والارتفاع فمن حاسوب بيانات الهواء. فقد GPS يظهر برسائل ملاحة، وفقد وحدة المحرك يظهر على شريط المحرك.",
-   "explain_en": "Attitude and heading come from the AHRS, while airspeed and altitude come from the air data computer. Loss of GPS shows up as navigation messages, and loss of the engine unit shows up on the engine strip."
+   "explain_en": "Attitude and heading come from the AHRS, while airspeed and altitude come from the air data computer. Loss of GPS shows up as navigation messages, and loss of the engine unit shows up on the engine indication strip."
   },
   {
    "q_ar": "انطفأت الشاشة متعددة الوظائف في الطيران. ماذا تتوقع؟",
@@ -262,13 +262,13 @@
    ],
    "choices_en": [
     "That you lose the engine indications until landing",
-    "That the primary flight display, in reversionary mode, shows the flight instruments and the engine strip, automatically or with the DISPLAY BACKUP button",
+    "That the primary flight display, in reversionary mode, shows the flight instruments and the engine indication strip, automatically or with the DISPLAY BACKUP button",
     "That the engine stops, because its indications are on that display",
     "That you must turn off the master switch to restart it"
    ],
    "answer": 1,
    "explain_ar": "الوضع الاحتياطي يجمع أجهزة الطيران وشريط المحرك على الشاشة السليمة. المحرك لا يعتمد على الشاشة، وإطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية، فتبقى الشاشة الباقية على البطارية الاحتياطية لمدة محدودة فقط، ولا يعيد تشغيل الشاشة المعطلة.",
-   "explain_en": "Reversionary mode brings the flight instruments and the engine strip together on the working display. The engine does not depend on the display, and turning off the master switch disconnects the alternator and the main battery, leaving the remaining display on the standby battery for only a limited time, and it does not restart the failed display."
+   "explain_en": "Reversionary mode brings the flight instruments and the engine indication strip together on the working display. The engine does not depend on the display, and turning off the master switch disconnects the alternator and the main battery, leaving the remaining display on the standby battery for only a limited time, and it does not restart the failed display."
   },
   {
    "q_ar": "ظهر تحذير الجهد المنخفض وتيار البطارية الرئيسية سالب. ما التصرف الصحيح؟",

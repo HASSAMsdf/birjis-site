@@ -92,7 +92,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف وشريط المحرك ومفاتيح الطيار الآلي",
-   "label_en": "Show in the cockpit: the multi-function display, engine strip and autopilot keys",
+   "label_en": "Show in the cockpit: the multi-function display, engine indication strip and autopilot keys",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -111,7 +111,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "التقييم مرة واحدة قبل الإقلاع ثم التوقف عن التفكير؛ وعدم كتابة الحدود الشخصية؛ والسماح للموعد أو الركاب بالقرار؛ وعدم وجود بديل؛ وتجاهل التعب.\n\nالخلاصة: قيّم كل خطر بالاحتمال والشدة، وفكّر بنموذج 3P طوال الرحلة، واستعمل DECIDE حين يتغير الموقف. اعرف مواقفك الذهنية الخطرة وقل ما يقابلها. واستعمل كل مواردك، واجعل التحويل خياراً جاهزاً دائماً.",
    "text_en": "Assessing the risk once before takeoff and then not thinking about it again; not writing down personal minimums; letting the schedule or the passengers make the decision; having no alternative; and ignoring fatigue.\n\nSummary: assess every hazard by likelihood and severity, think with the 3P model throughout the flight, and use DECIDE when the situation changes. Know your hazardous attitudes and tell yourself their antidotes. Use all your resources, and always keep diverting as a ready option."
   }

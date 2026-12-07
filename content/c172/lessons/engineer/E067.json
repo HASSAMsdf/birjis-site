@@ -92,7 +92,7 @@
    "heading": "أين يُسمع الهواء؟",
    "heading_en": "Where is the air heard?",
    "text": "مكان التسرب يدل على مصدره. هواء يُسمع من أنبوب العادم يشير إلى صمام العادم أو مقعده. وهواء من مدخل الهواء أو صندوق الهواء يشير إلى صمام السحب. وهواء من فتحة تهوية علبة المرفق (Crankcase breather, ATA 72) أو من فتحة تعبئة الزيت يشير إلى الحلقات أو جدار الأسطوانة. وفقاعات عند التقاء الرأس بالبرميل إذا وُضع عليه محلول صابون تدل على تسرب في الوصلة أو شق.\n\nوإن خرج الهواء من فتحة شمعة أسطوانة أخرى فقد وصلها عبر مجرى السحب أو العادم المشترك وصمام مفتوح في تلك الأسطوانة. فهو يدل على صمام سحب أو عادم متسرب في الأسطوانة المختبرة، لا على شق، لأن أسطوانات هذا المحرك منفصلة ولكل منها رأسها.",
-   "text_en": "Where the leak is heard points to its source. Air heard at the exhaust pipe points to the exhaust valve or its seat. Air at the air inlet or the airbox points to the intake valve. Air at the crankcase breather (ATA 72) or the oil filler opening points to the rings or the cylinder wall. Bubbles where the head meets the barrel, when soapy water is applied there, indicate a leak at the joint or a crack.\n\nIf the air comes out of the spark plug hole of another cylinder, it has reached it through the shared intake or exhaust passage and an open valve in that cylinder. So it indicates a leaking intake or exhaust valve in the cylinder under test, not a crack, because the cylinders of this engine are separate and each has its own head."
+   "text_en": "Where the leak is heard points to its source. Air heard at the exhaust pipe points to the exhaust valve or its seat. Air at the air inlet or the air box points to the intake valve. Air at the crankcase breather (ATA 72) or the oil filler opening points to the rings or the cylinder wall. Bubbles where the head meets the barrel, when soapy water is applied there, indicate a leak at the joint or a crack.\n\nIf the air comes out of the spark plug hole of another cylinder, it has reached it through the shared intake or exhaust passage and an open valve in that cylinder. So it indicates a leaking intake or exhaust valve in the cylinder under test, not a crack, because the cylinders of this engine are separate and each has its own head."
   },
   {
    "type": "show3d",
@@ -234,7 +234,7 @@
   },
   {
    "q_ar": "سُمع الهواء يخرج من مدخل الهواء وصندوق الهواء. ما المشتبه فيه؟",
-   "q_en": "Air was heard coming out of the air inlet and the airbox. What is suspected?",
+   "q_en": "Air was heard coming out of the air inlet and the air box. What is suspected?",
    "choices_ar": [
     "حلقات المكبس",
     "صمام العادم",
@@ -249,7 +249,7 @@
    ],
    "answer": 3,
    "explain_ar": "صمام السحب يفتح نحو مجرى السحب، فإن تسرب خرج الهواء من جهة صندوق الهواء. العادم يشير إلى صمام العادم، وفتحة تهوية علبة المرفق إلى الحلقات.",
-   "explain_en": "The intake valve opens toward the intake passage, so if it leaks, the air comes out on the airbox side. The exhaust points to the exhaust valve, and the crankcase breather to the rings."
+   "explain_en": "The intake valve opens toward the intake passage, so if it leaks, the air comes out on the air box side. The exhaust points to the exhaust valve, and the crankcase breather to the rings."
   },
   {
    "q_ar": "أسطوانة أعطت قراءة لا تحقق معايير القبول. أي تصرف هو الأنسب أولاً؟",

@@ -26,7 +26,7 @@
   "Maintain a safe path to the side of the runway and communicate with the tower or other traffic."
  ],
  "summary_ar": "متى وكيف تقطع الاقتراب وتعيد المحاولة في سيسنا 172S: القرار المبكر، والقدرة الكاملة أولاً ثم الوضع ثم التهيئة، وتسلسل القلابات والسرعات في الهبوط المرفوض، والتحكم في ميل الأنف والانعراج، والمسار بجانب المدرج، والأخطاء الشائعة.",
- "summary_en": "When and how to discontinue the approach and go around in the Cessna 172S: an early decision, full power first, then attitude, then configuration, the flap and airspeed sequence for a balked landing, controlling the pitch-up and the yaw, the path to the side of the runway, and the common errors.",
+ "summary_en": "When and how to discontinue the approach and go around in the Cessna 172S: an early decision, full power first, then attitude, then configuration, the flap and airspeed sequence for a balked landing, controlling the pitch-up and the yaw, the path to the side of the runway, and the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -128,7 +128,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "heading_en": "Common errors",
+   "heading_en": "Common mistakes",
    "text": "التأخر في القرار ومحاولة إنقاذ هبوط سيئ. وإضافة قدرة ناقصة. ورفع الأنف كثيراً، أو تركه منخفضاً فتلمس الطائرة المدرج مرة أخرى. وسحب القلابات دفعة واحدة. ونسيان الدواسة اليمنى فتنحرف الطائرة. ونسيان الموازنة فيتعب الطيار ويفقد دقة الوضع. والانشغال بالراديو قبل استقرار الصعود. ونسيان سحب القلابات المتبقية لاحقاً.",
    "text_en": "Deciding late and trying to save a bad landing. Adding too little power. Raising the nose too far, or leaving it low so the airplane touches the runway again. Retracting the flaps all at once. Forgetting right rudder, so the airplane veers. Forgetting to trim, so the pilot tires and loses attitude precision. Getting busy with the radio before the climb is established. Forgetting to retract the remaining flaps later."
   },

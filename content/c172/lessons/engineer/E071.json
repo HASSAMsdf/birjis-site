@@ -193,7 +193,7 @@
     "That the propeller is too large",
     "A lack of engine power that deserves investigation, taking the air temperature and the elevation into account",
     "That oil pressure is high",
-    "That the fuel manifold is out of adjustment"
+    "That the fuel totalizer is set incorrectly"
    ],
    "answer": 1,
    "explain_ar": "مع مروحة ثابتة الخطوة تعكس الدورات الثابتة القدرة. الهواء الحار والمرتفعات تخفضها قليلاً، لكن الفرق الكبير يحتاج بحثاً في السحب والإشعال والأسطوانات.",

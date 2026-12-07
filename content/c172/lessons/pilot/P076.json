@@ -87,7 +87,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وشريط المحرك وشريط السرعة ومؤشر الموقف وعجلة الموازنة وذراع القلابات",
-   "label_en": "Show in the cockpit: the throttle, mixture, engine strip, airspeed tape, attitude indicator, trim wheel and flap lever",
+   "label_en": "Show in the cockpit: the throttle, mixture, engine indication strip, airspeed tape, attitude indicator, trim wheel and flap lever",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -117,7 +117,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "heading_en": "Common errors",
+   "heading_en": "Common mistakes",
    "text": "دواسة يمين غير كافية فتنحرف الطائرة يساراً. والنظر إلى الأنف أو إلى شريط السرعة بدل طرف المدرج. وانتزاع الطائرة قبل سرعتها. ورفع الأنف كثيراً بعد مغادرة الأرض. ونسيان الموازنة فيتعب الطيار ويتذبذب الوضع. وسحب القلابات قريباً من الأرض. وإهمال الفحص المبكر للمحرك في درج الإقلاع. وإهمال تصحيح الانجراف في الصعود.",
    "text_en": "Not enough right rudder, so the airplane veers left. Looking at the nose or the airspeed tape instead of the far end of the runway. Pulling the airplane off before it reaches its speed. Raising the nose too high after liftoff. Forgetting to trim, so the pilot tires and the attitude wanders. Retracting the flaps close to the ground. Skipping the early engine check during the takeoff roll. Neglecting drift correction in the climb."
   },

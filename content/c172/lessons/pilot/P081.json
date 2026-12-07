@@ -98,7 +98,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وشريط المحرك وذراع القلابات وشريط السرعة ومؤشر الموقف",
-   "label_en": "Show in the cockpit: the throttle, mixture, engine strip, flap lever, airspeed tape and attitude indicator",
+   "label_en": "Show in the cockpit: the throttle, mixture, engine indication strip, flap lever, airspeed tape and attitude indicator",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -128,9 +128,9 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "heading_en": "Common errors",
+   "heading_en": "Common mistakes",
    "text": "ترك جزء من المدرج خلفك. وتحرير الفرامل قبل أن تبلغ القدرة أقصاها وتفحصها. ورفع الأنف مبكراً فتزيد المقاومة على الأرض. والصعود أبطأ من سرعة تجاوز العائق ظناً أن الأبطأ أشد انحداراً. واستعمال سرعة الوزن الأقصى في طائرة أخف دون الرجوع إلى جدولها. وسحب القلابات قبل تجاوز العائق. ونسيان دواسة اليمين مع القدرة الكاملة والسرعة المنخفضة.",
-   "text_en": "Leaving part of the runway behind you. Releasing the brakes before the power is at full and checked. Raising the nose early, so drag on the ground increases. Climbing slower than the obstacle clearance speed in the belief that slower means steeper. Using the maximum-weight speed in a lighter airplane without referring to its table. Retracting the flaps before clearing the obstacle. Forgetting right rudder at full power and low airspeed."
+   "text_en": "Leaving part of the runway behind you. Releasing the brakes before the power is at full and checked. Rotating early, so drag on the ground increases. Climbing slower than the obstacle clearance speed in the belief that slower means steeper. Using the maximum-weight speed in a lighter airplane without referring to its table. Retracting the flaps before clearing the obstacle. Forgetting right rudder at full power and low airspeed."
   },
   {
    "type": "text",

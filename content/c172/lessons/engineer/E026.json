@@ -64,7 +64,7 @@
    "heading": "الإطارات والدعامة الأمامية",
    "heading_en": "Tires and the nose strut",
    "text": "ضغط الإطار الرئيسي في دليل المعلومات {{fact:tire.main_pressure}}، ومقاسه {{fact:tire.main_size}}، وضغط الإطار الأمامي {{fact:tire.nose_pressure}}، ومقاسه {{fact:tire.nose_size}}. يُقاس الضغط والإطار بارد بمقياس معايَر. الإطار الناقص يسخن ويتضرر جداره وقد يدور على الطوق، والزائد يتآكل وسطه ويقل تماسكه.\n\nالدعامة الأمامية الممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والسائل الهيدروليكي (Hydraulic fluid, ATA 12) من نوع {{fact:fluid.hydraulic}}. تُنفخ إلى {{fact:strut.nose_pressure}} والعجلة الأمامية مرفوعة عن الأرض بلا حمل، لا والطائرة واقفة على عجلاتها. الدعامة الناقصة تخفض الأنف فتقل المسافة بين المروحة والأرض ويرتفع الذيل، والدعامة الخالية من السائل تصدم بقسوة. تفاصيل تعبئة السائل وتنفيس الهواء في الدرس E056 ودليل الصيانة.",
-   "text_en": "The main tire pressure in the Information Manual is {{fact:tire.main_pressure}}, with tire size {{fact:tire.main_size}}, and the nose tire pressure is {{fact:tire.nose_pressure}}, with tire size {{fact:tire.nose_size}}. The pressure is measured with the tire cold, using a calibrated gauge. An under-inflated tire heats up, its sidewall gets damaged, and it may slip around the wheel rim; an over-inflated tire wears in the center and has less grip.\n\nThe nose shock strut (ATA 32) works with air and hydraulic fluid (ATA 12) to specification {{fact:fluid.hydraulic}}. It is inflated to {{fact:strut.nose_pressure}} with the nose wheel off the ground and unloaded, not with the aircraft standing on its wheels. An under-inflated strut lowers the nose, so the propeller clearance from the ground decreases and the tail rises, and a strut with no fluid bottoms out harshly. The details of filling the fluid and bleeding the air are in lesson E056 and the Maintenance Manual."
+   "text_en": "The main tire pressure in the Information Manual is {{fact:tire.main_pressure}}, with tire size {{fact:tire.main_size}}, and the nose tire pressure is {{fact:tire.nose_pressure}}, with tire size {{fact:tire.nose_size}}. The pressure is measured with the tire cold, using a calibrated gauge. An under-inflated tire heats up, its sidewall gets damaged, and it may slip around the wheel rim; an over-inflated tire wears in the center and has less grip.\n\nThe nose shock strut (ATA 32) works with air and hydraulic fluid (ATA 12) to specification {{fact:fluid.hydraulic}}. It is inflated to {{fact:strut.nose_pressure}} with the nosewheel off the ground and unloaded, not with the aircraft standing on its wheels. An under-inflated strut lowers the nose, so the propeller clearance from the ground decreases and the tail rises, and a strut with no fluid bottoms out harshly. The details of filling the fluid and bleeding the air are in lesson E056 and the Maintenance Manual."
   },
   {
    "type": "text",
@@ -101,14 +101,14 @@
    "title": "الضغط المخزن والسوائل القابلة للاشتعال",
    "title_en": "Stored pressure and flammable fluids",
    "text": "الدعامة والإطار يخزنان طاقة كبيرة. لا تفك صمام الدعامة أو أجزاء العجلة قبل تفريغ الضغط بالطريقة التي يحددها الدليل، وقف جانباً أثناء النفخ. والوقود والزيت والسائل الهيدروليكي كلها قابلة للاشتعال، فامسح ما ينسكب وأبعد مصادر الشرر. هذا الدرس تعليمي؛ الإجراءات والقيم الملزمة في دليل طائرتك.",
-   "text_en": "The strut and the tire store a great deal of energy. Do not remove the strut valve or wheel parts before releasing the pressure by the method the manual specifies, and stand to the side while inflating. Fuel, oil and hydraulic fluid are all flammable, so wipe up any spills and keep sources of sparks away. This lesson is for education only; the binding procedures and values are in your aircraft's manual."
+   "text_en": "The strut and the tire store a great deal of energy. Do not remove the strut valve or wheel parts before releasing the pressure by the method the manual specifies, and stand to the side while inflating. Fuel, oil and hydraulic fluid are all flammable, so wipe up any spills and keep sources of sparks away. This lesson is for educational use; the binding procedures and values are in your aircraft's manual."
   },
   {
    "type": "check",
    "q_ar": "نفخ زميلك الدعامة الأمامية إلى القيمة المكتوبة في الدليل والطائرة واقفة على عجلاتها. ما المشكلة؟",
    "q_en": "A colleague inflated the nose strut to the value written in the manual with the aircraft standing on its wheels. What is the problem?",
    "a_ar": "القيمة في الدليل للدعامة والعجلة الأمامية مرفوعة بلا حمل. نفخها تحت الحمل إلى الضغط نفسه يعطي دعامة ممتدة أكثر من اللازم وصلبة، فتتغير وضعية الطائرة وامتصاص الصدمات. تُرفع العجلة ثم تُنفخ.",
-   "a_en": "The value in the manual is for the strut with the nose wheel raised and unloaded. Inflating it under load to the same pressure gives a strut that is over-extended and stiff, so the aircraft's attitude and the shock absorption change. The wheel is raised first, then the strut is inflated."
+   "a_en": "The value in the manual is for the strut with the nosewheel raised and unloaded. Inflating it under load to the same pressure gives a strut that is over-extended and stiff, so the aircraft's attitude and the shock absorption change. The wheel is raised first, then the strut is inflated."
   },
   {
    "type": "text",
@@ -179,7 +179,7 @@
    "choices_en": [
     "With the aircraft standing on its wheels at its full load",
     "Right after the flight while the strut is hot",
-    "With the nose wheel off the ground and unloaded",
+    "With the nosewheel off the ground and unloaded",
     "Only with the tanks empty"
    ],
    "answer": 2,

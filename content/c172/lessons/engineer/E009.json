@@ -69,7 +69,7 @@
    "heading": "النطاق واحد، والفرق في من يوقّع",
    "heading_en": "Same scope; the difference is who signs",
    "text": "الفحصان بالنطاق والتفصيل نفسيهما الواردين في Appendix D من Part 43، ومن يجري أياً منهما يستعمل قائمة فحص تغطي هذا النطاق على الأقل. الفرق في من يجريه: الفحص السنوي لحامل تفويض الفحص، وفحص 100 ساعة لفني بالتأهيلين. لذلك يُحسب الفحص السنوي فحص 100 ساعة، ولا يصح العكس. وكثير من المدارس تجعل حامل تفويض يجري الفحص السنوي في موعد أحد فحوص المئة ساعة، فتجمع الشرطين في زيارة واحدة.\n\nوقبل الإعادة إلى الخدمة (Approval for return to service) يشغّل الفاحص المحرك ليتأكد من أدائه حسب توصيات المصنّع: القدرة بدورات الثبات والخمول، والمغناطيسان (Magneto)، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ودورات الثبات بكامل الخانق لطائرة 172S في دليل المعلومات {{fact:engine.static_rpm}}.",
-   "text_en": "Both inspections have the same scope and detail, given in Appendix D of Part 43, and whoever performs either one uses a checklist that covers at least that scope. The difference is who performs it: the annual inspection is performed by the holder of an Inspection Authorization, and the 100-hour inspection by a mechanic with both ratings. That is why an annual inspection counts as a 100-hour inspection, but not the other way around. Many schools have an IA perform the annual inspection when one of the 100-hour inspections falls due, meeting both requirements in a single visit.\n\nBefore approval for return to service, the inspector runs the engine to confirm its performance according to the manufacturer's recommendations: power at static and idle rpm, the magnetos, fuel and oil pressure, and cylinder and oil temperatures. The full-throttle static rpm for the 172S in the Information Manual is {{fact:engine.static_rpm}}."
+   "text_en": "Both inspections have the same scope and detail, given in Appendix D of Part 43, and whoever performs either one uses a checklist that covers at least that scope. The difference is who performs it: the annual inspection is performed by the holder of an Inspection Authorization, and the 100-hour inspection by a mechanic with both ratings. That is why an annual inspection counts as a 100-hour inspection, but not the other way around. Many schools have an IA perform the annual inspection when one of the 100-hour inspections falls due, meeting both requirements in a single visit.\n\nBefore approval for return to service, the inspector runs the engine to confirm its performance according to the manufacturer's recommendations: power at static and idle RPM, the magnetos, fuel and oil pressure, and cylinder and oil temperatures. The full-throttle static RPM for the 172S in the Information Manual is {{fact:engine.static_rpm}}."
   },
   {
    "type": "diagram",
@@ -259,7 +259,7 @@
    "choices_en": [
     "The aircraft's maximum speed in flight",
     "Only that the cabin lights work",
-    "Power at static and idle rpm, the magnetos, fuel and oil pressure, and cylinder and oil temperatures",
+    "Power at static and idle RPM, the magnetos, fuel and oil pressure, and cylinder and oil temperatures",
     "Fuel consumption over a complete flight"
    ],
    "answer": 2,

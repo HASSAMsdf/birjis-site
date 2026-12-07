@@ -127,7 +127,7 @@
    "heading": "التشغيل بعد الفحص",
    "heading_en": "The engine run after the inspection",
    "text": "في نموذج FAA لا يكفي أن تبدو الأجزاء سليمة. قبل إعادة طائرة بمحرك مكبسي للخدمة بعد الفحص، يُشغَّل المحرك للتأكد من أدائه حسب توصيات الصانع في: القدرة (دورات التشغيل الثابت ودورات الخمول)، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت.\n\nفي 172S يذكر دليل المعلومات أن دورات التشغيل الثابت بكامل الخانق تقع في المدى {{fact:engine.static_rpm}}، وأن ضغط الزيت الطبيعي {{fact:oil.press_normal}}، وأن حرارة الزيت لا تتجاوز {{fact:oil.temp_max_f}}. وبعد التشغيل افتح الغطاء مرة أخرى وابحث عن أي تسرب جديد.",
-   "text_en": "In the FAA model it is not enough for the parts to look sound. Before a piston-engine aircraft is returned to service after the inspection, the engine is run to confirm satisfactory performance, according to the manufacturer's recommendations, of: power (static rpm and idle rpm), the magnetos, fuel and oil pressure, and cylinder and oil temperatures.\n\nFor the 172S, the Information Manual states that full-throttle static rpm falls in the range {{fact:engine.static_rpm}}, that normal oil pressure is {{fact:oil.press_normal}}, and that the maximum oil temperature is {{fact:oil.temp_max_f}}. After the run, open the cowling again and look for any new leak."
+   "text_en": "In the FAA model it is not enough for the parts to look sound. Before a piston-engine aircraft is returned to service after the inspection, the engine is run to confirm satisfactory performance, according to the manufacturer's recommendations, of: power (static RPM and idle RPM), the magnetos, fuel and oil pressure, and cylinder and oil temperatures.\n\nFor the 172S, the Information Manual states that full-throttle static RPM falls in the range {{fact:engine.static_rpm}}, that normal oil pressure is {{fact:oil.press_normal}}, and that the maximum oil temperature is {{fact:oil.temp_max_f}}. After the run, open the cowling again and look for any new leak."
   },
   {
    "type": "cockpit",
@@ -147,7 +147,7 @@
    "title": "المروحة قاتلة",
    "title_en": "The propeller can kill",
    "text": "اعتبر المروحة دائماً قادرة على الدوران. المغناطيس الذي انقطع سلك تأريضه قد يُشعل الشمعات عند تحريك المروحة باليد ولو كان مفتاح الإشعال على OFF. أثناء التشغيل الأرضي ثبّت الطائرة، وأبعد الناس عن قوس المروحة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المحرك.",
-   "text_en": "Always treat the propeller as if the engine could start. A magneto whose ground wire has broken may fire the spark plugs when the propeller is moved by hand, even with the ignition switch at OFF. During a ground run, secure the aircraft and keep people clear of the propeller arc. This lesson is for educational use; follow the Maintenance Manual and the engine manufacturer's instructions."
+   "text_en": "Always treat the propeller as if the engine could start. A magneto whose ground lead has broken may fire the spark plugs when the propeller is moved by hand, even with the ignition switch at OFF. During a ground run, secure the aircraft and keep people clear of the propeller arc. This lesson is for educational use; follow the Maintenance Manual and the engine manufacturer's instructions."
   },
   {
    "type": "check",
@@ -265,10 +265,10 @@
     "قياس ضغط إطار العجلة الأمامية"
    ],
    "choices_en": [
-    "Static rpm and idle rpm",
+    "Static RPM and idle RPM",
     "Checking the magnetos",
     "Fuel and oil pressure",
-    "Measuring the nose wheel tire pressure"
+    "Measuring the nosewheel tire pressure"
    ],
    "answer": 3,
    "explain_ar": "التشغيل بعد الفحص يقيس أداء المحرك: القدرة، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ضغط الإطارات من مجموعة جهاز الهبوط.",
@@ -287,7 +287,7 @@
     "High oil pressure",
     "Carbon monoxide entering the cabin through the heating air",
     "The alternator stops charging",
-    "Lower engine rpm at idle only"
+    "Lower engine RPM at idle only"
    ],
    "answer": 1,
    "explain_ar": "هواء تدفئة المقصورة يُسخَّن بالمرور حول كاتم الصوت داخل غلاف التسخين. أي شق في الكاتم قد يخلط غازات العادم بهذا الهواء.",
@@ -305,12 +305,12 @@
    "choices_en": [
     "The engine cannot start as long as the ignition switch is at OFF",
     "The danger exists only if the fuel tank is full",
-    "Turning the propeller may start the engine if a magneto ground wire is broken, so always treat it as dangerous",
+    "Turning the propeller may start the engine if a magneto ground lead is broken, so always treat it as dangerous",
     "The danger exists only on aircraft with electronic ignition"
    ],
    "answer": 2,
    "explain_ar": "المغناطيس يولّد شرارته بنفسه حين تدور المروحة. إن انقطع سلك تأريضه فلن يوقفه مفتاح الإشعال، لذلك تُعامل المروحة دائماً كأنها قادرة على الدوران.",
-   "explain_en": "A magneto generates its own spark when the propeller turns. If its ground wire is broken, the ignition switch will not stop it, so the propeller is always treated as if the engine could start."
+   "explain_en": "A magneto generates its own spark when the propeller turns. If its ground lead is broken, the ignition switch will not stop it, so the propeller is always treated as if the engine could start."
   }
  ],
  "sources": [

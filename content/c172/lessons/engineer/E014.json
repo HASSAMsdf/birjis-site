@@ -32,20 +32,20 @@
    "heading": "لماذا يهم جهاز الهبوط؟",
    "heading_en": "Why does the landing gear matter?",
    "text": "طائرة التدريب تهبط مرات كثيرة في اليوم، وبعض هذه الهبوطات قاسٍ. كل هبوط يحمّل جهاز الهبوط (Landing gear, ATA 32) حملاً جديداً، والشق الذي يبدأ صغيراً عند نقطة تثبيت دعامة أو في شوكة العجلة الأمامية قد يكبر حتى تنهار الدعامة على المدرج. لذلك خُصصت له مجموعة كاملة في الفحص السنوي (Annual inspection) وفحص 100 ساعة.",
-   "text_en": "A training aircraft lands many times a day, and some of those landings are hard. Every landing puts a new load on the landing gear (ATA 32), and a crack that starts small at a strut attachment point or in the nose wheel fork can grow until the strut collapses on the runway. That is why it has a whole group of its own in the annual inspection and the 100-hour inspection."
+   "text_en": "A training aircraft lands many times a day, and some of those landings are hard. Every landing puts a new load on the landing gear (ATA 32), and a crack that starts small at a strut attachment point or in the nosewheel fork can grow until the strut collapses on the runway. That is why it has a whole group of its own in the annual inspection and the 100-hour inspection."
   },
   {
    "type": "text",
    "heading": "جهاز هبوط 172S باختصار",
    "heading_en": "The 172S landing gear in brief",
    "text": "جهاز هبوط 172S ثابت بثلاث عجلات. العجلتان الرئيسيتان على دعامتين من فولاذ نابضي تمتصان الصدمة بانثنائهما. والعجلة الأمامية على دعامة ممتصة للصدمات (Shock strut, ATA 32) تعمل بالهواء والزيت.\n\nتوجيه العجلة الأمامية يأتي من الدواسات عبر نابض التوجيه (Steering bungee, ATA 32)، نحو {{fact:steer.bungee_deg}} لكل جهة، ويصل حتى {{fact:steer.diff_brake_deg}} بالفرملة التفاضلية. ومعه مخمد الاهتزاز (Shimmy damper, ATA 32) الذي يمنع العجلة من الاهتزاز السريع يميناً ويساراً. أما المكبح القرصي (Disc brake, ATA 32) فيعمل بسائل هيدروليكي تدفعه أسطوانات رئيسية يضغطها الطيار بأعلى الدواسات.",
-   "text_en": "The 172S has fixed tricycle landing gear. The two main wheels are on spring-steel struts that absorb shock by flexing. The nose wheel is on an air-oil shock strut (ATA 32).\n\nNose wheel steering comes from the rudder pedals through the steering bungee (ATA 32), about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} with differential braking. Alongside it is the shimmy damper (ATA 32), which keeps the wheel from oscillating rapidly left and right. The disc brakes (ATA 32) are operated by hydraulic fluid from master cylinders, which the pilot actuates by pressing the tops of the pedals."
+   "text_en": "The 172S has fixed tricycle landing gear. The two main wheels are on spring-steel struts that absorb shock by flexing. The nosewheel is on an air/oil shock strut (ATA 32).\n\nNosewheel steering comes from the rudder pedals through the steering bungee (ATA 32), about {{fact:steer.bungee_deg}} each side, and up to {{fact:steer.diff_brake_deg}} with differential braking. Alongside it is the shimmy damper (ATA 32), which keeps the wheel from oscillating rapidly left and right. The disc brakes (ATA 32) are operated by hydraulic fluid from master cylinders, which the pilot actuates by pressing the tops of the pedals."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
    "caption": "جهاز هبوط 172S الثابت: دعامتان رئيسيتان نابضيتان، ودعامة أمامية بالهواء والزيت، والتوجيه والمكابح.",
-   "caption_en": "The fixed landing gear of the 172S: two spring-steel main struts, an air-oil nose strut, steering and brakes."
+   "caption_en": "The fixed landing gear of the 172S: two spring-steel main struts, an air/oil nose strut, steering and brakes."
   },
   {
    "type": "steps",
@@ -102,7 +102,7 @@
    "heading": "الدعامات والشوكة",
    "heading_en": "Struts and fork",
    "text": "افحص الدعامتين الرئيسيتين على طولهما، وخصوصاً عند نقاط تثبيتهما بالجسم وعند المحور: الشقوق، والتآكل تحت الطلاء، والصدأ عند الحواف. وقد نشرت سلطة أستراليا نشرات عن تآكل وتشقق مجموعات جهاز الهبوط الرئيسي في طائرات سيسنا، وعن شوكات العجلة الأمامية. ومن علامات الهبوط القاسي تجعّد القشرة قرب نقاط التثبيت، واهتراء الإطار غير المتساوي الذي يدل على اختلال المحاذاة. قيم المحاذاة من دليل الصيانة.\n\nفي الدعامة الأمامية افحص الجزء المصقول من الأسطوانة الداخلية: الخدوش والتآكل والتسرب عند الحشوات. تُخدم بسائل {{fact:fluid.hydraulic}} وبالهواء، وضغطها حسب دليل المعلومات {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية، ومستوى السائل يُفحص بالطريقة التي يحددها دليل الصيانة. ثم افحص الشوكة ووصلات التوجيه ومخمد الاهتزاز: التسرب، والارتخاء، والحركة الحرة الزائدة.",
-   "text_en": "Inspect both main struts along their length, especially at their attachment points on the fuselage and at the axle: cracks, corrosion under the paint, and rust at the edges. Australia's aviation authority has published bulletins on corrosion and cracking of main landing gear assemblies on Cessna aircraft, and on nose wheel forks. Signs of a hard landing include wrinkled skin near the attachment points, and uneven tire wear that points to misalignment. Alignment values come from the Maintenance Manual.\n\nOn the nose strut, inspect the polished section of the inner cylinder for scratches, corrosion, and leaks at the seals. It is serviced with {{fact:fluid.hydraulic}} fluid and with air; according to the Information Manual its pressure is {{fact:strut.nose_pressure}} with no load on the nose wheel, and the fluid level is checked by the method the Maintenance Manual specifies. Then inspect the fork, the steering linkages and the shimmy damper for leaks, looseness and excessive free play."
+   "text_en": "Inspect both main struts along their length, especially at their attachment points on the fuselage and at the axle: cracks, corrosion under the paint, and rust at the edges. Australia's aviation authority has published bulletins on corrosion and cracking of main landing gear assemblies on Cessna aircraft, and on nosewheel forks. Signs of a hard landing include wrinkled skin near the attachment points, and uneven tire wear that points to misalignment. Alignment values come from the Maintenance Manual.\n\nOn the nose strut, inspect the polished section of the inner cylinder for scratches, corrosion, and leaks at the seals. It is serviced with {{fact:fluid.hydraulic}} fluid and with air; according to the Information Manual its pressure is {{fact:strut.nose_pressure}} with no load on the nosewheel, and the fluid level is checked by the method the Maintenance Manual specifies. Then inspect the fork, the steering linkages and the shimmy damper for leaks, looseness and excessive free play."
   },
   {
    "type": "text",
@@ -147,7 +147,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "مجموعة جهاز الهبوط في 172S تعني دعامتين نابضيتين ودعامة أمامية بالهواء والزيت، وتوجيهاً ومخمداً، وعجلات ومحامل، وإطارات بضغوط محددة، ومكابح قرصية. افحص كل وحدة بحثاً عن الشقوق والتآكل والتسرب والاهتراء، وابحث عن سبب كل عيب، واعمل بقائمة تغطي الفقرة (e) على الأقل وبقيم دليل الصيانة.",
-   "text_en": "The landing gear group on the 172S means two spring-steel main struts and an air-oil nose strut, steering and a damper, wheels and bearings, tires at specified pressures, and disc brakes. Inspect every unit for cracks, corrosion, leaks and wear, look for the cause of every defect, and work from a checklist that covers at least paragraph (e) and from the Maintenance Manual values."
+   "text_en": "The landing gear group on the 172S means two spring-steel main struts and an air/oil nose strut, steering and a damper, wheels and bearings, tires at specified pressures, and disc brakes. Inspect every unit for cracks, corrosion, leaks and wear, look for the cause of every defect, and work from a checklist that covers at least paragraph (e) and from the Maintenance Manual values."
   }
  ],
  "key_terms": [
@@ -226,7 +226,7 @@
   },
   {
    "q_ar": "ما وظيفة مخمد الاهتزاز في العجلة الأمامية؟",
-   "q_en": "What is the function of the shimmy damper on the nose wheel?",
+   "q_en": "What is the function of the shimmy damper on the nosewheel?",
    "choices_ar": [
     "امتصاص صدمة الهبوط الرأسية",
     "توجيه العجلة بالدواسات",
@@ -241,7 +241,7 @@
    ],
    "answer": 3,
    "explain_ar": "صدمة الهبوط تمتصها الدعامة بالهواء والزيت، والتوجيه يأتي عبر نابض التوجيه. المخمد يقاوم التذبذب الجانبي السريع للعجلة الأمامية.",
-   "explain_en": "The landing shock is absorbed by the air-oil strut, and steering comes through the steering bungee. The damper resists rapid side-to-side oscillation of the nose wheel."
+   "explain_en": "The landing shock is absorbed by the air/oil strut, and steering comes through the steering bungee. The damper resists rapid side-to-side oscillation of the nosewheel."
   },
   {
    "q_ar": "تريد فك نصفي عجلة رئيسية لاستبدال الإطار. ما الخطوة التي يجب أن تسبق فك البراغي؟",
@@ -274,8 +274,8 @@
    "choices_en": [
     "With the aircraft loaded to maximum weight",
     "With the engine running",
-    "With no load on the nose wheel",
-    "With the nose wheel turned fully to the right"
+    "With no load on the nosewheel",
+    "With the nosewheel turned fully to the right"
    ],
    "answer": 2,
    "explain_ar": "قيمة الضغط المذكورة للدعامة الأمامية تخص الدعامة دون حمل، ولذلك تحتاج الخدمة رفع مقدمة الطائرة أو إزالة الحمل عنها بالطريقة التي يحددها دليل الصيانة.",

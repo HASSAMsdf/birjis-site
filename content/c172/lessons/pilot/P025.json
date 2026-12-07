@@ -111,10 +111,10 @@
     "أعد القلابات إلى الموضع الذي تطلبه القائمة قبل التدرج."
    ],
    "items_en": [
-    "Make sure the stall warning opening in the left wing is clean and not blocked.",
+    "Make sure the stall warning inlet in the left wing is clean and not blocked.",
     "To check that it works, the IM gives a simple method: place a clean handkerchief over the opening and gently draw air from it; if the horn sounds, the system works. Do not blow into it.",
     "Turn on the master switch and extend the flaps fully, and check their movement and that the indicator agrees.",
-    "On the walkaround, inspect the flap surfaces, tracks, rollers and linkages for damage or looseness.",
+    "On the walk-around, inspect the flap surfaces, tracks, rollers and linkages for damage or looseness.",
     "Return the flaps to the position the checklist calls for before taxiing."
    ]
   },
@@ -138,7 +138,7 @@
    "heading": "أعطال وأخطاء شائعة",
    "heading_en": "Failures and common mistakes",
    "text": "إن لم تتحرك القلابات فتحقق من قاطعها. وتعطل الكهرباء يعني هبوطاً بلا قلابات: سرعة اقتراب أعلى ومسافة هبوط أطول، فخطط لمدرج مناسب.\n\nومن الأخطاء الشائعة: بسط القلابات فوق حدها؛ وإعادتها كلها دفعة واحدة بعد الإقلاع أو في إعادة المحاولة؛ وعدم النظر إلى المؤشر بعد تحريك الذراع؛ ومقاومة تغيّر الموقف بالعجلة بدل الموازنة؛ ونسيان فحص فتحة المنبه.",
-   "text_en": "If the flaps do not move, check their circuit breaker. An electrical failure means a no-flap landing: a higher approach speed and a longer landing distance, so plan for a suitable runway.\n\nCommon mistakes include: extending the flaps above their limit; retracting them all at once after takeoff or in a go-around; not looking at the indicator after moving the lever; fighting the pitch change with the control wheel instead of trimming; and forgetting to check the stall warning opening."
+   "text_en": "If the flaps do not move, check their circuit breaker. An electrical failure means a no-flap landing: a higher approach speed and a longer landing distance, so plan for a suitable runway.\n\nCommon mistakes include: extending the flaps above their limit; retracting them all at once after takeoff or in a go-around; not looking at the indicator after moving the lever; fighting the pitch change with the control wheel instead of trimming; and forgetting to check the stall warning inlet."
   },
   {
    "type": "check",

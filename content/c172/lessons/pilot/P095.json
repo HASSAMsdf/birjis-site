@@ -58,7 +58,7 @@
     "Plan a modified landing pattern: head for a key position, such as a point on the downwind leg abeam the touchdown spot, and judge your altitude from there.",
     "Excess altitude is easier to handle than too little: you can lose altitude with the flaps, a forward slip or a wider pattern, but you cannot gain it.",
     "Extend the flaps when you are sure you will make it, not before.",
-    "Put the aim point in the first third of the site, not at its edge."
+    "Put the aiming point in the first third of the site, not at its edge."
    ]
   },
   {
@@ -150,7 +150,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "التأخر في أخذ سرعة الانزلاق؛ واختيار مكان بعيد؛ والسحب لتمديد الانزلاق؛ وإنزال القلابات مبكراً؛ والانشغال بإعادة التشغيل حتى يضيع الارتفاع؛ وتغيير المكان في آخر لحظة.\n\nالخلاصة: السرعة، ثم المكان، ثم الدائرة، ثم إعادة التشغيل والاتصال إن سمح الوقت، ثم التأمين والهبوط بأقل سرعة. والمرجع قائمة POH لطائرتك ومدربك.",
    "text_en": "Being slow to establish the glide speed; choosing a distant site; pulling back to stretch the glide; extending the flaps too early; getting so absorbed in the restart that the altitude is used up; and changing the site at the last moment.\n\nSummary: airspeed, then the site, then the pattern, then the restart and communications if time permits, then securing the airplane and landing at the lowest airspeed. The reference is your airplane's POH checklist and your instructor."
   }

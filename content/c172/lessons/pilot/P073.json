@@ -102,7 +102,7 @@
    "heading": "فحص الأجهزة أثناء المنعطفات",
    "heading_en": "Checking the instruments in turns",
    "text": "الدرج فرصة لفحص أجهزة الطيران وهي تتحرك. في منعطف إلى اليمين يجب أن يتغير الاتجاه نحو اليمين على مؤشر الوضع الأفقي والبوصلة المغناطيسية، ويتحرك مؤشر الانزلاق إلى خارج المنعطف، ويبقى مؤشر الموقف ثابتاً تقريباً. وفي المنعطف إلى اليسار العكس. أي مؤشر لا يستجيب، أو علامة X حمراء على الشاشة، سبب لتتوقف وتراجع قبل الإقلاع.",
-   "text_en": "Taxiing is an opportunity to check the flight instruments while they move. In a turn to the right, the heading must change to the right on the horizontal situation indicator (HSI) and the magnetic compass, the slip indicator must move to the outside of the turn, and the attitude indicator must stay approximately steady. In a turn to the left, the opposite. Any indicator that does not respond, or a red X on the display, is a reason to stop and review before takeoff."
+   "text_en": "Taxiing is an opportunity to check the flight instruments while they move. In a turn to the right, the heading must change to the right on the horizontal situation indicator (HSI) and the magnetic compass, the slip/skid indicator must move to the outside of the turn, and the attitude indicator must stay approximately steady. In a turn to the left, the opposite. Any indicator that does not respond, or a red X on the display, is a reason to stop and review before takeoff."
   },
   {
    "type": "cockpit",

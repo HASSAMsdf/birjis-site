@@ -26,7 +26,7 @@
   "Decide on a timely go-around after an unstabilized approach, a balloon or a large bounce."
  ],
  "summary_ar": "كيف تقترب وتهبط بالطائرة 172S هبوطاً عادياً: من دائرة المطار إلى الاقتراب المستقر ونقطة التصويب، ثم التسوية والملامسة على العجلتين الرئيسيتين، مع الأخطاء الشائعة ومتى تعيد المحاولة.",
- "summary_en": "How to fly a normal approach and landing in the 172S: from the traffic pattern to a stabilized approach and the aiming point, then the flare and the touchdown on the main wheels, with the common errors and when to go around.",
+ "summary_en": "How to fly a normal approach and landing in the 172S: from the traffic pattern to a stabilized approach and the aiming point, then the flare and the touchdown on the main wheels, with the common mistakes and when to go around.",
  "body": [
   {
    "type": "text",
@@ -128,12 +128,12 @@
    "title": "مؤشر زاوية الهجوم والريح",
    "title_en": "The angle of attack indicator and the wind",
    "text": "في طائرات 172S منذ {{fact:cockpit.aoa_since}} مؤشر زاوية الهجوم (Angle of attack) استشاري: يريك الهامش قبل الانهيار الهوائي (Stall)، لكن سرعة الاقتراب تُؤخذ من POH وتُتابَع على شريط السرعة. ويذكر IM أن أقصى ريح مستعرضة مُثبتة {{fact:wind.max_demo_xwind}}، وحدودك الشخصية كطالب قد تكون أقل. تقنية الريح المستعرضة في الدرس P078.",
-   "text_en": "172S airplanes since {{fact:cockpit.aoa_since}} have an advisory angle of attack indicator: it shows you the margin before a stall, but the approach speed is taken from the POH and followed on the airspeed tape. The IM gives the maximum demonstrated crosswind as {{fact:wind.max_demo_xwind}}, and your personal limits as a student may be lower. Crosswind technique is in lesson P078."
+   "text_en": "172S airplanes since {{fact:cockpit.aoa_since}} have an advisory angle of attack indicator: it shows you the margin before a stall, but the approach speed is taken from the POH and followed on the airspeed tape. The IM gives the maximum demonstrated crosswind as {{fact:wind.max_demo_xwind}}, and your personal minimums as a student may be lower. Crosswind technique is in lesson P078."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة وتصحيحها",
-   "heading_en": "Common errors and how to correct them",
+   "heading_en": "Common mistakes and how to correct them",
    "text": "اقتراب عالٍ أو منخفض: تكشفه حركة نقطة التصويب. صحّح مبكراً بالقدرة والوضع، لا بغوص حاد قرب الأرض.\n\nسرعة زائدة: طفو طويل وملامسة بعيدة. سرعة ناقصة: نزول سريع وهبوط قاسٍ واقتراب من الانهيار الهوائي.\n\nالانتفاخ (Ballooning): رفع الأنف بسرعة أثناء التسوية فتصعد الطائرة. إن كان بسيطاً فثبّت الوضع ودعها تنزل، مع قليل من القدرة إن لزم. وإن كان كبيراً فأعد المحاولة.\n\nالارتداد (Bouncing): ملامسة قاسية ترمي الطائرة إلى الأعلى؛ الكبير منه علاجه إعادة المحاولة فوراً.\n\nالتأرجح الطولي (Porpoising): ملامسة على العجلة الأمامية تتبعها ارتدادات متزايدة، وسببها غالباً سرعة زائدة ووضع منخفض. لا تلاحقها بالمقود؛ أعد المحاولة.",
    "text_en": "A high or low approach: the movement of the aiming point reveals it. Correct early with power and attitude, not with a steep dive close to the ground.\n\nExcess airspeed: a long float and a touchdown far down the runway. Too little airspeed: a rapid descent, a hard landing and getting close to a stall.\n\nBallooning: raising the nose too quickly during the flare, so the airplane climbs. If it is slight, hold the attitude and let the airplane settle, with a little power if needed. If it is large, go around.\n\nBouncing: a hard touchdown that throws the airplane upward; the cure for a large bounce is an immediate go-around.\n\nPorpoising: a touchdown on the nosewheel followed by growing bounces, usually caused by excess airspeed and a low nose attitude. Do not chase it with the yoke; go around."
   },

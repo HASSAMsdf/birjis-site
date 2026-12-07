@@ -84,7 +84,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط الارتفاع وضبط الضغط، فحدك يتغير مع ارتفاعك، والطقس يظهر على الشاشة متعددة الوظائف إن توفرت بياناته",
-   "label_en": "Show in the cockpit: the altitude tape and the altimeter setting, because your minimum changes with your altitude; and weather appears on the multifunction display if weather data is available",
+   "label_en": "Show in the cockpit: the altitude tape and the altimeter setting, because your minimum changes with your altitude; and weather appears on the multi-function display if weather data is available",
    "panel": "nxi",
    "hotspots": [
     "altitude_tape",

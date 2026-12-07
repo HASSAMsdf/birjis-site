@@ -20,7 +20,7 @@
  "objectives_en": [
   "Distinguish between maintenance, preventive maintenance and alteration, and between minor and major work.",
   "List the persons whom Part 43 authorizes to perform work, and the limits of working under supervision.",
-  "Identify who signs the return to service in each case, and when an Inspection Authorization is required.",
+  "Identify who signs the approval for return to service in each case, and when an Inspection Authorization is required.",
   "Explain the conditions for return to service and how they relate to the inspection requirements of 91.409."
  ],
  "summary_ar": "في نموذج FAA يفصل Part 43 بين من يجوز له أداء الصيانة ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة. الدرس يشرح المخوّلين وحدود العمل تحت الإشراف ودور تفويض الفحص وشروط الإعادة إلى الخدمة وصلتها بالفحص السنوي.",
@@ -56,9 +56,9 @@
   {
    "type": "text",
    "heading": "من يوقّع الإعادة إلى الخدمة؟",
-   "heading_en": "Who signs the return to service?",
+   "heading_en": "Who signs the approval for return to service?",
    "text": "تحدد الفقرة 43.7 من يجوز له الموافقة على الإعادة إلى الخدمة (Approval for return to service):\n\nفني الصيانة يوقّع بعد صيانة أو إصلاح أو تعديل بسيط أداه أو أشرف عليه أو فحصه، في حدود تأهيله. ولا يوقّع بعد إصلاح أو تعديل كبير.\n\nحامل تفويض الفحص (Inspection Authorization, IA)، وهو فني صيانة بالتأهيلين أضيفت إليه صلاحيات: يوقّع الإعادة إلى الخدمة بعد الإصلاح أو التعديل الكبير إن أُنجز وفق بيانات معتمدة، ويجري الفحص السنوي (Annual inspection).\n\nمحطة الإصلاح المعتمدة في حدود تقديراتها.\n\nالطيار الذي يحمل شهادة طيار خاص على الأقل يوقّع الإعادة إلى الخدمة بعد صيانة وقائية أداها هو.",
-   "text_en": "Section 43.7 sets who may give the approval for return to service:\n\nA mechanic signs after maintenance or a minor repair or alteration that they performed, supervised or inspected, within the limits of their rating. A mechanic does not sign after a major repair or alteration.\n\nThe holder of an Inspection Authorization (IA), a mechanic holding both ratings who has been granted additional privileges, signs the return to service after a major repair or alteration if it was done in accordance with approved data, and performs the annual inspection.\n\nA certificated repair station, within the limits of its ratings.\n\nA pilot holding at least a private pilot certificate signs the return to service after preventive maintenance that the pilot personally performed."
+   "text_en": "Section 43.7 sets who may give the approval for return to service:\n\nA mechanic signs after maintenance or a minor repair or alteration that they performed, supervised or inspected, within the limits of their rating. A mechanic does not sign after a major repair or alteration.\n\nThe holder of an Inspection Authorization (IA), a mechanic holding both ratings who has been granted additional privileges, signs the approval for return to service after a major repair or alteration if it was done in accordance with approved data, and performs the annual inspection.\n\nA certificated repair station, within the limits of its ratings.\n\nA pilot holding at least a private pilot certificate signs the approval for return to service after preventive maintenance that the pilot personally performed."
   },
   {
    "type": "show3d",
@@ -111,14 +111,14 @@
    "title": "توقيعك شهادة",
    "title_en": "Your signature is a certification",
    "text": "التوقيع على الإعادة إلى الخدمة ليس إجراءً إدارياً. أنت تشهد أن العمل أُنجز وفق بيانات صحيحة، وأن ما عملت عليه في حالة آمنة. لا توقّع على عمل لم تؤدّه أو تشرف عليه أو تفحصه، ولا خارج حدود شهادتك.",
-   "text_en": "Signing the return to service is not an administrative formality. You are certifying that the work was done in accordance with proper data, and that what you worked on is in a safe condition. Do not sign for work you did not perform, supervise or inspect, or beyond the limits of your certificate."
+   "text_en": "Signing the approval for return to service is not an administrative formality. You are certifying that the work was done in accordance with proper data, and that what you worked on is in a safe condition. Do not sign for work you did not perform, supervise or inspect, or beyond the limits of your certificate."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: أن يوقّع المتدرب الذي يعمل تحت الإشراف بدلاً من مشرفه.\n\nثانياً: أن يجري شخص تحت الإشراف فحصاً سنوياً أو فحص 100 ساعة، أو أن يوقّع فني صيانة الإعادة إلى الخدمة بعد إصلاح كبير.\n\nثالثاً: أن يتجاوز الطيار المالك قائمة الصيانة الوقائية لأن العمل «سهل».\n\nرابعاً: أن تطير الطائرة بعد العمل قبل تدوين القيد، بحجة أن الأوراق ستُكتب لاحقاً.",
-   "text_en": "First: the trainee working under supervision signs instead of the supervisor.\n\nSecond: a person under supervision performs an annual or 100-hour inspection, or a mechanic signs the return to service after a major repair.\n\nThird: the pilot-owner goes beyond the preventive maintenance list because the job is “easy.”\n\nFourth: the aircraft flies after the work before the entry has been made, on the grounds that the paperwork will be written up later."
+   "text_en": "First: the trainee working under supervision signs instead of the supervisor.\n\nSecond: a person under supervision performs an annual or 100-hour inspection, or a mechanic signs the approval for return to service after a major repair.\n\nThird: the pilot-owner goes beyond the preventive maintenance list because the job is “easy.”\n\nFourth: the aircraft flies after the work before the entry has been made, on the grounds that the paperwork will be written up later."
   },
   {
    "type": "callout",
@@ -131,7 +131,7 @@
   {
    "type": "check",
    "q_ar": "فني صيانة بتأهيل الهيكل فقط استبدل لوحة وصول تالفة في جناح 172S بقطعة مطابقة وفق دليل الصيانة. هل يوقّع الإعادة إلى الخدمة بنفسه؟",
-   "q_en": "A mechanic with only an airframe rating replaced a damaged access panel on a 172S wing with a matching part, following the maintenance manual. Does the mechanic sign the return to service personally?",
+   "q_en": "A mechanic with only an airframe rating replaced a damaged access panel on a 172S wing with a matching part, following the maintenance manual. Does the mechanic sign the approval for return to service personally?",
    "a_ar": "نعم، إن كان العمل بسيطاً وضمن تأهيله، وأداه وفق دليل الصيانة وفحصه، ودوّن القيد كاملاً. لو كان إصلاحاً كبيراً لاحتاج توقيع حامل تفويض فحص.",
    "a_en": "Yes, if the work is minor and within the mechanic's rating, was done according to the maintenance manual and inspected, and a complete entry was made. If it were a major repair, it would need the signature of an Inspection Authorization holder."
   },
@@ -168,7 +168,7 @@
  "quiz": [
   {
    "q_ar": "فني صيانة بتأهيلي الهيكل والمحرك أنجز إصلاحاً كبيراً في دعامة جناح وفق بيانات معتمدة. من يوقّع الإعادة إلى الخدمة؟",
-   "q_en": "A mechanic with airframe and powerplant ratings completed a major repair to a wing strut in accordance with approved data. Who signs the return to service?",
+   "q_en": "A mechanic with airframe and powerplant ratings completed a major repair to a wing strut in accordance with approved data. Who signs the approval for return to service?",
    "choices_ar": [
     "الفني نفسه لأنه يحمل التأهيلين",
     "حامل تفويض فحص أو محطة إصلاح مخوّلة",
@@ -183,7 +183,7 @@
    ],
    "answer": 1,
    "explain_ar": "فني الصيانة لا يوقّع الإعادة إلى الخدمة بعد إصلاح أو تعديل كبير، حتى لو كان يحمل التأهيلين. هذا لحامل تفويض الفحص أو لمحطة إصلاح في حدود تقديراتها.",
-   "explain_en": "A mechanic does not sign the return to service after a major repair or alteration, even with both ratings. That belongs to an Inspection Authorization holder, or to a repair station within the limits of its ratings."
+   "explain_en": "A mechanic does not sign the approval for return to service after a major repair or alteration, even with both ratings. That belongs to an Inspection Authorization holder, or to a repair station within the limits of its ratings."
   },
   {
    "q_ar": "متدرب يعمل تحت إشراف فني صيانة. أي عمل لا يجيزه له الإشراف؟",

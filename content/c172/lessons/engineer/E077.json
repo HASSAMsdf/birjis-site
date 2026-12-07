@@ -22,12 +22,12 @@
  ],
  "objectives_en": [
   "Explain the parts of the continuous-flow injection system on the 172S engine and the fuel path through it from the pump to the nozzles.",
-  "Describe how the fuel-air control unit meters fuel in proportion to the incoming air, and the role of the throttle and the mixture in this.",
+  "Describe how the fuel/air control unit meters fuel in proportion to the incoming air, and the role of the throttle and the mixture in this.",
   "Distinguish the two functions of the fuel distribution valve: equal distribution to the cylinders and a clean cutoff at shutdown.",
   "Apply the system's inspection points and link common symptoms, such as hard starting of a hot engine, to their likely causes."
  ],
  "summary_ar": "نظام حقن الوقود في محرك سيسنا 172S: وحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات، وكيف يُقاس الوقود بنسبة الهواء، ومزايا الحقن وعيوبه كما يعددها PHAK، ونقاط فحص النظام وأعراض أعطاله.",
- "summary_en": "The fuel injection system of the Cessna 172S engine: the fuel-air control unit, the distribution valve and the nozzles, how fuel is metered in proportion to air, the advantages and disadvantages of injection as the PHAK lists them, and the system's inspection points and fault symptoms.",
+ "summary_en": "The fuel injection system of the Cessna 172S engine: the fuel/air control unit, the distribution valve and the nozzles, how fuel is metered in proportion to air, the advantages and disadvantages of injection as the PHAK lists them, and the system's inspection points and fault symptoms.",
  "body": [
   {
    "type": "text",
@@ -41,7 +41,7 @@
    "heading": "الأجزاء الأساسية",
    "heading_en": "The basic parts",
    "text": "يذكر PHAK أن نظام الحقن في الطائرات الصغيرة يتكون عادة من: مضخة وقود يديرها المحرك، ووحدة التحكم بالوقود والهواء (Fuel-air control unit, ATA 73)، وصمام توزيع الوقود (Fuel distribution valve, ATA 73)، وفوهات الحقن، ومضخة وقود إضافية، ومؤشر لضغط الوقود أو تدفقه. المضختان في الدرس E076، والمسار من الخزانين في الدرس E074.\n\nوحدة التحكم تحل محل المكربن: تقيس الوقود حسب وضع الخليط (Mixture)، وترسله بمعدل يتبع الخانق (Throttle) إلى صمام التوزيع فوق المحرك. ومن الصمام يخرج خط رفيع إلى كل أسطوانة من الأسطوانات الأربع، ينتهي بفوهة حقن الوقود (Fuel injection nozzle, ATA 73) في رأس الأسطوانة، ترش الوقود في منفذ السحب قرب صمام السحب. والحقن هنا مستمر التدفق (Continuous-flow injection): الفوهة ترش طوال الوقت لا مع فتح الصمام فقط، فيتجمع الوقود أمام الصمام المغلق ويدخل مع الهواء حين يفتح.",
-   "text_en": "The PHAK states that the injection system in small airplanes usually consists of an engine-driven fuel pump, a fuel-air control unit (ATA 73), a fuel distribution valve (ATA 73), injection nozzles, an auxiliary fuel pump, and a fuel pressure or fuel flow indicator. The two pumps are covered in lesson E076, and the path from the two tanks in lesson E074.\n\nThe control unit takes the place of the carburetor: it meters fuel according to the mixture setting and sends it, at a rate that follows the throttle, to the distribution valve on top of the engine. From the valve a thin line runs to each of the four cylinders and ends in a fuel injection nozzle (ATA 73) in the cylinder head, which sprays fuel into the intake port near the intake valve. The injection here is continuous-flow: the nozzle sprays all the time, not only when the valve opens, so fuel collects in front of the closed valve and enters with the air when it opens."
+   "text_en": "The PHAK states that the injection system in small airplanes usually consists of an engine-driven fuel pump, a fuel/air control unit (ATA 73), a fuel distribution valve (ATA 73), injection nozzles, an auxiliary fuel pump, and a fuel pressure or fuel flow indicator. The two pumps are covered in lesson E076, and the path from the two tanks in lesson E074.\n\nThe control unit takes the place of the carburetor: it meters fuel according to the mixture setting and sends it, at a rate that follows the throttle, to the distribution valve on top of the engine. From the valve a thin line runs to each of the four cylinders and ends in a fuel injection nozzle (ATA 73) in the cylinder head, which sprays fuel into the intake port near the intake valve. The injection here is continuous-flow: the nozzle sprays all the time, not only when the valve opens, so fuel collects in front of the closed valve and enters with the air when it opens."
   },
   {
    "type": "show3d",
@@ -174,7 +174,7 @@
  "quiz": [
   {
    "q_ar": "ما الجزء الذي تحل محله وحدة التحكم بالوقود والهواء في محرك الحقن؟",
-   "q_en": "Which part does the fuel-air control unit replace in a fuel-injected engine?",
+   "q_en": "Which part does the fuel/air control unit replace in a fuel-injected engine?",
    "choices_ar": [
     "مضخة الوقود الإضافية",
     "المكربن",

@@ -93,7 +93,7 @@
    "title": "المروحة لا تعرف أن المحرك متوقف",
    "title_en": "The propeller does not know the engine is off",
    "text": "إذا انقطع سلك التأريض في المغناطيس (Magneto) صار المغناطيس «حياً» حتى ومفتاح الإشعال مطفأ، وتدوير المروحة باليد قد يشغّل المحرك. أثناء التخزين والفحص تعامل مع المروحة دائماً كأنها قد تدور، ولا تقف في مسارها. هذا الدرس تعليمي؛ اتبع دليل طائرتك ومنشورات صانع المحرك.",
-   "text_en": "If a magneto's ground wire breaks, the magneto becomes \"hot\" even with the ignition switch off, and turning the propeller by hand may start the engine. During storage and inspection, always treat the propeller as if it could start turning, and do not stand in its arc. This lesson is for education only; follow your aircraft's manual and the engine manufacturer's publications."
+   "text_en": "If a magneto's ground lead breaks, the magneto becomes \"hot\" even with the ignition switch off, and turning the propeller by hand may start the engine. During storage and inspection, always treat the propeller as if it could start turning, and do not stand in its arc. This lesson is for educational use; follow your aircraft's manual and the engine manufacturer's publications."
   },
   {
    "type": "steps",

@@ -26,7 +26,7 @@
   "Control the overbanking tendency, and the tendency to climb on the rollout."
  ],
  "summary_ar": "كيف تنفذ انعطافاً حاداً كاملاً في سيسنا 172S كما يطلبه اختبار الطيار الخاص: معامل الحمل وسرعة الانهيار، واختيار سرعة الدخول حسب الوزن، والتقنية في الجهتين، وتصحيح فقد الارتفاع، والأخطاء الشائعة.",
- "summary_en": "How to fly a complete steep turn in the Cessna 172S as the private pilot practical test requires: the load factor and the stall speed, choosing the entry airspeed by weight, the technique in both directions, correcting a loss of altitude, and the common errors.",
+ "summary_en": "How to fly a complete steep turn in the Cessna 172S as the private pilot practical test requires: the load factor and the stall speed, choosing the entry airspeed by weight, the technique in both directions, correcting a loss of altitude, and the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -138,7 +138,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "سحب غير كافٍ فينقص الارتفاع، أو زائد فيصعد. ونسيان القدرة فتنقص السرعة. وترك الميلان يزيد. والطيران غير المتناسق. والتحديق في الأجهزة. والصعود عند الخروج لأن السحب لم يُخفف. والخروج متأخراً عن الاتجاه.\n\nالخلاصة: سرعة دخول لا تتجاوز سرعة المناورة لوزنك، ودخول ناعم، وسحب وقدرة يزيدان مع الميلان، وتثبيت الميلان بجنيح معاكس قليل، وخروج قبل الاتجاه مع تخفيف السحب. وإن نقص الارتفاع فقلل الميلان أولاً. والمرجع مدربك وPOH طائرتك.",
    "text_en": "Too little back pressure, so the altitude decreases, or too much, so the airplane climbs. Forgetting the power, so the airspeed decreases. Letting the bank increase. Uncoordinated flight. Staring at the instruments. Climbing on the rollout because the back pressure was not relaxed. Rolling out late, past the heading.\n\nIn summary: an entry airspeed that does not exceed the maneuvering speed for your weight, a smooth entry, back pressure and power that increase with the bank, holding the bank with a little opposite aileron, and a rollout before the heading while relaxing the back pressure. If the altitude decreases, reduce the bank first. Your references are your instructor and your airplane's POH."
   }

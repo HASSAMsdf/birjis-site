@@ -306,7 +306,7 @@
   },
   "backup": {
    "effect_ar": "الوضع الاحتياطي: الشاشة المتبقية تعرض معلومات الطيران الأساسية ومعها شريط المحرك. هذا ما يحدث أيضاً عند فشل إحدى الشاشتين.",
-   "effect_en": "Reversionary mode: the remaining display shows the essential flight information together with the engine strip. This is also what happens when one of the two displays fails."
+   "effect_en": "Reversionary mode: the remaining display shows the essential flight information together with the engine indication strip. This is also what happens when one of the two displays fails."
   }
  }
 }

@@ -19,7 +19,7 @@
   "أن يبني قراره بعد العطل: يكمل أو يحوّل أو يهبط، ويبلغ المراقبة."
  ],
  "objectives_en": [
-  "Recognize the signs of an alternator failure on the engine strip and in its alerts, and tell them apart from a fault in a single reading.",
+  "Recognize the signs of an alternator failure on the engine indication strip and in its alerts, and tell them apart from a fault in a single reading.",
   "Apply the alternator failure logic: confirm, then the circuit breakers and the switch, then load shedding and landing when practical.",
   "Explain what keeps working and what stops after a loss of main electrical power, and the role of the standby battery and the standby instrument.",
   "Handle the failure of a display, the attitude system, the air data computer or the radio with the equipment that remains.",
@@ -40,7 +40,7 @@
    "heading": "علامات تعطل المولد",
    "heading_en": "Signs of an alternator failure",
    "text": "في شريط المحرك بنمط G1000 NXi-style راقب جهد الناقلين وتيار البطاريتين. تعطل المولد (Alternator failure) يظهر معاً: تنبيه الجهد المنخفض حين ينزل الجهد تحت {{fact:elec.low_volts}} حسب IM، وتيار بطارية رئيسية سالب، أي أنها تُفرَّغ، وجهد يتناقص ببطء. أكّد بقراءتين قبل أن تقرر: تيار سالب وحده لحظة تشغيل حمل كبير ليس عطلاً.\n\nوقد يرتفع الجهد بدل أن ينخفض بسبب خلل في التنظيم. وحدة تحكم المولد (Alternator control unit) تفصله حينها لتحمي الأجهزة، فتصير النتيجة مثل تعطله.",
-   "text_en": "On the G1000 NXi-style engine strip, monitor the voltage of the two buses and the current of the two batteries. An alternator failure shows up as several signs together: the low-voltage alert when the voltage drops below {{fact:elec.low_volts}} according to the IM, a negative main battery current, meaning the battery is discharging, and a voltage that slowly decreases. Confirm with two readings before you decide: a negative current alone at the moment a large load is switched on is not a failure.\n\nThe voltage may also rise instead of falling, because of a regulation fault. The alternator control unit then takes the alternator off line to protect the equipment, so the result is the same as a failure."
+   "text_en": "On the G1000 NXi-style engine indication strip, monitor the voltage of the two buses and the current of the two batteries. An alternator failure shows up as several signs together: the low-voltage alert when the voltage drops below {{fact:elec.low_volts}} according to the IM, a negative main battery current, meaning the battery is discharging, and a voltage that slowly decreases. Confirm with two readings before you decide: a negative current alone at the moment a large load is switched on is not a failure.\n\nThe voltage may also rise instead of falling, because of a regulation fault. The alternator control unit then takes the alternator off line to protect the equipment, so the result is the same as a failure."
   },
   {
    "type": "steps",
@@ -81,12 +81,12 @@
    "heading": "أعطال الإلكترونيات",
    "heading_en": "Avionics malfunctions",
    "text": "تعطل شاشة: تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرضه بالزر الأحمر DISPLAY BACKUP.\n\nفقد نظام مرجع الموقف والاتجاه (AHRS): علامة X حمراء (Red X) على الموقف والاتجاه، وقد يُفصل الطيار الآلي. طِر بالجهاز الاحتياطي، وخذ الاتجاه من البوصلة.\n\nفقد حاسوب بيانات الهواء (ADC): تختفي السرعة والارتفاع والسرعة العمودية. استعمل السرعة والارتفاع في الجهاز الاحتياطي، وطِر بوضع مقدمة وقدرة معروفين. وإن شككت في انسداد فتحة الضغط الساكن فاستعمل مصدر الضغط الساكن البديل، فتسخين البيتو لا يصل إليها. وإن كان الجليد قد سد أنبوب البيتو نفسه فشغّل تسخينه.\n\nتعطل الراديو: تحقق من الصوت وكاتم الضجيج وسماعتك ومقبسها، ومن لوحة الصوت، وجرّب جهاز الاتصال الثاني أو الميكروفون اليدوي، وانتبه لميكروفون عالق (Stuck microphone) يمنعك من السماع. فإن فُقد الاتصال فاضبط المرسل المجيب على {{fact:xpdr.lost_comm_code}}، وابقَ في ظروف الرؤية، واهبط حين يكون ذلك عملياً (الدرس P065).",
-   "text_en": "Display failure: the other display normally switches to reversionary mode, showing the flight instruments and the engine strip together, and you can force it with the red DISPLAY BACKUP button.\n\nLoss of the attitude and heading reference system (AHRS): a red X over the attitude and heading, and the autopilot may disconnect. Fly using the standby instrument, and take your heading from the compass.\n\nLoss of the air data computer (ADC): the airspeed, altitude and vertical speed disappear. Use the airspeed and altitude on the standby instrument, and fly a known pitch attitude and power setting. If you suspect a blocked static port, use the alternate static source, because pitot heat does not reach the port. And if ice has blocked the pitot tube itself, turn on the pitot heat.\n\nRadio failure: check the volume, the squelch, your headset and its jack, and the audio panel; try the second com radio or the hand-held microphone, and watch for a stuck microphone that keeps you from hearing. If communication is lost, set the transponder to {{fact:xpdr.lost_comm_code}}, remain in VFR conditions, and land when practical (lesson P065)."
+   "text_en": "Display failure: the other display normally switches to reversionary mode, showing the flight instruments and the engine indication strip together, and you can force it with the red DISPLAY BACKUP button.\n\nLoss of the attitude and heading reference system (AHRS): a red X over the attitude and heading, and the autopilot may disconnect. Fly using the standby instrument, and take your heading from the compass.\n\nLoss of the air data computer (ADC): the airspeed, altitude and vertical speed disappear. Use the airspeed and altitude on the standby instrument, and fly a known pitch attitude and power setting. If you suspect a blocked static port, use the alternate static source, because pitot heat does not reach the port. And if ice has blocked the pitot tube itself, turn on the pitot heat.\n\nRadio failure: check the volume, the squelch, your headset and its jack, and the audio panel; try the second com radio or the hand-held microphone, and watch for a stuck microphone that keeps you from hearing. If communication is lost, set the transponder to {{fact:xpdr.lost_comm_code}}, remain in VFR conditions, and land when practical (lesson P065)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط المحرك والمفاتيح الكهربائية والقواطع وزر DISPLAY BACKUP والأجهزة الاحتياطية",
-   "label_en": "Show in the cockpit: the engine strip, electrical switches, circuit breakers, DISPLAY BACKUP button and standby instruments",
+   "label_en": "Show in the cockpit: the engine indication strip, electrical switches, circuit breakers, DISPLAY BACKUP button and standby instruments",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -132,7 +132,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "تجاهل تيار سالب مستمر؛ والضغط المتكرر على القواطع؛ وترك البطارية الاحتياطية دون اختبار قبل الرحلة؛ وإكمال الرحلة الطويلة على البطارية؛ والتشخيص ورأسك منخفض.\n\nالخلاصة: أكّد العطل بقراءتين، ثم القواطع والمفتاح، ثم خفّف الأحمال واهبط حين يكون عملياً. البطارية الاحتياطية تحمل الناقل الأساسي، والجهاز الاحتياطي خط دفاعك الأخير. والمرجع POH طائرتك ومدربك.",
    "text_en": "Ignoring a continuous negative current; repeatedly pushing circuit breakers back in; not testing the standby battery before the flight; continuing a long flight on the battery; and troubleshooting with your head down.\n\nSummary: confirm the failure with two readings, then the circuit breakers and the switch, then shed load and land when practical. The standby battery carries the essential bus, and the standby instrument is your last line of defense. The reference is your airplane's POH and your instructor."
   }

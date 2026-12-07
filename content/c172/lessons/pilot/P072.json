@@ -40,7 +40,7 @@
    "heading": "كيف يصل الوقود إلى محرك بحقن الوقود؟",
    "heading_en": "How does fuel reach a fuel-injected engine?",
    "text": "في هذا المحرك لا يوجد كاربوريتر. المضخة التي يديرها المحرك (Engine-driven fuel pump) ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الهواء الداخل ووضع الخليط (Mixture)، ثم يوزعه صمام التوزيع على فوهة عند مدخل كل أسطوانة. هذا هو حقن الوقود، وتفاصيله في الدرس P019.\n\nلكن مضخة المحرك لا تعمل قبل أن يدور المحرك. لذلك توجد مضخة الوقود الإضافية (Auxiliary fuel pump) الكهربائية، وبها يتم التحضير (Priming) للمحرك البارد: تشغّل المضخة، وتقدّم الخليط لحظات قليلة حتى يظهر تدفق الوقود على شريط مؤشرات المحرك، ثم تعيد الخليط إلى قطع الخمول (Idle cutoff) وتطفئ المضخة. هكذا يصل قليل من الوقود إلى مداخل الأسطوانات وينتظر الشرارة.\n\nولأن المحرك بلا كاربوريتر، فلا تسخين للكاربوريتر في قائمة 172S، ولا مضخة تحضير يدوية. أما 172N/P الأقدم فمحركها بكاربوريتر، وتحضيرها وإجراءاتها مختلفة؛ وهذا قيد التحقق، فارجع إلى POH طرازك.",
-   "text_en": "This engine has no carburetor. The engine-driven fuel pump sends fuel to the fuel-air control unit, which meters it according to the incoming air and the mixture setting, and then the flow divider distributes it to a nozzle at the intake of each cylinder. This is fuel injection, and the details are in lesson P019.\n\nBut the engine-driven pump does not work until the engine turns. That is why there is an electric auxiliary fuel pump, and it is used to prime a cold engine: turn the pump on and advance the mixture for a few moments until fuel flow appears on the engine indication strip, then return the mixture to idle cutoff and turn the pump off. This way a small amount of fuel reaches the cylinder intakes, ready for the spark.\n\nBecause the engine has no carburetor, there is no carburetor heat in the 172S checklist, and no manual primer. The older 172N/P, on the other hand, has a carbureted engine, and its priming and procedures are different; this is still being verified, so refer to the POH for your model."
+   "text_en": "This engine has no carburetor. The engine-driven fuel pump sends fuel to the fuel/air control unit, which meters it according to the incoming air and the mixture setting, and then the distribution valve distributes it to a nozzle at the intake of each cylinder. This is fuel injection, and the details are in lesson P019.\n\nBut the engine-driven pump does not work until the engine turns. That is why there is an electric auxiliary fuel pump, and it is used to prime a cold engine: turn the pump on and advance the mixture for a few moments until fuel flow appears on the engine indication strip, then return the mixture to idle cutoff and turn the pump off. This way a small amount of fuel reaches the cylinder intakes, ready for the spark.\n\nBecause the engine has no carburetor, there is no carburetor heat in the 172S checklist, and no manual primer. The older 172N/P, on the other hand, has a carbureted engine, and its priming and procedures are different; this is still being verified, so refer to the POH for your model."
   },
   {
    "type": "steps",
@@ -91,7 +91,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضختين ووحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات وبادئ التشغيل",
-   "label_en": "Show on the airplane: the two fuel pumps, the fuel-air control unit, the flow divider, the nozzles and the starter",
+   "label_en": "Show on the airplane: the two fuel pumps, the fuel/air control unit, the distribution valve, the nozzles and the starter",
    "parts": [
     "engine_io360",
     "aux_fuel_pump",
@@ -106,7 +106,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: البطارية الاحتياطية والمفتاح الرئيسي وصف المفاتيح ومفتاح الإشعال والخانق والخليط وشريط المحرك",
-   "label_en": "Show in the cockpit: the standby battery, the master switch, the switch row, the ignition switch, the throttle, the mixture and the engine strip",
+   "label_en": "Show in the cockpit: the standby battery, the master switch, the switch row, the ignition switch, the throttle, the mixture and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "stby_batt_switch",

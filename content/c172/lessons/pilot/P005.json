@@ -79,7 +79,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ألوان شريط السرعة تأتي من القسم 2، وكذلك علامات حدود المحرك في شريط مؤشراته على حافة الشاشة متعددة الوظائف",
-   "label_en": "Show in the cockpit: the colors of the airspeed tape come from Section 2, as do the engine limit markings in the engine indicator strip along the edge of the multifunction display",
+   "label_en": "Show in the cockpit: the colors of the airspeed tape come from Section 2, as do the engine limit markings in the engine indication strip along the edge of the multi-function display",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",

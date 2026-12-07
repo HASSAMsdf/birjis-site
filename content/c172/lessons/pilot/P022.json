@@ -96,7 +96,7 @@
    "heading": "منطق فحص المغانيط",
    "heading_en": "The logic of the magneto check",
    "text": "فحص المغانيط جزء من فحص التشغيل قبل الإقلاع، وقيمه كلها من قائمة POH لطائرتك: دورات الفحص، وأقصى هبوط مسموح لكل مغناطيس، وأقصى فرق بينهما.\n\nالمنطق بسيط: مع مغناطيس واحد تشتعل الشحنة من شمعة واحدة، فيبطؤ الاحتراق وتنقص القدرة قليلاً، فتنخفض الدورات قليلاً. هذا الهبوط الصغير المتقارب بين الجهتين هو الدليل على أن كل مغناطيس يعمل وحده، وأن المفتاح يطفئ الآخر.",
-   "text_en": "The magneto check is part of the runup before takeoff, and all its values come from your airplane's POH checklist: the check RPM, the maximum drop allowed for each magneto, and the maximum difference between them.\n\nThe logic is simple: with a single magneto, the charge ignites from one spark plug, so combustion is slower, power drops slightly, and RPM decreases slightly. This small drop, similar on both sides, is the evidence that each magneto works on its own and that the switch turns off the other one."
+   "text_en": "The magneto check is part of the run-up before takeoff, and all its values come from your airplane's POH checklist: the check RPM, the maximum drop allowed for each magneto, and the maximum difference between them.\n\nThe logic is simple: with a single magneto, the charge ignites from one spark plug, so combustion is slower, power drops slightly, and RPM decreases slightly. This small drop, similar on both sides, is the evidence that each magneto works on its own and that the switch turns off the other one."
   },
   {
    "type": "steps",
@@ -166,7 +166,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "في 172S بالمغناطيس نظاما إشعال مستقلان عن كهرباء الطائرة، وشمعتان لكل أسطوانة. المفتاح يطفئ المغناطيس بوصله بالأرض، فإن انقطع السلك بقي المغناطيس حياً، ولذلك فكل مروحة حية. في الفحص ابحث عن هبوط صغير متقارب، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. وفي الطائرات بالإشعال الإلكتروني اتبع POH الخاص بها.",
-   "text_en": "A 172S with magnetos has two ignition systems that are independent of the airplane's electrical power, and two spark plugs for each cylinder. The switch turns a magneto off by connecting it to ground, so if the lead breaks the magneto stays live, and that is why every propeller is live. In the check, look for a small, similar drop; no drop and a large drop are both reasons not to take off. In airplanes with electronic ignition, follow their own POH."
+   "text_en": "A 172S with magnetos has two ignition systems that are independent of the airplane's electrical power, and two spark plugs for each cylinder. The switch turns a magneto off by connecting it to ground, so if the lead breaks the magneto stays hot, and that is why every propeller is live. In the check, look for a small, similar drop; no drop and a large drop are both reasons not to take off. In airplanes with electronic ignition, follow their own POH."
   }
  ],
  "key_terms": [

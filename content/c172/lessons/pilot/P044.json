@@ -19,7 +19,7 @@
   "Resolve the reported wind into a headwind or tailwind component and a crosswind component using the wind component chart.",
   "Explain what the maximum demonstrated crosswind velocity in the 172S manual means and why it is not an operating limit.",
   "Distinguish between the crab method and the sideslip method for a crosswind approach and landing.",
-  "Apply personal limits for crosswind and gusts, and choose another runway or an alternate airport when they are exceeded."
+  "Apply personal minimums for crosswind and gusts, and choose another runway or an alternate airport when they are exceeded."
  ],
  "summary_ar": "ما الريح المستعرضة وكيف تحسب مكوّنها على المدرج، وما معنى أقصى رياح مستعرضة مُثبتة في دليل سيسنا 172S، وكيف يُصحَّح لها في الدرج والإقلاع والاقتراب والهبوط، ومتى يكون القرار الصحيح مدرجاً آخر.",
  "summary_en": "What a crosswind is and how to calculate its component on the runway, what the maximum demonstrated crosswind velocity in the Cessna 172S manual means, how to correct for it during taxi, takeoff, approach and landing, and when the right decision is another runway.",
@@ -93,7 +93,7 @@
    "type": "callout",
    "tone": "safety",
    "title": "الهبّات والحدود الشخصية",
-   "title_en": "Gusts and personal limits",
+   "title_en": "Gusts and personal minimums",
    "text": "مع الهبّات يوصي AFH بزيادة سرعة الاقتراب بجزء من فرق الهبّات (Gust factor)، أي الفرق بين الهبّة والريح الثابتة، ويذكر كثير من المدربين نصف هذا الفرق. وفي ريح مستعرضة قوية يستعمل بعض الطيارين قلابات (Flaps) أقل من {{fact:flaps.setting_30}} ليحسّنوا التحكم، ويفضلون ما يوصي به دليل طائرتهم. ضع لنفسك حداً شخصياً للمكوّن المستعرض وللهبّات، ولا ترفعه إلا بعد تدريب مع مدرّب. وإذا تجاوزت الريح حدك فاختر مدرجاً آخر يواجهها أو مطاراً بديلاً قبل الإقلاع، لا على الاقتراب.",
    "text_en": "With gusts, the AFH recommends increasing the approach speed by part of the gust factor, that is, the difference between the gust and the steady wind, and many instructors use half of that difference. In a strong crosswind, some pilots use a flap setting of less than {{fact:flaps.setting_30}} to improve control, while giving priority to what their airplane's manual recommends. Set yourself a personal limit for the crosswind component and for gusts, and raise it only after training with an instructor. If the wind exceeds your limit, choose another runway that faces into it or an alternate airport before takeoff, not on the approach."
   },

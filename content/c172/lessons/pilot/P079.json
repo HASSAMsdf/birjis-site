@@ -26,7 +26,7 @@
   "Maintain directional control against the left-turning tendencies, which are stronger in this takeoff."
  ],
  "summary_ar": "كيف تقلع بطائرة 172S من عشب رطب أو تراب أو رمل: الدرج دون توقف، والمقود مسحوب لتخفيف العجلة الأمامية، ومغادرة الأرض بأقل سرعة، ثم التسارع داخل التأثير الأرضي قبل الصعود، مع الأخطاء الشائعة.",
- "summary_en": "How to take off in the 172S from wet grass, dirt or sand: taxiing without stopping, the yoke held back to lighten the nosewheel, lifting off at the lowest airspeed, then accelerating within ground effect before climbing, with the common errors.",
+ "summary_en": "How to take off in the 172S from wet grass, dirt or sand: taxiing without stopping, the yoke held back to lighten the nosewheel, lifting off at the lowest airspeed, then accelerating within ground effect before climbing, with the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -134,7 +134,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "heading_en": "Common errors",
+   "heading_en": "Common mistakes",
    "text": "التوقف على الأرض اللينة قبل الإقلاع. وترك المقود في الوسط فتحفر العجلة الأمامية. والإفراط في رفع الأنف. والصعود فوراً بعد مغادرة الأرض. ونسيان دواسة اليمين. وإجراء فحص ما قبل الإقلاع على الأرض اللينة بقدرة عالية. والاعتماد على جدول مدرج معبّد دون تصحيح ولا هامش.",
    "text_en": "Stopping on the soft ground before takeoff. Leaving the yoke neutral, so the nosewheel digs in. Raising the nose too high. Climbing immediately after liftoff. Forgetting right rudder. Doing the before-takeoff check on the soft ground at high power. Relying on a paved-runway chart with no correction and no margin."
   },

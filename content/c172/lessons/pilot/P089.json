@@ -26,7 +26,7 @@
   "Recover from slow flight to normal airspeed in the correct order."
  ],
  "summary_ar": "كيف تطير سيسنا 172S على سرعة قريبة من الانهيار دون أن تنهار: تعريف ACS للطيران البطيء، والدخول والتهيئة، والتحكم بالقدرة والوضع، والانعطافات الخفيفة، والخروج الصحيح، ونظام ESP، والأخطاء الشائعة.",
- "summary_en": "How to fly the Cessna 172S at an airspeed close to the stall without stalling: the ACS definition of slow flight, the entry and configuration, controlling power and attitude, shallow turns, the correct recovery, the ESP system, and the common errors.",
+ "summary_en": "How to fly the Cessna 172S at an airspeed close to the stall without stalling: the ACS definition of slow flight, the entry and configuration, controlling power and attitude, shallow turns, the correct recovery, the ESP system, and the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -137,7 +137,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "إنزال القلابات فوق حد سرعتها. ونسيان الدواسة اليمنى. وتصحيح الارتفاع بالمقود وحده. وميلان زائد في الانعطاف فيصفر المنبه. والتحديق في شريط السرعة. والخروج بسحب القلابات دفعة واحدة. والطيران البطيء أقل من الارتفاع الآمن.\n\nالخلاصة: الطيران البطيء منطقة قريبة من الانهيار تتعرف عليها بالإحساس والصوت والأجهزة. القدرة للارتفاع، والوضع للسرعة، والدواسة اليمنى للتناسق، والميلان خفيف. وتخرج بقدرة كاملة ثم قلابات على مراحل. والمرجع مدربك وPOH طائرتك.",
    "text_en": "Extending the flaps above their airspeed limit. Forgetting right rudder. Correcting the altitude with the control wheel alone. Too much bank in a turn, so the warning horn sounds. Staring at the airspeed tape. Recovering by retracting the flaps all at once. Practicing slow flight below a safe altitude.\n\nIn summary: slow flight is a region close to the stall that you recognize by feel, sound and the instruments. Power for altitude, attitude for airspeed, right rudder for coordination, and a shallow bank. You recover with full power, then the flaps in stages. Your references are your instructor and your airplane's POH."
   }

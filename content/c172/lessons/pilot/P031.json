@@ -84,7 +84,7 @@
    "heading": "صفحات المحرك ومجمّع الوقود",
    "heading_en": "The engine pages and the fuel totalizer",
    "text": "بمفتاح المحرك تفتح صفحات إضافية. صفحة الإفقار تعرض حرارة العادم لكل أسطوانة من الأربع مع حرارة رؤوسها، وتساعدك على إيجاد قمة حرارة العادم عند الإفقار (Leaning) ثم ضبط الخليط حسب طريقة POH. وصفحة النظام تعرض الجهد والتيار بأرقام أدق، ومعها مجمّع الوقود (Fuel totalizer).\n\nمجمّع الوقود لا يقيس ما في الخزانات، بل يحسب ما استهلكه المحرك من تدفق الوقود ويطرحه من الكمية التي أدخلتها أنت. إذا ملأت الخزانين فاضبطه على {{fact:fuel.totalizer_preset_full}}، وإذا عبأت حتى علامة التعبئة المخفضة فاضبطه على {{fact:fuel.totalizer_preset_reduced}}، وإلا فأدخل الكمية الفعلية. رقم خاطئ في البداية يبقى خاطئاً طوال الرحلة.",
-   "text_en": "The engine softkey opens additional pages. The lean page shows the exhaust gas temperature of each of the four cylinders along with their cylinder head temperatures, and it helps you find peak exhaust gas temperature when leaning, then set the mixture according to the POH method. The system page shows voltage and current in more precise figures, together with the fuel totalizer.\n\nThe fuel totalizer does not measure what is in the tanks; it calculates what the engine has consumed from fuel flow and subtracts it from the quantity you entered. If you filled both tanks, set it to {{fact:fuel.totalizer_preset_full}}; if you filled to the reduced-fuel mark, set it to {{fact:fuel.totalizer_preset_reduced}}; otherwise, enter the actual quantity. A wrong number at the start stays wrong for the whole flight."
+   "text_en": "The engine softkey opens additional pages. The lean page shows the exhaust gas temperature of each of the four cylinders along with their cylinder head temperatures, and it helps you find peak exhaust gas temperature when leaning, then set the mixture according to the POH method. The system page shows voltage and current in more precise figures, together with the fuel totalizer.\n\nThe fuel totalizer does not measure what is in the tanks; it calculates what the engine has consumed from fuel flow and subtracts it from the quantity you entered. If you filled both tanks, set it to {{fact:fuel.totalizer_preset_full}}; if you filled to the reduced fill indicator, set it to {{fact:fuel.totalizer_preset_reduced}}; otherwise, enter the actual quantity. A wrong number at the start stays wrong for the whole flight."
   },
   {
    "type": "show3d",
@@ -170,7 +170,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الشاشة متعددة الوظائف خريطة وصفحات منظمة في مجموعات، وعلى حافتها شريط المحرك. اقرأ الألوان، وافهم أن علامة X فقدٌ للمعلومة، واستعمل صفحة الإفقار، واضبط مجمّع الوقود بنفسك. وإذا تعطلت الشاشة انتقل الشريط إلى الشاشة الأخرى.",
-   "text_en": "The multi-function display is a map plus pages organized in groups, with the engine strip along its edge. Read the colors, understand that a red X is a loss of information, use the lean page, and set the fuel totalizer yourself. If the display fails, the strip moves to the other display."
+   "text_en": "The multi-function display is a map plus pages organized in groups, with the engine indication strip along its edge. Read the colors, understand that a red X is a loss of information, use the lean page, and set the fuel totalizer yourself. If the display fails, the strip moves to the other display."
   }
  ],
  "key_terms": [

@@ -21,10 +21,10 @@
   "Maintain straight-and-level flight by outside references, with a quick cross-check of the instruments.",
   "Fly coordinated turns at shallow and medium bank, and explain why a level turn needs slight back pressure.",
   "Enter and exit climbs and descents in the correct order of attitude, power and trim.",
-  "Recognize common errors such as staring at the instruments and flying the airplane with the trim wheel."
+  "Recognize common mistakes such as staring at the instruments and flying the airplane with the trim wheel."
  ],
  "summary_ar": "المهارات الأربع التي تُبنى عليها كل مناورة في سيسنا 172S: الطيران المستقيم المستوي، والانعطاف المتناسق، والصعود، والنزول، بمبدأ الطيران بالوضع والقدرة والموازنة، مع المراجع الخارجية والأجهزة والأخطاء الشائعة.",
- "summary_en": "The four skills that every maneuver in the Cessna 172S is built on: straight-and-level flight, coordinated turns, climbs and descents, using the principle of attitude, power and trim, with outside references, the instruments and the common errors.",
+ "summary_en": "The four skills that every maneuver in the Cessna 172S is built on: straight-and-level flight, coordinated turns, climbs and descents, using the principle of attitude, power and trim, with outside references, the instruments and the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -134,7 +134,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "التحديق في الأجهزة. والطيران بعجلة الموازنة بدل اليد. والانعطاف بالجنيحات وحدها فتنزلق الطائرة. ونسيان السحب في الانعطاف فينقص الارتفاع، أو نسيان تخفيفه عند الخروج فتصعد. ونسيان الدواسة اليمنى في الصعود.\n\nالخلاصة: الوضع مع القدرة يعطيان الأداء، والموازنة تثبّته. انظر إلى الخارج، وأكد بالأجهزة، وأبقِ الطيران متناسقاً. والمرجع مدربك وPOH طائرتك.",
    "text_en": "Staring at the instruments. Flying the airplane with the trim wheel instead of with your hand. Turning with the ailerons alone, so the airplane slips. Forgetting the back pressure in a turn, so the altitude decreases, or forgetting to relax it on the rollout, so the airplane climbs. Forgetting right rudder in a climb.\n\nIn summary: attitude plus power gives performance, and trim holds it. Look outside, confirm with the instruments, and keep the flight coordinated. Your references are your instructor and your airplane's POH."
   }

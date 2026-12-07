@@ -286,7 +286,7 @@
     "Continue the takeoff, because RPM will increase with airspeed",
     "Pull the mixture back a little to raise the RPM",
     "Abort the takeoff while the runway allows, and look for the cause",
-    "Raise the nose early to shorten the distance"
+    "Rotate early to shorten the distance"
    ],
    "answer": 2,
    "explain_ar": "الدورات الثابتة المنخفضة علامة على أن المحرك لا يعطي قدرته الكاملة. إيقاف الإقلاع مبكراً أسلم من اكتشاف المشكلة بعد الارتفاع عن الأرض. الإفقار بالقدرة الكاملة يكون فقط حين يطلبه POH، كما في المطار المرتفع.",

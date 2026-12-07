@@ -121,7 +121,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: اعتبار دليل المعلومات الذي يحمله الطيار مرجعاً للصيانة. هو يعطي الحدود وخدمة بسيطة، أما إجراءات الصيانة فمن دليل الصيانة.\n\nثانياً: تطبيق AC 43.13-1B على قطعة لها تعليمات من مصنّعها.\n\nثالثاً: الخلط بين نشرة الخدمة وتوجيه الصلاحية في الاتجاهين: إهمال توجيه لأنه «مجرد نشرة»، أو إيقاف طائرة بسبب نشرة غير ملزمة دون أن تشرح للمالك الفرق.\n\nرابعاً: نسيان وثائق شهادة النوع الإضافية؛ فالقطعة المركّبة بموجبها تُصان بتعليماتها هي.",
-   "text_en": "First: treating the information manual the pilot carries as a maintenance reference. It gives limits and simple servicing; maintenance procedures come from the maintenance manual.\n\nSecond: applying AC 43.13-1B to a part that has instructions from its manufacturer.\n\nThird: confusing a service bulletin with an airworthiness directive, in either direction: ignoring a directive because it is “just a bulletin,” or grounding an aircraft over a non-mandatory bulletin without explaining the difference to the owner.\n\nFourth: forgetting the documents of a Supplemental Type Certificate; a part installed under one is maintained according to that certificate's own instructions."
+   "text_en": "First: treating the Information Manual the pilot carries as a maintenance reference. It gives limits and simple servicing; maintenance procedures come from the maintenance manual.\n\nSecond: applying AC 43.13-1B to a part that has instructions from its manufacturer.\n\nThird: confusing a service bulletin with an airworthiness directive, in either direction: ignoring a directive because it is “just a bulletin,” or grounding an aircraft over a non-mandatory bulletin without explaining the difference to the owner.\n\nFourth: forgetting the documents of a Supplemental Type Certificate; a part installed under one is maintained according to that certificate's own instructions."
   },
   {
    "type": "callout",
@@ -238,7 +238,7 @@
   },
   {
    "q_ar": "تريد استبدال مضخة الوقود الميكانيكية على محرك طائرة 172S. أين تبحث عن الإجراء؟",
-   "q_en": "You want to replace the mechanical fuel pump on the engine of a 172S. Where do you look for the procedure?",
+   "q_en": "You want to replace the engine-driven fuel pump on the engine of a 172S. Where do you look for the procedure?",
    "choices_ar": [
     "في دليل المعلومات الذي يحمله الطيار",
     "في دليل الصيانة الحالي ووثائق مصنّع المحرك",
@@ -246,14 +246,14 @@
     "في كتالوج القطع المصوّر وحده"
    ],
    "choices_en": [
-    "In the information manual the pilot carries",
+    "In the Information Manual the pilot carries",
     "In the current maintenance manual and the engine manufacturer's documents",
     "In the type certificate data sheet",
     "In the illustrated parts catalog alone"
    ],
    "answer": 1,
    "explain_ar": "الإجراء يأتي من دليل الصيانة الحالي ووثائق مصنّع القطعة. صحيفة البيانات تعطي الحدود، والكتالوج يحدد القطعة وموقعها، ودليل المعلومات للطيار لا يغطي هذا العمل.",
-   "explain_en": "The procedure comes from the current maintenance manual and the part manufacturer's documents. The data sheet gives the limits, the catalog identifies the part and its position, and the pilot's information manual does not cover this work."
+   "explain_en": "The procedure comes from the current maintenance manual and the part manufacturer's documents. The data sheet gives the limits, the catalog identifies the part and its position, and the pilot's Information Manual does not cover this work."
   },
   {
    "q_ar": "ما أول ما تتحقق منه في دليل صيانة وجدته على رف الهنجر قبل أن تعمل به؟",

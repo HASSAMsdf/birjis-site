@@ -103,7 +103,7 @@
    "title": "خطأ في الريح خطأ في الوقود",
    "title_en": "A wind error is a fuel error",
    "text": "الريح تُسمّى بالاتجاه الذي تأتي منه: ريح «من الشمال» تدفع الطائرة نحو الجنوب. قلب هذا الاتجاه يعطيك زاوية تصحيح في الجهة الخاطئة، فيضاعف الانجراف بدل أن يلغيه، ويعطيك سرعة أرضية خاطئة، متفائلة إن كانت الريح الحقيقية أمامية. وإن كانت الريح الأمامية أقوى من التنبؤ فراجع الوقود عند أول نقطة مراجعة، لا عند آخرها.",
-   "text_en": "Wind is named by the direction it comes from: a wind \"from the north\" pushes the airplane toward the south. Reversing this direction gives you a correction angle to the wrong side, which doubles the drift instead of cancelling it, and gives you a wrong groundspeed, an optimistic one if the actual wind is a headwind. If the headwind is stronger than forecast, review the fuel at the first checkpoint, not the last one."
+   "text_en": "Wind is named by the direction it comes from: a wind \"from the north\" pushes the airplane toward the south. Reversing this direction gives you a correction angle to the wrong side, which doubles the drift instead of canceling it, and gives you a wrong groundspeed, an optimistic one if the actual wind is a headwind. If the headwind is stronger than forecast, review the fuel at the first checkpoint, not the last one."
   },
   {
    "type": "check",

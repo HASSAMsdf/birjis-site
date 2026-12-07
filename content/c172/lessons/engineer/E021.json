@@ -38,7 +38,7 @@
    "heading": "متى نرفع 172؟",
    "heading_en": "When do we jack a 172?",
    "text": "تُرفع الطائرة كلها أو جزء منها لأسباب كثيرة: استبدال إطار أو مكبح، وفحص محامل العجلات، وبعض أعمال الفحص، وخدمة الدعامة الأمامية الممتصة للصدمات التي يذكر دليل المعلومات ضغطها {{fact:strut.nose_pressure}} دون حمل على العجلة الأمامية. وقد تُوزن الطائرة أحياناً على خلايا وزن تحت الرافعات، وهذا موضوع الدرس التالي. لكل حالة طريقة في دليل الصيانة.",
-   "text_en": "The whole aircraft or part of it is raised for many reasons: replacing a tire or a brake, inspecting the wheel bearings, some inspection work, and servicing the nose shock strut, whose pressure the Information Manual gives as {{fact:strut.nose_pressure}} with no load on the nose wheel. The aircraft may also sometimes be weighed on load cells under the jacks, which is the subject of the next lesson. Each case has its procedure in the Maintenance Manual."
+   "text_en": "The whole aircraft or part of it is raised for many reasons: replacing a tire or a brake, inspecting the wheel bearings, some inspection work, and servicing the nose shock strut, whose pressure the Information Manual gives as {{fact:strut.nose_pressure}} with no load on the nosewheel. The aircraft may also sometimes be weighed on load cells under the jacks, which is the subject of the next lesson. Each case has its procedure in the Maintenance Manual."
   },
   {
    "type": "text",
@@ -62,7 +62,7 @@
     "The locations of the jack points and their pads, and how to use them, are in the approved Maintenance Manual, which is a paid document, so we do not reproduce them here.",
     "To raise the whole aircraft, only the designated jack points are used, with the tail supported or weighted as the manual directs so the aircraft does not tip.",
     "To raise a single main wheel, use the point or tool the manual specifies, not the wheel fairing, the brake, or any place that \"looks strong.\"",
-    "To raise the nose wheel, the manual may allow lowering the tail by pressing down at a bulkhead in the tailcone or by weighting it; never push down on the horizontal stabilizer or the elevator.",
+    "To raise the nosewheel, the manual may allow lowering the tail by pressing down at a bulkhead in the tailcone or by weighting it; never push down on the horizontal stabilizer or the elevator.",
     "Secure the wheels that stay on the ground with wheel chocks before raising any wheel."
    ]
   },
@@ -117,7 +117,7 @@
    "title": "لا تثق برافعة دون قفل",
    "title_en": "Never trust a jack without a lock",
    "text": "الرافعة الهيدروليكية قد تهبط ببطء دون أن تلاحظ. لا تعمل تحت طائرة مرفوعة إلا والأقفال محكمة، ولا تترك طائرة على الرافعات في ريح أو دون مراقبة إلا بإسناد يسمح به الدليل. ولا يدخل أحد الطائرة وهي مرفوعة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع الرافعة.",
-   "text_en": "A hydraulic jack can creep down slowly without you noticing. Do not work under a raised aircraft unless the locks are secured, and do not leave an aircraft on jacks in wind or unattended unless it has shoring that the manual allows. No one enters the aircraft while it is raised. This lesson is for education only; follow the Maintenance Manual and the jack manufacturer's instructions."
+   "text_en": "A hydraulic jack can creep down slowly without you noticing. Do not work under a raised aircraft unless the locks are secured, and do not leave an aircraft on jacks in wind or unattended unless it has shoring that the manual allows. No one enters the aircraft while it is raised. This lesson is for educational use; follow the Maintenance Manual and the jack manufacturer's instructions."
   },
   {
    "type": "check",
@@ -241,7 +241,7 @@
    "choices_en": [
     "There is no difference; they are two names for the same thing",
     "Shoring is a measuring reference, and the datum is a tail stand",
-    "Both are jacks for the nose wheel",
+    "Both are jacks for the nosewheel",
     "Shoring is supporting the structure with stands during work, and the datum is a reference from which distances are measured"
    ],
    "answer": 3,

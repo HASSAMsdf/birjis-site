@@ -36,13 +36,13 @@
    "heading": "جهاز هبوط ثلاثي ثابت",
    "heading_en": "Fixed tricycle landing gear",
    "text": "في 172S جهاز هبوط ثلاثي (Tricycle landing gear) ثابت: عجلتان رئيسيتان خلف مركز الثقل وعجلة أمامية. يذكر PHAK من مزايا هذا الترتيب: رؤية أفضل للأمام على الأرض، واستعمال المكابح بقوة دون خطر انقلاب الطائرة على مقدمتها، وثبات اتجاهي أفضل يقلل الانحراف الدائري على الأرض.\n\nكل عجلة رئيسية على دعامة من الفولاذ النابضي تمتص الصدمة بانثنائها. أما العجلة الأمامية فعلى دعامة ممتصة للصدمات (Shock strut) تعمل بالهواء والزيت، ومعها مخمد الاهتزاز (Shimmy damper) الذي يمنع العجلة من التذبذب السريع يميناً ويساراً على المدرج. وأغلب الطائرات تحمل أغطية انسيابية للعجلات تقلل المقاومة.",
-   "text_en": "The 172S has fixed tricycle landing gear: two main wheels behind the center of gravity and a nosewheel. The PHAK lists among the advantages of this arrangement: better forward visibility on the ground, the ability to use the brakes firmly without the risk of the airplane nosing over, and better directional stability that reduces ground looping.\n\nEach main wheel is on a spring-steel leg that absorbs the shock by flexing. The nosewheel, however, is on an air-oil shock strut fitted with a shimmy damper, which keeps the wheel from oscillating rapidly from side to side on the runway. Most airplanes carry wheel fairings that reduce drag."
+   "text_en": "The 172S has fixed tricycle landing gear: two main wheels behind the center of gravity and a nosewheel. The PHAK lists among the advantages of this arrangement: better forward visibility on the ground, the ability to use the brakes firmly without the risk of the airplane nosing over, and better directional stability that reduces ground looping.\n\nEach main wheel is on a spring-steel leg that absorbs the shock by flexing. The nosewheel, however, is on an air/oil shock strut fitted with a shimmy damper, which keeps the wheel from oscillating rapidly from side to side on the runway. Most airplanes carry wheel fairings that reduce drag."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
    "caption": "جهاز الهبوط الثلاثي في 172S: دعامتان رئيسيتان من الفولاذ النابضي، ودعامة أنف بالهواء والزيت مع نابض التوجيه ومخمد الاهتزاز.",
-   "caption_en": "The 172S tricycle landing gear: two spring-steel main gear legs, and an air-oil nose strut with the steering bungee and the shimmy damper."
+   "caption_en": "The 172S tricycle landing gear: two spring-steel main gear legs, and an air/oil nose strut with the steering bungee and the shimmy damper."
   },
   {
    "type": "show3d",
@@ -148,7 +148,7 @@
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "في 172S جهاز هبوط ثلاثي ثابت: دعامتان نابضيتان ودعامة أنف بالهواء والزيت مع مخمد اهتزاز. التوجيه بالدواسات عبر نابض، والفرملة التفاضلية للانعطاف الضيق. المكابح قرصية هيدروليكية تعمل بأطراف الدواسات، فاستعملها بضغطات قصيرة وتحكم بالسرعة بالخانق. وافحص الإطارات والدعامات والمكابح قبل كل رحلة، والمرجع POH طائرتك ومدربك.",
-   "text_en": "The 172S has fixed tricycle landing gear: two spring-steel legs and an air-oil nose strut with a shimmy damper. Steering is with the pedals through a bungee, and differential braking is for tight turns. The brakes are hydraulic disc brakes operated by the tops of the pedals, so use them in short applications and control speed with the throttle. Inspect the tires, struts and brakes before every flight. The reference is your airplane's POH and your instructor."
+   "text_en": "The 172S has fixed tricycle landing gear: two spring-steel legs and an air/oil nose strut with a shimmy damper. Steering is with the pedals through a bungee, and differential braking is for tight turns. The brakes are hydraulic disc brakes operated by the tops of the pedals, so use them in short applications and control speed with the throttle. Inspect the tires, struts and brakes before every flight. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [

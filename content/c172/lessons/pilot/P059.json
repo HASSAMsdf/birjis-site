@@ -80,7 +80,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح التحويل السريع: المفاتيح البرمجية والتوجه المباشر والخريطة وعلامة الاتجاه، ثم تردد الاتصال وشريط المحرك",
-   "label_en": "Show in the cockpit: the quick diversion controls: the softkeys, Direct-To, the map and the heading bug, then the COM frequency and the engine strip",
+   "label_en": "Show in the cockpit: the quick diversion controls: the softkeys, Direct-To, the map and the heading bug, then the COM frequency and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "pfd_softkeys",

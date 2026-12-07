@@ -58,12 +58,12 @@
    "heading": "جليد السحب في 172S",
    "heading_en": "Induction icing in the 172S",
    "text": "محرك 172S يعمل بحقن الوقود (Fuel injection)، فليس فيه مكربن، ولا ذراع لتسخين المكربن. لكن مدخل الهواء قد ينسد بالجليد أو الثلج المتراكم على مرشح هواء السحب. في هذه الحالة يفتح باب الهواء البديل (Alternate air) في صندوق الهواء تلقائياً بفرق الضغط، فيأخذ المحرك هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق. فإن لاحظت نقصاً مفاجئاً في القدرة في هواء رطب بارد، ففكر بجليد السحب (Induction icing).",
-   "text_en": "The 172S engine is fuel-injected, so it has no carburetor and no carburetor heat control. But the air inlet can become blocked by ice or snow accumulating on the induction air filter. In that case, the alternate air door in the airbox opens automatically under the pressure difference, and the engine takes air from inside the engine cowling. The Information Manual states that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle. So if you notice a sudden loss of power in cold, moist air, think of induction icing."
+   "text_en": "The 172S engine is fuel-injected, so it has no carburetor and no carburetor heat control. But the air inlet can become blocked by ice or snow accumulating on the induction air filter. In that case, the alternate air door in the air box opens automatically under the pressure difference, and the engine takes air from inside the engine cowling. The Information Manual states that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle. So if you notice a sudden loss of power in cold, moist air, think of induction icing."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مرشح هواء السحب وصندوق الهواء وباب الهواء البديل وأنبوب بيتو",
-   "label_en": "Show on the airplane: the induction air filter, the airbox, the alternate air door and the pitot tube",
+   "label_en": "Show on the airplane: the induction air filter, the air box, the alternate air door and the pitot tube",
    "parts": [
     "induction_air_filter",
     "air_box",
@@ -97,7 +97,7 @@
    "title": "إن صادفت الجليد فاخرج فوراً",
    "title_en": "If you encounter ice, get out immediately",
    "text": "لا تنتظر لترى إن كان سيزيد. شغّل تسخين البيتو والتدفئة وإزالة الضباب، ثم اخرج: عد من حيث أتيت، أو غيّر ارتفاعك نحو هواء أدفأ إن كانت التضاريس والمجال تسمح، واطلب مساعدة المراقبة. إن تجمدت قراءات الضغط الساكن فاستعمل المصدر البديل. واقترب بسرعة أعلى، وأبقِ القلابات مرفوعة؛ فمع جليد على المثبت الأفقي قد يُفقدك بسطها فاعلية دفة الارتفاع. وارجع لقائمة POH لطائرتك.",
-   "text_en": "Do not wait to see whether it gets worse. Turn on pitot heat, cabin heat and defrost, then get out: go back the way you came, or change altitude toward warmer air if the terrain and the airspace allow, and ask ATC for help. If the static-pressure readings freeze, use the alternate static source. Fly the approach at a higher airspeed and keep the flaps retracted; with ice on the horizontal stabilizer, extending them can cost you elevator effectiveness. And refer to the checklist in your airplane's POH."
+   "text_en": "Do not wait to see whether it gets worse. Turn on pitot heat, cabin heat and defrost, then get out: go back the way you came, or change altitude toward warmer air if the terrain and the airspace allow, and ask ATC for help. If the static-pressure readings freeze, use the alternate static source. Fly the approach at a higher airspeed and keep the flaps retracted; with ice on the horizontal stabilizer, extending them can cost you elevator authority. And refer to the checklist in your airplane's POH."
   },
   {
    "type": "check",

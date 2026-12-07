@@ -25,7 +25,7 @@
   "Identify the ignition system to expect in the airplane in front of you: magnetos in older 172S airplanes and most of the fleet, and standard dual electronic ignition in new airplanes, according to earlier research that is still being verified.",
   "Explain the principle of electronic ignition: the position sensor, the circuit, the coils and variable timing, and compare it with the magneto.",
   "Identify the most important question for any electronic system: where it gets its power, and what the backup is if the airplane's electrical power is lost.",
-  "Describe how the pre-takeoff ignition check may differ, and why its method and values are taken from that airplane's own POH.",
+  "Describe how the before-takeoff ignition check may differ, and why its method and values are taken from that airplane's own POH.",
   "Explain that installing electronic ignition in an older airplane is a modification that requires approved data, often a supplemental type certificate."
  ],
  "summary_ar": "الإشعال الإلكتروني المزدوج لمحركات لايكومنغ لمهندس سيسنا 172: المغانيط في معظم الأسطول، والنظام الإلكتروني قياسياً في الطائرات الجديدة حسب بحث سابق، واختلافه عن المغناطيس في الطاقة والتوقيت والفحص، وتركيبه في الطائرات الأقدم ببيانات معتمدة.",
@@ -237,7 +237,7 @@
   },
   {
    "q_ar": "طيار يستلم طائرة جديدة بإشعال إلكتروني مزدوج، ويسأل عن طريقة فحص الإشعال قبل الإقلاع والهبوط المقبول في الدورات. أين يجدها؟",
-   "q_en": "A pilot takes delivery of a new airplane with dual electronic ignition and asks how to do the pre-takeoff ignition check and what RPM drop is acceptable. Where does he find this?",
+   "q_en": "A pilot takes delivery of a new airplane with dual electronic ignition and asks how to do the before-takeoff ignition check and what RPM drop is acceptable. Where does he find this?",
    "choices_ar": [
     "في قيم فحص المغانيط التي حفظها من طائرات التدريب الأقدم",
     "في كتالوج القطع",

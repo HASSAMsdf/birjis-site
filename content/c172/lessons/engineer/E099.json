@@ -52,7 +52,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري وقاعدة المحرك وحواجز التبريد وغلاف التسخين",
-   "label_en": "Show on the airplane: the firewall, the engine mount, the cooling baffles and the heater shroud",
+   "label_en": "Show on the airplane: the firewall, the engine mount, the cooling baffles and the heat shroud",
    "parts": [
     "firewall",
     "engine_mount",

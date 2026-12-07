@@ -221,14 +221,14 @@
     "حين تنتقل إلى تردد المراقبة الأرضية"
    ],
    "choices_en": [
-    "When the nose wheel leaves the runway edge",
+    "When the nosewheel leaves the runway edge",
     "When the entire airplane has passed the holding position marking",
     "When you begin the turn toward the taxiway",
     "When you switch to the ground control frequency"
    ],
    "answer": 1,
    "explain_ar": "ذيل الطائرة وجناحاها قد يبقيان في المنطقة المحمية بعد خروج العجلة الأمامية. تتابع حتى تتجاوز الطائرة كلها علامة الانتظار.",
-   "explain_en": "The airplane's tail and wings may still be in the protected area after the nose wheel has left the runway. Keep going until the entire airplane has passed the holding position marking."
+   "explain_en": "The airplane's tail and wings may still be in the protected area after the nosewheel has left the runway. Keep going until the entire airplane has passed the holding position marking."
   },
   {
    "q_ar": "تدرج في مطار كبير ولم تعد متأكداً من مكانك. ما التصرف الصحيح؟",

@@ -26,7 +26,7 @@
   "Relate these maneuvers to the traffic pattern and the approach."
  ],
  "summary_ar": "كيف تطير مساراً محدداً فوق الأرض مع وجود ريح: المسار المستطيل ومنعطفات S والدوران حول نقطة في سيسنا 172S، ولماذا يتغير الميلان مع السرعة الأرضية، واختيار المنطقة والارتفاع، والأخطاء الشائعة.",
- "summary_en": "How to fly a defined path over the ground in the presence of wind: the rectangular course, S-turns and turns around a point in the Cessna 172S, why the bank changes with groundspeed, choosing the area and the altitude, and the common errors.",
+ "summary_en": "How to fly a defined path over the ground in the presence of wind: the rectangular course, S-turns and turns around a point in the Cessna 172S, why the bank changes with groundspeed, choosing the area and the altitude, and the common mistakes.",
  "body": [
   {
    "type": "text",
@@ -118,7 +118,7 @@
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "heading_en": "Common errors and summary",
+   "heading_en": "Common mistakes and summary",
    "text": "ميلان ثابت طوال الانعطاف فيتشوه المسار. ونسيان زاوية التصحيح في الأضلاع. وفقد الارتفاع لأن النظر كله على الأرض. والانعطاف غير المتناسق. وعبور الخط في منعطفات S والجناحان مائلان. واختيار بُعد يجعل الميلان حاداً.\n\nالخلاصة: السرعة الأرضية تحدد الميلان؛ أشده والريح خلفك وأخفه والريح أمامك. صحح الانجراف في الأضلاع، وقسم انتباهك، وابقَ متناسقاً. وهذه المهارات نفسها تجعل دائرة المطار دقيقة. والمرجع مدربك.",
    "text_en": "A constant bank throughout the turn, so the track gets distorted. Forgetting the wind correction angle on the legs. Losing altitude because all your attention is on the ground. Uncoordinated turns. Crossing the line in S-turns with the wings banked. Choosing a distance that makes the bank steep.\n\nIn summary: the groundspeed determines the bank; steepest with the wind behind you and shallowest with the wind ahead of you. Correct for drift on the legs, divide your attention, and stay coordinated. These same skills make your traffic pattern precise. Your reference is your instructor."
   }

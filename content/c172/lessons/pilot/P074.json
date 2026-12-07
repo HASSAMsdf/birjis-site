@@ -86,7 +86,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط ومفتاح الإشعال وشريط المحرك وعجلة الموازنة وذراع القلابات",
-   "label_en": "Show in the cockpit: the throttle, the mixture, the ignition switch, the engine strip, the trim wheel and the flap lever",
+   "label_en": "Show in the cockpit: the throttle, the mixture, the ignition switch, the engine indication strip, the trim wheel and the flap lever",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -238,7 +238,7 @@
     "لأن الطائرة قد تزحف إلى الأمام بالقدرة العالية رغم الفرامل"
    ],
    "choices_en": [
-    "Only to read the wind direction from the windsock",
+    "Only to read the wind direction from the wind sock",
     "Because the displays do not work during the run-up",
     "Because the regulations forbid looking at the checklist for more than one item",
     "Because the airplane can creep forward at high power despite the brakes"

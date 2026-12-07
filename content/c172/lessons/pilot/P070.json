@@ -229,7 +229,7 @@
   },
   {
    "q_ar": "امتلأت كأس العينة بسائل شفاف تماماً بلا لون. ما الاستنتاج الصحيح؟",
-   "q_en": "The sample cup fills with a completely clear, colorless liquid. What is the correct conclusion?",
+   "q_en": "The sampler cup fills with a completely clear, colorless liquid. What is the correct conclusion?",
    "choices_ar": [
     "قد يكون ماء كله أو وقود نفاثات، فلا تعدّه نظيفاً قبل التحقق",
     "هو بنزين جوي نقي",

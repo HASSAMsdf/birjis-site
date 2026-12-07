@@ -31,7 +31,7 @@
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "احتاج فني حشوة لغطاء صندوق الأذرع المتأرجحة، فبحث في الإنترنت عن صورة محرك «يشبه» محرك 172S وطلب القطعة الظاهرة فيها. وصلت الحشوة فلم تطابق، أو طابقت شكلاً لكنها من رقم ألغاه الصانع بنشرة. خسر يوماً، وكاد يركّب قطعة غير صحيحة. الأداة التي كانت ستمنع ذلك هي كتالوج القطع المصوّر (Illustrated Parts Catalog, IPC) الخاص بطراز المحرك، مقروءاً بالطريقة الصحيحة.",
-   "text_en": "A technician needed a gasket for a rocker box cover, so he searched the internet for a picture of an engine that looked like the 172S engine and ordered the part shown in it. The gasket arrived and did not fit, or it fit in shape but carried a number the manufacturer had cancelled by a bulletin. He lost a day and nearly installed an incorrect part. The tool that would have prevented this is the Illustrated Parts Catalog (IPC) for the engine model, read the right way."
+   "text_en": "A technician needed a gasket for a rocker box cover, so he searched the internet for a picture of an engine that looked like the 172S engine and ordered the part shown in it. The gasket arrived and did not fit, or it fit in shape but carried a number the manufacturer had canceled by a bulletin. He lost a day and nearly installed an incorrect part. The tool that would have prevented this is the Illustrated Parts Catalog (IPC) for the engine model, read the right way."
   },
   {
    "type": "text",
@@ -186,7 +186,7 @@
    "choices_en": [
     "That it is an optional part",
     "That it is a component of that next higher assembly",
-    "That it has been cancelled",
+    "That it has been canceled",
     "That it is ordered from another manufacturer"
    ],
    "answer": 1,

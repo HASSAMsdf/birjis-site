@@ -21,19 +21,19 @@
  ],
  "objectives_en": [
   "Explain the function of the rudder and its control run from the pedals in the Cessna 172.",
-  "Explain how the steering bungee connects the pedals to the nose wheel, and why it is a spring unit rather than a rigid rod.",
+  "Explain how the steering bungee connects the pedals to the nosewheel, and why it is a spring unit rather than a rigid rod.",
   "Distinguish the steering range with the pedals alone from the range with differential braking.",
   "Apply the inspection points for the rudder and the steering bungee, and the rules for towing the airplane on the ground."
  ],
  "summary_ar": "دفة الاتجاه في سيسنا 172 ونابض التوجيه الذي يربط الدواسات بالعجلة الأمامية: كيف تصل الحركة من الدواسات إلى الدفة وإلى العجلة، ولماذا الرابط نابض، وحدود التوجيه، وما يفحصه المهندس، وكيف تُسحب الطائرة دون إتلاف التوجيه.",
- "summary_en": "The rudder of the Cessna 172 and the steering bungee that connects the pedals to the nose wheel: how movement passes from the pedals to the rudder and to the wheel, why the link is a spring unit, the steering limits, what the engineer inspects, and how to tow the airplane without damaging the steering.",
+ "summary_en": "The rudder of the Cessna 172 and the steering bungee that connects the pedals to the nosewheel: how movement passes from the pedals to the rudder and to the wheel, why the link is a spring unit, the steering limits, what the engineer inspects, and how to tow the airplane without damaging the steering.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
    "heading_en": "Why it matters",
    "text": "عامل في الساحة سحب طائرة 172 بقضيب السحب (Tow bar, ATA 09) وأدارها بزاوية حادة ليدخلها الهنجر. في الرحلة التالية لاحظ الطيار أن الطائرة تنحرف أثناء الدرج والدواسات في الوسط. السحب بزاوية تتجاوز حدود التوجيه قد يتلف أجزاءه. لفهم ذلك يجب أن نعرف كيف ترتبط دفة الاتجاه (Rudder, ATA 27) بالعجلة الأمامية عبر نابض التوجيه (Steering bungee, ATA 32).",
-   "text_en": "A ramp worker towed a 172 with a tow bar (ATA 09) and turned it through a sharp angle to get it into the hangar. On the next flight, the pilot noticed that the airplane veered during taxi with the pedals centered. Towing at an angle beyond the steering limits can damage the steering components. To understand why, we need to know how the rudder (ATA 27) is linked to the nose wheel through the steering bungee (ATA 32)."
+   "text_en": "A ramp worker towed a 172 with a tow bar (ATA 09) and turned it through a sharp angle to get it into the hangar. On the next flight, the pilot noticed that the airplane veered during taxi with the pedals centered. Towing at an angle beyond the steering limits can damage the steering components. To understand why, we need to know how the rudder (ATA 27) is linked to the nosewheel through the steering bungee (ATA 32)."
   },
   {
    "type": "text",
@@ -47,7 +47,7 @@
    "heading": "نابض التوجيه",
    "heading_en": "The steering bungee",
    "text": "الدواسات نفسها متصلة أيضاً بذراع التوجيه في العجلة الأمامية، لكن عبر نابض التوجيه لا عبر قضيب صلب. النابض أسطوانة بداخلها نوابض تسمح بأن يطول الرابط ويقصر قليلاً تحت الحمل.\n\nحسب دليل المعلومات، دفع الدواسة وحده يدير العجلة الأمامية نحو {{fact:steer.bungee_deg}} على كل جانب من المركز. وإذا أضاف الطيار فرملة العجلة الرئيسية في جهة الانعطاف، أي الفرملة التفاضلية (Differential braking, ATA 32)، يزداد الانعطاف حتى {{fact:steer.diff_brake_deg}} على كل جانب.\n\nلماذا النابض؟ لأنه يسمح للعجلة الأمامية بأن تدور أكثر مما تأمر به الدواسات عند الفرملة، ويخفف وصول صدمات الأرض إلى قدمي الطيار. وفي الجو، حين تمتد دعامة العجلة الأمامية، تعيد حدبة توسيط العجلة الأمامية (Centering cam, ATA 32) العجلة إلى الوسط، فيتمدد النابض أو ينضغط وتتحرك الدفة بحرية دون أن تدير العجلة. هكذا تلامس العجلة الأرض مستقيمة.",
-   "text_en": "The same pedals are also connected to the steering arm on the nose wheel, but through the steering bungee rather than a rigid rod. The bungee is a cylinder containing springs that let the link lengthen and shorten slightly under load.\n\nAccording to the Information Manual, pedal pressure alone turns the nose wheel about {{fact:steer.bungee_deg}} on each side of center. If the pilot also brakes the main wheel on the side of the turn, which is differential braking (ATA 32), the turn increases to as much as {{fact:steer.diff_brake_deg}} on each side.\n\nWhy a spring unit? Because it lets the nose wheel turn further than the pedals command when braking is added, and it reduces how much ground shock reaches the pilot's feet. In flight, when the nose gear strut extends, the nose gear centering cam (ATA 32) returns the wheel to center; the bungee then stretches or compresses, and the rudder moves freely without turning the wheel. That way the wheel touches down straight."
+   "text_en": "The same pedals are also connected to the steering arm on the nosewheel, but through the steering bungee rather than a rigid rod. The bungee is a cylinder containing springs that let the link lengthen and shorten slightly under load.\n\nAccording to the Information Manual, pedal pressure alone turns the nosewheel about {{fact:steer.bungee_deg}} on each side of center. If the pilot also brakes the main wheel on the side of the turn, which is differential braking (ATA 32), the turn increases to as much as {{fact:steer.diff_brake_deg}} on each side.\n\nWhy a spring unit? Because it lets the nosewheel turn further than the pedals command when braking is added, and it reduces how much ground shock reaches the pilot's feet. In flight, when the nose gear strut extends, the nose gear centering cam (ATA 32) returns the wheel to center; the bungee then stretches or compresses, and the rudder moves freely without turning the wheel. That way the wheel touches down straight."
   },
   {
    "type": "show3d",
@@ -82,7 +82,7 @@
     "Move the pedals from one end of their travel to the other: the rudder moves freely in the correct direction and reaches its stops.",
     "Inspect the rudder hinges, its horn and the cable attachment points, and look for cracks in the skin near the hinges and the lower edge.",
     "Inspect the steering bungee: its attachment points, bolts and cotter pins, its rubber boot if fitted, and that it neither binds nor has excessive play.",
-    "With the pedals centered, the rudder must be centered and the nose wheel roughly straight; any mismatch is corrected using the maintenance manual procedure.",
+    "With the pedals centered, the rudder must be centered and the nosewheel roughly straight; any mismatch is corrected using the maintenance manual procedure.",
     "Inspect the steering arm on the nose strut and its stops for impact marks that indicate towing beyond the limits."
    ]
   },
@@ -106,14 +106,14 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أولاً: سحب الطائرة بزاوية حادة بالقوة.\n\nثانياً: اعتبار نابض التوجيه قضيباً عادياً وإهمال فحص نوابضه وتثبيته.\n\nثالثاً: ضبط الدفة دون التأكد من استقامة العجلة الأمامية مع الدواسات في الوسط، أو العكس.\n\nرابعاً: نسيان قفل الدفة الخارجي في الرياح القوية.",
-   "text_en": "First: forcing the airplane through a sharp angle while towing.\n\nSecond: treating the steering bungee as an ordinary rod and neglecting to inspect its springs and attachments.\n\nThird: rigging the rudder without making sure the nose wheel is straight with the pedals centered, or the reverse.\n\nFourth: forgetting the external rudder lock in strong wind."
+   "text_en": "First: forcing the airplane through a sharp angle while towing.\n\nSecond: treating the steering bungee as an ordinary rod and neglecting to inspect its springs and attachments.\n\nThird: rigging the rudder without making sure the nosewheel is straight with the pedals centered, or the reverse.\n\nFourth: forgetting the external rudder lock in strong wind."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
    "text": "الدواسات تحرك دفة الاتجاه بكابلات، وتحرك العجلة الأمامية عبر نابض التوجيه. النابض يتيح توجيهاً محدوداً بالدواسات، وأكثر بالفرملة التفاضلية، ويترك الدفة حرة في الجو حين تتوسط العجلة. احترم حدود السحب، وافحص الدفة والنابض والمصدّات معاً.",
-   "text_en": "The pedals move the rudder through cables, and move the nose wheel through the steering bungee. The bungee allows limited steering with the pedals, more with differential braking, and leaves the rudder free in flight once the wheel is centered. Respect the towing limits, and inspect the rudder, the bungee and the stops together."
+   "text_en": "The pedals move the rudder through cables, and move the nosewheel through the steering bungee. The bungee allows limited steering with the pedals, more with differential braking, and leaves the rudder free in flight once the wheel is centered. Respect the towing limits, and inspect the rudder, the bungee and the stops together."
   }
  ],
  "key_terms": [
@@ -146,7 +146,7 @@
  "quiz": [
   {
    "q_ar": "لماذا يربط الدواسات بالعجلة الأمامية نابض وليس قضيباً صلباً؟",
-   "q_en": "Why are the pedals connected to the nose wheel by a spring unit rather than a rigid rod?",
+   "q_en": "Why are the pedals connected to the nosewheel by a spring unit rather than a rigid rod?",
    "choices_ar": [
     "لأن النابض أخف وزناً فقط",
     "ليمنع الطيار من توجيه الطائرة على الأرض",
@@ -165,7 +165,7 @@
   },
   {
    "q_ar": "حسب دليل المعلومات، كيف يزيد الطيار انعطاف العجلة الأمامية فوق ما تعطيه الدواسات وحدها؟",
-   "q_en": "According to the Information Manual, how does the pilot turn the nose wheel beyond what the pedals alone give?",
+   "q_en": "According to the Information Manual, how does the pilot turn the nosewheel beyond what the pedals alone give?",
    "choices_ar": [
     "بالفرملة التفاضلية على العجلة الرئيسية في جهة الانعطاف",
     "بسحب عجلة التحكم إلى الخلف",

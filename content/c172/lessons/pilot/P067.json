@@ -36,7 +36,7 @@
    "heading": "من أين تأتي الدوامات؟",
    "heading_en": "Where do the vortices come from?",
    "text": "الجناح الذي يولد الرفع يكون الضغط تحته أعلى منه فوقه. عند طرفي الجناح يلتف الهواء من الأسفل إلى الأعلى، فتتكون خلف الطائرة دوامتان أسطوانيتان تدوران باتجاهين متعاكسين: دوامات أطراف الجناح (Wingtip vortices). الطائرة تولدها ما دامت تولد الرفع: من لحظة رفع الأنف للإقلاع حتى تلمس العجلة الأمامية الأرض بعد الهبوط.\n\nقوة الدوامات تعتمد على وزن الطائرة وسرعتها وشكل جناحها، وتكون في أقوى حالاتها حين تكون الطائرة ثقيلة، ونظيفة التهيئة بلا قلابات ولا عجلات ممدودة، وبطيئة. لذلك أخطرها ما تتركه طائرة كبيرة في الإقلاع والصعود والاقتراب.",
-   "text_en": "A wing that produces lift has higher pressure below it than above it. At the wingtips the air curls around from below the wing to above it, so two cylindrical vortices rotating in opposite directions form behind the airplane: the wingtip vortices. An airplane generates them as long as it produces lift: from the moment the nose is raised for takeoff until the nose wheel touches the ground after landing.\n\nThe strength of the vortices depends on the airplane's weight, speed and wing shape, and they are strongest when the airplane is heavy, in a clean configuration with flaps and gear retracted, and slow. That is why the most dangerous are those left by a large airplane during takeoff, climb and approach."
+   "text_en": "A wing that produces lift has higher pressure below it than above it. At the wingtips the air curls around from below the wing to above it, so two cylindrical vortices rotating in opposite directions form behind the airplane: the wingtip vortices. An airplane generates them as long as it produces lift: from rotation on takeoff until the nosewheel touches the ground after landing.\n\nThe strength of the vortices depends on the airplane's weight, speed and wing shape, and they are strongest when the airplane is heavy, in a clean configuration with flaps and gear retracted, and slow. That is why the most dangerous are those left by a large airplane during takeoff, climb and approach."
   },
   {
    "type": "show3d",
@@ -197,7 +197,7 @@
    ],
    "answer": 0,
    "explain_ar": "الطائرة التي تهبط تتوقف عن توليد الدوامات حين تلمس عجلتها الأمامية الأرض. مسارك فوق مسارها وملامستك بعد نقطتها يبقيانك فوق دواماتها النازلة.",
-   "explain_en": "A landing airplane stops generating vortices when its nose wheel touches the ground. Flying above its path and touching down beyond its touchdown point keep you above its sinking vortices."
+   "explain_en": "A landing airplane stops generating vortices when its nosewheel touches the ground. Flying above its path and touching down beyond its touchdown point keep you above its sinking vortices."
   },
   {
    "q_ar": "تقلع خلف طائرة كبيرة أقلعت من المدرج نفسه. ما الصحيح؟",
