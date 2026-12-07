@@ -11,14 +11,16 @@
                 session; they are not a draft document, so every deploy serves them (tools/pages/paid.mjs) and no visibility meta applies;
        "inline" the owner's private review copy (BIRJIS_C172.full): C7_INLINE.ckmodes (186j), when tools/pages/review_book.mjs puts it there;
        "absent" the Claude copies: never asked; those modes say «نصوص هذا الوضع على موقع بيرجس للمشتركين».
-   - It follows the app's theme (data-theme on <html>) and stays Arabic in English, with a one-line «Arabic only for now» note; its panel
-     is dir="ltr" (embed.js).
+   - It follows the app's theme (data-theme on <html>) and the app's language: in English it is mounted with lang "en" (embed.js: its
+     words in English, each hotspot's and mode's text from its *_en sibling) and mounted again on a language change, on the same panel and
+     mode; while it shows a text that has no English yet (marked lang="ar" dir="rtl" there) one «Arabic only for now» line stands above
+     it (onArabic → ck7ArSync). Its panel is dir="ltr" (embed.js).
    - Leaving the tab (renderTab calls ckStop first), another aircraft or a re-render unmounts it: the animation loop stops and the shadow
      root is emptied (a host that leaves the page without that stops its loop by itself). Without BIRJIS_CK172, or if it cannot start in
      this browser, the tab says so in one line: never the A380 for the Cessna.
    - c7Cockpit(hl, panel) opens it from anywhere with hotspots lit (the first one's card open) and a panel: the deep link
      ?ac=c172&tab=ckpt&hl=<hotspot>[,<hotspot>]&panel=classic|nxi (186e) and, later, the lessons' cockpit links. */
-const CK7={m:null,hl:"",panel:"",modes:null,obs:null};
+const CK7={m:null,hl:"",panel:"",modes:null,obs:null,ar:false};
 const CK7_TXT={
   /* foot: the one line under the cockpit (the cockpit's own «لوحة أصلية… دليل POH» line is off here: note:false): for learning only, use
      the POH, and the trademarks. HTML: each Latin run in its own <bdi> («Ltd.» with its period, which the bidi algorithm would otherwise
@@ -46,13 +48,17 @@ function ck7Loader(){
     return p; };
 }
 /* the mode box when its texts are not in this copy (the Claude copies; the review copy before its payload has them) */
-const ck7NoTexts=()=>c7OwnerAbsent()
+/* (inside the cockpit's shadow root, which the English layer does not reach: written in the language on screen) */
+const ck7NoTexts=()=>IL.lang==="en"?(c7OwnerAbsent()
+  ?`<div class="callout warn" style="margin-top:0"><strong class="ct">This mode's texts are in your private copy</strong>You own this link: the checklist steps and the simulation and failure explanations are in your private full copy of Birjis, not in this public link.</div>`
+  :`<div class="callout warn" style="margin-top:0"><strong class="ct">This mode's texts are on the Birjis website, for subscribers</strong>The checklist steps and the simulation and failure explanations come from the Birjis website's server to Cessna 172 section subscribers, and are not in this copy.</div>`)
+  :c7OwnerAbsent()
   ?`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع في نسختك الخاصة</strong>أنت صاحب هذا الرابط: خطوات قائمة الفحص وشرح المحاكاة والأعطال في نسختك الخاصة الكاملة من بيرجس، وليست في هذا الرابط العام.</div>`
   :`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع على موقع بيرجس للمشتركين</strong>خطوات قائمة الفحص وشرح المحاكاة والأعطال تصل من خادم موقع بيرجس لمشتركي قسم سيسنا 172، وليست في هذه النسخة.</div>`;
 /* the light-DOM lock box, slotted into the cockpit's mode box */
 function ck7Lock(){ const l=document.getElementById("ck7Lock"); if(l) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); return '<slot name="lock"></slot>'; }
-/* English: the cockpit stays Arabic, and says so once, above it */
-function ck7ArSync(){ const w=document.querySelector("#tp .ck7"), n=document.getElementById("ck7Ar"), on=IL.lang==="en"&&!!w&&!!document.getElementById("ck7Host");
+/* English: while the cockpit shows a text without its English (embed.js onArabic), it says so once, above it */
+function ck7ArSync(){ const w=document.querySelector("#tp .ck7"), n=document.getElementById("ck7Ar"), on=IL.lang==="en"&&CK7.ar&&!!w&&!!document.getElementById("ck7Host");
   if(on&&!n) w.insertAdjacentHTML("afterbegin",`<p class="status" id="ck7Ar" data-il-skip>This cockpit is available in Arabic only for now.</p>`); else if(!on&&n) n.remove(); }
 function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT.ckT[0]}</b><p>${CK7_TXT.miss[0]}</p><button type="button" class="btn" data-c7part="c7_g1000_displays_gi275">${C7A_TXT.ckB[0]}</button></div>`; }
 (function(){
@@ -66,19 +72,28 @@ function ck7Miss(){ return `<div class="uiEmpty c7note" role="note"><b>${C7A_TXT
     const w=root.querySelector(".ck7"); if(!w) return;
     w.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-c7part]"); if(b){ setTab("parts"); select(b.dataset.c7part); } });
     const host=w.querySelector("#ck7Host"); if(!host) return;
-    try{
-      CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),note:false,panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
-        theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts});
-    }catch(e){ CK7.m=null; console.error(e); w.innerHTML=ck7Miss(); return; }
+    if(!ck7Open(host,panel,hl)){ w.innerHTML=ck7Miss(); return; }
     if(!CK7.obs&&typeof MutationObserver!=="undefined"){ CK7.obs=new MutationObserver(()=>{ try{ if(CK7.m) CK7.m.setTheme(uiThemeNow()); }catch(e){} });
       CK7.obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]}); }
     ck7ArSync();
   };
   /* the Cessna's cockpit is unmounted first (its loop stops, its shadow root is emptied), then the airliners' loop as before */
-  ckStop=function(){ const m=CK7.m; CK7.m=null; if(m) try{ m.unmount(); }catch(e){} oS(); };
+  ckStop=function(){ const m=CK7.m; CK7.m=null; CK7.ar=false; if(m) try{ m.unmount(); }catch(e){} oS(); };
   document.addEventListener("acct",()=>{ try{ if(acLocked("cockpit","check")) CK7.modes=null; if(CK7.m) CK7.m.setPaid(!acLocked("cockpit","quiz")); }catch(e){} });
-  document.addEventListener("il-lang",()=>{ try{ ck7ArSync(); const l=document.getElementById("ck7Lock"); if(l&&l.firstChild) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); }catch(e){} });
+  /* a language change: the open cockpit is mounted again in the new language, on the panel and mode it showed */
+  document.addEventListener("il-lang",()=>{ try{ const m=CK7.m, host=document.getElementById("ck7Host");
+      if(m&&host){ const pn=m.panel, md=m.mode; CK7.m=null; CK7.ar=false; try{ m.unmount(); }catch(e){} if(!ck7Open(host,pn,"")){ const w=document.querySelector("#tp .ck7"); if(w) w.innerHTML=ck7Miss(); } else if(md&&md!=="explore") CK7.m.setMode(md); }
+      ck7ArSync(); const l=document.getElementById("ck7Lock"); if(l&&l.firstChild) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); }catch(e){} });
 })();
+/* the mount itself, in the language on screen (opts.lang; onArabic: whether a text without English is on screen, for ck7ArSync) */
+function ck7Open(host,panel,hl){
+  try{
+    CK7.m=BIRJIS_CK172.mount(host,{paid:!acLocked("cockpit","quiz"),note:false,panel:panel==="classic"?"classic":"nxi",highlight:hl,facts:typeof C7D!=="undefined"&&C7D.facts||{},
+      theme:uiThemeNow(),lockHTML:ck7Lock,loadModes:ck7Loader(),noTextsHTML:ck7Copy()==="fetch"?undefined:ck7NoTexts,
+      lang:IL.lang==="en"?"en":"ar",onArabic:on=>{ CK7.ar=!!on; try{ ck7ArSync(); }catch(e){} }});
+    return true;
+  }catch(e){ CK7.m=null; console.error(e); return false; }
+}
 /* the Cessna's Cockpit tab with hotspots lit and a panel (see above). hl: hotspot ids ("a,b" or an array; anything else is dropped),
    panel: "classic" or "nxi" (else the cockpit's default). setAc redraws the open tab, so the cockpit is mounted once, with them. */
 function c7Cockpit(hl,panel){

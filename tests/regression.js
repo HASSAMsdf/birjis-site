@@ -356,7 +356,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // checklist, simulation and failures are section 1 (the lock in the light DOM, slotted in); the texts of check / sim / fail come
       // from /api/cockpit/1 only for section 1 or the owner; leaving the tab removes it and stops its loop. Same page as above (the
       // visibility meta injected), every other /api/ answer a 404.
-      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKBODY = JSON.stringify({ modes: { checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
+      // the served modes carry their English (*_en: tools/pages/paid.mjs cockpitModesPayload; synthetic here where the file has none yet,
+      // tests/lib/c7fixture.cjs enFill)
+      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKE = require('./lib/c7fixture.cjs').enFill(CKM);
+      const CKBODY = JSON.stringify({ modes: { checklist: CKE.checklist, sim_intro_ar: CKE.sim_intro_ar, sim_intro_en: CKE.sim_intro_en, sim_realign_ar: CKE.sim_realign_ar, sim_realign_en: CKE.sim_realign_en,
+        fail_intro_ar: CKE.fail_intro_ar, fail_intro_en: CKE.fail_intro_en, failures: CKE.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
       for (const [who, ent] of [['anonymous', null], ['free user', {}], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['owner', 'owner']]) {
         const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
         pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
@@ -389,6 +393,26 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             else ok(!x.lock && x.mode.includes(CKM.checklist[0].phase_ar) && /الخطوة 1 من/.test(x.mode), `${T}: the checklist shows its steps from /api/cockpit/1 «${x.mode.slice(0, 70)}»`);
           }
           ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
+          if (who === 'section 1') {
+            // English (embed.js lang "en", 186k): the cockpit is mounted again on the open checklist; its phase and step are the served English,
+            // the failure's explanation too, no «Arabic only» line and no second request; a hotspot card without its English (desc_en) shows its
+            // Arabic, marked, and the line once; back in Arabic, the Arabic steps
+            const ck = () => pg.evaluate(() => { const r = CK7.m.root, m = r.querySelector('#ckMode'); return { mode: CK7.m.mode, lang: r.getAttribute('lang'), t: m.innerText.replace(/\s+/g, ' '), n: document.querySelectorAll('#ck7Ar').length,
+              ar: (m.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) }; });
+            await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(1200);
+            const s0 = CKE.checklist.find((x) => (x.panels || []).includes('nxi')), ce = await ck();
+            ok(ce.mode === 'check' && ce.lang === 'en' && ce.t.includes(s0.phase_en) && /step 1 of \d+/.test(ce.t) && /Synthetic English/.test(ce.t.split('step 1 of')[1] || '') && !ce.n && !ce.ar.length && asked.join() === '/api/cockpit/1',
+              `${T}: in English the open checklist shows the served English step and phase, no «Arabic only» line, no second request ${JSON.stringify(ce).slice(0, 260)} ${asked.join(' ')}`);
+            await pg.evaluate('CK7.m.setMode("fail")'); await pg.waitForTimeout(300);
+            await pg.evaluate(() => CK7.m.root.querySelector('#ckMode [data-f="alt_static"]').click()); await pg.waitForTimeout(200);
+            const fe = await ck(); ok(fe.t.includes(CKE.fail_intro_en.replace(/\{\{[^}]+\}\}/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ')) && /Alternate static source/.test(fe.t) && /Synthetic English/.test((await pg.evaluate(() => CK7.m.root.querySelector('#failOut').textContent))) && !fe.n && !fe.ar.length,
+              `${T}: in English the failures mode, its intro and the failure's explanation are the served English ${JSON.stringify(fe).slice(0, 260)}`);
+            await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
+            const he = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl' }; });
+            ok(he.n === 1 && he.h === await pg.evaluate('C7D.hotspots_en.fuel_selector') && he.ar, `${T}: in English a hotspot card without its English: the English name, the Arabic description marked, the «Arabic only» line once ${JSON.stringify(he)}`);
+            await pg.evaluate('CK7.m.setMode("check")'); await pg.waitForTimeout(300); await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200);
+            const ca = await ck(); ok(ca.mode === 'check' && ca.lang === 'ar' && /الخطوة 1 من/.test(ca.t) && ca.t.includes(s0.phase_ar) && !ca.n, `${T}: back in Arabic the checklist is Arabic again, no note ${JSON.stringify(ca).slice(0, 200)}`);
+          }
           if (ent && !open) {   // a payment while the tab is open: the "acct" event opens the mode and asks for the texts
             bought = true; await pg.evaluate('ACCT.user={...ACCT.user,ent:{1:{live:true,expires_at:"2027-12-01T00:00:00Z"}}}; acRefresh()'); await pg.waitForTimeout(600);
             const y = await box(); ok(!y.slotted && /الخطوة 1 من/.test(y.mode) && asked.join() === '/api/cockpit/1', `${T}: after section 1 is bought the open checklist is drawn with its steps «${y.mode.slice(0, 50)}» ${asked.join(' ')}`);

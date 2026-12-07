@@ -284,7 +284,9 @@ async function cockpitCss() {
 export function cockpitModeSentences() {
   const f = path.join(ROOT, "content/c172/cockpit-modes.json"); if (!fs.existsSync(f)) return [];
   const M = rd("content/c172/cockpit-modes.json"), pub = fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
-  const all = [...(M.checklist || []).flatMap((x) => [x.step_ar, x.phase_ar]), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, ...Object.values(M.failures || {}).map((x) => x && x.effect_ar)];
+  // the Arabic and its English (*_en, CLAUDE.md): both paid, neither may be in the public bundle
+  const all = [...(M.checklist || []).flatMap((x) => [x.step_ar, x.phase_ar, x.step_en, x.phase_en]), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, M.sim_intro_en, M.sim_realign_en, M.fail_intro_en,
+    ...Object.values(M.failures || {}).flatMap((x) => (x ? [x.effect_ar, x.effect_en] : []))];
   return all.flatMap((t) => String(t || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 15 && !pub.includes(s));
 }
 const CK_ENTRY = `import { mountCockpit } from "./site/v2/cockpit/embed.js";
@@ -293,7 +295,8 @@ export function mount(host, opts) {
   const sr = host.shadowRoot || host.attachShadow({ mode: "open" });
   while (sr.firstChild) sr.removeChild(sr.firstChild);
   const st = document.createElement("style"), app = document.createElement("div");
-  st.textContent = CSS; app.className = "cockpit-app"; app.setAttribute("dir", "rtl"); app.setAttribute("lang", "ar");
+  const en = !!opts && opts.lang === "en";   // the app's English mode (186k): the cockpit's words and texts in English (embed.js)
+  st.textContent = CSS; app.className = "cockpit-app"; app.setAttribute("dir", en ? "ltr" : "rtl"); app.setAttribute("lang", en ? "en" : "ar");
   sr.appendChild(st); sr.appendChild(app);
   const h = mountCockpit(app, opts || {}), un = h.unmount;
   h.unmount = () => { un(); while (sr.firstChild) sr.removeChild(sr.firstChild); };
@@ -711,8 +714,9 @@ export const TARGETS = {
   flight: { file: "src/js/161b-x_fly_c172.gen.js", build: flightCode },
 };
 
-// what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs)
-const PAID_KEY = /(?<![.\w$])(["']?)(?:objectives_ar|choices_ar|explain_ar|description_ar|location_ar|inspection_ar|pilot_notes_ar|phase_ar|step_ar|sim_intro_ar|sim_realign_ar|fail_intro_ar|effect_ar)\1\s*:|BIRJIS_C172_REVIEW/;
+// what must never be in a generated file (the same list, written out again, is in tests/c172_gen_test.mjs): a paid field or its English
+// sibling (*_en, CLAUDE.md) as an object key
+const PAID_KEY = /(?<![.\w$])(["']?)(?:objectives|choices|explain|description|location|inspection|pilot_notes|phase|step|sim_intro|sim_realign|fail_intro|effect)_(?:ar|en)\1\s*:|BIRJIS_C172_REVIEW/;
 export const FORBIDDEN = [[/<\/?script/i, "<script or </script (ends the page's script)"], [/<!--/, "<!-- (HTML comment in a classic script)"], [/^\s*-->/m, "a line starting --> (HTML comment)"],
   [/\bimport\s*\(/, "import( (the page is one classic script)"], [/نسخة المراجعة/, "the review copy's name"], [/href="atlas\.html"|index\.html#E|#part-/, "a review-copy link"], [PAID_KEY, "a paid field as an object key, or the review payload"]];
 export function problems(code) { return FORBIDDEN.filter(([re]) => re.test(code)).map(([, what]) => what); }
